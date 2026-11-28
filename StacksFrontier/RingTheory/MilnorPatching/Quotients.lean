@@ -103,6 +103,8 @@ universe u v w
 
 namespace MilnorPatching
 open ModuleGlueing
+
+section
 set_option backward.isDefEq.respectTransparency false
 
 private lemma exists_lift_compatibleTensorPair {R S T U : Type u} [CommRing R] [CommRing S]
@@ -235,25 +237,7 @@ private lemma surjective_homEquiv_of_surjective_components
   · have H := (he L X ((adj.homEquiv L X) a) l).2
     rwa [Equiv.symm_apply_apply, ← hl', hp'] at H
 
-private lemma isIso_counit_of_surjective_pullback
-    {R S T U : Type u} [CommRing R] [CommRing S] [CommRing T] [CommRing U]
-    (f : R →+* S) (g : R →+* T) (h : S →+* U) (k : T →+* U)
-    (comm : h.comp f = k.comp g)
-    (F : CategoricalPullback (ModuleCat.extendScalars.{u, u, u} h)
-      (ModuleCat.extendScalars.{u, u, u} k) ⥤ ModuleCat.{u} R)
-    (adj : extensionOfScalarsToPullback f g h k comm ⊣ F)
-    (hk : Function.Surjective k)
-    (hlift : ∀ (b : S) (a : T), h b = k a → ∃ r : R, f r = b ∧ g r = a) :
-    IsIso adj.counit := by
-  obtain ⟨G, _, adjG, _, hcG⟩ :=
-    compatiblePairsRightAdjoint_counit_isIso_of_surjective h k f g comm hk
-      (by
-        intro p
-        obtain ⟨r, hr, hr'⟩ := hlift p.val.1 p.val.2 p.property
-        exact ⟨r, Subtype.ext (Prod.ext hr hr')⟩)
-  have : IsIso adjG.counit := hcG
-  rw [← adj.rightAdjointUniq_hom_counit adjG]
-  infer_instance
+end
 
 private lemma finitePresentation_extendScalars
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
@@ -311,12 +295,157 @@ private theorem exists_under_fullSubcategory_equivalence_of_adjunction
     infer_instance
   exact ⟨a.toEquivalence, ⟨Iso.refl _⟩, fun _ => rfl⟩
 
+private lemma extendRestrictScalarsAdj_unit_apply
+    {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) (L : ModuleCat.{u} R) (l : L) :
+    (ModuleCat.extendRestrictScalarsAdj f).unit.app L l = (1 : S) ⊗ₜ[R, f] l :=
+  rfl
+
+private theorem exists_under_equiv_with_glue_formula
+    {R₀ : Type u} [CommRing R₀] {D : Type v} [Category.{u} D]
+    (E : ModuleCat.{u} R₀ ⥤ D) (F : D ⥤ ModuleCat.{u} R₀) (adj : E ⊣ F)
+    (L : ModuleCat.{u} R₀) (P : ObjectProperty (Under L))
+    (Q : ObjectProperty (Under (E.obj L)))
+    (hE : ∀ q, P q → Q ((Under.post E).obj q))
+    (hF : ∀ q, Q q → P ((Under.post F ⋙ Under.map (adj.unit.app L)).obj q))
+    (hu : ∀ q, P q → IsIso (adj.unit.app q.right))
+    (hc : ∀ q, Q q → IsIso (adj.counit.app q.right))
+    {α : D → Type*} (glue : ∀ X, F.obj X ≃ α X)
+    {Rel : ∀ X, α X → (E.obj L ⟶ X) → L → Prop}
+    (hglue : ∀ (X : D) (u : L ⟶ F.obj X) (l : L),
+      Rel X (glue X (u l)) ((adj.homEquiv L X).symm u) l) :
+    ∃ e : P.FullSubcategory ≌ Q.FullSubcategory,
+      Nonempty (P.ι ⋙ Under.post E ≅ e.functor ⋙ Q.ι) ∧
+        ∀ q : Q.FullSubcategory,
+          ∃ glueEquiv : (e.inverse.obj q).obj.right ≃ α q.obj.right,
+            ∀ l : L, Rel q.obj.right (glueEquiv ((e.inverse.obj q).obj.hom l)) q.obj.hom l := by
+  obtain ⟨e, he, hi⟩ :=
+    exists_under_fullSubcategory_equivalence_of_adjunction E F adj L P Q hE hF hu hc
+  refine ⟨e, he, fun q => ?_⟩
+  rw [hi q]
+  refine ⟨glue q.obj.right, fun l => ?_⟩
+  change Rel q.obj.right (glue q.obj.right ((adj.unit.app L ≫ F.map q.obj.hom) l)) q.obj.hom l
+  have H := hglue q.obj.right ((adj.homEquiv L q.obj.right) q.obj.hom) l
+  rw [Equiv.symm_apply_apply] at H
+  exact (adj.homEquiv_apply L q.obj.right q.obj.hom) ▸ H
+
 variable {A A' B D' : Type u} [CommRing A] [CommRing A'] [CommRing B] [CommRing D']
 variable {toBase : B →+* A} {surjection : A' →+* A} {I : Ideal A'}
 variable {base : RingFibreProduct.Situation toBase surjection I}
 
-set_option maxHeartbeats 8000000 in
--- Comparing the scalar-extension functors unfolds several layers of module structures.
+private lemma relativeSituation_surj_and_ker
+    (s : RelativeModuleFibreProductSituation (D' := D') base) :
+    Function.Surjective s.toD ∧ Function.Surjective s.C'toC ∧
+      ∀ a : s.C', s.C'toC a = 0 → ∃ r : D', s.toD r = 0 ∧ s.toC' r = a := by
+  let : Algebra base.fibreProduct D' := s.toD'.toAlgebra
+  let : Algebra base.fibreProduct B := (toBase.pullbackFst surjection).toAlgebra
+  let : Algebra base.fibreProduct A' := (toBase.pullbackSnd surjection).toAlgebra
+  let : Algebra base.fibreProduct A :=
+    (toBase.comp (toBase.pullbackFst surjection)).toAlgebra
+  have hk : Function.Surjective s.C'toC :=
+    Algebra.TensorProduct.map_surjective (AlgHom.id base.fibreProduct D')
+      ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct] A)
+      Function.surjective_id base.surjective_surjection
+  have hlift : ∀ (b : s.D) (a : s.C'), s.DtoC b = s.C'toC a →
+      ∃ r : D', s.toD r = b ∧ s.toC' r = a := by
+    intro b a ha
+    obtain ⟨r, hr⟩ := s.toRelativePullback_surjective ⟨(b, a), ha⟩
+    exact ⟨r, congrArg (fun x => x.val.1) hr, congrArg (fun x => x.val.2) hr⟩
+  refine ⟨?_, hk, fun a ha => hlift 0 a ((map_zero s.DtoC).trans ha.symm)⟩
+  intro b
+  obtain ⟨a, ha⟩ := hk (s.DtoC b)
+  obtain ⟨r, hr, _⟩ := hlift b a ha.symm
+  exact ⟨r, hr⟩
+
+private lemma under_post_mem_compatibleQuotient
+    (s : RelativeModuleFibreProductSituation (D' := D') base) (L : ModuleCat.{u} D')
+    (eqv : (ObjectProperty.FullSubcategory (fun M : ModuleCat.{u} D' =>
+      Module.Flat base.fibreProduct ((ModuleCat.restrictScalars.{u, u, u} s.toD').obj M))) ≌
+      (ObjectProperty.FullSubcategory (fun X : s.CompatibleModules =>
+        Module.Flat B ((ModuleCat.restrictScalars.{u, u, u} s.BtoD).obj X.fst) ∧
+        Module.Flat A' ((ModuleCat.restrictScalars.{u, u, u} s.A'toC').obj X.snd))))
+    (eqvE :
+      letI : Algebra base.fibreProduct D' := s.toD'.toAlgebra
+      letI : Algebra base.fibreProduct B := (toBase.pullbackFst surjection).toAlgebra
+      letI : Algebra base.fibreProduct A' := (toBase.pullbackSnd surjection).toAlgebra
+      letI : Algebra base.fibreProduct A :=
+        (toBase.comp (toBase.pullbackFst surjection)).toAlgebra
+      let E := extensionOfScalarsToTensorProductPullback (D' := D')
+        ({ toBase with commutes' := fun _ => rfl } : B →ₐ[base.fibreProduct] A)
+        ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct] A)
+      (ObjectProperty.ι (fun M : ModuleCat.{u} D' =>
+        Module.Flat base.fibreProduct ((ModuleCat.restrictScalars.{u, u, u} s.toD').obj M))) ⋙ E ≅
+      eqv.functor ⋙ (ObjectProperty.ι (fun X : s.CompatibleModules =>
+        Module.Flat B ((ModuleCat.restrictScalars.{u, u, u} s.BtoD).obj X.fst) ∧
+        Module.Flat A' ((ModuleCat.restrictScalars.{u, u, u} s.A'toC').obj X.snd))))
+    (q : Under L) (hq : RelativeFlatFinitelyPresentedQuotient s L q) :
+    letI : Algebra base.fibreProduct D' := s.toD'.toAlgebra
+    letI : Algebra base.fibreProduct B := (toBase.pullbackFst surjection).toAlgebra
+    letI : Algebra base.fibreProduct A' := (toBase.pullbackSnd surjection).toAlgebra
+    letI : Algebra base.fibreProduct A :=
+      (toBase.comp (toBase.pullbackFst surjection)).toAlgebra
+    let E := extensionOfScalarsToTensorProductPullback (D' := D')
+      ({ toBase with commutes' := fun _ => rfl } : B →ₐ[base.fibreProduct] A)
+      ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct] A)
+    CompatibleRelativeFlatFinitelyPresentedQuotient s L ((Under.post E).obj q) := by
+  obtain ⟨hs, hfpq, hflq⟩ := hq
+  have : Module.FinitePresentation D' q.right := hfpq
+  let qflat : ObjectProperty.FullSubcategory
+      (fun M : ModuleCat.{u} D' => Module.Flat base.fibreProduct
+        ((ModuleCat.restrictScalars s.toD').obj M)) := ⟨q.right, hflq⟩
+  let i := eqvE.app qflat
+  have hB := (eqv.functor.obj qflat).property.1
+  have hA := (eqv.functor.obj qflat).property.2
+  refine ⟨extendScalars_map_surjective s.toD q.hom hs,
+    extendScalars_map_surjective s.toC' q.hom hs,
+    finitePresentation_extendScalars s.toD q.right, ?_,
+    finitePresentation_extendScalars s.toC' q.right, ?_⟩
+  · exact @Module.Flat.of_linearEquiv B _ _ _ _ _ _ _ hB
+      (((ModuleCat.restrictScalars s.BtoD).mapIso
+        ((CategoricalPullback.π₁ _ _).mapIso i)).toLinearEquiv)
+  · exact @Module.Flat.of_linearEquiv A' _ _ _ _ _ _ _ hA
+      (((ModuleCat.restrictScalars s.A'toC').mapIso
+        ((CategoricalPullback.π₂ _ _).mapIso i)).toLinearEquiv)
+
+private lemma under_post_rightAdjoint_mem_quotient
+    (s : RelativeModuleFibreProductSituation (D' := D') base)
+    (hfp : s.toD'.FinitePresentation) (L : ModuleCat.{u} D')
+    (F : s.CompatibleModules ⥤ ModuleCat.{u} D')
+    (glue : ∀ X, F.obj X ≃ₗ[D']
+      compatiblePairsModule.{u} s.toD s.toC' s.DtoC s.C'toC s.relativeSquare_comm X)
+    (hflat : ∀ X : s.CompatibleModules,
+      (Module.Flat B ((ModuleCat.restrictScalars.{u, u, u} s.BtoD).obj X.fst) ∧
+        Module.Flat A' ((ModuleCat.restrictScalars.{u, u, u} s.A'toC').obj X.snd)) →
+      Module.Flat base.fibreProduct ((ModuleCat.restrictScalars.{u, u, u} s.toD').obj (F.obj X))) :
+    let E : ModuleCat.{u} D' ⥤ s.CompatibleModules :=
+      (letI : Algebra base.fibreProduct D' := s.toD'.toAlgebra
+       letI : Algebra base.fibreProduct B := (toBase.pullbackFst surjection).toAlgebra
+       letI : Algebra base.fibreProduct A' := (toBase.pullbackSnd surjection).toAlgebra
+       letI : Algebra base.fibreProduct A := (toBase.comp (toBase.pullbackFst surjection)).toAlgebra
+       extensionOfScalarsToTensorProductPullback (D' := D')
+         ({ toBase with commutes' := fun _ => rfl } : B →ₐ[base.fibreProduct] A)
+         ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct] A))
+    ∀ (adj : E ⊣ F),
+      (∀ (M : ModuleCat.{u} D') (X) (u : M ⟶ F.obj X) (m : M),
+        (glue X (u m)).val.1 = ((adj.homEquiv M X).symm u).fst ((1 : s.D) ⊗ₜ[D', s.toD] m) ∧
+        (glue X (u m)).val.2 = ((adj.homEquiv M X).symm u).snd ((1 : s.C') ⊗ₜ[D', s.toC'] m)) →
+      IsIso adj.counit →
+      ∀ (q : Under (E.obj L)),
+        CompatibleRelativeFlatFinitelyPresentedQuotient s L q →
+        RelativeFlatFinitelyPresentedQuotient s L
+          ((Under.post F ⋙ Under.map (adj.unit.app L)).obj q) := by
+  intro E adj hglue hcounit q hq
+  have hsk := relativeSituation_surj_and_ker s
+  obtain ⟨hs₁, hs₂, hfp₁, hfl₁, hfp₂, hfl₂⟩ := hq
+  refine ⟨?_, ?_, hflat q.right ⟨hfl₁, hfl₂⟩⟩
+  · change Function.Surjective (adj.unit.app L ≫ F.map q.hom)
+    have H := surjective_homEquiv_of_surjective_components _ _ _ _ _
+      hsk.1 hsk.2.1 hsk.2.2 F (fun X ↦ (glue X).toEquiv) adj hglue L q.right q.hom hs₁ hs₂
+    exact adj.homEquiv_apply L q.right q.hom ▸ H
+  · exact finitePresentation_rightAdjoint_obj_of_factorization
+      s F adj hcounit q.right hfp₁ hfl₁ hfp₂ hfl₂
+      (RingHom.id base.fibreProduct) s.toD' (RingHom.comp_id _)
+      (by change Module.Flat base.fibreProduct base.fibreProduct; infer_instance) hfp
+
 /-- **Stacks Project, Tag 08KR.** If `B' → D'` is of finite presentation, the
 finitely presented quotients of a `D'`-module which are flat over `B'` correspond to
 pairs of finitely presented quotients after base change to `D` and `C'`, flat over `B`
@@ -354,84 +483,26 @@ public theorem relativeFlatFinitelyPresentedQuotientsEquivalence
                     ((ModuleCat.extendRestrictScalarsAdj s.toD).unit.app L l) ∧
                 (glueEquiv ((e.inverse.obj q).obj.hom l)).val.2 =
                   q.obj.hom.snd
-                    ((ModuleCat.extendRestrictScalarsAdj s.toC').unit.app L l) := by
-  let : Algebra base.fibreProduct D' := s.toD'.toAlgebra
-  let : Algebra base.fibreProduct B := (toBase.pullbackFst surjection).toAlgebra
-  let : Algebra base.fibreProduct A' := (toBase.pullbackSnd surjection).toAlgebra
-  let : Algebra base.fibreProduct A :=
-    (toBase.comp (toBase.pullbackFst surjection)).toAlgebra
-  let E := extensionOfScalarsToTensorProductPullback (D' := D')
-    ({ toBase with commutes' := fun _ => rfl } : B →ₐ[base.fibreProduct] A)
-    ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct] A)
-  let P := RelativeFlatFinitelyPresentedQuotient s L
-  let Q := CompatibleRelativeFlatFinitelyPresentedQuotient s L
-  obtain ⟨F, glue, adj, hglue, -, -, hflat, hunit, eqv, ⟨eqvE⟩, _⟩ :=
-    relativelyFlatModulesEquivalenceOverFibreProduct s
-  have hk : Function.Surjective s.C'toC := by
-    exact Algebra.TensorProduct.map_surjective (AlgHom.id base.fibreProduct D')
-      ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct] A)
-      Function.surjective_id base.surjective_surjection
-  have hlift : ∀ (b : s.D) (a : s.C'), s.DtoC b = s.C'toC a →
-      ∃ r : D', s.toD r = b ∧ s.toC' r = a := by
-    intro b a ha
-    obtain ⟨r, hr⟩ := s.toRelativePullback_surjective ⟨(b, a), ha⟩
-    exact ⟨r, congrArg (fun x => x.val.1) hr, congrArg (fun x => x.val.2) hr⟩
-  have : IsIso adj.counit := isIso_counit_of_surjective_pullback
-    s.toD s.toC' s.DtoC s.C'toC s.relativeSquare_comm F adj hk hlift
-  have hf : Function.Surjective s.toD := by
-    intro b
-    obtain ⟨a, ha⟩ := hk (s.DtoC b)
-    obtain ⟨r, hr, _⟩ := hlift b a ha.symm
-    exact ⟨r, hr⟩
-  have hker : ∀ a : s.C', s.C'toC a = 0 → ∃ r : D', s.toD r = 0 ∧ s.toC' r = a :=
-    fun a ha => hlift 0 a ((map_zero s.DtoC).trans ha.symm)
-  have hE : ∀ q, P q → Q ((Under.post E).obj q) := by
-    intro q hq
-    obtain ⟨hs, hfpq, hflq⟩ := hq
-    have : Module.FinitePresentation D' q.right := hfpq
-    let qflat : ObjectProperty.FullSubcategory
-        (fun M : ModuleCat.{u} D' => Module.Flat base.fibreProduct
-          ((ModuleCat.restrictScalars s.toD').obj M)) := ⟨q.right, hflq⟩
-    let i := eqvE.app qflat
-    have hB := (eqv.functor.obj qflat).property.1
-    have hA := (eqv.functor.obj qflat).property.2
-    refine ⟨extendScalars_map_surjective s.toD q.hom hs,
-      extendScalars_map_surjective s.toC' q.hom hs,
-      finitePresentation_extendScalars s.toD q.right, ?_,
-      finitePresentation_extendScalars s.toC' q.right, ?_⟩
-    · exact @Module.Flat.of_linearEquiv B _ _ _ _ _ _ _ hB
-        (((ModuleCat.restrictScalars s.BtoD).mapIso
-          ((CategoricalPullback.π₁ _ _).mapIso i)).toLinearEquiv)
-    · exact @Module.Flat.of_linearEquiv A' _ _ _ _ _ _ _ hA
-        (((ModuleCat.restrictScalars s.A'toC').mapIso
-          ((CategoricalPullback.π₂ _ _).mapIso i)).toLinearEquiv)
-  have hF : ∀ q, Q q → P ((Under.post F ⋙ Under.map (adj.unit.app L)).obj q) := by
-    intro q hq
-    obtain ⟨hs₁, hs₂, hfp₁, hfl₁, hfp₂, hfl₂⟩ := hq
-    refine ⟨?_, ?_, hflat q.right ⟨hfl₁, hfl₂⟩⟩
-    · change Function.Surjective (adj.unit.app L ≫ F.map q.hom)
-      have H := surjective_homEquiv_of_surjective_components s.toD s.toC' s.DtoC s.C'toC
-        s.relativeSquare_comm hf hk hker F (fun X ↦ (glue X).toEquiv) adj hglue L q.right q.hom
-        hs₁ hs₂
-      exact adj.homEquiv_apply L q.right q.hom ▸ H
-    · exact finitePresentation_rightAdjoint_obj_of_factorization
-        s F adj inferInstance q.right hfp₁ hfl₁ hfp₂ hfl₂
-        (RingHom.id base.fibreProduct) s.toD' (RingHom.comp_id _)
-        (by change Module.Flat base.fibreProduct base.fibreProduct; infer_instance) hfp
-  obtain ⟨e, he, hi⟩ :=
-    exists_under_fullSubcategory_equivalence_of_adjunction E F adj L P Q hE hF
-    (fun q hq => hunit q.right hq.2.2) (fun _ _ => inferInstance)
-  refine ⟨e, he, ?_⟩
-  intro q
-  rw [hi q]
-  refine ⟨(glue q.obj.right).toEquiv, ?_⟩
-  intro l
-  change (glue q.obj.right ((adj.unit.app L ≫ F.map q.obj.hom) l)).val.1 = _ ∧
-    (glue q.obj.right ((adj.unit.app L ≫ F.map q.obj.hom) l)).val.2 = _
-  have H := hglue L q.obj.right ((adj.homEquiv L q.obj.right) q.obj.hom) l
-  rw [Equiv.symm_apply_apply] at H
-  have hhom := adj.homEquiv_apply L q.obj.right q.obj.hom
-  exact hhom ▸ H
+                    ((ModuleCat.extendRestrictScalarsAdj s.toC').unit.app L l) :=
+  Exists.elim (relativelyFlatModulesEquivalenceOverFibreProduct s) fun F hF1 =>
+  Exists.elim hF1 fun glue hF2 =>
+  Exists.elim hF2 fun adj hrest =>
+  Exists.elim hrest.2.2.2.2.2 fun eqv heqv =>
+  Nonempty.elim heqv.1 fun eqvE =>
+    exists_under_equiv_with_glue_formula _ F adj L
+      (RelativeFlatFinitelyPresentedQuotient s L)
+      (CompatibleRelativeFlatFinitelyPresentedQuotient s L)
+      (under_post_mem_compatibleQuotient s L eqv eqvE)
+      (under_post_rightAdjoint_mem_quotient s hfp L F glue hrest.2.2.2.1 adj hrest.1 hrest.2.2.1)
+      (fun q hq => hrest.2.2.2.2.1 q.right hq.2.2)
+      (fun q _ => @NatIso.isIso_app_of_isIso _ _ _ _ _ _ adj.counit hrest.2.2.1 q.right)
+      (fun X => (glue X).toEquiv)
+      (Rel := fun X p u l =>
+        p.val.1 = u.fst ((ModuleCat.extendRestrictScalarsAdj s.toD).unit.app L l) ∧
+        p.val.2 = u.snd ((ModuleCat.extendRestrictScalarsAdj s.toC').unit.app L l))
+      (fun X u l => by
+        rw [extendRestrictScalarsAdj_unit_apply, extendRestrictScalarsAdj_unit_apply]
+        exact hrest.1 L X u l)
 
 end MilnorPatching
 end

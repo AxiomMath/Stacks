@@ -8,47 +8,11 @@ public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
 public import Mathlib.CategoryTheory.Abelian.Injective.Ext
 public import Mathlib.CategoryTheory.Sites.SheafCohomology.Basic
-public import Mathlib.Combinatorics.Quiver.ReflQuiver
-public import Mathlib.RingTheory.WittVector.IsPoly
-public import Mathlib.Tactic.ReduceModChar
-public import Mathlib.Algebra.Order.Floor.Extended
-public import Mathlib.Algebra.Order.Interval.Basic
-public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
-public import Mathlib.Analysis.SpecialFunctions.Bernstein
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import Mathlib.CategoryTheory.Abelian.Injective.Resolution
-public import Mathlib.CategoryTheory.Monoidal.Mon
-public import Mathlib.Combinatorics.Enumerative.DyckWord
-public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
-public import Mathlib.Data.NNRat.Floor
-public import Mathlib.Data.Nat.Choose.Multinomial
-public import Mathlib.Geometry.Euclidean.Altitude
-public import Mathlib.NumberTheory.Chebyshev
-public import Mathlib.NumberTheory.Height.NumberField
-public import Mathlib.NumberTheory.Height.Projectivization
-public import Mathlib.NumberTheory.LucasLehmer
-public import Mathlib.NumberTheory.SelbergSieve
-public import Mathlib.RingTheory.Radical.NatInt
-public import Mathlib.Tactic.Echelon.Zsqrtd
-public import Mathlib.Tactic.NormNum.Irrational
-public import Mathlib.Tactic.NormNum.IsCoprime
-public import Mathlib.Tactic.NormNum.IsSquare
-public import Mathlib.Tactic.NormNum.LegendreSymbol
-public import Mathlib.Tactic.NormNum.ModEq
-public import Mathlib.Tactic.NormNum.NatFib
-public import Mathlib.Tactic.NormNum.NatLog
-public import Mathlib.Tactic.NormNum.NatSqrt
-public import Mathlib.Tactic.NormNum.Ordinal
-public import Mathlib.Tactic.NormNum.Parity
-public import Mathlib.Tactic.NormNum.Prime
-public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Topology.Sheaves.Init
 import StacksCore.Tactic.EgaSgaAttribute
 
 @[expose] public section
-
-set_option backward.isDefEq.respectTransparency false
 
 
 /-!
@@ -276,9 +240,8 @@ noncomputable def homComplexSingleIsoCoyoneda
       have hij' : i + 1 = j := hij
       ext (α : CochainComplex.HomComplex.Cochain _ _ _)
       obtain ⟨f, rfl⟩ := CochainComplex.HomComplex.Cochain.fromSingleMk_surjective α i (by ring)
-      simp only [AddCommGrpCat.hom_comp, AddCommGrpCat.hom_ofHom,
-        Functor.mapHomologicalComplex_obj_d, AddEquiv.toAddCommGrpIso_hom,
-        AddMonoidHom.comp_apply, AddEquiv.coe_toAddMonoidHom]
+      simp only [AddCommGrpCat.hom_comp, Functor.mapHomologicalComplex_obj_d,
+        AddMonoidHom.comp_apply]
       have hLHS : (AddCommGrpCat.Hom.hom ((preadditiveCoyoneda.obj (op X)).map (L.d i j)))
             ((CochainComplex.HomComplex.Cochain.fromSingleEquiv (by ring : (0:ℤ)+i=i))
               (CochainComplex.HomComplex.Cochain.fromSingleMk f (by ring : (0:ℤ)+i=i)))
@@ -361,7 +324,27 @@ noncomputable def mapExtendHomologyIso
   (HomologicalComplex.homologyFunctor D (ComplexShape.up ℤ) (n:ℤ)).mapIso (mapExtendIso F X) ≪≫
     HomologicalComplex.extendHomologyIso
       ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj X) ComplexShape.embeddingUpNat
-      (j := n) (j' := (n:ℤ)) (by simp [ComplexShape.embeddingUpNat])
+      (j := n) (j' := (n:ℤ)) rfl
+
+/-- The last three factors (B+C+D) of `extEquivHomComplexHomology`: the additive iso
+`CohomologyClass (single (L V)) I.cochainComplex n ≃+ H^n(homComplex G I V)` (everything except
+the Mathlib `extAddEquivCohomologyClass` factor). By construction
+`extEquivHomComplexHomology G I n V = (I.extAddEquivCohomologyClass).trans (factorBCD G I n V)`
+(true by `rfl`, see `extEquivHomComplexHomology_eq_factorBCD`). -/
+noncomputable def factorBCD (G : Sheaf J AddCommGrpCat.{u})
+    (I : InjectiveResolution G) (n : ℕ) (V : C) :
+    CochainComplex.HomComplex.CohomologyClass
+        ((CochainComplex.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).obj
+          (freeYonedaSheaf (J := J) V)) I.cochainComplex (↑n) ≃+
+      ((homComplex G I V).homology n) :=
+  ((CochainComplex.HomComplex.homologyAddEquiv
+    ((CochainComplex.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).obj (freeYonedaSheaf (J := J) V))
+    I.cochainComplex (↑n)).symm).trans <|
+  (((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n:ℤ)).mapIso
+    (homComplexSingleIsoCoyoneda (freeYonedaSheaf (J := J) V)
+      I.cochainComplex)).addCommGroupIsoToAddEquiv).trans <|
+  (mapExtendHomologyIso (preadditiveCoyoneda.obj (op (freeYonedaSheaf (J := J) V)))
+    I.cocomplex n).addCommGroupIsoToAddEquiv
 
 /-- **Lemma A — `Ext` via the injective resolution.** The chain is:
 `Extⁿ(L V, G) ≃+ CohomologyClass (single (L V)) I.cochainComplex n` (Mathlib's
@@ -373,16 +356,9 @@ noncomputable def extEquivHomComplexHomology (G : Sheaf J AddCommGrpCat.{u})
     (I : InjectiveResolution G) (n : ℕ) (V : C) :
     Abelian.Ext (freeYonedaSheaf (J := J) V) G n ≃+
       ((homComplex G I V).homology n) :=
-  (I.extAddEquivCohomologyClass).trans <|
-  ((CochainComplex.HomComplex.homologyAddEquiv
-    ((CochainComplex.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).obj (freeYonedaSheaf (J := J) V))
-    I.cochainComplex (↑n)).symm).trans <|
-  (((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n:ℤ)).mapIso
-    (homComplexSingleIsoCoyoneda (freeYonedaSheaf (J := J) V)
-      I.cochainComplex)).addCommGroupIsoToAddEquiv).trans <|
-  (mapExtendHomologyIso (preadditiveCoyoneda.obj (op (freeYonedaSheaf (J := J) V)))
-    I.cocomplex n).addCommGroupIsoToAddEquiv
+  (I.extAddEquivCohomologyClass).trans (factorBCD G I n V)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Lemma B+C, helper.** For an additive adjunction `F ⊣ Gf` between preadditive categories,
 the corepresentable functor `Hom(F.obj X, -)` is naturally isomorphic to `Gf ⋙ Hom(X, -)`. This
 is the hom-set adjunction iso, packaged as a natural iso of `AddCommGrpCat`-valued functors. -/
@@ -434,8 +410,7 @@ noncomputable def repIso (V : C) :
         map_add' := by
           intro a b
           change repEquiv V K (a + b) = repEquiv V K a + repEquiv V K b
-          simp only [repEquiv, Equiv.trans_apply, Adjunction.whiskerRight,
-            Adjunction.homEquiv_apply]
+          simp only [repEquiv, Adjunction.whiskerRight]
           rfl })
     (by
       intro K K' f
@@ -478,6 +453,7 @@ theorem repIso_naturality {Y U : C} (g : Y ⟶ U) :
   rw [Adjunction.homEquiv_naturality_left]
   exact (yonedaEquiv_naturality (F := K ⋙ forget AddCommGrpCat) _ g).symm
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Naturality of `adjCoyonedaIso` in the object `X` (contravariantly): precomposition by
 `F.map φ` on `Hom(F.obj X, -)` corresponds to precomposition by `φ` after `Gf`. -/
 theorem adjCoyonedaIso_naturality {A B : Type uA} [Category.{v} A] [Category.{v} B]
@@ -548,26 +524,6 @@ noncomputable def homComplexMap (G : Sheaf J AddCommGrpCat.{u}) (I : InjectiveRe
       (preadditiveCoyoneda.map (Quiver.Hom.op (freeYonedaMap (J := J) g)))
       (ComplexShape.up ℕ)).app I.cocomplex)
 
-/-- The last three factors (B+C+D) of `extEquivHomComplexHomology`: the additive iso
-`CohomologyClass (single (L V)) I.cochainComplex n ≃+ H^n(homComplex G I V)` (everything except
-the Mathlib `extAddEquivCohomologyClass` factor). By construction
-`extEquivHomComplexHomology G I n V = (I.extAddEquivCohomologyClass).trans (factorBCD G I n V)`
-(true by `rfl`, see `extEquivHomComplexHomology_eq_factorBCD`). -/
-noncomputable def factorBCD (G : Sheaf J AddCommGrpCat.{u})
-    (I : InjectiveResolution G) (n : ℕ) (V : C) :
-    CochainComplex.HomComplex.CohomologyClass
-        ((CochainComplex.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).obj
-          (freeYonedaSheaf (J := J) V)) I.cochainComplex (↑n) ≃+
-      ((homComplex G I V).homology n) :=
-  ((CochainComplex.HomComplex.homologyAddEquiv
-    ((CochainComplex.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).obj (freeYonedaSheaf (J := J) V))
-    I.cochainComplex (↑n)).symm).trans <|
-  (((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n:ℤ)).mapIso
-    (homComplexSingleIsoCoyoneda (freeYonedaSheaf (J := J) V)
-      I.cochainComplex)).addCommGroupIsoToAddEquiv).trans <|
-  (mapExtendHomologyIso (preadditiveCoyoneda.obj (op (freeYonedaSheaf (J := J) V)))
-    I.cocomplex n).addCommGroupIsoToAddEquiv
-
 /-- `extEquivHomComplexHomology` factors as `extAddEquivCohomologyClass` then `factorBCD`. -/
 theorem extEquivHomComplexHomology_eq_factorBCD (G : Sheaf J AddCommGrpCat.{u})
     (I : InjectiveResolution G) (n : ℕ) (V : C) :
@@ -624,6 +580,7 @@ noncomputable def clPrecomp (G : Sheaf J AddCommGrpCat.{u}) (I : InjectiveResolu
       (CochainComplex.HomComplex.CohomologyClass.equivOfIsKInjective cls)
       (by simp))
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Factor-A naturality, intrinsic half.** Mathlib's
 `extAddEquivCohomologyClass` is natural in the first `Ext` variable: it intertwines the
 `Ext`-precomposition `extRestrict` (precomposition by `L g`) with the intrinsic cohomology-class
@@ -635,33 +592,44 @@ and does not mention `factorBCD`: use
 `extRestrict = (Ext.mk₀ (L g)).comp ξ`, `Ext.mk₀ φ = SmallShiftedHom.mk₀ _ 0 _ (single φ)` and
 `SmallShiftedHom.comp_assoc`, then transport back by injectivity of
 `equivOfIsKInjective`. -/
+private lemma extAddEquivCohomologyClass_naturality_A_aux
+    {C' : Type uC} [Category.{vC} C'] [Abelian C'] [HasExt.{vC} C']
+    {G X' X : C'} (I : InjectiveResolution G) (n : ℕ) (φ : X' ⟶ X)
+    (ξ : Abelian.Ext X G n) :
+    I.extAddEquivCohomologyClass ((Abelian.Ext.mk₀ φ).comp ξ (zero_add n))
+      = CochainComplex.HomComplex.CohomologyClass.equivOfIsKInjective.symm
+          ((Localization.SmallShiftedHom.mk₀
+              (HomologicalComplex.quasiIso C' (ComplexShape.up ℤ)) 0 rfl
+              ((CochainComplex.singleFunctor C' 0).map φ)).comp
+            (CochainComplex.HomComplex.CohomologyClass.equivOfIsKInjective
+              (I.extAddEquivCohomologyClass ξ)) (by simp)) := by
+  apply CochainComplex.HomComplex.CohomologyClass.equivOfIsKInjective.injective
+  -- reusable fact
+  have key : ∀ {Z : C'} (a : Abelian.Ext Z G n),
+      CochainComplex.HomComplex.CohomologyClass.equivOfIsKInjective
+          (I.extAddEquivCohomologyClass a)
+        = Localization.SmallShiftedHom.comp a (Localization.SmallShiftedHom.mk₀
+            (HomologicalComplex.quasiIso C' (ComplexShape.up ℤ)) 0 rfl I.ι')
+            (zero_add _) := by
+    intro Z a
+    rw [InjectiveResolution.extAddEquivCohomologyClass_apply]
+    change CochainComplex.HomComplex.CohomologyClass.equivOfIsKInjective
+        (CochainComplex.HomComplex.CohomologyClass.equivOfIsKInjective.symm
+          (Localization.SmallShiftedHom.postcompEquiv
+            (W := HomologicalComplex.quasiIso C' (ComplexShape.up ℤ)) I.ι'
+            (show QuasiIso I.ι' from inferInstance) a)) = _
+    rw [Equiv.apply_symm_apply]
+    rfl
+  rw [key, Equiv.apply_symm_apply, key, Abelian.Ext.comp, Localization.SmallShiftedHom.comp_assoc]
+  · rfl
+  · simp
+
 theorem extAddEquivCohomologyClass_naturality_A (G : Sheaf J AddCommGrpCat.{u})
     (I : InjectiveResolution G) (n : ℕ) {Y U : C} (g : Y ⟶ U)
     (ξ : Abelian.Ext (freeYonedaSheaf (J := J) U) G n) :
     I.extAddEquivCohomologyClass (extRestrict G n g ξ)
-      = clPrecomp G I n g (I.extAddEquivCohomologyClass ξ) := by
-  apply CochainComplex.HomComplex.CohomologyClass.equivOfIsKInjective.injective
-  -- reusable fact
-  have key : ∀ {X : C} (a : Abelian.Ext (freeYonedaSheaf (J := J) X) G n),
-      CochainComplex.HomComplex.CohomologyClass.equivOfIsKInjective
-          (I.extAddEquivCohomologyClass a)
-        = Localization.SmallShiftedHom.comp a (Localization.SmallShiftedHom.mk₀
-            (HomologicalComplex.quasiIso (Sheaf J AddCommGrpCat.{u}) (ComplexShape.up ℤ)) 0 rfl
-                I.ι')
-            (zero_add _) := by
-    intro X a
-    rw [InjectiveResolution.extAddEquivCohomologyClass_apply,
-      InjectiveResolution.extEquivCohomologyClass]
-    simp only [Equiv.trans_apply, Equiv.apply_symm_apply]
-    rfl
-  rw [key]
-  -- RHS: clPrecomp
-  rw [clPrecomp, Equiv.apply_symm_apply, key]
-  -- LHS: extRestrict = (Ext.mk₀ (L g)).comp ξ, push through comp
-  rw [extRestrict, Abelian.Ext.comp]
-  rw [Localization.SmallShiftedHom.comp_assoc]
-  · rfl
-  · simp
+      = clPrecomp G I n g (I.extAddEquivCohomologyClass ξ) :=
+  extAddEquivCohomologyClass_naturality_A_aux I n (freeYonedaMap (J := J) g) ξ
 
 
 /-- The coyoneda-side chain map (ℤ-indexed) induced by precomposition with `L g`, applied to
@@ -856,34 +824,42 @@ lemma smallComp_mk₀_mk {C' : Type uC} [Category.{vC} C'] [Abelian C']
 /-- **Obligation D2.** `homComplexPrecomp` (the coyoneda-transport precomposition chain map) equals
 the intrinsic `HomComplex` precomposition `precompCM` by `single (L g)`. Proved from the degreewise
 naturality of `Cochain.fromSingleEquiv` under precomposition (`Cochain.fromSingleMk_precomp`). -/
-lemma factorD2 (G : Sheaf J AddCommGrpCat.{u}) (I : InjectiveResolution G) {Y U : C} (g : Y ⟶ U) :
-    homComplexPrecomp G I g
-      = precompCM ((CochainComplex.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).map
-          (freeYonedaMap (J := J) g)) := by
+private lemma factorD2_aux
+    {C' : Type uC} [Category.{vC} C'] [Abelian C']
+    {X' X : C'} (φ : X' ⟶ X) (L : CochainComplex C' ℤ) :
+    (homComplexSingleIsoCoyoneda X L).hom ≫
+      (NatTrans.mapHomologicalComplex
+        (preadditiveCoyoneda.map (Quiver.Hom.op φ)) (ComplexShape.up ℤ)).app L ≫
+      (homComplexSingleIsoCoyoneda X' L).inv
+      = precompCM ((CochainComplex.singleFunctor C' 0).map φ) := by
   have hsq :
-      precompCM ((CochainComplex.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).map (freeYonedaMap (J
-          := J) g))
-          ≫ (homComplexSingleIsoCoyoneda (freeYonedaSheaf (J := J) Y) I.cochainComplex).hom
-        = (homComplexSingleIsoCoyoneda (freeYonedaSheaf (J := J) U) I.cochainComplex).hom
-            ≫ coyonedaPrecompZ G I g := by
+      precompCM ((CochainComplex.singleFunctor C' 0).map φ) ≫
+          (homComplexSingleIsoCoyoneda X' L).hom
+        = (homComplexSingleIsoCoyoneda X L).hom ≫
+            (NatTrans.mapHomologicalComplex
+              (preadditiveCoyoneda.map (Quiver.Hom.op φ)) (ComplexShape.up ℤ)).app L := by
     ext j (c : CochainComplex.HomComplex.Cochain _ _ j)
     obtain ⟨f, rfl⟩ := CochainComplex.HomComplex.Cochain.fromSingleMk_surjective c j (by ring)
-    simp only [HomologicalComplex.comp_f, homComplexSingleIsoCoyoneda, coyonedaPrecompZ, precompCM,
+    simp only [HomologicalComplex.comp_f, homComplexSingleIsoCoyoneda, precompCM,
       HomologicalComplex.Hom.isoOfComponents_hom_f, AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply,
-      AddEquiv.toAddCommGrpIso_hom, AddEquiv.coe_toAddMonoidHom,
       NatTrans.mapHomologicalComplex_app_f, AddCommGrpCat.hom_ofHom]
-    change (CochainComplex.HomComplex.Cochain.fromSingleEquiv (by ring : (0:ℤ)+j=j))
+    change (CochainComplex.HomComplex.Cochain.fromSingleEquiv (by ring : (0 : ℤ) + j = j))
         ((CochainComplex.HomComplex.Cochain.ofHom
-            ((CochainComplex.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).map (freeYonedaMap (J :=
-                J) g))).comp
-          (CochainComplex.HomComplex.Cochain.fromSingleMk f (by ring : (0:ℤ)+j=j)) (zero_add j))
-      = freeYonedaMap (J := J) g ≫ (CochainComplex.HomComplex.Cochain.fromSingleEquiv (by ring :
-          (0:ℤ)+j=j))
-          (CochainComplex.HomComplex.Cochain.fromSingleMk f (by ring : (0:ℤ)+j=j))
+            ((CochainComplex.singleFunctor C' 0).map φ)).comp
+          (CochainComplex.HomComplex.Cochain.fromSingleMk f (by ring : (0 : ℤ) + j = j))
+          (zero_add j))
+      = φ ≫ (CochainComplex.HomComplex.Cochain.fromSingleEquiv (by ring : (0 : ℤ) + j = j))
+          (CochainComplex.HomComplex.Cochain.fromSingleMk f (by ring : (0 : ℤ) + j = j))
     rw [← CochainComplex.HomComplex.Cochain.fromSingleMk_precomp,
       CochainComplex.HomComplex.Cochain.fromSingleEquiv_fromSingleMk,
       CochainComplex.HomComplex.Cochain.fromSingleEquiv_fromSingleMk]
-  rw [homComplexPrecomp, ← Category.assoc, ← hsq, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+  rw [← Category.assoc, ← hsq, Category.assoc, Iso.hom_inv_id, Category.comp_id]
+
+lemma factorD2 (G : Sheaf J AddCommGrpCat.{u}) (I : InjectiveResolution G) {Y U : C} (g : Y ⟶ U) :
+    homComplexPrecomp G I g
+      = precompCM ((CochainComplex.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).map
+          (freeYonedaMap (J := J) g)) :=
+  factorD2_aux (freeYonedaMap (J := J) g) I.cochainComplex
 
 /-- **Factor D, the analytic kernel of the naturality.** The Mathlib comparison `homologyAddEquiv`
 intertwines the cohomology-class precomposition `clPrecomp g` (precomposition by `single (L g)`,
@@ -944,6 +920,7 @@ lemma tau_app_congr
     τ.app Y = eqToHom p1 ≫ τ.app Z ≫ eqToHom p2 := by
   subst h; simp
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Factor B, chain-level helper.** Naturality of `mapExtendIso` in the additive-functor
 variable along `τ : F ⟶ F'`: the comparison `mapExtendIso` intertwines `mapHomologicalComplex τ`
 (ℤ-level, on the extension) with `extendMap` of `mapHomologicalComplex τ` (ℕ-level). The `none`
@@ -986,14 +963,108 @@ lemma mapExtendIso_naturality
     conv_rhs => rw [← Category.assoc]
     exact (congrArg (· ≫ τ.app (X.X a) ≫ eqToHom o6) m1).symm
 
-set_option maxHeartbeats 1600000 in
--- this proof's elaboration needs more than the default heartbeat budget
+section
+attribute [local irreducible] CategoryTheory.preadditiveCoyoneda
+  CategoryTheory.preadditiveCoyonedaObj
+
+set_option backward.isDefEq.respectTransparency false in
 /-- **Factor C + B (glue).** The last two factors of `factorBCD` (the
 `homComplexSingleIsoCoyoneda` factor C and the `mapExtendHomologyIso` factor B) intertwine
 `homologyMap (homComplexPrecomp g)` with `homComplexMap g`. Factor C is definitional (by
 construction of `homComplexPrecomp` as the transport of `coyonedaPrecompZ`) plus `homologyMap`
 functoriality; factor B is the naturality of `mapExtendHomologyIso` in the additive-functor
 variable along `preadditiveCoyoneda.map (op (L g))`. -/
+private lemma factorCB_aux
+    {C' : Type (u + 1)} [Category.{u} C'] [Abelian C']
+    {X' X : C'} (φ : X' ⟶ X) (K : CochainComplex C' ℕ) (n : ℕ) :
+    HomologicalComplex.homologyMap
+        ((homComplexSingleIsoCoyoneda X (K.extend ComplexShape.embeddingUpNat)).hom ≫
+          (NatTrans.mapHomologicalComplex
+            (preadditiveCoyoneda.map (Quiver.Hom.op φ)) (ComplexShape.up ℤ)).app
+            (K.extend ComplexShape.embeddingUpNat) ≫
+          (homComplexSingleIsoCoyoneda X' (K.extend ComplexShape.embeddingUpNat)).inv) (↑n) ≫
+      ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n : ℤ)).mapIso
+        (homComplexSingleIsoCoyoneda X' (K.extend ComplexShape.embeddingUpNat))).hom ≫
+      (mapExtendHomologyIso (preadditiveCoyoneda.obj (op X')) K n).hom
+      = ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n : ℤ)).mapIso
+          (homComplexSingleIsoCoyoneda X (K.extend ComplexShape.embeddingUpNat))).hom ≫
+        (mapExtendHomologyIso (preadditiveCoyoneda.obj (op X)) K n).hom ≫
+        (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℕ) n).map
+          ((NatTrans.mapHomologicalComplex
+            (preadditiveCoyoneda.map (Quiver.Hom.op φ)) (ComplexShape.up ℕ)).app K) := by
+  set L := K.extend ComplexShape.embeddingUpNat
+  set τZ := (NatTrans.mapHomologicalComplex
+    (preadditiveCoyoneda.map (Quiver.Hom.op φ)) (ComplexShape.up ℤ)).app L
+  -- Factor C: definitional + homologyMap functoriality + inv_hom_id cancellation.
+  have hC :
+      HomologicalComplex.homologyMap
+          ((homComplexSingleIsoCoyoneda X L).hom ≫ τZ ≫
+            (homComplexSingleIsoCoyoneda X' L).inv) (↑n) ≫
+        ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n : ℤ)).mapIso
+          (homComplexSingleIsoCoyoneda X' L)).hom
+        = ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n : ℤ)).mapIso
+            (homComplexSingleIsoCoyoneda X L)).hom ≫
+          HomologicalComplex.homologyMap τZ (↑n) := by
+    rw [Functor.mapIso_hom, Functor.mapIso_hom,
+      HomologicalComplex.homologyFunctor_map, HomologicalComplex.homologyFunctor_map,
+      HomologicalComplex.homologyMap_comp, HomologicalComplex.homologyMap_comp,
+      Category.assoc, Category.assoc, ← HomologicalComplex.homologyMap_comp,
+      Iso.inv_hom_id, HomologicalComplex.homologyMap_id, Category.comp_id]
+  -- Factor B: naturality of mapExtendHomologyIso in the additive-functor variable.
+  have hB :
+      HomologicalComplex.homologyMap τZ (↑n) ≫
+        (mapExtendHomologyIso (preadditiveCoyoneda.obj (op X')) K n).hom
+        = (mapExtendHomologyIso (preadditiveCoyoneda.obj (op X)) K n).hom ≫
+          (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℕ) n).map
+            ((NatTrans.mapHomologicalComplex
+              (preadditiveCoyoneda.map (Quiver.Hom.op φ)) (ComplexShape.up ℕ)).app K) := by
+    have hnat := mapExtendIso_naturality
+      (preadditiveCoyoneda.map (Quiver.Hom.op φ)) K
+    rw [mapExtendHomologyIso, mapExtendHomologyIso, Iso.trans_hom, Iso.trans_hom,
+      Functor.mapIso_hom, Functor.mapIso_hom,
+      HomologicalComplex.homologyFunctor_map, HomologicalComplex.homologyFunctor_map,
+      ← Category.assoc, ← HomologicalComplex.homologyMap_comp, hnat,
+      HomologicalComplex.homologyMap_comp, Category.assoc,
+      HomologicalComplex.extendHomologyIso_hom_naturality, ← Category.assoc]
+    rfl
+  rw [← Category.assoc, hC, Category.assoc, hB]
+
+private lemma factorCB_apply_aux
+    {C' : Type (u + 1)} [Category.{u} C'] [Abelian C']
+    {X' X : C'} (φ : X' ⟶ X) (K : CochainComplex C' ℕ) (n : ℕ)
+    {f : ((CochainComplex.singleFunctor C' 0).obj X).HomComplex
+           (K.extend ComplexShape.embeddingUpNat) ⟶
+         ((CochainComplex.singleFunctor C' 0).obj X').HomComplex
+           (K.extend ComplexShape.embeddingUpNat)}
+    (hf : f = (homComplexSingleIsoCoyoneda X (K.extend ComplexShape.embeddingUpNat)).hom ≫
+        (NatTrans.mapHomologicalComplex
+          (preadditiveCoyoneda.map (Quiver.Hom.op φ)) (ComplexShape.up ℤ)).app
+          (K.extend ComplexShape.embeddingUpNat) ≫
+        (homComplexSingleIsoCoyoneda X' (K.extend ComplexShape.embeddingUpNat)).inv)
+    {hmap : (((preadditiveCoyoneda.obj (op X)).mapHomologicalComplex
+              (ComplexShape.up ℕ)).obj K).homology n ⟶
+            (((preadditiveCoyoneda.obj (op X')).mapHomologicalComplex
+              (ComplexShape.up ℕ)).obj K).homology n}
+    (hhmap : hmap = (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℕ) n).map
+        ((NatTrans.mapHomologicalComplex
+          (preadditiveCoyoneda.map (Quiver.Hom.op φ)) (ComplexShape.up ℕ)).app K))
+    (x : ((HomologicalComplex.homologyFunctor AddCommGrpCat.{u} (ComplexShape.up ℤ) (n : ℤ)).obj
+        (((CochainComplex.singleFunctor C' 0).obj X).HomComplex
+          (K.extend ComplexShape.embeddingUpNat)))) :
+    ((((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n : ℤ)).mapIso
+        (homComplexSingleIsoCoyoneda X'
+          (K.extend ComplexShape.embeddingUpNat))).addCommGroupIsoToAddEquiv).trans
+      (mapExtendHomologyIso (preadditiveCoyoneda.obj (op X')) K n).addCommGroupIsoToAddEquiv)
+        (HomologicalComplex.homologyMap f (↑n) x)
+      = hmap
+          (((((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n : ℤ)).mapIso
+            (homComplexSingleIsoCoyoneda X
+              (K.extend ComplexShape.embeddingUpNat))).addCommGroupIsoToAddEquiv).trans
+          (mapExtendHomologyIso
+            (preadditiveCoyoneda.obj (op X)) K n).addCommGroupIsoToAddEquiv) x) := by
+  subst hf; subst hhmap
+  exact ConcreteCategory.congr_hom (factorCB_aux φ K n) x
+
 theorem factorCB_homComplexMap (G : Sheaf J AddCommGrpCat.{u})
     (I : InjectiveResolution G) (n : ℕ) {Y U : C} (g : Y ⟶ U)
     (x : ((HomologicalComplex.homologyFunctor (AddCommGrpCat.{u}) (ComplexShape.up ℤ) (n : ℤ)).obj
@@ -1010,66 +1081,19 @@ theorem factorCB_homComplexMap (G : Sheaf J AddCommGrpCat.{u})
             (homComplexSingleIsoCoyoneda (freeYonedaSheaf (J := J) U)
               I.cochainComplex)).addCommGroupIsoToAddEquiv).trans
           (mapExtendHomologyIso (preadditiveCoyoneda.obj (op (freeYonedaSheaf (J := J) U)))
-            I.cocomplex n).addCommGroupIsoToAddEquiv) x) := by
-  have hmor :
-      HomologicalComplex.homologyMap (homComplexPrecomp G I g) (↑n) ≫
-          ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n:ℤ)).mapIso
-            (homComplexSingleIsoCoyoneda (freeYonedaSheaf (J := J) Y) I.cochainComplex)).hom ≫
-          (mapExtendHomologyIso (preadditiveCoyoneda.obj (op (freeYonedaSheaf (J := J) Y)))
-            I.cocomplex n).hom
-        = ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n:ℤ)).mapIso
-            (homComplexSingleIsoCoyoneda (freeYonedaSheaf (J := J) U) I.cochainComplex)).hom ≫
-          (mapExtendHomologyIso (preadditiveCoyoneda.obj (op (freeYonedaSheaf (J := J) U)))
-            I.cocomplex n).hom ≫
-          homComplexMap G I n g := by
-    -- Factor C: definitional + homologyMap functoriality + inv_hom_id cancellation.
-    have hC :
-        HomologicalComplex.homologyMap (homComplexPrecomp G I g) (↑n) ≫
-          ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n:ℤ)).mapIso
-              (homComplexSingleIsoCoyoneda (freeYonedaSheaf (J := J) Y) I.cochainComplex)).hom
-          = ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) (n:ℤ)).mapIso
-              (homComplexSingleIsoCoyoneda (freeYonedaSheaf (J := J) U) I.cochainComplex)).hom ≫
-            HomologicalComplex.homologyMap (coyonedaPrecompZ G I g) (↑n) := by
-      rw [homComplexPrecomp, Functor.mapIso_hom, Functor.mapIso_hom,
-        HomologicalComplex.homologyFunctor_map, HomologicalComplex.homologyFunctor_map,
-        HomologicalComplex.homologyMap_comp, HomologicalComplex.homologyMap_comp,
-        Category.assoc, Category.assoc, ← HomologicalComplex.homologyMap_comp,
-        Iso.inv_hom_id, HomologicalComplex.homologyMap_id, Category.comp_id]
-    -- Factor B: naturality of mapExtendHomologyIso in the additive-functor variable.
-    have hB :
-        HomologicalComplex.homologyMap (coyonedaPrecompZ G I g) (↑n) ≫
-            (mapExtendHomologyIso (preadditiveCoyoneda.obj (op (freeYonedaSheaf (J := J) Y)))
-              I.cocomplex n).hom
-          = (mapExtendHomologyIso (preadditiveCoyoneda.obj (op (freeYonedaSheaf (J := J) U)))
-              I.cocomplex n).hom ≫
-            homComplexMap G I n g := by
-      have hnat := mapExtendIso_naturality
-        (preadditiveCoyoneda.map (Quiver.Hom.op (freeYonedaMap (J := J) g))) I.cocomplex
-      rw [coyonedaPrecompZ, mapExtendHomologyIso, mapExtendHomologyIso, Iso.trans_hom,
-        Iso.trans_hom, Functor.mapIso_hom, Functor.mapIso_hom,
-        HomologicalComplex.homologyFunctor_map, HomologicalComplex.homologyFunctor_map,
-        ← Category.assoc, ← HomologicalComplex.homologyMap_comp]
-      rw [show (NatTrans.mapHomologicalComplex
-            (preadditiveCoyoneda.map (Quiver.Hom.op (freeYonedaMap (J := J) g)))
-            (ComplexShape.up ℤ)).app I.cochainComplex ≫
-              (mapExtendIso (preadditiveCoyoneda.obj (op (freeYonedaSheaf (J := J) Y)))
-                I.cocomplex).hom
-          = (mapExtendIso (preadditiveCoyoneda.obj (op (freeYonedaSheaf (J := J) U)))
-                I.cocomplex).hom ≫
-              HomologicalComplex.extendMap
-                ((NatTrans.mapHomologicalComplex
-                  (preadditiveCoyoneda.map (Quiver.Hom.op (freeYonedaMap (J := J) g)))
-                  (ComplexShape.up ℕ)).app I.cocomplex) ComplexShape.embeddingUpNat
-          from hnat,
-        HomologicalComplex.homologyMap_comp, Category.assoc,
-        HomologicalComplex.extendHomologyIso_hom_naturality, ← Category.assoc]
-      rfl
-    rw [Functor.mapIso_hom, Functor.mapIso_hom] at hC ⊢
-    rw [← Category.assoc, hC, Category.assoc, hB]
-  exact ConcreteCategory.congr_hom hmor x
+            I.cocomplex n).addCommGroupIsoToAddEquiv) x) :=
+  factorCB_apply_aux (freeYonedaMap (J := J) g) I.cocomplex n rfl rfl x
 
-set_option maxHeartbeats 1000000 in
--- this proof's elaboration needs more than the default heartbeat budget
+private lemma addEquiv_trans_naturality
+    {α₁ α₂ β₁ β₂ γ₁ γ₂ : Type*}
+    [Add α₁] [Add α₂] [Add β₁] [Add β₂] [Add γ₁] [Add γ₂]
+    (D₁ : α₁ ≃+ β₁) (D₂ : α₂ ≃+ β₂) (CB₁ : β₁ ≃+ γ₁) (CB₂ : β₂ ≃+ γ₂)
+    (f : α₁ → α₂) (g : β₁ → β₂) (h : γ₁ → γ₂)
+    (hD : ∀ x, D₂ (f x) = g (D₁ x))
+    (hCB : ∀ y, CB₂ (g y) = h (CB₁ y)) (x : α₁) :
+    (D₂.trans CB₂) (f x) = h ((D₁.trans CB₁) x) := by
+  rw [AddEquiv.trans_apply, AddEquiv.trans_apply, hD, hCB]
+
 /-- **Factors B+C+D together.** The composite comparison `factorBCD` intertwines the
 cohomology-class precomposition `clPrecomp g` with the Hom-complex-homology map
 `homComplexMap g`: chain factor D (`factorD_clPrecomp`) with factors C and B
@@ -1080,12 +1104,16 @@ theorem factorBCD_clPrecomp (G : Sheaf J AddCommGrpCat.{u})
         ((CochainComplex.singleFunctor (Sheaf J AddCommGrpCat.{u}) 0).obj
           (freeYonedaSheaf (J := J) U)) I.cochainComplex (↑n)) :
     factorBCD G I n Y (clPrecomp G I n g cls)
-      = homComplexMap G I n g (factorBCD G I n U cls) := by
+      = homComplexMap G I n g (factorBCD G I n U cls) :=
   -- factorBCD V = D_V.trans (C_V.trans B_V) where D_V = homologyAddEquiv.symm.
   -- Chain factor D (factorD_clPrecomp) then factors C+B (factorCB_homComplexMap).
-  rw [factorBCD, factorBCD, AddEquiv.trans_apply, AddEquiv.trans_apply,
-    factorD_clPrecomp G I n g cls]
-  exact factorCB_homComplexMap G I n g _
+  addEquiv_trans_naturality _ _ _ _ _ _ _
+    (factorD_clPrecomp G I n g) (factorCB_homComplexMap G I n g) cls
+
+private lemma eq_symm_transport {α β : Type*} [Add α] [Add β]
+    (e : α ≃+ β) {x y : α} {z : β} (h1 : x = y) (h2 : e y = z) :
+    x = e.symm z := by
+  rw [h1, ← h2, AddEquiv.symm_apply_apply]
 
 /-- **Factor-A naturality.** Mathlib's `extAddEquivCohomologyClass`
 intertwines the `Ext`-precomposition `extRestrict` with the cohomology-class map `cohClassMap`.
@@ -1098,9 +1126,10 @@ theorem extAddEquivCohomologyClass_naturality (G : Sheaf J AddCommGrpCat.{u})
     (I : InjectiveResolution G) (n : ℕ) {Y U : C} (g : Y ⟶ U)
     (ξ : Abelian.Ext (freeYonedaSheaf (J := J) U) G n) :
     I.extAddEquivCohomologyClass (extRestrict G n g ξ)
-      = cohClassMap G I n g (I.extAddEquivCohomologyClass ξ) := by
-  rw [extAddEquivCohomologyClass_naturality_A, cohClassMap, ← factorBCD_clPrecomp,
-    AddEquiv.symm_apply_apply]
+      = cohClassMap G I n g (I.extAddEquivCohomologyClass ξ) :=
+  eq_symm_transport (factorBCD G I n Y)
+    (extAddEquivCohomologyClass_naturality_A G I n g ξ)
+    (factorBCD_clPrecomp G I n g (I.extAddEquivCohomologyClass ξ))
 
 /-- `(∗)`: the Ext-resolution comparison `extEquivHomComplexHomology` intertwines the
 Ext-precomposition `extRestrict` with the Hom-complex-homology map `homComplexMap`. -/
@@ -1113,6 +1142,7 @@ theorem extEquivHomComplexHomology_naturality (G : Sheaf J AddCommGrpCat.{u})
     AddEquiv.trans_apply, AddEquiv.trans_apply,
     extAddEquivCohomologyClass_naturality G I n g ξ, factorBCD_naturality]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Sub-lemma (∗∗) — naturality of `ShortComplex.mapHomologyIso` in the *functor* variable.**
 For the section complex `sectionComplex G I` and `g : Y ⟶ U`, the comparison iso
 `ShortComplex.mapHomologyIso ((sectionComplex G I).sc n)
@@ -1152,6 +1182,40 @@ theorem mapHomologyIso_evaluation_naturality
 
 /-- Morphism-level `(†)`: the naturality square of `homComplexHomologyEquivSectionHomology`
 as `AddCommGrpCat`-morphisms. -/
+-- Step 1: lift `eFun_naturality` through `NatTrans.mapHomologicalComplex` and `homologyFunctor`.
+private lemma homologyFunctor_natIso_naturality
+    {C' D : Type uC} [Category.{vC} C'] [HasZeroMorphisms C'] [Category.{vC} D] [Abelian D]
+    {F₁ F₂ G₁ G₂ : C' ⥤ D}
+    [F₁.PreservesZeroMorphisms] [F₂.PreservesZeroMorphisms]
+    [G₁.PreservesZeroMorphisms] [G₂.PreservesZeroMorphisms]
+    {τ₁ : F₁ ⟶ F₂} {τ₂ : G₁ ⟶ G₂}
+    {e₁ : F₁ ≅ G₁} {e₂ : F₂ ≅ G₂}
+    (h : τ₁ ≫ e₂.hom = e₁.hom ≫ τ₂) (K : CochainComplex C' ℕ) (n : ℕ) :
+    (HomologicalComplex.homologyFunctor D (ComplexShape.up ℕ) n).map
+        ((NatTrans.mapHomologicalComplex τ₁ (ComplexShape.up ℕ)).app K) ≫
+      (HomologicalComplex.homologyFunctor D (ComplexShape.up ℕ) n).map
+        ((NatIso.mapHomologicalComplex e₂ (ComplexShape.up ℕ)).app K).hom
+      = (HomologicalComplex.homologyFunctor D (ComplexShape.up ℕ) n).map
+          ((NatIso.mapHomologicalComplex e₁ (ComplexShape.up ℕ)).app K).hom ≫
+        (HomologicalComplex.homologyFunctor D (ComplexShape.up ℕ) n).map
+          ((NatTrans.mapHomologicalComplex τ₂ (ComplexShape.up ℕ)).app K) := by
+  rw [← Functor.map_comp, ← Functor.map_comp]
+  congr 1
+  change (NatTrans.mapHomologicalComplex τ₁ (ComplexShape.up ℕ)).app K ≫
+      (NatTrans.mapHomologicalComplex e₂.hom (ComplexShape.up ℕ)).app K =
+    (NatTrans.mapHomologicalComplex e₁.hom (ComplexShape.up ℕ)).app K ≫
+      (NatTrans.mapHomologicalComplex τ₂ (ComplexShape.up ℕ)).app K
+  rw [← NatTrans.comp_app, ← NatTrans.comp_app,
+    ← NatTrans.mapHomologicalComplex_comp, ← NatTrans.mapHomologicalComplex_comp, h]
+
+private lemma paste_iso_squares {D : Type*} [Category D]
+    {A₁ A₂ B₁ B₂ C₁ C₂ : D}
+    {f : A₁ ⟶ A₂} {m : B₁ ⟶ B₂} {h : C₁ ⟶ C₂}
+    (i₁ : A₁ ≅ B₁) (i₂ : A₂ ≅ B₂) (j₁ : B₁ ≅ C₁) (j₂ : B₂ ≅ C₂)
+    (h1 : f ≫ i₂.hom = i₁.hom ≫ m) (h2 : m ≫ j₂.hom = j₁.hom ≫ h) :
+    f ≫ (i₂ ≪≫ j₂).hom = (i₁ ≪≫ j₁).hom ≫ h := by
+  rw [Iso.trans_hom, Iso.trans_hom, ← Category.assoc, h1, Category.assoc, h2, Category.assoc]
+
 theorem homComplexHomologyEquivSectionHomology_naturality_hom (G : Sheaf J AddCommGrpCat.{u})
     (I : InjectiveResolution G) (n : ℕ) {Y U : C} (g : Y ⟶ U) :
     homComplexMap G I n g ≫
@@ -1163,49 +1227,19 @@ theorem homComplexHomologyEquivSectionHomology_naturality_hom (G : Sheaf J AddCo
           ((NatIso.mapHomologicalComplex (eFun (J := J) U) (ComplexShape.up ℕ)).app I.cocomplex) ≪≫
           ShortComplex.mapHomologyIso ((sectionComplex G I).sc n)
             ((evaluation Cᵒᵖ AddCommGrpCat.{u}).obj (op U))).hom ≫
-          ((sectionComplex G I).homology n).map g.op := by
-  -- `βV.hom = NatTrans.mapHomologicalComplex (eFun V).hom`, applied at `I.cocomplex`.
-  -- Step 1: lift `eFun_naturality` through `NatTrans.mapHomologicalComplex` and `homologyFunctor`.
-  have hstep1 :
-      homComplexMap G I n g ≫
-          (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℕ) n).map
-            ((NatIso.mapHomologicalComplex (eFun (J := J) Y) (ComplexShape.up ℕ)).app
-                I.cocomplex).hom
-        = (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℕ) n).map
-            ((NatIso.mapHomologicalComplex (eFun (J := J) U) (ComplexShape.up ℕ)).app
-                I.cocomplex).hom ≫
-          (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℕ) n).map
-            ((NatTrans.mapHomologicalComplex
-              (Functor.whiskerLeft (sheafToPresheaf J AddCommGrpCat)
-                ((evaluation Cᵒᵖ AddCommGrpCat.{u}).map g.op)) (ComplexShape.up ℕ)).app
-              I.cocomplex) := by
-    rw [homComplexMap, ← Functor.map_comp, ← Functor.map_comp]
-    congr 1
-    have he : ((NatIso.mapHomologicalComplex (eFun (J := J) Y) (ComplexShape.up ℕ)).app
-          I.cocomplex).hom
-        = (NatTrans.mapHomologicalComplex (eFun (J := J) Y).hom (ComplexShape.up ℕ)).app
-            I.cocomplex := rfl
-    have heU : ((NatIso.mapHomologicalComplex (eFun (J := J) U) (ComplexShape.up ℕ)).app
-          I.cocomplex).hom
-        = (NatTrans.mapHomologicalComplex (eFun (J := J) U).hom (ComplexShape.up ℕ)).app
-            I.cocomplex := rfl
-    rw [he, heU, ← NatTrans.comp_app, ← NatTrans.comp_app,
-      ← NatTrans.mapHomologicalComplex_comp, ← NatTrans.mapHomologicalComplex_comp,
-      eFun_naturality]
-  have hstep2 :
-      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℕ) n).map
-            ((NatTrans.mapHomologicalComplex
-              (Functor.whiskerLeft (sheafToPresheaf J AddCommGrpCat)
-                ((evaluation Cᵒᵖ AddCommGrpCat.{u}).map g.op)) (ComplexShape.up ℕ)).app
-                    I.cocomplex) ≫
-          (ShortComplex.mapHomologyIso ((sectionComplex G I).sc n)
-            ((evaluation Cᵒᵖ AddCommGrpCat.{u}).obj (op Y))).hom
-        = (ShortComplex.mapHomologyIso ((sectionComplex G I).sc n)
-            ((evaluation Cᵒᵖ AddCommGrpCat.{u}).obj (op U))).hom ≫
           ((sectionComplex G I).homology n).map g.op :=
-    mapHomologyIso_evaluation_naturality G I n g
-  rw [Iso.trans_hom, Iso.trans_hom, Functor.mapIso_hom, Functor.mapIso_hom,
-    ← Category.assoc, hstep1, Category.assoc, hstep2, Category.assoc]
+  paste_iso_squares _ _ _ _
+    (homologyFunctor_natIso_naturality (eFun_naturality g) I.cocomplex n)
+    (mapHomologyIso_evaluation_naturality G I n g)
+
+end
+
+private lemma iso_naturality_apply
+    {A₁ A₂ B₁ B₂ : AddCommGrpCat.{u}}
+    (f : A₁ ⟶ A₂) (e₁ : A₁ ≅ B₁) (e₂ : A₂ ≅ B₂) (g : B₁ ⟶ B₂)
+    (h : f ≫ e₂.hom = e₁.hom ≫ g) (x : A₁) :
+    e₂.addCommGroupIsoToAddEquiv (f x) = g (e₁.addCommGroupIsoToAddEquiv x) :=
+  ConcreteCategory.congr_hom h x
 
 /-- `(†)`: the free-Yoneda corepresentability iso `homComplexHomologyEquivSectionHomology`
 intertwines the Hom-complex-homology map `homComplexMap` with the section-cohomology
@@ -1215,8 +1249,8 @@ theorem homComplexHomologyEquivSectionHomology_naturality (G : Sheaf J AddCommGr
     (η : (homComplex G I U).homology n) :
     homComplexHomologyEquivSectionHomology G I n Y (homComplexMap G I n g η)
       = ((sectionComplex G I).homology n).map g.op
-          (homComplexHomologyEquivSectionHomology G I n U η) := by
-  exact ConcreteCategory.congr_hom
+          (homComplexHomologyEquivSectionHomology G I n U η) :=
+  iso_naturality_apply _ _ _ _
     (homComplexHomologyEquivSectionHomology_naturality_hom G I n g) η
 
 /-- Naturality of the bridge `extEquivSectionHomology` along `g : Y ⟶ U`: it intertwines

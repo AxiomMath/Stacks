@@ -282,7 +282,6 @@ theorem existsUnique_minimalPrime_le_of_isNormalRing
 
 open CategoryTheory CategoryTheory.Limits
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The `R'`-algebra isomorphism `R' ⊗[R] colim G i ≃ colim (R' ⊗[R] G i)` expressing that base
 change commutes with directed colimits of `R`-algebras. -/
 noncomputable def directLimitTensorProductAlgEquiv
@@ -366,7 +365,7 @@ noncomputable def directLimitTensorProductAlgEquiv
     { gRing with commutes' := hgRing_comm }
   let Φ : TensorProduct R R' L →ₐ[R'] L' :=
     Algebra.TensorProduct.lift (Algebra.ofId R' L') gAlg
-      (fun x y => mul_comm _ _)
+      (fun _ _ => Commute.all _ _)
   let ψComp : (i : ι) → G' i →+* TensorProduct R R' L := fun i =>
     (Algebra.TensorProduct.map (AlgHom.id R' R') (ofAlg i)).toRingHom
   have hψComp : ∀ (i j : ι) (hij : i ≤ j) (x : G' i),

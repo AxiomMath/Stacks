@@ -302,11 +302,32 @@ theorem unitHom_app_smul {F : SheafOfModules.{u} R}
   simp only [PresheafOfModules.unitHomEquiv, Equiv.coe_fn_symm_mk]
   rfl
 
-set_option maxHeartbeats 4000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- The composite of the canonical map from the presheaf coproduct of unit presheaves to the free
 module with `ψ`, applied to a section `a₁` of the coproduct over the slice object of `V' ≤ V`, is
 a linear combination `∑ a_j • (s_j|_{V'})` of the generators. -/
+private theorem sigma_apply_eq_sum {C : Type u} [SmallCategory C]
+    {J : Type u} [Fintype J]
+    (P : J → (Cᵒᵖ ⥤ AddCommGrpCat.{u})) {Q : Cᵒᵖ ⥤ AddCommGrpCat.{u}}
+    (f : (∐ P) ⟶ Q) (W : Cᵒᵖ) (a₁ : ToType ((∐ P).obj W)) :
+    ∃ a : ∀ j, ToType ((P j).obj W),
+      (ConcreteCategory.hom (f.app W)) a₁ =
+        ∑ j, (ConcreteCategory.hom ((Limits.Sigma.ι P j ≫ f).app W)) (a j) := by
+  have : Limits.HasFiniteBiproducts (Cᵒᵖ ⥤ AddCommGrpCat.{u}) :=
+    Limits.HasFiniteBiproducts.of_hasFiniteCoproducts
+  let e := Limits.biproduct.isoCoproduct P
+  let x := (ConcreteCategory.hom (e.inv.app W)) a₁
+  refine ⟨fun j => (ConcreteCategory.hom ((Limits.biproduct.π P j).app W)) x, ?_⟩
+  have hround : a₁ = (ConcreteCategory.hom (e.hom.app W)) x :=
+    (Iso.inv_hom_id_app_apply e W a₁).symm
+  have htot := biproduct_decode P W x
+  have hι : ∀ j, Limits.biproduct.ι P j ≫ e.hom = Limits.Sigma.ι P j := fun j => by
+    rw [← Iso.eq_comp_inv, Limits.biproduct.isoCoproduct_inv, Limits.Sigma.ι_comp_desc]
+  conv_lhs => rw [hround, htot]
+  rw [map_sum, map_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [← ConcreteCategory.comp_apply, ← NatTrans.comp_app,
+    ← ConcreteCategory.comp_apply, ← NatTrans.comp_app, ← Category.assoc, hι j]
+
 theorem combApp_decode {F : SheafOfModules.{u} R}
     (V : TopologicalSpace.Opens X) (gs : (F.over V).GeneratingSections) [Fintype gs.I]
     (s : gs.I → F.val.presheaf.obj (op V))
@@ -325,100 +346,59 @@ theorem combApp_decode {F : SheafOfModules.{u} R}
                 a₁
         = ∑ j, (a j • ((F.val.presheaf.map (homOfLE hV'V).op) (s j) :
             F.val.obj (op V')) : F.val.obj (op V')) := by
-  set comb := (Limits.Sigma.desc (fun j : gs.I =>
-        (PresheafOfModules.toPresheaf (R.over V).obj).map
-          ((SheafOfModules.forget (R.over V)).map (SheafOfModules.ιFree (R := R.over V) j)))
-        ≫ ((SheafOfModules.toSheaf (R.over V)).map ψ).hom) with hcomb
-  have : Limits.HasFiniteBiproducts ((Over V)ᵒᵖ ⥤ AddCommGrpCat.{u}) :=
-    Limits.HasFiniteBiproducts.of_hasFiniteCoproducts
-  set a : gs.I → R.obj.obj (op V') := fun j ↦
-    (ConcreteCategory.hom ((Limits.biproduct.π
-      (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) j).app
-      (op (Over.mk (homOfLE hV'V)))))
-      ((ConcreteCategory.hom ((Limits.biproduct.isoCoproduct
-        (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).inv.app
-        (op (Over.mk (homOfLE hV'V))))) a₁) with ha
-  refine ⟨a, ?_⟩
-  have hcomp2 : ∀ j, (Limits.biproduct.ι
-        (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) j ≫
-        (Limits.biproduct.isoCoproduct
-          (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).hom) ≫ comb
-      = (PresheafOfModules.toPresheaf (R.over V).obj).map
-          ((SheafOfModules.forget (R.over V)).map ((F.over V).unitHomEquiv.symm (gs.s j))) := by
-    intro j
-    rw [(by rw [← Iso.eq_comp_inv, Limits.biproduct.isoCoproduct_inv, Limits.Sigma.ι_comp_desc] :
-      Limits.biproduct.ι (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) j ≫
-        (Limits.biproduct.isoCoproduct
-          (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).hom
-        = Limits.Sigma.ι (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) j),
-      hcomb]
-    exact comb_component V gs ψ hgen j
-  have hact : ∀ (j : gs.I) (r : R.obj.obj (op V')),
-      (ConcreteCategory.hom (((Limits.biproduct.ι
-        (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) j ≫
-        (Limits.biproduct.isoCoproduct
-          (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).hom) ≫ comb).app
-        (op (Over.mk (homOfLE hV'V))))) r
-      = r • ((F.val.presheaf.map (homOfLE hV'V).op) (s j)) := by
-    intro j r
-    rw [hcomp2 j]
-    exact unitHom_app_smul V gs s hsdef j V' hV'V r
-  have hround : a₁ = (ConcreteCategory.hom ((Limits.biproduct.isoCoproduct
-        (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).hom.app
-          (op (Over.mk (homOfLE hV'V)))))
-        ((ConcreteCategory.hom ((Limits.biproduct.isoCoproduct
-          (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).inv.app
-            (op (Over.mk (homOfLE hV'V))))) a₁) :=
-    (Iso.inv_hom_id_app_apply (Limits.biproduct.isoCoproduct
-      (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf))
-        (op (Over.mk (homOfLE hV'V))) a₁).symm
-  have htotapp : (ConcreteCategory.hom ((Limits.biproduct.isoCoproduct
-          (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).inv.app
-            (op (Over.mk (homOfLE hV'V))))) a₁
-      = ∑ j, (ConcreteCategory.hom ((Limits.biproduct.ι
-          (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) j).app
-          (op (Over.mk (homOfLE hV'V)))))
-          (a j) :=
-    biproduct_decode
-      (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) (op (Over.mk (homOfLE hV'V)))
-      ((ConcreteCategory.hom ((Limits.biproduct.isoCoproduct
-          (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).inv.app
-            (op (Over.mk (homOfLE hV'V))))) a₁)
-  have hdecomp : a₁ = ∑ j, (ConcreteCategory.hom (((Limits.biproduct.ι
-        (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) j ≫
-        (Limits.biproduct.isoCoproduct
-          (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).hom)).app
-        (op (Over.mk (homOfLE hV'V))))) (a j) := by
-    rw [hround, htotapp, map_sum]
-    refine Finset.sum_congr rfl fun j _ ↦ ?_
-    rw [NatTrans.comp_app, ConcreteCategory.comp_apply]
-  calc (ConcreteCategory.hom (comb.app (op (Over.mk (homOfLE hV'V))))) a₁
-      = (ConcreteCategory.hom (comb.app (op (Over.mk (homOfLE hV'V)))))
-          (∑ j, (ConcreteCategory.hom (((Limits.biproduct.ι
-            (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) j ≫
-            (Limits.biproduct.isoCoproduct
-              (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).hom)).app
-            (op (Over.mk (homOfLE hV'V))))) (a j)) := by
-        rw [← hdecomp]
-    _ = ∑ j, (ConcreteCategory.hom (comb.app (op (Over.mk (homOfLE hV'V)))))
-          ((ConcreteCategory.hom (((Limits.biproduct.ι
-            (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) j ≫
-            (Limits.biproduct.isoCoproduct
-              (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)).hom)).app
-            (op (Over.mk (homOfLE hV'V))))) (a j)) := by
-        rw [map_sum]
-    _ = ∑ j, (a j •
-        ((F.val.presheaf.map (homOfLE hV'V).op) (s j) : F.val.obj (op V'))
-        : F.val.obj (op V')) := by
-        refine Finset.sum_congr rfl fun j _ ↦ ?_
-        have h1 := hact j (a j)
-        rwa [NatTrans.comp_app, ConcreteCategory.comp_apply] at h1
+  obtain ⟨a, ha⟩ := sigma_apply_eq_sum
+    (fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf)
+    (Limits.Sigma.desc (fun j : gs.I =>
+      (PresheafOfModules.toPresheaf (R.over V).obj).map
+        ((SheafOfModules.forget (R.over V)).map (SheafOfModules.ιFree (R := R.over V) j)))
+      ≫ ((SheafOfModules.toSheaf (R.over V)).map ψ).hom)
+    (op (Over.mk (homOfLE hV'V))) a₁
+  refine ⟨a, ha.trans (Finset.sum_congr rfl fun j _ => ?_)⟩
+  rw [comb_component V gs ψ hgen j]
+  exact unitHom_app_smul V gs s hsdef j V' hV'V (a j)
 
-set_option maxHeartbeats 1000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- For generating sections `gs` of `F.over V` with finite index set and their components `s` over
 `V`, every section of `F` over an open `U ≤ V` is, near each point of `U`, an `O`-linear
 combination of the restrictions of the `s j`. -/
+private theorem isLocallySurjective_toSheaf_map_of_epi (V : TopologicalSpace.Opens X)
+    {M N : SheafOfModules.{u} (R.over V)} (ψ : M ⟶ N) [Epi ψ] :
+    Presheaf.IsLocallySurjective ((Opens.grothendieckTopology X).over V)
+      ((SheafOfModules.toSheaf (R.over V)).map ψ).hom := by
+  let RV := R.over V
+  have hpres : Limits.PreservesColimit (Limits.span ψ ψ) (SheafOfModules.toSheaf RV) :=
+    preservesColimit_toSheaf V _
+  have hpush : IsPushout ψ ψ (𝟙 _) (𝟙 _) := (epi_iff_isPushout ψ).mp inferInstance
+  have hpush2 := hpush.map (SheafOfModules.toSheaf RV)
+  simp only [CategoryTheory.Functor.map_id] at hpush2
+  exact (Sheaf.isLocallySurjective_iff_epi' AddCommGrpCat.{u}
+    ((SheafOfModules.toSheaf RV).map ψ)).mpr ((epi_iff_isPushout _).mpr hpush2)
+
+private theorem exists_preimage_of_isLocallySurjective_over {F : SheafOfModules.{u} R}
+    (V : TopologicalSpace.Opens X) {P : (Over V)ᵒᵖ ⥤ AddCommGrpCat.{u}}
+    (comb : P ⟶ (F.over V).val.presheaf)
+    [Presheaf.IsLocallySurjective ((Opens.grothendieckTopology X).over V) comb]
+    (U : TopologicalSpace.Opens X) (hUV : U ≤ V)
+    (t : F.val.presheaf.obj (op U)) (y : X) (hyU : y ∈ U) :
+    ∃ (W' : TopologicalSpace.Opens X) (hV'U : W' ≤ U), y ∈ W' ∧
+      ∃ a₁ : P.obj (op (Over.mk (homOfLE (le_trans hV'U hUV)))),
+        (ConcreteCategory.hom (comb.app (op (Over.mk (homOfLE (le_trans hV'U hUV)))))) a₁
+          = (F.val.presheaf.map (homOfLE hV'U).op) t := by
+  let JV := (Opens.grothendieckTopology X).over V
+  let Uo : Over V := Over.mk (homOfLE hUV)
+  have hmem := Presheaf.imageSieve_mem JV comb (U := op Uo) t
+  rw [GrothendieckTopology.mem_over_iff] at hmem
+  obtain ⟨W', f', harr, hyW'⟩ := hmem y hyU
+  obtain ⟨Z, g, h, hgmem, _⟩ := harr
+  obtain ⟨a₀, ha₀⟩ := hgmem
+  have hV'U : W' ≤ U := leOfHom f'
+  let W'sl : Over V := Over.mk (homOfLE (le_trans hV'U hUV))
+  let hs : W'sl ⟶ Z := Over.homMk h (Subsingleton.elim _ _)
+  refine ⟨W', hV'U, hyW', (ConcreteCategory.hom (P.map hs.op)) a₀, ?_⟩
+  have happ := congrArg (fun m ↦ (ConcreteCategory.hom m) a₀) (comb.naturality hs.op)
+  simp only [ConcreteCategory.comp_apply] at happ
+  rw [happ, ha₀, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
+  rfl
+
 theorem localLinComb_of_combSurj {F : SheafOfModules.{u} R}
     (V : TopologicalSpace.Opens X) (gs : (F.over V).GeneratingSections)
     [Fintype gs.I]
@@ -435,53 +415,25 @@ theorem localLinComb_of_combSurj {F : SheafOfModules.{u} R}
         (F.val.presheaf.map (homOfLE hV'U).op) t
           = ∑ j, (a j • ((F.val.presheaf.map (homOfLE (le_trans hV'U hUV)).op) (s j) :
               F.val.obj (op V')) : F.val.obj (op V')) := by
-  set JV := (Opens.grothendieckTopology X).over V with hJV
-  set η : (∐ fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf) ⟶
-          (SheafOfModules.free (R := R.over V) gs.I).val.presheaf :=
-        Limits.Sigma.desc (fun j : gs.I => (PresheafOfModules.toPresheaf (R.over V).obj).map
-          ((SheafOfModules.forget (R.over V)).map (SheafOfModules.ιFree (R := R.over V) j))) with hη
-  set comb := η ≫ ((SheafOfModules.toSheaf (R.over V)).map ψ).hom with hcomb
-  have hηsurj : Presheaf.IsLocallySurjective JV η := freeUnderlyingPresheafLocallySurjective V gs.I
-  have hψsurj :
-      Presheaf.IsLocallySurjective JV ((SheafOfModules.toSheaf (R.over V)).map ψ).hom := by
-    let RV := R.over V
-    have hepi : Epi ψ := by rw [hψ]; exact gs.epi
-    have hpres : Limits.PreservesColimit (Limits.span ψ ψ) (SheafOfModules.toSheaf RV) :=
-      preservesColimit_toSheaf V _
-    have hpush : IsPushout ψ ψ (𝟙 _) (𝟙 _) := (epi_iff_isPushout ψ).mp hepi
-    have hpush2 := hpush.map (SheafOfModules.toSheaf RV)
-    simp only [CategoryTheory.Functor.map_id] at hpush2
-    exact (Sheaf.isLocallySurjective_iff_epi' AddCommGrpCat.{u}
-      ((SheafOfModules.toSheaf RV).map ψ)).mpr ((epi_iff_isPushout _).mpr hpush2)
-  have hcombsurj : Presheaf.IsLocallySurjective JV comb := by
-    rw [hcomb]
-    exact Presheaf.isLocallySurjective_comp JV η ((SheafOfModules.toSheaf (R.over V)).map ψ).hom
-  let Uo : Over V := Over.mk (homOfLE hUV)
-  have hmem := Presheaf.imageSieve_mem JV comb (U := op Uo) t
-  rw [GrothendieckTopology.mem_over_iff] at hmem
-  obtain ⟨W', f', harr, hyW'⟩ := hmem y hyU
-  obtain ⟨Z, g, h, hgmem, hfeq⟩ := harr
-  obtain ⟨a₀, ha₀⟩ := hgmem
-  have hV'U : W' ≤ U := leOfHom f'
-  refine ⟨W', hV'U, hyW', ?_⟩
-  set W'sl : Over V := Over.mk (homOfLE (le_trans hV'U hUV)) with hW'sl
-  have hcomm : h ≫ Z.hom = (homOfLE (le_trans hV'U hUV)) := Subsingleton.elim _ _
-  set hs : W'sl ⟶ Z := Over.homMk h hcomm with hhs
-  set a₁ := (ConcreteCategory.hom
-    ((∐ fun _ : gs.I => (SheafOfModules.unit (R.over V)).val.presheaf).map hs.op)) a₀ with ha₁
-  have key : (ConcreteCategory.hom (comb.app (op W'sl))) a₁
-      = (F.val.presheaf.map (homOfLE hV'U).op) t := by
-    rw [ha₁]
-    have hnat := comb.naturality hs.op
-    have happ := congrArg (fun m ↦ (ConcreteCategory.hom m) a₀) hnat
-    simp only [ConcreteCategory.comp_apply] at happ
-    rw [happ, ha₀]
-    rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
-    rfl
+  have : Presheaf.IsLocallySurjective ((Opens.grothendieckTopology X).over V)
+      (Limits.Sigma.desc (fun j : gs.I => (PresheafOfModules.toPresheaf (R.over V).obj).map
+        ((SheafOfModules.forget (R.over V)).map (SheafOfModules.ιFree (R := R.over V) j)))) :=
+    freeUnderlyingPresheafLocallySurjective V gs.I
+  have : Epi ψ := by rw [hψ]; exact gs.epi
+  have : Presheaf.IsLocallySurjective ((Opens.grothendieckTopology X).over V)
+      ((SheafOfModules.toSheaf (R.over V)).map ψ).hom :=
+    isLocallySurjective_toSheaf_map_of_epi V ψ
+  have : Presheaf.IsLocallySurjective ((Opens.grothendieckTopology X).over V)
+      (Limits.Sigma.desc (fun j : gs.I => (PresheafOfModules.toPresheaf (R.over V).obj).map
+        ((SheafOfModules.forget (R.over V)).map (SheafOfModules.ιFree (R := R.over V) j)))
+        ≫ ((SheafOfModules.toSheaf (R.over V)).map ψ).hom) :=
+    Presheaf.isLocallySurjective_comp _ _ _
+  obtain ⟨W', hV'U, hyW', a₁, key⟩ := exists_preimage_of_isLocallySurjective_over V
+    (Limits.Sigma.desc (fun j : gs.I => (PresheafOfModules.toPresheaf (R.over V).obj).map
+      ((SheafOfModules.forget (R.over V)).map (SheafOfModules.ιFree (R := R.over V) j)))
+      ≫ ((SheafOfModules.toSheaf (R.over V)).map ψ).hom) U hUV t y hyU
   obtain ⟨a, hae⟩ := combApp_decode V gs s hsdef ψ hgen W' (le_trans hV'U hUV) a₁
-  refine ⟨a, ?_⟩
-  rw [← key, hcomb, hη]
-  exact hae
+  exact ⟨W', hV'U, hyW', a, key.symm.trans hae⟩
 
 /-- The components over `V` of finitely many generating sections of `F.over V` locally generate
 `F` over `V`. -/

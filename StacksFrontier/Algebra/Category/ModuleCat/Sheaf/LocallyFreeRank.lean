@@ -478,8 +478,62 @@ private theorem apply_eq_of_comp_eq {C : Type*} [Category C] {FC : C → C → T
     g (f s) = h s := by
   rw [← e, ConcreteCategory.comp_apply]
 
-set_option maxHeartbeats 4000000 in
--- this proof's elaboration needs more than the default heartbeat budget
+private theorem restrictStalkRingEquiv_germ
+    (X : TopCat.{u})
+    (O : Sheaf (Opens.grothendieckTopology X) CommRingCat.{u})
+    (x : X) {U : Opens X} (hU : x ∈ U)
+    (Z : Opens (TopCat.of (U : Type u))) (hxZ : (⟨x, hU⟩ : (U : Type u)) ∈ Z)
+    (hximg : x ∈ (inclF X U).obj Z)
+    (rr : ToType ((restrictRing X U (toRingSheaf X O)).obj.obj (Opposite.op Z))) :
+    (ConcreteCategory.hom (TopCat.Presheaf.germ O.obj ((inclF X U).obj Z) x hximg)) rr =
+      restrictStalkRingEquiv X O x hU
+        ((ConcreteCategory.hom (TopCat.Presheaf.germ (X := TopCat.of (U : Type u))
+          (restrictRing X U (toRingSheaf X O)).obj Z (⟨x, hU⟩ : (U : Type u)) hxZ)) rr) := by
+  have h : IsOpenMap (ConcreteCategory.hom (U.inclusion')) := U.isOpenEmbedding'.isOpenMap
+  have hinit : (h.functorNhds (⟨x, hU⟩ : (TopCat.of (U : Type u)))).Initial :=
+    Functor.initial_of_adjunction (h.adjunctionNhds (⟨x, hU⟩ : (TopCat.of (U : Type u))))
+  have hfin : (h.functorNhds (⟨x, hU⟩ : (TopCat.of (U : Type u)))).op.Final :=
+    Functor.final_op_of_initial _
+  -- reconstruct the canonical ring iso transparently (same `h`, `hinit`, `hfin` in scope)
+  have hRE : restrictStalkRingEquiv X O x hU =
+      (Functor.Final.colimitIso (h.functorNhds (⟨x, hU⟩ : (TopCat.of (U : Type u)))).op
+        ((OpenNhds.inclusion x).op ⋙ (toRingSheaf X O).obj)).ringCatIsoToRingEquiv.trans
+        (preservesColimitIso (forget₂ CommRingCat.{u} RingCat.{u})
+          ((OpenNhds.inclusion x).op ⋙ O.obj)).symm.ringCatIsoToRingEquiv := rfl
+  rw [hRE]
+  -- Names for the two component ring isos.
+  set eCoreR := (Functor.Final.colimitIso (h.functorNhds (⟨x, hU⟩ : (TopCat.of (U : Type u)))).op
+      ((OpenNhds.inclusion x).op ⋙ (toRingSheaf X O).obj)).ringCatIsoToRingEquiv
+  set eReconR := (preservesColimitIso (forget₂ CommRingCat.{u} RingCat.{u})
+      ((OpenNhds.inclusion x).op ⋙ O.obj)).symm.ringCatIsoToRingEquiv
+  change (ConcreteCategory.hom (TopCat.Presheaf.germ ((sheafToPresheaf (Opens.grothendieckTopology
+      X) CommRingCat).obj O) ((inclF X U).obj Z) x hximg)) rr
+      = eReconR (eCoreR ((ConcreteCategory.hom (TopCat.Presheaf.germ
+          (X := TopCat.of (U : Type u)) (restrictRing X U (toRingSheaf X O)).obj Z
+          (⟨x, hU⟩ : (U : Type u)) hxZ)) rr))
+  -- Step A: eCoreR sends the restricted ring-germ to the `toRingSheaf` germ at x.
+  have hAcore : eCoreR ((ConcreteCategory.hom (TopCat.Presheaf.germ
+      (X := TopCat.of (U : Type u)) (restrictRing X U (toRingSheaf X O)).obj Z
+      (⟨x, hU⟩ : (U : Type u)) hxZ)) rr)
+      = (ConcreteCategory.hom
+          (TopCat.Presheaf.germ (toRingSheaf X O).obj ((inclF X U).obj Z) x hximg)) rr := by
+    have hcol := Functor.Final.ι_colimitIso_hom
+      (h.functorNhds (⟨x, hU⟩ : (TopCat.of (U : Type u)))).op
+      ((OpenNhds.inclusion x).op ⋙ (toRingSheaf X O).obj) (Opposite.op ⟨Z, hxZ⟩)
+    exact apply_eq_of_comp_eq hcol rr
+  rw [hAcore]
+  -- Step B: eReconR (forget₂ reconciliation) sends the `toRingSheaf` germ to the `O` germ.
+  have hcol := ι_preservesColimitIso_inv (forget₂ CommRingCat.{u} RingCat.{u})
+    ((OpenNhds.inclusion x).op ⋙ O.obj) (Opposite.op ⟨(inclF X U).obj Z, hximg⟩)
+  have hcol2 := apply_eq_of_comp_eq hcol rr
+  change (ConcreteCategory.hom (TopCat.Presheaf.germ ((sheafToPresheaf (Opens.grothendieckTopology
+      X) CommRingCat).obj O) ((inclF X U).obj Z) x hximg)) rr
+      = (ConcreteCategory.hom (preservesColimitIso (forget₂ CommRingCat.{u} RingCat.{u})
+          ((OpenNhds.inclusion x).op ⋙ O.obj)).inv)
+          ((ConcreteCategory.hom (TopCat.Presheaf.germ (toRingSheaf X O).obj ((inclF X U).obj Z)
+            x hximg)) rr)
+  exact (hcol2.trans rfl).symm
+
 /-- **(Sub-lemma (a): stalk of the restriction = stalk of `F`.)**  The stalk of the restriction
 `restrictMod X U R F` at `⟨x,hU⟩ : ↥U` is `kU`-linearly isomorphic to the ambient stalk `F_x`,
 where `F_x` is regarded as a `kU`-module via restriction of scalars along the ring iso
@@ -540,16 +594,25 @@ theorem Trivialization.stalk_restrictMod_linearEquiv
   obtain ⟨W, hxW, r₀, rfl⟩ := TopCat.Presheaf.exists_germ_eq _ c
   -- restrict to the common open `V ⊓ W` of `↥U`
   have hxZ : (⟨x, hU⟩ : (U:Type u)) ∈ V ⊓ W := ⟨hxV, hxW⟩
-  rw [← TopCat.Presheaf.germ_res_apply _ (homOfLE (inf_le_right : V ⊓ W ≤ W)) _ hxZ r₀,
-    ← TopCat.Presheaf.germ_res_apply _ (homOfLE (inf_le_left : V ⊓ W ≤ V)) _ hxZ m₀]
-  set rr : ToType ((restrictRing X U (toRingSheaf X O)).obj.obj (Opposite.op (V ⊓ W))) :=
+  let rr : ToType ((restrictRing X U (toRingSheaf X O)).obj.obj (Opposite.op (V ⊓ W))) :=
     (ConcreteCategory.hom ((restrictRing X U (toRingSheaf X O)).obj.map (homOfLE
-        (inf_le_right)).op)) r₀ with hrr
-  set mm : ToType ((restrictMod X U (toRingSheaf X O) F).val.presheaf.obj (Opposite.op (V ⊓ W))) :=
+        (inf_le_right)).op)) r₀
+  let mm : ToType ((restrictMod X U (toRingSheaf X O) F).val.presheaf.obj (Opposite.op (V ⊓ W))) :=
     (ConcreteCategory.hom ((restrictMod X U (toRingSheaf X O) F).val.presheaf.map (homOfLE
-        (inf_le_left)).op)) m₀ with hmm
-  rw [← PresheafOfModules.germ_ringCat_smul (restrictMod X U (toRingSheaf X O) F).val (⟨x, hU⟩ :
-      (U:Type u)) (V ⊓ W) hxZ rr mm]
+        (inf_le_left)).op)) m₀
+  have hrc :
+      (ConcreteCategory.hom (TopCat.Presheaf.germ (X := TopCat.of (U : Type u))
+        (restrictRing X U (toRingSheaf X O)).obj W (⟨x, hU⟩ : (U:Type u)) hxW)) r₀ =
+      (ConcreteCategory.hom (TopCat.Presheaf.germ (X := TopCat.of (U : Type u))
+        (restrictRing X U (toRingSheaf X O)).obj (V ⊓ W) (⟨x, hU⟩ : (U:Type u)) hxZ)) rr :=
+    (TopCat.Presheaf.germ_res_apply _ (homOfLE (inf_le_right : V ⊓ W ≤ W)) _ hxZ r₀).symm
+  have hmc :
+      (ConcreteCategory.hom (TopCat.Presheaf.germ (X := TopCat.of (U : Type u))
+        (restrictMod X U (toRingSheaf X O) F).val.presheaf V (⟨x, hU⟩ : (U:Type u)) hxV)) m₀ =
+      (ConcreteCategory.hom (TopCat.Presheaf.germ (X := TopCat.of (U : Type u))
+        (restrictMod X U (toRingSheaf X O) F).val.presheaf (V ⊓ W)
+        (⟨x, hU⟩ : (U:Type u)) hxZ)) mm :=
+    (TopCat.Presheaf.germ_res_apply _ (homOfLE (inf_le_left : V ⊓ W ≤ V)) _ hxZ m₀).symm
   -- membership of x in the image open
   have hximg : x ∈ (inclF X U).obj (V ⊓ W) := ⟨⟨x, hU⟩, hxZ, rfl⟩
   -- key: how `addE` acts on a germ of `P = (restrictMod F).val.presheaf`
@@ -567,54 +630,36 @@ theorem Trivialization.stalk_restrictMod_linearEquiv
     change (ConcreteCategory.hom coreIsoF.hom) _ = _
     rw [hcoreEq]
     exact apply_eq_of_comp_eq hcol s
-  -- rewrite both `addE (germ ...)` via keyF
-  rw [keyF (V ⊓ W) hxZ hximg (rr • mm), keyF (V ⊓ W) hxZ hximg mm]
+  have hsmulU :=
+    (PresheafOfModules.germ_ringCat_smul (restrictMod X U (toRingSheaf X O) F).val
+      (⟨x, hU⟩ : (U:Type u)) (V ⊓ W) hxZ rr mm).symm
   -- on the F-side, `germ (rr • mm) = (O.val.germ ...) rr • germ mm` (CommRingCat germ_smul)
-  rw [PresheafOfModules.germ_smul F.val x ((inclF X U).obj (V ⊓ W)) hximg rr mm]
-  -- remaining: (O.val.germ (inclF.obj Z) x) rr • y = (restrictStalkRingEquiv (germ R Z rr)) • y
-  congr 1
+  have hsmulX := PresheafOfModules.germ_smul F.val x ((inclF X U).obj (V ⊓ W)) hximg rr mm
   -- keyR: restrictStalkRingEquiv intertwines the ring germ with the ambient germ.
-  rw [RingHom.id_apply]
-  -- reconstruct the canonical ring iso transparently (same `h`, `hinit`, `hfin` in scope)
-  have hRE : restrictStalkRingEquiv X O x hU =
-      (Functor.Final.colimitIso (h.functorNhds (⟨x,hU⟩ : (TopCat.of (U:Type u)))).op
-        ((OpenNhds.inclusion x).op ⋙ (toRingSheaf X O).obj)).ringCatIsoToRingEquiv.trans
-        (preservesColimitIso (forget₂ CommRingCat.{u} RingCat.{u})
-          ((OpenNhds.inclusion x).op ⋙ O.obj)).symm.ringCatIsoToRingEquiv := rfl
-  rw [hRE]
-  -- Names for the two component ring isos.
-  set eCoreR := (Functor.Final.colimitIso (h.functorNhds (⟨x,hU⟩ : (TopCat.of (U:Type u)))).op
-      ((OpenNhds.inclusion x).op ⋙ (toRingSheaf X O).obj)).ringCatIsoToRingEquiv with heCoreR
-  set eReconR := (preservesColimitIso (forget₂ CommRingCat.{u} RingCat.{u})
-      ((OpenNhds.inclusion x).op ⋙ O.obj)).symm.ringCatIsoToRingEquiv with heReconR
-  change (ConcreteCategory.hom (TopCat.Presheaf.germ ((sheafToPresheaf (Opens.grothendieckTopology
-      X) CommRingCat).obj O)
-          ((inclF X U).obj (V ⊓ W)) x hximg)) rr
-      = eReconR (eCoreR ((ConcreteCategory.hom (TopCat.Presheaf.germ
-          (X := TopCat.of (U : Type u)) (restrictRing X U (toRingSheaf X O)).obj (V ⊓ W)
-          (⟨x, hU⟩ : (U:Type u)) hxZ)) rr))
-  -- Step A: eCoreR sends the restricted ring-germ to the `toRingSheaf` germ at x.
-  have hAcore : eCoreR ((ConcreteCategory.hom (TopCat.Presheaf.germ
-      (X := TopCat.of (U : Type u)) (restrictRing X U (toRingSheaf X O)).obj (V ⊓ W)
-      (⟨x, hU⟩ : (U:Type u)) hxZ)) rr)
-      = (ConcreteCategory.hom
-          (TopCat.Presheaf.germ (toRingSheaf X O).obj ((inclF X U).obj (V ⊓ W)) x hximg)) rr := by
-    have hcol := Functor.Final.ι_colimitIso_hom (h.functorNhds (⟨x,hU⟩ : (TopCat.of (U:Type u)))).op
-      ((OpenNhds.inclusion x).op ⋙ (toRingSheaf X O).obj) (Opposite.op ⟨V ⊓ W, hxZ⟩)
-    exact apply_eq_of_comp_eq hcol rr
-  rw [hAcore]
-  -- Step B: eReconR (forget₂ reconciliation) sends the `toRingSheaf` germ to the `O` germ.
-  have hcol := ι_preservesColimitIso_inv (forget₂ CommRingCat.{u} RingCat.{u})
-    ((OpenNhds.inclusion x).op ⋙ O.obj) (Opposite.op ⟨(inclF X U).obj (V ⊓ W), hximg⟩)
-  have hcol2 := apply_eq_of_comp_eq hcol rr
-  change (ConcreteCategory.hom (TopCat.Presheaf.germ ((sheafToPresheaf (Opens.grothendieckTopology
-      X) CommRingCat).obj O)
-          ((inclF X U).obj (V ⊓ W)) x hximg)) rr
-      = (ConcreteCategory.hom (preservesColimitIso (forget₂ CommRingCat.{u} RingCat.{u})
-          ((OpenNhds.inclusion x).op ⋙ O.obj)).inv)
-          ((ConcreteCategory.hom (TopCat.Presheaf.germ (toRingSheaf X O).obj ((inclF X U).obj (V ⊓
-              W)) x hximg)) rr)
-  exact (hcol2.trans rfl).symm
+  have hR := restrictStalkRingEquiv_germ X O x hU (V ⊓ W) hxZ hximg rr
+  have hstep1 :
+      addE ((ConcreteCategory.hom (TopCat.Presheaf.germ (X := TopCat.of (U : Type u))
+          (restrictRing X U (toRingSheaf X O)).obj W (⟨x, hU⟩ : (U:Type u)) hxW)) r₀ •
+        (ConcreteCategory.hom (TopCat.Presheaf.germ (X := TopCat.of (U : Type u))
+          (restrictMod X U (toRingSheaf X O) F).val.presheaf V (⟨x, hU⟩ : (U:Type u)) hxV)) m₀) =
+      addE ((ConcreteCategory.hom (TopCat.Presheaf.germ (X := TopCat.of (U : Type u))
+          (restrictMod X U (toRingSheaf X O) F).val.presheaf (V ⊓ W)
+          (⟨x, hU⟩ : (U:Type u)) hxZ)) (rr • mm)) :=
+    congrArg addE ((congrArg₂ (· • ·) hrc hmc).trans hsmulU)
+  have hstep2 :
+      (ConcreteCategory.hom (TopCat.Presheaf.germ O.obj ((inclF X U).obj (V ⊓ W)) x hximg)) rr •
+        (ConcreteCategory.hom (TopCat.Presheaf.germ F.val.presheaf
+          ((inclF X U).obj (V ⊓ W)) x hximg)) mm =
+      restrictStalkRingEquiv X O x hU
+        ((ConcreteCategory.hom (TopCat.Presheaf.germ (X := TopCat.of (U : Type u))
+          (restrictRing X U (toRingSheaf X O)).obj W (⟨x, hU⟩ : (U:Type u)) hxW)) r₀) •
+        addE ((ConcreteCategory.hom (TopCat.Presheaf.germ (X := TopCat.of (U : Type u))
+          (restrictMod X U (toRingSheaf X O) F).val.presheaf V
+          (⟨x, hU⟩ : (U:Type u)) hxV)) m₀) :=
+    congrArg₂ (· • ·)
+      (hR.trans (congrArg (restrictStalkRingEquiv X O x hU) hrc.symm))
+      ((keyF (V ⊓ W) hxZ hximg mm).symm.trans (congrArg addE hmc.symm))
+  exact hstep1.trans ((keyF (V ⊓ W) hxZ hximg (rr • mm)).trans (hsmulX.trans hstep2))
 
 /-- The stalk of the unit presheaf-of-modules `PresheafOfModules.unit R` (the ring presheaf `R`
 regarded as a module over itself) at a point `x` is `R.stalk x`-linearly isomorphic to the ring

@@ -520,9 +520,6 @@ section Projection
 
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 
-set_option maxHeartbeats 1000000 in
--- Elaborating the two nested `mapHomologicalComplex` layers of the projection-formula iso against
--- the short complex of the tensor product is slow.
 /-- **The projection formula on cohomology.** For a complex `K` of `B`-modules and a complex `P` of
 `A`-modules, the degree-`i` cohomology of `K ⊗_B (B ⊗_A P)`, restricted to `A`, is the degree-`i`
 cohomology of `(restrict K) ⊗_A P`.
@@ -530,15 +527,20 @@ cohomology of `(restrict K) ⊗_A P`.
 This is `StacksDraft.TorAmplitude.FaithfullyFlat.restrictTensorLeftExtendIso` on cohomology,
 exactly as `StacksDraft.TorAmplitude.FaithfullyFlat.derivedTensorHomologyARestrictIso` uses it,
 but for an arbitrary complex `P` in place of the chosen projective resolution of a module. -/
+private noncomputable def restrictScalarsHomologyIso
+    (W : CochainComplex (ModuleCat.{u} B) ℤ) (i : ℤ) :
+    (ModuleCat.restrictScalars (algebraMap A B)).obj (W.homology i) ≅
+      ((CochainComplex.restrictScalars (algebraMap A B)).obj W).homology i :=
+  (ShortComplex.mapHomologyIso (W.sc i) (ModuleCat.restrictScalars (algebraMap A B))).symm
+
 private noncomputable def restrictTensorExtendHomologyIso
     (K : CochainComplex (ModuleCat.{u} B) ℤ) (P : CochainComplex (ModuleCat.{u} A) ℤ) (i : ℤ) :
     (ModuleCat.restrictScalars (algebraMap A B)).obj
         (((tensorLeft K).obj
           ((CochainComplex.extendScalars (algebraMap A B)).obj P)).homology i) ≅
       ((tensorLeft ((CochainComplex.restrictScalars (algebraMap A B)).obj K)).obj P).homology i :=
-  (ShortComplex.mapHomologyIso
-      (((tensorLeft K).obj ((CochainComplex.extendScalars (algebraMap A B)).obj P)).sc i)
-      (ModuleCat.restrictScalars (algebraMap A B))).symm ≪≫
+  restrictScalarsHomologyIso A B
+      ((tensorLeft K).obj ((CochainComplex.extendScalars (algebraMap A B)).obj P)) i ≪≫
     (HomologicalComplex.homologyFunctor _ _ i).mapIso
       (StacksDraft.TorAmplitude.FaithfullyFlat.restrictTensorLeftExtendIso A B K P)
 

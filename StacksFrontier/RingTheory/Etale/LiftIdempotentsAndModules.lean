@@ -387,8 +387,6 @@ private lemma matrix_detects_quotient_nilpotence
       simpa [Polynomial.aeval_def] using congrArg q hpS
     simpa [hpqmap] using heval
   exact ⟨n, hpq⟩
-set_option synthInstance.maxHeartbeats 1000000 in
--- The tensor quotient comparison requires a larger instance search budget.
 private theorem etale_lift_matrix
     (I : Ideal A) {n : ℕ}
     (pbar : Matrix (Fin n) (Fin n) (A ⧸ I))
@@ -488,7 +486,7 @@ private theorem etale_lift_matrix
     let f : B ⧸ J →+* Matrix (Fin n) (Fin n) (A' ⧸ JA') := redQ.comp qT
     change f (1 - (1 - (qb b) ^ m) ^ m) = _
     have hfb : f (qb b) = pbar.map qA := hbase
-    rw [map_sub f, map_one f, map_pow f, map_sub f, map_one f, map_pow f, hfb]
+    rw [f.map_sub, f.map_one, f.map_pow, f.map_sub, f.map_one, f.map_pow, hfb]
     exact hcorr
   have hmap_e : e.map (Ideal.Quotient.mk JA') = pbar.map
       (Ideal.quotientMap JA' (algebraMap A A') Ideal.le_comap_map) := by

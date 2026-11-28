@@ -601,8 +601,6 @@ theorem single_tlmHC_comm {R : Type u} [CommRing R] (N : ModuleCat.{max u v} R)
     rfl
   · exact (single_tlmHC_zsumm N C b.val.1 b.val.2 hi).eq_of_src _ _
 
-set_option maxHeartbeats 1000000 in
--- Identifying the total-complex components unfolds the lifted tensor structure.
 /-- The total complex of `single₀ N ⊗ C` is the degreewise tensor product `N ⊗ C`: in each degree
 the antidiagonal coproduct collapses onto its single nonzero summand. -/
 private def singleTensorObjIso {R : Type u} [CommRing R] (N : ModuleCat.{max u v} R)
@@ -611,7 +609,10 @@ private def singleTensorObjIso {R : Type u} [CommRing R] (N : ModuleCat.{max u v
         N)).obj C
       ≅ ((tensorLeft N).mapHomologicalComplex (ComplexShape.up ℤ)).obj C :=
   HomologicalComplex.Hom.isoOfComponents (fun j => single_tlmHC_comps N C j)
-    (fun i j hij => single_tlmHC_comm N C i j hij)
+    (fun i j hij => by
+      have h := single_tlmHC_comm N C i j hij
+      rw [Functor.mapHomologicalComplex_obj_d] at h ⊢
+      exact h)
 
 
 /-- Tensoring with the complex `N` concentrated in degree `0` and totalizing is naturally

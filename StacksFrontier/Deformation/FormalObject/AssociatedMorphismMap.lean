@@ -143,14 +143,23 @@ public lemma transitionTo_comp_app_eqToHom {ξ η : FormalObject p} (a : ξ ⟶ 
   cases e
   simp [← Category.assoc, transitionTo_naturality a hn]
 
+private lemma factor_spec_apply
+    {R : CompleteLocalAlgCat.{u, v, w} Λ k} {A : ArtinianLocalAlgCat.{u, v, w} Λ k}
+    {φ : (restrictedCoyoneda R).obj A} {n : ℕ} {b : AdicTruncation.obj R n ⟶ A}
+    (h : IsTruncationFactorization φ n b) (r : R) :
+    b.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal R n) r) = φ.hom r :=
+  DFunLike.congr_fun h.2.2 r
+
 private lemma formalFactor_comp
     {ξ η : FormalObject p}
-    (a : ξ ⟶ η) {α : (restrictedCoyoneda η.base).Elements} {n m : ℕ}
-    (bX : AdicTruncation.obj ξ.base n ⟶ α.obj)
-    (bY : AdicTruncation.obj η.base m ⟶ α.obj) (h : n = m)
-    (hx : bX.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n)) =
-      α.val.hom.comp a.base.hom)
-    (hy : bY.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal η.base m)) = α.val.hom) :
+    (a : ξ ⟶ η) {A : ArtinianLocalAlgCat.{u, v, w} Λ k}
+    (φ : η.base ⟶ artinianToComplete.obj A) {n m : ℕ}
+    (bX : AdicTruncation.obj ξ.base n ⟶ A)
+    (bY : AdicTruncation.obj η.base m ⟶ A) (h : n = m)
+    (hx : ∀ r : ξ.base,
+      bX.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n) r) = φ.hom (a.base.hom r))
+    (hy : ∀ s : η.base,
+      bY.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal η.base m) s) = φ.hom s) :
     AdicTruncation.map a.base n ≫
       eqToHom (congrArg (AdicTruncation.obj η.base) h) ≫ bY = bX := by
   cases h
@@ -163,19 +172,10 @@ private lemma formalFactor_comp
         AdicTruncation.obj ξ.base n)) =
     bX.hom (Ideal.Quotient.mk (AdicTruncation.ideal ξ.base n) r)
   rw [adicTruncationMap_mk]
-  calc
-    bY.hom (Ideal.Quotient.mk (AdicTruncation.ideal η.base n) (a.base.hom r)) =
-        α.val.hom (a.base.hom r) := by
-          have hh := DFunLike.congr_fun hy (a.base.hom r)
-          change bY.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal η.base n)
-            (a.base.hom r)) = α.val.hom (a.base.hom r) at hh
-          simpa only [Ideal.Quotient.mkₐ_eq_mk, artinianToComplete] using hh
-    _ = bX.hom (Ideal.Quotient.mk (AdicTruncation.ideal ξ.base n) r) := by
-      symm
-      have hh := DFunLike.congr_fun hx r
-      change bX.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n) r) =
-        α.val.hom (a.base.hom r) at hh
-      simpa only [Ideal.Quotient.mkₐ_eq_mk, artinianToComplete] using hh
+  have hx' := hx r
+  have hy' := hy (a.base.hom r)
+  simp only [Ideal.Quotient.mkₐ_eq_mk] at hx' hy'
+  rw [hy', hx']
 
 private lemma formalLevel_cast_lift
     {η : FormalObject p} {n m : ℕ} (h : n = m) :
@@ -186,6 +186,249 @@ private lemma formalLevel_cast_lift
   apply IsHomLift.of_fac p _ _ hηn hηm
   rw [CategoryTheory.eqToHom_map p]
   simp [eqToHom_trans]
+
+private lemma associatedMorphism_map_level
+    {ξ η : FormalObject p} (a : ξ ⟶ η) {pushforwards : ChosenPushforwards p}
+    (X : AssociatedMorphism ξ pushforwards) (Y : AssociatedMorphism η pushforwards)
+    (α : (restrictedCoyoneda η.base).Elements) :
+    X.level ((restrictedRepresentableMap a.base).obj α) = Y.level α := by
+  apply Nat.le_antisymm
+  · exact (X.factor_spec ((restrictedRepresentableMap a.base).obj α)).2.1 _ (Y.factor_spec α).1
+  · exact (Y.factor_spec α).2.1 _ (X.factor_spec ((restrictedRepresentableMap a.base).obj α)).1
+
+private lemma formalFactor_target_lift
+    {ξ η : FormalObject p} (a : ξ ⟶ η) {A : ArtinianLocalAlgCat.{u, v, w} Λ k}
+    {n m : ℕ} (hlevel : n = m)
+    (fX : AdicTruncation.obj ξ.base n ⟶ A) (fY : AdicTruncation.obj η.base m ⟶ A)
+    {Z : F} (incY : η.level m ⟶ Z) (hincY : p.IsHomLift fY incY)
+    (hfactor : AdicTruncation.map a.base n ≫
+      eqToHom (congrArg (AdicTruncation.obj η.base) hlevel) ≫ fY = fX) :
+    p.IsHomLift fX (a.app n ≫ eqToHom (congrArg η.level hlevel) ≫ incY) := by
+  have hfirst : p.IsHomLift
+      (AdicTruncation.map a.base n ≫ eqToHom (congrArg (AdicTruncation.obj η.base) hlevel))
+      (a.app n ≫ eqToHom (congrArg η.level hlevel)) := by
+    let : p.IsHomLift (AdicTruncation.map a.base n) (a.app n) := a.app_lift n
+    let := formalLevel_cast_lift (p := p) (η := η) hlevel
+    exact IsHomLift.comp p _ _ _ _
+  have hcomp : p.IsHomLift
+      ((AdicTruncation.map a.base n ≫ eqToHom (congrArg (AdicTruncation.obj η.base) hlevel)) ≫ fY)
+      ((a.app n ≫ eqToHom (congrArg η.level hlevel)) ≫ incY) := by
+    let := hfirst
+    let := hincY
+    exact IsHomLift.comp p _ fY _ incY
+  rw [Category.assoc] at hcomp
+  rw [← hfactor]
+  exact (Category.assoc (a.app n) (eqToHom (congrArg η.level hlevel)) incY) ▸ hcomp
+
+private lemma associatedMorphism_map_target_lift_aux
+    {ξ η : FormalObject p} (a : ξ ⟶ η) {A : ArtinianLocalAlgCat.{u, v, w} Λ k}
+    (φ : (restrictedCoyoneda η.base).obj A)
+    (ψ : (restrictedCoyoneda ξ.base).obj A) (hψ : ∀ r : ξ.base, ψ.hom r = φ.hom (a.base.hom r))
+    {n m : ℕ} (hlevel : n = m)
+    (bX : AdicTruncation.obj ξ.base n ⟶ A) (hbX : IsTruncationFactorization ψ n bX)
+    (bY : AdicTruncation.obj η.base m ⟶ A) (hbY : IsTruncationFactorization φ m bY)
+    {Z : F} (incY : η.level m ⟶ Z) (hincY : p.IsHomLift bY incY) :
+    p.IsHomLift bX (a.app n ≫ eqToHom (congrArg η.level hlevel) ≫ incY) := by
+  have hfactor := formalFactor_comp a φ bX bY hlevel
+    (fun r => (factor_spec_apply hbX r).trans (hψ r))
+    (fun s => factor_spec_apply hbY s)
+  exact formalFactor_target_lift a hlevel bX bY incY hincY hfactor
+
+private lemma associatedMorphism_map_target_lift
+    {ξ η : FormalObject p} (a : ξ ⟶ η) {pushforwards : ChosenPushforwards p}
+    (X : AssociatedMorphism ξ pushforwards) (Y : AssociatedMorphism η pushforwards)
+    (α : (restrictedCoyoneda η.base).Elements) :
+    p.IsHomLift (X.factor ((restrictedRepresentableMap a.base).obj α))
+      (a.app (X.level ((restrictedRepresentableMap a.base).obj α)) ≫
+        eqToHom (congrArg η.level (associatedMorphism_map_level a X Y α)) ≫
+        Y.pointInclusion α) :=
+  associatedMorphism_map_target_lift_aux a α.val ((restrictedRepresentableMap a.base).obj α).val
+    (fun _ => rfl) (associatedMorphism_map_level a X Y α)
+    (X.factor ((restrictedRepresentableMap a.base).obj α))
+    (X.factor_spec ((restrictedRepresentableMap a.base).obj α))
+    (Y.factor α) (Y.factor_spec α)
+    (Y.pointInclusion α) (associatedPointInclusion_lift pushforwards Y α)
+
+-- Given as a single application rather than by a tactic block, so that `dsimp only`
+-- below exposes `IsStronglyCocartesian.map` and its `IsHomLift` instance and `fac` lemma
+-- apply directly.
+private noncomputable def associatedMorphism_map_hom
+    (hp : IsCofiberedInGroupoids p) {ξ η : FormalObject p} (a : ξ ⟶ η)
+    {pushforwards : ChosenPushforwards p}
+    (X : AssociatedMorphism ξ pushforwards) (Y : AssociatedMorphism η pushforwards)
+    (α : (restrictedCoyoneda η.base).Elements) :
+    X.toBasedFunctor.obj ((restrictedRepresentableMap a.base).obj α) ⟶ Y.toBasedFunctor.obj α :=
+  let f := restrictedRepresentableMap a.base
+  have := associatedPointInclusion_stronglyCocartesian hp pushforwards X (f.obj α)
+  have := associatedMorphism_map_target_lift a X Y α
+  Functor.IsStronglyCocartesian.map p (X.factor (f.obj α))
+    (X.pointInclusion (f.obj α)) (g := 𝟙 (f.obj α).obj)
+    (f' := X.factor (f.obj α)) (by simp)
+    (a.app (X.level (f.obj α)) ≫
+      eqToHom (congrArg η.level (associatedMorphism_map_level a X Y α)) ≫
+      Y.pointInclusion α)
+
+private lemma associatedMorphism_map_hom_lift
+    (hp : IsCofiberedInGroupoids p) {ξ η : FormalObject p} (a : ξ ⟶ η)
+    {pushforwards : ChosenPushforwards p}
+    (X : AssociatedMorphism ξ pushforwards) (Y : AssociatedMorphism η pushforwards)
+    (α : (restrictedCoyoneda η.base).Elements) :
+    p.IsHomLift (𝟙 α.obj) (associatedMorphism_map_hom hp a X Y α) := by
+  -- `associatedMorphism_map_hom α` lies over the identity of `(f.obj α).obj`, which is the
+  -- identity of `α.1` only after unfolding `f`; stating the goal that way lets the `map`
+  -- instance apply.
+  change p.IsHomLift (𝟙 ((restrictedRepresentableMap a.base).obj α).obj)
+    (associatedMorphism_map_hom hp a X Y α)
+  dsimp only [associatedMorphism_map_hom]
+  infer_instance
+
+private lemma associatedMorphism_map_hom_fac
+    (hp : IsCofiberedInGroupoids p) {ξ η : FormalObject p} (a : ξ ⟶ η)
+    {pushforwards : ChosenPushforwards p}
+    (X : AssociatedMorphism ξ pushforwards) (Y : AssociatedMorphism η pushforwards)
+    (α : (restrictedCoyoneda η.base).Elements) :
+    X.pointInclusion ((restrictedRepresentableMap a.base).obj α) ≫
+        associatedMorphism_map_hom hp a X Y α =
+      a.app (X.level ((restrictedRepresentableMap a.base).obj α)) ≫
+        eqToHom (congrArg η.level (associatedMorphism_map_level a X Y α)) ≫
+        Y.pointInclusion α := by
+  dsimp only [associatedMorphism_map_hom]
+  have := associatedPointInclusion_stronglyCocartesian hp pushforwards X
+    ((restrictedRepresentableMap a.base).obj α)
+  have := associatedMorphism_map_target_lift a X Y α
+  simp [Functor.IsStronglyCocartesian.fac]
+
+private lemma associatedMorphism_map_naturality
+    (hp : IsCofiberedInGroupoids p) {ξ η : FormalObject p} (a : ξ ⟶ η)
+    {pushforwards : ChosenPushforwards p}
+    (X : AssociatedMorphism ξ pushforwards) (Y : AssociatedMorphism η pushforwards)
+    {α β : (restrictedCoyoneda η.base).Elements} (g : α ⟶ β) :
+    X.toBasedFunctor.map ((restrictedRepresentableMap a.base).map g) ≫
+        associatedMorphism_map_hom hp a X Y β =
+      associatedMorphism_map_hom hp a X Y α ≫ Y.toBasedFunctor.map g := by
+  let f := restrictedRepresentableMap a.base
+  let t := associatedMorphism_map_hom hp a X Y
+  have hlevel := associatedMorphism_map_level a X Y
+  have ht_lift := associatedMorphism_map_hom_lift hp a X Y
+  have ht_fac := associatedMorphism_map_hom_fac hp a X Y
+  let n := X.level (f.obj α)
+  let m := X.level (f.obj β)
+  let N := max (Y.level α) (Y.level β)
+  let hYα : Y.level α ≤ N := Nat.le_max_left _ _
+  let hYβ : Y.level β ≤ N := Nat.le_max_right _ _
+  have hα : n ≤ N := by dsimp [n]; rw [hlevel α]; exact hYα
+  have hβ : m ≤ N := by dsimp [m]; rw [hlevel β]; exact hYβ
+  have hmaxX : max n m = N := by
+    calc
+      max n m = max (Y.level α) (Y.level β) := by
+        simpa [n, m] using congrArg₂ max (hlevel α) (hlevel β)
+      _ = N := rfl
+  let eα := congrArg η.level (hlevel α)
+  let eβ := congrArg η.level (hlevel β)
+  let T := transitionTo ξ hα
+  let H := T ≫ X.pointInclusion (f.obj α)
+  let htop : ξ.level N ⟶ ξ.level (max n m) := eqToHom (congrArg ξ.level hmaxX.symm)
+  let wX := X.toBasedFunctor.w_obj (f.obj α)
+  let gbase := eqToHom wX ≫ g.hom
+  let : Category ((restrictedCoyoneda ξ.base).Elements) :=
+    (restrictedRepresentable ξ.base).category
+  let : Category ((restrictedCoyoneda η.base).Elements) :=
+    (restrictedRepresentable η.base).category
+  let αE : (restrictedCoyoneda η.base).Elements := α
+  let βE : (restrictedCoyoneda η.base).Elements := β
+  let gE : αE ⟶ βE := g
+  let αX : (restrictedCoyoneda ξ.base).Elements := f.obj α
+  let βX : (restrictedCoyoneda ξ.base).Elements := f.obj β
+  let gX : αX ⟶ βX := f.map g
+  let iXα := X.pointInclusion αX
+  let iXβ := X.pointInclusion βX
+  let iYα := Y.pointInclusion αE
+  let iYβ := Y.pointInclusion βE
+  let Yg := Y.toBasedFunctor.map gE
+  have hHlift : p.IsHomLift (p.map H) H := by
+    apply IsHomLift.of_fac' p _ _ rfl rfl
+    simp
+  let := isStronglyCocartesian_of_isCofiberedInGroupoids hp (p.map H) H hHlift
+  have hXmap : p.IsHomLift g.hom (X.toBasedFunctor.map (f.map g)) :=
+    @BasedFunctor.preserves_isHomLift _ _ _ _ X.toBasedFunctor _ _ _ _ g.hom (f.map g)
+      (IsHomLift.of_fac (restrictedRepresentable ξ.base).p _ _ rfl rfl rfl)
+  have hYmap : p.IsHomLift g.hom (Y.toBasedFunctor.map g) :=
+    @BasedFunctor.preserves_isHomLift _ _ _ _ Y.toBasedFunctor _ _ _ _ g.hom g
+      (IsHomLift.of_fac (restrictedRepresentable η.base).p _ _ rfl rfl rfl)
+  have hrightG : p.IsHomLift gbase (X.toBasedFunctor.map (f.map g) ≫ t β) := by
+    have := ht_lift β
+    have := IsHomLift.comp p g.hom (𝟙 β.obj) (X.toBasedFunctor.map (f.map g)) (t β)
+    rw [Category.comp_id] at this
+    exact (IsHomLift.lift_eqToHom_comp_iff p _ _ wX).mpr this
+  have hleftG : p.IsHomLift gbase (t α ≫ Y.toBasedFunctor.map g) := by
+    have := ht_lift α
+    have := IsHomLift.comp p (𝟙 α.obj) g.hom (t α) (Y.toBasedFunctor.map g)
+    rw [Category.id_comp] at this
+    exact (IsHomLift.lift_eqToHom_comp_iff p _ _ wX).mpr this
+  have hEq : T ≫ X.pointInclusion (f.obj α) ≫ X.toBasedFunctor.map (f.map g) ≫ t β =
+      T ≫ X.pointInclusion (f.obj α) ≫ t α ≫ Y.toBasedFunctor.map g := by
+    let Tβ := transitionTo ξ hβ
+    let U := transitionTo η hYα
+    let Uβ := transitionTo η hYβ
+    calc
+      T ≫ X.pointInclusion (f.obj α) ≫ X.toBasedFunctor.map (f.map g) ≫ t β =
+          Tβ ≫ X.pointInclusion (f.obj β) ≫ t β := by
+            have hx := X.map_pointInclusion gX
+            have hprefixα : htop ≫ transitionTo ξ (Nat.le_max_left n m) = T :=
+              transitionTo_top_cast ξ hmaxX (Nat.le_max_left n m) hα
+            have hprefixβ : htop ≫ transitionTo ξ (Nat.le_max_right n m) = Tβ :=
+              transitionTo_top_cast ξ hmaxX (Nat.le_max_right n m) hβ
+            calc
+              T ≫ X.pointInclusion (f.obj α) ≫ X.toBasedFunctor.map (f.map g) ≫ t β =
+                  htop ≫ transitionTo ξ (Nat.le_max_left n m) ≫
+                    X.pointInclusion (f.obj α) ≫ X.toBasedFunctor.map (f.map g) ≫ t β := by
+                      simpa [Category.assoc] using congrArg
+                        (fun q => q ≫ X.pointInclusion (f.obj α) ≫
+                          X.toBasedFunctor.map (f.map g) ≫ t β) hprefixα.symm
+              _ = htop ≫ transitionTo ξ (Nat.le_max_right n m) ≫
+                    X.pointInclusion (f.obj β) ≫ t β := by
+                      simpa [αX, βX, gX, restrictedRepresentable] using
+                        congrArg (fun q => htop ≫ q ≫ t β) hx
+              _ = Tβ ≫ X.pointInclusion (f.obj β) ≫ t β := by
+                      simpa [Category.assoc] using congrArg
+                        (fun q => q ≫ X.pointInclusion (f.obj β) ≫ t β) hprefixβ
+      _ = Tβ ≫ a.app m ≫ eqToHom eβ ≫ iYβ := by
+            simpa [Category.assoc] using congrArg (fun q => Tβ ≫ q) (ht_fac β)
+      _ = a.app N ≫ Uβ ≫ iYβ := transitionTo_comp_app_eqToHom a (hlevel β) hβ hYβ iYβ
+      _ = a.app N ≫ U ≫ iYα ≫ Yg := by
+            have hmap' : U ≫ iYα ≫ Yg = Uβ ≫ iYβ := by
+              simpa [U, Uβ, iYα, iYβ, Yg, hYα, hYβ] using Y.map_pointInclusion gE
+            exact congrArg (fun q => a.app N ≫ q) hmap'.symm
+      _ = T ≫ a.app n ≫ eqToHom eα ≫ iYα ≫ Yg :=
+            (transitionTo_comp_app_eqToHom a (hlevel α) hα hYα (iYα ≫ Yg)).symm
+      _ = T ≫ iXα ≫ t α ≫ Yg := by
+            simpa [Category.assoc, T, hα, n] using
+              congrArg (fun q => T ≫ q ≫ Yg) (ht_fac α).symm
+  let := hrightG
+  let := hleftG
+  exact Functor.IsStronglyCocartesian.ext p (p.map H) H gbase (by simpa [H] using hEq)
+
+private theorem associatedMorphism_map_of_struct
+    (hp : IsCofiberedInGroupoids p) {ξ η : FormalObject p} (a : ξ ⟶ η)
+    {pushforwards : ChosenPushforwards p}
+    (X : AssociatedMorphism ξ pushforwards) (Y : AssociatedMorphism η pushforwards) :
+    let f := restrictedRepresentableMap a.base
+    ∃ τ : BasedFunctor.comp f X.toBasedFunctor ≅ Y.toBasedFunctor,
+      ∀ α, ∃ h : X.level (f.obj α) = Y.level α,
+        X.pointInclusion (f.obj α) ≫ τ.hom.app α =
+          a.app (X.level (f.obj α)) ≫
+            eqToHom (congrArg η.level h) ≫ Y.pointInclusion α := by
+  dsimp only
+  let f := restrictedRepresentableMap a.base
+  let ni : (BasedFunctor.comp f X.toBasedFunctor).toFunctor ≅ Y.toBasedFunctor.toFunctor :=
+    NatIso.ofComponents
+      (fun α ↦ verticalIso hp (associatedMorphism_map_hom hp a X Y α)
+        (associatedMorphism_map_hom_lift hp a X Y α))
+      (fun g ↦ associatedMorphism_map_naturality hp a X Y g)
+  let τ : BasedFunctor.comp f X.toBasedFunctor ≅ Y.toBasedFunctor :=
+    BasedNatIso.mkNatIso ni (fun α ↦ associatedMorphism_map_hom_lift hp a X Y α)
+  exact ⟨τ, fun α ↦ ⟨associatedMorphism_map_level a X Y α,
+    associatedMorphism_map_hom_fac hp a X Y α⟩⟩
 
 /-- A morphism of formal objects gives the canonical 2-cell between the
 associated morphisms of restricted representable categories. Its component
@@ -203,211 +446,9 @@ public theorem associatedMorphism_map
       ∀ α, ∃ h : X.level (f.obj α) = Y.level α,
         X.pointInclusion (f.obj α) ≫ τ.hom.app α =
           a.app (X.level (f.obj α)) ≫
-            eqToHom (congrArg η.level h) ≫ Y.pointInclusion α := by
-  classical
-  dsimp only
-  let f := restrictedRepresentableMap a.base
-  let X := associatedMorphism hp ξ pushforwards
-  let Y := associatedMorphism hp η pushforwards
-  change ∃ τ : BasedFunctor.comp f X.toBasedFunctor ≅ Y.toBasedFunctor,
-    ∀ α, ∃ h : X.level (f.obj α) = Y.level α,
-      X.pointInclusion (f.obj α) ≫ τ.hom.app α =
-        a.app (X.level (f.obj α)) ≫
-          eqToHom (congrArg η.level h) ≫ Y.pointInclusion α
-  have hlevel (α : (restrictedCoyoneda η.base).Elements) :
-      X.level (f.obj α) = Y.level α := by
-    apply Nat.le_antisymm
-    · exact (X.factor_spec (f.obj α)).2.1 _ (Y.factor_spec α).1
-    · exact (Y.factor_spec α).2.1 _ (X.factor_spec (f.obj α)).1
-  have htarget (α : (restrictedCoyoneda η.base).Elements) :
-      p.IsHomLift (X.factor (f.obj α))
-        (a.app (X.level (f.obj α)) ≫ eqToHom (congrArg η.level (hlevel α)) ≫
-          Y.pointInclusion α) := by
-    have hX := (X.factor_spec (f.obj α)).2.2
-    have hY := (Y.factor_spec α).2.2
-    change (X.factor (f.obj α)).hom.comp
-        (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base (X.level (f.obj α)))) =
-      α.val.hom.comp a.base.hom at hX
-    have hfactor :=
-      formalFactor_comp a (X.factor (f.obj α)) (Y.factor α) (hlevel α) hX hY
-    have hfirst : p.IsHomLift
-        (AdicTruncation.map a.base (X.level (f.obj α)) ≫
-          eqToHom (congrArg (AdicTruncation.obj η.base) (hlevel α)))
-        (a.app (X.level (f.obj α)) ≫ eqToHom (congrArg η.level (hlevel α))) := by
-      let : p.IsHomLift (AdicTruncation.map a.base (X.level (f.obj α)))
-          (a.app (X.level (f.obj α))) := by
-        change p.IsHomLift ((AdicTruncation.functor (X.level (f.obj α))).map a.base)
-          (a.app (X.level (f.obj α)))
-        exact a.app_lift (X.level (f.obj α))
-      let := formalLevel_cast_lift (p := p) (η := η) (hlevel α)
-      exact IsHomLift.comp p _ _ _ _
-    have hcomp : p.IsHomLift
-        ((AdicTruncation.map a.base (X.level (f.obj α)) ≫
-          eqToHom (congrArg (AdicTruncation.obj η.base) (hlevel α))) ≫ Y.factor α)
-        ((a.app (X.level (f.obj α)) ≫ eqToHom (congrArg η.level (hlevel α))) ≫
-          Y.pointInclusion α) := by
-      let := hfirst
-      let := associatedPointInclusion_lift pushforwards Y α
-      exact IsHomLift.comp p
-        (AdicTruncation.map a.base (X.level (f.obj α)) ≫
-          eqToHom (congrArg (AdicTruncation.obj η.base) (hlevel α)))
-        (Y.factor α)
-        (a.app (X.level (f.obj α)) ≫ eqToHom (congrArg η.level (hlevel α)))
-        (Y.pointInclusion α)
-    rw [← hfactor]
-    exact (Category.assoc (a.app (X.level (f.obj α)))
-      (eqToHom (congrArg η.level (hlevel α))) (Y.pointInclusion α)) ▸ hcomp
-  -- `t` is given as a single application rather than by a tactic block, so that `dsimp only`
-  -- below exposes `IsStronglyCocartesian.map` and its `IsHomLift` instance and `fac` lemma
-  -- apply directly.
-  let t : ∀ α : (restrictedCoyoneda η.base).Elements,
-      X.toBasedFunctor.obj (f.obj α) ⟶ Y.toBasedFunctor.obj α := fun α =>
-    have := associatedPointInclusion_stronglyCocartesian hp pushforwards X (f.obj α)
-    have := htarget α
-    Functor.IsStronglyCocartesian.map p (X.factor (f.obj α))
-      (X.pointInclusion (f.obj α)) (g := 𝟙 (f.obj α).obj)
-      (f' := X.factor (f.obj α)) (by simp)
-      (a.app (X.level (f.obj α)) ≫ eqToHom (congrArg η.level (hlevel α)) ≫
-        Y.pointInclusion α)
-  have ht_lift (α : (restrictedCoyoneda η.base).Elements) :
-      p.IsHomLift (𝟙 α.obj) (t α) := by
-    -- `t α` lies over the identity of `(f.obj α).1`, which is the identity of `α.1` only
-    -- after unfolding `f`; stating the goal that way lets the `map` instance apply.
-    change p.IsHomLift (𝟙 (f.obj α).obj) (t α)
-    dsimp only [t]
-    infer_instance
-  have ht_fac (α : (restrictedCoyoneda η.base).Elements) :
-      X.pointInclusion (f.obj α) ≫ t α =
-        a.app (X.level (f.obj α)) ≫
-          eqToHom (congrArg η.level (hlevel α)) ≫ Y.pointInclusion α := by
-    dsimp only [t]
-    have := associatedPointInclusion_stronglyCocartesian hp pushforwards X (f.obj α)
-    have := htarget α
-    simp [Functor.IsStronglyCocartesian.fac]
-  let ni : (BasedFunctor.comp f X.toBasedFunctor).toFunctor ≅ Y.toBasedFunctor.toFunctor :=
-    NatIso.ofComponents (fun α ↦ verticalIso hp (t α) (ht_lift α)) (by
-      intro α β g
-      change X.toBasedFunctor.map (f.map g) ≫ t β =
-        t α ≫ Y.toBasedFunctor.map g
-      let n := X.level (f.obj α)
-      let m := X.level (f.obj β)
-      let N := max (Y.level α) (Y.level β)
-      let hYα : Y.level α ≤ N := Nat.le_max_left _ _
-      let hYβ : Y.level β ≤ N := Nat.le_max_right _ _
-      have hα : n ≤ N := by dsimp [n]; rw [hlevel α]; exact hYα
-      have hβ : m ≤ N := by dsimp [m]; rw [hlevel β]; exact hYβ
-      have hmaxX : max n m = N := by
-        calc
-          max n m = max (Y.level α) (Y.level β) := by
-            simpa [n, m] using congrArg₂ max (hlevel α) (hlevel β)
-          _ = N := rfl
-      let eα := congrArg η.level (hlevel α)
-      let eβ := congrArg η.level (hlevel β)
-      let T := transitionTo ξ hα
-      let H := T ≫ X.pointInclusion (f.obj α)
-      let htop : ξ.level N ⟶ ξ.level (max n m) :=
-        eqToHom (congrArg ξ.level hmaxX.symm)
-      let wX := X.toBasedFunctor.w_obj (f.obj α)
-      let gbase := eqToHom wX ≫ g.hom
-      let : Category ((restrictedCoyoneda ξ.base).Elements) :=
-        (restrictedRepresentable ξ.base).category
-      let : Category ((restrictedCoyoneda η.base).Elements) :=
-        (restrictedRepresentable η.base).category
-      let αE : (restrictedCoyoneda η.base).Elements := α
-      let βE : (restrictedCoyoneda η.base).Elements := β
-      let gE : αE ⟶ βE := g
-      let αX : (restrictedCoyoneda ξ.base).Elements := f.obj α
-      let βX : (restrictedCoyoneda ξ.base).Elements := f.obj β
-      let gX : αX ⟶ βX := f.map g
-      let iXα := X.pointInclusion αX
-      let iXβ := X.pointInclusion βX
-      let iYα := Y.pointInclusion αE
-      let iYβ := Y.pointInclusion βE
-      let Yg := Y.toBasedFunctor.map gE
-      have hHlift : p.IsHomLift (p.map H) H := by
-        apply IsHomLift.of_fac' p _ _ rfl rfl
-        simp
-      let := isStronglyCocartesian_of_isCofiberedInGroupoids hp (p.map H) H hHlift
-      have hXmap : p.IsHomLift g.hom (X.toBasedFunctor.map (f.map g)) :=
-        @BasedFunctor.preserves_isHomLift _ _ _ _ X.toBasedFunctor _ _ _ _ g.hom (f.map g)
-          (IsHomLift.of_fac (restrictedRepresentable ξ.base).p _ _ rfl rfl rfl)
-      have hYmap : p.IsHomLift g.hom (Y.toBasedFunctor.map g) :=
-        @BasedFunctor.preserves_isHomLift _ _ _ _ Y.toBasedFunctor _ _ _ _ g.hom g
-          (IsHomLift.of_fac (restrictedRepresentable η.base).p _ _ rfl rfl rfl)
-      have hrightG : p.IsHomLift gbase (X.toBasedFunctor.map (f.map g) ≫ t β) := by
-        have := ht_lift β
-        have := IsHomLift.comp p g.hom (𝟙 β.obj) (X.toBasedFunctor.map (f.map g)) (t β)
-        rw [Category.comp_id] at this
-        exact (IsHomLift.lift_eqToHom_comp_iff p _ _ wX).mpr this
-      have hleftG : p.IsHomLift gbase (t α ≫ Y.toBasedFunctor.map g) := by
-        have := ht_lift α
-        have := IsHomLift.comp p (𝟙 α.obj) g.hom (t α) (Y.toBasedFunctor.map g)
-        rw [Category.id_comp] at this
-        exact (IsHomLift.lift_eqToHom_comp_iff p _ _ wX).mpr this
-      have hEq : T ≫ X.pointInclusion (f.obj α) ≫
-            X.toBasedFunctor.map (f.map g) ≫ t β =
-          T ≫ X.pointInclusion (f.obj α) ≫ t α ≫
-            Y.toBasedFunctor.map g := by
-        let Tβ := transitionTo ξ hβ
-        let U := transitionTo η hYα
-        let Uβ := transitionTo η hYβ
-        calc
-          T ≫ X.pointInclusion (f.obj α) ≫
-              X.toBasedFunctor.map (f.map g) ≫ t β =
-              Tβ ≫ X.pointInclusion (f.obj β) ≫ t β := by
-                have hx := X.map_pointInclusion gX
-                have hprefixα : htop ≫ transitionTo ξ (Nat.le_max_left n m) = T :=
-                  transitionTo_top_cast ξ hmaxX (Nat.le_max_left n m) hα
-                have hprefixβ : htop ≫ transitionTo ξ (Nat.le_max_right n m) = Tβ :=
-                  transitionTo_top_cast ξ hmaxX (Nat.le_max_right n m) hβ
-                calc
-                  T ≫ X.pointInclusion (f.obj α) ≫
-                      X.toBasedFunctor.map (f.map g) ≫ t β =
-                      htop ≫ transitionTo ξ (Nat.le_max_left n m) ≫
-                        X.pointInclusion (f.obj α) ≫
-                        X.toBasedFunctor.map (f.map g) ≫ t β := by
-                          simpa [Category.assoc] using congrArg
-                            (fun q => q ≫ X.pointInclusion (f.obj α) ≫
-                              X.toBasedFunctor.map (f.map g) ≫ t β)
-                            hprefixα.symm
-                  _ = htop ≫ transitionTo ξ (Nat.le_max_right n m) ≫
-                        X.pointInclusion (f.obj β) ≫ t β := by
-                          simpa [αX, βX, gX, restrictedRepresentable] using
-                            congrArg (fun q => htop ≫ q ≫ t β) hx
-                  _ = Tβ ≫ X.pointInclusion (f.obj β) ≫ t β := by
-                          simpa [Category.assoc] using congrArg
-                            (fun q => q ≫ X.pointInclusion (f.obj β) ≫ t β)
-                            hprefixβ
-          _ = Tβ ≫ a.app m ≫ eqToHom eβ ≫ iYβ := by
-                simpa [Category.assoc] using
-                  congrArg (fun q => Tβ ≫ q) (ht_fac β)
-          _ = a.app N ≫ Uβ ≫ iYβ := transitionTo_comp_app_eqToHom a (hlevel β) hβ hYβ iYβ
-          _ = a.app N ≫ U ≫ iYα ≫ Yg := by
-                have hmap' : U ≫ iYα ≫ Yg = Uβ ≫ iYβ := by
-                  simpa [U, Uβ, iYα, iYβ, Yg, hYα, hYβ] using
-                    Y.map_pointInclusion gE
-                exact congrArg (fun q => a.app N ≫ q) hmap'.symm
-          _ = T ≫ a.app n ≫ eqToHom eα ≫ iYα ≫ Yg :=
-                (transitionTo_comp_app_eqToHom a (hlevel α) hα hYα (iYα ≫ Yg)).symm
-          _ = T ≫ iXα ≫ t α ≫ Yg := by
-                simpa [Category.assoc, T, hα, n] using
-                  congrArg (fun q => T ≫ q ≫ Yg)
-                    (ht_fac α).symm
-      let := hrightG
-      let := hleftG
-      exact Functor.IsStronglyCocartesian.ext p (p.map H) H gbase
-        (by simpa [H] using hEq)
-      )
-  let τ : BasedFunctor.comp f X.toBasedFunctor ≅ Y.toBasedFunctor :=
-    BasedNatIso.mkNatIso ni (fun α ↦ by
-      exact ht_lift α)
-  refine ⟨τ, ?_⟩
-  intro α
-  refine ⟨hlevel α, ?_⟩
-  change X.pointInclusion (f.obj α) ≫ ni.hom.app α =
-    a.app (X.level (f.obj α)) ≫
-      eqToHom (congrArg η.level (hlevel α)) ≫ Y.pointInclusion α
-  exact ht_fac α
+            eqToHom (congrArg η.level h) ≫ Y.pointInclusion α :=
+  associatedMorphism_map_of_struct hp a
+    (associatedMorphism hp ξ pushforwards) (associatedMorphism hp η pushforwards)
 
 /-- The commuting square with the level map determines the canonical
 Yoneda 2-cell uniquely. -/

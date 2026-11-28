@@ -104,7 +104,6 @@ variable (R S A T : Type*) [CommRing R] [CommRing S] [CommRing A] [CommRing T]
   [IsScalarTower R S A] [IsScalarTower R S T] [IsScalarTower R A T]
   [IsScalarTower S A T]
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma h1Cotangent_delta_naturality (x : H1Cotangent S T) :
     H1Cotangent.δ R A T (H1Cotangent.map S A T T x) =
       ((mapBaseChange R S A).baseChange T)
@@ -138,9 +137,10 @@ private lemma h1Cotangent_delta_naturality (x : H1Cotangent S T) :
     (Extension.H1Cotangent.map f.toExtensionHom ⟨Extension.Cotangent.mk y, hx⟩) =
       g (Generators.H1Cotangent.δ P (Generators.self R S) ⟨Extension.Cotangent.mk y, hx⟩)
   change Generators.H1Cotangent.δ Q (Generators.self R A) ⟨_, _⟩ = _
-  simp only [LinearMap.domRestrict_apply, Extension.Cotangent.map_mk,
-    Generators.H1Cotangent.δ_eq_δAux]
-  exact haux y.val
+  simp only [LinearMap.domRestrict_apply, Extension.Cotangent.map_mk]
+  exact (Generators.H1Cotangent.δ_eq_δAux Q (Generators.self R A) _ _).trans
+    ((haux y.val).trans
+      (congrArg g (Generators.H1Cotangent.δ_eq_δAux P (Generators.self R S) y hx).symm))
 
 private lemma h1Cotangent_delta_injective [Subsingleton (H1Cotangent R T)] :
     Function.Injective (H1Cotangent.δ R S T) := by
@@ -330,7 +330,6 @@ private lemma finrank_h1Cotangent_residueField
   (h1CotangentResidueFieldEquiv A).finrank_eq.trans
     (spanFinrank_maximalIdeal_eq_finrank_cotangentSpace A).symm
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma h1Cotangent_delta_naturality_base
     (R R' S T : Type*) [CommRing R] [CommRing R'] [CommRing S] [CommRing T]
     [Algebra R R'] [Algebra R S] [Algebra R T] [Algebra R' S] [Algebra R' T]
@@ -351,7 +350,8 @@ private lemma h1Cotangent_delta_naturality_base
   obtain ⟨x, hx⟩ := x
   obtain ⟨y, rfl⟩ := Extension.Cotangent.mk_surjective x
   change Generators.H1Cotangent.δ Q (Generators.self R' S) ⟨_, _⟩ = _
-  simp only [H1Cotangent.δ, Q, Generators.H1Cotangent.δ_eq_δAux]
+  simp only [H1Cotangent.δ, Q]
+  erw [Generators.H1Cotangent.δ_eq_δAux, Generators.H1Cotangent.δ_eq_δAux]
   exact haux y.val
 
 open IsLocalRing in
@@ -482,7 +482,6 @@ private lemma lTensor_exact_of_flat_cokernel
   rw [hg, LinearMap.lTensor_comp]
   exact (lTensor_exact T hfg' g.surjective_rangeRestrict).comp_injective _ hj (map_zero _)
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma h1Cotangent_delta_naturality_square
     (R S A T B : Type*) [CommRing R] [CommRing S] [CommRing A] [CommRing T] [CommRing B]
     [Algebra R S] [Algebra R A] [Algebra R T] [Algebra R B]
@@ -536,9 +535,11 @@ private lemma h1Cotangent_delta_naturality_square
     (Extension.H1Cotangent.map f.toExtensionHom ⟨Extension.Cotangent.mk y, hx⟩) =
       g (t (Generators.H1Cotangent.δ P (Generators.self R S) ⟨Extension.Cotangent.mk y, hx⟩))
   change Generators.H1Cotangent.δ Q (Generators.self R A) ⟨_, _⟩ = _
-  simp only [LinearMap.domRestrict_apply, Extension.Cotangent.map_mk,
-    Generators.H1Cotangent.δ_eq_δAux]
-  exact haux y.val
+  simp only [LinearMap.domRestrict_apply, Extension.Cotangent.map_mk]
+  exact (Generators.H1Cotangent.δ_eq_δAux Q (Generators.self R A) _ _).trans
+    ((haux y.val).trans
+      (congrArg (fun w ↦ g (t w))
+        (Generators.H1Cotangent.δ_eq_δAux P (Generators.self R S) y hx).symm))
 
 private lemma isBaseChange_h1Cotangent_tensorProduct
     (k L A : Type*) [CommRing k] [CommRing L] [CommRing A] [Algebra k L] [Algebra k A]
@@ -785,9 +786,67 @@ private lemma isPurelyInseparable_of_first_root_extension
   change algebraMap k E a = (x : E) ^ (p ^ 1)
   simpa only [pow_one] using ha
 
-set_option maxHeartbeats 1500000 in
--- The proof builds a tower of tensor-product base changes over the residue field of `A ⊗[k] L`,
--- whose elaboration exceeds the default heartbeat budget.
+open IsLocalRing in
+private lemma eq_zero_of_first_root_extension
+    (p : ℕ) [Fact p.Prime] (k : Type u) (A : Type v) (L : Type u)
+    [Field k] [CharP k p] [CommRing A] [Algebra k A] [IsRegularLocalRing A]
+    [Algebra (ZMod p) k] [Algebra (ZMod p) A] [IsScalarTower (ZMod p) k A]
+    [Field L] [Algebra k L] [Module.Finite k L] [IsPurelyInseparable k L]
+    [IsRegularRing (A ⊗[k] L)]
+    (u : ResidueField A ⊗[k] Ω[k⁄ZMod p])
+    (hu : (((mapBaseChange (ZMod p) k A).baseChange (ResidueField A)).comp
+      (AlgebraTensorModule.cancelBaseChange k A (ResidueField A) (ResidueField A)
+        Ω[k⁄ZMod p]).symm.toLinearMap) u = 0)
+    (c : k →₀ ResidueField A)
+    (hc : c.sum (fun a r ↦ r • ((1 : ResidueField A) ⊗ₜ[k] D (ZMod p) k a)) = u)
+    (hroots : ∀ a ∈ c.support, ∃ b : L, b ^ p = algebraMap k L a) :
+    u = 0 := by
+  let R := ZMod p
+  let K := ResidueField A
+  let cA := AlgebraTensorModule.cancelBaseChange k A K K Ω[k⁄R]
+  let f := ((mapBaseChange R k A).baseChange K).comp cA.symm.toLinearMap
+  let B := A ⊗[k] L
+  have : IsLocalRing B := isLocalRing_tensorProduct_of_isPurelyInseparable k A L
+  have : IsLocalHom (algebraMap A B) := Stacks.LocalHom.isLocalHom_of_isIntegral A B
+  let : Algebra L B := Algebra.TensorProduct.rightAlgebra
+  let : Algebra R L := ((algebraMap k L).comp (algebraMap R k)).toAlgebra
+  have : IsScalarTower R k L := IsScalarTower.of_algebraMap_eq' rfl
+  have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
+  let T := ResidueField B
+  have : FaithfulSMul K T :=
+    (faithfulSMul_iff_algebraMap_injective K T).mpr (algebraMap K T).injective
+  let t : (K ⊗[k] Ω[k⁄R]) →ₗ[K] T ⊗[k] Ω[k⁄R] :=
+    (AlgebraTensorModule.cancelBaseChange k K T T Ω[k⁄R]).toLinearMap.restrictScalars K ∘ₗ
+      TensorProduct.mk K T (K ⊗[k] Ω[k⁄R]) 1
+  have ht : Function.Injective t :=
+    (AlgebraTensorModule.cancelBaseChange k K T T Ω[k⁄R]).injective.comp
+      (Module.Flat.tensorProduct_mk_injective K (K ⊗[k] Ω[k⁄R]) T)
+  let fT := ((mapBaseChange R k A).baseChange T).comp
+    (AlgebraTensorModule.cancelBaseChange k A T T Ω[k⁄R]).symm.toLinearMap
+  let gT := ((mapBaseChange R k L).baseChange T).comp
+    (AlgebraTensorModule.cancelBaseChange k L T T Ω[k⁄R]).symm.toLinearMap
+  have hv : fT (t u) = 0 := by
+    have hcomm : ∀ x, fT (t x) =
+        (AlgebraTensorModule.cancelBaseChange A K T T Ω[A⁄R]) (1 ⊗ₜ[K] f x) := by
+      intro x
+      induction x with
+      | tmul a z => simp [t, fT, f, cA]
+      | add x y hx hy => simpa [tmul_add] using congrArg₂ (· + ·) hx hy
+    rw [hcomm, hu, tmul_zero, map_zero]
+  have hw : gT (t u) = 0 := by
+    rw [← hc]
+    simp only [Finsupp.sum, smul_tmul', smul_eq_mul, mul_one, map_sum]
+    apply Finset.sum_eq_zero
+    intro a ha
+    obtain ⟨b, hb⟩ := hroots a ha
+    have hD : D R L (algebraMap k L a) = 0 := by
+      rw [← hb, Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul L, CharP.cast_eq_zero,
+        zero_smul]
+    simp [t, gT, R, hD]
+  have hz : t u = 0 :=
+    eq_zero_of_mapBaseChange_eq_zero_of_regular_tensorProduct R k A L (t u) hv hw
+  exact ht (hz.trans (map_zero t).symm)
+
 open IsLocalRing in
 private lemma injective_mapBaseChange_of_first_root_baseChange
     (p : ℕ) [Fact p.Prime] (k : Type u) (A : Type v)
@@ -820,47 +879,7 @@ private lemma injective_mapBaseChange_of_first_root_baseChange
     have : FiniteDimensional k L := hLfin
     have : IsPurelyInseparable k L := isPurelyInseparable_of_first_root_extension p k _ L hLroot
     have : IsRegularRing (A ⊗[k] L) := hreg L hLfin hLroot
-    let B := A ⊗[k] L
-    have : IsLocalRing B := isLocalRing_tensorProduct_of_isPurelyInseparable k A L
-    have : IsLocalHom (algebraMap A B) := Stacks.LocalHom.isLocalHom_of_isIntegral A B
-    let : Algebra L B := Algebra.TensorProduct.rightAlgebra
-    let : Algebra R L := ((algebraMap k L).comp (algebraMap R k)).toAlgebra
-    have : IsScalarTower R k L := IsScalarTower.of_algebraMap_eq' rfl
-    have : CharP L p := charP_of_injective_algebraMap (algebraMap k L).injective p
-    let T := ResidueField B
-    have : FaithfulSMul K T :=
-      (faithfulSMul_iff_algebraMap_injective K T).mpr (algebraMap K T).injective
-    let t : (K ⊗[k] Ω[k⁄R]) →ₗ[K] T ⊗[k] Ω[k⁄R] :=
-      (AlgebraTensorModule.cancelBaseChange k K T T Ω[k⁄R]).toLinearMap.restrictScalars K ∘ₗ
-        TensorProduct.mk K T (K ⊗[k] Ω[k⁄R]) 1
-    have ht : Function.Injective t :=
-      (AlgebraTensorModule.cancelBaseChange k K T T Ω[k⁄R]).injective.comp
-        (Module.Flat.tensorProduct_mk_injective K (K ⊗[k] Ω[k⁄R]) T)
-    let fT := ((mapBaseChange R k A).baseChange T).comp
-      (AlgebraTensorModule.cancelBaseChange k A T T Ω[k⁄R]).symm.toLinearMap
-    let gT := ((mapBaseChange R k L).baseChange T).comp
-      (AlgebraTensorModule.cancelBaseChange k L T T Ω[k⁄R]).symm.toLinearMap
-    have hv : fT (t u) = 0 := by
-      have hcomm : ∀ x, fT (t x) =
-          (AlgebraTensorModule.cancelBaseChange A K T T Ω[A⁄R]) (1 ⊗ₜ[K] f x) := by
-        intro x
-        induction x with
-        | tmul a z => simp [t, fT, f, cA]
-        | add x y hx hy => simpa [tmul_add] using congrArg₂ (· + ·) hx hy
-      rw [hcomm, hu, tmul_zero, map_zero]
-    have hw : gT (t u) = 0 := by
-      rw [← hc]
-      simp only [Finsupp.sum, smul_tmul', smul_eq_mul, mul_one, map_sum]
-      apply Finset.sum_eq_zero
-      intro a ha
-      obtain ⟨b, hb⟩ := hroots a ha
-      have hD : D R L (algebraMap k L a) = 0 := by
-        rw [← hb, Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul L, CharP.cast_eq_zero,
-          zero_smul]
-      simp [t, gT, hD]
-    have hz : t u = 0 :=
-      eq_zero_of_mapBaseChange_eq_zero_of_regular_tensorProduct R k A L (t u) hv hw
-    exact ht (hz.trans (map_zero t).symm)
+    exact eq_zero_of_first_root_extension p k A L u hu c hc hroots
   intro x y hxy
   apply cA.injective
   apply hf

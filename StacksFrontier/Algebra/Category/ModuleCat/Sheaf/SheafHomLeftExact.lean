@@ -338,8 +338,6 @@ private theorem epi_over {A B : SheafOfModules.{v} (structureSheaf Rc)} (f : A �
     unfold SheafOfModules.overFunctor; infer_instance
   exact (SheafOfModules.overFunctor (structureSheaf Rc) U).map_epi f
 
-set_option maxHeartbeats 1000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- Left exactness of `SheafHom` in the first argument. Given an exact sequence
 `F₂ --α--> F₁ --β--> F → 0` of `O_X`-modules (encoded as the exact `ComposableArrows`
 `F₂ → F₁ → F → 0`, whose final node forces `β` epi), and internal homs `SheafHom(F,G)`,
@@ -391,18 +389,17 @@ theorem sheafHom_leftExact_fst
       exact fun φ hφ => ⟨_, (CokernelCofork.IsColimit.desc' hcfork φ hφ).property⟩
     rw [ShortComplex.moduleCat_exact_iff]
     intro x₂ hx₂
-    set φ := HF₁.sectionsEquiv U.unop x₂ with hφdef
+    let φ := HF₁.sectionsEquiv U.unop x₂
     have hαφ : α.over U.unop ≫ φ = 0 := by
-      rw [hφdef, ← hmα U.unop x₂, show mα.val.app (op U.unop) x₂ = 0 from hx₂, map_zero]
+      dsimp only [φ]
+      rw [← hmα U.unop x₂, show mα.val.app (op U.unop) x₂ = 0 from hx₂, map_zero]
     obtain ⟨ψ, hψ⟩ := factor φ hαφ
     refine ⟨(HF.sectionsEquiv U.unop).symm ψ, ?_⟩
     apply (HF₁.sectionsEquiv U.unop).injective
     change HF₁.sectionsEquiv U.unop (mβ.val.app (op U.unop) ((HF.sectionsEquiv U.unop).symm ψ))
       = HF₁.sectionsEquiv U.unop x₂
-    rw [hmβ U.unop ((HF.sectionsEquiv U.unop).symm ψ), AddEquiv.apply_symm_apply, hψ, hφdef]
+    rw [hmβ U.unop ((HF.sectionsEquiv U.unop).symm ψ), AddEquiv.apply_symm_apply, hψ]
 
-set_option maxHeartbeats 1000000 in
--- this proof's elaboration needs more than the default heartbeat budget
 /-- Left exactness of `SheafHom` in the second argument. Given an exact sequence
 `0 → G --u--> G₁ --v--> G₂` of `O_X`-modules (encoded as the exact `ComposableArrows`
 `0 → G → G₁ → G₂`, whose first node forces `u` mono), and internal homs `SheafHom(F,G)`,
@@ -455,13 +452,14 @@ theorem sheafHom_leftExact_snd
       exact fun φ hφ => ⟨_, (KernelFork.IsLimit.lift' hfork φ hφ).property⟩
     rw [ShortComplex.moduleCat_exact_iff]
     intro x₂ hx₂
-    set φ := HG₁.sectionsEquiv U.unop x₂ with hφdef
+    let φ := HG₁.sectionsEquiv U.unop x₂
     have hvφ : φ ≫ v.over U.unop = 0 := by
-      rw [hφdef, ← hmv U.unop x₂, show mv.val.app (op U.unop) x₂ = 0 from hx₂, map_zero]
+      dsimp only [φ]
+      rw [← hmv U.unop x₂, show mv.val.app (op U.unop) x₂ = 0 from hx₂, map_zero]
     obtain ⟨ψ, hψ⟩ := factor φ hvφ
     refine ⟨(HG.sectionsEquiv U.unop).symm ψ, ?_⟩
     apply (HG₁.sectionsEquiv U.unop).injective
     change HG₁.sectionsEquiv U.unop (mu.val.app (op U.unop) ((HG.sectionsEquiv U.unop).symm ψ))
       = HG₁.sectionsEquiv U.unop x₂
-    rw [hmu U.unop ((HG.sectionsEquiv U.unop).symm ψ), AddEquiv.apply_symm_apply, hψ, hφdef]
+    rw [hmu U.unop ((HG.sectionsEquiv U.unop).symm ψ), AddEquiv.apply_symm_apply, hψ]
 

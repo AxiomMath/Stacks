@@ -609,8 +609,76 @@ theorem internalHom_glue
     Function.Bijective (restrictToCover O F G S) :=
   ⟨internalHom_glue_injective O F G S hG, internalHom_glue_surjective O F G S hG⟩
 
-set_option maxHeartbeats 2000000 in
--- this proof's elaboration needs more than the default heartbeat budget
+private lemma isSheaf_of_bijective_restrict
+    {C' : Type u} [Category.{v} C'] {J' : GrothendieckTopology C'}
+    (P : C'ᵒᵖ ⥤ AddCommGrpCat)
+    (r : ∀ ⦃V U : C'⦄, (V ⟶ U) → P.obj (op U) → P.obj (op V))
+    (hr : ∀ ⦃V U : C'⦄ (f : V ⟶ U) (x : P.obj (op U)), P.map f.op x = r f x)
+    (hbij : ∀ (X : C') (S : J'.Cover X),
+      Function.Bijective
+        (fun x : P.obj (op X) =>
+          (⟨fun I : S.Arrow => r I.f x, fun _ _ rel => by
+            dsimp only
+            rw [← hr, ← hr, ← hr, ← hr, ← ConcreteCategory.comp_apply,
+              ← ConcreteCategory.comp_apply, ← P.map_comp, ← P.map_comp, ← op_comp, ← op_comp,
+              rel.w]⟩ :
+            { φ : ∀ I : S.Arrow, P.obj (op I.Y) //
+              ∀ ⦃I₁ I₂ : S.Arrow⦄ (rel : I₁.Relation I₂),
+                r rel.g₁ (φ I₁) = r rel.g₂ (φ I₂) }))) :
+    Presheaf.IsSheaf J' P := by
+  rw [Presheaf.isSheaf_iff_multifork]
+  intro X S
+  have hι : ∀ (I : S.Arrow), (S.multifork P).ι I = P.map I.f.op := fun I => by
+    simp [GrothendieckTopology.Cover.multifork]
+  set glueEquiv := Equiv.ofBijective _ (hbij X S) with hge
+  have hsymm : ∀ (φ : ∀ I : S.Arrow, P.obj (op I.Y))
+      (h : ∀ ⦃I₁ I₂ : S.Arrow⦄ (rel : I₁.Relation I₂),
+        r rel.g₁ (φ I₁) = r rel.g₂ (φ I₂)) (I : S.Arrow),
+      r I.f (glueEquiv.symm ⟨φ, h⟩) = φ I := fun φ h I =>
+    congrFun (congrArg Subtype.val (glueEquiv.apply_symm_apply ⟨φ, h⟩)) I
+  have hcompat : ∀ (E : Limits.Multifork (S.index P)) (e : E.pt)
+      ⦃I₁ I₂ : S.Arrow⦄ (rel : I₁.Relation I₂),
+      r rel.g₁ ((ConcreteCategory.hom (E.ι I₁)) e) =
+        r rel.g₂ ((ConcreteCategory.hom (E.ι I₂)) e) := by
+    intro E e I₁ I₂ rel
+    rw [← hr, ← hr]
+    have hc := congrArg (fun (m : E.pt ⟶ _) => (ConcreteCategory.hom m) e)
+      (E.condition (GrothendieckTopology.Cover.Relation.mk (S := S) rel))
+    simp only [GrothendieckTopology.Cover.index_fst, GrothendieckTopology.Cover.index_snd,
+      ConcreteCategory.comp_apply] at hc
+    exact hc
+  let L : ∀ (E : Limits.Multifork (S.index P)), E.pt → P.obj (op X) :=
+    fun E e => glueEquiv.symm ⟨fun I => (ConcreteCategory.hom (E.ι I)) e, hcompat E e⟩
+  have hLrestr : ∀ (E : Limits.Multifork (S.index P)) (e : E.pt) (I : S.Arrow),
+      r I.f (L E e) = (ConcreteCategory.hom (E.ι I)) e := fun E e I =>
+    hsymm _ (hcompat E e) I
+  have hext : ∀ x y : P.obj (op X),
+      (∀ I : S.Arrow, r I.f x = r I.f y) → x = y :=
+    fun x y h => (hbij X S).injective (Subtype.ext (funext h))
+  refine ⟨Limits.Multifork.IsLimit.mk _ (fun E => ?_) (fun E i => ?_) (fun E m hm => ?_)⟩
+  · refine AddCommGrpCat.ofHom
+      { toFun := L E
+        map_zero' := hext _ _ fun I => by rw [hLrestr, map_zero, ← hr, map_zero]
+        map_add' := fun a b => hext _ _ fun I => by
+          rw [hLrestr, map_add, ← hLrestr E a I, ← hLrestr E b I, ← hr, ← hr, ← hr, map_add] }
+  · apply AddCommGrpCat.hom_ext
+    apply AddMonoidHom.ext
+    intro e
+    let I : S.Arrow := i
+    change (ConcreteCategory.hom ((S.multifork P).ι I)) (L E e) = (ConcreteCategory.hom (E.ι I)) e
+    rw [hι I]
+    exact (hr I.f (L E e)).trans (hLrestr E e I)
+  · apply AddCommGrpCat.hom_ext
+    apply AddMonoidHom.ext
+    intro e
+    change (ConcreteCategory.hom m) e = L E e
+    refine hext _ _ fun I => ?_
+    rw [hLrestr, ← hr]
+    have h2 := congrArg (fun (k : E.pt ⟶ _) => (ConcreteCategory.hom k) e) (hm I)
+    simp only [ConcreteCategory.comp_apply] at h2
+    rw [hι I] at h2
+    exact h2
+
 /-- Let `O` be a presheaf of commutative rings on a site `C`, let `F` be a presheaf of
 `O`-modules and let `G` be a sheaf of `O`-modules. Then the internal hom presheaf
 `𝓗om_O(F, G) = internalHom O F G` is a sheaf of `O`-modules, i.e. its underlying abelian
@@ -624,74 +692,7 @@ presheaf is a sheaf. -/
   sga "4 IV 12.5" "more general"]
 theorem internalHom_isSheaf
     (hG : Presheaf.IsSheaf J G.presheaf) :
-    Presheaf.IsSheaf J (internalHom O F G).presheaf := by
-  rw [Presheaf.isSheaf_iff_multifork]
-  intro X S
-  have hbij := internalHom_glue O F G S hG
-  have hι : ∀ (I : S.Arrow), (S.multifork (internalHom O F G).presheaf).ι I
-      = (internalHom O F G).presheaf.map I.f.op := fun I => by
-    simp [GrothendieckTopology.Cover.multifork]
-  set glueEquiv := Equiv.ofBijective (restrictToCover O F G S) hbij with hge
-  have hsymm : ∀ (φ : ∀ I : S.Arrow, (restrFun O I.Y).obj F ⟶ (restrFun O I.Y).obj G)
-      (h : IsCompatibleFamily O F G S φ) (I : S.Arrow),
-      homRestr O F G I.f (glueEquiv.symm ⟨φ, h⟩) = φ I := by
-    intro φ h I
-    have heq := glueEquiv.apply_symm_apply ⟨φ, h⟩
-    rw [hge, Equiv.ofBijective_apply, restrictToCover] at heq
-    exact congrFun (congrArg Subtype.val heq) I
-  have hcompat : ∀ (E : Limits.Multifork (S.index (internalHom O F G).presheaf))
-      (e : E.pt),
-      IsCompatibleFamily O F G S
-        (fun I => (ConcreteCategory.hom (E.ι I)) e) := by
-    intro E e I₁ I₂ r
-    have hc := congrArg (fun (m : E.pt ⟶ _) => (ConcreteCategory.hom m) e)
-      (E.condition (GrothendieckTopology.Cover.Relation.mk (S := S) r))
-    simp only [GrothendieckTopology.Cover.index_fst, GrothendieckTopology.Cover.index_snd,
-      ConcreteCategory.comp_apply] at hc
-    exact hc
-  set L : ∀ (E : Limits.Multifork (S.index (internalHom O F G).presheaf)),
-      E.pt → ((internalHom O F G).presheaf.obj (op X)) :=
-    fun E e => glueEquiv.symm ⟨fun I => (ConcreteCategory.hom (E.ι I)) e, hcompat E e⟩ with hL
-  have hLrestr : ∀ (E : Limits.Multifork (S.index (internalHom O F G).presheaf))
-      (e : E.pt) (I : S.Arrow),
-      homRestr O F G I.f (L E e) = (ConcreteCategory.hom (E.ι I)) e := fun E e I =>
-    hsymm _ (hcompat E e) I
-  have hadd : ∀ (I : S.Arrow) (x y : (internalHom O F G).presheaf.obj (op X)),
-      homRestr O F G I.f (x + y) = homRestr O F G I.f x + homRestr O F G I.f y :=
-    fun I x y => internalHomMap_map_add O F G I.f.op x y
-  have hz : ∀ (I : S.Arrow),
-      homRestr O F G I.f (0 : (internalHom O F G).presheaf.obj (op X)) = 0 := by
-    intro I
-    have h := hadd I 0 0
-    rw [add_zero] at h
-    exact left_eq_add.mp h
-  have hext : ∀ x y : (internalHom O F G).presheaf.obj (op X),
-      (∀ I : S.Arrow, homRestr O F G I.f x = homRestr O F G I.f y) → x = y :=
-    fun x y h => hbij.injective (Subtype.ext (funext h))
-  refine ⟨Limits.Multifork.IsLimit.mk _ (fun E => ?_) (fun E i => ?_) (fun E m hm => ?_)⟩
-  · refine AddCommGrpCat.ofHom
-      { toFun := L E
-        map_zero' := ?_
-        map_add' := ?_ }
-    · refine hext _ _ fun I => ?_
-      rw [hLrestr, map_zero, hz I]
-    · intro a b
-      refine hext _ _ fun I => ?_
-      rw [hLrestr, map_add, ← hLrestr E a I, ← hLrestr E b I, hadd I (L E a) (L E b)]
-  · apply AddCommGrpCat.hom_ext
-    apply AddMonoidHom.ext
-    intro e
-    change (ConcreteCategory.hom ((S.multifork (internalHom O F G).presheaf).ι i))
-        (L E e) = (ConcreteCategory.hom (E.ι i)) e
-    rw [hι i]
-    exact hLrestr E e i
-  · apply AddCommGrpCat.hom_ext
-    apply AddMonoidHom.ext
-    intro e
-    change (ConcreteCategory.hom m) e = L E e
-    refine hext _ _ fun I => ?_
-    rw [hLrestr]
-    have h2 := congrArg (fun (k : E.pt ⟶ _) => (ConcreteCategory.hom k) e) (hm I)
-    simp only [ConcreteCategory.comp_apply] at h2
-    rw [hι I] at h2
-    exact h2
+    Presheaf.IsSheaf J (internalHom O F G).presheaf :=
+  isSheaf_of_bijective_restrict (internalHom O F G).presheaf
+    (fun _ _ f => homRestr O F G f) (fun _ _ _ _ => rfl)
+    (fun _ S => internalHom_glue O F G S hG)

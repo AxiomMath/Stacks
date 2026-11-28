@@ -282,17 +282,34 @@ variable {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)
 
 attribute [local instance 10000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
+private theorem addEquiv_natIso_naturality
+    {F₁ F₂ : Cᵒᵖ ⥤ AddCommGrpCat.{u}}
+    (e : ∀ U : C, F₁.obj (Opposite.op U) ≃+ F₂.obj (Opposite.op U))
+    (h : ∀ {Y U : C} (g : Y ⟶ U) (x : F₁.obj (Opposite.op U)),
+      e Y (F₁.map g.op x) = F₂.map g.op (e U x))
+    {U V : Cᵒᵖ} (f : U ⟶ V) :
+    F₁.map f ≫ (e V.unop).toAddCommGrpIso.hom =
+      (e U.unop).toAddCommGrpIso.hom ≫ F₂.map f := by
+  ext x
+  exact h f.unop x
+
 /-- The homology presheaves of the section complex of an injective resolution `I` of an abelian
 sheaf `G` are the cohomology presheaves of `G`. -/
 noncomputable def cohomologyPresheafIsoResolution
     (G : Sheaf J AddCommGrpCat.{u}) (I : InjectiveResolution G) (p : ℕ) :
     (HomologicalComplex.homologyFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{u}) (ComplexShape.up ℕ) p).obj
-        (Stacks.Cohomology.Locality.sectionComplex G I) ≅ G.cohomologyPresheaf p := by
-  refine (NatIso.ofComponents (fun ⟨U⟩ ↦
-    (Stacks.Cohomology.Locality.extEquivSectionHomology G I p U).toAddCommGrpIso) ?_).symm
-  rintro ⟨U⟩ ⟨V⟩ f
-  ext ξ
-  exact Stacks.Cohomology.Locality.extEquivSectionHomology_naturality G I p f.unop ξ
+        (Stacks.Cohomology.Locality.sectionComplex G I) ≅ G.cohomologyPresheaf p :=
+  (NatIso.ofComponents
+    (fun ⟨U⟩ ↦ (Stacks.Cohomology.Locality.extEquivSectionHomology G I p U).toAddCommGrpIso)
+    (by
+      intro U V f
+      refine addEquiv_natIso_naturality
+        (F₁ := G.cohomologyPresheaf p)
+        (F₂ := (HomologicalComplex.homologyFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{u})
+          (ComplexShape.up ℕ) p).obj (Stacks.Cohomology.Locality.sectionComplex G I))
+        (fun W ↦ Stacks.Cohomology.Locality.extEquivSectionHomology G I p W)
+        (fun g ξ ↦ Stacks.Cohomology.Locality.extEquivSectionHomology_naturality G I p g ξ)
+        f)).symm
 
 /-- **Stacks 03AY, objectwise.** The value at an abelian sheaf `G` of the `p`-th right derived
 functor of the inclusion of abelian sheaves into abelian presheaves is the `p`-th cohomology
@@ -305,6 +322,33 @@ noncomputable def rightDerivedObjIsoCohomologyPresheaf
   let I := injectiveResolution G
   I.isoRightDerivedObj (sheafToPresheaf J (AddCommGrpCat.{u})) p ≪≫
     cohomologyPresheafIsoResolution J G I p
+
+private theorem paste_iso_squares_apply
+    {A₁ A₂ B₁ B₂ C₁ C₂ : AddCommGrpCat.{u}}
+    (f : A₁ ⟶ A₂) (m : B₁ ⟶ B₂) (h : C₁ ⟶ C₂)
+    (i₁ : A₁ ≅ B₁) (i₂ : A₂ ≅ B₂) (j₁ : B₁ ≅ C₁) (j₂ : B₂ ≅ C₂)
+    (h1 : f ≫ i₂.hom = i₁.hom ≫ m) (h2 : m ≫ j₂.hom = j₁.hom ≫ h) (x : A₁) :
+    (i₂ ≪≫ j₂).addCommGroupIsoToAddEquiv (f x) =
+      h ((i₁ ≪≫ j₁).addCommGroupIsoToAddEquiv x) := by
+  have hsq : f ≫ (i₂ ≪≫ j₂).hom = (i₁ ≪≫ j₁).hom ≫ h := by
+    rw [Iso.trans_hom, Iso.trans_hom, ← Category.assoc, h1, Category.assoc, h2, Category.assoc]
+  exact ConcreteCategory.congr_hom hsq x
+
+private theorem natIso_homology_naturality
+    {C' D : Type*} [Category* C'] [HasZeroMorphisms C'] [Category* D] [Abelian D]
+    {F₁ F₂ : C' ⥤ D} [F₁.PreservesZeroMorphisms] [F₂.PreservesZeroMorphisms]
+    (e : F₁ ≅ F₂) {K L : CochainComplex C' ℕ} (φ : K ⟶ L) (p : ℕ) :
+    (HomologicalComplex.homologyFunctor D (ComplexShape.up ℕ) p).map
+        ((F₁.mapHomologicalComplex (ComplexShape.up ℕ)).map φ) ≫
+      ((HomologicalComplex.homologyFunctor D (ComplexShape.up ℕ) p).mapIso
+        ((NatIso.mapHomologicalComplex e (ComplexShape.up ℕ)).app L)).hom =
+    ((HomologicalComplex.homologyFunctor D (ComplexShape.up ℕ) p).mapIso
+        ((NatIso.mapHomologicalComplex e (ComplexShape.up ℕ)).app K)).hom ≫
+      (HomologicalComplex.homologyFunctor D (ComplexShape.up ℕ) p).map
+        ((F₂.mapHomologicalComplex (ComplexShape.up ℕ)).map φ) := by
+  rw [Functor.mapIso_hom, Functor.mapIso_hom, ← Functor.map_comp, ← Functor.map_comp]
+  congr 1
+  exact (NatIso.mapHomologicalComplex e (ComplexShape.up ℕ)).hom.naturality φ
 
 /-- `Stacks.Cohomology.Locality.homComplexHomologyEquivSectionHomology` is natural in the sheaf: it
 intertwines the map induced on Hom-complex homology by a lift `φ` of `f : G ⟶ H` with the map
@@ -321,33 +365,15 @@ theorem homComplexHomologyEquivSectionHomology_naturality_coeff
       ((HomologicalComplex.homologyMap
         (((sheafToPresheaf J AddCommGrpCat).mapHomologicalComplex
           (ComplexShape.up ℕ)).map φ.hom) p).app (Opposite.op U))
-        (Stacks.Cohomology.Locality.homComplexHomologyEquivSectionHomology G I p U η) := by
-  let S := sheafToPresheaf J AddCommGrpCat
-  let e := Stacks.Cohomology.Locality.eFun (J := J) U
-  let E := (evaluation Cᵒᵖ AddCommGrpCat.{u}).obj (Opposite.op U)
-  have hn := (NatIso.mapHomologicalComplex e (ComplexShape.up ℕ)).hom.naturality φ.hom
-  have hn' := congrArg
-    ((HomologicalComplex.homologyFunctor AddCommGrpCat (ComplexShape.up ℕ) p).map) hn
-  simp only [HomologicalComplex.homologyFunctor_map] at hn'
-  simp only [HomologicalComplex.homologyMap_comp] at hn'
-  have hm' :
-      (HomologicalComplex.homologyMap
-        (((S ⋙ E).mapHomologicalComplex (ComplexShape.up ℕ)).map φ.hom) p) ≫
-        (ShortComplex.mapHomologyIso ((Stacks.Cohomology.Locality.sectionComplex H I').sc p) E).hom
-          =
-      (ShortComplex.mapHomologyIso ((Stacks.Cohomology.Locality.sectionComplex G I).sc p) E).hom ≫
-        ((HomologicalComplex.homologyMap
-          ((S.mapHomologicalComplex (ComplexShape.up ℕ)).map φ.hom) p).app (Opposite.op U)) :=
-    ShortComplex.mapHomologyIso_hom_naturality
+        (Stacks.Cohomology.Locality.homComplexHomologyEquivSectionHomology G I p U η) :=
+  paste_iso_squares_apply _ _ _ _ _ _ _
+    (natIso_homology_naturality (Stacks.Cohomology.Locality.eFun (J := J) U) φ.hom p)
+    (ShortComplex.mapHomologyIso_hom_naturality
       ((HomologicalComplex.shortComplexFunctor (Cᵒᵖ ⥤ AddCommGrpCat.{u})
-        (ComplexShape.up ℕ) p).map ((S.mapHomologicalComplex (ComplexShape.up ℕ)).map φ.hom)) E
-  exact (congrArg
-      (fun x ↦ (ConcreteCategory.hom
-        (ShortComplex.mapHomologyIso ((Stacks.Cohomology.Locality.sectionComplex H I').sc p) E).hom)
-          x)
-      (ConcreteCategory.congr_hom hn' η)).trans
-    (ConcreteCategory.congr_hom hm'
-      ((ConcreteCategory.hom (HomologicalComplex.homologyMap
-        ((NatIso.mapHomologicalComplex e (ComplexShape.up ℕ)).hom.app I.cocomplex) p)) η))
+        (ComplexShape.up ℕ) p).map
+          (((sheafToPresheaf J AddCommGrpCat).mapHomologicalComplex
+            (ComplexShape.up ℕ)).map φ.hom))
+      ((evaluation Cᵒᵖ AddCommGrpCat.{u}).obj (Opposite.op U)))
+    η
 
 end Stacks.Cohomology

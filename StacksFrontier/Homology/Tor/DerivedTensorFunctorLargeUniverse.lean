@@ -195,6 +195,22 @@ private lemma exists_kFlat_common_source
   · exact key s (by rw [hs]; exact φ.hs)
   · exact key g (by rw [hg]; exact hf)
 
+private lemma existsUnique_iso_lift
+    {C D E : Type*} [Category* C] [Category* D] [Category* E]
+    (L : C ⥤ D) (W : MorphismProperty C) [L.IsLocalization W]
+    (G : D ⥤ E) (F : C ⥤ E) (hF : W.IsInvertedBy F) (α : L ⋙ G ≅ F) :
+    ∃! e : G ≅ Localization.lift F hF L,
+      Functor.isoWhiskerLeft L e = α ≪≫ (Localization.fac F hF L).symm := by
+  let : Localization.Lifting L W (L ⋙ G) G := ⟨Iso.refl _⟩
+  let e : G ≅ Localization.lift F hF L :=
+    Localization.liftNatIso L W (L ⋙ G) F G (Localization.lift F hF L) α
+  have he : Functor.isoWhiskerLeft L e = α ≪≫ (Localization.fac F hF L).symm := by
+    ext X
+    simp [e]
+    rfl
+  exact ⟨e, he, fun e' he' ↦ Iso.ext <| Localization.natTrans_ext L W
+    fun X ↦ (congr_app (congrArg Iso.hom he') X).trans (congr_app (congrArg Iso.hom he) X).symm⟩
+
 /-- A K-flat resolution of any representative of `M` computes the derived tensor product.
 The comparison is a natural isomorphism, uniquely determined by its pullback to the homotopy
 category. -/
@@ -238,21 +254,8 @@ public theorem derivedTensorProduct_iso_lift_of_kFlat_resolution
   constructor
   · exact ⟨(Localization.fac (Tright K₀ ⋙ DerivedCategory.Qh)
       (hinv K₀ hK₀) DerivedCategory.Qh) ≪≫ β⟩
-  · intro α
-    let F := Tright K ⋙ DerivedCategory.Qh
-    let hF := hinv K hK
-    let F' := Localization.lift F hF DerivedCategory.Qh
-    let e : derivedTensorProduct M ≅ F' :=
-      Localization.liftNatIso DerivedCategory.Qh W
-        (DerivedCategory.Qh ⋙ derivedTensorProduct M) F
-        (derivedTensorProduct M) F' α
-    have he : Functor.isoWhiskerLeft DerivedCategory.Qh e =
-        α ≪≫ (Localization.fac F hF DerivedCategory.Qh).symm := by
-      ext X
-      simp [e, F, F']
-      rfl
-    refine ⟨e, he, fun e' he' ↦ Iso.ext <| Localization.natTrans_ext DerivedCategory.Qh W
-      fun X ↦ (congr_app (congrArg Iso.hom he') X).trans (congr_app (congrArg Iso.hom he) X).symm⟩
+  · exact fun α ↦ existsUnique_iso_lift DerivedCategory.Qh W (derivedTensorProduct M)
+      (Tright K ⋙ DerivedCategory.Qh) (hinv K hK) α
 
 end DerivedTensorFunctor
 
