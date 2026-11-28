@@ -216,7 +216,7 @@ theorem relativeDimension_blowupObj {n : ℕ} (hX : RelativeDimension X.obj.hom 
   intro x
   obtain ⟨e, he⟩ := (isClopenDecomposition_dimPart (blowupObj i).obj.hom).exists_mem x
   obtain ⟨u, huD, huU⟩ := (dense_preimage_compl_support i).inter_open_nonempty _
-    (dimPart (blowupObj i).obj.hom e).2 ⟨x, he⟩
+    (dimPart (blowupObj i).obj.hom e).is_open' ⟨x, he⟩
   let V : (blowupObj i).obj.left.Opens := b ⁻¹ᵁ i.hom.left.ker.support.compl
   have : IsIso (b ∣_ i.hom.left.ker.support.compl) :=
     Stacks.Blowup.isIso_blowUpToBase_restrict_compl_support_reesData _

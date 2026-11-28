@@ -72,13 +72,13 @@ public noncomputable def coefficientKoszulDifferential {r : ℕ} (f : Fin r → 
         (K.d (t + S.card) ((t + 1) + S.card)).hom (x S) +
           ∑ i : {i : Fin r // i ∉ S},
             ((-1 : A) ^ (t + S.card + 1).natAbs *
-                (-1 : A) ^ (S.filter (· < i.1)).card * f i.1 ^ (n + 1)) •
+                (-1 : A) ^ (S.filter (· < i.val)).card * f i.val ^ (n + 1)) •
               ((eqToHom (by
-                rw [Finset.card_insert_of_notMem i.2]
+                rw [Finset.card_insert_of_notMem i.property]
                 norm_num [Nat.cast_add, Nat.cast_one]
                 abel_nf) :
-                  K.X (t + (insert i.1 S).card) ⟶ K.X ((t + 1) + S.card))).hom
-                    (x (insert i.1 S))
+                  K.X (t + (insert i.val S).card) ⟶ K.X ((t + 1) + S.card))).hom
+                    (x (insert i.val S))
       map_add' := by
         intro x y
         ext S
@@ -280,9 +280,10 @@ public def comparisonTerm {r : ℕ} (f : Fin r → A) (p : Option ℤ) (n : ℕ)
 /-- Products indexed by `Type 0` in coefficient complexes; stated directly because instance
 search over `HomologicalComplex` and `ModuleCat` times out finding it. -/
 public instance cochainComplexModuleCatHasProducts₀ :
-    HasProducts.{0} (CochainComplex (ModuleCat.{v} A) ℤ) := fun J ↦
-  haveI : HasLimitsOfShape (Discrete J) (ModuleCat.{v} A) := ModuleCat.hasLimitsOfShape
-  ⟨fun F ↦ ⟨⟨⟨_, HomologicalComplex.isLimitConeOfHasLimitEval F⟩⟩⟩⟩
+    HasProducts.{0} (CochainComplex (ModuleCat.{v} A) ℤ) where
+  hasLimitsOfShape_discrete J :=
+    haveI : HasLimitsOfShape (Discrete J) (ModuleCat.{v} A) := ModuleCat.hasLimitsOfShape
+    ⟨fun F ↦ ⟨⟨⟨_, HomologicalComplex.isLimitConeOfHasLimitEval F⟩⟩⟩⟩
 
 /-- The graded term in Koszul degree `p ≤ 0`, as a finite product of coefficient shifts. -/
 public def coefficientKoszulGradedPiece (r : ℕ) (p : ℤ) :
@@ -299,7 +300,7 @@ public def coefficientKoszulGradedTransition {r : ℕ} (f : Fin r → A) (p : �
       (coefficientKoszulGradedPiece (A := A) r p).obj K :=
   Limits.Pi.map (fun S : KoszulBasis r p.natAbs ↦
     (shiftFunctor (CochainComplex (ModuleCat.{v} A) ℤ) (-p)).map
-      ((∏ i ∈ S.1, f i) • 𝟙 K))
+      ((∏ i ∈ S.val, f i) • 𝟙 K))
 
 /-- Projection onto an associated-graded subset, with the sign identifying its coefficient
 complex with the standard signed shift. -/
@@ -307,9 +308,9 @@ public def gradedComponentTerm {r : ℕ} (p : ℤ) (hp : p ≤ 0)
     (K : CochainComplex (ModuleCat.{v} A) ℤ) (S : KoszulBasis r p.natAbs) (t : ℤ) :
     filteredTerm (r := r) (some p) K t ⟶ (K⟦-p⟧).X t :=
   ((-1 : A) ^ (t * (-p)).natAbs) •
-    (termProjection (some p) K t ≫ ModuleCat.ofHom (LinearMap.proj S.1) ≫
-      (CochainComplex.shiftFunctorObjXIso K (-p) t (t + S.1.card)
-        (by simp [S.2, abs_of_nonpos hp])).inv)
+    (termProjection (some p) K t ≫ ModuleCat.ofHom (LinearMap.proj S.val) ≫
+      (CochainComplex.shiftFunctorObjXIso K (-p) t (t + S.val.card)
+        (by simp [S.property, abs_of_nonpos hp])).inv)
 
 /-- Canonical 0BKC transition on the optionally truncated Koszul complex. -/
 public def standardKoszulTransition {r : ℕ} (f : Fin r → A) (p : Option ℤ)

@@ -51,22 +51,24 @@ canonical base change map is an isomorphism.
 * [Stacks Project, Tag 0E61](https://stacks.math.columbia.edu/tag/0E61)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry
 
 open Space
 
 attribute [local instance 10000] HasDerivedCategory.standard
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
   RingedSite.sliceHasSheafify RingedSite.sliceWEqualsLocallyBijective
@@ -108,8 +110,8 @@ theorem CurveFamily.relativeDualizingComplexBaseChangeIso_spec {X X' : CurveFami
 /-- The truncation isomorphism `E ≅ (H^{-1}(E)[0])[1]` of an object of the derived category with
 cohomology only in degree `-1`: `E ≅ τ^{<0} E ≅ τ^{≥ -1} τ^{<0} E ≅ H^{-1}(E)[1]`. -/
 def CurveFamily.isoSingleShiftOfIsGEOfIsLE {Z : AlgebraicSpaces B integerBase hZ}
-    [HasDerivedCategory (Space.Modules.{u, u} B integerBase hZ Z.1 Z.2)]
-    (E : DerivedCategory (Space.Modules.{u, u} B integerBase hZ Z.1 Z.2))
+    [HasDerivedCategory (Space.Modules.{u, u} B integerBase hZ Z.obj Z.property)]
+    (E : DerivedCategory (Space.Modules.{u, u} B integerBase hZ Z.obj Z.property))
     [E.IsGE (-1)] [E.IsLE (-1)] :
     E ≅ ((DerivedCategory.singleFunctor _ 0).obj
       ((DerivedCategory.homologyFunctor _ (-1)).obj E))⟦(1 : ℤ)⟧ :=
@@ -118,7 +120,8 @@ def CurveFamily.isoSingleShiftOfIsGEOfIsLE {Z : AlgebraicSpaces B integerBase hZ
   haveI : DerivedCategory.TStructure.t.IsGE
       ((DerivedCategory.TStructure.t.truncLT (-1 + 1)).obj E) (-1) :=
     haveI : DerivedCategory.TStructure.t.IsGE
-        ((𝟭 (DerivedCategory (Space.Modules.{u, u} B integerBase hZ Z.1 Z.2))).obj E) (-1) :=
+        ((𝟭 (DerivedCategory (Space.Modules.{u, u} B integerBase hZ Z.obj Z.property))).obj
+            E) (-1) :=
       inferInstanceAs (E.IsGE (-1))
     DerivedCategory.TStructure.t.isGE_of_iso
       (asIso ((DerivedCategory.TStructure.t.truncLTι (-1 + 1)).app E)).symm (-1)
@@ -135,9 +138,9 @@ def CurveFamily.isoSingleShiftOfIsGEOfIsLE {Z : AlgebraicSpaces B integerBase hZ
 over `S` and a morphism of families of curves `X' ⟶ X` with projection `g'` (Stacks 0DKD): the
 comparison map from the derived to the underived pullback, an isomorphism by flatness. -/
 def CurveFamily.smallEtaleDerivedModulePullbackSingleIso {X X' : CurveFamily B hZ} (φ : X' ⟶ X)
-    (F : Space.Modules.{u, u} B integerBase hZ X.total.1 X.total.2)
+    (F : Space.Modules.{u, u} B integerBase hZ X.total.obj X.total.property)
     (hFq : F.IsQuasicoherentOnSite)
-    (hflat : Space.IsFlatOver B integerBase hZ X.total.2 X.toBase.hom F) :
+    (hflat : Space.IsFlatOver B integerBase hZ X.total.property X.toBase.hom F) :
     (smallEtaleDerivedModulePullback B integerBase hZ φ.totalMap).obj
         ((DerivedCategory.singleFunctor
           (SheafOfModules.{u} (ringedToposStructureRingSheaf B integerBase hZ X.total)) 0).obj F) ≅
@@ -193,8 +196,8 @@ def CurveFamily.relativeDualizingSheafPullbackComparison (X : CurveFamily B hZ)
         (shiftFunctor _ (1 : ℤ)).mapIso
           (smallEtaleDerivedModulePullbackSingleIso φ (X.relativeDualizingSheaf D)
             ((show QcohDerived B integerBase hZ X.total D.ω from
-              derivedCategoryB_of_isPseudoCoherent_unconditional B integerBase hZ X.total.1
-                X.total.2 D.ω D.isPerfectRelativeTo.1) (-1)) hvf.2)) ≪≫
+              derivedCategoryB_of_isPseudoCoherent_unconditional B integerBase hZ X.total.obj
+                X.total.property D.ω D.isPerfectRelativeTo.1) (-1)) hvf.2)) ≪≫
     homologyNegOneSingleShiftIso _
 
 /-- **The base change isomorphism of the relative dualizing sheaf.** For a family of curves

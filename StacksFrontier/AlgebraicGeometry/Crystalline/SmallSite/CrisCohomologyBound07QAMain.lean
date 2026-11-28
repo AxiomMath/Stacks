@@ -32,6 +32,16 @@ has kernel and cokernel annihilated by `q^{i + 1}`.
 * [Stacks Project, Lemma 60.26.3, Tag 07Q9](https://stacks.math.columbia.edu/tag/07Q9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -54,8 +64,10 @@ theorem annihilated_ker_coker_crisModuleCohomologyMap_of_annihilation07Q9
     (hF : IsQuasiCoherentCrystal T F) (q : ℕ)
     [HasDerivedCategory.{w} (Sheaf (smallTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w} (Sheaf (smallTopology T) AddCommGrpCat.{u + 1})]
-    [HasDerivedCategory.{w'} (Sheaf (opensTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
-    [HasDerivedCategory.{w'} (Sheaf (opensTopology T) AddCommGrpCat.{u + 1})]
+    [haveI := instHasSheafifyOpensAddCommGrpCat (overSituation T f);
+      HasDerivedCategory.{w'} (Sheaf (opensTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
+    [haveI := instHasSheafifyOpensAddCommGrpCat T;
+      HasDerivedCategory.{w'} (Sheaf (opensTopology T) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w'} AddCommGrpCat.{u + 1}]
     (hann : Annihilation07Q9 T q (moduleComparison07Q9 (overSituation T f) T (𝟙 T.S) f
       (overSituation_compat T f) ((moduleULift T).obj F))) (i : ℕ) :
@@ -86,8 +98,10 @@ theorem annihilated_ker_coker_crisModuleCohomologyMap_of_isIteratedAlphaPCover
     (F : SheafOfModules.{u} (structureSheaf T)) (hF : IsQuasiCoherentCrystal T F)
     [HasDerivedCategory.{w} (Sheaf (smallTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w} (Sheaf (smallTopology T) AddCommGrpCat.{u + 1})]
-    [HasDerivedCategory.{w'} (Sheaf (opensTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
-    [HasDerivedCategory.{w'} (Sheaf (opensTopology T) AddCommGrpCat.{u + 1})]
+    [haveI := instHasSheafifyOpensAddCommGrpCat (overSituation T f);
+      HasDerivedCategory.{w'} (Sheaf (opensTopology (overSituation T f)) AddCommGrpCat.{u + 1})]
+    [haveI := instHasSheafifyOpensAddCommGrpCat T;
+      HasDerivedCategory.{w'} (Sheaf (opensTopology T) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w'} AddCommGrpCat.{u + 1}] (i : ℕ) :
     (∀ x, crisModuleCohomologyMap (overSituation T f) T (𝟙 T.S) f (overSituation_compat T f)
         ((moduleULift T).obj F) i x = 0 → ((q : ℤ) ^ (i + 1)) • x = 0) ∧

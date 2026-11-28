@@ -65,7 +65,7 @@ open Stacks.AlgebraicGeometry.ComponentDegrees
 /-- A one-dimensional irreducible component is the closure of a point of `genericPointsOne X`. -/
 private theorem exists_genericPointsOne_closure_eq {X : Scheme.{u}} {Z : Set X}
     (hZ : Z ∈ irreducibleComponents X) (hdim : topologicalKrullDim Z = 1) :
-    ∃ ζ : genericPointsOne X, closure ({ζ.1} : Set X) = Z := by
+    ∃ ζ : genericPointsOne X, closure ({ζ.val} : Set X) = Z := by
   have hcl : closure ({hZ.1.genericPoint} : Set X) = Z :=
     hZ.1.closure_genericPoint (isClosed_of_mem_irreducibleComponents Z hZ)
   exact ⟨⟨hZ.1.genericPoint, mem_genericPointsOne_iff.2
@@ -81,7 +81,7 @@ theorem exists_genericPointsOne_eq_vanishingIdeal_of_isIntegral {X : Scheme.{u}}
     (hirr : (C.support : Set X) ∈ irreducibleComponents X)
     (hCdim : topologicalKrullDim C.subscheme = 1) :
     ∃ ζ : genericPointsOne X, C = Scheme.IdealSheafData.vanishingIdeal
-      ⟨closure ({ζ.1} : Set X), isClosed_closure⟩ := by
+      ⟨closure ({ζ.val} : Set X), isClosed_closure⟩ := by
   obtain ⟨ζ, hcl⟩ := exists_genericPointsOne_closure_eq hirr
     (by rw [← Stacks.Chow.topologicalKrullDim_subscheme]; exact hCdim)
   exact ⟨ζ, Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme C _
@@ -114,7 +114,7 @@ theorem forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple
   have key : ∀ C : X.IdealSheafData, IsIntegral C.subscheme →
       (C.support : Set X) ∈ irreducibleComponents X →
       ∀ hCdim : topologicalKrullDim C.subscheme = 1,
-      ∀ _ : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      ∀ _ : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))),
       0 < invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim.le
@@ -144,7 +144,7 @@ one-dimensional irreducible components, each multiplicity `m_i` is positive, eac
 theorem invertibleCurveDegree_pos_of_isAmple_of_isConnected (k : Type u) [Field k]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] [ConnectedSpace X]
     (hdim : topologicalKrullDim X = 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X L) :
     0 < invertibleCurveDegree k f hdim.le L := by
   classical
@@ -161,7 +161,7 @@ theorem invertibleCurveDegree_pos_of_isAmple_of_isConnected (k : Type u) [Field 
       hdim.le L 1, finsum_eq_sum_of_fintype]
   refine Finset.sum_pos (fun η _ => mul_pos ?_ ?_) ⟨ξ, Finset.mem_univ _⟩
   · have hlen := componentMultiplicity_cast k f η
-    have hpos : 0 < Module.length (X.presheaf.stalk η.1) (X.presheaf.stalk η.1) :=
+    have hpos : 0 < Module.length (X.presheaf.stalk η.val) (X.presheaf.stalk η.val) :=
       Module.length_pos
     rw [← hlen] at hpos
     exact_mod_cast hpos

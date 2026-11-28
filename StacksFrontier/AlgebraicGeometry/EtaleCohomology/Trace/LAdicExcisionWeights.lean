@@ -46,18 +46,18 @@ variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
 /-- **The tower of levels of `g⁻¹F` is the inverse image of the tower of levels of `F`**, for a
 morphism `g : X' ⟶ X` of the big étale site. -/
-public def LAdicSheaf.padicTowerInverseImageIso {X X' : B.Scheme} [IsNoetherian X.1]
-    [IsNoetherian X'.1] (g : X' ⟶ X)
+public def LAdicSheaf.padicTowerInverseImageIso {X X' : B.Scheme} [IsNoetherian X.obj]
+    [IsNoetherian X'.obj] (g : X' ⟶ X)
     (F : LAdicSheaf.{u, u + 1} B X ℓ) :
     LAdicSheaf.padicTower B X ℓ F ⋙ etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map g) ≅
       LAdicSheaf.padicTower B X' ℓ (LAdicSheaf.inverseImage g F) :=
@@ -75,8 +75,8 @@ public def LAdicSheaf.padicTowerInverseImageIso {X X' : B.Scheme} [IsNoetherian 
         exact (inferInstance : IsIso (padicLevelInverseImageIso B g ℓ n (F.level n)).hom))
   asIso α
 
-variable {X : B.Scheme} [IsNoetherian X.1]
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+variable {X : B.Scheme} [IsNoetherian X.obj]
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [QuasiCompact f]
   (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
@@ -106,8 +106,8 @@ Frobenius on `Hⁱ_c(U_k̄, F|_U ⊗ ℚ_ℓ)` and on `Hⁱ_c(Z_k̄, F|_Z ⊗ �
 `Hⁱ_c(X_k̄, j_{U!} F|_U,ₙ)` at the finite levels are assumed finite. -/
 public theorem
     isCharpolyNormMixedOfWeightLE_rationalGeometricCompactlySupportedFrobenius_of_openClosed
-    (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ) {U Z : B.Scheme} [IsNoetherian U.1]
-    [IsNoetherian Z.1] (jU : U ⟶ X) (iZ : Z ⟶ X) [IsOpenImmersion (B.inclusion.map jU)]
+    (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ) {U Z : B.Scheme} [IsNoetherian U.obj]
+    [IsNoetherian Z.obj] (jU : U ⟶ X) (iZ : Z ⟶ X) [IsOpenImmersion (B.inclusion.map jU)]
     [IsClosedImmersion (B.inclusion.map iZ)] [QuasiCompact (B.inclusion.map jU ≫ f)]
     (hij : Set.range (B.inclusion.map jU).base = (Set.range (B.inclusion.map iZ).base)ᶜ)
     (hfin : ∀ n, Finite ((compactSupportSheafCohomology ℤ_[ℓ] f j kbar i).obj

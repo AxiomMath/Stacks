@@ -104,8 +104,6 @@ variable {X : RingedSpace.{u, u}} {A : TopCat.Sheaf CommRingCat.{u} X.carrier} {
   {Q : _root_.SheafOfModules.{u} (underlyingRingSheaf A)}
   {M N : _root_.SheafOfModules.{u} (structureSheafRing X)}
 
-attribute [local instance] _root_.SheafOfModules.instAbelian
-
 /-- **The local sections of `M` in the image of `c`**, as a family of subsets of the sections of
 `M` indexed by the opens of `X`. Naturality of `c` makes the family stable under restriction
 (`AlgebraicGeometry.SheafOfModules.map_mem_comparisonSections`), which is what lets the span of

@@ -9,6 +9,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Glueing.SmallSite
 public import StacksFrontier.AlgebraicGeometry.Spaces.LargeValued
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation
 public import StacksFrontier.AlgebraicGeometry.Spaces.RepresentableByAlgebraicSpaces
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Composition, base change and cancellation of morphisms representable by algebraic spaces

@@ -129,7 +129,7 @@ public noncomputable def oneVariableDifferentialsEquiv :
       ((oneVariableDividedPowerPolynomial B ⊗[B]
           dividedPowerDifferentials (A := A) B.dividedPowers) ×
         oneVariableDividedPowerPolynomial B) :=
-  (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B Unit).1.trans
+  (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B Unit).val.trans
     (LinearEquiv.prodCongr (LinearEquiv.refl _ _)
       (Finsupp.uniqueLinearEquiv (oneVariableDividedPowerPolynomial B)
         (oneVariableDividedPowerPolynomial B) ()))
@@ -140,9 +140,9 @@ public theorem oneVariableDifferentialsEquiv_coefficient (b : B) :
         (oneVariableDividedPowers B)
         (algebraMap (B : Type u) (oneVariableDividedPowerPolynomial B) b)) =
       (1 ⊗ₜ[B] dividedPowerDifferential (A := A) B.dividedPowers b, 0) := by
-  have h := (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B Unit).2.1 b
+  have h := (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B Unit).property.1 b
   change (LinearEquiv.prodCongr (LinearEquiv.refl _ _) _)
-    ((dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B Unit).1 _) = _
+    ((dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B Unit).val _) = _
   rw [h]
   refine Prod.ext rfl ?_
   change Finsupp.uniqueLinearEquiv (oneVariableDividedPowerPolynomial B)
@@ -154,9 +154,9 @@ summand. -/
 public theorem oneVariableDifferentialsEquiv_variable :
     oneVariableDifferentialsEquiv A B (dividedPowerDifferential (A := A)
         (oneVariableDividedPowers B) (oneVariableVariable B)) = (0, 1) := by
-  have h := (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B Unit).2.2 ()
+  have h := (dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B Unit).property.2 ()
   change (LinearEquiv.prodCongr (LinearEquiv.refl _ _) _)
-    ((dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B Unit).1 _) = _
+    ((dividedPowerDifferentialsDividedPowerPolynomialEquiv (A := A) B Unit).val _) = _
   rw [h]
   refine Prod.ext rfl ?_
   change Finsupp.uniqueLinearEquiv (oneVariableDividedPowerPolynomial B)

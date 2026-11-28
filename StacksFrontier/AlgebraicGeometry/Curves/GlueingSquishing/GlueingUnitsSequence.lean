@@ -131,7 +131,7 @@ theorem unitsPushforwardMap_app {X' X : Scheme.{u}} (f : X' ⟶ X)
         f.toLRSHom.toHom.base).obj X'.toLocallyRingedSpace.toRingedSpace.sheaf)
       f.toLRSHom.toHom.c
     convert congrArg (fun g => g.app (op U)) hm using 1
-    all_goals rfl
+    rfl
   change Additive.ofMul
       (Units.map ((ringPushforwardMap f).hom.app (op U)).hom.toMonoidHom s) = _
   rw [hα]
@@ -472,12 +472,13 @@ private def unitsRatioCocone {k : Type u} [Field k]
   ι :=
     { app := fun U => AddCommGrpCat.ofHom (MonoidHom.toAdditive
         (unitRatioMonoidHom a b (f ⁻¹ᵁ (OpenNhds.inclusion _).obj U.unop)
-          (mem_preimage_left f a U.unop.2) (mem_preimage_right f hab U.unop.2)))
+          (mem_preimage_left f a U.unop.property) (mem_preimage_right f hab U.unop.property)))
       naturality := fun U V i => by
         ext s
         exact congrArg Additive.ofMul (unitRatioAt_restrict a b
           (homOfLE (f.preimage_mono ((OpenNhds.inclusion _).map i.unop).le))
-          (mem_preimage_left f a V.unop.2) (mem_preimage_right f hab V.unop.2) s.toMul) }
+          (mem_preimage_left f a V.unop.property) (mem_preimage_right f hab V.unop.property)
+              s.toMul) }
 
 /-- The ratio of the two values, as a map out of the stalk of the pushforward units sheaf at the
 glued point. -/

@@ -310,7 +310,7 @@ theorem codimensionGysin_blowupHom_closedSubschemeClass :
   swap
   · have hemp := isEmpty_dimPart_of_ne X.obj.hom hX ht
     have : IsEmpty (dimPartPiece (blowupObj i).obj.hom X.obj.hom (blowupHom i).hom.left n
-        t).toScheme := ⟨fun w ↦ hemp.false ⟨_, w.2⟩⟩
+        t).toScheme := ⟨fun w ↦ hemp.false ⟨_, w.property⟩⟩
     have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k)
       (dimPartPieceBase (blowupObj i).obj.hom X.obj.hom (blowupHom i).hom.left n t)
       ((n : ℤ) - r)

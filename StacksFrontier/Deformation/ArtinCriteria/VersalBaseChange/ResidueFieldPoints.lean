@@ -307,18 +307,18 @@ lemma contains_specResidueField
 /-- The canonical residue-field representative of a scheme point in the site. -/
 @[implicit_reducible] private def residueFieldRepresentative
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (U : AlgebraicGeometry.BigFppfOver B S hS) (t : U.left.1)
-    (ht : B.Contains (Spec (U.left.1.residueField t))) :
+    (U : AlgebraicGeometry.BigFppfOver B S hS) (t : U.left.obj)
+    (ht : B.Contains (Spec (U.left.obj.residueField t))) :
     AlgebraicGeometry.Space.FieldValuedPoint B S hS (yoneda.obj U) where
-  carrier := U.left.1.residueField t
+  carrier := U.left.obj.residueField t
   contained := ht
-  toBase := U.left.1.fromSpecResidueField t ≫ B.inclusion.map U.hom
-  value := Over.homMk ⟨U.left.1.fromSpecResidueField t⟩
+  toBase := U.left.obj.fromSpecResidueField t ≫ B.inclusion.map U.hom
+  value := Over.homMk ⟨U.left.obj.fromSpecResidueField t⟩
 
 private lemma residueFieldRepresentative_schemePoint
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (U : AlgebraicGeometry.BigFppfOver B S hS) (t : U.left.1)
-    (ht : B.Contains (Spec (U.left.1.residueField t))) :
+    (U : AlgebraicGeometry.BigFppfOver B S hS) (t : U.left.obj)
+    (ht : B.Contains (Spec (U.left.obj.residueField t))) :
     AlgebraicGeometry.Space.schemePoint B S hS U (residueFieldRepresentative B S hS U t ht) = t :=
   Scheme.fromSpecResidueField_apply _ _
 
@@ -326,22 +326,22 @@ private lemma dominates_residueFieldRepresentative
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (U : AlgebraicGeometry.BigFppfOver B S hS)
     (p : AlgebraicGeometry.Space.FieldValuedPoint B S hS (yoneda.obj U))
-    (ht : B.Contains (Spec (U.left.1.residueField
+    (ht : B.Contains (Spec (U.left.obj.residueField
       (AlgebraicGeometry.Space.schemePoint B S hS U p)))) :
     AlgebraicGeometry.Space.FieldValuedPoint.Dominates B S hS (yoneda.obj U) p
       (residueFieldRepresentative B S hS U
         (AlgebraicGeometry.Space.schemePoint B S hS U p) ht) := by
   let f := (AlgebraicGeometry.BigFppfOver.toScheme B S hS).map p.value
-  let q := Scheme.SpecToEquivOfField p.carrier U.left.1 f
+  let q := Scheme.SpecToEquivOfField p.carrier U.left.obj f
   let g := Spec.map q.2
-  have hfac : g ≫ U.left.1.fromSpecResidueField q.1 = f :=
-    (Scheme.SpecToEquivOfField p.carrier U.left.1).symm_apply_apply f
+  have hfac : g ≫ U.left.obj.fromSpecResidueField q.1 = f :=
+    (Scheme.SpecToEquivOfField p.carrier U.left.obj).symm_apply_apply f
   let a : p.siteObject ⟶
       (residueFieldRepresentative B S hS U
         (AlgebraicGeometry.Space.schemePoint B S hS U p) ht).siteObject :=
     Over.homMk ⟨g⟩ (by
       apply ObjectProperty.hom_ext
-      change g ≫ (U.left.1.fromSpecResidueField q.1 ≫ B.inclusion.map U.hom) = p.toBase
+      change g ≫ (U.left.obj.fromSpecResidueField q.1 ≫ B.inclusion.map U.hom) = p.toBase
       rw [← Category.assoc, hfac]
       exact congrArg (fun h => B.inclusion.map h) p.value.w)
   refine ⟨a, ?_⟩
@@ -568,7 +568,7 @@ image point or its underlying chart. -/
     {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : F ⟶ G} {x : AlgebraicGeometry.Space.points B S hS F}
     (c : AlgebraicGeometry.Space.EtaleChartAtPoint B S hS f x)
-    (ht : B.Contains (Spec (c.U.left.1.residueField
+    (ht : B.Contains (Spec (c.U.left.obj.residueField
       (AlgebraicGeometry.Space.schemePoint B S hS c.U c.representative)))) :
     AlgebraicGeometry.Space.EtaleChartAtPoint B S hS f x :=
   { c with
@@ -590,7 +590,7 @@ private lemma residueFieldChart_sourcePoint
     {F G : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     {f : F ⟶ G} {x : AlgebraicGeometry.Space.points B S hS F}
     (c : AlgebraicGeometry.Space.EtaleChartAtPoint B S hS f x)
-    (ht : B.Contains (Spec (c.U.left.1.residueField
+    (ht : B.Contains (Spec (c.U.left.obj.residueField
       (AlgebraicGeometry.Space.schemePoint B S hS c.U c.representative)))) :
     (residueFieldChart B S hS c ht).sourcePoint B S hS = c.sourcePoint B S hS := by
   change AlgebraicGeometry.Space.schemePoint B S hS c.U

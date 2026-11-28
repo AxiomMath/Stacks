@@ -607,7 +607,7 @@ theorem coord_mem_mul_of_mem_smul_top
   refine Submodule.smul_induction_on hv ?_ ?_
   · intro r hr n _
     have hn : (n : Fin 1 → MvPowerSeries (Fin 4) ℂ) 0 ∈ diagonalPlane :=
-      mem_ker_diagonalPlanePresentation_iff.1 n.2
+      mem_ker_diagonalPlanePresentation_iff.1 n.property
     simpa using Ideal.mul_mem_mul hr hn
   · intro p q hp hq
     simpa using Ideal.add_mem _ hp hq

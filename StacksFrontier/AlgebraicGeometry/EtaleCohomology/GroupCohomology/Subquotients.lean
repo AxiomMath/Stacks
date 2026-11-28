@@ -91,11 +91,11 @@ lemma isContinuous_of_stabilizer {A : Type w} [AddCommGroup A] (ρ : Representat
       one_mem' := by simp
       mul_mem' := fun {x y} hx hy ↦ by
         change ρ (x * y) a = a
-        rw [map_mul, Module.End.mul_apply, show ρ y a = a from hy, show ρ x a = a from hx]
+        rw [map_mul, mul_apply_eq_comp, show ρ y a = a from hy, show ρ x a = a from hx]
       inv_mem' := fun {x} hx ↦ by
         change ρ x⁻¹ a = a
         conv_lhs => rw [← show ρ x a = a from hx]
-        rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply] })
+        rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self] })
     (fun g hg ↦ hUa g hg) hU
 
 end
@@ -109,7 +109,7 @@ local instance (A : AddSubgroup M.obj.obj.V) : Module ℤ A := AddCommGroup.toIn
 /-- The representation of `G` on a `G`-stable subgroup. -/
 def subRepresentation : Representation ℤ G A where
   toFun g :=
-    { toFun a := ⟨(M.obj.obj.ρ g).asHom.hom a, hA g a a.2⟩
+    { toFun a := ⟨(M.obj.obj.ρ g).asHom.hom a, hA g a a.property⟩
       map_add' _ _ := Subtype.ext (map_add _ _ _)
       map_smul' c a :=
         Subtype.ext
@@ -125,7 +125,7 @@ def subObj : ContinuousGModule.{v, w} G :=
 @[simp]
 lemma subObj_ρ (g : G) (a : A) :
     (((subObj M A hA).obj.obj.ρ g).asHom.hom a : A) =
-      ⟨(M.obj.obj.ρ g).asHom.hom a, hA g a a.2⟩ := rfl
+      ⟨(M.obj.obj.ρ g).asHom.hom a, hA g a a.property⟩ := rfl
 
 /-- The inclusion of a `G`-stable subgroup. -/
 def subObjι : subObj M A hA ⟶ M :=
@@ -145,7 +145,7 @@ lemma subObjι_subObjMk (a : M.obj.obj.V) (ha : a ∈ A) :
     (subObjι M A hA).hom.hom.hom.hom (subObjMk M A hA a ha) = a := rfl
 
 lemma subObjι_mem (p : (subObj M A hA).obj.obj.V) : (subObjι M A hA).hom.hom.hom.hom p ∈ A :=
-  (p : A).2
+  (p : A).property
 
 /-- The representation of `G` on the quotient by a `G`-stable subgroup. -/
 def quotRepresentation : Representation ℤ G (M.obj.obj.V ⧸ A) where
@@ -200,7 +200,7 @@ lemma card_quotObj_mul [Finite M.obj.obj.V] :
 /-- The short complex `0 → A → M → M ⧸ A → 0` of a `G`-stable subgroup. -/
 def subQuotShortComplex : ShortComplex (ContinuousGModule.{v, w} G) :=
   ShortComplex.mk (subObjι M A hA) (quotObjπ M A hA)
-    (hom_ext fun a ↦ (QuotientAddGroup.eq_zero_iff _).mpr a.2)
+    (hom_ext fun a ↦ (QuotientAddGroup.eq_zero_iff _).mpr a.property)
 
 /-- The short complex `0 → A → M → M ⧸ A → 0` is short exact. -/
 theorem subQuotShortComplex_shortExact : (subQuotShortComplex M A hA).ShortExact :=
@@ -209,7 +209,7 @@ theorem subQuotShortComplex_shortExact : (subQuotShortComplex M A hA).ShortExact
       change (QuotientAddGroup.mk m : M.obj.obj.V ⧸ A) = 0 ↔
         m ∈ Set.range (Subtype.val : A → M.obj.obj.V)
       exact (QuotientAddGroup.eq_zero_iff (N := A) m).trans
-        ⟨fun h ↦ ⟨⟨m, h⟩, rfl⟩, fun ⟨a, ha⟩ ↦ ha ▸ a.2⟩
+        ⟨fun h ↦ ⟨⟨m, h⟩, rfl⟩, fun ⟨a, ha⟩ ↦ ha ▸ a.property⟩
 
 variable (N : ContinuousGModule.{v, w} G)
 
@@ -332,7 +332,7 @@ theorem finite_generatedSubmodule [CompactSpace G] {T : Set M.obj.obj.V} (hT : T
       obtain ⟨n, hn, hny⟩ := hy
       exact ⟨n, hn, by rw [smul_neg, hny, neg_zero]⟩
   refine AddCommGroup.finite_of_fg_isAddTorsion _ fun x ↦ ?_
-  obtain ⟨n, hn, hnx⟩ := key x x.2
+  obtain ⟨n, hn, hnx⟩ := key x x.property
   exact isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨n, hn, Subtype.ext hnx⟩
 
 end Constructions

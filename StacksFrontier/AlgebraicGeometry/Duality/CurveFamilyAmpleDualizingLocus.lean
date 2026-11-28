@@ -124,7 +124,8 @@ theorem exists_opens_forall_mem_iff_isAmple_dualizingSheafOverField
     (hd : ∀ x : X, topologicalKrullDimAt (f.fiber (f x)) (f.asFiber x) = ((1 : ℕ) : WithBot ℕ∞))
     (hfib : ∀ (K : Type u) [Field K] (X' : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ S)
       (g' : X' ⟶ X) (f' : X' ⟶ Spec (CommRingCat.of K)) [IsProper f'], IsPullback g' f' f y →
-        SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.2 (dualizingSheafOverField f')) :
+        SheafOfModules.IsInvertible X'.presheaf X'.ringCatSheaf.property
+            (dualizingSheafOverField f')) :
     ∃ U : S.Opens, ∀ (K : Type u) [Field K] (X' : Scheme.{u}) (y : Spec (CommRingCat.of K) ⟶ S)
       (g' : X' ⟶ X) (f' : X' ⟶ Spec (CommRingCat.of K)) [IsProper f']
       (sq : IsPullback g' f' f y),

@@ -140,7 +140,7 @@ theorem preimage_range_subset_of_comp_eq (c : CompactificationOf (Over.mk φ))
   let V : P.space.Opens := q ⁻¹ᵁ c.immersion.opensRange
   have hVr : Set.range (V.ι ≫ q).base ⊆ Set.range c.immersion.base := by
     rintro _ ⟨v, rfl⟩
-    obtain ⟨y, hy⟩ := v.2
+    obtain ⟨y, hy⟩ := v.property
     exact ⟨y, by rwa [Scheme.Hom.comp_apply]⟩
   let r : V.toScheme ⟶ X := IsOpenImmersion.lift c.immersion (V.ι ≫ q) hVr
   let W : V.toScheme.Opens := V.ι ⁻¹ᵁ m.opensRange
@@ -148,7 +148,7 @@ theorem preimage_range_subset_of_comp_eq (c : CompactificationOf (Over.mk φ))
     isSchemeTheoreticallyDense_toImage (dominatingLift c₁ c₂) (Or.inl inferInstance) V
   have hWr : Set.range (W.ι ≫ V.ι).base ⊆ Set.range m.base := by
     rintro _ ⟨w, rfl⟩
-    obtain ⟨y, hy⟩ := w.2
+    obtain ⟨y, hy⟩ := w.property
     exact ⟨y, by rwa [Scheme.Hom.comp_apply]⟩
   let s : W.toScheme ⟶ X := IsOpenImmersion.lift m (W.ι ≫ V.ι) hWr
   have hs : s ≫ m = W.ι ≫ V.ι := IsOpenImmersion.lift_fac _ _ _

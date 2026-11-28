@@ -42,23 +42,24 @@ the site localized at `X` whose sections over `W` are the sections of `P` over `
 locally nonempty because `CategoryTheory.Over.map f` is cocontinuous. -/
 def AbelianTorsor.overMapRestrict {H : Sheaf (J.over Y) AddCommGrpCat.{t}}
     (P : AbelianTorsor H) : AbelianTorsor ((J.overMapPullback AddCommGrpCat.{t} f).obj H) :=
-  ⟨{ presheaf := (Over.map f).op ⋙ P.1.presheaf
-     isSheaf := (Over.map f).op_comp_isSheaf_of_isSheaf (J.over X) (J.over Y) P.1.presheaf
-       P.1.isSheaf
-     act := fun U g s => P.1.act ((Over.map f).op.obj U) g s
-     one_act := fun U s => P.1.one_act ((Over.map f).op.obj U) s
-     mul_act := fun U g h s => P.1.mul_act ((Over.map f).op.obj U) g h s
-     naturality := fun g a s => P.1.naturality ((Over.map f).op.map g) a s
-     simplyTransitive := fun U h s t => P.1.simplyTransitive ((Over.map f).op.obj U) h s t },
+  ⟨{ presheaf := (Over.map f).op ⋙ P.val.presheaf
+     isSheaf := (Over.map f).op_comp_isSheaf_of_isSheaf (J.over X) (J.over Y) P.val.presheaf
+       P.val.isSheaf
+     act := fun U g s => P.val.act ((Over.map f).op.obj U) g s
+     one_act := fun U s => P.val.one_act ((Over.map f).op.obj U) s
+     mul_act := fun U g h s => P.val.mul_act ((Over.map f).op.obj U) g h s
+     naturality := fun g a s => P.val.naturality ((Over.map f).op.map g) a s
+     simplyTransitive := fun U h s t => P.val.simplyTransitive ((Over.map f).op.obj U) h s t },
     fun U => by
-      obtain ⟨S, hS, hne⟩ := P.2 ((Over.map f).obj U)
+      obtain ⟨S, hS, hne⟩ := P.property ((Over.map f).obj U)
       exact ⟨S.functorPullback (Over.map f), (Over.map f).cover_lift (J.over X) (J.over Y) hS,
         fun V g hg => hne hg⟩⟩
 
 /-- The sections of the restricted torsor over `W` are the sections of the torsor over
 `f_* W`. -/
 theorem AbelianTorsor.overMapRestrict_presheaf {H : Sheaf (J.over Y) AddCommGrpCat.{t}}
-    (P : AbelianTorsor H) : (P.overMapRestrict J f).1.presheaf = (Over.map f).op ⋙ P.1.presheaf :=
+    (P : AbelianTorsor H) : (P.overMapRestrict J f).val.presheaf = (Over.map
+        f).op ⋙ P.val.presheaf :=
   rfl
 
 variable [HasSheafify (J.over X) AddCommGrpCat.{t}] [HasSheafify (J.over Y) AddCommGrpCat.{t}]

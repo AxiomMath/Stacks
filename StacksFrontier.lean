@@ -16,6 +16,7 @@ public import StacksFrontier.Algebra.Category.Grp.DirectSumCoproductUnconditiona
 public import StacksFrontier.Algebra.Category.Grp.FilteredColimit
 public import StacksFrontier.Algebra.Category.Grp.FilteredColimitElementwise
 public import StacksFrontier.Algebra.Category.Grp.FreeAbelianAsFreeIntModule
+public import StacksFrontier.Algebra.Category.Grp.HasProducts
 public import StacksFrontier.Algebra.Category.Grp.Products
 public import StacksFrontier.Algebra.Category.Grp.SnakeLemma
 public import StacksFrontier.Algebra.Category.Grp.TensorBifunctor
@@ -749,6 +750,7 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FiniteTypeLocallyC
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FiniteTypeLocallySurjective
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FiniteTypeSiteEquivalence
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FlatChangeOfRings
+public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FlatChangeOfRingsComparison
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FlatColimits
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FlatCoproduct
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FlatCoverOfSize
@@ -1462,6 +1464,7 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedToposTwoMorp
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedToposUnitStructureMap
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ScalarCommIso
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ScalarFaithful
+public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SealedSheafification
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SectionPowerMorphism
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SectionPowerSections
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SectionsProductAnnihilator
@@ -2861,7 +2864,6 @@ public import StacksFrontier.Algebra.Homology.LeftExactHomologyComparison
 public import StacksFrontier.Algebra.Homology.LocalizedModuleHomology
 public import StacksFrontier.Algebra.Homology.MapBifunctorHomotopyEquiv
 public import StacksFrontier.Algebra.Homology.MapBifunctorNatIso
-public import StacksFrontier.Algebra.Homology.MapBifunctorReg
 public import StacksFrontier.Algebra.Homology.MapBifunctorShiftedPairing
 public import StacksFrontier.Algebra.Homology.MapExtendComplex
 public import StacksFrontier.Algebra.Homology.MapHomologicalComplexExactness
@@ -3103,6 +3105,7 @@ public import StacksFrontier.Algebra.MittagLeffler.Endomorphism
 public import StacksFrontier.Algebra.MittagLeffler.Flat
 public import StacksFrontier.Algebra.MittagLeffler.Henselian
 public import StacksFrontier.Algebra.MittagLeffler.InverseSystem
+public import StacksFrontier.Algebra.MittagLeffler.InverseSystemFunctor
 public import StacksFrontier.Algebra.MittagLeffler.MvPowerSeries
 public import StacksFrontier.Algebra.MittagLeffler.Pi
 public import StacksFrontier.Algebra.MittagLeffler.Projective
@@ -5777,7 +5780,6 @@ public import StacksFrontier.AlgebraicGeometry.Chow.FieldSituation.Base
 public import StacksFrontier.AlgebraicGeometry.Chow.FieldSituation.FlatPullbackVariety
 public import StacksFrontier.AlgebraicGeometry.Chow.FieldSituation.NegativeDimensionCycles
 public import StacksFrontier.AlgebraicGeometry.Chow.FirstChernClass
-public import StacksFrontier.AlgebraicGeometry.Chow.FirstChernClass.PrimeDivisor
 public import StacksFrontier.AlgebraicGeometry.Chow.FirstChernClass.WeilDivisorCycle
 public import StacksFrontier.AlgebraicGeometry.Chow.FirstChernClassProductVanishing
 public import StacksFrontier.AlgebraicGeometry.Chow.FirstChernClassTensor
@@ -6914,7 +6916,6 @@ public import StacksFrontier.AlgebraicGeometry.Chow.VirtualNormalClass.Subbundle
 public import StacksFrontier.AlgebraicGeometry.Chow.VirtualNormalTripleGysin
 public import StacksFrontier.AlgebraicGeometry.Chow.Vocabulary
 public import StacksFrontier.AlgebraicGeometry.Chow.Vocabulary.PrincipalCycle
-public import StacksFrontier.AlgebraicGeometry.Chow.Vocabulary.PrincipalCycleSupplement
 public import StacksFrontier.AlgebraicGeometry.Chow.VoevodskyNilpotence.ChernCapSquareZero
 public import StacksFrontier.AlgebraicGeometry.Chow.VoevodskyNilpotence.FibrePowerPermutation
 public import StacksFrontier.AlgebraicGeometry.Chow.VoevodskyNilpotence.Hinge
@@ -12613,7 +12614,6 @@ public import StacksFrontier.AlgebraicGeometry.Divisors.OrderOfVanishingMeromorp
 public import StacksFrontier.AlgebraicGeometry.Divisors.OrderOfVanishingPrimeDivisor
 public import StacksFrontier.AlgebraicGeometry.Divisors.PrimeDivisor
 public import StacksFrontier.AlgebraicGeometry.Divisors.PrimeDivisorStalk
-public import StacksFrontier.AlgebraicGeometry.Divisors.PrimeDivisorWeilGroup
 public import StacksFrontier.AlgebraicGeometry.Divisors.PrincipalIdealFaithfullyFlatDescent
 public import StacksFrontier.AlgebraicGeometry.Divisors.PrincipalSlice
 public import StacksFrontier.AlgebraicGeometry.Divisors.ProjClosedSubschemeKernel
@@ -23938,6 +23938,7 @@ public import StacksFrontier.AlgebraicGeometry.Modules.IdentityEndomorphismScala
 public import StacksFrontier.AlgebraicGeometry.Modules.InvertibleStalkCoordinate
 public import StacksFrontier.AlgebraicGeometry.Modules.InvertibleStalkFree
 public import StacksFrontier.AlgebraicGeometry.Modules.InvertibleTrivialInCodimensionOne
+public import StacksFrontier.AlgebraicGeometry.Modules.IsoTransApp
 public import StacksFrontier.AlgebraicGeometry.Modules.KoszulComplexExact
 public import StacksFrontier.AlgebraicGeometry.Modules.KoszulCosection
 public import StacksFrontier.AlgebraicGeometry.Modules.LocalSectionHom
@@ -31897,7 +31898,6 @@ public import StacksFrontier.AlgebraicGeometry.Scheme.Immersion.Quotient
 public import StacksFrontier.AlgebraicGeometry.Scheme.Immersion.QuotientClosedImmersion
 public import StacksFrontier.AlgebraicGeometry.Scheme.Immersion.Specialization
 public import StacksFrontier.AlgebraicGeometry.Scheme.IntegralClosedSubschemeResidueField
-public import StacksFrontier.AlgebraicGeometry.Scheme.IsPullbackPoint
 public import StacksFrontier.AlgebraicGeometry.Scheme.IsUnitNatCastDvd
 public import StacksFrontier.AlgebraicGeometry.Scheme.ModulesOverOpenSlice
 public import StacksFrontier.AlgebraicGeometry.Scheme.ModulesOverOpenSliceHom
@@ -56522,6 +56522,7 @@ public import StacksFrontier.Homology.KFlat.BifunctorComplexModelsShift
 public import StacksFrontier.Homology.KFlat.BifunctorComplexModelsShiftLeft
 public import StacksFrontier.Homology.KFlat.BifunctorCoproducts
 public import StacksFrontier.Homology.KFlat.BifunctorKInjective
+public import StacksFrontier.Homology.KFlat.BifunctorLeftDerived
 public import StacksFrontier.Homology.KFlat.BifunctorLocalization
 public import StacksFrontier.Homology.KFlat.BifunctorLocalizationTriangulated
 public import StacksFrontier.Homology.KFlat.BifunctorModelComparison
@@ -57835,6 +57836,7 @@ public import StacksFrontier.RingTheory.Depth.FlatLocalDimension
 public import StacksFrontier.RingTheory.Depth.FlatLocalHom
 public import StacksFrontier.RingTheory.Depth.FlatModule
 public import StacksFrontier.RingTheory.Depth.HomRestriction
+public import StacksFrontier.RingTheory.Depth.IdealDepth
 public import StacksFrontier.RingTheory.Depth.Localization
 public import StacksFrontier.RingTheory.Depth.LocalizationLocallyFree
 public import StacksFrontier.RingTheory.Depth.Nakayama
@@ -58561,7 +58563,6 @@ public import StacksFrontier.RingTheory.Dualizing.GorensteinRegularElement
 public import StacksFrontier.RingTheory.Dualizing.GorensteinRingDualizing
 public import StacksFrontier.RingTheory.Dualizing.GorensteinTransport
 public import StacksFrontier.RingTheory.Dualizing.HomLocalizationSurjective
-public import StacksFrontier.RingTheory.Dualizing.HomologyColimits
 public import StacksFrontier.RingTheory.Dualizing.InjectiveHullTor
 public import StacksFrontier.RingTheory.Dualizing.InvertibleHomologySingle
 public import StacksFrontier.RingTheory.Dualizing.InvertibleTransport

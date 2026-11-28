@@ -196,8 +196,6 @@ private theorem representable_equalizer_map_mono
   have : Mono (yoneda.map i) := hpb.mono_snd_of_mono
   exact mono_of_faithfullyMapped_mono yoneda Yoneda.fullyFaithful i
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for `HasPullbacks` on presheaves over the big fppf site is a deep instance search
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_beauvilleLaszloGlueingFaithful

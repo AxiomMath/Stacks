@@ -187,7 +187,7 @@ instance isIso_resolutionTensorToDerived
       exact h2
     exact IsIso.of_isIso_comp_right _ ((restrictDerivedExtensionComparison g).app X)
   refine @NatIso.isIso_of_isIso_app _ _ _ _ _ _ γ fun Y => ?_
-  obtain ⟨X, hX, ⟨e⟩⟩ := CochainComplex.DerivedExtensionScalars.exists_kFlat_model.{u, u, u} Y
+  obtain ⟨X, hX, ⟨e⟩⟩ := CochainComplex.DerivedExtensionScalars.exists_kFlat_model.{u, u} Y
   have := hQ X hX
   have h := γ.naturality e.inv
   have h' : γ.app Y = (resolutionTensorLift F hF).map e.hom ≫ γ.app (DerivedCategory.Q.obj X) ≫

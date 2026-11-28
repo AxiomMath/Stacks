@@ -186,8 +186,7 @@ section Main
 
 open StacksDraft.StupidTruncation
 
-attribute [local instance] StacksDraft.StupidTruncation.isStrictlyGE_stupidTruncGE
-  hasColimitsOfShape_systemLift_sheaf
+attribute [local instance] hasColimitsOfShape_systemLift_sheaf
 
 variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] [Nonempty I] {DX DS : Iᵒᵖ ⥤ Scheme.{u}}
   (γ : DX ⟶ DS) [∀ {i j : Iᵒᵖ} (a : i ⟶ j), IsAffineHom (DX.map a)]

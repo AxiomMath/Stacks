@@ -167,8 +167,8 @@ def generatorPseudoTorsorOn {H : Sheaf J AddCommGrpCat.{max u t}} (e : GlobalUni
   naturality {U V} f g s := liftedGeneratorPresheaf_map_unitSmul L J G e f g s
   simplyTransitive U _ s t := by
     obtain ⟨a, ha, hu⟩ := Stacks.Cohomology.Generators.generators_unique_unit (sec L s.down)
-      (sec L t.down) (IsUniversalGenerator.bijective L s.down.2)
-      (IsUniversalGenerator.bijective L t.down.2)
+      (sec L t.down) (IsUniversalGenerator.bijective L s.down.property)
+      (IsUniversalGenerator.bijective L t.down.property)
     obtain ⟨g, rfl⟩ := (e.unitOf_bijective U).2 a
     refine ⟨g, ULift.ext (Subtype.ext ((sec_unitSmul L _ _).trans ha)), fun g' hg' => ?_⟩
     refine (e.unitOf_bijective U).1 (hu _ ?_)
@@ -188,8 +188,8 @@ def generatorTorsorOn {H : Sheaf J AddCommGrpCat.{max u t}} (e : GlobalUnitsEqui
 `GlobalUnitsEquiv.unitOf e g`. -/
 theorem generatorTorsorOn_act {H : Sheaf J AddCommGrpCat.{max u t}} (e : GlobalUnitsEquiv J G H)
     (U : Cᵒᵖ) (g : (abelianSheafAsGroupSheaf H).presheaf.obj U)
-    (x : (generatorTorsorOn.{t} L hL e).1.presheaf.obj U) :
-    (generatorTorsorOn.{t} L hL e).1.act U g x = ULift.up (unitSmul L (e.unitOf g) x.down) :=
+    (x : (generatorTorsorOn.{t} L hL e).val.presheaf.obj U) :
+    (generatorTorsorOn.{t} L hL e).val.act U g x = ULift.up (unitSmul L (e.unitOf g) x.down) :=
   rfl
 
 /-! ### The class of the torsor of generators under the identifications of `H¹` -/

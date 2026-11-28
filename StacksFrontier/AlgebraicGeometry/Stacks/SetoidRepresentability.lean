@@ -138,7 +138,7 @@ theorem isoClassComparison_obj_eq
             (CatFiberedInGroupoids.homFunctor_comp_p f) U).obj x))
     (x : 𝒳.val.obj) :
     (BasedFunctor.comp (isoClassBasedFunctor B S hS 𝒳)
-        (associatedMap B S hS a).1.hom).obj x =
+        (associatedMap B S hS a).val.hom).obj x =
       (BasedFunctor.comp (CatFiberedInSetoids.inclusion.map f).hom
         (isoClassBasedFunctor B S hS 𝒴)).obj x := by
   let pX := 𝒳.val.p
@@ -146,7 +146,7 @@ theorem isoClassComparison_obj_eq
   let F := pX.isoClassPresheaf
   let G := pY.isoClassPresheaf
   let f' := CatFiberedInSetoids.inclusion.map f
-  let f'' := (AlgebraicGeometry.Stack.associatedMap B S hS a).1
+  let f'' := (AlgebraicGeometry.Stack.associatedMap B S hS a).val
   let XF := fibredCategory B S hS F
   let YG := fibredCategory B S hS G
   let ax := isoClassBasedFunctor B S hS 𝒳
@@ -226,10 +226,10 @@ noncomputable def isoClassComparisonIso
             (CatFiberedInGroupoids.homFunctor f)
             (CatFiberedInGroupoids.homFunctor_comp_p f) U).obj x)) :
     BasedFunctor.comp (isoClassBasedFunctor B S hS 𝒳)
-        (associatedMap B S hS a).1.hom ≅
+        (associatedMap B S hS a).val.hom ≅
       BasedFunctor.comp (CatFiberedInSetoids.inclusion.map f).hom
         (isoClassBasedFunctor B S hS 𝒴) := by
-  let lhs := BasedFunctor.comp (isoClassBasedFunctor B S hS 𝒳) (associatedMap B S hS a).1.hom
+  let lhs := BasedFunctor.comp (isoClassBasedFunctor B S hS 𝒳) (associatedMap B S hS a).val.hom
   let rhs := BasedFunctor.comp (CatFiberedInSetoids.inclusion.map f).hom
     (isoClassBasedFunctor B S hS 𝒴)
   let q := (fibredCategory B S hS 𝒴.val.p.isoClassPresheaf).val.p
@@ -277,7 +277,7 @@ public theorem isoClassMap_isRepresentableByAlgebraicSpaces_iff
     (fibredCategory B S hS 𝒳.val.p.isoClassPresheaf)
     (CatFiberedInSetoids.inclusion.obj 𝒴)
     (fibredCategory B S hS 𝒴.val.p.isoClassPresheaf)
-    (CatFiberedInSetoids.inclusion.map f).hom (associatedMap B S hS a).1.hom
+    (CatFiberedInSetoids.inclusion.map f).hom (associatedMap B S hS a).val.hom
     (isoClassBasedFunctor B S hS 𝒳) (isoClassBasedFunctor B S hS 𝒴)
     (isoClassComparisonIso B S hS f a ha)
     (show Functor.IsEquivalence (isoClassBasedFunctor B S hS 𝒳).toFunctor from

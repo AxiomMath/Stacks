@@ -117,22 +117,22 @@ large. -/
 private lemma mk_affineOpens_pushoutScheme_le :
     #(pushoutScheme s).affineOpens ≤ max s.X.size s.Y.size := by
   let f : (pushoutScheme s).affineOpens → s.X.affineOpens × s.Y.affineOpens := fun U =>
-    (⟨pushoutInl s ⁻¹ᵁ U.1, U.2.preimage (pushoutInl s)⟩,
-      ⟨pushoutInr s ⁻¹ᵁ U.1, U.2.preimage (pushoutInr s)⟩)
+    (⟨pushoutInl s ⁻¹ᵁ U.val, U.property.preimage (pushoutInl s)⟩,
+      ⟨pushoutInr s ⁻¹ᵁ U.val, U.property.preimage (pushoutInr s)⟩)
   have hf : Function.Injective f := by
     intro U V h
     apply Subtype.ext
     ext p
     rcases pushoutScheme_jointly_surjective s p with ⟨y, hy⟩ | ⟨x, hx⟩
-    · have hpre : pushoutInr s ⁻¹ᵁ U.1 = pushoutInr s ⁻¹ᵁ V.1 :=
-        congrArg (fun q : s.X.affineOpens × s.Y.affineOpens => q.2.1) h
+    · have hpre : pushoutInr s ⁻¹ᵁ U.val = pushoutInr s ⁻¹ᵁ V.val :=
+        congrArg (fun q : s.X.affineOpens × s.Y.affineOpens => q.2.val) h
       rw [← hy]
-      change y ∈ (pushoutInr s ⁻¹ᵁ U.1).1 ↔ y ∈ (pushoutInr s ⁻¹ᵁ V.1).1
+      change y ∈ (pushoutInr s ⁻¹ᵁ U.val).carrier ↔ y ∈ (pushoutInr s ⁻¹ᵁ V.val).carrier
       rw [hpre]
-    · have hpre : pushoutInl s ⁻¹ᵁ U.1 = pushoutInl s ⁻¹ᵁ V.1 :=
-        congrArg (fun q : s.X.affineOpens × s.Y.affineOpens => q.1.1) h
+    · have hpre : pushoutInl s ⁻¹ᵁ U.val = pushoutInl s ⁻¹ᵁ V.val :=
+        congrArg (fun q : s.X.affineOpens × s.Y.affineOpens => q.1.val) h
       rw [← hx]
-      change x ∈ (pushoutInl s ⁻¹ᵁ U.1).1 ↔ x ∈ (pushoutInl s ⁻¹ᵁ V.1).1
+      change x ∈ (pushoutInl s ⁻¹ᵁ U.val).carrier ↔ x ∈ (pushoutInl s ⁻¹ᵁ V.val).carrier
       rw [hpre]
   calc
     #((pushoutScheme s).affineOpens) ≤ #(s.X.affineOpens × s.Y.affineOpens) :=
@@ -147,29 +147,29 @@ private lemma mk_affineOpens_pushoutScheme_le :
 /-- The sections of the pushout over an affine open are no more numerous than the two schemes
 being glued are large. -/
 private lemma mk_sections_pushoutScheme_le (U : (pushoutScheme s).affineOpens) :
-    #Γ(pushoutScheme s, U.1) ≤ max s.X.size s.Y.size := by
-  let hPB := (pushoutStructureSheaf_isPullback s U.1).map (forget CommRingCat)
-  let f : Γ(pushoutScheme s, U.1) → Γ(s.Y, pushoutInr s ⁻¹ᵁ U.1) ×
-      Γ(s.X, pushoutInl s ⁻¹ᵁ U.1) := fun a =>
-    ((pushoutInr s).app U.1 a, (pushoutInl s).app U.1 a)
+    #Γ(pushoutScheme s, U.val) ≤ max s.X.size s.Y.size := by
+  let hPB := (pushoutStructureSheaf_isPullback s U.val).map (forget CommRingCat)
+  let f : Γ(pushoutScheme s, U.val) → Γ(s.Y, pushoutInr s ⁻¹ᵁ U.val) ×
+      Γ(s.X, pushoutInl s ⁻¹ᵁ U.val) := fun a =>
+    ((pushoutInr s).app U.val a, (pushoutInl s).app U.val a)
   have hf : Function.Injective f := fun a b hab =>
     PullbackCone.IsLimit.type_ext hPB.isLimit (congrArg Prod.fst hab) (congrArg Prod.snd hab)
-  have hY : #Γ(s.Y, pushoutInr s ⁻¹ᵁ U.1) ≤ max s.X.size s.Y.size :=
+  have hY : #Γ(s.Y, pushoutInr s ⁻¹ᵁ U.val) ≤ max s.X.size s.Y.size :=
     le_trans (Scheme.mk_sections_le_size s.Y
-      ⟨pushoutInr s ⁻¹ᵁ U.1, U.2.preimage (pushoutInr s)⟩)
+      ⟨pushoutInr s ⁻¹ᵁ U.val, U.property.preimage (pushoutInr s)⟩)
       (le_max_right s.X.size s.Y.size)
-  have hX : #Γ(s.X, pushoutInl s ⁻¹ᵁ U.1) ≤ max s.X.size s.Y.size :=
+  have hX : #Γ(s.X, pushoutInl s ⁻¹ᵁ U.val) ≤ max s.X.size s.Y.size :=
     le_trans (Scheme.mk_sections_le_size s.X
-      ⟨pushoutInl s ⁻¹ᵁ U.1, U.2.preimage (pushoutInl s)⟩)
+      ⟨pushoutInl s ⁻¹ᵁ U.val, U.property.preimage (pushoutInl s)⟩)
       (le_max_left s.X.size s.Y.size)
   calc
-    #(Γ(pushoutScheme s, U.1)) ≤
-        #(Γ(s.Y, pushoutInr s ⁻¹ᵁ U.1) × Γ(s.X, pushoutInl s ⁻¹ᵁ U.1)) :=
+    #(Γ(pushoutScheme s, U.val)) ≤
+        #(Γ(s.Y, pushoutInr s ⁻¹ᵁ U.val) × Γ(s.X, pushoutInl s ⁻¹ᵁ U.val)) :=
       Cardinal.mk_le_of_injective hf
-    _ = #Γ(s.Y, pushoutInr s ⁻¹ᵁ U.1) * #Γ(s.X, pushoutInl s ⁻¹ᵁ U.1) := by
+    _ = #Γ(s.Y, pushoutInr s ⁻¹ᵁ U.val) * #Γ(s.X, pushoutInl s ⁻¹ᵁ U.val) := by
       simp [Cardinal.mk_prod]
-    _ ≤ max (max #Γ(s.Y, pushoutInr s ⁻¹ᵁ U.1)
-        #Γ(s.X, pushoutInl s ⁻¹ᵁ U.1)) ℵ₀ := Cardinal.mul_le_max _ _
+    _ ≤ max (max #Γ(s.Y, pushoutInr s ⁻¹ᵁ U.val)
+        #Γ(s.X, pushoutInl s ⁻¹ᵁ U.val)) ℵ₀ := Cardinal.mul_le_max _ _
     _ ≤ max s.X.size s.Y.size :=
       max_le (max_le hY hX) ((Scheme.aleph0_le_size s.X).trans (le_max_left _ _))
 
@@ -472,7 +472,7 @@ private noncomputable def isColimit_of_etale_isSeparated
       (locallyQuasiFinite_of_etale v).1, (locallyQuasiFinite_of_etale v).2⟩
   obtain ⟨F, hF, hobj, _⟩ := etaleTriple_pushout_equivalence s
   let := hF
-  let d := (F.objPreimage W).1
+  let d := (F.objPreimage W).val
   let t := inducedSituation s d
   let k : Over.mk (pushoutMap s d) ≅ Over.mk v :=
     (eqToIso (hobj (F.objPreimage W)).symm) ≪≫

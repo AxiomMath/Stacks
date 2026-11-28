@@ -165,7 +165,7 @@ private theorem isClosedImmersion_supportStageToAffine (K : SupportIdeal I) :
     _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map (supportStageToAffine B S hS hA f I K)) := by
   change _root_.AlgebraicGeometry.IsClosedImmersion
-    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.1)))
+    (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)))
   exact _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _
     Ideal.Quotient.mk_surjective
 

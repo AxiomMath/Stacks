@@ -355,7 +355,7 @@ theorem smoothAt_of_not_isClosed_of_hasAtWorstNodalSingularities (k : Type u) [F
   obtain ⟨U, hUdense, hUsmooth⟩ :=
     (AlgebraicGeometry.geometricallyReduced_iff_exists_dense_open_smooth f).mp
       (geometricallyReduced_of_hasAtWorstNodalSingularities k X hequidim hdim hnodal)
-  exact ⟨U, AlgebraicGeometry.scheme_genericPoints_mem_dense_open X U.2 hUdense hgen,
+  exact ⟨U, AlgebraicGeometry.scheme_genericPoints_mem_dense_open X U.is_open' hUdense hgen,
     (smooth_resLE_top_iff f U).mpr hUsmooth⟩
 
 /-- **At-worst-nodal singularities are inherited by the base change along an arbitrary extension

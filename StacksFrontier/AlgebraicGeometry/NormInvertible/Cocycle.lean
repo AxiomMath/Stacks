@@ -173,13 +173,13 @@ def sectionsSubmodule (D : UnitTransitionCocycle X U) (W : Opens X.carrier) :
     Submodule (X.presheaf.obj (op W)) (∀ i, X.presheaf.obj (op (W ⊓ U i))) := by
   classical
   refine
-    { carrier := fun s => ∀ i j,
+    { carrier := {s | ∀ i j,
         (D.transition i j (W ⊓ U i ⊓ (W ⊓ U j))
           (inf_le_left.trans inf_le_right) (inf_le_right.trans inf_le_right)).val *
           X.presheaf.map
             (homOfLE (inf_le_left : W ⊓ U i ⊓ (W ⊓ U j) ≤ W ⊓ U i)).op (s i) =
         X.presheaf.map
-          (homOfLE (inf_le_right : W ⊓ U i ⊓ (W ⊓ U j) ≤ W ⊓ U j)).op (s j)
+          (homOfLE (inf_le_right : W ⊓ U i ⊓ (W ⊓ U j) ≤ W ⊓ U j)).op (s j)}
       zero_mem' := by intro i j; simp
       add_mem' := ?_
       smul_mem' := ?_ }
@@ -242,8 +242,8 @@ def sectionsSubmodule (D : UnitTransitionCocycle X U) (W : Opens X.carrier) :
 datum. -/
 def sectionsEquiv (D : UnitTransitionCocycle X U) (W : Opens X.carrier) :
     D.toGlueData.Sections W ≃ ↥(D.sectionsSubmodule W) where
-  toFun s := ⟨s.1, s.2⟩
-  invFun s := ⟨s.1, s.2⟩
+  toFun s := ⟨s.val, s.property⟩
+  invFun s := ⟨s.val, s.property⟩
   left_inv := by intro s; rfl
   right_inv := by intro s; rfl
 
@@ -258,7 +258,7 @@ theorem sectionsMap_val (D : UnitTransitionCocycle X U) {W W' : Opens X.carrier}
     (s : ↥(D.sectionsSubmodule W)) (i : ι) :
     (D.sectionsMap h s).val i =
       X.presheaf.map (homOfLE (inf_le_inf_right (U i) h)).op (s.val i) := by
-  change (D.toGlueData.sectionsMap h ((D.sectionsEquiv W).symm s)).1 i = _
+  change (D.toGlueData.sectionsMap h ((D.sectionsEquiv W).symm s)).val i = _
   rw [TopCat.Sheaf.GlueData.sectionsMap_val]
   rfl
 

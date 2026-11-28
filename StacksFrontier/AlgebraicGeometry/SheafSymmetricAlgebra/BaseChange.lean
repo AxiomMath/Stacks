@@ -268,7 +268,7 @@ theorem isBaseChange_gradedRestrictₗ_of_neg (N : X.Modules) {U U' : X.Opens} (
     match n, hn with
     | .negSucc _, _ =>
         have hmem : (y : SymmetricAlgebra Γ(X, W) Γ(N, W)) ∈
-          (⊥ : Submodule Γ(X, W) (SymmetricAlgebra Γ(X, W) Γ(N, W))) := y.2
+          (⊥ : Submodule Γ(X, W) (SymmetricAlgebra Γ(X, W) Γ(N, W))) := y.property
         rw [Submodule.mem_bot] at hmem
         exact Subtype.ext hmem
   have hsub : ∀ z : Γ(X, U) ⊗[Γ(X, U')] gradedPiece (R := Γ(X, U')) Γ(N, U') n, z = 0 := by

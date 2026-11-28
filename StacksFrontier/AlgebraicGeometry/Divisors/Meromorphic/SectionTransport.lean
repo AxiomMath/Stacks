@@ -260,18 +260,6 @@ theorem constantGenericStalkModuleMap_section [IsIntegral X] (L N : X.Modules) (
   let _ : Algebra X.functionField (S.obj.obj (op U)) := (α.app (op U)).hom.toAlgebra
   exact congrArg (fun z => (z.app (op U)).hom (1 ⊗ₜ[X.functionField] m)) hn
 
-/-- The totalQuotient-to-constant adjunction at which the comparison isomorphism of Tag 01X5
-part (2) is read. -/
-abbrev meromorphicExtendRestrictAdjunction (X : Scheme.{u}) :
-    Stacks.Sheaves.ChangeOfRings.changeOfRings (Opens.grothendieckTopology X)
-        (toTotalQuotientSheaf X.sheaf) ⊣
-      SheafOfModules.restrictScalars
-        ((sheafCompose (Opens.grothendieckTopology X)
-          (forget₂ CommRingCat RingCat.{u})).map (toTotalQuotientSheaf X.sheaf)) :=
-  Stacks.Sheaves.RingedToposModules.extendRestrictScalarsAdjunction
-    (Opens.grothendieckTopology X) (toTotalQuotientSheaf X.sheaf).hom X.ringCatSheaf.property
-    (Stacks.Sheaves.Differentials.ringSheaf (totalQuotientSheaf X.sheaf)).property
-
 /-- The comparison isomorphism of Tag 01X5 part (2) is natural in the module: transporting a
 meromorphic section along a morphism of modules and then comparing with the constant
 generic-stalk sheaf is the same as comparing first and then applying the induced map of

@@ -115,12 +115,12 @@ private theorem codimension_eq_topCodim_of_isTop {A : Type*} [TopologicalSpace A
 generic point `ξ` and a dimension function `d`, the codimension of a closed point `z` is
 `d ξ - d z`. -/
 private theorem codimension_singleton_eq_sub_dimensionFunction {A : Type*} [TopologicalSpace A]
-    (hA : StacksSober A) (d : DimensionFunction A) (ξ z : A)
+    [T0Space A] [QuasiSober A] (d : DimensionFunction A) (ξ z : A)
     (hξ : IsGenericPoint ξ (Set.univ : Set A)) (hz : IsClosed ({z} : Set A)) :
     codimension (⟨{z}, isIrreducible_singleton, hz⟩ : IrreducibleCloseds A) =
       ((d ξ - d z).toNat : ℕ∞) := by
   have hspec : ξ ⤳ z := hξ.specializes (Set.mem_univ z)
-  have hc := codim_closure_singleton_eq_delta_diff hA d (isDimensionFunctionForCatenary_coe d)
+  have hc := codim_closure_singleton_eq_delta_diff d (isDimensionFunctionForCatenary_coe d)
     ξ z hspec
   have htop : ∀ V : IrreducibleCloseds A, V ≤ closureSingleton ξ := by
     intro V
@@ -278,14 +278,14 @@ private theorem codimension_singleton_eq_deltaDimension_of_dimensionFunction
     codimension (⟨{z}, isIrreducible_singleton, hz⟩ :
         IrreducibleCloseds (points D.site D.base D.base_mem Z.subspace.toFunctor)) =
       ((deltaDimension D sX Z).toNat : ℕ∞) := by
-  have hsober : StacksSober (points D.site D.base D.base_mem Z.subspace.toFunctor) :=
-    (stacksSober_iff_t0_and_quasiSober.mpr
-      ⟨Z.t0Space_points D.site D.base D.base_mem,
-        Z.quasiSober_points D.site D.base D.base_mem⟩)
+  have : T0Space (points D.site D.base D.base_mem Z.subspace.toFunctor) :=
+    Z.t0Space_points D.site D.base D.base_mem
+  have : QuasiSober (points D.site D.base D.base_mem Z.subspace.toFunctor) :=
+    Z.quasiSober_points D.site D.base D.base_mem
   have hzero := deltaDimensionFunction_eq_zero_of_isClosed_singleton D sX hX hJac hδ d Z z hz
     (hd _)
   have hval := deltaDimensionFunction_genericPoint D sX hX d hd Z
-  have hcod := codimension_singleton_eq_sub_dimensionFunction hsober
+  have hcod := codimension_singleton_eq_sub_dimensionFunction
     (deltaDimensionFunction D sX hX d Z) (Z.genericPoint D.site D.base D.base_mem) z
     (Z.closure_singleton_genericPoint D.site D.base D.base_mem) hz
   rwa [hzero, hval, sub_zero] at hcod

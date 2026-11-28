@@ -457,7 +457,7 @@ public theorem exists_isClosed_clauseTwo_badLocus_of_le
   · intro p hp
     obtain ⟨g, hg0, hgmk⟩ : ∃ (g : V →ₗ[k] V) (hg : g ≠ 0),
         dualEndClosedPointsEquiv k V p = Projectivization.mk k g hg :=
-      ⟨(dualEndClosedPointsEquiv k V p).rep, Projectivization.rep_nonzero _,
+      ⟨(dualEndClosedPointsEquiv k V p).rep, Projectivization.rep_ne_zero _,
         (Projectivization.mk_rep _).symm⟩
     refine ⟨p, g, rfl, ⟨hg0, hgmk⟩, ?_⟩
     by_cases hdom : (X : Set (projectiveSpaceOfModule k V)) ⊆

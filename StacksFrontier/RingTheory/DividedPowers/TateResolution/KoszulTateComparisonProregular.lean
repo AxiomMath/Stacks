@@ -570,24 +570,25 @@ public theorem exists_koszulTateFullBeta (f : Fin r → R)
         {G : GradedDPHom (tateAlgebra A₀ (k + 1)) (koszulGradedDPAlgebra R r) //
         ∀ a, G.hom (tateDifferential A₀ (k + 1) a) =
           koszulPowerDifferential f (ee (k + 1)) (G.hom a)})
-      ⟨G1, hG1d⟩ (fun k p => ⟨(hstep k p.1 p.2).choose, (hstep k p.1 p.2).choose_spec.1⟩) k
+      ⟨G1, hG1d⟩
+      (fun k p => ⟨(hstep k p.val p.property).choose, (hstep k p.val p.property).choose_spec.1⟩) k
   let G : (k : ℕ) → GradedDPHom (tateAlgebra A₀ k) (koszulGradedDPAlgebra R r) := fun k =>
     Nat.rec (motive := fun k => GradedDPHom (tateAlgebra A₀ k) (koszulGradedDPAlgebra R r))
-      G0 (fun k _ => (Seq k).1) k
+      G0 (fun k _ => (Seq k).val) k
   have hGd : ∀ (k : ℕ) (a : (tateAlgebra A₀ k).carrier),
       (G k).hom (tateDifferential A₀ k a) =
         koszulPowerDifferential f (ee k) ((G k).hom a) := by
     intro k
     match k with
     | 0 => exact hG0d (ee 0)
-    | k + 1 => exact (Seq k).2
+    | k + 1 => exact (Seq k).property
   have hGres : ∀ (k : ℕ) (x : (tateAlgebra A₀ k).carrier),
       (G (k + 1)).hom ((tateStep A₀ k).hom x) =
         koszulPowerTransitionHom f (ee k) (ee (k + 1)) ((G k).hom x) := by
     intro k
     match k with
     | 0 => exact hG1res
-    | k + 1 => exact (hstep k (Seq k).1 (Seq k).2).choose_spec.2
+    | k + 1 => exact (hstep k (Seq k).val (Seq k).property).choose_spec.2
   -- pass to the colimit
   let H : (k : ℕ) → GradedDPHom (tateAlgebra A₀ k) (koszulGradedDPAlgebra R r) := fun k =>
     (koszulTransitionDPHom f (ee k) n).comp (G k)

@@ -68,9 +68,9 @@ coherator and the parasitic modules supplied as data and hypotheses.  Concretely
 * `hvanish`, that a parasitic module has vanishing cohomology — this is [Stacks, Tag 0775]
   part (1).
 
-**Relation to algebraic stacks.**  This version lives at `RingedTopos.{u, u, u}` — a site whose
+**Relation to algebraic stacks.**  This version lives at `RingedSite.{u, u, u}` — a site whose
 objects and morphisms live in `Type u` — whereas the ringed topos of an algebraic stack,
-`AlgebraicGeometry.Stack.FlatFppf.fppfRingedTopos`, is a `RingedTopos.{u, u + 1, u}`, so the
+`AlgebraicGeometry.Stack.FlatFppf.fppfRingedTopos`, is a `RingedSite.{u + 1, u, u}`, so the
 theorem here does not specialise to a morphism of algebraic stacks.  The statement of
 [Stacks, Tag 0782] for algebraic stacks is proved separately, with the coherator of
 [Stacks, Tag 0778], the higher direct images of [Stacks, Tag 077A] and the inputs
@@ -244,7 +244,7 @@ attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDeriv
 
 section
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
@@ -320,7 +320,7 @@ theorem's abutment clause unchanged.  What is added is the identification of its
 `hvanish`, into an isomorphism `H^p(𝒴, Q(R^q f_* ℱ)) ≅ H^p(𝒴, R^q f_* ℱ)` in every degree.
 That is precisely the step the source performs and calls formal.
 
-This theorem lives at `RingedTopos.{u, u, u}`, while the ringed topos of an algebraic stack has
+This theorem lives at `RingedSite.{u, u, u}`, while the ringed topos of an algebraic stack has
 its site one universe up, so it does not specialise to algebraic stacks; the algebraic-stack
 statement is proved directly in
 `StacksFrontier/AlgebraicGeometry/Stacks/Quasicoherent/QuasicoherentLeraySpectralSequence.lean`. -/

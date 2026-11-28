@@ -311,7 +311,8 @@ theorem isAffineAlgebraicSpaceOver_of_isLimit_of_isAffineFinitePresentation
     obtain ⟨hrep, -⟩ := ((isAffineHom_tfae_of_isAlgebraicSpace B S hS (D.map φ) (hD i)
       (hD j)).out 2 1).mp (isAffineHom_predicateSystem_map B S hS R h φ)
     refine (isLocallyOfFiniteType_iff_presheaf B S hS (hD i) (hD j) hrep).1 ?_
-    refine isLocallyOfFiniteType_of_comp B S hS (hD i) (hD j) ((schemeSpaceFunctor B S hS).obj T).2
+    refine isLocallyOfFiniteType_of_comp B S hS (hD i) (hD j) ((schemeSpaceFunctor B S hS).obj
+        T).property
       (D.map φ) ((predicateSystemProjection B S hS R h).app j) ?_
     have hn : D.map φ ≫ (predicateSystemProjection B S hS R h).app j =
         (predicateSystemProjection B S hS R h).app i :=

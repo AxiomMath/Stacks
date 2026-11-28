@@ -124,8 +124,8 @@ def HasFundamentalTriangles : Prop :=
   ∀ (R : Type u) [CommRing R] (S : Type u) [CommRing S] (T : Type u) [CommRing T]
     [Algebra R S] [Algebra R T] [Algebra S T] [IsScalarTower R S T],
     ∃ (α : fundamentalVertex₁.{u, u} R S T ⟶ fundamentalVertex₂.{u, u} R T)
-      (β : fundamentalVertex₂.{u, u} R T ⟶ fundamentalVertex₃.{u, u} S T)
-      (γ : fundamentalVertex₃.{u, u} S T ⟶ (fundamentalVertex₁.{u, u} R S T)⟦(1 : ℤ)⟧),
+      (β : fundamentalVertex₂.{u, u} R T ⟶ fundamentalVertex₃.{u} S T)
+      (γ : fundamentalVertex₃.{u} S T ⟶ (fundamentalVertex₁.{u, u} R S T)⟦(1 : ℤ)⟧),
       Triangle.mk α β γ ∈ distTriang (DerivedCategory (ModuleCat.{u} T))
 
 section Chart
@@ -189,12 +189,12 @@ with `Ω[B⁄A]`. -/
 theorem nonempty_cotangentComplexDerived_iso_kaehlerDifferential_of_etale
     (hP : Algebra.IsPolynomialAlgebra A P) [Algebra.Etale P B]
     {α : fundamentalVertex₁.{u, u} A P B ⟶ fundamentalVertex₂.{u, u} A B}
-    {β : fundamentalVertex₂.{u, u} A B ⟶ fundamentalVertex₃.{u, u} P B}
-    {γ : fundamentalVertex₃.{u, u} P B ⟶ (fundamentalVertex₁.{u, u} A P B)⟦(1 : ℤ)⟧}
+    {β : fundamentalVertex₂.{u, u} A B ⟶ fundamentalVertex₃.{u} P B}
+    {γ : fundamentalVertex₃.{u} P B ⟶ (fundamentalVertex₁.{u, u} A P B)⟦(1 : ℤ)⟧}
     (hT : Triangle.mk α β γ ∈ distTriang (DerivedCategory (ModuleCat.{u} B)))
     {α' : fundamentalVertex₁.{u, u} B (B ⊗[P] B) B ⟶ fundamentalVertex₂.{u, u} B B}
-    {β' : fundamentalVertex₂.{u, u} B B ⟶ fundamentalVertex₃.{u, u} (B ⊗[P] B) B}
-    {γ' : fundamentalVertex₃.{u, u} (B ⊗[P] B) B ⟶
+    {β' : fundamentalVertex₂.{u, u} B B ⟶ fundamentalVertex₃.{u} (B ⊗[P] B) B}
+    {γ' : fundamentalVertex₃.{u} (B ⊗[P] B) B ⟶
       (fundamentalVertex₁.{u, u} B (B ⊗[P] B) B)⟦(1 : ℤ)⟧}
     (hT' : Triangle.mk α' β' γ' ∈ distTriang (DerivedCategory (ModuleCat.{u} B))) :
     Nonempty
@@ -202,7 +202,7 @@ theorem nonempty_cotangentComplexDerived_iso_kaehlerDifferential_of_etale
         (DerivedCategory.singleFunctor (ModuleCat.{u} B) 0).obj
           (ModuleCat.of B (KaehlerDifferential A B))) := by
   -- Lemma 08R2 item (5): `L_{B/P} = 0`, `P → B` being étale.
-  have hzero : IsZero (fundamentalVertex₃.{u, u} P B) :=
+  have hzero : IsZero (fundamentalVertex₃.{u} P B) :=
     isZero_cotangentComplexDerived_of_etale P B hT'
   -- Lemma 08R3: a vanishing third vertex makes the first arrow invertible.
   obtain ⟨e₁⟩ :=

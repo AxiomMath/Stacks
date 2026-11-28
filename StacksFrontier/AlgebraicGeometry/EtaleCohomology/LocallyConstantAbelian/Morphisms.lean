@@ -126,7 +126,7 @@ lemma constantSheaf_hom_ext_of_generators {T : C} (hT : IsTerminal T) (A : Ab.{w
   refine Sheaf.hom_ext (sheafify_hom_ext K _ _ Q.property (NatTrans.ext (funext fun V => ?_)))
   have ha := a'.naturality (hT.from V.unop).op
   rw [he] at ha
-  simpa using ha.trans (b'.naturality (hT.from V.unop).op).symm
+  simpa [a', b'] using ha.trans (b'.naturality (hT.from V.unop).op).symm
 
 end Stacks.ConstantSheaf
 

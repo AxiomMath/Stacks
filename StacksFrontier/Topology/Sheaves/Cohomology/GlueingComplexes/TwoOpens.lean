@@ -1209,7 +1209,7 @@ private lemma isZero_derivedRestrict_of_range_subset {X U W : RingedSpace.{u, u}
 private lemma range_openSubspaceInclusion (X : RingedSpace.{u, u}) (O : Opens X) :
     Set.range (openSubspaceInclusion X O).hom.base = (O : Set X) := by
   ext x
-  exact ⟨fun ⟨y, hy⟩ => hy ▸ y.2, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
+  exact ⟨fun ⟨y, hy⟩ => hy ▸ y.property, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
 
 /-- Each vertex of the relative Mayer--Vietoris triangle of `𝟙 X` attached to an open subset of
 the image of `j` vanishes on an object whose restriction along `j` vanishes. -/

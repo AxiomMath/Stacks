@@ -368,7 +368,7 @@ private lemma branch_trace_values
     obtain ⟨e, he⟩ := branch_tensor_equiv k d hd f hf hk i S hu
     let p : Polynomial S := Polynomial.X ^ d i - Polynomial.C (algebraMap A S (baseCoord k i))
     have hp : p.Monic := Polynomial.monic_X_pow_sub_C _ (Nat.ne_of_gt (hd i))
-    have hdeg : p.natDegree = d i := Polynomial.natDegree_X_pow_sub_C
+    have hdeg : p.natDegree = d i := Polynomial.natDegree_X_pow_sub_C _
     let pb := AdjoinRoot.powerBasis' hp
     let b : Module.Basis (Fin (d i)) S C :=
       (pb.basis.map e.toLinearEquiv).reindex (finCongr hdeg)

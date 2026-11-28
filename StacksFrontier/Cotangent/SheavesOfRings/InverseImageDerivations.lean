@@ -407,14 +407,14 @@ noncomputable def derivationHomEquiv :
         IsDerivationHom a M d} where
   toFun d := ⟨derivationSheafHom a M d, derivationSheafHom_add a M d,
     derivationSheafHom_mul a M d, derivationSheafHom_base a M d⟩
-  invFun d := ofDerivationHom d.1 d.2
+  invFun d := ofDerivationHom d.val d.property
   left_inv _ := by ext X x; rfl
   right_inv _ := Subtype.ext rfl
 
 /-- The morphism underlying `derivationHomEquiv a M d` is `derivationSheafHom a M d`. -/
 @[simp]
 lemma derivationHomEquiv_apply_coe (d : PresheafOfModulesOfCommRing.Derivation' M.val a.hom) :
-    (derivationHomEquiv a M d).1 = derivationSheafHom a M d := rfl
+    (derivationHomEquiv a M d).val = derivationSheafHom a M d := rfl
 
 end DerivationHom
 

@@ -60,11 +60,13 @@ proved, linear over `A ^∧`, from [Stacks, Tag 08AZ]
 * [Stacks Project, Tag 08AH](https://stacks.math.columbia.edu/tag/08AH)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 

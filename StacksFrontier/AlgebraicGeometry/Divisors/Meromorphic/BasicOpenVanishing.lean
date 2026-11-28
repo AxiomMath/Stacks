@@ -112,9 +112,9 @@ private lemma exists_affine_local_annihilator
     change CategoryTheory.Presheaf.IsLocallySurjective (Opens.grothendieckTopology X) η
     infer_instance
   obtain ⟨V, hVW, ⟨g, hg⟩, hxV⟩ :=
-    (TopCat.Presheaf.isLocallySurjective_iff η).mp hloc W f x x.2
+    (TopCat.Presheaf.isLocallySurjective_iff η).mp hloc W f x x.property
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hxV V.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hxV V.is_open'
   have hWU : U ≤ V := SetLike.coe_subset_coe.mp hUV
   have hUW : U ≤ W := hWU.trans hVW
   let gU := Q.map (homOfLE hWU).op g

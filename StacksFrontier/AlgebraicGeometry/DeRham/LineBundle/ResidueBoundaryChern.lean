@@ -6,6 +6,10 @@ public import StacksFrontier.AlgebraicGeometry.DeRham.LineBundle.ResidueBoundary
 # The boundary of the residue sequence through closed one-forms
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace AlgebraicGeometry
@@ -211,7 +215,7 @@ theorem Situation.logarithmicDifferentialComplexBase_homology (x : ((sectionsFun
         D.logarithmicDifferentialClosed) :
       D.unitsComplexBase ⟶ (Stacks.DerivedIndexing.singlePlusFunctor _ 1).obj D.closedForms)
     (ObjectProperty.homMk D.closedFormsInclusion) hn
-  rw [D.logarithmicDifferentialComplexBase_eq]
+  simp only [D.logarithmicDifferentialComplexBase_eq]
   exact ConcreteCategory.congr_hom key x
 
 /-- **The two readings of `d log : 𝒪_X^*[-1] ⟶ Ω^•` agree**: the morphism of Tag 0FLE into the

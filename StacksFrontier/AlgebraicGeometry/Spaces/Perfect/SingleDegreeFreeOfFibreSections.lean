@@ -24,6 +24,12 @@ fibre is described by its cohomology rather than by an isomorphism with a shifte
   degree on an étale chart through the image of the point.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -83,8 +89,6 @@ theorem finrank_homology_homModule_of_Q_iso {F : (BigFppfOver B S hS)ᵒᵖ ⥤ 
         (DerivedCategory.homologyFunctor _ j).mapIso e)
   rw [eH.toLinearEquiv.finrank_eq]
 
-set_option maxHeartbeats 1000000 in
--- the proof elaborates many derived-category isomorphisms of sheaves of modules on étale charts
 /-- **A perfect complex whose geometric fibre has global sections in one degree only is free in
 that degree on an étale chart through the image of the point.** Let `E` be perfect on `X`, let
 `p` be a geometric point of an algebraic space, and let `c` be a morphism to `X` from the
@@ -94,7 +98,7 @@ chart on which `E` is free of rank `n` in degree `i`. -/
 theorem exists_pointsMap_mem_singleDegreeFreePoints_of_subsingleton
     {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.1 X.2) E) (i : ℤ)
+    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E) (i : ℤ)
     (p : GeometricPoint B S hS F)
     (c : (⟨yoneda.obj p.val.siteObject, isAlgebraicSpace_yoneda B S hS p.val.siteObject⟩ :
       AlgebraicSpaces B S hS) ⟶ X)
@@ -105,12 +109,12 @@ theorem exists_pointsMap_mem_singleDegreeFreePoints_of_subsingleton
       singleDegreeFreePoints B S hS E i n := by
   classical
   let K := p.val.siteObject
-  let x : GeometricPoint B S hS X.1 :=
+  let x : GeometricPoint B S hS X.obj :=
     ⟨FieldValuedPoint.map B S hS _ c.hom (GeometricPoint.tautological B S hS p).val, p.property⟩
   obtain ⟨N, A, hAret, ⟨a, b, hAa, hAb⟩, ⟨eA⟩⟩ :=
     exists_smallEtaleNeighborhood_hasStrictlyPerfectModel B S hS E hE x
   let V := N.chart
-  let TV := (SmallEtale.toOver B S hS X.1).obj V
+  let TV := (SmallEtale.toOver B S hS X.obj).obj V
   let bm : (⟨yoneda.obj K, isAlgebraicSpace_yoneda B S hS K⟩ : AlgebraicSpaces B S hS) ⟶
       ⟨yoneda.obj TV, isAlgebraicSpace_yoneda B S hS TV⟩ :=
     representedSpaceMap B S hS N.point
@@ -181,12 +185,12 @@ theorem exists_pointsMap_mem_singleDegreeFreePoints_of_subsingleton
   have hpre : (BigFppfOver.toScheme B S hS).map N.point ⁻¹ᵁ W = ⊤ :=
     (Scheme.preimage_basicOpen_top _ g').trans
       ((congrArg _ (hψ g).symm).trans (Scheme.basicOpen_of_isUnit _ hgu))
-  have hw : chartPoint B S hS X.1 N ∈ W :=
+  have hw : chartPoint B S hS X.obj N ∈ W :=
     show IsLocalRing.closedPoint p.val.carrier ∈ (BigFppfOver.toScheme B S hS).map N.point ⁻¹ᵁ W
       from hpre ▸ trivial
   let N' := chartOpenNeighborhood B S hS N W hw
   let ι := (chartOpenNeighborhoodHom B S hS N W hw).hom
-  have hk : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.1).map ι) ⁻¹ᵁ
+  have hk : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map ι) ⁻¹ᵁ
       (chartScheme V).basicOpen (show Γ(chartScheme V, ⊤) from g) = ⊤ :=
     W.ι_preimage_self
   obtain ⟨eθ⟩ := StacksDraft.Perfect.nonempty_homotopyEquiv_single_of_isUnit.{u, u + 1} L g i n eg

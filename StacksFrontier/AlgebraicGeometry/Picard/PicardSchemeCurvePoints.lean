@@ -63,7 +63,7 @@ theorem picardScheme_clause_two_bijOn (d : ℤ) :
   have := isProjectiveVariety_of_isProjective B hX hk f hproj
   have := isRepresentable_picardFunctor_of_isSepClosed B hX hk f
   let E := degreePointsEquiv' B hX hk f (curveSection B hX hk f) (curveSection_comp B hX hk f) d
-  refine ⟨fun q _ => (E q).2, fun q₁ _ q₂ _ h => E.injective (Subtype.ext h), fun x hx =>
+  refine ⟨fun q _ => (E q).property, fun q₁ _ q₂ _ h => E.injective (Subtype.ext h), fun x hx =>
     ⟨E.symm ⟨x, hx⟩, Set.mem_univ _, congrArg Subtype.val (E.apply_symm_apply ⟨x, hx⟩)⟩⟩
 
 end Stacks.AbelMap

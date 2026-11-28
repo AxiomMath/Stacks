@@ -302,7 +302,7 @@ lemma mul_eq_zero_of_app_eq_zero (n : ℕ) (U : (Xn (n + 1)).Opens)
   apply TopCat.Presheaf.section_ext (Xn (n + 1)).sheaf U
   intro x hx
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    (Xn (n + 1)).isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+    (Xn (n + 1)).isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   let j : V ⟶ U := homOfLE hVU
   have hka : (Xn (n + 1)).presheaf.map j.op a ∈ (incl t (n + 1)).ker.ideal ⟨V, hV⟩ := by
     rw [Scheme.Hom.ker_apply, RingHom.mem_ker]

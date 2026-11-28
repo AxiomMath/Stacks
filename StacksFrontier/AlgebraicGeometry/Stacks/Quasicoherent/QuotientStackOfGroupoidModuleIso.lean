@@ -120,8 +120,8 @@ def chartModuleMap (A : Space.AffineEtale C S hS G.objects.obj)
 /-- A function on a chart `W` of `U`, read on the identity chart of `W`. -/
 def selfChartScalar (W : Space.SmallEtale C S hS G.objects.obj)
     (r : Space.chartRing C S hS G.objects.obj G.objects.property W) :
-    Space.chartRing C S hS (Space.yonedaSpace C S hS (chartPoint G W).base).1
-      (Space.yonedaSpace C S hS (chartPoint G W).base).2
+    Space.chartRing C S hS (Space.yonedaSpace C S hS (chartPoint G W).base).obj
+      (Space.yonedaSpace C S hS (chartPoint G W).base).property
       (Space.selfChart C S hS (chartPoint G W).base) := r
 
 /-- A function on an affine chart `W` of `U`, read on the affine point `u_W` of `[U/_pR]`. -/
@@ -271,9 +271,11 @@ theorem affineChartModuleHom_app (A : Space.AffineEtale C S hS G.objects.obj)
   rfl
 
 /-- The morphism `affineChartModuleHom` is an isomorphism. -/
-instance : IsIso (affineChartModuleHom G M) :=
+theorem isIso_affineChartModuleHom : IsIso (affineChartModuleHom G M) :=
   Stacks.AlgebraicGeometry.QcohRestrictEquiv.isIso_of_isIso_val_app _ fun A =>
     (ConcreteCategory.isIso_iff_bijective _).mpr (bijective_chartModuleMap G M A.unop)
+
+attribute [local instance] AlgebraicGeometry.Stack.isIso_affineChartModuleHom
 
 /-- **The morphism `𝒢 ⟶ x^*ℱ|_{U_étale}`**, glued from the affine charts of `U`. -/
 def quotientStackModuleOfGroupoidHom :

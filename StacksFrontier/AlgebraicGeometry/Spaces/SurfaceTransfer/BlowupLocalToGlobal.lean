@@ -66,12 +66,12 @@ locally Noetherian surjective étale chart every sheaf of ideals is finitely gen
 affine opens, which is Stacks 084Q. -/
 theorem isFinitePresentation_ι_of_isLocallyNoetherian {X : AlgebraicSpaces B S hS}
     (hX : HasEtaleLocalProperty B S hS X.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    (Z : ClosedSubspaces B S hS X.obj) : IsFinitePresentation B S hS Z.1.ι := by
+    (Z : ClosedSubspaces B S hS X.obj) : IsFinitePresentation B S hS Z.val.ι := by
   obtain ⟨V, b, hbs, hbe, hV⟩ := hX
   have : IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj V) := hV
   refine (isFinitePresentation_iff_fg_ker_of_surjectiveEtaleChart B S hS
-    (Z := (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)) (X := X)
-    (ObjectProperty.homMk Z.1.ι) Z.2.2 hbe hbs).2 fun A => ?_
+    (Z := (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)) (X := X)
+    (ObjectProperty.homMk Z.val.ι) Z.property.2 hbe hbs).2 fun A => ?_
   have : IsNoetherianRing Γ((BigFppfOver.toScheme B S hS).obj V, A) :=
     IsLocallyNoetherian.component_noetherian A
   exact IsNoetherian.noetherian _

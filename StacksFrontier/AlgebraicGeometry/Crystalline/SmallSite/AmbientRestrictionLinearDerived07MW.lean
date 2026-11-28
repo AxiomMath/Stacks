@@ -47,6 +47,16 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
@@ -104,12 +114,15 @@ instance instHasSheafifyAmbientModuleSheaf :
 
 /-- Sheaves of `A`-modules on `T_Zar` have enough injectives. -/
 instance instEnoughInjectivesAmbientModuleSheaf : EnoughInjectives (AmbientModuleSheaf B) :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   Sheaf.enoughInjectives_of_small.{u + 1, u + 1, u, u, u + 2} _ _
 
 /-- `Ext`-groups of abelian sheaves on `T_Zar` exist in `Type (u + 1)`. -/
 local instance hasExtAmbient :
+    haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
     HasExt.{u + 1}
       (Sheaf (Opens.grothendieckTopology B.obj.thickening.target.scheme) AddCommGrpCat.{u + 1}) :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   hasExt_of_enoughInjectives.{u + 1} _
 
 /-- **The abelian sheaf underlying a sheaf of `A`-modules on `T_Zar`.** -/
@@ -124,6 +137,7 @@ instance preservesFiniteLimits_ambientForget : PreservesFiniteLimits (ambientFor
 
 /-- Forgetting the `A`-action on `T_Zar` preserves finite colimits. -/
 instance preservesFiniteColimits_ambientForget : PreservesFiniteColimits (ambientForget B) :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   Stacks.Cohomology.ModuleSheaf.preservesFiniteColimits_sheafCompose_forget₂.{u + 1, u, _, _}
     (Opens.grothendieckTopology B.obj.thickening.target.scheme) Γ(S.S.scheme, ⊤)
 
@@ -153,10 +167,13 @@ instance preservesFiniteColimits_linearAmbientRestriction :
 /-- **The underlying abelian sheaf of an injective sheaf of `A`-modules on `T_Zar` is acyclic for
 `Γ(T, -)`.** -/
 theorem rightAcyclic_ambientGlobalSections_ambientForget_obj_of_injective
-    [HasDerivedCategory.{w₁}
+    [haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme;
+      HasDerivedCategory.{w₁}
       (Sheaf (Opens.grothendieckTopology B.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory.{w₂} AddCommGrpCat.{u + 1}] (I : AmbientModuleSheaf B) [Injective I] :
+    haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
     (ambientGlobalSections B).rightAcyclic ((ambientForget B).obj I) :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   Stacks.Cohomology.GlobalSections.rightAcyclic_Γ_sheafCompose_forget₂_obj_of_injective.{w₁, w₂,
     u + 1} (Opens.grothendieckTopology B.obj.thickening.target.scheme) Γ(S.S.scheme, ⊤) I
 
@@ -194,12 +211,14 @@ def ambientLinearGlobalSectionsForgetIsoApp (N : AmbientModuleSheaf B) :
     (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) AddCommGrpCat.{u + 1}).obj
         ((ambientLinearGlobalSections B).obj N) ≅
       (ambientGlobalSections B).obj ((ambientForget B).obj N) :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   (isLimitOfPreserves (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) AddCommGrpCat.{u + 1})
     (Sheaf.isLimitConeΓ N)).conePointUniqueUpToIso (Sheaf.isLimitConeΓ ((ambientForget B).obj N))
 
 /-- `ambientLinearGlobalSectionsForgetIsoApp` commutes with restriction to an open. -/
 theorem ambientLinearGlobalSectionsForgetIsoApp_hom_ΓRes (N : AmbientModuleSheaf B)
     (W : (B.obj.thickening.target.scheme.Opens)ᵒᵖ) :
+    haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
     (ambientLinearGlobalSectionsForgetIsoApp B N).hom ≫
         Sheaf.ΓRes ((ambientForget B).obj N) W =
       (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) AddCommGrpCat.{u + 1}).map
@@ -211,6 +230,7 @@ def ambientLinearGlobalSectionsForgetIso :
     ambientLinearGlobalSections B ⋙
         forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) AddCommGrpCat.{u + 1} ≅
       ambientForget B ⋙ ambientGlobalSections B :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   NatIso.ofComponents (ambientLinearGlobalSectionsForgetIsoApp B)
     (fun {N N'} f => by
       refine (Sheaf.isLimitConeΓ ((ambientForget B).obj N')).hom_ext fun W => ?_
@@ -287,8 +307,10 @@ to `B|_W`. -/
 @[reassoc]
 theorem globalSectionsToAmbient_app_ΓRes (G : Sheaf (smallTopology S) AddCommGrpCat.{u + 1})
     (W : (B.obj.thickening.target.scheme.Opens)ᵒᵖ) :
+    haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
     (globalSectionsToAmbient B).app G ≫ Sheaf.ΓRes ((abelianAmbientRestriction B).obj G) W =
       Sheaf.ΓRes G (op (B.restrictOpen W.unop)) := by
+  have := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   rw [← Sheaf.ΓNatIsoLim_hom_app_comp_π, ← Sheaf.ΓNatIsoLim_hom_app_comp_π]
   exact globalSectionsToAmbient_app_comp B G W.unop
 
@@ -300,6 +322,7 @@ theorem forget₂_map_linearGlobalSectionsToAmbient_app (G : BaseModuleSheaf S) 
       (ambientLinearGlobalSectionsForgetIso B).hom.app ((linearAmbientRestriction B).obj G) =
       (baseLinearGlobalSectionsForgetIso S).hom.app G ≫
         (globalSectionsToAmbient B).app ((baseForget S).obj G) := by
+  have := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   refine (Sheaf.isLimitConeΓ ((abelianAmbientRestriction B).obj ((baseForget S).obj G))).hom_ext
     fun W => ?_
   have h1 := ambientLinearGlobalSectionsForgetIsoApp_hom_ΓRes B
@@ -331,6 +354,7 @@ theorem forget₂_map_linearGlobalSectionsToAmbient_app' (G : BaseModuleSheaf S)
           ((linearAmbientRestrictionForgetHom B).app G) =
       (baseLinearGlobalSectionsForgetIso S).hom.app G ≫
         (globalSectionsToAmbient B).app ((baseForget S).obj G) := by
+  have := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   refine Eq.trans ?_ (forget₂_map_linearGlobalSectionsToAmbient_app B G)
   refine whisker_eq _ ?_
   simp only [linearAmbientRestrictionForgetHom, eqToHom_app, eqToHom_map]
@@ -344,7 +368,8 @@ variable [HasDerivedCategory.{w₁} (BaseModuleSheaf S)]
   [HasDerivedCategory.{w₂} (AmbientModuleSheaf B)]
   [HasDerivedCategory.{w₃} (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
   [HasDerivedCategory.{w₄} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w₅}
+  [haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme;
+    HasDerivedCategory.{w₅}
     (Sheaf (Opens.grothendieckTopology B.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory.{w₆} AddCommGrpCat.{u + 1}]
 
@@ -362,6 +387,7 @@ omit [HasDerivedCategory (BaseModuleSheaf S)] [HasDerivedCategory (AmbientModule
 /-- **The abelian restriction of global cohomology classes is the derived transformation of
 `globalSectionsToAmbient`.** -/
 theorem derivedGlobalSectionsToAmbient_eq_derivedPushTrans :
+    haveI := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
     derivedGlobalSectionsToAmbient B =
       Stacks.Cohomology.DerivedBaseChangePlus.derivedPushTrans _ (globalSectionsToAmbient B) :=
   rfl
@@ -376,6 +402,7 @@ theorem isIso_derivedLinearGlobalSectionsToAmbient_app
     (h : IsIso ((derivedGlobalSectionsToAmbient B).app
       ((baseForget S).mapDerivedCategoryPlus.obj X))) :
     IsIso ((derivedLinearGlobalSectionsToAmbient B).app X) := by
+  have := instHasSheafifyOpensSpaceAddCommGrpCat B.obj.thickening.target.scheme
   have hsq := Stacks.Cohomology.DerivedBaseChangePlus.derivedPushTrans_baseChange
     (linearAmbientRestriction B) (ambientForget B) (baseForget S) (abelianAmbientRestriction B)
     (forget₂ (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤)) AddCommGrpCat.{u + 1})

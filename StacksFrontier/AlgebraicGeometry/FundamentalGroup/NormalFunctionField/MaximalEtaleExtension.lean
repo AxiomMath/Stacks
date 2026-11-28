@@ -658,20 +658,20 @@ public theorem galoisToFundamentalGroup_restrict_apply
       ((algebraicClosureGeometricPoint ((X.residueField (genericPoint X))) Ω).map
         (X.fromSpecResidueField (genericPoint X))) Y) :
     ((((AlgebraicGeometry.galoisToFundamentalGroup X L Ω)
-      (AlgEquiv.restrictNormalHom L σ)).asIso.app Y).hom p).1 =
-        Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ p.1 := by
+      (AlgEquiv.restrictNormalHom L σ)).asIso.app Y).hom p).val =
+        Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ p.val := by
   let K := (X.residueField (genericPoint X))
   let j := X.fromSpecResidueField (genericPoint X)
   let t := algebraicClosureGeometricPoint K Ω
   let Z := (finiteEtaleBaseChange j).obj Y
   let q : finiteEtaleFiber t Z :=
-    ⟨Limits.pullback.lift p.1 t.hom p.2, Limits.pullback.lift_snd _ _ _⟩
+    ⟨Limits.pullback.lift p.val t.hom p.property, Limits.pullback.lift_snd _ _ _⟩
   have hq : finiteEtaleFiberProjection j t Y q = p :=
     Subtype.ext (Limits.pullback.lift_fst _ _ _)
   obtain ⟨a, ha⟩ := (ConcreteCategory.bijective_of_isIso
     ((AlgebraicGeometry.finiteEtaleFiberIso K L Ω).hom.app Z)).2 q
-  let r := (AlgebraicGeometry.separableFiberEquiv K L Ω Z a).1
-  have hr : q.1 = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ r := by
+  let r := (AlgebraicGeometry.separableFiberEquiv K L Ω Z a).val
+  have hr : q.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ r := by
     rw [← ha]
     exact AlgebraicGeometry.finiteEtaleFiberIso_apply K L Ω Z a
   have hact := AlgebraicGeometry.galoisEquivEtaleFundamentalGroup_apply K L Ω Z
@@ -687,8 +687,8 @@ public theorem galoisToFundamentalGroup_restrict_apply
     exact AlgEquiv.restrictNormal_commutes σ L x
   have hact' :
       (((AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω
-        (AlgEquiv.restrictNormalHom L σ)).asIso.app Z).hom q).1 =
-      Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ q.1 := by
+        (AlgEquiv.restrictNormalHom L σ)).asIso.app Z).hom q).val =
+      Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ q.val := by
     rw [hact, hr]
     exact (Category.assoc _ _ _).symm.trans
       ((congrArg (fun f => f ≫ r) hc).trans (Category.assoc _ _ _))
@@ -697,10 +697,10 @@ public theorem galoisToFundamentalGroup_restrict_apply
   rw [hq] at hproj
   change (((etaleFundamentalGroupMap j t
       (AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω
-        (AlgEquiv.restrictNormalHom L σ))).asIso.app Y).hom p).1 = _
+        (AlgEquiv.restrictNormalHom L σ))).asIso.app Y).hom p).val = _
   rw [← hproj]
   change (((AlgebraicGeometry.galoisEquivEtaleFundamentalGroup K L Ω
-    (AlgEquiv.restrictNormalHom L σ)).asIso.app Z).hom q).1 ≫
+    (AlgEquiv.restrictNormalHom L σ)).asIso.app Z).hom q).val ≫
       Limits.pullback.fst Y.hom j = _
   exact (congrArg (fun f : t.source ⟶ Z.left => f ≫ Limits.pullback.fst Y.hom j) hact').trans
     ((Category.assoc _ _ _).trans (congrArg

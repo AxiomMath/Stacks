@@ -231,7 +231,7 @@ theorem exists_away_isBaseChange_restrictSection [IsNoetherianRing A] [IsProper 
   have hinv : Stacks.Ample.IsInvertibleModule E.total F :=
     Stacks.SectionProduct.isInvertibleModule_natTensorPow E.zeroSheaf n
   have hinv' : AlgebraicGeometry.SheafOfModules.IsInvertible E.total.presheaf
-      E.total.ringCatSheaf.2 F := hinv
+      E.total.ringCatSheaf.property F := hinv
   have : IsLocallyNoetherian E.total := LocallyOfFiniteType.isLocallyNoetherian E.map
   have hcoh : F.IsCoherent :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible (X := E.total) F

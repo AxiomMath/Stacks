@@ -301,7 +301,7 @@ it lies in `I(U) ^ n F(U)`. The kernel clause of [Stacks, Tag 0A0K]. -/
 public lemma cokernel_π_idealPowerMultiple_app_eq_zero_iff {X : Scheme.{u}}
     (I : X.IdealSheafData) (n : ℕ) (F : X.Modules) [F.IsQuasicoherent] (U : X.affineOpens)
     (s : Γ(F, U)) :
-    (cokernel.π (C := X.Modules) (idealPowerMultiple I n F).ι).app U.1 s = 0 ↔
+    (cokernel.π (C := X.Modules) (idealPowerMultiple I n F).ι).app U.val s = 0 ↔
       s ∈ I.ideal U ^ n • (⊤ : Submodule Γ(X, U) Γ(F, U)) := by
   rw [← idealPowerMultiple_toSubmodule_obj_affine I n F U]
   conv_rhs => rw [← kernelSubmodule_cokernel_π (idealPowerMultiple I n F),
@@ -433,7 +433,7 @@ public theorem isZero_cohomology_limit_powerQuotients_of_isAffineOpen
     {X : Scheme.{u}} [IsLocallyNoetherian X]
     (I : X.IdealSheafData) (F : X.Modules) [F.IsCoherent]
     (U : X.affineOpens) (p : ℕ) (hp : 0 < p) :
-    IsZero (Hgroup X.ringCatSheaf U.1 p
+    IsZero (Hgroup X.ringCatSheaf U.val p
       (show X.Modules from limit (adicQuotientSystem I F))) := by
   have : F.IsQuasicoherent := isQuasicoherent_of_isCoherent F
   exact Stacks.Cohomology.SpaceInverseLimits.isZero_cohomology_limit_of_isBasis
@@ -442,7 +442,7 @@ public theorem isZero_cohomology_limit_powerQuotients_of_isAffineOpen
       (isQuasicoherent_adicQuotientSystem_obj I F) hV n _ hp)
     (fun _ hV => epi_inverseLimitDifference_of_isQuasicoherent _
       (isQuasicoherent_adicQuotientSystem_obj I F) (epi_adicQuotientSystem_map I F) hV)
-    U.1 U.2 p hp
+    U.val U.property p hp
 
 end Stacks.Algebraization
 

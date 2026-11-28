@@ -52,7 +52,7 @@ theorem exists_continuous_algebraMap_eq_mul [TopologicalSpace R] [IsTopologicalR
   obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples (nonZeroDivisors R)
     (Finset.univ : Finset (ι × ι)) (fun p => L (Matrix.single p.1 p.2 1))
   choose c hc using fun p => RingHom.mem_rangeS.mp (hb p (Finset.mem_univ p))
-  refine ⟨b, b.2, fun A => ∑ p : ι × ι, A p.1 p.2 * c p, ?_, fun A => ?_⟩
+  refine ⟨b, b.property, fun A => ∑ p : ι × ι, A p.1 p.2 * c p, ?_, fun A => ?_⟩
   · exact continuous_finsetSum _ fun p _ =>
       (continuous_id.matrix_elem p.1 p.2).mul continuous_const
   · conv_rhs => rw [Matrix.matrix_eq_sum_single (A.map (algebraMap R F))]
@@ -78,7 +78,7 @@ theorem isClosed_setOf_map_eq [TopologicalSpace R] [IsTopologicalRing R] [T2Spac
     ext A
     simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_singleton_iff]
     rw [← (IsFractionRing.injective R F).eq_iff, hfL, ha, mul_right_inj' hr0]
-  · convert isClosed_empty
+  · convert isClosed_empty using 1
     ext A
     simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     intro hA

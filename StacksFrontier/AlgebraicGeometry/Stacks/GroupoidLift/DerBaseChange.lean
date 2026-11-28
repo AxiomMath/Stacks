@@ -180,7 +180,7 @@ def mk (j : J) : RefMod A' J ref := j
 @[simp] theorem val_mk (j : J) : val J ref (mk J ref j) = j := rfl
 
 /-- The underlying element of `m : RefMod A' J ref` lies in `J`. -/
-theorem val_mem (m : RefMod A' J ref) : val J ref m ∈ J := (show J from m).2
+theorem val_mem (m : RefMod A' J ref) : val J ref m ∈ J := (show J from m).property
 
 /-- `val` is additive. -/
 theorem val_add (m m' : RefMod A' J ref) : val J ref (m + m') = val J ref m + val J ref m' := rfl

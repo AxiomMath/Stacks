@@ -44,6 +44,8 @@ of abelian groups, which preserves and reflects finite limits.
   change-of-rings functor produces.
 * `Stacks.FlatChangeOfRings.extendScalarsAdjunction`: extension of scalars along `f` is left
   adjoint to restriction of scalars, so the functor defined here is the expected one.
+* `Stacks.FlatChangeOfRings.forget_map_extendScalarsAdjunction_unit_app`: its unit, on underlying
+  presheaves of modules, is the presheaf-level unit followed by Mathlib's sheafification unit.
 * `Stacks.FlatChangeOfRings.isFlat_extendScalars`: **Stacks 05V4.**
 
 ## Implementation notes
@@ -287,7 +289,15 @@ presheaf-level adjunction supplied as data rather than as an inhabitant of a `No
 That matters for the unit: an adjunction between a fixed pair of functors is not unique as
 data, so nothing can be computed about the unit of one obtained by `Classical.choice`, whereas
 the unit here is `x ↦ 1 ⊗ x` (`…changeOfRingsAdjunction_unit_app_apply`) followed by the unit
-of sheafification. -/
+of sheafification.
+
+The two comparison isomorphisms that `CategoryTheory.Adjunction.restrictFullyFaithful` takes have
+identity components (`CategoryTheory.NatIso.ofComponents` of `CategoryTheory.Iso.refl`), since the
+functors they compare agree on objects by definition; naturality is left to `cat_disch`. Each
+component reduces at once, whereas an `eqToIso` of an equation of functors makes the unifier and
+the kernel decide that equation again whenever they compute a component of the unit or the counit.
+Unlike `Iso.refl` of the whole functor, `NatIso.ofComponents` takes the two functors from the
+expected type, so only their values on objects have to agree by definition. -/
 noncomputable def extendScalarsAdjunction :
     extendScalars f ⊣ SheafOfModules.restrictScalars.{w} (ringSheafMap f) :=
   Adjunction.restrictFullyFaithful
@@ -296,7 +306,20 @@ noncomputable def extendScalarsAdjunction :
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf O₂).obj)))
     (SheafOfModules.fullyFaithfulForget (Stacks.SheafOfModules.Tensor.ringSheaf O₁))
     (Functor.FullyFaithful.id _)
-    (eqToIso (Functor.comp_id (extendScalars f)).symm) (eqToIso (Functor.id_comp _))
+    (NatIso.ofComponents (fun _ ↦ Iso.refl _)) (NatIso.ofComponents (fun _ ↦ Iso.refl _))
+
+/-- The unit of `extendScalarsAdjunction f`, on underlying presheaves of modules, is the unit of
+the presheaf-level change of rings followed by Mathlib's sheafification unit: the unit of the
+composite adjunction that `extendScalarsAdjunction` restricts to sheaves, whose two comparison
+isomorphisms are identities (`CategoryTheory.Iso.refl`). -/
+theorem forget_map_extendScalarsAdjunction_unit_app
+    (G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O₁)) :
+    (SheafOfModules.forget _).map ((extendScalarsAdjunction f).unit.app G) =
+      ((Stacks.PresheafOfModules.ChangeOfRings.changeOfRingsAdjunction f.hom).comp
+        (PresheafOfModules.sheafificationAdjunction
+          (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf O₂).obj))).unit.app G.val := by
+  refine Eq.trans (Adjunction.map_restrictFullyFaithful_unit_app _ _ _ _ _ G) ?_
+  rfl
 
 variable (G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O₁))
 

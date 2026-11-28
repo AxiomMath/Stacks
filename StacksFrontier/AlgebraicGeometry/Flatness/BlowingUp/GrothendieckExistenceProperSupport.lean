@@ -316,7 +316,7 @@ theorem exists_lift_range_eq_supp_restrict (W₁ : S.X.left.Opens) (G : S.X.left
     rintro ⟨t, ht⟩
     have hyW' : z t ∉ z '' (Set.range w)ᶜ := by
       rw [ht, ← hmemW', ← Scheme.Hom.comp_apply, hj]
-      exact y.2
+      exact y.property
     obtain ⟨a, rfl⟩ : t ∈ Set.range w := not_not.1 fun htw => hyW' ⟨t, htw, rfl⟩
     refine ⟨a, W'.ι.isOpenEmbedding.injective ?_⟩
     rw [← Scheme.Hom.comp_apply, hkf, ← hj, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, ht]
@@ -376,7 +376,7 @@ theorem exists_le_isProperOver_supp (W : S.X.left.Opens)
   have : IsSeparated S.X.hom := S.separated
   have : IsClosedImmersion (S.closedImmersion 0) := S.closedSchemeProjection 0
   obtain ⟨V, hVc, hVo, hKV, hVW⟩ := PrespectralSpace.exists_isCompact_and_isOpen_between
-    (S.closedImmersion 0).isClosedEmbedding.isClosed_range.isCompact W.2 (hW 0)
+    (S.closedImmersion 0).isClosedEmbedding.isClosed_range.isCompact W.is_open' (hW 0)
   let W₁ : S.X.left.Opens := ⟨V, hVo⟩
   have hW₁W : W₁ ≤ W := hVW
   have hW₁ : ∀ n, Set.range (S.closedImmersion n) ⊆ W₁ := fun n =>

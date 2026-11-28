@@ -92,8 +92,6 @@ open Stacks.AlgebraicGeometry.ProjStalkGlobalSections
 
 universe u v w t
 
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 namespace Stacks.Blowup
 
@@ -179,7 +177,7 @@ theorem divX_iterate_mul_of_X_pow_dvd (k : ℕ) (c : A[X]) {p : A[X]}
 /-- Iterated division by `X`, as a map of the Rees algebra to itself. It is additive always, and
 `S`-linear on the truncations below. -/
 def reesDivXIter (k : ℕ) (f : reesAlgebra I) : reesAlgebra I :=
-  ⟨divX^[k] ((f : A[X])), divX_iterate_mem_reesAlgebra I k f.2⟩
+  ⟨divX^[k] ((f : A[X])), divX_iterate_mem_reesAlgebra I k f.property⟩
 
 /-- The underlying polynomial of `reesDivXIter I k f` is `divX^{k}` applied to that of `f`. -/
 @[simp]
@@ -269,7 +267,7 @@ def reesShiftDown : reesTruncationDown I q q' →ₗ[reesAlgebra I] reesAlgebra 
   toFun f := reesDivXIter I (q - q').toNat (f : reesAlgebra I)
   map_add' _ _ := Subtype.ext (divX_iterate_add _ _ _)
   map_smul' _ f := Subtype.ext
-    (divX_iterate_mul_of_X_pow_dvd _ _ (X_pow_dvd_of_mem_reesTruncationDown I q q' f.2))
+    (divX_iterate_mul_of_X_pow_dvd _ _ (X_pow_dvd_of_mem_reesTruncationDown I q q' f.property))
 
 /-- The underlying polynomial of `reesShiftDown I q q' f` is `divX^{(q - q').toNat}` applied to
 that of `f`. -/
@@ -477,11 +475,11 @@ def reesTruncationDownInclusion (hq'' : q'' ≤ q') :
 def reesShiftDownRestrict (hq'' : q'' ≤ q') (hq : q' ≤ q) :
     reesTruncationDown I q q'' →ₗ[reesAlgebra I] reesTruncationDown I q' q'' where
   toFun f := ⟨reesDivXIter I (q - q').toNat (f : reesAlgebra I),
-    reesDivXIter_mem_reesTruncationDown I q q' q'' hq'' hq f.2⟩
+    reesDivXIter_mem_reesTruncationDown I q q' q'' hq'' hq f.property⟩
   map_add' f g := Subtype.ext (Subtype.ext (divX_iterate_add _ _ _))
   map_smul' c f := Subtype.ext (Subtype.ext (divX_iterate_mul_of_X_pow_dvd _ _
     (dvd_trans (pow_dvd_pow (X : A[X]) (by omega))
-      (X_pow_dvd_of_mem_reesTruncationDown I q q'' f.2))))
+      (X_pow_dvd_of_mem_reesTruncationDown I q q'' f.property))))
 
 /-- The inclusion of the smaller truncation is degree-preserving: both gradings are membership of
 the coercion in the grading of `S(q)`. -/

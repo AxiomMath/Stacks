@@ -64,6 +64,16 @@ No tag attribute is placed.
 * [Stacks Project, Tag 07LP](https://stacks.math.columbia.edu/tag/07LP)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -223,15 +233,20 @@ theorem quasiIso_sections_zariskiDirectImageToAmbient_of_plus
 /-- The map `X ⟶ X` of the object `(X, Y, γ)` is surjective: it is the identity. -/
 theorem surjective_crystallineThickening_toX :
     Function.Surjective T.crystallineThickening.obj.toX :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat
+      T.crystallineThickening.obj.thickening.target.scheme
   fun x => ⟨x, rfl⟩
 
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
 
 variable [HasDerivedCategory.{w} (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'}
+  [haveI := instHasSheafifyOpensSpaceAddCommGrpCat
+       T.crystallineThickening.obj.thickening.target.scheme;
+    HasDerivedCategory.{w'}
     (Sheaf (Opens.grothendieckTopology T.crystallineThickening.obj.thickening.target.scheme)
       AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory.{w'''} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
+  [haveI := instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory.{w'''} (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory.{w''} AddCommGrpCat.{u + 1}]
 
 /-- **`RΓ(Cris(X/S), F) ≅ RΓ(Y, F_Y ⊗ Ω^•_{Y/S, γ})` in `D⁺(Ab)`.**  In the situation of

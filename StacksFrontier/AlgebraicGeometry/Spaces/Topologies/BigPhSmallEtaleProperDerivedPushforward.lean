@@ -70,8 +70,6 @@ attribute [local instance] BigEtaleSpaceSite.bigToSmallAbelianInverseImage_addit
 variable {S : Scheme.{u}} (P : BigPHSpaceSite S) (E : BigEtaleSpaceSite S)
   (h : P.fppfSite = E.fppfSite) {X Y : P.Spaces} (f : Y ⟶ X)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the categories of abelian sheaves on the big ph sites
 /-- The direct image `f_{big,ph,*}` of abelian sheaves on the big ph sites, as the right
 adjoint attached to cocontinuity of `Over.map f`. -/
 abbrev phAbelianPushforward :
@@ -80,8 +78,6 @@ abbrev phAbelianPushforward :
   (Over.map f).sheafPushforwardCocontinuous AddCommGrpCat.{u + 1}
     (BigPHSpaceOver.topology P Y) (BigPHSpaceOver.topology P X)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the categories of abelian sheaves on the big ph and étale sites
 /-- **The big square of Stacks 0DGW on abelian sheaves**:
 `ε_{X,*} ∘ f_{big,ph,*} = f_{big,étale,*} ∘ ε_{Y,*}`. -/
 def phToBigEtale_comp_phAbelianPushforwardIso :
@@ -92,8 +88,8 @@ def phToBigEtale_comp_phAbelianPushforwardIso :
   let JeY := E.bigEtaleTopology (etaleSpace P E h Y)
   let JpX := BigPHSpaceOver.topology P X
   let JpY := BigPHSpaceOver.topology P Y
-  let eX := (Over.postEquiv (canonicalSpaceEquivalence P E h).1 (X := X)).inverse
-  let eY := (Over.postEquiv (canonicalSpaceEquivalence P E h).1 (X := Y)).inverse
+  let eX := (Over.postEquiv (canonicalSpaceEquivalence P E h).val (X := X)).inverse
+  let eY := (Over.postEquiv (canonicalSpaceEquivalence P E h).val (X := Y)).inverse
   let be := Over.pullback (etaleMap P E h f)
   let bf := Over.pullback f
   haveI hbpE : be.IsContinuous JeX JeY :=

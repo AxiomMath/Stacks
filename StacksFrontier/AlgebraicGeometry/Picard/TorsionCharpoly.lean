@@ -148,13 +148,13 @@ theorem levelEmb_bijective (N : ℕ)
     exact funext fun i => scaleEmb_injective h (congrFun (E.symm.injective (Subtype.ext h1)) i)
   · have hxN : (x : P) ∈ Submodule.torsionBy ℤ P ((ℓ : ℤ) ^ N) := by
       rw [Submodule.mem_torsionBy_iff, ← Nat.sub_add_cancel h, pow_add, mul_smul,
-        (Submodule.mem_torsionBy_iff _ _).1 x.2, smul_zero]
+        (Submodule.mem_torsionBy_iff _ _).1 x.property, smul_zero]
     set z := E ⟨x, hxN⟩
     have hz : ∀ i, (ℓ ^ n) • z i = 0 := fun i => by
       have : ((ℓ : ℤ) ^ n) • z = 0 := by
         rw [← map_zsmul,
           show ((ℓ : ℤ) ^ n) • (⟨x, hxN⟩ : Submodule.torsionBy ℤ P ((ℓ : ℤ) ^ N)) = 0 from
-            Subtype.ext ((Submodule.mem_torsionBy_iff _ _).1 x.2), map_zero]
+            Subtype.ext ((Submodule.mem_torsionBy_iff _ _).1 x.property), map_zero]
       have := congrFun this i
       rw [Pi.smul_apply, Pi.zero_apply] at this
       rw [← this, ← natCast_zsmul]
@@ -202,7 +202,7 @@ theorem coe_levelMap_pow_apply (N k : ℕ) (x : Submodule.torsionBy ℤ P ((ℓ 
   induction k generalizing x with
   | zero => rfl
   | succ k ih =>
-    rw [pow_succ, Module.End.mul_apply, ih, pow_succ]
+    rw [pow_succ, mul_apply_eq_comp, ih, pow_succ]
     rfl
 
 omit hℓ in
@@ -214,7 +214,7 @@ theorem coe_aeval_levelMap_apply (N : ℕ) (R : ℤ[X]) (x : Submodule.torsionBy
     rw [map_add, map_add, LinearMap.add_apply, Submodule.coe_add, hR, hS]
     rfl
   | monomial k a =>
-    rw [aeval_monomial, aeval_monomial, Module.End.mul_apply]
+    rw [aeval_monomial, aeval_monomial, mul_apply_eq_comp]
     change _ = (algebraMap ℤ (AddMonoid.End P) a) (((asEnd u) ^ k) (x : P))
     rw [← coe_levelMap_pow_apply, Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one,
       LinearMap.smul_apply, Submodule.coe_smul_of_tower]
@@ -311,25 +311,25 @@ private def kerMulVecModEquivTors (N : ℕ)
     (B : Matrix (Fin r) (Fin r) ℤ)
     (hB : (Int.castRingHom (ZMod (ℓ ^ N))).mapMatrix B = aeval (levelMatrix u N E) R) :
     (mulVecMod (ℓ := ℓ) B N).ker ≃ tors (aeval (asEnd u) R).ker (ℓ ^ N) where
-  toFun z := ⟨⟨E.symm z.1, by
+  toFun z := ⟨⟨E.symm z.val, by
     change (aeval (asEnd u) R) _ = 0
     rw [← aeval_levelMatrix_mulVec]
-    have hz := z.2
+    have hz := z.property
     rw [AddMonoidHom.mem_ker] at hz
-    change (B.map (Int.castRingHom (ZMod (ℓ ^ N)))).mulVec z.1 = 0 at hz
+    change (B.map (Int.castRingHom (ZMod (ℓ ^ N)))).mulVec z.val = 0 at hz
     rw [← RingHom.mapMatrix_apply, hB] at hz
     rw [hz, map_zero]
     rfl⟩, by
       rw [mem_tors]
       apply Subtype.ext
-      have := (E.symm z.1).2
+      have := (E.symm z.val).property
       rw [Submodule.mem_torsionBy_iff] at this
       rw [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero, ← natCast_zsmul]
       push_cast
       exact this⟩
-  invFun x := ⟨E ⟨x.1.1, by
+  invFun x := ⟨E ⟨x.val.val, by
       rw [Submodule.mem_torsionBy_iff]
-      have h' := congrArg Subtype.val (mem_tors.1 x.2)
+      have h' := congrArg Subtype.val (mem_tors.1 x.property)
       rw [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero, ← natCast_zsmul] at h'
       push_cast at h'
       exact h'⟩, by
@@ -339,8 +339,8 @@ private def kerMulVecModEquivTors (N : ℕ)
       apply E.symm.injective
       apply Subtype.ext
       rw [map_zero, Submodule.coe_zero, aeval_levelMatrix_mulVec, AddEquiv.symm_apply_apply]
-      exact x.1.2⟩
-  left_inv z := Subtype.ext (E.apply_symm_apply z.1)
+      exact x.val.property⟩
+  left_inv z := Subtype.ext (E.apply_symm_apply z.val)
   right_inv x := by
     apply Subtype.ext
     apply Subtype.ext

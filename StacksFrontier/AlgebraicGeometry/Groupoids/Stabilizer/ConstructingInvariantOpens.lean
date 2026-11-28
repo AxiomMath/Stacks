@@ -148,7 +148,7 @@ theorem exists_isInvariantOpen_eq_target_image_source_preimage
       (V : Set G.objects.left) =
         G.target.left.base '' (G.source.left.base ⁻¹' (W : Set G.objects.left)) ∧
       (W : Set G.objects.left) ⊆ (V : Set G.objects.left) ∧ IsInvariantOpen G V :=
-  ⟨⟨_, isOpen_target_image_source_preimage_of_isOpen G ht W.2⟩, rfl,
+  ⟨⟨_, isOpen_target_image_source_preimage_of_isOpen G ht W.is_open'⟩, rfl,
     subset_target_image_source_preimage G _,
     isInvariantSet_target_image_source_preimage G _⟩
 
@@ -161,9 +161,9 @@ theorem exists_isInvariantOpen_isCompact_mem [QuasiCompact G.source.left]
       IsInvariantOpen G V ∧ IsCompact (V : Set G.objects.left) ∧ u ∈ V := by
   obtain ⟨W, hWaff, huW, -⟩ :=
     exists_isAffineOpen_mem_and_subset (X := G.objects.left) (x := u) (U := ⊤) trivial
-  refine ⟨⟨_, isOpen_target_image_source_preimage_of_isOpen G ht W.2⟩,
+  refine ⟨⟨_, isOpen_target_image_source_preimage_of_isOpen G ht W.is_open'⟩,
     isInvariantSet_target_image_source_preimage G _, ?_, ?_⟩
-  · exact (QuasiCompact.isCompact_preimage _ W.2 hWaff.isCompact).image
+  · exact (QuasiCompact.isCompact_preimage _ W.is_open' hWaff.isCompact).image
       G.target.left.continuous
   · exact subset_target_image_source_preimage G (W : Set G.objects.left) huW
 

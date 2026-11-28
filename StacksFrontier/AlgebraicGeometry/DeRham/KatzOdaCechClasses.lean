@@ -185,7 +185,7 @@ theorem acyclic_deRhamPlus [IsAffineHom (pullback.diagonal (terminal.from X))]
     (hUaff : ∀ i, IsAffineOpen (U i)) (q : ℤ) (r : ℕ) (s : Fin (r + 1) → ι) (m : ℕ)
     (hm : 0 < m) :
     IsZero (((SheafOfModules.evaluation.{u} (ringSheaf (baseSheaf p))
-      (op (⨅ k, U (s k)))).rightDerived m).obj ((deRhamPlus p).1.X q)) := by
+      (op (⨅ k, U (s k)))).rightDerived m).obj ((deRhamPlus p).obj.X q)) := by
   by_cases hq : 0 ≤ q
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hq
     have := Scheme.Hom.isQuasicoherent_relativeDifferentialForms p n
@@ -201,7 +201,7 @@ theorem acyclic_deRhamPlus [IsAffineHom (pullback.diagonal (terminal.from X))]
     exact h0.of_iso (((SheafOfModules.evaluation.{u} (ringSheaf (baseSheaf p))
       (op (⨅ k, U (s k)))).rightDerived m).mapIso
         (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 _)).symm
-  · have hz : IsZero ((deRhamPlus p).1.X q) := isZero_deRhamComplex_extend_X_of_neg p q (by omega)
+  · have hz : IsZero ((deRhamPlus p).obj.X q) := isZero_deRhamComplex_extend_X_of_neg p q (by omega)
     have := Stacks.Cohomology.FlasqueAcyclic.evaluation_additive.{u, u} (ringSheaf (baseSheaf p))
       (op (⨅ k, U (s k)))
     exact Functor.map_isZero _ hz

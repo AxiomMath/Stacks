@@ -55,6 +55,10 @@ it vanishes by Stacks 09DA (`CommAlgCat.isZero_cone_fundamentalMor_of_ringEquiv_
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
@@ -125,6 +129,13 @@ end CommAlgCat
 namespace CategoryTheory.Sheaf
 
 universe v' u' w' z'
+
+/- The coefficients of this namespace sit at `max u' v' w'`, above the universes of the site:
+sheafification there is the coefficient theorem, installed here only. The algebraic-space part
+below works at the universe of its sites, where the diagonal pair installed at the top of the
+file applies. -/
+attribute [local instance high] CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
+  CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -243,25 +254,25 @@ theorem eqToHom_hom_apply_eqToHom' {R₁ R₂ : CommRingCat.{u}} (h₁ : R₁ = 
 
 section Stalks
 
-variable (w : GeometricPoint B S hS W.1)
+variable (w : GeometricPoint B S hS W.obj)
 
 /-- The stalk at the point of `w̄` of a sheaf of rings restricted from `W_et` is its stalk on
 `W_et`. -/
-def modelRestrictionStalkEquiv (R : Sheaf (SmallEtale.topology B S hS W.1) CommRingCat.{u}) :
+def modelRestrictionStalkEquiv (R : Sheaf (SmallEtale.topology B S hS W.obj) CommRingCat.{u}) :
     ((modelSitePoint B S hS W w).presheafFiber (A := CommRingCat.{u})).obj
         ((modelRingRestriction (X := W)).obj R).obj ≃+*
-      ((etaleSitePoint B S hS W.1 w W.2).presheafFiber (A := CommRingCat.{u})).obj R.obj :=
+      ((etaleSitePoint B S hS W.obj w W.property).presheafFiber (A := CommRingCat.{u})).obj R.obj :=
   ((modelRestrictionFiberRingIso B S hS W w).app R).commRingCatIsoToRingEquiv
 
 /-- `modelRestrictionStalkEquiv` is natural. -/
-theorem modelRestrictionStalkEquiv_map {R R' : Sheaf (SmallEtale.topology B S hS W.1)
+theorem modelRestrictionStalkEquiv_map {R R' : Sheaf (SmallEtale.topology B S hS W.obj)
       CommRingCat.{u}} (φ : R ⟶ R')
     (y : ((modelSitePoint B S hS W w).presheafFiber (A := CommRingCat.{u})).obj
         ((modelRingRestriction (X := W)).obj R).obj) :
     modelRestrictionStalkEquiv w R'
         (((modelSitePoint B S hS W w).sheafFiber (A := CommRingCat.{u})).map
           ((modelRingRestriction (X := W)).map φ) y) =
-      ((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map φ
+      ((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map φ
         (modelRestrictionStalkEquiv w R y) :=
   ConcreteCategory.congr_hom ((modelRestrictionFiberRingIso B S hS W w).hom.naturality φ) y
 
@@ -283,7 +294,7 @@ theorem modelStalkEquivOfIso_apply {F G : Sheaf (modelTopos W).J CommRingCat.{u}
 /-- The stalk of `𝒪_W` at the point of `w̄` is `𝒪_{W, w̄}`. -/
 def modelStructureStalkEquiv :
     ((modelSitePoint B S hS W w).presheafFiber (A := CommRingCat.{u})).obj (modelTopos W).O.obj ≃+*
-      etaleLocalRing B S hS W.1 w :=
+      etaleLocalRing B S hS W.obj w :=
   (modelRestrictionStalkEquiv w (smallEtaleRingedTopos B S hS W).O).trans
     (pointStalkRingEquiv B S hS W w)
 
@@ -292,7 +303,7 @@ def modelInverseImageStalkEquiv (q : W ⟶ Y) :
     ((modelSitePoint B S hS W w).presheafFiber (A := CommRingCat.{u})).obj
         ((inverseImageCommRingFunctor.{u, u, u, u, u, u + 1}
           (modelRingedToposHom q).toToposHom).obj (smallEtaleRingedTopos B S hS Y).O).obj ≃+*
-      etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w) :=
+      etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w) :=
   (modelStalkEquivOfIso w
       ((modelInverseImageRingIso q).app (smallEtaleRingedTopos B S hS Y).O)).trans
     ((modelRestrictionStalkEquiv w _).trans (etaleInverseImageStalkEquiv B S hS q w))
@@ -301,7 +312,7 @@ def modelInverseImageStalkEquiv (q : W ⟶ Y) :
 def modelPullbackStalkEquiv (p : W ⟶ X) :
     ((modelSitePoint B S hS W w).presheafFiber (A := CommRingCat.{u})).obj
         ((modelPullbackHom p).toToposHom.inverseImageRing.obj (modelTopos X).O).obj ≃+*
-      etaleLocalRing B S hS X.1 (geometricPointMap p.hom w) :=
+      etaleLocalRing B S hS X.obj (geometricPointMap p.hom w) :=
   (modelStalkEquivOfIso w ((modelPullbackInverseImageRingIso p).app
       (smallEtaleRingedTopos B S hS X).O)).trans
     ((modelRestrictionStalkEquiv w _).trans (etaleInverseImageStalkEquiv B S hS p w))
@@ -313,7 +324,7 @@ def modelTowerBaseStalkEquiv {f : X ⟶ Z} {g : Y ⟶ Z} {p : W ⟶ X} {q : W �
         ((modelPullbackHom p).toToposHom.inverseImageRing.obj
           ((inverseImageCommRingFunctor.{u, u, u, u, u, u + 1}
             (modelRingedToposHom f).toToposHom).obj (smallEtaleRingedTopos B S hS Z).O)).obj ≃+*
-      etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)) :=
+      etaleLocalRing B S hS Z.obj (geometricPointMap g.hom (geometricPointMap q.hom w)) :=
   (modelStalkEquivOfIso w (modelTowerBaseIso f p ≪≫ (modelRingRestriction (X := W)).mapIso
       (smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h))).trans
     ((modelRestrictionStalkEquiv w _).trans (etaleTowerStalkEquiv B S hS q g w))
@@ -326,7 +337,7 @@ theorem modelRingedToposHom_fSharpInverseImage_stalk_apply (q : W ⟶ Y)
           (modelRingedToposHom q).toToposHom).obj (smallEtaleRingedTopos B S hS Y).O).obj) :
     modelStructureStalkEquiv w (((modelSitePoint B S hS W w).sheafFiber
         (A := CommRingCat.{u})).map (modelRingedToposHom q).fSharpInverseImage a) =
-      etaleLocalRingMap W.2 q.hom w (modelInverseImageStalkEquiv w q a) := by
+      etaleLocalRingMap W.property q.hom w (modelInverseImageStalkEquiv w q a) := by
   have E := (ConcreteCategory.congr_hom (congrArg ((modelSitePoint B S hS W w).sheafFiber
       (A := CommRingCat.{u})).map
         (modelRingedToposHom_fSharpInverseImage_eq_restriction q)) a).trans
@@ -347,7 +358,7 @@ theorem modelPullbackHom_fSharpInverseImage_stalk_apply (p : W ⟶ X)
         ((modelPullbackHom p).toToposHom.inverseImageRing.obj (modelTopos X).O).obj) :
     modelStructureStalkEquiv w (((modelSitePoint B S hS W w).sheafFiber
         (A := CommRingCat.{u})).map (modelPullbackHom p).fSharpInverseImage b) =
-      etaleLocalRingMap W.2 p.hom w (modelPullbackStalkEquiv w p b) := by
+      etaleLocalRingMap W.property p.hom w (modelPullbackStalkEquiv w p b) := by
   have E := (ConcreteCategory.congr_hom (congrArg ((modelSitePoint B S hS W w).sheafFiber
       (A := CommRingCat.{u})).map
         (smallEtaleModelPullbackRingedToposHom_fSharpInverseImage p)) b).trans
@@ -370,7 +381,7 @@ theorem modelTowerBaseStalkEquiv_apply (h : p ≫ f = q ≫ g)
           ((inverseImageCommRingFunctor.{u, u, u, u, u, u + 1}
             (modelRingedToposHom f).toToposHom).obj (smallEtaleRingedTopos B S hS Z).O)).obj) :
     modelTowerBaseStalkEquiv w h r = etaleTowerStalkEquiv B S hS q g w
-      (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map
+      (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map
         (smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h).hom
         (modelRestrictionStalkEquiv w _
           (((modelSitePoint B S hS W w).sheafFiber (A := CommRingCat.{u})).map
@@ -391,7 +402,8 @@ theorem modelSquareBaseMap_stalk_apply (h : p ≫ f = q ≫ g)
             (modelRingedToposHom f).toToposHom).obj (smallEtaleRingedTopos B S hS Z).O)).obj) :
     modelInverseImageStalkEquiv w q (((modelSitePoint B S hS W w).sheafFiber
         (A := CommRingCat.{u})).map (modelSquareBaseMap f g p q h) r) =
-      etaleLocalRingMap Y.2 g.hom (geometricPointMap q.hom w) (modelTowerBaseStalkEquiv w h r) := by
+      etaleLocalRingMap Y.property g.hom (geometricPointMap q.hom w) (modelTowerBaseStalkEquiv w
+          h r) := by
   have e : modelSquareBaseMap f g p q h ≫
       (modelInverseImageRingIso q).hom.app (smallEtaleRingedTopos B S hS Y).O =
       (modelTowerBaseIso f p).hom ≫ (modelRingRestriction (X := W)).map
@@ -410,7 +422,8 @@ theorem modelSquareBaseMap_stalk_apply (h : p ≫ f = q ≫ g)
             ((smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h).hom ≫
               (smallEtaleInverseImageRing B S hS q).map
                 (smallEtaleRingedToposHom B S hS g).fSharpInverseImage))) r))
-  have E2 := fun y => ConcreteCategory.congr_hom (((etaleSitePoint B S hS W.1 w W.2).sheafFiber
+  have E2 := fun y => ConcreteCategory.congr_hom (((etaleSitePoint B S hS W.obj w
+      W.property).sheafFiber
     (A := CommRingCat.{u})).map_comp
       (smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h).hom
       ((smallEtaleInverseImageRing B S hS q).map
@@ -420,7 +433,7 @@ theorem modelSquareBaseMap_stalk_apply (h : p ≫ f = q ≫ g)
     ((congrArg (etaleInverseImageStalkEquiv B S hS q w)
       ((modelRestrictionStalkEquiv_map w _ _).trans (E2 _))).trans
       ((inverseImage_fSharpInverseImage_etaleStalk_apply q g w _).trans
-        (congrArg (etaleLocalRingMap Y.2 g.hom (geometricPointMap q.hom w))
+        (congrArg (etaleLocalRingMap Y.property g.hom (geometricPointMap q.hom w))
           (modelTowerBaseStalkEquiv_apply w h r).symm)))
 
 /-- **The stalk of the base map `p_m⁻¹f_m⁻¹𝒪_Z ⟶ p_m⁻¹𝒪_X` of the tower is the homomorphism of
@@ -435,9 +448,9 @@ theorem towerBaseMap_modelStalk_apply (h : p ≫ f = q ≫ g)
         (A := CommRingCat.{u})).map
           (RingedToposHom.towerBaseMap.{u, u, u, u, u, u, u, u + 1, u} (modelRingedToposHom f)
         (modelPullbackHom p)) r) =
-      (eqToHom (congrArg (etaleLocalRing B S hS Z.1)
+      (eqToHom (congrArg (etaleLocalRing B S hS Z.obj)
           (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) h.symm)) ≫
-        CommRingCat.ofHom (etaleLocalRingMap X.2 f.hom (geometricPointMap p.hom w))).hom
+        CommRingCat.ofHom (etaleLocalRingMap X.property f.hom (geometricPointMap p.hom w))).hom
         (modelTowerBaseStalkEquiv w h r) := by
   have E1 := (ConcreteCategory.congr_hom (((modelSitePoint B S hS W w).sheafFiber
       (A := CommRingCat.{u})).map_comp
@@ -457,12 +470,12 @@ theorem towerBaseMap_modelStalk_apply (h : p ≫ f = q ≫ g)
     ((congrArg (etaleInverseImageStalkEquiv B S hS p w)
       (modelRestrictionStalkEquiv_map w _ _)).trans
       ((inverseImage_fSharpInverseImage_etaleStalk_apply p f w _).trans ?_))
-  refine congrArg (etaleLocalRingMap X.2 f.hom (geometricPointMap p.hom w)) ?_
+  refine congrArg (etaleLocalRingMap X.property f.hom (geometricPointMap p.hom w)) ?_
   exact (eqToHom_hom_apply_eqToHom'
-      (congrArg (fun k : W ⟶ Z => etaleLocalRing B S hS Z.1 (geometricPointMap k.hom w)) h)
-      (congrArg (etaleLocalRing B S hS Z.1)
+      (congrArg (fun k : W ⟶ Z => etaleLocalRing B S hS Z.obj (geometricPointMap k.hom w)) h)
+      (congrArg (etaleLocalRing B S hS Z.obj)
         (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) h.symm)) _).symm.trans
-    (congrArg (eqToHom (congrArg (etaleLocalRing B S hS Z.1)
+    (congrArg (eqToHom (congrArg (etaleLocalRing B S hS Z.obj)
         (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) h.symm))).hom
       ((etaleTowerStalkEquiv_square h w _).symm.trans (modelTowerBaseStalkEquiv_apply w h r).symm))
 
@@ -472,7 +485,7 @@ end Stalks
 
 section PresheafFiber
 
-variable (w : GeometricPoint B S hS W.1) {f : X ⟶ Z} {g : Y ⟶ Z} {p : W ⟶ X} {q : W ⟶ Y}
+variable (w : GeometricPoint B S hS W.obj) {f : X ⟶ Z} {g : Y ⟶ Z} {p : W ⟶ X} {q : W ⟶ Y}
 
 theorem modelSquareBaseMap_presheafFiber_apply (h : p ≫ f = q ≫ g)
     (r : ((modelSitePoint B S hS W w).presheafFiber (A := CommRingCat.{u})).obj
@@ -481,7 +494,8 @@ theorem modelSquareBaseMap_presheafFiber_apply (h : p ≫ f = q ≫ g)
             (modelRingedToposHom f).toToposHom).obj (smallEtaleRingedTopos B S hS Z).O)).obj) :
     modelInverseImageStalkEquiv w q ((((modelSitePoint B S hS W w).presheafFiber
         (A := CommRingCat.{u})).map (modelSquareBaseMap f g p q h).hom).hom r) =
-      etaleLocalRingMap Y.2 g.hom (geometricPointMap q.hom w) (modelTowerBaseStalkEquiv w h r) :=
+      etaleLocalRingMap Y.property g.hom (geometricPointMap q.hom w) (modelTowerBaseStalkEquiv
+          w h r) :=
   modelSquareBaseMap_stalk_apply w h r
 
 theorem towerBaseMap_presheafFiber_apply (h : p ≫ f = q ≫ g)
@@ -493,9 +507,9 @@ theorem towerBaseMap_presheafFiber_apply (h : p ≫ f = q ≫ g)
         (A := CommRingCat.{u})).map
           (RingedToposHom.towerBaseMap.{u, u, u, u, u, u, u, u + 1, u} (modelRingedToposHom f)
             (modelPullbackHom p)).hom).hom r) =
-      (eqToHom (congrArg (etaleLocalRing B S hS Z.1)
+      (eqToHom (congrArg (etaleLocalRing B S hS Z.obj)
           (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) h.symm)) ≫
-        CommRingCat.ofHom (etaleLocalRingMap X.2 f.hom (geometricPointMap p.hom w))).hom
+        CommRingCat.ofHom (etaleLocalRingMap X.property f.hom (geometricPointMap p.hom w))).hom
         (modelTowerBaseStalkEquiv w h r) :=
   towerBaseMap_modelStalk_apply w h r
 
@@ -505,7 +519,7 @@ theorem modelRingedToposHom_fSharpInverseImage_presheafFiber_apply
           (modelRingedToposHom q).toToposHom).obj (smallEtaleRingedTopos B S hS Y).O).obj) :
     modelStructureStalkEquiv w ((((modelSitePoint B S hS W w).presheafFiber
         (A := CommRingCat.{u})).map (modelRingedToposHom q).fSharpInverseImage.hom).hom a) =
-      etaleLocalRingMap W.2 q.hom w (modelInverseImageStalkEquiv w q a) :=
+      etaleLocalRingMap W.property q.hom w (modelInverseImageStalkEquiv w q a) :=
   modelRingedToposHom_fSharpInverseImage_stalk_apply w q a
 
 theorem modelPullbackHom_fSharpInverseImage_presheafFiber_apply
@@ -513,7 +527,7 @@ theorem modelPullbackHom_fSharpInverseImage_presheafFiber_apply
         ((modelPullbackHom p).toToposHom.inverseImageRing.obj (modelTopos X).O).obj) :
     modelStructureStalkEquiv w ((((modelSitePoint B S hS W w).presheafFiber
         (A := CommRingCat.{u})).map (modelPullbackHom p).fSharpInverseImage.hom).hom b) =
-      etaleLocalRingMap W.2 p.hom w (modelPullbackStalkEquiv w p b) :=
+      etaleLocalRingMap W.property p.hom w (modelPullbackStalkEquiv w p b) :=
   modelPullbackHom_fSharpInverseImage_stalk_apply w p b
 
 end PresheafFiber
@@ -560,32 +574,35 @@ theorem isZero_derivedModuleFiber_of_distTriang_modelBaseChange_aux (hpb : IsPul
         (RingedToposHom.towerBaseMap.{u, u, u, u, u, u, u, u + 1, u} (modelRingedToposHom f)
           (modelPullbackHom p)) (modelPullbackHom p).fSharpInverseImage ≫
         modelSquareChangeOfBase hpb.w)) β γ ∈ distTriang _)
-    (w : GeometricPoint B S hS W.1)
-    [iA : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)))
-      (etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w))]
-    [iB : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)))
-      (etaleLocalRing B S hS X.1 (geometricPointMap p.hom w))]
+    (w : GeometricPoint B S hS W.obj)
+    [iA : Algebra
+        (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom (geometricPointMap q.hom w)))
+      (etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w))]
+    [iB : Algebra
+        (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom (geometricPointMap q.hom w)))
+      (etaleLocalRing B S hS X.obj (geometricPointMap p.hom w))]
     (hAlgA : algebraMap
-      (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)))
-      (etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w)) =
-        etaleLocalRingMap Y.2 g.hom (geometricPointMap q.hom w))
+      (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom (geometricPointMap q.hom w)))
+      (etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w)) =
+        etaleLocalRingMap Y.property g.hom (geometricPointMap q.hom w))
     (hAlgB : algebraMap
-      (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)))
-      (etaleLocalRing B S hS X.1 (geometricPointMap p.hom w)) =
-        (eqToHom (congrArg (etaleLocalRing B S hS Z.1)
+      (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom (geometricPointMap q.hom w)))
+      (etaleLocalRing B S hS X.obj (geometricPointMap p.hom w)) =
+        (eqToHom (congrArg (etaleLocalRing B S hS Z.obj)
           (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) hpb.flip.w)) ≫
-        CommRingCat.ofHom (etaleLocalRingMap X.2 f.hom (geometricPointMap p.hom w))).hom)
+        CommRingCat.ofHom (etaleLocalRingMap X.property f.hom (geometricPointMap p.hom w))).hom)
     (φ : TensorProduct
-      (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)))
-      (etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w))
-      (etaleLocalRing B S hS X.1 (geometricPointMap p.hom w)) →+* etaleLocalRing B S hS W.1 w)
-    (hφA : φ.comp Algebra.TensorProduct.includeLeftRingHom = etaleLocalRingMap W.2 q.hom w)
-    (hφB : φ.comp Algebra.TensorProduct.includeRight.toRingHom = etaleLocalRingMap W.2 p.hom w)
+      (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom (geometricPointMap q.hom w)))
+      (etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w))
+      (etaleLocalRing B S hS X.obj (geometricPointMap p.hom w)) →+* etaleLocalRing B S hS W.obj w)
+    (hφA : φ.comp Algebra.TensorProduct.includeLeftRingHom = etaleLocalRingMap W.property q.hom w)
+    (hφB : φ.comp Algebra.TensorProduct.includeRight.toRingHom =
+        etaleLocalRingMap W.property p.hom w)
     (hW : @Algebra.WeaklyEtale _ _ _ _ φ.toAlgebra)
     (hT₀ : RingTheory.TorIndependence.TorIndependent
-      (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)))
-      (etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w))
-      (etaleLocalRing B S hS X.1 (geometricPointMap p.hom w))) :
+      (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom (geometricPointMap q.hom w)))
+      (etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w))
+      (etaleLocalRing B S hS X.obj (geometricPointMap p.hom w))) :
     IsZero ((Stacks.derivedModuleFiber (modelSitePoint B S hS W w) (modelTopos W).O).obj M) := by
   exact
     CategoryTheory.Sheaf.isZero_derivedModuleFiber_of_ringEquiv_of_torIndependent.{u, u, u, u + 1}
@@ -612,37 +629,41 @@ Stacks 08IP): at a geometric point `w̄` of `W`, the étale local rings `𝒪_{Y
 over their
 tensor product, compatibly with the homomorphisms of étale local rings. -/
 theorem exists_modelBaseChange_stalkData (hpb : IsPullback p q f g)
-    (hTor : TorIndependent Y.2 X.2 Z.2 g.hom f.hom) (w : GeometricPoint B S hS W.1) :
-    letI : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)))
-        (etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w)) :=
-      (etaleLocalRingMap Y.2 g.hom (geometricPointMap q.hom w)).toAlgebra
-    letI : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)))
-        (etaleLocalRing B S hS X.1 (geometricPointMap p.hom w)) :=
-      ((eqToHom (congrArg (etaleLocalRing B S hS Z.1)
+    (hTor : TorIndependent Y.property X.property Z.property g.hom f.hom) (w : GeometricPoint B S
+        hS W.obj) :
+    letI : Algebra (etaleLocalRing B S hS Z.obj
+        (geometricPointMap g.hom (geometricPointMap q.hom w)))
+        (etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w)) :=
+      (etaleLocalRingMap Y.property g.hom (geometricPointMap q.hom w)).toAlgebra
+    letI : Algebra (etaleLocalRing B S hS Z.obj
+        (geometricPointMap g.hom (geometricPointMap q.hom w)))
+        (etaleLocalRing B S hS X.obj (geometricPointMap p.hom w)) :=
+      ((eqToHom (congrArg (etaleLocalRing B S hS Z.obj)
           (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) hpb.flip.w)) ≫
-        CommRingCat.ofHom (etaleLocalRingMap X.2 f.hom (geometricPointMap p.hom w))).hom).toAlgebra
+        CommRingCat.ofHom
+            (etaleLocalRingMap X.property f.hom (geometricPointMap p.hom w))).hom).toAlgebra
     ∃ φ : TensorProduct
-        (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)))
-        (etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w))
-        (etaleLocalRing B S hS X.1 (geometricPointMap p.hom w)) →+* etaleLocalRing B S hS W.1 w,
-      φ.comp Algebra.TensorProduct.includeLeftRingHom = etaleLocalRingMap W.2 q.hom w ∧
-      φ.comp Algebra.TensorProduct.includeRight.toRingHom = etaleLocalRingMap W.2 p.hom w ∧
+        (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom (geometricPointMap q.hom w)))
+        (etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w))
+        (etaleLocalRing B S hS X.obj (geometricPointMap p.hom w)) →+* etaleLocalRing B S hS W.obj w,
+      φ.comp Algebra.TensorProduct.includeLeftRingHom = etaleLocalRingMap W.property q.hom w ∧
+      φ.comp Algebra.TensorProduct.includeRight.toRingHom = etaleLocalRingMap W.property p.hom w ∧
       @Algebra.WeaklyEtale _ _ _ _ φ.toAlgebra ∧
       RingTheory.TorIndependence.TorIndependent
-        (etaleLocalRing B S hS Z.1 (geometricPointMap g.hom (geometricPointMap q.hom w)))
-        (etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w))
-        (etaleLocalRing B S hS X.1 (geometricPointMap p.hom w)) := by
+        (etaleLocalRing B S hS Z.obj (geometricPointMap g.hom (geometricPointMap q.hom w)))
+        (etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w))
+        (etaleLocalRing B S hS X.obj (geometricPointMap p.hom w)) := by
   obtain ⟨φ₀, ψ₀, hφ₀, hψ₀, hT₀⟩ := hTor (geometricPointMap q.hom w) (geometricPointMap p.hom w)
     (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) hpb.flip.w)
-  obtain rfl := eq_etaleLocalRingMap Y.2 g.hom _ hφ₀
-  obtain rfl := eq_etaleLocalRingMap X.2 f.hom _ hψ₀
+  obtain rfl := eq_etaleLocalRingMap Y.property g.hom _ hφ₀
+  obtain rfl := eq_etaleLocalRingMap X.property f.hom _ hψ₀
   obtain ⟨φ, hφA, hφB, hW⟩ := cartesian_etaleStalk_tensor_weaklyEtale B S hS q p g f hpb.flip w
   exact ⟨φ, hφA, hφB, hW, hT₀⟩
 
 /-- **Stacks 09DL on the models, at a geometric point**, for a cone of the base change map written
 out. -/
 theorem isZero_derivedModuleFiber_of_distTriang_modelBaseChange (hpb : IsPullback p q f g)
-    (hTor : TorIndependent Y.2 X.2 Z.2 g.hom f.hom)
+    (hTor : TorIndependent Y.property X.property Z.property g.hom f.hom)
     {M : DerivedCategory (modelModules W)}
     {β : (modelRingedToposHom q).cotangentComplexDerived ⟶ M}
     {γ : M ⟶ ((RingedToposHom.derivedPullback.{u, u, u, u, u, u} (modelPullbackHom p)).obj
@@ -653,26 +674,27 @@ theorem isZero_derivedModuleFiber_of_distTriang_modelBaseChange (hpb : IsPullbac
         (RingedToposHom.towerBaseMap.{u, u, u, u, u, u, u, u + 1, u} (modelRingedToposHom f)
           (modelPullbackHom p)) (modelPullbackHom p).fSharpInverseImage ≫
         modelSquareChangeOfBase hpb.w)) β γ ∈ distTriang _)
-    (w : GeometricPoint B S hS W.1) :
+    (w : GeometricPoint B S hS W.obj) :
     IsZero ((Stacks.derivedModuleFiber (modelSitePoint B S hS W w) (modelTopos W).O).obj M) := by
   obtain ⟨φ, hφA, hφB, hW, hT₀⟩ := exists_modelBaseChange_stalkData hpb hTor w
   exact isZero_derivedModuleFiber_of_distTriang_modelBaseChange_aux hpb hT' w
-    (iA := (etaleLocalRingMap Y.2 g.hom (geometricPointMap q.hom w)).toAlgebra)
-    (iB := ((eqToHom (congrArg (etaleLocalRing B S hS Z.1)
+    (iA := (etaleLocalRingMap Y.property g.hom (geometricPointMap q.hom w)).toAlgebra)
+    (iB := ((eqToHom (congrArg (etaleLocalRing B S hS Z.obj)
         (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) hpb.flip.w)) ≫
-      CommRingCat.ofHom (etaleLocalRingMap X.2 f.hom (geometricPointMap p.hom w))).hom).toAlgebra)
+      CommRingCat.ofHom
+          (etaleLocalRingMap X.property f.hom (geometricPointMap p.hom w))).hom).toAlgebra)
     rfl rfl φ hφA hφB hW hT₀
 
 /-- **Stacks 09DL on the models, at a geometric point.** The derived stalk at the point of every
 geometric point of `W` of a cone of `modelCotangentBaseChangeMap` vanishes. -/
 theorem isZero_derivedModuleFiber_modelCotangentBaseChangeCone (hpb : IsPullback p q f g)
-    (hTor : TorIndependent Y.2 X.2 Z.2 g.hom f.hom)
+    (hTor : TorIndependent Y.property X.property Z.property g.hom f.hom)
     {M : DerivedCategory (modelModules W)}
     {β : (modelRingedToposHom q).cotangentComplexDerived ⟶ M}
     {γ : M ⟶ ((RingedToposHom.derivedPullback.{u, u, u, u, u, u} (modelPullbackHom p)).obj
       (modelRingedToposHom f).cotangentComplexDerived)⟦(1 : ℤ)⟧}
     (hT : Triangle.mk (modelCotangentBaseChangeMap hpb.w) β γ ∈ distTriang _)
-    (w : GeometricPoint B S hS W.1) :
+    (w : GeometricPoint B S hS W.obj) :
     IsZero ((Stacks.derivedModuleFiber (modelSitePoint B S hS W w) (modelTopos W).O).obj M) := by
   exact isZero_derivedModuleFiber_of_distTriang_modelBaseChange (M := M) (β := β) (γ := γ)
     hpb hTor hT w
@@ -682,7 +704,7 @@ independent over `Z`, the canonical map `Lp_m^* L_{X/Z} ⟶ L_{W/Y}` on the `Typ
 isomorphism: its cone vanishes on derived stalks at the geometric points of `W`, a conservative
 family of points of the model. -/
 theorem isIso_modelCotangentBaseChangeMap (hpb : IsPullback p q f g)
-    (hTor : TorIndependent Y.2 X.2 Z.2 g.hom f.hom) :
+    (hTor : TorIndependent Y.property X.property Z.property g.hom f.hom) :
     IsIso (modelCotangentBaseChangeMap hpb.w) := by
   obtain ⟨M, β, γ, hT⟩ := distinguished_cocone_triangle (modelCotangentBaseChangeMap hpb.w)
   refine (Triangle.isZero₃_iff_isIso₁ _ hT).1 ?_
@@ -695,29 +717,28 @@ theorem isIso_modelCotangentBaseChangeMap (hpb : IsPullback p q f g)
 
 /-- The inverse of `AlgebraicGeometry.Space.modelCotangentBaseChangeMap`. -/
 def modelCotangentBaseChangeInv (hpb : IsPullback p q f g)
-    (hTor : TorIndependent Y.2 X.2 Z.2 g.hom f.hom) :=
+    (hTor : TorIndependent Y.property X.property Z.property g.hom f.hom) :=
   inv (modelCotangentBaseChangeMap (W := W) (X := X) (Y := Y) (Z := Z) (f := f) (g := g) (p := p)
     (q := q) hpb.w) (I := isIso_modelCotangentBaseChangeMap hpb hTor)
 
 /-- `AlgebraicGeometry.Space.modelCotangentBaseChangeInv` is a right inverse. -/
 theorem modelCotangentBaseChangeMap_hom_inv_id (hpb : IsPullback p q f g)
-    (hTor : TorIndependent Y.2 X.2 Z.2 g.hom f.hom) :
+    (hTor : TorIndependent Y.property X.property Z.property g.hom f.hom) :
     modelCotangentBaseChangeMap hpb.w ≫ modelCotangentBaseChangeInv hpb hTor = 𝟙 _ :=
   IsIso.hom_inv_id (modelCotangentBaseChangeMap hpb.w)
     (I := isIso_modelCotangentBaseChangeMap hpb hTor)
 
 /-- `AlgebraicGeometry.Space.modelCotangentBaseChangeInv` is a left inverse. -/
 theorem modelCotangentBaseChangeMap_inv_hom_id (hpb : IsPullback p q f g)
-    (hTor : TorIndependent Y.2 X.2 Z.2 g.hom f.hom) :
+    (hTor : TorIndependent Y.property X.property Z.property g.hom f.hom) :
     modelCotangentBaseChangeInv hpb hTor ≫ modelCotangentBaseChangeMap hpb.w = 𝟙 _ :=
   IsIso.inv_hom_id (modelCotangentBaseChangeMap hpb.w)
     (I := isIso_modelCotangentBaseChangeMap hpb hTor)
 
-attribute [local instance 20000] SheafOfModules.instAbelian in
 /-- `AlgebraicGeometry.Space.modelCotangentBaseChangeMap` as an isomorphism, in the spelling of
 its own source and target. -/
 def modelCotangentBaseChangeIsoAux (hpb : IsPullback p q f g)
-    (hTor : TorIndependent Y.2 X.2 Z.2 g.hom f.hom) :=
+    (hTor : TorIndependent Y.property X.property Z.property g.hom f.hom) :=
   Iso.mk (modelCotangentBaseChangeMap (W := W) (X := X) (Y := Y) (Z := Z) (f := f) (g := g)
       (p := p) (q := q) hpb.w) (modelCotangentBaseChangeInv hpb hTor)
     (modelCotangentBaseChangeMap_hom_inv_id hpb hTor)
@@ -727,7 +748,7 @@ def modelCotangentBaseChangeIsoAux (hpb : IsPullback p q f g)
 category of `𝒪_W`-modules on the model of `W`, for a cartesian square of algebraic spaces with
 `X` and `Y` Tor independent over `Z`. -/
 def modelCotangentBaseChangeIso (hpb : IsPullback p q f g)
-    (hTor : TorIndependent Y.2 X.2 Z.2 g.hom f.hom) :
+    (hTor : TorIndependent Y.property X.property Z.property g.hom f.hom) :
     (RingedToposHom.derivedPullback.{u, u, u, u, u, u} (modelPullbackHom p)).obj
         (modelRingedToposHom f).cotangentComplexDerived ≅
       (modelRingedToposHom q).cotangentComplexDerived :=

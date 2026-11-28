@@ -81,11 +81,15 @@ site of an algebraic space and leaves the elaborator stuck rather than failing.
 * [Stacks Project, Tag 07A7](https://stacks.math.columbia.edu/tag/07A7)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.etaleModuleLowerShriek_additive
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_etaleModuleLowerShriek
+attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 namespace Stacks.CategoryTheory.BaseChange
 
@@ -187,9 +191,10 @@ open Stacks.Cohomology.DerivedPushforward (derivedPushforward pushforwardOnHomot
 
 universe v u w
 
-attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
+attribute [local instance]
+  Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedTopos.{v, u, w}}
+variable {X' X Y' Y : RingedSite.{u, v, w}}
   [X'.J.HasSheafCompose (forget RingCat.{w})] [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y'.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

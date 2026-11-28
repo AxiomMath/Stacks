@@ -54,7 +54,7 @@ noncomputable def globalFunctionsSchemeSpaceIso (W : BigFppfOver B S hS) :
   RingEquiv.toCommRingCatIso
     ((((globalFunctionsChartEquiv B S hS ((schemeSpaceFunctor B S hS).obj W)).val.trans
       (chartFunctionsYonedaEquiv B S hS W) :
-        globalFunctions' B S hS ((schemeSpaceFunctor B S hS).obj W).1 ≃+*
+        globalFunctions' B S hS ((schemeSpaceFunctor B S hS).obj W).obj ≃+*
           (chartPresheaf B S hS (yoneda.obj W)).obj
             (op (CostructuredArrow.mk (𝟙 (yoneda.obj W)))))).trans ULift.ringEquiv.symm)
 
@@ -100,7 +100,7 @@ noncomputable abbrev ringPresheaf : (AffineSchemesOver T V)ᵒᵖ ⥤ RingCat.{u
 instance ringPresheaf_commSections :
     Stacks.TerminalBaseChange.CommSections (ringPresheaf (T := T) (V := V)) where
   mul_comm A a b := mul_comm (G := Space.globalFunctions' T.schemeSite S T.scheme_mem
-    ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj A.unop.obj.left).1) a b
+    ((schemeSpaceFunctor T.schemeSite S T.scheme_mem).obj A.unop.obj.left).obj) a b
 
 /-- The ring of an affine scheme over `V`, identified with the universe lift of the global
 sections of the scheme. -/
@@ -364,8 +364,6 @@ theorem baseChangeIsSheaf (V₀ : T.Schemes)
       (isTerminalOfIso V₀ hV₀ e) :=
   fun M => isSheaf_baseChangePresheaf _ M
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the sheaf-of-modules category on the slice site exceeds the default
 /-- **The sheaf of modules `M^a` on the slice `(Spaces/X)_fppf/V`** attached to a module `M` over
 the ring of an affine scheme `V₀` identified with `V`: the unique sheaf of modules whose sections
 over an affine scheme `A` over `V` are `𝒪(A) ⊗_{𝒪(V₀)} M`. -/

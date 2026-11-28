@@ -223,7 +223,7 @@ theorem toSpecialFiber_retractAlgebraHom (V : FGModuleCat.{u} k)
   refine h.symm.trans ?_
   have hcomp := (liftHom_comp (compactSpace₀ B hS hT toS hk x₀ hx) (isThickening_id_baseMap B x₀)
     (isThickening_liftBaseMap B hS hT toS hk x₀ hx V (trivialLift B hS hT toS hk x₀ hx V))
-    (isThickening_id_baseMap B x₀) (trivialLift B hS hT toS hk x₀ hx V).1.hom
+    (isThickening_id_baseMap B x₀) (trivialLift B hS hT toS hk x₀ hx V).val.hom
     (trivialRetract k B S hS toS hk (polarizedSliceProjection B hS hT) x₀ hx hp
       ((fgSiteModule B hk).obj V)) (Category.id_comp _)
     (trivialRetract_fac k B S hS toS hk (polarizedSliceProjection B hS hT) x₀ hx hp
@@ -384,8 +384,8 @@ variable {V : FGModuleCat.{u} k}
 def infAlgebraHom (θ : trivialLift B hS hT toS hk x₀ hx V ⟶ trivialLift B hS hT toS hk x₀ hx V) :
     liftAlgebra B hS hT toS hk x₀ hx V (trivialLift B hS hT toS hk x₀ hx V) ⟶
       liftAlgebra B hS hT toS hk x₀ hx V (trivialLift B hS hT toS hk x₀ hx V) :=
-  liftAlgebraHom B hS hT toS hk x₀ hx (𝟙 V) _ _ θ.1.right
-    (map_right_eq_of_fiberHom B hS hT toS hk x₀ hx _ _ θ) (Under.w θ.1)
+  liftAlgebraHom B hS hT toS hk x₀ hx (𝟙 V) _ _ θ.val.right
+    (map_right_eq_of_fiberHom B hS hT toS hk x₀ hx _ _ θ) (Under.w θ.val)
 
 /-- An infinitesimal automorphism of the trivial deformation, as an endomorphism of the
 `k[V]`-algebra `Q(x'_V)`. -/
@@ -478,8 +478,8 @@ theorem toSpecialFiber_infAlgebraHom
     reductionHom B hS hT toS hk x₀ hx V (infAlgHom B hS hT toS hk x₀ hx θ q) =
       reductionHom B hS hT toS hk x₀ hx V q :=
   DFunLike.congr_fun (congrArg (fun f => f.map)
-    (liftAlgebraHom_comp_toSpecialFiber B hS hT toS hk x₀ hx (𝟙 V) _ _ θ.1.right
-      (map_right_eq_of_fiberHom B hS hT toS hk x₀ hx _ _ θ) (Under.w θ.1))) q
+    (liftAlgebraHom_comp_toSpecialFiber B hS hT toS hk x₀ hx (𝟙 V) _ _ θ.val.right
+      (map_right_eq_of_fiberHom B hS hT toS hk x₀ hx _ _ θ) (Under.w θ.val))) q
 
 /-- An infinitesimal automorphism, read on `k[V] ⊗_k P`, reduces to the identity. -/
 theorem infTensorAlgHom_reduction
@@ -616,7 +616,7 @@ theorem infDerivation_injective :
     intro q
     obtain ⟨z, rfl⟩ := (bijective_tensorRetract B hS hT toS hk x₀ hx V).2 q
     rw [← tensorRetract_infTensorAlgHom_aux, ← tensorRetract_infTensorAlgHom_aux, hσ]
-  have hbase : θ.1.right.baseMap = θ'.1.right.baseMap := by
+  have hbase : θ.val.right.baseMap = θ'.val.right.baseMap := by
     have e1 := map_right_eq_of_fiberHom B hS hT toS hk x₀ hx _ _ θ
     have e2 := map_right_eq_of_fiberHom B hS hT toS hk x₀ hx _ _ θ'
     exact congrArg (fun φ => φ.left) (e1.trans e2.symm)
@@ -627,11 +627,11 @@ theorem infDerivation_injective :
     (liftHom (compactSpace₀ B hS hT toS hk x₀ hx)
       (isThickening_liftBaseMap B hS hT toS hk x₀ hx V (trivialLift B hS hT toS hk x₀ hx V))
       (isThickening_liftBaseMap B hS hT toS hk x₀ hx V (trivialLift B hS hT toS hk x₀ hx V))
-      θ.1.right (Under.w θ.1))
+      θ.val.right (Under.w θ.val))
     (liftHom (compactSpace₀ B hS hT toS hk x₀ hx)
       (isThickening_liftBaseMap B hS hT toS hk x₀ hx V (trivialLift B hS hT toS hk x₀ hx V))
       (isThickening_liftBaseMap B hS hT toS hk x₀ hx V (trivialLift B hS hT toS hk x₀ hx V))
-      θ'.1.right (Under.w θ'.1))
+      θ'.val.right (Under.w θ'.val))
     (congrArg B.inclusion.map hbase) (RingHom.ext hQ)
   have htot := congrArg AdmissibleDeformation.Hom.total hhom
   have hpol := congr_arg_heq AdmissibleDeformation.Hom.polarization hhom
@@ -756,15 +756,15 @@ theorem transAlgebraHom_infAlgHom (f : V ⟶ W)
   let thV := isThickening_liftBaseMap B hS hT toS hk x₀ hx V (trivialLift B hS hT toS hk x₀ hx V)
   let tr := trivialTransition k B S hS toS hk (polarizedSliceProjection B hS hT) x₀ hx hp
     ((fgSiteModule B hk).map f)
-  have htr : (trivialLift B hS hT toS hk x₀ hx W).1.hom ≫ tr =
-      (trivialLift B hS hT toS hk x₀ hx V).1.hom :=
+  have htr : (trivialLift B hS hT toS hk x₀ hx W).val.hom ≫ tr =
+      (trivialLift B hS hT toS hk x₀ hx V).val.hom :=
     Under.w (trivialTransitionUnder k B S hS toS hk (polarizedSliceProjection B hS hT) x₀ hx hp
       ((fgSiteModule B hk).map f))
   have h1 := DFunLike.congr_fun (AdmissibleDeformation.sectionRingHom_comp
     (liftHom (compactSpace₀ B hS hT toS hk x₀ hx) thW thV tr htr)
-    (liftHom (compactSpace₀ B hS hT toS hk x₀ hx) thV thV θ.1.right (Under.w θ.1))) q
+    (liftHom (compactSpace₀ B hS hT toS hk x₀ hx) thV thV θ.val.right (Under.w θ.val))) q
   have h2 := DFunLike.congr_fun (AdmissibleDeformation.sectionRingHom_comp
-    (liftHom (compactSpace₀ B hS hT toS hk x₀ hx) thW thW θW.1.right (Under.w θW.1))
+    (liftHom (compactSpace₀ B hS hT toS hk x₀ hx) thW thW θW.val.right (Under.w θW.val))
     (liftHom (compactSpace₀ B hS hT toS hk x₀ hx) thW thV tr htr)) q
   refine h1.symm.trans (Eq.trans ?_ h2)
   rw [← liftHom_comp, ← liftHom_comp]

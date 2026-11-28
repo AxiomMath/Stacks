@@ -457,7 +457,7 @@ instance instMulLocalizedGradingOne :
 degree. -/
 instance instOneLocalizedGradingOne :
     One (localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf 1) :=
-  ⟨(fun i ↦ if h : i.1 = 0 then
+  ⟨(fun i ↦ if h : i.val = 0 then
       bivariantClassDegreeCongr C _ sX sX (𝟙 X) (Category.id_comp sX) h.symm
         (bivariantIdentityClassOfInvertible C sX)
     else 0, 0)⟩
@@ -469,14 +469,14 @@ theorem localizedGrading_mul_def
   rfl
 
 /-- The degree-`0` component of `1 ∈ A⁽¹⁾(Z ⟶ X)` is `1 ∈ A⁰(X)`. -/
-theorem localizedGrading_one_fst_of_eq {i : {i : ℤ // i < ((1 : ℕ) : ℤ)}} (h : i.1 = 0) :
+theorem localizedGrading_one_fst_of_eq {i : {i : ℤ // i < ((1 : ℕ) : ℤ)}} (h : i.val = 0) :
     (1 : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf 1).1 i =
       bivariantClassDegreeCongr C _ sX sX (𝟙 X) (Category.id_comp sX) h.symm
         (bivariantIdentityClassOfInvertible C sX) :=
   dite_eq_left h
 
 /-- The components of `1 ∈ A⁽¹⁾(Z ⟶ X)` in negative degrees vanish. -/
-theorem localizedGrading_one_fst_of_ne {i : {i : ℤ // i < ((1 : ℕ) : ℤ)}} (h : i.1 ≠ 0) :
+theorem localizedGrading_one_fst_of_ne {i : {i : ℤ // i < ((1 : ℕ) : ℤ)}} (h : i.val ≠ 0) :
     (1 : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf 1).1 i = 0 :=
   dite_eq_right h
 
@@ -855,7 +855,7 @@ whose degree-`0` component is `1` and whose degree-`n` component, `n ≥ 1`, is 
 def localizedGradingInv (a : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf 1) :
     localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf 1 :=
   ((1 : localizedBivariantGrading C (gysinSystemOfInvertible C) sZ sX f hf 1).1,
-    fun n ↦ (∑ m ∈ Finset.range (n.1.toNat + 1), (1 - a) ^ m).2 n)
+    fun n ↦ (∑ m ∈ Finset.range (n.val.toNat + 1), (1 - a) ^ m).2 n)
 
 /-- The degree-`0` component of `Stacks.Chow.localizedGradingInv a` is `1`. -/
 theorem localizedGradingInv_fst
@@ -978,8 +978,8 @@ theorem supportedPerfect_isZero_derivedPullback_compl {X Z : Scheme.{u}} (i : Z 
     [IsClosedImmersion i] (E : supportedPerfectDerivedCategory i) :
     IsZero ((DerivedAdjunctionOnRingedSpaces.derivedPullback
       (X.toRingedSpace.ofRestrict (⟨(Set.range i.base)ᶜ,
-        i.isClosedEmbedding.isClosed_range.isOpen_compl⟩ : X.Opens).isOpenEmbedding)).obj E.1) :=
-  isZero_derivedPullback_compl_of_supp_subset i E.1 E.2.2
+        i.isClosedEmbedding.isClosed_range.isOpen_compl⟩ : X.Opens).isOpenEmbedding)).obj E.obj) :=
+  isZero_derivedPullback_compl_of_supp_subset i E.obj E.property.2
 
 end AlgebraicGeometry
 

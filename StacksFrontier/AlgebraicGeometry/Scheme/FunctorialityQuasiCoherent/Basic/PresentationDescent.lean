@@ -4,6 +4,9 @@ public import StacksFrontier.AlgebraicGeometry.FlatBaseChange.Sections
 public import StacksFrontier.AlgebraicGeometry.Scheme.FunctorialityQuasiCoherent.Basic.SliceRestriction
 import all StacksFrontier.AlgebraicGeometry.Scheme.FunctorialityQuasiCoherent.Basic.SliceRestriction
 public import StacksFrontier.Topology.OpensMapFinal
+-- Imported for the two shortcuts to Mathlib's plus construction that this file installs as
+-- local instances.
+public import StacksFrontier.CategoryTheory.Sites.AbelianSheafificationExistence
 
 /-!
 # Pushforward of quasi-coherent modules: basic-open presentation descent
@@ -19,6 +22,10 @@ pullback along an open immersion transport `IsLocalizedModule` across ring isomo
 
 * [Stacks Project, Tag 01LC](https://stacks.math.columbia.edu/tag/01LC)
 -/
+
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -69,14 +76,23 @@ namespace Scheme.Modules
 
 variable {X : Scheme.{u}}
 
-/-! The three sheafification facts below are found by instance search in a clean context in
-well under the default budget, but the goals that need them sit inside large elaborations where
-the search no longer fits. Naming each one puts it in the discrimination tree, so the use sites
-resolve immediately and need no `synthInstance` budget. -/
+/-! The sheafification facts below are found by instance search in a clean context in well under
+the default budget, but the goals that need them sit inside large elaborations where the search
+no longer fits. The two `IsRightAdjoint` facts are instances, which puts them in the
+discrimination tree, so the use sites resolve immediately. The `HasSheafify` and
+`WEqualsLocallyBijective` facts are theorems: instance search closes those goals in one step
+through `CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal` and
+`CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal`, which this
+file installs as local instances. -/
 
 /-- Sheafification of abelian-group-valued presheaves exists on every slice of the opens site
-of a scheme. -/
-private instance hasSheafify_opensOver {Y : Scheme.{u}} (W : Y.Opens) :
+of a scheme.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+private theorem hasSheafify_opensOver {Y : Scheme.{u}} (W : Y.Opens) :
     HasSheafify ((Opens.grothendieckTopology ↥Y).over W) AddCommGrpCat.{u} :=
   inferInstance
 
@@ -94,13 +110,23 @@ private instance isRightAdjoint_sheafToPresheaf_opensOverOver {Y : Scheme.{u}} (
   inferInstance
 
 /-- On a slice of the opens site of a scheme, the weak-equivalence class of the abelian
-sheafification is exactly the locally bijective maps. -/
-private instance wEqualsLocallyBijective_opensOver {Y : Scheme.{u}} (W : Y.Opens) :
+sheafification is exactly the locally bijective maps.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+private theorem wEqualsLocallyBijective_opensOver {Y : Scheme.{u}} (W : Y.Opens) :
     ((Opens.grothendieckTopology ↥Y).over W).WEqualsLocallyBijective AddCommGrpCat.{u} :=
   inferInstance
 
-/-- The same, on a doubly-sliced opens site of a scheme. -/
-private instance wEqualsLocallyBijective_opensOverOver {Y : Scheme.{u}} (W : Y.Opens)
+/-- The same, on a doubly-sliced opens site of a scheme.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+private theorem wEqualsLocallyBijective_opensOverOver {Y : Scheme.{u}} (W : Y.Opens)
     (T : CategoryTheory.Over W) :
     (((Opens.grothendieckTopology ↥Y).over W).over T).WEqualsLocallyBijective
       AddCommGrpCat.{u} :=
@@ -357,7 +383,7 @@ private lemma descent_smul_eq_zero {R : CommRingCat.{u}} (M : (Spec R).Modules) 
               ≤ PrimeSpectrum.basicOpen f)).op).hom) hx).trans
         (map_zero _)))
     obtain ⟨c, hc⟩ := (Hfr r hr).exists_of_eq (hzero.trans (map_zero _).symm)
-    obtain ⟨k, hk⟩ := c.2
+    obtain ⟨k, hk⟩ := c.property
     have hk' : f ^ k = (c : R) := hk
     refine ⟨k, ?_⟩
     have h2 : c • (((modulesSpecToSheaf.obj M).presheaf.map
@@ -457,7 +483,7 @@ private lemma descent_surj {R : CommRingCat.{u}} (M : (Spec R).Modules) (f : R)
     obtain ⟨⟨a, s⟩, hs⟩ := hloc.surj (((modulesSpecToSheaf.obj M).presheaf.map
           (homOfLE (inf_le_left : PrimeSpectrum.basicOpen f ⊓ PrimeSpectrum.basicOpen r
             ≤ PrimeSpectrum.basicOpen f)).op).hom y)
-    obtain ⟨m, hm⟩ := s.2
+    obtain ⟨m, hm⟩ := s.property
     refine ⟨a, m, ?_⟩
     have hsR : (s : R) • (((modulesSpecToSheaf.obj M).presheaf.map
           (homOfLE (inf_le_left : PrimeSpectrum.basicOpen f ⊓ PrimeSpectrum.basicOpen r
@@ -497,9 +523,9 @@ private lemma descent_surj {R : CommRingCat.{u}} (M : (Spec R).Modules) (f : R)
     have aj := descent_overlap_agree M f j N
       (PrimeSpectrum.basicOpen (i:R) ⊓ PrimeSpectrum.basicOpen (j:R)) inf_le_right y _ (hb j)
     have hloc := Hfr (PrimeSpectrum.basicOpen (i:R) ⊓ PrimeSpectrum.basicOpen (j:R))
-      ⟨(i:R) * (j:R), (PrimeSpectrum.basicOpen_mul (i:R) (j:R)).symm⟩ ⟨i, i.2, inf_le_left⟩
+      ⟨(i:R) * (j:R), (PrimeSpectrum.basicOpen_mul (i:R) (j:R)).symm⟩ ⟨i, i.property, inf_le_left⟩
     obtain ⟨c, hc⟩ := hloc.exists_of_eq (ai.trans aj.symm)
-    obtain ⟨p, hp⟩ := c.2
+    obtain ⟨p, hp⟩ := c.property
     have hp' : f ^ p = (c : R) := hp
     exact ⟨p, by rwa [hp']⟩
   choose p hp using hover
@@ -705,7 +731,7 @@ private theorem isLocalizedModule_of_ringEquiv_semilinear
     (hh : ∀ x, h (e₁ x) = e₂ (g x)) :
     IsLocalizedModule (S.map (σ : R →+* R')) h where
   map_units x := by
-    obtain ⟨s, hs, hsx⟩ := x.2
+    obtain ⟨s, hs, hsx⟩ := x.property
     rw [Module.End.isUnit_iff]
     have hsrc := IsLocalizedModule.map_units g ⟨s, hs⟩
     rw [Module.End.isUnit_iff] at hsrc
@@ -720,7 +746,7 @@ private theorem isLocalizedModule_of_ringEquiv_semilinear
     exact e₂.bijective.comp (hsrc.comp e₂.symm.bijective)
   surj y := by
     obtain ⟨⟨x, s⟩, hx⟩ := IsLocalizedModule.surj S g (e₂.symm y)
-    refine ⟨⟨e₁ x, ⟨σ ↑s, ↑s, s.2, rfl⟩⟩, ?_⟩
+    refine ⟨⟨e₁ x, ⟨σ ↑s, ↑s, s.property, rfl⟩⟩, ?_⟩
     have he : e₂ ((↑s : R) • e₂.symm y) = e₂ (g x) := congrArg e₂ hx
     rw [he₂, e₂.apply_symm_apply, ← hh] at he
     exact he
@@ -728,7 +754,7 @@ private theorem isLocalizedModule_of_ringEquiv_semilinear
     have h1 : e₂ (g (e₁.symm y₁)) = e₂ (g (e₁.symm y₂)) := by
       rwa [← hh, ← hh, e₁.apply_symm_apply, e₁.apply_symm_apply]
     obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq (S := S) (f := g) (e₂.injective h1)
-    refine ⟨⟨σ ↑c, ↑c, c.2, rfl⟩, ?_⟩
+    refine ⟨⟨σ ↑c, ↑c, c.property, rfl⟩, ?_⟩
     have hc' : (↑c : R) • e₁.symm y₁ = (↑c : R) • e₁.symm y₂ := hc
     have hcc := congrArg e₁ hc'
     rw [he₁, he₁, e₁.apply_symm_apply, e₁.apply_symm_apply] at hcc
@@ -757,7 +783,7 @@ private theorem isLocalizedModule_restrictScalars_powers_algebraMap
     [IsLocalizedModule (Submonoid.powers (algebraMap R Rr f)) g] :
     IsLocalizedModule (Submonoid.powers f) (g.restrictScalars R) where
   map_units x := by
-    obtain ⟨n, hn⟩ := x.2
+    obtain ⟨n, hn⟩ := x.property
     have hn' : f ^ n = ↑x := hn
     rw [Module.End.isUnit_iff]
     have hmem : (algebraMap R Rr f) ^ n ∈ Submonoid.powers (algebraMap R Rr f) := ⟨n, rfl⟩
@@ -771,7 +797,7 @@ private theorem isLocalizedModule_restrictScalars_powers_algebraMap
     rwa [hfun]
   surj y := by
     obtain ⟨⟨x, s⟩, hx⟩ := IsLocalizedModule.surj (Submonoid.powers (algebraMap R Rr f)) g y
-    obtain ⟨n, hn⟩ := s.2
+    obtain ⟨n, hn⟩ := s.property
     have hn' : (algebraMap R Rr f) ^ n = ↑s := hn
     refine ⟨⟨x, ⟨f ^ n, n, rfl⟩⟩, ?_⟩
     change (f ^ n : R) • y = (g.restrictScalars R) x
@@ -779,7 +805,7 @@ private theorem isLocalizedModule_restrictScalars_powers_algebraMap
   exists_of_eq {x₁ x₂} heq := by
     obtain ⟨c, hc⟩ := IsLocalizedModule.exists_of_eq (S := Submonoid.powers (algebraMap R Rr f))
       (f := g) heq
-    obtain ⟨n, hn⟩ := c.2
+    obtain ⟨n, hn⟩ := c.property
     have hn' : (algebraMap R Rr f) ^ n = ↑c := hn
     refine ⟨⟨f ^ n, n, rfl⟩, ?_⟩
     change (f ^ n : R) • x₁ = (f ^ n : R) • x₂

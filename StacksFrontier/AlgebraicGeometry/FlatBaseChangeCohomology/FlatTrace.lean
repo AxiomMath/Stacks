@@ -248,12 +248,13 @@ theorem bijective_sectionsBaseChangeMap_of_isSeparated (H : IsPullback p k iX q)
     rw [show terminal.from X = iX ≫ terminal.from S from terminal.hom_ext _ _]
     infer_instance
   obtain ⟨s, hsU⟩ := hU.elim_finite_subcover
-    (fun a : Stacks.Tag0CKW.affineOpensIn U => ((a.1 : X.Opens) : Set X))
-    (fun a => (a.1 : X.Opens).isOpen)
+    (fun a : Stacks.Tag0CKW.affineOpensIn U => ((a.val : X.Opens) : Set X))
+    (fun a => (a.val : X.Opens).isOpen)
     (fun x hx => Set.mem_iUnion.2 (Opens.mem_iSup.1 (Stacks.Tag0CKW.le_iSup_affineOpensIn U hx)))
   refine bijective_sectionsBaseChangeMap_of_cover H F hq (ι := s)
-    (fun a => (a.1.1 : X.Opens)) (fun a => a.1.1.2)
-    (fun a b => IsAffineOpen.inf a.1.1.2 b.1.1.2) U (fun a => a.1.2) ?_
+    (fun a => (a.val.val : X.Opens)) (fun a => a.val.val.property)
+    (fun a b => IsAffineOpen.inf a.val.val.property b.val.val.property) U (fun a =>
+        a.val.property) ?_
   intro x hx
   obtain ⟨a, ha, hxa⟩ := Set.mem_iUnion₂.1 (hsU hx)
   exact Opens.mem_iSup.2 ⟨⟨a, ha⟩, hxa⟩

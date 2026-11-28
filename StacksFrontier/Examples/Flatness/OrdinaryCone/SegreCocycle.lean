@@ -224,7 +224,8 @@ noncomputable def toSegreFrac : segreLiftable k →+* FractionRing (segre k) :=
 /-- The image of `toSegreFrac t` in the fraction field of `G[s, t]` is the image of `t`. -/
 theorem segreFracToPolyFrac_toSegreFrac (t : segreLiftable k) :
     segreFracToPolyFrac k (toSegreFrac k t) = coneFracToPolyFrac k t :=
-  congrArg Subtype.val ((segreFracRangeEquiv k).apply_symm_apply ⟨coneFracToPolyFrac k t, t.2⟩)
+  congrArg Subtype.val ((segreFracRangeEquiv k).apply_symm_apply
+      ⟨coneFracToPolyFrac k t, t.property⟩)
 
 /-- `toSegreFrac t = u` if and only if `u` and `t` have the same image in the fraction field of
 `G[s, t]`. -/

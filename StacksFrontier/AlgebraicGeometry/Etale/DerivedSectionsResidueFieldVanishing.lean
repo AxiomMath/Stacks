@@ -75,6 +75,10 @@ same one for which `Stacks.LocalCohomology.sectionsOverBase` is `A`-linear; `bas
 * [Stacks Project, Tag 0629](https://stacks.math.columbia.edu/tag/0629)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
@@ -133,7 +137,8 @@ theorem acyclic_koszulTensor_of_puncturedSpectrum [IsLocalRing A]
   let _ := Scheme.linearOfRingHom.{u, u} V A (baseScalars A f)
   have hcover : TopologicalSpace.IsOpenCover (fun i => V.basicOpen (baseHom f (x i))) :=
     iSup_basicOpen_baseHom_eq_top_puncturedSpectrum g hg x hspan
-  refine Stacks.SheafOfModules.ComplexLocality.acyclic_of_isOpenCover _ _ hcover
+  refine Stacks.SheafOfModules.ComplexLocality.acyclic_of_isOpenCover
+    (Stacks.KoszulCone.koszulTensor r x J) _ hcover
     fun n i W hW z hz => ?_
   obtain ⟨e⟩ := Stacks.KoszulCone.nonempty_mapHomologicalComplex_koszulTensor_iso
     (sectionsOnOpen W) (baseHomLE f W) (fun a M => sectionsOnOpen_map_smul_id A f W a M) r x J

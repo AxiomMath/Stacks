@@ -299,7 +299,7 @@ lemma algebraMap_affineOpen_bijective :
   intro p hp hp'
   have hassoc : Associated p (X 0) :=
     (UniqueFactorizationMonoid.prime_of_normalized_factor p hp).associated_of_dvd
-      (X_prime (σ := Fin 3) (R := k) (i := 0))
+      (prime_X (σ := Fin 3) (R := k) (i := 0))
       (UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors hp)
   exact not_X_zero_dvd_X_one k
     (hassoc.symm.dvd.trans (UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors hp'))

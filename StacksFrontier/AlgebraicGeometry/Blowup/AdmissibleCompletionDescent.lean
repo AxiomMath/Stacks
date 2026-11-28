@@ -221,7 +221,7 @@ private theorem isAdmissibleBlowup_blowUpToBase_ofIdealTop
     exact hxU (Set.mem_singleton _)
   have hCfp : FinitePresentation C.subschemeι :=
     (Stacks.Flatness.finitePresentation_subschemeι_iff C).mpr fun U ↦ by
-      have : IsNoetherianRing Γ(X₀, U.1) := IsLocallyNoetherian.component_noetherian U
+      have : IsNoetherianRing Γ(X₀, U.val) := IsLocallyNoetherian.component_noetherian U
       exact Ideal.fg_of_isNoetherianRing (C.ideal U)
   exact ⟨C, hCfp, hCdisj, AlgebraicGeometry.blowUpIso C,
     AlgebraicGeometry.blowUpIso_hom_blowUpToBase C⟩

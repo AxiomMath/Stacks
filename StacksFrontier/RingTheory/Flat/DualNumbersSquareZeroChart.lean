@@ -82,7 +82,7 @@ theorem flat_and_ker_eq_of_dualNumbers (ψ : TrivSqZeroExt k k →+* C) (π : C 
       invFun := fun x => (x : TrivSqZeroExt k k).snd
       left_inv := fun n => rfl
       right_inv := fun x =>
-        Subtype.ext (TrivSqZeroExt.ext (x.2 : (x : TrivSqZeroExt k k).fst = 0).symm rfl)
+        Subtype.ext (TrivSqZeroExt.ext (x.property : (x : TrivSqZeroExt k k).fst = 0).symm rfl)
       map_add' := fun n n' => Subtype.ext (TrivSqZeroExt.inr_add k n n')
       map_smul' := fun r n => by
         refine Subtype.ext ?_
@@ -95,7 +95,7 @@ theorem flat_and_ker_eq_of_dualNumbers (ψ : TrivSqZeroExt k k →+* C) (π : C 
          map_zero' := Subtype.ext (map_zero incl)
          map_add' := fun d d' => Subtype.ext (map_add incl d d') } : D →+ RingHom.ker π)
       ⟨fun d d' h => hincl (congrArg Subtype.val h),
-        fun x => let ⟨d, hd⟩ := hexact x.1 x.2; ⟨d, Subtype.ext hd⟩⟩
+        fun x => let ⟨d, hd⟩ := hexact x.val x.property; ⟨d, Subtype.ext hd⟩⟩
   let Θ : ((ModuleCat.extendScalars dd).obj (ModuleCat.of k k)) ≃+ RingHom.ker π :=
     (ModuleCat.ExtendScalars.tensorAddEquiv dd k).symm.trans
       ((TensorProduct.rid k D).toAddEquiv.trans incl')

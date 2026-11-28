@@ -47,8 +47,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- If the inverse image of global sections along `h_U ⟶ X_V` is surjective, so is the
 restriction `AlgebraicGeometry.Space.restrictSectionAlong` to the fibre. -/
 theorem exists_restrictSectionAlong_eq_of_surjective {X XV : AlgebraicSpaces B S hS}
-    (pV : XV ⟶ X) (U : BigFppfOver B S hS) (jV : yoneda.obj U ⟶ XV.1) (p : yoneda.obj U ⟶ X.1)
-    (h : jV ≫ pV.hom = p) (G : Modules.{u, u} B S hS X.1 X.2)
+    (pV : XV ⟶ X) (U : BigFppfOver B S hS) (jV : yoneda.obj U ⟶ XV.obj) (p : yoneda.obj U ⟶ X.obj)
+    (h : jV ≫ pV.hom = p) (G : Modules.{u, u} B S hS X.obj X.property)
     (hs : Function.Surjective (globalSectionsPullbackMap B S hS (representedPointHom U jV)
       ((modulePullback B S hS pV).obj G)).hom)
     (t : spaceModuleSections (representedAlgebraicSpace B S hS U)
@@ -163,12 +163,12 @@ include hy in
 `V ⊆ W` of `y`, read on the algebraic spaces the two schemes represent. -/
 theorem exists_le_forall_globalSectionsRingHomSite_stalkPointToOpen_eq {ι : Type*}
     (s : Finset ι) (c : ι → RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS
-      (representedAlgebraicSpace B S hS (stalkPointObject Y y)).1
-      (representedAlgebraicSpace B S hS (stalkPointObject Y y)).2).O).obj) :
+      (representedAlgebraicSpace B S hS (stalkPointObject Y y)).obj
+      (representedAlgebraicSpace B S hS (stalkPointObject Y y)).property).O).obj) :
     ∃ (V : ((BigFppfOver.toScheme B S hS).obj Y).Opens) (_ : V ≤ W) (hyV : y ∈ V)
       (a : ι → RingCat.sectionsSubring (ringSheaf (smallEtaleRingedSite B S hS
-        (representedAlgebraicSpace B S hS (openSiteObject B S hS Y V)).1
-        (representedAlgebraicSpace B S hS (openSiteObject B S hS Y V)).2).O).obj),
+        (representedAlgebraicSpace B S hS (openSiteObject B S hS Y V)).obj
+        (representedAlgebraicSpace B S hS (openSiteObject B S hS Y V)).property).O).obj),
       ∀ i ∈ s, globalSectionsRingHomSite B S hS
         (representedSpaceMap B S hS (stalkPointToOpen Y V hyV)) (a i) = c i := by
   let T := stalkPointObject Y y

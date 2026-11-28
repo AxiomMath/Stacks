@@ -307,7 +307,7 @@ module sheaves on the objects with `P` form a separating family. -/
 private lemma isSeparating_freeSheavesOnObjects (P : ObjectProperty C)
     (hEnough : ∀ T : C, ∃ (I : Type s) (V : I → C) (p : ∀ i, V i ⟶ T),
       Sieve.ofArrows V p ∈ J T ∧ ∀ i, P (V i)) :
-    (ObjectProperty.ofObj (fun i : {U : C // P U} ↦ freeSheafOnObject J R i.1)).IsSeparating := by
+    (ObjectProperty.ofObj (fun i : {U : C // P U} ↦ freeSheafOnObject J R i.val)).IsSeparating := by
   classical
   intro M N f g hfg
   apply SheafOfModules.hom_ext
@@ -322,15 +322,15 @@ private lemma isSeparating_freeSheavesOnObjects (P : ObjectProperty C)
     intro W q hq
     obtain ⟨i, a, ha⟩ := (Sieve.mem_ofArrows_iff V p q).1 hq
     let j : {U : C // P U} := ⟨V i, hp i⟩
-    let eM := freeSheafOnObjectHomEquiv J R j.1 M
-    let eN := freeSheafOnObjectHomEquiv J R j.1 N
+    let eM := freeSheafOnObjectHomEquiv J R j.val M
+    let eN := freeSheafOnObjectHomEquiv J R j.val N
     let t : M.val.obj (op (V i)) := M.val.map (p i).op s
     let k := eM.symm t
-    have hE : ObjectProperty.ofObj (fun j : {U : C // P U} ↦ freeSheafOnObject J R j.1)
-        (freeSheafOnObject J R j.1) := by
+    have hE : ObjectProperty.ofObj (fun j : {U : C // P U} ↦ freeSheafOnObject J R j.val)
+        (freeSheafOnObject J R j.val) := by
       rw [ObjectProperty.ofObj_iff]
       exact ⟨j, rfl⟩
-    have hk' := congrArg eN (hfg (freeSheafOnObject J R j.1) hE k)
+    have hk' := congrArg eN (hfg (freeSheafOnObject J R j.val) hE k)
     rw [freeSheafOnObjectHomEquiv_naturality,
       freeSheafOnObjectHomEquiv_naturality] at hk'
     have hkvalue : eM k = t := Equiv.apply_symm_apply eM t
@@ -378,7 +378,7 @@ theorem isCompactlyGenerated_derivedCategory_of_hasEnoughObjects
       (DerivedCategory (SheafOfModules.{max u v w} R)) := by
   classical
   let ι := ULift.{max u v w} {U : C // P U}
-  let Q : ι → SheafOfModules.{max u v w} R := fun i ↦ freeSheafOnObject J R i.down.1
+  let Q : ι → SheafOfModules.{max u v w} R := fun i ↦ freeSheafOnObject J R i.down.val
   let E := fun i ↦ (DerivedCategory.singleFunctor (SheafOfModules.{max u v w} R) 0).obj (Q i)
   have hs : (ObjectProperty.ofObj Q).IsSeparating := by
     convert isSeparating_freeSheavesOnObjects J R P hEnough using 1
@@ -386,10 +386,10 @@ theorem isCompactlyGenerated_derivedCategory_of_hasEnoughObjects
     simp only [ObjectProperty.ofObj_iff]
     exact ⟨fun ⟨i, hi⟩ ↦ ⟨i.down, hi⟩, fun ⟨i, hi⟩ ↦ ⟨ULift.up i, hi⟩⟩
   have hp (i : ι) : Projective (Q i) :=
-    projective_freeSheafOnObject_of_isWeaklyContractible J R i.down.1 (hwc _ i.down.2)
+    projective_freeSheafOnObject_of_isWeaklyContractible J R i.down.val (hwc _ i.down.property)
   refine ⟨ι, E, fun i ↦ ?_, isWeakTriangulatedGenerator_single_of_projective_separating Q hs⟩
   have : IsCompactObject.{max u v w} (Q i) :=
-    isCompactObject_freeSheafOnObject J R i.down.1 (hqc _ i.down.2)
+    isCompactObject_freeSheafOnObject J R i.down.val (hqc _ i.down.property)
   exact isCompactObject_derived_single (Q i) 0
 
 /-- **Compact generation of the derived category of a ringed site with enough quasi-compact

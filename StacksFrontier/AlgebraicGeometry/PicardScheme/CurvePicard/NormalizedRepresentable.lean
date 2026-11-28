@@ -363,9 +363,9 @@ theorem normalizedHilbertPoint_bijective (T : BigFppfOver B (Spec (.of k)) hk) :
     Function.Bijective (normalizedHilbertPoint B hX hk f σ hσ H hH (T := T)) := by
   refine ⟨fun a₁ a₂ h => (AlgebraicGeometry.Space.mono_openSubHom B _ hk H _).right_cancellation
     _ _ (eq_of_map_universalClass_eq B hX hk f σ hσ H hH _ _ (congrArg Subtype.val h)
-      (normalizedHilbertPoint B hX hk f σ hσ H hH a₁).2), fun ζ => ?_⟩
-  obtain ⟨m, hm⟩ := exists_map_universalClass_eq B hX hk f σ hσ H hH T ζ.1 ζ.2
-  have hW := (map_universalClass_mem_iff B hX hk f σ hσ H hH m).1 (hm ▸ ζ.2)
+      (normalizedHilbertPoint B hX hk f σ hσ H hH a₁).property), fun ζ => ?_⟩
+  obtain ⟨m, hm⟩ := exists_map_universalClass_eq B hX hk f σ hσ H hH T ζ.val ζ.property
+  have hW := (map_universalClass_mem_iff B hX hk f σ hσ H hH m).1 (hm ▸ ζ.property)
   have hrange : Set.range ⇑((BigFppfOver.toScheme B _ hk).map m) ⊆
       (normalizedOpen B hX hk f σ hσ H hH : Set H.left.obj) := Set.range_subset_iff.2 hW
   refine ⟨AlgebraicGeometry.Space.openSubObjLift B _ hk H _ m hrange, Subtype.ext ?_⟩

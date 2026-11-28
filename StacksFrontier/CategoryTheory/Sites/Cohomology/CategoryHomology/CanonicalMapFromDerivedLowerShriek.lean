@@ -54,6 +54,35 @@ with `K_•` is then `Stacks.CategoryHomology.replacementChainMap_homologyMap`.
 * [Stacks Project, Tag 08PD](https://stacks.math.columbia.edu/tag/08PD)
 -/
 
+open Stacks.Sites.FibredCategory.MorphismSituation
+  (hasPointwiseLeftDerivedFunctor_abelianLowerShriekOnHomotopy
+    hasPointwiseLeftDerivedFunctor_sourceAbelianLowerShriekOnHomotopy
+    hasPointwiseLeftDerivedFunctor_totalAbelianLowerShriekOnHomotopy)
+
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.abelianInverseImage_additive
+attribute [local instance] hasPointwiseLeftDerivedFunctor_abelianLowerShriekOnHomotopy
+  hasPointwiseLeftDerivedFunctor_sourceAbelianLowerShriekOnHomotopy
+  hasPointwiseLeftDerivedFunctor_totalAbelianLowerShriekOnHomotopy
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.hasSheafifyBaseTopology
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.hasSheafifySourceTopology
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.hasSheafifyTotalTopology
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.hasWeakSheafifyTotalTopology
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.p'Continuous
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.p'InverseImage_isRightAdjoint
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.pContinuous
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.pInverseImage_isRightAdjoint
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.small_source
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.small_total
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.sourceAbelianLowerShriek_additive
+attribute [local instance]
+  Stacks.Sites.FibredCategory.MorphismSituation.totalAbelianLowerShriek_additive
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.uContinuous
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -432,10 +461,12 @@ abbrev totalColimitLowerShriekIso :=
     (functorSituation.{w} C C' f B).totalAbelianLowerShriekAdjunction
 
 /-- The source projection `p' = f ⋙ p` is continuous. -/
-instance comp_p_isContinuous : ((functorSituation.{w} C C' f B).u ⋙ (functorSituation.{w} C C' f
+theorem comp_p_isContinuous : ((functorSituation.{w} C C' f B).u ⋙ (functorSituation.{w} C C' f
     B).p).IsContinuous
     (functorSituation.{w} C C' f B).sourceTopology (functorSituation.{w} C C' f B).base.J :=
   (functorSituation.{w} C C' f B).p'Continuous
+
+attribute [local instance] Stacks.ChaoticSite.comp_p_isContinuous
 
 /-- The adjunction `π'_! ⊣ (π')⁻¹` of the source, with `p' = f ⋙ p` written out. -/
 abbrev sourceAdjunction :
@@ -496,6 +527,8 @@ theorem sourceColimitLowerShriekIso_hom_app_comp
 
 end Situation
 
+attribute [local instance] Stacks.ChaoticSite.comp_p_isContinuous
+
 section PresheafLift
 
 open HomologicalComplex Stacks.Homology.DerivedLeftAdjointComp Stacks.CategoryHomology
@@ -554,12 +587,16 @@ abbrev sourceSheafEquiv :=
   sheafEquivOfEqTrivial (functorSituation_sourceTopology.{w} C C' f B) AddCommGrpCat.{max w u u'}
 
 /-- Reading presheaves on the target as sheaves is additive. -/
-instance totalSheafEquiv_inverse_additive : (totalSheafEquiv f B).inverse.Additive where
+theorem totalSheafEquiv_inverse_additive : (totalSheafEquiv f B).inverse.Additive where
   map_add := rfl
 
+attribute [local instance] Stacks.ChaoticSite.totalSheafEquiv_inverse_additive
+
 /-- Reading presheaves on the source as sheaves is additive. -/
-instance sourceSheafEquiv_inverse_additive : (sourceSheafEquiv f B).inverse.Additive where
+theorem sourceSheafEquiv_inverse_additive : (sourceSheafEquiv f B).inverse.Additive where
   map_add := rfl
+
+attribute [local instance] Stacks.ChaoticSite.sourceSheafEquiv_inverse_additive
 
 /-- The cochain complex of the chosen projective resolution of the underlying presheaf of `F`,
 read as a complex of sheaves on the target. -/
@@ -687,14 +724,18 @@ theorem liftCondition_sheafLift
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 F i hi0)).eq_of_tgt _ _
 
 /-- `π'_!` preserves zero morphisms. -/
-instance sourceAbelianLowerShriek_preservesZeroMorphisms :
+theorem sourceAbelianLowerShriek_preservesZeroMorphisms :
     (functorSituation.{w} C C' f B).sourceAbelianLowerShriek.PreservesZeroMorphisms :=
   Functor.preservesZeroMorphisms_of_additive _
 
+attribute [local instance] Stacks.ChaoticSite.sourceAbelianLowerShriek_preservesZeroMorphisms
+
 /-- `π_!` preserves zero morphisms. -/
-instance totalAbelianLowerShriek_preservesZeroMorphisms :
+theorem totalAbelianLowerShriek_preservesZeroMorphisms :
     (functorSituation.{w} C C' f B).totalAbelianLowerShriek.PreservesZeroMorphisms :=
   Functor.preservesZeroMorphisms_of_additive _
+
+attribute [local instance] Stacks.ChaoticSite.totalAbelianLowerShriek_preservesZeroMorphisms
 
 /-- The degreewise map `π'_!(K') ⟶ π_!(K)` attached to the lift, for the situation. -/
 abbrev resolutionLowerShriekMap
@@ -741,24 +782,29 @@ theorem colimitLowerShriekComplexIso_hom_resolutionLowerShriekMap
   exact sourceColimitLowerShriekIso_hom_app_comp f B _ _ ((sheafLift f B t).f i)
 
 /-- Abelian sheaves on the point of the situation can be sheafified. -/
-instance baseHasSheafify : HasSheafify (functorSituation.{w} C C' f B).base.J
+theorem baseHasSheafify : HasSheafify (functorSituation.{w} C C' f B).base.J
     AddCommGrpCat.{max w u u'} :=
   (functorSituation.{w} C C' f B).hasSheafifyBaseTopology.{max u u', u, u', max u u', u, u', w}
 
+attribute [local instance] baseHasSheafify
+
 /-- Abelian sheaves on the point of the situation form an abelian category. -/
-instance baseAbelian : Abelian (Sheaf (functorSituation.{w} C C' f B).base.J
+@[instance_reducible]
+def baseAbelian : Abelian (Sheaf (functorSituation.{w} C C' f B).base.J
     AddCommGrpCat.{max w u u'}) :=
   sheafIsAbelian
 
 /-- Sections over the point are additive. -/
-instance pointSheafEquiv_functor_additive :
+theorem pointSheafEquiv_functor_additive :
     @Functor.Additive _ _ _ _ (Abelian.toPreadditive (self := baseAbelian f B)) _
       (pointSheafEquiv.{max u u'} AddCommGrpCat.{max w u u'}
       (K := (functorSituation.{w} C C' f B).base.J) rfl).functor where
   map_add := rfl
 
+attribute [local instance] Stacks.ChaoticSite.pointSheafEquiv_functor_additive
+
 /-- Sections over the point preserve finite limits. -/
-instance pointSheafEquiv_functor_preservesFiniteLimits :
+theorem pointSheafEquiv_functor_preservesFiniteLimits :
     PreservesFiniteLimits (pointSheafEquiv.{max u u'} AddCommGrpCat.{max w u u'}
       (K := (functorSituation.{w} C C' f B).base.J) rfl).functor := by
   have := (pointSheafEquiv.{max u u'} AddCommGrpCat.{max w u u'}
@@ -767,7 +813,7 @@ instance pointSheafEquiv_functor_preservesFiniteLimits :
   infer_instance
 
 /-- Sections over the point preserve finite colimits. -/
-instance pointSheafEquiv_functor_preservesFiniteColimits :
+theorem pointSheafEquiv_functor_preservesFiniteColimits :
     PreservesFiniteColimits (pointSheafEquiv.{max u u'} AddCommGrpCat.{max w u u'}
       (K := (functorSituation.{w} C C' f B).base.J) rfl).functor := by
   have := (pointSheafEquiv.{max u u'} AddCommGrpCat.{max w u u'}
@@ -860,6 +906,18 @@ theorem pointHomologyIso_hom_naturality {L L' : CochainComplex
 
 end Resolutions
 
+attribute [local instance] Stacks.ChaoticSite.baseHasSheafify
+
+attribute [local instance] Stacks.ChaoticSite.pointSheafEquiv_functor_additive
+
+attribute [local instance] Stacks.ChaoticSite.sourceAbelianLowerShriek_preservesZeroMorphisms
+
+attribute [local instance] Stacks.ChaoticSite.sourceSheafEquiv_inverse_additive
+
+attribute [local instance] Stacks.ChaoticSite.totalAbelianLowerShriek_preservesZeroMorphisms
+
+attribute [local instance] Stacks.ChaoticSite.totalSheafEquiv_inverse_additive
+
 section Bridge
 
 open HomologicalComplex Stacks.Homology.DerivedLeftAdjointComp Stacks.CategoryHomology
@@ -908,7 +966,7 @@ private lemma map_map_eq_of_comp_eq {𝒞 𝒟 ℰ : Type*} [Category* 𝒞] [Ca
 
 /-- The augmentation of the resolution of a sheaf on the target is invertible in the derived
 category. -/
-instance isIso_Qh_map_singleQuot_totalAugmentation
+theorem isIso_Qh_map_singleQuot_totalAugmentation
     [HasDerivedCategory (Sheaf (functorSituation.{w} C C' f B).totalTopology
       AddCommGrpCat.{max w u u'})]
     (F : Sheaf (functorSituation.{w} C C' f
@@ -917,9 +975,11 @@ instance isIso_Qh_map_singleQuot_totalAugmentation
   Localization.inverts DerivedCategory.Qh (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) _
     ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 (show QuasiIso _ from inferInstance))
 
+attribute [local instance] Stacks.ChaoticSite.isIso_Qh_map_singleQuot_totalAugmentation
+
 /-- The augmentation of the resolution of a sheaf on the source is invertible in the derived
 category. -/
-instance isIso_Qh_map_singleQuot_sourceAugmentation
+theorem isIso_Qh_map_singleQuot_sourceAugmentation
     [HasDerivedCategory (Sheaf (functorSituation.{w} C C' f B).sourceTopology
       AddCommGrpCat.{max w u u'})]
     (F' : Sheaf (functorSituation.{w} C C' f
@@ -927,6 +987,8 @@ instance isIso_Qh_map_singleQuot_sourceAugmentation
     IsIso (DerivedCategory.Qh.map (singleQuot (sourceAugmentation f B F'))) :=
   Localization.inverts DerivedCategory.Qh (HomotopyCategory.quasiIso _ (ComplexShape.up ℤ)) _
     ((HomotopyCategory.quotient_map_mem_quasiIso_iff _).2 (show QuasiIso _ from inferInstance))
+
+attribute [local instance] Stacks.ChaoticSite.isIso_Qh_map_singleQuot_sourceAugmentation
 
 section Generic
 

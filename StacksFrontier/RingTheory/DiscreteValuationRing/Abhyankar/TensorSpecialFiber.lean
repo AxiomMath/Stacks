@@ -39,10 +39,10 @@ theorem weaklyUnramified_and_separable_of_formallySmooth
       (algebraMap A B) (IsLocalRing.maximalIdeal B)) :
     (IsLocalRing.maximalIdeal A).map (algebraMap A B) =
       IsLocalRing.maximalIdeal B ∧
-    Algebra.IsSeparableExtension (IsLocalRing.ResidueField A)
+    Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField A)
       (IsLocalRing.ResidueField B) := by
   obtain ⟨hweak, hsep⟩ :=
-    (formallySmooth_iff_weaklyUnramified_and_isSeparableExtension A B).mp
+    (formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A B).mp
       hformal
   obtain ⟨_, hpow, _, _⟩ := ramificationIndex_characterization A B
   change ramificationIndex A B = 1 at hweak
@@ -52,10 +52,10 @@ theorem weaklyUnramified_and_separable_of_formallySmooth
 private theorem reduced_residue_tensor_of_separable
     (k F E : Type*) [Field k] [Field F] [Field E]
     [Algebra k F] [Algebra k E]
-    (hsep : Algebra.IsSeparableExtension k F) :
+    (hsep : Algebra.IsTranscendentalSeparable k F) :
     IsReduced (F ⊗[k] E) := by
   have hgeom : Algebra.IsGeometricallyReduced k F :=
-    ((Algebra.isSeparableExtension_tfae k F (ringExpChar k)).out 1 4).mp hsep
+    ((Algebra.isTranscendentalSeparable_tfae k F (ringExpChar k)).out 1 4).mp hsep
   let : IsReduced (E ⊗[k] F) :=
     hgeom.isReduced_tensorProduct k E F
   exact isReduced_of_injective
@@ -433,7 +433,7 @@ private theorem local_tensor_fiber_reduced_artinian
     [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A C)]
     (hweak : (IsLocalRing.maximalIdeal A).map (algebraMap A B) =
       IsLocalRing.maximalIdeal B)
-    (hsep : Algebra.IsSeparableExtension
+    (hsep : Algebra.IsTranscendentalSeparable
       (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
     [Module.Finite (IsLocalRing.ResidueField A)
       (IsLocalRing.ResidueField C)] :
@@ -461,7 +461,7 @@ private theorem selected_tensor_fiber_quotient_isField
     [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A C)]
     (hweak : (IsLocalRing.maximalIdeal A).map (algebraMap A B) =
       IsLocalRing.maximalIdeal B)
-    (hsep : Algebra.IsSeparableExtension
+    (hsep : Algebra.IsTranscendentalSeparable
       (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
     [Module.Finite (IsLocalRing.ResidueField A)
       (IsLocalRing.ResidueField C)]
@@ -534,7 +534,7 @@ private theorem selected_tensor_localization_quotient_isField
     [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A C)]
     (hweak : (IsLocalRing.maximalIdeal A).map (algebraMap A B) =
       IsLocalRing.maximalIdeal B)
-    (hsep : Algebra.IsSeparableExtension
+    (hsep : Algebra.IsTranscendentalSeparable
       (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
     [Module.Finite (IsLocalRing.ResidueField A)
       (IsLocalRing.ResidueField C)]
@@ -740,7 +740,7 @@ private theorem selected_branch_localized_specialFiber_isField
     [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A D)]
     (hweak : (IsLocalRing.maximalIdeal A).map (algebraMap A B) =
       IsLocalRing.maximalIdeal B)
-    (hsep : Algebra.IsSeparableExtension
+    (hsep : Algebra.IsTranscendentalSeparable
       (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
     [Module.Finite (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField D)]
     (p : Ideal C) [p.IsPrime] [IsLocalization.AtPrime D p]
@@ -771,7 +771,7 @@ theorem selected_global_tensor_specialFiber_isField
     [IsLocalHom (algebraMap A B)] [IsLocalHom (algebraMap A D)]
     (hweak : (IsLocalRing.maximalIdeal A).map (algebraMap A B) =
       IsLocalRing.maximalIdeal B)
-    (hsep : Algebra.IsSeparableExtension
+    (hsep : Algebra.IsTranscendentalSeparable
       (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
     [Module.Finite (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField D)]
     (p : Ideal C) [p.IsPrime] [IsLocalization.AtPrime D p]

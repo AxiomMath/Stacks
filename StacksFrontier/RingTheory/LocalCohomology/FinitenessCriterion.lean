@@ -421,7 +421,7 @@ theorem exists_specialization_into_stableUnderSpecialization
   · intro x y hxy hx
     rw [Set.mem_singleton_iff] at hx ⊢
     subst hx
-    exact (PrimeSpectrum.ext (hmax.eq_of_le y.2.1
+    exact (PrimeSpectrum.ext (hmax.eq_of_le y.isPrime.ne_top'
       ((PrimeSpectrum.le_iff_specializes _ _).2 hxy))).symm
   · rw [Set.mem_singleton_iff]
     intro h
@@ -442,11 +442,11 @@ noncomputable def localizedComplex
   have : Limits.PreservesFiniteLimits F :=
     extendScalars_preservesFiniteLimits_of_flat' _
       (RingHom.flat_algebraMap_iff.mpr inferInstance)
-  refine ⟨F.mapDerivedCategory.obj K.1, ?_⟩
-  obtain ⟨n, hn⟩ := K.2
+  refine ⟨F.mapDerivedCategory.obj K.obj, ?_⟩
+  obtain ⟨n, hn⟩ := K.property
   exact ⟨n, (DerivedCategory.isGE_iff _ n).2 fun i hi =>
-    (F.map_isZero ((DerivedCategory.isGE_iff K.1 n).1 hn i hi)).of_iso
-      ((StacksDraft.PseudoCoherence.mapDerivedCategoryHomologyIso F i).app K.1)⟩
+    (F.map_isZero ((DerivedCategory.isGE_iff K.obj n).1 hn i hi)).of_iso
+      ((StacksDraft.PseudoCoherence.mapDerivedCategoryHomologyIso F i).app K.obj)⟩
 
 /-- **Stacks 0EHZ**, as a predicate on the base ring.
 
@@ -695,8 +695,8 @@ private theorem moduleDepth_eq_plusDepth_single_unconditional
   · exact moduleDepth_eq_plusDepth_single.{u, v} R (maximalIdeal R) M hIM
   · have hIeq : (maximalIdeal R) • (⊤ : Submodule R M) = ⊤ := not_not.mp hIM
     have htopbot : (⊤ : Submodule R M) = ⊥ :=
-      Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal R) ⊤
-        Module.Finite.fg_top (by rw [hIeq]) (IsLocalRing.maximalIdeal_le_jacobson ⊥)
+      Submodule.eq_bot_of_le_smul_of_le_jacobson (maximalIdeal R) ⊤
+        Module.Finite.fg_top (by rw [hIeq]) (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge
     have hsub : Subsingleton (M : Type (max u v)) := by
       refine ⟨fun x y => ?_⟩
       have hx : ∀ z : (M : Type (max u v)), z = 0 := by

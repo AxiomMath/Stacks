@@ -290,15 +290,15 @@ theorem derivedSheafHomIterated_map_single_map_mapX_koszulPowerTransLE_eq_zero
       ((single (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (up ℤ) p).map
         (mapX (koszulPowerTransLE X f ((Nat.le_add_right m (k + 1)).trans h)) p)).op = 0 := by
   have hg : mapX (koszulPowerTransLE X f ((Nat.le_add_right m (k + 1)).trans h)) p =
-      ∑ A : Idx r p, Pi.π (fun T : Idx r p => (koszulPowerFunctor X f m).obj T.1) A ≫
-        (koszulPowerTransLE X f ((Nat.le_add_right m (k + 1)).trans h)).app A.1 ≫
+      ∑ A : Idx r p, Pi.π (fun T : Idx r p => (koszulPowerFunctor X f m).obj T.val) A ≫
+        (koszulPowerTransLE X f ((Nat.le_add_right m (k + 1)).trans h)).app A.val ≫
           termι (koszulPowerFunctor X f m') A := by
     rw [← Category.id_comp (mapX _ p), ← π_comp_termι_sum, Preadditive.sum_comp]
     refine Finset.sum_congr rfl fun A _ => ?_
     rw [Category.assoc, termι_comp_mapX]
   rw [hg, Functor.map_sum, op_sum, Functor.map_sum]
   refine Finset.sum_eq_zero fun A _ => ?_
-  obtain ⟨i, hiA⟩ : A.1.Nonempty := Finset.card_pos.mp (by have := A.2; omega)
+  obtain ⟨i, hiA⟩ : A.val.Nonempty := Finset.card_pos.mp (by have := A.property; omega)
   rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp, op_comp, op_comp,
     CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
     derivedSheafHomIterated_map_single_map_koszulPowerTransLE_app_eq_zero X f K k h p hiA,
@@ -434,8 +434,8 @@ theorem exists_factor_derivedSheafHomSystem_koszulPowerSystem
   have hnm : n ≤ n + r * (k + 1) := Nat.le_add_right n (r * (k + 1))
   have hvan := derivedSheafHomIterated_map_stupidTruncMap_eq_zero X f K k r 1 le_rfl
     (by omega) (m := n) (m' := n + r * (k + 1)) le_rfl
-  have hι := stupidTruncMap_ιStupidTrunc (e := embeddingUpIntGE (1 : ℤ))
-    ((koszulPowerSystem X f).map (homOfLE hnm))
+  have hι := ιStupidTrunc_naturality ((koszulPowerSystem X f).map (homOfLE hnm))
+    (embeddingUpIntGE (1 : ℤ))
   obtain ⟨t, ht⟩ := exists_eq_comp_derivedSheafHomIterated_map_g X
     (DerivedCategory.Q.obj (koszulPowerComplex X f k)) K
     (shortExact_koszulAugmentationShortComplex X f n)

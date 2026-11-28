@@ -292,10 +292,10 @@ private lemma limitOpensDiagram_isAffineHom {J : Type v} [Category.{v, v} J]
       (E.map j.hom ⁻¹ᵁ U).ι ?_
   · ext x
     change _ ∈ V ↔ _
-    refine ⟨fun h => ⟨⟨(E.map f.left).base x.1, ?_⟩, ?_, rfl⟩, ?_⟩
-    · change (E.map f.left ≫ E.map k.hom).base x.1 ∈ U
+    refine ⟨fun h => ⟨⟨(E.map f.left).base x.val, ?_⟩, ?_, rfl⟩, ?_⟩
+    · change (E.map f.left ≫ E.map k.hom).base x.val ∈ U
       rw [← E.map_comp, Over.w f]
-      exact x.2
+      exact x.property
     · convert! h
       apply Iff.of_eq
       congr 1

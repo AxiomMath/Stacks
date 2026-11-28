@@ -175,7 +175,7 @@ private noncomputable def tensorComplexExtendScalarsXIso (f : R →+* A)
     (ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)) n)
     (f := X.toGradedObject.mapObjFun
       (ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)) n)
-    (fun x => X.toGradedObject.ιMapObj _ x.1 n x.2) (X.toGradedObject.isColimitCofanMapObj
+    (fun x => X.toGradedObject.ιMapObj _ x.val n x.property) (X.toGradedObject.isColimitCofanMapObj
     (ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ)) n)
   exact
   { hom := HomologicalComplex.mapBifunctorDesc (fun p q h =>
@@ -184,9 +184,9 @@ private noncomputable def tensorComplexExtendScalarsXIso (f : R →+* A)
         F.map (HomologicalComplex.ιMapBifunctor K L
             (moduleTensor.{uR, max uA v} R) (ComplexShape.up ℤ) p q n h))
     inv := Cofan.IsColimit.desc hc (fun x => (TensorProduct.AlgebraTensorModule.distribBaseChange
-        R A (K.X x.1.1) (L.X x.1.2)).toModuleIso.hom ≫ HomologicalComplex.ιMapBifunctor
+        R A (K.X x.val.1) (L.X x.val.2)).toModuleIso.hom ≫ HomologicalComplex.ιMapBifunctor
           ((extensionOfScalarsCochain f).obj K) ((extensionOfScalarsCochain f).obj L)
-          (moduleTensor.{uA, max uR v} A) (ComplexShape.up ℤ) x.1.1 x.1.2 n x.2)
+          (moduleTensor.{uA, max uR v} A) (ComplexShape.up ℤ) x.val.1 x.val.2 n x.property)
     hom_inv_id := by
       apply HomologicalComplex.mapBifunctor.hom_ext
       intro p q h
@@ -313,7 +313,7 @@ private lemma tensorComplexExtendScalarsXIso_comm (f : R →+* A)
   let F := ModuleCat.extendScalars.{uR, uA, max uR uA v} f
   let : F.IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{max uR uA v, uR, uA} f).isLeftAdjoint
-  have : F.Additive := CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+  have : F.Additive := CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
     (by change PreservesFiniteColimits F; infer_instance)
   change (tensorComplexExtendScalarsXIso f K L i).hom ≫
       F.map (tensorComplex.{uR, max uA v} K L |>.d i j) = _
@@ -842,7 +842,7 @@ public noncomputable instance (f : R →+* A) :
   (ModuleCat.extendRestrictScalarsAdj.{max uR v, uR, uA} f).isLeftAdjoint
 
 public instance (f : R →+* A) : (extensionScalars.{uR, uA, v} f).Additive :=
-  CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _ (by
+  CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _ (by
     change PreservesFiniteColimits _
     infer_instance)
 
@@ -913,7 +913,6 @@ public noncomputable def localizedModuleFunctor (S : Submonoid R) :
           (LocalizedModule.mkLinearMap S N) g.hom (LocalizedModule.mkLinearMap S M x))
     simp only [IsLocalizedModule.map_apply, LinearMap.comp_apply]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Extension to a localization, restricted back to the original ring, has the canonical
 localized-module carrier. The scalar action is normalized to that of the ring homomorphism
 so that the comparison agrees with `ModuleCat.extendScalars`. -/
@@ -930,7 +929,6 @@ public noncomputable def extensionScalarsLocalizedModuleIso (S : Submonoid R) [a
   exact (IsLocalizedModule.linearEquiv S (TensorProduct.mk R A M 1)
     (LocalizedModule.mkLinearMap S M)).toModuleIso
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The extension/localization comparison is natural in the module. -/
 @[ega "0 1.5.4" "first identification"]
 public noncomputable def extensionScalarsLocalizedModuleNatIso (S : Submonoid R) [a : Algebra R A]

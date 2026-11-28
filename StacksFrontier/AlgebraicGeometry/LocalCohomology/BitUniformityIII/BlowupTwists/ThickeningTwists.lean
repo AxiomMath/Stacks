@@ -170,7 +170,7 @@ theorem surjective_and_ker_of_step {q : ℕ} {J : Ideal A} (hJ : J ≤ I ^ (q + 
     (u₃ : (I ^ q : Ideal A) →+ N₃)
     (hg₁ : Function.Injective g₁) (hg : Function.Exact g₁ g₂)
     (sq₁ : ∀ x : (I ^ (q + 1) : Ideal A),
-      g₁ (u₁ x) = u₂ ⟨(x : A), Ideal.pow_le_pow_right (Nat.le_succ q) x.2⟩)
+      g₁ (u₁ x) = u₂ ⟨(x : A), Ideal.pow_le_pow_right (Nat.le_succ q) x.property⟩)
     (sq₂ : ∀ x, g₂ (u₂ x) = u₃ x)
     (hs₁ : Function.Surjective u₁) (hs₃ : Function.Surjective u₃)
     (hk₁ : ∀ x : (I ^ (q + 1) : Ideal A), u₁ x = 0 ↔ (x : A) ∈ J)
@@ -180,7 +180,7 @@ theorem surjective_and_ker_of_step {q : ℕ} {J : Ideal A} (hJ : J ≤ I ^ (q + 
   · obtain ⟨x, hx⟩ := hs₃ (g₂ y)
     obtain ⟨z, hz⟩ := (hg (y - u₂ x)).1 (by rw [map_sub, sq₂, hx, sub_self])
     obtain ⟨w, rfl⟩ := hs₁ z
-    refine ⟨x + ⟨(w : A), Ideal.pow_le_pow_right (Nat.le_succ q) w.2⟩, ?_⟩
+    refine ⟨x + ⟨(w : A), Ideal.pow_le_pow_right (Nat.le_succ q) w.property⟩, ?_⟩
     rw [map_add, ← sq₁, hz]
     abel
   · have h3 : u₃ x = 0 := by rw [← sq₂, hx, map_zero]
@@ -413,7 +413,7 @@ of the ambient sequence is now `ambientTwistMap`. It is
 `blowupΓMap`, which is that map's action on `⊤`-sections by definition. -/
 theorem blowupΓMap_ambientTwistMap_ambientSections (q : ℕ) (x : (I ^ (q + 1) : Ideal A)) :
     blowupΓMap I (ambientTwistMap I q) (ambientSections I (q + 1) x) =
-      ambientSections I q ⟨(x : A), Ideal.pow_le_pow_right (Nat.le_succ q) x.2⟩ :=
+      ambientSections I q ⟨(x : A), Ideal.pow_le_pow_right (Nat.le_succ q) x.property⟩ :=
   app_top_ambientTwistMap_ambientSections I q x
 
 /-- `Γ(X, -)` is a functor. -/

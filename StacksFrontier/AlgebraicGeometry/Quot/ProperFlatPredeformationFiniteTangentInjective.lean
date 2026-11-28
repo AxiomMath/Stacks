@@ -72,13 +72,13 @@ shortcut). -/
 local instance (priority := high) hasTerminal_topos_finiteTangentInjective
     (Z : AlgebraicSpaces B S hS) :
     HasLimitsOfShape (Discrete PEmpty.{1}) (Space.smallEtaleRingedTopos B S hS Z).Topos :=
-  letI : HasLimitsOfShape (Discrete PEmpty.{1}) ((Space.SmallEtale B S hS Z.1)ᵒᵖ ⥤ Type u) :=
+  letI : HasLimitsOfShape (Discrete PEmpty.{1}) ((Space.SmallEtale B S hS Z.obj)ᵒᵖ ⥤ Type u) :=
     functorCategoryHasLimitsOfShape
   letI : CreatesLimitsOfShape (Discrete PEmpty.{1})
-      (sheafToPresheaf (Space.SmallEtale.topology B S hS Z.1) (Type u)) :=
+      (sheafToPresheaf (Space.SmallEtale.topology B S hS Z.obj) (Type u)) :=
     Sheaf.createsLimitsOfShape
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape
-    (sheafToPresheaf (Space.SmallEtale.topology B S hS Z.1) (Type u))
+    (sheafToPresheaf (Space.SmallEtale.topology B S hS Z.obj) (Type u))
 
 /-- The right action of `k` on a `k`-module, the one through which `k[V]` is formed. -/
 local instance (M : FGModuleCat.{u} k) : Module kᵐᵒᵖ M :=
@@ -94,8 +94,8 @@ local instance smallEtalePostcomp_deformationThickeningIso_isContinuous'
     (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥) :
     (Space.smallEtalePostcomp B S hS (deformationThickeningIso B S hS x hsq).hom
     (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))).IsContinuous
-    (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
-    (Space.SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).1) :=
+    (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
+    (Space.SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).obj) :=
   Space.smallEtalePostcomp_isContinuous B S hS _ _
 
 /-- Postcomposition with `X₀ ≅ Z` is cocontinuous for the small étale topologies. -/
@@ -104,8 +104,8 @@ local instance smallEtalePostcomp_deformationThickeningIso_isCocontinuous'
     (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥) :
     (Space.smallEtalePostcomp B S hS (deformationThickeningIso B S hS x hsq).hom
     (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))).IsCocontinuous
-    (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
-    (Space.SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).1) :=
+    (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
+    (Space.SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).obj) :=
   Space.smallEtalePostcomp_isCocontinuous B S hS _ _
 
 /-! ### The base `Spec k[V]` -/
@@ -275,9 +275,9 @@ abbrev tangentRingComparison :=
 `(e ≫ i)⁻¹𝒪_{X'} ≅ (i⁻¹𝒪_{X'})|_{X₀}`. -/
 theorem tangentExtension_incl_baseRingTensorSection_eq_sectionE
     (v : (forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V)
-    (W : (Space.SmallEtale B S hS x₀.obj.obj.left.1)ᵒᵖ)
+    (W : (Space.SmallEtale B S hS x₀.obj.obj.left.obj)ᵒᵖ)
     (p : (sectionsFunctor _ W).obj
-      (⊤_ Sheaf (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1) (Type u))) :
+      (⊤_ Sheaf (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj) (Type u))) :
     (deformationTangentExtension B S hS V x hx).incl
         ((baseRingTensorSection B S hS x₀.obj.obj.left (baseFieldHom B S hS (hy₀ := hx₀))
           ((forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V) v).val.app W
@@ -301,7 +301,7 @@ variable {V : FGModuleCat.{u} k}
 universes named (instance search does not find them here). -/
 local instance tangentExtensionCategory :
     Category.{u + 1, u + 1} (AlgebraExtension
-      (J := Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
+      (J := Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
       (inverseImageBaseMap B S hS (baseStructureMap B S hS (y₀ := x₀)))
       ((baseRingTensorModule B S hS x₀.obj.obj.left (baseFieldHom B S hS (hy₀ := hx₀))).obj
         ((forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V))) :=
@@ -342,7 +342,7 @@ theorem deformationFunctionSectionE_tangentRetraction
       deformationFunctionSectionE B S hS x (ker_residueMap_sq_of_eq B S hS V x hx)
           ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             (tangentRetraction B S hS V x hx)).op).hom c) ≫
-        (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
+        (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
           (forget CommRingCat.{u})).map
           (AlgebraExtension.extensionRingIso.{u, u + 1, u} e).hom := by
   refine (deformationFunctionSectionE_map_retraction B S hS
@@ -353,7 +353,7 @@ theorem deformationFunctionSectionE_tangentRetraction
       (map_arrow_comp_tangentRetraction B S hS V x hx) c)).symm)
   refine Eq.trans ?_ (Category.assoc _ _ _).symm
   exact congrArg (_ ≫ ·) ((congrArg (sheafCompose
-    (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
+    (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
     (forget CommRingCat.{u})).map e.hom.algebraMap_comm.symm).trans (Functor.map_comp _ _ _))
 
 /-- **The functions of the base given by `v ∈ V` correspond under an isomorphism of
@@ -363,7 +363,7 @@ theorem deformationFunctionSectionE_tangentFunction (v : V.obj) :
         (deformationTangentFunction B S hS V hx' v) =
       deformationFunctionSectionE B S hS x (ker_residueMap_sq_of_eq B S hS V x hx)
           (deformationTangentFunction B S hS V hx v) ≫
-        (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
+        (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
           (forget CommRingCat.{u})).map
           (AlgebraExtension.extensionRingIso.{u, u + 1, u} e).hom := by
   refine Sheaf.hom_ext ?_
@@ -381,7 +381,7 @@ theorem globalSectionMap_tangentInclusion_functionGlobalSection
       deformationFunctionSectionE B S hS x (ker_residueMap_sq_of_eq B S hS V x hx)
           ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
             (eqToHom (base_eq_tangentBase B S hS iΛ hV x hx))).op).hom a) ≫
-        (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
+        (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
           (forget CommRingCat.{u})).map
           (AlgebraExtension.extensionRingIso.{u, u + 1, u} e).hom) :
     (Space.smallEtaleRingedToposHom B S hS
@@ -390,7 +390,7 @@ theorem globalSectionMap_tangentInclusion_functionGlobalSection
       (Space.smallEtaleRingedToposHom B S hS
           (tangentInclusion B S hS iΛ x hx)).toToposHom.inverseImage.globalSectionMap
           (functionGlobalSection (tangentStructureMap B S hS iΛ hV x hx) a) ≫
-        (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
+        (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
           (forget CommRingCat.{u})).map
           (tangentInverseImageIso B S hS iΛ e).hom := by
   have hfun : ∀ (y : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙
@@ -403,7 +403,7 @@ theorem globalSectionMap_tangentInclusion_functionGlobalSection
     congrArg (fun t => (ringOneHom (Space.structureRingSheaf B S hS (deformationSpace B S hS y)) ≫
       (moduleSheafFunctor (Space.structureRingSheaf B S hS (deformationSpace B S hS y))).map
         (unitModuleMul B S hS (deformationSpace B S hS y) t) :
-      ⊤_ _ ⟶ (sheafCompose (Space.SmallEtale.topology B S hS (deformationSpace B S hS y).1)
+      ⊤_ _ ⟶ (sheafCompose (Space.SmallEtale.topology B S hS (deformationSpace B S hS y).obj)
         (forget CommRingCat.{u})).obj
           (Space.smallEtaleRingedTopos B S hS (deformationSpace B S hS y)).O))
       (globalFunctionsOfMap_comp B S hS _ _ a)
@@ -412,11 +412,11 @@ theorem globalSectionMap_tangentInclusion_functionGlobalSection
         (hfun x' hx')).trans ?_
   refine Eq.trans ?_ (congrArg (fun t => (Space.smallEtaleRingedToposHom B S hS
       (tangentInclusion B S hS iΛ x hx)).toToposHom.inverseImage.globalSectionMap t ≫
-        (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
+        (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
           (forget CommRingCat.{u})).map
           (tangentInverseImageIso B S hS iΛ e).hom) (hfun x hx)).symm
   exact Deformation.Examples.eq_comp_map_trans_hom_of_comp_map_hom_eq
-    (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1) (forget CommRingCat.{u}))
+    (sheafCompose (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj) (forget CommRingCat.{u}))
     (tangentRingComparison B S hS iΛ x hx)
     (AlgebraExtension.extensionRingIso.{u, u + 1, u} e)
     (tangentRingComparison B S hS iΛ x' hx') _ _ h
@@ -614,49 +614,51 @@ deformations**, in the fibre of `𝓕` over `k[V]`. -/
 def tangentFiberIsoOfIso
     (y y' : (predeformationBased B S hS iΛ x₀ hx₀).p.Fiber
       ((squareZeroExtensionArtinian Λ k).obj V))
-    (f : deformationSpace B S hS y.1 ≅ deformationSpace B S hS y'.1)
-    (harr : (deformationArrow B S hS y.1).left ≫ f.hom = (deformationArrow B S hS y'.1).left)
-    (hstr : f.hom ≫ tangentStructureMap B S hS iΛ hV y'.1 y'.2 =
-      tangentStructureMap B S hS iΛ hV y.1 y.2) : y ≅ y' where
-  hom := ⟨tangentDeformationMorphismOfIso B S hS iΛ hV y.2 y'.2 f harr hstr,
-    IsHomLift.of_fac' (predeformationBased B S hS iΛ x₀ hx₀).p _ _ y.2 y'.2 (by
-      change eqToHom (y.2.trans y'.2.symm) = _
+    (f : deformationSpace B S hS y.val ≅ deformationSpace B S hS y'.val)
+    (harr : (deformationArrow B S hS y.val).left ≫ f.hom = (deformationArrow B S hS y'.val).left)
+    (hstr : f.hom ≫ tangentStructureMap B S hS iΛ hV y'.val y'.property =
+      tangentStructureMap B S hS iΛ hV y.val y.property) : y ≅ y' where
+  hom := ⟨tangentDeformationMorphismOfIso B S hS iΛ hV y.property y'.property f harr hstr,
+    IsHomLift.of_fac' (predeformationBased B S hS iΛ x₀ hx₀).p _ _ y.property y'.property (by
+      change eqToHom (y.property.trans y'.property.symm) = _
       simp only [eqToHom_trans, Category.id_comp])⟩
-  inv := ⟨tangentDeformationMorphismOfIso B S hS iΛ hV y'.2 y.2 f.symm
+  inv := ⟨tangentDeformationMorphismOfIso B S hS iΛ hV y'.property y.property f.symm
       (deformationArrow_comp_inv B S hS iΛ f harr)
-      (inv_comp_tangentStructureMap B S hS iΛ hV y.2 y'.2 f hstr),
-    IsHomLift.of_fac' (predeformationBased B S hS iΛ x₀ hx₀).p _ _ y'.2 y.2 (by
-      change eqToHom (y'.2.trans y.2.symm) = _
+      (inv_comp_tangentStructureMap B S hS iΛ hV y.property y'.property f hstr),
+    IsHomLift.of_fac' (predeformationBased B S hS iΛ x₀ hx₀).p _ _ y'.property y.property (by
+      change eqToHom (y'.property.trans y.property.symm) = _
       simp only [eqToHom_trans, Category.id_comp])⟩
   hom_inv_id := by
     apply Functor.Fiber.hom_ext
     apply DeformationMorphism.ext_of_components
-    · change eqToHom (y.2.trans y'.2.symm) ≫ eqToHom (y'.2.trans y.2.symm) = 𝟙 _
+    · change eqToHom (y.property.trans y'.property.symm) ≫ eqToHom (y'.property.trans
+        y.property.symm) = 𝟙 _
       simp only [eqToHom_trans, eqToHom_refl]
     · apply WideSubcategory.hom_ext
       apply ObjectProperty.hom_ext
       apply Comma.hom_ext
       · change f.symm.inv ≫ f.inv = 𝟙 _
         exact f.hom_inv_id
-      · change eqToHom ((base_eq_tangentBase B S hS iΛ hV y.1 y.2).trans
-            (base_eq_tangentBase B S hS iΛ hV y'.1 y'.2).symm) ≫
-          eqToHom ((base_eq_tangentBase B S hS iΛ hV y'.1 y'.2).trans
-            (base_eq_tangentBase B S hS iΛ hV y.1 y.2).symm) = 𝟙 _
+      · change eqToHom ((base_eq_tangentBase B S hS iΛ hV y.val y.property).trans
+            (base_eq_tangentBase B S hS iΛ hV y'.val y'.property).symm) ≫
+          eqToHom ((base_eq_tangentBase B S hS iΛ hV y'.val y'.property).trans
+            (base_eq_tangentBase B S hS iΛ hV y.val y.property).symm) = 𝟙 _
         simp only [eqToHom_trans, eqToHom_refl]
   inv_hom_id := by
     apply Functor.Fiber.hom_ext
     apply DeformationMorphism.ext_of_components
-    · change eqToHom (y'.2.trans y.2.symm) ≫ eqToHom (y.2.trans y'.2.symm) = 𝟙 _
+    · change eqToHom (y'.property.trans y.property.symm) ≫ eqToHom (y.property.trans
+        y'.property.symm) = 𝟙 _
       simp only [eqToHom_trans, eqToHom_refl]
     · apply WideSubcategory.hom_ext
       apply ObjectProperty.hom_ext
       apply Comma.hom_ext
       · change f.inv ≫ f.symm.inv = 𝟙 _
         exact f.inv_hom_id
-      · change eqToHom ((base_eq_tangentBase B S hS iΛ hV y'.1 y'.2).trans
-            (base_eq_tangentBase B S hS iΛ hV y.1 y.2).symm) ≫
-          eqToHom ((base_eq_tangentBase B S hS iΛ hV y.1 y.2).trans
-            (base_eq_tangentBase B S hS iΛ hV y'.1 y'.2).symm) = 𝟙 _
+      · change eqToHom ((base_eq_tangentBase B S hS iΛ hV y'.val y'.property).trans
+            (base_eq_tangentBase B S hS iΛ hV y.val y.property).symm) ≫
+          eqToHom ((base_eq_tangentBase B S hS iΛ hV y.val y.property).trans
+            (base_eq_tangentBase B S hS iΛ hV y'.val y'.property).symm) = 𝟙 _
         simp only [eqToHom_trans, eqToHom_refl]
 
 end FiberIso

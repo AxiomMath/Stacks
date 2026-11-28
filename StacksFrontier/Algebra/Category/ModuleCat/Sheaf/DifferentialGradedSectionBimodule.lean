@@ -173,7 +173,7 @@ theorem sectionLeftAct_d {n : ℤ} (b : A.toGradedAlgebra.sectionsPiece U n)
 def sectionLeftMulHom {n : ℤ} (b : (A.sectionAlgebra U).grading n) :
     _root_.DifferentialGradedModule.HomogeneousMap (B.sectionAlgebra U)
       (N.toRightModule.sectionModule U) (N.toRightModule.sectionModule U) n :=
-  ⟨DifferentialGradedModule.uliftIntLinear (N.sectionLeftAct U b.1), by
+  ⟨DifferentialGradedModule.uliftIntLinear (N.sectionLeftAct U b.val), by
     obtain ⟨_, b', rfl⟩ := b
     refine ⟨fun i x hx => ?_, fun c x => ?_⟩
     · obtain ⟨x', rfl⟩ := hx
@@ -183,20 +183,20 @@ def sectionLeftMulHom {n : ℤ} (b : (A.sectionAlgebra U).grading n) :
 /-- The underlying map of `sectionLeftMulHom b` is the left action of `b`. -/
 theorem sectionLeftMulHom_apply {n : ℤ} (b : (A.sectionAlgebra U).grading n)
     (x : N.toRightModule.totalSections U) :
-    (N.sectionLeftMulHom U b).1 x = N.sectionLeftAct U b.1 x :=
+    (N.sectionLeftMulHom U b).val x = N.sectionLeftAct U b.val x :=
   rfl
 
 /-- Left multiplication is additive in the multiplier. -/
 theorem sectionLeftMulHom_add {n : ℤ} (b b' : (A.sectionAlgebra U).grading n) :
     N.sectionLeftMulHom U (b + b') = N.sectionLeftMulHom U b + N.sectionLeftMulHom U b' :=
   Subtype.ext (LinearMap.ext fun x =>
-    DFunLike.congr_fun (map_add (N.sectionLeftAct U) b.1 b'.1) x)
+    DFunLike.congr_fun (map_add (N.sectionLeftAct U) b.val b'.val) x)
 
 /-- Left multiplication is linear in the multiplier over the lifted integers. -/
 theorem sectionLeftMulHom_smul {n : ℤ} (r : ULift.{a, 0} ℤ) (b : (A.sectionAlgebra U).grading n) :
     N.sectionLeftMulHom U (r • b) = r • N.sectionLeftMulHom U b :=
   Subtype.ext (LinearMap.ext fun x =>
-    DFunLike.congr_fun (map_zsmul (N.sectionLeftAct U) r.down b.1) x)
+    DFunLike.congr_fun (map_zsmul (N.sectionLeftAct U) r.down b.val) x)
 
 /-- **The unit of `A(U)` acts as the identity**: the unit law of the left action of `N`, read on
 sections. -/
@@ -217,7 +217,7 @@ associativity of the left action of `N`, read on sections. -/
 theorem sectionLeftMulHom_mul {n m : ℤ} (b : (A.sectionAlgebra U).grading n)
     (c : (A.sectionAlgebra U).grading m) :
     N.sectionLeftMulHom U
-        (⟨b.1 * c.1, SetLike.mul_mem_graded b.property c.property⟩ :
+        (⟨b.val * c.val, SetLike.mul_mem_graded b.property c.property⟩ :
           (A.sectionAlgebra U).grading (n + m)) =
       (_root_.DifferentialGradedModule.dgCategory (B.sectionAlgebra U)).comp
         (rfl : n + m = n + m) (N.sectionLeftMulHom U b) (N.sectionLeftMulHom U c) := by

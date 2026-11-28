@@ -566,11 +566,11 @@ private theorem exists_atlas_isEtale_isSurjective {F : (BigFppfOver B S hS)ᵒ�
 /-- The first projection of the fibre product of an algebraic space with an étale atlas of the
 base is étale. -/
 private theorem isEtale_pullback_fst {X Bs : AlgebraicSpaces B S hS} (fX : X ⟶ Bs)
-    {W₀ : BigFppfOver B S hS} (c : yoneda.obj W₀ ⟶ Bs.1) (hc : IsEtale B S hS c) :
+    {W₀ : BigFppfOver B S hS} (c : yoneda.obj W₀ ⟶ Bs.obj) (hc : IsEtale B S hS c) :
     IsEtale B S hS (pullback.fst fX.hom c) := by
   set PXsp : AlgebraicSpaces B S hS := ⟨pullback fX.hom c,
-    AlgebraicGeometry.isAlgebraicSpace_pullback B S hS fX.hom c X.2
-      (isAlgebraicSpace_yoneda B S hS W₀) Bs.2⟩
+    AlgebraicGeometry.isAlgebraicSpace_pullback B S hS fX.hom c X.property
+      (isAlgebraicSpace_yoneda B S hS W₀) Bs.property⟩
   set Wsp : AlgebraicSpaces B S hS := ⟨yoneda.obj W₀, isAlgebraicSpace_yoneda B S hS W₀⟩
   have hsq : IsPullback (ObjectProperty.homMk (pullback.snd fX.hom c) : PXsp ⟶ Wsp)
       (ObjectProperty.homMk (pullback.fst fX.hom c) : PXsp ⟶ X)
@@ -600,12 +600,12 @@ independence of the ordinary local rings.  The converse implication is
 @[stacks 08IQ "(1) => (4)"]
 theorem exists_torIndependent_scheme_diagram_of_torIndependent
     {Bs X Y : AlgebraicSpaces B S hS} (fX : X ⟶ Bs) (gY : Y ⟶ Bs)
-    (h : TorIndependent X.2 Y.2 Bs.2 fX.hom gY.hom) :
+    (h : TorIndependent X.property Y.property Bs.property fX.hom gY.hom) :
     ∃ (U₀ V₀ W₀ : BigFppfOver B S hS) (PX PY : AlgebraicSpaces B S hS)
-      (c : yoneda.obj W₀ ⟶ Bs.1) (a : yoneda.obj U₀ ⟶ X.1) (uw : U₀ ⟶ W₀)
-      (b : yoneda.obj V₀ ⟶ Y.1) (vw : V₀ ⟶ W₀)
-      (pX : PX ⟶ X) (pW : PX.1 ⟶ yoneda.obj W₀) (qY : PY ⟶ Y) (qW : PY.1 ⟶ yoneda.obj W₀)
-      (u' : yoneda.obj U₀ ⟶ PX.1) (v' : yoneda.obj V₀ ⟶ PY.1),
+      (c : yoneda.obj W₀ ⟶ Bs.obj) (a : yoneda.obj U₀ ⟶ X.obj) (uw : U₀ ⟶ W₀)
+      (b : yoneda.obj V₀ ⟶ Y.obj) (vw : V₀ ⟶ W₀)
+      (pX : PX ⟶ X) (pW : PX.obj ⟶ yoneda.obj W₀) (qY : PY ⟶ Y) (qW : PY.obj ⟶ yoneda.obj W₀)
+      (u' : yoneda.obj U₀ ⟶ PX.obj) (v' : yoneda.obj V₀ ⟶ PY.obj),
       IsPullback pX.hom pW fX.hom c ∧ IsPullback qY.hom qW gY.hom c ∧
         u' ≫ pX.hom = a ∧ u' ≫ pW = yoneda.map uw ∧ v' ≫ qY.hom = b ∧
         v' ≫ qW = yoneda.map vw ∧
@@ -615,13 +615,13 @@ theorem exists_torIndependent_scheme_diagram_of_torIndependent
         IsEtale B S hS v' ∧ IsSurjective B S hS v' ∧
         AlgebraicGeometry.TorIndependent ((BigFppfOver.toScheme B S hS).map uw)
           ((BigFppfOver.toScheme B S hS).map vw) := by
-  obtain ⟨W₀, c, hcEtale, hcSurj⟩ := exists_atlas_isEtale_isSurjective B S hS Bs.2
+  obtain ⟨W₀, c, hcEtale, hcSurj⟩ := exists_atlas_isEtale_isSurjective B S hS Bs.property
   have hPX : IsAlgebraicSpace B S hS (pullback fX.hom c) :=
-    AlgebraicGeometry.isAlgebraicSpace_pullback B S hS fX.hom c X.2
-      (isAlgebraicSpace_yoneda B S hS W₀) Bs.2
+    AlgebraicGeometry.isAlgebraicSpace_pullback B S hS fX.hom c X.property
+      (isAlgebraicSpace_yoneda B S hS W₀) Bs.property
   have hPY : IsAlgebraicSpace B S hS (pullback gY.hom c) :=
-    AlgebraicGeometry.isAlgebraicSpace_pullback B S hS gY.hom c Y.2
-      (isAlgebraicSpace_yoneda B S hS W₀) Bs.2
+    AlgebraicGeometry.isAlgebraicSpace_pullback B S hS gY.hom c Y.property
+      (isAlgebraicSpace_yoneda B S hS W₀) Bs.property
   have sqX : IsPullback (pullback.fst fX.hom c) (pullback.snd fX.hom c) fX.hom c :=
     IsPullback.of_hasPullback _ _
   have sqY : IsPullback (pullback.fst gY.hom c) (pullback.snd gY.hom c) gY.hom c :=

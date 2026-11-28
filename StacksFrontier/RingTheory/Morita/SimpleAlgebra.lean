@@ -46,7 +46,7 @@ theorem exists_isSimpleModule_and_linearEquiv_of_finite_simple :
     ∀ (M N : Type w) [AddCommGroup M] [AddCommGroup N] [Module A M] [Module A N]
       [IsSimpleModule A M] [IsSimpleModule A N], Nonempty (M ≃ₗ[A] N) := by
   have : IsArtinianRing A := IsArtinianRing.of_finite k A
-  refine ⟨?_, fun M N _ _ _ _ _ _ ↦ linearEquiv_of_isSimpleModule_over_simple_ring A M N⟩
+  refine ⟨?_, fun M N _ _ _ _ _ _ ↦ nonempty_linearEquiv_of_isSimpleModule A M N⟩
   obtain ⟨n, hn, D, _, _, _, ⟨wdb⟩⟩ := IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite k A
   let _ : Module A (Fin n → D) := Module.compHom _ wdb.toRingEquiv.toRingHom
   exact ⟨Fin n → D, inferInstance, inferInstance, simple_mod_of_wedderburn k A D wdb⟩
@@ -74,7 +74,7 @@ def centerToEnd (a : Subalgebra.center k A) : Module.End A M where
   map_add' := smul_add _
   map_smul' b m := by
     rw [smul_smul, RingHom.id_apply, smul_smul,
-      (Subalgebra.mem_center_iff.1 a.2 b).symm]
+      (Subalgebra.mem_center_iff.1 a.property b).symm]
 
 /-- Multiplication by a central element of `A` lies in the center of `Module.End A M`. -/
 def centerToCenterEnd : Subalgebra.center k A →ₐ[k] Subalgebra.center k (Module.End A M) where
@@ -84,7 +84,7 @@ def centerToCenterEnd : Subalgebra.center k A →ₐ[k] Subalgebra.center k (Mod
   map_mul' a b := by
     ext x
     have h : (a : A) • (b : A) • x = (b : A) • (a : A) • x := by
-      rw [smul_smul, smul_smul, Subalgebra.mem_center_iff.1 a.2 b]
+      rw [smul_smul, smul_smul, Subalgebra.mem_center_iff.1 a.property b]
     simpa [mul_smul] using h
   map_zero' := by ext; simp
   map_add' a b := by ext; simp [add_smul]
@@ -97,11 +97,11 @@ noncomputable def centerEquivCenterEnd :
     Subalgebra.center k A ≃ₐ[k] Subalgebra.center k (Module.End A M) := by
   refine AlgEquiv.ofBijective (centerToCenterEnd k A M) ⟨fun a b h ↦ ?_, fun z ↦ ?_⟩
   · refine Subtype.ext <| toEndEnd_injective k A M <| LinearMap.ext fun m ↦ ?_
-    exact LinearMap.congr_fun congr(($h).1) m
+    exact LinearMap.congr_fun congr(($h).val) m
   · let g : Module.End (Module.End A M) M :=
       { toFun := (z : Module.End A M)
         map_add' := map_add _
-        map_smul' f m := (LinearMap.congr_fun (Subalgebra.mem_center_iff.1 z.2 f) m).symm }
+        map_smul' f m := (LinearMap.congr_fun (Subalgebra.mem_center_iff.1 z.property f) m).symm }
     obtain ⟨a, ha⟩ := (isBalanced_of_simpleMod k A M).surj g
     have ha' (m : M) : a • m = (z : Module.End A M) m := LinearMap.congr_fun ha m
     have hc : a ∈ Subalgebra.center k A := Subalgebra.mem_center_iff.2 fun b ↦

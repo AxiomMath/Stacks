@@ -399,9 +399,9 @@ private theorem nat_lt_of_mem_closure_of_bounded_depth
       (LocalizedModule p.asIdeal.primeCompl M) = (e : ℕ∞))
     (s : ℤ) (B : Set ↑(PrimeSpectrum.zeroLocus (p.asIdeal : Set A)))
     (hB : ∀ q ∈ B, enatToEInt
-      (Module.depth (Localization.AtPrime q.1.asIdeal)
-        (maximalIdeal (Localization.AtPrime q.1.asIdeal))
-        (LocalizedModule q.1.asIdeal.primeCompl M)) ≤ (s : EInt))
+      (Module.depth (Localization.AtPrime q.val.asIdeal)
+        (maximalIdeal (Localization.AtPrime q.val.asIdeal))
+        (LocalizedModule q.val.asIdeal.primeCompl M)) ≤ (s : EInt))
     (hp : (⟨p, fun _ hx => hx⟩ : ↑(PrimeSpectrum.zeroLocus
       (p.asIdeal : Set A))) ∈ closure B)
     (hpB : (⟨p, fun _ hx => hx⟩ : ↑(PrimeSpectrum.zeroLocus
@@ -412,7 +412,7 @@ private theorem nat_lt_of_mem_closure_of_bounded_depth
     rw [specializes_iff_mem_closure,
       Topology.IsEmbedding.subtypeVal.closure_eq_preimage_closure_image]
     simpa only [Set.image_singleton, PrimeSpectrum.closure_singleton,
-      Set.mem_preimage, η] using q.2
+      Set.mem_preimage, η] using q.property
   obtain ⟨U, hU, hUne, -, hfinite⟩ :=
     Module.exists_open_depth_localization_ge_and_finite_exceptional p e he
   have hηU : η ∈ U := by
@@ -437,9 +437,9 @@ theorem depth_lt_of_mem_closure_of_bounded_depth
     (p : PrimeSpectrum A) (s : ℤ)
     (B : Set ↑(PrimeSpectrum.zeroLocus (p.asIdeal : Set A)))
     (hB : ∀ q ∈ B, enatToEInt
-      (Module.depth (Localization.AtPrime q.1.asIdeal)
-        (maximalIdeal (Localization.AtPrime q.1.asIdeal))
-        (LocalizedModule q.1.asIdeal.primeCompl M)) ≤ (s : EInt))
+      (Module.depth (Localization.AtPrime q.val.asIdeal)
+        (maximalIdeal (Localization.AtPrime q.val.asIdeal))
+        (LocalizedModule q.val.asIdeal.primeCompl M)) ≤ (s : EInt))
     (hp : (⟨p, fun _ hx => hx⟩ : ↑(PrimeSpectrum.zeroLocus
       (p.asIdeal : Set A))) ∈ closure B)
     (hpB : (⟨p, fun _ hx => hx⟩ : ↑(PrimeSpectrum.zeroLocus
@@ -504,7 +504,7 @@ theorem closure_subset_of_generic_mem
       ext b
       constructor
       · rintro ⟨b, hb, rfl⟩
-        exact ⟨hb, b.2⟩
+        exact ⟨hb, b.property⟩
       · rintro ⟨hb, hbp⟩
         exact ⟨⟨b, hbp⟩, hb, rfl⟩
     change p ∈ closure _

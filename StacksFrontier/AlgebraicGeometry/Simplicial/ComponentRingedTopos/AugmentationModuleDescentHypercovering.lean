@@ -59,7 +59,7 @@ variable (S : SimplicialSiteSituation.{u}) (O : Sheaf S.totalTopology CommRingCa
 
 section RingedToposHom
 
-variable {S O} {Y : RingedTopos.{u, u, u}} (f : RingedToposHom (S.totalRingedTopos O) Y)
+variable {S O} {Y : RingedSite.{u, u, u}} (f : RingedToposHom (S.totalRingedTopos O) Y)
   [hf : IsIso f.fSharpInverseImage]
 
 /-- `f⁻¹` of the underlying sheaf of sets of `O_Y` is that of `O`, since the

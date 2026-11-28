@@ -204,12 +204,12 @@ theorem mem_range_pointsMap_schematicLocus_iff
   rintro ⟨w, rfl⟩
   induction w using Quot.inductionOn with
   | _ p =>
-    obtain ⟨-, ⟨G, hG, rfl⟩, hmem⟩ := p.value.2
+    obtain ⟨-, ⟨G, hG, rfl⟩, hmem⟩ := p.value.property
     exact ⟨G, hG.1, hG.2, ⟨Quot.mk _
       { carrier := p.carrier
         contained := p.contained
         toBase := p.toBase
-        value := ⟨p.value.1, hmem⟩ }, rfl⟩⟩
+        value := ⟨p.value.val, hmem⟩ }, rfl⟩⟩
 
 section AffineChart
 
@@ -579,8 +579,8 @@ theorem isRepresentable_of_presheafSurjective_presheafFiniteLocallyFree
     GroupoidScheme.exists_schemeQuotient_of_isFiniteLocallyFree_relation B S hS
       ((Over.post (X := B.obj hS) B.inclusion).map t)
       ((Over.post (X := B.obj hS) B.inclusion).map s) hflft hflfs
-      (isEquivalenceRelation_of_isPullback B S hS ψ t s hR) W.left.2 haffine
-  have hM : B.Contains M.left := lt_of_le_of_lt hsize W.left.2
+      (isEquivalenceRelation_of_isPullback B S hS ψ t s hR) W.left.property haffine
+  have hM : B.Contains M.left := lt_of_le_of_lt hsize W.left.property
   obtain ⟨m, d, hmπ, hmono, hfd⟩ :=
     exists_mono_yoneda_of_isPullback B S hS hZ.isSheaf ψ t s hR
       (U' := (Over.mk (⟨M.hom⟩ : B.obj hM ⟶ B.obj hS) : BigFppfOver B S hS)) π
@@ -693,8 +693,8 @@ theorem mem_range_pointsMap_schematicLocus_of_exists_isAffine
         Set.range (pointsMap B S hS V.toFunctor V.ι) =
           (pointsMap B S hS X.obj f.hom ''
             (Set.range (pointsMap B S hS (yoneda.obj U) i))ᶜ)ᶜ := by
-    refine ⟨((openSubspacesOrderIso B S hS Y.obj Y.property).symm ⟨_, hVYopen⟩).1,
-      ((openSubspacesOrderIso B S hS Y.obj Y.property).symm ⟨_, hVYopen⟩).2, ?_⟩
+    refine ⟨((openSubspacesOrderIso B S hS Y.obj Y.property).symm ⟨_, hVYopen⟩).val,
+      ((openSubspacesOrderIso B S hS Y.obj Y.property).symm ⟨_, hVYopen⟩).property, ?_⟩
     rw [← openSubspacesOrderIso_apply B S hS Y.obj Y.property
       ((openSubspacesOrderIso B S hS Y.obj Y.property).symm ⟨_, hVYopen⟩),
       OrderIso.apply_symm_apply]

@@ -99,6 +99,10 @@ All names below are in the namespace `Stacks.EtaleCohomology`.
 * [Stacks Project, Tag 0G2A](https://stacks.math.columbia.edu/tag/0G2A)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -458,7 +462,8 @@ theorem lowerShriekConstructibleOnSheaves_sup
         (isTorsionEtaleModule_etaleModuleRestriction Λ A'.ι F ht))
   have hrange : ∀ (A : X.Opens), A ≤ W → Set.range ((W.ι ⁻¹ᵁ A).ι ≫ W.ι) = Set.range A.ι :=
     fun A hA ↦ Set.ext fun _ ↦
-      ⟨fun ⟨y, hy⟩ ↦ ⟨⟨_, y.2⟩, hy⟩, fun ⟨y, hy⟩ ↦ ⟨⟨⟨y.1, hA y.2⟩, y.2⟩, hy⟩⟩
+      ⟨fun ⟨y, hy⟩ ↦ ⟨⟨_, y.property⟩, hy⟩,
+          fun ⟨y, hy⟩ ↦ ⟨⟨⟨y.val, hA y.property⟩, y.property⟩, hy⟩⟩
   refine lowerShriekConstructibleOnSheaves_of_compactification Λ h095T (j.restrictOpen W.ι)
     fun F hc ht ↦ ?_
   obtain ⟨α, β, γ, hT⟩ := exists_distTriang_derivedLowerShriekUnbounded_cover.{u, r} Λ
@@ -510,7 +515,7 @@ theorem lowerShriekConstructibleOnSheaves_of_isAffineOpen_target
     ((DerivedCategory.singleFunctor _ 0).obj F) 0
     (torsionCohomologyProperty_etaleModuleForgetDerived_single Λ F ht)
   refine (IsConstructibleEtaleModule Λ).prop_of_iso ?_
-    (h (V : Y.Opens) V.2 (j.baseChange sq) _
+    (h (V : Y.Opens) V.property (j.baseChange sq) _
       (isConstructibleEtaleModule_etaleModuleInverseImage Λ (f ⁻¹ᵁ (V : Y.Opens)).ι F hc)
       (isTorsionEtaleModule_etaleModuleInverseImage Λ (f ⁻¹ᵁ (V : Y.Opens)).ι F ht) n)
   exact (DerivedCategory.homologyFunctor _ n).mapIso

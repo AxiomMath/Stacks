@@ -298,7 +298,7 @@ public theorem exists_squareZeroThickening_underFiber_of_satisfiesRSStar
         (affineSiteHom B S hS (hA := hVV) (hT := hPP) im) = _
     rw [affineSiteHom_toScheme]
     exact Category.id_comp _
-  · exact nonempty_underFiber_of_isHomLift p hXf _ zz.2 ai
+  · exact nonempty_underFiber_of_isHomLift p hXf _ zz.property ai
       (isHomLift_eqToHom_comp p _ _ ai hai)
   · exact (B.inclusion.map_preimage
       (show B.inclusion.obj (B.obj hPP) ⟶ B.inclusion.obj (B.obj hS) from PP.hom)).symm

@@ -42,6 +42,8 @@ map `Λ̲^∧ ⟶ F`.
 * [Stacks Project, Tag 093L](https://stacks.math.columbia.edu/tag/093L)
 -/
 
+attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -232,7 +234,6 @@ namespace AlgebraicGeometry.ProEtale
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
-  AlgebraicGeometry.ProEtale.hasSheafify_proetale_addCommGrpCat_succ
   AlgebraicGeometry.ProEtale.wEqualsLocallyBijective_proetale_addCommGrpCat_succ
 
 variable (X : Scheme.{u}) (Λ : Type (u + 1)) [CommRing Λ]

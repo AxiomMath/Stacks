@@ -93,7 +93,7 @@ This is `AlgebraicGeometry.Space.chartModuleInverseImageSliceApp_comp` with its 
 hypothesis discharged by
 `AlgebraicGeometry.Space.modulePullbackCompIso_hom_comp_etaleRestriction_of_representable`. -/
 theorem chartModuleInverseImageSliceApp_comp_unconditional
-    {W V U : SmallEtale B S hS X.1} (f : V ⟶ U) (g : W ⟶ V)
+    {W V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (g : W ⟶ V)
     (T : SheafOfModules.{u} ((structureRingSheaf B S hS X).over U)) :
     (chartModuleInverseImage B S hS X g).map
           (chartModuleInverseImageSliceApp B S hS X f T) ≫
@@ -114,7 +114,7 @@ theorem chartModuleInverseImageSliceApp_comp_unconditional
 This is `AlgebraicGeometry.Space.chartModuleRestrictionSliceIso_comp` with its coherence
 hypothesis discharged. -/
 theorem chartModuleRestrictionSliceIso_comp_unconditional
-    {V U : SmallEtale B S hS X.1} (f : V ⟶ U) (F : Modules.{u, u} B S hS X.1 X.2) :
+    {V U : SmallEtale B S hS X.obj} (f : V ⟶ U) (F : Modules.{u, u} B S hS X.obj X.property) :
     (chartModuleInverseImage B S hS X f).map
           ((chartModuleRestrictionSliceIso B S hS X U).hom.app F) ≫
         chartModuleInverseImageSliceApp B S hS X f

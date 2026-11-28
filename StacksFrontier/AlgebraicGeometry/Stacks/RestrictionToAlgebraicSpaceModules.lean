@@ -65,6 +65,9 @@ degree `0` is injective as soon as the complex is K-injective
 * [Stacks Project, Tag 0758](https://stacks.math.columbia.edu/tag/0758)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -177,12 +180,14 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
   (hp : p.IsFiberedInGroupoids)
   (e : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (X.1 ⋙ typeToCat)).p)
+    (presheafOfCategories (X.obj ⋙ typeToCat)).p)
 
 /-- Restriction of modules to the small étale site of the representing space is additive: on
 sections it is evaluation at the image of a chart. -/
-instance additive_moduleRestriction : (moduleRestriction B S hS X p hp e).Additive where
+theorem additive_moduleRestriction : (moduleRestriction B S hS X p hp e).Additive where
   map_add := rfl
+
+attribute [local instance] AlgebraicGeometry.Space.additive_moduleRestriction
 
 /-- **A module containing `𝒪_𝒳` whose restriction is not injective.** Suppose that `2` is a
 nonzerodivisor on the functions of every étale chart of `X`, and that some object `y` of `𝒳`
@@ -192,12 +197,12 @@ theorem not_injective_moduleRestriction_obj
     (I : SheafOfModules.{u} (FibredSite.ringStructureSheafCore B S hS p hp .etale))
     (α : SheafOfModules.unit (FibredSite.ringStructureSheafCore B S hS p hp .etale) ⟶ I)
     [Mono α]
-    (c₀ : SmallEtale B S hS X.1) (y : 𝒳) (g : y ⟶ (restrictionFunctor B S hS X.1 p e).obj c₀)
+    (c₀ : SmallEtale B S hS X.obj) (y : 𝒳) (g : y ⟶ (restrictionFunctor B S hS X.obj p e).obj c₀)
     (h2 : (2 : Γ((BigFppfOver.toScheme B S hS).obj (p.obj y), ⊤)) = 0)
     (h1 : (1 : Γ((BigFppfOver.toScheme B S hS).obj (p.obj y), ⊤)) ≠ 0)
-    (hreg : ∀ (c : SmallEtale B S hS X.1)
+    (hreg : ∀ (c : SmallEtale B S hS X.obj)
       (s : Γ((BigFppfOver.toScheme B S hS).obj
-        (p.obj ((restrictionFunctor B S hS X.1 p e).obj c)), ⊤)), s + s = 0 → s = 0) :
+        (p.obj ((restrictionFunctor B S hS X.obj p e).obj c)), ⊤)), s + s = 0 → s = 0) :
     ¬ Injective ((moduleRestriction B S hS X p hp e).obj I) := by
   intro hJ
   let M := moduleRestriction B S hS X p hp e
@@ -213,7 +218,7 @@ theorem not_injective_moduleRestriction_obj
     exact (SheafOfModules.forget _).mono_of_mono_map this
   let β := Injective.factorThru (M.map α) t
   have hβ : t ≫ β = M.map α := Injective.comp_factorThru _ _
-  let x₀ := (restrictionFunctor B S hS X.1 p e).obj c₀
+  let x₀ := (restrictionFunctor B S hS X.obj p e).obj c₀
   let s : I.val.obj (op x₀) := β.val.app (op c₀) (1 : Γ((BigFppfOver.toScheme B S hS).obj
     (p.obj x₀), ⊤))
   have h3 : β.val.app (op c₀) (t.val.app (op c₀) (1 : Γ((BigFppfOver.toScheme B S hS).obj
@@ -246,6 +251,8 @@ theorem not_injective_moduleRestriction_obj
 
 end General
 
+attribute [local instance] AlgebraicGeometry.Space.additive_moduleRestriction
+
 /-! ### The counterexample on `Spec ℤ` -/
 
 section SpecInt
@@ -262,7 +269,7 @@ algebraic space `h_{Spec ℤ}`: its category is the slice over the final object,
 category of elements of the represented presheaf. -/
 noncomputable abbrev specIntStackEquivalenceOver :
     StacksRepresentableCFG.EquivalenceOver (Stack.specIntStack.{u, u} B).val.val.p
-      (presheafOfCategories ((specIntSpace B).1 ⋙ typeToCat)).p :=
+      (presheafOfCategories ((specIntSpace B).obj ⋙ typeToCat)).p :=
   PresheafOfCategories.sliceElementsEquivalenceOver (Stack.specIntOver B)
 
 /-- The structure sheaf of the étale site of the algebraic stack `Spec ℤ`. -/
@@ -279,20 +286,17 @@ noncomputable abbrev specIntModuleRestriction :=
     (specIntStackEquivalenceOver B)
 
 /-- The restriction of modules from the algebraic stack `Spec ℤ` is additive. -/
-instance additive_specIntModuleRestriction : (specIntModuleRestriction B).Additive :=
+theorem additive_specIntModuleRestriction : (specIntModuleRestriction B).Additive :=
   additive_moduleRestriction B specInt.{u} (contains_specInt B) (specIntSpace B)
     (Stack.specIntStack.{u, u} B).val.val.p (Stack.specIntStack.{u, u} B).val.isFiberedInGroupoids
     (specIntStackEquivalenceOver B)
 
-/-- The restriction of modules from the algebraic stack `Spec ℤ` preserves zero morphisms. -/
-instance preservesZeroMorphisms_specIntModuleRestriction :
-    (specIntModuleRestriction B).PreservesZeroMorphisms :=
-  Functor.preservesZeroMorphisms_of_additive _
+attribute [local instance] AlgebraicGeometry.Space.additive_specIntModuleRestriction
 
 /-- On an étale chart of `h_{Spec ℤ}`, `2` is a nonzerodivisor on the global functions: the chart
 is an étale, hence flat, scheme over `Spec ℤ`. -/
 theorem eq_zero_of_add_self_eq_zero_specIntChart
-    (c : SmallEtale B specInt.{u} (contains_specInt B) (specIntSpace B).1)
+    (c : SmallEtale B specInt.{u} (contains_specInt B) (specIntSpace B).obj)
     (s : Γ((BigFppfOver.toScheme B specInt.{u} (contains_specInt B)).obj c.obj.left, ⊤))
     (hs : s + s = 0) : s = 0 := by
   have h : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
@@ -356,6 +360,8 @@ theorem exists_isKInjective_not_isKInjective_moduleRestriction :
   exact CochainComplex.injective_of_isKInjective_single _
 
 end SpecInt
+
+attribute [local instance] AlgebraicGeometry.Space.additive_specIntModuleRestriction
 
 /-- **Stacks 075L, the failure for modules.** Restriction of abelian sheaves from an algebraic
 stack representable by an algebraic space `F` to `F_étale` preserves injectives and K-injective

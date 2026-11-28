@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.GroupoidInSpaces
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The stabilizer of a groupoid in algebraic spaces

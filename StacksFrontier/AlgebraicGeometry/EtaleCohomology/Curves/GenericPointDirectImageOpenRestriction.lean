@@ -72,7 +72,7 @@ theorem range_genericPointInclusion_subset (U : X.Opens) [Nonempty U] :
   obtain rfl : z = IsLocalRing.closedPoint X.functionField := Subsingleton.elim _ _
   rw [genericPointInclusion_closedPoint, Scheme.Opens.range_ι]
   obtain ⟨x⟩ := ‹Nonempty U›
-  exact ((genericPoint_spec X).mem_open_set_iff U.isOpen).2 ⟨x.1, trivial, x.2⟩
+  exact ((genericPoint_spec X).mem_open_set_iff U.isOpen).2 ⟨x.val, trivial, x.property⟩
 
 /-- **The generic fibre of a nonempty open is a final object of `η_étale`**: the base change to
 `η` of the final object of `U_étale`, viewed over `X`, has as structure morphism the projection

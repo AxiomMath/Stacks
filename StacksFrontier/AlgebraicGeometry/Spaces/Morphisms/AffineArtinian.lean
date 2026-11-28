@@ -89,8 +89,6 @@ private theorem presheaf_etale_of_isIso (B : AlgebraicGeometry.BigFppfSite.{u}) 
   change Etale ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map snd)
   infer_instance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site times out at the default
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_affineArtinian (B : AlgebraicGeometry.BigFppfSite.{u})

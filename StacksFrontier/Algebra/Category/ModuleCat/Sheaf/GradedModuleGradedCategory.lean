@@ -139,7 +139,7 @@ theorem toLocal_add (f g : GradedHomOfDegree M L n) (U : C) :
 /-- The restriction of `c • f` to the slice site over `U` is `c|_U • f|_U`. -/
 theorem toLocal_smul (c : Stacks.Cohomology.SiteModules.GlobalSectionRing R)
     (f : GradedHomOfDegree M L n) (U : C) :
-    (c • f).toLocal U = c.1 (op U) • f.toLocal U :=
+    (c • f).toLocal U = c.val (op U) • f.toLocal U :=
   toLocal_ofLocal _ (smul_toLocal_restrict c f) U
 
 omit [∀ U : Cᵒᵖ, IsMulCommutative (R.obj.obj U)] in
@@ -292,15 +292,15 @@ def componentsEquiv (L M : GradedModule.{t, a, w} A) (n : ℤ) :
     GradedHomOfDegree L M n ≃
       {f : ∀ p q : ℤ, p + q = n → (L.piece (-q) ⟶ M.piece p) // IsComponentFamily f} where
   toFun f := ⟨f.components, f.isComponentFamily_components⟩
-  invFun f := ofComponents f.1 f.2
+  invFun f := ofComponents f.val f.property
   left_inv f := ext fun i _ hij => eqToHom_comp_app f (neg_neg i).symm hij _
   right_inv f := Subtype.ext (funext fun _ => funext fun q => funext fun h =>
-    family_eqToHom f.1 (neg_neg q).symm h _)
+    family_eqToHom f.val (neg_neg q).symm h _)
 
 /-- The family attached to a homogeneous map is the family of its components. -/
 @[simp]
 theorem componentsEquiv_apply (f : GradedHomOfDegree L M n) :
-    (componentsEquiv L M n f).1 = f.components := rfl
+    (componentsEquiv L M n f).val = f.components := rfl
 
 end Components
 
@@ -382,7 +382,7 @@ sections is commutative. -/
 def globalSectionCommRing : CommRing (Stacks.Cohomology.SiteModules.GlobalSectionRing R) :=
   { (inferInstance : Ring (Stacks.Cohomology.SiteModules.GlobalSectionRing R)) with
     mul_comm := fun x y => Subtype.ext (funext fun U => by
-      change (x.1 U : R.obj.obj U) * y.1 U = y.1 U * x.1 U
+      change (x.val U : R.obj.obj U) * y.val U = y.val U * x.val U
       exact Std.Commutative.comm _ _) }
 
 attribute [local instance] globalSectionCommRing
@@ -574,9 +574,9 @@ degree zero, its degree-zero part. -/
 theorem degreeZero_eq_of {L M : GradedModuleCat.{t, a, w} A}
     (φ : DegreeZero.Hom (Stacks.Cohomology.SiteModules.GlobalSectionRing R)
       (GradedModuleCat.{t, a, w} A) L M) :
-    φ.1 = DirectSum.of (fun k => GradedHomOfDegree L.toGradedModule M.toGradedModule k) 0
-      (degreePart φ.1 0) := by
-  obtain ⟨g, hg⟩ := φ.2
+    φ.val = DirectSum.of (fun k => GradedHomOfDegree L.toGradedModule M.toGradedModule k) 0
+      (degreePart φ.val 0) := by
+  obtain ⟨g, hg⟩ := φ.property
   rw [← hg, DirectSum.lof_eq_of]
   exact congrArg _ (degreePart_of g).symm
 
@@ -587,16 +587,16 @@ noncomputable def fromDegreeZero :
     DegreeZero (Stacks.Cohomology.SiteModules.GlobalSectionRing R) (GradedModuleCat.{t, a, w} A) ⥤
       GradedModule.{t, a, w} A where
   obj L := toGradedModule L
-  map φ := (degreePart φ.1 0).toGradedModuleHom
+  map φ := (degreePart φ.val 0).toGradedModuleHom
   map_id L := GradedModule.Hom.ext fun n => by
     change (degreePart (L := L) (M := L)
       (DirectSum.of _ 0 (GradedHomOfDegree.id L.toGradedModule)) 0).app n n (add_zero n) = 𝟙 _
     rw [degreePart_of, GradedHomOfDegree.id_app_self]
   map_comp φ ψ := GradedModule.Hom.ext fun n => by
-    obtain ⟨g, hg⟩ := φ.2
-    obtain ⟨h, hh⟩ := ψ.2
-    change (degreePart (comp _ _ _ φ.1 ψ.1) 0).app n n (add_zero n) =
-      (degreePart φ.1 0).app n n (add_zero n) ≫ (degreePart ψ.1 0).app n n (add_zero n)
+    obtain ⟨g, hg⟩ := φ.property
+    obtain ⟨h, hh⟩ := ψ.property
+    change (degreePart (comp _ _ _ φ.val ψ.val) 0).app n n (add_zero n) =
+      (degreePart φ.val 0).app n n (add_zero n) ≫ (degreePart ψ.val 0).app n n (add_zero n)
     rw [← hg, ← hh, DirectSum.lof_eq_of, DirectSum.lof_eq_of, comp_of_of,
       degreePart_of_app (zero_add 0), degreePart_of, degreePart_of,
       GradedHomOfDegree.comp_app_eq _ _ n n _ n (add_zero n)]

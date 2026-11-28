@@ -287,8 +287,7 @@ end GenericSingle
 
 /-! ### The canonical map to the total tensor complex, with a fixed left factor -/
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
+attribute [local instance_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 open Stacks.DerivedTensor.RingedSite (canonicalDerivedTensorProduct)
 open Stacks.Cohomology.DerivedPullbackTensor

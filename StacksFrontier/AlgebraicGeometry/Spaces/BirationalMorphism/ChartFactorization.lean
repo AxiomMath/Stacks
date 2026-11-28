@@ -180,7 +180,7 @@ private lemma pointsRange_preimage_iff_local
         apply FieldValuedPoint.class_eq_class_of_hasCommonExtension
         refine ⟨yr, ?_, ?_⟩
         · refine ⟨𝟙 yr.siteObject, ?_⟩
-          change F.map (𝟙 yr.siteObject).op lift.value.1 = yr.value
+          change F.map (𝟙 yr.siteObject).op lift.value.val = yr.value
           simp [lift, yr]
         · exact ⟨t, rfl⟩
       refine ⟨lift.class B S hS (V.preimage f).toFunctor, ?_⟩

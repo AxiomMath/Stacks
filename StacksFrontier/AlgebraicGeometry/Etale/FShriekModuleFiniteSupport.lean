@@ -200,7 +200,7 @@ public theorem whiskerRight_presheafModuleSmul_modFiniteSupportPresheaf
         (Stacks.ModuleCatLift.presheafModuleSmul.{max (u + 1) v r} Λ
           ((modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F) a)
         (forget₂ (ModuleCat.{max (u + 1) v r} Λ) AddCommGrpCat.{max (u + 1) v r}) =
-      (finiteSupportPushforward.{u, max (u + 1) v r} B f (fun _ => inferInstance)).1.map
+      (finiteSupportPushforward.{u, max (u + 1) v r} B f (fun _ => inferInstance)).val.map
         (Stacks.ModuleCatLift.sheafScalarEnd Λ
           (SmallEtale.topology B X.obj X.property) F a).asHom :=
   NatTrans.ext (funext fun V => by
@@ -216,6 +216,7 @@ public def fShriekModSheafifyIso (F : ModuleSheaf.{u, v, r} B X Λ) :
       (presheafToSheaf (SmallEtale.topology B Y.obj Y.property)
           (ModuleCat.{max (u + 1) v r} Λ)).obj
         ((modFiniteSupportPresheaf.{u, v, r} B Λ f).obj F) := by
+  have := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v r} B Y.obj Y.property
   letI := preservesSheafification_forgetModuleCat.{u, v, r} B Y Λ
   refine Stacks.ModuleCatLift.isoOfScalarEnd.{max (u + 1) v r} Λ
     (SmallEtale.topology B Y.obj Y.property)

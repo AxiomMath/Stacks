@@ -276,7 +276,7 @@ private theorem freeComplex_exists_iso_biprod_elementary_of_finite_support
   classical
   generalize hn : ∑ i ∈ s, C.n i = m
   induction m using Nat.strong_induction_on generalizing C with
-  | h m ih =>
+  | ind m ih =>
     by_cases hC : ∀ i, ¬ FreeComplex.HasInvertibleCoeff C i
     · exact ⟨C, 0, Fin.elim0, fun _ => le_rfl, hC,
         exists_iso_biprod_product_fin_zero _ _⟩

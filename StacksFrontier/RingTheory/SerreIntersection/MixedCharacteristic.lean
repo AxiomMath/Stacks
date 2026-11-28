@@ -82,7 +82,7 @@ theorem exists_surjective_mvPowerSeries_ker_eq_span (n : ℕ) (hn : ringKrullDim
     ext a
     constructor
     · rintro ⟨i, rfl⟩
-      exact (s.equivFin.symm _).2
+      exact (s.equivFin.symm _).property
     · intro ha
       refine ⟨Fin.cast hcard (s.equivFin ⟨a, ha⟩), ?_⟩
       simp [y]
@@ -285,8 +285,8 @@ theorem supportDim_add_supportDim_le_of_isCohenRing (M N : Type u) [AddCommGroup
   -- over `S`: `r + s ≤ n + 1`
   have hS := PowerSeriesDiagonal.supportDim_add_supportDim_le_of_mvPowerSeries hΛ hdimΛ
     (MvPowerSeries (Fin n) Λ ⧸ P') (MvPowerSeries (Fin n) Λ ⧸ Q') hsuppS
-  have : Nontrivial (A ⧸ P.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr P.2.ne_top
-  have : Nontrivial (A ⧸ Q.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr Q.2.ne_top
+  have : Nontrivial (A ⧸ P.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr P.isPrime.ne_top
+  have : Nontrivial (A ⧸ Q.asIdeal) := Ideal.Quotient.nontrivial_iff.mpr Q.isPrime.ne_top
   obtain ⟨r, hr⟩ := exists_supportDim_eq_natCast A (A ⧸ P.asIdeal)
   obtain ⟨s, hs⟩ := exists_supportDim_eq_natCast A (A ⧸ Q.asIdeal)
   have hdimS := ringKrullDim_mvPowerSeries_fin (Λ := Λ) n

@@ -60,10 +60,8 @@ attribute [local instance 10000] HasDerivedCategory.standard
 namespace Stacks.SheafOfModules
 
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
-  PresheafOfModules.presheaf TopCat.Sheaf structureSheafRing ModuleCat.restrictScalars
+  PresheafOfModules.presheaf structureSheafRing ModuleCat.restrictScalars
 
-attribute [local instance_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 variable (X : RingedSpace.{u, u}) (F : _root_.SheafOfModules.{u} (structureSheafRing X))
   (H : SheafHom X.sheaf F F)
@@ -85,7 +83,7 @@ theorem mono_scalarAction_iff :
     have hl' : l ≫ (annihilatorSheaf X F).ι = g := hl
     rw [← hl']
     ext U x
-    exact h U _ ((l.val.app U).hom x).2
+    exact h U _ ((l.val.app U).hom x).property
 
 end Stacks.SheafOfModules
 
@@ -240,11 +238,12 @@ theorem exists_affine_piece {Y : Scheme.{u}} (f : Y ⟶ X) (c : Chart E a) (U : 
   obtain ⟨z, hz⟩ := hz
   obtain ⟨V, hzV⟩ := TopologicalSpace.Opens.mem_iSup.mp
     ((iSup_affineOpens_eq_top (pullback (U.ι ≫ f) c.ι)).ge (Set.mem_univ z))
-  have : IsOpenImmersion V.2.fromSpec := V.2.isOpenImmersion_fromSpec
-  obtain ⟨p, hp⟩ : z ∈ Set.range V.2.fromSpec.base := by
-    rwa [V.2.range_fromSpec]
-  refine ⟨Γ(pullback (U.ι ≫ f) c.ι, V.1), V.2.fromSpec ≫ pullback.fst _ _ ≫ U.ι, inferInstance,
-    Spec.preimage (V.2.fromSpec ≫ pullback.snd _ _), ⟨p, ?_⟩, ?_, ?_⟩
+  have : IsOpenImmersion V.property.fromSpec := V.property.isOpenImmersion_fromSpec
+  obtain ⟨p, hp⟩ : z ∈ Set.range V.property.fromSpec.base := by
+    rwa [V.property.range_fromSpec]
+  refine ⟨Γ(pullback (U.ι ≫ f) c.ι, V.val), V.property.fromSpec ≫ pullback.fst _ _ ≫ U.ι,
+      inferInstance,
+    Spec.preimage (V.property.fromSpec ≫ pullback.snd _ _), ⟨p, ?_⟩, ?_, ?_⟩
   · simp only [Scheme.Hom.comp_apply, hp, hz]
     rfl
   · simp only [Scheme.Hom.comp_image]
@@ -335,7 +334,7 @@ theorem isFiniteLocallyFreeOfRank_one_of_mono_scalarAction {E : DerivedCategory 
     refine LinearMap.isFiniteLocallyFreeOfRank_ker_of_forall_smul_eq_zero (hβ _)
       ((Module.Basis.ofEquivFun eM).baseChange T) _ fun t ht => ?_
     have h0 := hann _ _ (mem_annihilatorSheaf_of_smul_eq_zero w (chartPieceIso f c w ψ hwf) t
-      fun m => Subtype.ext (ht m.1 m.2))
+      fun m => Subtype.ext (ht m.val m.property))
     exact (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso T).inv).1
       (((ConcreteCategory.bijective_of_isIso (w.appIso ⊤).inv).1
         (h0.trans (map_zero _).symm)).trans (map_zero _).symm)

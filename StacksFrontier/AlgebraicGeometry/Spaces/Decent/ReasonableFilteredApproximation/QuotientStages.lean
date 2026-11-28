@@ -28,8 +28,6 @@ attribute [local instance] ReasonableApproximation.schemeCutoff_isClosedUnderIso
   ReasonableApproximation.schemeCutoff_hasTerminal
   ReasonableApproximation.schemeCutoff_hasPullbacks
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of a presheaf category times out at the default budget
 /-- Pullbacks of presheaves on a category (instance search times out without this shortcut). -/
 local instance hasPullbacks_presheaf_QuotientStages
     {C : Type (u + 1)} [Category.{u} C] : HasPullbacks (Cᵒᵖ ⥤ Type u) := inferInstance
@@ -396,7 +394,7 @@ theorem equivalence_bounded_chains
     funext x y
     exact propext (eqvGen_iff_bounded_chain f r hr hs hf (hN x)).symm
   rw [heq]
-  exact Relation.EqvGen.is_equivalence r
+  exact Relation.EqvGen.equivalence r
 
 /-- In a prespectral space, if every quasi-compact open is contained in an open satisfying `P`,
 then so is every compact set. -/

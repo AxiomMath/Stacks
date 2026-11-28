@@ -82,6 +82,10 @@ in which this library computes étale cohomology by taking `v` to be `u + 1`.
 * [Stacks Project, Tag 021B](https://stacks.math.columbia.edu/tag/021B)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits

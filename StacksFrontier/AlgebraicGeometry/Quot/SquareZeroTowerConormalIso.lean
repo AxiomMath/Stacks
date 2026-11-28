@@ -60,7 +60,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- `Y₀ ⊂ Y = Spec(lim Rₙ)` is a first order thickening. -/
 abbrev limitBaseThickening : Space.IsFirstOrderThickening B S hS (schemeSpace c.pt)
-    (limitBaseSubspace ξ hsurj hsq e cR hcR c eLimit hc).1 :=
+    (limitBaseSubspace ξ hsurj hsq e cR hcR c eLimit hc).val :=
   Space.isFirstOrderThickening_range_yoneda_map B S hS (c.ι.app 0)
     (isSquareZeroClosedImmersion_limitBase ξ hsurj hsq e cR hcR c eLimit hc)
 

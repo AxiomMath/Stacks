@@ -171,22 +171,22 @@ theorem exists_isFiniteType_comap_eq {ι : Type*} [Finite ι] {V : ι → Scheme
     rw [hcompat i j]
     exact inf_le_left
   have hcov : ∀ i, ∃ σ : Finset (V i).affineOpens,
-      ⨆ w : σ, ((w.1 : (V i).affineOpens) : (V i).Opens) = ⊤ := fun i => by
+      ⨆ w : σ, ((w.val : (V i).affineOpens) : (V i).Opens) = ⊤ := fun i => by
     obtain ⟨σ, hσ⟩ := (TopologicalSpace.IsOpenCover.mk
       (iSup_affineOpens_eq_top (V i))).exists_finite_of_compactSpace
     exact ⟨σ, hσ.iSup_eq_top⟩
   choose σ hσ using hcov
   let W' : (i : ι) → σ i → X.affineOpens := fun i w =>
-    ⟨A i ''ᵁ (w.1 : (V i).affineOpens), w.1.2.image_of_isOpenImmersion _⟩
+    ⟨A i ''ᵁ (w.val : (V i).affineOpens), w.val.property.image_of_isOpenImmersion _⟩
   have hKfg : ∀ i (w : σ i), (K.ideal (W' i w)).FG := by
     intro i w
-    have h2 : K.ideal (W' i w) = ((I i).ideal w.1).map
-        ((A i).appIso (w.1 : (V i).affineOpens)).inv.hom := by
-      rw [← hK i, ideal_comap_of_isOpenImmersion K (A i) w.1, Ideal.map_comap_of_surjective]
+    have h2 : K.ideal (W' i w) = ((I i).ideal w.val).map
+        ((A i).appIso (w.val : (V i).affineOpens)).inv.hom := by
+      rw [← hK i, ideal_comap_of_isOpenImmersion K (A i) w.val, Ideal.map_comap_of_surjective]
       exact (ConcreteCategory.bijective_of_isIso
-        ((A i).appIso (w.1 : (V i).affineOpens)).inv).2
+        ((A i).appIso (w.val : (V i).affineOpens)).inv).2
     rw [h2]
-    exact (hI i w.1).map _
+    exact (hI i w.val).map _
   have hcap : ∀ i (w : σ i), ∃ J : X.IdealSheafData, J.IsFiniteType ∧ J ≤ K ∧
       K.ideal (W' i w) ≤ J.ideal (W' i w) := by
     intro i w
@@ -202,7 +202,7 @@ theorem exists_isFiniteType_comap_eq {ι : Type*} [Finite ι] {V : ι → Scheme
   intro i
   refine le_antisymm ((comap_mono (A i) hJK).trans (hK i).le) ?_
   rw [← hK i]
-  refine le_of_iSup_eq_top (fun w : σ i => w.1) (hσ i) fun w => ?_
+  refine le_of_iSup_eq_top (fun w : σ i => w.val) (hσ i) fun w => ?_
   rw [ideal_comap_of_isOpenImmersion, ideal_comap_of_isOpenImmersion]
   refine Ideal.comap_mono ((hJfW i w).trans ?_)
   exact (le_iSup (fun p : (Σ i, σ i) => Jf p.1 p.2) ⟨i, w⟩) (W' i w)

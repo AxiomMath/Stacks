@@ -60,6 +60,13 @@ The two halves of [Stacks, Tag 07IT] (2) are obtained separately.
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite TopologicalSpace

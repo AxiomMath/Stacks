@@ -644,8 +644,8 @@ closure of the sections on an open into the integral closure there. -/
 def integralClosureInclusion (U : X.Opens) [Nonempty U]
     (F : IntermediateField (X.residueField (genericPoint X)) L) :
     integralClosure Γ(X, U) F →+* integralClosure Γ(X, U) L where
-  toFun b := ⟨algebraMap F L b.1,
-    b.2.map (IsScalarTower.toAlgHom Γ(X, U) (F : Type u) L)⟩
+  toFun b := ⟨algebraMap F L b.val,
+    b.property.map (IsScalarTower.toAlgHom Γ(X, U) (F : Type u) L)⟩
   map_one' := Subtype.ext (map_one _)
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
   map_zero' := Subtype.ext (map_zero _)

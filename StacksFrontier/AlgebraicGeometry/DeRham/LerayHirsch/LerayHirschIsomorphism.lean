@@ -76,6 +76,10 @@ pullback map of de Rham cohomology, through the comparison of realizations.
 * [Stacks Project, Tag 0FM0](https://stacks.math.columbia.edu/tag/0FM0)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -386,11 +390,11 @@ theorem isIso_deRhamClassSumMorphism [Smooth f] [IsProper f] {N : ℕ} (n : Fin 
     (ξ : ∀ i : Fin N, ToType (Scheme.Hom.deRhamCohomology f (n i : ℤ)))
     (hb : HasFibrewiseDeRhamBasis f n ξ) :
     IsIso (deRhamClassSumMorphism f n ξ) := by
-  refine isIso_biproduct_desc_of_forall_basis f (fun i => (n i : ℤ)) _ fun y => ?_
-  obtain ⟨b, hb⟩ := hb y
+  refine isIso_biproduct_desc_of_forall_basis f (fun i => (n i : ℤ)) _ fun y =>
+    (hb y).elim fun b hb => ?_
   let L := DFinsupp.mapRange.linearEquiv (fun k : ℤ => fibreLerayEquiv f y k)
   refine ⟨b.map L.symm, fun i => ?_⟩
-  rw [Module.Basis.map_apply, hb i, homologyPullback_deRhamClassToDirectImage]
+  simp only [Module.Basis.map_apply, hb i, homologyPullback_deRhamClassToDirectImage]
   exact (DFinsupp.mapRange_single (hf := fun k => (fibreLerayEquiv f y k).symm.map_zero)).trans
     rfl
 

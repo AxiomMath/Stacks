@@ -105,7 +105,7 @@ theorem exists_series_of_height_Ici_eq {q p : α} (h : q ≤ p) {n : ℕ}
 
 /-- The least element `q` of `Set.Ici q` has height `0`. -/
 theorem height_Ici_self (q : α) : height (⟨q, le_rfl⟩ : Set.Ici q) = 0 :=
-  height_eq_zero.mpr fun y _ => y.2
+  height_eq_zero.mpr fun y _ => y.property
 
 /-- If `p` covers `q`, then `p` has height `1` in `Set.Ici q`. -/
 theorem height_Ici_of_covBy {q p : α} (h : q ⋖ p) : height (⟨p, h.le⟩ : Set.Ici q) = 1 := by
@@ -114,11 +114,11 @@ theorem height_Ici_of_covBy {q p : α} (h : q ⋖ p) : height (⟨p, h.le⟩ : S
     intro y hy
     have hyq : (y : α) = q := by
       by_contra hne
-      exact h.2 (lt_of_le_of_ne y.2 (Ne.symm hne)) hy
+      exact h.2 (lt_of_le_of_ne y.property (Ne.symm hne)) hy
     have : height y = 0 := height_eq_zero.mpr fun z _ => by
       change (y : α) ≤ z
       rw [hyq]
-      exact z.2
+      exact z.property
     rw [this]
     exact zero_lt_one
   · have := height_add_one_le (show (⟨q, le_rfl⟩ : Set.Ici q) < ⟨p, h.le⟩ from h.lt)
@@ -265,7 +265,7 @@ theorem isHeightCatenary_iff_isCatenary (A : Type*) [CommRing A] [IsNoetherianRi
   rw [IsCatenary, ← Stacks.Exercises.Catenary.height_Ici_add_iff hfin]
   constructor
   · intro hA p₁ p₂ p₃ h₁₂ h₂₃
-    have := hA _ _ _ p₁.2 p₂.2 p₃.2 h₁₂ h₂₃
+    have := hA _ _ _ p₁.isPrime p₂.isPrime p₃.isPrime h₁₂ h₂₃
     rwa [Ideal.height_map_mk_eq_height_Ici (h₁₂.trans h₂₃), Ideal.height_map_mk_eq_height_Ici h₂₃,
       Ideal.height_map_mk_eq_height_Ici h₁₂] at this
   · intro hA p₁ p₂ p₃ hp₁ hp₂ hp₃ h₁₂ h₂₃

@@ -88,7 +88,7 @@ theorem exact_mulMap_factor (j : ℕ) :
     rw [LinearMap.comp_apply, mulMap, TensorProduct.lift.tmul, LinearMap.comp_apply,
       Submodule.subtype_apply, LinearMap.lsmul_apply, ← LinearMap.map_smul, Submodule.factor_mk,
       Submodule.mkQ_apply, LinearMap.zero_apply, Submodule.Quotient.mk_eq_zero, smul_eq_mul]
-    exact Ideal.mem_sup_right (Ideal.mul_mem_right b (I j) a.2)
+    exact Ideal.mem_sup_right (Ideal.mul_mem_right b (I j) a.property)
 
 variable [∀ i, Module.Invertible B (I i)]
 

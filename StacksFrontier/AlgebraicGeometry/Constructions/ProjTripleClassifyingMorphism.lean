@@ -246,7 +246,7 @@ theorem isCompatible_of_isoFamily {ψ : VeroneseSections 𝒜 d L}
         resTop (natTensorPow L' n) ((c n).hom.app ⊤ x) V
           = (c n).hom.app V (resTop (natTensorPow L n) x V) := fun x =>
       Stacks.TensorPowerTrivialize.resTop_app _ x V
-    rw [← hc n a, ← hpow n (f : A) f.2, e, e, ← Scheme.Modules.Hom.app_smul] at h
+    rw [← hc n a, ← hpow n (f : A) f.property, e, e, ← Scheme.Modules.Hom.app_smul] at h
     simpa only [inv_app_hom_app] using congrArg ((c n).inv.app V) h
 
 /-- Let `c` be a family of isomorphisms `L ^⊗ n ≅ L' ^⊗ n` carrying the degree-`n` component of

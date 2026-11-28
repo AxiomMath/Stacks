@@ -281,9 +281,9 @@ private def restrictRetractionCocone (V : W.Opens) (w : W) (hw : w ∈ V)
     Limits.Cocone ((OpenNhds.inclusion w).op ⋙ B.presheaf) where
   pt := TopCat.Presheaf.stalk (C := Ab.{u}) A.presheaf w
   ι :=
-    { app := fun Uop => restrictRetractionApp V w hw r Uop.unop.1 Uop.unop.2
+    { app := fun Uop => restrictRetractionApp V w hw r Uop.unop.val Uop.unop.property
       naturality := fun Uop Uop' f =>
-        (restrictRetractionApp_res V w hw r Uop.unop.2 Uop'.unop.2
+        (restrictRetractionApp_res V w hw r Uop.unop.property Uop'.unop.property
           ((OpenNhds.inclusion w).map f.unop).le).trans (Category.comp_id _).symm }
 
 /-- The map on stalks produced by a retraction over a neighbourhood. -/
@@ -558,12 +558,12 @@ theorem injective_idealCotangentFiberMap_of_conormalClasses (i : Z ⟶ Y) (j : Y
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro ξ hξ
   obtain ⟨a, rfl⟩ := Submodule.Quotient.mk_surjective _ ξ
-  rw [idealCotangentFiberMap_mk i j z a (stalkIdeal_le_comp i j z a.2),
+  rw [idealCotangentFiberMap_mk i j z a (stalkIdeal_le_comp i j z a.property),
     Submodule.Quotient.mk_eq_zero] at hξ
   have h1 := mem_smul_top_of_map_smul cJ hcJadd hcJsmul hξ
   have h2 := mem_smul_top_of_map_smul (⇑ρ) (map_add ρ)
     (fun s x => ρ.map_smul ((j.stalkMap (i z) ≫ i.stalkMap z).hom s) x) h1
-  rw [← hcomp a (stalkIdeal_le_comp i j z a.2), hρ (cI a)] at h2
+  rw [← hcomp a (stalkIdeal_le_comp i j z a.property), hρ (cI a)] at h2
   rw [← hp a]
   exact apply_eq_zero_of_mem_smul_top p h2
 

@@ -237,7 +237,7 @@ private theorem flat_range_of_isIdempotentElem {S R M : Type*} [CommRing R] [Com
     (by
       ext x
       exact congrArg Subtype.val (Subtype.ext
-        ((LinearMap.IsIdempotentElem.mem_range_iff he).1 x.2) : e.rangeRestrict x = x))
+        ((LinearMap.IsIdempotentElem.mem_range_iff he).1 x.property) : e.rangeRestrict x = x))
 
 /-- The cochain complex with terms the ranges of idempotents `eₙ` of `M` and differential
 induced by an endomorphism `d` with `d ∘ eₙ = eₙ₊₁ ∘ d` and `d ∘ d = 0`. -/
@@ -286,8 +286,8 @@ private def complexOfIdempotentsCongr.{u, v} {S : Type u} [Ring S]
       apply Subtype.ext
       change d' ((f.ofSubmodules _ _ (map_range_eq_of_intertwines f (e n) (e' n) (he n))) x : N) =
         ((f.ofSubmodules _ _ (map_range_eq_of_intertwines f (e (n + 1)) (e' (n + 1)) (he (n + 1))))
-          ⟨d x.1, _⟩ : N)
-      simpa only [LinearEquiv.ofSubmodules_apply] using (hf x.1).symm)
+          ⟨d x.val, _⟩ : N)
+      simpa only [LinearEquiv.ofSubmodules_apply] using (hf x.val).symm)
 
 
 private lemma isZero_complexOfIdempotents_X.{u, v} {S : Type u} [Ring S]
@@ -357,7 +357,7 @@ private theorem bijective_baseChangeRange.{u, v} {S : Type u} [CommRing S]
     | add x y hx hy => simp only [map_add, hx, hy]
   constructor
   · intro x y hxy
-    have := congrArg (fun z ↦ r z.1) hxy
+    have := congrArg (fun z ↦ r z.val) hxy
     simpa [baseChangeRange, hleft] using this
   · rintro ⟨_, w, rfl⟩
     refine ⟨r w, Subtype.ext ?_⟩
@@ -541,13 +541,13 @@ private lemma totalInc_totalPr_of_mem_range (hs : ∀ n ∉ s, Subsingleton (P.X
 /-- The range of the `n`-th idempotent is the `n`-th term of the complex. -/
 private def rangeTotalIdemEquiv (hs : ∀ n ∉ s, Subsingleton (P.X n)) (n : ℤ) :
     LinearMap.range (totalIdem P s n) ≃ₗ[S] P.X n where
-  toFun x := totalPr P s n x.1
+  toFun x := totalPr P s n x.val
   map_add' x y := by simp
   map_smul' r x := by simp
   invFun y := ⟨totalInc P s n y, totalInc P s n y, by
     simp only [totalIdem, LinearMap.comp_apply]
     rw [totalPr_totalInc_apply hs]⟩
-  left_inv x := Subtype.ext (totalInc_totalPr_of_mem_range hs x.2)
+  left_inv x := Subtype.ext (totalInc_totalPr_of_mem_range hs x.property)
   right_inv y := totalPr_totalInc_apply hs y
 
 /-- The complex rebuilt from the total module, its differential and its idempotents is
@@ -560,7 +560,7 @@ private def complexOfIdempotentsTotalIso (hs : ∀ n ∉ s, Subsingleton (P.X n)
       rintro n _ rfl
       ext x
       simp only [complexOfIdempotents, CochainComplex.of_d]
-      change P.d n (n + 1) (totalPr P s n x.1) = totalPr P s (n + 1) (totalDiff P s x.1)
+      change P.d n (n + 1) (totalPr P s n x.val) = totalPr P s (n + 1) (totalDiff P s x.val)
       rw [← LinearMap.comp_apply (totalPr P s (n + 1)), totalPr_comp_totalDiff hs]
       rfl)
 
@@ -672,9 +672,9 @@ private theorem exists_stage_flat_baseChange {R₀ : Type uR} [CommRing R₀]
   let := isDirectedOrder_upperSet k
   let J := {l : K // k ≤ l}
   let : Nonempty J := ⟨⟨k, le_rfl⟩⟩
-  let A : J → Type uR := fun l ↦ F.obj (G.obj l.1)
-  let B := fun l : J ↦ stageAlgebra F A₀ (G.obj l.1)
-  let := fun l : J ↦ (stageDirectedMap F A₀ G k l.1 l.2).toRingHom.toAlgebra
+  let A : J → Type uR := fun l ↦ F.obj (G.obj l.val)
+  let B := fun l : J ↦ stageAlgebra F A₀ (G.obj l.val)
+  let := fun l : J ↦ (stageDirectedMap F A₀ G k l.val l.property).toRingHom.toAlgebra
   obtain ⟨f, hf₀, hsys, g, hg₀, hfg, hbij⟩ := stage_above_directLimit_lift_bijective hc A₀ G k
   let := hsys
   let : ∀ l : J, Algebra (B l) R := fun l ↦ (g l).toRingHom.toAlgebra
@@ -688,7 +688,7 @@ private theorem exists_stage_flat_baseChange {R₀ : Type uR} [CommRing R₀]
   let n := fun (i j : J) (h : i ≤ j) ↦ tensorProductMapSemilinear (f i j h) M
   let ν : ∀ i : J, N i →+ R ⊗[Bk] M := fun i ↦
     (tensorProductMapSemilinear (g i) M).toAddMonoidHom
-  let ρ : ∀ i : J, A i →+* c.pt := fun i ↦ (c.ι.app (G.obj i.1)).hom.toRingHom
+  let ρ : ∀ i : J, A i →+* c.pt := fun i ↦ (c.ι.app (G.obj i.val)).hom.toRingHom
   let σ := fun i : J ↦ (g i).toRingHom
   let γ := fun i : J ↦ (Algebra.TensorProduct.includeLeftRingHom : A i →+* B i)
   have ha : DirectedSystem A (fun i j h ↦ a i j h) := by
@@ -745,7 +745,7 @@ private theorem exists_stage_flat_baseChange {R₀ : Type uR} [CommRing R₀]
     (by
       intro i j h
       funext x
-      exact congrArg (fun q : F.obj (G.obj i.1) ⟶ c.pt ↦ q.hom x) (c.w (G.map (homOfLE h))))
+      exact congrArg (fun q : F.obj (G.obj i.val) ⟶ c.pt ↦ q.hom x) (c.w (G.map (homOfLE h))))
     (by intro i j h; funext x; exact hfg i j h x)
     (by
       intro i j h x
@@ -769,7 +769,7 @@ private theorem exists_stage_flat_baseChange {R₀ : Type uR} [CommRing R₀]
     (by
       intro i y hy
       obtain ⟨j, hij, hj⟩ := exists_directed_stage_eq_zero hc G y hy
-      exact ⟨⟨j, i.2.trans hij⟩, hij, hj⟩)
+      exact ⟨⟨j, i.property.trans hij⟩, hij, hj⟩)
     hBsurj hBinj
     (by intro x; obtain ⟨i, y, hy⟩ := hN.jointly_surjective x; exact ⟨i, y, (hν i y).symm.trans hy⟩)
     (by
@@ -825,7 +825,7 @@ private theorem exists_stage_flat_baseChange {R₀ : Type uR} [CommRing R₀]
     exact IsScalarTower.algebraMap_smul (B i) r x
   have hfi := hi i le_rfl
   rw [hm] at hfi
-  exact ⟨i.1, i.2, hfi⟩
+  exact ⟨i.val, i.property, hfi⟩
 
 
 end EventualFlatness

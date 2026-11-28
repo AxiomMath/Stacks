@@ -336,12 +336,12 @@ noncomputable def flatTripleToSchemesOver
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     FlatCartesianTriple s ⥤ flatSchemesOver s :=
   (flatSchemesOverProperty s).lift (flatTripleToOver s) (fun d ↦ by
-    have : Flat d.1.f := d.2.1
-    have : Flat d.1.g := d.2.2.1
-    have : Flat d.1.h := d.2.2.2
-    change Flat (pushoutMap s d.1) ∧ IsSeparated (pushoutMap s d.1) ∧
-      LocallyOfFiniteType (pushoutMap s d.1) ∧ LocallyQuasiFinite (pushoutMap s d.1)
-    exact ⟨flat_pushoutMap s d.1, inferInstance, inferInstance, inferInstance⟩)
+    have : Flat d.val.f := d.property.1
+    have : Flat d.val.g := d.property.2.1
+    have : Flat d.val.h := d.property.2.2
+    change Flat (pushoutMap s d.val) ∧ IsSeparated (pushoutMap s d.val) ∧
+      LocallyOfFiniteType (pushoutMap s d.val) ∧ LocallyQuasiFinite (pushoutMap s d.val)
+    exact ⟨flat_pushoutMap s d.val, inferInstance, inferInstance, inferInstance⟩)
 
 /-- The pushout construction as a functor from the cartesian triples with étale vertical
 morphisms to the étale, separated, locally quasi-finite schemes over the pushout. -/
@@ -349,12 +349,12 @@ noncomputable def etaleTripleToSchemesOver
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     EtaleCartesianTriple s ⥤ etaleSchemesOver s :=
   (etaleSchemesOverProperty s).lift (etaleTripleToOver s) (fun d ↦ by
-    have : Etale d.1.f := d.2.1
-    have : Etale d.1.g := d.2.2.1
-    have : Etale d.1.h := d.2.2.2
-    change Etale (pushoutMap s d.1) ∧ IsSeparated (pushoutMap s d.1) ∧
-      LocallyOfFiniteType (pushoutMap s d.1) ∧ LocallyQuasiFinite (pushoutMap s d.1)
-    exact ⟨etale_pushoutMap s d.1, inferInstance, inferInstance, inferInstance⟩)
+    have : Etale d.val.f := d.property.1
+    have : Etale d.val.g := d.property.2.1
+    have : Etale d.val.h := d.property.2.2
+    change Etale (pushoutMap s d.val) ∧ IsSeparated (pushoutMap s d.val) ∧
+      LocallyOfFiniteType (pushoutMap s d.val) ∧ LocallyQuasiFinite (pushoutMap s d.val)
+    exact ⟨etale_pushoutMap s d.val, inferInstance, inferInstance, inferInstance⟩)
 
 /-- The pushout functor on flat cartesian triples is faithful. -/
 instance flatTripleToSchemesOver_faithful
@@ -372,7 +372,7 @@ instance flatTripleToSchemesOver_full
     (flatTripleToSchemesOver s).Full where
   map_surjective {d e} f := by
     obtain ⟨m, hm⟩ :=
-      exists_cartesianTripleHom_of_comp_pushoutMap d.1 e.1 f.hom.left f.hom.w
+      exists_cartesianTripleHom_of_comp_pushoutMap d.val e.val f.hom.left f.hom.w
     refine ⟨m, ?_⟩
     apply (flatSchemesOverProperty s).hom_ext
     apply Over.OverMorphism.ext
@@ -394,7 +394,7 @@ instance etaleTripleToSchemesOver_full
     (etaleTripleToSchemesOver s).Full where
   map_surjective {d e} f := by
     obtain ⟨m, hm⟩ :=
-      exists_cartesianTripleHom_of_comp_pushoutMap d.1 e.1 f.hom.left f.hom.w
+      exists_cartesianTripleHom_of_comp_pushoutMap d.val e.val f.hom.left f.hom.w
     refine ⟨m, ?_⟩
     apply (etaleSchemesOverProperty s).hom_ext
     apply Over.OverMorphism.ext
@@ -629,7 +629,7 @@ theorem pushoutInl_inr_jointly_surjective
     have hsurj : Function.Surjective (pushoutInl s ∣_ U) :=
       (TopCat.homeoOfIso (asIso ((pushoutInl s ∣_ U).base))).surjective
     obtain ⟨x, hx⟩ := hsurj ⟨p, hp⟩
-    exact Or.inl ⟨x.1, by simpa only [morphismRestrict_base_coe] using congrArg Subtype.val hx⟩
+    exact Or.inl ⟨x.val, by simpa only [morphismRestrict_base_coe] using congrArg Subtype.val hx⟩
 
 /-- The comparison morphism is surjective. -/
 theorem pushoutBaseChangeMap_surjective
@@ -739,7 +739,7 @@ theorem isIso_pushoutBaseChangeMap
         (Set.mem_univ (w.hom x)) isOpen_univ
     obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
       w.left.isBasis_affineOpens.exists_subset_of_mem_open
-        (a := x) (show x ∈ w.hom ⁻¹ᵁ V from hmem) (w.hom ⁻¹ᵁ V).2
+        (a := x) (show x ∈ w.hom ⁻¹ᵁ V from hmem) (w.hom ⁻¹ᵁ V).is_open'
     have hApp : IsIso (c.app U) := by
       let UX := pushoutInl s ⁻¹ᵁ V
       let UY := pushoutInr s ⁻¹ᵁ V
@@ -816,26 +816,26 @@ theorem flatTriple_pushout_equivalence
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     ∃ F : FlatCartesianTriple s ⥤ flatSchemesOver s,
       F.IsEquivalence ∧
-      (∀ d, (F.obj d).1 = Over.mk (pushoutMap s d.1)) ∧
-      (∀ (d e : FlatCartesianTriple s) (m : CartesianTripleHom d.1 e.1),
-        ∃ k : pushoutScheme (inducedSituation s d.1) ⟶
-            pushoutScheme (inducedSituation s e.1),
-          HEq (((F.map m).1).left) k ∧
-          (pushoutInl (inducedSituation s d.1) ≫ k =
-            m.x ≫ pushoutInl (inducedSituation s e.1)) ∧
-          (pushoutInr (inducedSituation s d.1) ≫ k =
-            m.y ≫ pushoutInr (inducedSituation s e.1))) := by
+      (∀ d, (F.obj d).obj = Over.mk (pushoutMap s d.val)) ∧
+      (∀ (d e : FlatCartesianTriple s) (m : CartesianTripleHom d.val e.val),
+        ∃ k : pushoutScheme (inducedSituation s d.val) ⟶
+            pushoutScheme (inducedSituation s e.val),
+          HEq (((F.map m).hom).left) k ∧
+          (pushoutInl (inducedSituation s d.val) ≫ k =
+            m.x ≫ pushoutInl (inducedSituation s e.val)) ∧
+          (pushoutInr (inducedSituation s d.val) ≫ k =
+            m.y ≫ pushoutInr (inducedSituation s e.val))) := by
   refine ⟨flatTripleToSchemesOver s, ?_, fun _ ↦ rfl, fun _ _ m ↦ ⟨triplePushoutMap m, HEq.rfl,
     pushoutInl_comp_triplePushoutMap m, pushoutInr_comp_triplePushoutMap m⟩⟩
   have hess : (flatTripleToSchemesOver s).EssSurj := by
     refine ⟨fun w ↦ ?_⟩
-    have hw : Flat w.1.hom ∧ IsSeparated w.1.hom ∧
-        LocallyOfFiniteType w.1.hom ∧ LocallyQuasiFinite w.1.hom := w.2
-    obtain ⟨hdf, hdg, hdh⟩ := pushoutBaseChangeDiagram_property @Flat s w.1 hw hw.1
-    obtain ⟨cinv, hc₁, hc₂⟩ := (isIso_pushoutBaseChangeMap s w.1 hw).out
-    exact ⟨⟨pushoutBaseChangeDiagram s w.1 hw, ⟨hdf, hdg, hdh⟩⟩,
-      ⟨ObjectProperty.isoMk _ (Over.isoMk ⟨pushoutBaseChangeMap s w.1 hw, cinv, hc₁, hc₂⟩
-        (pushoutBaseChangeMap_comp_hom s w.1 hw))⟩⟩
+    have hw : Flat w.obj.hom ∧ IsSeparated w.obj.hom ∧
+        LocallyOfFiniteType w.obj.hom ∧ LocallyQuasiFinite w.obj.hom := w.property
+    obtain ⟨hdf, hdg, hdh⟩ := pushoutBaseChangeDiagram_property @Flat s w.obj hw hw.1
+    obtain ⟨cinv, hc₁, hc₂⟩ := (isIso_pushoutBaseChangeMap s w.obj hw).out
+    exact ⟨⟨pushoutBaseChangeDiagram s w.obj hw, ⟨hdf, hdg, hdh⟩⟩,
+      ⟨ObjectProperty.isoMk _ (Over.isoMk ⟨pushoutBaseChangeMap s w.obj hw, cinv, hc₁, hc₂⟩
+        (pushoutBaseChangeMap_comp_hom s w.obj hw))⟩⟩
   exact { faithful := inferInstance, full := inferInstance, essSurj := hess }
 
 /-- **Stacks Project, Tag 0ECL.** The pushout construction is an equivalence from the cartesian
@@ -847,29 +847,29 @@ theorem etaleTriple_pushout_equivalence
     (s : PushoutAlongClosedImmersionAndIntegralSituation.{u}) :
     ∃ F : EtaleCartesianTriple s ⥤ etaleSchemesOver s,
       F.IsEquivalence ∧
-      (∀ d, (F.obj d).1 = Over.mk (pushoutMap s d.1)) ∧
-      (∀ (d e : EtaleCartesianTriple s) (m : CartesianTripleHom d.1 e.1),
-        ∃ k : pushoutScheme (inducedSituation s d.1) ⟶
-            pushoutScheme (inducedSituation s e.1),
-          HEq (((F.map m).1).left) k ∧
-          (pushoutInl (inducedSituation s d.1) ≫ k =
-            m.x ≫ pushoutInl (inducedSituation s e.1)) ∧
-          (pushoutInr (inducedSituation s d.1) ≫ k =
-            m.y ≫ pushoutInr (inducedSituation s e.1))) := by
+      (∀ d, (F.obj d).obj = Over.mk (pushoutMap s d.val)) ∧
+      (∀ (d e : EtaleCartesianTriple s) (m : CartesianTripleHom d.val e.val),
+        ∃ k : pushoutScheme (inducedSituation s d.val) ⟶
+            pushoutScheme (inducedSituation s e.val),
+          HEq (((F.map m).hom).left) k ∧
+          (pushoutInl (inducedSituation s d.val) ≫ k =
+            m.x ≫ pushoutInl (inducedSituation s e.val)) ∧
+          (pushoutInr (inducedSituation s d.val) ≫ k =
+            m.y ≫ pushoutInr (inducedSituation s e.val))) := by
   refine ⟨etaleTripleToSchemesOver s, ?_, fun _ ↦ rfl, fun _ _ m ↦ ⟨triplePushoutMap m, HEq.rfl,
     pushoutInl_comp_triplePushoutMap m, pushoutInr_comp_triplePushoutMap m⟩⟩
   have hess : (etaleTripleToSchemesOver s).EssSurj := by
     refine ⟨fun w ↦ ?_⟩
-    obtain ⟨hEt, hsep, hlft, hqf⟩ : Etale w.1.hom ∧ IsSeparated w.1.hom ∧
-        LocallyOfFiniteType w.1.hom ∧ LocallyQuasiFinite w.1.hom := w.2
-    have hw : Flat w.1.hom ∧ IsSeparated w.1.hom ∧
-        LocallyOfFiniteType w.1.hom ∧ LocallyQuasiFinite w.1.hom :=
+    obtain ⟨hEt, hsep, hlft, hqf⟩ : Etale w.obj.hom ∧ IsSeparated w.obj.hom ∧
+        LocallyOfFiniteType w.obj.hom ∧ LocallyQuasiFinite w.obj.hom := w.property
+    have hw : Flat w.obj.hom ∧ IsSeparated w.obj.hom ∧
+        LocallyOfFiniteType w.obj.hom ∧ LocallyQuasiFinite w.obj.hom :=
       ⟨inferInstance, hsep, hlft, hqf⟩
-    obtain ⟨hdf, hdg, hdh⟩ := pushoutBaseChangeDiagram_property @Etale s w.1 hw hEt
-    obtain ⟨cinv, hc₁, hc₂⟩ := (isIso_pushoutBaseChangeMap s w.1 hw).out
-    exact ⟨⟨pushoutBaseChangeDiagram s w.1 hw, ⟨hdf, hdg, hdh⟩⟩,
-      ⟨ObjectProperty.isoMk _ (Over.isoMk ⟨pushoutBaseChangeMap s w.1 hw, cinv, hc₁, hc₂⟩
-        (pushoutBaseChangeMap_comp_hom s w.1 hw))⟩⟩
+    obtain ⟨hdf, hdg, hdh⟩ := pushoutBaseChangeDiagram_property @Etale s w.obj hw hEt
+    obtain ⟨cinv, hc₁, hc₂⟩ := (isIso_pushoutBaseChangeMap s w.obj hw).out
+    exact ⟨⟨pushoutBaseChangeDiagram s w.obj hw, ⟨hdf, hdg, hdh⟩⟩,
+      ⟨ObjectProperty.isoMk _ (Over.isoMk ⟨pushoutBaseChangeMap s w.obj hw, cinv, hc₁, hc₂⟩
+        (pushoutBaseChangeMap_comp_hom s w.obj hw))⟩⟩
   exact { faithful := inferInstance, full := inferInstance, essSurj := hess }
 
 end AlgebraicGeometry

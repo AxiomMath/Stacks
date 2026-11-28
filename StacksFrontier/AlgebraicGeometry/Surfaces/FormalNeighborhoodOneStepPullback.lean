@@ -230,10 +230,10 @@ used to prove is an identity of sheaf sections, hence checkable on an affine cov
 public theorem surjective_unit_app_negativeTwist (E : X.IdealSheafData) (U : X.affineOpens) :
     Function.Surjective
       (((Scheme.Modules.pullbackPushforwardAdjunction D.subschemeι).unit.app
-        (negativeTwist E)).app U.1) := by
-  have hsrc : SheafOfModules.IsQuasicoherent ((𝟭 X.Modules).obj (negativeTwist E)) :=
+        (negativeTwist E)).app U.val) := by
+  have hsrc : SheafOfModules.IsQuasicoherent.{u, u, u} ((𝟭 X.Modules).obj (negativeTwist E)) :=
     Stacks.AlgebraicGeometry.ClosedImmersionTFAE.isQuasicoherent_idealSheaf E.subschemeι
-  have htgt : SheafOfModules.IsQuasicoherent
+  have htgt : SheafOfModules.IsQuasicoherent.{u, u, u}
       ((Scheme.Modules.pullback D.subschemeι ⋙
         Scheme.Modules.pushforward D.subschemeι).obj (negativeTwist E)) :=
     isQuasicoherent_pushforward_pullback_negativeTwist D E

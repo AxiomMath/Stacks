@@ -91,8 +91,6 @@ universe u
 namespace AlgebraicGeometry.ProjectiveSpaceOfModule
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable (k M : Type u) [Field k] [AddCommGroup M] [Module k M]
 
@@ -113,8 +111,8 @@ public theorem degreeSection_add (n : ℕ) (a b : symmetricGrading k M n) :
       degreeSection (symmetricGrading k M) n a + degreeSection (symmetricGrading k M) n b :=
   map_add (degreeZeroToGlobalSections (symmetricGrading k M)
       (twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ)))
-    ⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.2⟩
-    ⟨(b : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n b b.2⟩
+    ⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.property⟩
+    ⟨(b : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n b b.property⟩
 
 /-- **The global section of `𝒪(n)` attached to the zero homogeneous element is zero.** -/
 public theorem degreeSection_zero (n : ℕ) :
@@ -133,10 +131,10 @@ public def scalarUnit (r : k) : symmetricGrading k M 0 :=
 `(r • 1) * a = r • a`. -/
 public theorem scalarUnit_smul (n : ℕ) (r : k) (a : symmetricGrading k M n) :
     scalarUnit k M r •
-      (⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.2⟩ :
+      (⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.property⟩ :
         twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ) 0) =
       ⟨((r • a : symmetricGrading k M n) : SymmetricAlgebra k M),
-        mem_twistGrading_zero_of_mem k M n _ (r • a).2⟩ := by
+        mem_twistGrading_zero_of_mem k M n _ (r • a).property⟩ := by
   apply Subtype.ext
   change (r • (1 : SymmetricAlgebra k M)) • (a : SymmetricAlgebra k M) =
     r • (a : SymmetricAlgebra k M)
@@ -156,10 +154,10 @@ public theorem degreeSection_smul (n : ℕ) (r : k) (a : symmetricGrading k M n)
   have h : degreeZeroToGlobalSections (symmetricGrading k M)
         (twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ))
         (scalarUnit k M r •
-          ⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.2⟩) =
+          ⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.property⟩) =
       scalarUnit k M r • degreeZeroToGlobalSections (symmetricGrading k M)
         (twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ))
-        ⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.2⟩ :=
+        ⟨(a : SymmetricAlgebra k M), mem_twistGrading_zero_of_mem k M n a a.property⟩ :=
     LinearMap.map_smul _ _ _
   exact (congrArg (fun x => degreeZeroToGlobalSections (symmetricGrading k M)
     (twistGrading (S := SymmetricAlgebra k M) (symmetricGrading k M) (n : ℤ)) x)

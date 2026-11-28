@@ -47,6 +47,8 @@ of this file composes with.
 * [Stacks Project, Tag 0GLK](https://stacks.math.columbia.edu/tag/0GLK)
 -/
 
+attribute [local instance] Stacks.EtaleCohomology.affineEtaleAbelian_hasSheafify
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -351,13 +353,12 @@ instance affineEtaleHomPresheafToHomology_isLocallySurjective
 
 variable (X) in
 /-- On the small affine étale site, sheafification of abelian presheaves inverts exactly the
-locally bijective morphisms.  It is transported from a small model of the site. -/
+locally bijective morphisms.  It is transported from a small model of the site, which is
+`Stacks.SheafOfModules.coefficientLocallyBijective` at this site: the coefficient universe
+`max (u + 1) r + 1` is above the universes of the site, where Mathlib's instances do not apply. -/
 theorem affineEtale_wEqualsLocallyBijective :
-    (AffineEtale.topology X).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) r + 1} := by
-  have : ((equivSmallModel.{max (u + 1) r + 1} X.AffineEtale).inverse.inducedTopology
-      (AffineEtale.topology X)).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) r + 1} :=
-    inferInstance
-  exact GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
+    (AffineEtale.topology X).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) r + 1} :=
+  Stacks.SheafOfModules.coefficientLocallyBijective.{u + 1, u, max (u + 1) r + 1} _
 
 /-- The sheafification of the comparison `affineEtaleHomPresheafToHomology` is an isomorphism,
 the comparison being locally injective and locally surjective. -/

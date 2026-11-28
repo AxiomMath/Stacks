@@ -68,7 +68,7 @@ private lemma exists_mul_eq_or_of_mul_eq (B : Subring L) (f : K →+* L)
       exact (eq_div_of_mul_eq hfa (by rw [mul_comm]; exact hc)).symm
     refine ⟨⟨(b : K) / a, ?_⟩, Or.inl (Subtype.ext ?_)⟩
     · rw [Subring.mem_comap, hcK]
-      exact c.2
+      exact c.property
     · simp [mul_div_cancel₀ _ ha]
 
 /-- **Stacks Tag 052L.** Let `f : K → L` be a homomorphism of fields (so `L / K` is a
@@ -79,7 +79,7 @@ assumption is made on the fraction field of `B`. -/
 theorem valuationRing_comap (B : Subring L) [ValuationRing B] (f : K →+* L) :
     ValuationRing (B.comap f) where
   cond' a b := by
-    obtain ⟨c, hc | hc⟩ := ValuationRing.cond (⟨f a, a.2⟩ : B) ⟨f b, b.2⟩
+    obtain ⟨c, hc | hc⟩ := ValuationRing.cond (⟨f a, a.property⟩ : B) ⟨f b, b.property⟩
     · exact exists_mul_eq_or_of_mul_eq B f a b c (congrArg Subtype.val hc)
     · exact (exists_mul_eq_or_of_mul_eq B f b a c (congrArg Subtype.val hc)).imp
         fun _ h => h.symm

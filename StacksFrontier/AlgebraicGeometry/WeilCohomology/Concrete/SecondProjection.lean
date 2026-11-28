@@ -87,8 +87,8 @@ theorem pushforward_snd_cupTw_pullTw (hA : W.PerfectPairing) (hK : W.KunnethTrac
     map_smul, pairingTw_eq_traceProj, pairingTw_eq_traceProj, twCoord_cupTw, coe_cup,
     twCoord_pullTw, twCoord_pullTw, twCoord_pullTw, coe_pullDeg, coe_pullDeg, coe_pullDeg,
     trace_eq_traceProj, smul_eq_mul]
-  rw [traceProj_pull_snd_mul_pull_fst_mul_pull_snd hK hX hY (W.twCoord X _ d a).2
-    (W.twCoord Y _ _ c).2, Int.negOnePow_even _ (Int.even_mul.2 (.inr ⟨d, by ring⟩)),
+  rw [traceProj_pull_snd_mul_pull_fst_mul_pull_snd hK hX hY (W.twCoord X _ d a).property
+    (W.twCoord Y _ _ c).property, Int.negOnePow_even _ (Int.even_mul.2 (.inr ⟨d, by ring⟩)),
     Units.val_one, Int.cast_one, one_mul]
 
 /-- **`pr_{2, *}(pr₁^*a ∪ pr₂^*b) = 0` for `a` not of the top degree `2d`**, which is the formula
@@ -111,8 +111,9 @@ theorem pushforward_snd_cupTw_pullTw_eq_zero (hA : W.PerfectPairing) (hK : W.Kun
       (by omega) (by omega),
     map_zero, pairingTw_eq_traceProj, twCoord_cupTw, coe_cup, twCoord_pullTw, twCoord_pullTw,
     twCoord_pullTw, coe_pullDeg, coe_pullDeg, coe_pullDeg]
-  rw [traceProj_pull_snd_mul_pull_fst_mul_pull_snd hK hX hY (W.twCoord X p s a).2
-    (W.twCoord Y _ _ c).2, W.traceProj_of_mem_ne X d hX (W.twCoord X p s a).2 hp, zero_mul,
+  rw [traceProj_pull_snd_mul_pull_fst_mul_pull_snd hK hX hY (W.twCoord X p s a).property
+    (W.twCoord Y _ _ c).property, W.traceProj_of_mem_ne X d hX (W.twCoord X p s a).property hp,
+        zero_mul,
     mul_zero]
 
 /-- **Stacks Project, Tag 0FHC.** Let `H^*` be data (D0), (D1), (D3) over a field `k`

@@ -177,7 +177,7 @@ theorem range_inv_app_subset {T : Over S}
       Set.range (degreeLocus f hdim σ hσ P e 0).ι.base := by
   rw [Scheme.Opens.range_ι, range_subset_degreeLocus_iff, hom_app_inv_app, classOfElt_zeroToFull]
   intro t
-  have h := (mem_groupZero_iff f hdim σ hσ T _).1 (Multiplicative.toAdd x).2 t
+  have h := (mem_groupZero_iff f hdim σ hσ T _).1 (Multiplicative.toAdd x).property t
   rwa [degree_apply] at h
 
 /-- The element of `Pic_{X/S,σ}(T)` classified by a morphism `T ⟶ P`. -/

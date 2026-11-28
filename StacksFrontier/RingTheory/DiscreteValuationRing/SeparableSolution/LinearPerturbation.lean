@@ -95,7 +95,7 @@ private theorem finite_integralClosure_of_finite_tensor_integralClosure
     | tmul b a =>
         have ha : IsIntegral B
             (Algebra.TensorProduct.includeLeft (R := K) (A := K₁) (B := L) (a : K₁)) :=
-          (a.2.map (IsScalarTower.toAlgHom A K₁ T)).tower_top
+          (a.property.map (IsScalarTower.toAlgHom A K₁ T)).tower_top
         simpa [ν, θ₀, T] using
           Subalgebra.mul_mem (integralClosure B T) (Subalgebra.algebraMap_mem _ b) ha
     | add x y hx hy => simpa only [map_add] using Subalgebra.add_mem _ hx hy
@@ -127,7 +127,7 @@ theorem exists_injective_finite_adjoinRoot_baseChange
     (D₁ : IntegralClosureBaseChange A B K L K₁)
     (D₂ : IntegralClosureBaseChange A B K L K₂)
     (p : ℕ) (hp : p.Prime)
-    (hsep : Algebra.IsSeparableExtension K L) (hB : IsNagataRing B) :
+    (hsep : Algebra.IsTranscendentalSeparable K L) (hB : IsNagataRing B) :
     let := D₁.commRingL₁
     let := D₁.commRingA₁
     let := D₁.commRingB₁
@@ -235,9 +235,9 @@ theorem exists_injective_finite_adjoinRoot_baseChange
   dsimp only
   intro c x hmin hgen
   have hred₁ : IsReduced (L ⊗[K] K₁) :=
-    Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated (.inl hsep)
+    Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated (.inl hsep)
   have hred₂ : IsReduced (L ⊗[K] K₂) :=
-    Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated (.inl hsep)
+    Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated (.inl hsep)
   let e₁ := integralClosureBaseChangeRightEquiv A B K L K₁ D₁ hred₁
   let e₂ := integralClosureBaseChangeRightEquiv A B K L K₂ D₂ hred₂
   have he₁ (a : D₁.A₁) :
@@ -288,7 +288,7 @@ theorem integralClosureBaseChange_finite_left
     [IsScalarTower A B L] [IsScalarTower A K L] [IsScalarTower A K F]
     [IsExtension A B] [IsFractionRing A K] [IsFractionRing B L]
     [Module.Finite K F] (D : IntegralClosureBaseChange A B K L F)
-    (hsep : Algebra.IsSeparableExtension K L) (hB : IsNagataRing B) :
+    (hsep : Algebra.IsTranscendentalSeparable K L) (hB : IsNagataRing B) :
     let := D.commRingA₁
     let := D.algebraAA₁
     Module.Finite A D.A₁ := by
@@ -301,7 +301,7 @@ theorem integralClosureBaseChange_finite_left
   let := D.isScalarTowerAA₁K₁
   let := D.isIntegralClosureA₁
   have hred : IsReduced (L ⊗[K] F) :=
-    Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated (.inl hsep)
+    Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated (.inl hsep)
   have : Module.Finite B D.B₁ := integralClosureBaseChange_finite_right A B K L F D hB
   have : Module.Finite B (integralClosure B (L ⊗[K] F)) :=
     Module.Finite.equiv (integralClosureBaseChangeRightEquiv A B K L F D hred).toLinearEquiv

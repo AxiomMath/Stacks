@@ -116,7 +116,7 @@ theorem eq_span_inter_range_one_tmul [Algebra.IsCentral k D] (W : Submodule D (D
       have : d ⊗ₜ[k] (v : V) = d • ((1 : D) ⊗ₜ[k] (v : V)) := by
         rw [smul_tmul', smul_eq_mul, mul_one]
       rw [LinearMap.lTensor_tmul, Submodule.subtype_apply, this]
-      exact S.smul_mem _ <| Submodule.subset_span ⟨(hmemV' v).1 v.2, v, rfl⟩
+      exact S.smul_mem _ <| Submodule.subset_span ⟨(hmemV' v).1 v.property, v, rfl⟩
     | add x y hx hy => rw [map_add]; exact S.add_mem hx hy
   have hSW : S ≤ W := Submodule.span_le.2 Set.inter_subset_left
   set φ : D ⊗[k] V →ₗ[D] D ⊗[k] (V ⧸ V') := V'.mkQ.baseChange D with hφ

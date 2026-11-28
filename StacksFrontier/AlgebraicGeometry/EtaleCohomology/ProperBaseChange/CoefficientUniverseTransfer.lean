@@ -82,6 +82,11 @@ of the complexes they carry agree.
 * [Stacks Project, Tag 09Z1](https://stacks.math.columbia.edu/tag/09Z1)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.TwoSquare Opposite
@@ -99,14 +104,8 @@ section BaseChangeMapInstances
 /- The statements of
 `StacksFrontier.AlgebraicGeometry.EtaleCohomology.ProperBaseChange.BaseChangeMap`
 reach the `Preadditive` structure on abelian sheaves through `CategoryTheory.Abelian.toPreadditive`
-of `CategoryTheory.sheafIsAbelian` at `AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology`.
-Among this module's imports `Stacks.SheafOfModules.coefficientSheafification` is a second
-`HasSheafify` instance for the small étale site, preferred by default, and comparing the two
-spellings at `Stacks.EtaleCohomology.etaleAbelianHomotopyBaseChange` exceeds the kernel's budget.
-Both choices are therefore fixed to the ones that module makes, up to the final transfer, whose
-universe-`0` instances the raised priority of the latter would leave stuck. -/
+of `CategoryTheory.sheafIsAbelian`, and this section fixes that choice. -/
 attribute [local instance 10000] CategoryTheory.Abelian.toPreadditive
-attribute [local instance 10000] AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
 
 /-! ### Two cancellation lemmas -/
 
@@ -730,6 +729,11 @@ theorem CohomologyCommutesWithBaseChange.of_univ_zero {X Y : Scheme.{u}} {f : X 
     [QuasiCompact f] [QuasiSeparated f] (hf : CohomologyCommutesWithBaseChange.{u, 0} f) :
     CohomologyCommutesWithBaseChange.{u, v} f := by
   intro X' Y' g g' f' sq F hF
+  have : ∀ S : Scheme.{u},
+      S.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) v} :=
+    fun S ↦ wEqualsLocallyBijective_smallEtaleTopology.{u, v} S
+  have : ∀ S : Scheme.{u}, S.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
+    fun S ↦ wEqualsLocallyBijective_smallEtaleTopology.{u, 0} S
   have : ∀ S : Scheme.{u}, S.smallEtaleTopology.HasSheafCompose
       AddCommGrpCat.uliftFunctor.{v, u + 1} := fun _ ↦ inferInstance
   have : ∀ S : Scheme.{u}, PreservesFiniteLimits

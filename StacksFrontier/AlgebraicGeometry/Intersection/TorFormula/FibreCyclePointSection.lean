@@ -84,7 +84,7 @@ part (1)(a) hold along the intersection. This is
 arbitrary one. -/
 theorem localConditions_ker_pointSection [IsIntegral W.subscheme] {k : ℤ}
     (hDim : ∀ ξ : genericPoints W.subscheme,
-      relativeDimension C.dimensionFunction (familyBase p W) ξ.1 = k + 1)
+      relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (pointSection p t).ker).subschemeι ≫
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)) ≤ (k : EInt)) :
     ∀ z : projectiveLineProduct p,
@@ -116,14 +116,14 @@ theorem cycleAssociatedToClosedSubscheme_sup_pointSection_eq_intersectionProduct
     [IsIntegral W.subscheme] (hY : IsRegular (projectiveLineProduct p)) (k : ℤ) (d : ℕ)
     (hd : topologicalKrullDim (projectiveLineProduct p) ≤ (d : WithBot ℕ∞))
     (hDim : ∀ ξ : genericPoints W.subscheme,
-      relativeDimension C.dimensionFunction (familyBase p W) ξ.1 = k + 1)
+      relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (pointSection p t).ker).subschemeι ≫
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)) ≤ (k : EInt)) :
     haveI : IsLocallyNoetherian (projectiveLineProduct p) :=
       LocallyOfFiniteType.isLocallyNoetherian
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
     (cycleAssociatedToClosedSubscheme C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
-        (W ⊔ (pointSection p t).ker).subschemeι k).1 =
+        (W ⊔ (pointSection p t).ker).subschemeι k).val =
       intersectionProductCycle C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p) hY
         (subschemeStructureSheaf W) (subschemeStructureSheaf (pointSection p t).ker)
         (isCoherent_subschemeStructureSheaf W)
@@ -147,14 +147,14 @@ theorem cycleAssociatedToClosedSubscheme_sup_pointSection_eq_intersectionProduct
     [AlgebraicGeometry.IsVariety Kf (p ≫ eqToHom hC)] (hX : IsRegular X) (k : ℤ)
     [IsIntegral W.subscheme]
     (hDim : ∀ ξ : genericPoints W.subscheme,
-      relativeDimension C.dimensionFunction (familyBase p W) ξ.1 = k + 1)
+      relativeDimension C.dimensionFunction (familyBase p W) ξ.val = k + 1)
     (hWD : schemeDeltaDimension C ((W ⊔ (pointSection p t).ker).subschemeι ≫
       (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)) ≤ (k : EInt)) :
     haveI : IsLocallyNoetherian (projectiveLineProduct p) :=
       LocallyOfFiniteType.isLocallyNoetherian
         (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
     (cycleAssociatedToClosedSubscheme C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
-        (W ⊔ (pointSection p t).ker).subschemeι k).1 =
+        (W ⊔ (pointSection p t).ker).subschemeι k).val =
       intersectionProductCycle C (pullback.fst p (relativeProjectiveLine C.S ↘ C.S) ≫ p)
         (isRegular_projectiveLineProduct_of_eq p hC hX)
         (subschemeStructureSheaf W) (subschemeStructureSheaf (pointSection p t).ker)

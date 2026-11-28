@@ -312,7 +312,7 @@ theorem eq_zero_of_sq_dvd_taylor {k : Type*} [Field k] {H T : k[X]} {c c₀ d₀
     norm_num
   have hc₀ : c₀ = 0 := by simpa using congrArg (Polynomial.eval c) h0
   refine ⟨hc₀, ?_⟩
-  simpa [hc₀, coeff_C, mul_sub, coeff_C_mul] using congrArg (fun P => Polynomial.coeff P 1) h0
+  simpa [hc₀, coeff_C, mul_sub, coeff_C_mul] using congrArg (fun P : k[X] => P.coeff 1) h0
 
 variable {B : Type*} [CommRing B] [IsLocalRing B]
 
@@ -766,7 +766,7 @@ theorem taylor_two_eq_C_of_quadratic {R : Type*} [CommRing R] [Nontrivial R]
     omega
   rw [eq_C_of_natDegree_eq_zero hT0] at h ⊢
   congr 1
-  have := congrArg (fun P => Polynomial.coeff P 2) h
+  have := congrArg (fun P : R[X] => P.coeff 2) h
   simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_C, coeff_X] at this
   have hsq : ((Polynomial.X - Polynomial.C c) ^ 2 * Polynomial.C (T.coeff 0) : R[X]) =
       Polynomial.C (T.coeff 0) * Polynomial.X ^ 2 - Polynomial.C (2 * c * T.coeff 0) *

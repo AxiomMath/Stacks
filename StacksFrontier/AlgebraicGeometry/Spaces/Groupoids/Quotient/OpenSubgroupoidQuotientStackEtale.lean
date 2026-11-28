@@ -145,7 +145,8 @@ theorem quotientStackToQuotientSheaf_comp_auxToTargetObjects (φ : Hom G G')
     BasedFunctor.comp
         (quotientStackToQuotientSheaf (auxGroupoidOverTargetObjects φ) hflat hlfp hopen)
         (associatedMap C S hS
-          (quotientSheafToBaseSpace (auxGroupoidOverTargetObjects φ) hflat hlfp hopen).hom).1.hom =
+          (quotientSheafToBaseSpace (auxGroupoidOverTargetObjects φ) hflat hlfp
+              hopen).hom).val.hom =
       BasedFunctor.comp (auxLiftedQuotientStackToObjects φ)
         (liftedFibredCategoryDown G'.objects) :=
   quotientStackToQuotientSheaf_comp_toBase (auxGroupoidOverTargetObjects φ) hflat hlfp hopen
@@ -187,7 +188,7 @@ theorem hasRelativeProperty_etale_quotientStackMap {H : GroupoidInAlgebraicSpace
   let q : (liftedObjectSpace H).val ⥤ᵇ (fibredCategory C S hS H.objects.obj).val :=
     liftedFibredCategoryDown H.objects
   have : q.toFunctor.IsEquivalence := isEquivalence_liftedFibredCategoryDown H.objects
-  let a := (associatedMap C S hS (quotientSheafToBaseSpace G'' hflat hlfp hopen'').hom).1
+  let a := (associatedMap C S hS (quotientSheafToBaseSpace G'' hflat hlfp hopen'').hom).val
   have α : BasedFunctor.comp p a.hom ≅ BasedFunctor.comp Q.fst.hom q :=
     eqToIso (quotientStackToQuotientSheaf_comp_auxToTargetObjects φ hflat hlfp hopen'')
   have hprop : Space.etaleMorphisms C S hS

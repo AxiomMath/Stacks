@@ -501,8 +501,8 @@ theorem exists_finite_affine_fppf_ofArrows_le (hp : p.IsFiberedInGroupoids) {x :
   have : CompactSpace ((BigFppfOver.toScheme B S hS).obj (p.obj x)) :=
     B.compactSpace_of_isAffine (p.obj x).left hx
   obtain ⟨s, hs⟩ := Scheme.exists_finset_ofArrows_mem_fppfPrecoverage hcomp
-  refine ⟨s.card, fun i => yi (s.equivFin.symm i).1.1 (s.equivFin.symm i).1.2,
-    fun i => ψi (s.equivFin.symm i).1.1 (s.equivFin.symm i).1.2 ≫ φb (s.equivFin.symm i).1.1,
+  refine ⟨s.card, fun i => yi (s.equivFin.symm i).val.1 (s.equivFin.symm i).val.2,
+    fun i => ψi (s.equivFin.symm i).val.1 (s.equivFin.symm i).val.2 ≫ φb (s.equivFin.symm i).val.1,
     fun i => haffi _ _, fun i => Sv.downward_closed (hmemb _) _, ?_, ?_⟩
   · exact ofArrows_mem_associatedTopology B S hS p hp _ _
       (BigFppfOver.ofArrows_mem_baseOverTopology B S hS _ _

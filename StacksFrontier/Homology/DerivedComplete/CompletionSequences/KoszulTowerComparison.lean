@@ -215,7 +215,7 @@ private def principalConeMapTerm (f : A) (C : CochainComplex (ModuleCat.{v} A) �
     ((mappingCone.snd (f ^ (n + 1) • 𝟙 C)).v t t (add_zero t) ≫
       eqToHom (by simp [h])).hom
     else
-      (((t + 1).negOnePow : ℤˣ) • (mappingCone.fst (f ^ (n + 1) • 𝟙 C)).1.v
+      (((t + 1).negOnePow : ℤˣ) • (mappingCone.fst (f ^ (n + 1) • 𝟙 C)).val.v
         t (t + 1) rfl ≫ eqToHom (by
           have hs := (finset_fin_one_cases S).resolve_left h
           simp [hs])).hom)
@@ -237,10 +237,10 @@ set_option backward.isDefEq.respectTransparency false in
 private lemma principalConeMapTerm_singleton (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (n : ℕ) (t : ℤ) :
     principalConeMapTerm f C n t ≫ coefficientSingleton C t =
-      (t + 1).negOnePow • (mappingCone.fst (f ^ (n + 1) • 𝟙 C)).1.v
+      (t + 1).negOnePow • (mappingCone.fst (f ^ (n + 1) • 𝟙 C)).val.v
         t (t + 1) rfl := by
   have h : principalConeMapTerm f C n t ≫ coefficientEval C t {0} =
-      (t + 1).negOnePow • (mappingCone.fst (f ^ (n + 1) • 𝟙 C)).1.v
+      (t + 1).negOnePow • (mappingCone.fst (f ^ (n + 1) • 𝟙 C)).val.v
         t (t + 1) rfl ≫ eqToHom (by simp) := by
     ext x
     simp [principalConeMapTerm, coefficientEval]
@@ -287,7 +287,7 @@ private lemma coefficientDifferential_singleton (f : A)
     coefficientKoszulDifferential (fun _ : Fin 1 => f) n C t ≫ coefficientSingleton C (t + 1) =
       coefficientSingleton C t ≫ C.d (t + 1) (t + 1 + 1) := by
   let : IsEmpty {i : Fin 1 // i ∉ ({0} : Finset (Fin 1))} :=
-    ⟨fun i => i.2 (by simp [Subsingleton.elim i.1 0])⟩
+    ⟨fun i => i.property (by simp [Subsingleton.elim i.val 0])⟩
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
@@ -374,7 +374,6 @@ private lemma coefficientTransition_empty (f : A)
   dsimp [coefficientKoszulTransitionTerm, coefficientEmpty, coefficientEval, LinearMap.proj]
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma coefficientTransition_singleton (f : A)
     (C : CochainComplex (ModuleCat.{v} A) ℤ) (m n : ℕ) (t : ℤ) :
     coefficientKoszulTransitionTerm (fun _ : Fin 1 => f) m n C t ≫ coefficientSingleton C t =
@@ -427,7 +426,7 @@ private lemma principalStageIso_transition (f : A)
       comp_units_smul, comp_smul]
     rw [mappingCone.map_f_fst_v]
     change (t + 1).negOnePow •
-        ((mappingCone.fst (f ^ (n + 2) • 𝟙 C)).1.v t (t + 1) rfl ≫
+        ((mappingCone.fst (f ^ (n + 2) • 𝟙 C)).val.v t (t + 1) rfl ≫
           (f • 𝟙 (C.X (t + 1)))) = _
     rw [comp_smul, Category.comp_id]
     have hn : n.succ - n = 1 := by omega
@@ -568,7 +567,6 @@ private lemma canonicalCompletionIso_unit
   unit_isoOfUniversal_hom adj (canonicalCompletion_isComplete f X)
     ((completionUnit (fun _ : Fin 1 => f)).app X) (canonicalCompletion_universal f X)
 
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def principalComparison
     {A : Type u} [CommRing A] {f : A}
     {completion : DerivedCategory (ModuleCat.{v} A) ⥤ (principalP A f).FullSubcategory}

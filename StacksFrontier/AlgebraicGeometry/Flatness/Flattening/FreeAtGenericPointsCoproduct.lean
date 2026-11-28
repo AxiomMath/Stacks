@@ -106,7 +106,7 @@ theorem condition_baseRankLocus {p : ℕ} (T : Over D.S) :
   set O := D.baseRankLocusOpens p T
   rw [D.condition_iff_baseRankLocus_eq_univ, Set.eq_univ_iff_forall]
   intro t
-  exact D.preimage_baseRankLocus_subset p (Over.homMk O.ι : Over.mk (O.ι ≫ T.hom) ⟶ T) t.2
+  exact D.preimage_baseRankLocus_subset p (Over.homMk O.ι : Over.mk (O.ι ≫ T.hom) ⟶ T) t.property
 
 /-- **The rank at a point of a base change is bounded by a bound for the ranks at the points of
 the base.** The rank is read off the fibre over the image point. -/
@@ -165,7 +165,7 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_opens_lift_sigmaι {ι : Type u}
   refine ⟨p, O, hp, IsOpenImmersion.lift (Sigma.ι X p) (O.ι ≫ a) ?_,
     IsOpenImmersion.lift_fac _ _ _⟩
   rintro _ ⟨o, rfl⟩
-  exact o.2
+  exact o.property
 
 /-- **The coproduct of the strata is a monomorphism into the base.** Two morphisms into the
 coproduct agreeing over the base land, near each point, in summands of the same rank, since the

@@ -143,7 +143,7 @@ theorem mono_rel : Mono (rel hC) := by
   have : Unramified ρ := unramified_rel_left hC
   have hmono : Mono ρ := by
     refine mono_of_unramified_of_injective_geometricPoints ρ B.aleph0_lt_cutoff
-      (Scheme.size_pullback_lt _ _ (R hC).left.2 (R hC).left.2) ?_
+      (Scheme.size_pullback_lt _ _ (R hC).left.property (R hC).left.property) ?_
     intro k _ _ hk a b hab
     have hs : a ≫ (BigFppfOver.toScheme B S hS).map (sR hC) =
         b ≫ (BigFppfOver.toScheme B S hS).map (sR hC) := by

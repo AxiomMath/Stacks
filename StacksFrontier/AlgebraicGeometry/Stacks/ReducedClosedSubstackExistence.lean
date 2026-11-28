@@ -296,7 +296,7 @@ theorem range_pointsMap_chartLocus_chartReducedSubspace
     let r := Space.FieldValuedPoint.map B S hS Z.toFunctor Z.ι pZ
     have hr : r.class B S hS _ = p₀.class B S hS _ := hw
     have hrZ : chartLocus f Z (f.obj (Over.mk r.value)) :=
-      (chartLocus_obj_iff hZ (Over.mk r.value)).2 pZ.value.2
+      (chartLocus_obj_iff hZ (Over.mk r.value)).2 pZ.value.property
     let qZ : FieldValuedPoint B S hS (fullSubcategoryBased 𝒳 (chartLocus f Z)) :=
       { carrier := r.carrier, field := r.field, base := r.siteObject, isSpec := Iso.refl _,
         obj := ⟨f.obj (Over.mk r.value), hrZ⟩, «over» := Functor.congr_obj f.w _ }
@@ -314,7 +314,7 @@ the slice of the site over `W₀`: a section of `Z` over `T` is a morphism `T �
 def subspaceToSlice (Z : Subfunctor (yoneda.obj W₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :
     (fibredCategory B S hS Z.toFunctor).val ⥤ᵇ (schemeFibredCategory B S hS W₀).val where
   toFunctor :=
-    { obj X := Over.mk X.fiber.as.1
+    { obj X := Over.mk X.fiber.as.val
       map {_ _} u := Over.homMk u.base (congrArg Subtype.val (Discrete.eq_of_hom u.fiber)).symm
       map_id _ := by apply Over.OverMorphism.ext; rfl
       map_comp _ _ := by apply Over.OverMorphism.ext; rfl }
@@ -359,7 +359,7 @@ theorem isReducedStack_chartLocus {Z : Subfunctor (yoneda.obj W₀ : (BigFppfOve
   have hsu : IsSurjective B S hS Q.fst :=
     isSurjective_of_isTwoFibreProduct B S hS Q.swap (Bicategory.isTwoFibreProduct_swap hQ) hfSs
   let K := subspaceToSlice W₀ Z
-  have hmem : ∀ w, P (f.obj (K.obj w)) := fun w => (chartLocus_obj_iff hZ _).2 w.fiber.as.2
+  have hmem : ∀ w, P (f.obj (K.obj w)) := fun w => (chartLocus_obj_iff hZ _).2 w.fiber.as.property
   let H : (fibredCategory B S hS Z.toFunctor).val.obj ⥤ P.FullSubcategory :=
     P.lift (K.toFunctor ⋙ f.toFunctor) hmem
   have hH : H ⋙ (fullSubcategoryBased 𝒳 P).p = (fibredCategory B S hS Z.toFunctor).val.p := by

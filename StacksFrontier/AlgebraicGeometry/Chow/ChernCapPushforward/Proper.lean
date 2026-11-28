@@ -121,7 +121,8 @@ abbrev integralComponentMapPullbackModule (x : X) : (integralComponentAt x).subs
 /-- The pullback of `L|_{W'}` along `W ⟶ W'` is invertible, by Stacks 0B8L twice. -/
 theorem isInvertible_integralComponentMapPullbackModule (x : X) :
     AlgebraicGeometry.SheafOfModules.IsInvertible (integralComponentAt x).subscheme.presheaf
-      (integralComponentAt x).subscheme.ringCatSheaf.2 (integralComponentMapPullbackModule p L x) :=
+      (integralComponentAt x).subscheme.ringCatSheaf.property
+          (integralComponentMapPullbackModule p L x) :=
   have := isInvertible_restrictComponent L (p.base x)
   isInvertible_presheaf_modulePullback _ (integralComponentMap p x)
 
@@ -229,7 +230,8 @@ theorem rationallyEquivalent_firstChernComponentCycleRule_pulledBackComponentCyc
       (exists_ne_zero_genericStalk_of_isInvertible (integralComponentMapPullbackModule p L x))
   set e := integralComponentMapPullbackIso p L x with hedef
   have hPinv : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (integralComponentAt x).subscheme.presheaf (integralComponentAt x).subscheme.ringCatSheaf.2
+      (integralComponentAt x).subscheme.presheaf
+          (integralComponentAt x).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (integralComponentAt x).subschemeι).obj
         ((Scheme.Modules.pullback p).obj L)) :=
     isInvertible_presheaf_modulePullback ((Scheme.Modules.pullback p).obj L) _
@@ -320,7 +322,7 @@ theorem properPushforward_pulledBackComponentCycle_of_eq (x : X)
   have := isLocallyNoetherian_integralComponentAt C sY (p.base x)
   have hNinv : AlgebraicGeometry.SheafOfModules.IsInvertible
       (integralComponentAt (p.base x)).subscheme.presheaf
-      (integralComponentAt (p.base x)).subscheme.ringCatSheaf.2
+      (integralComponentAt (p.base x)).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (integralComponentAt (p.base x)).subschemeι).obj L) :=
     isInvertible_restrictComponent L (p.base x)
   let _ : Algebra (integralComponentAt (p.base x)).subscheme.functionField
@@ -378,15 +380,15 @@ theorem properPushforward_firstChernComponentCycleAt_pulledBackComponentRule_eq_
     rw [hp, hx] at hstep
     omega
   -- every term of the pushforward vanishes
-  have hterm : ∀ z : (integralComponentAt x).subscheme, c.1 z *
+  have hterm : ∀ z : (integralComponentAt x).subscheme, c.val z *
       (if relativeDimension C.dimensionFunction ((integralComponentAt x).subschemeι ≫ sX) z =
           relativeDimension C.dimensionFunction
             ((integralComponentAt (p.base x)).subschemeι ≫ sY) ((integralComponentMap p x).base z)
         then ((integralComponentMap p x).residueDegree z : ℤ) else 0) = 0 := by
     intro z
-    by_cases hc : c.1 z = 0
+    by_cases hc : c.val z = 0
     · rw [hc, zero_mul]
-    have hzk := (mem_cyclesOfDimension_iff_forall_point C _ k c.1).1 c.2 z hc
+    have hzk := (mem_cyclesOfDimension_iff_forall_point C _ k c.val).1 c.property z hc
     by_cases hd : relativeDimension C.dimensionFunction ((integralComponentAt x).subschemeι ≫ sX)
         z = relativeDimension C.dimensionFunction
           ((integralComponentAt (p.base x)).subschemeι ≫ sY) ((integralComponentMap p x).base z)
@@ -398,7 +400,7 @@ theorem properPushforward_firstChernComponentCycleAt_pulledBackComponentRule_eq_
     · -- the pulled back section is a basis of the stalk at `z`
       apply hc
       have hMinv := isInvertible_integralComponentMapPullbackModule p L x
-      by_cases hZ : ∃ Z : Stacks.Divisors.PrimeDivisor (integralComponentAt x).subscheme,
+      by_cases hZ : ∃ Z : AlgebraicGeometry.PrimeDivisor (integralComponentAt x).subscheme,
           Z.genericPoint = z
       · obtain ⟨Z, rfl⟩ := hZ
         rw [hcdef, pulledBackComponentCycle, chernComponentCycle_genericPoint]
@@ -413,7 +415,7 @@ theorem properPushforward_firstChernComponentCycleAt_pulledBackComponentRule_eq_
         rw [orderOfVanishing_eq (isTrivializedNear_of_isInvertible _ _) hcoord,
           ← map_one (algebraMap ((integralComponentAt x).subscheme.presheaf.stalk Z.genericPoint)
             (integralComponentAt x).subscheme.functionField)]
-        exact Scheme.ord_algebraMap_of_isUnit Z.coheight_genericPoint isUnit_one
+        exact Scheme.ord_algebraMap_eq_zero_of_isUnit isUnit_one
       · push Not at hZ
         rw [hcdef, pulledBackComponentCycle]
         exact chernComponentCycle_eq_zero C _ _ _ _ z hZ

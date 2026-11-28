@@ -473,8 +473,8 @@ public theorem tensorProduct_map_ker_le_smul {R : Type*} [CommRing R] {M N M' N'
     simp only [LinearMap.lTensor_def, LinearMap.rTensor_def,
       TensorProduct.range_map_eq_span_tmul, Submodule.span_le]
   all_goals rintro _ ⟨x, y, rfl⟩
-  · exact key _ _ (Or.inr y.2)
-  · exact key _ _ (Or.inl x.2)
+  · exact key _ _ (Or.inr y.property)
+  · exact key _ _ (Or.inl x.property)
 
 /-- **An element of a Hausdorff tensor product killed by every pair of reductions is zero.**
 Here `M ⊗ N` is `𝔞`-adically Hausdorff, and the two inverse systems of reductions have kernels
@@ -866,7 +866,7 @@ public theorem injective_cotangentMap_innerExtensionHom_of_lci
     rw [Ideal.map_map, he]
   have : IsAdicComplete C.adicIdeal C.carrier := C.isAdicallyComplete
   have : IsHausdorff C.adicIdeal (C.carrier ⊗[P.extension.Ring] P.extension.ker) :=
-    IsHausdorff.of_le_jacobson _ _ (IsAdicComplete.le_jacobson_bot C.adicIdeal)
+    IsHausdorff.of_le_jacobson _ _ (IsAdicComplete.le_jacobson C.adicIdeal)
   have : IsHausdorff (I.map (algebraMap A P.extension.Ring))
       (C.carrier ⊗[P.extension.Ring] P.extension.ker) := IsHausdorff.of_map hH.le
   let : ∀ n : ℕ,
@@ -882,10 +882,10 @@ public theorem injective_cotangentMap_innerExtensionHom_of_lci
       P.extension.ker.subtype).codRestrict
         ((P.baseReducedGenerators (n + 1)).toExtension.ker.restrictScalars
           P.extension.Ring) fun y => by
-      change coeffReduction I (Fin P.variableCount) (n + 1) y.1 ∈
+      change coeffReduction I (Fin P.variableCount) (n + 1) y.val ∈
         (P.baseReducedGenerators (n + 1)).ker
       rw [P.baseReducedGenerators_ker (n + 1)]
-      exact Ideal.mem_map_of_mem _ y.2
+      exact Ideal.mem_map_of_mem _ y.property
   have hfred : ∀ n, Function.Surjective (fred n) := fun _ => Ideal.Quotient.mk_surjective
   have hgred : ∀ n, Function.Surjective (gred n) := by
     rintro n ⟨y, hy⟩
@@ -989,9 +989,9 @@ public theorem injective_cotangentMap_innerExtensionHom_of_lci
               (P.baseReducedGenerators (n + 1))).toExtension.ker) =>
             c • Algebra.Extension.Cotangent.mk z) rfl (Subtype.ext ?_)
         change (((fiberReducedGenerators s ψ hψ (n + 1)).toComp
-            (P.baseReducedGenerators (n + 1))).toExtensionHom.toRingHom) ((gred n) b).1 =
-          (P.reducedCombinedMap s ψ hψ (n + 1)) ((P.combinedInclusion s) b.1)
-        exact (RingHom.congr_fun (P.reducedCombinedMap_base s ψ hψ (n + 1)) b.1).symm
+            (P.baseReducedGenerators (n + 1))).toExtensionHom.toRingHom) ((gred n) b).val =
+          (P.reducedCombinedMap s ψ hψ (n + 1)) ((P.combinedInclusion s) b.val)
+        exact (RingHom.congr_fun (P.reducedCombinedMap_base s ψ hψ (n + 1)) b.val).symm
     refine e'.injective (hj ?_)
     rw [LinearEquiv.map_zero, LinearMap.map_zero, heq, e.apply_symm_apply, hx,
       LinearMap.map_zero]

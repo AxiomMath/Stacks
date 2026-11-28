@@ -46,6 +46,11 @@ The étale base change map is made an opaque variable before the transport lemma
 kernel unfolds it while comparing two spellings of the same categories.
 -/
 
+attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalence
+attribute [local instance] Stacks.EtaleCohomology.etaleRingedPullback_additive
+attribute [local instance] Stacks.EtaleCohomology.etaleRingedPullback_preservesFiniteColimits
+attribute [local instance] Stacks.EtaleCohomology.etaleRingedPullback_preservesFiniteLimits
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

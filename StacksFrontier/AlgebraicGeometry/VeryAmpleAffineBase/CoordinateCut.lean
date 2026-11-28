@@ -161,10 +161,10 @@ theorem degreeOpen_symAlgebra_one_eq_top (hS : IsAffineOpen (⊤ : S.Opens)) (E 
     ext y
     refine ⟨fun hy => ?_, fun hy => ⟨⟨y, hy⟩, rfl⟩⟩
     obtain ⟨g, rfl⟩ := hy
-    exact g.2
+    exact g.property
   refine AlgebraicGeometry.Proj.iSup_basicOpen_eq_top' _
     (fun g : ((symAlgebra E).grading (⊤ : S.Opens)) 1 => (g : (symAlgebra E).sectionRing ⊤))
-    (fun g => ⟨1, g.2⟩) ?_
+    (fun g => ⟨1, g.property⟩) ?_
   rw [hset]
   exact adjoin_symAlgebra_eq_top E (⊤ : S.Opens) hS
 

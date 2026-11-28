@@ -38,7 +38,7 @@ chosen site, as an étale neighborhood of `s` in Mathlib's small étale site of 
 public def neighborhoodInclusionPublic : (geometricPointFiber B S hS s).Elements ⥤
     (Scheme.pointSmallEtale s.hom).fiber.Elements where
   obj U := .mk (obj := MorphismProperty.Over.mk _ (B.inclusion.map U.obj.obj.hom) U.obj.property)
-    (Over.homMk U.val.1 U.val.2)
+    (Over.homMk U.val.val U.val.property)
   map {U V} f := Functor.Elements.homMk
     (MorphismProperty.Over.homMk ((SmallEtale.toScheme B S hS).map f.hom)
       (by

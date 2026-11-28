@@ -232,7 +232,7 @@ theorem corrEquivOfIso_heq {X X' Y Y' Z Z' W W' : Scheme.{u}} (sX : X ⟶ (field
   obtain rfl := eq_of_heq h₁
   obtain rfl := eq_of_heq h₂
   congr!
-  all_goals exact eq_of_heq ‹_›
+  exact eq_of_heq ‹_›
 
 variable {X X' Y Y' Z Z' XX YY ZZ : Scheme.{u}}
   (sX : X ⟶ (fieldChowSituation k).S) (sX' : X' ⟶ (fieldChowSituation k).S)
@@ -793,6 +793,20 @@ local notation "𝐎" =>
     (GradedCompositionData.Obj.mk : ObjectProperty.FullSubcategory (SmoothProjectiveScheme k) →
   CorrespondenceCategory k)
 
+/-- **Induction on the morphisms `𝐎 P ⟶ 𝐎 Q`**: `hom_induction` with the homogeneous morphisms
+spelled at `P` and `Q` rather than at `(𝐎 P).as` and `(𝐎 Q).as`.
+
+A homogeneous case then instantiates a lemma stated at `P` and `Q` on the nose. Through
+`hom_induction` it instantiates it at `(𝐎 P).as`, and the kernel compares the two spellings under
+`≫` and `Iso.hom` by evaluating the composition (a deterministic timeout since Lean v4.36). -/
+@[elab_as_elim]
+theorem hom_induction_mk {P Q : (SmoothProjectiveScheme k).FullSubcategory}
+    {motive : (𝐎 P ⟶ 𝐎 Q) → Prop} (f : 𝐎 P ⟶ 𝐎 Q) (zero : motive 0)
+    (add : ∀ f g, motive f → motive g → motive (f + g))
+    (of : ∀ (r : ℤ) (a : SmoothProjectiveCorr P Q r),
+      motive (DirectSum.of (fun i ↦ SmoothProjectiveCorr P Q i) r a)) : motive f :=
+  hom_induction f zero add of
+
 /-- Naturality of the associativity constraint, with the first two morphisms homogeneous. -/
 theorem associator_naturality_of_of_of {r₁ r₂ : ℤ} (a₁ : SmoothProjectiveCorr P₁ Q₁ r₁)
     (a₂ : SmoothProjectiveCorr P₂ Q₂ r₂) (f₃ : 𝐎 P₃ ⟶ 𝐎 Q₃) :
@@ -822,24 +836,24 @@ theorem associator_naturality_of {r₁ : ℤ} (a₁ : SmoothProjectiveCorr P₁ 
       (associatorIso (𝐎 P₁) (𝐎 P₂) (𝐎 P₃)).hom ≫
         tensorHom (X₁ := 𝐎 P₁) (Y₁ := 𝐎 Q₁)
           (DirectSum.of (fun i ↦ SmoothProjectiveCorr P₁ Q₁ i) r₁ a₁) (tensorHom f₂ f₃) := by
-  induction f₂ using hom_induction with
+  induction f₂ using hom_induction_mk with
   | zero =>
     simp only [tensorHom_zero_right, tensorHom_zero_left, Limits.zero_comp, Limits.comp_zero]
   | add f g hf hg =>
     simp only [tensorHom_add_right, tensorHom_add_left, Preadditive.add_comp,
       Preadditive.comp_add, hf, hg]
-  | of r₂ a₂ => convert associator_naturality_of_of_of a₁ a₂ f₃ using 0
+  | of r₂ a₂ => exact associator_naturality_of_of_of a₁ a₂ f₃
 
 /-- Naturality of the associativity constraint. -/
 theorem associator_naturality' (f₁ : 𝐎 P₁ ⟶ 𝐎 Q₁) (f₂ : 𝐎 P₂ ⟶ 𝐎 Q₂) (f₃ : 𝐎 P₃ ⟶ 𝐎 Q₃) :
     tensorHom (tensorHom f₁ f₂) f₃ ≫ (associatorIso (𝐎 Q₁) (𝐎 Q₂) (𝐎 Q₃)).hom =
       (associatorIso (𝐎 P₁) (𝐎 P₂) (𝐎 P₃)).hom ≫ tensorHom f₁ (tensorHom f₂ f₃) := by
-  induction f₁ using hom_induction with
+  induction f₁ using hom_induction_mk with
   | zero =>
     simp only [tensorHom_zero_left, Limits.zero_comp, Limits.comp_zero]
   | add f g hf hg =>
     simp only [tensorHom_add_left, Preadditive.add_comp, Preadditive.comp_add, hf, hg]
-  | of r₁ a₁ => convert associator_naturality_of a₁ f₂ f₃ using 0
+  | of r₁ a₁ => exact associator_naturality_of a₁ f₂ f₃
 
 /-- The diagonal of the composition data of correspondences is `correspondenceDiagonal`. -/
 theorem diagonal_eq (P : (SmoothProjectiveScheme k).FullSubcategory) :

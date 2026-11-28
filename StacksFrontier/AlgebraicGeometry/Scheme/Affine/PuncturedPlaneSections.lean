@@ -469,7 +469,7 @@ private lemma localization_intersection (S : PuncturedAffinePlane.{u})
   let Lxy := Localization.Away (x * y)
   have hxprime : Prime x := by
     dsimp [x, xCoordinate]
-    exact MvPolynomial.X_prime
+    exact MvPolynomial.prime_X
   have hx0 : x ≠ 0 := hxprime.ne_zero
   have hy0 : y ≠ 0 := by
     dsimp [y, yCoordinate]

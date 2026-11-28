@@ -124,7 +124,7 @@ theorem mem_span_image_ker_of_liftBaseChange (bT : PT →ₗ[A] NT) (bW : PW →
     induction u with
     | tmul c k =>
       rw [LinearMap.lTensor_tmul, LinearMap.liftBaseChange_tmul]
-      exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨k.1, k.2, rfl⟩)
+      exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨k.val, k.property, rfl⟩)
     | add u u' hv hv' => rw [map_add, map_add]; exact add_mem hv hv'
   obtain ⟨y, rfl⟩ := hP z
   have h0 : LinearMap.lTensor Bc bT y = 0 := hN (by

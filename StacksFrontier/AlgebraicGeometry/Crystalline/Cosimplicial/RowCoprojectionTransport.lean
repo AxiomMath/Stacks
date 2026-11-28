@@ -16,6 +16,13 @@ quasi-isomorphisms as soon as those of `W` are (`quasiIso_cosimplicialRowCoproje
 Nothing here constructs such identifications.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

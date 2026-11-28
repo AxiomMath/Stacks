@@ -482,7 +482,7 @@ def chernPolynomialComponent (p : ℕ) (P : ChernPolynomial.homogeneousSubmodule
 theorem homComponent_chernPolynomialClass (p : ℕ) (P : ChernPolynomial.homogeneousSubmodule p) :
     TotalChowClass.homComponent p (chernPolynomialClass C sX E P) = chernPolynomialClass C sX E P :=
   TotalChowClass.isHomogeneous_iff_homComponent_eq.mp
-    (chernPolynomialClass_isHomogeneous C sX E P.2)
+    (chernPolynomialClass_isHomogeneous C sX E P.property)
 
 /-- At the variable `c_i`, the class in `A^i(X)` is the Chern class `c_i(ℰ)` of Stacks 0ESW. -/
 theorem chernPolynomialComponent_X_some (i : ℕ+) :

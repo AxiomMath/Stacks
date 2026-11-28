@@ -44,6 +44,13 @@ groups out of which the comparison of presheaves is assembled.
 * [Stacks Project, Tag 0DG7](https://stacks.math.columbia.edu/tag/0DG7)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -193,16 +200,18 @@ namespace AlgebraicGeometry.Space
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- `ι` is additive. -/
-instance additive_toSpacesEtaleModules (X : AlgebraicSpaces B S hS) :
+theorem additive_toSpacesEtaleModules (X : AlgebraicSpaces B S hS) :
     (toSpacesEtaleModules B S hS X).Additive := by
   have : (Stacks.SheafOfModules.CoherentLift.liftModuleFunctor.{u + 1, u, u}
-      (smallEtaleRingedSite B S hS X.1 X.2)).Additive := ⟨rfl⟩
+      (smallEtaleRingedSite B S hS X.obj X.property)).Additive := ⟨rfl⟩
   have : (comparisonModuleEquivalence B S hS X).functor.Additive := ⟨rfl⟩
   exact inferInstanceAs ((Stacks.SheafOfModules.CoherentLift.liftModuleFunctor.{u + 1, u, u}
-      (smallEtaleRingedSite B S hS X.1 X.2) ⋙
+      (smallEtaleRingedSite B S hS X.obj X.property) ⋙
           (comparisonModuleEquivalence B S hS X).inverse).Additive)
 
 end AlgebraicGeometry.Space
+
+attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
 
@@ -439,11 +448,14 @@ theorem inclusionPullbackTransition_naturality {M M' : SheafOfModules.{u + 1}
   rw [Category.assoc, ← n1, ← Category.assoc, ← n2, Category.assoc]
 
 /-- The transition `inclusionPullbackTransition E h f` is an isomorphism at the structure sheaf. -/
-instance isIso_inclusionPullbackTransition_unit :
+theorem isIso_inclusionPullbackTransition_unit :
     IsIso (inclusionPullbackTransition E h f (SheafOfModules.unit (bigEtaleRingSheaf E X))) := by
   have := isIso_inclusionFunctorTransitionPullback_app_unit E h f
   unfold inclusionPullbackTransition
   infer_instance
+
+attribute [local instance]
+  AlgebraicGeometry.BigEtaleSpaceSite.isIso_inclusionPullbackTransition_unit
 
 /-- The section `1` of `i_g^*𝒪_X` over `W`. -/
 private abbrev pushforwardUnitOne {X Y : E.Spaces} (g : Y ⟶ X)
@@ -521,13 +533,16 @@ theorem inclusionPullbackTransition_sections (N : SheafOfModules.{u + 1} (bigEta
 
 end
 
+attribute [local instance]
+  AlgebraicGeometry.BigEtaleSpaceSite.isIso_inclusionPullbackTransition_unit
+
 section Components
 
-variable {X : E.Spaces} (F : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2)
+variable {X : E.Spaces} (F : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property)
 
 /-- `θ_f` as an isomorphism. -/
 def toSpacesEtaleModulesPullbackIso {Y : E.Spaces} (f : Y ⟶ X)
-    (M : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2) :
+    (M : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) :
     (smallEtaleRingedSiteHom E f).pullbackTopos.obj
         ((Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem X).obj M) ≅
       (Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem Y).obj
@@ -536,10 +551,10 @@ def toSpacesEtaleModulesPullbackIso {Y : E.Spaces} (f : Y ⟶ X)
 
 /-- The structure sheaf of `X_{spaces,étale}` is a quasi-coherent module. -/
 theorem isQuasicoherentOnSite_unit_modules (X : E.Spaces) :
-    (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1
-        X.2).IsQuasicoherentOnSite :=
-  Stacks.SheafOfModules.isQuasicoherentOnSite_of_presentation
-    Stacks.SheafOfModules.presentationUnit
+    (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj
+        X.property).IsQuasicoherentOnSite :=
+  Stacks.SheafOfModules.isQuasicoherentOnSite_of_presentation.{u + 1, u, u}
+    Stacks.SheafOfModules.presentationUnit.{u, u, u + 1}
 
 variable (X) in
 /-- `π_X^*(ι𝒪) ≅ 𝒪`. -/
@@ -561,14 +576,14 @@ end Components
 
 section Components2
 
-variable {X : E.Spaces} (F : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2)
+variable {X : E.Spaces} (F : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property)
   [hF : F.IsQuasicoherentOnSite]
 
 /-- The additive equivalence `Hom(f^*𝒪_X, f^*F) ≃+ Hom(f_{small}^*(ι𝒪_X), f_{small}^*(ιF))`
 induced by the fully faithful functor `ι` and the isomorphisms `θ_f`. -/
 def associatedSectionsEquivSpacesEtale {Y : E.Spaces} (f : Y ⟶ X) :
     ((Space.modulePullback E.fppfSite S E.fppf_mem f).obj
-        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2) ⟶
+        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem f).obj F) ≃+
       (((smallEtaleRingedSiteHom E f).pullbackTopos.obj
           ((Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem X).obj (SheafOfModules.unit _))) ⟶
@@ -627,7 +642,7 @@ def restrictionEquivSections {Y : E.Spaces} (f : Y ⟶ X) :
 end Components2
 
 /-- `D_{h,f}` is invertible on `π_X^*𝓖` for `𝓖` quasi-coherent. -/
-instance isIso_inclusionPullbackTransition_pullback {X Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
+theorem isIso_inclusionPullbackTransition_pullback {X Y Z : E.Spaces} (h : Z ⟶ Y) (f : Y ⟶ X)
     (G : SheafOfModules.{u + 1} (spacesEtaleRingSheaf E X)) [G.IsQuasicoherentOnSite] :
     IsIso (inclusionPullbackTransition E h f
       ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj G)) := by
@@ -635,19 +650,22 @@ instance isIso_inclusionPullbackTransition_pullback {X Y Z : E.Spaces} (h : Z �
   unfold inclusionPullbackTransition
   infer_instance
 
+attribute [local instance]
+  AlgebraicGeometry.BigEtaleSpaceSite.isIso_inclusionPullbackTransition_pullback
+
 section AB
 
 attribute [local instance] isQuasicoherentOnSite_unit_modules
   Space.isQuasicoherentOnSite_toSpacesEtaleModules
 
-variable {X : E.Spaces} (F : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2)
+variable {X : E.Spaces} (F : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property)
   [hF : F.IsQuasicoherentOnSite] {Z : E.Spaces}
 
 omit hF in
 /-- The value of `associatedSectionsEquivSpacesEtale` on a morphism. -/
 theorem associatedSectionsEquivSpacesEtale_apply {Y : E.Spaces} (f : Y ⟶ X)
     (α : (Space.modulePullback E.fppfSite S E.fppf_mem f).obj
-        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2) ⟶
+        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem f).obj F) :
     associatedSectionsEquivSpacesEtale E F f α =
       @CategoryStruct.comp (SheafOfModules.{u + 1}
@@ -694,7 +712,7 @@ theorem spacesEtaleEquivRestriction_apply {Y : E.Spaces} (f : Y ⟶ X)
 /-- Steps A and B carry the restriction of `𝓕ᵃ` along `h` to conjugation by `D_{h,f}`. -/
 theorem spacesEtaleEquivRestriction_conjHom {Y : E.Spaces} (f : Y ⟶ X) (h : Z ⟶ Y)
     (α : (Space.modulePullback E.fppfSite S E.fppf_mem f).obj
-        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2) ⟶
+        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem f).obj F) :
     spacesEtaleEquivRestriction E F (h ≫ f)
         (associatedSectionsEquivSpacesEtale E F (h ≫ f)
@@ -911,7 +929,7 @@ theorem restrictionEquivSections_transition {Y : E.Spaces} (f : Y ⟶ X) (h : Z 
 /-- `Hom(f^*𝒪, f^*𝓕) ≃ Γ(Y_spet, i_f^*π_X^*(ι𝓕))`. -/
 def associatedSectionsEquivRestriction {Y : E.Spaces} (f : Y ⟶ X) :
     ((Space.modulePullback E.fppfSite S E.fppf_mem f).obj
-        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2) ⟶
+        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem f).obj F) ≃+
       ((SheafOfModules.pushforward.{u + 1} (inclusionFunctorSharp E f)).obj
         ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
@@ -923,7 +941,7 @@ def associatedSectionsEquivRestriction {Y : E.Spaces} (f : Y ⟶ X) :
 /-- The composite of steps A, B and C, written out. -/
 theorem associatedSectionsEquivRestriction_apply {Y : E.Spaces} (f : Y ⟶ X)
     (α : (Space.modulePullback E.fppfSite S E.fppf_mem f).obj
-        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2) ⟶
+        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem f).obj F) :
     associatedSectionsEquivRestriction E F f α = restrictionEquivSections E F f
       (spacesEtaleEquivRestriction E F f (associatedSectionsEquivSpacesEtale E F f α)) := rfl
@@ -931,7 +949,7 @@ theorem associatedSectionsEquivRestriction_apply {Y : E.Spaces} (f : Y ⟶ X)
 /-- The component of `𝓕ᵃ ≅ π_X^*(ι𝓕)` at `Y`. -/
 def associatedSectionsAddEquiv (Y : Over X) :
     ((Space.modulePullback E.fppfSite S E.fppf_mem Y.hom).obj
-        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2) ⟶
+        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem Y.hom).obj F) ≃+
       ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
         ((Space.toSpacesEtaleModules E.fppfSite S E.fppf_mem X).obj F)).val.presheaf.obj
@@ -944,7 +962,7 @@ def associatedSectionsAddEquiv (Y : Over X) :
 /-- The component of `𝓕ᵃ ≅ π_X^*(ι𝓕)`, written out. -/
 theorem associatedSectionsAddEquiv_apply (Y : Over X)
     (α : (Space.modulePullback E.fppfSite S E.fppf_mem Y.hom).obj
-        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2) ⟶
+        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem Y.hom).obj F) :
     associatedSectionsAddEquiv E F Y α =
       ((spacesEtaleRestrictionRingedSiteHom E X).toRingedToposSiteHom.pullbackTopos.obj
@@ -959,7 +977,7 @@ theorem associatedSectionsEquivRestriction_conjHom {Y : E.Spaces} (f : Y ⟶ X) 
       (inclusionFunctor E f).obj (Space.SpacesEtale.final E.fppfSite S E.fppf_mem Y))
     (hv : v.left = h)
     (α : (Space.modulePullback E.fppfSite S E.fppf_mem f).obj
-        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2) ⟶
+        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem f).obj F) :
     associatedSectionsEquivRestriction E F g
         (Functor.conjHom (Space.modulePullbackTriangle E.fppfSite S E.fppf_mem hg) α) =
@@ -992,7 +1010,7 @@ theorem associatedSectionsEquivRestriction_conjHom {Y : E.Spaces} (f : Y ⟶ X) 
 /-- Naturality of the components of `𝓕ᵃ ≅ π_X^*(ι𝓕)`. -/
 theorem associatedSectionsAddEquiv_naturality {Y Y' : Over X} (m : Y' ⟶ Y)
     (α : (Space.modulePullback E.fppfSite S E.fppf_mem Y.hom).obj
-        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.1 X.2) ⟶
+        (SheafOfModules.unit _ : Space.Modules.{u, u} E.fppfSite S E.fppf_mem X.obj X.property) ⟶
         (Space.modulePullback E.fppfSite S E.fppf_mem Y.hom).obj F) :
     associatedSectionsAddEquiv E F Y'
         (Functor.conjHom (Space.modulePullbackTriangle E.fppfSite S E.fppf_mem (Over.w m)) α) =

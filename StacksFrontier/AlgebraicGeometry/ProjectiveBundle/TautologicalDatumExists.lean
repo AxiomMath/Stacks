@@ -165,7 +165,7 @@ abbrev tautologicalDatumTwist : (projectiveBundle X F).Modules :=
 /-- `𝒪_{𝐏(F)}(1)` is invertible. -/
 theorem isInvertible_tautologicalDatumTwist :
     AlgebraicGeometry.SheafOfModules.IsInvertible (projectiveBundle X F).presheaf
-      (projectiveBundle X F).ringCatSheaf.2 (tautologicalDatumTwist F) :=
+      (projectiveBundle X F).ringCatSheaf.property (tautologicalDatumTwist F) :=
   (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mp
     (@Stacks.Modules.isInvertible_pullback _ _ (bundlePresentationIso F).inv _
       ((Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ _).mpr

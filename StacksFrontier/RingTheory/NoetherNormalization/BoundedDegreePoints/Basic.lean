@@ -123,7 +123,7 @@ theorem exists_isLocalRing_finrank_residueField_le {R A k : Type u} [CommRing R]
   have : IsDomain A := Function.Injective.isDomain σ.toRingHom hσ
   let O := Localization.AtPrime z
   have hunit : ∀ y : z.primeCompl, IsUnit (σ.toRingHom y) := by
-    refine fun y => isUnit_iff_ne_zero.mpr fun h => y.2 ?_
+    refine fun y => isUnit_iff_ne_zero.mpr fun h => y.property ?_
     have : (y : A) = 0 := hσ (by rw [map_zero]; exact h)
     rw [this]
     exact z.zero_mem

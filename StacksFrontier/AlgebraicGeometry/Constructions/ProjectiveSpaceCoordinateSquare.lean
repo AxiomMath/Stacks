@@ -298,7 +298,7 @@ open Stacks.AlgebraicGeometry.ProjectiveSpaceGeneratingSections in
 nonvanishing open of the section itself. -/
 theorem nonvanishingOpen_pow_degreeOneElement (ψ : V →ₗ[k] Γ(L, ⊤)) (i : Fin (n + 1)) :
     nonvanishingOpen X (natTensorPow L 1)
-        ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).2 1) =
+        ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).property 1) =
       Stacks.ProjectiveFromSections.nvCover (basisSections b ψ) i := by
   rw [pow_degreeOneElement, nonvanishingOpen_twistOneSection]
 
@@ -336,14 +336,14 @@ uniqueness of division by a nonvanishing section; the left unitor `ℒ ^⊗ 1 �
 side to the other. -/
 theorem ratio_twistOneSection (ψ : V →ₗ[k] Γ(L, ⊤)) (i j : Fin (n + 1)) {W : X.Opens}
     (hW1 : W ≤ nonvanishingOpen X (natTensorPow L 1)
-      ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).2 1))
+      ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).property 1))
     (hW2 : W ≤ Stacks.ProjectiveFromSections.nvCover (basisSections b ψ) i) :
-    (veroneseOfLinearMap k V L ψ).ratio (degreeOneElement k V (b i)).2 hW1 1
+    (veroneseOfLinearMap k V L ψ).ratio (degreeOneElement k V (b i)).property hW1 1
         (twistOneSection L (ψ (b j))) =
       Stacks.ProjectiveFromSections.resO hW2
         (Stacks.ProjectiveFromSections.ratio (basisSections b ψ) i j) := by
   refine (veroneseOfLinearMap k V L ψ).ratio_eq_of_resTop_eq
-    (degreeOneElement k V (b i)).2 hW1 ?_
+    (degreeOneElement k V (b i)).property hW1 ?_
   have hval : (MorphismToProjUniversal.unitorPow L).hom.app W
         (Stacks.TensorPowerTrivialize.resTop (natTensorPow L 1)
           (twistOneSection L (ψ (b j))) W) =
@@ -351,7 +351,7 @@ theorem ratio_twistOneSection (ψ : V →ₗ[k] Γ(L, ⊤)) (i j : Fin (n + 1)) 
         (Stacks.ProjectiveFromSections.resO hW2
             (Stacks.ProjectiveFromSections.ratio (basisSections b ψ) i j) •
           Stacks.TensorPowerTrivialize.resTop (natTensorPow L 1)
-            ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).2 1) W) := by
+            ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).property 1) W) := by
     rw [Scheme.Modules.Hom.app_smul, pow_degreeOneElement, unitorPow_app_resTop,
       unitorPow_app_resTop]
     exact (Stacks.ProjectiveFromSections.resO_ratio_smul (basisSections b ψ) hW2 j).symm
@@ -371,7 +371,7 @@ compatible with restriction because `Scheme.Hom.appLE` is, and the dehomogenizat
 theorem appLE_awayToSection_morphismOfGeneratingSections (ψ : V →ₗ[k] Γ(L, ⊤))
     (hψ : ⨆ v : V, nonvanishingOpen X L (ψ v) = ⊤) (i : Fin (n + 1)) {W : X.Opens}
     (hW1 : W ≤ nonvanishingOpen X (natTensorPow L 1)
-      ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).2 1))
+      ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).property 1))
     (hle : W ≤ morphismOfGeneratingSections k V L ψ hψ ⁻¹ᵁ
       Proj.basicOpen (grading k V) (SymmetricAlgebra.ι k V (b i)))
     (u : HomogeneousLocalization.Away (grading k V) (SymmetricAlgebra.ι k V (b i))) :
@@ -379,18 +379,18 @@ theorem appLE_awayToSection_morphismOfGeneratingSections (ψ : V →ₗ[k] Γ(L,
         (Proj.basicOpen (grading k V) (SymmetricAlgebra.ι k V (b i))) W hle
         (Proj.awayToSection (grading k V) (SymmetricAlgebra.ι k V (b i)) u) =
       ((veroneseOfLinearMap k V L ψ).homogeneousRatios
-        (degreeOneElement k V (b i)).2 hW1).lift Nat.one_pos u := by
+        (degreeOneElement k V (b i)).property hW1).lift Nat.one_pos u := by
   have hc := (classifies_classifyingPair k V L ψ hψ).2.2 (degreeOneElement k V (b i))
     ((classifies_classifyingPair k V L ψ hψ).1 (degreeOneElement k V (b i))).ge u
   have h := congrArg (X.presheaf.map (homOfLE hW1).op) hc
   rw [← CategoryTheory.comp_apply, Scheme.Hom.appLE_map] at h
   rw [show ((veroneseOfLinearMap k V L ψ).homogeneousRatios
-        (degreeOneElement k V (b i)).2 hW1).lift Nat.one_pos u =
+        (degreeOneElement k V (b i)).property hW1).lift Nat.one_pos u =
       X.presheaf.map (homOfLE hW1).op
         (((veroneseOfLinearMap k V L ψ).homogeneousRatios
-          (degreeOneElement k V (b i)).2 le_rfl).lift Nat.one_pos u) from
+          (degreeOneElement k V (b i)).property le_rfl).lift Nat.one_pos u) from
     congrFun (congrArg DFunLike.coe
-      ((veroneseOfLinearMap k V L ψ).lift_res (degreeOneElement k V (b i)).2 le_rfl
+      ((veroneseOfLinearMap k V L ψ).lift_res (degreeOneElement k V (b i)).property le_rfl
         Nat.one_pos hW1)) u]
   exact h
 
@@ -580,28 +580,28 @@ private theorem appLE_awayToSection_isLocalizationElem (ψ : V →ₗ[k] Γ(L, �
         (Proj.basicOpen (grading k V) (f : SymmetricAlgebra k V))
         (Stacks.ProjectiveFromSections.nvCover (basisSections b ψ) i) hle
         (Proj.awayToSection (grading k V) (f : SymmetricAlgebra k V)
-          (HomogeneousLocalization.Away.isLocalizationElem f.2 g.2)) =
+          (HomogeneousLocalization.Away.isLocalizationElem f.property g.property)) =
       Stacks.ProjectiveFromSections.ratio (basisSections b ψ) i j := by
   subst hf
   subst hg
   have hW1 : Stacks.ProjectiveFromSections.nvCover (basisSections b ψ) i ≤
       nonvanishingOpen X (natTensorPow L 1)
-        ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).2 1) :=
+        ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V (b i)).property 1) :=
     (nonvanishingOpen_pow_degreeOneElement b ψ i).ge
   have hmem : (SymmetricAlgebra.ι k V (b j)) ^ 1 ∈ grading k V (1 * 1) := by
     simp
   refine (appLE_awayToSection_morphismOfGeneratingSections b ψ hψ i hW1 hle _).trans ?_
   rw [show HomogeneousLocalization.Away.isLocalizationElem
-        (degreeOneElement k V (b i)).2 (degreeOneElement k V (b j)).2 =
-      HomogeneousLocalization.Away.mk (grading k V) (degreeOneElement k V (b i)).2 1
+        (degreeOneElement k V (b i)).property (degreeOneElement k V (b j)).property =
+      HomogeneousLocalization.Away.mk (grading k V) (degreeOneElement k V (b i)).property 1
         ((SymmetricAlgebra.ι k V (b j)) ^ 1) (by simp)
       from rfl,
     ((veroneseOfLinearMap k V L ψ).homogeneousRatios
-      (degreeOneElement k V (b i)).2 hW1).lift_mk Nat.one_pos 1
+      (degreeOneElement k V (b i)).property hW1).lift_mk Nat.one_pos 1
       ((SymmetricAlgebra.ι k V (b j)) ^ 1) _ ⟨_, hmem⟩ rfl]
-  change (veroneseOfLinearMap k V L ψ).ratio (degreeOneElement k V (b i)).2 hW1 1
+  change (veroneseOfLinearMap k V L ψ).ratio (degreeOneElement k V (b i)).property hW1 1
       ((veroneseOfLinearMap k V L ψ).toFun 1 ⟨(SymmetricAlgebra.ι k V (b j)) ^ 1, hmem⟩) = _
-  rw [(veroneseOfLinearMap k V L ψ).toFun_eq_pow (degreeOneElement k V (b j)).2 1
+  rw [(veroneseOfLinearMap k V L ψ).toFun_eq_pow (degreeOneElement k V (b j)).property 1
       ⟨(SymmetricAlgebra.ι k V (b j)) ^ 1, hmem⟩ rfl,
     pow_degreeOneElement, ratio_twistOneSection b ψ i j hW1 le_rfl]
   exact resO_self _
@@ -995,7 +995,7 @@ private theorem appLE_toSpecZero_morphismOfGeneratingSections (ψ : V →ₗ[k] 
           AlgebraicGeometry.Proj.toSpecZero (grading k V)).appLE ⊤
         (nvOpen (grading k V) (veroneseOfLinearMap k V L ψ) f) hle
         ((Scheme.ΓSpecIso (CommRingCat.of ↥(grading k V 0))).inv z) =
-      ((veroneseOfLinearMap k V L ψ).homogeneousRatios f.2 le_rfl).lift Nat.one_pos
+      ((veroneseOfLinearMap k V L ψ).homogeneousRatios f.property le_rfl).lift Nat.one_pos
         (HomogeneousLocalization.fromZeroRingHom (grading k V)
           (Submonoid.powers (f : SymmetricAlgebra k V)) z) := by
   have hpre : nvOpen (grading k V) (veroneseOfLinearMap k V L ψ) f ≤
@@ -1010,7 +1010,7 @@ private theorem appLE_toSpecZero_morphismOfGeneratingSections (ψ : V →ₗ[k] 
     (nvOpen (grading k V) (veroneseOfLinearMap k V L ψ) f) htop hpre
     ((Scheme.ΓSpecIso (CommRingCat.of ↥(grading k V 0))).inv z)
   have hzero := CategoryTheory.ConcreteCategory.congr_hom
-    (ΓSpecIso_inv_appLE_toSpecZero (grading k V) f.2 Nat.one_pos htop) z
+    (ΓSpecIso_inv_appLE_toSpecZero (grading k V) f.property Nat.one_pos htop) z
   rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at hzero
   rw [hzero] at hsplit
   rw [hsplit]
@@ -1023,7 +1023,7 @@ the function `r` names on `X`.** The extension of `ψ` carries the scalar `r` to
 is `1`; so the ratio of the value by `ψ(f) ^ 0` is the restriction of the function. -/
 private theorem lift_fromZeroRingHom_algebraMap (ψ : V →ₗ[k] Γ(L, ⊤)) (f : grading k V 1)
     (r : k) :
-    ((veroneseOfLinearMap k V L ψ).homogeneousRatios f.2 le_rfl).lift Nat.one_pos
+    ((veroneseOfLinearMap k V L ψ).homogeneousRatios f.property le_rfl).lift Nat.one_pos
         (HomogeneousLocalization.fromZeroRingHom (grading k V)
           (Submonoid.powers (f : SymmetricAlgebra k V)) (algebraMap k ↥(grading k V 0) r)) =
       X.presheaf.map (homOfLE (le_top :
@@ -1032,13 +1032,13 @@ private theorem lift_fromZeroRingHom_algebraMap (ψ : V →ₗ[k] Γ(L, ⊤)) (f
       = algebraMap k (SymmetricAlgebra k V) r := rfl
   have h0 : ((algebraMap k ↥(grading k V 0) r : ↥(grading k V 0)) : SymmetricAlgebra k V)
       ∈ grading k V (0 • 1) := by
-    simpa only [zero_smul] using (algebraMap k ↥(grading k V 0) r).2
+    simpa only [zero_smul] using (algebraMap k ↥(grading k V 0) r).property
   have h0' : ((algebraMap k ↥(grading k V 0) r : ↥(grading k V 0)) : SymmetricAlgebra k V)
       ∈ grading k V (0 * 1) := by
-    simpa only [Nat.zero_mul] using (algebraMap k ↥(grading k V 0) r).2
+    simpa only [Nat.zero_mul] using (algebraMap k ↥(grading k V 0) r).property
   have hmk : HomogeneousLocalization.fromZeroRingHom (grading k V)
         (Submonoid.powers (f : SymmetricAlgebra k V)) (algebraMap k ↥(grading k V 0) r)
-      = HomogeneousLocalization.Away.mk (grading k V) f.2 0 _ h0 := by
+      = HomogeneousLocalization.Away.mk (grading k V) f.property 0 _ h0 := by
     apply HomogeneousLocalization.val_injective
     rw [HomogeneousLocalization.Away.val_mk]
     change Localization.mk _ 1 = _
@@ -1053,12 +1053,12 @@ private theorem lift_fromZeroRingHom_algebraMap (ψ : V →ₗ[k] Γ(L, ⊤)) (f
       (veroneseOfLinearMap k V L ψ).toFun 0 ⟨x, hx⟩
         = Stacks.SectionProduct.globalSection X (natTensorPow L 0)
           ((psiAlg k V L ψ x) 0) := fun _ _ => rfl
-  have hpow : (veroneseOfLinearMap k V L ψ).pow f.2 0
+  have hpow : (veroneseOfLinearMap k V L ψ).pow f.property 0
       = Stacks.SectionProduct.globalSection X (natTensorPow L 0) (𝟙 (𝟙_ X.Modules)) := by
-    rw [show (veroneseOfLinearMap k V L ψ).pow f.2 0
+    rw [show (veroneseOfLinearMap k V L ψ).pow f.property 0
         = (veroneseOfLinearMap k V L ψ).toFun 0
             ⟨(f : SymmetricAlgebra k V) ^ 0,
-              Stacks.MorphismToProj.HomogeneousRatios.pow_mem f.2 0⟩ from rfl,
+              Stacks.MorphismToProj.HomogeneousRatios.pow_mem f.property 0⟩ from rfl,
       hvalue, pow_zero, map_one, hone]
   have htoFun : (veroneseOfLinearMap k V L ψ).toFun 0 ⟨_, h0'⟩
       = Stacks.SectionProduct.globalSection X (natTensorPow L 0)
@@ -1076,11 +1076,11 @@ private theorem lift_fromZeroRingHom_algebraMap (ψ : V →ₗ[k] Γ(L, ⊤)) (f
         ((Stacks.SectionRingGeometric.unitScalarEquiv X).symm (baseRingHom k X r))
         = baseRingHom k X r from
       (Stacks.SectionRingGeometric.unitScalarEquiv X).apply_symm_apply _] at h
-  rw [hmk, ((veroneseOfLinearMap k V L ψ).homogeneousRatios f.2 le_rfl).lift_mk
+  rw [hmk, ((veroneseOfLinearMap k V L ψ).homogeneousRatios f.property le_rfl).lift_mk
     Nat.one_pos 0 _ h0 ⟨_, h0'⟩ rfl]
-  change (veroneseOfLinearMap k V L ψ).ratio f.2 le_rfl 0
+  change (veroneseOfLinearMap k V L ψ).ratio f.property le_rfl 0
       ((veroneseOfLinearMap k V L ψ).toFun 0 ⟨_, h0'⟩) = _
-  refine (veroneseOfLinearMap k V L ψ).ratio_eq_of_resTop_eq f.2 le_rfl ?_
+  refine (veroneseOfLinearMap k V L ψ).ratio_eq_of_resTop_eq f.property le_rfl ?_
   rw [htoFun, hunit, hpow, resTop_smul]
 
 /-- **Stacks Project, Tag 0FCY, clause (5): `φ_{ℒ,ψ}` is a morphism over `Spec k`.** The morphism

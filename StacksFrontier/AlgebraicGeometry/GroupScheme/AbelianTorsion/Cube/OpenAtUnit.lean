@@ -131,13 +131,13 @@ theorem openAtUnitStatement : OpenAtUnitStatement A := by
   have hinj := jointlyInjective_quoMap_one f m NP s hsker (fun i => j i) (fun _ => s')
     hs'ker' (fun i => (faceToW A i).left) (fun i => faceToW_cubeSection A σ he' i) τ hK
   have hflat : ∀ U : (cubeT A σ).affineOpens,
-      (Stacks.Coherent.baseSectionHom _ f U.1).Flat ∧
-        Module.Flat Γ(cubeT A σ, U.1) Γ(NP, U.1) := fun U =>
+      (Stacks.Coherent.baseSectionHom _ f U.val).Flat ∧
+        Module.Flat Γ(cubeT A σ, U.val) Γ(NP, U.val) := fun U =>
     ⟨flat_baseSectionHom f U, flat_sections_of_isInvertible NP U⟩
   let faces := fun i => Face.ofClosedImmersion NP (j i)
   have hflatF : ∀ i, ∀ U : (faces i).F.affineOpens,
-      (Stacks.Coherent.baseSectionHom _ ((faces i).j ≫ f) U.1).Flat ∧
-        Module.Flat Γ((faces i).F, U.1) Γ((faces i).G', U.1) := fun i U => by
+      (Stacks.Coherent.baseSectionHom _ ((faces i).j ≫ f) U.val).Flat ∧
+        Module.Flat Γ((faces i).F, U.val) Γ((faces i).G', U.val) := fun i U => by
     have : Flat ((faces i).j ≫ f) := by
       change Flat (j i ≫ f)
       rw [cubeFace_base]

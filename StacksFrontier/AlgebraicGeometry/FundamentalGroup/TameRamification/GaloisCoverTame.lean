@@ -159,7 +159,7 @@ theorem natCard_algHom_eq_card_stabilizer (F : Type u) [Field F] [Algebra K F] [
     have hm : m (closedPoint F) = y := by
       change (a (.op (σ : G))).asIso.hom.left (sF (closedPoint F)) = y
       rw [hsy]
-      exact σ.2
+      exact σ.property
     obtain ⟨φ₀, htφ₀⟩ := exists_ringHom_spec_map_comp_eq U Z L v e he _ hm
     have hlin : φ₀.comp (algebraMap K L) = algebraMap K F := by
       refine ringHom_eq_of_spec_map_comp_eq U x K w hw ?_

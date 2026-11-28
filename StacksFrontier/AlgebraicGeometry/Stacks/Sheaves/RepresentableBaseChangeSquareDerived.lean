@@ -98,6 +98,18 @@ arbitrary model, `[HasDerivedCategory C]`. The identity holds for every presenta
 * [Stacks Project, Tag 0D6E](https://stacks.math.columbia.edu/tag/0D6E)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasSheafify_fibredSite_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.isGrothendieckAbelian_fibredSite_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.isGrothendieckAbelian_fibredSite_modules
+attribute [local instance]
+  AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedTopos_addCommGrpCat
+attribute [local instance]
+  AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedTopos_modules
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteColimits_abelianRestrictionFunctor
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteColimits_pushforwardModules_projectionRingedToposHom
+attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_fibredSite_addCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -219,13 +231,6 @@ open Stacks.Topos.AbelianPushforward Stacks.Cohomology.UnboundedComplexes
 /-! Size instances. Every category below is essentially small at the universe `u` of the
 schemes of the site, so Kan extensions, sheafification and the Grothendieck abelian structure
 are available on it; these are recorded as local instances. -/
-
-/- The instances `Stacks.Cohomology.SiteModules.moduleSheavesAbelian` and its two companions are
-stated for sheaves of modules in a universe of the shape `max u v r w`; at the module categories
-of this file their universe unification problems get stuck, so they are switched off here. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
 
 /- The instance `AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor` asks
 for limits of size `HasLimitsOfSize.{w, max v w}`; against the coefficient categories of this file,
@@ -767,7 +772,7 @@ instance additive_inverseImageMod : (inverseImageMod B S hS g).Additive := by
   exact Stacks.SheafOfModules.PushforwardRightExact.additive_pushforward _ _
 
 /-- The inverse image `(g')^*` of sheaves of modules preserves finite limits. -/
-instance preservesFiniteLimits_fstInverseImageMod :
+theorem preservesFiniteLimits_fstInverseImageMod :
     PreservesFiniteLimits (fstInverseImageMod B S hS f g) :=
   Stack.preservesFiniteLimits_modulePullback' B S hS
     (apexP B S hS f g) 𝒳.val.val.p (apexP_isFiberedInGroupoids B S hS f g)
@@ -775,12 +780,18 @@ instance preservesFiniteLimits_fstInverseImageMod :
     (TwoFibreProductOver.fst _ _ _ f.hom.hom.toFunctor g.hom.hom.toFunctor)
     TwoFibreProductOver.fst_comp_eq (B.baseTopology .etale) (B.baseTopology_le_topology .etale)
 
+attribute [local instance]
+  AlgebraicGeometry.Stack.RepresentableBaseChangeSquare.preservesFiniteLimits_fstInverseImageMod
+
 /-- The inverse image `g^*` of sheaves of modules preserves finite limits. -/
-instance preservesFiniteLimits_inverseImageMod :
+theorem preservesFiniteLimits_inverseImageMod :
     PreservesFiniteLimits (inverseImageMod B S hS g) :=
   Stack.preservesFiniteLimits_modulePullback' B S hS
     𝒴'.val.val.p 𝒴.val.val.p (𝒴'.val.isFiberedInGroupoids) (𝒴.val.isFiberedInGroupoids)
     g.hom.hom.toFunctor g.hom.hom.w (B.baseTopology .etale) (B.baseTopology_le_topology .etale)
+
+attribute [local instance]
+  AlgebraicGeometry.Stack.RepresentableBaseChangeSquare.preservesFiniteLimits_inverseImageMod
 
 /-- The inverse image `(g')^*` of sheaves of modules preserves finite colimits. -/
 instance preservesFiniteColimits_fstInverseImageMod :
@@ -871,41 +882,49 @@ theorem isKInjective_fstInverseImageMod (I : CochainComplex
     hl hc I _
 
 /-- The restriction `(-)|_{F'_étale}` of sheaves of modules is additive. -/
-instance additive_restrictionF'Mod : (restrictionF'Mod B S hS f g F' hF' eF').Additive :=
+theorem additive_restrictionF'Mod : (restrictionF'Mod B S hS f g F' hF' eF').Additive :=
   RingedToposHom.pushforwardModules_additive
     (Space.projectionRingedToposHom B S hS F' (apexP B S hS f g)
       (apexP_isFiberedInGroupoids B S hS f g) hF' eF')
 
+attribute [local instance]
+  AlgebraicGeometry.Stack.RepresentableBaseChangeSquare.additive_restrictionF'Mod
+
 /-- The restriction `(-)|_{G'_étale}` of sheaves of modules is additive. -/
-instance additive_restrictionG'Mod : (restrictionG'Mod B S hS G' hG' eG').Additive :=
+theorem additive_restrictionG'Mod : (restrictionG'Mod B S hS G' hG' eG').Additive :=
   RingedToposHom.pushforwardModules_additive
     (Space.projectionRingedToposHom B S hS G' 𝒴'.val.val.p (𝒴'.val.isFiberedInGroupoids) hG' eG')
 
+attribute [local instance]
+  AlgebraicGeometry.Stack.RepresentableBaseChangeSquare.additive_restrictionG'Mod
+
 /-- The restriction `(-)|_{F'_étale}` of sheaves of modules preserves finite limits. -/
-instance preservesFiniteLimits_restrictionF'Mod :
+theorem preservesFiniteLimits_restrictionF'Mod :
     PreservesFiniteLimits (restrictionF'Mod B S hS f g F' hF' eF') :=
   RingedToposHom.pushforwardModules_preservesFiniteLimits
     (Space.projectionRingedToposHom B S hS F' (apexP B S hS f g)
       (apexP_isFiberedInGroupoids B S hS f g) hF' eF')
 
+attribute [local instance]
+  AlgebraicGeometry.Stack.RepresentableBaseChangeSquare.preservesFiniteLimits_restrictionF'Mod
+
 /-- The restriction `(-)|_{G'_étale}` of sheaves of modules preserves finite limits. -/
-instance preservesFiniteLimits_restrictionG'Mod :
+theorem preservesFiniteLimits_restrictionG'Mod :
     PreservesFiniteLimits (restrictionG'Mod B S hS G' hG' eG') :=
   RingedToposHom.pushforwardModules_preservesFiniteLimits
     (Space.projectionRingedToposHom B S hS G' 𝒴'.val.val.p (𝒴'.val.isFiberedInGroupoids) hG' eG')
 
-/-- The direct image `f_*` of sheaves of modules is additive. -/
-instance additive_directImageMod : (directImageMod B S hS f).Additive :=
-  RingedToposHom.pushforwardModules_additive
-    (FibredSite.ringedToposMorphism B S hS 𝒳.val.val.p 𝒴.val.val.p (𝒳.val.isFiberedInGroupoids)
-      (𝒴.val.isFiberedInGroupoids) f.hom.hom.toFunctor
-      ((𝒴.val.isFiberedInGroupoids).isFibredOneMorphism f.hom.hom.w) .etale)
+attribute [local instance]
+  AlgebraicGeometry.Stack.RepresentableBaseChangeSquare.preservesFiniteLimits_restrictionG'Mod
 
 /-- The direct image `f'_{small,*}` of sheaves of modules is additive. -/
-instance additive_smallDirectImageMod :
+theorem additive_smallDirectImageMod :
     (smallDirectImageMod B S hS f g F' G' hF' hG' eF' eG').Additive :=
   RingedToposHom.pushforwardModules_additive
     (Space.smallEtaleRingedToposHom B S hS (inducedHom B S hS f g F' G' hF' hG' eF' eG'))
+
+attribute [local instance]
+  AlgebraicGeometry.Stack.RepresentableBaseChangeSquare.additive_smallDirectImageMod
 
 section RestrictionDerived
 

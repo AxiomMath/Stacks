@@ -47,7 +47,7 @@ invertible and every higher direct image vanishes.
 
 Cohomology `H^n(-, M)` of a sheaf of modules is the `n`-th right derived functor, in Mathlib's
 sense, of global sections of the underlying abelian sheaf,
-`AlgebraicGeometry.RingedTopos.moduleGlobalSections`.
+`AlgebraicGeometry.RingedSite.moduleGlobalSections`.
 
 ## References
 
@@ -64,7 +64,7 @@ universe u
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

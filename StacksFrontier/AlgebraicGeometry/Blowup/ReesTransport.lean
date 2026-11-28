@@ -58,7 +58,7 @@ def reesAlgebraHom (h : Ideal.map φ I = J) : reesAlgebra I →+* reesAlgebra J 
     rw [mem_reesAlgebra_iff]
     intro i
     rw [Polynomial.coeff_map, ← h, ← Ideal.map_pow]
-    exact Ideal.mem_map_of_mem _ ((mem_reesAlgebra_iff I _).mp f.2 i)⟩
+    exact Ideal.mem_map_of_mem _ ((mem_reesAlgebra_iff I _).mp f.property i)⟩
   map_one' := Subtype.ext (by simp)
   map_mul' _ _ := Subtype.ext (by simp)
   map_zero' := Subtype.ext (by simp)

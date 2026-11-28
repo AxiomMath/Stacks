@@ -506,10 +506,11 @@ annihilation hypothesis.  This is the one step in the construction of the first 
 Stacks 05ZA at which the ideal is used. -/
 noncomputable def submoduleDerivationHom
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    {A : Sheaf (SmallEtale.topology B S hS X.1) CommRingCat.{u}}
+    {A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}}
     {φ : A ⟶ (smallEtaleRingedTopos B S hS X).O}
-    (N : Modules.{u, u} B S hS X.1 X.2) (D : PresheafOfModulesOfCommRing.Derivation' N.val φ.hom)
-    (hann : ∀ (U : (SmallEtale B S hS X.1)ᵒᵖ)
+    (N : Modules.{u, u} B S hS X.obj X.property) (D : PresheafOfModulesOfCommRing.Derivation'
+        N.val φ.hom)
+    (hann : ∀ (U : (SmallEtale B S hS X.obj)ᵒᵖ)
       (a : ToType ((structureRingSheaf B S hS X).obj.obj U)),
       a ∈ I.obj U →
         letI : Module ((structureRingSheaf B S hS X).obj.obj U) (N.val.obj U) :=
@@ -521,11 +522,11 @@ noncomputable def submoduleDerivationHom
       naturality := by
         intro U V g
         ext x
-        exact D.d_map g x.1 }
+        exact D.d_map g x.val }
     (by
       intro U r m
-      refine (D.d_mul r m.1).trans (Eq.trans
-        (congrArg (HAdd.hAdd _) (hann U m.1 m.2 (D.d r))) (add_zero _)))
+      refine (D.d_mul r m.val).trans (Eq.trans
+        (congrArg (HAdd.hAdd _) (hann U m.val m.property (D.d r))) (add_zero _)))
 
 /-- **The restriction of a derivation to a defining ideal sheaf.**  Let `Z` be a closed subspace
 of an algebraic space `X` with defining ideal sheaf `𝓘 ⊆ 𝒪_X`, and let `D` be a derivation of
@@ -536,30 +537,32 @@ A derivation is additive and commutes with restriction, so the only thing to che
 and the Leibniz rule gives `D(ra) = r·D(a) + a·D(r)` with the second summand killed by the
 annihilation hypothesis.  This is the one step in the construction of the first arrow of
 Stacks 05ZA at which the ideal is used. -/
-noncomputable def conormalSequenceIdealHom (Z : ClosedSubspaces B S hS X.1)
-    {A : Sheaf (SmallEtale.topology B S hS X.1) CommRingCat.{u}}
+noncomputable def conormalSequenceIdealHom (Z : ClosedSubspaces B S hS X.obj)
+    {A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}}
     {φ : A ⟶ (smallEtaleRingedTopos B S hS X).O}
-    (N : Modules.{u, u} B S hS X.1 X.2) (D : PresheafOfModulesOfCommRing.Derivation' N.val φ.hom)
-    (hann : ∀ (U : (SmallEtale B S hS X.1)ᵒᵖ)
+    (N : Modules.{u, u} B S hS X.obj X.property) (D : PresheafOfModulesOfCommRing.Derivation'
+        N.val φ.hom)
+    (hann : ∀ (U : (SmallEtale B S hS X.obj)ᵒᵖ)
       (a : (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.1 X.2).O).obj.obj U),
+        (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj U),
       a ∈ definingIdealAt B S hS X Z U → ∀ m : N.val.obj U, a • m = 0) :
     (definingIdealSheaf B S hS X Z).toSheafOfModules ⟶ N :=
   submoduleDerivationHom B S hS (definingIdealSheaf B S hS X Z) N D hann
 
 /-- The value of `AlgebraicGeometry.Space.conormalSequenceIdealHom` on a section of the defining
 ideal sheaf is the value of the derivation on that section, read in `𝒪_X`. -/
-theorem conormalSequenceIdealHom_val_app_apply (Z : ClosedSubspaces B S hS X.1)
-    {A : Sheaf (SmallEtale.topology B S hS X.1) CommRingCat.{u}}
+theorem conormalSequenceIdealHom_val_app_apply (Z : ClosedSubspaces B S hS X.obj)
+    {A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}}
     {φ : A ⟶ (smallEtaleRingedTopos B S hS X).O}
-    (N : Modules.{u, u} B S hS X.1 X.2) (D : PresheafOfModulesOfCommRing.Derivation' N.val φ.hom)
-    (hann : ∀ (U : (SmallEtale B S hS X.1)ᵒᵖ)
+    (N : Modules.{u, u} B S hS X.obj X.property) (D : PresheafOfModulesOfCommRing.Derivation'
+        N.val φ.hom)
+    (hann : ∀ (U : (SmallEtale B S hS X.obj)ᵒᵖ)
       (a : (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS X.1 X.2).O).obj.obj U),
+        (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj U),
       a ∈ definingIdealAt B S hS X Z U → ∀ m : N.val.obj U, a • m = 0)
-    (U : (SmallEtale B S hS X.1)ᵒᵖ)
+    (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (x : (definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
-    ((conormalSequenceIdealHom B S hS Z N D hann).val.app U).hom x = D.d x.1 :=
+    ((conormalSequenceIdealHom B S hS Z N D hann).val.app U).hom x = D.d x.val :=
   rfl
 
 /-- **Stacks 04CJ, part (3), in the form the first arrow of Stacks 05ZA consumes.**  A section of
@@ -574,10 +577,10 @@ statement as `AlgebraicGeometry.Space.annihilatedByKerIdeal_modulePushforward`, 
 one-line proof, restated here against the ideal sheaf rather than
 `CategoryTheory.SheafOfModules.kerIdeal`: that declaration's module cannot be imported here, for
 the reason the implementation notes of this file record. -/
-theorem definingIdealAt_smul_modulePushforward_eq_zero (Z : ClosedSubspaces B S hS X.1)
-    (G : Modules.{u, u} B S hS Z.1.toFunctor Z.2.1) (U : (SmallEtale B S hS X.1)ᵒᵖ)
+theorem definingIdealAt_smul_modulePushforward_eq_zero (Z : ClosedSubspaces B S hS X.obj)
+    (G : Modules.{u, u} B S hS Z.val.toFunctor Z.property.1) (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (a : (Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS X.1 X.2).O).obj.obj U)
+      (smallEtaleRingedSite B S hS X.obj X.property).O).obj.obj U)
     (ha : a ∈ definingIdealAt B S hS X Z U)
     (m : ((modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj G).val.obj U) :
     a • m = 0 :=
@@ -605,7 +608,7 @@ concrete small étale ringed topoi that comparison does not fit in the default h
 of two applications of one constant, with the ambient module categories never entered. -/
 noncomputable def submoduleTranspose (f : X' ⟶ X)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (M : Modules.{u, u} B S hS X'.1 X'.2)
+    (M : Modules.{u, u} B S hS X'.obj X'.property)
     (u : I.toSheafOfModules ⟶ (modulePushforward B S hS f).obj M) :
     (modulePullback B S hS f).obj I.toSheafOfModules ⟶ M :=
   ((modulePullbackAdjunction B S hS f).homEquiv I.toSheafOfModules M).symm u
@@ -614,7 +617,7 @@ noncomputable def submoduleTranspose (f : X' ⟶ X)
 back along `f^* ⊣ f_*` returns the morphism out of the sheaf of ideals. -/
 theorem homEquiv_submoduleTranspose (f : X' ⟶ X)
     (I : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (M : Modules.{u, u} B S hS X'.1 X'.2)
+    (M : Modules.{u, u} B S hS X'.obj X'.property)
     (u : I.toSheafOfModules ⟶ (modulePushforward B S hS f).obj M) :
     ((modulePullbackAdjunction B S hS f).homEquiv I.toSheafOfModules M)
         (submoduleTranspose B S hS f I M u) = u :=
@@ -658,7 +661,7 @@ of Stacks 03LU, that is, `AlgebraicGeometry.Space.pullbackUnitDerivation` at `i`
 It is a derivation and not a morphism of `𝒪_X`-modules; what makes the first arrow exist is that
 its restriction to the defining ideal sheaf *is* a morphism of `𝒪_X`-modules, by
 `AlgebraicGeometry.Space.conormalSequenceIdealHom`. -/
-noncomputable def conormalSequenceUnitDerivation (Z : ClosedSubspaces B S hS X.1) (b : X ⟶ Bb) :
+noncomputable def conormalSequenceUnitDerivation (Z : ClosedSubspaces B S hS X.obj) (b : X ⟶ Bb) :
     PresheafOfModulesOfCommRing.Derivation'
       ((modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj
         ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
@@ -669,7 +672,7 @@ noncomputable def conormalSequenceUnitDerivation (Z : ClosedSubspaces B S hS X.1
 /-- **The adjoint form of the first arrow of Stacks 05ZA**: the morphism of `𝒪_X`-modules
 `𝓘 ⟶ i_*i^*Ω_{X/B}` obtained by restricting
 `AlgebraicGeometry.Space.conormalSequenceUnitDerivation` to the defining ideal sheaf of `Z`. -/
-noncomputable def conormalSequenceIdealDifferential (Z : ClosedSubspaces B S hS X.1)
+noncomputable def conormalSequenceIdealDifferential (Z : ClosedSubspaces B S hS X.obj)
     (b : X ⟶ Bb) :
     (definingIdealSheaf B S hS X Z).toSheafOfModules ⟶
       (modulePushforward B S hS (subspaceInclusion B S hS X Z)).obj
@@ -689,11 +692,11 @@ determines the arrow. -/
 @[stacks 05ZA "the first arrow is induced by `d_{X/B}`: the transpose of the first arrow across \
 `i^* ⊣ i_*` carries a section of the defining ideal sheaf to the universal differential of that \
 section, followed by the unit"]
-theorem conormalSequenceIdealDifferential_val_app_apply (Z : ClosedSubspaces B S hS X.1)
-    (b : X ⟶ Bb) (U : (SmallEtale B S hS X.1)ᵒᵖ)
+theorem conormalSequenceIdealDifferential_val_app_apply (Z : ClosedSubspaces B S hS X.obj)
+    (b : X ⟶ Bb) (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (x : (definingIdealSheaf B S hS X Z).toSheafOfModules.val.obj U) :
     ((conormalSequenceIdealDifferential B S hS Z b).val.app U).hom x =
-      (conormalSequenceUnitDerivation B S hS Z b).d x.1 :=
+      (conormalSequenceUnitDerivation B S hS Z b).d x.val :=
   rfl
 
 /-- **The first arrow of Stacks 05ZA, written out of `i^*𝓘`.**  The transpose across the
@@ -709,7 +712,7 @@ of sheaves of modules, which does not fit in the default heartbeat budget.
 The transposition is taken through `AlgebraicGeometry.Space.submoduleTranspose`, which is that
 transposition at an arbitrary sheaf of ideals; the implementation notes of that definition say
 why it is named here rather than written out. -/
-noncomputable def conormalSequenceIdealPullbackMap (Z : ClosedSubspaces B S hS X.1)
+noncomputable def conormalSequenceIdealPullbackMap (Z : ClosedSubspaces B S hS X.obj)
     (b : X ⟶ Bb) :
     (modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
         (definingIdealSheaf B S hS X Z).toSheafOfModules ⟶
@@ -732,7 +735,7 @@ source read as the conormal module, which it is by
 @[stacks 05ZA "the canonical first arrow `𝒞_{Z/X} ⟶ i^*Ω_{X/B}` induced by `d_{X/B}`, at a \
 subspace inclusion.  The same arrow at an arbitrary immersion is \
 `conormalSequenceFirstMapOfImmersion`"]
-noncomputable def conormalSequenceFirstMap (Z : ClosedSubspaces B S hS X.1) (b : X ⟶ Bb) :
+noncomputable def conormalSequenceFirstMap (Z : ClosedSubspaces B S hS X.obj) (b : X ⟶ Bb) :
     conormalModule B S hS X Z ⟶
       (modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
         (sheafOfDifferentials B S hS b) :=

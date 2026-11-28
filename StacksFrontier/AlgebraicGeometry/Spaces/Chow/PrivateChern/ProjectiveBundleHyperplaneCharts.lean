@@ -177,7 +177,7 @@ theorem exists_affine_etale_chart_hyperplaneChain [E.IsQuasicoherentOnSite] (d :
   have hrange : Set.range (W.ι ≫ 𝒯.map a) ⊆ Set.range V0.ι := by
     rintro _ ⟨x, rfl⟩
     rw [Scheme.Opens.range_ι]
-    exact hWle x.2
+    exact hWle x.property
   let w0 : W.toScheme ⟶ V0.toScheme := IsOpenImmersion.lift V0.ι (W.ι ≫ 𝒯.map a) hrange
   have hw0 : w0 ≫ V0.ι = W.ι ≫ 𝒯.map a := IsOpenImmersion.lift_fac _ _ _
   have hbot : yoneda.map (j ≫ a) ≫ U0.obj.hom = g ≫ f := by

@@ -88,8 +88,6 @@ end Stacks.AlmostBlowUp
 
 namespace AlgebraicGeometry.BigHOver
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {B : BigHSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}

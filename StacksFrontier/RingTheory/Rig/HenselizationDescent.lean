@@ -176,7 +176,8 @@ public theorem isHausdorff_map_algebraMap_henselization (R : Type u) [CommRing R
     IsHausdorff (I.map (algebraMap R (henselization R I : Type u)))
       (henselization R I : Type u) := by
   have := isNoetherianRing_henselization R I
-  exact IsHausdorff.of_le_jacobson _ _ (henselianPair_henselization R I).le_jacobson
+  exact IsHausdorff.of_le_jacobson _ _
+    ((henselianPair_henselization R I).le_jacobson.trans_eq Ideal.jacobson_bot)
 
 namespace Rig
 
@@ -389,7 +390,7 @@ private theorem cotangent_annihilated_of_adicCompletion_section
     Module.Finite.of_surjective J.toCotangent J.toCotangent_surjective
   have : Module.Finite S J.cotangentIdeal := Module.Finite.equiv J.cotangentEquivIdeal
   have : IsHausdorff K J.cotangentIdeal :=
-    IsHausdorff.of_le_jacobson K _ (@IsAdicComplete.le_jacobson_bot S _ K hcomplete)
+    IsHausdorff.of_le_jacobson K _ (@IsAdicComplete.le_jacobson S _ K hcomplete)
   have : IsHausdorff I J.cotangentIdeal :=
     (IsHausdorff.map_algebraMap_iff (S := S)).mp inferInstance
   refine le_antisymm (Submodule.smul_le.mpr fun a ha m _ => ?_) bot_le
@@ -632,7 +633,7 @@ private theorem unique_formallyUnramified_map_of_quotient
     {R : Type u} {S : Type*} {B : Type v}
     [CommRing R] [CommRing S] [CommRing B] [Algebra R S]
     [Algebra.FormallyUnramified R S] [Algebra.EssFiniteType R S]
-    [Algebra R B] (K : Ideal B) (hK : K ≤ (⊥ : Ideal B).jacobson)
+    [Algebra R B] (K : Ideal B) (hK : K ≤ Ring.jacobson B)
     (f g : S →ₐ[R] B)
     (hfg : (Ideal.Quotient.mkₐ R K).comp f = (Ideal.Quotient.mkₐ R K).comp g) : f = g := by
   let θ : S ⊗[R] S →ₐ[R] B :=
@@ -655,7 +656,7 @@ private theorem unique_formallyUnramified_map_of_quotient
       apply (Ideal.Quotient.eq_zero_iff_mem).mp
       change q (θ e - 1) = 0
       simp [hq]
-    exact Ideal.isUnit_of_sub_one_mem_jacobson_bot _ (hK hm)
+    exact Ideal.isUnit_of_sub_one_mem_jacobson _ (hK hm)
   refine AlgHom.ext fun x => ?_
   have heq := congrArg θ
     (Algebra.FormallyUnramified.one_tmul_mul_elem (R := R) (S := S) x)
@@ -745,7 +746,7 @@ private theorem exists_etale_algHom_henselization_of_adicCompletion
   have hker : RingHom.ker (AdicCompletion.evalOneₐ I).toRingHom = L :=
     AdicCompletion.ker_evalOneₐ_eq_map I hI
   refine ⟨k, ?_⟩
-  apply unique_formallyUnramified_map_of_quotient L (IsAdicComplete.le_jacobson_bot L)
+  apply unique_formallyUnramified_map_of_quotient L (IsAdicComplete.le_jacobson L)
   ext s
   apply Ideal.Quotient.eq.mpr
   have heval : AdicCompletion.evalOneₐ I (α (k s) - f s) = 0 := by
@@ -774,8 +775,8 @@ public theorem isUnit_algHom_of_sub_one_mem_map
     {R : Type u} {D : Type v} {T : Type w} [CommRing R] [CommRing D] [CommRing T]
     [Algebra R D] [Algebra R T] (I : Ideal R) [IsAdicComplete (I.map (algebraMap R T)) T]
     (δ : D →ₐ[R] T) {g : D} (hg : g - 1 ∈ I.map (algebraMap R D)) : IsUnit (δ g) := by
-  apply Ideal.isUnit_of_sub_one_mem_jacobson_bot
-  apply IsAdicComplete.le_jacobson_bot (I.map (algebraMap R T))
+  apply Ideal.isUnit_of_sub_one_mem_jacobson
+  apply IsAdicComplete.le_jacobson (I.map (algebraMap R T))
   have hm := Ideal.mem_map_of_mem δ.toRingHom hg
   rw [map_map_algebraMap_algHom] at hm
   change δ (g - 1) ∈ _ at hm

@@ -98,13 +98,13 @@ variable {X Y X' Y' : AlgebraicSpaces B S hS} {f : X ⟶ Y} {g : Y' ⟶ Y} {f' :
 /-- The base-changed chart `V ×_Y X` of an étale chart `V` of `Y` along a representable `f`, as
 a chart diagram over `f`. -/
 abbrev smallBaseChangeDiagram (f : X ⟶ Y) (hrep : yoneda.relativelyRepresentable f.hom)
-    (V : SmallEtale B S hS Y.1) : ChartDiagram B S hS X.1 Y.1 f.hom :=
-  ⟨(smallBaseChange B S hS f hrep).obj V, V, hrep.snd V.1.hom, hrep.w V.1.hom⟩
+    (V : SmallEtale B S hS Y.obj) : ChartDiagram B S hS X.obj Y.obj f.hom :=
+  ⟨(smallBaseChange B S hS f hrep).obj V, V, hrep.snd V.obj.hom, hrep.w V.obj.hom⟩
 
 /-- The cartesian form of the base-changed chart diagram is the comparison isomorphism of the two
 base changes. -/
 theorem chartLift_smallBaseChangeDiagram (f : X ⟶ Y)
-    (hrep : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.1) :
+    (hrep : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj) :
     (smallBaseChangeComparisonIso B S hS f hrep V).hom =
       chartLift B S hS f (smallBaseChangeDiagram f hrep V) :=
   chartLift_eq B S hS f (smallBaseChangeDiagram f hrep V) _
@@ -112,7 +112,7 @@ theorem chartLift_smallBaseChangeDiagram (f : X ⟶ Y)
 
 /-- The cartesian form of the base-changed chart diagram is surjective. -/
 theorem isSurjective_chartLift_smallBaseChangeDiagram (f : X ⟶ Y)
-    (hrep : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.1) :
+    (hrep : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj) :
     IsSurjective B S hS ((SpacesEtale.toSpaces B S hS X).map
       (chartLift B S hS f (smallBaseChangeDiagram f hrep V))).hom := by
   rw [← chartLift_smallBaseChangeDiagram f hrep V]
@@ -128,8 +128,8 @@ theorem isSurjective_chartLift_smallBaseChangeDiagram (f : X ⟶ Y)
 base-changed chart `V ×_Y X`, for a representable `f`**: the projection to that chart is
 bijective. -/
 theorem bijective_modulePushforwardCounitApp_smallBaseChangeDiagram (f : X ⟶ Y)
-    (hrep : yoneda.relativelyRepresentable f.hom) (F : Modules.{u, u} B S hS X.1 X.2)
-    (V : SmallEtale B S hS Y.1) :
+    (hrep : yoneda.relativelyRepresentable f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
+    (V : SmallEtale B S hS Y.obj) :
     Function.Bijective
       (modulePushforwardCounitApp B S hS f F (smallBaseChangeDiagram f hrep V)) := by
   have hc := isSurjective_chartLift_smallBaseChangeDiagram f hrep V
@@ -154,7 +154,7 @@ theorem bijective_modulePushforwardCounitApp_smallBaseChangeDiagram (f : X ⟶ Y
 spelling `AlgebraicGeometry.Space.moduleBaseChangeApp` whose type applies the inverse and direct
 images one after the other, is an isomorphism. -/
 theorem isIso_moduleBaseChangeApp_of_isAffineHom (sq : IsPullback g' f' f g)
-    (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.1 X.2)
+    (hf : IsAffineHom B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
     (hF : F.IsQuasicoherentOnSite) :
     IsIso (moduleBaseChangeApp f f' sq.w F) :=
   isIso_moduleBaseChangeMap_app_of_isAffineHom sq hf F hF
@@ -163,7 +163,7 @@ theorem isIso_moduleBaseChangeApp_of_isAffineHom (sq : IsPullback g' f' f g)
 `g^*f_*F ⟶ f'_*(g')^*F` of a cartesian square with `f` affine, made invertible by
 `AlgebraicGeometry.Space.isIso_moduleBaseChangeMap_app_of_isAffineHom`. -/
 def moduleAffineBaseChangeIso (sq : IsPullback g' f' f g) (hf : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.1 X.2) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
     (modulePullback B S hS g).obj ((modulePushforward B S hS f).obj F) ≅
       (modulePushforward B S hS f').obj ((modulePullback B S hS g').obj F) :=
   @asIso _ _ _ _ (moduleBaseChangeApp f f' sq.w F)
@@ -172,7 +172,7 @@ def moduleAffineBaseChangeIso (sq : IsPullback g' f' f g) (hf : IsAffineHom B S 
 /-- The forward map of `AlgebraicGeometry.Space.moduleAffineBaseChangeIso` is the base change
 map. -/
 theorem moduleAffineBaseChangeIso_hom (sq : IsPullback g' f' f g) (hf : IsAffineHom B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.1 X.2) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
     (moduleAffineBaseChangeIso sq hf F hF).hom = moduleBaseChangeApp f f' sq.w F :=
   @asIso_hom _ _ _ _ _ (isIso_moduleBaseChangeApp_of_isAffineHom sq hf F hF)
 

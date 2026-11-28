@@ -183,10 +183,10 @@ theorem finite_of_isClosed_disjoint_genericPoints {Y : Scheme.{u}}
     obtain ⟨Z, hZ, hηZ⟩ := Set.mem_sUnion.mp
       (show η ∈ ⋃₀ irreducibleComponents (Y : Type u) by
         rw [sUnion_irreducibleComponents]; exact Set.mem_univ η)
-    have hξη : (genericPoints.ofComponent (α := (Y : Type u)) ⟨Z, hZ⟩).1 ⤳ η :=
+    have hξη : (genericPoints.ofComponent (α := (Y : Type u)) ⟨Z, hZ⟩).val ⤳ η :=
       (genericPoints.isGenericPoint_ofComponent (α := (Y : Type u)) ⟨Z, hZ⟩).specializes hηZ
-    have hξηne : (genericPoints.ofComponent (α := (Y : Type u)) ⟨Z, hZ⟩).1 ≠ η := fun heq =>
-      hηNotGen (heq ▸ (genericPoints.ofComponent (α := (Y : Type u)) ⟨Z, hZ⟩).2)
+    have hξηne : (genericPoints.ofComponent (α := (Y : Type u)) ⟨Z, hZ⟩).val ≠ η := fun heq =>
+      hηNotGen (heq ▸ (genericPoints.ofComponent (α := (Y : Type u)) ⟨Z, hZ⟩).property)
     have htEq : t = {η} :=
       Set.Subset.antisymm
         (fun x hx => Set.mem_singleton_iff.mpr (by
@@ -240,7 +240,7 @@ theorem exists_affineOpen_cover_avoiding_of_topologicalKrullDim_le_one
       (hEfin.union hgen)
   have hEU₂' : E ⊆ (U₂ : Set X) := fun x hx => hEU₂ (Set.mem_union_left _ hx)
   have hCfin : ((U₂ : Set X)ᶜ).Finite :=
-    finite_of_isClosed_disjoint_genericPoints hdim U₂.2.isClosed_compl
+    finite_of_isClosed_disjoint_genericPoints hdim U₂.is_open'.isClosed_compl
       (Set.disjoint_left.mpr fun x hx hgx => hx (hEU₂ (Set.mem_union_right _ hgx)))
   obtain ⟨U₁, hU₁, hCU₁, hU₁E⟩ :=
     Stacks.AmpleAffineAvoidance.exists_affineOpen_containing_finite_le_of_ample L hL hCfin
@@ -389,7 +389,7 @@ private theorem smooth_ι_comp_of_le_smoothLocus {X Y : Scheme.{u}} (f : X ⟶ Y
     Smooth (U.ι ≫ f) := by
   refine Scheme.Hom.smoothLocus_eq_top_iff.mp ?_
   rw [← Scheme.Hom.preimage_smoothLocus_eq U.ι f]
-  exact eq_top_iff.mpr fun x _ => hU x.2
+  exact eq_top_iff.mpr fun x _ => hU x.property
 
 /-- **The proof of [Stacks, Tag 0DZQ] from four inputs.** Let `X` be a scheme over a field `k`
 which is separated and of finite type over `k`, of dimension at most one, a local complete
@@ -424,7 +424,7 @@ theorem isSmooth_baseProjection_schemeDeformationCategoryProjection {Λ k : Type
   -- The two-chart cover, around the non-smooth locus.
   obtain ⟨U₁, U₂, hU₁, hU₂, hcover, -, hdisj⟩ :=
     exists_affineOpen_cover_avoiding_of_topologicalKrullDim_le_one h09NZ X.hom hdim hfinite
-      X.hom.smoothLocus.2.isClosed_compl
+      X.hom.smoothLocus.is_open'.isClosed_compl
   have hU₁sm : U₁ ≤ X.hom.smoothLocus := fun x hx =>
     not_not.mp (Set.disjoint_right.mp hdisj hx)
   -- The intersection of two affine opens of a separated scheme is affine.

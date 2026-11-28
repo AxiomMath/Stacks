@@ -27,8 +27,7 @@ open Stacks.SheafOfModules.Tensor (sheafTensor)
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace AlgebraicGeometry.SheafOfModules
 
@@ -413,9 +412,8 @@ theorem multiplicationInt_gradedPieceWedge_shift (a b : ℕ) :
   refine IsEqToHomSandwich.eq (f := exteriorProductComponent B a b) ?_ ?_
   · refine IsEqToHomSandwich.pre (exists_eqToHom_app (exists_eqToHom_map _ ⟨_, rfl⟩) _) ?_
     refine IsEqToHomSandwich.pre (exists_eqToHom_map _ ⟨_, rfl⟩) ?_
-    refine IsEqToHomSandwich.assoc_post ?_ (by exact ⟨_, rfl⟩)
-    refine IsEqToHomSandwich.assoc_post ?_ (by exact ⟨_, rfl⟩)
-    refine IsEqToHomSandwich.assoc_post ?_ (by exact exists_eqToHom_singleObjXSelf_inv _ _)
+    refine IsEqToHomSandwich.assoc_post ?_ (exists_eqToHom_comp ⟨_, rfl⟩ ⟨_, rfl⟩)
+    refine IsEqToHomSandwich.assoc_post ?_ (exists_eqToHom_singleObjXSelf_inv _ _)
     refine IsEqToHomSandwich.of_eq hL ?_
     refine IsEqToHomSandwich.pre (exists_eqToHom_map _ (exists_eqToHom_singleObjXSelf_hom _ _)) ?_
     refine IsEqToHomSandwich.pre (exists_eqToHom_app
@@ -424,8 +422,7 @@ theorem multiplicationInt_gradedPieceWedge_shift (a b : ℕ) :
   · refine IsEqToHomSandwich.pre ⟨_, rfl⟩ ?_
     refine IsEqToHomSandwich.pre (exists_eqToHom_app (exists_eqToHom_map _ ⟨_, rfl⟩) _) ?_
     refine IsEqToHomSandwich.pre (exists_eqToHom_map _ ⟨_, rfl⟩) ?_
-    refine IsEqToHomSandwich.assoc_post ?_ (by exact ⟨_, rfl⟩)
-    refine IsEqToHomSandwich.assoc_post ?_ (by exact ⟨_, rfl⟩)
+    refine IsEqToHomSandwich.assoc_post ?_ (exists_eqToHom_comp ⟨_, rfl⟩ ⟨_, rfl⟩)
     refine IsEqToHomSandwich.of_eq (congrArg (_ ≫ ·) (HomologicalComplex.mkHomToSingle_f _ _)) ?_
     refine IsEqToHomSandwich.assoc_post ?_ (exists_eqToHom_singleObjXSelf_inv _ _)
     refine IsEqToHomSandwich.of_eq hR ?_

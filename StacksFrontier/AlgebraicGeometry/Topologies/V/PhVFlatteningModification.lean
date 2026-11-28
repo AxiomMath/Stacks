@@ -316,7 +316,7 @@ theorem hasFlatFppfModification_of_flat_strictTransformMap_sigmaDesc
   set W : K → X'.Opens := fun κ ↦ s ⁻¹ᵁ (Sigma.ι A κ).opensRange with hW
   have hrange : ∀ κ, Set.range ((W κ).ι ≫ s).base ⊆ Set.range (Sigma.ι A κ).base := by
     rintro κ _ ⟨x, rfl⟩
-    exact x.2
+    exact x.property
   set d : ∀ κ, (W κ).toScheme ⟶ A κ := fun κ ↦
     IsOpenImmersion.lift (Sigma.ι A κ) ((W κ).ι ≫ s) (hrange κ) with hd
   have hdfac : ∀ κ, d κ ≫ Sigma.ι A κ = (W κ).ι ≫ s := fun κ ↦

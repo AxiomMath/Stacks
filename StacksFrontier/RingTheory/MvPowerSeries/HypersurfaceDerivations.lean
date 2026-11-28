@@ -336,18 +336,15 @@ private noncomputable def hypersurfaceJacobianKernelDerivation {k : Type w} [Fie
       change Ideal.Quotient.mk I (a * x) = Ideal.Quotient.mk I a * Ideal.Quotient.mk I x
       exact map_mul (Ideal.Quotient.mk I) a x }
   let D : Derivation k R P := ∑ i : Fin n,
-    v.1 i • (π.compDer (MvPowerSeries.pderiv (R := k) i))
+    v.val i • (π.compDer (MvPowerSeries.pderiv (R := k) i))
   have hDformula (g : R) : D g =
-      ∑ i : Fin n, v.1 i * Ideal.Quotient.mk I (MvPowerSeries.pderiv (R := k) i g) := by
-    change Derivation.coeFnAddMonoidHom
-      (∑ i : Fin n, v.1 i • (π.compDer (MvPowerSeries.pderiv (R := k) i))) g = _
-    rw [map_sum]
-    simp [Derivation.coeFnAddMonoidHom,
-      Derivation.coe_comp, π]
+      ∑ i : Fin n, v.val i * Ideal.Quotient.mk I (MvPowerSeries.pderiv (R := k) i g) := by
+    change (∑ i : Fin n, v.val i • (π.compDer (MvPowerSeries.pderiv (R := k) i))) g = _
+    simp [Derivation.coe_comp, π]
   have hDf : D f = 0 := by
     rw [hDformula]
-    change hypersurfaceJacobianMap n f v.1 = 0
-    exact v.2
+    change hypersurfaceJacobianMap n f v.val = 0
+    exact v.property
   let I' : Submodule k R := I.restrictScalars k
   have hI : I' ≤ D.toLinearMap.ker := by
     intro x hx
@@ -379,7 +376,7 @@ private theorem hypersurfaceJacobianKernelDerivation_apply_mk {k : Type w} [Fiel
     (g : MvPowerSeries (Fin n) k) :
     hypersurfaceJacobianKernelDerivation n f v
       (Ideal.Quotient.mk (Ideal.span {f}) g) =
-      ∑ i : Fin n, v.1 i * Ideal.Quotient.mk (Ideal.span {f})
+      ∑ i : Fin n, v.val i * Ideal.Quotient.mk (Ideal.span {f})
         (MvPowerSeries.pderiv (R := k) i g) := by
   classical
   let R := MvPowerSeries (Fin n) k
@@ -397,16 +394,15 @@ private theorem hypersurfaceJacobianKernelDerivation_apply_mk {k : Type w} [Fiel
   change ((Submodule.restrictScalars k I).liftQ _ _)
     (Submodule.Quotient.mk g) = _
   rw [Submodule.liftQ_apply]
-  change Derivation.coeFnAddMonoidHom
-    (∑ i : Fin n, v.1 i • (π.compDer (MvPowerSeries.pderiv (R := k) i))) g = _
-  rw [map_sum, Fintype.sum_apply]
+  change (∑ i : Fin n, v.val i • (π.compDer (MvPowerSeries.pderiv (R := k) i))) g = _
+  rw [sum_apply]
   rfl
 
 private theorem hypersurfaceJacobianKernelDerivation_apply_X {k : Type w} [Field k]
     (n : ℕ) (f : MvPowerSeries (Fin n) k) (v : hypersurfaceJacobianKernel n f)
     (i : Fin n) :
     hypersurfaceJacobianKernelDerivation n f v
-      (Ideal.Quotient.mk (Ideal.span {f}) (MvPowerSeries.X i)) = v.1 i := by
+      (Ideal.Quotient.mk (Ideal.span {f}) (MvPowerSeries.X i)) = v.val i := by
   classical
   rw [hypersurfaceJacobianKernelDerivation_apply_mk]
   rw [Finset.sum_eq_single i]
@@ -431,7 +427,7 @@ private noncomputable def hypersurfaceJacobianKernelToDerivation {k : Type w} [F
       (hypersurfaceJacobianKernelDerivation n f v +
         hypersurfaceJacobianKernelDerivation n f w)
         (Ideal.Quotient.mk (Ideal.span {f}) g)
-    rw [hypersurfaceJacobianKernelDerivation_apply_mk, Derivation.add_apply,
+    rw [hypersurfaceJacobianKernelDerivation_apply_mk, add_apply,
       hypersurfaceJacobianKernelDerivation_apply_mk,
       hypersurfaceJacobianKernelDerivation_apply_mk]
     simp [Finset.sum_add_distrib, add_mul]
@@ -444,7 +440,7 @@ private noncomputable def hypersurfaceJacobianKernelToDerivation {k : Type w} [F
         (Ideal.Quotient.mk (Ideal.span {f}) g) =
       (c • hypersurfaceJacobianKernelDerivation n f v)
         (Ideal.Quotient.mk (Ideal.span {f}) g)
-    rw [hypersurfaceJacobianKernelDerivation_apply_mk, Derivation.smul_apply,
+    rw [hypersurfaceJacobianKernelDerivation_apply_mk, smul_apply,
       hypersurfaceJacobianKernelDerivation_apply_mk]
     rw [Finset.smul_sum]
     apply Finset.sum_congr rfl
@@ -529,7 +525,7 @@ private theorem exists_hypersurfaceJacobianKernel_nonzero_at_prime
     [q.IsPrime] :
     ∃ v : hypersurfaceJacobianKernel n f, ∃ j : Fin n,
       algebraMap (MvPowerSeries (Fin n) k ⧸ Ideal.span {f})
-        (Localization.AtPrime q) (v.1 j) ≠ 0 := by
+        (Localization.AtPrime q) (v.val j) ≠ 0 := by
   let P := MvPowerSeries (Fin n) k ⧸ Ideal.span {f}
   let a : Fin n → P := fun i =>
     Ideal.Quotient.mk (Ideal.span {f}) (MvPowerSeries.pderiv (R := k) i f)
@@ -553,7 +549,7 @@ private theorem polynomial_aeval_isUnit_at_nonmaximalPrime
       IsUnit (algebraMap P A (Polynomial.aeval x p)) := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
         intro p hdeg hp
         let c := p.coeff 0
         have hform : p = Polynomial.X * p.divX + Polynomial.C c := by

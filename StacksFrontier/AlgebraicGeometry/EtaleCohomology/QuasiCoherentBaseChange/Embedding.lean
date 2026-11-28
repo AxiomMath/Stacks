@@ -115,11 +115,11 @@ theorem exists_fin_affineCover (X : Scheme.{u}) [CompactSpace X] :
     ∃ (n : ℕ) (U : Fin n → X.affineOpens), ∀ x : X, ∃ i, x ∈ (U i : X.Opens) := by
   classical
   obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun V : X.affineOpens => (V : Set X))
-    (fun V => V.1.isOpen) (fun x _ => by
+    (fun V => V.val.isOpen) (fun x _ => by
       obtain ⟨V, hV, hx, -⟩ := (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens)
         (show x ∈ (⊤ : X.Opens) from trivial)
       exact Set.mem_iUnion.2 ⟨⟨V, hV⟩, hx⟩)
-  refine ⟨t.card, fun k => (t.equivFin.symm k).1, fun x => ?_⟩
+  refine ⟨t.card, fun k => (t.equivFin.symm k).val, fun x => ?_⟩
   obtain ⟨V, hV, hx⟩ := Set.mem_iUnion₂.1 (ht (Set.mem_univ x))
   exact ⟨t.equivFin ⟨V, hV⟩, by simpa using hx⟩
 

@@ -115,6 +115,10 @@ above the universe `u` in which the slice is essentially small. Moving the small
 * [Stacks Project, Tag 0GR0](https://stacks.math.columbia.edu/tag/0GR0)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
@@ -142,11 +146,19 @@ section SliceInstances
 
 variable (x : P.FullSubcategory) (y : X)
 
-instance hasSheafify_over_fullSubcategory :
+/-- Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover`
+and the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it
+have one elaborated form; use it by name only where a term is wanted. -/
+theorem hasSheafify_over_fullSubcategory :
     HasSheafify ((subsiteTopology B S hS p τ P).over x) AddCommGrpCat.{max v w} :=
   Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{max v w, w, max v w}
 
-instance hasSheafify_over_obj :
+/-- Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover`
+and the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it
+have one elaborated form; use it by name only where a term is wanted. -/
+theorem hasSheafify_over_obj :
     HasSheafify ((associatedTopology B S hS p τ).over y) AddCommGrpCat.{max v w} :=
   Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{max v w, w, max v w}
 
@@ -307,7 +319,12 @@ The acyclicity hypothesis is the module form of Stacks 0D6X for the inclusion; s
 by preservation of injective objects. -/
 def subsiteModuleCohomologyOverObjectIso
     [EssentiallySmall.{max v w t} (Over x)]
-    (hacyclic : ∀ I : SheafOfModules.{max v w t} O, Injective I → ∀ (n : ℕ)
+    (hacyclic :
+      haveI := Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{max v w, w, t}
+        (J := (subsiteTopology B S hS p τ P).over x)
+      haveI := Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{max v w, w, t}
+        (J := (subsiteTopology B S hS p τ P).over x)
+      ∀ I : SheafOfModules.{max v w t} O, Injective I → ∀ (n : ℕ)
       (a : Ext (SheafOfModules.unit (subsiteSliceRing.{u, v, w, t} B S hS p τ P x O))
         ((subsiteSliceModuleRestriction.{u, v, w, t} B S hS p τ P x O).obj I) (n + 1)), a = 0)
     (q : ℕ) :
@@ -357,10 +374,10 @@ def cohomologyOverObjectIso
     (objectProperty B S hS 𝒴).ι.sheafPushforwardContinuous AddCommGrpCat.{u + 1}
           (inclusionTopology B S hS 𝒴) (fppfTopology B S hS 𝒴) ⋙
         (inclusionTopology B S hS 𝒴).overPullback AddCommGrpCat.{u + 1} x ⋙
-          Sheaf.functorH ((inclusionTopology B S hS 𝒴).over x) q ≅
+          Sheaf.functorH.{u + 1, u + 1} ((inclusionTopology B S hS 𝒴).over x) q ≅
       (fppfTopology B S hS 𝒴).overPullback AddCommGrpCat.{u + 1}
             ((objectProperty B S hS 𝒴).ι.obj x) ⋙
-        Sheaf.functorH ((fppfTopology B S hS 𝒴).over
+        Sheaf.functorH.{u + 1, u + 1} ((fppfTopology B S hS 𝒴).over
           ((objectProperty B S hS 𝒴).ι.obj x)) q :=
   haveI := isContinuous_inclusion B S hS 𝒴 flatClosure
   haveI := isCocontinuous_inclusion B S hS 𝒴 flatClosure
@@ -406,6 +423,10 @@ noncomputable def moduleCohomologyOverObjectIso
     (x : ObjectProperty.FullSubcategory (objectProperty B S hS 𝒴))
     (hacyclic : haveI := isContinuous_inclusion B S hS 𝒴 flatClosure
       haveI := isCocontinuous_inclusion B S hS 𝒴 flatClosure
+      haveI := Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{u + 1, u, t}
+        (J := (subsiteTopology B S hS 𝒴.val.val.p B.topology (objectProperty B S hS 𝒴)).over x)
+      haveI := Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, t}
+        (J := (subsiteTopology B S hS 𝒴.val.val.p B.topology (objectProperty B S hS 𝒴)).over x)
       ∀ I : SheafOfModules.{max (u + 1) t} (sliceStructureRing.{u, w, t} B S hS 𝒴 x),
           Injective I → ∀ (n : ℕ)
         (a : Ext (SheafOfModules.unit (subsiteSliceRing.{u, u + 1, u, t} B S hS 𝒴.val.val.p
@@ -474,10 +495,11 @@ def cohomologyOverObjectIso
           (inclusionTopology.{u, w} B S hS 𝒴)
           (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B)) ⋙
         (inclusionTopology.{u, w} B S hS 𝒴).overPullback AddCommGrpCat.{u + 1} x ⋙
-          Sheaf.functorH ((inclusionTopology.{u, w} B S hS 𝒴).over x) q ≅
+          Sheaf.functorH.{u + 1, u + 1} ((inclusionTopology.{u, w} B S hS 𝒴).over x) q ≅
       (associatedTopology B S hS 𝒴.val.val.p (etaleTopology B)).overPullback
             AddCommGrpCat.{u + 1} ((smoothObject.{u, w} B S hS 𝒴).ι.obj x) ⋙
-        Sheaf.functorH ((associatedTopology B S hS 𝒴.val.val.p (etaleTopology B)).over
+        Sheaf.functorH.{u + 1, u + 1}
+          ((associatedTopology B S hS 𝒴.val.val.p (etaleTopology B)).over
           ((smoothObject.{u, w} B S hS 𝒴).ι.obj x)) q :=
   haveI := isContinuous_inclusion B S hS 𝒴 (closedUnderSmoothMorphisms B S hS 𝒴)
   haveI := isCocontinuous_inclusion B S hS 𝒴 (closedUnderSmoothMorphisms B S hS 𝒴)
@@ -521,6 +543,12 @@ noncomputable def moduleCohomologyOverObjectIso
     (hacyclic :
       haveI := isContinuous_inclusion B S hS 𝒴 (closedUnderSmoothMorphisms B S hS 𝒴)
       haveI := isCocontinuous_inclusion B S hS 𝒴 (closedUnderSmoothMorphisms B S hS 𝒴)
+      haveI := Stacks.Cohomology.SiteModules.site_hasSheafify_addCommGrp.{u + 1, u, t}
+        (J := (subsiteTopology B S hS 𝒴.val.val.p (etaleTopology B)
+          (smoothObject.{u, w} B S hS 𝒴)).over x)
+      haveI := Stacks.Cohomology.SiteModules.site_wEqualsLocallyBijective_addCommGrp.{u + 1, u, t}
+        (J := (subsiteTopology B S hS 𝒴.val.val.p (etaleTopology B)
+          (smoothObject.{u, w} B S hS 𝒴)).over x)
       ∀ I : SheafOfModules.{max (u + 1) t} (sliceStructureRing.{u, w, t} B S hS 𝒴 x),
           Injective I → ∀ (n : ℕ)
         (a : Ext (SheafOfModules.unit (subsiteSliceRing.{u, u + 1, u, t} B S hS 𝒴.val.val.p

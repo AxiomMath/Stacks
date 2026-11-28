@@ -45,6 +45,11 @@ statement to [Stacks, Tag 0F1J].
 * [Stacks Project, Tag 0F10](https://stacks.math.columbia.edu/tag/0F10)
 -/
 
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.preservesColimitsOfShape_pullback
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullbackCommShift
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullback_isTriangulated
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

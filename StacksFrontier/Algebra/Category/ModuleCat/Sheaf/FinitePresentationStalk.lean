@@ -93,9 +93,6 @@ statement.
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
-
 open CategoryTheory TensorProduct Opposite TopologicalSpace AlgebraicGeometry
 
 universe u

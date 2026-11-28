@@ -232,10 +232,11 @@ theorem nextCoeff_eq_neg_sum_of_zeta (χ : ℚ[X]) (hχ : χ.Monic) (γ : ℕ)
   set SI := Finset.univ.filter fun i => α i ≠ 0
   have hSI : ∀ i ∈ SI, α i ≠ 0 := fun i hi => (Finset.mem_filter.mp hi).2
   let SL : Multiset Lˣ := SI.attach.val.map fun i =>
-    lift (α i.1) (Finset.mem_union_left _ (Finset.mem_image_of_mem α (Finset.mem_univ _)))
-      (hSI i.1 i.2)
+    lift (α i.val) (Finset.mem_union_left _ (Finset.mem_image_of_mem α (Finset.mem_univ _)))
+      (hSI i.val i.property)
   let TL : Multiset Lˣ := T₀.attach.map fun b =>
-    lift b.1 (Finset.mem_union_right _ (Multiset.mem_toFinset.mpr b.2)) (hT0 b.1 b.2)
+    lift b.val (Finset.mem_union_right _ (Multiset.mem_toFinset.mpr b.property)) (hT0 b.val
+        b.property)
   have hSL : SL.map ι = SI.val.map α := by
     simp only [SL, Multiset.map_map, Function.comp, ι, lift, Units.val_mk0]
     conv_rhs => rw [← Multiset.attach_map_val SI.val, Multiset.map_map]
@@ -304,7 +305,7 @@ theorem nextCoeff_eq_neg_sum_of_zeta (χ : ℚ[X]) (hχ : χ.Monic) (γ : ℕ)
     obtain ⟨i, -, rfl⟩ := Multiset.mem_map.mp hx
     apply one_le_normWeight
     exact (isIntegral_algHom_iff ((IntermediateField.val L).restrictScalars ℤ)
-      Subtype.val_injective).mp (hαint i.1)
+      Subtype.val_injective).mp (hαint i.val)
   have hsymL : TL.map (fun y => qL * y⁻¹) = TL := by
     apply Multiset.map_injective hι
     rw [Multiset.map_map]

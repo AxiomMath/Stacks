@@ -67,8 +67,8 @@ private theorem leRecOn_succ_comp {C : Type*} [Category C] {obj : ℕ → C}
     (t : ∀ j, obj (j + 1) ⟶ obj j) {n m : ℕ} (hnm : n ≤ m) (h : n ≤ m + 1) :
     Nat.leRecOn h (fun {j} f => t j ≫ f) (𝟙 (obj n)) =
       t m ≫ Nat.leRecOn hnm (fun {j} f => t j ≫ f) (𝟙 (obj n)) :=
-  Nat.leRecOn_succ (C := fun j => obj j ⟶ obj n) (n := n) (m := m) hnm (h2 := h)
-    (next := fun {j} f => t j ≫ f) (𝟙 (obj n))
+  Nat.leRecOn_succ (motive := fun j => obj j ⟶ obj n) hnm (next := fun {j} f => t j ≫ f)
+    (𝟙 (obj n))
 
 /-- The composite transition map from level `m + 1` is the transition map to level `m` followed by
 the composite transition map from level `m`. -/

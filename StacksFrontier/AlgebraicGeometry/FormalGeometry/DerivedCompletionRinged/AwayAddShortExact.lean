@@ -226,7 +226,7 @@ theorem isUnit_algebraMap_awayPresheaf
     (hdvd : ∀ U, globalSectionVal h U ∣ globalSectionVal h' U) (U : X.Cᵒᵖ)
     (s : (awayMultiplicativeSubpresheaf h).obj U) :
     IsUnit (algebraMap (X.O.obj.obj U) ((awayPresheaf h').obj U) (s : X.O.obj.obj U)) := by
-  obtain ⟨n, hn⟩ := s.2
+  obtain ⟨n, hn⟩ := s.property
   rw [← hn, map_pow]
   exact IsUnit.pow n (IsLocalization.Away.isUnit_of_dvd
     (S := (awayPresheaf h').obj U) (globalSectionVal h' U) (hdvd U))

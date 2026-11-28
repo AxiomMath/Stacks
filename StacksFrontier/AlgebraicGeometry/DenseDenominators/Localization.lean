@@ -99,7 +99,7 @@ lemma toAmb_mul_eq_zero_of_ambRes_eq_zero [IsReduced Y] [Module.Flat Γ(Y, Ω) S
   rw [← hv]
   clear hv hw' hw
   induction v using TensorProduct.inductionOn with
-  | tmul k s => exact hgen _ (LinearMap.mem_ker.mp k.2) s
+  | tmul k s => exact hgen _ (LinearMap.mem_ker.mp k.property) s
   | add v v' h1 h2 => rw [map_add, mul_add, h1, h2, add_zero]
 
 end Ambient
@@ -145,7 +145,7 @@ theorem isLocalization_away_sub {Y : Scheme.{u}} [IsReduced Y] {Ω : Y.Opens}
     exact hru.map (toSub P (Y.basicOpen r))
   · -- surjectivity: clear the section and every denominator by one common power of `r`
     intro z
-    obtain ⟨u, ρ, hρ, hz⟩ := z.2
+    obtain ⟨u, ρ, hρ, hz⟩ := z.property
     obtain ⟨n₀, a₀, ha₀⟩ := IsLocalization.Away.surj r u
     rw [algebraMap_basicOpen_eq] at ha₀
     choose m ρ' hρ'mem hρ'eq using fun l =>

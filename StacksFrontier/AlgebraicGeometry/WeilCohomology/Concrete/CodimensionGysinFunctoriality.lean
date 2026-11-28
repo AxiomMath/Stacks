@@ -315,7 +315,7 @@ theorem codimensionGysin_comp (i : ℤ) (γ : codimensionChowGroup k sZ i) :
       Category.assoc ℓ (dimPartPieceHom sX sZ (f ≫ g) d c) (dimPart sZ c).ι, dimPartPieceHom_ι,
       ← Category.assoc ℓ', hℓ', ← Category.assoc ℓ, hℓ, Category.assoc, Category.assoc,
       dimPartPieceHom_ι_assoc]
-    try simp only [Category.assoc]
+    simp only [Category.assoc]
     rfl
   -- on `Y'`, `res(c_Y) = res(c_Z)` by Stacks 0FC2
   have hYc : chowCohomologyRestrictionOfEq (fieldChowSituation k) (dimPartPieceBase sY sZ g e c)

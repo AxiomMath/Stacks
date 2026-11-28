@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ModuleSheafSideConditions
+public import StacksFrontier.AlgebraicGeometry.Etale.FShriekStalk
 public import
   StacksFrontier.AlgebraicGeometry.EtaleCohomology.ConstructibleComplexes.EtaleModulesCtfPullback
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.EtaleModuleRestrictScalars
@@ -36,6 +37,9 @@ base change of the site of Tag 021B commutes with forgetting the module structur
 `Stacks.EtaleCohomology.isIso_coefficientSheafPullbackTwoSquare`: the forgetful functor preserves
 the left Kan extensions defining inverse image, base change being representably flat.
 -/
+
+attribute [local instance high]
+  AlgebraicGeometry.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 

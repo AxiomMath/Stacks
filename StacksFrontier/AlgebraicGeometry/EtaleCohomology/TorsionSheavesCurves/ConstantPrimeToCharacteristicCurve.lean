@@ -44,6 +44,10 @@ part of Case I of Stacks 0A5B that is read off the Kummer sequence
 * [Stacks Project, Tag 03RM](https://stacks.math.columbia.edu/tag/03RM)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Abelian

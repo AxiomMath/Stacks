@@ -174,24 +174,24 @@ whose elements are topologically nilpotent, hence nilpotent modulo the open idea
 private theorem isThickening_specMap_quotientFactor
     {A : Type u} [CommRing A] [TopologicalSpace A]
     {J L : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }}
-    (hJL : L.1 ≤ J.1) :
+    (hJL : L.val ≤ J.val) :
     Stacks.Thickenings.IsThickening
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJL))) := by
   let q := Ideal.Quotient.factor hJL
-  have hker : RingHom.ker q ≤ nilradical (A ⧸ L.1) := by
+  have hker : RingHom.ker q ≤ nilradical (A ⧸ L.val) := by
     rw [Ideal.Quotient.factor_ker hJL]
     apply Ideal.map_le_iff_le_comap.mpr
     intro x hx
     rw [Ideal.mem_comap, mem_nilradical]
-    obtain ⟨n, hn⟩ := (J.2.2 x hx).exists_pow_mem_of_mem_nhds
-      (L.2.1.mem_nhds (Ideal.zero_mem L.1))
+    obtain ⟨n, hn⟩ := (J.property.2 x hx).exists_pow_mem_of_mem_nhds
+      (L.property.1.mem_nhds (Ideal.zero_mem L.val))
     refine ⟨n, ?_⟩
     rw [← map_pow]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr hn
   have hqSurj : Function.Surjective q := Ideal.Quotient.factor_surjective hJL
   have hSpecSurj : Function.Surjective (PrimeSpectrum.comap q) := by
     intro p
-    let p' : PrimeSpectrum (A ⧸ J.1) :=
+    let p' : PrimeSpectrum (A ⧸ J.val) :=
       ⟨p.asIdeal.map q,
         Ideal.map_isPrime_of_surjective hqSurj
           (hker.trans (nilradical_le_prime p.asIdeal))⟩
@@ -212,11 +212,11 @@ private theorem isDirected_weakIdealOfDefinition
     {A : Type u} [CommRing A] [TopologicalSpace A] :
     IsDirected (OrderDual { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I })
       (· ≤ ·) := by
-  refine ⟨fun i j => ⟨OrderDual.toDual ⟨i.1 ⊓ j.1,
-    TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right i.2 j.2.1⟩, ?_, ?_⟩⟩
-  · change i.1 ⊓ j.1 ≤ i.1
+  refine ⟨fun i j => ⟨OrderDual.toDual ⟨i.val ⊓ j.val,
+    TopologicalRing.isWeakIdealOfDefinition_inf_of_isOpen_right i.property j.property.1⟩, ?_, ?_⟩⟩
+  · change i.val ⊓ j.val ≤ i.val
     exact inf_le_left
-  · change i.1 ⊓ j.1 ≤ j.1
+  · change i.val ⊓ j.val ≤ j.val
     exact inf_le_right
 
 /-- Every quotient stage of the formal spectrum maps to it by a morphism which is representable
@@ -257,7 +257,7 @@ private theorem relative_isThickening_formalSpectrumInclusion
       OrderDual.ofDual (eI.inverse.obj i)
     let L₁ : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I } :=
       OrderDual.ofDual (eI.inverse.obj j)
-    have hJL : L₁.1 ≤ J₁.1 := leOfHom (eI.inverse.map f)
+    have hJL : L₁.val ≤ J₁.val := leOfHom (eI.inverse.map f)
     change Stacks.Thickenings.IsThickening
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor hJL)))
     exact isThickening_specMap_quotientFactor hJL

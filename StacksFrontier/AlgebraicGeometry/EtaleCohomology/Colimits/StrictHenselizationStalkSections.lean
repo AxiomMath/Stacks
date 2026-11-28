@@ -235,9 +235,9 @@ theorem exists_strictHenselizationNeighborhoodLift_eq_nbhdCone {α : Type u} [Pa
       strictHenselizationNeighborhoodLift B Y hY s ((nbhdSystem B Y hY s G a₀).obj i) w =
         (nbhdCone B Y hY s G a₀).π.app i := by
   let e := (etaleNeighborhoodAffineInclusion B Y hY s).obj ((nbhdIndexFunctor B Y hY s G a₀).obj i)
-  exact ⟨Over.homMk e.2.1 e.2.2,
+  exact ⟨Over.homMk e.val.val e.val.property,
     (strictHenselizationNeighborhoodLift_eq B Y hY s ((nbhdSystem B Y hY s G a₀).obj i)
-      (Over.homMk e.2.1 e.2.2) ((nbhdCone B Y hY s G a₀).π.app i)
+      (Over.homMk e.val.val e.val.property) ((nbhdCone B Y hY s G a₀).π.app i)
       (nbhdCone_π_comp_hom B Y hY s G a₀ i)
       (geometricPointToStrictHenselization_comp_strictHenselizationAffineCone_π_app B Y hY s
         ((nbhdIndexFunctor B Y hY s G a₀).obj i))).symm⟩

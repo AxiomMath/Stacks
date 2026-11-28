@@ -237,7 +237,7 @@ public theorem BigSite.surjective_sections_of_isAdequate (B : BigSite τ S)
     (fun E hE => hE.choose) ?_ (fun _ _ _ _ => inferInstance) ?_
   · intro R hR
     obtain ⟨E, hE, hle⟩ := B.affineCovCofinal U hU R hR
-    exact ⟨E.1, ⟨E.2, hE⟩, hle⟩
+    exact ⟨E.val, ⟨E.property, hE⟩, hle⟩
   · rintro E ⟨hmem, hcov⟩
     exact B.isZero_cechCohomology_of_finite_affine_covering.{u, m} T.X₁ h₁ E hU hcov.2.1
       hcov.2.2.1 hcov.2.2.2.1 hcov.2.2.2.2 1 one_pos

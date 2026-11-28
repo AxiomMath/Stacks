@@ -50,7 +50,7 @@ private theorem isFirstOrderThickening_morphismRestrict {X Y : Scheme.{u}} (f : 
   have hci : IsClosedImmersion f := hf.1
   refine ⟨IsZariskiLocalAtTarget.restrict hci U, Scheme.IdealSheafData.ext (funext fun V => ?_)⟩
   have h := congrArg (fun J : Y.IdealSheafData =>
-    J.ideal ⟨U.ι ''ᵁ V, V.2.image_of_isOpenImmersion _⟩) hf.2
+    J.ideal ⟨U.ι ''ᵁ V, V.property.image_of_isOpenImmersion _⟩) hf.2
   simp only [Scheme.IdealSheafData.ideal_pow, Pi.pow_apply, Scheme.IdealSheafData.ideal_bot,
     Pi.bot_apply] at h ⊢
   rwa [Scheme.ker_morphismRestrict_ideal]
@@ -148,12 +148,8 @@ private theorem affine_mono_of_top {R : CommRingCat.{u}} {M N : (Spec R).Modules
   exact (mono_comp_iff_of_isIso M.fromTildeΓ f).mp inferInstance
 
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
-  AlgebraicGeometry.Scheme.Modules.pushforward
-  AlgebraicGeometry.moduleSpecΓFunctor
-  AlgebraicGeometry.modulesSpecToSheaf
-  ModuleCat.restrictScalars
-  CategoryTheory.sheafCompose
-  TopCat.Sheaf.forget
+  AlgebraicGeometry.Scheme.Modules.pushforward AlgebraicGeometry.moduleSpecΓFunctor
+  AlgebraicGeometry.modulesSpecToSheaf ModuleCat.restrictScalars TopCat.Sheaf.forget
 
 /-- Multiplication by `w` only sees the class of its argument modulo the kernel of `q`, because
 `w` annihilates that kernel. -/
@@ -258,18 +254,13 @@ end AffineIdealKernel
 
 section IdealSheafRestriction
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  structureSheafRing RingedSpaceModuleAdjunction.structureSheafHom
-  SheafOfModules.toSheaf PresheafOfModules.toPresheaf
+attribute [local implicit_reducible] structureSheafRing
+  RingedSpaceModuleAdjunction.structureSheafHom SheafOfModules.toSheaf PresheafOfModules.toPresheaf
   AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.pushforward
-  AlgebraicGeometry.Scheme.Opens.toScheme
-  TopologicalSpace.Opens.toTopCat
-  AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom
-  AlgebraicGeometry.Scheme.Modules.restrictUnitIso
-  AlgebraicGeometry.Scheme.Modules.Hom
-  AlgebraicGeometry.Scheme.Modules.instCategory
-  AlgebraicGeometry.Scheme.Modules.restrictFunctor
-  SheafOfModules.forget
+  AlgebraicGeometry.Scheme.Opens.toScheme TopologicalSpace.Opens.toTopCat
+  AlgebraicGeometry.Scheme.Hom.toRingCatSheafHom AlgebraicGeometry.Scheme.Modules.restrictUnitIso
+  AlgebraicGeometry.Scheme.Modules.Hom AlgebraicGeometry.Scheme.Modules.instCategory
+  AlgebraicGeometry.Scheme.Modules.restrictFunctor SheafOfModules.forget
 
 /-- **Restricting the pushforward of a structure sheaf to an open of the target is the
 pushforward along the restricted morphism.**  Both have sections over `W ⊆ U` the functions on
@@ -423,13 +414,8 @@ private theorem exists_restrict_thickening_idealIso
 
 end IdealSheafRestriction
 
-attribute [local implicit_reducible]
-  TopCat.Sheaf
-  CategoryTheory.sheafCompose
-  structureSheafRing
-  RingedSpaceModuleAdjunction.structureSheafHom
-  SheafOfModules.toSheaf
-  PresheafOfModules.toPresheaf
+attribute [local implicit_reducible] structureSheafRing
+  RingedSpaceModuleAdjunction.structureSheafHom SheafOfModules.toSheaf PresheafOfModules.toPresheaf
   Stacks.Cohomology.SheafTorsor.sheafCohomologyOne
 
 /-! ### Depth two makes `H¹` of the punctured spectrum nonzero -/

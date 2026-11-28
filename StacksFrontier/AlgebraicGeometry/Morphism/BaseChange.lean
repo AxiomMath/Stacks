@@ -212,7 +212,8 @@ theorem mem_span_sectionBaseChange (U : S.AffineZariskiSite) (U' : S'.AffineZari
   have := A.isQuasicoherent (k : ℤ)
   set I := Ideal.span ((fun c => sectionBaseChange A g U U' h c) ''
     ((A.grading U.toOpens k : Set (A.sectionRing U.toOpens))))
-  refine pullbackSection_induction g (A.piece (k : ℤ)) (U := U.toOpens) U.2 (V := U'.toOpens) U'.2
+  refine pullbackSection_induction g (A.piece (k : ℤ)) (U := U.toOpens) U.property (V :=
+      U'.toOpens) U'.property
     h (fun s => DirectSum.of ((A.pullback g).sectionPieces U'.toOpens) k s ∈ I) ?_ ?_ y
   · intro x y hx hy
     exact (congrArg (· ∈ I) ((DirectSum.of _ k).map_add x y)).mpr (I.add_mem hx hy)

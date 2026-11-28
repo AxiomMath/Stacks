@@ -208,7 +208,7 @@ theorem finrank_grade_projectiveLineObj_le
   · subst h2
     have h1' : (1 : W.H X) ∈ W.grade X (2 * ((1 : ℕ) : ℤ) - 2) := by simpa using h1
     rw [bidegreeComponent_tmul_self X hc' h1',
-      bidegreeComponent_tmul_of_ne X h1 c'.2 (by simp)] at hsum
+      bidegreeComponent_tmul_of_ne X h1 c'.property (by simp)] at hsum
     have hle := finrank_le_card_of_sum_tmul_eq_sum_tmul e _ hli (M := Unit)
       (fun _ ↦ ⟨c', hc'⟩) (fun _ ↦ ⟨1, h1'⟩) (by rw [← hsum]; simp)
     simpa using hle
@@ -221,7 +221,7 @@ theorem finrank_grade_projectiveLineObj_le
       (fun _ ↦ ⟨1, h1⟩) (fun _ ↦ ⟨c', hc''⟩) (by rw [← hsum]; simp)
     simpa using hle
   · rw [bidegreeComponent_tmul_of_ne X hc' h1 (by simp [Ne.symm h2]),
-      bidegreeComponent_tmul_of_ne X h1 c'.2 (by simp [Ne.symm h0]), add_zero] at hsum
+      bidegreeComponent_tmul_of_ne X h1 c'.property (by simp [Ne.symm h0]), add_zero] at hsum
     have hle := finrank_le_card_of_sum_tmul_eq_sum_tmul e _ hli (M := Empty)
       (fun m ↦ m.elim) (fun m ↦ m.elim) (by rw [← hsum]; simp)
     simpa [h0, h2] using hle

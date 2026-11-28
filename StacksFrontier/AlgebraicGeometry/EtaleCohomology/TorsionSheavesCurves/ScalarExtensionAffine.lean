@@ -26,6 +26,10 @@ every `q ≥ 1`. Through the Kummer ladder
 * `Stacks.EtaleCohomology.bijective_rootsOfUnityRestriction_scalarExtension_of_isAffine`
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry TopologicalSpace

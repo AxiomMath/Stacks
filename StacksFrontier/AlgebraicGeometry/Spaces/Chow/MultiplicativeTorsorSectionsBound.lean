@@ -28,6 +28,9 @@ hypothesis on `ℒ` beyond invertibility.
 * [Stacks Project, Tag 081W](https://stacks.math.columbia.edu/tag/081W)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Cardinal
@@ -114,7 +117,7 @@ theorem sectionsBelowCutoff_laurentAlgebraSheaf :
     intro W'
     have hW' : IsAffine ((SmallEtale.toOver D.site D.base D.base_mem X ⋙
         BigFppfOver.toScheme D.site D.base D.base_mem).obj
-          ((chartOpens D.site D.base D.base_mem V).obj (W' : (chartScheme V).Opens))) := W'.2
+          ((chartOpens D.site D.base D.base_mem V).obj (W' : (chartScheme V).Opens))) := W'.property
     have hR : #(chartRing D.site D.base D.base_mem X hp.1
         ((chartOpens D.site D.base D.base_mem V).obj (W' : (chartScheme V).Opens))) ≤
           2 ^ (chartScheme V).size :=

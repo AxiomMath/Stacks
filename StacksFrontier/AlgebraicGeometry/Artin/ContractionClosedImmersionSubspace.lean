@@ -58,7 +58,7 @@ theorem ker_closedHom : ((BigFppfOver.toScheme B S hS).map h.closedHom).ker = h.
 
 /-- `X` as a subfunctor of the terminal presheaf. -/
 noncomputable def subspace : Subfunctor (⊤_ ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u)) :=
-  Subfunctor.range (yoneda.map h.closedHom ≫ terminal.from (yoneda.obj baseObj))
+  Subfunctor.range (yoneda.map h.closedHom ≫ terminal.from (yoneda.obj (baseObj (hS := hS))))
 
 /-- The structure morphism of an object of the site, as a morphism to `baseObj`. -/
 def toBase (V : BigFppfOver B S hS) : V ⟶ baseObj (hS := hS) := Over.homMk V.hom

@@ -382,7 +382,7 @@ def gradedQuotD (k n : ℕ) (q : gradedQuot gR φ ψ h k n) : gradedQuot gR φ �
 /-- The differential of the graded pieces sends the class of `x` to the class of `dForms ψ n x`. -/
 theorem gradedQuotD_mk (k n : ℕ) (x : step gR φ ψ h k n) :
     gradedQuotD gR φ ψ h k n (Submodule.Quotient.mk x) =
-      Submodule.Quotient.mk ⟨dForms ψ n x, dForms_mem gR φ ψ h x.2⟩ := by
+      Submodule.Quotient.mk ⟨dForms ψ n x, dForms_mem gR φ ψ h x.property⟩ := by
   let := gR.hom.toAlgebra
   let := φ.hom.toAlgebra
   let := ψ.hom.toAlgebra
@@ -409,7 +409,7 @@ variable {B' : CommRingCat.{u}} (φ' : A ⟶ B') (ψ' : R ⟶ B') (h' : gR ≫ �
 /-- Restriction of forms on the steps of the filtration. -/
 def stepMap (k n : ℕ) : step gR φ ψ h k n →ₛₗ[ρ.hom] step gR φ' ψ' h' k n where
   toFun x := ⟨Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap ψ ψ' ρ hψ n x,
-    formsMap_mem gR φ ψ h φ' ψ' h' ρ hφ hψ x.2⟩
+    formsMap_mem gR φ ψ h φ' ψ' h' ρ hφ hψ x.property⟩
   map_add' x y := Subtype.ext
     (Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap_add ψ ψ' ρ hψ n x y)
   map_smul' b x := Subtype.ext
@@ -427,7 +427,7 @@ restriction. -/
 theorem gradedQuotMap_mk (k n : ℕ) (x : step gR φ ψ h k n) :
     gradedQuotMap gR φ ψ h φ' ψ' h' ρ hφ hψ k n (Submodule.Quotient.mk x) =
       Submodule.Quotient.mk ⟨Stacks.AlgebraicGeometry.AffineOpenDeRham.formsMap ψ ψ' ρ hψ n x,
-        formsMap_mem gR φ ψ h φ' ψ' h' ρ hφ hψ x.2⟩ :=
+        formsMap_mem gR φ ψ h φ' ψ' h' ρ hφ hψ x.property⟩ :=
   rfl
 
 end GradedMaps
@@ -574,10 +574,10 @@ theorem mem_comapStep {k : ℕ} {l : L} :
 
 /-- The steps of the transported filtration are identified with those of the filtration. -/
 def comapStepEquiv (k : ℕ) : comapStep gR φ ψ h σ eL heL k ≃+ step gR φ ψ h k n where
-  toFun x := ⟨eL (x : L), x.2⟩
+  toFun x := ⟨eL (x : L), x.property⟩
   invFun y := ⟨eL.symm y, by
     rw [mem_comapStep, AddEquiv.apply_symm_apply]
-    exact y.2⟩
+    exact y.property⟩
   left_inv x := Subtype.ext (eL.symm_apply_apply (x : L))
   right_inv y := Subtype.ext (eL.apply_symm_apply (y : ⋀[B]^n ↑(CommRingCat.KaehlerDifferential ψ)))
   map_add' x y := Subtype.ext (map_add eL (x : L) (y : L))
@@ -606,7 +606,7 @@ def comapGradedEquiv (k : ℕ) :
 /-- `comapGradedEquiv` sends the class of `x` to the class of `eL x`. -/
 theorem comapGradedEquiv_mk (k : ℕ) (x : comapStep gR φ ψ h σ eL heL k) :
     comapGradedEquiv gR φ ψ h σ eL heL k (Submodule.Quotient.mk x) =
-      Submodule.Quotient.mk ⟨eL (x : L), x.2⟩ :=
+      Submodule.Quotient.mk ⟨eL (x : L), x.property⟩ :=
   rfl
 
 /-- The inverse of `comapGradedEquiv` sends the class of `y` to the class of its preimage under

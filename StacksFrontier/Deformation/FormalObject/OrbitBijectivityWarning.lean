@@ -94,7 +94,7 @@ noncomputable abbrev polyF : Lam[X] := X ^ 2 - C RatFunc.X
 
 /-- The polynomial `X² - t` is irreducible over `Lam`. -/
 theorem irreducible_polyF : Irreducible polyF :=
-  X_pow_sub_C_irreducible_of_prime Nat.prime_two not_isSquare_X
+  irreducible_X_pow_sub_C_of_prime Nat.prime_two not_isSquare_X
 
 /-- The polynomial `polyF` is irreducible. -/
 instance : Fact (Irreducible polyF) := ⟨irreducible_polyF⟩
@@ -172,7 +172,7 @@ theorem der_ne_zero : der ≠ 0 := by
 /-- The derivation `der` has additive order dividing two. -/
 theorem der_add_der : der + der = 0 := by
   ext x
-  simp only [Derivation.add_apply, Derivation.zero_apply]
+  simp only [add_apply, zero_apply]
   exact CharTwo.add_self_eq_zero _
 
 /-! ### The dual numbers and the twisting involution -/
@@ -745,7 +745,7 @@ theorem exists_eq_add (D E : Derivations xi.base Kay)
       exact point_snd_sigma aE r
     rw [hE0 r] at hsnd
     have hfin := hsnd.symm
-    rw [Derivation.sub_apply, Derivation.smul_apply, smul_eq_mul]
+    rw [sub_apply, smul_apply, smul_eq_mul]
     linear_combination hfin
 
 /-- The differential of `xi` is bijective on `Der_Λ(k, k)`-orbits. -/

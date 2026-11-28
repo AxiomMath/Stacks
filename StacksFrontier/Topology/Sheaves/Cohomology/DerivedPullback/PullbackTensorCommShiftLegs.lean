@@ -76,8 +76,8 @@ open Stacks.Cohomology.KFlatDerivedPullback (derivedPullback_commShift
   derivedPullbackComparison_commShift)
 
 attribute [local implicit_reducible] structureSheafRing
-  StacksDraft.KFlat.modulePullback TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+  StacksDraft.KFlat.modulePullback
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 

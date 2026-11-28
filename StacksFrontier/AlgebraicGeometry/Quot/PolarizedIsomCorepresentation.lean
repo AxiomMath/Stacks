@@ -183,7 +183,7 @@ def equivRingHomUnder (R A C : Type*) [CommRing R] [CommRing A] [CommRing C] [Al
     [Algebra R C] :
     (A →ₐ[R] C) ≃ {f : A →+* C // f.comp (algebraMap R A) = algebraMap R C} where
   toFun φ := ⟨φ.toRingHom, φ.comp_algebraMap⟩
-  invFun f := { f.1 with commutes' := fun r => RingHom.congr_fun f.2 r }
+  invFun f := { f.val with commutes' := fun r => RingHom.congr_fun f.property r }
   left_inv _ := AlgHom.ext fun _ => rfl
   right_inv _ := Subtype.ext (RingHom.ext fun _ => rfl)
 
@@ -191,7 +191,7 @@ def equivRingHomUnder (R A C : Type*) [CommRing R] [CommRing A] [CommRing C] [Al
 @[simp]
 theorem equivRingHomUnder_apply_coe {R A C : Type*} [CommRing R] [CommRing A] [CommRing C]
     [Algebra R A] [Algebra R C] (φ : A →ₐ[R] C) :
-    (equivRingHomUnder R A C φ).1 = φ.toRingHom := rfl
+    (equivRingHomUnder R A C φ).val = φ.toRingHom := rfl
 
 end AlgHom
 
@@ -612,13 +612,13 @@ theorem isPullback_toBaseOfEq {x y : PolarizedFamily B} (c : x ⟶ y) {s t : B.S
 /-- The square of an isomorphism over the identity of the base, over the identity. -/
 theorem isPullback_isoOverBase {x y : PolarizedFamily B} {hxy : x.base = y.base}
     (φ : IsoOverBase x y hxy) :
-    IsPullback φ.1.totalMap (x.toBaseOfEq rfl) (y.toBaseOfEq hxy.symm) (B.inclusion.map (𝟙 _)) :=
-  isPullback_toBaseOfEq φ.1 rfl hxy.symm (𝟙 _) (by simp [φ.2])
+    IsPullback φ.val.totalMap (x.toBaseOfEq rfl) (y.toBaseOfEq hxy.symm) (B.inclusion.map (𝟙 _)) :=
+  isPullback_toBaseOfEq φ.val rfl hxy.symm (𝟙 _) (by simp [φ.property])
 
 /-- The map of total spaces of an isomorphism over the identity of the base is invertible: its
 square is cartesian over an isomorphism. -/
 instance isIso_totalMap_isoOverBase {x y : PolarizedFamily B} {hxy : x.base = y.base}
-    (φ : IsoOverBase x y hxy) : IsIso φ.1.totalMap :=
+    (φ : IsoOverBase x y hxy) : IsIso φ.val.totalMap :=
   (isPullback_isoOverBase φ).isIso_fst_of_isIso
 
 /-- The polarized isomorphism over the base underlying an isomorphism over the identity of the
@@ -626,9 +626,9 @@ base. -/
 def IsoOverBase.toPolarizedIsoOver {x y : PolarizedFamily B} {hxy : x.base = y.base}
     (φ : IsoOverBase x y hxy) :
     PolarizedIsoOver (x.toBaseOfEq rfl) (y.toBaseOfEq hxy.symm) x.lineBundle y.lineBundle where
-  iso := asIso φ.1.totalMap
+  iso := asIso φ.val.totalMap
   comm := by simpa using (isPullback_isoOverBase φ).w
-  pol := φ.1.lineBundleIso
+  pol := φ.val.lineBundleIso
 
 /-- The isomorphism over the identity of the base underlying a polarized isomorphism over the
 base: its square is cartesian, both horizontal maps being isomorphisms. -/
@@ -650,7 +650,7 @@ def isoOverBaseEquiv (x y : PolarizedFamily B) (hxy : x.base = y.base) :
       PolarizedIsoOver (x.toBaseOfEq rfl) (y.toBaseOfEq hxy.symm) x.lineBundle y.lineBundle where
   toFun φ := φ.toPolarizedIsoOver
   invFun P := ofPolarizedIsoOver P
-  left_inv φ := Subtype.ext (Hom.ext φ.2.symm rfl HEq.rfl)
+  left_inv φ := Subtype.ext (Hom.ext φ.property.symm rfl HEq.rfl)
   right_inv _ := PolarizedIsoOver.ext rfl HEq.rfl
 
 /-- `isoOverBaseEquiv` is `IsoOverBase.toPolarizedIsoOver`. -/
@@ -855,7 +855,7 @@ theorem isoEquiv_apply_coe (x y : PolarizedFamily B) (hxy : x.base = y.base)
     (hc : cx.baseMap ≫ eqToHom hab = eqToHom hxy ≫ cy.baseMap) (φ : IsoOverBase x y hxy) :
     letI : Algebra Γ(B.inclusion.obj a.base, ⊤) Γ(B.inclusion.obj x.base, ⊤) :=
       ((B.inclusion.map cx.baseMap).appLE ⊤ ⊤ (top_le_preimage_top _)).hom.toAlgebra
-    (S.isoEquiv hbij x y hxy hx cx cy hc φ).1 =
+    (S.isoEquiv hbij x y hxy hx cx cy hc φ).val =
       ((isomEquiv S.datumB S.datumA Γ(B.inclusion.obj x.base, ⊤)).symm
         (GradedMulDatum.Iso.congr (S.baseChangeIsoB hx cy hc) (S.baseChangeIsoA hx cx)
           (S.sectionIso hbij hx φ))).toRingHom :=
@@ -869,7 +869,7 @@ theorem sectionIso_hom_app_restrict {x y x' y' : PolarizedFamily B} {hxy : x.bas
     {hxy' : x'.base = y'.base} (hx : IsAffine (B.inclusion.obj x.base))
     (hx' : IsAffine (B.inclusion.obj x'.base)) (rx : x' ⟶ x) (ry : y' ⟶ y)
     (hr : rx.baseMap ≫ eqToHom hxy = eqToHom hxy' ≫ ry.baseMap) (φ' : IsoOverBase x' y' hxy')
-    (φ : IsoOverBase x y hxy) (heq : φ'.1 ≫ ry = rx ≫ φ.1) (n : ℕ)
+    (φ : IsoOverBase x y hxy) (heq : φ'.val ≫ ry = rx ≫ φ.val) (n : ℕ)
     (s : (tailAlgebra (y.toBaseOfEq hxy.symm) y.lineBundle S.degree
       S.degree_pos).globalDatum.piece n) :
     (S.sectionIso hbij hx' φ').hom.app n (globalSectionPull ry.totalMap (y.toBaseOfEq hxy.symm)
@@ -905,12 +905,12 @@ theorem sectionIso_hom_app_restrict {x y x' y' : PolarizedFamily B} {hxy : x.bas
   refine ((globalSectionPull_comp ry.totalMap (y.toBaseOfEq hxy.symm) (y'.toBaseOfEq hxy'.symm)
     (B.inclusion.map rx.baseMap) (isPullback_toBaseOfEq ry hxy'.symm hxy.symm rx.baseMap
       (comp_eqToHom_symm_eq _ _ _ _ hr)).w y.lineBundle y'.lineBundle ry.lineBundleIso
-    S.degree S.degree_pos φ'.1.totalMap (x'.toBaseOfEq rfl) (𝟙 _)
+    S.degree S.degree_pos φ'.val.totalMap (x'.toBaseOfEq rfl) (𝟙 _)
     ((isoOverBaseEquiv x' y' hxy' φ').comm.trans (Category.comp_id _).symm)
-    x'.lineBundle φ'.1.lineBundleIso n s).symm).trans ?_
-  refine Eq.trans ?_ (globalSectionPull_comp φ.1.totalMap (y.toBaseOfEq hxy.symm)
+    x'.lineBundle φ'.val.lineBundleIso n s).symm).trans ?_
+  refine Eq.trans ?_ (globalSectionPull_comp φ.val.totalMap (y.toBaseOfEq hxy.symm)
     (x.toBaseOfEq rfl) (𝟙 _) ((isoOverBaseEquiv x y hxy φ).comm.trans (Category.comp_id _).symm)
-    y.lineBundle x.lineBundle φ.1.lineBundleIso S.degree S.degree_pos rx.totalMap
+    y.lineBundle x.lineBundle φ.val.lineBundleIso S.degree S.degree_pos rx.totalMap
     (x'.toBaseOfEq rfl) (B.inclusion.map rx.baseMap)
     (isPullback_toBaseOfEq rx rfl rfl rx.baseMap (by simp)).w x'.lineBundle rx.lineBundleIso n s)
   exact globalSectionPull_congr (y.toBaseOfEq hxy.symm) (x'.toBaseOfEq rfl) y.lineBundle
@@ -996,10 +996,10 @@ theorem isoEquiv_restrict (x y : PolarizedFamily B) (hxy : x.base = y.base)
     (x' y' : PolarizedFamily B) (hxy' : x'.base = y'.base)
     (hx' : IsAffine (B.inclusion.obj x'.base)) (rx : x' ⟶ x) (ry : y' ⟶ y)
     (hr : rx.baseMap ≫ eqToHom hxy = eqToHom hxy' ≫ ry.baseMap)
-    (φ' : IsoOverBase x' y' hxy') (φ : IsoOverBase x y hxy) (heq : φ'.1 ≫ ry = rx ≫ φ.1)
+    (φ' : IsoOverBase x' y' hxy') (φ : IsoOverBase x y hxy) (heq : φ'.val ≫ ry = rx ≫ φ.val)
     (hc' : (rx ≫ cx).baseMap ≫ eqToHom hab = eqToHom hxy' ≫ (ry ≫ cy).baseMap) :
-    (S.isoEquiv hbij x' y' hxy' hx' (rx ≫ cx) (ry ≫ cy) hc' φ').1 =
-      (B.inclusion.map rx.baseMap).appTop.hom.comp (S.isoEquiv hbij x y hxy hx cx cy hc φ).1 := by
+    (S.isoEquiv hbij x' y' hxy' hx' (rx ≫ cx) (ry ≫ cy) hc' φ').val =
+      (B.inclusion.map rx.baseMap).appTop.hom.comp (S.isoEquiv hbij x y hxy hx cx cy hc φ).val := by
   let : Algebra Γ(B.inclusion.obj a.base, ⊤) Γ(B.inclusion.obj x.base, ⊤) :=
     ((B.inclusion.map cx.baseMap).appLE ⊤ ⊤ (top_le_preimage_top _)).hom.toAlgebra
   let : Algebra Γ(B.inclusion.obj a.base, ⊤) Γ(B.inclusion.obj x'.base, ⊤) :=

@@ -108,7 +108,7 @@ theorem hasEffectiveThickeningTowers_polarizedSliceProjection (good : S.Opens �
   have hFc : ∀ n : ℕᵒᵖ, B.Contains (Spec (F.obj n)) := by
     intro n
     have h : Scheme.size (B.inclusion.obj (xs (n.unop + 1)).base) < B.cutoff :=
-      (xs (n.unop + 1)).base.2
+      (xs (n.unop + 1)).base.property
     rw [Scheme.size_of_isAffine] at h
     change Scheme.size (Spec (F.obj n)) < B.cutoff
     rwa [Scheme.size_Spec]
@@ -261,8 +261,8 @@ theorem isOpenVersality_polarizedStackUnconditional [IsLocallyNoetherian S] :
         (u₀ : U.left), IsFiniteTypePoint u₀ →
         Deformation.Artin.IsVersalAt U
           ((polarizedStackUnconditional B hS hT).val.p ⋙ Over.post B.inclusion) u₀ x hx →
-        ∃ W : U.left.Opens, u₀ ∈ W.1 ∧
-          ∀ u ∈ W.1, IsFiniteTypePoint u →
+        ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
+          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
             Deformation.Artin.IsVersalAt U
               ((polarizedStackUnconditional B hS hT).val.p ⋙ Over.post B.inclusion) u x hx :=
   Deformation.Artin.isOpenVersality_of_hasEffectiveThickeningTowers B S hS
@@ -287,8 +287,8 @@ theorem isOpenVersality_polarizedStack_specULiftZ
         Deformation.Artin.IsVersalAt U
           ((polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.p ⋙
             Over.post B.inclusion) u₀ x hx →
-        ∃ W : U.left.Opens, u₀ ∈ W.1 ∧
-          ∀ u ∈ W.1, IsFiniteTypePoint u →
+        ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
+          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
             Deformation.Artin.IsVersalAt U
               ((polarizedStackUnconditional B hZ (isTerminal_obj_specULiftZ B hZ)).val.p ⋙
                 Over.post B.inclusion) u x hx := by

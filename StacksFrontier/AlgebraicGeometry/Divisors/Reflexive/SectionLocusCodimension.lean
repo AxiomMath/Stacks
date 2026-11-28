@@ -130,7 +130,7 @@ theorem isIso_stalkMapOfHom_of_forall_two_le_ringKrullDim_on_open [IsLocallyNoet
     refine isIso_of_forall_two_le_ringKrullDim_notMem (X := V.toScheme) hFVr hGVr _
       (V.ι ⁻¹ᵁ U) (fun v hv => ?_) fun v hv => ?_
     · exact (isIso_stalkMapOfHom_restrictFunctor_map_iff V.ι f v).mpr (hiso (V.ι v) hv)
-    · have hdimv := hdim (V.ι v) v.2 hv
+    · have hdimv := hdim (V.ι v) v.property hv
       rwa [ringKrullDim_stalk_eq_coheight, coheight_eq_of_isOpenImmersion V.ι,
         ← ringKrullDim_stalk_eq_coheight] at hdimv
   have hpt : IsIso (stalkMapOfHom ((Scheme.Modules.restrictFunctor V.ι).map f)

@@ -116,7 +116,7 @@ theorem schemeToFormalScheme_map_comp_spfQuotientPointOn_injective {P : Ideal A 
     exact congrArg (spfPointGammaHomOn A) h
   have hepi : Epi (spfGammaComponentHomOn A I) := by
     rw [spfGammaComponentHomOn]
-    have : Epi (CommRingCat.ofHom (Ideal.Quotient.mk I.1)) :=
+    have : Epi (CommRingCat.ofHom (Ideal.Quotient.mk I.val)) :=
       ConcreteCategory.epi_of_surjective _ Ideal.Quotient.mk_surjective
     infer_instance
   exact ext_of_isAffine ((cancel_epi _).1 hgamma)
@@ -276,7 +276,7 @@ theorem isSheaf_fpqcTopology_formalSchemePoints (X : FormalScheme.{u}) :
     (congrArg (fun c : C(Z, X.obj) => c w) (hg _ hf)).symm
   change (x _ hf).hom.toHom.base w ∈ U (g p)
   rw [hw']
-  exact ((f ≫ k).base w).2
+  exact ((f ≫ k).base w).property
 
 /-- **Stacks 0AI2** for the functor of points of Stacks 0AI1, on the schemes of size below `κ`:
 it satisfies the sheaf condition for every family of morphisms of `Sch_κ` which is an fpqc

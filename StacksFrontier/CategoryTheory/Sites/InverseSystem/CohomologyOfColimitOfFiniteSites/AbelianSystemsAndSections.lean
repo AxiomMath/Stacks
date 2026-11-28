@@ -144,10 +144,10 @@ theorem exists_ofArrows_of_mem_finite {V : Type ww} [SmallCategory V] {Y₀ : V}
     ∃ (α : Type ww) (_ : Finite α) (B : α → V) (g : ∀ p, B p ⟶ Y₀),
       S = Presieve.ofArrows B g := by
   have h : S.uncurry.Finite := hfin
-  refine ⟨S.uncurry, h.to_subtype, fun p => p.1.1, fun p => p.1.2, le_antisymm ?_ ?_⟩
+  refine ⟨S.uncurry, h.to_subtype, fun p => p.val.1, fun p => p.val.2, le_antisymm ?_ ?_⟩
   · exact fun W f hf => Presieve.ofArrows.mk' (⟨⟨W, f⟩, hf⟩ : S.uncurry) rfl (by simp)
   · rintro W f ⟨p⟩
-    exact p.2
+    exact p.property
 
 /-- **The finite coverings of a system with finite coverings generate its topology.** This is the
 field `InverseSystemOfFiniteSites.finiteCoverings` — every covering sieve contains a finite
@@ -1542,9 +1542,9 @@ private lemma subsheafClosure_imageSubfunctor (V : C) (s : G.obj.obj (op V)) :
     (𝟙 G.obj : G.obj ⟶ G.obj) =
       h.hom ≫ (K.subsheafify (fun Z => (imageSubfunctor ι).obj (op Z))).ι :=
     congrArg (fun f : G ⟶ G => f.hom) (e₂.trans e₁.symm)
-  have hs : s = (h.hom.app (op V) s).1 := by
+  have hs : s = (h.hom.app (op V) s).val := by
     simpa using congrArg (fun f : G.obj ⟶ G.obj => f.app (op V) s) hk
-  have h2 := (h.hom.app (op V) s).2
+  have h2 := (h.hom.app (op V) s).property
   rw [← hs] at h2
   exact h2
 

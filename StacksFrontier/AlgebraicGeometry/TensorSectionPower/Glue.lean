@@ -400,7 +400,7 @@ theorem exists_tensorSection_family_of_compactSpace [CompactSpace X] [QuasiSepar
   have hqc : ∀ i j, IsCompact ((W i ⊓ W j : X.Opens) : Set X) := by
     intro i j
     have h := QuasiSeparatedSpace.inter_isCompact (α := X) (W i : Set X) (W j : Set X)
-      (W i).2 (hWaff i).isCompact (W j).2 (hWaff j).isCompact
+      (W i).is_open' (hWaff i).isCompact (W j).is_open' (hWaff j).isCompact
     rwa [TopologicalSpace.Opens.coe_inf]
   exact exists_tensorSection_family_of_trivializing_cover M s F W (fun i => (htriv i).some) hWaff
     hqc hcover U hU t

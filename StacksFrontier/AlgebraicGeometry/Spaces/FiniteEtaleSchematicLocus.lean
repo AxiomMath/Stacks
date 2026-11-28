@@ -117,7 +117,7 @@ theorem isRepresentable_of_isAffine_atlas_of_isFiniteLocallyFree_relation
   obtain ⟨A, _, g, π, hsize, hflf, hsurjπ, hpb⟩ :=
     exists_quotient_of_isFiniteLocallyFree_relation S
       ((Over.post B.inclusion).map t) ((Over.post B.inclusion).map s)
-  have hAcontains : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.2
+  have hAcontains : B.Contains (Spec (CommRingCat.of A)) := lt_of_le_of_lt hsize U.left.property
   obtain ⟨m, e, -, -⟩ :=
     exists_iso_yoneda_of_isPullback B S hS hF q t s hR hqsurj hqetale
       (U' := Over.mk (⟨g⟩ : B.obj hAcontains ⟶ B.obj hS)) π

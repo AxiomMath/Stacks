@@ -250,9 +250,9 @@ theorem isNthOrderThickening_top (n : ℕ) (X : AlgebraicSpaces B S hS) :
     IsNthOrderThickening B S hS n X ⊤ := by
   refine ⟨⟨isClosedSubspace_top B S hS X, fun y => ?_⟩,
     fun U => (isNthOrderThickening'_top B S hS n X).2 (op U)⟩
-  refine ⟨pointsMap B S hS X.1 (inv (⊤ : Subfunctor X.1).ι) y, ?_⟩
-  have h := congrFun (pointsMap_comp B S hS X.1 (inv (⊤ : Subfunctor X.1).ι)
-    (⊤ : Subfunctor X.1).ι) y
+  refine ⟨pointsMap B S hS X.obj (inv (⊤ : Subfunctor X.obj).ι) y, ?_⟩
+  have h := congrFun (pointsMap_comp B S hS X.obj (inv (⊤ : Subfunctor X.obj).ι)
+    (⊤ : Subfunctor X.obj).ι) y
   rw [IsIso.inv_hom_id, pointsMap_id] at h
   exact h.symm
 
@@ -599,8 +599,8 @@ infinitesimal neighbourhoods of `Z`, before sheafifying. -/
 noncomputable def closedSubspaceToCompletionSubfunctor :
     Z.toFunctor ⋙ uliftFunctor.{u + 1} ⟶
       (Space.completionSubspaceSubfunctor B S hS ⟨X, hX⟩ Z).toFunctor where
-  app U := ↾fun x => ⟨ULift.up x.down.1,
-    mem_completionSubspaceSubfunctor_of_mem B S hS hX Z U (ULift.up x.down.1) x.down.2⟩
+  app U := ↾fun x => ⟨ULift.up x.down.val,
+    mem_completionSubspaceSubfunctor_of_mem B S hS hX Z U (ULift.up x.down.val) x.down.property⟩
   naturality := by
     intro U V i
     ext x

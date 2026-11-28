@@ -90,14 +90,14 @@ bounded-above case of Tag 09D2,
 **The hypotheses on the site.** `C` is small and its morphisms, the sections of the sheaves of
 rings and the sections of the modules all lie in one universe `u`; that is forced by
 `Stacks.Cohomology.derivedCoefficientChange`, which the `base` factor of Tag 09D3 rests on, and
-which is stated at `AlgebraicGeometry.RingedTopos.{u, u, u}` because the derived pullback of ringed
+which is stated at `AlgebraicGeometry.RingedSite.{u, u, u}` because the derived pullback of ringed
 topoi is. Smallness of `C` is the source's own — a Stacks site has a set of objects — but the
 identification of the universe of the sections with the universe of `C` is not a hypothesis of
 Section 92.19, which lets `𝒜`, `ℬ` and `ℱ` be arbitrary sheaves with no size relation to `C`. The
 colimit-side constructions of Tag 08PS (`Stacks.CategoryHomology.totalDerivedColimit`,
 `Stacks.CategoryHomology.diagramsEnoughProjectives` and
 `Stacks.ChaoticSite.totalDerivedColimitEquivalenceIso`) carry no `[SmallCategory C]`; lifting the
-single universe means restating `derivedCoefficientChange` at `RingedTopos.{u, v, w}`.
+single universe means restating `derivedCoefficientChange` at `RingedSite.{v, u, w}`.
 
 The sheaves of rings are `CommRingCat`-valued. The remaining instance arguments are cocontinuity of
 `π` and the covering-pullback clause `Stacks.Sites.PreservesCoveringPullbacks` for `π`; continuity
@@ -123,6 +123,13 @@ site", transcribed.
 * [Stacks Project, Tag 00VH](https://stacks.math.columbia.edu/tag/00VH), the definition of a site,
   whose axiom (3) is what `PreservesCoveringPullbacks` transcribes.
 -/
+
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] Stacks.SimplicialModules.derivedBaseChangeToProjectionRing_commShift
+attribute [local instance] Stacks.SimplicialModules.derivedBaseChangeToProjectionRing_isTriangulated
 
 @[expose] public noncomputable section
 
@@ -251,12 +258,17 @@ def resolutionLowerShriek :
     Stacks.SimplicialModules.derivedProjectionLowerShriek C J (targetRing J (B := B))
 
 /-- `Lπ_!` commutes with the shift. -/
-instance resolutionLowerShriek_commShift : (resolutionLowerShriek J f).CommShift ℤ := by
+@[instance_reducible]
+def resolutionLowerShriek_commShift : (resolutionLowerShriek J f).CommShift ℤ := by
   unfold resolutionLowerShriek; infer_instance
 
+attribute [local instance] CategoryTheory.Sheaf.resolutionLowerShriek_commShift
+
 /-- `Lπ_!` is a triangulated functor. -/
-instance resolutionLowerShriek_isTriangulated : (resolutionLowerShriek J f).IsTriangulated := by
+theorem resolutionLowerShriek_isTriangulated : (resolutionLowerShriek J f).IsTriangulated := by
   unfold resolutionLowerShriek; infer_instance
+
+attribute [local instance] CategoryTheory.Sheaf.resolutionLowerShriek_isTriangulated
 
 /-- The **Atiyah triangle** of a sheaf of `ℬ`-modules: the image under `Lπ_!` of the triangle of
 the short exact sequence of principal parts. -/

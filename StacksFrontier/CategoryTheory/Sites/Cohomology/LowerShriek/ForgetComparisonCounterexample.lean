@@ -68,6 +68,9 @@ is `ℤ` at `true` and the zero ring at `false`, so `O_C` is `ℤ` at `one` and 
 * [Stacks Project, Tag 0798](https://stacks.math.columbia.edu/tag/0798)
 -/
 
+attribute [local instance]
+  Stacks.Cohomology.DerivedLowerShriek.hasPointwiseLeftDerivedFunctor_lowerShriekOnHomotopy
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite

@@ -144,7 +144,7 @@ theorem exists_fg_lTensor_eq_zero {R : Type uR} [CommRing R] {M : Type uM} [AddC
     rw [e1, e2, ht]
   have hcomp : φ ∘ₗ K.subtype = 0 := by
     ext x
-    exact x.2
+    exact x.property
   calc LinearMap.lTensor M (Submodule.inclusion h) z
       = LinearMap.lTensor M (Submodule.inclusion h)
           (LinearMap.rTensor (N₀ : Type _) φ w) := by rw [hw]

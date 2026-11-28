@@ -100,6 +100,13 @@ transcribes axiom (3) of a site, [Stacks, Tag 00VH].
   [Tag 09DI](https://stacks.math.columbia.edu/tag/09DI), the Atiyah class.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] CategoryTheory.Sheaf.resolutionLowerShriek_commShift
+attribute [local instance] CategoryTheory.Sheaf.resolutionLowerShriek_isTriangulated
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -109,6 +116,17 @@ open AlgebraicGeometry.SheafOfModules (PrincipalPartsSequence principalPartsSequ
 universe u v w u₁ v₁ w₁ t
 
 namespace CategoryTheory.Sheaf
+
+/- The modules of this section live in `SheafOfModules.{max u v w}`, above the universes of the
+site, where Mathlib's plus construction does not reach. Sheafification and local bijectivity there
+are `Stacks.SheafOfModules.coefficientSheafification` and
+`Stacks.SheafOfModules.coefficientLocallyBijective`, installed as local instances in this section
+only: the section `AtiyahClass` works on a small site at the universe `u`, where Mathlib's
+instances apply. -/
+section Resolution
+
+attribute [local instance high] Stacks.SheafOfModules.coefficientSheafification
+  Stacks.SheafOfModules.coefficientLocallyBijective
 
 variable {C : Type u} [Category.{v} C] (J : GrothendieckTopology C)
   {A B : Sheaf J CommRingCat.{max u v w}} (f : A ⟶ B)
@@ -242,6 +260,8 @@ theorem atiyahClassOfIso_mem_distinguished
   atiyahTriangle_distinguished_of_iso J G hS L N e₁ e₃
 
 end Triangle
+
+end Resolution
 
 /-! ### The Atiyah class -/
 

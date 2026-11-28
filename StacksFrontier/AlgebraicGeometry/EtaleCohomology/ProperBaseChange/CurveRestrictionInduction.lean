@@ -168,7 +168,7 @@ theorem surjective_etaleCohomologyRestrictionMap_of_constant_near_genericPoints
     (genericPoints.finite TopologicalSpace.NoetherianSpace.finite_irreducibleComponents).to_subtype
   let σ := (Finite.equivFin (genericPoints X)).symm
   choose V h hh hV hηV M hMfin hMℓ he using fun a : Fin (Nat.card (genericPoints X)) =>
-    hloc (σ a).1 (σ a).2
+    hloc (σ a).val (σ a).property
   let W : X.Opens := ⟨⋃ a, Set.range (h a).base,
     isOpen_iUnion fun a => (isOpenMap_of_etale (h a) (hh a)).isOpen_range⟩
   have hW : genericPoints X ⊆ W := fun η hη => by

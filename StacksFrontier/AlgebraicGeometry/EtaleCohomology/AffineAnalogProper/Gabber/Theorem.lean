@@ -26,6 +26,10 @@ sheaf `F` on `X_étale` and every `q` the restriction map `H^q(X, F) → H^q(Z, 
   `Spec (A ⧸ I)` is bijective on étale cohomology in every degree.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

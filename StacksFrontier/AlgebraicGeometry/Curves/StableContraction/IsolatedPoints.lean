@@ -46,7 +46,7 @@ def isolatedPoints (T : Type*) [TopologicalSpace T] : Set T :=
 /-- A set of isolated points has the discrete topology. -/
 private theorem discreteTopology_of_subset_isolatedPoints {s : Set T} (hs : s ⊆ isolatedPoints T) :
     DiscreteTopology s := by
-  refine discreteTopology_iff_isOpen_singleton.mpr fun x => ⟨{x.1}, (hs x.2).isOpen, ?_⟩
+  refine discreteTopology_iff_isOpen_singleton.mpr fun x => ⟨{x.val}, (hs x.property).isOpen, ?_⟩
   ext y
   simp [Subtype.ext_iff]
 
@@ -98,13 +98,13 @@ theorem not_isClopen_singleton_of_isolatedPoints {U Z : Opens T} (hdisj : U ⊓ 
         fun hx => mem_of_notMem_of_sup_eq_top hcov hx⟩
     rw [this]
     exact Z.isOpen.isClosed_compl
-  have h1 : z.1 ∈ (Z : Set T) := by
+  have h1 : z.val ∈ (Z : Set T) := by
     rw [hZ]
-    have e : ({z.1} : Set T) = Subtype.val '' ({z} : Set U) := by simp
-    change IsClopen ({z.1} : Set T)
+    have e : ({z.val} : Set T) = Subtype.val '' ({z} : Set U) := by simp
+    change IsClopen ({z.val} : Set T)
     rw [e]
     exact isClopen_image_subtypeVal hU hz
-  exact notMem_of_inf_eq_bot hdisj z.2 h1
+  exact notMem_of_inf_eq_bot hdisj z.property h1
 
 /-- A point that is not isolated lies in the complement `U` of the isolated points. -/
 private theorem mem_of_not_isClopen_singleton {U Z : Opens T} (hcov : U ⊔ Z = ⊤)
@@ -487,8 +487,8 @@ theorem eq_bot_of_subset_isolatedPoints [IsProper (c ≫ g)] [IsProper g]
 omit [Field k] in
 /-- A point isolated in an open and closed subset is isolated in the whole space. -/
 theorem isClopen_singleton_of_isClopen_singleton_subtype {U : Set X} (hU : IsClopen U) {z : U}
-    (hz : IsClopen ({z} : Set U)) : IsClopen ({z.1} : Set X) := by
-  have h : ({z.1} : Set X) = Subtype.val '' ({z} : Set U) := by simp
+    (hz : IsClopen ({z} : Set U)) : IsClopen ({z.val} : Set X) := by
+  have h : ({z.val} : Set X) = Subtype.val '' ({z} : Set U) := by simp
   rw [h]
   exact isClopen_image_subtypeVal hU hz
 

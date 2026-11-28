@@ -93,6 +93,11 @@ exact, so it preserves finite direct sums and monomorphisms; the isomorphism for
 * [Stacks Project, Tag 09Z7](https://stacks.math.columbia.edu/tag/09Z7)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

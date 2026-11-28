@@ -111,7 +111,7 @@ theorem smallEtaleRingedToposHom_compInverseImageIso_inv_assoc (e : V ⟶ W) (i 
 /-- **Associativity of the composition law of inverse images of sheaves of sets**, at a sheaf
 `F` on `Y`: the two contractions `(e ≫ i ≫ g)⁻¹F ⟶ e⁻¹i⁻¹g⁻¹F` agree. -/
 theorem smallEtaleRingedToposHom_compInverseImageIso_inv_app_assoc (e : V ⟶ W) (i : W ⟶ X)
-    (g : X ⟶ Y) (F : Sheaf (SmallEtale.topology B S hS Y.1) (Type u)) :
+    (g : X ⟶ Y) (F : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
     (smallEtaleRingedToposHom_compInverseImageIso B S hS (e ≫ i) g).inv.app F ≫
         (smallEtaleRingedToposHom_compInverseImageIso B S hS e i).inv.app
           ((τ g).inverseImage.obj F) =
@@ -126,7 +126,7 @@ theorem smallEtaleRingedToposHom_compInverseImageIso_inv_app_assoc (e : V ⟶ W)
 /-- On underlying sheaves of sets the inverse of the composition law `p⁻¹f⁻¹ ≅ (p ≫ f)⁻¹` for
 sheaves of commutative rings is that for sheaves of sets, at every sheaf of commutative rings. -/
 theorem forget_map_compInverseImageRingIso_inv_app (p : V ⟶ W) (f : W ⟶ X)
-    (A : Sheaf (SmallEtale.topology B S hS X.1) CommRingCat.{u}) :
+    (A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}) :
     (smallEtaleRingedTopos B S hS V).forgetRing.map
         ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS p f).inv.app A) =
       (smallEtaleRingedToposHom_compInverseImageIso B S hS p f).inv.app
@@ -160,7 +160,7 @@ theorem forget_map_compInverseImageRingIso_inv_app (p : V ⟶ W) (f : W ⟶ X)
 /-- On underlying sheaves of sets, the inverse image of a homomorphism of sheaves of commutative
 rings is the inverse image of the underlying map of sheaves of sets. -/
 theorem forget_map_smallEtaleInverseImageRing_map (p : V ⟶ W)
-    {A A' : Sheaf (SmallEtale.topology B S hS W.1) CommRingCat.{u}} (a : A ⟶ A') :
+    {A A' : Sheaf (SmallEtale.topology B S hS W.obj) CommRingCat.{u}} (a : A ⟶ A') :
     (smallEtaleRingedTopos B S hS V).forgetRing.map ((smallEtaleInverseImageRing B S hS p).map a) =
       (τ p).inverseImage.map ((smallEtaleRingedTopos B S hS W).forgetRing.map a) := by
   have hfl : Limits.PreservesFiniteLimits (τ p).inverseImage := (τ p).preservesFiniteLimits
@@ -173,7 +173,7 @@ theorem forget_map_smallEtaleInverseImageRing_map (p : V ⟶ W)
 (Stacks 03G8 with Stacks 03G2, part (3)). For `e : V ⟶ W`, `i : W ⟶ X`, `g : X ⟶ Y` and a sheaf of
 commutative rings `𝒜` on `Y`, the two contractions `(e ≫ i ≫ g)⁻¹𝒜 ≅ e⁻¹i⁻¹g⁻¹𝒜` agree. -/
 theorem smallEtaleRingedToposHom_compInverseImageRingIso_inv_assoc (e : V ⟶ W) (i : W ⟶ X)
-    (g : X ⟶ Y) (A : Sheaf (SmallEtale.topology B S hS Y.1) CommRingCat.{u}) :
+    (g : X ⟶ Y) (A : Sheaf (SmallEtale.topology B S hS Y.obj) CommRingCat.{u}) :
     (smallEtaleRingedToposHom_compInverseImageRingIso B S hS (e ≫ i) g).inv.app A ≫
         (smallEtaleRingedToposHom_compInverseImageRingIso B S hS e i).inv.app
           ((smallEtaleInverseImageRing B S hS g).obj A) =

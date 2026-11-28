@@ -68,6 +68,10 @@ identified with the pulled-back comparison by
 * [Stacks Project, Tag 09U9](https://stacks.math.columbia.edu/tag/09U9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -86,8 +90,6 @@ namespace AlgebraicGeometry
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 variable {X X' S S' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S} {f' : X' ⟶ S'} {g' : X' ⟶ X}
 

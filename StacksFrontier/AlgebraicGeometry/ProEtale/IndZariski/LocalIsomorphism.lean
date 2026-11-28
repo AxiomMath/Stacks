@@ -16,29 +16,23 @@ at every prime of the target and at its contraction is an isomorphism. For a loc
 finitely many principal opens cover the target spectrum, and each of the corresponding
 localizations is a principal localization of the source as well.
 
-## Main definitions
-
-* `AlgebraicGeometry.ProEtale.IsLocalIsomorphism`: the source's notion of a local isomorphism:
-  every prime of the target lies in a principal open `D(g)` such that `Spec(B_g) → Spec(A)` is an
-  open immersion of schemes.
-
 ## Main results
 
-* `AlgebraicGeometry.ProEtale.isLocalIsomorphism_iff_isLocalIso`: the source's notion agrees with
-  Mathlib's `Algebra.IsLocalIso`, where the principal localizations `B_g` are required to be
-  principal localizations of `A`.
-* `AlgebraicGeometry.ProEtale.exists_fin_localization_away_of_isLocalIsomorphism`: a local
-  isomorphism admits a finite cover by principal localizations which are principal localizations
-  of the source.
-* `AlgebraicGeometry.ProEtale.exists_fin_localization_away`: the same conclusion for
-  `Algebra.IsLocalIso`, at arbitrary universes.
+* `AlgebraicGeometry.ProEtale.exists_fin_localization_away`: Tag 096J, a local isomorphism admits
+  a finite cover by principal localizations which are principal localizations of the source, at
+  arbitrary universes.
+* `AlgebraicGeometry.ProEtale.isLocalIso_of_isOpenImmersion`: if `Spec(C) → Spec(A)` is an open
+  immersion, then `C` is a local isomorphism over `A`.
 
 ## Implementation notes
 
-Mathlib's `Algebra.IsLocalIso` asks for `B_g` to be a localization `A_f`, which is a priori
-stronger than the open immersion of the source: the image of `Spec(B_g)` need not be a principal
-open of `Spec(A)`. The bridge shrinks `g`: inside the image of `Spec(B_g)` a principal open `D(f)`
-around a given point is the isomorphic image of `D(g f)`, so `B_{g f} ≅ A_f` over `A`.
+A local isomorphism is Mathlib's `Algebra.IsLocalIso`, which asks for `B_g` to be a localization
+`A_f`. That is a priori stronger than the open immersion of the source, since the image of
+`Spec(B_g)` need not be a principal open of `Spec(A)`, but the two agree by
+`Algebra.IsLocalIso.iff_exists_notMem_isOpenImmersion`. The step behind
+`isLocalIso_of_isOpenImmersion` is the same: inside the image of an open immersion
+`Spec(C) → Spec(A)` a principal open `D(f)` around a given point is the isomorphic image of
+`D(f)` in `Spec(C)`, so `C_f ≅ A_f` over `A`.
 
 In the finite cover, the equation saying that the chosen elements of the target generate the unit
 ideal expresses that their principal opens cover the target spectrum. `IsLocalization.Away`
@@ -58,10 +52,12 @@ namespace AlgebraicGeometry.ProEtale
 
 universe u v
 
-/-- An algebra satisfying Mathlib's `Algebra.IsLocalIso` admits a finite cover by principal
-localizations that are principal localizations of the source. This is the conclusion of
-[Stacks, Tag 096J] for Mathlib's notion; the statement for the source's notion of a local
-isomorphism is `AlgebraicGeometry.ProEtale.exists_fin_localization_away_of_isLocalIsomorphism`. -/
+/-- **Stacks 096J.** Let `A → B` be a local isomorphism. Then there exist `n ≥ 0`,
+`g_1, …, g_n ∈ B` and `f_1, …, f_n ∈ A` such that `(g_1, …, g_n) = B` and `A_{f_i} ≅ B_{g_i}`,
+the isomorphism being the canonical one: `B_{g_i}` is a localization of `A` away from `f_i`. -/
+@[stacks 096J "local isomorphism is `Algebra.IsLocalIso`, which is 096E (1) by
+  `Algebra.IsLocalIso.iff_exists_notMem_isOpenImmersion`; A_{f_i} ≅ B_{g_i} as A-algebras.
+  Stated over semirings, with `A` and `B` in independent universes."]
 theorem exists_fin_localization_away
     (A : Type u) (B : Type v) [CommSemiring A] [CommSemiring B]
     [Algebra A B] [Algebra.IsLocalIso A B] :
@@ -71,7 +67,7 @@ theorem exists_fin_localization_away
   classical
   obtain ⟨t, ht, hspan⟩ := (Ideal.span_eq_top_iff_finite _).mp
     (Algebra.IsLocalIso.span_isStandardOpenImmersion_eq_top A B)
-  let g : Fin t.card → B := fun j => (t.equivFin.symm j).1
+  let g : Fin t.card → B := fun j => (t.equivFin.symm j).val
   have hspan' : Ideal.span (Set.range g) = ⊤ := by
     change Ideal.span (Set.range ((Subtype.val : t → B) ∘ t.equivFin.symm)) = ⊤
     simpa [Set.range_comp] using hspan
@@ -82,14 +78,6 @@ theorem exists_fin_localization_away
     fun j => Classical.choose_spec (hexists j)⟩
 
 open CategoryTheory
-
-/-- **Stacks 096E (1).** A ring map `A → B` is a *local isomorphism* if for every prime `𝔮` of
-`B` there is `g ∈ B`, `g ∉ 𝔮`, such that `A → B_g` induces an open immersion
-`Spec(B_g) → Spec(A)`. -/
-@[stacks 096E "part (1): local isomorphism, open immersion of spectra of principal localizations"]
-def IsLocalIsomorphism (A B : Type u) [CommRing A] [CommRing B] [Algebra A B] : Prop :=
-  ∀ q : Ideal B, q.IsPrime → ∃ g ∉ q,
-    IsOpenImmersion (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g))))
 
 /-- If `Spec(C) → Spec(A)` is an open immersion, then every prime `𝔮` of `C` avoids the image of
 some `f ∈ A` such that `C_f` is a localization of `A` away from `f`. -/
@@ -114,7 +102,7 @@ theorem exists_isLocalization_away_of_isOpenImmersion {A C : Type u} [CommRing A
     · rintro ⟨Q, rfl⟩
       change f ∉ Q.asIdeal.comap (algebraMap A L)
       rw [Ideal.mem_comap, IsScalarTower.algebraMap_apply A C L]
-      exact fun hmem => Q.2.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem
+      exact fun hmem => Q.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem
         (IsLocalization.Away.algebraMap_isUnit (algebraMap A C f)))
     · intro hp
       obtain ⟨P, rfl⟩ := hfU hp
@@ -154,37 +142,6 @@ theorem isLocalIso_of_isOpenImmersion {A C : Type u} [CommRing A] [CommRing C] [
   exists_notMem_isStandardOpenImmersion q _ := by
     obtain ⟨f, hf, hloc⟩ := exists_isLocalization_away_of_isOpenImmersion h q
     exact ⟨_, hf, ⟨f, hloc⟩⟩
-
-/-- The source's notion of a local isomorphism, `IsLocalIsomorphism`, is equivalent to Mathlib's
-`Algebra.IsLocalIso`. -/
-theorem isLocalIsomorphism_iff_isLocalIso (A B : Type u) [CommRing A] [CommRing B]
-    [Algebra A B] : IsLocalIsomorphism A B ↔ Algebra.IsLocalIso A B := by
-  constructor
-  · intro h
-    refine Algebra.IsLocalIso.of_span_eq_top (s := {g : B | IsOpenImmersion
-      (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g))))}) ?_
-      fun g hg => isLocalIso_of_isOpenImmersion hg
-    by_contra hne
-    obtain ⟨m, hm, hms⟩ := Ideal.exists_le_maximal _ hne
-    obtain ⟨g, hgm, hg⟩ := h m hm.isPrime
-    exact hgm (hms (Ideal.subset_span hg))
-  · intro h q hq
-    obtain ⟨g, hgq, hstd⟩ := Algebra.IsLocalIso.exists_notMem_isStandardOpenImmersion (R := A) q
-    obtain ⟨r, hr⟩ := hstd.exists_away
-    exact ⟨g, hgq, IsOpenImmersion.of_isLocalization r⟩
-
-/-- **Stacks 096J.** Let `A → B` be a local isomorphism. Then there exist `n ≥ 0`,
-`g_1, …, g_n ∈ B` and `f_1, …, f_n ∈ A` such that `(g_1, …, g_n) = B` and `A_{f_i} ≅ B_{g_i}`,
-the isomorphism being the canonical one: `B_{g_i}` is a localization of `A` away from `f_i`. -/
-@[stacks 096J "local isomorphism in the open-immersion form of 096E (1); A_{f_i} ≅ B_{g_i} as \
-  A-algebras"]
-theorem exists_fin_localization_away_of_isLocalIsomorphism (A B : Type u) [CommRing A]
-    [CommRing B] [Algebra A B] (h : IsLocalIsomorphism A B) :
-    ∃ (n : ℕ) (g : Fin n → B) (f : Fin n → A),
-      Ideal.span (Set.range g) = ⊤ ∧
-        ∀ i, IsLocalization.Away (f i) (Localization.Away (g i)) :=
-  haveI := (isLocalIsomorphism_iff_isLocalIso A B).mp h
-  exists_fin_localization_away A B
 
 end AlgebraicGeometry.ProEtale
 

@@ -119,7 +119,7 @@ def glued {ι : Type*} [Fintype ι] (φ : Matrix ι ι k) : Submodule (nodeRing 
   zero_mem' := by simp [evalVec_zero]
   smul_mem' r v hv := by
     simp only [Set.mem_ofPred_eq] at hv ⊢
-    rw [evalVec_smul, evalVec_smul, hv, mulVec_smul, (mem_nodeRing_iff _).1 r.2]
+    rw [evalVec_smul, evalVec_smul, hv, mulVec_smul, (mem_nodeRing_iff _).1 r.property]
 
 variable {ι ι' : Type*} [Fintype ι] [Fintype ι']
 
@@ -146,7 +146,7 @@ lemma mulVec_mem_glued {φ : Matrix ι ι k} {ψ : Matrix ι' ι' k} (G : Matrix
 /-- The `R`-linear map `glued φ → glued ψ` given by multiplication by `G`. -/
 def gluedMap {φ : Matrix ι ι k} {ψ : Matrix ι' ι' k} (G : Matrix ι' ι k[X])
     (h : G.map (eval 1) * φ = ψ * G.map (eval 0)) : glued φ →ₗ[nodeRing k] glued ψ where
-  toFun v := ⟨G *ᵥ (v : ι → k[X]), mulVec_mem_glued G h v.2⟩
+  toFun v := ⟨G *ᵥ (v : ι → k[X]), mulVec_mem_glued G h v.property⟩
   map_add' v w := Subtype.ext (by simp [mulVec_add])
   map_smul' r v := Subtype.ext (by simp [mulVec_smul])
 
@@ -325,7 +325,7 @@ theorem card_eq_and_det_eq_of_linearEquiv [DecidableEq ι] [DecidableEq ι']
   have hrel : G.map (eval 1) * φ = ψ * G.map (eval 0) := by
     refine matrix_eq_of_mulVec_eq fun w => ?_
     let v : glued φ := ⟨liftVec φ w, liftVec_mem_glued φ w⟩
-    have hm := (e v).2
+    have hm := (e v).property
     rw [mem_glued, hG v, evalVec_mulVec, evalVec_mulVec] at hm
     change G.map (eval 1) *ᵥ evalVec 1 (liftVec φ w) =
       ψ *ᵥ (G.map (eval 0) *ᵥ evalVec 0 (liftVec φ w)) at hm
@@ -381,7 +381,7 @@ theorem exists_linearEquiv_glued (P : Type*) [AddCommGroup P] [Module (nodeRing 
   have hincl_inj : Function.Injective incl := fun v w h =>
     funext fun i => Subtype.ext (congrFun h i)
   have hincl01 : ∀ v, evalVec 0 (incl v) = evalVec 1 (incl v) := fun v =>
-    funext fun i => (mem_nodeRing_iff _).1 (v i).2
+    funext fun i => (mem_nodeRing_iff _).1 (v i).property
   have hE : ∀ v, E *ᵥ incl v = incl (σ (π v)) := by
     intro v; funext i
     rw [← hER]
@@ -394,7 +394,7 @@ theorem exists_linearEquiv_glued (P : Type*) [AddCommGroup P] [Module (nodeRing 
     simp only [E, ← Matrix.map_mul, this]
   have hE01 : E.map (eval 1) = E.map (eval 0) := by
     refine Matrix.ext fun i j => ?_
-    exact ((mem_nodeRing_iff _).1 (ER i j).2).symm
+    exact ((mem_nodeRing_iff _).1 (ER i j).property).symm
   let W : Submodule k[X] (Fin m → k[X]) := LinearMap.range E.mulVecLin
   obtain ⟨n, b⟩ := Submodule.basisOfPid (Pi.basisFun k[X] (Fin m)) W
   let B : Matrix (Fin m) (Fin n) k[X] := Matrix.of fun i j => (b j : Fin m → k[X]) i
@@ -415,7 +415,7 @@ theorem exists_linearEquiv_glued (P : Type*) [AddCommGroup P] [Module (nodeRing 
       apply Subtype.ext
       change E *ᵥ (B *ᵥ c) = _
       rw [hB]
-      obtain ⟨w, hw⟩ := (b.equivFun.symm c).2
+      obtain ⟨w, hw⟩ := (b.equivFun.symm c).property
       rw [← hw, mulVecLin_apply, mulVec_mulVec, hEE]
     rw [hW, LinearEquiv.apply_symm_apply]
   -- evaluations at `0` and `1`
@@ -463,7 +463,7 @@ theorem exists_linearEquiv_glued (P : Type*) [AddCommGroup P] [Module (nodeRing 
       rw [evalVec_mulVec, evalVec_mulVec, mem_glued.1 hc, mulVec_mulVec, hB1φ]
     exact congrFun h i
   let restr : glued φ → (Fin m → nodeRing k) := fun c i =>
-    ⟨(B *ᵥ (c : Fin n → k[X])) i, hbwd c c.2 i⟩
+    ⟨(B *ᵥ (c : Fin n → k[X])) i, hbwd c c.property i⟩
   have hincl_restr : ∀ c, incl (restr c) = B *ᵥ (c : Fin n → k[X]) := fun c => rfl
   have hincl_add : ∀ v w, incl (v + w) = incl v + incl w := fun v w => by
     funext i; simp [incl]
@@ -505,10 +505,11 @@ lemma mem_glued_fromBlocks {φ : Matrix ι ι k} {ψ : Matrix ι' ι' k} {v : ι
 /-- `glued (φ ⊕ ψ) ≅ glued φ × glued ψ`. -/
 def gluedFromBlocksEquiv (φ : Matrix ι ι k) (ψ : Matrix ι' ι' k) :
     glued (fromBlocks φ 0 0 ψ) ≃ₗ[nodeRing k] glued φ × glued ψ where
-  toFun v := (⟨_, (mem_glued_fromBlocks.1 v.2).1⟩, ⟨_, (mem_glued_fromBlocks.1 v.2).2⟩)
+  toFun v := (⟨_, (mem_glued_fromBlocks.1 v.property).1⟩,
+      ⟨_, (mem_glued_fromBlocks.1 v.property).2⟩)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-  invFun p := ⟨Sum.elim p.1.1 p.2.1, mem_glued_fromBlocks.2 ⟨p.1.2, p.2.2⟩⟩
+  invFun p := ⟨Sum.elim p.1.val p.2.val, mem_glued_fromBlocks.2 ⟨p.1.property, p.2.property⟩⟩
   left_inv v := Subtype.ext (funext fun i => by rcases i with i | i <;> rfl)
   right_inv p := rfl
 
@@ -528,7 +529,7 @@ def lineMod (u : k) : Submodule (nodeRing k) k[X] where
   zero_mem' := by simp
   smul_mem' r f hf := by
     simp only [Set.mem_ofPred_eq, Subring.smul_def, smul_eq_mul, eval_mul] at hf ⊢
-    rw [hf, (mem_nodeRing_iff _).1 r.2]
+    rw [hf, (mem_nodeRing_iff _).1 r.property]
     ring
 
 lemma mem_lineMod {u : k} {f : k[X]} : f ∈ lineMod u ↔ f.eval 1 = u * f.eval 0 := Iff.rfl
@@ -540,19 +541,19 @@ lemma mem_glued_diagonal [DecidableEq ι] {D : ι → k} {v : ι → k[X]} :
 /-- `glued (diagonal D) ≅ ∏ᵢ L_{D i}`. -/
 def gluedDiagonalEquiv [DecidableEq ι] (D : ι → k) :
     glued (diagonal D) ≃ₗ[nodeRing k] ((i : ι) → lineMod (D i)) where
-  toFun v i := ⟨v.1 i, mem_glued_diagonal.1 v.2 i⟩
+  toFun v i := ⟨v.val i, mem_glued_diagonal.1 v.property i⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-  invFun w := ⟨fun i => w i, mem_glued_diagonal.2 fun i => (w i).2⟩
+  invFun w := ⟨fun i => w i, mem_glued_diagonal.2 fun i => (w i).property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
 /-- `L_1 ≅ R`. -/
 def lineModOneEquiv : lineMod (1 : k) ≃ₗ[nodeRing k] nodeRing k where
-  toFun f := ⟨f, by rw [mem_nodeRing_iff, ((mem_lineMod).1 f.2), one_mul]⟩
+  toFun f := ⟨f, by rw [mem_nodeRing_iff, ((mem_lineMod).1 f.property), one_mul]⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-  invFun r := ⟨r, by rw [mem_lineMod, one_mul, ((mem_nodeRing_iff _).1 r.2)]⟩
+  invFun r := ⟨r, by rw [mem_lineMod, one_mul, ((mem_nodeRing_iff _).1 r.property)]⟩
   left_inv f := rfl
   right_inv r := rfl
 
@@ -603,7 +604,7 @@ def JoinedToOne {n : Type*} [Fintype n] [DecidableEq n] (γ : Matrix n n k) : Pr
 lemma map_eval_transvection {n : Type*} [DecidableEq n] (i j : n) (p : k[X])
     (a : k) : (transvection i j p).map (eval a) = transvection i j (p.eval a) := by
   refine Matrix.ext fun x y => ?_
-  simp only [transvection, map_apply, Matrix.add_apply, one_apply, single_apply]
+  simp only [transvection, map_apply, Matrix.add_apply, Matrix.one_apply, single_apply]
   split_ifs <;> simp_all
 
 lemma joinedFromOne_prod {n : Type*} [Fintype n] [DecidableEq n]

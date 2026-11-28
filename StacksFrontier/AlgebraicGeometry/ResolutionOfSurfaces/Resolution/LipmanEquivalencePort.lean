@@ -311,7 +311,7 @@ private theorem quasiCompactCover_localizationPrecover :
       | some i =>
         change y ∈ (if D.points i ∈ V then ⊤ else ⊥ : (D.localScheme i).Opens) at hy
         split_ifs at hy with hi
-        · exact (fromSpecStalk_apply_specializes (D.points i) y).mem_open V.2 hi
+        · exact (fromSpecStalk_apply_specializes (D.points i) y).mem_open V.is_open' hi
         · exact False.elim hy
     · intro hx
       by_cases hcomp : x ∈ D.complement
@@ -517,7 +517,7 @@ private theorem exists_isNormalizedBlowUpOutside_lift (i : Fin D.n) (A : Over D.
     exact nonempty_pullback_iso_of_ne_center A hA x hx (D.S.fromSpecStalk (D.points j))
       (fun t => hxs ▸ fromSpecStalk_ne_other_point D j i hji t)
   · exact nonempty_pullback_iso_of_ne_center A hA x hx D.complement.ι (fun t ht => by
-      exact t.2 ⟨i, hxs.symm.trans ht.symm⟩)
+      exact t.property ⟨i, hxs.symm.trans ht.symm⟩)
 
 /-- **A sequence of normalized blowups over the spectrum of a local ring at a distinguished point
 comes from one over the base.** The local sequence is lifted one step at a time; at each step the
@@ -755,10 +755,10 @@ private def singularPointsSituation (N : Scheme.{u}) [IsNoetherian N] [IsNormal 
   let e : Fin (Fintype.card T) ≃ T := (Fintype.equivFin T).symm
   exact { S := N
           n := Fintype.card T
-          points := fun i => (e i).1
+          points := fun i => (e i).val
           points_injective := fun i j h => e.injective (Subtype.ext h)
           points_closed := fun i =>
-            isClosed_singleton_of_mem_singularLocus N hdim (e i).1 (e i).2
+            isClosed_singleton_of_mem_singularLocus N hdim (e i).val (e i).property
           complement_quasiCompact := inferInstance }
 
 /-- The distinguished points of the situation attached to the singular locus are singular. -/
@@ -769,8 +769,8 @@ private theorem singularPointsSituation_points_mem (N : Scheme.{u}) [IsNoetheria
   classical
   let T := {y : N // y ∈ singularLocus N}
   let : Fintype T := hsing.fintype
-  change ((Fintype.equivFin T).symm i).1 ∈ singularLocus N
-  exact ((Fintype.equivFin T).symm i).2
+  change ((Fintype.equivFin T).symm i).val ∈ singularLocus N
+  exact ((Fintype.equivFin T).symm i).property
 
 /-- The distinguished points of the situation attached to the singular locus are exactly the
 singular points. -/
@@ -800,7 +800,7 @@ private theorem isRegular_complement_singularPointsSituation (N : Scheme.{u}) [I
   refine (isRegular_iff_isLocallyNoetherian_and_stalks _).mpr ⟨inferInstance, fun x => ?_⟩
   have hx : D.complement.ι x ∉ singularLocus N := by
     rw [← singularPointsSituation_range N hdim hsing]
-    exact x.2
+    exact x.property
   let : IsRegularLocalRing (D.S.presheaf.stalk (D.complement.ι x)) := not_not.mp hx
   exact IsRegularLocalRing.of_ringEquiv
     (asIso (D.complement.ι.stalkMap x)).commRingCatIsoToRingEquiv

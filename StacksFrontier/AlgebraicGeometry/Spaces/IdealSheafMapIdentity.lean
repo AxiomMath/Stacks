@@ -134,7 +134,7 @@ theorem structureModulePullbackMap_id (X : AlgebraicSpaces B S hS) :
 
 /-! ### The map of defining ideal sheaves of a chain -/
 
-variable {X : AlgebraicSpaces B S hS} (Y Z : ClosedSubspaces B S hS X.1) (hZY : Z.1 ≤ Y.1)
+variable {X : AlgebraicSpaces B S hS} (Y Z : ClosedSubspaces B S hS X.obj) (hZY : Z.val ≤ Y.val)
 
 /-- **The map of defining ideal sheaves at an identity is the inclusion.**  For closed subspaces
 `Z ⊆ Y ⊆ X` the map `(𝟙_X)^*𝓘_Y ⟶ 𝓘_Z` of [Stacks Project, Tag 04CP] attached to the square of
@@ -183,8 +183,8 @@ The isomorphism is the comparison factor
 theorem exists_iso_comp_eq_conormalMap_homOfLe :
     ∃ ρ : (modulePullback B S hS
             (ObjectProperty.homMk (Subfunctor.homOfLe hZY) :
-              (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS) ⟶
-                (⟨Y.1.toFunctor, Y.2.1⟩ : AlgebraicSpaces B S hS))).obj
+              (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
+                (⟨Y.val.toFunctor, Y.property.1⟩ : AlgebraicSpaces B S hS))).obj
           (conormalModule B S hS X Y) ≅
         (modulePullback B S hS (subspaceInclusion B S hS X Z)).obj
           (definingIdealSheaf B S hS X Y).toSheafOfModules,

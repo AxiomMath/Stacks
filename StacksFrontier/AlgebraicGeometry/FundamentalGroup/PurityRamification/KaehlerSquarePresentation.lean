@@ -54,12 +54,12 @@ theorem Ideal.exists_span_range_fin_eq_of_spanFinrank_le {R : Type*} [CommSemiri
     rintro _ ⟨i, rfl⟩
     dsimp only [g]
     split_ifs with h
-    · exact Submodule.subset_span (e.symm ⟨i, h⟩).2
+    · exact Submodule.subset_span (e.symm ⟨i, h⟩).property
     · exact zero_mem _
   · rw [← hspan, Submodule.span_le]
     intro r hr
-    refine Ideal.subset_span ⟨⟨e ⟨r, hr⟩, (e ⟨r, hr⟩).2.trans_le (hcard ▸ hn)⟩, ?_⟩
-    simp only [g, (e ⟨r, hr⟩).2, dite_true, Fin.eta, Equiv.symm_apply_apply]
+    refine Ideal.subset_span ⟨⟨e ⟨r, hr⟩, (e ⟨r, hr⟩).isLt.trans_le (hcard ▸ hn)⟩, ?_⟩
+    simp only [g, (e ⟨r, hr⟩).isLt, dite_true, Fin.eta, Equiv.symm_apply_apply]
 
 namespace IsLocalRing
 

@@ -133,7 +133,7 @@ private theorem isIntegralSpace_and_isAlteration_of_isClosed_singleton_fibre
     isProper_comp B S hS hZalg hX hY Z.ι f
       (isProper_of_isClosedImmersion B S hS hZalg hX Z.ι hZci) hp
   have hwfib : pointsMap B S hS X f (w : points B S hS X) = η :=
-    Set.mem_singleton_iff.mp (Set.mem_preimage.mp w.2)
+    Set.mem_singleton_iff.mp (Set.mem_preimage.mp w.property)
   have hφz : pointsMap B S hS Z.toFunctor (Z.ι ≫ f) z = η := by
     rw [pointsMap_comp_apply, hz, hwfib]
   have hφdom : IsDominant B S hS (Z.ι ≫ f) := by

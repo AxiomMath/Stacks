@@ -112,14 +112,14 @@ private theorem exists_irreducible_subobject_through_identity
     · intro hy
       subst y
       exact ⟨default, rfl⟩
-  let I : G.IdealSheafData := componentIdeal (Z : Set G) Z.2
+  let I : G.IdealSheafData := componentIdeal (Z : Set G) Z.property
   have hpSupport : p.ker.support ≤ I.support := by
     change (p.ker.support : Set G) ⊆ (Z : Set G)
     rw [Scheme.Hom.support_ker p]
     exact closure_minimal (by
       rw [hrange]
       exact Set.singleton_subset_iff.mpr hx')
-      (isClosed_of_mem_irreducibleComponents _ Z.2)
+      (isClosed_of_mem_irreducibleComponents _ Z.property)
   have : IsReduced p.ker.subscheme := by
     have : IsIso p.toImage := inferInstance
     exact ObjectProperty.IsClosedUnderIsomorphisms.of_iso (asIso p.toImage)
@@ -144,12 +144,12 @@ private theorem exists_irreducible_subobject_through_identity
     change (((Over.tensorUnit_left (C := Scheme) (X := Spec (.of k))).symm ▸ s) ≫
       I.subschemeι) = (η[U]).left
     simpa [← hs]
-  · exact componentInclusion_range (Z : Set G) Z.2
+  · exact componentInclusion_range (Z : Set G) Z.property
   · let htop : I.subscheme ≃ₜ (Z : Set G) :=
       (TopCat.homeoOfIso (Scheme.forgetToTop.mapIso I.subschemeIso)).trans
         I.gluedHomeo |>.trans
           (Homeomorph.setCongr (Scheme.IdealSheafData.coe_support_vanishingIdeal _))
-    exact (htop.irreducibleSpace_iff).2 (Subtype.irreducibleSpace Z.2.1)
+    exact (htop.irreducibleSpace_iff).2 (Subtype.irreducibleSpace Z.property.1)
 
 /-- Over an algebraically closed field, two irreducible components of a group scheme that both
 contain the identity point coincide. -/
@@ -214,11 +214,11 @@ private theorem unique_identity_component_over_algClosed
     simpa using (IrreducibleSpace.isIrreducible_univ P.left).image m.left.base
       m.left.continuous.continuousOn
   have hclosure : (Z₁ : Set G) = closure (Set.range m.left.base) :=
-    Z₁.2.eq_of_subset himageIrred.closure (himage₁.trans subset_closure)
+    Z₁.property.eq_of_subset himageIrred.closure (himage₁.trans subset_closure)
   have hZ₂Z₁ : (Z₂ : Set G) ⊆ (Z₁ : Set G) := by
     rw [hclosure]
     exact himage₂.trans subset_closure
-  exact Subtype.ext ((Z₂.2).eq_of_subset Z₁.2.1 hZ₂Z₁).symm
+  exact Subtype.ext ((Z₂.property).eq_of_subset Z₁.property.1 hZ₂Z₁).symm
 
 /-- The identity point of a group scheme over a field. -/
 noncomputable abbrev identityPoint (k : Type u) [Field k]
@@ -327,7 +327,7 @@ theorem existsUnique_irreducibleComponent_containing_identity
         (hW : x ∈ (W : Set G)) :
         ∃ D : irreducibleComponents XΩ,
           xΩ ∈ (D : Set XΩ) ∧ (D : Set XΩ) ⊆ π.base ⁻¹' (W : Set G) := by
-      have hpre := preimage_irreducibleComponent_eq_sUnion k Ω G f (W : Set G) W.2
+      have hpre := preimage_irreducibleComponent_eq_sUnion k Ω G f (W : Set G) W.property
       have hxpre : xΩ ∈ π.base ⁻¹' (W : Set G) := by
         change π.base xΩ ∈ (W : Set G)
         rw [hidentity]
@@ -347,7 +347,7 @@ theorem existsUnique_irreducibleComponent_containing_identity
     have himage (W : irreducibleComponents G) (hD : (D₁ : Set XΩ) ⊆ π.base ⁻¹' (W : Set G)) :
         π.base '' (D₁ : Set XΩ) = (W : Set G) :=
       Set.Subset.antisymm (Set.image_subset_iff.mpr hD)
-        ((mapsTo_irreducibleComponents_baseChange k Ω G f D₁.2).2 W.2.1
+        ((mapsTo_irreducibleComponents_baseChange k Ω G f D₁.property).2 W.property.1
           (Set.image_subset_iff.mpr hD))
     exact Subtype.ext ((himage W₁ hD₁).symm.trans (himage W₂ hD₂))
   exact (hcomponent_eq Z₀ Z hx₀ hZ).symm

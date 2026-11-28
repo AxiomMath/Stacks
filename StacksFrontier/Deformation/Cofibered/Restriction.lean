@@ -78,7 +78,7 @@ subcategory `C'` of `C` cut out by `P`: here `F|_{C'}` is the full subcategory o
 lying over objects of `C'`, and the functor is `p` on objects and morphisms. -/
 @[stacks 06GK "(15) the restriction F|_{C'} → C' to a full subcategory C' of the base"]
 def restrictBase : (P.inverseImage p).FullSubcategory ⥤ P.FullSubcategory :=
-  P.lift ((P.inverseImage p).ι ⋙ p) (fun x ↦ x.2)
+  P.lift ((P.inverseImage p).ι ⋙ p) (fun x ↦ x.property)
 
 /-- The restriction followed by the inclusion of `C'` is `p` restricted to `F|_{C'}`. -/
 theorem restrictBase_comp_ι : restrictBase P p ⋙ P.ι = (P.inverseImage p).ι ⋙ p :=
@@ -97,7 +97,7 @@ theorem isCofiberedInGroupoids_restrictBase {P : ObjectProperty C} {p : F ⥤ C}
     let y' : (P.inverseImage p).FullSubcategory := ⟨y, by
       change P (p.obj y)
       rw [hy]
-      exact V.2⟩
+      exact V.property⟩
     let φ' : x ⟶ y' := ObjectProperty.homMk φ
     have hcod : (restrictBase P p).obj y' = V := ObjectProperty.FullSubcategory.ext hy
     refine ⟨y', φ', IsHomLift.of_fac' _ f φ' hx hcod ?_⟩

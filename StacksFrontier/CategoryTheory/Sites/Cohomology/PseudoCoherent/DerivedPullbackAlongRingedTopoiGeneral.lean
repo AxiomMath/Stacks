@@ -84,14 +84,6 @@ attribute [local instance] sliceHasSheafify sliceWEqualsLocallyBijective
 attribute [local instance] derivedPullbackHasLeftDerived
   derivedPullbackLocalizedHasLeftDerived derivedPullbackLocalizedCommShift
 
-/-- The forgetful functor to rings composes with the sheaf condition on each slice of the site,
-at the spelling `(Z.over U).J` of the localized topology. -/
-private instance ovSheafComposeGeneral {Z : RingedSite.{u, u, u}}
-    [∀ U : Z.C, (Z.J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] (U : Z.C) :
-    (Z.over U).J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u}) :=
-  (inferInstance : ∀ U : Z.C,
-    (Z.J.over U).HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})) U
-
 /-- Restriction along an arrow of the site preserves finite limits. -/
 private instance overMapLimitsGeneral {Z : RingedSite.{u, u, u}}
     [∀ U : Z.C, HasSheafify (Z.J.over U) AddCommGrpCat.{u}]

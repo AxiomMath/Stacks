@@ -443,13 +443,13 @@ theorem relativeLargestOpen_isGreatest
       (relativeLargestOpen B S hS P f) := by
   let I := {U : X.Opens // relativeProperty B S hS P (U.ι ≫ f)}
   let W := relativeLargestOpen B S hS P f
-  have hi (i : I) : i.1 ≤ W := le_sSup i.2
-  refine ⟨relative_of_source_cover B S hS P (W.ι ≫ f) (fun i : I => i.1.toScheme)
+  have hi (i : I) : i.val ≤ W := le_sSup i.property
+  refine ⟨relative_of_source_cover B S hS P (W.ι ≫ f) (fun i : I => i.val.toScheme)
     (fun i => X.homOfLE (hi i)) (fun _ => inferInstance) (fun x => ?_) (fun i => ?_),
     fun U hU => le_sSup hU⟩
-  · obtain ⟨U, hx, hP⟩ := (mem_relativeLargestOpen B S hS P f x.1).mp x.2
-    exact ⟨⟨U, hP⟩, ⟨x.1, hx⟩, Subtype.ext (Scheme.homOfLE_apply _ _)⟩
-  · simpa only [← Category.assoc, Scheme.homOfLE_ι] using i.2
+  · obtain ⟨U, hx, hP⟩ := (mem_relativeLargestOpen B S hS P f x.val).mp x.property
+    exact ⟨⟨U, hP⟩, ⟨x.val, hx⟩, Subtype.ext (Scheme.homOfLE_apply _ _)⟩
+  · simpa only [← Category.assoc, Scheme.homOfLE_ι] using i.property
 
 omit htarget hopen in
 /-- The largest open locus is everything exactly when the morphism itself has the induced

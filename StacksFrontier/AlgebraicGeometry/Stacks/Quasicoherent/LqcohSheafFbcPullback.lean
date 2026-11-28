@@ -250,24 +250,24 @@ theorem isLocallyBijective_pullbackComparison_modulePresheafPullback_iff
     (hGsh : Presheaf.IsSheaf (associatedTopology B S hS q (etaleTopology B)) G.presheaf)
     {z z' : 𝒳} (ψ : z ⟶ z') :
     (Presheaf.IsLocallyInjective
-        (SmallEtale.topology E ((f ⋙ q).obj z).left.1 (contains_base B E h S hS (f ⋙ q) z))
+        (SmallEtale.topology E ((f ⋙ q).obj z).left.obj (contains_base B E h S hS (f ⋙ q) z))
         ((PresheafOfModules.toPresheaf _).map
           (restrictModulePullbackComparisonUnivLE B E h S hS (f ⋙ q) hp ψ (etaleTopology B)
             (etaleTopology_le_topology B)
             ((modulePresheafPullback.{u, v, w, v', w', m} B S hS q hq f hp).obj G))) ∧
       Presheaf.IsLocallySurjective
-        (SmallEtale.topology E ((f ⋙ q).obj z).left.1 (contains_base B E h S hS (f ⋙ q) z))
+        (SmallEtale.topology E ((f ⋙ q).obj z).left.obj (contains_base B E h S hS (f ⋙ q) z))
         ((PresheafOfModules.toPresheaf _).map
           (restrictModulePullbackComparisonUnivLE B E h S hS (f ⋙ q) hp ψ (etaleTopology B)
             (etaleTopology_le_topology B)
             ((modulePresheafPullback.{u, v, w, v', w', m} B S hS q hq f hp).obj G)))) ↔
     (Presheaf.IsLocallyInjective
-        (SmallEtale.topology E (q.obj (f.obj z)).left.1 (contains_base B E h S hS q (f.obj z)))
+        (SmallEtale.topology E (q.obj (f.obj z)).left.obj (contains_base B E h S hS q (f.obj z)))
         ((PresheafOfModules.toPresheaf _).map
           (restrictModulePullbackComparisonUnivLE B E h S hS q hq (f.map ψ) (etaleTopology B)
             (etaleTopology_le_topology B) G)) ∧
       Presheaf.IsLocallySurjective
-        (SmallEtale.topology E (q.obj (f.obj z)).left.1 (contains_base B E h S hS q (f.obj z)))
+        (SmallEtale.topology E (q.obj (f.obj z)).left.obj (contains_base B E h S hS q (f.obj z)))
         ((PresheafOfModules.toPresheaf _).map
           (restrictModulePullbackComparisonUnivLE B E h S hS q hq (f.map ψ) (etaleTopology B)
             (etaleTopology_le_topology B) G))) := by

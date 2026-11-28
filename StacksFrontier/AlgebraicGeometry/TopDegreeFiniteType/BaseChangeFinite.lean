@@ -564,7 +564,7 @@ def pushforwardIsoTensorTilde :
   haveI : IsAffineHom h := MorphismProperty.of_isPullback sq.flip inferInstance
   (Scheme.Modules.pushforward h).mapIso e ≪≫
     ((pushforwardUnitTensorIso h F₀ hF₀).symm ≪≫
-      (((tensorLeftIsoTensorRight X₀.toRingedSpace.presheaf X₀.ringCatSheaf.2 F₀).app
+      (((tensorLeftIsoTensorRight X₀.toRingedSpace.presheaf X₀.ringCatSheaf.property F₀).app
           ((Scheme.Modules.pushforward h).obj (schemeUnit X))).symm ≪≫
         ((Stacks.SheafOfModules.Tensor.sheafTensor
             ⟨X₀.toRingedSpace.presheaf, X₀.toRingedSpace.IsSheaf⟩).obj F₀).mapIso
@@ -633,15 +633,16 @@ theorem pushforwardIsoTensorTilde_smul (r : (Γ(Y, ⊤) : Type u)) :
       ((Scheme.Modules.pullback h).obj F₀)).hom)
   have s2 := comm_inv' (pushforwardUnitTensorIso h F₀ hF₀)
     (pushforwardUnitTensorIso_hom h F₀ hF₀) (comp_comm t1 t3)
-  have s3 := comm_inv ((tensorLeftIsoTensorRight X₀.toRingedSpace.presheaf X₀.ringCatSheaf.2 F₀).app
+  have s3 := comm_inv ((tensorLeftIsoTensorRight X₀.toRingedSpace.presheaf
+      X₀.ringCatSheaf.property F₀).app
       ((Scheme.Modules.pushforward h).obj (schemeUnit X)))
-    ((tensorLeftIsoTensorRight X₀.toRingedSpace.presheaf X₀.ringCatSheaf.2 F₀).hom.naturality
+    ((tensorLeftIsoTensorRight X₀.toRingedSpace.presheaf X₀.ringCatSheaf.property F₀).hom.naturality
       ((Scheme.Modules.pushforward h).map (r • 𝟙 (schemeUnit X))))
   have s4 := map_comm ((Stacks.SheafOfModules.Tensor.sheafTensor
       ⟨X₀.toRingedSpace.presheaf, X₀.toRingedSpace.IsSheaf⟩).obj F₀)
     (pushforwardUnitIsoPullbackTilde_smul g h f u sq r)
   have s3' := (congrArg (· ≫ ((tensorLeftIsoTensorRight X₀.toRingedSpace.presheaf
-        X₀.ringCatSheaf.2 F₀).app ((Scheme.Modules.pushforward h).obj (schemeUnit X))).inv)
+        X₀.ringCatSheaf.property F₀).app ((Scheme.Modules.pushforward h).obj (schemeUnit X))).inv)
       (uncurry_map_id_right (Stacks.SheafOfModules.Tensor.sheafTensor
         ⟨X₀.toRingedSpace.presheaf, X₀.toRingedSpace.IsSheaf⟩)
         ((Scheme.Modules.pushforward h).map (r • 𝟙 (schemeUnit X))) F₀)).trans s3

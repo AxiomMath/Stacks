@@ -71,8 +71,8 @@ theorem exists_affine_etaleChart_factor_of_isDenseOpenSubspace
     (hD : IsDenseOpenSubspace B S hS hF D) :
     ∃ (V : SmallEtale B S hS F) (τ : yoneda.obj V.obj.left ⟶ D.toFunctor)
       (g : p.siteObject B S hS F ⟶ V.obj.left),
-      IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) ∧ τ ≫ D.ι = V.1.hom ∧
-        yoneda.map g ≫ V.1.hom = fieldMorphism B S hS F p := by
+      IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) ∧ τ ≫ D.ι = V.obj.hom ∧
+        yoneda.map g ≫ V.obj.hom = fieldMorphism B S hS F p := by
   obtain ⟨j, hj⟩ := exists_genericLift B S hS hF hFint p hp hD
   have hDalg : IsAlgebraicSpace B S hS D.toFunctor := hD.1.1
   have hdecD := isDecentSpace_of_isOpenSubspace B S hS hF hFint.2.1 hD.1
@@ -114,7 +114,7 @@ theorem exists_affine_etaleChart_factor_of_isDenseOpenSubspace
 spectrum. -/
 def genericFieldPointChartDiagram (V : SmallEtale B S hS F)
     (g : p.siteObject B S hS F ⟶ V.obj.left)
-    (hg : yoneda.map g ≫ V.1.hom = fieldMorphism B S hS F p) :
+    (hg : yoneda.map g ≫ V.obj.hom = fieldMorphism B S hS F p) :
     ChartDiagram B S hS (yoneda.obj (p.siteObject B S hS F)) F (fieldMorphism B S hS F p) where
   U := idEtaleChart B S hS (p.siteObject B S hS F)
   V := V

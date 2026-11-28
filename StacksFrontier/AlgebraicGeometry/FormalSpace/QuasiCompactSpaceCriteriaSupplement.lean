@@ -80,27 +80,27 @@ theorem hasFiniteFormalAtlas_of_isQuasiCompactSpaceULift_of_isReduction
   obtain ⟨hset, I, Xi, f, haffine, hetale, hsurjective⟩ := hX
   obtain ⟨t, ht⟩ := exists_finite_jointly_surjective_of_isQuasiCompactSpaceULift B S hS hi h
     hetale hsurjective
-  refine ⟨hset, {j : I // j ∈ t}, fun j ↦ Xi j.1, fun j ↦ f j.1, inferInstance,
-    fun j ↦ haffine j.1, fun j ↦ hetale j.1, ?_⟩
+  refine ⟨hset, {j : I // j ∈ t}, fun j ↦ Xi j.val, fun j ↦ f j.val, inferInstance,
+    fun j ↦ haffine j.val, fun j ↦ hetale j.val, ?_⟩
   obtain ⟨hrep, hetale'⟩ := coproductsRepresentableEtale' B S hS {j : I // j ∈ t}
-    (fun j ↦ Xi j.1) X (fun j ↦ f j.1) inferInstance fun j ↦ hetale j.1
+    (fun j ↦ Xi j.val) X (fun j ↦ f j.val) inferInstance fun j ↦ hetale j.val
   refine isLocallySurjective_of_surjective_flat B S hS _ hrep ?_
     (hasPropertyULift_flat_of_isEtale B S hS _ hrep hetale')
     (hasPropertyULift_locallyOfFinitePresentation_of_isEtale B S hS _ hrep hetale')
   refine (hasPropertyULift_isSurjectiveULift_iff
-    (Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.1).hom hrep).mpr fun p ↦ ?_
+    (Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom hrep).mpr fun p ↦ ?_
   obtain ⟨j, hjt, z, hz⟩ := ht p
-  have hι : (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.1) ⟨j, hjt⟩).hom ≫
-      (Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.1).hom = (f j).hom := by
-    have hcomp : (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.1) ⟨j, hjt⟩ ≫
-        Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.1).hom = (f j).hom := by
+  have hι : (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.val) ⟨j, hjt⟩).hom ≫
+      (Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom = (f j).hom := by
+    have hcomp : (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.val) ⟨j, hjt⟩ ≫
+        Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom = (f j).hom := by
       rw [Sigma.ι_comp_desc]
     exact hcomp
   refine ⟨Space.pointsMapULift.{u + 1} B S hS (Xi j).obj
-    (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.1) ⟨j, hjt⟩).hom z, ?_⟩
+    (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.val) ⟨j, hjt⟩).hom z, ?_⟩
   refine ((Space.pointsMapULift_comp_apply B S hS
-    (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.1) ⟨j, hjt⟩).hom
-    (Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.1).hom z).symm.trans ?_)
+    (Sigma.ι (fun j : {j : I // j ∈ t} ↦ Xi j.val) ⟨j, hjt⟩).hom
+    (Sigma.desc fun j : {j : I // j ∈ t} ↦ f j.val).hom z).symm.trans ?_)
   rw [hι]
   exact hz
 

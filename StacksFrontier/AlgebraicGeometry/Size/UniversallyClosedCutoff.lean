@@ -80,7 +80,7 @@ private theorem compactSpace_of_affineCoverPolynomial_closed
     CompactSpace X := by
   classical
   let 𝒰 : X.OpenCover := X.directedAffineCover
-  have (i : 𝒰.I₀) : IsAffine (𝒰.X i) := i.2
+  have (i : 𝒰.I₀) : IsAffine (𝒰.X i) := i.property
   have (i : 𝒰.I₀) : CompactSpace (𝒰.X i) := Scheme.compactSpace_of_isAffine _
   let U (i : 𝒰.I₀) : X.Opens := (𝒰.f i).opensRange
   let T : Scheme := Spec (.of <| MvPolynomial 𝒰.I₀ K)
@@ -92,8 +92,8 @@ private theorem compactSpace_of_affineCoverPolynomial_closed
     (⨆ i : 𝒰.I₀, fT ⁻¹ᵁ (Ti i) ⊓ p ⁻¹ᵁ (U i) : (pullback f q).Opens)ᶜ
   have hZ : IsClosed Z := by
     simp only [Z, isClosed_compl_iff, Opens.coe_iSup, Opens.coe_inf, Opens.map_coe]
-    exact isOpen_iUnion fun i ↦ (fT.continuous.1 _ (Ti i).2).inter
-      (p.continuous.1 _ (U i).2)
+    exact isOpen_iUnion fun i ↦ (fT.continuous.isOpen_preimage _ (Ti i).is_open').inter
+      (p.continuous.isOpen_preimage _ (U i).is_open')
   let Zc : T.Opens := ⟨(fT '' Z)ᶜ, (hclosed _ hZ).isOpen_compl⟩
   let ψ : MvPolynomial 𝒰.I₀ K →ₐ[K] K := MvPolynomial.aeval (fun _ ↦ 1)
   let t : T := Spec.map (CommRingCat.ofHom ψ.toRingHom) default
@@ -119,16 +119,16 @@ private theorem compactSpace_of_affineCoverPolynomial_closed
     show φ g ∉ t.asIdeal from
       (show φ g = g from aeval_ite_mem_eq_self g subset_rfl).symm ▸ htU'
   have h : t' ∉ fT '' Z := hU'le ht'g
-  suffices ⋃ i ∈ σ, (U i).1 = Set.univ from
+  suffices ⋃ i ∈ σ, (U i).carrier = Set.univ from
     ⟨this ▸ Finset.isCompact_biUnion _ fun i _ ↦ isCompact_range (𝒰.f i).continuous⟩
   rw [Set.iUnion₂_eq_univ_iff]
   contrapose! h
   obtain ⟨x, hx⟩ := h
   obtain ⟨z, rfl, hzr⟩ :=
     Scheme.Pullback.exists_preimage_pullback x t' (Subsingleton.elim (f x) (q t'))
-  suffices ∀ i, t ∈ (Ti i).comap ⟨_, continuous_comap φ⟩ → p z ∉ U i from
-    ⟨z, by simpa [Z, p, fT, hzr]⟩
-  intro i hi₁ hi₂
+  suffices ∀ i, t' ∉ Ti i ∨ p z ∉ U i from ⟨z, by simpa [Z, p, fT, hzr]⟩
+  refine fun i ↦ not_and_or.mp fun ⟨hi₁, hi₂⟩ ↦ ?_
+  have hi₁ : t ∈ (Ti i).comap ⟨_, continuous_comap φ⟩ := hi₁
   rw [comap_basicOpen, show φ (.X i) = 0 by simpa [φ] using (hx i · hi₂),
     basicOpen_zero] at hi₁
   exact hi₁.elim

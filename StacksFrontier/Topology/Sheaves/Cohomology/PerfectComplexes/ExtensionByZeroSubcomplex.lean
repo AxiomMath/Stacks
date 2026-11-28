@@ -53,7 +53,7 @@ abbrev elemAt (n : ℤ) (α : I n) : (P.X n).val.obj (op (imTop Z)) :=
 abbrev srcObj (n : ℤ) : SheafOfModules.{u} O := ⨁ fun _ : Fin (fib S n).card => extUnit O Z
 
 /-- The enumeration of the generators of degree `n`. -/
-abbrev genIdx (n : ℤ) (k : Fin (fib S n).card) : I n := ((fib S n).equivFin.symm k).1
+abbrev genIdx (n : ℤ) (k : Fin (fib S n).card) : I n := ((fib S n).equivFin.symm k).val
 
 /-- The morphism from `srcObj` to `P^n` sending the generators to the chosen generators. -/
 def gMap (n : ℤ) : srcObj O Z S n ⟶ P.X n :=
@@ -116,14 +116,15 @@ variable (hS : ∀ x ∈ S, Z ≤ imTop (U x.1 x.2))
 
 /-- The coefficients of the differential of a generator in the generators of the next degree. -/
 def coefD (n : ℤ) (k : Fin (fib S n).card) : I (n + 1) → O.obj.obj (op (imTop Z)) :=
-  Classical.choose (inSpan_d_elemAt hS hd n (genIdx S n k) ((fib S n).equivFin.symm k).2).2
+  Classical.choose (inSpan_d_elemAt hS hd n (genIdx S n k) ((fib S n).equivFin.symm k).property).2
 
 /-- The differential of the generator `genIdx S n k` is the linear combination, with
 coefficients `coefD`, of the generators of the next degree. -/
 theorem coefD_spec (n : ℤ) (k : Fin (fib S n).card) :
     (P.d n (n + 1)).val.app (op (imTop Z)) (elemAt O P U ιP Z n (genIdx S n k)) =
       ∑ β ∈ fib S (n + 1), coefD hS hd n k β • elemAt O P U ιP Z (n + 1) β :=
-  Classical.choose_spec (inSpan_d_elemAt hS hd n (genIdx S n k) ((fib S n).equivFin.symm k).2).2
+  Classical.choose_spec (inSpan_d_elemAt hS hd n (genIdx S n k)
+      ((fib S n).equivFin.symm k).property).2
 
 /-- The differential of the subcomplex, on the sums of copies of `j_{Z!} O_Z`. -/
 def liftMap (n : ℤ) : srcObj O Z S n ⟶ srcObj O Z S (n + 1) :=
@@ -213,7 +214,7 @@ theorem srcObj_eq_sum (n : ℤ) {Z' : Opens T} (z : (srcObj O Z S n).val.obj (op
 private theorem imTop_le_imTop_genIdx (hS : ∀ x ∈ S, Z ≤ imTop (U x.1 x.2)) (n : ℤ)
     (k : Fin (fib S n).card) :
     imTop Z ≤ imTop (U n (genIdx S n k)) :=
-  imTop_le_self.trans (fib_le U hS n _ ((fib S n).equivFin.symm k).2)
+  imTop_le_self.trans (fib_le U hS n _ ((fib S n).equivFin.symm k).property)
 
 include hS in
 /-- Over an open `Z'` inside `Z`, `gMap` sends `c` times the restricted generator of the

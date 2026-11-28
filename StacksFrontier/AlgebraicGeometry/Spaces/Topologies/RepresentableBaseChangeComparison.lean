@@ -73,14 +73,14 @@ direct images `AlgebraicGeometry.smallEtaleSheafPushforwardCompIso` is that of
 `AlgebraicGeometry.smallEtaleMorphism_comp_pushforwardIso`. -/
 theorem smallEtaleSheafPushforwardCompIso_hom_app_type (B : BigEtaleSite.{u}) (X Y Z : B.Scheme)
     (f : X ⟶ Y) (g : Y ⟶ Z)
-    (M : Sheaf (SmallEtale.topology B X.1 X.property) (Type (u + 1))) :
+    (M : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :
     (smallEtaleSheafPushforwardCompIso B X Y Z f g (Type (u + 1))).hom.app M =
       (smallEtaleMorphism_comp_pushforwardIso B X Y Z f g).hom.app M := rfl
 
 /-- The inverse of `AlgebraicGeometry.smallEtaleSheafPushforwardCompIso_hom_app_type`. -/
 theorem smallEtaleSheafPushforwardCompIso_inv_app_type (B : BigEtaleSite.{u}) (X Y Z : B.Scheme)
     (f : X ⟶ Y) (g : Y ⟶ Z)
-    (M : Sheaf (SmallEtale.topology B X.1 X.property) (Type (u + 1))) :
+    (M : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))) :
     (smallEtaleSheafPushforwardCompIso B X Y Z f g (Type (u + 1))).inv.app M =
       (smallEtaleMorphism_comp_pushforwardIso B X Y Z f g).inv.app M := rfl
 
@@ -93,7 +93,7 @@ variable (A : Type u') [Category.{v'} A] (B : BigEtaleSite.{u})
 /-- The comparison of direct images along a factorised composite, at one sheaf: the comparison
 along the written-out composite followed by the transport along the factorisation. -/
 theorem boundedPushforwardCompIso_hom_app {Z W V : B.Scheme} (k : Z ⟶ W) (l : W ⟶ V)
-    (Q : Z ⟶ V) (hQ : k ≫ l = Q) (F : Sheaf (SmallEtale.topology B Z.1 Z.property) A) :
+    (Q : Z ⟶ V) (hQ : k ≫ l = Q) (F : Sheaf (SmallEtale.topology B Z.obj Z.property) A) :
     (boundedPushforwardCompIso B A k l Q hQ).hom.app F =
       (smallEtaleSheafPushforwardCompIso B Z W V k l A).hom.app F ≫
         (eqToHom (congrArg (fun m : Z ⟶ V => B.smallPushforward m A) hQ)).app F := by
@@ -103,7 +103,7 @@ theorem boundedPushforwardCompIso_hom_app {Z W V : B.Scheme} (k : Z ⟶ W) (l : 
 
 /-- The inverse of `AlgebraicGeometry.SmallEtale.boundedPushforwardCompIso_hom_app`. -/
 theorem boundedPushforwardCompIso_inv_app {Z W V : B.Scheme} (k : Z ⟶ W) (l : W ⟶ V)
-    (Q : Z ⟶ V) (hQ : k ≫ l = Q) (F : Sheaf (SmallEtale.topology B Z.1 Z.property) A) :
+    (Q : Z ⟶ V) (hQ : k ≫ l = Q) (F : Sheaf (SmallEtale.topology B Z.obj Z.property) A) :
     (boundedPushforwardCompIso B A k l Q hQ).inv.app F =
       (eqToHom (congrArg (fun m : Z ⟶ V => B.smallPushforward m A) hQ.symm)).app F ≫
         (smallEtaleSheafPushforwardCompIso B Z W V k l A).inv.app F := by
@@ -116,7 +116,7 @@ variable {X X' Y Y' : B.Scheme} (f : X ⟶ Y) (g : Y' ⟶ Y) (g' : X' ⟶ X) (f'
 
 /-- The component of `AlgebraicGeometry.SmallEtale.boundedBaseChangeMate` at a sheaf. -/
 theorem boundedBaseChangeMate_natTrans_app
-    (F : Sheaf (SmallEtale.topology B X'.1 X'.property) A) :
+    (F : Sheaf (SmallEtale.topology B X'.obj X'.property) A) :
     (boundedBaseChangeMate B A f g g' f' P hP₁ hP₂).app F =
       (boundedPushforwardCompIso B A g' f P hP₁).hom.app F ≫
         (boundedPushforwardCompIso B A f' g P hP₂).inv.app F := rfl
@@ -585,10 +585,6 @@ theorem representedPushforwardCube (Q : W' ⟶ V) (e₁ : n' ≫ m = Q) (e₂ : 
     ← spacesPushforwardCompSquare_eq_factoredComp A m n n' m' Q e₁ e₂ w]
   rfl
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search on the big fppf and bounded étale sites
-set_option maxHeartbeats 1000000 in
--- instance search on the big fppf and bounded étale sites, and a long mate computation
 /-- **The base change map of a square of represented algebraic spaces is the scheme one.** For
 a commutative square `n' ≫ m = m' ≫ n` of the big fppf site whose image under the Yoneda embedding
 is cartesian, the spaces-étale base change map `g⁻¹ f_* ⟶ f'_* (g')⁻¹` of the square of represented

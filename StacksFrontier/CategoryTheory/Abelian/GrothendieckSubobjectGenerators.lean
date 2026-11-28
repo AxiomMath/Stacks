@@ -3,6 +3,7 @@ module
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Subobject
 public import Mathlib.CategoryTheory.Generator.Basic
 public import Mathlib.CategoryTheory.Limits.Final
+public import Mathlib.CategoryTheory.Subobject.Limits
 
 /-!
 # A set of generators of a Grothendieck abelian category, read on subobjects
@@ -73,7 +74,7 @@ def imageSubobjectIsoCokernel {A X : C} (g : A ⟶ X) :
     (imageSubobject g : C) ≅ cokernel (Subobject.mk (kernel.ι g)).arrow :=
   imageSubobjectIso g ≪≫ (Abelian.coimageIsoImage' g).symm ≪≫
     (cokernelIsoOfEq (Subobject.underlyingIso_arrow (kernel.ι g)).symm ≪≫
-      cokernelEpiComp (Subobject.underlyingIso (kernel.ι g)).inv (Subobject.mk (kernel.ι g)).arrow)
+      cokernelEpiComp (Subobject.mk (kernel.ι g)).arrow (Subobject.underlyingIso (kernel.ι g)).inv)
 
 /-- A subobject `N` of `X` with an epimorphism `p : A ⟶ N` is the image of `p ≫ N.arrow`. -/
 theorem imageSubobject_comp_arrow_of_epi {A X : C} (N : Subobject X) (p : A ⟶ (N : C)) [Epi p] :
@@ -190,22 +191,22 @@ abbrev SmallSubobjects (X : C) (P : ObjectProperty (Subobject X)) : Type w :=
 
 /-- The order on the small model of the subobjects satisfying a property. -/
 instance (X : C) (P : ObjectProperty (Subobject X)) : Preorder (SmallSubobjects X P) :=
-  Preorder.lift fun j => ((equivShrink _).symm j).1
+  Preorder.lift fun j => ((equivShrink _).symm j).val
 
 /-- The subobject of `X` attached to an element of the small model. -/
 abbrev SmallSubobjects.sub {X : C} {P : ObjectProperty (Subobject X)}
     (j : SmallSubobjects X P) : Subobject X :=
-  ((equivShrink _).symm j).1
+  ((equivShrink _).symm j).val
 
 /-- The comparison functor from the small model to the full subcategory. -/
 def smallSubobjectsFunctor (X : C) (P : ObjectProperty (Subobject X)) :
     SmallSubobjects X P ⥤ P.FullSubcategory where
-  obj j := ⟨j.sub, ((equivShrink _).symm j).2⟩
+  obj j := ⟨j.sub, ((equivShrink _).symm j).property⟩
   map {j j'} f := ObjectProperty.homMk (homOfLE (show j.sub ≤ j'.sub from (leOfHom f : j ≤ j')))
 
 /-- The subobject attached to the image of an element in the small model is that element. -/
 theorem SmallSubobjects.sub_equivShrink {X : C} {P : ObjectProperty (Subobject X)}
-    (N : {N : Subobject X // P N}) : SmallSubobjects.sub (P := P) (equivShrink _ N) = N.1 := by
+    (N : {N : Subobject X // P N}) : SmallSubobjects.sub (P := P) (equivShrink _ N) = N.val := by
   simp only [SmallSubobjects.sub, Equiv.symm_apply_apply]
 
 instance (X : C) (P : ObjectProperty (Subobject X)) : (smallSubobjectsFunctor X P).Full where

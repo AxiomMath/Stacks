@@ -65,7 +65,7 @@ the image of `0`.
 
 **Universes.** `Stacks.Sheaves.Differentials.sqZeroExtSheaf` is available for a small site whose
 sheaves of rings have sections in the universe of the site, so the source ringed topos is taken
-to be `AlgebraicGeometry.RingedTopos.{u, u, u}` wherever that sheaf appears. The base ringed
+to be `AlgebraicGeometry.RingedSite.{u, u, u}` wherever that sheaf appears. The base ringed
 topos is unconstrained, and the lemmas about an invertible base reduction are stated at
 unconstrained universes for both.
 
@@ -86,7 +86,7 @@ multiplication is not the one the `PresheafOfModules.sqZeroExt*` simp set is sta
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open PresheafOfModules (sqZeroExtMk sqZeroExtFst sqZeroExtSnd sqZeroExt_ext sqZeroExtObj)
 
@@ -194,7 +194,7 @@ open Stacks.Sheaves.Differentials
 
 section TrivialBase
 
-variable {X : RingedTopos.{u, u, u}} {B : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

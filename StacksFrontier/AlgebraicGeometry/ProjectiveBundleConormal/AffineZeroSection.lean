@@ -295,7 +295,7 @@ def augDerivRestrict :
     (Y := (ModuleCat.restrictScalars (augRingHom A K).hom).obj (ModuleCat.of (CommRingCat.of A) K))
     { toFun := fun x => augDeriv (x : SymmetricAlgebra A K)
       map_add' := fun _ _ => map_add augDeriv _ _
-      map_smul' := fun c x => augDeriv_mul_of_mem c x.2 }
+      map_smul' := fun c x => augDeriv_mul_of_mem c x.property }
 
 /-- **The `A`-linear map `K ⟶ A ⊗_{Sym_A(K)} I` sending `k` to `1 ⊗ ι k`.** -/
 def augTmul :
@@ -367,7 +367,7 @@ theorem one_tmul_ι_augDeriv (z : augIdealOf A K) :
   let : Module (SymmetricAlgebra A K) A := Module.compHom A (augRingHom A K).hom
   have hsq : (((⟨ι A K (augDeriv (z : SymmetricAlgebra A K)), ι_mem_augIdeal _⟩ :
       augIdealOf A K) - z : augIdealOf A K) : SymmetricAlgebra A K) ∈ augIdeal A K ^ 2 := by
-    simpa using neg_mem (sub_ι_augDeriv_mem_sq (R := A) (M := K) z.2)
+    simpa using neg_mem (sub_ι_augDeriv_mem_sq (R := A) (M := K) z.property)
   have h0 := one_tmul_eq_zero_of_mem_sq A K _ hsq
   exact sub_eq_zero.mp ((TensorProduct.tmul_sub _ _ _).symm.trans h0)
 

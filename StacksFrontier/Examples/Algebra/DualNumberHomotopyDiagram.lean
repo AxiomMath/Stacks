@@ -188,7 +188,7 @@ public theorem dualNumber_diagram_commutes_up_to_homotopy :
         intro n
         have hdiff : (dualNumberLeftComplex k).d n ((ComplexShape.up ℤ).next n) = 0 := by
           simp [dualNumberLeftComplex, dualNumberTwoTermComplex, CochainComplex.of.d]
-          all_goals rfl
+          rfl
         change (a ≫ i).f n =
           (dualNumberLeftComplex k).d n ((ComplexShape.up ℤ).next n) ≫
               hfun ((ComplexShape.up ℤ).next n) n +

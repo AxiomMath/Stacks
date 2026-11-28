@@ -196,7 +196,7 @@ theorem bivariantCommuteOverBase_of_forall_piece {I : Type u} (UX : I → W.Open
     change ((O.ι ≫ mixedCommuteInv sW sZ w t) ≫
       pullback.fst sW (pullback.fst w t ≫ (w ≫ sZ))).base z ∈ UX i
     rw [Category.assoc, mixedCommuteInv_fst]
-    exact z.2
+    exact z.property
   -- the side capping first with `c`
   set U := pullback.fst sW (t ≫ sZ) ⁻¹ᵁ UX i with hU
   have hR : ∀ γ γ' : chowGroup C ((pullback.snd sW (t ≫ sZ) ≫ t) ≫ sZ) (k - p),
@@ -234,7 +234,7 @@ theorem bivariantCommuteOverBase_of_forall_piece {I : Type u} (UX : I → W.Open
       obtain ⟨y, hy⟩ : O.ι.base z ∈ Set.range (pullback.fst
           (pullback.snd w (pullback.snd sW (t ≫ sZ) ≫ t)) U.ι).base := by
         rw [hrange, Scheme.Opens.opensRange_ι]
-        exact z.2
+        exact z.property
       refine ⟨sq.isoPullback.inv.base y, ?_⟩
       rw [← Scheme.Hom.comp_apply, IsPullback.isoPullback_inv_fst, hy]
     · rw [BivariantClass.cap_chowGroupRestrict C G (w ≫ sZ) sZ w rfl q c'

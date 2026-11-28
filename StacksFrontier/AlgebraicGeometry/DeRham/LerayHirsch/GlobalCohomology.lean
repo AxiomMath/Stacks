@@ -50,6 +50,10 @@ hypothesis on `X`, and `f^*` is `AlgebraicGeometry.DeRhamKatzOdaCech.deRhamPullb
 * [Stacks Project, Tag 0FU7](https://stacks.math.columbia.edu/tag/0FU7)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

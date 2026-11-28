@@ -82,20 +82,20 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 Noetherian**. -/
 theorem C1573.isNoetherian_of_isFiniteType_of_isAffine [IsAffine S]
     [_root_.AlgebraicGeometry.IsNoetherian S]
-    (X : AlgebraicSpaces B S hS) (f : X.1 ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
+    (X : AlgebraicSpaces B S hS) (f : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
     (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f) :
-    IsNoetherian B S hS B.contains_terminal X.1 := by
+    IsNoetherian B S hS B.contains_terminal X.obj := by
   have hY := isAlgebraicSpace_yoneda B S hS (Over.mk (𝟙 (B.obj hS)))
   have hSaff : IsAffine ((BigFppfOver.toScheme B S hS).obj (Over.mk (𝟙 (B.obj hS)))) :=
     inferInstanceAs (IsAffine S)
   refine ⟨isQuasiCompactSpace_source_of_isQuasiCompact B S hS hY
       (isQuasiCompactSpace_yoneda_of_isAffine B S hS _ hSaff) hft.2,
-    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS B.contains_terminal X.2
+    isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS B.contains_terminal X.property
       (isAbsolutelyQuasiSeparated_of_isQuasiSeparatedScheme B S hS _ B.contains_terminal
         ⟨Over.mk (𝟙 (B.obj hS)), inferInstanceAs (QuasiSeparatedSpace S),
           ⟨Functor.RepresentableBy.yoneda _⟩⟩)
       (isQuasiSeparated_of_isSeparated B S hS hsep),
-    isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.2 hY f hft.1
+    isLocallyNoetherian_of_isLocallyOfFiniteType B S hS X.property hY f hft.1
       ((exists_atlas_iff_of_representable B S hS (yoneda.obj (Over.mk (𝟙 (B.obj hS))))
         (fun T : Scheme.{u} => IsLocallyNoetherian T) (Over.mk (𝟙 (B.obj hS))) (Iso.refl _)).2
         (inferInstanceAs (IsLocallyNoetherian S)))⟩
@@ -107,27 +107,27 @@ closure in a projective space over `S` flattened by a blowup (Stacks 0815, 0879)
 resulting immersion of the graph closure into a projective space over `Y`. -/
 theorem C1573.exists_chowDatum_of_isAffine
     [IsAffine S] [_root_.AlgebraicGeometry.IsNoetherian S]
-    (X : AlgebraicSpaces B S hS) (f : X.1 ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
+    (X : AlgebraicSpaces B S hS) (f : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
     (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f)
-    {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f₀ : X.1 ⟶ Y)
+    {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f₀ : X.obj ⟶ Y)
     (hYsep : IsSeparated B S hS ((isTerminal_yoneda_obj_base B S hS).from Y)) :
     Nonempty (ChowDatum X f₀) := by
   let := BigFppfOver.hasSheafify_type B S hS
-  let := pointTopology B S hS X.1
+  let := pointTopology B S hS X.obj
   have hXN := isNoetherian_of_isFiniteType_of_isAffine X f hsep hft
   have hY := isAlgebraicSpace_yoneda B S hS (Over.mk (𝟙 (B.obj hS)))
   have hterm : ∀ {W : BigFppfOver B S hS}
       (x y : yoneda.obj W ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))), x = y :=
     fun x y => (isTerminal_yoneda_obj_base B S hS).hom_ext _ _
   obtain ⟨D, u, hDaff, hu, hudense⟩ :=
-    exists_dense_affine_openImmersion_self B S hS B.contains_terminal X.1 X.2 hXN
+    exists_dense_affine_openImmersion_self B S hS B.contains_terminal X.obj X.property hXN
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj D) := hDaff
   have : IsAffine (B.inclusion.obj D.left) := hDaff
   have : IsAffine (B.inclusion.obj (B.obj hS)) := inferInstanceAs (IsAffine S)
   set d : D ⟶ Over.mk (𝟙 (B.obj hS)) := Over.homMk D.hom (by simp)
-  have hlft : ∀ {W : BigFppfOver B S hS} (w : yoneda.obj W ⟶ X.1), IsEtale B S hS w →
+  have hlft : ∀ {W : BigFppfOver B S hS} (w : yoneda.obj W ⟶ X.obj), IsEtale B S hS w →
       LocallyOfFiniteType (B.inclusion.map W.hom) := fun {W} w hw => by
-    have h1 := isLocallyOfFiniteType_comp' B S hS w f X.2 hY
+    have h1 := isLocallyOfFiniteType_comp' B S hS w f X.property hY
       (isLocallyOfFiniteType_of_isEtale' B S hS w hw) hft.1
     rw [hterm (w ≫ f) (yoneda.map (Over.homMk W.hom (by simp)))] at h1
     exact (isLocallyOfFiniteType_yoneda_map_iff B S hS _).1 h1
@@ -188,7 +188,7 @@ theorem C1573.exists_chowDatum_of_isAffine
       (inferInstanceAs (QuasiCompact (B.inclusion.map D.hom)))
   have : CompactSpace S := inferInstance
   obtain ⟨V, φ, hVaff, hφs, hφet⟩ :=
-    exists_isAffine_isEtale_isSurjective_chart_of_isQuasiCompact B S hS X.2 f hft.2
+    exists_isAffine_isEtale_isSurjective_chart_of_isQuasiCompact B S hS X.property f hft.2
   have hφe := (isEtale_iff_presheaf_of_yoneda B S hS φ).1 hφet
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
   have : IsAffine (B.inclusion.obj V.left) := hVaff
@@ -297,15 +297,15 @@ subspace `U ⊆ X` and a `U`-admissible blowup `X' ⟶ X` where `X'` is a scheme
 quasi-compact immersion into `ℙᴺ_S` over `S`. This is Stacks 088U for the base `Y = S`. -/
 theorem C1573.exists_isAdmissibleBlowup_isImmersion_of_isAffine
     [IsAffine S] [_root_.AlgebraicGeometry.IsNoetherian S]
-    (X : AlgebraicSpaces B S hS) (f : X.1 ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
+    (X : AlgebraicSpaces B S hS) (f : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
     (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f) :
-    letI := pointTopology B S hS X.1
-    ∃ (U : OpenSubspaces B S hS X.1), DenseRange (pointsMap B S hS U.1.toFunctor U.1.ι) ∧
+    letI := pointTopology B S hS X.obj
+    ∃ (U : OpenSubspaces B S hS X.obj), DenseRange (pointsMap B S hS U.val.toFunctor U.val.ι) ∧
       ∃ (N : ℕ) (W : BigFppfOver B S hS) (π : schemeSpace W ⟶ X)
         (i : (BigFppfOver.toScheme B S hS).obj W ⟶ projectiveSpaceOver N S),
         IsAdmissibleBlowup B S hS U π ∧ _root_.AlgebraicGeometry.IsImmersion i ∧ QuasiCompact i ∧
           i ≫ (projectiveSpaceOver N S ↘ S) = B.inclusion.map W.hom := by
-  let := pointTopology B S hS X.1
+  let := pointTopology B S hS X.obj
   have hid : IsIso ((isTerminal_yoneda_obj_base B S hS).from
       (yoneda.obj (Over.mk (𝟙 (B.obj hS))))) := by
     rw [show (isTerminal_yoneda_obj_base B S hS).from (yoneda.obj (Over.mk (𝟙 (B.obj hS)))) =

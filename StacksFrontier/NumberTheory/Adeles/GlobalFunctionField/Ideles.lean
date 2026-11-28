@@ -119,8 +119,8 @@ public theorem ordC_inv_idele (c : (AdeleRing K)ˣ) (v : Place K) :
 /-- An idele has order `0` at all but finitely many places. -/
 public theorem finite_setOf_ordC_ne_zero (c : (AdeleRing K)ˣ) :
     {v : Place K | v.ordC ((c : AdeleRing K) v) ≠ 0}.Finite := by
-  refine ((Filter.eventually_cofinite.1 (c : AdeleRing K).2).union
-    (Filter.eventually_cofinite.1 ((c⁻¹ : (AdeleRing K)ˣ) : AdeleRing K).2)).subset ?_
+  refine ((Filter.eventually_cofinite.1 (c : AdeleRing K).property).union
+    (Filter.eventually_cofinite.1 ((c⁻¹ : (AdeleRing K)ˣ) : AdeleRing K).property)).subset ?_
   intro v hv
   by_contra hmem
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hmem
@@ -254,7 +254,7 @@ public theorem idelDiv_unifInvIdele (v : Place K) :
   by_cases hw : w = v
   · subst hw
     rw [unifInvIdele, localIdele_apply_self, ite_eq_left rfl,
-      ← zpow_neg_one, ← map_zpow₀, ordC_coeRingHom_unif_zpow k w]
+      ← _root_.zpow_neg_one, ← map_zpow₀, ordC_coeRingHom_unif_zpow k w]
   · rw [unifInvIdele, localIdele_apply_ne hw, ite_eq_right (Ne.symm hw), ordC_one k, neg_zero]
 
 /-- The scalar matrix of the inverse uniformizer at `v` is central data for `U_v`. -/

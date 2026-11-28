@@ -105,7 +105,7 @@ constant. -/
     f ∈ lcAddSubgroup G B ↔ IsLocallyConstant f := Iff.rfl
 
 /-- The function underlying an element of `Stacks.GroupCohomology.lcFun` is locally constant. -/
-lemma isLocallyConstant_coe (f : lcFun G B) : IsLocallyConstant (f : G → B) := f.2
+lemma isLocallyConstant_coe (f : lcFun G B) : IsLocallyConstant (f : G → B) := f.property
 
 end Carrier
 
@@ -153,7 +153,7 @@ variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Com
 variable {G B} in
 /-- **The stabilizer of a locally constant function is open.** -/
 theorem isOpen_stabilizer_lcFun (f : lcFun G B) : IsOpen {g : G | g • f = f} := by
-  obtain ⟨N, hN⟩ := exists_openSubgroup_forall_mul_right_eq f.2
+  obtain ⟨N, hN⟩ := exists_openSubgroup_forall_mul_right_eq f.property
   have hle : N.toSubgroup ≤ MulAction.stabilizer G f := by
     intro n hn
     exact Subtype.ext (funext fun x ↦ hN x n hn)
@@ -255,9 +255,9 @@ instance injective_locallyConstantGModule [DivisibleBy B ℤ] :
   intro X Y gm fm hfm
   have : Mono fm := hfm
   let G₀ : X.obj.obj.V →+ lcFun G B :=
-    (gModuleHomEquiv G X (locallyConstantGModule G B) gm).1
+    (gModuleHomEquiv G X (locallyConstantGModule G B) gm).val
   have hG₀ : ∀ (g : G) (x : X.obj.obj.V), G₀ ((X.obj.obj.ρ g).asHom.hom x) = g • G₀ x :=
-    fun g x ↦ ((gModuleHomEquiv G X (locallyConstantGModule G B) gm).2 g x).trans
+    fun g x ↦ ((gModuleHomEquiv G X (locallyConstantGModule G B) gm).property g x).trans
       (locallyConstantGModule_ρ_hom g (G₀ x))
   let ψ : X.obj.obj.V →+ B :=
     { toFun := fun x ↦ (G₀ x : G → B) 1
@@ -351,7 +351,7 @@ instance divisibleBy_torsionHull : DivisibleBy ↥(torsionHull M) ℤ where
     rcases eq_or_ne n 0 with rfl | hn
     · rw [DivisibleBy.div_zero]
       exact (mem_torsionHull M).2 IsOfFinAddOrder.zero
-    · obtain ⟨m, hm, hmx⟩ := isOfFinAddOrder_iff_zsmul_eq_zero.1 ((mem_torsionHull M).1 x.2)
+    · obtain ⟨m, hm, hmx⟩ := isOfFinAddOrder_iff_zsmul_eq_zero.1 ((mem_torsionHull M).1 x.property)
       refine (mem_torsionHull M).2 (isOfFinAddOrder_iff_zsmul_eq_zero.2
         ⟨m * n, mul_ne_zero hm hn, ?_⟩)
       rw [mul_smul, DivisibleBy.div_cancel _ hn, hmx]⟩
@@ -361,7 +361,7 @@ instance divisibleBy_torsionHull : DivisibleBy ↥(torsionHull M) ℤ where
 /-- **The torsion hull is torsion.** -/
 theorem isAddTorsion_torsionHull : IsAddTorsion ↥(torsionHull M) := by
   intro x
-  obtain ⟨n, hn, hx⟩ := isOfFinAddOrder_iff_zsmul_eq_zero.1 ((mem_torsionHull M).1 x.2)
+  obtain ⟨n, hn, hx⟩ := isOfFinAddOrder_iff_zsmul_eq_zero.1 ((mem_torsionHull M).1 x.property)
   exact isOfFinAddOrder_iff_zsmul_eq_zero.2 ⟨n, hn, Subtype.ext (by simpa using hx)⟩
 
 /-- The embedding of a torsion abelian group into its torsion divisible hull. -/

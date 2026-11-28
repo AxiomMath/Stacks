@@ -80,7 +80,7 @@ theorem subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsShea
   obtain ⟨g, θ, hθ⟩ := exists_addEquiv_ker_toBaseChangePushforward_pointsSheaf B hS hZ z G hG U hU
   -- the base `X` of the restriction and the restriction functor `Φ`
   let X : Scheme.{u} := B.inclusion.obj U.left
-  have hX : B.Contains X := U.left.2
+  have hX : B.Contains X := U.left.property
   let f : B.obj hX ⟶ B.obj hS := U.hom
   let Φ := Over.map f
   let JX := BigFppfOver.topology B X hX
@@ -126,22 +126,22 @@ theorem subsingleton_H'_two_of_isLimit_kernel_toBaseChangePushforward_pointsShea
             (ι.hom.naturality (Φ.map g'.unop).op)) x
         have ha : (ι.hom.app (op (Φ.obj T.unop))).hom x ∈
             (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app
-              (op (Φ.obj T.unop))).hom.ker := (ρ T.unop x).2
+              (op (Φ.obj T.unop))).hom.ker := (ρ T.unop x).property
         have ha' : ((pointsSheaf B S hS G hG).obj.map (Φ.map g'.unop).op).hom
             ((ι.hom.app (op (Φ.obj T.unop))).hom x) ∈
             (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app
               (op (Φ.obj T'.unop))).hom.ker := by
           rw [← hnat]
-          exact (ρ T'.unop ((K.obj.map (Φ.map g'.unop).op).hom x)).2
+          exact (ρ T'.unop ((K.obj.map (Φ.map g'.unop).op).hom x)).property
         have key := hθ (Φ.obj T.unop) (Φ.obj T'.unop) (t T.unop) (Φ.map g'.unop) _ ha ha' k
         have key2 : θ (Φ.obj T'.unop) (t T'.unop)
             (ρ T'.unop ((K.obj.map (Φ.map g'.unop).op).hom x)) =
             θ (Φ.obj T'.unop) (Φ.map g'.unop ≫ t T.unop) ⟨_, ha'⟩ :=
           hθc _ _ _ _ _ (ht g'.unop).symm hnat
         change (θ (Φ.obj T'.unop) (t T'.unop)
-            (ρ T'.unop ((K.obj.map (Φ.map g'.unop).op).hom x)) k).1 =
+            (ρ T'.unop ((K.obj.map (Φ.map g'.unop).op).hom x)) k).val =
           ((BigFppfOver.additiveGroupSheaf S B hS).obj.map (Φ.map g'.unop).op).hom
-            (θ (Φ.obj T.unop) (t T.unop) (ρ T.unop x) k).1
+            (θ (Φ.obj T.unop) (t T.unop) (ρ T.unop x) k).val
         rw [key2]
         exact key }⟩
     have hbij : ∀ T, Function.Bijective (Sheaf.piSectionsHom π T) := by

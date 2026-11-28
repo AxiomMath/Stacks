@@ -350,8 +350,8 @@ theorem surjective_galoisTensorPi : Function.Surjective (galoisTensorPi (galoisA
     refine Submodule.add_mem_sup hn (mem_smul_top_pi_of_forall_mem _ fun σ => ?_)
     rw [← ker_toField, RingHom.mem_ker, Pi.sub_apply, map_sub, h, ht, sub_self]
   intro v
-  exact Submodule.le_of_le_smul_of_le_jacobson_bot Module.Finite.fg_top
-    (jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge htop (Submodule.mem_top (x := v))
+  exact Submodule.le_of_le_smul_of_le_jacobson Module.Finite.fg_top
+    (ringJacobson_eq_maximalIdeal _).ge htop (Submodule.mem_top (x := v))
 
 /-- `galoisTensorPi (galoisAction hA K)` is injective: it is a surjection between free
 `Lift A K`-modules of the same finite rank `[K : k] = #G`. -/

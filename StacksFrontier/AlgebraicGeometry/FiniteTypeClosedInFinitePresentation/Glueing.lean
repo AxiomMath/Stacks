@@ -152,12 +152,12 @@ theorem exists_finite_isAffineOpen_cover_mapsTo {X S : Scheme.{u}} [CompactSpace
   choose U hU hfx using htarget
   have hsource (x : X) : ∃ V : X.Opens, IsAffineOpen V ∧ x ∈ V ∧ V ≤ f ⁻¹ᵁ U x := by
     obtain ⟨_, ⟨V, hV : IsAffineOpen V, rfl⟩, hx, hle⟩ :=
-      X.isBasis_affineOpens.exists_subset_of_mem_open (hfx x) (f ⁻¹ᵁ U x).2
+      X.isBasis_affineOpens.exists_subset_of_mem_open (hfx x) (f ⁻¹ᵁ U x).is_open'
     exact ⟨V, hV, hx, hle⟩
   choose V hV hx hle using hsource
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun x : X ↦ (V x : Set X))
-    (fun x ↦ (V x).2) (fun x _ ↦ Set.mem_iUnion.mpr ⟨x, hx x⟩)
-  refine ⟨s, fun j ↦ U j.1, fun j ↦ V j.1, fun j ↦ ⟨hU j.1, hV j.1, hle j.1⟩, ?_⟩
+    (fun x ↦ (V x).is_open') (fun x _ ↦ Set.mem_iUnion.mpr ⟨x, hx x⟩)
+  refine ⟨s, fun j ↦ U j.val, fun j ↦ V j.val, fun j ↦ ⟨hU j.val, hV j.val, hle j.val⟩, ?_⟩
   refine top_le_iff.mp fun x _ ↦ ?_
   obtain ⟨y, hyS, hy⟩ := Set.mem_iUnion₂.mp (hs (Set.mem_univ x))
   exact Opens.mem_iSup.mpr ⟨⟨y, hyS⟩, hy⟩

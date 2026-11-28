@@ -181,7 +181,7 @@ theorem isSurjective_toQuotientSheaf (j : PreRelation R U) :
       exists_point_lift_of_sieve_mem site S hS hcover (IsLocalRing.closedPoint p.carrier)
     obtain ⟨κ, instκ, hκ, ρ, -⟩ :=
       exists_fieldSpec_at_point site (X := (BigFppfOver.toScheme site S hS).obj V)
-        V.left.2 z
+        V.left.property z
     let i : site.obj hκ ⟶ V.left := ⟨ρ⟩
     let r : BigFppfOver site S hS := Over.mk (i ≫ V.hom)
     let i' : r ⟶ V := Over.homMk i

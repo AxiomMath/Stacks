@@ -140,16 +140,16 @@ public structure FrobeniusData (base : GeometricPoint X) (x : closedPoints X) wh
   /-- An algebraic closure of the residue field at `x`. -/
   closure : Type u
   [field_closure : Field closure]
-  [algebra_closure : Algebra (X.residueField x.1) closure]
-  [isSepClosure_closure : IsSepClosure (X.residueField x.1) closure]
+  [algebra_closure : Algebra (X.residueField x.val) closure]
+  [isSepClosure_closure : IsSepClosure (X.residueField x.val) closure]
   [isAlgClosed_closure : IsAlgClosed closure]
   /-- The residue field at `x` is finite. -/
-  finite_residueField : Finite (X.residueField x.1)
+  finite_residueField : Finite (X.residueField x.val)
   /-- An isomorphism transporting the fibre functor at the geometric point above `x` to the
   fibre functor at the base point. -/
   path : finiteEtaleFiberFunctor
-      ((algebraicClosureGeometricPoint (X.residueField x.1) closure).map
-        (X.fromSpecResidueField x.1)) ≅ finiteEtaleFiberFunctor base
+      ((algebraicClosureGeometricPoint (X.residueField x.val) closure).map
+        (X.fromSpecResidueField x.val)) ≅ finiteEtaleFiberFunctor base
 
 namespace FrobeniusData
 
@@ -161,14 +161,14 @@ variable {base : GeometricPoint X} {x : closedPoints X}
 residue field at `x`, before transport to the base point. -/
 public def localElement (c : FrobeniusData base x) :
     EtaleFundamentalGroup X
-      ((algebraicClosureGeometricPoint (X.residueField x.1) c.closure).map
-        (X.fromSpecResidueField x.1)) :=
-  have : Finite (X.residueField x.1) := c.finite_residueField
-  let _ : Fintype (X.residueField x.1) := Fintype.ofFinite _
-  etaleFundamentalGroupMap (X.fromSpecResidueField x.1)
-    (algebraicClosureGeometricPoint (X.residueField x.1) c.closure)
-    (galoisEquivEtaleFundamentalGroup (X.residueField x.1) c.closure c.closure
-      (FiniteField.frobeniusAlgEquivOfAlgebraic (X.residueField x.1) c.closure))
+      ((algebraicClosureGeometricPoint (X.residueField x.val) c.closure).map
+        (X.fromSpecResidueField x.val)) :=
+  have : Finite (X.residueField x.val) := c.finite_residueField
+  let _ : Fintype (X.residueField x.val) := Fintype.ofFinite _
+  etaleFundamentalGroupMap (X.fromSpecResidueField x.val)
+    (algebraicClosureGeometricPoint (X.residueField x.val) c.closure)
+    (galoisEquivEtaleFundamentalGroup (X.residueField x.val) c.closure c.closure
+      (FiniteField.frobeniusAlgEquivOfAlgebraic (X.residueField x.val) c.closure))
 
 /-- The Frobenius element of `π₁(X, base)` determined by the choices `c`. -/
 public def element (c : FrobeniusData base x) : EtaleFundamentalGroup X base :=

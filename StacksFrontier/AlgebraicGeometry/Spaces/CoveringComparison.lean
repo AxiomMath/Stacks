@@ -135,9 +135,9 @@ theorem isFppfCovering_fibreProduct
     {I : Type v} {X X' : AlgebraicSpaces B S hS}
     (Xi : I → AlgebraicSpaces B S hS)
     (f : ∀ i, Xi i ⟶ X) (g : X' ⟶ X)
-    (hf : IsFppfCovering B S hS (fun i => (Xi i).1) (fun i => (f i).hom)) :
+    (hf : IsFppfCovering B S hS (fun i => (Xi i).obj) (fun i => (f i).hom)) :
     IsFppfCovering B S hS
-      (fun i => (AlgebraicSpaces.fiberProduct B S hS g (f i)).1)
+      (fun i => (AlgebraicSpaces.fiberProduct B S hS g (f i)).obj)
       (fun i => pullback.fst g.hom (f i).hom) := by
   refine ⟨X'.property,
     (fun i => (AlgebraicSpaces.fiberProduct B S hS g (f i)).property), ?_, ?_, ?_⟩
@@ -150,8 +150,8 @@ theorem isFppfCovering_fibreProduct
       (hf.locallyOfFinitePresentation i)
   · apply Set.eq_univ_of_forall
     intro x'
-    have hcover : pointsMap B S hS X'.1 g.hom x' ∈
-        ⋃ i, Set.range (fun y => pointsMap B S hS (Xi i).1 (f i).hom y) := by
+    have hcover : pointsMap B S hS X'.obj g.hom x' ∈
+        ⋃ i, Set.range (fun y => pointsMap B S hS (Xi i).obj (f i).hom y) := by
       rw [hf.jointly_surjective]
       exact Set.mem_univ _
     rcases Set.mem_iUnion.mp hcover with ⟨i, y, hy⟩
@@ -272,7 +272,7 @@ theorem isFpqcCovering_of_isFppfCovering
   have hpbFst (i : I) : (pFst i).hom = pullback.fst h (f i) := by
     change pullback.fst h₁.hom (f₀ i).hom = pullback.fst h (f i)
     simp [h₁, f₀]
-  have hP : IsFppfCovering B S hS (fun i => (P i).1)
+  have hP : IsFppfCovering B S hS (fun i => (P i).obj)
       (fun i => pullback.fst h (f i)) := by
     simpa [P, h₁, f₀, T₁, F₀, X₀] using
       isFppfCovering_fibreProduct B S hS X₀ f₀ h₁ hf
@@ -332,7 +332,7 @@ theorem isFpqcCovering_of_isFppfCovering
     rcases hi with ⟨p, hp⟩
     have haPoints :=
       (surjective_iff_surjective_pointsMap B S hS
-        (P i).1 (P i).property (U i) (a i)).mp (haSurj i)
+        (P i).obj (P i).property (U i) (a i)).mp (haSurj i)
     obtain ⟨q, hq⟩ := haPoints p
     obtain ⟨r, rfl⟩ := Quot.exists_rep q
     let rclass := r.class B S hS (yoneda.obj (U i))
@@ -341,7 +341,7 @@ theorem isFpqcCovering_of_isFppfCovering
     have hcomp : pointsMap B S hS (yoneda.obj (U i))
         (yoneda.map (qsite i)) rclass = pt.class B S hS (yoneda.obj Tobj) := by
       calc
-        _ = pointsMap B S hS (P i).1 (pullback.fst h (f i))
+        _ = pointsMap B S hS (P i).obj (pullback.fst h (f i))
               (pointsMap B S hS (yoneda.obj (U i)) (a i) rclass) := by
             rw [hqmap]
             exact Quot.inductionOn rclass fun _ => rfl
@@ -426,7 +426,7 @@ theorem isFpqcCovering_of_isFppfCovering
   refine ⟨W, inferInstance, hWfpqc, ?_⟩
   intro k
   let k' : Fin n := k.down
-  let lift : yoneda.obj (Wsite k') ⟶ (P (idx k')).1 :=
+  let lift : yoneda.obj (Wsite k') ⟶ (P (idx k')).obj :=
     yoneda.map (openMap k') ≫ a (idx k')
   let c : yoneda.obj (Wsite k') ⟶ X (idx k') := lift ≫ (pSnd (idx k')).hom
   refine ⟨idx k', c, ?_⟩

@@ -100,7 +100,7 @@ variable (s : HomSituation B S hS)
 /-- Pullback of a homomorphism along a morphism of algebraic spaces over the base is its
 restricted reading along the morphism of base changes. -/
 theorem conjHom_spaceBaseChangeComparison_eq_restrictForm {U T : Over s.base} (g : U ⟶ T)
-    {M N : Modules.{u, u} B S hS s.X.1 s.X.2}
+    {M N : Modules.{u, u} B S hS s.X.obj s.X.property}
     (α : (modulePullback B S hS (overProjection s.f T)).obj M ⟶
       (modulePullback B S hS (overProjection s.f T)).obj N) :
     Functor.conjHom (s.spaceBaseChangeComparison g) α =
@@ -112,7 +112,8 @@ theorem conjHom_spaceBaseChangeComparison_eq_restrictForm {U T : Over s.base} (g
 base.**  For `g : U ⟶ T` surjective étale with kernel pair `p, q : R ⟶ U`, a homomorphism
 `w : M_U ⟶ N_U` of two `𝒪_X`-modules pulled back to `X_U` whose pullbacks along `p` and `q`
 agree is the pullback along `g` of a homomorphism `M_T ⟶ N_T`. -/
-theorem exists_conjHom_spaceBaseChangeComparison_eq {M N : Modules.{u, u} B S hS s.X.1 s.X.2}
+theorem exists_conjHom_spaceBaseChangeComparison_eq
+    {M N : Modules.{u, u} B S hS s.X.obj s.X.property}
     {U T : Over s.base} (g : U ⟶ T) (hsurj : IsSurjective B S hS g.left.hom)
     (hetale : IsEtale B S hS g.left.hom) {R : Over s.base} (p q : R ⟶ U)
     (hpb : IsPullback p.left.hom q.left.hom g.left.hom g.left.hom)
@@ -186,7 +187,7 @@ theorem bijective_morOfSpaceHom (T : AlgebraicSpaces B S hS) :
 direction is `AlgebraicGeometry.Space.HomSituation.morOfSpaceHom`. -/
 def spaceHomPairEquiv (T : AlgebraicSpaces B S hS) :
     s.SpaceHomPair T ≃
-      (T.1 ⋙ uliftFunctor.{u + 1, u} ⟶ s.homSitePresheaf (modulePushforwardCoherence B S hS)) :=
+      (T.obj ⋙ uliftFunctor.{u + 1, u} ⟶ s.homSitePresheaf (modulePushforwardCoherence B S hS)) :=
   Equiv.ofBijective _ (s.bijective_morOfSpaceHom T)
 
 /-- **The relative Hom functor of Stacks 08JT on the test schemes over the base is the

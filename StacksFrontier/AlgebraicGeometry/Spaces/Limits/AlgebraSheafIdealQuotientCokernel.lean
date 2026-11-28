@@ -115,6 +115,10 @@ a numbered statement of either, and nothing of either tag becomes provable here 
 * [Stacks Project, Tag 03DW](https://stacks.math.columbia.edu/tag/03DW)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -174,9 +178,11 @@ def idealModuleι (A : AlgebraSheaf.{u, u} B S hS F hF) (I : A.IdealSheaf) :
 
 /-- The inclusion of a sheaf of ideals is a monomorphism of `𝒪_F`-modules: it is sectionwise
 injective. -/
-instance (A : AlgebraSheaf.{u, u} B S hS F hF) (I : A.IdealSheaf) :
+theorem mono_idealModule (A : AlgebraSheaf.{u, u} B S hS F hF) (I : A.IdealSheaf) :
     Mono (idealModuleι A I) :=
   inferInstanceAs (Mono (idealSubmodule A I).ι)
+
+attribute [local instance] AlgebraicGeometry.Space.AlgebraSheaf.mono_idealModule
 
 /-! ### The ideal is the kernel of the quotient morphism -/
 
@@ -292,7 +298,6 @@ theorem epi_underlyingModuleMap_toIdealQuotient (A : AlgebraSheaf.{u, u} B S hS 
 
 /-! ### The bridge: the underlying module of `A/I` is the cokernel of `I` -/
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian in
 /-- **The short complex `I ⟶ A ⟶ A/I` of `𝒪_F`-modules is exact.**  Its first map is a kernel of
 its second, which is the statement that the quotient morphism kills exactly the sections of
 `I`. -/
@@ -300,7 +305,6 @@ theorem exact_idealQuotientShortComplex (A : AlgebraSheaf.{u, u} B S hS F hF)
     (I : A.IdealSheaf) : (idealQuotientShortComplex A I).Exact :=
   ShortComplex.exact_of_f_is_kernel _ (isLimitKernelForkIdealModuleι A I)
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian in
 /-- **The underlying `𝒪_F`-module of `A/I` is the cokernel of the inclusion of `I` into the
 underlying `𝒪_F`-module of `A`.**
 
@@ -331,7 +335,6 @@ def underlyingModuleIdealQuotientCokernelIso (A : AlgebraSheaf.{u, u} B S hS F h
 
 /-! ### Quasi-coherence of the quotient -/
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian in
 /-- **The quotient of a quasi-coherent algebra sheaf by a quasi-coherent sheaf of ideals is
 quasi-coherent.**
 

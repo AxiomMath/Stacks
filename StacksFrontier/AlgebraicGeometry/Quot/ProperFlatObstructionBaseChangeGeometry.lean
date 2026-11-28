@@ -55,17 +55,21 @@ along it is not derived.
 * [Stacks Project, Tag 05ZM](https://stacks.math.columbia.edu/tag/05ZM)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.modelModulesEquiv_functor_additive
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Deformation Deformation.Artin
 open Stacks.Cohomology.SiteModules
-
-attribute [-instance] AlgebraicGeometry.Space.modelHasSheafifyULift
-  AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -84,7 +88,7 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 theorem idealMultipleι_eq_zero_of_globalSmul_eq_zero
     (hF : ∀ c ∈ J, globalSmul _ (φ c) F = 0) : idealMultipleι φ F J = 0 := by
   have h : idealMultipleHom φ F J = 0 := Sigma.hom_ext _ _ fun c => by
-    rw [ι_idealMultipleHom, comp_zero, hF c.1 c.2]
+    rw [ι_idealMultipleHom, comp_zero, hF c.val c.property]
   refine (cancel_epi (Abelian.factorThruImage (idealMultipleHom φ F J))).1 ?_
   rw [comp_zero, Abelian.image.fac, h]
 
@@ -239,7 +243,8 @@ theorem isEquivalence_pushforward_specialFibreMap :
       (specialFibreMap a)).toToposHom.pushforward.IsEquivalence :=
   Space.isEquivalence_pushforward_smallEtaleRingedToposHom B S hS _
     (isClosedImmersion_specialFibreMap a)
-    ((Space.surjective_iff_pointsMap_surjective B S hS x₀.obj.obj.left.2 a.point.obj.obj.left.2 _
+    ((Space.surjective_iff_pointsMap_surjective B S hS x₀.obj.obj.left.property
+        a.point.obj.obj.left.property _
       (isClosedImmersion_specialFibreMap a).rep).2 (isSurjective_specialFibreMap a))
 
 /-! ### Modules killed by the maximal ideal, on the total space -/
@@ -269,8 +274,8 @@ theorem surjective_appTop_closedPointMap :
 identifies `M / 𝔪_A M` with `j_* j^* M` (`AlgebraicGeometry.Space.baseChangeQuotientIso`, `j`
 being the base change of `Spec k ⟶ Spec A`), and `M / 𝔪_A M = M`. Here `𝔪_A` is the kernel of
 `Γ(Spec A) ⟶ Γ(Spec k)`, acting on `M` through `X ⟶ Spec A`. -/
-def specialFibrePushforwardPullbackIso (M : Space.Modules.{u, u} B S hS a.point.obj.obj.left.1
-      a.point.obj.obj.left.2)
+def specialFibrePushforwardPullbackIso (M : Space.Modules.{u, u} B S hS a.point.obj.obj.left.obj
+      a.point.obj.obj.left.property)
     (hM : ∀ c ∈ Space.siteMapKer B S hS (closedPointMap a),
       globalSmul _ (Space.targetScalars B S hS
         (Space.ProperFlatLift.chartStructureMap a.point a.obj_eq) c) M = 0) :
@@ -326,7 +331,7 @@ theorem globalSmul_targetScalars_baseRingTensorModule_eq_zero
     exact hI c hc i
   have hs : Space.modelRestrictGlobalSections B S hS X
       (Space.targetScalars B S hS (Space.ProperFlatLift.chartStructureMap a.point a.obj_eq) c) =
-      (⟨(φ c).1, (φ c).2⟩ : GlobalSectionRing (Space.modelRingSheaf B S hS X)) :=
+      (⟨(φ c).val, (φ c).property⟩ : GlobalSectionRing (Space.modelRingSheaf B S hS X)) :=
     Subtype.ext (funext fun _ => rfl)
   have h1 : (baseRingTensorFunctor.{u, u, u, u} φ).map (c • 𝟙 I) = 0 :=
     (congrArg (baseRingTensorFunctor.{u, u, u, u} φ).map h0).trans
@@ -385,30 +390,30 @@ instance isEquivalence_pushforward_specialFibreModelHom :
     (specialFibreModelHom a).toToposHom.pushforward.IsEquivalence := by
   have := isEquivalence_pushforward_specialFibreMap a
   have : ((Space.smallEtaleModelEquivalence B S hS
-      x₀.obj.obj.left.1).inverse.sheafPushforwardContinuous (Type u)
-      (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
-      (Space.smallEtaleModelTopology B S hS x₀.obj.obj.left.1)).IsEquivalence :=
-    (Equivalence.sheafCongr (Space.smallEtaleModelTopology B S hS x₀.obj.obj.left.1)
-      (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
-      (Space.smallEtaleModelEquivalence B S hS x₀.obj.obj.left.1)
+      x₀.obj.obj.left.obj).inverse.sheafPushforwardContinuous (Type u)
+      (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
+      (Space.smallEtaleModelTopology B S hS x₀.obj.obj.left.obj)).IsEquivalence :=
+    (Equivalence.sheafCongr (Space.smallEtaleModelTopology B S hS x₀.obj.obj.left.obj)
+      (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
+      (Space.smallEtaleModelEquivalence B S hS x₀.obj.obj.left.obj)
       (Type u)).isEquivalence_functor
   have : ((Space.smallEtaleModelEquivalence B S hS
-      a.point.obj.obj.left.1).functor.sheafPushforwardContinuous (Type u)
-      (Space.smallEtaleModelTopology B S hS a.point.obj.obj.left.1)
-      (Space.SmallEtale.topology B S hS a.point.obj.obj.left.1)).IsEquivalence :=
-    (Equivalence.sheafCongr (Space.smallEtaleModelTopology B S hS a.point.obj.obj.left.1)
-      (Space.SmallEtale.topology B S hS a.point.obj.obj.left.1)
-      (Space.smallEtaleModelEquivalence B S hS a.point.obj.obj.left.1)
+      a.point.obj.obj.left.obj).functor.sheafPushforwardContinuous (Type u)
+      (Space.smallEtaleModelTopology B S hS a.point.obj.obj.left.obj)
+      (Space.SmallEtale.topology B S hS a.point.obj.obj.left.obj)).IsEquivalence :=
+    (Equivalence.sheafCongr (Space.smallEtaleModelTopology B S hS a.point.obj.obj.left.obj)
+      (Space.SmallEtale.topology B S hS a.point.obj.obj.left.obj)
+      (Space.smallEtaleModelEquivalence B S hS a.point.obj.obj.left.obj)
       (Type u)).isEquivalence_inverse
   change (((Space.smallEtaleModelEquivalence B S hS
-      x₀.obj.obj.left.1).inverse.sheafPushforwardContinuous (Type u)
-      (Space.SmallEtale.topology B S hS x₀.obj.obj.left.1)
-      (Space.smallEtaleModelTopology B S hS x₀.obj.obj.left.1) ⋙
+      x₀.obj.obj.left.obj).inverse.sheafPushforwardContinuous (Type u)
+      (Space.SmallEtale.topology B S hS x₀.obj.obj.left.obj)
+      (Space.smallEtaleModelTopology B S hS x₀.obj.obj.left.obj) ⋙
     (Space.smallEtaleRingedToposHom B S hS (specialFibreMap a)).toToposHom.pushforward) ⋙
     (Space.smallEtaleModelEquivalence B S hS
-      a.point.obj.obj.left.1).functor.sheafPushforwardContinuous (Type u)
-      (Space.smallEtaleModelTopology B S hS a.point.obj.obj.left.1)
-      (Space.SmallEtale.topology B S hS a.point.obj.obj.left.1)).IsEquivalence
+      a.point.obj.obj.left.obj).functor.sheafPushforwardContinuous (Type u)
+      (Space.smallEtaleModelTopology B S hS a.point.obj.obj.left.obj)
+      (Space.SmallEtale.topology B S hS a.point.obj.obj.left.obj)).IsEquivalence
   infer_instance
 
 /-- **The direct image of sheaves of modules along `j_m` is exact**: it is left exact as a right

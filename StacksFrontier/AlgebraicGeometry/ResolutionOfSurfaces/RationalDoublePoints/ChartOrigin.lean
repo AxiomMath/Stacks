@@ -173,7 +173,7 @@ theorem surjective_residue_comp_algebraMap_chartOrigin (hy : ∀ i, y i ∈ maxi
   have hr'u : IsUnit r' := by
     rw [← notMem_maximalIdeal]
     intro hm
-    apply s.2
+    apply s.property
     rw [RingHom.comp_apply, Ideal.Quotient.eq] at hr'
     have := z.sub_mem (algebraMap_mem_of_mem_maximalIdeal S (hy 0) h0 hm) hr'
     rwa [sub_sub_cancel] at this

@@ -182,7 +182,7 @@ theorem isZero_continuousGroupCohomology_of_forall_isAddTorsion
   obtain ⟨n, hn⟩ :=
     continuousGroupCohomology_isTorsion.{u, v} G hG (p + 1) (by omega) M (x := x)
   have hn' : (n : ℤ) • x = 0 := hn
-  have hn0 : (n : ℤ) ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp n.2
+  have hn0 : (n : ℤ) ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp n.property
   obtain ⟨m, hm0, hmx⟩ : ∃ m : ℕ, 0 < m ∧ (m : ℤ) • x = 0 := by
     refine ⟨(n : ℤ).natAbs, Int.natAbs_pos.mpr hn0, ?_⟩
     rcases Int.natAbs_eq (n : ℤ) with h | h

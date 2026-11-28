@@ -95,13 +95,13 @@ theorem presheaf_subfunctor_ι_of_factor (P : MorphismProperty C) [P.RespectsIso
   · rintro l₁ l₂ ⟨-, h₂⟩
     exact (cancel_mono j).1 h₂
   · intro x e hx
-    change x.1 = g.app T' e at hx
+    change x.val = g.app T' e at hx
     have hmem : F.map e.op (yonedaEquiv g) ∈ G.obj T' := by
       rw [map_yonedaEquiv, ← hx]
-      exact x.2
+      exact x.property
     obtain ⟨l, hl⟩ := (hU T'.unop e).1 hmem
     refine ⟨l, Subtype.ext ?_, hl⟩
-    change F.map (l ≫ j).op (yonedaEquiv g) = x.1
+    change F.map (l ≫ j).op (yonedaEquiv g) = x.val
     rw [hl, map_yonedaEquiv, hx]
 
 /-- **The pullbacks of a subfunctor with a relative property are cut out by morphisms with that
@@ -120,10 +120,10 @@ theorem exists_factor_of_presheaf_subfunctor_ι {P : MorphismProperty C}
     exact ⟨l, hl⟩
   · rintro ⟨l, rfl⟩
     have hw := congrArg (fun η => η.app (op T') l) (hG.rep.isPullback g).w
-    change ((hG.rep.fst g).app (op T') l).1 = g.app (op T') (l ≫ hG.rep.snd g) at hw
+    change ((hG.rep.fst g).app (op T') l).val = g.app (op T') (l ≫ hG.rep.snd g) at hw
     change g.app (op T') (l ≫ hG.rep.snd g) ∈ G.obj (op T')
     rw [← hw]
-    exact ((hG.rep.fst g).app (op T') l).2
+    exact ((hG.rep.fst g).app (op T') l).property
 
 end General
 
@@ -214,8 +214,8 @@ def totalSubfunctor {P : (Over X)ᵒᵖ ⥤ Type v} (G : Subfunctor P) :
 def totalSubfunctorIso {P : (Over X)ᵒᵖ ⥤ Type v} (G : Subfunctor P) :
     (totalSubfunctor G).toFunctor ≅ totalPresheaf G.toFunctor :=
   NatIso.ofComponents (fun T =>
-    { hom := ↾fun x => ⟨x.1.1, ⟨x.1.2, x.2⟩⟩
-      inv := ↾fun x => ⟨⟨x.1, x.2.1⟩, x.2.2⟩ }) (fun _ => rfl)
+    { hom := ↾fun x => ⟨x.val.1, ⟨x.val.2, x.property⟩⟩
+      inv := ↾fun x => ⟨⟨x.1, x.2.val⟩, x.2.property⟩ }) (fun _ => rfl)
 
 end Total
 

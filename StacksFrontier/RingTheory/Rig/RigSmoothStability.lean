@@ -298,16 +298,16 @@ private theorem completedTensorProduct_rightMap_isTaut
       (TopologicalRing.continuous_tmul_const (R := B) (1 : C))
   let OA := {I : Ideal A // IsOpen (I : Set A)}
   let OC := {J : Ideal C // IsOpen (J : Set C)}
-  let bA : (nhds (0 : A)).HasBasis (fun _ : OA => True) (fun i => (i.1 : Set A)) :=
+  let bA : (nhds (0 : A)).HasBasis (fun _ : OA => True) (fun i => (i.val : Set A)) :=
     (IsLinearTopology.hasBasis_open_ideal (R := A)).to_hasBasis
       (fun I hI => ⟨⟨I, hI⟩, trivial, Set.Subset.rfl⟩)
-      (fun i _ => ⟨i.1, i.2, Set.Subset.rfl⟩)
-  let bC : (nhds (0 : C)).HasBasis (fun _ : OC => True) (fun i => (i.1 : Set C)) :=
+      (fun i _ => ⟨i.val, i.property, Set.Subset.rfl⟩)
+  let bC : (nhds (0 : C)).HasBasis (fun _ : OC => True) (fun i => (i.val : Set C)) :=
     (IsLinearTopology.hasBasis_open_ideal (R := C)).to_hasBasis
       (fun J hJ => ⟨⟨J, hJ⟩, trivial, Set.Subset.rfl⟩)
-      (fun j _ => ⟨j.1, j.2, Set.Subset.rfl⟩)
+      (fun j _ => ⟨j.val, j.property, Set.Subset.rfl⟩)
   have hproj := TopologicalRing.hasBasis_projectionKernel
-    (B := B) (A := A) (C := C) (fun i : OA => i.1) (fun j : OC => j.1) bA bC
+    (B := B) (A := A) (C := C) (fun i : OA => i.val) (fun j : OC => j.val) bA bC
   have hleft_comp_right : left.comp (algebraMap B A) =
       right.comp (algebraMap B C) := by
     ext b
@@ -338,7 +338,7 @@ private theorem completedTensorProduct_rightMap_isTaut
     exact Ideal.map_le_iff_le_comap.mpr hU
   have hKernel (J : Ideal C) (hJ : IsOpen (J : Set C)) :
       ∃ U : OA, TopologicalRing.projectionKernel (B := B) (A := A) (C := C)
-        (fun i : OA => i.1) (fun j : OC => j.1) bA bC
+        (fun i : OA => i.val) (fun j : OC => j.val) bA bC
         U ⟨J, hJ⟩ = Ideal.closure (J.map right) := by
     obtain ⟨K, hK, hKJ⟩ :=
       (IsLinearTopology.hasBasis_open_ideal (R := B)).mem_iff.mp
@@ -348,7 +348,7 @@ private theorem completedTensorProduct_rightMap_isTaut
     have hbound := closureMapBound K J fun b hb => hKJ hb
     have hkernel :
         TopologicalRing.projectionKernel (B := B) (A := A) (C := C)
-          (fun i : OA => i.1) (fun j : OC => j.1) bA bC
+          (fun i : OA => i.val) (fun j : OC => j.val) bA bC
           ⟨U, hU⟩ ⟨J, hJ⟩ = Ideal.closure (J.map right) := by
       apply SetLike.ext'
       rw [TopologicalRing.projectionKernel_eq_closure]
@@ -369,14 +369,14 @@ private theorem completedTensorProduct_rightMap_isTaut
   · intro J hJ
     obtain ⟨U, hkernel⟩ := hKernel J hJ
     simpa only [hkernel] using TopologicalRing.isOpen_projectionKernel
-      (B := B) (A := A) (C := C) (fun i : OA => i.1) (fun j : OC => j.1)
+      (B := B) (A := A) (C := C) (fun i : OA => i.val) (fun j : OC => j.val)
       bA bC U ⟨J, hJ⟩
   · apply hproj.to_hasBasis
     · intro ij _
-      refine ⟨ij.2.1, ij.2.2, ?_⟩
+      refine ⟨ij.2.val, ij.2.property, ?_⟩
       rw [TopologicalRing.projectionKernel_eq_closure]
-      change closure ((Ideal.map right ij.2.1 : Ideal T) : Set T) ⊆
-        closure ((Ideal.map left ij.1.1 + Ideal.map right ij.2.1 : Ideal T) : Set T)
+      change closure ((Ideal.map right ij.2.val : Ideal T) : Set T) ⊆
+        closure ((Ideal.map left ij.1.val + Ideal.map right ij.2.val : Ideal T) : Set T)
       exact closure_mono (SetLike.coe_subset_coe.mpr le_sup_right)
     · intro J hJ
       obtain ⟨U, hkernel⟩ := hKernel J hJ
@@ -406,40 +406,40 @@ private theorem continuous_tensorProduct_congr_left
   apply (TopologicalRing.hasBasis_tensorProductTopology
     (R := B) (M := N) (N := C)).tendsto_right_iff.mpr
   intro i hi
-  let P : Submodule B M := i.1.1.comap e.toLinearMap
-  have hPopen : IsOpen (P : Set M) := he.isOpen_preimage (i.1.1 : Set N) i.1.2
+  let P : Submodule B M := i.1.val.comap e.toLinearMap
+  have hPopen : IsOpen (P : Set M) := he.isOpen_preimage (i.1.val : Set N) i.1.property
   let i₀ : TopologicalRing.TensorProductSubmoduleIndex (R := B) (M := M) (N := C) :=
     (⟨P, hPopen⟩, i.2)
-  let fP : P →ₗ[B] i.1.1 := {
-    toFun := fun x => ⟨e x.1, x.2⟩
+  let fP : P →ₗ[B] i.1.val := {
+    toFun := fun x => ⟨e x.val, x.property⟩
     map_add' := by intro x y; ext; simp
     map_smul' := by intro r x; ext; simp }
   have hcompL :
       eS.toLinearEquiv.toLinearMap.comp (TensorProduct.map P.subtype LinearMap.id) =
-        (TensorProduct.map i.1.1.subtype LinearMap.id).comp
+        (TensorProduct.map i.1.val.subtype LinearMap.id).comp
           (TensorProduct.map fP LinearMap.id) := by
     ext x y
     simp [eS, fP]
   have hcompR :
-      eS.toLinearEquiv.toLinearMap.comp (TensorProduct.map LinearMap.id i.2.1.subtype) =
-        (TensorProduct.map LinearMap.id i.2.1.subtype).comp
+      eS.toLinearEquiv.toLinearMap.comp (TensorProduct.map LinearMap.id i.2.val.subtype) =
+        (TensorProduct.map LinearMap.id i.2.val.subtype).comp
           (TensorProduct.map e.toLinearMap LinearMap.id) := by
     ext x y
     simp [eS]
   have hsub : ∀ x : M ⊗[B] C,
-      x ∈ TopologicalRing.tensorProductSubmodule P i.2.1 →
-        eS x ∈ TopologicalRing.tensorProductSubmodule i.1.1 i.2.1 := by
+      x ∈ TopologicalRing.tensorProductSubmodule P i.2.val →
+        eS x ∈ TopologicalRing.tensorProductSubmodule i.1.val i.2.val := by
     intro x hx
     change x ∈ LinearMap.range (TensorProduct.map P.subtype LinearMap.id) ⊔
-        LinearMap.range (TensorProduct.map LinearMap.id i.2.1.subtype) at hx
+        LinearMap.range (TensorProduct.map LinearMap.id i.2.val.subtype) at hx
     rcases Submodule.mem_sup.mp hx with ⟨x₁, hx₁, x₂, hx₂, hxsum⟩
     rw [← hxsum]
     change eS (x₁ + x₂) ∈
-      LinearMap.range (TensorProduct.map i.1.1.subtype LinearMap.id) ⊔
-        LinearMap.range (TensorProduct.map LinearMap.id i.2.1.subtype)
+      LinearMap.range (TensorProduct.map i.1.val.subtype LinearMap.id) ⊔
+        LinearMap.range (TensorProduct.map LinearMap.id i.2.val.subtype)
     rw [map_add]
-    refine (LinearMap.range (TensorProduct.map i.1.1.subtype LinearMap.id) ⊔
-      LinearMap.range (TensorProduct.map LinearMap.id i.2.1.subtype)).add_mem ?_ ?_
+    refine (LinearMap.range (TensorProduct.map i.1.val.subtype LinearMap.id) ⊔
+      LinearMap.range (TensorProduct.map LinearMap.id i.2.val.subtype)).add_mem ?_ ?_
     · obtain ⟨z, rfl⟩ := LinearMap.mem_range.mp hx₁
       exact Submodule.mem_sup_left (LinearMap.mem_range.mpr
         ⟨TensorProduct.map fP LinearMap.id z, (LinearMap.congr_fun hcompL z).symm⟩)

@@ -69,8 +69,8 @@ theorem exists_stage_module_of_stage (A₀ : CoherentObject D)
     (hA₀ : A₀.T.left = ((BigAffineFppf.inclusion B S hS).mapCone c).pt) {i : I}
     (g : (schemeSpaceFunctor B S hS).obj ((BigAffineFppf.inclusion B S hS).obj (E.obj i)) ⟶ D.Y)
     (v : A₀.T ≅ (D.stageTestCone E c g).pt) (hv : v.hom.left = eqToHom hA₀) :
-    ∃ (j : Over i) (Q : Modules.{u, u} B S hS (D.space ((D.stageTestSystem E g).obj j)).1
-        (D.space ((D.stageTestSystem E g).obj j)).2),
+    ∃ (j : Over i) (Q : Modules.{u, u} B S hS (D.space ((D.stageTestSystem E g).obj j)).obj
+        (D.space ((D.stageTestSystem E g).obj j)).property),
       Q.IsFinitePresentationOnSite ∧ D.IsFlatWithProperSupport ((D.stageTestSystem E g).obj j) Q ∧
         Nonempty ((modulePullback B S hS
           (D.relativeMap (((D.stageTestCone E c g).extend v.hom).π.app j))).obj Q ≅ A₀.F) := by

@@ -517,7 +517,8 @@ theorem isDualizingDimensionFunction_associatedShiftFunction [IsLocallyNoetheria
     IsDualizingDimensionFunction K (associatedShiftFunction K) := by
   intro x
   obtain ⟨U, hU, hxU, ω, hω⟩ := exists_isDualizingModelOn_of_mem hK x
-  exact ⟨U, hU, hxU, ω, hω, fun y => associatedShiftFunction_eq_dualizingDimension hU ω hω y.1 y.2⟩
+  exact ⟨U, hU, hxU, ω, hω,
+      fun y => associatedShiftFunction_eq_dualizingDimension hU ω hω y.val y.property⟩
 
 /-- Let `X` be a locally Noetherian scheme and `K` a dualizing complex on `X`. Then `X` is
 universally catenary, and the function `δ : X → ℤ` defined by `x ↦ δ(x)` such that

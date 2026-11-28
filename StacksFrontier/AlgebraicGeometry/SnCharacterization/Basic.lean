@@ -94,9 +94,9 @@ public theorem isSeminormalRing_of_isTerminal
     (A : Type u) [CommRing A]
     (R : SeminormalizationAlgebraCategory A)
     (hR : IsTerminal R) :
-    IsSeminormalRing R.1 := fun x y hxy =>
+    IsSeminormalRing R.obj := fun x y hxy =>
   terminal_squareCube_existsUnique A (IsSeminormalizationCandidateAlgebra A) R hR x y
-    (isSeminormalizationCandidateAlgebra_squareCubeAlgebra A R.1 x y hxy R.property)
+    (isSeminormalizationCandidateAlgebra_squareCubeAlgebra A R.obj x y hxy R.property)
 
 /-- **Stacks 0EUR.** A subintegral `A`-algebra is the seminormalization of `A` precisely when
 its underlying ring is seminormal. -/

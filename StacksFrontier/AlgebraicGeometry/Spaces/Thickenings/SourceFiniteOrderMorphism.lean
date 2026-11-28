@@ -98,9 +98,9 @@ structure CartesianSourceFiniteOrderMorphismOfThickenings
   /-- The ambient target algebraic space `Y'`. -/
   Y' : AlgebraicSpaces B S hS
   /-- The smaller source algebraic space `X ⊂ X'`. -/
-  X : Subfunctor X'.1
+  X : Subfunctor X'.obj
   /-- The smaller target algebraic space `Y ⊂ Y'`. -/
-  Y : Subfunctor Y'.1
+  Y : Subfunctor Y'.obj
   /-- The source inclusion is a thickening of finite order. -/
   sourceFiniteOrder : IsFiniteOrderThickening B S hS X' X
   /-- The target inclusion is a thickening. -/
@@ -135,7 +135,7 @@ abbrev f (M : CartesianSourceFiniteOrderMorphismOfThickenings B S hS) :
 
 /-- The map `f' : X' ⟶ Y'` between the ambient algebraic spaces. -/
 abbrev f' (M : CartesianSourceFiniteOrderMorphismOfThickenings B S hS) :
-    M.X'.1 ⟶ M.Y'.1 := M.morphism.right
+    M.X'.obj ⟶ M.Y'.obj := M.morphism.right
 
 /-- The source inclusion is a thickening: a finite-order thickening is one. -/
 theorem sourceThickening (M : CartesianSourceFiniteOrderMorphismOfThickenings B S hS) :
@@ -172,8 +172,8 @@ The ambient charts are a surjective étale chart `v'` of `Y'` and a surjective �
 theorem exists_cartesian_surjectiveEtaleCharts
     (M : CartesianSourceFiniteOrderMorphismOfThickenings B S hS) :
     ∃ (U V U' V' : BigFppfOver B S hS) (u : yoneda.obj U ⟶ M.X.toFunctor)
-      (v : yoneda.obj V ⟶ M.Y.toFunctor) (u' : yoneda.obj U' ⟶ M.X'.1)
-      (v' : yoneda.obj V' ⟶ M.Y'.1) (g : U ⟶ V) (g' : U' ⟶ V') (iU : U ⟶ U') (iV : V ⟶ V'),
+      (v : yoneda.obj V ⟶ M.Y.toFunctor) (u' : yoneda.obj U' ⟶ M.X'.obj)
+      (v' : yoneda.obj V' ⟶ M.Y'.obj) (g : U ⟶ V) (g' : U' ⟶ V') (iU : U ⟶ U') (iV : V ⟶ V'),
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf u ∧
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})

@@ -86,6 +86,13 @@ of `U ∩ W`, and the resulting object of `CRIS(X/S)` has structure map `V ↪ X
 * [Stacks Project, Tag 06AD](https://stacks.math.columbia.edu/tag/06AD)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -106,12 +113,12 @@ private theorem definingIdeal_obj_eq_ker {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y
 membership is a local condition and the affine opens form a basis. -/
 private theorem submodule_le_of_le_on_affines {X : Scheme.{u}}
     (I J : (SheafOfModules.unit X.ringCatSheaf).Submodule)
-    (h : ∀ U : X.affineOpens, I.obj (op U.1) ≤ J.obj (op U.1)) : I ≤ J := by
+    (h : ∀ U : X.affineOpens, I.obj (op U.val) ≤ J.obj (op U.val)) : I ≤ J := by
   intro V s hs
   apply J.isSheaf s
   intro x hx
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWV⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hx V.unop.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hx V.unop.is_open'
   refine ⟨W, homOfLE hWV, ?_, hxW⟩
   exact h ⟨W, hW⟩ (I.toSubmodule.map_mem (homOfLE hWV).op hs)
 
@@ -120,7 +127,7 @@ every open and not only on the affine ones. -/
 private theorem ideal_eq_definingIdeal (D : SchemeThickening.{u}) :
     D.target.ideal = definingIdeal D.immersion := by
   have h (U : D.target.scheme.affineOpens) :
-      D.target.ideal.obj (op U.1) = (definingIdeal D.immersion).obj (op U.1) :=
+      D.target.ideal.obj (op U.val) = (definingIdeal D.immersion).obj (op U.val) :=
     (D.ideal_eq_ker U).trans (definingIdeal_obj D.immersion U).symm
   exact le_antisymm (submodule_le_of_le_on_affines _ _ fun U ↦ (h U).le)
     (submodule_le_of_le_on_affines _ _ fun U ↦ (h U).ge)
@@ -629,14 +636,14 @@ an open of `U`, whose image is open in `T`; shrink it to an affine open. -/
 private theorem exists_affine_neighbourhood_toX (S : GlobalCrystallineSituation.{u})
     (A : Thickening S) (x : A.thickening.target.scheme) :
     ∃ (W : A.thickening.target.scheme.affineOpens) (V : S.X.affineOpens),
-      x ∈ W.1 ∧ A.thickening.immersion ⁻¹ᵁ W.1 ≤ A.toX ⁻¹ᵁ V.1 := by
+      x ∈ W.val ∧ A.thickening.immersion ⁻¹ᵁ W.val ≤ A.toX ⁻¹ᵁ V.val := by
   obtain ⟨z, rfl⟩ := A.thickening.isThickening.2 x
   obtain ⟨V, hV, hzV, -⟩ := exists_isAffineOpen_mem_and_subset
     (show A.toX z ∈ (⊤ : S.X.Opens) from trivial)
   have ho := (A.thickening.immersion.isClosedEmbedding.isEmbedding.isOpenEmbedding_of_surjective
     A.thickening.isThickening.2).isOpenMap
   set O : A.thickening.target.scheme.Opens :=
-    ⟨A.thickening.immersion '' (A.toX ⁻¹ᵁ V), ho _ (A.toX ⁻¹ᵁ V).2⟩
+    ⟨A.thickening.immersion '' (A.toX ⁻¹ᵁ V), ho _ (A.toX ⁻¹ᵁ V).is_open'⟩
   obtain ⟨W, hW, hzW, hWO⟩ := exists_isAffineOpen_mem_and_subset
     (show A.thickening.immersion z ∈ O from ⟨z, hzV, rfl⟩)
   refine ⟨⟨W, hW⟩, ⟨V, hV⟩, hzW, fun y hy ↦ ?_⟩
@@ -658,7 +665,7 @@ theorem coversTop_ι (S : GlobalCrystallineSituation.{u}) :
   intro A
   choose W V hxW hWV using exists_affine_neighbourhood_toX S A
   set Wfam : ULift.{u + 1} A.thickening.target.scheme → A.thickening.target.scheme.Opens :=
-    fun i ↦ (W i.down).1
+    fun i ↦ (W i.down).val
   have hcov : Thickening.IsZariskiCovering (A.restrictOpenCover Wfam) :=
     A.isZariskiCovering_restrictOpenCover Wfam fun x ↦ ⟨⟨x⟩, hxW x⟩
   apply (topology S).superset_covering _
@@ -667,20 +674,20 @@ theorem coversTop_ι (S : GlobalCrystallineSituation.{u}) :
   intro B g hg
   cases hg with
   | mk i =>
-    have : IsAffine ((W i.down).1 : Scheme.{u}) := (W i.down).property
-    have : IsAffine ((V i.down).1 : Scheme.{u}) := (V i.down).property
-    have : IsAffine (A.restrictOpen (W i.down).1).thickening.target.scheme :=
-      inferInstanceAs (IsAffine ((W i.down).1 : Scheme.{u}))
-    have : IsAffine (A.restrictOpen (W i.down).1).thickening.source :=
-      isAffine_of_isAffineHom (A.restrictOpen (W i.down).1).thickening.immersion
-    have hrange : Set.range (A.restrictOpen (W i.down).1).toX ⊆
-        Set.range (V i.down).1.ι := by
+    have : IsAffine ((W i.down).val : Scheme.{u}) := (W i.down).property
+    have : IsAffine ((V i.down).val : Scheme.{u}) := (V i.down).property
+    have : IsAffine (A.restrictOpen (W i.down).val).thickening.target.scheme :=
+      inferInstanceAs (IsAffine ((W i.down).val : Scheme.{u}))
+    have : IsAffine (A.restrictOpen (W i.down).val).thickening.source :=
+      isAffine_of_isAffineHom (A.restrictOpen (W i.down).val).thickening.immersion
+    have hrange : Set.range (A.restrictOpen (W i.down).val).toX ⊆
+        Set.range (V i.down).val.ι := by
       rintro _ ⟨z, rfl⟩
       exact ⟨⟨_, hWV i.down z.property⟩, rfl⟩
-    set lift := IsOpenImmersion.lift (V i.down).1.ι
-      (A.restrictOpen (W i.down).1).toX hrange
+    set lift := IsOpenImmersion.lift (V i.down).val.ι
+      (A.restrictOpen (W i.down).val).toX hrange
     obtain ⟨Bsmall, -, hne⟩ := exists_crystalline_hom_of_affine S
-      (A.restrictOpen (W i.down).1) (V i.down).1 lift
+      (A.restrictOpen (W i.down).val) (V i.down).val lift
       (IsOpenImmersion.lift_fac _ _ _)
     exact ⟨Bsmall, hne⟩
 

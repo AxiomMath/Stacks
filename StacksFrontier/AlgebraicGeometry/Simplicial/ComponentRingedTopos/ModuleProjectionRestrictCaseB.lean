@@ -67,6 +67,9 @@ only in `…isIso_moduleProjection_of_isCartesianDerivedModule`, which exists fo
 * [Stacks Project, Tag 0D9R](https://stacks.math.columbia.edu/tag/0D9R)
 -/
 
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

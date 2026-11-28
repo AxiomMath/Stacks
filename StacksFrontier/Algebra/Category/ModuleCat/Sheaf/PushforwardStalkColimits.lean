@@ -45,8 +45,8 @@ open AlgebraicGeometry.SheafOfModules Stacks.Sheaves.RingedToposModules
 
 universe w v u v' u'
 
-variable {X : AlgebraicGeometry.RingedTopos.{v, u, w}}
-  {Y : AlgebraicGeometry.RingedTopos.{v', u', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
+  {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [LocallySmall.{w} X.C] [LocallySmall.{w} Y.C]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

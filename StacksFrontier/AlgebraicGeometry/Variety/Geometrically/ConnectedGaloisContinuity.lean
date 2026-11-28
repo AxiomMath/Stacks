@@ -148,7 +148,7 @@ public theorem continuous_galoisActionOnGeometricConnectedComponents
     let q := ((galoisActionOnBaseChange k ksep X).ρ g).asHom
     have hqa : q = a.hom := galoisActionOnBaseChange_ρ_eq_of_fst_snd k ksep X g a.hom hfst hsnd
     have hVq : V = q ⁻¹ᵁ V := by simpa [hqa] using hVeq
-    have hqxV : x ∈ (q ⁻¹ᵁ V).1 := by
+    have hqxV : x ∈ (q ⁻¹ᵁ V).carrier := by
       rw [← hVq]
       exact mem_connectedComponent
     have hact :

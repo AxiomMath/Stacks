@@ -237,8 +237,8 @@ theorem reesGrading_succ_le (hI : I ^ 2 = Ideal.span {a, b} * I) (m : ℕ) (hm :
   obtain ⟨y, hy, z, hz, rfl⟩ := hr
   obtain ⟨c, hc, rfl⟩ := Ideal.mem_span_singleton_mul.mp hy
   obtain ⟨d, hd, rfl⟩ := Ideal.mem_span_singleton_mul.mp hz
-  refine ⟨reesMonomial I m ⟨c, hc⟩, (reesMonomial I m ⟨c, hc⟩).2,
-    reesMonomial I m ⟨d, hd⟩, (reesMonomial I m ⟨d, hd⟩).2, ?_⟩
+  refine ⟨reesMonomial I m ⟨c, hc⟩, (reesMonomial I m ⟨c, hc⟩).property,
+    reesMonomial I m ⟨d, hd⟩, (reesMonomial I m ⟨d, hd⟩).property, ?_⟩
   apply Subtype.ext
   simp only [Submodule.subtype_apply, coe_reesMonomial, Subalgebra.coe_add, Subalgebra.coe_mul,
     coe_reesDegOne, Polynomial.monomial_mul_monomial, map_add]

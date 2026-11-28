@@ -240,7 +240,7 @@ public theorem nonempty_support_specialFiberComponentIdeal
     (Z : irreducibleComponents S.specialFiber) :
     (((S.specialFiberComponentIdeal Z).support : Closeds S.X) : Set S.X).Nonempty := by
   rw [S.coe_support_specialFiberComponentIdeal Z]
-  exact Z.2.1.1.image _
+  exact Z.property.1.1.image _
 
 /-- No point of the special fibre lies over the generic point of `Spec R`: the uniformizer
 vanishes in `k` and not in `K`. -/

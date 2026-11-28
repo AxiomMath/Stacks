@@ -32,19 +32,17 @@ This is the transport, along an isomorphism of modules, used in the proof of Sta
 
 open CategoryTheory CategoryTheory.Limits
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u
 
 namespace AlgebraicGeometry.Space.QuotSituation
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} (D : QuotSituation B S hS)
-  {G : Modules.{u, u} B S hS D.X.1 D.X.2} {hG : G.IsQuasicoherentOnSite} (φ : D.F ⟶ G) [IsIso φ]
-  (L : Modules.{u, u} B S hS D.X.1 D.X.2)
-  [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.1)
+  {G : Modules.{u, u} B S hS D.X.obj D.X.property} {hG : G.IsQuasicoherentOnSite} (φ : D.F ⟶
+      G) [IsIso φ]
+  (L : Modules.{u, u} B S hS D.X.obj D.X.property)
+  [hL : Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS D.X.obj)
     ((Stacks.SheafOfModules.Tensor.ringSheaf
-      (smallEtaleRingedSite B S hS D.X.1 D.X.2).O)).property L]
+      (smallEtaleRingedSite B S hS D.X.obj D.X.property).O)).property L]
   (P : ℤ → ℤ)
 
 /-- Along an isomorphism `φ : F ⟶ G`, every member of `Quot_{F/X/B}(T)` comes from a member of
@@ -80,17 +78,17 @@ def hilbertPolynomialQuotWithModuleIso :
   @asIso _ _ _ _ (Subfunctor.lift (((D.withModule G hG).hilbertPolynomialQuot L P).ι ≫
       D.quotSiteInclusion φ) (by
         rintro T _ ⟨x, rfl⟩
-        exact (D.mem_hilbertPolynomialQuot_withModule_iff φ L P x.1).1 x.2)) (by
+        exact (D.mem_hilbertPolynomialQuot_withModule_iff φ L P x.val).1 x.property)) (by
     rw [NatTrans.isIso_iff_isIso_app]
     intro T
     rw [isIso_iff_bijective]
     refine ⟨fun x x' h => Subtype.ext (D.quotSiteInclusion_injective φ T
       (congrArg Subtype.val h)), fun y => ?_⟩
-    obtain ⟨x, hx⟩ := D.exists_inclusionFamily_eq_of_isIso φ y.1
+    obtain ⟨x, hx⟩ := D.exists_inclusionFamily_eq_of_isIso φ y.val
     have hy : (D.quotSiteInclusion φ).app T x ∈ (D.hilbertPolynomialQuot L P).obj T := by
       change D.inclusionFamily φ x ∈ _
       rw [hx]
-      exact y.2
+      exact y.property
     exact ⟨⟨x, (D.mem_hilbertPolynomialQuot_withModule_iff φ L P x).2 hy⟩, Subtype.ext hx⟩)
 
 /-- The isomorphism `Quot^{P, L}_{G/X/B} ≅ Quot^{P, L}_{F/X/B}` is an isomorphism over `B`. -/

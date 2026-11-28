@@ -276,11 +276,11 @@ omit [IsClosedImmersion t] in
 /-- The base map on the ideal of the thickened base lands in the ideal of `X` in the
 deformation. -/
 theorem reduction_baseMap_of_mem (U : X.Opensᵒᵖ) (a : (idealKernel t f).val.obj U) :
-    (reduction D).hom.app U ((baseMap D).hom.app U a.1) = 0 := by
-  have h := congrArg (fun φ => φ.hom.app U a.1) (baseMap_comp_reduction D)
+    (reduction D).hom.app U ((baseMap D).hom.app U a.val) = 0 := by
+  have h := congrArg (fun φ => φ.hom.app U a.val) (baseMap_comp_reduction D)
   refine h.trans ?_
-  change (structureHom f).fSharpInverseImage.hom.app U ((rebuiltReduction t f).hom.app U a.1) = 0
-  rw [show (rebuiltReduction t f).hom.app U a.1 = 0 from a.2]
+  change (structureHom f).fSharpInverseImage.hom.app U ((rebuiltReduction t f).hom.app U a.val) = 0
+  rw [show (rebuiltReduction t f).hom.app U a.val = 0 from a.property]
   exact map_zero _
 
 omit [IsClosedImmersion t] in
@@ -337,7 +337,7 @@ def idealMapLiftApp (U : X.Opensᵒᵖ) (a : (idealKernel t f).val.obj U) :
 /-- `kernelIncl` sends `idealMapLiftApp U a` to the image of `a` under the base map. -/
 theorem kernelIncl_idealMapLift (U : X.Opensᵒᵖ) (a : (idealKernel t f).val.obj U) :
     ((kernelIncl hst D).val.app U).hom (idealMapLiftApp hst D U a) =
-      ((baseMap D).hom.app U).hom a.1 := by
+      ((baseMap D).hom.app U).hom a.val := by
   have h := congrArg (fun φ => (φ.val.app U).hom a)
     (existsUnique_idealMapLift hst D).exists.choose_spec
   have h1 : (((idealMapLift hst D ≫ (SheafOfModules.restrictScalars ((sheafCompose
@@ -350,7 +350,7 @@ theorem kernelIncl_idealMapLift (U : X.Opensᵒᵖ) (a : (idealKernel t f).val.o
     sheafOfModules_comp_app_apply _ _ U a
   have h2 : (((SheafOfModules.kerIota _ ≫ SheafOfModules.unitToRestrictScalarsObjUnit
       ((sheafCompose (Opens.grothendieckTopology X) (forget₂ CommRingCat.{u} RingCat.{u})).map
-        (baseMap D))).val.app U).hom a) = ((baseMap D).hom.app U).hom a.1 := rfl
+        (baseMap D))).val.app U).hom a) = ((baseMap D).hom.app U).hom a.val := rfl
   exact h1.symm.trans (h.trans h2)
 
 /-- **The map `c` of the deformation problem determined by a flat deformation**: the action of
@@ -527,17 +527,17 @@ theorem ideal_hom_ext {M : SheafOfModules.{u}
     c₁ = c₂ := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U => ModuleCat.hom_ext
     (LinearMap.ext fun a => ?_))
-  have key : ∀ x : U.unop, ∃ (V : Opens X) (_ : x.1 ∈ V) (hVU : V ≤ U.unop),
+  have key : ∀ x : U.unop, ∃ (V : Opens X) (_ : x.val ∈ V) (hVU : V ≤ U.unop),
       M.val.map (homOfLE hVU).op ((c₁.val.app U).hom a) =
         M.val.map (homOfLE hVU).op ((c₂.val.app U).hom a) := by
     intro x
     let a' : (idealKernel t f).val.obj U := a
     have ha : (Stacks.Sheaves.RingedSpaceCotangent.baseStructureMap f.toLRSHom.toShHom
-        t.toLRSHom.toShHom).hom.app U a'.1 = 0 :=
-      (rebuiltReduction_app_apply t f U a'.1).symm.trans a'.2
+        t.toLRSHom.toShHom).hom.app U a'.val = 0 :=
+      (rebuiltReduction_app_apply t f U a'.val).symm.trans a'.property
     obtain ⟨W, hW, j, hj, V, hxV, hVU, hVW, hres⟩ :=
       exists_eq_pullbackUnitApp_of_baseStructureMap_eq_zero f.toLRSHom.toShHom
-        (t.isEmbedding.isInducing) U.unop _ ha x.1 x.2
+        (t.isEmbedding.isInducing) U.unop _ ha x.val x.property
     refine ⟨V, hxV, hVU, ?_⟩
     have hsec : (ideal t f hst).val.map (homOfLE hVU).op a =
         (ideal t f hst).val.map (homOfLE hVW).op (idealSection hst W j hj) :=

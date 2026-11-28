@@ -63,25 +63,25 @@ theorem galoisEquivEtaleFundamentalGroup_apply_eq_self_iff (Y : FiniteEtaleOver 
         Spec.map (CommRingCat.ofHom (algebraMap K L)) := by
       rw [Category.assoc, hf, spec_map_algEquiv_comp_spec_map_algebraMap]
     have hp : ∀ g (hg : g ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L))),
-        ((finiteEtaleFiberIso K L Ω).hom.app Y (e.symm ⟨g, hg⟩)).1 =
+        ((finiteEtaleFiberIso K L Ω).hom.app Y (e.symm ⟨g, hg⟩)).val =
           Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ g := fun g hg => by
       rw [finiteEtaleFiberIso_apply]
-      change _ ≫ (e (e.symm ⟨g, hg⟩)).1 = _
+      change _ ≫ (e (e.symm ⟨g, hg⟩)).val = _
       rw [Equiv.apply_symm_apply]
     have h1 := galoisEquivEtaleFundamentalGroup_apply K L Ω Y σ _ f (hp f hf)
     rw [h] at h1
     have h3 : e.symm ⟨_, hσf⟩ = e.symm ⟨f, hf⟩ :=
       ((isIso_iff_bijective ((finiteEtaleFiberIso K L Ω).hom.app Y)).1 inferInstance).1
         (Subtype.ext ((hp _ hσf).trans h1.symm))
-    simpa only [Equiv.apply_symm_apply] using congrArg (fun y => (e y).1) h3
+    simpa only [Equiv.apply_symm_apply] using congrArg (fun y => (e y).val) h3
   · let y := (finiteEtaleFiberIso K L Ω).inv.app Y p
     have hy : (finiteEtaleFiberIso K L Ω).hom.app Y y = p :=
       congrArg (fun φ => φ p) (congrArg (fun η => η.app Y) (finiteEtaleFiberIso K L Ω).inv_hom_id)
-    have hp : p.1 = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ (e y).1 := by
+    have hp : p.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ (e y).val := by
       rw [← hy]
       exact finiteEtaleFiberIso_apply K L Ω Y y
     apply Subtype.ext
-    rw [galoisEquivEtaleFundamentalGroup_apply K L Ω Y σ p (e y).1 hp, h _ (e y).2, hp]
+    rw [galoisEquivEtaleFundamentalGroup_apply K L Ω Y σ p (e y).val hp, h _ (e y).property, hp]
 
 /-- **The elements of `Gal(L/K)` acting trivially on a geometric fibre form an open set**: a
 finite intersection of preimages of stabilizers, which are open (Tag 03VE). -/

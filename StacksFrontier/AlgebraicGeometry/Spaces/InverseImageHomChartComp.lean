@@ -66,20 +66,20 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-  (A : Sheaf (SmallEtale.topology B S hS X.1) CommRingCat.{u})
+  (A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u})
 
 /-- The chart components of `φ : f⁻¹𝒪_Y ⟶ 𝒜` are the chart projections of its adjoint for
 sheaves of sets. -/
 theorem inverseImageHomChartRingHom_eq_directImageChartProjection
     (φ : (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImageRing.obj
-      (smallEtaleRingedTopos B S hS Y).O ⟶ A) (V : SmallEtale B S hS Y.1)
+      (smallEtaleRingedTopos B S hS Y).O ⟶ A) (V : SmallEtale B S hS Y.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
     (x : (smallEtaleRingedTopos B S hS Y).O.obj.obj (op V)) :
     inverseImageHomChartRingHom B S hS f A φ V j x =
       (directImageChartProjection B S hS f V j).app
-        ((sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})).obj A)
+        ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).obj A)
         (((smallEtaleRingedToposHom B S hS f).toToposHom.adj.homEquiv _ _
-          ((sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})).map
+          ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map
             φ)).hom.app (op V) x) := by
   rw [inverseImageHomChartRingHom_apply, inverseImageHomRanSet_eq]
   rfl
@@ -88,17 +88,17 @@ theorem inverseImageHomChartRingHom_eq_directImageChartProjection
 equation. -/
 theorem inverseImageHomChartRingHom_eq_of_homEquiv_eq
     (φ : (smallEtaleRingedToposHom B S hS f).toToposHom.inverseImageRing.obj
-      (smallEtaleRingedTopos B S hS Y).O ⟶ A) (V : SmallEtale B S hS Y.1)
+      (smallEtaleRingedTopos B S hS Y).O ⟶ A) (V : SmallEtale B S hS Y.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS f V)) (comparisonFunctor B S hS X).op)
     (M : (smallEtaleRingedTopos B S hS Y).forgetRing.obj (smallEtaleRingedTopos B S hS Y).O ⟶
       (smallEtaleDirectImage B S hS f).obj
-        ((sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})).obj A))
+        ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).obj A))
     (hM : (smallEtaleRingedToposHom B S hS f).toToposHom.adj.homEquiv _ _
-      ((sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})).map φ) = M)
+      ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map φ) = M)
     (x : (smallEtaleRingedTopos B S hS Y).O.obj.obj (op V)) :
     inverseImageHomChartRingHom B S hS f A φ V j x =
       (directImageChartProjection B S hS f V j).app
-        ((sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})).obj A)
+        ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).obj A)
         (M.hom.app (op V) x) := by
   subst hM
   exact inverseImageHomChartRingHom_eq_directImageChartProjection B S hS f A φ V j x
@@ -106,7 +106,7 @@ theorem inverseImageHomChartRingHom_eq_of_homEquiv_eq
 section Comp
 
 variable {X Y Z : AlgebraicSpaces B S hS} (p : X ⟶ Y) (q : Y ⟶ Z)
-  (A : Sheaf (SmallEtale.topology B S hS X.1) CommRingCat.{u})
+  (A : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u})
 
 /-- On underlying sheaves of sets the comparison `p⁻¹q⁻¹ ≅ (p ≫ q)⁻¹` of inverse images of
 sheaves of commutative rings is the geometric comparison. -/
@@ -153,12 +153,12 @@ theorem forget_map_compInverseImageRingIso_inv :
 /-- The chart projection along `p ≫ q` of `s ≫ q_*m` followed by the composition comparison is
 the chart projection along `p` of `m` applied to the chart projection along `q` of `s`. -/
 theorem directImageChartProjection_comp_pushforward_map
-    {F : Sheaf (SmallEtale.topology B S hS X.1) (Type u)}
-    {G : Sheaf (SmallEtale.topology B S hS Y.1) (Type u)}
-    {Q : Sheaf (SmallEtale.topology B S hS Z.1) (Type u)}
+    {F : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)}
+    {G : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)}
+    {Q : Sheaf (SmallEtale.topology B S hS Z.obj) (Type u)}
     (s : Q ⟶ (smallEtaleRingedToposHom B S hS q).toToposHom.pushforward.obj G)
     (m : G ⟶ (smallEtaleRingedToposHom B S hS p).toToposHom.pushforward.obj F)
-    (W : SmallEtale B S hS Z.1)
+    (W : SmallEtale B S hS Z.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS q W)) (comparisonFunctor B S hS Y).op)
     (k : StructuredArrow (op (chartBaseChange B S hS p j.right.unop))
       (comparisonFunctor B S hS X).op)
@@ -185,15 +185,15 @@ theorem adj_homEquiv_compInverseImage
     (a : (smallEtaleRingedToposHom B S hS q).toToposHom.inverseImage.obj
         ((smallEtaleRingedTopos B S hS Z).forgetRing.obj (smallEtaleRingedTopos B S hS Z).O) ⟶
       (smallEtaleRingedTopos B S hS Y).forgetRing.obj (smallEtaleRingedTopos B S hS Y).O)
-    (ha : a = (sheafCompose (SmallEtale.topology B S hS Y.1) (forget CommRingCat.{u})).map
+    (ha : a = (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat.{u})).map
       (smallEtaleRingedToposHom B S hS q).fSharpInverseImage)
     (m : (smallEtaleRingedTopos B S hS Y).forgetRing.obj (smallEtaleRingedTopos B S hS Y).O ⟶
       (smallEtaleRingedToposHom B S hS p).toToposHom.pushforward.obj
-        ((sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})).obj A))
+        ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).obj A))
     (hm : m = (smallEtaleRingedToposHom B S hS p).toToposHom.adj.homEquiv _ _
-      ((sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})).map ψ)) :
+      ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map ψ)) :
     (smallEtaleRingedToposHom B S hS (p ≫ q)).toToposHom.adj.homEquiv _ _
-      ((sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})).map
+      ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).map
       ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS p q).inv.app
           (smallEtaleRingedTopos B S hS Z).O ≫
         (smallEtaleInverseImageRing B S hS p).map
@@ -201,12 +201,12 @@ theorem adj_homEquiv_compInverseImage
       (smallEtaleRingedToposHom B S hS q).toToposHom.adj.homEquiv _ _ a ≫
         (smallEtaleRingedToposHom B S hS q).toToposHom.pushforward.map m ≫
         (smallToposMorphismTypeU_comp B S hS p q).hom.app
-          ((sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})).obj A) := by
+          ((sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})).obj A) := by
   subst ha hm
   let tp := (smallEtaleRingedToposHom B S hS p).toToposHom
   let tq := (smallEtaleRingedToposHom B S hS q).toToposHom
-  let fX := sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})
-  let a := (sheafCompose (SmallEtale.topology B S hS Y.1) (forget CommRingCat.{u})).map
+  let fX := sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})
+  let a := (sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat.{u})).map
     (smallEtaleRingedToposHom B S hS q).fSharpInverseImage
   let ξ := tp.inverseImage.map a ≫ fX.map ψ
   have hb : fX.map ((smallEtaleInverseImageRing B S hS p).map
@@ -240,7 +240,7 @@ the chart component of `ψ` composed with pullback of functions along `V ⟶ W`.
 theorem inverseImageHomChartRingHom_compInverseImage
     (ψ : (smallEtaleRingedToposHom B S hS p).toToposHom.inverseImageRing.obj
       (smallEtaleRingedTopos B S hS Y).O ⟶ A)
-    (W : SmallEtale B S hS Z.1)
+    (W : SmallEtale B S hS Z.obj)
     (j : StructuredArrow (op (chartBaseChange B S hS q W)) (comparisonFunctor B S hS Y).op)
     (k : StructuredArrow (op (chartBaseChange B S hS p j.right.unop))
       (comparisonFunctor B S hS X).op)
@@ -253,7 +253,7 @@ theorem inverseImageHomChartRingHom_compInverseImage
         W (StructuredArrow.mk ((chartBaseChangeComp B S hS p q W j).op ≫ k.hom)) x =
       inverseImageHomChartRingHom B S hS p A ψ j.right.unop k
         (chartPullback B S hS q W j x) := by
-  let fX := sheafCompose (SmallEtale.topology B S hS X.1) (forget CommRingCat.{u})
+  let fX := sheafCompose (SmallEtale.topology B S hS X.obj) (forget CommRingCat.{u})
   let m := (smallEtaleRingedToposHom B S hS p).toToposHom.adj.homEquiv _ _ (fX.map ψ)
   refine (inverseImageHomChartRingHom_eq_of_homEquiv_eq B S hS (p ≫ q) A _ W _ _
     (adj_homEquiv_compInverseImage B S hS p q A ψ _ rfl m rfl) x).trans
@@ -262,7 +262,7 @@ theorem inverseImageHomChartRingHom_compInverseImage
     (G := (smallEtaleRingedTopos B S hS Y).forgetRing.obj (smallEtaleRingedTopos B S hS Y).O)
     (Q := (smallEtaleRingedTopos B S hS Z).forgetRing.obj (smallEtaleRingedTopos B S hS Z).O)
     ((smallEtaleRingedToposHom B S hS q).toToposHom.adj.homEquiv _ _
-      ((sheafCompose (SmallEtale.topology B S hS Y.1) (forget CommRingCat.{u})).map
+      ((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat.{u})).map
         (smallEtaleRingedToposHom B S hS q).fSharpInverseImage)) m W j k x).trans ?_
   exact congrArg ((directImageChartProjection B S hS p j.right.unop k).app (fX.obj A))
     (congrArg (m.hom.app j.right)

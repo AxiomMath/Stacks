@@ -49,8 +49,7 @@ open AlgebraicGeometry HomologicalComplex
 
 universe u
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.AlgebraicGeometry.RegularIdealSheaf
 
@@ -209,8 +208,8 @@ def KoszulCoverIndex (r : ℕ) : Type u :=
 
 /-- The open attached to an index of the cover. -/
 def KoszulCoverIndex.U {r : ℕ} : KoszulCoverIndex J r → Opens Y.carrier
-  | Sum.inl d => d.1.U
-  | Sum.inr U => U.1
+  | Sum.inl d => d.val.U
+  | Sum.inr U => U.val
 
 omit [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
   [(Opens.grothendieckTopology Y.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -246,8 +245,8 @@ theorem isZero_homology_sheafHomComplex_of_ne {r : ℕ}
     IsZero ((RingedSite.sheafHomComplex (ringedSite Y.sheaf) L I).obj.homology n) := by
   refine Stacks.SheafOfModules.isZero_of_coversTop (coversTop_koszulCoverIndex J hr) _ ?_
   rintro (d | ⟨U, h1⟩)
-  · exact isZero_over_homology_sheafHomComplex_of_presentation J eL I hI e d.1
-      (by rwa [d.2])
+  · exact isZero_over_homology_sheafHomComplex_of_presentation J eL I hI e d.val
+      (by rwa [d.property])
   · exact isZero_over_homology_sheafHomComplex_of_one_mem J eL U h1 I n
 
 /-! ### The top degree -/
@@ -376,7 +375,6 @@ theorem openSubspaceRestrictQuotientModelIso_hom (d : KoszulPresentation Y J) :
     Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Iso.symm_inv, Functor.mapIso_hom,
     Functor.mapIso_inv]
   simp only [Category.assoc]
-  rfl
 
 include hQc in
 /-- A morphism of K-injective models lying over the quotient map `O_Y ⟶ O_Y/J` restricts, over

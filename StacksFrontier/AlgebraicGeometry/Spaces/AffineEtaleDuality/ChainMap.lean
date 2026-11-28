@@ -32,6 +32,8 @@ global section of the internal Hom complex whose local cochain over `⊤` is `ι
   is `ψ` itself in that degree, by `AlgebraicGeometry.AffineEtaleDuality.compMap_f`.
 -/
 
+attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsT_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex
@@ -59,10 +61,6 @@ abbrev Fc : CochainComplex (Mod A B hX) ℤ :=
 /-- The internal Hom complex `SheafHom^•(ε^* P̃, J)`. -/
 abbrev Tc : CochainComplex (SheafOfModules.{u + 1} (O A B hX)) ℤ :=
   (RingedSite.sheafHomComplex (Xs A B hX) (Fc (B := B) (hX := hX) P) J).obj
-
-/-- The sections of each term of the internal Hom complex are `u`-small. -/
-instance small_Tc (n : ℤ) (Y : (Site A B hX)ᵒᵖ) : Small.{u} (((Tc P J).X n).val.obj Y) :=
-  RingedSite.small_sheafHomComplex_obj (Xs A B hX) _ _ n Y
 
 /-- The `u`-small model of the degree-`n` term of the internal Hom complex. -/
 abbrev Tsmall (n : ℤ) : Mod A B hX :=

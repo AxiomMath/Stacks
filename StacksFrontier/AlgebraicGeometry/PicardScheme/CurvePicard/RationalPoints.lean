@@ -154,20 +154,21 @@ def degreeZeroBaseAddEquiv :
       picardDegreeZero k (B.inclusion.map f) (topologicalKrullDim_le_one_of_isCurve B hX hk f) where
   toFun ξ := ⟨Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace
       ((picardBaseAddEquiv B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ)).symm
-        ξ.1), by
-    rw [mem_picardDegreeZero_iff, ← curveFibreDegree_baseOver_eq B hX hk f σ hσ ξ.1
+        ξ.val), by
+    rw [mem_picardDegreeZero_iff, ← curveFibreDegree_baseOver_eq B hX hk f σ hσ ξ.val
       (IsLocalRing.closedPoint k)]
-    exact ξ.2 _⟩
+    exact ξ.property _⟩
   invFun y := ⟨picardBaseAddEquiv B hX hk f σ hσ (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ)
-      ((Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm y.1), fun t => by
+      ((Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).symm y.val), fun t => by
     rw [curveFibreDegree_baseOver_eq, AddEquiv.symm_apply_apply, AddEquiv.apply_symm_apply]
-    exact y.2⟩
+    exact y.property⟩
   left_inv ξ := Subtype.ext (by simp)
   right_inv y := Subtype.ext (by simp)
   map_add' ξ ζ := Subtype.ext
     (((Stacks.GluePicard.picardModelAddEquiv X.toRingedSpace).toAddMonoidHom.comp
       (picardBaseAddEquiv B hX hk f σ hσ
-        (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ)).symm.toAddMonoidHom).map_add ξ.1 ζ.1)
+        (isIso_baseChangeProj_c_of_isCurve B hX hk f σ hσ)).symm.toAddMonoidHom).map_add
+            ξ.val ζ.val)
 
 /-- The isomorphism of the terminal object of schemes over `k` with the image of the base
 object of the site. -/

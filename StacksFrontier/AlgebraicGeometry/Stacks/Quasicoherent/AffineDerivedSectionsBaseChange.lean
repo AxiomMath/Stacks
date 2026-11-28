@@ -62,10 +62,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] hasSheafify_fppfTopology_largeSections
   wEqualsLocallyBijective_fppfTopology_largeSections
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
+attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)
@@ -169,7 +166,7 @@ theorem hasEnoughObjects_isAffine :
         exact ⟨⟨O₀.idx x⟩, y, hy⟩ }
   let V : PreZeroHypercover.{u + 1} (p.obj W).left :=
     { I₀ := O.I₀
-      X := fun i => ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) (p.obj W).left.2⟩
+      X := fun i => ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) (p.obj W).left.property⟩
       f := fun i => ObjectProperty.homMk (O.f i) }
   have hVaff : ∀ j, IsAffine (B.inclusion.obj (V.X j)) := fun j => by
     change IsAffine (Spec ((B.inclusion.obj (p.obj W).left).affineOpenCover.X j.down))

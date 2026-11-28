@@ -432,7 +432,7 @@ abbrev crysFormAmbient (A : Thickening S) : Type u :=
 sections of `Ω_{X/S}`. -/
 def crysFormVal {i : ℕ} {A : Thickening S} (z : (crysDifferentialForms S i).obj (op A)) :
     crysFormAmbient S A :=
-  (crysFormSections S i A z).1
+  (crysFormSections S i A z).val
 
 /-- A local crystalline differential form is determined by the element of the exterior algebra it
 reads as. -/
@@ -829,7 +829,7 @@ abbrev crysFormAmbient (A : CrystallineThickening S) : Type u :=
 algebra of the sections of `Ω_{X/S}`. -/
 def crysFormVal {i : ℕ} {A : CrystallineThickening S}
     (z : (crysDifferentialForms S i).obj (op A)) : crysFormAmbient S A :=
-  (crysFormSections S i A z).1
+  (crysFormSections S i A z).val
 
 /-- A local crystalline differential form on the small site is determined by the element of the
 exterior algebra it reads as. -/

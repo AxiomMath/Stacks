@@ -62,7 +62,7 @@ theorem deg1_res (m : Γ(E, U)) :
 
 /-- The restriction of a degree-one element. -/
 abbrev resDeg1 (a : (alg E).grading U 1) : (alg E).grading W 1 :=
-  ⟨(alg E).res hWU a, ((alg E).res hWU).map_mem a.2⟩
+  ⟨(alg E).res hWU a, ((alg E).res hWU).map_mem a.property⟩
 
 include hU hW in
 /-- Restriction of sections satisfies the hypothesis of `AlgebraicGeometry.Proj.map`. -/
@@ -95,7 +95,7 @@ theorem chartι_res (a : (alg E).grading U 1) :
       Spec.map (CommRingCat.ofHom (Away.map ((alg E).res hWU) (a : (alg E).sectionRing U))) ≫
         chartι E hU a := by
   have h1 := Proj.awayι_comp_map ((alg E).res hWU) (irrelevant_le_map_res E hU hW hWU)
-    Nat.one_pos (a : (alg E).sectionRing U) a.2
+    Nat.one_pos (a : (alg E).sectionRing U) a.property
   have h2 := chart_res E hU hW hWU
   rw [chartι, chartι, h2, ← Category.assoc, h1, Category.assoc]
 

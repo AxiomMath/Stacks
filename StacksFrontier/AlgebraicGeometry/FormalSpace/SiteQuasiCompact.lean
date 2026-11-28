@@ -45,11 +45,11 @@ public theorem isQuasiCompactObject_of_compact_scheme (B : BigFppfSite.{u})
     exact Set.mem_iUnion.2 ⟨i, ⟨y, hy⟩⟩
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover image himage_open himage_cover
   let V : PreZeroHypercover T :=
-    ⟨{i : E.I₀ // i ∈ s}, fun i => E.X i.1, fun i => E.f i.1⟩
+    ⟨{i : E.I₀ // i ∈ s}, fun i => E.X i.val, fun i => E.f i.val⟩
   have hVfp : (V.map B.inclusion).presieve₀ ∈
       Scheme.fppfPrecoverage (B.inclusion.obj T) := by
     refine (Scheme.presieve₀_mem_precoverage_iff (V.map B.inclusion)).2
-      ⟨fun x => ?_, fun i => h𝒲.2 i.1⟩
+      ⟨fun x => ?_, fun i => h𝒲.2 i.val⟩
     have hx := hs (Set.mem_univ x)
     simp only [Set.mem_iUnion, image, Set.mem_range] at hx
     obtain ⟨i, hi, y, hy⟩ := hx
@@ -58,14 +58,14 @@ public theorem isQuasiCompactObject_of_compact_scheme (B : BigFppfSite.{u})
     simpa [IsFppfCovering, Scheme.fppfPrecoverage,
       PreZeroHypercover.presieve₀_map] using hVfp
   have hVcard : Cardinal.mk V.I₀ ≤ B.coveringBound :=
-    (Cardinal.mk_le_of_injective (f := fun i : V.I₀ => i.1)
+    (Cardinal.mk_le_of_injective (f := fun i : V.I₀ => i.val)
       fun _ _ => Subtype.ext).trans hE.2
   have hV : B.IsCovering ⟨T, V⟩ := ⟨hVfp', hVcard⟩
   have hVmem : V.sieve₀ ∈ B.topology T :=
     Precoverage.generate_mem_toGrothendieck (⟨V, rfl, hV⟩ : V.presieve₀ ∈ B.precoverage T)
   choose j α hα using fun i : V.I₀ =>
     (Sieve.mem_ofArrows_iff _ _ _).1
-      (hER _ _ (PreZeroHypercover.presieve₀_f E i.1))
+      (hER _ _ (PreZeroHypercover.presieve₀_f E i.val))
   exact ⟨V, { s₀ := j, h₀ := α, w₀ := fun i => (hα i).symm }, hVmem, Set.finite_range j⟩
 
 public theorem isQuasiCompactObject_over_of_compact_scheme

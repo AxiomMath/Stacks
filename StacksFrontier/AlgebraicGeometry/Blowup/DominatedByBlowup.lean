@@ -262,7 +262,7 @@ public theorem exists_isAdmissibleBlowup_dominating (f : X ⟶ S) [IsProper f] (
     have hopen : IsOpen ((Set.range (strictTransformToBlowUp f J).base)ᶜ ∩
         ((b₂ ⁻¹ᵁ U : (blowUp J).Opens) : Set (blowUp J))) :=
       ((strictTransformToBlowUp f J).isClosedMap.isClosed_range).isOpen_compl.inter
-        (b₂ ⁻¹ᵁ U).2
+        (b₂ ⁻¹ᵁ U).is_open'
     obtain ⟨w, hw, hwE⟩ :=
       (dense_compl_support_of_isEffectiveCartierDivisor _
         (Stacks.Blowup.isEffectiveCartierDivisor_exceptionalIdeal

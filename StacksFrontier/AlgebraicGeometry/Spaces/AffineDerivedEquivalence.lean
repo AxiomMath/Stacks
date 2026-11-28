@@ -360,15 +360,15 @@ end SheafOfModules
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  (Y : AlgebraicSpaces B S hS) {A : SmallEtale B S hS Y.1}
+  (Y : AlgebraicSpaces B S hS) {A : SmallEtale B S hS Y.obj}
 
 /-- The inverse of the equivalence `Over A ≌ C` at a terminal object is cocontinuous. -/
 instance isCocontinuous_equivalenceOfIsTerminal_inverse (hA : IsTerminal A) :
     (Over.equivalenceOfIsTerminal hA).inverse.IsCocontinuous
-      (SmallEtale.topology B S hS Y.1) ((SmallEtale.topology B S hS Y.1).over A) where
+      (SmallEtale.topology B S hS Y.obj) ((SmallEtale.topology B S hS Y.obj).over A) where
   cover_lift {Z} T hT := by
     rw [GrothendieckTopology.mem_over_iff] at hT
-    refine (SmallEtale.topology B S hS Y.1).superset_covering (fun W g hg ↦ ?_) hT
+    refine (SmallEtale.topology B S hS Y.obj).superset_covering (fun W g hg ↦ ?_) hT
     have hg' := (Sieve.overEquiv_iff
       (Y := (Over.equivalenceOfIsTerminal hA).inverse.obj Z) T (Z := W) g).1 hg
     have h := T.downward_closed hg' (Over.homMk
@@ -381,18 +381,18 @@ instance isCocontinuous_equivalenceOfIsTerminal_inverse (hA : IsTerminal A) :
 /-- The functor of the equivalence `Over A ≌ C` at a terminal object is continuous. -/
 instance isContinuous_equivalenceOfIsTerminal_functor (hA : IsTerminal A) :
     (Over.equivalenceOfIsTerminal hA).functor.IsContinuous
-      ((SmallEtale.topology B S hS Y.1).over A) (SmallEtale.topology B S hS Y.1) :=
+      ((SmallEtale.topology B S hS Y.obj).over A) (SmallEtale.topology B S hS Y.obj) :=
   inferInstanceAs ((Over.forget A).IsContinuous _ _)
 
 /-- The inverse of the equivalence `Over A ≌ C` at a terminal object is continuous. -/
 instance isContinuous_equivalenceOfIsTerminal_inverse (hA : IsTerminal A) :
     (Over.equivalenceOfIsTerminal hA).inverse.IsContinuous
-      (SmallEtale.topology B S hS Y.1) ((SmallEtale.topology B S hS Y.1).over A) := by
+      (SmallEtale.topology B S hS Y.obj) ((SmallEtale.topology B S hS Y.obj).over A) := by
   have : (Over.equivalenceOfIsTerminal hA).functor.IsCocontinuous
-      ((SmallEtale.topology B S hS Y.1).over A) (SmallEtale.topology B S hS Y.1) :=
+      ((SmallEtale.topology B S hS Y.obj).over A) (SmallEtale.topology B S hS Y.obj) :=
     inferInstanceAs ((Over.forget A).IsCocontinuous _ _)
   have := Equivalence.isDenseSubsite_inverse_of_isCocontinuous
-    ((SmallEtale.topology B S hS Y.1).over A) (SmallEtale.topology B S hS Y.1)
+    ((SmallEtale.topology B S hS Y.obj).over A) (SmallEtale.topology B S hS Y.obj)
     (Over.equivalenceOfIsTerminal hA)
   infer_instance
 
@@ -400,8 +400,8 @@ instance isContinuous_equivalenceOfIsTerminal_inverse (hA : IsTerminal A) :
 def terminalChartOverEquivalence (hA : IsTerminal A) :
     SheafOfModules.{u} (structureRingSheaf B S hS Y) ≌
       SheafOfModules.{u} ((structureRingSheaf B S hS Y).over A) :=
-  Stacks.SheafOfModules.reindexEquivalence (J := SmallEtale.topology B S hS Y.1)
-    (J' := (SmallEtale.topology B S hS Y.1).over A) (Over.equivalenceOfIsTerminal hA)
+  Stacks.SheafOfModules.reindexEquivalence (J := SmallEtale.topology B S hS Y.obj)
+    (J' := (SmallEtale.topology B S hS Y.obj).over A) (Over.equivalenceOfIsTerminal hA)
     (structureRingSheaf B S hS Y)
 
 /-- The functor of `terminalChartOverEquivalence` is restriction to the slice. -/
@@ -506,7 +506,8 @@ def chartTildeFunctorUnitIso :
 space `Y`: a module over `𝒪_Y(A)` is sent to the associated quasi-coherent `𝒪_Y`-module
 (the tilde construction on the chart's affine scheme, made a sheaf on the small étale site). -/
 def affineChartTilde :
-    ModuleCat.{u} ((structureRingSheaf B S hS Y).obj.obj (op A)) ⥤ Modules.{u, u} B S hS Y.1 Y.2 :=
+    ModuleCat.{u} ((structureRingSheaf B S hS Y).obj.obj
+        (op A)) ⥤ Modules.{u, u} B S hS Y.obj Y.property :=
   SheafOfModules.terminalSectionsLeftAdjoint hA (chartTildeAdjunction B S hS Y hA)
     (chartTildeFunctorUnitIso B S hS Y hA)
 
@@ -514,12 +515,12 @@ def affineChartTilde :
 def affineChartTildeAdjunction :
     affineChartTilde B S hS Y hA ⊣
       (SheafOfModules.evaluation (structureRingSheaf B S hS Y) (op A) :
-        Modules.{u, u} B S hS Y.1 Y.2 ⥤ _) :=
+        Modules.{u, u} B S hS Y.obj Y.property ⥤ _) :=
   SheafOfModules.terminalSectionsAdjunction hA (chartTildeAdjunction B S hS Y hA)
     (chartTildeFunctorUnitIso B S hS Y hA)
 
 /-- The unit `M ⟶ Γ(A, Φ M)` is invertible. -/
-instance isIso_affineChartTildeAdjunction_unit :
+theorem isIso_affineChartTildeAdjunction_unit :
     IsIso (affineChartTildeAdjunction B S hS Y hA).unit :=
   SheafOfModules.isIso_terminalSectionsAdjunction_unit hA _ _
 

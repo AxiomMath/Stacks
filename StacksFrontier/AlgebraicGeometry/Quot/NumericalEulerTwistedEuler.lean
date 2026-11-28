@@ -59,7 +59,7 @@ variable {D : CoherentSituation B S hS}
 /-- **The residue-field point of a coherent family.**  For an object `(T, 𝓕)` of `Coh_{X/B}` and a
 point `t` of `T`, the field-valued point `Spec κ(t) ⟶ T` of `T` regarded as an algebraic space. -/
 def residuePoint (A : CoherentObject D) (t : A.testScheme) :
-    FieldValuedPoint B S hS (NumericalSituation.testSpace A).1 where
+    FieldValuedPoint B S hS (NumericalSituation.testSpace A).obj where
   carrier := A.testScheme.residueField t
   contained := B.residueField_spec_contains A.T.left.left.property t
   toBase := A.testScheme.fromSpecResidueField t ≫ B.inclusion.map A.T.left.hom

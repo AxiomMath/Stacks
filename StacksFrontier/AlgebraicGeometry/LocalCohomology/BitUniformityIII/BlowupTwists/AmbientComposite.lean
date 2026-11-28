@@ -522,8 +522,7 @@ variable {A : Type u} [CommRing A] (I : Ideal A)
 section AmbComp
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 
 open AlgebraicGeometry.ProjectiveSpectrum.Proj (structureSheaf)
 open Stacks.SheafOfModules.OnSpace (tensorObjTmul unitSection sheaf_comp_app_apply
@@ -542,7 +541,7 @@ factorisation, which takes its scalar as a parameter constrained only by its val
 theorem val_appTop_toSpec (b : A) (x : ProjectiveSpectrum.top (Stacks.Blowup.reesGrading I)) :
     HomogeneousLocalization.val
         (((Stacks.Blowup.toSpec I).appTop.hom
-          ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom b)).1 ⟨x, trivial⟩) =
+          ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom b)).val ⟨x, trivial⟩) =
       algebraMap (reesAlgebra I) (Localization x.asHomogeneousIdeal.toIdeal.primeCompl)
         ((Stacks.Blowup.reesConst I b : reesAlgebra I)) := by
   have hcomp : (Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ (Stacks.Blowup.toSpec I).appTop =
@@ -553,7 +552,7 @@ theorem val_appTop_toSpec (b : A) (x : ProjectiveSpectrum.top (Stacks.Blowup.ree
       (CommRingCat.ofHom (Stacks.Blowup.reesGradingZeroEquiv I).toRingHom)
       (Proj.toSpecZero (Stacks.Blowup.reesGrading I)).appTop).symm
   refine Eq.trans (congrArg (fun z : Γ(blowupScheme I, ⊤) =>
-      HomogeneousLocalization.val (z.1 ⟨x, trivial⟩))
+      HomogeneousLocalization.val (z.val ⟨x, trivial⟩))
     (DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp hcomp) b)) ?_
   refine (Stacks.AlgebraicGeometry.ProjEulerSequence.toSpecZero_appTop_val
     (Stacks.Blowup.reesGrading I) (Stacks.Blowup.reesGradingZeroEquiv I b) x).trans ?_
@@ -693,7 +692,7 @@ theorem exists_tensorObjTmul_app_one_eq_zero (q : ℕ)
           (homOfLE (le_top : U ≤ ⊤)).op)
         ((Stacks.Blowup.toSpec I).appTop.hom
           ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom b)))
-      (fun y => val_appTop_toSpec I b y.1)).elim fun V h => h.elim fun hV h =>
+      (fun y => val_appTop_toSpec I b y.val)).elim fun V h => h.elim fun hV h =>
     h.2.elim fun c hc => ⟨V, hV, h.1, ?_⟩
   refine tensorObjTmul_app_one_eq_zero_of_restrict_eq_smul I q hV _
     (((ambientTwistMap I q).val.app (op U)) z) c ?_

@@ -100,14 +100,19 @@ universe u v w
 namespace AlgebraicGeometry.SmallZariski
 
 /-- Sheafification of abelian groups on the site of opens of a topological space, at the
-coefficient universe needed for the big Zariski site. -/
-public instance hasSheafify_opens (X : TopCat.{u}) :
+coefficient universe needed for the big Zariski site.
+
+Not an instance: it is installed with `attribute [local instance]` below, for the rest of this
+file only; a file that needs it elsewhere installs it the same way or names it. -/
+public theorem hasSheafify_opens (X : TopCat.{u}) :
     HasSheafify (Opens.grothendieckTopology X)
       AddCommGrpCat.{max (u + 1) v} := by
   have : EssentiallySmall.{max (u + 1) v} (Opens X) := inferInstance
   have : HasSheafify ((equivSmallModel.{max (u + 1) v} (Opens X)).inverse.inducedTopology
       (Opens.grothendieckTopology X)) AddCommGrpCat.{max (u + 1) v} := inferInstance
   exact hasSheafifyEssentiallySmallSite _ _
+
+attribute [local instance] hasSheafify_opens
 
 /-- The inclusion of the small Zariski site of a scheme, as the open subschemes
 inside its big Zariski site, is continuous. -/
@@ -157,17 +162,17 @@ public instance restrictFunctor_isContinuous (S : Scheme.{u}) :
       simpa [J, GrothendieckTopology.mem_toPrecoverage_iff] using hR
     rw [Opens.mem_grothendieckTopology] at hcover
     intro x
-    obtain ⟨W, g, hg, hxW⟩ := hcover x.1 x.2
-    let y : W := ⟨x.1, hxW⟩
+    obtain ⟨W, g, hg, hxW⟩ := hcover x.val x.property
+    let y : W := ⟨x.val, hxW⟩
     obtain ⟨Z, k, r, hr, hkr⟩ := hg
     rcases hr with ⟨i⟩
     refine ⟨i, ⟨k y, ?_⟩⟩
     apply Subtype.ext
     rw [Scheme.homOfLE_apply]
     calc
-      ↑(k y) = (f i (k y)).1 := rfl
-      _ = (g y).1 := by simp
-      _ = x.1 := rfl
+      ↑(k y) = (f i (k y)).val := rfl
+      _ = (g y).val := by simp
+      _ = x.val := rfl
   · exact fun _ => inferInstance
 
 /-- The inclusion of the small Zariski site of a scheme into its big Zariski site is

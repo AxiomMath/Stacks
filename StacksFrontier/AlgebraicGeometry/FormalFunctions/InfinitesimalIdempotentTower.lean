@@ -153,11 +153,12 @@ public theorem exists_isIdempotentElem_appTop_eq_of_isHomeomorph {Z W : Scheme.{
   let h := hi.homeomorph i.base
   let UZ := Z.basicOpen e
   let VZ := Z.basicOpen (1 - e)
-  let UW : W.Opens := ⟨h '' (UZ : Set Z), h.isOpenMap _ UZ.2⟩
-  let VW : W.Opens := ⟨h '' (VZ : Set Z), h.isOpenMap _ VZ.2⟩
+  let UW : W.Opens := ⟨h '' (UZ : Set Z), h.isOpenMap _ UZ.is_open'⟩
+  let VW : W.Opens := ⟨h '' (VZ : Set Z), h.isOpenMap _ VZ.is_open'⟩
   have hcoverZ : ⊤ ≤ UZ ⊔ VZ := top_le_basicOpen_sup_basicOpen_one_sub Z e
   have hdisjZ : UZ ⊓ VZ = ⊥ := basicOpen_inf_basicOpen_one_sub_of_isIdempotentElem Z e he
-  have hpre : ∀ T : Z.Opens, i ⁻¹ᵁ (⟨h '' (T : Set Z), h.isOpenMap _ T.2⟩ : W.Opens) = T := by
+  have hpre : ∀ T : Z.Opens, i ⁻¹ᵁ (⟨h '' (T : Set Z),
+      h.isOpenMap _ T.is_open'⟩ : W.Opens) = T := by
     intro T
     ext z
     change i z ∈ h '' (T : Set Z) ↔ z ∈ T
@@ -339,31 +340,31 @@ public def infinitesimalIdempotent {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y) (e :
       rw [← map_mul]
       exact congrArg (fiberIsoInfinitesimalNeighbourhoodOne f y).inv.appTop.hom he⟩
   | n + 1 =>
-      ⟨infinitesimalIdempotentStep f y n (infinitesimalIdempotent f y e he n).1
-        (infinitesimalIdempotent f y e he n).2,
+      ⟨infinitesimalIdempotentStep f y n (infinitesimalIdempotent f y e he n).val
+        (infinitesimalIdempotent f y e he n).property,
        infinitesimalIdempotentStep_isIdempotentElem f y n
-         (infinitesimalIdempotent f y e he n).1 (infinitesimalIdempotent f y e he n).2⟩
+         (infinitesimalIdempotent f y e he n).val (infinitesimalIdempotent f y e he n).property⟩
 
 /-- Every term of the tower is idempotent. -/
 public theorem infinitesimalIdempotent_isIdempotentElem {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
     (e : Γ(f.fiber y, ⊤)) (he : IsIdempotentElem e) (n : ℕ) :
-    IsIdempotentElem (infinitesimalIdempotent f y e he n).1 :=
-  (infinitesimalIdempotent f y e he n).2
+    IsIdempotentElem (infinitesimalIdempotent f y e he n).val :=
+  (infinitesimalIdempotent f y e he n).property
 
 /-- **The tower is compatible with the transition morphisms.** -/
 public theorem infinitesimalIdempotent_restrict {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
     (e : Γ(f.fiber y, ⊤)) (he : IsIdempotentElem e) (n : ℕ) :
     (infinitesimalTransition f y (Nat.le_succ (n + 1))).appTop.hom
-        (infinitesimalIdempotent f y e he (n + 1)).1 =
-      (infinitesimalIdempotent f y e he n).1 :=
-  infinitesimalIdempotentStep_appTop f y n (infinitesimalIdempotent f y e he n).1
-    (infinitesimalIdempotent f y e he n).2
+        (infinitesimalIdempotent f y e he (n + 1)).val =
+      (infinitesimalIdempotent f y e he n).val :=
+  infinitesimalIdempotentStep_appTop f y n (infinitesimalIdempotent f y e he n).val
+    (infinitesimalIdempotent f y e he n).property
 
 /-- **The tower starts at the given idempotent of the fibre.** -/
 public theorem infinitesimalIdempotent_zero {X Y : Scheme.{u}} (f : X ⟶ Y) (y : Y)
     (e : Γ(f.fiber y, ⊤)) (he : IsIdempotentElem e) :
     (fiberIsoInfinitesimalNeighbourhoodOne f y).hom.appTop.hom
-        (infinitesimalIdempotent f y e he 0).1 = e := by
+        (infinitesimalIdempotent f y e he 0).val = e := by
   have hh : (fiberIsoInfinitesimalNeighbourhoodOne f y).inv.appTop ≫
       (fiberIsoInfinitesimalNeighbourhoodOne f y).hom.appTop = 𝟙 _ := by
     rw [← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]

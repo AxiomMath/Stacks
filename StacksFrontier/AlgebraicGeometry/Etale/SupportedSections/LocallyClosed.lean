@@ -133,7 +133,7 @@ public theorem supportedSectionsEquiv_restrict
   let α := Limits.cospanCompIso T f jO
   let cP := (Limits.Cone.postcompose α.hom).obj c1
   have hc : IsLimit cP :=
-    (Limits.IsLimit.equivOfNatIsoOfIso α c1 cP (Iso.refl cP)).1 hc0
+    (Limits.IsLimit.equivOfNatIsoOfIso α c1 cP (Iso.refl cP)).toFun hc0
   let hscheme : IsLimit (Limits.pullback.cone (T.map f) (T.map jO)) :=
     Limits.pullback.isLimit (T.map f) (T.map jO)
   let e := hc.conePointUniqueUpToIso hscheme

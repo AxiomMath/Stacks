@@ -74,10 +74,10 @@ This is the step of the proof of [Stacks, Tag 08R3]; the lemma itself, with the 
 Proposition 08QX supplied, is `CommAlgCat.isIso_fundamentalMor₁_of_isZero_fundamentalVertex₃`. -/
 theorem isIso_of_isZero_fundamentalVertex₃
     {α : fundamentalVertex₁.{u, v, wB, wC} A B C ⟶ fundamentalVertex₂.{u, v, wC} A C}
-    {β : fundamentalVertex₂.{u, v, wC} A C ⟶ fundamentalVertex₃.{u, v, wC} B C}
-    {γ : fundamentalVertex₃.{u, v, wC} B C ⟶ (fundamentalVertex₁.{u, v, wB, wC} A B C)⟦(1 : ℤ)⟧}
+    {β : fundamentalVertex₂.{u, v, wC} A C ⟶ fundamentalVertex₃.{max u v, wC} B C}
+    {γ : fundamentalVertex₃.{max u v, wC} B C ⟶ (fundamentalVertex₁.{u, v, wB, wC} A B C)⟦(1 : ℤ)⟧}
     (hT : Triangle.mk α β γ ∈ distTriang (DerivedCategory (ModuleCat.{max u v} C)))
-    (h : IsZero (fundamentalVertex₃.{u, v, wC} B C)) : IsIso α :=
+    (h : IsZero (fundamentalVertex₃.{max u v, wC} B C)) : IsIso α :=
   (Triangle.isZero₃_iff_isIso₁ _ hT).1 h
 
 /-- **A vanishing third vertex identifies the first two.** For a distinguished triangle on the
@@ -86,10 +86,10 @@ three vertices of the display 92.7.0.1, if `L_{C/B} = 0` then `L_{B/A} ⊗^𝐋_
 `CommAlgCat.nonempty_fundamentalVertex₁_iso_fundamentalVertex₂_of_isZero_fundamentalVertex₃`. -/
 theorem nonempty_fundamentalVertex₁_iso_fundamentalVertex₂_of_isZero
     {α : fundamentalVertex₁.{u, v, wB, wC} A B C ⟶ fundamentalVertex₂.{u, v, wC} A C}
-    {β : fundamentalVertex₂.{u, v, wC} A C ⟶ fundamentalVertex₃.{u, v, wC} B C}
-    {γ : fundamentalVertex₃.{u, v, wC} B C ⟶ (fundamentalVertex₁.{u, v, wB, wC} A B C)⟦(1 : ℤ)⟧}
+    {β : fundamentalVertex₂.{u, v, wC} A C ⟶ fundamentalVertex₃.{max u v, wC} B C}
+    {γ : fundamentalVertex₃.{max u v, wC} B C ⟶ (fundamentalVertex₁.{u, v, wB, wC} A B C)⟦(1 : ℤ)⟧}
     (hT : Triangle.mk α β γ ∈ distTriang (DerivedCategory (ModuleCat.{max u v} C)))
-    (h : IsZero (fundamentalVertex₃.{u, v, wC} B C)) :
+    (h : IsZero (fundamentalVertex₃.{max u v, wC} B C)) :
     Nonempty (fundamentalVertex₁.{u, v, wB, wC} A B C ≅ fundamentalVertex₂.{u, v, wC} A C) :=
   have := isIso_of_isZero_fundamentalVertex₃.{u, v, wB, wC} A B C hT h
   ⟨asIso α⟩

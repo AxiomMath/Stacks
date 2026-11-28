@@ -156,7 +156,7 @@ theorem isAbsolutelyQuasiSeparated_diagonalComplementQuotient (hSqs : QuasiSepar
   obtain ⟨V, ⟨e⟩⟩ := exists_siteObj_iso_underlying_diagonalComplement B S hS X
     (chartObj B S hS X W c hc) (Functor.IsRepresentable.mk' (Iso.refl (yoneda.obj W))) n hsep
   exact isAbsolutelyQuasiSeparated_of_iso B S hS hZ
-    (diagonalComplementQuotient B S hS X (chartObj B S hS X W c hc) (n + 1) hsep).2
+    (diagonalComplementQuotient B S hS X (chartObj B S hS X W c hc) (n + 1) hsep).property
     (diagonalComplementQuotientIsoActionQuotient B S hS X (chartObj B S hS X W c hc) (n + 1)
       hsep V e)
     (isAbsolutelyQuasiSeparated_actionQuotient_of_quasiSeparatedSpace
@@ -239,7 +239,7 @@ theorem exists_affine_etale_surjective_cover_diagonalComplementQuotient
   refine ⟨U, g, het, hsep, hU, hsurj, hbd, fun p => ?_⟩
   exact exists_affine_etale_surjective_cover_hasUniversallyBoundedFibers'.{u} B S hS hZ _
     (SpacesEtale.diagonalComplementQuotient B S hS ⟨Y, hY⟩
-      (SpacesEtale.chartObj B S hS ⟨Y, hY⟩ U g het) (p + 1) hsep).2
+      (SpacesEtale.chartObj B S hS ⟨Y, hY⟩ U g het) (p + 1) hsep).property
     (SpacesEtale.isQuasiCompactSpace_diagonalComplementQuotient B S hS
       ⟨Y, hY⟩ U g het hsep p hqc hcqc)
     (isQuasiSeparatedOver_of_isSeparatedOver B (⊤_ Scheme.{u}) hZ _

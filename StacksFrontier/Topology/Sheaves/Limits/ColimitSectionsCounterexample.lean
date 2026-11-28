@@ -92,7 +92,7 @@ fibres of `fiber n` at those points are singletons. -/
 lemma sections_eq_of_lt (x n : ℕ) (hn : x < n)
     (σ τ : ((presheafSystem sheafSystem).obj n).obj (op (pt x))) : σ = τ := by
   refine funext fun y => funext fun p => ?_
-  have hy : (y : ℕ) = x := eq_of_mem_pt y.2
+  have hy : (y : ℕ) = x := eq_of_mem_pt y.property
   exact absurd (le_of_le_of_eq p.down hy) (by omega)
 
 /-- The constant section of value `c` of `ℱ₀` over the whole space. -/
@@ -270,7 +270,7 @@ lemma nbhd_le {i : Bool} {V : Opens space} (h : Point.s i ∈ V) : nbhd i ≤ V 
     have hji : j = i := by
       cases i <;> cases j <;> simp_all [nbhd]
     exact hji ▸ h
-  | ξ n => exact V.2 i h n
+  | ξ n => exact V.is_open' i h n
 
 /-- The two opens `nbhd i` cover the space. -/
 lemma top_le_iSup_nbhd : (⊤ : Opens space) ≤ ⨆ i, nbhd i := by
@@ -342,15 +342,16 @@ instance (n : ℕ) : DiscreteTopology (tail n) := by
 
 /-- The inclusion `jₙ : Uₙ → X`. -/
 def tailIncl (n : ℕ) : TopCat.of (tail n) ⟶ space :=
-  TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
+  TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- The sections of `ℱₙ` over `V` are the functions on `V ∩ Uₙ`, i.e. the continuous maps from the
 discrete space `jₙ⁻¹(V)` to `𝐙`. -/
 def sheafSystemSectionsEquiv (n : ℕ) (V : Opens space) :
     ((sheafSystem.obj n).obj.obj (op V)) ≃
       ((Opens.toTopCat _).obj ((Opens.map (tailIncl n)).obj V) ⟶ TopCat.of ℤ) where
-  toFun σ := TopCat.ofHom ⟨fun y => σ ⟨y.1.1, y.2⟩ ⟨y.1.2⟩, continuous_of_discreteTopology⟩
-  invFun f x p := f ⟨⟨x.1, p.down⟩, x.2⟩
+  toFun σ := TopCat.ofHom
+    ⟨fun y => σ ⟨y.val.val, y.property⟩ ⟨y.val.property⟩, continuous_of_discreteTopology⟩
+  invFun f x p := f ⟨⟨x.val, p.down⟩, x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -368,7 +369,7 @@ noncomputable def sheafSystemObjIso (n : ℕ) :
 /-- The system `n ↦ ∏_{m ≥ n} 𝐙`, with the projections as transition maps. -/
 def tailProducts : ℕ ⥤ Type where
   obj n := {m // n ≤ m} → ℤ
-  map h := ↾fun f m => f ⟨m.1, (leOfHom h).trans m.2⟩
+  map h := ↾fun f m => f ⟨m.val, (leOfHom h).trans m.property⟩
 
 /-- The set `M = colimₙ ∏_{m ≥ n} 𝐙` of the source. -/
 abbrev tailColimit : Type := colimit tailProducts
@@ -383,8 +384,8 @@ lemma colimit_ι_const_injective {c c' : ℤ}
 /-- For an open `V` containing all the `ξ m`, the sections of `ℱₙ` over `V` are `∏_{m ≥ n} 𝐙`. -/
 def sectionsEquiv (n : ℕ) {V : Opens space} (hV : ∀ m, Point.ξ m ∈ V) :
     ((presheafSystem sheafSystem).obj n).obj (op V) ≃ tailProducts.obj n where
-  toFun σ m := σ ⟨Point.ξ m.1, hV m.1⟩ ⟨m.2⟩
-  invFun f x p := f ⟨x.1.idx, p.down.le_idx⟩
+  toFun σ m := σ ⟨Point.ξ m.val, hV m.val⟩ ⟨m.property⟩
+  invFun f x p := f ⟨x.val.idx, p.down.le_idx⟩
   left_inv σ := by
     funext ⟨x, hx⟩ p
     cases x with
@@ -431,7 +432,7 @@ lemma colimitSectionsEquiv_map {V W : Opens space} (hWV : W ≤ V) (hV : ∀ m, 
 /-- Sections of `ℱₙ` over an open containing no point of `Uₙ` form a subsingleton. -/
 lemma subsingleton_sections (n : ℕ) {V : Opens space} (h : ∀ x ∈ V, ¬ InTail n x) :
     Subsingleton (((presheafSystem sheafSystem).obj n).obj (op V)) :=
-  ⟨fun _ _ => funext fun x => funext fun p => (h x.1 x.2 p.down).elim⟩
+  ⟨fun _ _ => funext fun x => funext fun p => (h x.val x.property p.down).elim⟩
 
 /-- `colimₙ ℱₙ({ξ m})` is a subsingleton: `ℱₙ({ξ m})` is a singleton once `n > m`. -/
 lemma subsingleton_colimitPresheaf_pt (m : ℕ) :
@@ -470,13 +471,13 @@ lemma subsingleton_colimitSheaf_pt (m : ℕ) :
 subsingleton. -/
 lemma subsingleton_colimitSheaf {V : Opens space} (hV : ∀ i, Point.s i ∉ V) :
     Subsingleton ((colimitSheaf sheafSystem).obj.obj (op V)) := by
-  have hW : ∀ m : {m // Point.ξ m ∈ V}, pt m.1 ≤ V := fun m => pt_le m.2
+  have hW : ∀ m : {m // Point.ξ m ∈ V}, pt m.val ≤ V := fun m => pt_le m.property
   refine ⟨fun σ τ => sheafify_eq_of_local_eq sheafSystem V
-    (fun m : {m // Point.ξ m ∈ V} => pt m.1) hW (fun x hx => ?_) σ τ fun m => ?_⟩
+    (fun m : {m // Point.ξ m ∈ V} => pt m.val) hW (fun x hx => ?_) σ τ fun m => ?_⟩
   · cases x with
     | s i => exact (hV i hx).elim
     | ξ n => exact Opens.mem_iSup.mpr ⟨⟨n, hx⟩, mem_pt n⟩
-  · have := subsingleton_colimitSheaf_pt m.1
+  · have := subsingleton_colimitSheaf_pt m.val
     exact Subsingleton.elim _ _
 
 /-- **The stalks of `ℱ` at the `ξ n` vanish.** -/
@@ -647,23 +648,25 @@ lemma toSkyscraper_surjective (U : Opens space) :
     exact Subsingleton.elim _ _
   · -- the section over `nbhd j` with the prescribed germ at `s j`
     have hgerm : ∀ j : J, Function.Bijective
-        ((colimitSheaf sheafSystem).presheaf.germ (nbhd j.1) (Point.s j.1) (s_mem_nbhd j.1)) :=
-      fun j => bijective_germ_of_forall_mem_le _ (s_mem_nbhd j.1) fun _ => nbhd_le
-    let sf : ∀ j : J, (colimitSheaf sheafSystem).obj.obj (op (nbhd j.1)) := fun j =>
+        ((colimitSheaf sheafSystem).presheaf.germ (nbhd j.val) (Point.s j.val)
+            (s_mem_nbhd j.val)) :=
+      fun j => bijective_germ_of_forall_mem_le _ (s_mem_nbhd j.val) fun _ => nbhd_le
+    let sf : ∀ j : J, (colimitSheaf sheafSystem).obj.obj (op (nbhd j.val)) := fun j =>
       (Equiv.ofBijective _ (hgerm j)).symm
-        ((stalkEquiv j.1).symm ((eqToIso (ite_eq_left (α := Type) j.2).symm).inv (val j.1)))
-    have hcover : U ≤ ⨆ j : J, nbhd j.1 := by
+        ((stalkEquiv j.val).symm
+            ((eqToIso (ite_eq_left (α := Type) j.property).symm).inv (val j.val)))
+    have hcover : U ≤ ⨆ j : J, nbhd j.val := by
       intro x hx
       refine Opens.mem_iSup.mpr ?_
       cases x with
       | s i => exact ⟨⟨i, hx⟩, s_mem_nbhd i⟩
       | ξ m => exact ⟨⟨j₀, hj₀⟩, ξ_mem_nbhd j₀ m⟩
     obtain ⟨σ, hσ, -⟩ := TopCat.Sheaf.existsUnique_gluing' (colimitSheaf sheafSystem)
-      (fun j : J => nbhd j.1) U (fun j => homOfLE (nbhd_le j.2)) hcover sf fun j k => by
+      (fun j : J => nbhd j.val) U (fun j => homOfLE (nbhd_le j.property)) hcover sf fun j k => by
         by_cases hjk : j = k
         · subst hjk
-          rw [Subsingleton.elim (Opens.infLELeft (nbhd j.1) (nbhd j.1))
-            (Opens.infLERight (nbhd j.1) (nbhd j.1))]
+          rw [Subsingleton.elim (Opens.infLELeft (nbhd j.val) (nbhd j.val))
+            (Opens.infLERight (nbhd j.val) (nbhd j.val))]
         · obtain ⟨j, hj⟩ := j
           obtain ⟨k, hk⟩ := k
           have hjk' : j ≠ k := fun h => hjk (Subtype.ext h)

@@ -135,9 +135,7 @@ theorem Q_map_comp_πStupidTrunc (p q : ℤ) (hpq : p + q = n) :
 
 end Derived
 
-attribute [local implicit_reducible] structureSheafRing
-  StacksDraft.KFlat.modulePullback TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing StacksDraft.KFlat.modulePullback
 
 variable (Z : RingedSpace.{u, u})
   [HasSheafify (Opens.grothendieckTopology Z.carrier) AddCommGrpCat.{u}]

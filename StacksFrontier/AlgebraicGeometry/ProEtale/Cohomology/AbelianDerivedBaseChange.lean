@@ -42,8 +42,7 @@ namespace AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] hasSheafify_proetale_addCommGrpCat_succ
-  isGrothendieckAbelian_proetale_ab_succ
+attribute [local instance] isGrothendieckAbelian_proetale_ab_succ
 
 /-- Direct image of pro-étale abelian sheaves along a morphism of schemes
 (`AlgebraicGeometry.ProEtale.Abelian.proetaleDirectImage`). -/

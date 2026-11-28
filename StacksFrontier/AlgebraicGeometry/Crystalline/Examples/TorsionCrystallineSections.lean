@@ -50,6 +50,14 @@ morphism of `CRIS(X/S)` (`Crystalline.TorsionExample.tauAt_map`).
 * [Stacks Project, Tag 07IX](https://stacks.math.columbia.edu/tag/07IX)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory DividedPowers Opposite
@@ -139,7 +147,7 @@ theorem sub_C_constantCoeff_mem_span_X (f : polynomial p) :
   intro m hm
   have hm0 : m ≠ 0 := by
     rintro rfl
-    rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_sub, MvPolynomial.coeff_C,
+    rw [MvPolynomial.mem_support_iff, AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_C,
       ite_eq_left rfl, ← MvPolynomial.constantCoeff_eq, sub_self] at hm
     exact hm rfl
   obtain ⟨i, hi⟩ := Finsupp.support_nonempty_iff.mpr hm0

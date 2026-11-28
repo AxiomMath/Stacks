@@ -97,8 +97,7 @@ first section.
 
 @[expose] public section
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf TopCat.Sheaf
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 noncomputable section
 

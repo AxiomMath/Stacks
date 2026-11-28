@@ -160,7 +160,7 @@ theorem hasGenericDecomposition_specMap_C (C : ChowSituation.{u}) (R : CommRingC
     have hdimX := schemeDeltaDimension_comp_eq_add C sR q 1 (relativeDimension_specMap_C R)
       fun V ↦ ⟨w, by
         have hV : (V : Set (Spec R)) = Set.univ := by
-          simpa [irreducibleComponents_eq_singleton] using V.2
+          simpa [irreducibleComponents_eq_singleton] using V.property
         rw [hV]
         trivial⟩
     rw [schemeDeltaDimension_eq_genericPoint, schemeDeltaDimension_eq_genericPoint, hwgen, hw,

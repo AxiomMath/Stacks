@@ -105,7 +105,7 @@ public theorem derivation_eq_zero_of_residueImageField_separable
         rintro x ⟨a, rfl⟩
         exact D.map_algebraMap a)
     intro x
-    exact hle x.2
+    exact hle x.property
   let : Algebra Λ K :=
     RingHom.toAlgebra ((algebraMap Λ k).codRestrict K
       (fun x => Subfield.subset_closure ⟨x, rfl⟩))

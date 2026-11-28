@@ -75,7 +75,7 @@ private theorem exists_strict_closed_remainder
     ∃ D : TopologicalSpace.Closeds S,
       D < C ∧ ∀ x : T, x ∈ U ↔ i x ∉ (D : Set S) := by
   let D : TopologicalSpace.Closeds S :=
-    ⟨i '' (U : Set T)ᶜ, hclosed _ U.2.isClosed_compl⟩
+    ⟨i '' (U : Set T)ᶜ, hclosed _ U.is_open'.isClosed_compl⟩
   have hD : ∀ x : T, x ∈ U ↔ i x ∉ (D : Set S) := fun x => by
     refine ⟨?_, fun hxD => ?_⟩
     · rintro hxU ⟨y, hy, hxy⟩
@@ -86,7 +86,7 @@ private theorem exists_strict_closed_remainder
   · rintro _ ⟨x, -, rfl⟩
     exact (hrange ▸ Set.mem_range_self x : i x ∈ (C : Set S))
   · obtain ⟨y, hy⟩ : (C : Set S).Nonempty :=
-      Set.nonempty_iff_ne_empty.2 fun h => hC (SetLike.ext' h)
+      Set.ne_empty_iff_nonempty.1 fun h => hC (SetLike.ext' h)
     obtain ⟨x, rfl⟩ : y ∈ Set.range i := by rwa [hrange]
     obtain ⟨xU, hxU⟩ := hU.nonempty_iff.mpr ⟨x⟩
     have hixU : i xU ∈ (C : Set S) := hrange ▸ Set.mem_range_self xU
@@ -125,7 +125,7 @@ private lemma ideal_isFiniteType_of_isLocallyNoetherian
     (S : Scheme.{u}) [IsLocallyNoetherian S] (I : S.IdealSheafData) :
     Scheme.IdealSheafData.IsFiniteType I := by
   intro U
-  have : IsNoetherianRing Γ(S, U.1) := IsLocallyNoetherian.component_noetherian U
+  have : IsNoetherianRing Γ(S, U.val) := IsLocallyNoetherian.component_noetherian U
   exact Ideal.fg_of_isNoetherianRing _
 
 private lemma flatOver_of_schemeIsoPullback {X X' S : Scheme.{u}}

@@ -301,7 +301,7 @@ theorem lowerSemicontinuous_fiberDimension_pullback_snd_yoneda
     rw [← TopologicalSpace.Opens.coe_iSup, iSup_affineOpens_eq_top,
       TopologicalSpace.Opens.coe_top]
   rw [isOpen_iff_of_cover (fun O : ((BigFppfOver.toScheme B S hS).obj U).affineOpens ↦
-    (O : ((BigFppfOver.toScheme B S hS).obj U).Opens).2) hcover]
+    (O : ((BigFppfOver.toScheme B S hS).obj U).Opens).is_open') hcover]
   rintro ⟨O, hO⟩
   have hw := map_openSiteObjectHom B S hS U O
   have hrange : Set.range ((BigFppfOver.toScheme B S hS).map

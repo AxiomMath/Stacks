@@ -73,9 +73,6 @@ images.
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace CategoryTheory.TwoFibreProductOver
@@ -1017,8 +1014,6 @@ lemma bijective_tensorPushforwardPresheafComp_app (ha : AlgebraicStacks.IsAffine
     (bijective_comp_app (tensorPushforwardPresheafMap a b) (tensorPushforwardIsoInv a b) (op x)
       h2 h3)
 
-set_option maxHeartbeats 2000000 in
--- long proof through the sheafification and coherator adjunctions of fppf module sheaves
 attribute [local instance] fppfModulesMonoidal fppfModulesBraided fppfModulesSymmetric in
 /-- **Stacks 0GRN, corrected: one leg affine.** Let `a : 𝒴 ⟶ 𝒳` be an affine (Stacks 0CHQ),
 quasi-compact, quasi-separated and flat 1-morphism of algebraic stacks and `b : 𝒵 ⟶ 𝒳` one which

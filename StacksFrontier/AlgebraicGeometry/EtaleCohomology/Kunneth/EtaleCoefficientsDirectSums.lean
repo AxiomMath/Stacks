@@ -48,6 +48,10 @@ All in the namespace `Stacks.EtaleCohomology.EtaleCoefficients`.
 * [Stacks Project, Tag 0FPT](https://stacks.math.columbia.edu/tag/0FPT)
 -/
 
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.hasMapBifunctor_sheafTensor
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_additive
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_obj_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -77,19 +81,23 @@ def pullbackCommShift : (pullback Λ f).CommShift ℤ :=
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi.derivedPullbackCommShift (ringedToposHom Λ f)
     (isMorphismOfSites_ringedToposHom Λ f)
 
-attribute [instance] pullbackCommShift
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullbackCommShift
+
 
 /-- `f⁻¹` is an exact functor of triangulated categories (Stacks 06YY). -/
-instance pullback_isTriangulated : (pullback Λ f).IsTriangulated :=
+theorem pullback_isTriangulated : (pullback Λ f).IsTriangulated :=
   Stacks.Cohomology.DerivedPullbackOnRingedTopoi.derivedPullback_isTriangulated_of_isMorphismOfSites
     (ringedToposHom Λ f) (isMorphismOfSites_ringedToposHom Λ f)
+
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullback_isTriangulated
 
 /-- `Rf_*` commutes with the shift, as the right adjoint of `f⁻¹`. -/
 @[instance_reducible]
 def pushforwardCommShift : (pushforward Λ f).CommShift ℤ :=
   (adjunction Λ f).rightAdjointCommShift ℤ
 
-attribute [instance] pushforwardCommShift
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pushforwardCommShift
+
 
 /-- The adjunction `f⁻¹ ⊣ Rf_*` is compatible with the shifts. -/
 instance adjunction_commShift : (adjunction Λ f).CommShift ℤ :=
@@ -101,15 +109,24 @@ instance pushforward_isTriangulated : (pushforward Λ f).IsTriangulated :=
 
 end Triangulated
 
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullbackCommShift
+
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullback_isTriangulated
+
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pushforwardCommShift
+
 /-! ### Direct sums for `f⁻¹` and `⊗^L` -/
 
 section DirectSums
 
 /-- `f⁻¹` commutes with all colimits, being a left adjoint. -/
-instance preservesColimitsOfShape_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) (J : Type*)
+theorem preservesColimitsOfShape_pullback {X Y : Scheme.{u}} (f : X ⟶ Y) (J : Type*)
     [Category J] : PreservesColimitsOfShape J (pullback Λ f) :=
   have := (adjunction Λ f).leftAdjoint_preservesColimits
   inferInstance
+
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.preservesColimitsOfShape_pullback
 
 variable (X : Scheme.{u})
 

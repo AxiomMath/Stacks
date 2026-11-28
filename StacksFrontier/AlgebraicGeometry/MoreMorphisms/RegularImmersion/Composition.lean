@@ -61,18 +61,18 @@ the extension of the kernel ideal of `i` over `U` along `b.appLE U V`. -/
 theorem ker_ideal_of_open_pullback {Z X Z' X' : Scheme.{u}} (i : Z ⟶ X) (i' : Z' ⟶ X')
     (a : Z' ⟶ Z) (b : X' ⟶ X) [IsClosedImmersion i] [IsOpenImmersion b]
     (H : IsPullback i' a b i) (U : X.affineOpens) (V : X'.affineOpens)
-    (hVU : V.1 ≤ b ⁻¹ᵁ U.1) :
-    i'.ker.ideal V = (i.ker.ideal U).map (b.appLE U.1 V.1 hVU).hom := by
+    (hVU : V.val ≤ b ⁻¹ᵁ U.val) :
+    i'.ker.ideal V = (i.ker.ideal U).map (b.appLE U.val V.val hVU).hom := by
   rw [Scheme.ker_ideal_of_isPullback_of_isOpenImmersion i i' a b H V, comap_iso_inv]
-  have hWU : b ''ᵁ V.1 ≤ U.1 := by
+  have hWU : b ''ᵁ V.val ≤ U.val := by
     rintro _ ⟨x, hx, rfl⟩
     exact hVU hx
-  rw [← i.ker.map_ideal (U := ⟨b ''ᵁ V.1, V.2.image_of_isOpenImmersion b⟩) (V := U) hWU,
+  rw [← i.ker.map_ideal (U := ⟨b ''ᵁ V.val, V.property.image_of_isOpenImmersion b⟩) (V := U) hWU,
     Ideal.map_map]
   congr 1
   refine CommRingCat.hom_ext_iff.mp ?_
-  change X.presheaf.map (homOfLE hWU).op ≫ (b.appIso V.1).hom = b.appLE U.1 V.1 hVU
-  refine (cancel_mono (b.appIso V.1).inv).mp ?_
+  change X.presheaf.map (homOfLE hWU).op ≫ (b.appIso V.val).hom = b.appLE U.val V.val hVU
+  refine (cancel_mono (b.appIso V.val).inv).mp ?_
   simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id, Scheme.Hom.appLE_appIso_inv]
 
 /-- If `i' : Z' ⟶ X'` is the base change of a closed immersion `i : Z ⟶ X` along an open
@@ -93,14 +93,14 @@ theorem isRegularIdealSheaf_of_isPullback_of_isOpenImmersion {Z X Z' X' : Scheme
   obtain ⟨U, hzU, r, f, hfgen, hf⟩ :=
     (isRegularIdealSheaf_iff_exists_affine_generators X _).mp hi (b (i' z)) hmem
   obtain ⟨V, hV, hzV, hVU⟩ :=
-    exists_isAffineOpen_mem_and_subset (show i' z ∈ b ⁻¹ᵁ U.1 from hzU)
-  refine ⟨⟨V, hV⟩, hzV, r, (fun k => b.appLE U.1 V hVU (f k)), ?_, ?_⟩
+    exists_isAffineOpen_mem_and_subset (show i' z ∈ b ⁻¹ᵁ U.val from hzU)
+  refine ⟨⟨V, hV⟩, hzV, r, (fun k => b.appLE U.val V hVU (f k)), ?_, ?_⟩
   · refine isGeneratedByOn_definingIdealOfHom_of_ker_app_eq_span i' hV _ ?_
     rw [← Scheme.Hom.ker_apply i' ⟨V, hV⟩,
       ker_ideal_of_open_pullback i i' a b H U ⟨V, hV⟩ hVU, Scheme.Hom.ker_apply i U,
-      ker_app_eq_span_range i U.2 f hfgen, map_span_range]
-  · exact isWeaklyRegular_ofFn_map_of_flat (b.appLE U.1 V hVU).hom
-      (b.flat_appLE U.2 hV hVU) f hf
+      ker_app_eq_span_range i U.property f hfgen, map_span_range]
+  · exact isWeaklyRegular_ofFn_map_of_flat (b.appLE U.val V hVU).hom
+      (b.flat_appLE U.property hV hVU) f hf
 
 end Restriction
 

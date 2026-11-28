@@ -177,9 +177,9 @@ theorem stalkLength_unit {X : Scheme.{u}} (x : X) :
 length of the structure sheaf is the multiplicity of the component.** -/
 theorem stalkLength_unit_eq_componentMultiplicity (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (ξ : genericPointsOne X) :
-    stalkLength (SheafOfModules.unit X.ringCatSheaf) ξ.1 =
+    stalkLength (SheafOfModules.unit X.ringCatSheaf) ξ.val =
       (componentMultiplicity X ξ : ℕ∞) :=
-  (stalkLength_unit ξ.1).trans (componentMultiplicity_cast k f ξ).symm
+  (stalkLength_unit ξ.val).trans (componentMultiplicity_cast k f ξ).symm
 
 /-! ### The generic point of an integral scheme, and the fibre rank -/
 
@@ -223,10 +223,10 @@ theorem componentMultiplicity_eq_sum_stalkLength_of_filtration (k : Type u) [Fie
     (G : Fin (n + 1) → Subobject F) (hG : Monotone G)
     (hstart : G 0 = ⊥) (hfinish : G (Fin.last n) = ⊤) :
     (componentMultiplicity X ξ : ℕ∞) =
-      ∑ j : Fin n, stalkLength (filtrationQuotient G hG j) ξ.1 :=
-  (((stalkLength_of_iso e ξ.1).trans
+      ∑ j : Fin n, stalkLength (filtrationQuotient G hG j) ξ.val :=
+  (((stalkLength_of_iso e ξ.val).trans
       (stalkLength_unit_eq_componentMultiplicity k f ξ)).symm).trans
-    (stalkLength_eq_sum_of_subobject_filtration F G hG hstart hfinish ξ.1)
+    (stalkLength_eq_sum_of_subobject_filtration F G hG hstart hfinish ξ.val)
 
 end Stacks.AlgebraicGeometry.ComponentDegrees
 

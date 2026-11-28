@@ -475,7 +475,7 @@ lemma pushSheaf_comp_map_toPushforward (c₀ : Cone D.F) (A : D.AbelianSystem) {
       (pushConeHom_app_hom c₀ a ((A.germSystem c₀).obj (op j)))).trans
       (GermPullback.toPushforwardPresheaf_comp_mapOut (c₀.π.app i)
         (Stacks.Cohomology.SpectralLimit.SheafedSpaceLimit.transUnit (A.baseCone c₀) a)
-        ((A.germSystem c₀).obj (op j)).2).symm)
+        ((A.germSystem c₀).obj (op j)).property).symm)
 
 /-- **The two systems on the vertex agree, not merely their objects**: the objectwise comparison
 `SpectralDiagram.AbelianSystem.vertexSystemObjIsoGermSystemObj` of the pullback system with the

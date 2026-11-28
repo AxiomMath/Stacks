@@ -68,7 +68,8 @@ variable {A : Type u} [CommRing A] (𝒞 : ℕ → AddSubgroup A) [GradedRing �
 
 /-- An element of the degree-`n` piece read as a submodule over the degree-zero part is an element
 of the degree-`n` piece. -/
-public theorem mem_of_gradePiece {n : ℕ} (y : ↥(gradePieceSubmodule 𝒞 n)) : (y : A) ∈ 𝒞 n := y.2
+public theorem mem_of_gradePiece {n : ℕ} (y : ↥(gradePieceSubmodule 𝒞
+    n)) : (y : A) ∈ 𝒞 n := y.property
 
 variable {d : ℕ} {a : A} (ha : a ∈ 𝒞 d)
 

@@ -205,7 +205,7 @@ def restrictedHomConj {S : Submodule R V.obj.obj.V} (hS : IsStableSubmodule R V 
 lemma restrictedHomConj_apply {S : Submodule R V.obj.obj.V} (hS : IsStableSubmodule R V S)
     (q : Q) (φ : S →+ W.obj.obj.V) (s : S) :
     restrictedHomConj R V W hS q φ s =
-      (W.obj.obj.ρ q).asHom.hom (φ ⟨(V.obj.obj.ρ q⁻¹).asHom.hom s, hS _ _ s.2⟩) :=
+      (W.obj.obj.ρ q).asHom.hom (φ ⟨(V.obj.obj.ρ q⁻¹).asHom.hom s, hS _ _ s.property⟩) :=
   rfl
 
 /-- **The conjugation action of `Q` on `Hom_ℤ(S, W)`**: `(q · φ)(s) = q · φ(q⁻¹ · s)`. -/
@@ -218,7 +218,7 @@ def restrictedHomRep {S : Submodule R V.obj.obj.V} (hS : IsStableSubmodule R V S
     rw [continuousModuleRho_one_apply]
     congr 1
     apply Subtype.ext
-    change (V.obj.obj.ρ 1⁻¹).asHom.hom s.1 = s.1
+    change (V.obj.obj.ρ 1⁻¹).asHom.hom s.val = s.val
     rw [inv_one, continuousModuleRho_one_apply]
   map_mul' g h := by
     refine LinearMap.ext fun φ ↦ AddMonoidHom.ext fun s ↦ ?_
@@ -228,15 +228,15 @@ def restrictedHomRep {S : Submodule R V.obj.obj.V} (hS : IsStableSubmodule R V S
     rw [continuousModuleRho_mul_apply]
     congr 3
     apply Subtype.ext
-    change (V.obj.obj.ρ (g * h)⁻¹).asHom.hom s.1 =
-      (V.obj.obj.ρ h⁻¹).asHom.hom ((V.obj.obj.ρ g⁻¹).asHom.hom s.1)
+    change (V.obj.obj.ρ (g * h)⁻¹).asHom.hom s.val =
+      (V.obj.obj.ρ h⁻¹).asHom.hom ((V.obj.obj.ρ g⁻¹).asHom.hom s.val)
     rw [mul_inv_rev, continuousModuleRho_mul_apply]
 
 /-- `(q · φ)(s) = q · φ(q⁻¹ · s)`. -/
 lemma restrictedHomRep_apply {S : Submodule R V.obj.obj.V} (hS : IsStableSubmodule R V S)
     (q : Q) (φ : S →+ W.obj.obj.V) (s : S) :
     restrictedHomRep R V W hS q φ s =
-      (W.obj.obj.ρ q).asHom.hom (φ ⟨(V.obj.obj.ρ q⁻¹).asHom.hom s, hS _ _ s.2⟩) :=
+      (W.obj.obj.ρ q).asHom.hom (φ ⟨(V.obj.obj.ρ q⁻¹).asHom.hom s, hS _ _ s.property⟩) :=
   restrictedHomConj_apply R V W hS q φ s
 
 open scoped Stacks.DiscreteModuleTopology in
@@ -252,14 +252,14 @@ lemma isContinuous_restrictedHomRep [IsTopologicalGroup Q] {S : Submodule R V.ob
     { carrier := {q | restrictedHomRep R V W hS q φ = φ}
       mul_mem' := fun {a b} ha hb ↦ by
         change restrictedHomRep R V W hS (a * b) φ = φ
-        rw [map_mul, Module.End.mul_apply, show restrictedHomRep R V W hS b φ = φ from hb, ha]
+        rw [map_mul, mul_apply_eq_comp, show restrictedHomRep R V W hS b φ = φ from hb, ha]
       one_mem' := by
         change restrictedHomRep R V W hS 1 φ = φ
         rw [map_one]; rfl
       inv_mem' := fun {a} ha ↦ by
         change restrictedHomRep R V W hS a⁻¹ φ = φ
         conv_lhs => rw [← (show restrictedHomRep R V W hS a φ = φ from ha)]
-        rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one]; rfl }
+        rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one]; rfl }
   change IsOpen (H : Set Q)
   let O : Set Q := ⋂ s : S, ({q | (V.obj.obj.ρ q).asHom.hom s = s} ∩
     {q | (W.obj.obj.ρ q).asHom.hom (φ s) = φ s})
@@ -277,7 +277,7 @@ lemma isContinuous_restrictedHomRep [IsTopologicalGroup Q] {S : Submodule R V.ob
   have hinv : (V.obj.obj.ρ q⁻¹).asHom.hom s = s := by
     conv_lhs => rw [← (hq' s).1]
     rw [← continuousModuleRho_mul_apply, inv_mul_cancel, continuousModuleRho_one_apply]
-  have hs : (⟨(V.obj.obj.ρ q⁻¹).asHom.hom s, hS _ _ s.2⟩ : S) = s := Subtype.ext hinv
+  have hs : (⟨(V.obj.obj.ρ q⁻¹).asHom.hom s, hS _ _ s.property⟩ : S) = s := Subtype.ext hinv
   rw [hs]
   exact (hq' s).2
 
@@ -436,7 +436,7 @@ lemma internalHomSMul_comp_subtype {S : Submodule R V.obj.obj.V}
     (φ : V.obj.obj.V →+ W.obj.obj.V) :
     (internalHomSMul R V W x φ).comp S.subtype.toAddMonoidHom =
       restrictedSMul R V W hS x (φ.comp S.subtype.toAddMonoidHom) :=
-  AddMonoidHom.ext fun s ↦ internalHomSMulFun_eq_of_mem R V W hS x φ s.2
+  AddMonoidHom.ext fun s ↦ internalHomSMulFun_eq_of_mem R V W hS x φ s.property
 
 /-- **The `Rᵐᵒᵖ[[Q]]`-module structure of `Hom_ℤ(V, W)`.** -/
 @[instance_reducible]
@@ -530,7 +530,7 @@ lemma internalHom_postcomp_smul_of_addMonoidHom
     from discreteSMul_map_linear Rᵐᵒᵖ Q (N := restrictedHomObj R V W hS)
       (N' := restrictedHomObj R V W' hS) post
       (fun q (ψ : orbitSpan R V v →+ W.obj.obj.V) ↦ AddMonoidHom.ext fun s ↦
-        hg q (ψ ⟨(V.obj.obj.ρ q⁻¹).asHom.hom s, hS _ _ s.2⟩)) x _)
+        hg q (ψ ⟨(V.obj.obj.ρ q⁻¹).asHom.hom s, hS _ _ s.property⟩)) x _)
 
 /-- Postcomposition with a morphism `W ⟶ W'` commutes with the action. -/
 lemma internalHom_postcomp_smul (V : Stacks.Injectives.ContinuousModule.{u, v, w} R Q)
@@ -561,7 +561,7 @@ lemma internalHom_precomp_smul {V V' : Stacks.Injectives.ContinuousModule.{u, v,
   have hS' := isStableSubmodule_orbitSpan R V' (f.hom.hom.hom.hom v)
   let fS : orbitSpan R V v →ₗ[R] orbitSpan R V' (f.hom.hom.hom.hom v) :=
     (f.hom.hom.hom.hom.domRestrict _).codRestrict _ fun s ↦
-      map_orbitSpan_le R Q f v ⟨s.1, s.2, rfl⟩
+      map_orbitSpan_le R Q f v ⟨s.val, s.property, rfl⟩
   let pre : restrictedHomObj R V' W hS' ⟶ restrictedHomObj R V W hS :=
     restrictedHomMk R V' W hS' hS
       { toFun ψ := ψ.comp fS.toAddMonoidHom
@@ -573,7 +573,7 @@ lemma internalHom_precomp_smul {V V' : Stacks.Injectives.ContinuousModule.{u, v,
         change (W.obj.obj.ρ q).asHom.hom (ψ (stableRestrict R V' hS' q⁻¹ (fS s))) =
           (W.obj.obj.ρ q).asHom.hom (ψ (fS (stableRestrict R V hS q⁻¹ s)))
         congr 2
-        exact Subtype.ext (ConcreteCategory.congr_hom (f.hom.hom.comm q⁻¹) s.1).symm
+        exact Subtype.ext (ConcreteCategory.congr_hom (f.hom.hom.comm q⁻¹) s.val).symm
   exact congr_fun_orbitSpan R V (show ((restrictedSMul R V' W hS' x
       (φ.comp (orbitSpan R V' (f.hom.hom.hom.hom v)).subtype.toAddMonoidHom)).comp
         fS.toAddMonoidHom : orbitSpan R V v →+ W.obj.obj.V) = restrictedSMul R V W hS x

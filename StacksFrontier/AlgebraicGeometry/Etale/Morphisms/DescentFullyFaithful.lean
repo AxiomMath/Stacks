@@ -325,8 +325,8 @@ theorem etaleDescentFunctor_fullyFaithful_of_submersive_baseChange (f : X ⟶ S)
       apply pullback.hom_ext
       · simp [hpVFst, reassoc_of% hrFst, hgammaFst]
       · simp [hpVSnd, hrSnd]
-    have : Etale g₁ := U.2
-    have : Etale g₂ := V.2
+    have : Etale g₁ := U.prop
+    have : Etale g₂ := V.prop
     have hEtaleB : Etale gB := Etale.etale_comp pB g₁
     have hqB : Topology.IsQuotientMap qB := by
       have heq : (fun z : Vtot => pullback.snd f gB ((pullbackSymmetry f gB).inv z)) = qB :=
@@ -437,7 +437,7 @@ theorem etaleDescentFunctor_fullyFaithful_of_submersive_baseChange (f : X ⟶ S)
     obtain ⟨O₀, hO₀open, hO₀⟩ :=
       Stacks.Etale.exists_isOpen_preimage_eq_of_isQuotientMap hqB
         ((Stacks.Etale.preimage_pullback_fst_eq_preimage_pullback_snd_iff qB
-          (r.opensRange : Set Vtot)).mpr hsaturated) r.opensRange.2
+          (r.opensRange : Set Vtot)).mpr hsaturated) r.opensRange.is_open'
     let O : B.Opens := ⟨O₀, hO₀open⟩
     have hO : qB ⁻¹ᵁ O = r.opensRange := TopologicalSpace.Opens.ext hO₀
     have hgammaRange : Set.range gamma ⊆ Set.range O.ι := by

@@ -55,9 +55,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u w
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)

@@ -153,7 +153,7 @@ theorem exists_isLocalization_atPrime_stalk_pullback_tensorProduct
   let : Algebra P (W.presheaf.stalk w) := Φ.hom.toAlgebra
   let ae : ((Spec P).presheaf.stalk q : Type u) ≃ₐ[P] W.presheaf.stalk w :=
     AlgEquiv.ofRingEquiv (f := e) (fun r => DFunLike.congr_fun (CommRingCat.hom_ext_iff.mp hmap) r)
-  have : q.asIdeal.IsPrime := q.2
+  have : q.asIdeal.IsPrime := q.isPrime
   have : IsLocalization.AtPrime ((Spec P).presheaf.stalk q) q.asIdeal :=
     StructureSheaf.IsLocalization.to_stalk P q
   exact IsLocalization.isLocalization_of_algEquiv q.asIdeal.primeCompl ae

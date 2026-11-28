@@ -21,6 +21,10 @@ functor commutes with the identifications of shifted single complexes.
 * `Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces.derivedPushforwardSingleIso_hom_app_eq`
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -144,9 +148,8 @@ open RingedSpaceModuleAdjunction
 
 variable {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (f : X ⟶ Y)
 
-attribute [local implicit_reducible] TopCat.Sheaf StacksDraft.KFlat.modulePullback
-  StacksDraft.KFlat.modulePushforward CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
+  StacksDraft.KFlat.modulePushforward Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-- `(f_*F)[0] ≅ Rf_*(F[0])` is the comparison of the degreewise direct image with the derived
 one at `F[0]`, preceded by the commutation of `f_*` with `(-)[0]`. -/

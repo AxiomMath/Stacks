@@ -41,6 +41,11 @@ so that every factor of the sections comparison is definitional on sections.
   same description for `AlgebraicGeometry.Space.zariskiReadingPullbackHom` itself.
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.isContinuous_representedSchemeBaseChange_ringedSite
+attribute [local instance]
+  AlgebraicGeometry.Space.isContinuous_representedSmallEtaleEquivalence_inverse_ringedSite
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -196,8 +201,6 @@ theorem conjugateEquiv_pullbackModulesBaseChangeIso_hom_sections :
     (congrArg Iso.inv (smallEtaleRingedSiteHom (associatedBigEtaleSite B)
       h.left).pushforwardModulesToposIsoSections_eq.symm)
 
-set_option maxHeartbeats 400000 in
--- The statement is the inferred type of the proof term, which is therefore elaborated twice.
 /-- The conjugate of `representedSquareModulePullbackIso` through the equivalences
 `AlgebraicGeometry.Space.representedReindexEquivalenceTopos`, with comparisons which are the
 identity on sections by definition, as a term whose type fixes the spelling of the categories of

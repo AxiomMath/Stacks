@@ -338,11 +338,11 @@ private noncomputable def extendNegativeMapToEData (E : DerivedCategory A)
       DerivedCategory.Q.map f =
         (negativeTower F (n + 1)).iso.hom ≫
           φ.app (Opposite.op (-((n + 1 : ℤ)))) ≫ e.inv ∧
-      negativeDelta F n ≫ f = prev.1} := by
+      negativeDelta F n ≫ f = prev.val} := by
   let δ := negativeDelta F n
   let raw := towerMapToE E F φ e (n + 1)
-  have hQ : DerivedCategory.Q.map (δ ≫ raw) = DerivedCategory.Q.map prev.1 := by
-    rw [Functor.map_comp, negativeDelta_spec, towerMapToE_spec, prev.2]
+  have hQ : DerivedCategory.Q.map (δ ≫ raw) = DerivedCategory.Q.map prev.val := by
+    rw [Functor.map_comp, negativeDelta_spec, towerMapToE_spec, prev.property]
     simp [Category.assoc]
   let H := Classical.choice (exists_homotopy_of_Q_map_eq hQ)
   letI : ∀ k, Mono ((negativeDelta F n).f k) := negativeDelta_mono F n
@@ -363,7 +363,7 @@ private noncomputable def negativeMapToEData (E : DerivedCategory A)
   | 0 => ⟨towerMapToE E F φ e 0, towerMapToE_spec E F φ e 0⟩
   | n + 1 => by
       let step := extendNegativeMapToEData E F φ e n (negativeMapToEData E F φ e n)
-      exact ⟨step.1, step.2.1⟩
+      exact ⟨step.val, step.property.1⟩
 
 /-- The maps of `negativeMapToEData` are compatible with the structural maps of the negative
 tower. -/
@@ -371,9 +371,9 @@ private lemma negativeMapToEData_transition (E : DerivedCategory A)
     (F : ℤᵒᵖ ⥤ DerivedCategory A) (φ : F ⟶ (Functor.const ℤᵒᵖ).obj E)
     {I : CochainComplex A ℤ} (e : DerivedCategory.Q.obj I ≅ E) [I.IsKInjective]
     [∀ n, Injective (I.X n)] (n : ℕ) :
-    negativeDelta F n ≫ (negativeMapToEData E F φ e (n + 1)).1 =
-      (negativeMapToEData E F φ e n).1 :=
-  (extendNegativeMapToEData E F φ e n (negativeMapToEData E F φ e n)).2.2
+    negativeDelta F n ≫ (negativeMapToEData E F φ e (n + 1)).val =
+      (negativeMapToEData E F φ e n).val :=
+  (extendNegativeMapToEData E F φ e n (negativeMapToEData E F φ e n)).property.2
 
 /-- The maps from the chosen representatives of `F(n)`, `n ≥ 0`, to a K-injective
 representative of `E`, obtained by composing with the lifted transition maps. -/
@@ -388,8 +388,8 @@ private noncomputable def positiveMapToEData (E : DerivedCategory A)
   | n + 1 => by
       let prev := positiveMapToEData E F φ e n
       let δ := rawTransition F n
-      exact ⟨δ ≫ prev.1, by
-        rw [Functor.map_comp, rawTransition_spec, prev.2]
+      exact ⟨δ ≫ prev.val, by
+        rw [Functor.map_comp, rawTransition_spec, prev.property]
         simp [Category.assoc]⟩
 
 omit [IsGrothendieckAbelian.{w, v, u} A] [HasDerivedCategory.{w'} A] in
@@ -500,8 +500,8 @@ private noncomputable def modelMapToEAt (E : DerivedCategory A)
     [∀ n, Injective (I.X n)]
     (i : ℤ) : modelAt F i ⟶ I := by
   cases i with
-  | ofNat n => exact (positiveMapToEData E F φ e n).1
-  | negSucc n => exact (negativeMapToEData E F φ e (n + 1)).1
+  | ofNat n => exact (positiveMapToEData E F φ e n).val
+  | negSucc n => exact (negativeMapToEData E F φ e (n + 1)).val
 
 /-- The map `modelMapToEAt` induces the given map `F(i) ⟶ E`. -/
 private lemma modelMapToEAt_spec (E : DerivedCategory A)
@@ -512,8 +512,8 @@ private lemma modelMapToEAt_spec (E : DerivedCategory A)
     DerivedCategory.Q.map (modelMapToEAt E F φ e i) =
       (modelIsoAt F i).hom ≫ φ.app (Opposite.op i) ≫ e.inv := by
   cases i with
-  | ofNat n => exact (positiveMapToEData E F φ e n).2
-  | negSucc n => exact (negativeMapToEData E F φ e (n + 1)).2
+  | ofNat n => exact (positiveMapToEData E F φ e n).property
+  | negSucc n => exact (negativeMapToEData E F φ e (n + 1)).property
 
 /-- The structural map from the `(i+1)`-st to the `i`-th stage of the tower. -/
 private noncomputable def modelTransition (F : ℤᵒᵖ ⥤ DerivedCategory A) (i : ℤ) :
@@ -572,20 +572,20 @@ private lemma modelMapToEAt_transition (E : DerivedCategory A)
     modelTransition F i ≫ modelMapToEAt E F φ e i = modelMapToEAt E F φ e (i + 1) := by
   cases i with
   | ofNat n =>
-      change rawTransition F n ≫ (positiveMapToEData E F φ e n).1 =
-        (positiveMapToEData E F φ e (n + 1)).1
+      change rawTransition F n ≫ (positiveMapToEData E F φ e n).val =
+        (positiveMapToEData E F φ e (n + 1)).val
       rfl
   | negSucc n =>
       cases n with
       | zero =>
-          change negativeDelta F 0 ≫ (negativeMapToEData E F φ e 1).1 =
-            (positiveMapToEData E F φ e 0).1
+          change negativeDelta F 0 ≫ (negativeMapToEData E F φ e 1).val =
+            (positiveMapToEData E F φ e 0).val
           rw [negativeMapToEData_transition]
           rfl
       | succ n =>
           change negativeDelta F (n + 1) ≫
-            (negativeMapToEData E F φ e (n + 2)).1 =
-            (negativeMapToEData E F φ e (n + 1)).1
+            (negativeMapToEData E F φ e (n + 2)).val =
+            (negativeMapToEData E F φ e (n + 1)).val
           exact negativeMapToEData_transition E F φ e (n + 1)
 
 /-- The composite structural map from the `j`-th down to the `i`-th stage of the tower,

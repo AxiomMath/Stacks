@@ -67,12 +67,12 @@ variable {𝔚}
 theorem coeff_secondAdams_classOf_invertible
     (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-        (S.obj X).ringCatSheaf.2 L),
+        (S.obj X).ringCatSheaf.property L),
       ch X (VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
     (X : C) (L : (S.obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-      (S.obj X).ringCatSheaf.2 L) (n : ℕ) :
+      (S.obj X).ringCatSheaf.property L) (n : ℕ) :
     PowerSeries.coeff n (ch X ((ψ² X) (VectorBundleKZero.classOf (S.obj X) L))) =
       (2 ^ n : ℕ) • PowerSeries.coeff n (ch X (VectorBundleKZero.classOf (S.obj X) L)) := by
   have : Stacks.SheafOfModules.IsInvertible (S.obj X).sheaf.obj
@@ -89,7 +89,7 @@ variable (hpull : ∀ {X Y : C} (f : X ⟶ Y) (α : VectorBundleKZero (S.obj Y))
       PowerSeries.map (𝔚.pull f) (ch Y α) = ch X (VectorBundleKZero.pullbackRingHom (S.map f) α))
   (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-        (S.obj X).ringCatSheaf.2 L),
+        (S.obj X).ringCatSheaf.property L),
       ch X (VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔚 X (picardClassOf (S.obj X) L hL))
 

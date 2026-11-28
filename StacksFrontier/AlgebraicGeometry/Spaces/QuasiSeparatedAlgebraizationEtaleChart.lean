@@ -118,8 +118,8 @@ theorem exists_isEtale_adicFibreMap_eq_comp [IsNoetherianRing A] [IsAdicComplete
       refine ⟨pointsMap B _ hS _ (Subfunctor.lift _ (hW'th 0)) y, ?_⟩
       have hl := Subfunctor.lift_ι _ (hW'th 0)
       rw [← pointsMap_comp_apply, reassoc_of% hl, ← hy, ← pointsMap_comp_apply, adicFibreMap_fst]
-    have huniv := eq_univ_of_isOpen_of_range_adicFibre_subset (IsAdicComplete.le_jacobson_bot I)
-      fX hpX.2.2 hopen hsub
+    have huniv := eq_univ_of_isOpen_of_range_adicFibre_subset
+      ((IsAdicComplete.le_jacobson I).trans_eq Ideal.jacobson_bot.symm) fX hpX.2.2 hopen hsub
     exact Set.range_eq_univ.1 huniv
   · -- quasi-compact: an immersion into the Noetherian space `W`, followed by a proper morphism
     have hN := isNoetherian_of_isProper_baseObject A B hS W hW _ hWp

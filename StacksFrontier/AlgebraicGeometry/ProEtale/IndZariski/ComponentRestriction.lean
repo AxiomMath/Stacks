@@ -122,7 +122,7 @@ private instance restrictionIndexNonempty (A : Type u) [CommRing A] (Z : Set (Pr
 private instance restrictionIndexCofiltered (A : Type u) [CommRing A]
     (Z : Set (PrimeSpectrum A)) :
     IsCofiltered {W : TopologicalSpace.Clopens (PrimeSpectrum A) // Z ≤ W} where
-  cone_objs X Y := ⟨⟨X.1 ⊓ Y.1, le_inf X.2 Y.2⟩,
+  cone_objs X Y := ⟨⟨X.val ⊓ Y.val, le_inf X.property Y.property⟩,
     CategoryTheory.homOfLE (Subtype.mk_le_mk.mpr inf_le_left),
     CategoryTheory.homOfLE (Subtype.mk_le_mk.mpr inf_le_right), trivial⟩
   cone_maps X _ _ _ := ⟨X, CategoryTheory.CategoryStruct.id X, Subsingleton.elim _ _⟩
@@ -135,7 +135,7 @@ private theorem restrictionRing_surjective (A : Type u) [CommRing A]
   obtain ⟨⟨j⟩, y, hy⟩ := Types.jointly_surjective_of_isColimit
     (isColimitOfPreserves (forget (CommAlgCat A)) (colimit.isColimit D)) x
   obtain ⟨a, ha⟩ := IsLocalization.Away.algebraMap_surjective_of_isIdempotentElem
-    (S := RestrictClopen A j.1) _ (PrimeSpectrum.isIdempotentElemEquivClopens.symm j.1).prop y
+    (S := RestrictClopen A j.val) _ (PrimeSpectrum.isIdempotentElemEquivClopens.symm j.val).prop y
   refine ⟨a, ?_⟩
   simp only [Functor.mapCocone_ι_app, colimit.cocone_ι,
     CategoryTheory.ConcreteCategory.hom_ofHom] at hy

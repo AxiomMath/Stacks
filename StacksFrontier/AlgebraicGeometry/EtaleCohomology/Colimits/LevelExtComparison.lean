@@ -112,10 +112,9 @@ theorem isColimitPresentation_levelLegSite (𝓜 : Sheaf (smallEtaleTopology d.p
       (levelLegSite D c B hD hX hc d p hp 𝓜) :=
   isColimitPresentation_levelLeg_site D c B hD hX hc d p hp 𝓜
 
-set_option linter.checkUnivs false in
 /-- The constant sheaf `ℤ` of the small étale site of a scheme. -/
-abbrev constZ (Y : Scheme.{max u v}) : Sheaf (smallEtaleTopology Y) Ab.{max u v + 1} :=
-  (constantSheaf (smallEtaleTopology Y) Ab.{max u v + 1}).obj (AddCommGrpCat.of (ULift ℤ))
+abbrev constZ (Y : Scheme.{u}) : Sheaf (smallEtaleTopology Y) Ab.{u + 1} :=
+  (constantSheaf (smallEtaleTopology Y) Ab.{u + 1}).obj (AddCommGrpCat.of (ULift ℤ))
 
 /-- **The `Ext` colimit for the first variable `𝒜(ℤ)` at a quasi-compact quasi-separated level**,
 at the colimit presentation of `p⁻¹ 𝓜` by the transported levels, in every degree. -/
@@ -124,7 +123,7 @@ theorem nonempty_isColimit_levelFirstVariable (i₀ : (sys D c B hD hX hc).I)
     [QuasiSeparatedSpace (levelScheme D c B hD hX hc i₀)]
     (𝓜 : Sheaf (smallEtaleTopology d.pt) Ab.{max u v + 1}) (n : ℕ) :
     Nonempty (IsColimit (extCocone
-      (levelFirstVariable D c B hD hX hc d p hp (constZ.{v, u} d.pt) i₀)
+      (levelFirstVariable D c B hD hX hc d p hp (constZ d.pt) i₀)
       (levelSystem (affineEtaleSiteColimit D c B hD hX hc) d 𝓜)
       (levelLegSite D c B hD hX hc d p hp 𝓜) n
       (isColimitPresentation_levelLegSite D c B hD hX hc d p hp 𝓜).1)) := by
@@ -138,7 +137,7 @@ theorem nonempty_isColimit_levelFirstVariable (i₀ : (sys D c B hD hX hc).I)
       (levelConstant D c B hD hX hc i₀)) n (levelSystem E d 𝓜) _ hpres
     (mvColimit_levelConstant D c B hD hX hc i₀ n (levelSystem E d 𝓜))
   obtain ⟨e⟩ := nonempty_smallEtalePullbackAb_constant_iso (stageProj E d i₀)
-  have e' : (levelFirstVariable D c B hD hX hc d p hp (constZ.{v, u} d.pt) i₀).obj
+  have e' : (levelFirstVariable D c B hD hX hc d p hp (constZ d.pt) i₀).obj
         (FirstVariable.topObj.{v, v, max u v + 1} i₀) ≅
       (pullbackFirstVariable.{v, v, max u v + 1} (sys D c B hD hX hc) (toLimitSmall D c B hD hX hc)
         (toLimitSmall_transition D c B hD hX hc) (limitSitePrecoverage D c B hX)

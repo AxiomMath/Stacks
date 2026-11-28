@@ -66,9 +66,6 @@ categories whose functor is braided monoidal.
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Functor.LaxMonoidal
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w w'
 
 namespace CategoryTheory.ObjectProperty
@@ -134,9 +131,9 @@ identity on underlying modules. -/
 def coherentQuasicoherentEquivalence :
     Coh.{u, u, w} B S hS 𝒳 ≌ (coherentQuasicoherent B S hS 𝒳).FullSubcategory where
   functor := (coherentQuasicoherent B S hS 𝒳).lift (coherentLocalizedInclusion B S hS 𝒳)
-    fun M ↦ M.2
+    fun M ↦ M.property
   inverse :=
-    { obj M := ⟨M.obj.obj, M.2⟩
+    { obj M := ⟨M.obj.obj, M.property⟩
       map f := ObjectProperty.homMk f.hom.hom }
   unitIso := Iso.refl _
   counitIso := Iso.refl _
@@ -147,7 +144,6 @@ attribute [local instance] coherentAmbientMonoidal coherentAmbientBraided cohere
   FibredSite.monoidalCategoryQuasicoherentModules FibredSite.braidedCategoryQuasicoherentModules
   coherentLocalizedInclusionBraided
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The functor of `AlgebraicGeometry.Stack.AlgebraicStacks.coherentQuasicoherentEquivalence` is
 braided monoidal, for the full monoidal subcategory structure on the coherent quasi-coherent
 modules induced by the localized structure (I): it is the lift of the braided monoidal functor
@@ -155,7 +151,7 @@ modules induced by the localized structure (I): it is the lift of the braided mo
 @[instance_reducible]
 def coherentQuasicoherentEquivalenceBraided [(coherentQuasicoherent B S hS 𝒳).IsMonoidal] :
     (coherentQuasicoherentEquivalence B S hS 𝒳).functor.Braided :=
-  { ObjectProperty.liftMonoidal _ (coherentLocalizedInclusion B S hS 𝒳) (fun M ↦ M.2),
+  { ObjectProperty.liftMonoidal _ (coherentLocalizedInclusion B S hS 𝒳) (fun M ↦ M.property),
     ObjectProperty.liftLaxBraided _ _ _ with }
 
 /-- The functor of `AlgebraicGeometry.Stack.AlgebraicStacks.coherentQuasicoherentEquivalence` is
@@ -166,7 +162,6 @@ instance coherentQuasicoherentEquivalence_functor_additive :
 
 variable {B S hS 𝒳} {R : Type u} [CommRing R]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- **The extension of a right exact tensor functor `Coh(𝒪_𝒳) ⥤ Mod_R`, for the localized
 monoidal structure on `QCoh(𝒪_𝒳)`.** Let `𝒳` be a Noetherian algebraic stack. An additive braided
 monoidal functor `F : Coh(𝒪_𝒳) ⥤ Mod_R` preserving finite colimits is, by a monoidal isomorphism

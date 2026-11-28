@@ -327,8 +327,8 @@ private lemma bijective_localized_or_depth_two_of_affine {X : Scheme.{u}}
   rcases hf y with hIso | ⟨hdepth, hnotassoc⟩
   · left
     let primeComplOf (I : {J : Ideal Γ(X, U) // J.IsPrime}) : Submonoid Γ(X, U) := by
-      let : I.1.IsPrime := I.2
-      exact I.1.primeCompl
+      let : I.val.IsPrime := I.property
+      exact I.val.primeCompl
     have hprimeComplEq : (hU.primeIdealOf ⟨y, hyU⟩).asIdeal.primeCompl = q.primeCompl :=
       congrArg primeComplOf hprimeEq
     rw [← hprimeComplEq]
@@ -337,10 +337,10 @@ private lemma bijective_localized_or_depth_two_of_affine {X : Scheme.{u}}
   · right
     have hdepth' := (affine_depth_two_iff_localized F U hU y hyU).1 hdepth
     let depthAt : {I : Ideal Γ(X, U) // I.IsPrime} → Prop := fun I => by
-      let : I.1.IsPrime := I.2
-      exact (2 : ℕ∞) ≤ Module.depth (Localization.AtPrime I.1)
-        (IsLocalRing.maximalIdeal (Localization.AtPrime I.1))
-        (LocalizedModule I.1.primeCompl Γ(F, U))
+      let : I.val.IsPrime := I.property
+      exact (2 : ℕ∞) ≤ Module.depth (Localization.AtPrime I.val)
+        (IsLocalRing.maximalIdeal (Localization.AtPrime I.val))
+        (LocalizedModule I.val.primeCompl Γ(F, U))
     have hdepthSub : depthAt ⟨(hU.primeIdealOf ⟨y, hyU⟩).asIdeal, inferInstance⟩ := hdepth'
     refine ⟨(congrArg depthAt hprimeEq).mp hdepthSub, fun hmem => ?_⟩
     have hmem' : (hU.primeIdealOf ⟨y, hyU⟩).asIdeal ∈ associatedPrimes Γ(X, U) Γ(G, U) := by
@@ -360,7 +360,7 @@ private theorem isIso_of_bijective_schemeStalkLinearMap {X : Scheme.{u}} {F G : 
   let Gs : TopCat.Sheaf AddCommGrpCat.{u} X := ⟨G.presheaf, G.isSheaf⟩
   let fs : Fs ⟶ Gs := ⟨f.mapPresheaf⟩
   have hstalks : ∀ x : X,
-      IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map fs.1) := by
+      IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map fs.hom) := by
     intro x
     simpa [fs] using hstalkIso x
   have hfs : IsIso fs := TopCat.Presheaf.isIso_of_stalkFunctor_map_iso fs

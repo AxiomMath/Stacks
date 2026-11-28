@@ -288,7 +288,6 @@ private theorem eq_zero_of_pOpcycles_eq_zero {C : ChainComplex (ModuleCat.{u} R)
   obtain ⟨w, hw⟩ := (pOpcycles_eq_zero_iff_mem_range y).1 hy
   rw [← hw, hC]
   simp only [ModuleCat.hom_zero, LinearMap.zero_apply]
-  rfl
 
 /-- A map of chain complexes onto a complex with zero differential into degree zero which is an
 isomorphism on opcycles in degree zero is surjective in degree zero. -/

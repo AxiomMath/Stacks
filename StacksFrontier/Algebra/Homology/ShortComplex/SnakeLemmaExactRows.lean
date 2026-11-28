@@ -74,10 +74,10 @@ noncomputable def snakeInputOfExactRows (comm₁ : α ≫ k = f ≫ β) (comm₂
       τ₃ := cokernel.π γ }
   h₀ := by
     apply ShortComplex.isLimitOfIsLimitπ <;>
-      apply (KernelFork.isLimitMapConeEquiv _ _).2 <;> exact kernelIsKernel _
+      apply (KernelFork.isLimitMapConeEquiv _ _).invFun <;> exact kernelIsKernel _
   h₃ := by
     apply ShortComplex.isColimitOfIsColimitπ <;>
-      apply (CokernelCofork.isColimitMapCoconeEquiv _ _).2 <;> exact cokernelIsCokernel _
+      apply (CokernelCofork.isColimitMapCoconeEquiv _ _).invFun <;> exact cokernelIsCokernel _
   L₁_exact := h₁
   epi_L₁_g := by dsimp; infer_instance
   L₂_exact := h₂
@@ -110,9 +110,9 @@ theorem snake_lemma_of_exact_rows (comm₁ : α ≫ k = f ≫ β) (comm₂ : β 
         pullback.snd g (kernel.ι γ) ≫ δ' ≫ pushout.inl (cokernel.π α) k =
           pullback.fst g (kernel.ι γ) ≫ β ≫ pushout.inr (cokernel.π α) k → δ' = δ) ∧
       (ComposableArrows.mk₅ (kernel.map α β f k comm₁) (kernel.map β γ g l comm₂) δ
-        (cokernel.map α β f k comm₁) (cokernel.map β γ g l comm₂)).Exact ∧
+        (cokernel.map α β f k comm₁.symm) (cokernel.map β γ g l comm₂.symm)).Exact ∧
       (Mono f → Mono (kernel.map α β f k comm₁)) ∧
-      (Epi l → Epi (cokernel.map β γ g l comm₂)) := by
+      (Epi l → Epi (cokernel.map β γ g l comm₂.symm)) := by
   let S := snakeInputOfExactRows comm₁ comm₂ hfg hkl h₁ h₂
   let δ : kernel γ ⟶ cokernel α := S.δ
   let φ : pullback g (kernel.ι γ) ⟶ U := S.φ₁

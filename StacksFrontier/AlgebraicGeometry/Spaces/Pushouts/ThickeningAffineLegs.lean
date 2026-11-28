@@ -90,7 +90,7 @@ theorem isAffineHom_of_comp_eq_of_isThickeningHom {X X' Y Y' : AlgebraicSpaces B
   obtain ⟨W, p, q, hpq⟩ := hcomp Z g
   have hPpb : IsPullback pX.hom (pQ.hom ≫ qT.hom) (i ≫ a).hom g :=
     (AlgebraicSpaces.isPullback_hom B S hS hP).paste_vert (AlgebraicSpaces.isPullback_hom B S hS hQ)
-  have hPaff : IsAffineSpace B S hS P.1 :=
+  have hPaff : IsAffineSpace B S hS P.obj :=
     (isAffineSpace_yoneda B S hS _ W.property).of_iso (hpq.isoIsPullback _ _ hPpb)
   -- a thickening of an affine algebraic space is affine
   obtain ⟨T', hT', ⟨e⟩⟩ := isAffineSpace_of_isThickeningHom B S hS pQ hpQ hPaff

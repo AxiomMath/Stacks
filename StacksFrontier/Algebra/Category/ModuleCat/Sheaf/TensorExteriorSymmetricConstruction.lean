@@ -278,7 +278,7 @@ noncomputable def tensorAlgebraPieceZeroEquiv (X : Cᵒᵖ) :
   invFun r := ⟨algebraMap _ _ r, TensorAlgebra.algebraMap_mem_intPiece_zero _ _ r⟩
   left_inv x := Subtype.ext
     (TensorAlgebra.algebraMap_algebraMapInv_of_mem_intPiece_zero _ _
-      (x : ↥(TensorAlgebra.intPiece _ _ (0 : ℤ))).2)
+      (x : ↥(TensorAlgebra.intPiece _ _ (0 : ℤ))).property)
   right_inv r := TensorAlgebra.algebraMap_leftInverse _ r
 
 /-- **The degree-zero piece of the sectionwise tensor algebra is the structure presheaf.** -/
@@ -288,7 +288,7 @@ noncomputable def tensorAlgebraPieceZeroIso :
   intro X Y f
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   exact TensorAlgebra.algebraMapInv_mapₛₗ_of_mem_intPiece_zero _ _ _ (F.restrictₛₗ f)
-    (x : ↥(TensorAlgebra.intPiece _ _ (0 : ℤ))).2
+    (x : ↥(TensorAlgebra.intPiece _ _ (0 : ℤ))).property
 
 /-- The degree-zero identification takes the algebra unit to `1`. -/
 theorem tensorAlgebraPieceZeroIso_hom_one (X : Cᵒᵖ) :
@@ -318,7 +318,7 @@ noncomputable def exteriorAlgebraPieceZeroEquiv (X : Cᵒᵖ) :
   invFun r := ⟨algebraMap _ _ r, ExteriorAlgebra.algebraMap_mem_intPiece_zero _ _ r⟩
   left_inv x := Subtype.ext
     (ExteriorAlgebra.algebraMap_algebraMapInv_of_mem_intPiece_zero _ _
-      (x : ↥(ExteriorAlgebra.intPiece _ _ (0 : ℤ))).2)
+      (x : ↥(ExteriorAlgebra.intPiece _ _ (0 : ℤ))).property)
   right_inv r := ExteriorAlgebra.algebraMap_leftInverse _ r
 
 /-- **The degree-zero piece of the sectionwise exterior algebra is the structure presheaf.** -/
@@ -328,7 +328,7 @@ noncomputable def exteriorAlgebraPieceZeroIso :
   intro X Y f
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   exact ExteriorAlgebra.algebraMapInv_mapₛₗ_of_mem_intPiece_zero _ _ _ (F.restrictₛₗ f)
-    (x : ↥(ExteriorAlgebra.intPiece _ _ (0 : ℤ))).2
+    (x : ↥(ExteriorAlgebra.intPiece _ _ (0 : ℤ))).property
 
 /-- The degree-zero identification takes the algebra unit to `1`. -/
 theorem exteriorAlgebraPieceZeroIso_hom_one (X : Cᵒᵖ) :

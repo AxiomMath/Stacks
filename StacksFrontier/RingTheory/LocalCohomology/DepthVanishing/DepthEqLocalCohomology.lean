@@ -118,12 +118,12 @@ private noncomputable def primaryComponentUliftEquiv
       Ideal.primaryComponent (ULift.{v} M) I := by
   let e : M ≃ₗ[A] ULift.{v} M := ULift.moduleEquiv.symm
   refine
-    { toFun := fun x => ⟨e x.1, ?_⟩
-      invFun := fun x => ⟨e.symm x.1, ?_⟩
+    { toFun := fun x => ⟨e x.val, ?_⟩
+      invFun := fun x => ⟨e.symm x.val, ?_⟩
       left_inv := by intro x; apply Subtype.ext; simp [e]
       right_inv := by intro x; apply Subtype.ext; simp [e]
-      map_add' := by intro x y; apply Subtype.ext; exact map_add e x.1 y.1
-      map_smul' := by intro r x; apply Subtype.ext; exact map_smul e r x.1 }
+      map_add' := by intro x y; apply Subtype.ext; exact map_add e x.val y.val
+      map_smul' := by intro r x; apply Subtype.ext; exact map_smul e r x.val }
   · exact Ideal.primaryComponent_map_mem I e.toLinearMap x
   · exact Ideal.primaryComponent_map_mem I e.symm.toLinearMap x
 
@@ -318,14 +318,14 @@ private theorem extPowers_succ_injective_of_depth
     intro a ha
     rw [Module.mem_annihilator]
     intro x
-    obtain ⟨r, hrrep⟩ := Ideal.Quotient.mk_surjective (x.1 : R ⧸ I ^ (n + 1))
+    obtain ⟨r, hrrep⟩ := Ideal.Quotient.mk_surjective (x.val : R ⧸ I ^ (n + 1))
     have hrq : (Ideal.Quotient.mk (I ^ n) r : R ⧸ I ^ n) = 0 := by
-      have hx := x.2
+      have hx := x.property
       rw [← hrrep] at hx
       rw [← quotientPowerSucc_hom_mk R I n r]
       simpa [S, g] using hx
     apply Subtype.ext
-    change a • (x.1 : R ⧸ I ^ (n + 1)) = 0
+    change a • (x.val : R ⧸ I ^ (n + 1)) = 0
     rw [← hrrep]
     change (Ideal.Quotient.mk (I ^ (n + 1)) a) *
       (Ideal.Quotient.mk (I ^ (n + 1)) r) = 0

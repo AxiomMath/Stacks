@@ -46,6 +46,10 @@ have `H^p(U ×_S X, 𝒢) = colim H^p(U_i ×_{S_i} X_i, 𝒢_i) = 0`".
 * [Stacks Project, Tag 0EYM](https://stacks.math.columbia.edu/tag/0EYM)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

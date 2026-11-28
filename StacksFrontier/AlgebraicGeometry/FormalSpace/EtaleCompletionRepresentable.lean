@@ -76,8 +76,8 @@ private theorem etale_quotientMap_of_eq_closure {f : A →+* C} (hf : f.Etale)
     (I : TopologicalRing.WeakIdealOfDefinitionIndex A)
     {φ : A →+* TopologicalRing.CompletionOver f}
     (hφ : φ = TopologicalRing.CompletionOver.canonicalMap f)
-    {K : Ideal (TopologicalRing.CompletionOver f)} (hK : K = (I.1.map φ).closure)
-    (h : I.1 ≤ Ideal.comap φ K) : (Ideal.quotientMap K φ h).Etale := by
+    {K : Ideal (TopologicalRing.CompletionOver f)} (hK : K = (I.val.map φ).closure)
+    (h : I.val ≤ Ideal.comap φ K) : (Ideal.quotientMap K φ h).Etale := by
   subst hφ
   rw [← TopologicalRing.CompletionOver.ker_projection_eq_closure] at hK
   subst hK
@@ -115,7 +115,7 @@ private theorem exists_isPullback_etale_of_factorsThroughStage
     ((IsPullback.of_hasPullback (T.map (g.stageMap I K hIK)) t).map F).paste_horiz hsq, ?_⟩
   have hs : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)) (T.map (g.stageMap I K hIK)) := by
-    change Etale (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.1 g.toRingHom hIK)))
+    change Etale (Spec.map (CommRingCat.ofHom (Ideal.quotientMap K.val g.toRingHom hIK)))
     rw [HasRingHomProperty.Spec_iff (P := @Etale)]
     exact etale_quotientMap_of_eq_closure hf I hg hK hIK
   exact MorphismProperty.pullback_snd _ _ hs

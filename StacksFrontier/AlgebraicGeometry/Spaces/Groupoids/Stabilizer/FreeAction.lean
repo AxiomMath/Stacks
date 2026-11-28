@@ -73,7 +73,7 @@ theorem stabilizerSMul_left (G : GroupoidInAlgebraicSpaces C S hS B) {T : Over G
     (g : T ⟶ stabilizer G) (r : T ⟶ arrowsOverTarget G) :
     (g • r).left = groupoidCompose G (stabilizerArrowHom G g) r.left
       (stabilizerArrowHom_arrowOverTarget_composable G g r) := by
-  obtain ⟨w, hw⟩ := (stabilizerAction G).2 T g r
+  obtain ⟨w, hw⟩ := (stabilizerAction G).property T g r
   change (lift g r ≫ γ[stabilizer G, arrowsOverTarget G]).left = _
   rw [hw]
   rfl

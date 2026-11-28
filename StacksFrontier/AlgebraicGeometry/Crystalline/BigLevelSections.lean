@@ -40,6 +40,16 @@ sections `p^e` vanishes lies in the image of `CRIS(X/S_e)` (`...levelLift`).
   limit of the `Γ(CRIS(X/S_e), N_e)`.**
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -130,7 +140,7 @@ theorem levelSectionsTrans_comp_levelSectionsTransition {m e : ℕ} (hm : S.IsLe
   change N.val.map ((S.levelStepCompIso hm he hme).inv.app B.unop).op
       (x.val (op ((S.levelChangeBase he).obj ((S.levelStepChangeBase hm he hme).obj B.unop)))) =
     x.val (op ((S.levelChangeBase hm).obj B.unop))
-  exact x.2 _
+  exact x.property _
 
 /-! ### The tower and the cone -/
 
@@ -251,7 +261,7 @@ theorem map_val_eq_levelValue (x : (S.levelSectionsFunctor he).obj N) {Z : Thick
           ((S.bigModuleTypes N).map ((S.levelChangeBase he).map (Z.levelLiftOfHomHom S he f)).op
             (x.val (op B))) := Functor.map_comp_apply _ _ _ _
     _ = _ := congrArg ((S.bigModuleTypes N).map (Z.levelLiftViaIso S he _ hφ).inv.op)
-          (x.2 (Z.levelLiftOfHomHom S he f).op)
+          (x.property (Z.levelLiftOfHomHom S he f).op)
 
 /-- The value does not depend on the factorization, which is unique. -/
 theorem levelValue_congr (x : (S.levelSectionsFunctor he).obj N) (Z : Thickening S)
@@ -292,7 +302,7 @@ theorem levelValue_levelSectionsTransition {m e : ℕ} (hm : S.IsLevel m) (he : 
       toX_naturality := (Category.id_comp _).trans (Category.comp_id _).symm }
   let F := S.bigModuleTypes N
   have e₁ : x.val (op ((S.levelStepChangeBase hm he hme).obj L)) =
-      F.map ((S.levelChangeBase he).map j).op (x.val (op L')) := (x.2 j.op).symm
+      F.map ((S.levelChangeBase he).map j).op (x.val (op L')) := (x.property j.op).symm
   have e₂ : (Z.levelLiftViaIso S hm φ hφ).inv ≫ (S.levelStepCompIso hm he hme).inv.app L ≫
       (S.levelChangeBase he).map j = (Z.levelLiftViaIso S he _ hφ').inv := by
     apply Thickening.Hom.ext

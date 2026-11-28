@@ -442,7 +442,7 @@ public theorem range_objOpensMap_le (V : (objScheme B S hS U₂).Opens) :
       ((objToSmallEtaleOver B S hS U₁).obj
         ((Opens.map (objMap h).base).obj V)))).obj.hom.hom) ⊆ (V : Set _) := by
   rintro x ⟨y, rfl⟩
-  exact (show ↥((Opens.map (objMap h).base).obj V) from y).2
+  exact (show ↥((Opens.map (objMap h).base).obj V) from y).property
 
 /-- The comparison `h⁻¹(V) ⟶ V` over `U₂`, for an open `V` of the scheme of `U₂`, read in the
 localization of the small étale site at `U₂`. -/
@@ -627,7 +627,7 @@ public theorem objOpensSectionsInv_comp_pullbackSectionsMap (F : S.Modules)
   refine (pullbackSectionHom_pullbackCompIso_congr F _ _ _ hk _ _
     ((Category.assoc _ _ _).trans (congrArg (Scheme.Opens.ι ((Opens.map (objMap h).base).obj V) ≫ ·)
       (objMap_comp_objHom h))) V ⊤ _
-    (fun x _ => x.2)).trans ?_
+    (fun x _ => x.property)).trans ?_
   refine Eq.symm ((congrArg (· ≫ objOpensSectionsInv B S hS U₁ F
     ((Opens.map (objMap h).base).obj V)) hm).trans ?_)
   refine (Category.assoc _ _ _).trans ?_
@@ -676,6 +676,17 @@ public theorem objOpensPushforwardMap_app_comp_associatedModuleIso (F : S.Module
   exact comp_comp_eq_of_comp_eq_of_comp_eq
     (associatedModulePresheafIso_hom_naturality B S hS F ((objOpensMapNatTrans h).app V.unop).op)
     (pullbackSectionsMap_comp_objOpensSectionsMap_objMap h F V.unop)
+
+section ZariskiPullbackMap
+
+/- The Zariski cohomology of the schemes underlying objects of the small étale site is taken at
+the universe of their sites of opens: the diagonal pair spells its instances as the files that use
+`objPullbackCohomologyMap` do. Not file-wide: the first declarations of this file take cohomology
+on the small étale site itself, at a coefficient universe below that site's own universe, where
+the diagonal theorems do not apply. -/
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 /-- **The pullback map on Zariski cohomology attached to a morphism of the small étale site**,
 `Hᵖ(Y₂, f₂^*𝓕) ⟶ Hᵖ(Y₁, f₁^*𝓕)`: the map induced by the `h`-map
@@ -740,6 +751,8 @@ public theorem objCohomologyAssociatedModuleIso_hom_naturality (F : S.Modules)
   refine congrArg (R₂.map ((SheafOfModules.toSheaf (objScheme B S hS U₂).ringCatSheaf).map
     (objModuleMap h F)) ≫ ·) ?_
   exact ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) hE)).trans (Category.assoc _ _ _)
+
+end ZariskiPullbackMap
 
 end Functoriality
 

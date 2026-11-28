@@ -179,7 +179,7 @@ theorem exists_isFinite_factorization_of_isIntegralHom
   obtain ⟨N', h, h1, h2, h3⟩ :=
     exists_isFinite_isOpenImmersion_comp_of_isIntegralHom B S hS Xa hXqc hXqs N hπ hW w hw hWqc
       hWlft
-  refine ⟨N'.obj.left.1, h.left.hom, N'.obj.hom.hom, N'.obj.left.2, ?_, h1, h2, h3⟩
+  refine ⟨N'.obj.left.obj, h.left.hom, N'.obj.hom.hom, N'.obj.left.property, ?_, h1, h2, h3⟩
   exact congrArg (fun k => k.hom) (Over.w h)
 
 /-- **The dense finite relative compactification.** Let `j : U ⟶ Y` be a quasi-compact open

@@ -397,7 +397,7 @@ theorem exists_stalkDiff_coordinates_eq
     (RingHom.ker i.left.appTop.hom).subtype.toAddMonoidHom.comp D.toAddMonoidHom
   have hδ : ∀ f, δ f = D f := fun _ ↦ rfl
   obtain ⟨al, hal, halp, hial, hald⟩ := Scheme.Hom.exists_stalkDiff_eq T.hom (unitSection G) _ hy
-    (unitSection_comp_hom G) i.left h2 δ (fun f ↦ (D f).2)
+    (unitSection_comp_hom G) i.left h2 δ (fun f ↦ (D f).property)
     (fun f f' ↦ by
       rw [hδ, hδ, hδ, hDL, Submodule.coe_add, hsmul, hsmul, hφ₀, hφ₀])
     (fun r ↦ by

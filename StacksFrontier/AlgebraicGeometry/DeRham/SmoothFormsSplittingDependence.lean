@@ -197,8 +197,8 @@ theorem exteriorPowerProdHom_comp_pieceMap (iF : F ⟶ H) (iG : G ⟶ H) (θ : H
   refine Limits.Sigma.hom_ext _ _ fun i => ?_
   rw [exteriorPowerProdHom, Limits.Sigma.ι_comp_desc, exteriorPowerProdHom, ← Category.assoc,
     Limits.Sigma.ι_comp_desc]
-  exact prodWedgeHomOfEq_comp_pieceMap AF AG A A' iF iG θ i.down.1.1 i.down.1.2 n
-    i.down.2
+  exact prodWedgeHomOfEq_comp_pieceMap AF AG A A' iF iG θ i.down.val.1 i.down.val.2 n
+    i.down.property
 
 /-- `SheafOfModules.exteriorPowerProdHom_comp_pieceMap` with the two composites named by
 hypotheses. -/

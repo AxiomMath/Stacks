@@ -53,7 +53,7 @@ theorem eq_zero_of_isIdempotentElem_of_evalOneₐ_eq_zero {e : AdicCompletion I 
   have hjac : e ∈ (⊥ : Ideal (AdicCompletion I A)).jacobson :=
     (isUnit_of_isUnit_evalOneₐ_and_isUnit_one_add_and_le_jacobson_bot I).2.2.2.2 h0
   have hu : IsUnit (1 - e) := by
-    simpa [sub_eq_neg_add, add_comm] using (Ideal.mem_jacobson_bot.1 hjac) (-1)
+    simpa [sub_eq_neg_add, add_comm] using Ring.mem_jacobson_iff.1 (Ideal.jacobson_bot.le hjac) (-1)
   have hmul : e * (1 - e) = 0 := by rw [mul_sub, mul_one, he.eq, sub_self]
   exact (hu.mul_left_eq_zero).1 hmul
 

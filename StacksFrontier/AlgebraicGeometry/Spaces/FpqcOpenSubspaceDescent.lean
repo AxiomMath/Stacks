@@ -173,7 +173,7 @@ private lemma pointsRange_preimage_iff
         apply FieldValuedPoint.class_eq_class_of_hasCommonExtension
         refine ⟨yr, ?_, ?_⟩
         · refine ⟨𝟙 yr.siteObject, ?_⟩
-          change Y.map (𝟙 yr.siteObject).op (lift.value.1) = yr.value
+          change Y.map (𝟙 yr.siteObject).op (lift.value.val) = yr.value
           simp [lift, yr]
         · exact ⟨t, rfl⟩
       refine ⟨lift.class B S hS (Z.preimage f).toFunctor, ?_⟩
@@ -209,7 +209,7 @@ theorem isOpen_of_fpqc_preimages
     obtain ⟨i, x, rfl⟩ := AlgebraicGeometry.fpqc_jointly_surjective f hf y
     exact Set.ext_iff.mp
       (congrArg (fun U : (X i).Opens => (U : Set (X i))) (heq i)) x
-  exact hVW ▸ V.2
+  exact hVW ▸ V.is_open'
 
 private theorem isOpen_preimage_affine_of_fpqcCovering
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -423,18 +423,18 @@ public theorem existsUnique_openSubspace_of_fpqcCovering
     {Tᵢ : I → AlgebraicSpaces B S hS}
     (f : ∀ i, Tᵢ i ⟶ T)
     (hf : IsFpqcCovering B S hS (fun i => (f i).hom))
-    (Wᵢ : ∀ i, {W : Subfunctor (Tᵢ i).1 // IsOpenSubspace B S hS W})
+    (Wᵢ : ∀ i, {W : Subfunctor (Tᵢ i).obj // IsOpenSubspace B S hS W})
     (hW : ∀ i j,
-      (Wᵢ i).1.preimage (pullback.fst (f i).hom (f j).hom) =
-        (Wᵢ j).1.preimage (pullback.snd (f i).hom (f j).hom)) :
-    ∃! W : {W : Subfunctor T.1 // IsOpenSubspace B S hS W},
-      ∀ i, W.1.preimage (f i).hom = (Wᵢ i).1 := by
+      (Wᵢ i).val.preimage (pullback.fst (f i).hom (f j).hom) =
+        (Wᵢ j).val.preimage (pullback.snd (f i).hom (f j).hom)) :
+    ∃! W : {W : Subfunctor T.obj // IsOpenSubspace B S hS W},
+      ∀ i, W.val.preimage (f i).hom = (Wᵢ i).val := by
   classical
-  let : TopologicalSpace (points B S hS T.1) :=
-    pointTopology B S hS T.1
-  let V i := Set.range (pointsMap B S hS (Wᵢ i).1.toFunctor (Wᵢ i).1.ι)
-  let W := ⋃ i, pointsMap B S hS (Tᵢ i).1 (f i).hom '' V i
-  have hpre (j : I) : pointsMap B S hS (Tᵢ j).1 (f j).hom ⁻¹' W = V j := by
+  let : TopologicalSpace (points B S hS T.obj) :=
+    pointTopology B S hS T.obj
+  let V i := Set.range (pointsMap B S hS (Wᵢ i).val.toFunctor (Wᵢ i).val.ι)
+  let W := ⋃ i, pointsMap B S hS (Tᵢ i).obj (f i).hom '' V i
+  have hpre (j : I) : pointsMap B S hS (Tᵢ j).obj (f j).hom ⁻¹' W = V j := by
     ext x
     constructor
     · intro hx
@@ -446,8 +446,8 @@ public theorem existsUnique_openSubspace_of_fpqcCovering
       change pointsMap B S hS (pullback (f i).hom (f j).hom)
         (pullback.snd (f i).hom (f j).hom) z = x at hz₂
       have hz : z ∈ Set.range (pointsMap B S hS
-          ((Wᵢ i).1.preimage (pullback.fst (f i).hom (f j).hom)).toFunctor
-          ((Wᵢ i).1.preimage (pullback.fst (f i).hom (f j).hom)).ι) :=
+          ((Wᵢ i).val.preimage (pullback.fst (f i).hom (f j).hom)).toFunctor
+          ((Wᵢ i).val.preimage (pullback.fst (f i).hom (f j).hom)).ι) :=
         (pointsRange_preimage_iff B S hS _ _ z).2 (by
           change pointsMap B S hS (pullback (f i).hom (f j).hom)
             (pullback.fst (f i).hom (f j).hom) z ∈ V i
@@ -459,35 +459,35 @@ public theorem existsUnique_openSubspace_of_fpqcCovering
       rwa [hz₂] at hz'
     · intro hx
       exact Set.mem_iUnion.mpr ⟨j, x, hx, rfl⟩
-  have hopen : @IsOpen _ (pointTopology B S hS T.1) W := by
+  have hopen : @IsOpen _ (pointTopology B S hS T.obj) W := by
     apply isOpen_of_fpqcCovering_preimages B S hS
       T.property (fun i => (f i).hom) hf W
     intro i
-    let : TopologicalSpace (points B S hS (Tᵢ i).1) :=
-      pointTopology B S hS (Tᵢ i).1
+    let : TopologicalSpace (points B S hS (Tᵢ i).obj) :=
+      pointTopology B S hS (Tᵢ i).obj
     rw [hpre]
     have h := (openSubspacesOrderIso B S hS
-      (Tᵢ i).1 (Tᵢ i).property (Wᵢ i)).isOpen
+      (Tᵢ i).obj (Tᵢ i).property (Wᵢ i)).isOpen
     change IsOpen (openSubspacesOrderIso
-      B S hS (Tᵢ i).1 (Tᵢ i).property (Wᵢ i)).1 at h
+      B S hS (Tᵢ i).obj (Tᵢ i).property (Wᵢ i)).carrier at h
     rwa [openSubspacesOrderIso_apply] at h
-  let e := openSubspacesOrderIso B S hS T.1 T.property
+  let e := openSubspacesOrderIso B S hS T.obj T.property
   let O := e.symm ⟨W, hopen⟩
-  have hO : Set.range (pointsMap B S hS O.1.toFunctor O.1.ι) = W := by
-    rw [← openSubspacesOrderIso_apply B S hS T.1 T.property O]
-    exact congrArg (fun U : TopologicalSpace.Opens (points B S hS T.1) => U.1)
+  have hO : Set.range (pointsMap B S hS O.val.toFunctor O.val.ι) = W := by
+    rw [← openSubspacesOrderIso_apply B S hS T.obj T.property O]
+    exact congrArg (fun U : TopologicalSpace.Opens (points B S hS T.obj) => U.carrier)
       (e.apply_symm_apply ⟨W, hopen⟩)
-  have hpull (i : I) : O.1.preimage (f i).hom = (Wᵢ i).1 := by
+  have hpull (i : I) : O.val.preimage (f i).hom = (Wᵢ i).val := by
     apply openSubspace_ext B S hS (Tᵢ i).property
-      (isOpenSubspace_preimage B S hS (f i).hom O.1 T.property (Tᵢ i).property O.2)
-      (Wᵢ i).2
+      (isOpenSubspace_preimage B S hS (f i).hom O.val T.property (Tᵢ i).property O.property)
+      (Wᵢ i).property
     ext x
     rw [pointsRange_preimage_iff, hO]
     exact Set.ext_iff.mp (hpre i) x
   refine ⟨O, hpull, ?_⟩
   intro O' hO'
   apply Subtype.ext
-  apply openSubspace_ext B S hS T.property O'.2 O.2
+  apply openSubspace_ext B S hS T.property O'.property O.property
   ext y
   obtain ⟨i, x, rfl⟩ := jointly_surjective_points_of_fpqcCovering B S hS
     (fun i => (f i).hom) hf y

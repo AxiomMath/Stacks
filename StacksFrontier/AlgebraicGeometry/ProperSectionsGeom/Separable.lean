@@ -25,8 +25,8 @@ All of these live in the namespace `Stacks.AlgebraicGeometry.ProperSectionsGeom`
 
 * `GlobalSectionsFieldDecomposition.factor_isSeparable`: every field factor in such a
   decomposition is separable over the base field.
-* `isSeparable_of_isSeparableExtension`: a finite extension separable in the sense of
-  `Algebra.IsSeparableExtension` is separable in Mathlib's sense `Algebra.IsSeparable`.
+* `isSeparable_of_isTranscendentalSeparable`: a finite extension separable in the sense of
+  `Algebra.IsTranscendentalSeparable` is separable in Mathlib's sense `Algebra.IsSeparable`.
 * `piSingleAlgHom`: the algebra homomorphism from one factor of a finite product into a ring,
   obtained from a homomorphism out of the product that sends the complementary idempotent to `1`.
 * `algebraMap_stalk_apply`: the `k`-algebra structure of a stalk of `X`, as used by
@@ -56,11 +56,11 @@ not needed here.  Instead the geometric reducedness of a factor is read off a *s
   (`AlgebraicGeometry.isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk`), so the factor is
   geometrically reduced over `k` by `Algebra.IsGeometricallyReduced.of_injective`.
 
-Separability then comes from Tag 030W (`Algebra.isSeparableExtension_tfae`), whose fourth
-condition is geometric reducedness and whose first is `Algebra.IsSeparableExtension`;  for a
+Separability then comes from Tag 030W (`Algebra.isTranscendentalSeparable_tfae`), whose fourth
+condition is geometric reducedness and whose first is `Algebra.IsTranscendentalSeparable`;  for a
 *finite* extension the latter is Mathlib's `Algebra.IsSeparable`, which is
-`isSeparable_of_isSeparableExtension`:  a transcendence basis of an algebraic extension is empty,
-so the separably-generated condition at `⊤` degenerates to separability over `k` itself.
+`isSeparable_of_isTranscendentalSeparable`, from Mathlib's
+`Algebra.isSeparable_iff_isTranscendentalSeparable_and_isAlgebraic`.
 
 `GlobalSectionsFieldDecomposition` is only the shape in which the decomposition is handed to us;
 nothing about it is proved here.  `globalSectionsFieldDecomposition_of_isReduced` in
@@ -102,32 +102,12 @@ structure GlobalSectionsFieldDecomposition (k : Type u) [Field k]
       ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
     Γ(X, ⊤) ≃ₐ[k] (∀ i, factor i)
 
-/-- An algebraic, separably generated field extension is separable in Mathlib's sense:  a
-transcendence basis of an algebraic extension is empty, so the separable subextension it generates
-is the base field itself. -/
-theorem isSeparable_of_isSeparablyGenerated (k F : Type*) [Field k] [Field F] [Algebra k F]
-    [Algebra.IsAlgebraic k F] [Algebra.IsSeparablyGenerated k F] : Algebra.IsSeparable k F := by
-  obtain ⟨s, hs, hsep⟩ :=
-    Algebra.IsSeparablyGenerated.isSeparable (k := k) (K := F)
-  have hempty : IsEmpty s := hs.1.isEmpty_of_isAlgebraic
-  have hs0 : s = ∅ := Set.isEmpty_coe_sort.mp hempty
-  subst hs0
-  rw [IntermediateField.adjoin_empty] at hsep
-  have := hsep
-  refine Algebra.IsSeparable.of_equiv_equiv
-    (IntermediateField.botEquiv k F).toRingEquiv (RingEquiv.refl F) ?_
-  ext y
-  change algebraMap k F ((IntermediateField.botEquiv k F) y) = y.1
-  exact congrArg Subtype.val ((IntermediateField.botEquiv k F).symm_apply_apply y)
-
-/-- For a finite field extension, separability in the sense of `Algebra.IsSeparableExtension`
+/-- For a finite field extension, separability in the sense of `Algebra.IsTranscendentalSeparable`
 (Stacks Tag 030O (2)) is Mathlib's `Algebra.IsSeparable`. -/
-theorem isSeparable_of_isSeparableExtension (k F : Type*) [Field k] [Field F] [Algebra k F]
-    [Module.Finite k F] [Algebra.IsSeparableExtension k F] : Algebra.IsSeparable k F := by
-  have : Algebra.IsSeparable k (⊤ : IntermediateField k F) :=
-    isSeparable_of_isSeparablyGenerated k (⊤ : IntermediateField k F)
-  exact Algebra.IsSeparable.of_algHom k (⊤ : IntermediateField k F)
-    IntermediateField.topEquiv.symm.toAlgHom
+theorem isSeparable_of_isTranscendentalSeparable (k F : Type*) [Field k] [Field F] [Algebra k F]
+    [Module.Finite k F] [Algebra.IsTranscendentalSeparable k F] : Algebra.IsSeparable k F :=
+  (Algebra.isSeparable_iff_isTranscendentalSeparable_and_isAlgebraic k F).mpr
+    ⟨inferInstance, inferInstance⟩
 
 /-- Let `ε` present `R` as a finite product of `k`-algebras `A j` and let `g : R →ₐ[k] S` send the
 idempotent cutting out the `i`-th factor to `1`.  Then `y ↦ g (ε.symm (Pi.single i y))` is a
@@ -200,7 +180,7 @@ theorem GlobalSectionsFieldDecomposition.factor_isSeparable
     simp only [Pi.single_eq_same, Pi.zero_apply] at h1
     exact one_ne_zero h1
   obtain ⟨x, hx⟩ : (X.basicOpen e : Set X).Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro h
     exact hne ((AlgebraicGeometry.basicOpen_eq_bot_iff e).mp (TopologicalSpace.Opens.ext h))
   let algS : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
@@ -220,10 +200,10 @@ theorem GlobalSectionsFieldDecomposition.factor_isSeparable
   let φ : D.factor i →ₐ[k] X.presheaf.stalk x := piSingleAlgHom D.algEquiv germAlgHom i hgerm1
   have hfactorGeomRed : Algebra.IsGeometricallyReduced k (D.factor i) :=
     Algebra.IsGeometricallyReduced.of_injective φ φ.toRingHom.injective
-  have hsepExt : Algebra.IsSeparableExtension k (D.factor i) :=
-    ((Algebra.isSeparableExtension_tfae k (D.factor i) (ringExpChar k)).out 4 1).mp
+  have hsepExt : Algebra.IsTranscendentalSeparable k (D.factor i) :=
+    ((Algebra.isTranscendentalSeparable_tfae k (D.factor i) (ringExpChar k)).out 4 1).mp
       hfactorGeomRed
-  exact isSeparable_of_isSeparableExtension k (D.factor i)
+  exact isSeparable_of_isTranscendentalSeparable k (D.factor i)
 
 end Stacks.AlgebraicGeometry.ProperSectionsGeom
 

@@ -721,6 +721,9 @@ apart does not exist, since the ambient module category of the tensor products i
 * [Stacks Project, Tag 0A8Z](https://stacks.math.columbia.edu/tag/0A8Z)
 -/
 
+attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
+attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite AlgebraicGeometry

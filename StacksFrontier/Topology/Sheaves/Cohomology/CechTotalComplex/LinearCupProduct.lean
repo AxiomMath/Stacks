@@ -63,13 +63,6 @@ namespace Stacks.Cech.LinearCupProduct
 attribute [local instance] ModuleCat.hasLimitsOfSize ModuleCat.hasColimitsOfSize
 
 attribute [local implicit_reducible] CategoryTheory.cechComplexFunctor
-  HomologicalComplex₂.ofGradedObject
-  HomologicalComplex₂.flip
-  HomologicalComplex₂.flipFunctor
-  ComplexShape.Embedding.extendFunctor
-  CategoryTheory.Functor.mapBifunctorHomologicalComplex
-  CategoryTheory.Functor.mapBifunctorHomologicalComplexObj
-  CategoryTheory.GradedObject.mapBifunctor
   HomologicalComplex₂.totalFunctor
 
 /-- Presheaves of `R`-modules on `C`: the coefficients of the Čech complex. -/
@@ -227,10 +220,10 @@ theorem tensorModules_ι_d (K L : CochainComplex (ModuleCat.{u} R) ℤ) (i j n :
         (HomologicalComplex.mapBifunctor K L (tensorModules R) (up ℤ)).d n (n + 1) =
       tensorModulesMap R (K.d i (i + 1)) (𝟙 _) ≫
           HomologicalComplex.ιMapBifunctor K L (tensorModules R) (up ℤ) (i + 1) j (n + 1)
-            (by (try dsimp); omega) +
+            (by dsimp; omega) +
         i.negOnePow • (tensorModulesMap R (𝟙 _) (L.d j (j + 1)) ≫
           HomologicalComplex.ιMapBifunctor K L (tensorModules R) (up ℤ) i (j + 1) (n + 1)
-            (by (try dsimp); omega)) :=
+            (by dsimp; omega)) :=
   HomologicalComplex₂.ιTotal_d_up_ℤ _ i j n h
 
 end TensorComplexes
@@ -764,15 +757,15 @@ theorem totalCech_hom_ext (K : CochainComplex (PresheafModules.{u} C R) ℤ) {n 
 /-- The homogeneous summand of the total Čech complex at a given bidegree. -/
 noncomputable abbrev totalCechSummand (K : CochainComplex (PresheafModules.{u} C R) ℤ) (n : ℤ)
     (pa : totalCechIndex n) : ModuleCat.{u} R :=
-  cechCochains W R (K.X pa.1.2) pa.1.1
+  cechCochains W R (K.X pa.val.2) pa.val.1
 
 /-- **A degree of the total Čech complex is the coproduct of its homogeneous summands.** -/
 noncomputable def totalCechXIsoCoproduct (K : CochainComplex (PresheafModules.{u} C R) ℤ)
     (n : ℤ) :
     ((totalCechComplexFunctor W R).obj K).X n ≅ ∐ (totalCechSummand W R K n) where
   hom := totalCechDesc W R K fun p a h => Sigma.ι (totalCechSummand W R K n) ⟨(p, a), h⟩
-  inv := Sigma.desc fun pa => ιTotalCech W R K pa.1.1 pa.1.2 ≫
-    eqToHom (congrArg (((totalCechComplexFunctor W R).obj K).X) pa.2)
+  inv := Sigma.desc fun pa => ιTotalCech W R K pa.val.1 pa.val.2 ≫
+    eqToHom (congrArg (((totalCechComplexFunctor W R).obj K).X) pa.property)
   hom_inv_id := by
     apply totalCech_hom_ext
     intro p a h
@@ -984,10 +977,10 @@ noncomputable def cechCupProductSummand (D : ComplexPairing R K L M) {n₁ n₂ 
     ((tensorModules R).obj (totalCechSummand W R K n₁ α)).obj
         (totalCechSummand W R L n₂ β) ⟶
       ((totalCechComplexFunctor W R).obj M).X n :=
-  cupProductSign ((α.1.1 : ℤ) + α.1.2) ((α.1.1 : ℤ) + (β.1.1 : ℤ)) (α.1.1 : ℤ) •
-    ιPairingTarget W R D α.1.1 β.1.1 α.1.2 β.1.2 n (by
-      have h₁ := α.2
-      have h₂ := β.2
+  cupProductSign ((α.val.1 : ℤ) + α.val.2) ((α.val.1 : ℤ) + (β.val.1 : ℤ)) (α.val.1 : ℤ) •
+    ιPairingTarget W R D α.val.1 β.val.1 α.val.2 β.val.2 n (by
+      have h₁ := α.property
+      have h₂ := β.property
       omega)
 
 /-- On the summands of bidegrees `(r, a)` and `(s, b)`, the signed Alexander--Whitney map is

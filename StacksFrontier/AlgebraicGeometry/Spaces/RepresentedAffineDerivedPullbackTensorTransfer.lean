@@ -27,16 +27,14 @@ underlying schemes, with rings of global functions `R = Γ(V)`, `A = Γ(U)`, `R'
   the compatibility of Stacks 07A4 with `β` up to a unit.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 namespace Stacks.Generic
 

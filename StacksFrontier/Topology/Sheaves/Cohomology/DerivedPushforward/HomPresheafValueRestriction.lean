@@ -165,7 +165,6 @@ attribute [local instance 10000] HasDerivedCategory.standard
 -- never retrieved at the second.  Both names are made `implicit_reducible` for this section
 -- only, as in `StacksFrontier.Topology.Sheaves.Cohomology.InternalHom.DerivedExtOnAnOpen`.
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
-  CategoryTheory.sheafCompose
 
 variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
 

@@ -99,13 +99,13 @@ def deg1' (h : Γ(E, U)) : (alg E).grading U 1 := ⟨deg1 E hU h, deg1_mem E hU 
 /-- The ratio `x / a` of two degree-one elements, in the degree-zero localization
 `Γ(U, Sym E)_{(a)}`. -/
 def ratio (a x : (alg E).grading U 1) : Away ((alg E).grading U) (a : (alg E).sectionRing U) :=
-  Away.mk ((alg E).grading U) a.2 1 x (by simpa only [smul_eq_mul, mul_one] using x.2)
+  Away.mk ((alg E).grading U) a.property 1 x (by simpa only [smul_eq_mul, mul_one] using x.property)
 
 /-- The standard affine open `D₊(a)` of the chart of `𝐏(E)` over `U`, mapped into `𝐏(E)`. -/
 def chartι (a : (alg E).grading U 1) :
     Spec (CommRingCat.of (Away ((alg E).grading U) (a : (alg E).sectionRing U))) ⟶
       (bun E).scheme :=
-  Proj.awayι ((alg E).grading U) (a : (alg E).sectionRing U) a.2 Nat.one_pos ≫
+  Proj.awayι ((alg E).grading U) (a : (alg E).sectionRing U) a.property Nat.one_pos ≫
     (bun E).chart U hU
 
 /-- The chart `Proj Γ(U, Sym E) ⟶ 𝐏(E)` over an affine open `U` is an open immersion. -/
@@ -361,7 +361,7 @@ omit [H.IsQuasicoherent] [G.IsQuasicoherent] in
 theorem exists_deg1_eq (E : X.Modules) [E.IsQuasicoherent] (x : (alg E).grading U 1) :
     ∃ h : Γ(E, U), deg1 E hU h = x := by
   have hx := (Stacks.SymGraded.AffinePieces.mem_symmetricPower_symSectionRingEquiv E hU _ 1
-    (x : (alg E).sectionRing U)).mpr x.2
+    (x : (alg E).sectionRing U)).mpr x.property
   rw [symmetricPower_one_eq_range] at hx
   obtain ⟨h, hh⟩ := hx
   refine ⟨h, ?_⟩

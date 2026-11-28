@@ -151,7 +151,7 @@ contains a flat, locally finitely presented, jointly surjective family, which is
 of the test scheme, and the condition is fpqc local by Stacks 0CWW. -/
 theorem isSheaf_flatDimensionSubfunctor (n : ℕ) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) (D.flatDimensionSubfunctor n).toFunctor := by
-  have hY := (isSheaf_iff_isSheaf_of_type _ _).1 D.Y.2.isSheaf
+  have hY := (isSheaf_iff_isSheaf_of_type _ _).1 D.Y.property.isSheaf
   rw [isSheaf_iff_isSheaf_of_type, Subfunctor.isSheaf_iff _ hY]
   intro U s hs
   classical
@@ -205,7 +205,7 @@ theorem exists_isPullback_flatDimensionSubfunctor (hf : IsFinitePresentation B S
   obtain ⟨Z, hZm, hZfp, hZ⟩ := D.isRepresentedOver hf hF hpure n T hqf
   obtain ⟨h1, h2, h3⟩ := hZfp
   have hZc : B.Contains Z.left :=
-    (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact Z.hom).trans_lt T.left.left.2
+    (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact Z.hom).trans_lt T.left.left.property
   let Zs := BigFppfOver.siteObjectOver B S hS T.left hZc Z.hom
   let z : Zs ⟶ T.left := BigFppfOver.siteMapOver B S hS T.left hZc Z.hom
   have hzmono : Mono z := (BigFppfOver.toScheme B S hS).mono_of_mono_map hZm
@@ -284,7 +284,7 @@ theorem isAlgebraicSpace_flatDimensionSubfunctor (n : ℕ)
     D.exists_isPullback_flatDimensionSubfunctor hf hF hpure n
       (CostructuredArrow.mk (ObjectProperty.homMk a : (schemeSpaceFunctor B S hS).obj W ⟶ D.Y))
       (isLocallyQuasiFinite_of_isEtale' B S hS h)
-  obtain ⟨W, a, has, hae⟩ := D.Y.2.exists_atlas
+  obtain ⟨W, a, has, hae⟩ := D.Y.property.exists_atlas
   have haet : IsEtale B S hS a := (isEtale_iff_presheaf_of_yoneda B S hS a).2 hae
   obtain ⟨Zs, z, j, hzfp, -, hsq⟩ := hex a haet
   -- `F_n` is an algebraic space: `Z ⟶ F_n` is a surjective étale chart
@@ -306,12 +306,13 @@ theorem isAlgebraicSpace_flatDimensionSubfunctor (n : ℕ)
         ⟨((Iso.inv_comp_eq _).2 hsq.isoPullback_hom_snd.symm).trans (Category.comp_id _).symm⟩
     exact isFinitePresentation_of_isPullback B S hS
       (isAlgebraicSpace_pullback B S hS (D.flatDimensionSubfunctor n).ι a halg
-        (isAlgebraicSpace_yoneda B S hS W) D.Y.2)
+        (isAlgebraicSpace_yoneda B S hS W) D.Y.property)
       (isAlgebraicSpace_yoneda B S hS Zs) (isAlgebraicSpace_yoneda B S hS W)
       (isAlgebraicSpace_yoneda B S hS W) hsq'
       (isFinitePresentation_yoneda_map B S hS z hzfp)
   refine ⟨?_, isQuasiCompact_of_surjectiveEtale_atlas B S hS (D.flatDimensionSubfunctor n).ι halg
-      D.Y.2 W a ((presheafSurjective_iff_isSurjective_yoneda B S hS D.Y.1 D.Y.2 W a).1 has) haet
+      D.Y.property W a
+          ((presheafSurjective_iff_isSurjective_yoneda B S hS D.Y.obj D.Y.property W a).1 has) haet
       hpbfp.2.1, isQuasiSeparated_of_etaleChart B S hS halg has hae hpbfp.2.2⟩
   -- local finite presentation, on étale charts of the target
   intro U V u v α hu hv hcomm

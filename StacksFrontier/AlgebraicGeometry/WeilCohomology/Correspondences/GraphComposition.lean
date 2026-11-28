@@ -96,11 +96,11 @@ theorem cycleAssociatedToClosedSubscheme_eq_sum_of_isOpenImmersion {C : ChowSitu
   classical
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
   simp only [AddSubgroup.val_finsetSum, Function.locallyFinsuppWithin.coe_sum, Finset.sum_apply]
-  by_cases hx : ∃ ξ : genericPoints W, c ξ.1 = x ∧ relativeDimension C.dimensionFunction p x = k
+  by_cases hx : ∃ ξ : genericPoints W, c ξ.val = x ∧ relativeDimension C.dimensionFunction p x = k
   · obtain ⟨ξ, rfl, hk⟩ := hx
-    obtain ⟨i₀, hi₀, ζ, hζ⟩ := hcover ξ.1
+    obtain ⟨i₀, hi₀, ζ, hζ⟩ := hcover ξ.val
     have hζgen : ζ ∈ genericPoints (F i₀) :=
-      mem_genericPoints_source_of_isOpenImmersion (j i₀) (by rw [hζ]; exact ξ.2)
+      mem_genericPoints_source_of_isOpenImmersion (j i₀) (by rw [hζ]; exact ξ.property)
     rw [Finset.sum_eq_single_of_mem i₀ hi₀]
     · have h₁ := cycleAssociatedToClosedSubscheme_apply C p (j i₀ ≫ c) k ⟨ζ, hζgen⟩
         (by rwa [Scheme.Hom.comp_apply, hζ])
@@ -111,12 +111,12 @@ theorem cycleAssociatedToClosedSubscheme_eq_sum_of_isOpenImmersion {C : ChowSitu
       refine cycleAssociatedToClosedSubscheme_apply_eq_zero C p _ k _ ?_
       rintro ⟨η, hη, -⟩
       rw [Scheme.Hom.comp_apply] at hη
-      have hηξ : j i η.1 = ξ.1 := c.isClosedEmbedding.injective hη
-      exact Set.disjoint_left.1 (hdisj i hi i₀ hi₀ hne) ⟨η.1, hηξ.trans hζ.symm⟩ ⟨ζ, rfl⟩
+      have hηξ : j i η.val = ξ.val := c.isClosedEmbedding.injective hη
+      exact Set.disjoint_left.1 (hdisj i hi i₀ hi₀ hne) ⟨η.val, hηξ.trans hζ.symm⟩ ⟨ζ, rfl⟩
   · rw [cycleAssociatedToClosedSubscheme_apply_eq_zero C p c k x hx]
     refine Finset.sum_eq_zero fun i _ ↦ cycleAssociatedToClosedSubscheme_apply_eq_zero C p _ k x ?_
     rintro ⟨η, hη, hk⟩
-    exact hx ⟨⟨j i η.1, mem_genericPoints_target_of_isOpenImmersion (j i) η.2⟩,
+    exact hx ⟨⟨j i η.val, mem_genericPoints_target_of_isOpenImmersion (j i) η.property⟩,
       by rwa [← Scheme.Hom.comp_apply], hk⟩
 
 end Stacks.Chow
@@ -188,7 +188,7 @@ theorem deltaDimension_graphPiece (f : Y ⟶ X) (hf : f ≫ sX = sY) (d e : ℕ)
     (T : irreducibleComponents (((dimPart sY e).ι ≫ f) ⁻¹ᵁ dimPart sX d).toScheme) :
     deltaDimension (fieldChowSituation k)
       (graphPiece k sX sY f hf d e ≫ prodBase (partBase sX d) (partBase sY e))
-      ⟨T, T.2.1, isClosed_of_mem_irreducibleComponents _ T.2⟩ = (e : ℤ) - 0 := by
+      ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ = (e : ℤ) - 0 := by
   rw [deltaDimension_congr (graphPiece_prodBase k sX sY f hf d e), sub_zero]
   exact deltaDimension_irreducibleComponent_of_relativeDimension k _ e
     (RelativeDimension.comp_isOpenImmersion _ _ (relativeDimension_partBase sY e)) T
@@ -206,7 +206,7 @@ theorem graphBlock_eq_zero (f : Y ⟶ X) (hf : f ≫ sX = sY) {d e : ℕ}
     (h : ∀ y : Y, y ∈ dimPart sY e → f y ∉ dimPart sX d) :
     graphBlock k sX sY f hf d e = 0 := by
   have : IsEmpty (((dimPart sY e).ι ≫ f) ⁻¹ᵁ dimPart sX d).toScheme :=
-    ⟨fun x ↦ h x.1.1 x.1.2 x.2⟩
+    ⟨fun x ↦ h x.val.val x.val.property x.property⟩
   rw [graphBlock, cycleAssociatedToClosedSubscheme_eq_zero_of_isEmpty, QuotientAddGroup.mk_zero,
     TensorProduct.tmul_zero]
 
@@ -215,7 +215,7 @@ omit [IsSeparated sX] in
 theorem finite_setOf_nonempty_preimage_dimPart [CompactSpace Y] (f : Y ⟶ X) :
     {d | (f ⁻¹ᵁ dimPart sX d : Set Y).Nonempty}.Finite := by
   have hlf : LocallyFinite fun d ↦ (dimPart sX d : Set X) :=
-    Stacks.Topology.locallyFinite_of_disjoint_open_cover _ (fun d ↦ (dimPart sX d).2)
+    Stacks.Topology.locallyFinite_of_disjoint_open_cover _ (fun d ↦ (dimPart sX d).is_open')
       (isClopenDecomposition_dimPart sX).exists_mem fun _ _ hij ↦
         TopologicalSpace.Opens.coe_disjoint.2 ((isClopenDecomposition_dimPart sX).disjoint _ _ hij)
   refine (hlf.finite_nonempty_inter_compact (isCompact_range f.continuous)).subset ?_
@@ -317,7 +317,7 @@ theorem range_graphFibre_subset :
   have h := congrArg (fun φ ↦ φ w) (graphFibre_condition k sX sY sZ f hf g hg d e n)
   simp only [Scheme.Hom.comp_apply] at h
   have hw := (pullback.fst (graphPiece k sX sY f hf d e ≫ pullback.snd _ _)
-    (graphPiece k sY sZ g hg e n ≫ pullback.fst _ _) w).2
+    (graphPiece k sY sZ g hg e n ≫ pullback.fst _ _) w).property
   simp only [Scheme.Hom.mem_preimage, Scheme.Hom.comp_apply] at hw
   simp only [SetLike.mem_coe, Scheme.Hom.mem_preimage, Scheme.Hom.comp_apply]
   rwa [h]
@@ -361,7 +361,7 @@ theorem mem_range_graphFibreι_iff (z : (((dimPart sZ n).ι ≫ g ≫ f) ⁻¹�
   · rintro ⟨w, rfl⟩
     rw [← Scheme.Hom.comp_apply, graphFibreι_ι_assoc]
     have hw := (pullback.snd (graphPiece k sX sY f hf d e ≫ pullback.snd _ _)
-      (graphPiece k sY sZ g hg e n ≫ pullback.fst _ _) w).2
+      (graphPiece k sY sZ g hg e n ≫ pullback.fst _ _) w).property
     simp only [Scheme.Hom.comp_apply]
     exact hw
   · intro hz
@@ -377,7 +377,7 @@ theorem mem_range_graphFibreι_iff (z : (((dimPart sZ n).ι ≫ g ≫ f) ⁻¹�
         Scheme.Hom.mem_preimage,
         ← Scheme.Hom.comp_apply, morphismRestrict_ι_assoc, Scheme.Hom.comp_apply, hb,
         ← Scheme.Hom.comp_apply, Category.assoc, ← Scheme.Hom.mem_preimage]
-      exact z.2
+      exact z.property
     refine ⟨w, (((dimPart sZ n).ι ≫ g ≫ f) ⁻¹ᵁ dimPart sX d).ι.isOpenEmbedding.injective ?_⟩
     rw [← Scheme.Hom.comp_apply, graphFibreι_ι, Scheme.Hom.comp_apply, hw, hb]
 

@@ -276,17 +276,17 @@ theorem quasiSeparatedSpace_of_exists_affine_nonvanishingOpen
           (structureSheafRing X.toRingedSpace).property L (p.1 : ℤ)) p.2)}
   let U : I → X.Opens := fun j => nonvanishingOpen (X := X.toRingedSpace)
     (Invertible.tensorPower X.toRingedSpace.presheaf
-      (structureSheafRing X.toRingedSpace).property L (j.1.1 : ℤ)) j.1.2
+      (structureSheafRing X.toRingedSpace).property L (j.val.1 : ℤ)) j.val.2
   have hcov : IsOpenCover U := by
     refine IsOpenCover.mk ?_
     ext x
     refine ⟨fun _ => trivial, fun _ => ?_⟩
     obtain ⟨n, hn, s, hxs, haff⟩ := h x
     exact Opens.mem_iSup.mpr ⟨⟨⟨n, s⟩, hn, haff⟩, hxs⟩
-  refine Scheme.quasiSeparatedSpace_of_isOpenCover U hcov (fun j => j.2.2) fun j j' => ?_
+  refine Scheme.quasiSeparatedSpace_of_isOpenCover U hcov (fun j => j.property.2) fun j j' => ?_
   have hjj' : IsAffineOpen (U j ⊓ U j') := by
     rw [inf_comm]
-    exact Scheme.Modules.isAffineOpen_inf_nonvanishingOpen _ j.1.2 (U j') j'.2.2
+    exact Scheme.Modules.isAffineOpen_inf_nonvanishingOpen _ j.val.2 (U j') j'.property.2
   exact hjj'.isCompact
 
 /-- A scheme is separated as soon as every point lies in an affine nonvanishing open of a global

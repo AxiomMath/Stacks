@@ -66,15 +66,15 @@ abbrev nhdsOfImageIncl (U : Opens X) : NhdsOfImage f U ⥤ Opens Y :=
   (Subtype.mono_coe _).functor
 
 /-- An open neighbourhood `V` of `f(U)` satisfies `U ⊆ f⁻¹V`. -/
-lemma le_map_obj (U : Opens X) (V : NhdsOfImage f U) : U ≤ (Opens.map f).obj V.1 :=
-  fun x hx ↦ V.2 ⟨x, hx, rfl⟩
+lemma le_map_obj (U : Opens X) (V : NhdsOfImage f U) : U ≤ (Opens.map f).obj V.val :=
+  fun x hx ↦ V.property ⟨x, hx, rfl⟩
 
 /-- The open neighbourhoods of `f(U)` form a codirected poset: it contains `Y` and is closed
 under intersections. -/
 instance isCofiltered_nhdsOfImage (U : Opens X) : IsCofiltered (NhdsOfImage f U) where
-  cone_objs V W := ⟨⟨V.1 ⊓ W.1, Set.subset_inter V.2 W.2⟩,
-    homOfLE (show V.1 ⊓ W.1 ≤ V.1 from inf_le_left),
-    homOfLE (show V.1 ⊓ W.1 ≤ W.1 from inf_le_right), trivial⟩
+  cone_objs V W := ⟨⟨V.val ⊓ W.val, Set.subset_inter V.property W.property⟩,
+    homOfLE (show V.val ⊓ W.val ≤ V.val from inf_le_left),
+    homOfLE (show V.val ⊓ W.val ≤ W.val from inf_le_right), trivial⟩
   cone_maps _ _ _ _ := ⟨_, 𝟙 _, Subsingleton.elim _ _⟩
   nonempty := ⟨⟨⊤, Set.subset_univ _⟩⟩
 
@@ -85,22 +85,22 @@ instance isFiltered_op_nhdsOfImage (U : Opens X) : IsFiltered (NhdsOfImage f U)�
 /-- If `U₁ ⊆ U₂`, every open neighbourhood of `f(U₂)` is one of `f(U₁)`. -/
 abbrev nhdsOfImageRestrict {U₁ U₂ : Opens X} (h : U₁ ≤ U₂) :
     NhdsOfImage f U₂ ⥤ NhdsOfImage f U₁ :=
-  Monotone.functor (f := fun V ↦ ⟨V.1, (Set.image_mono h).trans V.2⟩) fun _ _ hVW ↦ hVW
+  Monotone.functor (f := fun V ↦ ⟨V.val, (Set.image_mono h).trans V.property⟩) fun _ _ hVW ↦ hVW
 
 /-- The neighbourhoods of `f(U)`, as the costructured arrows indexing the pointwise left Kan
 extension along `(Opens.map f).op` at `U`. -/
 @[simps]
 def toCostructuredArrow (U : Opens X) :
     (NhdsOfImage f U)ᵒᵖ ⥤ CostructuredArrow (Opens.map f).op (op U) where
-  obj V := CostructuredArrow.mk (Y := op V.unop.1) (homOfLE (le_map_obj f U V.unop)).op
-  map {V W} g := CostructuredArrow.homMk (homOfLE (show W.unop.1 ≤ V.unop.1 from
+  obj V := CostructuredArrow.mk (Y := op V.unop.val) (homOfLE (le_map_obj f U V.unop)).op
+  map {V W} g := CostructuredArrow.homMk (homOfLE (show W.unop.val ≤ V.unop.val from
     leOfHom g.unop)).op (Subsingleton.elim _ _)
   map_id _ := CostructuredArrow.hom_ext _ _ (Quiver.Hom.unop_inj (Subsingleton.elim _ _))
   map_comp _ _ := CostructuredArrow.hom_ext _ _ (Quiver.Hom.unop_inj (Subsingleton.elim _ _))
 
 instance (U : Opens X) : (toCostructuredArrow f U).IsEquivalence where
   faithful := ⟨fun _ ↦ Quiver.Hom.unop_inj (Subsingleton.elim _ _)⟩
-  full := ⟨fun {V W} g ↦ ⟨(homOfLE (show W.unop.1 ≤ V.unop.1 from leOfHom g.left.unop)).op,
+  full := ⟨fun {V W} g ↦ ⟨(homOfLE (show W.unop.val ≤ V.unop.val from leOfHom g.left.unop)).op,
     CostructuredArrow.hom_ext _ _ (Quiver.Hom.unop_inj (Subsingleton.elim _ _))⟩⟩
   essSurj := ⟨fun A ↦ ⟨op ⟨A.left.unop, Set.image_subset_iff.mpr (leOfHom A.hom.unop)⟩,
     ⟨CostructuredArrow.isoMk (Iso.refl _) (Quiver.Hom.unop_inj (Subsingleton.elim _ _))⟩⟩⟩
@@ -127,7 +127,7 @@ image of `s` under the unit `G(V) → (f_p G)(f⁻¹V)` of `f_p ⊣ f_*`, restri
 theorem ι_pullbackObjObjIsoColimit_inv (G : Y.Presheaf C) (U : Opens X)
     (V : NhdsOfImage f U) :
     colimit.ι (nhdsOfImageDiagram f G U) (op V) ≫ (pullbackObjObjIsoColimit f G U).inv =
-      ((Presheaf.pullbackPushforwardAdjunction C f).unit.app G).app (op V.1) ≫
+      ((Presheaf.pullbackPushforwardAdjunction C f).unit.app G).app (op V.val) ≫
         ((Presheaf.pullback C f).obj G).map (homOfLE (le_map_obj f U V)).op := by
   change colimit.ι (toCostructuredArrow f U ⋙ CostructuredArrow.proj _ _ ⋙ G) (op V) ≫
     (Functor.Final.colimitIso _ _).hom ≫
@@ -145,7 +145,7 @@ theorem pullbackObjObjIsoColimit_map (G : Y.Presheaf C) {U₁ U₂ : Opens X} (h
       colimit.pre (nhdsOfImageDiagram f G U₁) (nhdsOfImageRestrict f h).op := by
   refine colimit.hom_ext fun ⟨V⟩ ↦ ?_
   have hV : ((Presheaf.pullbackPushforwardAdjunction C f).unit.app G).app
-        (op ((nhdsOfImageRestrict f h).obj V).1) ≫
+        (op ((nhdsOfImageRestrict f h).obj V).val) ≫
       ((Presheaf.pullback C f).obj G).map
         (homOfLE (le_map_obj f U₁ ((nhdsOfImageRestrict f h).obj V))).op ≫
         (pullbackObjObjIsoColimit f G U₁).hom =
@@ -175,7 +175,7 @@ theorem pullback_presheaf_colimit :
         ((Presheaf.pullback C f).obj G).obj (op U) ≅ colimit (nhdsOfImageDiagram f G U),
         (∀ (U : Opens X) (V : NhdsOfImage f U),
           colimit.ι (nhdsOfImageDiagram f G U) (op V) ≫ (e U).inv =
-            ((Presheaf.pullbackPushforwardAdjunction C f).unit.app G).app (op V.1) ≫
+            ((Presheaf.pullbackPushforwardAdjunction C f).unit.app G).app (op V.val) ≫
               ((Presheaf.pullback C f).obj G).map (homOfLE (le_map_obj f U V)).op) ∧
         ∀ {U₁ U₂ : Opens X} (h : U₁ ≤ U₂),
           (e U₂).inv ≫ ((Presheaf.pullback C f).obj G).map (homOfLE h).op ≫ (e U₁).hom =

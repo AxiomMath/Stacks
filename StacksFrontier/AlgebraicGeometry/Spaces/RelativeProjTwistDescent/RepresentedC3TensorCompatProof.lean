@@ -319,7 +319,7 @@ theorem transport_refl_hom {C D : Type*} [Category C] [Category D] (T : D ⥤ D 
 /-- Stacks 03EL for a morphism of algebraic spaces, transported along the identity, is Stacks
 03EL. -/
 theorem pullbackTensorIsoTransport_refl_hom_space {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (G G' : Modules.{u, u} B S hS Y.1 Y.2) :
+    (G G' : Modules.{u, u} B S hS Y.obj Y.property) :
     (Stacks.SheafOfModules.pullbackTensorIsoTransport (smallEtaleRingedToposModulesHom B S hS f)
           (Iso.refl _) G G').hom =
       ((Stacks.SheafOfModules.pullbackTensorIso (smallEtaleRingedToposModulesHom B S hS f)).app

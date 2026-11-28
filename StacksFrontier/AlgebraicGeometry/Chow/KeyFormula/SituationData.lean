@@ -143,7 +143,7 @@ theorem orderOfVanishing_eq_zero_of_isStalkBasis_germ {U : Y.Opens} {t : Γ(L, U
     ⟨L.presheaf.germ U Z.genericPoint hZ t, ht _ hZ, by rw [one_smul, toGenericStalk_germ]⟩
   rw [orderOfVanishing_eq ⟨U, hZ, t, ht⟩ hcoord,
     ← map_one (algebraMap (Y.presheaf.stalk Z.genericPoint) Y.functionField)]
-  exact Scheme.ord_algebraMap_of_isUnit Z.coheight_genericPoint isUnit_one
+  exact Scheme.ord_algebraMap_eq_zero_of_isUnit isUnit_one
 
 /-- **The divisor of a global trivialization vanishes.** A section of `L` over an open set
 containing every point of `Y` whose germs are bases of the stalks has order of vanishing zero

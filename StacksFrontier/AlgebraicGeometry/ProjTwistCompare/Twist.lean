@@ -122,9 +122,8 @@ open Stacks.AlgebraicGeometry.ProjShared Stacks.AlgebraicGeometry.ProjTwistChain
 
 namespace Stacks.AlgebraicGeometry.ProjTwistCompare
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 universe u w w'
 
@@ -141,24 +140,24 @@ public theorem mem_mapDomain_of_mem_image (ψ : 𝒜 →+*ᵍ ℬ)
     {V : (mapDomain 𝒜 ℬ ψ).toScheme.Opens} {z : AlgebraicGeometry.Proj ℬ}
     (hz : z ∈ (mapDomain 𝒜 ℬ ψ).ι ''ᵁ V) : z ∈ mapDomain 𝒜 ℬ ψ := by
   obtain ⟨y, -, rfl⟩ := hz
-  exact y.2
+  exact y.property
 
 /-- A point of the image of an open `V ⊆ U(ψ)`, read back as a point of `U(ψ)`. -/
 public def liftPt (ψ : 𝒜 →+*ᵍ ℬ) {V : (mapDomain 𝒜 ℬ ψ).toScheme.Opens}
     (z : ↥((mapDomain 𝒜 ℬ ψ).ι ''ᵁ V)) : (mapDomain 𝒜 ℬ ψ).toScheme :=
-  ⟨z.1, mem_mapDomain_of_mem_image 𝒜 ℬ ψ z.2⟩
+  ⟨z.val, mem_mapDomain_of_mem_image 𝒜 ℬ ψ z.property⟩
 
 omit [AddSubgroupClass σ A] [GradedRing 𝒜] in
 /-- `liftPt` does not move the underlying point of `Proj ℬ`. -/
 public theorem liftPt_val (ψ : 𝒜 →+*ᵍ ℬ) {V : (mapDomain 𝒜 ℬ ψ).toScheme.Opens}
     (z : ↥((mapDomain 𝒜 ℬ ψ).ι ''ᵁ V)) :
-    ((liftPt 𝒜 ℬ ψ z).1 : AlgebraicGeometry.Proj ℬ) = z.1 := rfl
+    ((liftPt 𝒜 ℬ ψ z).val : AlgebraicGeometry.Proj ℬ) = z.val := rfl
 
 omit [AddSubgroupClass σ A] [GradedRing 𝒜] in
 /-- `liftPt` lands in the open whose image was taken. -/
 public theorem liftPt_mem (ψ : 𝒜 →+*ᵍ ℬ) {V : (mapDomain 𝒜 ℬ ψ).toScheme.Opens}
     (z : ↥((mapDomain 𝒜 ℬ ψ).ι ''ᵁ V)) : liftPt 𝒜 ℬ ψ z ∈ V := by
-  have hz := z.2
+  have hz := z.property
   obtain ⟨y, hy, hzy⟩ := hz
   have he : liftPt 𝒜 ℬ ψ z = y := Subtype.ext hzy.symm
   rw [he]
@@ -196,7 +195,7 @@ public def twistFamily (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) (U : (AlgebraicGeometr
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
     ModuleFiber (M := B) ℬ (ambientPoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)) :=
   twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
-    (a.1 ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩)
+    (a.val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩)
 
 /-- **The comparison map on sections of the `n`-th twist.** The family of homogeneous fractions
 `(a_x)` over an open `U` of `Proj 𝒜` goes to the family `(ψ a / ψ s)` over the image of
@@ -208,7 +207,7 @@ public def twistSection (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) (U : (AlgebraicGeomet
   refine ⟨twistFamily 𝒜 ℬ ψ n U a, ?_⟩
   intro z
   obtain ⟨V₀, hxV₀, i, k, m, s, hm, hs, hns, heq⟩ :=
-    a.2 ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩
+    a.property ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩
   have hVU : mapHom 𝒜 ℬ ψ ⁻¹ᵁ V₀ ≤ mapHom 𝒜 ℬ ψ ⁻¹ᵁ U := fun p hp => leOfHom i hp
   refine ⟨(mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ V₀),
     mem_image_of_mem 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z) hxV₀,
@@ -226,9 +225,9 @@ public def twistSection (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) (U : (AlgebraicGeomet
 public theorem twistSection_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
     (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a : (twistingSheaf 𝒜 n).val.obj (.op U))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
-    (twistSection 𝒜 ℬ ψ n U a).1 z =
+    (twistSection 𝒜 ℬ ψ n U a).val z =
       twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
-        (a.1 ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩) := rfl
+        (a.val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩) := rfl
 
 /-! ### Linearity -/
 
@@ -240,8 +239,8 @@ public theorem twistFibreMap_val_app (ψ : 𝒜 →+*ᵍ ℬ)
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
     twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
         (HomogeneousLocalization.val
-          (r.1 ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩)) =
-      HomogeneousLocalization.val ((((mapHom 𝒜 ℬ ψ).app U).hom' r).1 z) := by
+          (r.val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩)) =
+      HomogeneousLocalization.val ((((mapHom 𝒜 ℬ ψ).app U).hom' r).val z) := by
   rw [← val_fibreHom]
   exact (congrArg HomogeneousLocalization.val
     (val_app 𝒜 ℬ ψ U r (liftPt 𝒜 ℬ ψ z) (liftPt_mem 𝒜 ℬ ψ z))).symm
@@ -265,10 +264,10 @@ public theorem val_app_val (ψ : 𝒜 →+*ᵍ ℬ) (U : (AlgebraicGeometry.Proj
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
     twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
         (HomogeneousLocalization.val
-          (r.1 ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩)) =
+          (r.val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩)) =
       HomogeneousLocalization.val
         ((((mapDomain 𝒜 ℬ ψ).ι.appIso (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U)).inv.hom'
-          (((mapHom 𝒜 ℬ ψ).app U).hom' r)).1 z) := by
+          (((mapHom 𝒜 ℬ ψ).app U).hom' r)).val z) := by
   rw [ι_appIso_inv_apply]
   exact twistFibreMap_val_app 𝒜 ℬ ψ U r z
 
@@ -276,8 +275,8 @@ public theorem val_app_val (ψ : 𝒜 →+*ᵍ ℬ) (U : (AlgebraicGeometry.Proj
 public theorem twistSection_add_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
     (U : (AlgebraicGeometry.Proj 𝒜).Opens) (a b : (twistingSheaf 𝒜 n).val.obj (.op U))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
-    (twistSection 𝒜 ℬ ψ n U (a + b)).1 z =
-      (twistSection 𝒜 ℬ ψ n U a).1 z + (twistSection 𝒜 ℬ ψ n U b).1 z := by
+    (twistSection 𝒜 ℬ ψ n U (a + b)).val z =
+      (twistSection 𝒜 ℬ ψ n U a).val z + (twistSection 𝒜 ℬ ψ n U b).val z := by
   rw [twistSection_val, twistSection_val, twistSection_val]
   exact map_add _ _ _
 
@@ -307,16 +306,16 @@ public def twistPushforwardMap (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ) :
       ((Scheme.Modules.restrictFunctor (mapDomain 𝒜 ℬ ψ).ι).obj (twistingSheaf ℬ n)) :=
   ⟨PresheafOfModules.homMk (twistPresheafMap 𝒜 ℬ ψ n) (fun U r m => by
     refine Subtype.ext (funext fun z => ?_)
-    have hL : ((ConcreteCategory.hom ((twistPresheafMap 𝒜 ℬ ψ n).app U)) (r • m)).1 z =
+    have hL : ((ConcreteCategory.hom ((twistPresheafMap 𝒜 ℬ ψ n).app U)) (r • m)).val z =
         twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
-          ((r • m).1 ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩) := rfl
+          ((r • m).val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩) := rfl
     refine Eq.trans hL ?_
     refine Eq.trans (map_mul (twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z))
       (HomogeneousLocalization.val
-        (r.1 ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩))
-      (m.1 ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩)) ?_
+        (r.val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩))
+      (m.val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩)) ?_
     exact congrArg (fun c => c * twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
-        (m.1 ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩))
+        (m.val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩))
       (val_app_val 𝒜 ℬ ψ U.unop r z))⟩
 
 /-- The pointwise formula, read off the adjoint morphism. -/
@@ -324,9 +323,9 @@ public theorem twistPushforwardMap_app_val (ψ : 𝒜 →+*ᵍ ℬ) (n : ℤ)
     (U : (Opens ↑(AlgebraicGeometry.Proj 𝒜))ᵒᵖ)
     (a : (twistingSheaf 𝒜 n).val.obj U)
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U.unop))) :
-    (((twistPushforwardMap 𝒜 ℬ ψ n).val.app U).hom' a).1 z =
+    (((twistPushforwardMap 𝒜 ℬ ψ n).val.app U).hom' a).val z =
       twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z)
-        (a.1 ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩) := rfl
+        (a.val ⟨basePoint 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z), liftPt_mem 𝒜 ℬ ψ z⟩) := rfl
 
 /-- **The comparison map on the `n`-th twist**, Tag 01MY's `θ n`:
 `mapHom* 𝒪_{Proj 𝒜}(n) ⟶ ι* 𝒪_{Proj ℬ}(n)`. -/

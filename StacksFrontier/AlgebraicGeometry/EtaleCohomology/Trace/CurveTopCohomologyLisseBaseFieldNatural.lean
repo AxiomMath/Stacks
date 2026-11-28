@@ -35,13 +35,13 @@ namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.1] {k : Type u} [Field k]
-  [Fintype k] (f : U.1 ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [LocallyOfFiniteType f]
+variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
+  [Fintype k] (f : U.obj ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] [LocallyOfFiniteType f]
   [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f)) (kbar : Type u)
   [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] (m : ℕ) [NeZero m] (p q : ℕ) [Fact p.Prime]
-  [CharP k p] (hcard : Fintype.card k = p ^ q) (x : GeometricPoint U.1)
+  [CharP k p] (hcard : Fintype.card k = p ^ q) (x : GeometricPoint U.obj)
   (hs : Function.Surjective (etaleFundamentalGroupMap f x))
-  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup U.1 x))
+  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup U.obj x))
   (hQ : ∀ g, etaleFundamentalGroupMap f x g = 1 → Q.obj.obj.obj.ρ g = 1)
 
 /-- Inverse image along equal morphisms commutes with the induced maps. -/
@@ -71,7 +71,7 @@ geometric monodromy, given the identification over `k̄` of the descended sheaf 
 `Spec k` with the constant sheaf `Q`, carrying its Frobenius twist to the action of `φ` followed
 by the twist of `Q`. -/
 theorem exists_addEquiv_compactSupportSheafCohomology_two_lisseEtaleSheaf_of_twist_natural
-    (hm : IsUnit (m : kbar)) (hgi : GeometricallyIrreducible f) (φ : EtaleFundamentalGroup U.1 x)
+    (hm : IsUnit (m : kbar)) (hgi : GeometricallyIrreducible f) (φ : EtaleFundamentalGroup U.obj x)
     (u₀ : (etaleModuleInverseImage.{u, 0} (ZMod m)
         (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar)).obj
           (etaleModuleConstantSheaf (ZMod m) Q.obj.obj.obj.V (Spec (.of k))) ⟶
@@ -113,7 +113,7 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_lisseEtaleSheaf_of_twi
     (lisseBaseFieldModule B U k f x hs (ZMod m) Q hQ)
   let T := compactSupportSheafCohomology (ZMod m) f j kbar 2
   let π := compactSupportSheafFrobenius (ZMod m) f j kbar p q hcard 2
-  have := compactSpace_etaleFundamentalGroup U.1 x
+  have := compactSpace_etaleFundamentalGroup U.obj x
   have := t2Space_etaleFundamentalGroup (Spec (.of k)) (x.map f)
   obtain ⟨αN⟩ := nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite_pullbackIso B
     (BigEtaleSite.specFieldHom B U k f) (ZMod m) x
@@ -124,7 +124,7 @@ theorem exists_addEquiv_compactSupportSheafCohomology_two_lisseEtaleSheaf_of_twi
       (lisseEtaleSheaf B U x (ZMod m)).mapIso
         (finiteTypeContinuousModuleDescentResIso (ZMod m) (etaleFundamentalGroupMap f x) hs Q hQ)
   obtain ⟨C⟩ := nonempty_coverCompactification k f j.toBase j.immersion
-    (CompactificationOf.immersion_toBase j) (𝟙 U.1)
+    (CompactificationOf.immersion_toBase j) (𝟙 U.obj)
   have hjq : C.j ≫ C.q = f :=
     (C.j_comp_q f (CompactificationOf.immersion_toBase j)).trans (Category.id_comp f)
   have : GeometricallyIrreducible (C.j ≫ C.q) := by rw [hjq]; exact hgi

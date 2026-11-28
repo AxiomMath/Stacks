@@ -266,7 +266,7 @@ theorem isSMulRegular_closedFibre (D : Reduction R S N p q) (σ : S) (hσ : σ �
   have hreg : IsSMulRegular D.closedFibre
       (Ideal.Quotient.mk D.fibreIdeal' (algebraMap S D.S₁ σ)) := by
     refine isSMulRegular_of_notMem_associatedPrimes _ fun r hr hmem => ?_
-    have hrp : r.IsPrime := hr.1
+    have hrp : r.IsPrime := hr.toIsPrime
     obtain ⟨-, w, hw⟩ := hr
     rw [← Submodule.colon_span, Submodule.bot_colon] at hw
     -- `r` is minimal over the annihilator of `w`, hence weakly associated

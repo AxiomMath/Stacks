@@ -53,9 +53,6 @@ open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hyperco
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace CategoryTheory.Functor
 
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
@@ -125,8 +122,9 @@ theorem isFlat_app_of_isHypercoveringAugmentation
   let P : MorphismProperty T.Spaces := fun _ _ f => IsFlat T.schemeSite S T.scheme_mem f.hom
   have : P.IsStableUnderBaseChange := isFlat_isStableUnderBaseChange _ _ _
   have : P.IsMultiplicative :=
-    { id_mem := fun Z => isFlat_id _ _ _ Z.2
-      comp_mem := fun {Z₁ Z₂ Z₃} f g hf hg => isFlat_comp _ _ _ Z₁.2 Z₂.2 Z₃.2 f.hom g.hom hf hg }
+    { id_mem := fun Z => isFlat_id _ _ _ Z.property
+      comp_mem := fun {Z₁ Z₂ Z₃} f g hf hg =>
+        isFlat_comp _ _ _ Z₁.property Z₂.property Z₃.property f.hom g.hom hf hg }
   let A : SimplicialObject.Augmented T.Spaces := { left := U, right := X, hom := a }
   have hA : P.IsHypercovering A :=
     { map_zero := isFlat_of_singleton_mem_pretopology _ h.1
@@ -136,18 +134,23 @@ theorem isFlat_app_of_isHypercoveringAugmentation
 
 variable (U) in
 /-- The structure map of the inclusion of degree `n` is invertible. -/
-instance isIso_degreeRingedToposHom_fSharpInverseImage (n : SimplexCategory) :
+theorem isIso_degreeRingedToposHom_fSharpInverseImage (n : SimplexCategory) :
     IsIso (degreeRingedToposHom U n).fSharpInverseImage :=
   RingedToposHom.isIso_fSharpInverseImage_ofInverseImageIso
     (X := spacesEtaleRingedTopos T.schemeSite S T.scheme_mem (U.obj (op n)))
     (Y := ringedTopos U) _ _
 
+attribute [local instance]
+  AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.isIso_degreeRingedToposHom_fSharpInverseImage
+
 variable (U) in
 /-- The structure map of the inclusion of degree `n`, at the spelling of the modules
 development, is invertible. -/
-instance isIso_degreeRingedToposHom_toModulesHom_fSharpInverseImage (n : SimplexCategory) :
+theorem isIso_degreeRingedToposHom_toModulesHom_fSharpInverseImage (n : SimplexCategory) :
     IsIso (degreeRingedToposHom U n).toModulesHom.fSharpInverseImage :=
   RingedToposHom.isIso_toModulesHom_fSharpInverseImage (degreeRingedToposHom U n)
+
+attribute [local instance] isIso_degreeRingedToposHom_toModulesHom_fSharpInverseImage
 
 variable (U) in
 /-- **Pullback to degree `n` is restriction to degree `n`**, read through restrictions of scalars

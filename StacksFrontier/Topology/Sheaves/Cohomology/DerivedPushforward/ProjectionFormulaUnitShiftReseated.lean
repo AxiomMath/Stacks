@@ -111,10 +111,11 @@ attribute [local instance] HasDerivedCategory.standard
 -- definition, `sheafCompose` and `SheafedSpace.sheaf` are the gap between the two spellings:
 -- without all of them the `HasShift` instance on `D(𝒪_X)` carried by `Rf_*` and the one
 -- carried by `E ⊗^𝐋_{𝒪_X} -` are not recognised as equal, and the `Functor.CommShift.comp`
--- of `projectionFormulaTargetCommShiftCoherent` cannot find its second half.
-attribute [local implicit_reducible] TopCat.Sheaf structureSheafRing
-  StrictlyPerfect.structureSheafOfRings CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+-- of `projectionFormulaTargetCommShiftCoherent` cannot find its second half.  Mathlib marks
+-- `sheafCompose` and `SheafedSpace.sheaf` `@[implicit_reducible]` itself, so they are not listed.
+attribute [local implicit_reducible] structureSheafRing
+  StrictlyPerfect.structureSheafOfRings
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-! ### The content, at arbitrary commutation data -/
 

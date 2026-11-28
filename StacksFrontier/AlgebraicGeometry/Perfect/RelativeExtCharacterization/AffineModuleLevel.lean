@@ -45,8 +45,7 @@ open Opposite MonoidalCategory AlgebraicGeometry
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf structureSheafRing CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
 
 namespace Stacks.AlgebraicGeometry.RelativeExtCharacterization
 

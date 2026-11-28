@@ -102,7 +102,7 @@ lemma isLE_rightDerivedFunctorPlus_of_bounded_aux (m : ℕ) :
     have h₁ : T.obj₁.IsLE (a + (m + 1 : ℕ) + d) := by
       have : T.obj₁.IsLE (a + 1 + m + d) := ih _ (a + 1) _ (fun i hi => by
         rcases hi with hi | hi
-        · exact Functor.isZero_stupidTruncGE_X_of_lt C (a + 1) i hi
+        · exact C.isZero_X_stupidTrunc_embeddingUpIntGE (a + 1) i hi
         · exact Functor.isZero_stupidTrunc_X_of_isZero C _ i (hz i (by omega)))
       exact DerivedCategory.TStructure.t.isLE_of_le _ (a + 1 + m + d) _ (by push_cast; omega)
     have h₃ : T.obj₃.IsLE (a + (m + 1 : ℕ) + d) := by

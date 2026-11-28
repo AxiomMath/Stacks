@@ -63,7 +63,7 @@ private theorem isQuasiRegularImmersion_of_isEmpty {Y X : Scheme.{u}} (i : Y ⟶
   refine (isQuasiRegularImmersion_iff_of_open i ⊥
     (IsOpenImmersion.lift (⊥ : X.Opens).ι i (by rintro - ⟨y, rfl⟩; exact isEmptyElim y))
     (IsOpenImmersion.lift_fac _ _ _)).mpr fun x => ?_
-  exact False.elim x.2
+  exact False.elim x.property
 
 /-- Composing a quasi-regular immersion with an open immersion gives a quasi-regular
 immersion. -/
@@ -188,7 +188,7 @@ private theorem isQuasiRegularImmersion_comp_of_etale_of_isClosedImmersion {Y X 
         refine ⟨fun z => ?_⟩
         have hz := congrArg (fun h : pullback j V.ι ⟶ S => h z)
           (pullback.condition (f := j) (g := V.ι))
-        exact (pullback.snd j V.ι z).2 ⟨pullback.fst j V.ι z, hz⟩
+        exact (pullback.snd j V.ι z).property ⟨pullback.fst j V.ι z, hz⟩
       exact ⟨inferInstance, isQuasiRegularImmersion_of_isEmpty _⟩
     · change quasiRegularImmersionProperty.{u} (pullback.snd j (U.ι ≫ e))
       rw [← H.isoPullback_inv_snd]

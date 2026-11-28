@@ -98,20 +98,20 @@ theorem topologicalKrullDim_add_one_le_of_forall_specializes {X : Type*} [Topolo
     topologicalKrullDim S + 1 ≤ topologicalKrullDim X := by
   refine add_one_le_of_forall_natCast_le fun n hn ↦ ?_
   obtain ⟨p, hp⟩ := Order.le_krullDim_iff.1 hn
-  let φ := IrreducibleCloseds.map (Subtype.val : S → X) continuous_subtype_val
+  let φ := IrreducibleCloseds.map (Subtype.val : S → X) continuous_subtypeVal
   have hφ : StrictMono φ := IrreducibleCloseds.map_strictMono_of_isInducing .subtypeVal
   obtain ⟨x, hx⟩ := p.head.isIrreducible.nonempty
-  obtain ⟨y, hxy, hyc, hyS⟩ := h x.1 x.2
+  obtain ⟨y, hxy, hyc, hyS⟩ := h x.val x.property
   let c : IrreducibleCloseds X := ⟨{y}, isIrreducible_singleton, hyc⟩
   have hc : c < φ p.head := by
     refine lt_of_le_of_ne (fun z hz ↦ ?_) fun heq ↦ ?_
     · rw [Set.mem_singleton_iff.1 hz]
       exact closure_mono (Set.singleton_subset_iff.2 (Set.mem_image_of_mem _ hx))
         (specializes_iff_mem_closure.1 hxy)
-    · have hxc : x.1 ∈ (c : Set X) := by
+    · have hxc : x.val ∈ (c : Set X) := by
         rw [heq]
         exact subset_closure (Set.mem_image_of_mem _ hx)
-      exact hyS ((Set.mem_singleton_iff.1 hxc) ▸ x.2)
+      exact hyS ((Set.mem_singleton_iff.1 hxc) ▸ x.property)
   exact Order.le_krullDim_iff.2
     ⟨(p.map φ hφ).cons c hc, by simp [RelSeries.cons, RelSeries.append, hp]⟩
 
@@ -123,7 +123,7 @@ theorem isNowhereDense_of_isClosed_of_ne_univ {X : Type*} [TopologicalSpace X]
   rw [IsNowhereDense, hS.closure_eq]
   by_contra h
   have hdense : Dense (interior S) :=
-    isOpen_interior.dense (Set.nonempty_iff_ne_empty.2 h)
+    isOpen_interior.dense (Set.ne_empty_iff_nonempty.1 h)
   apply hne
   rw [Set.eq_univ_iff_forall]
   intro x

@@ -251,7 +251,7 @@ theorem chowPushforwardOfIso_cap_opens_comp_structureFlatPullbackClass [Flat sX]
   rw [hcap, chowPushforwardOfIso_comp_apply]
   refine heq_of_eq (chowPushforwardOfIso_congr_apply C _ _ _ _ ?_ _ _ (k - p) _)
   simp only [hh, pullbackBaseChangeOfTestIso_hom_fst, pullbackRightPullbackFstIso_hom_fst]
-  all_goals rfl
+  rfl
 
 end ThroughOpen
 
@@ -278,7 +278,7 @@ theorem schemeDeltaDimension_opensι_le_zero :
   have h := schemeDeltaDimension_le_of_forall_relativeDimension_le C (V.ι ≫ 𝟙 C.S)
     (𝟙 (V : Scheme.{u})) (k := 0) fun w ↦ by
       rw [relativeDimension_opensι_comp, relativeDimension_id]
-      exact (hS.2.1 _ (hV _ w.2).1).le
+      exact (hS.2.1 _ (hV _ w.property).1).le
   simpa using h
 
 include hS hV hX in
@@ -394,7 +394,7 @@ theorem exists_cycle_mem_range_bivariantCapOpenFundamentalClass (q : ℤ) {J : T
     ∃ P : CycleGroup C sX (0 - q),
       QuotientAddGroup.mk' (rationalEquivalences C sX (0 - q)) P ∈
           (bivariantCapOpenFundamentalClass C (gysinSystemOfInvertible C) sX V hX 0 q).range ∧
-        ∀ x, P.1 x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
+        ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
   by_cases hJ : IsEmpty J
   · refine ⟨0, zero_mem _, fun x ↦ ?_⟩
     rw [Set.eq_empty_of_isEmpty (y ⁻¹' {x}), finsum_mem_empty]
@@ -467,7 +467,7 @@ theorem bivariantCapOpenFundamentalClass_surjective (q : ℤ) :
         (∀ j, relativeDimension C.dimensionFunction sX (y j) = k) →
         ∃ P : CycleGroup C sX k,
           QuotientAddGroup.mk' (rationalEquivalences C sX k) P ∈ K ∧
-            ∀ x, P.1 x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ)) →
+            ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ)) →
       ∀ β : chowGroup C sX k, β ∈ K := by
     intro k K hK β
     obtain ⟨p, rfl⟩ : ∃ p : ℤ, k = 1 - p := ⟨1 - k, by ring⟩

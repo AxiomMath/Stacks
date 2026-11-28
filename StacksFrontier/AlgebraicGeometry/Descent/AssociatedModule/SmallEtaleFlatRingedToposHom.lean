@@ -118,10 +118,7 @@ public theorem isConservativeFamilyOfPoints_uliftGeometricPointSitePoint :
     ObjectProperty.IsConservativeFamilyOfPoints
       (ObjectProperty.ofObj (fun x : ↥S =>
         (geometricPointSitePoint B S hS (.ofPoint S x)).ulift.{u + 1})) :=
-  (GrothendieckTopology.isConservativeFamily_iff_ofObj _).1
-    (GrothendieckTopology.IsConservativeFamily.ulift.{u + 1}
-      ((GrothendieckTopology.isConservativeFamily_iff_ofObj _).2
-        (isConservativeFamilyOfPoints_geometricSitePoints B S hS)))
+  (isConservativeFamilyOfPoints_geometricSitePoints B S hS).ofObj_ulift.{u + 1}
 
 /-! ### The two models of `ε⁻¹` on sheaves of commutative rings -/
 

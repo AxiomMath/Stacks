@@ -388,7 +388,7 @@ noncomputable def tensorEnvelopeQuotientEquiv
     (RingHom.ker (imagePushoutToTensor X Y).toRingHom) (by
       rw [Ideal.map_id, RingHom.ker_eq_comap_bot]
       exact Ideal.map_le_iff_le_comap.mp
-        (imagePushoutToTensor X Y).ideal_comp) (tensorEnvelope X Y)).1.trans
+        (imagePushoutToTensor X Y).ideal_comp) (tensorEnvelope X Y)).val.trans
     (RingHom.quotientKerEquivOfSurjective
       (imagePushoutToTensor_surjective X Y))
 
@@ -396,12 +396,12 @@ private lemma envelopeQuotientEquiv_apply_structureMap
     (A : DividedPowerRing.{w}) (J : Ideal A)
     (hJ : A.ideal.map (RingHom.id A) ≤ J)
     (E : DividedPowerEnvelope A (RingHom.id A) J hJ) (a : A) :
-    (envelopeQuotientEquiv (A := A) (RingHom.id A) J hJ E).1
+    (envelopeQuotientEquiv (A := A) (RingHom.id A) J hJ E).val
       (Ideal.Quotient.mk E.object.ideal (E.structureMap a)) =
       Ideal.Quotient.mk J a := by
   have halg := congrArg (fun f : A →+* E.object => f a) E.algebraMap_comp
   change E.algebraMap.toRingHom a = E.structureMap.toRingHom a at halg
-  have hx := (envelopeQuotientEquiv (A := A) (RingHom.id A) J hJ E).2 a
+  have hx := (envelopeQuotientEquiv (A := A) (RingHom.id A) J hJ E).property a
   rwa [halg] at hx
 
 lemma envelopeStructureQuotient_surjective
@@ -411,7 +411,7 @@ lemma envelopeStructureQuotient_surjective
     Function.Surjective
       ((Ideal.Quotient.mk E.object.ideal).comp E.structureMap.toRingHom) := by
   intro z
-  let e := (envelopeQuotientEquiv (A := A) (RingHom.id A) J hJ E).1
+  let e := (envelopeQuotientEquiv (A := A) (RingHom.id A) J hJ E).val
   obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (e z)
   refine ⟨a, e.injective ?_⟩
   change e (Ideal.Quotient.mk E.object.ideal (E.structureMap a)) = e z

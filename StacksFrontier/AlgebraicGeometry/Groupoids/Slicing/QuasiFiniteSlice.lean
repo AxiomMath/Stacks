@@ -245,7 +245,7 @@ private lemma exists_open_with_locallyQuasiFinite
   have hV : RelativeDimensionLE (V.ι ≫ D.h) 0 := by
     intro z
     rw [relativeDimensionLEAt_iff, fiberDimensionAt_openImmersion_comp V.ι D.h z]
-    exact z.2
+    exact z.property
   have hxV : x ∈ V := by
     change topologicalKrullDimAt (D.h.fiber (D.h x)) (D.h.asFiber x) ≤ 0
     rw [hx]
@@ -396,7 +396,7 @@ public theorem exists_affine_slice_locallyQuasiFinite_of_isFiniteTypePoint {S : 
       rw [Scheme.Opens.range_ι]
       change (e₀.hom ≫ π) (Vo.ι z) ∈ V
       rw [congrArg (fun k => k (Vo.ι z)) he₀fst]
-      exact z.2
+      exact z.property
     · rw [Scheme.Opens.range_ι]
       intro hy
       change π y ∈ V at hy

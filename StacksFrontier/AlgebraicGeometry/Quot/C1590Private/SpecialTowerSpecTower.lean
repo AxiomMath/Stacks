@@ -46,7 +46,7 @@ theorem towerLimitProj_zero_surjective (hf : ∀ n, Function.Surjective (f n)) :
 `lim Rₙ → Rₙ`. -/
 theorem towerLimitProj_comp (n : ℕ) :
     (f n).comp (towerLimitProj f (n + 1)) = towerLimitProj f n :=
-  RingHom.ext fun r => r.2 n
+  RingHom.ext fun r => r.property n
 
 /-- If `Ker(Rₘ → R₀)` squares to zero, then every element of it is nilpotent of order two. -/
 private theorem sq_eq_zero_of_toBase_eq_zero (hsq : ∀ n, RingHom.ker (toBase f n) ^ 2 = ⊥)
@@ -60,7 +60,7 @@ theorem isNilpotent_of_towerLimitProj_zero (hsq : ∀ n, RingHom.ker (toBase f n
     {r : limit f} (hr : towerLimitProj f 0 r = 0) : IsNilpotent r := by
   refine ⟨2, Subtype.ext (funext fun m => ?_)⟩
   have hm : toBase f m ((r : ∀ n, R n) m) = 0 :=
-    ((mem_sameBase f).1 (limit_le_sameBase f r.2) m).trans hr
+    ((mem_sameBase f).1 (limit_le_sameBase f r.property) m).trans hr
   exact sq_eq_zero_of_toBase_eq_zero f hsq hm
 
 /-- If every kernel `Ker(Rₙ → R₀)` squares to zero, then every element of the kernel of the

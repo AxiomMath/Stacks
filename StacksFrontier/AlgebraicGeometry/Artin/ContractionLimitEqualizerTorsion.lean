@@ -73,7 +73,7 @@ theorem exists_forall_evalₐ_mem_of_eq_sup_pow {J : ℕ → Ideal A}
       evalₐ I n x = Ideal.Quotient.mk (I ^ n) a := by
   have step : ∀ k (c : J (n + k)), ∃ c' : J (n + k + 1), (c : A) - c' ∈ I ^ (n + k) := by
     intro k c
-    have hc : (c : A) ∈ J (n + k + 1) ⊔ I ^ (n + k) := hJ (n + k) ▸ c.2
+    have hc : (c : A) ∈ J (n + k + 1) ⊔ I ^ (n + k) := hJ (n + k) ▸ c.property
     rw [Submodule.mem_sup] at hc
     obtain ⟨y, hy, z, hz, hyz⟩ := hc
     exact ⟨⟨y, hy⟩, by rwa [← hyz, add_sub_cancel_left]⟩
@@ -86,7 +86,7 @@ theorem exists_forall_evalₐ_mem_of_eq_sup_pow {J : ℕ → Ideal A}
     exact Ideal.pow_le_pow_right (by omega) (hg k))
   refine ⟨mk I A f, fun m => ?_, ?_⟩
   · rw [evalₐ_mk]
-    exact Ideal.mem_map_of_mem _ (antitone_of_eq_sup_pow hJ (by omega : m ≤ n + m) (g m).2)
+    exact Ideal.mem_map_of_mem _ (antitone_of_eq_sup_pow hJ (by omega : m ≤ n + m) (g m).property)
   · rw [evalₐ_mk, Ideal.Quotient.eq]
     have h0 : ∀ d, (g 0 : A) - g d ∈ I ^ n := by
       intro d
@@ -544,8 +544,6 @@ end AffineLine
 
 /-! ### Torsion of the formal functions vanishing on the equalizer -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site needs the higher limit
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ContractionLimitEqualizerTorsion :
@@ -648,7 +646,7 @@ theorem pullback_fst_comp_adicCompletionObjToAffineLine_eq
         (AdicCompletion I Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) M.asIdeal := by
       have := AdicCompletion.isAdicComplete_self I (Ideal.fg_of_isNoetherianRing I)
       exact Ideal.map_le_iff_le_comap.mp
-        ((IsAdicComplete.le_jacobson_bot _).trans (sInf_le ⟨bot_le, hMmax⟩))
+        ((IsAdicComplete.le_jacobson _).trans (Ring.jacobson_le_of_isMaximal M.asIdeal))
     have hmem : (BigFppfOver.toScheme B S hS).map (adicCompletionObjHom B S hS V I) M ∈
         ((BigFppfOver.toScheme B S hS).obj V).zeroLocus
           (I : Set Γ((BigFppfOver.toScheme B S hS).obj V, ⊤)) :=
@@ -692,7 +690,7 @@ theorem pullback_fst_comp_adicCompletionObjToAffineLine_eq
     refine Scheme.Cover.hom_ext ((BigFppfOver.toScheme B S hS).obj Zo).affineCover _ _
       fun i => ?_
     let Ui : BigFppfOver B S hS := BigFppfOver.mk B S hS
-      (B.contains_of_mono (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f i) Zo.left.2)
+      (B.contains_of_mono (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f i) Zo.left.property)
       (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f i ≫ B.inclusion.map Zo.hom)
     let ui : Ui ⟶ Zo :=
       Over.homMk (ObjectProperty.homMk (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f i))
@@ -912,7 +910,7 @@ theorem exists_finset_torsion_iff_of_isProper
     simp only [Jh, Ideal.mem_iInf, Ideal.mem_comap]
     rfl
   obtain ⟨gens, hgens⟩ := (inferInstance : IsNoetherianRing Â).noetherian Jh
-  have hgJ : ∀ g : gens, (g : Â) ∈ Jh := fun g => hgens ▸ Submodule.subset_span g.2
+  have hgJ : ∀ g : gens, (g : Â) ∈ Jh := fun g => hgens ▸ Submodule.subset_span g.property
   -- each generator comes from a torsion element of `A`
   have htors : ∀ g : gens, ∃ a : Γ((BigFppfOver.toScheme B S hS).obj V, ⊤),
       (∃ N, ∀ b ∈ I ^ N, b * a = 0) ∧ algebraMap _ Â a = g := by

@@ -98,7 +98,7 @@ theorem exists_mem_modificationGrading_reesQuotPresentation_eq (d : ℕ)
     (centerGens A f₁ f₂) (centerGens_mem A f₁ f₂) (centerIdeal_eq_span_range A f₁ f₂) d ⟨y, hy⟩
   refine ⟨Ideal.Quotient.mk (relationIdeal A f₁ f₂)
       (p : MvPolynomial (Fin 2) A),
-    AddSubgroup.mem_map_of_mem _ (Iff.mpr (Submodule.mem_toAddSubgroup _) p.2), ?_⟩
+    AddSubgroup.mem_map_of_mem _ (Iff.mpr (Submodule.mem_toAddSubgroup _) p.property), ?_⟩
   rw [reesQuotPresentation_mk]
   exact congrArg Subtype.val hp
 

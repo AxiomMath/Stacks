@@ -21,6 +21,10 @@ colimits.
 * `Stacks.EtaleCohomology.injective_etaleCohomologyRestrictionMap_of_isColimit`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CategoryTheory.Abelian

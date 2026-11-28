@@ -61,12 +61,13 @@ def uliftSectionEquiv (H : Sheaf J AddCommGrpCat.{t}) :
 its sections lifted to the larger universe. -/
 def AbelianTorsor.ulift {H : Sheaf J AddCommGrpCat.{t}} (F : AbelianTorsor H) :
     AbelianTorsor ((uliftSheafFunctor.{s, t} J).obj H) :=
-  ⟨F.1.bridge.{s} (uliftSectionEquiv.{s} H), F.1.bridge_isTorsor (uliftSectionEquiv.{s} H) F.2⟩
+  ⟨F.val.bridge.{s} (uliftSectionEquiv.{s} H),
+      F.val.bridge_isTorsor (uliftSectionEquiv.{s} H) F.property⟩
 
 /-- The difference of two lifted sections of the lifted torsor is the lift of their
 difference. -/
 lemma torsorDifference_ulift {H : Sheaf J AddCommGrpCat.{t}} (F : AbelianTorsor H) (V : Cᵒᵖ)
-    (x y : F.1.presheaf.obj V) :
+    (x y : F.val.presheaf.obj V) :
     torsorDifference _ (F.ulift.{s}) V (ULift.up x) (ULift.up y) =
       ULift.up (torsorDifference H F V x y) :=
   torsorDifference_eq_of_act _ _ V _ _ _
@@ -91,7 +92,7 @@ coboundary of the `t_i`. This is Stacks 0A6G, the injectivity of the group homom
 `Ȟ¹(𝒰, H) → H¹(U, H)` through which the class of a torsor trivial on `𝒰` factors, read after
 lifting the coefficients to a universe containing the site. -/
 theorem exists_nsmul_transitionCochain_eq_of_isOfFinAddOrder (hE : E.sieve₀ ∈ J U)
-    (F : AbelianTorsor (H.over U)) (σ : ∀ i, F.1.presheaf.obj (op (Over.mk (E.f i))))
+    (F : AbelianTorsor (H.over U)) (σ : ∀ i, F.val.presheaf.obj (op (Over.mk (E.f i))))
     (hF : IsOfFinAddOrder (torsorIsoClassesEquivH1.{h} (H.over U)
       (Quotient.mk (torsorSetoid (H.over U)) F))) :
     ∃ n : ℕ, n ≠ 0 ∧ ∃ τ : ∀ i, H.obj.obj (op (E.X i)), ∀ k : Fin 2 → E.I₀,
@@ -116,8 +117,8 @@ theorem exists_nsmul_transitionCochain_eq_of_isOfFinAddOrder (hE : E.sieve₀ �
     hasExt_of_enoughInjectives _
   let H' : Sheaf J AddCommGrpCat.{max t u v w} := (uliftSheafFunctor.{max u v w, t} J).obj H
   let F' : AbelianTorsor (H'.over U) := F.ulift.{max u v w}
-  let σ' : ∀ i, F'.1.presheaf.obj (op (Over.mk (E.f i))) := fun i ↦ ULift.up (σ i)
-  have hσ' : ∀ i, Nonempty (F'.1.presheaf.obj (op (Over.mk (E.f i)))) := fun i ↦ ⟨σ' i⟩
+  let σ' : ∀ i, F'.val.presheaf.obj (op (Over.mk (E.f i))) := fun i ↦ ULift.up (σ i)
+  have hσ' : ∀ i, Nonempty (F'.val.presheaf.obj (op (Over.mk (E.f i)))) := fun i ↦ ⟨σ' i⟩
   -- The class of the lifted torsor is the image of the class of `F` under the lift of `H¹`.
   have hlift := sheafHOneAddEquiv_torsorClass.{h, max t u v w, max u v w, t, v, max u v}
     (J.over U) (H.over U) F F' (𝟙 _) (fun _ ↦ Function.bijective_id) (fun _ _ _ ↦ rfl)
@@ -151,13 +152,13 @@ form valid over every object of `C/U` with two morphisms to members of the cover
 are `n ≠ 0` and sections `t_i` of `H` over the members with
 `n · (b^* s_j - a^* s_i) = b^* t_j - a^* t_i` for all `a : W ⟶ U_i`, `b : W ⟶ U_j` over `U`. -/
 theorem exists_nsmul_torsorDifference_eq_of_isOfFinAddOrder (hE : E.sieve₀ ∈ J U)
-    (F : AbelianTorsor (H.over U)) (σ : ∀ i, F.1.presheaf.obj (op (Over.mk (E.f i))))
+    (F : AbelianTorsor (H.over U)) (σ : ∀ i, F.val.presheaf.obj (op (Over.mk (E.f i))))
     (hF : IsOfFinAddOrder (torsorIsoClassesEquivH1.{h} (H.over U)
       (Quotient.mk (torsorSetoid (H.over U)) F))) :
     ∃ n : ℕ, n ≠ 0 ∧ ∃ τ : ∀ i, H.obj.obj (op (E.X i)), ∀ ⦃W : Over U⦄ ⦃i j : E.I₀⦄
       (a : W ⟶ Over.mk (E.f i)) (b : W ⟶ Over.mk (E.f j)),
-      n • torsorDifference (H.over U) F (op W) (F.1.presheaf.map b.op (σ j))
-          (F.1.presheaf.map a.op (σ i)) =
+      n • torsorDifference (H.over U) F (op W) (F.val.presheaf.map b.op (σ j))
+          (F.val.presheaf.map a.op (σ i)) =
         H.obj.map b.left.op (τ j) - H.obj.map a.left.op (τ i) := by
   obtain ⟨n, hn, τ, hτ⟩ := exists_nsmul_transitionCochain_eq_of_isOfFinAddOrder E H hE F σ hF
   refine ⟨n, hn, τ, fun W i j a b ↦ ?_⟩

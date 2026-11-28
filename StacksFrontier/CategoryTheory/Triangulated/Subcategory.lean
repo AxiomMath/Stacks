@@ -136,37 +136,37 @@ def homSubgroup (X Y : S.Carrier) : AddSubgroup (X.obj ⟶ Y.obj) where
 instance : Category.{v} S.Carrier where
   Hom X Y := S.homSubgroup X Y
   id X := ⟨𝟙 X.obj, S.id_mem X.property⟩
-  comp f g := ⟨f.1 ≫ g.1, S.comp_mem f.2 g.2⟩
-  id_comp f := Subtype.ext (id_comp f.1)
-  comp_id f := Subtype.ext (comp_id f.1)
-  assoc f g h := Subtype.ext (assoc f.1 g.1 h.1)
+  comp f g := ⟨f.val ≫ g.val, S.comp_mem f.property g.property⟩
+  id_comp f := Subtype.ext (id_comp f.val)
+  comp_id f := Subtype.ext (comp_id f.val)
+  assoc f g h := Subtype.ext (assoc f.val g.val h.val)
 
 variable {S}
 
 @[ext]
-lemma hom_ext {X Y : S.Carrier} {f g : X ⟶ Y} (h : f.1 = g.1) : f = g := Subtype.ext h
+lemma hom_ext {X Y : S.Carrier} {f g : X ⟶ Y} (h : f.val = g.val) : f = g := Subtype.ext h
 
 @[simp]
-lemma id_val (X : S.Carrier) : (𝟙 X : X ⟶ X).1 = 𝟙 X.obj := rfl
+lemma id_val (X : S.Carrier) : (𝟙 X : X ⟶ X).val = 𝟙 X.obj := rfl
 
 @[simp]
-lemma comp_val {X Y Z : S.Carrier} (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g).1 = f.1 ≫ g.1 := rfl
+lemma comp_val {X Y Z : S.Carrier} (f : X ⟶ Y) (g : Y ⟶ Z) : (f ≫ g).val = f.val ≫ g.val := rfl
 
 variable (S)
 
 instance : Preadditive S.Carrier where
   homGroup X Y := inferInstanceAs (AddCommGroup (S.homSubgroup X Y))
-  add_comp _ _ _ f f' g := Subtype.ext (add_comp _ _ _ f.1 f'.1 g.1)
-  comp_add _ _ _ f g g' := Subtype.ext (comp_add _ _ _ f.1 g.1 g'.1)
+  add_comp _ _ _ f f' g := Subtype.ext (add_comp _ _ _ f.val f'.val g.val)
+  comp_add _ _ _ f g g' := Subtype.ext (comp_add _ _ _ f.val g.val g'.val)
 
 @[simp]
-lemma zero_val {X Y : S.Carrier} : (0 : X ⟶ Y).1 = 0 := rfl
+lemma zero_val {X Y : S.Carrier} : (0 : X ⟶ Y).val = 0 := rfl
 
 /-- The inclusion functor of the subcategory `S` into `D`. -/
 @[simps]
 def ι : S.Carrier ⥤ D where
   obj X := X.obj
-  map f := f.1
+  map f := f.val
 
 instance : S.ι.Faithful where
   map_injective h := Subtype.ext h
@@ -209,9 +209,9 @@ preserves `S` on objects and on morphisms. -/
 def restrict (F : D ⥤ D) (hobj : ∀ {X : D}, S.obj X → S.obj (F.obj X))
     (hhom : ∀ {X Y : D} {f : X ⟶ Y}, S.hom f → S.hom (F.map f)) : S.Carrier ⥤ S.Carrier where
   obj X := ⟨F.obj X.obj, hobj X.property⟩
-  map f := ⟨F.map f.1, hhom f.2⟩
+  map f := ⟨F.map f.val, hhom f.property⟩
   map_id X := hom_ext (F.map_id X.obj)
-  map_comp f g := hom_ext (F.map_comp f.1 g.1)
+  map_comp f g := hom_ext (F.map_comp f.val g.val)
 
 variable [HasShift D ℤ]
 
@@ -332,8 +332,8 @@ instance : (top.restrict (shiftFunctor D (1 : ℤ)) (fun _ => trivial)
     (fun _ => trivial)).IsEquivalence where
   faithful.map_injective {X Y} f g h :=
     hom_ext ((shiftFunctor D (1 : ℤ)).map_injective (congrArg Subtype.val h))
-  full.map_surjective {X Y} f := ⟨⟨(shiftFunctor D (1 : ℤ)).preimage f.1, trivial⟩,
-    hom_ext ((shiftFunctor D (1 : ℤ)).map_preimage f.1)⟩
+  full.map_surjective {X Y} f := ⟨⟨(shiftFunctor D (1 : ℤ)).preimage f.val, trivial⟩,
+    hom_ext ((shiftFunctor D (1 : ℤ)).map_preimage f.val)⟩
   essSurj.mem_essImage Y := by
     let e := (shiftFunctorCompIsoId D (-1 : ℤ) 1 (by omega)).app Y.obj
     exact ⟨⟨Y.obj⟦(-1 : ℤ)⟧, trivial⟩, ⟨⟨e.hom, trivial⟩, ⟨e.inv, trivial⟩,

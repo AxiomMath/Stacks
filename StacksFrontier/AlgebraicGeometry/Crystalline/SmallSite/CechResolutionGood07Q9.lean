@@ -90,6 +90,13 @@ identifies its total complex with that of the unflipped double complex.
 * [Stacks Project, Tag 070E](https://stacks.math.columbia.edu/tag/070E)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicTopology Opposite Simplicial
@@ -138,7 +145,7 @@ theorem exact_resolutionAugmentation {G : Sheaf (smallTopology S) AddCommGrpCat.
   refine ⟨?_, by unfold resolutionAugmentation; infer_instance⟩
   refine (ShortComplex.exact_iff_of_iso ?_).1 h
   exact ShortComplex.isoMk (HomologicalComplex.singleObjXSelf (ComplexShape.up ℕ) 0 G)
-    (Iso.refl _) (Iso.refl _) (by simp [resolutionAugmentation]; rfl) (by simp)
+    (Iso.refl _) (Iso.refl _) (by simp [resolutionAugmentation]) (by simp)
 
 /-- The sections over an object preserve finite limits. -/
 instance (A : CrystallineThickening S) : PreservesFiniteLimits (sectionsFunctorOver S A) :=

@@ -236,10 +236,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 smooth object of `𝒳`: the 1-morphism it names is 2-isomorphic to that composite. -/
 theorem smoothObject_of_isHomLift_of_isRelativelySmooth (𝒳 : AlgebraicStacks.{u, w} B S hS)
     {U U' : BigFppfOver B S hS} (x : 𝒳.val.val.p.Fiber U) (x' : 𝒳.val.val.p.Fiber U')
-    (g : U' ⟶ U) (ρ : x'.1 ⟶ x.1) (hρ : 𝒳.val.val.p.IsHomLift g ρ)
+    (g : U' ⟶ U) (ρ : x'.val ⟶ x.val) (hρ : 𝒳.val.val.p.IsHomLift g ρ)
     (h : IsRelativelySmooth B S hS
       (schemeFibredCategoryMap B S hS g ≫ objectMorphism B S hS 𝒳.val x)) :
-    smoothObject.{u, w} B S hS 𝒳 x'.1 := by
+    smoothObject.{u, w} B S hS 𝒳 x'.val := by
   obtain ⟨e⟩ := nonempty_objectMorphism_iso_of_isHomLift B S hS 𝒳.val x x' g ρ hρ
   obtain ⟨y, rfl⟩ := x'
   exact isSmooth_of_isRelativelySmooth B S hS _
@@ -279,14 +279,14 @@ theorem exists_smoothObject_hom_of_isVersalAt (D : VersalSituation.{u, w})
   let c := Functor.TwoYoneda.choiceOfPullbacks D.𝒳.val.val.p D.𝒳.val.isFiberedInGroupoids
   let xf : D.𝒳.val.val.p.Fiber (D.𝒳.val.val.p.obj x) := Functor.Fiber.mk (a := x) rfl
   have hρ : D.𝒳.val.val.p.IsHomLift g (c.map g xf) := (c.isStronglyCartesian g xf).toIsHomLift
-  refine ⟨(c.obj g xf).1, c.map g xf,
+  refine ⟨(c.obj g xf).val, c.map g xf,
     smoothObject_of_isHomLift_of_isRelativelySmooth D.B D.S D.hS D.𝒳 xf (c.obj g xf) g
       (c.map g xf) hρ hsm, ?_⟩
-  have hmap : D.𝒳.val.val.p.map (c.map g xf) = eqToHom (c.obj g xf).2 ≫ g := by
+  have hmap : D.𝒳.val.val.p.map (c.map g xf) = eqToHom (c.obj g xf).property ≫ g := by
     refine (IsHomLift.fac' D.𝒳.val.val.p g (c.map g xf)).trans ?_
     congr 1
   obtain ⟨hoi, hr⟩ := isOpenImmersion_and_range_post_eqToHom_openSubHom D.B D.S D.hS
-    (D.𝒳.val.val.p.obj x) V (c.obj g xf).2 _ hmap
+    (D.𝒳.val.val.p.obj x) V (c.obj g xf).property _ hmap
   exact ⟨hoi, hr ▸ hu⟩
 
 /-- **Lifting an arrow of `𝒳` through an arrow over a factorization.** In a category fibred in
@@ -549,15 +549,15 @@ private theorem exists_isVersalAt_hom_schemeMap_eq_of_realization (D : VersalSit
       (isLimitPreservingOnObjects_structureMorphism D) (D.S.fromSpecStalk _) rfl hΛ hversal
   subst hx
   have := hlft
-  have : IsLocallyNoetherian ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj xU.1).left :=
+  have : IsLocallyNoetherian ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj xU.val).left :=
     LocallyOfFiniteType.isLocallyNoetherian
-      ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj xU.1).hom
+      ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj xU.val).hom
   -- the restriction arrow of `x` to the completion, read on schemes
   have hxR := congrArg (Over.post D.B.inclusion).obj
     (Deformation.Artin.chosenBase_eq D.B D.S D.hS D.𝒳.val.val.p xR.obj)
   have hr : Deformation.Artin.schemeMap (D.𝒳.val.val.p ⋙ Over.post D.B.inclusion) hxR rfl r =
       Spec.map (CommRingCat.ofHom eR.toRingHom) ≫
-        ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj xU.1).left.fromSpecCompletedLocalRing
+        ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj xU.val).left.fromSpecCompletedLocalRing
           u₀ := by
     rw [schemeMap_post_eq_left_hom
       (Deformation.Artin.chosenBase_eq D.B D.S D.hS D.𝒳.val.val.p xR.obj) r]
@@ -571,10 +571,11 @@ private theorem exists_isVersalAt_hom_schemeMap_eq_of_realization (D : VersalSit
   have := hff.2
   let L := (Functor.FullyFaithful.ofFullyFaithful
     (Deformation.Artin.approximationFunctor D.B D.S D.hS D.𝒳.val.val.p hp)).preimageIso (I ≪≫ e)
-  refine ⟨xU.1, hlft, inferInstance, u₀, hu₀, hvers, xR.obj.1,
+  refine ⟨xU.val, hlft, inferInstance, u₀, hu₀, hvers, xR.obj.obj,
     (Deformation.Artin.chosenBase D.B D.S D.hS D.𝒳.val.val.p xR.obj).R, inferInstance,
-    (Deformation.Artin.chosenBase D.B D.S D.hS D.𝒳.val.val.p xR.obj).toS, hxR, L.hom.1.1, r, eR,
-    ⟨L.inv.1.1, congrArg (fun f => f.1.1) L.hom_inv_id, congrArg (fun f => f.1.1) L.inv_hom_id⟩,
+    (Deformation.Artin.chosenBase D.B D.S D.hS D.𝒳.val.val.p xR.obj).toS, hxR, L.hom.hom.hom, r, eR,
+    ⟨L.inv.hom.hom, congrArg (fun f => f.hom.hom) L.hom_inv_id,
+        congrArg (fun f => f.hom.hom) L.inv_hom_id⟩,
     hr⟩
 
 /-- **Shrinking a versal chart to a smooth one, compatibly with a completion.** If `x` is versal

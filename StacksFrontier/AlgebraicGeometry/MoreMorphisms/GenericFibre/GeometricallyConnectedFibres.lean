@@ -384,16 +384,16 @@ private theorem generic_component_intersection_path
     (η : Y) [GeometricallyConnected (f.fiberToSpecResidueField η)]
     (C D : irreducibleComponents (f.fiber η)) :
     Relation.ReflTransGen (fun C D : irreducibleComponents (f.fiber η) =>
-      (C.1 ∩ D.1).Nonempty) C D := by
+      (C.val ∩ D.val).Nonempty) C D := by
   have hfin : (irreducibleComponents (f.fiber η)).Finite :=
     generic_fiber_irreducibleComponents_finite f η
   let : Finite (irreducibleComponents (f.fiber η)) := hfin.to_subtype
   have : ConnectedSpace (f.fiber η) :=
     GeometricallyConnected.connectedSpace_of_subsingleton (f.fiberToSpecResidueField η)
   apply intersection_path_of_finite_closed_cover
-    (fun C : irreducibleComponents (f.fiber η) => C.1)
+    (fun C : irreducibleComponents (f.fiber η) => C.val)
   · intro C
-    exact isClosed_of_mem_irreducibleComponents C.1 C.2
+    exact isClosed_of_mem_irreducibleComponents C.val C.property
   · ext x
     constructor
     · intro _
@@ -404,21 +404,21 @@ private theorem generic_component_intersection_path
         exact Set.mem_univ x
       rcases Set.mem_sUnion.mp hx with ⟨S, hS, hxS⟩
       exact Set.mem_iUnion.mpr ⟨⟨S, hS⟩, hxS⟩
-  · exact C.2.1.nonempty
-  · exact D.2.1.nonempty
+  · exact C.property.1.nonempty
+  · exact D.property.1.nonempty
 
 private noncomputable def genericComponentClosureIdeal
     {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y)
     (C : irreducibleComponents (f.fiber η)) : X.IdealSheafData :=
   (Scheme.IdealSheafData.vanishingIdeal
-    ⟨C.1, isClosed_of_mem_irreducibleComponents C.1 C.2⟩).map (f.fiberι η)
+    ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩).map (f.fiberι η)
 
 /-- A point of `X` lies in the support of the closure ideal of a component `C` exactly when it lies
 in the closure of the image of `C`. -/
 private theorem mem_support_genericComponentClosureIdeal_iff
     {X Y : Scheme.{u}} (f : X ⟶ Y) (η : Y) (C : irreducibleComponents (f.fiber η)) (x : X) :
     x ∈ (genericComponentClosureIdeal f η C).support ↔
-      x ∈ closure (f.fiberι η '' (C.1 : Set (f.fiber η))) := by
+      x ∈ closure (f.fiberι η '' (C.val : Set (f.fiber η))) := by
   rw [genericComponentClosureIdeal]
   show x ∈ ((Scheme.IdealSheafData.vanishingIdeal _).map (f.fiberι η)).support ↔ _
   rw [Scheme.IdealSheafData.support_map]
@@ -430,14 +430,14 @@ private theorem genericComponentClosure_fiber_geometricallyIrreducible
     (C : irreducibleComponents (f.fiber η))
     (hC : GeometricallyIrreducible
       ((Scheme.IdealSheafData.vanishingIdeal
-        ⟨C.1, isClosed_of_mem_irreducibleComponents C.1 C.2⟩).subschemeι ≫
+        ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩).subschemeι ≫
         f.fiberToSpecResidueField η)) :
     GeometricallyIrreducible
       (((genericComponentClosureIdeal f η C).subschemeι ≫ f).fiberToSpecResidueField η) := by
   simpa [genericComponentClosureIdeal] using
     geomIrred_closure_subscheme_fiber f η
       (Scheme.IdealSheafData.vanishingIdeal
-        ⟨C.1, isClosed_of_mem_irreducibleComponents C.1 C.2⟩) hC
+        ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩) hC
 
 private theorem exists_open_genericComponentClosure_geometricallyIrreducible
     (H : GeometricallyIrreducibleAfterShrinking.{u})
@@ -447,7 +447,7 @@ private theorem exists_open_genericComponentClosure_geometricallyIrreducible
     (C : irreducibleComponents (f.fiber η))
     (hC : GeometricallyIrreducible
       ((Scheme.IdealSheafData.vanishingIdeal
-        ⟨C.1, isClosed_of_mem_irreducibleComponents C.1 C.2⟩).subschemeι ≫
+        ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩).subschemeι ≫
         f.fiberToSpecResidueField η)) :
     ∃ V : Y.Opens, Nonempty V ∧
       GeometricallyIrreducible
@@ -465,7 +465,7 @@ private theorem exists_open_fiber_covered_by_genericComponentClosures
       ∀ y : Y, y ∈ V → ∀ x : f.fiber y,
         ∃ C : irreducibleComponents (f.fiber η),
           f.fiberι y x ∈ (genericComponentClosureIdeal f η C).support := by
-  let Z : irreducibleComponents (f.fiber η) → Set (f.fiber η) := fun C => C.1
+  let Z : irreducibleComponents (f.fiber η) → Set (f.fiber η) := fun C => C.val
   have hcover : ∀ x : f.fiber η, ∃ C, x ∈ Z C := by
     intro x
     have hx : x ∈ ⋃₀ irreducibleComponents (f.fiber η) := by
@@ -485,7 +485,7 @@ private theorem exists_open_fiber_covered_by_genericComponentClosures
 /-- A generic point of the whole space lies in every nonempty open subset. -/
 private theorem mem_opens_of_isGenericPoint_univ {Y : Type*} [TopologicalSpace Y] {η : Y}
     (hη : IsGenericPoint η Set.univ) (U : Opens Y) (hU : Nonempty U) : η ∈ U :=
-  (hη.mem_open_set_iff U.2).2 (by obtain ⟨y, hy⟩ := hU; exact ⟨y, Set.mem_univ y, hy⟩)
+  (hη.mem_open_set_iff U.is_open').2 (by obtain ⟨y, hy⟩ := hU; exact ⟨y, Set.mem_univ y, hy⟩)
 
 private theorem exists_open_range_near_generic_point_of_nonempty_fiber
     {Z Y : Scheme.{u}} (q : Z ⟶ Y) [IsReduced Y]
@@ -506,7 +506,7 @@ private theorem exists_open_range_near_generic_point_of_nonempty_fiber
   let : AlgebraicGeometry.UniversallyOpen qU :=
     AlgebraicGeometry.UniversallyOpen.of_flat qU
   have hopen : IsOpenMap qU.base := qU.isOpenMap
-  have hUopen : IsOpen (U : Set Y) := U.2
+  have hUopen : IsOpen (U : Set Y) := U.is_open'
   have : Nonempty Y := ⟨η⟩
   have hU : η ∈ U := mem_opens_of_isGenericPoint_univ hη U hUdense.nonempty.to_subtype
   obtain ⟨x⟩ := hηq
@@ -526,9 +526,9 @@ private theorem exists_open_range_near_generic_point_of_nonempty_fiber
   · intro y hy
     obtain ⟨yU, hyU', hy⟩ := hy
     obtain ⟨xU, hxU⟩ := hyU'
-    refine ⟨xU.1, ?_⟩
+    refine ⟨xU.val, ?_⟩
     have hqU : qU.base xU = yU := hxU
-    have hval : (qU xU).1 = q xU.1 := by
+    have hval : (qU xU).val = q xU.val := by
       simpa [qU] using
         (Scheme.Hom.coe_resLE_apply (f := q) (U := U)
           (V := q ⁻¹ᵁ U) (e := le_rfl) xU)
@@ -539,13 +539,13 @@ private theorem exists_open_intersection_closure_fiber_nonempty
     [LocallyOfFiniteType f] [QuasiCompact f]
     (η : Y) (hη : IsGenericPoint η Set.univ)
     (C D : irreducibleComponents (f.fiber η))
-    (hCD : (C.1 ∩ D.1).Nonempty) :
+    (hCD : (C.val ∩ D.val).Nonempty) :
     ∃ V : Y.Opens, Nonempty V ∧ ∀ y : Y, y ∈ V →
       Nonempty ((((genericComponentClosureIdeal f η C ⊔
         genericComponentClosureIdeal f η D).subschemeι ≫ f).fiber y)) := by
   let K := genericComponentClosureIdeal f η C ⊔ genericComponentClosureIdeal f η D
   let q := K.subschemeι ≫ f
-  have hmem (E : irreducibleComponents (f.fiber η)) (hE : Classical.choose hCD ∈ E.1) :
+  have hmem (E : irreducibleComponents (f.fiber η)) (hE : Classical.choose hCD ∈ E.val) :
       f.fiberι η (Classical.choose hCD) ∈ (genericComponentClosureIdeal f η E).support :=
     (mem_support_genericComponentClosureIdeal_iff f η E _).2 (subset_closure ⟨_, hE, rfl⟩)
   have hw : f.fiberι η (Classical.choose hCD) ∈ K.support := by
@@ -579,7 +579,7 @@ private theorem exists_open_geometricallyConnected_restrict_of_geometricComponen
     (hcomponents : ∀ C : irreducibleComponents (f.fiber η),
       GeometricallyIrreducible
         ((Scheme.IdealSheafData.vanishingIdeal
-          ⟨C.1, isClosed_of_mem_irreducibleComponents C.1 C.2⟩).subschemeι ≫
+          ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩).subschemeι ≫
             f.fiberToSpecResidueField η)) :
     ∃ V : Y.Opens, Nonempty V ∧ GeometricallyConnected (f ∣_ V) := by
   classical
@@ -603,19 +603,19 @@ private theorem exists_open_geometricallyConnected_restrict_of_geometricComponen
   have hWGI (C : Cs) : GeometricallyIrreducible
       (((genericComponentClosureIdeal f η C).subschemeι ≫ f) ∣_ WGI C) :=
     (Classical.choose_spec (hGIexists C)).2
-  have hEdgeExists (C D : Cs) (hCD : (C.1 ∩ D.1).Nonempty) :
+  have hEdgeExists (C D : Cs) (hCD : (C.val ∩ D.val).Nonempty) :
       ∃ W : Y.Opens, Nonempty W ∧
         ∀ y : Y, y ∈ W →
           Nonempty ((((genericComponentClosureIdeal f η C ⊔
             genericComponentClosureIdeal f η D).subschemeι ≫ f).fiber y)) :=
     exists_open_intersection_closure_fiber_nonempty f η hη C D hCD
   let WEdge : Cs → Cs → Y.Opens := fun C D =>
-    if hCD : (C.1 ∩ D.1).Nonempty then Classical.choose (hEdgeExists C D hCD) else ⊤
+    if hCD : (C.val ∩ D.val).Nonempty then Classical.choose (hEdgeExists C D hCD) else ⊤
   have hWEdgenet (C D : Cs) : Nonempty (WEdge C D) := by
-    by_cases hCD : (C.1 ∩ D.1).Nonempty
+    by_cases hCD : (C.val ∩ D.val).Nonempty
     · simpa [WEdge, hCD] using (Classical.choose_spec (hEdgeExists C D hCD)).1
     · simp [WEdge, hCD]
-  have hWEdge (C D : Cs) (hCD : (C.1 ∩ D.1).Nonempty) (y : Y) (hy : y ∈ WEdge C D) :
+  have hWEdge (C D : Cs) (hCD : (C.val ∩ D.val).Nonempty) (y : Y) (hy : y ∈ WEdge C D) :
       Nonempty ((((genericComponentClosureIdeal f η C ⊔
         genericComponentClosureIdeal f η D).subschemeι ≫ f).fiber y)) := by
     have hy' : y ∈ Classical.choose (hEdgeExists C D hCD) := by
@@ -679,7 +679,7 @@ private theorem exists_open_geometricallyConnected_restrict_of_geometricComponen
         (J C).subschemeι.base (J C).subschemeι.continuous.continuousOn
       simpa [s, Scheme.IdealSheafData.range_subschemeι] using h
     exact hirr.2.isPreconnected
-  have hEdgeLift (C D : Cs) (hCD : (C.1 ∩ D.1).Nonempty) :
+  have hEdgeLift (C D : Cs) (hCD : (C.val ∩ D.val).Nonempty) :
       (s C ∩ s D).Nonempty := by
     obtain ⟨w⟩ := hWEdge C D hCD y (hyParts.2.2.2 C D)
     let KCD := genericComponentClosureIdeal f η C ⊔ genericComponentClosureIdeal f η D
@@ -767,7 +767,7 @@ private theorem isReduced_of_finite_etale_over_integral
       let V := Classical.choose (Y.local_affine i)
       let e := Classical.choice
         (Classical.choose_spec (Classical.choose_spec (Y.local_affine i)))
-      exact ⟨e.hom.base ⟨i, V.2⟩⟩
+      exact ⟨e.hom.base ⟨i, V.property⟩⟩
     have : IrreducibleSpace U := (Y.affineCover.f i).isOpenEmbedding.irreducibleSpace
     have : IsIntegral U := isIntegral_of_irreducibleSpace_of_isReduced U
     have : IsAffine U := Scheme.isAffine_affineCover Y i
@@ -848,7 +848,7 @@ public theorem exists_open_geometricallyConnected_restrict
     exact ⟨⟨y, hy⟩⟩
   have : IrreducibleSpace V₀.toScheme := by
     change IrreducibleSpace (V₀ : Set Y₀)
-    exact V₀.2.isOpenEmbedding_subtypeVal.irreducibleSpace
+    exact V₀.is_open'.isOpenEmbedding_subtypeVal.irreducibleSpace
   let : IsFinite g := hgFinite
   let : Etale g := hgEtale
   let : IsReduced Y' := isReduced_of_finite_etale_over_integral g
@@ -900,7 +900,7 @@ public theorem exists_open_geometricallyConnected_restrict
   have hcomponents : ∀ C : irreducibleComponents (f'.fiber η'),
       GeometricallyIrreducible
         ((Scheme.IdealSheafData.vanishingIdeal
-          ⟨C.1, isClosed_of_mem_irreducibleComponents C.1 C.2⟩).subschemeι ≫
+          ⟨C.val, isClosed_of_mem_irreducibleComponents C.val C.property⟩).subschemeι ≫
             f'.fiberToSpecResidueField η') := by
     intro C
     exact hgeneric η' hη' C
@@ -913,7 +913,7 @@ public theorem exists_open_geometricallyConnected_restrict
     let : Etale g := hgEtale
     exact IsOpenMap.comp (f := g) (g := V₀.ι)
       V₀.ι.isOpenMap (Scheme.Hom.isOpenMap g)
-  let U₀ : Y₀.Opens := ⟨k.base '' (W : Set Y'), hkOpen _ W.2⟩
+  let U₀ : Y₀.Opens := ⟨k.base '' (W : Set Y'), hkOpen _ W.is_open'⟩
   have hU₀ne : Nonempty U₀ := by
     obtain ⟨z, hz⟩ := hWne
     exact ⟨⟨k z, ⟨z, hz, rfl⟩⟩⟩
@@ -934,7 +934,7 @@ public theorem exists_open_geometricallyConnected_restrict
           numGeometricConnectedComponents f₀ (k z) := by rw [hpoint]
       _ = numGeometricConnectedComponents f' z := hbase.symm
       _ = 1 := hcntz
-  let V : Y.Opens := ⟨r.base '' (U₀ : Set Y₀), hrHomeo.isOpenMap _ U₀.2⟩
+  let V : Y.Opens := ⟨r.base '' (U₀ : Set Y₀), hrHomeo.isOpenMap _ U₀.is_open'⟩
   refine ⟨V, ?_, ?_⟩
   · obtain ⟨y, hy⟩ := hU₀ne
     exact ⟨⟨r y, ⟨y, hy, rfl⟩⟩⟩

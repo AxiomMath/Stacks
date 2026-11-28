@@ -66,8 +66,6 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 attribute [local instance] HasDerivedCategory.standard
 
 -- `CategoryTheory.Functor.rightAcyclic` mentions `HasRightDerivedFunctor`; the cheap instance

@@ -40,16 +40,15 @@ on the model of the small étale site of `X`.
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
-  AlgebraicGeometry.Space.modelHasSheafifyULift
-  AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 namespace AlgebraicGeometry.ProperFlatSpaceOfScheme
 

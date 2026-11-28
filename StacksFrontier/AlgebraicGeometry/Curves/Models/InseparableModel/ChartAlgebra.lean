@@ -115,10 +115,10 @@ private theorem chartX_ne_zero (c : Fin 3) : chartX c ≠ 0 := by
   fin_cases c
   · simpa [chartX] using π_ne_zero
   · intro h
-    have := congrArg (coeff · 2) h
+    have := congrArg (fun p : R[X] ↦ p.coeff 2) h
     simp [chartX] at this
   · intro h
-    have := congrArg (coeff · 0) h
+    have := congrArg (fun p : R[X] ↦ p.coeff 0) h
     simp [chartX, coeff_C] at this
 
 private theorem isRelPrime_chartX_chartY (c : Fin 3) : IsRelPrime (chartX c) (chartY c) := by

@@ -54,7 +54,7 @@ universe u
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.1 Y.1 f.hom)
+  {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (d : ChartDiagram B S hS X.obj Y.obj f.hom)
 
 /-- The algebra structure `R → A` of a diagram of charts. -/
 abbrev chartDiagramAlgebraInst :
@@ -243,7 +243,8 @@ theorem chartH1Tensor_restrict {U₁ U₂ : Over d.U} (g : U₂ ⟶ U₁)
 
 section Stalk
 
-variable {x : GeometricPoint B S hS X.1} (p : (etaleSitePoint B S hS X.1 x X.2).fiber.obj d.U)
+variable {x : GeometricPoint B S hS X.obj} (p : (etaleSitePoint B S hS X.obj x
+    X.property).fiber.obj d.U)
 
 /-- The structure map `f⁻¹𝒪_Y ⟶ 𝒪_X`, restricted to the localized site. -/
 abbrev chartSharp : chartBasePresheaf B S hS f d ⟶ chartStructurePresheaf B S hS f d :=
@@ -295,7 +296,7 @@ abbrev chartToTop (U : Over d.U) : U ⟶ Over.mk (𝟙 d.U) :=
 theorem chartStalkPoint_map_toTop (U : Over d.U) (q : (chartStalkPoint B S hS f d p).fiber.obj U) :
     (chartStalkPoint B S hS f d p).fiber.map (chartToTop B S hS f d U) q =
       chartStalkPointTop B S hS f d p :=
-  Subtype.ext ((FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).1 q.2)
+  Subtype.ext ((FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).1 q.property)
 
 /-- The germ of a restriction from `V` is the germ at `V`. -/
 theorem toPresheafFiber_chartDiagramRestrictO (U : Over d.U)
@@ -408,8 +409,8 @@ theorem chartGermH1_chartH1Tensor (U : Over d.U) (q : (chartStalkPoint B S hS f 
 
 /-- **Stacks 0D08 at the point: the base change map is bijective.** -/
 theorem chartStalkH1BaseChange_bijective
-    (hU : IsAffine ((SmallEtale.toOver B S hS X.1 ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-    (hW : IsAffine ((SmallEtale.toOver B S hS Y.1 ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
+    (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+    (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V)) :
     Function.Bijective (chartStalkH1BaseChange B S hS f d p) := by
   let := chartDiagramAlgebraInst B S hS f d
   let := (chartStalkGerm B S hS f d p).toAlgebra
@@ -487,12 +488,12 @@ end Stalk
 `U` over `V` through which every lift of every geometric point into `U` factors is a covering
 sieve of the small étale site localized at `V`. -/
 theorem mem_over_of_forall_geometricFiber (U : Over d.U) (T : Sieve U)
-    (hT : ∀ (x : GeometricPoint B S hS X.1)
-      (p : (etaleSitePoint B S hS X.1 x X.2).fiber.obj U.left),
+    (hT : ∀ (x : GeometricPoint B S hS X.obj)
+      (p : (etaleSitePoint B S hS X.obj x X.property).fiber.obj U.left),
       ∃ (U' : Over d.U) (g : U' ⟶ U), T g ∧
-        ∃ q : (etaleSitePoint B S hS X.1 x X.2).fiber.obj U'.left,
-          (etaleSitePoint B S hS X.1 x X.2).fiber.map g.left q = p) :
-    T ∈ (SmallEtale.topology B S hS X.1).over d.U U := by
+        ∃ q : (etaleSitePoint B S hS X.obj x X.property).fiber.obj U'.left,
+          (etaleSitePoint B S hS X.obj x X.property).fiber.map g.left q = p) :
+    T ∈ (SmallEtale.topology B S hS X.obj).over d.U U := by
   rw [GrothendieckTopology.mem_over_iff]
   refine mem_topology_of_forall_geometricFiber B S hS X U.left _ fun x p => ?_
   obtain ⟨U', g, hg, q, hq⟩ := hT x p
@@ -506,14 +507,14 @@ theorem mem_over_of_forall_geometricFiber (U : Over d.U) (T : Sieve U)
   exact T.downward_closed hg _
 
 /-- The lift of a geometric point into a chart over `V`, as a lift for the localized point. -/
-def chartFiberLift (U : Over d.U) {x : GeometricPoint B S hS X.1}
-    (p : (etaleSitePoint B S hS X.1 x X.2).fiber.obj U.left) :
+def chartFiberLift (U : Over d.U) {x : GeometricPoint B S hS X.obj}
+    (p : (etaleSitePoint B S hS X.obj x X.property).fiber.obj U.left) :
     (chartStalkPoint B S hS f d
-      ((etaleSitePoint B S hS X.1 x X.2).fiber.map U.hom p)).fiber.obj U :=
+      ((etaleSitePoint B S hS X.obj x X.property).fiber.map U.hom p)).fiber.obj U :=
   ⟨p, (FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).2 rfl⟩
 
-variable (hU : IsAffine ((SmallEtale.toOver B S hS X.1 ⋙ BigFppfOver.toScheme B S hS).obj d.U))
-  (hW : IsAffine ((SmallEtale.toOver B S hS Y.1 ⋙ BigFppfOver.toScheme B S hS).obj d.V))
+variable (hU : IsAffine ((SmallEtale.toOver B S hS X.obj ⋙ BigFppfOver.toScheme B S hS).obj d.U))
+  (hW : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj d.V))
 
 /-- The arrows along which an element of `𝒪_X(U) ⊗_A H` restricts to zero. -/
 def chartTensorVanishingSieve (U : Over d.U)
@@ -536,9 +537,9 @@ theorem chartTensorVanishingSieve_mem (U : Over d.U)
       (ToType ((smallEtaleRingedTopos B S hS X).O.obj.obj (op U.left)))
         ⊗[ToType ((smallEtaleRingedTopos B S hS X).O.obj.obj (op d.U))] chartH1 B S hS f d)
     (ht : chartH1Tensor B S hS f d U t = 0) :
-    chartTensorVanishingSieve B S hS f d U t ∈ (SmallEtale.topology B S hS X.1).over d.U U := by
+    chartTensorVanishingSieve B S hS f d U t ∈ (SmallEtale.topology B S hS X.obj).over d.U U := by
   refine mem_over_of_forall_geometricFiber B S hS f d U _ fun x p => ?_
-  let p₀ := (etaleSitePoint B S hS X.1 x X.2).fiber.map U.hom p
+  let p₀ := (etaleSitePoint B S hS X.obj x X.property).fiber.map U.hom p
   have h0 : chartStalkH1BaseChange B S hS f d p₀
       (chartGermTensor B S hS f d p₀ U (chartFiberLift B S hS f d U p) t) = 0 := by
     rw [← chartGermH1_chartH1Tensor, ht, map_zero]
@@ -549,7 +550,7 @@ theorem chartTensorVanishingSieve_mem (U : Over d.U)
     (chartDiagramRestrictO_map B S hS f d) (chartStalkGerm B S hS f d p₀)
     (toPresheafFiber_chartDiagramRestrictO B S hS f d p₀) (chartH1 B S hS f d)
     (chartFiberLift B S hS f d U p) t h1
-  exact ⟨U', g, hg, q.1, congrArg Subtype.val hq⟩
+  exact ⟨U', g, hg, q.val, congrArg Subtype.val hq⟩
 
 /-- The arrows along which an element of `H₁` restricts into the image of `τ`. -/
 def chartTensorLiftSieve (U : Over d.U)
@@ -574,9 +575,9 @@ theorem chartTensorLiftSieve_mem (U : Over d.U)
         (ToType ((smallEtaleRingedTopos B S hS X).O.obj.obj (op U.left))) _ _
         (Stacks.SheafOfModules.algebraSections _ (inverseImageStructureSheaf B S hS f)
           (smallEtaleRingedTopos B S hS X).O (structureSharpInverseImage B S hS f) (op U.left))) :
-    chartTensorLiftSieve B S hS f d U z ∈ (SmallEtale.topology B S hS X.1).over d.U U := by
+    chartTensorLiftSieve B S hS f d U z ∈ (SmallEtale.topology B S hS X.obj).over d.U U := by
   refine mem_over_of_forall_geometricFiber B S hS f d U _ fun x p => ?_
-  let p₀ := (etaleSitePoint B S hS X.1 x X.2).fiber.map U.hom p
+  let p₀ := (etaleSitePoint B S hS X.obj x X.property).fiber.map U.hom p
   let q := chartFiberLift B S hS f d U p
   obtain ⟨ξ, hξ⟩ := (chartStalkH1BaseChange_bijective B S hS f d p₀ hU hW).surjective
     (chartGermH1 B S hS f d p₀ U q z)
@@ -591,7 +592,7 @@ theorem chartTensorLiftSieve_mem (U : Over d.U)
     rw [map_sub, chartGermH1_chartH1Tensor, ht₁, hξ, chartGermH1_restrict, hq₁, sub_self]
   obtain ⟨U₂, g₂, q₂, hq₂, hg₂⟩ :=
     exists_sectionsH1Restrict_eq_zero B S hS f d p₀ U₁ q₁ z₁ hz₁
-  refine ⟨U₂, g₂ ≫ g₁, ⟨chartRestrictTensor B S hS f d g₂ t₁, ?_⟩, q₂.1, ?_⟩
+  refine ⟨U₂, g₂ ≫ g₁, ⟨chartRestrictTensor B S hS f d g₂ t₁, ?_⟩, q₂.val, ?_⟩
   · rw [map_sub, sub_eq_zero] at hg₂
     rw [← chartH1Tensor_restrict, hg₂, ← Stacks.SheafOfModules.sectionsH1Restrict_comp]
     rfl

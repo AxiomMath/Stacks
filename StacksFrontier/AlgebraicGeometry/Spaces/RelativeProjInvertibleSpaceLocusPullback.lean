@@ -56,7 +56,7 @@ universe u m
 namespace AlgebraicGeometry.Space.RelativeProjSituation.InvertibleTwistingRestriction
 
 variable {s : RelativeProjSituation.{u, m}}
-  {X X' : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.1}
+  {X X' : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.obj}
   (R : s.InvertibleTwistingRestriction f) (g : X' ⟶ X)
 
 /-- **The pullback `(g^*ℒ, g^*ψ)` of `(ℒ, ψ)` along a morphism `g : X' ⟶ X`**, a pair over

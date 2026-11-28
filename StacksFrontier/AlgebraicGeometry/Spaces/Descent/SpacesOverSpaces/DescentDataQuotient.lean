@@ -172,7 +172,7 @@ public def orbitEquivFiber (t : FamilyTransport A Bb p) {Z : C} {i : I} (y : Z �
   toFun q := ⟨orbitProjection t y q, by
     induction q using Quotient.inductionOn with
     | h x => exact t.move_base x.2 y⟩
-  invFun x := Quotient.mk _ ⟨i, x.1⟩
+  invFun x := Quotient.mk _ ⟨i, x.val⟩
   left_inv q := by
     induction q using Quotient.inductionOn with
     | h x => exact orbitProjection_injective t y (t.move_comp x.2 y y)

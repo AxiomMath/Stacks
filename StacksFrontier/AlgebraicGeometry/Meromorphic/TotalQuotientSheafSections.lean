@@ -100,7 +100,7 @@ theorem exists_mul_toTotalQuotientPresheaf_eq (F : TopCat.Presheaf CommRingCat.{
   obtain ⟨⟨a, b⟩, hab⟩ := IsLocalization.surj
     (M := (F.submonoidPresheafOfStalk fun y => (F.stalk y)⁰).obj (op U))
     (S := (F.submonoidPresheafOfStalk fun y => (F.stalk y)⁰).localizationPresheaf.obj (op U)) z
-  exact ⟨a, b, b.2, hab⟩
+  exact ⟨a, b, b.property, hab⟩
 
 /-- A denominator becomes a unit in the total quotient presheaf. -/
 theorem isUnit_toTotalQuotientPresheaf_app (F : TopCat.Presheaf CommRingCat.{u} X)
@@ -212,7 +212,7 @@ theorem exists_openCover_isFraction_totalQuotientSheaf (O : TopCat.Sheaf CommRin
               (toTotalQuotientSheaf O).hom.app (op (V i)) (b i) =
             (toTotalQuotientSheaf O).hom.app (op (V i)) (a i) := by
   choose V hVU hxV a b hb hu heq using
-    fun i : U => exists_nhds_isFraction_totalQuotientSheaf O t i.2
+    fun i : U => exists_nhds_isFraction_totalQuotientSheaf O t i.property
   refine ⟨V, hVU, a, b, fun x hxU => ?_, hb, hu, heq⟩
   exact Opens.mem_iSup.mpr ⟨⟨x, hxU⟩, hxV ⟨x, hxU⟩⟩
 

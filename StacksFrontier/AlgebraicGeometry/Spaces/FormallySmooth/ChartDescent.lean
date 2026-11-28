@@ -155,7 +155,7 @@ theorem transitionDiff_qL [Algebra.FormallySmooth A' C] {ζ ζ' : C →ₐ[A'] A
     (hζ : IsChartOf φ ξ ζ) (hζ' : IsChartOf φ ξ ζ') {z z' : RelSec p E} (hz : IsLiftOf ξ z)
     (hz' : IsLiftOf ξ z') :
     (transitionDiff hφ (redπ_surjective hA E) (isSqZero_redπ hA hI E) (hζ.compat hζ')
-      ⟨_, qL_sub_mem hA hI hφ hζ hz hz'⟩).1 =
+      ⟨_, qL_sub_mem hA hI hφ hζ hz hz'⟩).val =
       (qL hA hI hφ hζ' hz').toLinearMap - (qL hA hI hφ hζ' hz).toLinearMap :=
   transitionDiff_chartLift_sub hφ _ _ _ _ _
 
@@ -280,7 +280,7 @@ def cocycle {z : RelSec p B'} (hz : IsLiftOf ξ z) :
 omit [Algebra.FormallySmooth A' C] in
 /-- The underlying map of `cocycle` is the difference of the chart lifts of the two pull-backs. -/
 theorem cocycle_val {z : RelSec p B'} (hz : IsLiftOf ξ z) :
-    (cocycle hA hI hφ hζ hz).1 = (qL hA hI hφ (hζ.map inl₂) (hz.map inr₂)).toLinearMap -
+    (cocycle hA hI hφ hζ hz).val = (qL hA hI hφ (hζ.map inl₂) (hz.map inr₂)).toLinearMap -
       (qL hA hI hφ (hζ.map inl₂) (hz.map inl₂)).toLinearMap :=
   rfl
 
@@ -333,7 +333,7 @@ private theorem transitionDiff_diffMap_cocycle {z : RelSec p B'} (hz : IsLiftOf 
       (((hζ.map inl₂).map f).compat ((hζ.map inl₂).map inl₃))
       (diffMap (redπ_surjective hA _) (isSqZero_redπ hA hI _) (isSqZero_redπ hA hI _) f
         (redMap A f) (redMap_comp_redπ _).symm ((redMap A inl₂).comp ζ)
-        (cocycle hA hI hφ hζ hz))).1 =
+        (cocycle hA hI hφ hζ hz))).val =
       (qL hA hI hφ ((hζ.map inl₂).map inl₃) (hz.map j')).toLinearMap -
         (qL hA hI hφ ((hζ.map inl₂).map inl₃) (hz.map j)).toLinearMap := by
   rw [diffMap_cocycle hA hI hφ hζ hz f hj hj', transitionDiff_qL]
@@ -380,7 +380,7 @@ variable {z : RelSec p B'} (hz : IsLiftOf ξ z)
 
 /-- A lift over `B'` corrected by a difference `e`. -/
 def correct (e : diff (redπ A' A B') ζ) : RelSec p B' :=
-  RelSec.map (addDiff (isSqZero_redπ hA hI B') (comp_qL hA hI hφ hζ hz) e.2) φ
+  RelSec.map (addDiff (isSqZero_redπ hA hI B') (comp_qL hA hI hφ hζ hz) e.property) φ
 
 omit [Algebra.FormallySmooth A' C] in
 /-- A corrected lift is a lift of `ξ`. -/
@@ -393,7 +393,7 @@ theorem cocycle_correct (e : diff (redπ A' A B') ζ) :
     cocycle hA hI hφ hζ (isLiftOf_correct hA hI hφ hζ hz e) =
       cocycle hA hI hφ hζ hz - cechD₁ hA hI hφ hζ e := by
   set q₀ := qL hA hI hφ hζ hz with hq₀
-  set q₁ := addDiff (isSqZero_redπ hA hI B') (comp_qL hA hI hφ hζ hz) e.2 with hq₁
+  set q₁ := addDiff (isSqZero_redπ hA hI B') (comp_qL hA hI hφ hζ hz) e.property with hq₁
   have hz' := isLiftOf_correct hA hI hφ hζ hz e
   have hqe : qL hA hI hφ hζ hz' = q₁ := qL_map hA hI hφ hζ (comp_addDiff _ _ _)
   have h₁ : qL hA hI hφ (hζ.map inl₂) (hz'.map inl₂) = inl₂.comp q₁ := by
@@ -406,7 +406,7 @@ theorem cocycle_correct (e : diff (redπ A' A B') ζ) :
     rw [← AlgHom.comp_assoc, ← redMap_comp_redπ, AlgHom.comp_assoc, hq₀, comp_qL]
   have hinr : inr₂.comp q₁ = addDiff (isSqZero_redπ hA hI _) hc₀
       (diffMap (redπ_surjective hA B') (isSqZero_redπ hA hI B') (isSqZero_redπ hA hI _) inr₂
-        (redMap A inr₂) (redMap_comp_redπ _).symm ζ e).2 := by
+        (redMap A inr₂) (redMap_comp_redπ _).symm ζ e).property := by
     ext c
     simp [q₁, hq₀, tmul_add]
   have k₂ := qL_eq_transition hA hI hφ (hζ.map inr₂) (hζ.map inl₂) (hz'.map inr₂)
@@ -417,18 +417,18 @@ theorem cocycle_correct (e : diff (redπ A' A B') ζ) :
         (transitionDiff hφ (redπ_surjective hA _) (isSqZero_redπ hA hI _)
           ((hζ.map inr₂).compat (hζ.map inl₂))
           (diffMap (redπ_surjective hA B') (isSqZero_redπ hA hI B') (isSqZero_redπ hA hI _) inr₂
-            (redMap A inr₂) (redMap_comp_redπ _).symm ζ e)).1 c := by
+            (redMap A inr₂) (redMap_comp_redπ _).symm ζ e)).val c := by
     rw [k₂, k₂z]
     have hc := transition_addDiff hφ (redπ_surjective hA _) (isSqZero_redπ hA hI _)
       ((hζ.map inr₂).compat (hζ.map inl₂))
       hc₀ (diffMap (redπ_surjective hA B') (isSqZero_redπ hA hI B') (isSqZero_redπ hA hI _) inr₂
-        (redMap A inr₂) (redMap_comp_redπ _).symm ζ e).2 c
+        (redMap A inr₂) (redMap_comp_redπ _).symm ζ e).property c
     have ht₁ : transition hφ (redπ_surjective hA _) (isSqZero_redπ hA hI _)
         ((hζ.map inr₂).compat (hζ.map inl₂)) (comp_qL hA hI hφ (hζ.map inr₂) (hz'.map inr₂)) =
         transition hφ (redπ_surjective hA _) (isSqZero_redπ hA hI _)
         ((hζ.map inr₂).compat (hζ.map inl₂)) (comp_addDiff (isSqZero_redπ hA hI _) hc₀
           (diffMap (redπ_surjective hA B') (isSqZero_redπ hA hI B') (isSqZero_redπ hA hI _)
-            inr₂ (redMap A inr₂) (redMap_comp_redπ _).symm ζ e).2) := by
+            inr₂ (redMap A inr₂) (redMap_comp_redπ _).symm ζ e).property) := by
       congr 1
       rw [h₂, hinr]
     have ht₂ : transition hφ (redπ_surjective hA _) (isSqZero_redπ hA hI _)
@@ -509,7 +509,7 @@ theorem diffBaseChange_cechD₁ (t : diff (redπ A' A B') ζ ⊗[A'] B') :
       (diffMap (redπ_surjective hA _) (isSqZero_redπ hA hI _) (isSqZero_redπ hA hI _) face₂₃
         (redMap A face₂₃) (redMap_comp_redπ _).symm ((redMap A inl₂).comp ζ)
         (diffBaseChange ζ hA hI (D ⊗ₜ b))) (b₃ • Y) (LinearMap.ext fun y => by
-          change face₂₃ (D.1 y ⊗ₜ b) = b₃ * inl₃ (inr₂ (D.1 y))
+          change face₂₃ (D.val y ⊗ₜ b) = b₃ * inl₃ (inr₂ (D.val y))
           simp [hb₃])
     have e₃ := transitionDiff_naturality hφ (redπ_surjective hA _) (isSqZero_redπ hA hI _)
       (redπ_surjective hA _) (isSqZero_redπ hA hI _) inl₃ (redMap A inl₃)

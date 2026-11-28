@@ -290,8 +290,7 @@ namespace AlgebraicGeometry.Scheme.Hom.DiagonalOpen
 open Stacks.AffineAlgebraEquivalence Stacks.RelativeSpec.AlgebraSheaf
 
 attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback structureSheafRing
-  Stacks.SheafOfModules.Tensor.ringSheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf TopCat.Presheaf.IsSheaf TopCat.Sheaf
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 section
 
@@ -618,9 +617,11 @@ def diagonalPullComparison : (pull g).obj D.diagonalObject ⟶ (DerivedCategory.
     (single D.diagonalAlgebra)
 
 /-- Along an open immersion the derived pullback of `Δ_*𝒪_X` is its degreewise pullback. -/
-instance isIso_diagonalPullComparison : IsIso (diagonalPullComparison D D' g) :=
+theorem isIso_diagonalPullComparison : IsIso (diagonalPullComparison D D' g) :=
   Stacks.Cohomology.BaseChangeCover.isIso_derivedPullbackNatTrans_app_of_isOpenImmersion
     g.toLRSHom.toShHom (single D.diagonalAlgebra)
+
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullComparison
 
 /-- `g^*(Δ_*𝒪_X) ⟶ Δ'_*𝒪_{X'}` in `D(𝒪_{W'})`. -/
 def diagonalPullSingleMap : (DerivedCategory.Q.obj (diagonalPullSingle D D' g) : Std D'.W) ⟶
@@ -628,8 +629,10 @@ def diagonalPullSingleMap : (DerivedCategory.Q.obj (diagonalPullSingle D D' g) :
   DerivedCategory.Q.map (pullSingleIso g j hsq).hom
 
 /-- `diagonalPullSingleMap` is an isomorphism. -/
-instance isIso_diagonalPullSingleMap : IsIso (diagonalPullSingleMap D D' g j hsq) := by
+theorem isIso_diagonalPullSingleMap : IsIso (diagonalPullSingleMap D D' g j hsq) := by
   unfold diagonalPullSingleMap; infer_instance
+
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullSingleMap
 
 /-- **`Lg^*(Δ_*𝒪_X) ≅ Δ'_*𝒪_{X'}`.** -/
 def diagonalObjectPullIso : (pull g).obj D.diagonalObject ≅ D'.diagonalObject :=
@@ -845,6 +848,10 @@ theorem diagonalObjectPullIso_mul :
 
 end Derived
 
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullComparison
+
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullSingleMap
+
 section Restrict
 
 open Stacks.Duality.TwistedInverseImageDuality
@@ -885,6 +892,10 @@ def restrictXi (K : Std X) (ξ : (D.diagonalObject : Std D.W) ⟶ (pull D.proj).
 end Restrict
 
 end AlgebraicGeometry.Scheme.Hom.DiagonalOpen
+
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullComparison
+
+attribute [local instance] AlgebraicGeometry.Scheme.Hom.DiagonalOpen.isIso_diagonalPullSingleMap
 
 namespace AlgebraicGeometry.Scheme.Hom
 

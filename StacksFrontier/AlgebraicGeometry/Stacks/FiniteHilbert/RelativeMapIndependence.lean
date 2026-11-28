@@ -134,14 +134,15 @@ theorem RelativeMapData.exists_iso_map_comp (D₁ D₂ : RelativeMapData P) :
 choices.** An object of `ℋ_d(𝒳/𝒴)` whose relative map, for one set of data exhibiting it, is
 unramified and a local complete intersection morphism lies in `ℋ_{d,lci}(𝒳/𝒴)`. -/
 theorem lciLocus_of_relativeMapData (D : RelativeMapData P)
-    (hD : Space.IsUnramified B P.U.left.1 P.U.left.2 D.map.hom ∧
-      Space.IsLocalCompleteIntersection B P.U.left.1 P.U.left.2 D.map.hom) :
+    (hD : Space.IsUnramified B P.U.left.obj P.U.left.property D.map.hom ∧
+      Space.IsLocalCompleteIntersection B P.U.left.obj P.U.left.property D.map.hom) :
     lciLocus (B := B) (S := S) (hS := hS) (𝒳 := 𝒳) (𝒴 := 𝒴) (F := F) (d := d) P := by
   intro D'
   obtain ⟨φ, hφ⟩ := D.exists_iso_map_comp D'
   rw [← hφ]
-  exact ⟨(Space.holdsOnEveryEtaleChart_comp_iso_iff B P.U.left.1 P.U.left.2 _ _ φ.hom).2 hD.1,
-    (Space.holdsOnEveryEtaleChart_comp_iso_iff B P.U.left.1 P.U.left.2 _ _ φ.hom).2 hD.2⟩
+  exact ⟨(Space.holdsOnEveryEtaleChart_comp_iso_iff B P.U.left.obj P.U.left.property _ _
+      φ.hom).2 hD.1,
+    (Space.holdsOnEveryEtaleChart_comp_iso_iff B P.U.left.obj P.U.left.property _ _ φ.hom).2 hD.2⟩
 
 end AlgebraicGeometry.Stack.FiniteHilbert
 

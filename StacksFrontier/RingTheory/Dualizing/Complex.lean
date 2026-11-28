@@ -1039,7 +1039,7 @@ theorem isDualizingComplex_localization {A : Type u} {B : Type w} [CommRing A] [
   let F := ModuleCat.extendScalars.{u, w, max v u w} (algebraMap A B)
   let : F.IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{max v u w, u, w} (algebraMap A B)).isLeftAdjoint
-  have : F.Additive := CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+  have : F.Additive := CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
     (by change PreservesFiniteColimits F; infer_instance)
   have hIuGE : Iu.IsStrictlyGE a := isStrictlyGE_map_obj U I a
   let IB : CochainComplex (ModuleCat.{max v u w} B) ℤ :=

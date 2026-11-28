@@ -128,7 +128,7 @@ private lemma fromZeroRingHom_eq_mk (s : Grading) :
     letI : GradedAlgebra s.grading := s.gradedAlgebra
     ∀ a : s.grading 0,
       HomogeneousLocalization.fromZeroRingHom s.grading (Submonoid.powers (x 0)) a =
-        HomogeneousLocalization.Away.mk s.grading (s.x_mem 0) 0 (a : ring) a.2 := by
+        HomogeneousLocalization.Away.mk s.grading (s.x_mem 0) 0 (a : ring) a.property := by
   let : GradedAlgebra s.grading := s.gradedAlgebra
   intro a
   apply HomogeneousLocalization.val_injective (Submonoid.powers (x 0))

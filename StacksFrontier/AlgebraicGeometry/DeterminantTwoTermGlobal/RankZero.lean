@@ -97,7 +97,7 @@ theorem rankAtStalk_sub_eq_chiDerivedFibre (K : PerfectTwoTermAmplitude X) {A : 
 charts.** -/
 theorem IsRankZero.isRankZeroOn {K : PerfectTwoTermAmplitude X} (hK : IsRankZero K) :
     IsRankZeroOn K :=
-  fun V => hK _ V.2.fromSpec
+  fun V => hK _ V.property.fromSpec
 
 /-- **Rank zero on the affine charts gives rank zero along every morphism from an affine
 scheme.** Both are the vanishing of the derived-fibre Euler characteristic of `K`, read at the

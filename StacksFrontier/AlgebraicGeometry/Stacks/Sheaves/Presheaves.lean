@@ -110,7 +110,7 @@ theorem isIso_underlyingNatTrans_app {f g : 𝒳 ⟶ 𝒴} (t : f ⟶ g) (x : �
     IsIso (t.hom.toNatTrans.app x) := by
   have := CatFiberedInGroupoids.isHomLift_app t x
   have hsc : 𝒴.based.p.IsStronglyCartesian (𝟙 (𝒳.based.p.obj x)) (t.hom.toNatTrans.app x) :=
-    Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift 𝒴.2 _ _
+    Functor.IsFiberedInGroupoids.isStronglyCartesian_homLift 𝒴.property _ _
   exact IsStronglyCartesian.isIso_of_base_isIso (p := 𝒴.based.p)
     (f := 𝟙 (𝒳.based.p.obj x)) (t.hom.toNatTrans.app x)
 

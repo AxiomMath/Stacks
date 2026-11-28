@@ -43,8 +43,6 @@ The constructions used to build that isomorphism live in the `Stacks.WeaklyEtale
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 open scoped TensorProduct
 
 namespace Stacks.WeaklyEtale.Flat
@@ -107,7 +105,7 @@ lemma actNAlg_commute_actPAlg (x y : B) :
   change actNAlg A B N P x * actPAlg A B N P y = actPAlg A B N P y * actNAlg A B N P x
   refine LinearMap.ext fun t => ?_
   simp only [actNAlg, actPAlg, AlgHom.coe_mk, RingHom.coe_mk, MonoidHom.coe_mk,
-    OneHom.coe_mk, Module.End.mul_apply]
+    OneHom.coe_mk, mul_apply_eq_comp]
   induction t with
   | tmul n p => simp [LinearMap.rTensor_tmul, LinearMap.lTensor_tmul, Algebra.lsmul_coe]
   | add s t hs ht => simp [hs, ht]
@@ -157,7 +155,7 @@ noncomputable def qmap : N ⊗[A] P →ₗ[A] N ⊗[B] P :=
     actAlg A B N P (b₁ ⊗ₜ[A] b₂) (n ⊗ₜ[A] p) = (b₁ • n) ⊗ₜ[A] (b₂ • p) := by
   unfold actAlg
   rw [Algebra.TensorProduct.lift_tmul]
-  simp only [Module.End.mul_apply, actNAlg, actPAlg, AlgHom.coe_mk, RingHom.coe_mk,
+  simp only [mul_apply_eq_comp, actNAlg, actPAlg, AlgHom.coe_mk, RingHom.coe_mk,
     MonoidHom.coe_mk, OneHom.coe_mk]
   rw [LinearMap.lTensor_tmul, LinearMap.rTensor_tmul]
   simp [Algebra.lsmul_coe]

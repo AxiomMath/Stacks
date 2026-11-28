@@ -246,7 +246,7 @@ theorem exists_isOpenImmersion_strictTransformSheaf_restrict (f : X ⟶ S) (I : 
       congrArg (fun a : Stacks.StrictTransform.baseChange f bI ⟶ S ↦ a.base x)
         (pullback.condition (f := f) (g := bI))
     rw [h₁, hx.trans (hkqz z), hbw]
-    exact (bJ.base (q'.base z)).2
+    exact (bJ.base (q'.base z)).property
   · -- the two strict transforms agree
     have hZ' : k.base ⁻¹' Stacks.StrictTransform.exceptionalPreimage f bI (exceptionalIdeal I) =
         Stacks.StrictTransform.exceptionalPreimage (f ∣_ V) bJ

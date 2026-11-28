@@ -47,9 +47,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
@@ -57,11 +54,12 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppf
 /-- An endomorphism of the structure sheaf of a represented algebraic space is multiplication by
 a function `r`, which is its value on the section `1` over the identity chart. -/
 private theorem unitModule_endo_exists_selfChart
-    (e : unitModule B S hS (schemeSpace U).2 ⟶ unitModule B S hS (schemeSpace U).2) :
+    (e : unitModule B S hS (schemeSpace U).property ⟶ unitModule B S hS (schemeSpace U).property) :
     ∃ r : baseRing B S hS U,
       e = unitModuleMul B S hS (schemeSpace U) (globalFunctionsOfMap (𝟙 (schemeSpace U)) r) ∧
       e.val.app (op (selfChart B S hS U))
-        (1 : chartRing B S hS (schemeSpace U).1 (schemeSpace U).2 (selfChart B S hS U)) = r := by
+        (1 : chartRing B S hS (schemeSpace U).obj (schemeSpace U).property
+            (selfChart B S hS U)) = r := by
   have hc := (bijective_unitModuleMul (schemeSpace U)).surjective e
   obtain ⟨c, rfl⟩ := hc
   have hr := (bijective_globalFunctionsOfMap_id U).surjective c
@@ -72,11 +70,12 @@ private theorem unitModule_endo_exists_selfChart
 /-- **Endomorphisms of the structure sheaf of a represented algebraic space are determined by
 their value on the section `1` over the identity chart.** -/
 theorem unitModule_endo_ext_selfChart
-    {e₁ e₂ : unitModule B S hS (schemeSpace U).2 ⟶ unitModule B S hS (schemeSpace U).2}
+    {e₁ e₂ : unitModule B S hS (schemeSpace U).property ⟶ unitModule B S hS (schemeSpace
+        U).property}
     (h : e₁.val.app (op (selfChart B S hS U))
-        (1 : chartRing B S hS (schemeSpace U).1 (schemeSpace U).2 (selfChart B S hS U)) =
+        (1 : chartRing B S hS (schemeSpace U).obj (schemeSpace U).property (selfChart B S hS U)) =
       e₂.val.app (op (selfChart B S hS U))
-        (1 : chartRing B S hS (schemeSpace U).1 (schemeSpace U).2 (selfChart B S hS U))) :
+        (1 : chartRing B S hS (schemeSpace U).obj (schemeSpace U).property (selfChart B S hS U))) :
     e₁ = e₂ := by
   obtain ⟨r₁, hr₁, h₁⟩ := unitModule_endo_exists_selfChart B S hS U e₁
   obtain ⟨r₂, hr₂, h₂⟩ := unitModule_endo_exists_selfChart B S hS U e₂
@@ -160,15 +159,18 @@ theorem representedAffineAssociatedObjUnitIso_conj_toSpanSingleton (a : baseRing
 of the algebraic space `schemeSpace U`; it is `AlgebraicGeometry.Space.representedAffineAssociated`
 up to the spelling of its source and target. -/
 def affineAssociated :
-    ModuleCat.{u} (baseRing B S hS U) ⥤ Modules.{u, u} B S hS (schemeSpace U).1 (schemeSpace U).2 :=
+    ModuleCat.{u} (baseRing B S hS U) ⥤ Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace
+        U).property :=
   representedAffineAssociated B S hS U
 
 /-- The functor `M ↦ M^~` is additive. -/
-instance additive_affineAssociated : (affineAssociated B S hS U).Additive :=
+theorem additive_affineAssociated : (affineAssociated B S hS U).Additive :=
   inferInstanceAs (representedAffineAssociated B S hS U).Additive
 
+attribute [local instance] AlgebraicGeometry.Space.additive_affineAssociated
+
 /-- `𝒪 ≅ R^~`. -/
-def affineAssociatedUnitIso : unitModule B S hS (schemeSpace U).2 ≅
+def affineAssociatedUnitIso : unitModule B S hS (schemeSpace U).property ≅
     (affineAssociated B S hS U).obj (ModuleCat.of (baseRing B S hS U) (baseRing B S hS U)) :=
   (representedAffineAssociatedObjUnitIso B S hS U).symm
 
@@ -189,7 +191,7 @@ theorem affineAssociatedUnitIso_hom_comp_map_toSpanSingleton (a : baseRing B S h
 
 /-- The global section of `M^~` attached to `m ∈ M`: `𝒪 ≅ R^~ ⟶ M^~`, induced by `r ↦ r m`. -/
 def affineAssociatedSection (M : ModuleCat.{u} (baseRing B S hS U)) (m : M) :
-    unitModule B S hS (schemeSpace U).2 ⟶ (affineAssociated B S hS U).obj M :=
+    unitModule B S hS (schemeSpace U).property ⟶ (affineAssociated B S hS U).obj M :=
   (affineAssociatedUnitIso B S hS U).hom ≫
     (affineAssociated B S hS U).map
       (ModuleCat.ofHom (LinearMap.toSpanSingleton (baseRing B S hS U) M m))

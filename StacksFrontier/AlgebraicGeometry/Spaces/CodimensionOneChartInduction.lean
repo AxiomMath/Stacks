@@ -87,7 +87,7 @@ private theorem isCompl_opensRange_iff_range_eq_compl {X Y Z : Scheme.{u}} (f : 
   simp only [isCompl_iff, disjoint_iff, codisjoint_iff, ← SetLike.coe_set_eq,
     TopologicalSpace.Opens.coe_inf, TopologicalSpace.Opens.coe_sup,
     TopologicalSpace.Opens.coe_bot, TopologicalSpace.Opens.coe_top, Scheme.Hom.coe_opensRange,
-    Set.bot_eq_empty, Set.top_eq_univ, Set.inf_eq_inter, Set.sup_eq_union]
+    Set.bot_eq_empty, Set.top_eq_univ]
 
 /-- **Removing a rational point from a finite locally free scheme over a field lowers the
 rank by one.** Let `f : X ⟶ Spec K` be finite locally free of rank `r`, and let `X` be the
@@ -199,8 +199,6 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 instance hasPullbacks_presheaf_CodimensionOneChartInduction
@@ -309,7 +307,7 @@ theorem notMem_range_pointsMap_of_chartRankAtCodimZeroLE_zero
       η ∈ genericPoints ((BigFppfOver.toScheme B S hS).obj V) :=
     let c : irreducibleComponents ((BigFppfOver.toScheme B S hS).obj V) :=
       ⟨_, irreducibleComponent_mem_irreducibleComponents (pointsToScheme B S hS V x)⟩
-    ⟨(genericPoints.ofComponent c).1, (genericPoints.ofComponent c).2⟩
+    ⟨(genericPoints.ofComponent c).val, (genericPoints.ofComponent c).property⟩
   obtain ⟨y, hy⟩ := surjective_pointsToScheme B S hS V η
   obtain ⟨p, rfl⟩ := Quot.exists_rep y
   have hvp := (isEtale_iff_presheaf_of_yoneda B S hS v).1 hv

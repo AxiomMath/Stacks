@@ -352,14 +352,14 @@ power ideal with the kernel ideal of the immersion, and both conditions are loca
 theorem mem_ideal_iff_app_eq_zero (D : SchemeThickening.{u}) (V : D.target.scheme.Opens)
     (s : Γ(D.target.scheme, V)) :
     s ∈ D.target.ideal.obj (op V) ↔ D.immersion.app V s = 0 := by
-  have haff : ∀ (W : D.target.scheme.affineOpens) (t : Γ(D.target.scheme, W.1)),
-      t ∈ D.target.ideal.obj (op W.1) ↔ D.immersion.app W.1 t = 0 := by
+  have haff : ∀ (W : D.target.scheme.affineOpens) (t : Γ(D.target.scheme, W.val)),
+      t ∈ D.target.ideal.obj (op W.val) ↔ D.immersion.app W.val t = 0 := by
     intro W t
     rw [D.ideal_eq_ker W, Scheme.Hom.ker_apply]
     rfl
   refine ⟨D.immersion_app_eq_zero_of_mem V s, fun hs ↦ D.target.ideal.isSheaf s fun x hx ↦ ?_⟩
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWV⟩ :=
-    D.target.scheme.isBasis_affineOpens.exists_subset_of_mem_open hx V.2
+    D.target.scheme.isBasis_affineOpens.exists_subset_of_mem_open hx V.is_open'
   refine ⟨W, homOfLE hWV, ?_, hxW⟩
   change D.target.scheme.presheaf.map (homOfLE hWV).op s ∈ D.target.ideal.obj (op W)
   refine (haff ⟨W, hW⟩ _).mpr ?_

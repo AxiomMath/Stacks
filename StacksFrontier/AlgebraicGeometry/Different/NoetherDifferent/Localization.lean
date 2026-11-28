@@ -63,7 +63,7 @@ def diagonalAnnihilatorBaseChange (A : Type u) (B' : Type v) (B : Type w)
     B ⊗[B'] (↑(diagonalAnnihilator A B')) →ₗ[B] B ⊗[A] B := by
   let g : ↑(diagonalAnnihilator A B') →ₗ[B'] B ⊗[A] B :=
     { toFun := fun j ↦ Algebra.TensorProduct.map
-          (IsScalarTower.toAlgHom A B' B) (IsScalarTower.toAlgHom A B' B) j.1
+          (IsScalarTower.toAlgHom A B' B) (IsScalarTower.toAlgHom A B' B) j.val
       map_add' := by intro; simp
       map_smul' := by
         intro
@@ -228,10 +228,10 @@ private theorem diagonalAnnihilator_smul
     r • j = (Algebra.TensorProduct.lmul' A :
       B' ⊗[A] B' →ₐ[A] B') r • j := by
   apply Subtype.ext
-  change r * j.1 =
-    (Algebra.TensorProduct.lmul' A : B' ⊗[A] B' →ₐ[A] B') r • j.1
+  change r * j.val =
+    (Algebra.TensorProduct.lmul' A : B' ⊗[A] B' →ₐ[A] B') r • j.val
   rw [Algebra.smul_def, Algebra.TensorProduct.algebraMap_apply]
-  exact mul_eq_lmul'_tmul_one_mul r j.2
+  exact mul_eq_lmul'_tmul_one_mul r j.property
 
 /-- The `B' ⊗[A] B'`-algebra structure on `B ⊗[A] B` given by the tensor square of the
 structure map `B' → B`. -/
@@ -403,10 +403,10 @@ theorem range_diagonalAnnihilatorBaseChange
       intro y
       induction y using TensorProduct.inductionOn with
       | tmul b j =>
-        have hj : g j.1 ∈ J := by
-          change g j.1 ∈ diagonalAnnihilator A B
+        have hj : g j.val ∈ J := by
+          change g j.val ∈ diagonalAnnihilator A B
           rw [← diagonalAnnihilator_map_eq A B' B]
-          exact Ideal.mem_map_of_mem g j.2
+          exact Ideal.mem_map_of_mem g j.property
         simpa [f, diagonalAnnihilatorBaseChange, LinearMap.toSpanSingleton]
           using (J.restrictScalars B).smul_mem b hj
       | add x y hx hy => simpa only [map_add] using J.add_mem hx hy

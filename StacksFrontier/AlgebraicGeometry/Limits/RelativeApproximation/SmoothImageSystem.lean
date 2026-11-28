@@ -90,8 +90,8 @@ private instance {P : Type v} [Preorder P] (i : P) : Nonempty (IndexTail P i) :=
 private instance {P : Type v} [Preorder P] [IsDirected P (· ≤ ·)] (i : P) :
     IsDirected (IndexTail P i) (· ≤ ·) where
   directed a b := by
-    obtain ⟨m, ham, hbm⟩ := directed_of (· ≤ ·) a.1 b.1
-    exact ⟨⟨m, a.2.trans ham⟩, ham, hbm⟩
+    obtain ⟨m, ham, hbm⟩ := directed_of (· ≤ ·) a.val b.val
+    exact ⟨⟨m, a.property.trans ham⟩, ham, hbm⟩
 
 private instance {P : Type v} [Preorder P] [IsDirected P (· ≤ ·)] [Small.{u} P] (i : P) :
     IsDirected (Shrink.{u} (IndexTail P i)) (· ≤ ·) where
@@ -105,7 +105,7 @@ object. -/
 private noncomputable def indexTailOverEquiv {P : Type v} [Preorder P] (i : P) :
     (IndexTail P i)ᵒᵖ ≌ Over (op i) where
   functor :=
-    { obj := fun j => Over.mk ((homOfLE j.unop.2).op)
+    { obj := fun j => Over.mk ((homOfLE j.unop.property).op)
       map := fun {j k} a => Over.homMk ((homOfLE (leOfHom a.unop)).op)
       map_id _ := Over.OverMorphism.ext (Subsingleton.elim _ _)
       map_comp _ _ := Over.OverMorphism.ext (Subsingleton.elim _ _) }
@@ -251,7 +251,7 @@ private lemma exists_smooth_imageSystem_baseChange
   let k₀ : (Shrink.{u} (IndexTail I GY.index))ᵒᵖ := op (eT ⟨unop j.left, leOfHom j.hom.unop⟩)
   have hk₀ : E.functor.obj k₀ = j :=
     congrArg (fun x : IndexTail I GY.index =>
-      (Over.mk (homOfLE x.2).op : Over (op GY.index))) (eT.symm_apply_apply _)
+      (Over.mk (homOfLE x.property).op : Over (op GY.index))) (eT.symm_apply_apply _)
   exact exists_smooth_baseChange_of_smooth_limitBaseChange_of_equiv E _ _
     (GoodDiagram.isLimit_imageCone D pY GY) k₀ j hk₀ X₀ Y₀ f₀
     (imageTransition_isAffineHom D GY) inferInstance inferInstance inferInstance

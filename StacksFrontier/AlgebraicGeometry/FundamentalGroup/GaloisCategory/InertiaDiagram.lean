@@ -209,12 +209,12 @@ private theorem finiteEtaleFiberProjection_comp {X Y Z : Scheme.{u}} (f : X ⟶ 
       pullback.fst (pullback.snd V.hom g) f ≫ pullback.fst V.hom g =
       pullback.fst V.hom (f ≫ g) :=
     MorphismProperty.Over.pullbackComp_left_fst_fst (P := finiteEtale) (Q := ⊤) f g V
-  calc (p.1 ≫ ((finiteEtaleBaseChangeCompIso f g).hom.app V).left) ≫
+  calc (p.val ≫ ((finiteEtaleBaseChangeCompIso f g).hom.app V).left) ≫
         pullback.fst (pullback.snd V.hom g) f ≫ pullback.fst V.hom g
-      = p.1 ≫ (((finiteEtaleBaseChangeCompIso f g).hom.app V).left ≫
+      = p.val ≫ (((finiteEtaleBaseChangeCompIso f g).hom.app V).left ≫
           pullback.fst (pullback.snd V.hom g) f ≫ pullback.fst V.hom g) :=
         Category.assoc _ _ _
-    _ = p.1 ≫ pullback.fst V.hom (f ≫ g) := congrArg (p.1 ≫ ·) hp'
+    _ = p.val ≫ pullback.fst V.hom (f ≫ g) := congrArg (p.val ≫ ·) hp'
 
 /-- Composing a geometric point with a composite of morphisms is composing it twice. -/
 theorem GeometricPoint.map_map {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
@@ -291,7 +291,7 @@ private theorem factor_through_sigma_of_connected {ι : Type u} [TopologicalSpac
     | mk j w =>
       have hj : j = i := by
         rw [← show q z = j by simp [q, h]]
-        exact PreconnectedSpace.constant (inferInstance : PreconnectedSpace X) hq
+        exact hq.isConst_of_preconnectedSpace z x
       have hzw : (sigmaMk g) ⟨j, w⟩ = f z := by
         simpa [h] using (sigmaMk g).apply_symm_apply (f z)
       subst j
@@ -348,29 +348,29 @@ theorem subsingleton_etaleFundamentalGroup_of_isSepClosed_residueField (R : Type
   ext Y p
   obtain ⟨n, e, he⟩ := finiteEtaleOver_spec_iso_pi_of_henselian_isSepClosed R Y
   let pbase := Spec.map (CommRingCat.ofHom (algebraMap R (ULift.{u} (Fin n) → R)))
-  have hpbase : (p.1 ≫ e.hom) ≫ pbase = x.hom := by
-    calc (p.1 ≫ e.hom) ≫ pbase = p.1 ≫ (e.hom ≫ pbase) := Category.assoc _ _ _
-      _ = p.1 ≫ Y.hom := by rw [he]
-      _ = x.hom := p.2
+  have hpbase : (p.val ≫ e.hom) ≫ pbase = x.hom := by
+    calc (p.val ≫ e.hom) ≫ pbase = p.val ≫ (e.hom ≫ pbase) := Category.assoc _ _ _
+      _ = p.val ≫ Y.hom := by rw [he]
+      _ = x.hom := p.property
   obtain ⟨t, ht, hpt⟩ :=
-    extend_section_to_split_finiteEtale R n x.source x.hom (p.1 ≫ e.hom) hpbase
+    extend_section_to_split_finiteEtale R n x.source x.hom (p.val ≫ e.hom) hpbase
   let sec := t ≫ e.inv
   have hsec : sec ≫ Y.hom = 𝟙 (Spec (.of R)) := by
     calc sec ≫ Y.hom = t ≫ (e.inv ≫ Y.hom) := by simp [sec, Category.assoc]
       _ = t ≫ pbase := by rw [← he, Iso.inv_hom_id_assoc]
       _ = 𝟙 _ := ht
-  have hfactor : x.hom ≫ sec = p.1 := by
+  have hfactor : x.hom ≫ sec = p.val := by
     calc x.hom ≫ sec = (x.hom ≫ t) ≫ e.inv := by simp [sec, Category.assoc]
-      _ = (p.1 ≫ e.hom) ≫ e.inv := by rw [hpt]
-      _ = p.1 := by simp [Category.assoc]
+      _ = (p.val ≫ e.hom) ≫ e.inv := by rw [hpt]
+      _ = p.val := by simp [Category.assoc]
   let T := finiteEtaleOverTerminal (Spec (.of R))
   let q : finiteEtaleFiber x T := ⟨x.hom, by
     change x.hom ≫ 𝟙 _ = x.hom
     exact Category.comp_id _⟩
   have hT : (σ.asIso.app T).hom q = (τ.asIso.app T).hom q := by
     refine Subtype.ext ?_
-    have hs : ((σ.asIso.app T).hom q).1 ≫ 𝟙 _ = x.hom := ((σ.asIso.app T).hom q).property
-    have ht : ((τ.asIso.app T).hom q).1 ≫ 𝟙 _ = x.hom := ((τ.asIso.app T).hom q).property
+    have hs : ((σ.asIso.app T).hom q).val ≫ 𝟙 _ = x.hom := ((σ.asIso.app T).hom q).property
+    have ht : ((τ.asIso.app T).hom q).val ≫ 𝟙 _ = x.hom := ((τ.asIso.app T).hom q).property
     simpa using hs.trans ht.symm
   let m : T ⟶ Y := MorphismProperty.Over.homMk sec hsec
   have hmap : (finiteEtaleFiberFunctor x).map m q = p := Subtype.ext hfactor

@@ -54,6 +54,10 @@ closed immersion is its range (`Stacks.AffineClosedUnion.support_ker_eq_range`).
 * [Stacks Project, Tag 0G03](https://stacks.math.columbia.edu/tag/0G03)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace

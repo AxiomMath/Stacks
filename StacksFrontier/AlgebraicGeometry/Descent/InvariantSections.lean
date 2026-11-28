@@ -239,8 +239,8 @@ theorem exists_mem_nonvanishingLocus_of_lTensor {R A : Type*} [CommRing R] [Comm
   | tmul a m₀ =>
     rw [LinearMap.lTensor_tmul, he] at hy
     have hm' := Stacks.Ample.nonvanishingLocus_smul_subset _ (c a)
-      (pullbackSectionsHom ρ F ⊤ ⊤ (le_preimage_top ρ ⊤) m₀.1) hy
-    exact ⟨m₀.1, m₀.2, (mem_nonvanishingLocus_pullbackSectionsHom_iff ρ F m₀.1 y).mp hm'⟩
+      (pullbackSectionsHom ρ F ⊤ ⊤ (le_preimage_top ρ ⊤) m₀.val) hy
+    exact ⟨m₀.val, m₀.property, (mem_nonvanishingLocus_pullbackSectionsHom_iff ρ F m₀.val y).mp hm'⟩
   | add w₁ w₂ h₁ h₂ =>
     rw [map_add, map_add] at hy
     rcases Stacks.Ample.nonvanishingLocus_add_subset _ _ _ hy with hy | hy

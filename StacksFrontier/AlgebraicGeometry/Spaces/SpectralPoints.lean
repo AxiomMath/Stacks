@@ -156,8 +156,8 @@ theorem quasiSeparatedSpace_points_of_isAbsolutelyQuasiSeparated
       ∃ (U : BigFppfOver B S hS) (f : yoneda.obj U ⟶ X),
         IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧
           Set.range (pointsMap B S hS (yoneda.obj U) f) = T := by
-    let Tsub : Subfunctor X := (eOpen.symm ⟨T, hTo⟩).1
-    have hTsub : IsOpenSubspace B S hS Tsub := (eOpen.symm ⟨T, hTo⟩).2
+    let Tsub : Subfunctor X := (eOpen.symm ⟨T, hTo⟩).val
+    have hTsub : IsOpenSubspace B S hS Tsub := (eOpen.symm ⟨T, hTo⟩).property
     have hrange : Set.range (pointsMap B S hS Tsub.toFunctor Tsub.ι) = T := by
       rw [← openSubspacesOrderIso_apply B S hS X hX (eOpen.symm ⟨T, hTo⟩)]
       exact congrArg (fun O : Opens _ ↦ O.carrier) (eOpen.apply_symm_apply ⟨T, hTo⟩)

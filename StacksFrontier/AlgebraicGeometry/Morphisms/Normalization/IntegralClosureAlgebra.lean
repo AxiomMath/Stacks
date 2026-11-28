@@ -431,7 +431,7 @@ private theorem exists_integral_section_near (X : Scheme.{u})
     rw [dite_eq_right hnot] at hi
     exact hi rfl
   let q : Polynomial (X.presheaf.obj (.op W)) :=
-    Polynomial.ofFinsupp (AddMonoidAlgebra.ofCoeff (Finsupp.onFinset p.support coeff hcoeffsupport))
+    AddMonoidAlgebra.ofCoeff (Finsupp.onFinset p.support coeff hcoeffsupport)
   have hq0 (i : ℕ) (hi : i ∉ p.support) : q.coeff i = 0 := by
     change (Finsupp.onFinset p.support coeff hcoeffsupport) i = 0
     rw [Finsupp.onFinset_apply]
@@ -441,7 +441,7 @@ private theorem exists_integral_section_near (X : Scheme.{u})
       (X.presheaf.germ W x hxW).hom (q.coeff i) = p.coeff i := by
     by_cases hi : i ∈ p.support
     · have hq : q.coeff i = coeff i := by
-        simp [q, Polynomial.coeff_ofFinsupp, coeff]
+        simp [q, coeff]
       rw [hq]
       simp only [coeff, dite_eq_left hi]
       rw [← ConcreteCategory.comp_apply, X.presheaf.germ_res (homOfLE (hWVi i hi)) x hxW]
@@ -449,7 +449,7 @@ private theorem exists_integral_section_near (X : Scheme.{u})
     · rw [hq0 i hi, map_zero]
       exact (Polynomial.notMem_support_iff.mp hi).symm
   have hmap : Polynomial.map (X.presheaf.germ W x hxW).hom q = p :=
-    Polynomial.ext fun i => by rw [Polynomial.coeff_map]; exact hcoeff i
+    AddMonoidAlgebra.ext <| Finsupp.ext fun i => by rw [Polynomial.coeff_map]; exact hcoeff i
   let sW : A.right.presheaf.obj (.op W) :=
     (A.right.presheaf.map (homOfLE hWU₀).op).hom s₀
   have hsW : A.right.presheaf.germ W x hxW sW = y := by
@@ -623,7 +623,7 @@ def integralSectionsPresheaf (X : Scheme.{u})
     have hKL : K ≤ L.comap f.hom :=
       integralSectionsSubring_map_le X A i.unop.le
     exact CommRingCat.ofHom <|
-      (f.hom.comp K.subtype).codRestrict L (fun x => hKL x.2)
+      (f.hom.comp K.subtype).codRestrict L (fun x => hKL x.property)
   map_id U := by
     apply CommRingCat.hom_ext
     apply RingHom.ext
@@ -635,8 +635,8 @@ def integralSectionsPresheaf (X : Scheme.{u})
     apply RingHom.ext
     intro s
     apply Subtype.ext
-    change (A.right.presheaf.map (i ≫ j)).hom s.1 =
-      (A.right.presheaf.map j).hom ((A.right.presheaf.map i).hom s.1)
+    change (A.right.presheaf.map (i ≫ j)).hom s.val =
+      (A.right.presheaf.map j).hom ((A.right.presheaf.map i).hom s.val)
     rw [A.right.presheaf.map_comp]
     simp only [ConcreteCategory.comp_apply]
 
@@ -698,7 +698,7 @@ theorem integralSectionsPresheaf_isSheaf (X : Scheme.{u})
     rw [hres, hi]
     change RingHom.IsIntegralElem _
       (A.right.presheaf.germ (U i) x hxi ((incl.app (op (U i))).hom (sf i)))
-    exact (sf i).2 x hxi
+    exact (sf i).property x hxi
     ⟩
   refine ⟨s, ?_, ?_⟩
   · exact fun i => Subtype.ext (hsA i)
@@ -714,7 +714,7 @@ theorem integralSectionsPresheaf_isSheaf (X : Scheme.{u})
         (congrArg CommRingCat.Hom.hom
           (incl.naturality (Opens.leSupr U i).op))
     rw [ht i] at hi
-    change (A.right.presheaf.map (Opens.leSupr U i).op).hom t.1 = sfA i
+    change (A.right.presheaf.map (Opens.leSupr U i).op).hom t.val = sfA i
     exact hi.symm
 
 /-- The sheaf of sections of `A` whose germs are everywhere integral over the local rings. -/
@@ -770,13 +770,13 @@ private lemma quasicoherent_of_basicOpen_localization {X : Scheme.{u}} (M : X.Mo
         Module.compHom _ (algebraMap Γ(X, U) Γ(X, X.basicOpen r))
       IsLocalizedModule.Away r (basicOpenSectionMap M r)) : M.IsQuasicoherent := by
   obtain ⟨S, hS, hcov⟩ := Opens.isBasis_iff_cover.mp X.isBasis_affineOpens ⊤
-  let U : S → X.Opens := fun i => i.1
+  let U : S → X.Opens := fun i => i.val
   have cov : (Opens.grothendieckTopology X).CoversTop U := by
     rw [Opens.coversTop_iff, IsOpenCover]
     exact (sSup_eq_iSup' S).symm.trans hcov.symm
   refine SheafOfModules.QuasicoherentData.isQuasicoherent.{u, u, u, u} (M := M)
     (SheafOfModules.QuasicoherentData.mk (M := M) S U cov (fun i => ?_))
-  let hU : IsAffineOpen (U i) := hS i.2
+  let hU : IsAffineOpen (U i) := hS i.property
   let N := M.restrict hU.fromSpec
   let fN := N.fromTildeΓ
   have : IsIso fN := (isIso_fromTildeΓ_iff_isLocalizing N).mpr fun r =>
@@ -839,10 +839,10 @@ private lemma integralSections_quasicoherent (X : Scheme.{u})
     change Function.Bijective (fun y : Γ(N, X.basicOpen f) => γ (m : R) • y)
     exact (IsLocalization.map_units (S := Rf) m).smul_bijective
   · intro y
-    have hy : IsIntegral Rf y.1 :=
-      (integralSectionsSubring_mem_iff X A (X.basicOpen f) (hU.basicOpen f) y.1).mp y.property
+    have hy : IsIntegral Rf y.val :=
+      (integralSectionsSubring_mem_iff X A (X.basicOpen f) (hU.basicOpen f) y.val).mp y.property
     obtain ⟨x, hx, m, hm⟩ := exists_integral_numerator (S := S) (Rf := Rf)
-      (Submonoid.powers f) y.1 hy
+      (Submonoid.powers f) y.val hy
     exact ⟨(⟨x, (integralSectionsSubring_mem_iff X A U hU x).mpr hx⟩, m), Subtype.ext hm⟩
   · intro y z he
     obtain ⟨m, hm⟩ := IsLocalizedModule.exists_of_eq (S := Submonoid.powers f)
@@ -903,7 +903,7 @@ theorem mem_range_integralClosureAlgebraι_app_iff {X : Scheme.{u}}
   change s ∈ Set.range (integralSectionsSubring X A U).subtype ↔ _
   constructor
   · rintro ⟨t, rfl⟩
-    exact t.2
+    exact t.property
   · exact fun hs => ⟨⟨s, hs⟩, rfl⟩
 
 /-- The integral closure of the structure sheaf in a quasi-coherent sheaf of `𝒪_X`-algebras is
@@ -939,8 +939,8 @@ theorem range_stalkFunctor_map_integralClosureAlgebraι {X : Scheme.{u}}
   · rintro ⟨b, rfl⟩
     obtain ⟨U, hx, t, ht⟩ := B.presheaf.exists_germ_eq b
     rw [← ht, TopCat.Presheaf.stalkFunctor_map_germ_apply]
-    change RingHom.IsIntegralElem α ((A.right.presheaf.germ U x hx).hom t.1)
-    exact t.2 x hx
+    change RingHom.IsIntegralElem α ((A.right.presheaf.germ U x hx).hom t.val)
+    exact t.property x hx
   · intro hy
     obtain ⟨U, hx, s, hs, hsi, _⟩ := exists_integral_section_near X A x y hy
     let t : B.presheaf.obj (.op U) := ⟨s, hsi⟩
@@ -963,7 +963,7 @@ theorem range_integralClosureAlgebraι_app_of_isAffineOpen {X : Scheme.{u}}
   change s ∈ Set.range (integralSectionsSubring X A U).subtype ↔
     (A.hom.hom.app (.op U)).hom.IsIntegralElem s
   constructor
-  · rintro ⟨t, rfl⟩; exact (integralSectionsSubring_mem_iff X A U hU t.1).mp t.2
+  · rintro ⟨t, rfl⟩; exact (integralSectionsSubring_mem_iff X A U hU t.val).mp t.property
   · intro hs; exact ⟨⟨s, (integralSectionsSubring_mem_iff X A U hU s).mpr hs⟩, rfl⟩
 
 end AlgebraicGeometry.Scheme.QuasicoherentAlgebra

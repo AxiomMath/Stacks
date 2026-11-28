@@ -141,9 +141,9 @@ theorem flatAt_of_factorization {E V X D Z : Scheme.{u}} (m : E ⟶ V) (π : V �
 
 /-- Flatness at a point is unchanged by restricting to open subschemes. -/
 lemma flatAt_resLE_iff {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V : X.Opens)
-    (e : V ≤ f ⁻¹ᵁ U) (x : V) : FlatAt (f.resLE U V e) x ↔ FlatAt f x.1 := by
+    (e : V ≤ f ⁻¹ᵁ U) (x : V) : FlatAt (f.resLE U V e) x ↔ FlatAt f x.val := by
   let α := Scheme.Hom.resLEStalkMap f e x
-  have hw : (f.resLE U V e).stalkMap x ≫ α.hom.right = α.hom.left ≫ f.stalkMap x.1 :=
+  have hw : (f.resLE U V e).stalkMap x ≫ α.hom.right = α.hom.left ≫ f.stalkMap x.val :=
     α.hom.w.symm
   have hl : Function.Bijective α.hom.left.hom :=
     ConcreteCategory.bijective_of_isIso _
@@ -613,7 +613,7 @@ lemma range_ι_comp_subset {Y Z : Scheme.{u}} {U : Y.Opens} {W : Z.Opens} (f : Y
     (h : U ≤ f ⁻¹ᵁ W) : Set.range (U.ι ≫ f) ⊆ Set.range W.ι := by
   rintro _ ⟨x, rfl⟩
   rw [Scheme.Opens.range_ι]
-  exact h x.2
+  exact h x.property
 
 omit [GrpObj G] in
 /-- Two morphisms into `G × X` agree when both of their coordinates do. -/
@@ -680,13 +680,13 @@ theorem flatAt_of_translation (V : G.left.Opens) (π : V.toScheme ⟶ X.left)
   have hk₁r : Set.range (N₁.ι ≫ shearL G ≫ invFstL G) ⊆ Set.range D''.ι := by
     rintro _ ⟨x, rfl⟩
     rw [Scheme.Opens.range_ι]
-    exact x.2.2
+    exact x.property.2
   let k₁ : N₁.toScheme ⟶ D''.toScheme := IsOpenImmersion.lift D''.ι _ hk₁r
   have hk₁ : k₁ ≫ D''.ι = N₁.ι ≫ shearL G ≫ invFstL G := IsOpenImmersion.lift_fac _ _ _
   have hg₁r : Set.range (N₁.ι ≫ shearL G) ⊆ Set.range (EV G V).ι := by
     rintro _ ⟨x, rfl⟩
     rw [Scheme.Opens.range_ι]
-    exact shearL_mem_EV G (hD''μ (hN₁ x.2))
+    exact shearL_mem_EV G (hD''μ (hN₁ x.property))
   let g₁ : N₁.toScheme ⟶ (EV G V).toScheme := IsOpenImmersion.lift (EV G V).ι _ hg₁r
   have hg₁ : g₁ ≫ (EV G V).ι = N₁.ι ≫ shearL G := IsOpenImmersion.lift_fac _ _ _
   have hk₀d₂ : (k₀ ≫ d₂) ≫ V.ι = N₁.ι ≫ μ[G].left := by
@@ -728,7 +728,7 @@ theorem flatAt_of_translation (V : G.left.Opens) (π : V.toScheme ⟶ X.left)
     rw [Scheme.Opens.range_ι]
     change (invL G X) ((a₁ ≫ sigma G X D F hF) x) ∈ D
     rw [← Scheme.Hom.comp_apply, K₄, ht₁, Scheme.Hom.comp_apply]
-    exact (t₁ x).2
+    exact (t₁ x).property
   let c₁ : N₁.toScheme ⟶ (D' G X D).toScheme := IsOpenImmersion.lift _ _ hc₁r
   have hc₁ : c₁ ≫ (D' G X D).ι = a₁ ≫ sigma G X D F hF := IsOpenImmersion.lift_fac _ _ _
   have hc₁t : c₁ ≫ (invL G X).resLE D (D' G X D) le_rfl = t₁ := by
@@ -744,13 +744,13 @@ theorem flatAt_of_translation (V : G.left.Opens) (π : V.toScheme ⟶ X.left)
   have hk₂r : Set.range (N₂.ι ≫ invFstL G) ⊆ Set.range D''.ι := by
     rintro _ ⟨x, rfl⟩
     rw [Scheme.Opens.range_ι]
-    exact x.2.1.2
+    exact x.property.1.2
   let k₂ : N₂.toScheme ⟶ D''.toScheme := IsOpenImmersion.lift D''.ι _ hk₂r
   have hk₂ : k₂ ≫ D''.ι = N₂.ι ≫ invFstL G := IsOpenImmersion.lift_fac _ _ _
   have hk₃r : Set.range (N₂.ι ≫ unshearL G) ⊆ Set.range D''.ι := by
     rintro _ ⟨x, rfl⟩
     rw [Scheme.Opens.range_ι]
-    exact x.2.2
+    exact x.property.2
   let k₃ : N₂.toScheme ⟶ D''.toScheme := IsOpenImmersion.lift D''.ι _ hk₃r
   have hk₃ : k₃ ≫ D''.ι = N₂.ι ≫ unshearL G := IsOpenImmersion.lift_fac _ _ _
   have hk₂e : k₂ ≫ (G ⊗ G).left.homOfLE hD''V ≫ (EV G V).ι = N₂.ι ≫ invFstL G := by
@@ -780,7 +780,7 @@ theorem flatAt_of_translation (V : G.left.Opens) (π : V.toScheme ⟶ X.left)
     rw [Scheme.Opens.range_ι]
     change (invL G X) ((e₂ ≫ onePi G X V π hπ) x) ∈ D
     rw [← Scheme.Hom.comp_apply, H2a, Scheme.Hom.comp_apply]
-    exact ((k₂ ≫ d₁) x).2
+    exact ((k₂ ≫ d₁) x).property
   let a₂ : N₂.toScheme ⟶ (D' G X D).toScheme := IsOpenImmersion.lift _ _ ha₂r
   have ha₂ : a₂ ≫ (D' G X D).ι = e₂ ≫ onePi G X V π hπ := IsOpenImmersion.lift_fac _ _ _
   have ha₂t : a₂ ≫ (invL G X).resLE D (D' G X D) le_rfl = k₂ ≫ d₁ := by
@@ -1070,7 +1070,7 @@ theorem exists_open_flatAt_of_rationalAction [IsAlgClosed k] [IsIntegral G.left]
   have : IsIso (shearL G ≫ invFstL G) := isIso_invFstL_shearL G
   have : IsIntegral (G ⊗ G).left := isIntegral_pullback_of_isAlgClosed G.hom G.hom
   let O : (G ⊗ G).left.Opens := D'' ⊓ (shearL G ≫ invFstL G) ⁻¹ᵁ D''
-  let V' : G.left.Opens := ⟨μ[G].left '' O, isOpenMap_mul G _ O.2⟩
+  let V' : G.left.Opens := ⟨μ[G].left '' O, isOpenMap_mul G _ O.is_open'⟩
   have hV' : V' ≤ V := by
     rintro _ ⟨u, hu, rfl⟩
     exact hD''μ hu.1
@@ -1080,7 +1080,8 @@ theorem exists_open_flatAt_of_rationalAction [IsAlgClosed k] [IsIntegral G.left]
       obtain ⟨u, hu⟩ := (ConcreteCategory.bijective_of_isIso
         (shearL G ≫ invFstL G).base).2 d
       exact ⟨u, show (shearL G ≫ invFstL G) u ∈ D'' by rw [show _ = _ from hu]; exact hd⟩
-    obtain ⟨u, hu⟩ := nonempty_preirreducible_inter D''.2 ((shearL G ≫ invFstL G) ⁻¹ᵁ D'').2
+    obtain ⟨u, hu⟩ := nonempty_preirreducible_inter D''.is_open' ((shearL G ≫ invFstL G) ⁻¹ᵁ
+        D'').is_open'
       hne hne'
     exact ⟨_, u, hu, rfl⟩
   · rintro _ ⟨u, ⟨hu, hu'⟩, rfl⟩
@@ -1097,7 +1098,7 @@ lemma canonicalDomain_le_EV (V : G.left.Opens) (π : V.toScheme ⟶ X.left)
     (hπ : π ≫ X.hom = V.ι ≫ G.hom) (D : (G ⊗ X).left.Opens) :
     canonicalDomain G X V π hπ D ≤ EV G V := by
   rintro _ ⟨⟨y, -, rfl⟩, -⟩
-  exact y.2
+  exact y.property
 
 /-- The canonical domain is contained in `μ⁻¹ V`. -/
 lemma canonicalDomain_le_mu (V : G.left.Opens) (π : V.toScheme ⟶ X.left)
@@ -1111,7 +1112,7 @@ lemma canonicalDomain_range (V : G.left.Opens) (π : V.toScheme ⟶ X.left)
       onePi G X V π hπ) ⊆ Set.range D.ι := by
   rintro _ ⟨z, rfl⟩
   rw [Scheme.Opens.range_ι]
-  obtain ⟨⟨y, hy, hyz⟩, -⟩ := z.2
+  obtain ⟨⟨y, hy, hyz⟩, -⟩ := z.property
   have : (G ⊗ G).left.homOfLE (canonicalDomain_le_EV G X V π hπ D) z = y :=
     Subtype.ext ((Scheme.homOfLE_apply _ z).trans hyz.symm)
   change onePi G X V π hπ ((G ⊗ G).left.homOfLE (canonicalDomain_le_EV G X V π hπ D) z) ∈ D
@@ -1139,7 +1140,7 @@ theorem exists_open_flatAt_of_localRationalAction [IsAlgClosed k] [IsIntegral G.
   have : Nonempty D'' := ⟨⟨_, hU hUne.some_mem⟩⟩
   have : IsIntegral D''.toScheme := inferInstance
   have hdom : IsDominant ((G ⊗ G).left.homOfLE hU) :=
-    Opens.isDominant_homOfLE (U.2.dense hUne) hU
+    Opens.isDominant_homOfLE (U.is_open'.dense hUne) hU
   have hR : IsOpenImmersion.lift D.ι _ (canonicalDomain_range G X V π hπ D) ≫ F =
       IsOpenImmersion.lift V.ι (D''.ι ≫ μ[G].left)
         (range_ι_comp_subset _ (canonicalDomain_le_mu G X V π hπ D)) ≫ π := by

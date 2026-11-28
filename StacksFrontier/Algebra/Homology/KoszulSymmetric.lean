@@ -62,7 +62,6 @@ lemma units_smul_whiskerLeft (s : ℤˣ) {X Y Z : C} (f : X ⟶ Y) :
 
 variable [HasZeroObject C]
   [∀ (X₁ X₂ : GradedObject ℤ C), GradedObject.HasTensor X₁ X₂]
-  [∀ X₁, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).obj X₁)]
   [∀ X₂, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).flip.obj X₂)]
   [∀ (X₁ X₂ X₃ : GradedObject ℤ C), GradedObject.HasGoodTensor₁₂Tensor X₁ X₂ X₃]
   [∀ (X₁ X₂ X₃ : GradedObject ℤ C), GradedObject.HasGoodTensorTensor₂₃ X₁ X₂ X₃]
@@ -402,7 +401,8 @@ lemma koszulBraiding_symm (K L : CochainComplex C ℤ) :
     Iso.ext ((koszulBraiding L K).hom_comp_eq_id.mp (koszulBraiding_symmetry L K))
   simpa using congrArg Iso.symm h
 
-variable [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄]
+variable [∀ X₁, PreservesColimit (Functor.empty.{0} C) ((curriedTensor C).obj X₁)]
+  [∀ (X₁ X₂ X₃ X₄ : GradedObject ℤ C), GradedObject.HasTensor₄ObjExt X₁ X₂ X₃ X₄]
 
 /-- The reverse hexagon identity for the Koszul braiding. -/
 lemma koszulBraiding_hexagon_reverse (K L M : CochainComplex C ℤ) :

@@ -44,10 +44,6 @@ closed fibre `Y₀ ≅ X` is nontrivial; the canonical section of `𝒪_Y(D)` gi
 
 open CategoryTheory CategoryTheory.Limits IsLocalRing Deformation Deformation.Artin
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u
 
 namespace AlgebraicGeometry.Space
@@ -63,12 +59,12 @@ theorem exists_unit_hom_adicFibre_zero_associatedInvertibleSheaf_ne_zero
     (Y : AlgebraicSpaces B (Spec (.of A)) hA) (fY : Y ⟶ schemeSpace (baseObject A B hA))
     (hprop : IsProper B (Spec (.of A)) hA fY.hom)
     (hflat : IsFlat B (Spec (.of A)) hA fY.hom)
-    (D : ClosedSubspaces B (Spec (.of A)) hA Y.1)
+    (D : ClosedSubspaces B (Spec (.of A)) hA Y.obj)
     (hD : IsEffectiveCartierDivisor B (Spec (.of A)) hA Y D)
-    (hne : Nonempty (points B (Spec (.of A)) hA Y.1)) :
+    (hne : Nonempty (points B (Spec (.of A)) hA Y.obj)) :
     ∃ t : SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B
-        (Spec (.of A)) hA (adicFibreSpaceOf A (maximalIdeal A) B hA Y fY 0).1
-          (adicFibreSpaceOf A (maximalIdeal A) B hA Y fY 0).2).O)) ⟶
+        (Spec (.of A)) hA (adicFibreSpaceOf A (maximalIdeal A) B hA Y fY 0).obj
+          (adicFibreSpaceOf A (maximalIdeal A) B hA Y fY 0).property).O)) ⟶
         (modulePullback B (Spec (.of A)) hA
           (adicFibreInclusion A (maximalIdeal A) B hA Y fY 0)).obj
             (associatedInvertibleSheaf B _ hA Y D hD), t ≠ 0 := by
@@ -116,7 +112,7 @@ theorem exists_invertibleModule_of_isEffective [IsProper f] [Flat f]
         (cartesianProperFlatProjection B (Spec (.of k)) hk) (point B k hk f)
         (projection_point B k hk f) hfinite η)) :
     ∃ (𝒴 : AlgebraicSpaces B (Spec (.of k)) hk)
-      (L : Space.Modules.{u, u} B (Spec (.of k)) hk 𝒴.1 𝒴.2)
+      (L : Space.Modules.{u, u} B (Spec (.of k)) hk 𝒴.obj 𝒴.property)
       (_ : Space.IsInvertibleModule 𝒴 L) (g₀ : schemeSpace (siteObj B k hk f) ⟶ 𝒴),
       ¬ Nonempty ((Space.modulePullback B (Spec (.of k)) hk g₀).obj L ≅
         SheafOfModules.unit _) ∧
@@ -141,7 +137,7 @@ theorem exists_invertibleModule_of_isEffective [IsProper f] [Flat f]
   let h := formalBaseHom hk ξ.base hA
   let ι₀ := Space.adicFibreInclusion ξ.base.R (maximalIdeal ξ.base.R) B hA Y fY 0
   have hι₀ : yoneda.relativelyRepresentable ι₀.hom :=
-    (Space.isClosedImmersion_adicFibreFstHom ξ.base.R (maximalIdeal ξ.base.R) B hA Y.2
+    (Space.isClosedImmersion_adicFibreFstHom ξ.base.R (maximalIdeal ξ.base.R) B hA Y.property
       fY.hom 0).rep
   -- The isomorphism `X ≅ Λ(Y₀)`.
   let a₀ := (predeformationCategory (𝟙 (Spec (.of k)))
@@ -157,7 +153,7 @@ theorem exists_invertibleModule_of_isEffective [IsProper f] [Flat f]
       (Space.adicFibreSpaceOf ξ.base.R (maximalIdeal ξ.base.R) B hA Y fY 0) :=
     @asIso _ _ _ _ a₀.arrow.hom.hom.left hl ≪≫ (e 0).symm
   -- `Y` has a point.
-  have hne : Nonempty (Space.points B (Spec (.of ξ.base.R)) hA Y.1) := by
+  have hne : Nonempty (Space.points B (Spec (.of ξ.base.R)) hA Y.obj) := by
     have h0 : Nonempty (Space.points B (Spec (.of k)) hk (yoneda.obj (siteObj B k hk f))) :=
       Space.nonempty_points_yoneda_of_nonempty B hk _
         (inferInstanceAs (Nonempty X))

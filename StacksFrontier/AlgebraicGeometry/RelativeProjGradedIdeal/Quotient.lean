@@ -265,7 +265,7 @@ theorem mem_imgSub_pieceι_iff (n : ℤ) (U : S.Opens) (s : Γ(𝒜.piece n, U))
       s ∈ (ℐ.piece n).toSubmodule.obj (op U) := by
   constructor
   · rintro ⟨x, rfl⟩
-    exact x.2
+    exact x.property
   · intro hs
     exact ⟨⟨s, hs⟩, rfl⟩
 
@@ -341,7 +341,7 @@ instance isLocallySurjective_theta (n : ℤ) :
   constructor
   intro U s p hp
   obtain ⟨_, ⟨V, hV, rfl⟩, hpV, hVU⟩ :=
-    S.isBasis_affineOpens.exists_subset_of_mem_open hp U.2
+    S.isBasis_affineOpens.exists_subset_of_mem_open hp U.is_open'
   refine ⟨V, homOfLE hVU, ?_, hpV⟩
   obtain ⟨a, ha⟩ := Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen S
     (quotProj 𝒜 ℐ n) V hV ((quotPiece 𝒜 ℐ n).val.map (homOfLE hVU).op s)
@@ -385,7 +385,7 @@ absorbs multiplication on the left. -/
 def mulQuotLeft (i j : ℤ) :
     Stacks.BilinearMap (prePiece 𝒜 ℐ i) (𝒜.piece j).val (quotPiece 𝒜 ℐ (i + j)).val :=
   Stacks.BilinearMap.quotDescBil (pieceι 𝒜 ℐ i).val (mulToQuot 𝒜 ℐ i j) (fun U x y =>
-    (quotProj_app_eq_zero_iff 𝒜 ℐ (i + j) U.unop _).2 (ℐ.mul_mem i j U.unop x.2 y))
+    (quotProj_app_eq_zero_iff 𝒜 ℐ (i + j) U.unop _).2 (ℐ.mul_mem i j U.unop x.property y))
 
 /-- Multiplication descends to the sectionwise quotient in both variables. -/
 def mulQuotBoth (i j : ℤ) :
@@ -394,7 +394,7 @@ def mulQuotBoth (i j : ℤ) :
     intro U y q
     obtain ⟨s, rfl⟩ := Stacks.quotπ_surjective (pieceι 𝒜 ℐ i).val U q
     exact (quotProj_app_eq_zero_iff 𝒜 ℐ (i + j) U.unop _).2
-      (mul_mem_right 𝒜 ℐ i j U.unop s y.2))).flip
+      (mul_mem_right 𝒜 ℐ i j U.unop s y.property))).flip
 
 /-- **The multiplication of the quotient `𝒜/ℐ`.** The sectionwise multiplication of the
 sectionwise quotient, extended across the comparison map in each variable in turn: a bilinear map
@@ -492,7 +492,7 @@ instance isLocallySurjective_quotProj (n : ℤ) :
   constructor
   intro U s p hp
   obtain ⟨_, ⟨V, hV, rfl⟩, hpV, hVU⟩ :=
-    S.isBasis_affineOpens.exists_subset_of_mem_open hp U.2
+    S.isBasis_affineOpens.exists_subset_of_mem_open hp U.is_open'
   exact ⟨V, homOfLE hVU, Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen S
     (quotProj 𝒜 ℐ n) V hV _, hpV⟩
 
@@ -823,7 +823,7 @@ comparison is the absolute statement of
 `Stacks.ProjQuotientFiniteCover.app_awayMk_eq_zero_iff_of_cover`. -/
 theorem ker_eq_ker_projQuotientHom_of_ker_app_eq {Z : Scheme.{u}}
     (i : Z ⟶ (relativeProj 𝒜).scheme) [IsClosedImmersion i] {ι : Type*}
-    (W : ι → (relativeProj 𝒜).scheme.affineOpens) (hW : ⨆ k, (W k).1 = ⊤)
+    (W : ι → (relativeProj 𝒜).scheme.affineOpens) (hW : ⨆ k, (W k).val = ⊤)
     (H : ∀ k, RingHom.ker (i.app (W k)).hom =
       RingHom.ker ((projQuotientHom 𝒜 ℐ).app (W k)).hom) :
     i.ker = (projQuotientHom 𝒜 ℐ).ker := by
@@ -838,7 +838,7 @@ The composite of
 `Stacks.AlgebraicGeometry.RelativeProjGradedIdeal.gradedQuotientPresentationOfKerEq`. -/
 def gradedQuotientPresentationOfKerAppEq {Z : Scheme.{u}} (i : Z ⟶ (relativeProj 𝒜).scheme)
     [IsClosedImmersion i] {ι : Type*} (W : ι → (relativeProj 𝒜).scheme.affineOpens)
-    (hW : ⨆ k, (W k).1 = ⊤)
+    (hW : ⨆ k, (W k).val = ⊤)
     (H : ∀ k, RingHom.ker (i.app (W k)).hom =
       RingHom.ker ((projQuotientHom 𝒜 ℐ).app (W k)).hom) :
     GradedQuotientPresentation 𝒜 i :=

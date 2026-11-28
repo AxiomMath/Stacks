@@ -90,12 +90,12 @@ private def maximalIdealAdicQuotientSystem (hRS : B.Contains (Spec (.of R)))
     (p : Spec (.of R) ⟶ S) :
     @QuotientSystem B S hS R _ (maximalIdeal R).adicTopology := by
   letI : TopologicalSpace R := (maximalIdeal R).adicTopology
-  refine ⟨fun J => ?_, fun J => Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.1)) ≫ p,
+  refine ⟨fun J => ?_, fun J => Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ p,
     fun J L h => ?_⟩
-  · have := IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (Ideal.Quotient.mk J.1))
+  · have := IsClosedImmersion.spec_of_surjective (CommRingCat.ofHom (Ideal.Quotient.mk J.val))
       Ideal.Quotient.mk_surjective
     exact Scheme.size_lt_of_isClosedImmersion
-      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.1))) hRS
+      (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val))) hRS
   · rw [← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, Ideal.Quotient.factor_comp_mk]
 
 end Adic
@@ -112,7 +112,7 @@ private lemma exists_formalSpectrum_desc_of_decreasing_cofinal (D : QuotientSyst
     (I : ℕ → { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I })
     (hI : ∀ n, I (n + 1) ≤ I n)
     (hcof : ∀ L : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-      ∃ n, (I n).1 ≤ L.1)
+      ∃ n, (I n).val ≤ L.val)
     {Y : Sheaf (BigFppfOver.topology B S hS) (Type (u + 1))}
     (z : ∀ n, (formalSpectrumDiagram D).obj (OrderDual.toDual (I n)) ⟶ Y)
     (hz : ∀ n, (formalSpectrumDiagram D).map (homOfLE (hI n)) ≫ z (n + 1) = z n) :
@@ -192,7 +192,7 @@ public theorem existsUnique_section_of_compatible_truncations
   have hRS : B.Contains (Spec (.of R)) := by
     change (Spec (.of R)).size < B.cutoff
     rw [← Scheme.size_congr eT]
-    exact T.left.2
+    exact T.left.property
   let p : Spec (.of R) ⟶ S := eT.inv ≫ B.inclusion.map T.hom
   let D : QuotientSystem B S hS R := maximalIdealAdicQuotientSystem hRS p
   let T₀ : BigFppfOver B S hS := (BigAffineFppf.inclusion B S hS).obj (specOver hRS p)
@@ -298,17 +298,17 @@ public theorem existsUnique_section_of_compatible_truncations
         (D.transition (J := Jw (n + 1)) (L := Jw n) (hJmono n))) (F := upliftedSheaf X hX)
       (ULift.up (x' (n + 1)))).symm
   have hcof : ∀ L : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-      ∃ n, (Jw n).1 ≤ L.1 := by
+      ∃ n, (Jw n).val ≤ L.val := by
     intro L
-    obtain ⟨k, hk⟩ := exists_maximalIdeal_pow_le_of_isWeakIdealOfDefinition L.1 L.2
+    obtain ⟨k, hk⟩ := exists_maximalIdeal_pow_le_of_isWeakIdealOfDefinition L.val L.property
     exact (hJ₂ k).imp fun _ hn => hn.trans hk
   obtain ⟨q, hq⟩ := exists_formalSpectrum_desc_of_decreasing_cofinal D Jw
     (fun n => show Jw (n + 1) ≤ Jw n from hJmono n) hcof z hz
   have hD₁ : ∀ L : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-      ∃ n : ℕ, (@IsLocalRing.maximalIdeal R _ hR.isLocal) ^ n ≤ L.1 :=
-    fun L => exists_maximalIdeal_pow_le_of_isWeakIdealOfDefinition L.1 L.2
+      ∃ n : ℕ, (@IsLocalRing.maximalIdeal R _ hR.isLocal) ^ n ≤ L.val :=
+    fun L => exists_maximalIdeal_pow_le_of_isWeakIdealOfDefinition L.val L.property
   have hD₂ : ∀ n : ℕ, ∃ L : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-      L.1 ≤ (@IsLocalRing.maximalIdeal R _ hR.isLocal) ^ n :=
+      L.val ≤ (@IsLocalRing.maximalIdeal R _ hR.isLocal) ^ n :=
     fun n => ⟨⟨maximalIdeal R ^ (n + 1),
       isWeakIdealOfDefinition_of_between_maximalIdeal_powers _ ⟨n + 1, le_rfl⟩
         (Ideal.pow_le_self (Nat.succ_ne_zero n))⟩, Ideal.pow_le_pow_right (Nat.le_succ n)⟩

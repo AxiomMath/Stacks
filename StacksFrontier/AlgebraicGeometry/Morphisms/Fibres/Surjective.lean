@@ -100,7 +100,7 @@ theorem exists_nonempty_open_surjective_baseChange
     rwa [hr', eq_comm] at hpt
   refine ⟨V, hV_nonempty, ⟨fun y => Set.mem_range.mp ?_⟩⟩
   rw [Scheme.Pullback.range_snd]
-  exact hV_range y.2
+  exact hV_range y.property
 
 end AlgebraicGeometry
 

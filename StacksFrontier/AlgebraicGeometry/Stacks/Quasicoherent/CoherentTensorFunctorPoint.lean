@@ -31,9 +31,6 @@ uniqueness is `eq_and_exists_iso_of_iso_coherentPointPullback_of_isNoetherianSta
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory Functor.LaxMonoidal
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w w'
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
@@ -45,8 +42,6 @@ attribute [local instance] coherentAmbientMonoidal coherentAmbientBraided cohere
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS} {R : Type u} [CommRing R]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the monoidal and braided structures in the statement is slow
 /-- **Stacks 0GRR.** Let `𝒳` be a Noetherian algebraic stack with affine diagonal (over `Spec ℤ`,
 as in the source), `R` a Noetherian ring (with `Spec R` in the site) and
 `F : Coh(𝒪_𝒳) ⥤ Mod^{fg}_R` a right exact tensor functor (additive, preserving finite colimits,

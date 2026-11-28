@@ -105,7 +105,7 @@ private theorem span_invariants_eq_top_of_smooth {V : Type*} [AddCommGroup V] [M
     (AlgEquiv.restrictNormalHom_surjective L (F := K) (K₁ := E)).hasRightInverse
   have hfactor (σ τ : Gal(L/K)) (h : r σ = r τ) : ρ σ v = ρ τ v := by
     have he' := congrArg (ρ τ) (hE (τ⁻¹ * σ) (by change r (τ⁻¹ * σ) = 1; simp [h]))
-    simpa only [← Module.End.mul_apply, ← map_mul, mul_inv_cancel_left] using he'
+    simpa only [← mul_apply_eq_comp, ← map_mul, mul_inv_cancel_left] using he'
   have hfactor_smul (σ τ : Gal(L/K)) (h : r σ = r τ) (a : E) :
       ρ σ ((a : L) • v) = ρ τ ((a : L) • v) := by
     rw [hsemi, hsemi, hfactor σ τ h]
@@ -119,7 +119,7 @@ private theorem span_invariants_eq_top_of_smooth {V : Type*} [AddCommGroup V] [M
     calc
       _ = ∑ γ : E ≃ₐ[K] E, ρ (s (r σ * γ)) ((a : L) • v) := by
         refine Finset.sum_congr rfl fun γ _ => ?_
-        rw [← Module.End.mul_apply, ← map_mul]
+        rw [← mul_apply_eq_comp, ← map_mul]
         exact hfactor_smul _ _ (by simp [hs]) a
       _ = _ := Fintype.sum_equiv (Equiv.mulLeft (r σ)) _ _ fun _ => rfl
   let j (γ : E ≃ₐ[K] E) : E →ₐ[K] L := E.toIntermediateField.val.comp γ.toAlgHom
@@ -457,7 +457,8 @@ private theorem fixedTrivialMatrixHom_bijective (d : ℕ) :
       ∃ a : K, algebraMap K Ksep a = (M : Matrix (Fin d) (Fin d) Ksep) i j := by
     refine (InfiniteGalois.mem_range_algebraMap_iff_fixed (k := K) (K := Ksep) _).2 fun σ => ?_
     have hh := congrArg (fun T : Matrix (Fin d) (Fin d) Ksep => T i j)
-      ((mem_cocycleFixedMatrixAlgebra_iff K Ksep d (trivialPGLCocycle K Ksep d) M.1).1 M.2 σ)
+      ((mem_cocycleFixedMatrixAlgebra_iff K Ksep d (trivialPGLCocycle K Ksep d) M.val).1
+          M.property σ)
     simpa [cocycleMatrixGaloisAut, trivialPGLCocycle, matrixGaloisAut] using hh
   choose a ha using h
   exact ⟨a, Subtype.ext (Matrix.ext fun i j => ha i j)⟩
@@ -598,9 +599,9 @@ theorem brauerDelta_surjective :
   obtain ⟨a, ha⟩ := (centralSimpleAlgebraClassEquivPGLH1 K Ksep d hd.ne').surjective
     (Quotient.mk _ g)
   obtain ⟨A, rfl⟩ := Quotient.mk_surjective a
-  refine ⟨Quotient.mk _ A.1, ?_⟩
+  refine ⟨Quotient.mk _ A.val, ?_⟩
   obtain ⟨e⟩ := centralSimpleAlgebraOfDegree_splitEquiv K Ksep d A
-  rw [brauerDelta_mk, brauerDeltaOfCSA_eq_split K Ksep A.1 d hd e,
+  rw [brauerDelta_mk, brauerDeltaOfCSA_eq_split K Ksep A.val d hd e,
     ← classification_eq_split K Ksep d hd.ne' A e, ha, hg]
 
 /-- A split central simple algebra has trivial class. -/

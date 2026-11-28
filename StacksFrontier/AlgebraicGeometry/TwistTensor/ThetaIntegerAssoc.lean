@@ -284,7 +284,6 @@ section Scheme
 
 attribute [local instance] schemeMonoidal strictSchemeMonoidal
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf
 
 /-- **The associativity constraint on the multiplication of the tensor powers of an invertible
 `𝒪_X`-module with an arbitrary integer first exponent.** -/

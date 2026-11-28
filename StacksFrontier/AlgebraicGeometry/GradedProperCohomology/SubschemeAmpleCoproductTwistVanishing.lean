@@ -166,8 +166,8 @@ theorem exists_isZero_Hgroup_tensorPowTwist_of_coprodIso_of_isAmple_subscheme
     (hL : IsAmple 𝓘.subscheme (pullbackModule 𝓘.subschemeι L))
     (F' : X'.Modules) [_root_.SheafOfModules.IsCoherent F']
     (M : ℕ → X.Modules) (ε : (∐ M) ≅ (Scheme.Modules.pushforward π).obj F')
-    (hann : ∀ (U : X.affineOpens) (a : Γ(X, U.1)), a ∈ 𝓘.ideal U →
-      ∀ m : Γ((Scheme.Modules.pushforward π).obj F', U.1), a • m = 0) :
+    (hann : ∀ (U : X.affineOpens) (a : Γ(X, U.val)), a ∈ 𝓘.ideal U →
+      ∀ m : Γ((Scheme.Modules.pushforward π).obj F', U.val), a • m = 0) :
     ∃ d₀ : ℕ, ∀ d p : ℕ, d₀ ≤ d → 0 < p → ∀ n : ℕ,
       IsZero (Hgroup X.ringCatSheaf ⊤ p
         (tensorModules X (M n) (tensorPowModule X L (d : ℤ)))) := by

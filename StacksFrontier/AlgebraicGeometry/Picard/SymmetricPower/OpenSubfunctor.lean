@@ -250,7 +250,7 @@ theorem isOpenSubfunctor_of_affine (hF : Presheaf.IsSheaf Scheme.zariskiTopology
     have hr : Set.range (W'.ι ≫ g) ⊆ Set.range W.ι := by
       rw [Scheme.Opens.range_ι]
       rintro _ ⟨x, rfl⟩
-      exact hW'W x.2
+      exact hW'W x.property
     let g' : W'.toScheme ⟶ W := IsOpenImmersion.lift W.ι (W'.ι ≫ g) hr
     have hg' : g' ≫ W.ι = W'.ι ≫ g := IsOpenImmersion.lift_fac _ _ _
     have himg : InImage χ (F.map g'.op (F.map W.ι.op p)) := by

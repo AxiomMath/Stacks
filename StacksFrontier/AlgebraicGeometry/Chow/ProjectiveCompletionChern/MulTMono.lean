@@ -110,7 +110,7 @@ theorem injective_smul_germ_coordT (ξ : space 𝒞) :
   obtain ⟨f, hf⟩ := (hbij U hUW).2 ((twist 𝒞).presheaf.map (homOfLE le_top).op (coordT 𝒞))
   replace hf : f • eU = (twist 𝒞).presheaf.map (homOfLE le_top).op (coordT 𝒞) := hf
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (twist 𝒞) :=
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree _ 1
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} _ 1
       (hM := isFiniteLocallyFreeOfRank_one_of_isInvertible (twist 𝒞))
   have hideal : (Stacks.Divisors.zeroScheme _ (twist 𝒞) (coordT 𝒞)).ideal ⟨U, hU⟩ ≤
       Ideal.span {f} := by

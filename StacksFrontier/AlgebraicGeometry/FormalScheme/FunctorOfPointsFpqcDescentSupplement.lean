@@ -106,7 +106,8 @@ theorem exists_comp_eq_pullback_snd_of_isoSpf (X : FormalScheme.{u}) {T T' : Sch
     rintro _ ⟨q, rfl⟩
     have h₁ : p.base (a.base q) = W.ι.base (b.base q) :=
       congrArg (fun m : pullback p W.ι ⟶ T => m.base q) hab
-    exact ⟨⟨f.hom.toHom.base (a.base q), hW _ (h₁ ▸ (b.base q).2 : p.base (a.base q) ∈ W)⟩, rfl⟩
+    exact ⟨⟨f.hom.toHom.base (a.base q),
+        hW _ (h₁ ▸ (b.base q).property : p.base (a.base q) ∈ W)⟩, rfl⟩
   set ι₀ : spfFormalScheme A hA ⟶ X := ObjectProperty.homMk (χ.inv ≫ X.obj.ofRestrict U)
   set pt : schemeToFormalScheme.obj (pullback p W.ι) ⟶ spfFormalScheme A hA :=
     ObjectProperty.homMk (liftToRestrict U (schemeToFormalScheme.map a ≫ f).hom hrange ≫ χ.hom)

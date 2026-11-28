@@ -26,6 +26,8 @@ is free of rank `r` after every pullback.
   mapped along the induced ring map.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

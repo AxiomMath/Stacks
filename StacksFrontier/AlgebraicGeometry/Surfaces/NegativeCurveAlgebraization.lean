@@ -358,7 +358,7 @@ compatibly with the transition maps. -/
 theorem exists_isProper_algebraization [IsEffectiveCartierDivisor D] {R : CommRingCat.{u}}
     (f : X ⟶ Spec R) [IsProper f] [IsNoetherianRing (formalNeighborhoodRing D)]
     [IsAdicComplete I (formalNeighborhoodRing D)] (hI : I ≤ formalNeighborhoodFiltration D 1)
-    (hM : Monotone M) {ι : Type*} (U : ι → X.affineOpens) (hU : ⨆ i, (U i).1 = ⊤)
+    (hM : Monotone M) {ι : Type*} (U : ι → X.affineOpens) (hU : ⨆ i, (U i).val = ⊤)
     (hcof : ∀ (n : ℕ) (i : ι), D.ideal (U i) ^ (M n + 1) ≤
       Ideal.comap (Ideal.Quotient.mk (D.ideal (U i) ^ (M (n + 1) + 1)))
         (Ideal.map (formalNeighborhoodChart D (U i) (M (n + 1))) (I ^ (n + 1))))

@@ -51,7 +51,7 @@ namespace AlgebraicGeometry
 disjoint from the support of `D`, the ideal of `D` is the unit ideal. -/
 theorem ideal_eq_top_of_disjoint_support {Y : Scheme.{u}} (D : Y.IdealSheafData)
     (W : Y.affineOpens) (hW : Disjoint (D.support : Set Y) (W : Set Y)) : D.ideal W = ⊤ := by
-  have h := (W.2.fromSpec_image_zeroLocus (D.ideal W : Set Γ(Y, W))).trans_subset
+  have h := (W.property.fromSpec_image_zeroLocus (D.ideal W : Set Γ(Y, W))).trans_subset
     (Set.subset_inter (Scheme.IdealSheafData.zeroLocus_inter_subset_supportSet D W)
       Set.inter_subset_right)
   have hempty : (D.supportSet ∩ (W : Set Y)) = ∅ := Set.disjoint_iff_inter_eq_empty.mp hW
@@ -104,7 +104,7 @@ theorem intersectionWithComplementaryCurveIdeal_of_disjoint_union_general
     exact Scheme.Hom.le_ker_comp _ _
   · let P : Y.affineOpens → Prop := fun W =>
       (W : Set Y) ⊆ (E : Set Y)ᶜ ∨ (W : Set Y) ⊆ (D.support : Set Y)ᶜ
-    refine Scheme.IdealSheafData.le_of_iSup_eq_top (ι := {W // P W}) (fun W => W.1) ?_ ?_
+    refine Scheme.IdealSheafData.le_of_iSup_eq_top (ι := {W // P W}) (fun W => W.val) ?_ ?_
     · refine top_le_iff.mp fun x _ => ?_
       have hx : x ∈ (E : Set Y)ᶜ ∪ (D.support : Set Y)ᶜ := by
         rw [← Set.compl_inter, Set.disjoint_iff_inter_eq_empty.mp hDE.symm, Set.compl_empty]
@@ -225,7 +225,7 @@ private theorem nonempty_compl_support_of_nonempty_complementaryCurve {X : Schem
   let U : X.Opens := C.support.compl
   let u : U.toScheme ⟶ X := U.ι
   by_contra hU
-  have : IsEmpty U.toScheme := ⟨fun x => hU ⟨x.1, x.2⟩⟩
+  have : IsEmpty U.toScheme := ⟨fun x => hU ⟨x.val, x.property⟩⟩
   have hdense : Dense (Set.range u.toImage.base) :=
     (IsDominant.denseRange : DenseRange u.toImage.base)
   have hrange : Set.range u.toImage.base = ∅ := Set.range_eq_empty _

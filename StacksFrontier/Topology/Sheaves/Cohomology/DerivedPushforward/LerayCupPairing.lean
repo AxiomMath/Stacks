@@ -336,7 +336,6 @@ theorem lerayCohomologyIso_globalClass
 
 section Naive
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces Stacks.RingedSpace
@@ -406,7 +405,6 @@ end Naive
 
 section Base
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens
 open Stacks.Cohomology.NaiveCupProductOnRingedSpaces Stacks.RingedSpace
 open Stacks.Cohomology.DerivedPullbackTensor (derivedToTensorNatTrans totalComplexPair)

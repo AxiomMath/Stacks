@@ -96,19 +96,25 @@ noncomputable def moduleSheafificationData :
 /-- Presheaves of abelian groups on the small étale site of `F`, in a universe containing the
 objects of the site, admit sheafification.
 
-Priority 50, below the `low` of `AlgebraicGeometry.Space.SmallEtale.instHasSheafify`: the
-section universe `max (u + 1) z` is not determined by the goal, so at any higher priority search
-tries this ahead of the instances pinned at the universe `u` of the schemes and then stalls on
-the universe constraint. -/
-noncomputable instance (priority := 50) moduleHasWeakSheafify :
+Not an instance: the section universe `max (u + 1) z` is not determined by the goal, and
+instance search takes sheafification from Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover`)
+where it applies. The plus construction does not reach this coefficient universe here: above the
+universe of the site it needs the forgetful functor of `AddCommGrpCat` to preserve filtered
+colimits of a smaller size, which Mathlib does not provide. Use this theorem explicitly, with its
+universes written. -/
+theorem moduleHasWeakSheafify :
     HasWeakSheafify (SmallEtale.topology B S hS F) AddCommGrpCat.{max (u + 1) z} :=
   ⟨⟨(moduleSheafificationData.{u, z} B S hS F).1,
     (moduleSheafificationData.{u, z} B S hS F).2.1⟩⟩
 
 /-- The local equivalences of presheaves of abelian groups on the small étale site of `F`, in a
 universe containing the objects of the site, are exactly the locally bijective morphisms.
-Priority 50, for the reason given on `AlgebraicGeometry.Space.moduleHasWeakSheafify`. -/
-instance (priority := 50) moduleWEqualsLocallyBijective :
+
+Not an instance: its coefficient universe is not determined by the goal and includes the universe of
+the site, where instance search uses Mathlib's plus construction; use it explicitly, with its
+universes written, at a coefficient universe the plus construction does not reach. -/
+theorem moduleWEqualsLocallyBijective :
     (SmallEtale.topology B S hS F).WEqualsLocallyBijective AddCommGrpCat.{max (u + 1) z} :=
   (moduleSheafificationData.{u, z} B S hS F).2.2
 

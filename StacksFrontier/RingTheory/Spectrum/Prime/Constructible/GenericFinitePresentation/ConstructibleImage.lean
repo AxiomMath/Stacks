@@ -525,7 +525,7 @@ theorem exists_isOpen_dense_subset_closure_singleton_of_isOpen {X : Type*} [Topo
     ∃ D : Set (closure {x} : Set X), IsOpen D ∧ Dense D ∧ Subtype.val '' D ⊆ closure {x} ∩ T := by
   have := Subtype.preirreducibleSpace (isIrreducible_singleton (x := x)).closure.isPreirreducible
   have hD : IsOpen (Subtype.val ⁻¹' U : Set (closure {x} : Set X)) :=
-    hU.preimage continuous_subtype_val
+    hU.preimage continuous_subtypeVal
   refine ⟨_, hD, hD.dense (Set.nonempty_of_mem (x := ⟨x, isGenericPoint_closure.mem⟩)
     (Set.mem_preimage.2 hxU)), ?_⟩
   rw [Subtype.image_preimage_coe]

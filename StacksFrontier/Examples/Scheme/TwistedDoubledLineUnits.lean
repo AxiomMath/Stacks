@@ -211,7 +211,7 @@ theorem coeffDeriv_add (p q : Chart) : coeffDeriv (p + q) = coeffDeriv p + coeff
 theorem coeffDeriv_mul (p q : Chart) :
     coeffDeriv (p * q) = p * coeffDeriv q + q * coeffDeriv p := by
   rw [mul_comm q (coeffDeriv p)]
-  refine Polynomial.ext fun j => ?_
+  refine AddMonoidAlgebra.ext <| Finsupp.ext fun j => ?_
   rw [coeffDeriv_coeff, Polynomial.coeff_mul, Polynomial.coeff_add, Polynomial.coeff_mul,
     Polynomial.coeff_mul, ← Finset.sum_add_distrib, ← gradeDerivHom_apply,
     map_sum gradeDerivHom]
@@ -328,7 +328,7 @@ theorem lcoeffDeriv_mul (b c : Overlap) :
 theorem coeffDeriv_C_mul_X_pow (a : Coeff) (n : ℕ) :
     coeffDeriv (Polynomial.C a * Polynomial.X ^ n) =
       Polynomial.C (gradeDeriv a) * Polynomial.X ^ n := by
-  refine Polynomial.ext fun k => ?_
+  refine AddMonoidAlgebra.ext <| Finsupp.ext fun k => ?_
   rw [coeffDeriv_coeff, Polynomial.coeff_C_mul, Polynomial.coeff_C_mul, Polynomial.coeff_X_pow]
   split_ifs with h
   · rw [mul_one, mul_one]

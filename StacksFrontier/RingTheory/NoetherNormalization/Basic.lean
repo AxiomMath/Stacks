@@ -589,7 +589,7 @@ theorem exists_natDegree_leadingCoeff_subst_of_injOn
     rw [not_nontrivial_iff_subsingleton] at h
     exact hg ⟨0, Subsingleton.elim _ _⟩
   have hsupp : g.support.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro h
     exact hg0 (MvPolynomial.support_eq_empty.mp h)
   set D : (Fin (n + 1) →₀ ℕ) → ℕ := fun ν => ∑ i, e i * ν i with hD

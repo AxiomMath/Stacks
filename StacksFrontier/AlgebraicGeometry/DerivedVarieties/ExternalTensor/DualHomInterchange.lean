@@ -118,7 +118,6 @@ written with the orders already matching.  The same statement with `⊗ₘ` is
 -- definition but not at `implicit` transparency, so without these the statements below are not
 -- type-correct for `rw` and `simp`.
 -- `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.MonoidalStrictSheafTensorAgree` does the same.
-attribute [local implicit_reducible] TopCat.Sheaf TopCat.Presheaf.IsSheaf
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 

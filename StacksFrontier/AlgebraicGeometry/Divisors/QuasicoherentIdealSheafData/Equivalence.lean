@@ -76,7 +76,7 @@ def toIdealSheafOfKer
     J.toSheafOfModules ⟶ kernel (structureModuleHom i) :=
   kernel.lift (structureModuleHom i) J.ι (by
     refine SheafOfModules.hom_ext (PresheafOfModules.Hom.ext (funext fun V => ?_))
-    exact ModuleCat.hom_ext (LinearMap.ext fun y => hJ V.unop y.1 y.2))
+    exact ModuleCat.hom_ext (LinearMap.ext fun y => hJ V.unop y.val y.property))
 
 /-- The comparison `toIdealSheafOfKer` followed by the inclusion of the kernel is the inclusion
 of `J`. -/

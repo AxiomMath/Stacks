@@ -205,12 +205,12 @@ theorem exists_mem_genericPoints_germ_ne_zero {Y : Scheme.{u}} [IsReduced Y] {V 
     exact hb (eq_bot_iff.2 fun x hx => (h x hx).elim)
   let C : irreducibleComponents Y :=
     ⟨irreducibleComponent z, irreducibleComponent_mem_irreducibleComponents z⟩
-  have hηz : (genericPoints.ofComponent C).1 ⤳ z := specializes_iff_mem_closure.mpr <|
+  have hηz : (genericPoints.ofComponent C).val ⤳ z := specializes_iff_mem_closure.mpr <|
     (genericPoints.isGenericPoint_ofComponent C).symm ▸ mem_irreducibleComponent
-  have hηb : (genericPoints.ofComponent C).1 ∈ Y.basicOpen t :=
+  have hηb : (genericPoints.ofComponent C).val ∈ Y.basicOpen t :=
     hηz.mem_open (Y.basicOpen t).isOpen hz
-  have hηV : (genericPoints.ofComponent C).1 ∈ V := Y.basicOpen_le t hηb
-  exact ⟨_, hηV, (genericPoints.ofComponent C).2, ((Y.mem_basicOpen t _ hηV).mp hηb).ne_zero⟩
+  have hηV : (genericPoints.ofComponent C).val ∈ V := Y.basicOpen_le t hηb
+  exact ⟨_, hηV, (genericPoints.ofComponent C).property, ((Y.mem_basicOpen t _ hηV).mp hηb).ne_zero⟩
 
 /-- A module all of whose sections vanish is zero. -/
 theorem Scheme.Modules.isZero_of_forall_sections {M : X.Modules}
@@ -686,7 +686,7 @@ zero-dimensional image from a coherent module, neither has `ℒ^{-1} ⊗ ω` for
 the value at `ω` of a quasi-inverse of `ℒ ⊗ -`: a map `g : 𝒬 ⟶ ℒ^{-1} ⊗ ω` corresponds to
 `ℒ ⊗ 𝒬 ⟶ ω`, whose image is supported in that of `g`. -/
 theorem Scheme.Modules.noZeroDimensionalImages_inverse_tensorLeft [IsLocallyNoetherian X]
-    (L : X.Modules) [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    (L : X.Modules) [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     {ω : X.Modules} (hω : Scheme.Modules.NoZeroDimensionalImages ω) :
     haveI : (Scheme.Modules.tensorLeft L).IsEquivalence :=
       (Stacks.SheafOfModules.isInvertible_iff_tensorLeftFunctor_isEquivalence _ _ L).mp hL

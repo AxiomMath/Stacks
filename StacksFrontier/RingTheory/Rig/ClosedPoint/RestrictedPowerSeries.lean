@@ -152,7 +152,7 @@ private theorem surjective_of_dense_finite_module
     {A P N : Type*} [CommRing A] [CommRing P] [CommRing N]
     [Algebra A P] [Algebra A N] [Module.Finite A N]
     (I : Ideal A) (f : P →ₐ[A] N)
-    (hI : I ≤ (⊥ : Ideal A).jacobson)
+    (hI : I ≤ Ring.jacobson A)
     (happrox : ∀ x : N, ∃ p : P, x - f p ∈ I • (⊤ : Submodule A N)) :
     Function.Surjective f := by
   let F : P →ₗ[A] N := f.toLinearMap
@@ -246,7 +246,7 @@ ring by `q ^ (n + 1)` is a finite `A`-module, then the polynomial ring surjects 
 quotient. -/
 private theorem polynomial_quotient_surjective
     {A : Type*} [CommRing A] [IsNoetherianRing A] (I : Ideal A)
-    (hIjac : I ≤ (⊥ : Ideal A).jacobson)
+    (hIjac : I ≤ Ring.jacobson A)
     (σ : Type*) [Finite σ] (q : Ideal (RestrictedPowerSeries I σ)) (n : ℕ)
     (hfinite : Module.Finite A (RestrictedPowerSeries I σ ⧸ q ^ (n + 1))) :
     Function.Surjective fun p : MvPolynomial σ A ↦
@@ -333,8 +333,8 @@ private lemma map_maximalIdeal_of_surjective_quotient_sq
       ← Ideal.map_map]
   apply le_antisymm (IsLocalRing.map_maximalIdeal_le l)
   rw [hmap]
-  apply Submodule.le_of_le_smul_of_le_jacobson_bot (Ideal.fg_of_isNoetherianRing m)
-    (show m ≤ (⊥ : Ideal T).jacobson by rw [IsLocalRing.jacobson_eq_maximalIdeal _ bot_ne_top])
+  apply Submodule.le_of_le_smul_of_le_jacobson (Ideal.fg_of_isNoetherianRing m)
+    (IsLocalRing.ringJacobson_eq_maximalIdeal T).ge
   have hh := Ideal.map_mono (f := g) hq
   rw [Ideal.map_sup, Ideal.map_pow,
     show q.map g = m from IsLocalization.AtPrime.map_eq_maximalIdeal q T] at hh
@@ -529,7 +529,7 @@ public theorem adicCompletionMap_localRingHom_bijective
   have hABfinite : Module.Finite A (B ⧸ q) := Module.Finite.trans (A ⧸ q.comap φ) (B ⧸ q)
   let : Module.Finite A (B ⧸ q) := hABfinite
   have hsurj (n : ℕ) : Function.Surjective ((Ideal.Quotient.mk (q ^ (n + 1))).comp f) :=
-    polynomial_quotient_surjective I (IsAdicComplete.le_jacobson_bot I) σ q n
+    polynomial_quotient_surjective I (IsAdicComplete.le_jacobson I) σ q n
       (finite_quotient_pow_of_finite_quotient q n)
   have hflat : f.Flat := by
     let J : Ideal P := I.map (MvPolynomial.C : A →+* P)

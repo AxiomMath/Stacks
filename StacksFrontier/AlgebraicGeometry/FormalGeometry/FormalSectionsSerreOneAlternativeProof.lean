@@ -139,13 +139,13 @@ theorem serreOneAlternativeComparison : SerreOneAlternativeComparison.{u} := by
     exists_comparisonAt_eq_of_surjective_lift e' _ (cechCyclesOneFunctor g)
       (sectionsComplementCechCyclesIso hJ₀.le hg) (fun x hx => ?_)
       (surjective_limitLift_cycles_of_isAlgebraizationIdeal h.adicComplete hJ₀ g hg) s
-  change ¬ J₀ ≤ x.1.asIdeal
+  change ¬ J₀ ≤ x.val.asIdeal
   intro hJ
-  have hmem : x.1 ∈ PrimeSpectrum.zeroLocus (J₀ : Set A) ∩
+  have hmem : x.val ∈ PrimeSpectrum.zeroLocus (J₀ : Set A) ∩
       PrimeSpectrum.zeroLocus (I : Set A) :=
     ⟨(PrimeSpectrum.mem_zeroLocus _ _).2 hJ, (PrimeSpectrum.mem_zeroLocus _ _).2 hx⟩
   rw [hJ₀.zeroLocus_inter] at hmem
-  exact x.2 hmem.1
+  exact x.property hmem.1
 
 end Stacks.Algebraization
 

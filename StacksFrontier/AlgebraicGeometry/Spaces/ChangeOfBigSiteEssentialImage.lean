@@ -4,6 +4,7 @@ public import Mathlib.CategoryTheory.ObjectProperty.FullSubcategory
 public import StacksFrontier.AlgebraicGeometry.Spaces.ChangeOfBigSite
 public import StacksFrontier.AlgebraicGeometry.Spaces.PresentationSizeBounds
 public import StacksFrontier.CategoryTheory.Sites.Cocontinuous.MorphismsOfTopoi
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The functor on algebraic spaces given by enlarging the big fppf site

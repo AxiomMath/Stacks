@@ -197,7 +197,7 @@ theorem exists_open_flat_finitePresentation_of_closedImmersion {X S A : Scheme.{
   have hqCW : qC ∈ WR := by
     change iBase qC ∈ W
     rw [hqCs]
-    exact w.2
+    exact w.property
   have hzVout : kR qC ∈ Vout := ⟨qC, hqCW, rfl⟩
   have hzfst : pullback.fst f b (kR qC) = x := by
     have hgq : gBase qC = xV := hqCf

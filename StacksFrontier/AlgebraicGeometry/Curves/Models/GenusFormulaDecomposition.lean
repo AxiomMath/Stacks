@@ -466,7 +466,7 @@ theorem fibreEuler_reducedSpecialFibre_pow_succ
       S.k (S.fibreSubschemeToSpec (reducedSpecialFibre s C m) hsfi)
   have hinv : AlgebraicGeometry.SheafOfModules.IsInvertible
       (reducedSpecialFibre s C m).subscheme.presheaf
-      (reducedSpecialFibre s C m).subscheme.ringCatSheaf.2
+      (reducedSpecialFibre s C m).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (reducedSpecialFibre s C m).subschemeι).obj
         (negativeTwist (reducedSpecialFibre s C m ^ r))) :=
     isInvertible_restrict (reducedSpecialFibre s C m) (negativeTwist' _)

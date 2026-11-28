@@ -232,7 +232,6 @@ private theorem localization_isField
     (forall_flat_tfae B).out 1 3
   exact (hiff.mp hB) q
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem localization_isSeparable
     (hμ : (Algebra.TensorProduct.lmul' K (S := B)).Flat)
     (q : Ideal B) [q.IsPrime] : Algebra.IsSeparable K (Localization.AtPrime q) := by
@@ -551,14 +550,14 @@ private lemma subsingleton_or_isField_iff_idempotent
 private lemma isSeparable_of_weaklyEtale_of_isField
     (K : Type u) (B : Type v) [Field K] [CommRing B] [Algebra K B]
     (hB : Algebra.WeaklyEtale K B) (hf : IsField B) : Algebra.IsSeparable K B := by
-  let : Field B := hf.toField
+  have : IsDomain B := hf.isDomain
   refine ⟨fun x ↦ ?_⟩
   obtain ⟨A, _, hxA⟩ := exists_etale_subalgebra_mem K B (fg_subalgebra_etale K B hB) x
   have : Module.Finite K A := Algebra.FormallyUnramified.finite_of_free K A
-  let : Field A := (IsField.of_isDomain_of_finite K A).toField
-  have : Algebra.IsSeparable K A :=
-    (Algebra.FormallyEtale.iff_isSeparable K A).mp inferInstance
-  exact (Algebra.IsSeparable.isSeparable K (⟨x, hxA⟩ : A)).map A.val Subtype.val_injective
+  have hsep : Algebra.IsSeparable K A := by
+    let : Field A := (IsField.of_isDomain_of_finite K A).toField
+    exact (Algebra.FormallyEtale.iff_isSeparable K A).mp inferInstance
+  exact Subalgebra.isSeparable_iff.mp hsep x hxA
 
 /-- A weakly étale algebra `B` over a field `K` is reduced and integral. Every finitely
 generated `K`-subalgebra is a finite product of finite separable extensions of `K`. Moreover,

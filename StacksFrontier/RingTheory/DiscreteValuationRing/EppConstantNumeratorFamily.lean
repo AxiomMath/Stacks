@@ -197,7 +197,7 @@ private theorem exists_artinSchreierSplitting_fin (p : ℕ) (hp : 1 < p) :
   induction n with
   | zero =>
     intro K _ _ ξ
-    exact ⟨K, inferInstance, inferInstance, inferInstance, inferInstance, fun i => absurd i.2
+    exact ⟨K, inferInstance, inferInstance, inferInstance, inferInstance, fun i => absurd i.isLt
       (by omega)⟩
   | succ n ih =>
     intro K _ _ ξ
@@ -446,7 +446,7 @@ theorem isWeakSolution_of_split_constant_artinSchreier_parameter
     rw [Ideal.under_under, Ideal.under_def, IsLocalRing.maximalIdeal_comap]
     infer_instance
   let _ : IsLocalHom (algebraMap R Q) :=
-    ((IsLocalRing.local_hom_TFAE (algebraMap R Q)).out 5 1).mp hcontr
+    ((IsLocalRing.local_hom_tfae (algebraMap R Q)).out 5 1).mp hcontr
   let _ : IsExtension R Q := {}
   -- the translated generator and its integral parameter
   have hgv : Algebra.adjoin E {algebraMap M F z - algebraMap E F w} = ⊤ := by

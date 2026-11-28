@@ -100,7 +100,7 @@ private theorem eq_zero_of_forall_trace_mul_algebraMap_eq_zero
     IsIntegralClosure.isLocalization A K L B
   refine (traceForm_nondegenerate K L).1 _ fun n => ?_
   obtain ⟨⟨x, s⟩, hs⟩ := IsLocalization.surj (Algebra.algebraMapSubmonoid B A⁰) n
-  obtain ⟨a, ha, hsa⟩ := s.2
+  obtain ⟨a, ha, hsa⟩ := s.property
   have key : algebraMap A K a • Algebra.trace K L (z * n) = 0 := by
     rw [← map_smul, Algebra.smul_def, ← IsScalarTower.algebraMap_apply A K L,
       IsScalarTower.algebraMap_apply A B L, hsa, mul_comm, mul_assoc, hs, hz]

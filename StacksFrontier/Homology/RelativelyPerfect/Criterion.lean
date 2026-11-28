@@ -120,7 +120,7 @@ private lemma isZero_homology_restrictScalars_iff
   rfl
 
 /-- Restriction of scalars preserves and reflects lower cohomological bounds. -/
-private lemma isGE_restrictScalars_iff
+lemma isGE_restrictScalars_iff
     {R : Type u} {A : Type u} [CommRing R] [CommRing A]
     (f : R →+* A) (K : DerivedCategory (ModuleCat.{u} A)) (a : ℤ) :
     ((ModuleCat.restrictScalars f).mapDerivedCategory.obj K).IsGE a ↔ K.IsGE a := by

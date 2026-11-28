@@ -293,7 +293,7 @@ private theorem isPullback_stage_paste
     (hf : RingHom.IsTaut f.toRingHom)
     (I : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) :
     ∃ (K : { K : Ideal C // TopologicalRing.IsWeakIdealOfDefinition K })
-      (_ : K.1 = (I.1.map f.toRingHom).closure) (hIK : I.1 ≤ Ideal.comap f.toRingHom K.1),
+      (_ : K.val = (I.val.map f.toRingHom).closure) (hIK : I.val ≤ Ideal.comap f.toRingHom K.val),
       IsPullback
         ((sheafifiedYonedaObjIso B S hS ((BigAffineFppf.inclusion B S hS).obj (E.stage K))).hom ≫
           (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1))).map

@@ -487,7 +487,7 @@ theorem mem_splittingOpens_openOverι
       (splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P)).left) :
     (openOverι (AlgebraicGeometry.restrictionArrows G p)
         (splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P)).left.base x ∈
-      splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P := x.2
+      splittingOpens G C hS hU hR hP hX p hA hB hRA Rs P := x.property
 
 /-- The inclusion of the open cut out by a splitting into the arrow scheme of a realization of
 the restriction. -/

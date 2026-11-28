@@ -114,7 +114,7 @@ private lemma injective_algebraMap_quotient_minimalPrime [IsDomain A]
   rcases Module.isTorsionFree_iff_smul_eq_zero.mp ‹Module.IsTorsionFree A B› a s hsmul with
     ha0 | hs0
   · exact ha0
-  · exact absurd (hs0 ▸ r.zero_mem) s.2
+  · exact absurd (hs0 ▸ r.zero_mem) s.property
 
 /-- `A → B` is injective when `B` is normal and torsion-free over the domain `A`. -/
 private lemma faithfulSMul_of_isNormalRing [IsDomain A] [IsNoetherianRing B]

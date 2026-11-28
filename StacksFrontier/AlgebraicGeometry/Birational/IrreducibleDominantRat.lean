@@ -9,8 +9,10 @@ public import StacksCore.Tactic.StacksAttribute
 
 Composition of dominant rational maps between irreducible schemes is associative and unital, so
 irreducible schemes and dominant rational maps form a category, and similarly over a base scheme
-`S` with dominant `S`-rational maps. Two irreducible schemes are *birational* (resp.
-*`S`-birational*) if they are isomorphic in this category.
+`S` with dominant `S`-rational maps. The Stacks project calls two irreducible schemes
+*birational* (resp. *`S`-birational*) if they are isomorphic in this category; this file shows
+that this is Mathlib's `AlgebraicGeometry.Scheme.Birational` (resp.
+`AlgebraicGeometry.Scheme.BirationalOver`), the existence of a partial isomorphism.
 
 ## Main definitions
 
@@ -18,17 +20,13 @@ irreducible schemes and dominant rational maps form a category, and similarly ov
   rational maps.
 * `AlgebraicGeometry.IrreducibleDominantRatOver S`: the category of irreducible schemes over `S`
   and dominant `S`-rational maps.
-* `AlgebraicGeometry.IrreducibleDominantRat.Birational`: two irreducible schemes are birational
-  if they are isomorphic in `IrreducibleDominantRat`.
-* `AlgebraicGeometry.IrreducibleDominantRatOver.BirationalOver`: two irreducible schemes over `S`
-  are `S`-birational if they are isomorphic in `IrreducibleDominantRatOver S`.
 
 ## Main results
 
-* `AlgebraicGeometry.IrreducibleDominantRat.birational_iff_birational`: birationality in the
+* `AlgebraicGeometry.IrreducibleDominantRat.nonempty_iso_iff_birational`: isomorphism in the
   category of dominant rational maps is equivalent to the existence of a partial isomorphism,
   that is to `AlgebraicGeometry.Scheme.Birational`.
-* `AlgebraicGeometry.IrreducibleDominantRatOver.birationalOver_iff_birationalOver`: the same
+* `AlgebraicGeometry.IrreducibleDominantRatOver.nonempty_iso_iff_birationalOver`: the same
   over a base scheme, with `AlgebraicGeometry.Scheme.BirationalOver`.
 
 ## Implementation notes
@@ -99,16 +97,18 @@ lemma exists_partialIso_of_comp_equiv_id [IrreducibleSpace X] [IrreducibleSpace 
   have hTV : T ≤ g.domain := hTV'.trans hV'V
   have hW₀ : (W₀ : Set X).Nonempty := by
     rw [hW₀def]
-    refine nonempty_preirreducible_inter W.2 (f.domain.ι ''ᵁ f.hom ⁻¹ᵁ V').2 hWd.nonempty ?_
+    refine nonempty_preirreducible_inter W.is_open' (f.domain.ι ''ᵁ f.hom ⁻¹ᵁ V').is_open'
+        hWd.nonempty ?_
     simpa [← Set.nonempty_preimage_iff] using
-      f.hom.denseRange.inter_open_nonempty _ V'.2 hV'd.nonempty
+      f.hom.denseRange.inter_open_nonempty _ V'.is_open' hV'd.nonempty
   have hT : (T : Set Y).Nonempty := by
     rw [hTdef]
-    refine nonempty_preirreducible_inter V'.2 (g.domain.ι ''ᵁ g.hom ⁻¹ᵁ W₀).2 hV'd.nonempty ?_
+    refine nonempty_preirreducible_inter V'.is_open' (g.domain.ι ''ᵁ g.hom ⁻¹ᵁ W₀).is_open'
+        hV'd.nonempty ?_
     simpa [← Set.nonempty_preimage_iff] using
-      g.hom.denseRange.inter_open_nonempty _ W₀.2 hW₀
+      g.hom.denseRange.inter_open_nonempty _ W₀.is_open' hW₀
   have hmem₁ (x : W₀.toScheme) : f.hom (X.homOfLE hW₀U x) ∈ T := by
-    have hx : x.1 ∈ W ⊓ f.domain.ι ''ᵁ f.hom ⁻¹ᵁ V' := hW₀def ▸ x.2
+    have hx : x.val ∈ W ⊓ f.domain.ι ''ᵁ f.hom ⁻¹ᵁ V' := hW₀def ▸ x.property
     obtain ⟨-, u', hu', hu'x⟩ := hx
     have e₁ : u' = X.homOfLE hW₀U x := Subtype.ext (hu'x.trans (Scheme.homOfLE_apply _ _).symm)
     have e₂ : X.homOfLE hW₀U x = X.homOfLE hWU (X.homOfLE hW₀W x) := by
@@ -122,10 +122,10 @@ lemma exists_partialIso_of_comp_equiv_id [IrreducibleSpace X] [IrreducibleSpace 
       have h₃ := congr($(X.homOfLE_ι hW₀W) x)
       simp only [Scheme.Hom.comp_apply] at h₃
       rw [h₂, h₃]
-      exact x.2
+      exact x.property
     · exact h₁.trans (congrArg f.hom e₂.symm)
   have hmem₂ (y : T.toScheme) : g.hom (Y.homOfLE hTV y) ∈ W₀ := by
-    have hy : y.1 ∈ V' ⊓ g.domain.ι ''ᵁ g.hom ⁻¹ᵁ W₀ := hTdef ▸ y.2
+    have hy : y.val ∈ V' ⊓ g.domain.ι ''ᵁ g.hom ⁻¹ᵁ W₀ := hTdef ▸ y.property
     obtain ⟨-, v', hv', hv'y⟩ := hy
     have e₁ : v' = Y.homOfLE hTV y := Subtype.ext (hv'y.trans (Scheme.homOfLE_apply _ _).symm)
     exact e₁ ▸ hv'
@@ -153,7 +153,7 @@ lemma exists_partialIso_of_comp_equiv_id [IrreducibleSpace X] [IrreducibleSpace 
   have hβα : β ≫ α = 𝟙 _ := by
     rw [← cancel_mono T.ι, Category.assoc, hα, ← Category.assoc, hβU, Category.assoc, hk₂',
       Scheme.homOfLE_ι, Category.id_comp]
-  exact ⟨⟨W₀, W₀.2.dense hW₀, T, T.2.dense hT, ⟨α, β, hαβ, hβα⟩⟩, hW₀U, hα⟩
+  exact ⟨⟨W₀, W₀.is_open'.dense hW₀, T, T.is_open'.dense hT, ⟨α, β, hαβ, hβα⟩⟩, hW₀U, hα⟩
 
 end PartialMap
 
@@ -182,6 +182,14 @@ lemma toPartialMap_comp_symm_equiv [IrreducibleSpace X] [Nonempty Y] (e : X.Part
     Category.comp_id, Scheme.topIso_hom]
 
 end PartialIso
+
+namespace RationalMap
+
+/-- The identity rational map lies over any morphism to a base. -/
+lemma isOver_id {S : Scheme.{u}} (sX : X ⟶ S) : (RationalMap.id X).IsOver sX sX :=
+  ⟨⟨PartialMap.id X, Hom.isOver_toPartialMap (Category.id_comp sX), rfl⟩⟩
+
+end RationalMap
 
 end Scheme
 
@@ -216,19 +224,12 @@ noncomputable instance : Category IrreducibleDominantRat.{u} where
   comp_id _ := Hom.ext (RationalMap.comp_id _)
   assoc _ _ _ := Hom.ext (RationalMap.comp_assoc _ _ _)
 
-/-- **Stacks 0A20 (1).** Irreducible schemes `X` and `Y` are *birational* if they are isomorphic
-in the category of irreducible schemes and dominant rational maps. -/
-@[stacks 0A20 "(1): isomorphic in the category `IrreducibleDominantRat` of irreducible schemes
-and dominant rational maps; `birational_iff_birational` identifies it with Mathlib's
-`Scheme.Birational` (a partial isomorphism between dense opens)."]
-def Birational (X Y : Scheme.{u}) [IrreducibleSpace X] [IrreducibleSpace Y] : Prop :=
-  Nonempty (of X ≅ of Y)
-
 variable {X Y : Scheme.{u}} [IrreducibleSpace X] [IrreducibleSpace Y]
 
-/-- Birationality unfolded: mutually inverse dominant rational maps. -/
-theorem birational_iff_exists_comp_eq_id :
-    Birational X Y ↔ ∃ (f : X ⤏ Y) (_ : f.IsDominant) (g : Y ⤏ X) (_ : g.IsDominant),
+/-- An isomorphism in `IrreducibleDominantRat`, unfolded: mutually inverse dominant rational
+maps. -/
+theorem nonempty_iso_iff_exists_comp_eq_id :
+    Nonempty (of X ≅ of Y) ↔ ∃ (f : X ⤏ Y) (_ : f.IsDominant) (g : Y ⤏ X) (_ : g.IsDominant),
       f.comp g = RationalMap.id X ∧ g.comp f = RationalMap.id Y := by
   constructor
   · rintro ⟨e⟩
@@ -237,13 +238,14 @@ theorem birational_iff_exists_comp_eq_id :
   · rintro ⟨f, hf, g, hg, h₁, h₂⟩
     exact ⟨⟨(⟨f⟩ : Hom (of X) (of Y)), (⟨g⟩ : Hom (of Y) (of X)), Hom.ext h₁, Hom.ext h₂⟩⟩
 
-/-- Birationality in the category of irreducible schemes and dominant rational maps
-(Stacks 0A20 (1)) is equivalent to the existence of a partial isomorphism, Mathlib's
-`Scheme.Birational`. -/
+/-- **Stacks 0A20 (1).** Irreducible schemes `X` and `Y` are birational in the sense of the
+Stacks project, that is isomorphic in the category `IrreducibleDominantRat` of irreducible
+schemes and dominant rational maps, if and only if they are birational in the sense of
+`Scheme.Birational`: there is a partial isomorphism between dense opens. -/
 @[stacks 0A20 "(1): the definition by isomorphism in the category of dominant rational maps
 is equivalent to Mathlib's `Scheme.Birational`."]
-theorem birational_iff_birational : Birational X Y ↔ Scheme.Birational X Y := by
-  rw [birational_iff_exists_comp_eq_id]
+theorem nonempty_iso_iff_birational : Nonempty (of X ≅ of Y) ↔ Scheme.Birational X Y := by
+  rw [nonempty_iso_iff_exists_comp_eq_id]
   constructor
   · rintro ⟨f, hf, g, hg, h₁, h₂⟩
     obtain ⟨f, rfl⟩ := PartialMap.toRationalMap_surjective f
@@ -284,69 +286,68 @@ structure Hom (X Y : IrreducibleDominantRatOver.{u} S) where
   /-- The underlying rational map. -/
   toRationalMap : X.toScheme ⤏ Y.toScheme
   [isDominant : toRationalMap.IsDominant]
-  [isOver : toRationalMap.IsOver S]
+  [isOver : toRationalMap.IsOver (X.toScheme ↘ S) (Y.toScheme ↘ S)]
 
 attribute [instance] Hom.isDominant Hom.isOver
 
 noncomputable instance : Category (IrreducibleDominantRatOver.{u} S) where
   Hom := Hom
-  id X := ⟨RationalMap.id X.toScheme⟩
-  comp f g := ⟨f.toRationalMap.comp g.toRationalMap⟩
+  id X :=
+    { toRationalMap := RationalMap.id X.toScheme
+      isOver := RationalMap.isOver_id (X.toScheme ↘ S) }
+  comp f g :=
+    { toRationalMap := f.toRationalMap.comp g.toRationalMap
+      isOver := RationalMap.isOver_comp _ f.isOver _ g.isOver }
   id_comp _ := Hom.ext (RationalMap.id_comp _)
   comp_id _ := Hom.ext (RationalMap.comp_id _)
   assoc _ _ _ := Hom.ext (RationalMap.comp_assoc _ _ _)
 
-/-- **Stacks 0A20 (2).** Irreducible schemes `X` and `Y` over `S` are *`S`-birational* if they
-are isomorphic in the category of irreducible schemes over `S` and dominant `S`-rational maps. -/
-@[stacks 0A20 "(2): isomorphic in the category `IrreducibleDominantRatOver S` of irreducible
-schemes over `S` and dominant `S`-rational maps; `birationalOver_iff_birationalOver` identifies
-it with Mathlib's `Scheme.BirationalOver`."]
-def BirationalOver (S X Y : Scheme.{u}) [X.Over S] [Y.Over S] [IrreducibleSpace X]
-    [IrreducibleSpace Y] : Prop :=
-  Nonempty ((of X : IrreducibleDominantRatOver S) ≅ of Y)
-
 variable {X Y : Scheme.{u}} [X.Over S] [Y.Over S] [IrreducibleSpace X] [IrreducibleSpace Y]
 
-/-- `S`-birationality unfolded: mutually inverse dominant `S`-rational maps. -/
-theorem birationalOver_iff_exists_comp_eq_id :
-    BirationalOver S X Y ↔
-      ∃ (f : X ⤏ Y) (_ : f.IsDominant) (_ : f.IsOver S) (g : Y ⤏ X) (_ : g.IsDominant)
-        (_ : g.IsOver S), f.comp g = RationalMap.id X ∧ g.comp f = RationalMap.id Y := by
+/-- An isomorphism in `IrreducibleDominantRatOver S`, unfolded: mutually inverse dominant
+`S`-rational maps. -/
+theorem nonempty_iso_iff_exists_comp_eq_id :
+    Nonempty ((of X : IrreducibleDominantRatOver S) ≅ of Y) ↔
+      ∃ (f : X ⤏ Y) (_ : f.IsDominant) (_ : f.IsOver (X ↘ S) (Y ↘ S)) (g : Y ⤏ X)
+        (_ : g.IsDominant) (_ : g.IsOver (Y ↘ S) (X ↘ S)),
+        f.comp g = RationalMap.id X ∧ g.comp f = RationalMap.id Y := by
   constructor
   · rintro ⟨e⟩
-    exact ⟨Hom.toRationalMap e.hom, inferInstance, inferInstance, Hom.toRationalMap e.inv,
-      inferInstance, inferInstance, congr_arg Hom.toRationalMap e.hom_inv_id,
-      congr_arg Hom.toRationalMap e.inv_hom_id⟩
+    exact ⟨Hom.toRationalMap e.hom, Hom.isDominant e.hom, Hom.isOver e.hom,
+      Hom.toRationalMap e.inv, Hom.isDominant e.inv, Hom.isOver e.inv,
+      congr_arg Hom.toRationalMap e.hom_inv_id, congr_arg Hom.toRationalMap e.inv_hom_id⟩
   · rintro ⟨f, hf, hf', g, hg, hg', h₁, h₂⟩
     exact ⟨⟨(⟨f⟩ : Hom (of X : IrreducibleDominantRatOver S) (of Y)),
       (⟨g⟩ : Hom (of Y : IrreducibleDominantRatOver S) (of X)), Hom.ext h₁, Hom.ext h₂⟩⟩
 
-/-- `S`-birationality in the category of irreducible `S`-schemes and dominant `S`-rational maps
-(Stacks 0A20 (2)) is equivalent to the existence of a partial isomorphism over `S`, Mathlib's
-`Scheme.BirationalOver`. -/
+/-- **Stacks 0A20 (2).** Irreducible schemes `X` and `Y` over `S` are `S`-birational in the
+sense of the Stacks project, that is isomorphic in the category `IrreducibleDominantRatOver S`
+of irreducible `S`-schemes and dominant `S`-rational maps, if and only if they are birational
+over `S` in the sense of `Scheme.BirationalOver`: there is a partial isomorphism between dense
+opens compatible with the structure morphisms. -/
 @[stacks 0A20 "(2): the definition by isomorphism in the category of dominant `S`-rational
 maps is equivalent to Mathlib's `Scheme.BirationalOver`."]
-theorem birationalOver_iff_birationalOver :
-    BirationalOver S X Y ↔ Scheme.BirationalOver (X ↘ S) (Y ↘ S) := by
-  rw [birationalOver_iff_exists_comp_eq_id]
+theorem nonempty_iso_iff_birationalOver :
+    Nonempty ((of X : IrreducibleDominantRatOver S) ≅ of Y) ↔
+      Scheme.BirationalOver (X ↘ S) (Y ↘ S) := by
+  rw [nonempty_iso_iff_exists_comp_eq_id]
   constructor
   · rintro ⟨f, hf, hf', g, hg, hg', h₁, h₂⟩
-    obtain ⟨f, hfS, rfl⟩ := f.exists_partialMap_over S
-    obtain ⟨g, -, rfl⟩ := g.exists_partialMap_over S
+    obtain ⟨f, hfS, rfl⟩ := f.exists_partialMap_over (X ↘ S) (Y ↘ S)
+    obtain ⟨g, -, rfl⟩ := g.exists_partialMap_over (Y ↘ S) (X ↘ S)
     have : IsDominant f.hom := f.isDominant_toRationalMap_iff.1 hf
     have : IsDominant g.hom := g.isDominant_toRationalMap_iff.1 hg
     rw [RationalMap.toRationalMap_comp, PartialMap.toRationalMap_eq_iff] at h₁ h₂
     obtain ⟨e, h, he⟩ := f.exists_partialIso_of_comp_equiv_id g h₁ h₂
-    have hfS' : f.hom ≫ Y ↘ S = f.domain.ι ≫ X ↘ S := by
-      simp
     refine ⟨e, ?_⟩
     change e.iso.hom ≫ e.target.ι ≫ Y ↘ S = e.source.ι ≫ X ↘ S
-    rw [← Category.assoc, he, Category.assoc, hfS', ← Category.assoc, Scheme.homOfLE_ι]
+    rw [← Category.assoc, he, Category.assoc, f.over (X ↘ S) (Y ↘ S), ← Category.assoc,
+      Scheme.homOfLE_ι]
   · rintro ⟨e, he⟩
-    have : e.toPartialMap.IsOver S := PartialMap.isOver_iff.2 (by
+    have : e.toPartialMap.IsOver (X ↘ S) (Y ↘ S) := PartialMap.isOver_iff.2 (by
       simp only [PartialMap.compHom_hom, PartialIso.toPartialMap_hom]
       exact he)
-    have : e.symm.toPartialMap.IsOver S := PartialMap.isOver_iff.2 (by
+    have : e.symm.toPartialMap.IsOver (Y ↘ S) (X ↘ S) := PartialMap.isOver_iff.2 (by
       simp only [PartialMap.compHom_hom, PartialIso.toPartialMap_hom]
       exact PartialIso.IsOver.symm he)
     refine ⟨e.toRationalMap, inferInstance, inferInstance, e.symm.toRationalMap, inferInstance,

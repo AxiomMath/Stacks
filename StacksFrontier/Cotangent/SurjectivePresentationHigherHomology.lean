@@ -224,7 +224,7 @@ def conormalToCotangentApp (n : SimplexCategoryᵒᵖ) :
 /-- `d` sends the class of `x ∈ ker εₙ` to the pure differential `1 ⊗ d x`. -/
 theorem conormalToCotangentApp_mk (n : SimplexCategoryᵒᵖ) (x : (conormalExtension A B n).ker) :
     conormalToCotangentApp A B n (Algebra.Extension.Cotangent.mk x) =
-      cotangentTermDifferential A B n x.1 := rfl
+      cotangentTermDifferential A B n x.val := rfl
 
 /-- The right-hand map `Ω[Pₙ⁄A] ⊗[Pₙ] B → Ω[B⁄A]` of the sequence of Stacks 09D5 in simplicial
 degree `n`. -/
@@ -301,7 +301,7 @@ def conormalToCotangent :
         (conormalExtensionHom A B f) (Algebra.Extension.Cotangent.mk y)) = _
     rw [Algebra.Extension.Cotangent.map_mk, conormalToCotangentApp_mk,
       conormalToCotangentApp_mk]
-    exact (cotangentMap_D A B f y.1).symm
+    exact (cotangentMap_D A B f y.val).symm
 
 /-! ### The four-term exact sequence, read degreewise on the standard resolution -/
 

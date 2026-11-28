@@ -117,7 +117,7 @@ public theorem heckeOperatorGL_twistGL (c : Λ) (f : GL (Fin n) (AdeleRing K) �
         heckeOperatorGL v i f x := by
   rw [heckeOperatorGL, heckeOperatorGL, mul_finsum]
   refine finsum_congr fun L' => ?_
-  rw [twistGL, degGL_latticeRep_inv k x L'.2]
+  rw [twistGL, degGL_latticeRep_inv k x L'.property]
 
 /-- **Twist of an eigenform**: for `c ≠ 0`, the twist `x ↦ c ^ {deg x} f(x)` of an eigenform with
 eigenvalues `t` is an eigenform with eigenvalues `t_{v,i} c ^ {-i deg v}`. -/

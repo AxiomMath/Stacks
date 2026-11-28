@@ -60,7 +60,7 @@ read as a `g⁻¹𝒪₁`-module through `g^♯`. The first equality of the sour
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open AlgebraicGeometry.SheafOfModules (moduleOfDifferentialsOfSite)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules directImageModules
@@ -70,7 +70,7 @@ universe u
 
 namespace Deformation.ToposThickening.RingedToposLiftDiagram
 
-variable {X₁ X₂ B₁ B₂ : RingedTopos.{u, u, u}}
+variable {X₁ X₂ B₁ B₂ : RingedSite.{u, u, u}}
   [X₁.J.HasSheafCompose (forget RingCat.{u})] [X₂.J.HasSheafCompose (forget RingCat.{u})]
   [B₁.J.HasSheafCompose (forget RingCat.{u})] [B₂.J.HasSheafCompose (forget RingCat.{u})]
   [X₁.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

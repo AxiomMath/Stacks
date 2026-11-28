@@ -51,20 +51,20 @@ namespace Stacks.Chow.SectionZeroScheme
 module over the functions on that open. -/
 theorem finitePresentation_sections {X : Scheme.{u}} (F : X.Modules)
     [hF : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F] (U : X.affineOpens) :
-    Module.FinitePresentation Γ(X, U.1) Γ(F, U.1) :=
+    Module.FinitePresentation Γ(X, U.val) Γ(F, U.val) :=
   have : F.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree F
   have : F.IsFinitePresentation :=
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.isFinitePresentation F hF
-  AlgebraicGeometry.affineSections_of_isFinitePresentation F U.2
+  AlgebraicGeometry.affineSections_of_isFinitePresentation F U.property
 
 /-- The ideal of values of linear forms at a section of a finite locally free module commutes
 with restriction to a principal open of an affine open. -/
 theorem evalSpan_map_basicOpen {X : Scheme.{u}} (F : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F]
-    (s : Γ(F, ⊤)) (U : X.affineOpens) (f : Γ(X, U.1)) :
+    (s : Γ(F, ⊤)) (U : X.affineOpens) (f : Γ(X, U.val)) :
     Ideal.map (X.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom
-        (Ideal.span {a : Γ(X, U.1) | ∃ φ : Γ(F, U.1) →ₗ[Γ(X, U.1)] Γ(X, U.1),
+        (Ideal.span {a : Γ(X, U.val) | ∃ φ : Γ(F, U.val) →ₗ[Γ(X, U.val)] Γ(X, U.val),
           a = φ (F.presheaf.map (homOfLE le_top).op s)}) =
       Ideal.span {a : Γ(X, X.basicOpen f) |
         ∃ φ : Γ(F, X.basicOpen f) →ₗ[Γ(X, X.basicOpen f)] Γ(X, X.basicOpen f),
@@ -72,19 +72,20 @@ theorem evalSpan_map_basicOpen {X : Scheme.{u}} (F : X.Modules)
   have : F.IsQuasicoherent :=
     Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree F
   let : IsLocalization (Submonoid.powers f) Γ(X, X.basicOpen f) :=
-    AlgebraicGeometry.isLocalization_basicOpen_of_qcqs U.2.isCompact U.2.isQuasiSeparated f
-  let : Module Γ(X, U.1) Γ(F, X.basicOpen f) :=
+    AlgebraicGeometry.isLocalization_basicOpen_of_qcqs U.property.isCompact
+        U.property.isQuasiSeparated f
+  let : Module Γ(X, U.val) Γ(F, X.basicOpen f) :=
     Module.compHom Γ(F, X.basicOpen f)
       (X.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom
-  let : IsScalarTower Γ(X, U.1) Γ(X, X.basicOpen f) Γ(F, X.basicOpen f) :=
+  let : IsScalarTower Γ(X, U.val) Γ(X, X.basicOpen f) Γ(F, X.basicOpen f) :=
     IsScalarTower.of_algebraMap_smul fun _ _ => rfl
   let : IsLocalizedModule.Away f
       (Scheme.Modules.restrictionLinearMap F (homOfLE (X.basicOpen_le f))) :=
-    AlgebraicGeometry.isLocalizedModule_restriction_basicOpen_of_qcqs F U.2.isCompact
-      U.2.isQuasiSeparated f
-  let : Module.FinitePresentation Γ(X, U.1) Γ(F, U.1) := finitePresentation_sections F U
-  have hEval := Stacks.Divisors.evalSpan_map_of_isLocalizedModule (R := Γ(X, U.1))
-    (S := Γ(X, X.basicOpen f)) (M := Γ(F, U.1)) (Mₛ := Γ(F, X.basicOpen f))
+    AlgebraicGeometry.isLocalizedModule_restriction_basicOpen_of_qcqs F U.property.isCompact
+      U.property.isQuasiSeparated f
+  let : Module.FinitePresentation Γ(X, U.val) Γ(F, U.val) := finitePresentation_sections F U
+  have hEval := Stacks.Divisors.evalSpan_map_of_isLocalizedModule (R := Γ(X, U.val))
+    (S := Γ(X, X.basicOpen f)) (M := Γ(F, U.val)) (Mₛ := Γ(F, X.basicOpen f))
     (Submonoid.powers f)
     (Scheme.Modules.restrictionLinearMap F (homOfLE (X.basicOpen_le f)))
     (F.presheaf.map (homOfLE le_top).op s)
@@ -109,13 +110,13 @@ theorem zeroSchemeOfSection_ideal {X : Scheme.{u}} (F : X.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} F]
     (s : Γ(F, ⊤)) (U : X.affineOpens) :
     (zeroSchemeOfSection X F s).ideal U =
-      Ideal.span {a : Γ(X, U.1) | ∃ φ : Γ(F, U.1) →ₗ[Γ(X, U.1)] Γ(X, U.1),
+      Ideal.span {a : Γ(X, U.val) | ∃ φ : Γ(F, U.val) →ₗ[Γ(X, U.val)] Γ(X, U.val),
         a = φ (F.presheaf.map (homOfLE le_top).op s)} := by
   classical
-  let A : ∀ V : X.affineOpens, Ideal Γ(X, V.1) := fun V =>
-    Ideal.span {a : Γ(X, V.1) | ∃ φ : Γ(F, V.1) →ₗ[Γ(X, V.1)] Γ(X, V.1),
+  let A : ∀ V : X.affineOpens, Ideal Γ(X, V.val) := fun V =>
+    Ideal.span {a : Γ(X, V.val) | ∃ φ : Γ(F, V.val) →ₗ[Γ(X, V.val)] Γ(X, V.val),
       a = φ (F.presheaf.map (homOfLE le_top).op s)}
-  have hmap (V : X.affineOpens) (g : Γ(X, V.1)) :
+  have hmap (V : X.affineOpens) (g : Γ(X, V.val)) :
       (A V).map (X.presheaf.map (homOfLE (X.basicOpen_le g)).op).hom =
         A (X.affineBasicOpen g) :=
     evalSpan_map_basicOpen F s V g

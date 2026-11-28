@@ -3,6 +3,7 @@ module
 public import Mathlib.RingTheory.Regular.IsSMulRegular
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.Topology.Sheaves.Modules.PrincipalAdicInverseSystem
+public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 
 /-!
 # A nonzerodivisor on the limit of a principal-adic inverse system

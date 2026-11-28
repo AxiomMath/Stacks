@@ -118,7 +118,7 @@ private theorem finite_of_ringEquiv
     (e : B ≃+* A) [Module B M] [Module A M] (h : Module.Finite B M)
     (hsmul : ∀ (b : B) (m : M), b • m = (e b) • m) :
     Module.Finite A M := by
-  obtain ⟨S, hSfin, hSspan⟩ := Submodule.fg_def.mp h.1
+  obtain ⟨S, hSfin, hSspan⟩ := Submodule.fg_def.mp h.fg_top
   exact Module.Finite.of_fg_top
     (Submodule.fg_def.mpr ⟨S, hSfin, (span_eq_top_iff_ringEquiv e hsmul S).mpr hSspan⟩)
 
@@ -238,7 +238,7 @@ private theorem exists_nbhd_linear_combination_of_mem_span
   choose A hxA b hb using
     (fun i : I => TopCat.Presheaf.exists_germ_eq R.obj (c i))
   let W₀ : Opens X := U ⊓ V ⊓ ⟨⋂ i : I, (A i : Set X),
-    isOpen_iInter_of_finite (fun i => (A i).2)⟩
+    isOpen_iInter_of_finite (fun i => (A i).is_open')⟩
   have hW₀U : W₀ ≤ U := le_trans inf_le_left inf_le_left
   have hW₀V : W₀ ≤ V := le_trans inf_le_left inf_le_right
   have hW₀A (i : I) : W₀ ≤ A i :=
@@ -427,7 +427,7 @@ private theorem exists_nbhd_span_of_finite_type
     (fun j : J => exists_nbhd_linear_combination_of_mem_span
       R M U V s (t j) x hxU hxV (hj j))
   let W' : Opens X := ⟨⋂ j : J, (W j : Set X),
-    isOpen_iInter_of_finite (fun j => (W j).2)⟩
+    isOpen_iInter_of_finite (fun j => (W j).is_open')⟩
   have hxW' : x ∈ W' := Set.mem_iInter.mpr hxW
   have hW'W (j : J) : W' ≤ W j := Set.iInter_subset _ j
   let Z : Opens X := W' ⊓ U ⊓ V
@@ -559,7 +559,7 @@ private theorem exists_local_sections_generating_comm_stalk
   choose U hzU t ht using
     (fun i : Fin n => TopCat.Presheaf.exists_germ_eq M.presheaf (g i))
   let V : Opens Z := ⟨⋂ i : Fin n, (U i : Set Z),
-    isOpen_iInter_of_finite (fun i => (U i).2)⟩
+    isOpen_iInter_of_finite (fun i => (U i).is_open')⟩
   have hzV : z ∈ V := Set.mem_iInter.mpr hzU
   let s : Fin n → M.presheaf.obj (op V) := fun i =>
     M.presheaf.map (homOfLE (show V ≤ U i from Set.iInter_subset _ i)).op (t i)

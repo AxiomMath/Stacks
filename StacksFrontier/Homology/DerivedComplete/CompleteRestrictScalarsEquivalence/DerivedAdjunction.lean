@@ -659,16 +659,16 @@ private lemma subsingleton_hom_single_of_isUnit_smul
   let S := HomologicalComplex.single (ModuleCat.{v} A) (ComplexShape.up ℤ) p
   have hM : IsIso (f • 𝟙 (ModuleCat.of A M)) := by
     obtain ⟨w, hw⟩ := hu
-    refine ⟨ModuleCat.ofHom w⁻¹.1, ?_, ?_⟩
+    refine ⟨ModuleCat.ofHom w⁻¹.val, ?_, ?_⟩
     · ext m
-      change w⁻¹.1 (f • m) = m
+      change w⁻¹.val (f • m) = m
       have := congrArg (fun g : Module.End A M => g m) w.inv_mul
-      simp only [hw, Module.End.mul_apply, Module.End.one_apply] at this
+      simp only [hw, mul_apply_eq_comp, one_apply_eq_self] at this
       simpa [Module.algebraMap_end_apply] using this
     · ext m
-      change f • w⁻¹.1 m = m
+      change f • w⁻¹.val m = m
       have := congrArg (fun g : Module.End A M => g m) w.mul_inv
-      simp only [hw, Module.End.mul_apply, Module.End.one_apply] at this
+      simp only [hw, mul_apply_eq_comp, one_apply_eq_self] at this
       simpa [Module.algebraMap_end_apply] using this
   have heq : f • 𝟙 (DerivedCategory.Q.obj (S.obj (ModuleCat.of A M))) =
       DerivedCategory.Q.map (S.map (f • 𝟙 (ModuleCat.of A M))) := by

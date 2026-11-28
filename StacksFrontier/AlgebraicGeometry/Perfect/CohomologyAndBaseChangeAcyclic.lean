@@ -185,7 +185,7 @@ theorem cohomologyBaseChange_of_vanishing [IsProper f] [F.IsQuasicoherent]
       exact congrArg Subtype.val (alternatingCochainBaseChangeₗ_sectionsToAlternatingₗ f U F hUW
         g' U' (Equiv.refl I) hU'eq φ f' hbase s)
     · ext s
-      exact (cochainBaseChange_cechD g' U U' (Equiv.refl I) F hU'eq 0 s.1).symm
+      exact (cochainBaseChange_cechD g' U U' (Equiv.refl I) F hU'eq 0 s.val).symm
 
 end Main
 

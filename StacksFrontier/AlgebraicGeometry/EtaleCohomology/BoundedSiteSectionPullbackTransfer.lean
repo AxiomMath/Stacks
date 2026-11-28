@@ -41,6 +41,10 @@ second.
 * [Stacks Project, Tag 03XB](https://stacks.math.columbia.edu/tag/03XB)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

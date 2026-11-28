@@ -188,7 +188,6 @@ section Scheme
 variable (X : Scheme.{u})
 
 attribute [local instance] Stacks.SheafInternalHom.schemeMonoidalCategory
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf TopCat.Sheaf
 
 /-- **The monoidal product on `X.Modules` is the canonical sheaf tensor.** This identifies
 the native bifunctor with the monoidal `⊗` of `Stacks.SheafInternalHom.schemeMonoidalCategory`,

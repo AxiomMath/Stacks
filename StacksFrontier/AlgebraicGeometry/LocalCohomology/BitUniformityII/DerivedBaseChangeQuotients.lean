@@ -143,8 +143,7 @@ theorem resolutionLift_comm {X Y : ModuleCat.{u} P} (β : X ⟶ Y) :
   let φ : ProjectiveResolution.Hom (ProjectiveResolution.of X) (ProjectiveResolution.of Y) β :=
     { hom := ProjectiveResolution.lift β _ _
       hom_f_zero_comp_π_f_zero := by
-        simpa using ProjectiveResolution.lift_commutes_zero β
-          (ProjectiveResolution.of X) (ProjectiveResolution.of Y) }
+        simp }
   exact φ.hom'_comp_π'
 
 /-- **`Tor` computes the cohomology of degreewise extension of scalars.** If `β` induces the

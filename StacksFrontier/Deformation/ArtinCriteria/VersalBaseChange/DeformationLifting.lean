@@ -503,8 +503,8 @@ private theorem isSmooth_basedEquivalence
 public abbrev BaseChangeEquivalence
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = U)
-    (y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj)
-    (F : (AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u) :=
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
+    (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u) :=
   letI : Category (TwoFibreProductOver (Over.map V.hom)
     (Over.forget U) 𝒳.val.p y
     (Functor.TwoYoneda.liftBased 𝒳.val.p
@@ -520,7 +520,7 @@ public abbrev BaseChangeEquivalence
 @[instance_reducible] private def baseChangeProductCategory
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = U)
-    (y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj) :
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj) :
     Category (TwoFibreProductOver (Over.map V.hom) (Over.forget U) 𝒳.val.p y
       (Functor.TwoYoneda.liftBased 𝒳.val.p
         𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor) :=
@@ -581,10 +581,10 @@ lift in its representing presheaf. -/
 private lemma exists_baseChange_section_of_lift
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = U)
-    (y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj)
-    (F : (AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
+    (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    {A D : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2}
+    {A D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property}
     (f : A ⟶ D) (a : F.obj (Opposite.op A))
     (R : Over U) (hR : R.left = (Over.map V.hom).obj D)
     (j : y.obj D ≅ (Functor.TwoYoneda.liftBased 𝒳.val.p
@@ -624,11 +624,11 @@ base maps in a fibre-product lift. -/
 private lemma exists_baseChange_section_of_commuting_lift
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = U)
-    (y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
     (hy : y ⋙ 𝒳.val.p = Over.map V.hom)
-    (F : (AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
+    (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    {A D : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2}
+    {A D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property}
     (f : A ⟶ D) (a : F.obj (Opposite.op A)) (R : Over U)
     (j : y.obj D ≅ (Functor.TwoYoneda.liftBased 𝒳.val.p
       𝒳.isFiberedInGroupoids U ⟨x, hx⟩).obj R)
@@ -674,12 +674,12 @@ private lemma exists_baseChange_section_of_commuting_lift
 private lemma exists_baseChange_section_of_slice_lift
     (U V : AlgebraicGeometry.BigFppfOver B S hS)
     (x : 𝒳.val.obj) (hx : 𝒳.val.p.obj x = U)
-    (y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
     (hy : y ⋙ 𝒳.val.p = Over.map V.hom)
-    (F : (AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
+    (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
     (c : 𝒳.val.p.ChoiceOfPullbacks)
-    {A D : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2}
+    {A D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property}
     (f : A ⟶ D) (a : F.obj (Opposite.op A)) (R : Over U)
     (j : y.obj D ≅ (c.sliceFunctor ⟨x, hx⟩).obj R)
     (hj : 𝒳.val.p.IsHomLift (𝟙 ((Over.map V.hom).obj D)) j.hom)
@@ -733,9 +733,9 @@ private lemma exists_baseChange_section_of_slice_lift
 lifting problem in the presheaf representing the base change. -/
 private lemma exists_baseChange_section_of_deformation_lift
     (V : AlgebraicGeometry.BigFppfOver B S hS) (x : 𝒳.val.obj)
-    (y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
     (hy : y ⋙ 𝒳.val.p = Over.map V.hom)
-    (F : (AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
+    (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 (𝒳.val.p.obj x) V x rfl y F)
     (c : 𝒳.val.p.ChoiceOfPullbacks)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -746,7 +746,7 @@ private lemma exists_baseChange_section_of_deformation_lift
       (Over.forget (𝒳.val.p.obj x) ⋙ Over.post B.inclusion)
       (𝒳.val.p ⋙ Over.post B.inclusion) (c.sliceFunctor ⟨x, rfl⟩)
       (Deformation.Artin.sliceFunctor_comp_post B S hS 𝒳.val.p c x) t ht).toBasedFunctor)
-    {A D : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2}
+    {A D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property}
     (f : A ⟶ D) (a : F.obj (Opposite.op A)) :
     let qU := Over.forget (𝒳.val.p.obj x) ⋙ Over.post B.inclusion
     let qX := 𝒳.val.p ⋙ Over.post B.inclusion
@@ -828,9 +828,9 @@ object unfolds `Deformation.Artin.predeformationCategory`, and doing that inside
 smoothness statement below exhausts the elaborator's budget. -/
 private lemma exists_baseChange_section_of_deformation_objects
     (V : AlgebraicGeometry.BigFppfOver B S hS) (x : 𝒳.val.obj)
-    (y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj)
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
     (hy : y ⋙ 𝒳.val.p = Over.map V.hom)
-    (F : (AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
+    (F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
     (e : BaseChangeEquivalence B S hS 𝒳 (𝒳.val.p.obj x) V x rfl y F)
     (c : 𝒳.val.p.ChoiceOfPullbacks)
     {Λ k : Type u} [CommRing Λ] [Field k] [Algebra Λ k]
@@ -841,7 +841,7 @@ private lemma exists_baseChange_section_of_deformation_objects
       (Over.forget (𝒳.val.p.obj x) ⋙ Over.post B.inclusion)
       (𝒳.val.p ⋙ Over.post B.inclusion) (c.sliceFunctor ⟨x, rfl⟩)
       (Deformation.Artin.sliceFunctor_comp_post B S hS 𝒳.val.p c x) t ht).toBasedFunctor)
-    {A D : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2}
+    {A D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property}
     (f : A ⟶ D) (a : F.obj (Opposite.op A)) :
     let qU := Over.forget (𝒳.val.p.obj x) ⋙ Over.post B.inclusion
     let qX := 𝒳.val.p ⋙ Over.post B.inclusion

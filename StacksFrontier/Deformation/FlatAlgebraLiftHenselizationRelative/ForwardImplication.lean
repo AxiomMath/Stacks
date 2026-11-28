@@ -226,8 +226,8 @@ public theorem not_formallySmooth_quotient_X_sq (A : Type u) [CommRing A] [Nontr
           (Ideal.Quotient.mk J2 (Polynomial.X : Polynomial A)) from rfl,
       DoubleQuot.quotQuotEquivQuotOfLE_symm_mk] at hs
   have hdiff : σ (Ideal.Quotient.mk J2 (Polynomial.X : Polynomial A)) -
-      Ideal.Quotient.mk J3 (Polynomial.X : Polynomial A) ∈ I := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, hred, sub_self]
+      Ideal.Quotient.mk J3 (Polynomial.X : Polynomial A) ∈ I :=
+    Ideal.Quotient.eq.1 hred
   obtain ⟨c, hc⟩ := hImem _ hdiff
   have hσval : σ (Ideal.Quotient.mk J2 (Polynomial.X : Polynomial A)) =
       Ideal.Quotient.mk J3 ((Polynomial.X : Polynomial A) + Polynomial.X ^ 2 * c) := by
@@ -243,7 +243,7 @@ public theorem not_formallySmooth_quotient_X_sq (A : Type u) [CommRing A] [Nontr
     exact Ideal.sub_mem _ hsq (hmem3 _)
   rw [hJ3, Ideal.mem_span_singleton] at hX2
   obtain ⟨q, hq⟩ := hX2
-  have hc := congrArg (fun p : Polynomial A => Polynomial.coeff p 2) hq
+  have hc := congrArg (fun p : Polynomial A => p.coeff 2) hq
   simp only [Polynomial.coeff_X_pow, mul_comm ((Polynomial.X : Polynomial A) ^ 3) q,
     Polynomial.coeff_mul_X_pow'] at hc
   norm_num at hc

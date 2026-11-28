@@ -69,8 +69,8 @@ private lemma specLocalRingedMap_stalk_isIso
   let f : CommRingCat.of A ⟶ CommRingCat.of B :=
     CommRingCat.ofHom (algebraMap A B)
   let pA : PrimeSpectrum A := PrimeSpectrum.comap f.hom p
-  have : p.asIdeal.IsPrime := p.2
-  have : pA.asIdeal.IsPrime := pA.2
+  have : p.asIdeal.IsPrime := p.isPrime
+  have : pA.asIdeal.IsPrime := pA.isPrime
   rw [← AlgebraicGeometry.localRingHom_comp_stalkIso f p]
   let α := CommRingCat.ofHom
     (StructureSheaf.stalkIso (CommRingCat.of A)
@@ -158,20 +158,20 @@ theorem existsUnique_algHom_of_specTopMap_over
   have hgbase : g ≫ p.base = q.base := hg
   have hbij := bijective_forgetToTop_morphism_over p q
   obtain ⟨m, hm⟩ := hbij.2 ⟨g, hgbase⟩
-  have hmBase : m.1.base = g := congrArg Subtype.val hm
-  let φop := F.preimage m.1
+  have hmBase : m.val.base = g := congrArg Subtype.val hm
+  let φop := F.preimage m.val
   let φ : RB ⟶ RC := φop.unop
-  have hmapφ : F.map φ.op = m.1 := F.map_preimage m.1
+  have hmapφ : F.map φ.op = m.val := F.map_preimage m.val
   have habφ : ab ≫ φ = ac := by
     apply Quiver.Hom.op_inj
     exact (Functor.map_injective F) (by
       calc
         F.map (ab ≫ φ).op = F.map (φ.op ≫ ab.op) := by simp
         _ = F.map φ.op ≫ F.map ab.op := F.map_comp _ _
-        _ = m.1 ≫ p := by
+        _ = m.val ≫ p := by
           rw [hmapφ]
           rfl
-        _ = q := m.2
+        _ = q := m.property
         _ = F.map ac.op := rfl)
   have hscalar : φ.hom.comp (algebraMap A B) = algebraMap A C := by
     simpa [ab, ac, RA, RB, RC] using congrArg CommRingCat.Hom.hom habφ

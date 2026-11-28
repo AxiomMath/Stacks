@@ -199,7 +199,7 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
       hB'constructible, hdisj'⟩ :=
     exists_disjoint_isClosed_isConstructible_superset
       (V.ι.base ⁻¹' T) ((V.ι.base ⁻¹' (W : Set Y))ᶜ) hT
-      (W.2.preimage V.ι.continuous).isClosed_compl
+      (W.is_open'.preimage V.ι.continuous).isClosed_compl
       (Set.disjoint_left.mpr fun x hxA hxB => hxB (hTW hxA))
   obtain ⟨Y₁, b₁, hb₁, hclosures⟩ :=
     exists_isAdmissibleBlowup_disjoint_closures V hV A' B' hA'closed hB'closed
@@ -223,7 +223,7 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
   have : QuasiSeparatedSpace Y₁ := quasiSeparatedSpace_of_quasiSeparated b₁
   obtain ⟨Kset, hKopen, hKcompact, hTK, hKY₀⟩ :=
     exists_isOpen_isCompact_between
-      (show IsCompact (closure (b₁.base ⁻¹' T)) from isClosed_closure.isCompact) Y₀.2 hTY₀
+      (show IsCompact (closure (b₁.base ⁻¹' T)) from isClosed_closure.isCompact) Y₀.is_open' hTY₀
   let K : Y₁.Opens := ⟨Kset, hKopen⟩
   let V₁ := b₁ ⁻¹ᵁ V
   let V₀ := K.ι ⁻¹ᵁ V₁
@@ -231,13 +231,13 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
   have : QuasiSeparatedSpace K.toScheme := K.ι.isOpenEmbedding.quasiSeparatedSpace
   have hV₀ : IsCompact (V₀ : Set K.toScheme) := by
     have hKV : IsCompact (Kset ∩ (V₁ : Set Y₁)) :=
-      hKcompact.inter_of_isOpen hV₁ hKopen V₁.2
+      hKcompact.inter_of_isOpen hV₁ hKopen V₁.is_open'
     refine K.ι.isOpenEmbedding.isEmbedding.isCompact_iff.mpr ?_
     convert hKV using 1
     ext x
     constructor
     · rintro ⟨y, hy, rfl⟩
-      exact ⟨y.2, hy⟩
+      exact ⟨y.property, hy⟩
     · rintro ⟨hxK, hxV⟩
       exact ⟨⟨x, hxK⟩, hxV, rfl⟩
   let f₀ := pullback.snd f (K.ι ≫ b₁)
@@ -248,7 +248,7 @@ theorem exists_isAdmissibleBlowup_strictTransform_isIso_near_closure
     refine Stacks.RestrictIso.isIso_morphismRestrict_of_le f₀
       (Ω := (K.ι ≫ b₁) ⁻¹ᵁ W) ?_ inferInstance
     intro x hx
-    exact hY₀good ⟨hx, hKY₀ x.2⟩
+    exact hY₀good ⟨hx, hKY₀ x.property⟩
   have : IsSeparated f₀ := by dsimp only [f₀]; infer_instance
   have : QuasiCompact f₀ := by dsimp only [f₀]; infer_instance
   have : LocallyOfFiniteType f₀ := by dsimp only [f₀]; infer_instance

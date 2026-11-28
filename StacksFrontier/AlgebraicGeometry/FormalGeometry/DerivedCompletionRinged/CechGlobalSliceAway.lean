@@ -176,9 +176,9 @@ value over an object `V/U` is its value over `V`. -/
 def globalSectionOver (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) :
     Presheaf.globalSections ((X.over U).O.obj ⋙ forget CommRingCat.{u}) :=
   (Presheaf.globalSectionsEquivSections _).symm
-    { val := fun V => (Presheaf.globalSectionsEquivSections _ h).1 (op V.unop.left)
+    { val := fun V => (Presheaf.globalSectionsEquivSections _ h).val (op V.unop.left)
       property := fun {_V _W} a =>
-        (Presheaf.globalSectionsEquivSections _ h).2 (a.unop.left.op) }
+        (Presheaf.globalSectionsEquivSections _ h).property (a.unop.left.op) }
 
 /-- The value of `f|_U` over `V/U` is the value of `f` over `V`. -/
 @[simp]
@@ -186,7 +186,7 @@ theorem globalSectionVal_globalSectionOver
     (h : Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u})) (V : (Over U)ᵒᵖ) :
     globalSectionVal (globalSectionOver X U h) V = globalSectionVal h (op V.unop.left) := by
   change (Presheaf.globalSectionsEquivSections _
-    ((Presheaf.globalSectionsEquivSections _).symm _)).1 V = _
+    ((Presheaf.globalSectionsEquivSections _).symm _)).val V = _
   rw [Equiv.apply_symm_apply]
 
 /-- Restriction of modules to the slice carries the structure sheaf to the structure sheaf. -/

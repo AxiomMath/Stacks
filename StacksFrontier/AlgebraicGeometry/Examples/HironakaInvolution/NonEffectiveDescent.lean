@@ -476,7 +476,7 @@ image `p w₁` in `ℙ³` is `σ (p w₂)`, and `σ (p w₁) = p w₂ ≠ Q`. -/
 theorem mem_descentOverlap_of_apply_eq {w₁ w₂ : descentSpace k}
     (h : descentEmb k w₁ = threefoldSwap k (descentEmb k w₂)) : w₁ ∈ descentOverlap k := by
   have h₂ : (freeLocus k).ι ((awayQLocus k).ι (descentProj k w₂)) ∈ opensAwayQ k :=
-    (descentProj k w₂).2
+    (descentProj k w₂).property
   change (freeLocus k).ι (freeInvolution k ((awayQLocus k).ι (descentProj k w₁))) ∈ opensAwayQ k
   rw [apply_eq_of_comp_eq (freeInvolution_ι k), descent_w_apply, h,
     apply_eq_of_comp_eq (threefoldSwap_hironakaMorphism k), involution_involution_apply,
@@ -673,7 +673,7 @@ theorem two_le_eulerSum_pullback_modulesInvertibleSheaf {A Z : Scheme.{u}} [Irre
       subst hζ
       exact ⟨x, specializes_iff_mem_closure.mp (genericPoint_specializes x),
         fun hmem => (hs x).mp hmem hx⟩
-  have : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible A.presheaf A.ringCatSheaf.2
+  have : _root_.AlgebraicGeometry.SheafOfModules.IsInvertible A.presheaf A.ringCatSheaf.property
       ((Scheme.Modules.pullback g).obj (Stacks.Divisors.modulesInvertibleSheaf D)) := hL
   exact two_le_eulerSum_of_isAmple_of_iso_projectiveLine gA eA heA _ hamp
 
@@ -851,7 +851,7 @@ theorem false_of_isInvariant {U : Scheme.{u}} (Φ : descentSpace k ⟶ U) [Local
     (Stacks.Divisors.zeroDivisor h) gQ x
     (fun hmem => (hsuppQ _ hηWa).mp hmem hηfa) ((hsuppQ x hxWa).mpr hxfa)
   have : Stacks.SheafOfModules.IsInvertible (chartUnion k).toScheme.presheaf
-      (chartUnion k).toScheme.ringCatSheaf.2
+      (chartUnion k).toScheme.ringCatSheaf.property
       (Stacks.Divisors.modulesInvertibleSheaf (Stacks.Divisors.zeroDivisor h)) :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _
       (Stacks.Divisors.isInvertible_modulesInvertibleSheaf _)

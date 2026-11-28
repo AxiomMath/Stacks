@@ -82,24 +82,24 @@ private theorem satisfiesRS_of_equiv
     SatisfiesRS (Functor.Elements.π F) := by
   refine ⟨categoryOfElements_projection_isCofibered _, ?_⟩
   intro x₁ x₂ x f₁ f₂ hf₂
-  let toG (z : F.Elements) : G.Elements := G.elementsMk z.1 (e z.1 z.2)
+  let toG (z : F.Elements) : G.Elements := G.elementsMk z.obj (e z.obj z.val)
   let mapG {z w : F.Elements} (m : z ⟶ w) : toG z ⟶ toG w :=
     Functor.Elements.homMk m.hom (by
       calc
-        G.map m.hom (e z.1 z.2) = e w.1 (F.map m.hom z.2) := (he m.hom z.2).symm
-        _ = e w.1 w.2 := by rw [m.map_val])
+        G.map m.hom (e z.obj z.val) = e w.obj (F.map m.hom z.val) := (he m.hom z.val).symm
+        _ = e w.obj w.val := by rw [m.map_val])
   let f₁G := mapG f₁
   let f₂G := mapG f₂
   have hf₂G : Function.Surjective ((Functor.Elements.π G).map f₂G).hom := by
     simpa [f₂G, mapG, toG, Functor.Elements.π] using hf₂
   obtain ⟨cG, ⟨hcG⟩, ⟨hcpG⟩⟩ := hG.2 f₁G f₂G hf₂G
-  let y : F.Elements := F.elementsMk cG.pt.1 ((e cG.pt.1).symm cG.pt.2)
-  have hy (z : F.Elements) (m : cG.pt ⟶ toG z) : F.map m.hom y.2 = z.2 := by
-    apply (e z.1).injective
+  let y : F.Elements := F.elementsMk cG.pt.obj ((e cG.pt.obj).symm cG.pt.val)
+  have hy (z : F.Elements) (m : cG.pt ⟶ toG z) : F.map m.hom y.val = z.val := by
+    apply (e z.obj).injective
     calc
-      e z.1 (F.map m.hom y.2) = G.map m.hom (e cG.pt.1 y.2) := he m.hom y.2
-      _ = G.map m.hom cG.pt.2 := by simp [y]
-      _ = e z.1 z.2 := m.map_val
+      e z.obj (F.map m.hom y.val) = G.map m.hom (e cG.pt.obj y.val) := he m.hom y.val
+      _ = G.map m.hom cG.pt.val := by simp [y]
+      _ = e z.obj z.val := m.map_val
   let m₁ : y ⟶ x₁ := Functor.Elements.homMk cG.fst.hom (hy x₁ cG.fst)
   let m₂ : y ⟶ x₂ := Functor.Elements.homMk cG.snd.hom (hy x₂ cG.snd)
   let c : PullbackCone f₁ f₂ := PullbackCone.mk m₁ m₂ (by
@@ -110,7 +110,7 @@ private theorem satisfiesRS_of_equiv
       (by
         apply Functor.Elements.hom_ext
         exact congrArg (fun q : s.pt ⟶ x => q.hom) s.condition)
-  let baseLift (s : PullbackCone f₁ f₂) : s.pt.1 ⟶ cG.pt.1 :=
+  let baseLift (s : PullbackCone f₁ f₂) : s.pt.obj ⟶ cG.pt.obj :=
     (hcG.lift (sG s)).hom
   have baseLift_fst (s : PullbackCone f₁ f₂) : baseLift s ≫ cG.fst.hom = s.fst.hom := by
     have h := congrArg (fun q : (sG s).pt ⟶ toG x₁ => q.hom)
@@ -123,17 +123,17 @@ private theorem satisfiesRS_of_equiv
     change (hcG.lift (sG s)).hom ≫ cG.snd.hom = s.snd.hom at h
     simpa only [baseLift, sG, PullbackCone.mk, Functor.elementsMk] using h
   let lift (s : PullbackCone f₁ f₂) : s.pt ⟶ y := by
-    have hval : F.map (baseLift s) s.pt.2 = y.2 := by
-      apply (e y.1).injective
+    have hval : F.map (baseLift s) s.pt.val = y.val := by
+      apply (e y.obj).injective
       calc
-        e y.1 (F.map (baseLift s) s.pt.2) =
-            G.map (baseLift s) (e s.pt.1 s.pt.2) :=
-              he (baseLift s) s.pt.2
-        _ = cG.pt.2 := by
+        e y.obj (F.map (baseLift s) s.pt.val) =
+            G.map (baseLift s) (e s.pt.obj s.pt.val) :=
+              he (baseLift s) s.pt.val
+        _ = cG.pt.val := by
           have h := (hcG.lift (sG s)).map_val
-          change G.map (baseLift s) (e s.pt.1 s.pt.2) = cG.pt.2 at h
+          change G.map (baseLift s) (e s.pt.obj s.pt.val) = cG.pt.val at h
           exact h
-        _ = e y.1 y.2 := by simp [y]
+        _ = e y.obj y.val := by simp [y]
     exact Functor.Elements.homMk (baseLift s) hval
   have hc : IsLimit c := by
     refine PullbackCone.IsLimit.mk (eq := c.condition) (lift := lift) ?_ ?_ ?_
@@ -168,13 +168,13 @@ private theorem satisfiesRS_of_equiv
 
 /-- A morphism of elements lifts its underlying morphism of the base. -/
 private theorem isHomLift_homMk {C : Type u} [Category.{v} C] (F : C ⥤ Type x)
-    {X Y : F.Elements} (f : X.1 ⟶ Y.1) (h : F.map f X.2 = Y.2) :
+    {X Y : F.Elements} (f : X.obj ⟶ Y.obj) (h : F.map f X.val = Y.val) :
     (Functor.Elements.π F).IsHomLift f (Functor.Elements.homMk (x := X) (y := Y) f h) :=
   IsHomLift.of_fac _ _ _ rfl rfl (by simp [Functor.Elements.π])
 
 /-- A morphism of elements lifting `f` has underlying morphism `f`. -/
 private theorem val_eq_of_isHomLift {C : Type u} [Category.{v} C] (F : C ⥤ Type x)
-    {X Y : F.Elements} (f : X.1 ⟶ Y.1) (g : X ⟶ Y) (h : (Functor.Elements.π F).IsHomLift f g) :
+    {X Y : F.Elements} (f : X.obj ⟶ Y.obj) (g : X ⟶ Y) (h : (Functor.Elements.π F).IsHomLift f g) :
     g.hom = f := by
   simpa only [Functor.Elements.π, Functor.Elements.π_map, eqToHom_refl, Category.id_comp,
     Category.comp_id] using
@@ -202,8 +202,8 @@ private theorem elementClass_bijective {C : Type u} [Category.{v} C]
     let xa : (Functor.Elements.π F).Fiber A := ⟨F.elementsMk A a, rfl⟩
     let xb : (Functor.Elements.π F).Fiber A := ⟨F.elementsMk A b, rfl⟩
     obtain ⟨i⟩ : Nonempty (xa ≅ xb) := Quotient.exact hq
-    have hbase := val_eq_of_isHomLift F (𝟙 A) i.hom.1 i.hom.2
-    have hval : F.map i.hom.1.hom a = b := i.hom.1.map_val
+    have hbase := val_eq_of_isHomLift F (𝟙 A) i.hom.val i.hom.property
+    have hval : F.map i.hom.val.hom a = b := i.hom.val.map_val
     rwa [hbase, F.map_id] at hval
   · intro z
     obtain ⟨⟨@⟨B, a⟩, hB⟩, hz⟩ := classOf_surjective
@@ -389,12 +389,12 @@ private theorem finiteDimensional_tangentSpace_of_equiv
         (η V a)
       map_add' a b := by
         ext r
-        simp only [Derivation.add_apply,
+        simp only [add_apply,
           tangentSpaceDerivationsLinearEquiv_apply]
         exact congrArg ULift.down ((linearMapOfNaturality L.functor (α r) (hα r) V).map_add a b)
       map_smul' t a := by
         ext r
-        simp only [Derivation.smul_apply, RingHom.id_apply,
+        simp only [smul_apply, RingHom.id_apply,
           tangentSpaceDerivationsLinearEquiv_apply]
         exact congrArg ULift.down ((linearMapOfNaturality L.functor (α r) (hα r) V).map_smul t a) }
   have hJ : Function.Injective J :=
@@ -509,8 +509,8 @@ private theorem derivationAction_eq_map
   obtain ⟨a, b, f, ha, hf, hb⟩ := (derivationAction p hp).action_pushforward D z
   let : (BasedCategory.ofFunctor p).p.IsHomLift
       ((derivationAction p hp).twistMap D) f :=
-    IsHomLift.of_fac _ _ _ a.2 b.2 (by
-      change _ = eqToHom a.2.symm ≫ p.map f ≫ eqToHom b.2
+    IsHomLift.of_fac _ _ _ a.property b.property (by
+      change _ = eqToHom a.property.symm ≫ p.map f ≫ eqToHom b.property
       rw [hf]
       simp)
   have h := map_classOf (BasedCategory.ofFunctor p) hp.cofibered
@@ -643,7 +643,7 @@ private theorem derivationDifferentialGraph_left_unique
   have hzero := hfree δ z hfix
   apply DFunLike.ext
   intro r
-  simpa only [hzero, Derivation.zero_apply, add_zero] using (hδ r).symm
+  simpa only [hzero, zero_apply, add_zero] using (hδ r).symm
 
 /-- A point of the restricted representable functor of `R` at the dual numbers is a
 `Λ`-derivation of `R` into the residue field, by its second coordinate. -/
@@ -799,7 +799,7 @@ private theorem elementsPrecompFull {C : Type u} {D : Type w}
   map_surjective {X Y} g := by
     refine ⟨⟨U.preimage g.hom, ?_⟩, ?_⟩
     · refine Eq.trans ?_ g.map_val
-      exact congrArg (fun h : U.obj X.1 ⟶ U.obj Y.1 ↦ F.map h X.2)
+      exact congrArg (fun h : U.obj X.obj ⟶ U.obj Y.obj ↦ F.map h X.val)
         (U.map_preimage g.hom)
     · apply Functor.Elements.hom_ext
       exact U.map_preimage g.hom
@@ -818,10 +818,10 @@ private theorem elementsPrecompEssSurj {C : Type u} {D : Type w}
     [Category.{v} C] [Category.{y} D] (U : C ⥤ D) [U.EssSurj]
     (F : D ⥤ Type x) : (Functor.Elements.precomp U F).EssSurj where
   mem_essImage a := by
-    let B := U.objPreimage a.1
-    let e := U.objObjPreimageIso a.1
-    refine ⟨(U ⋙ F).elementsMk B (F.map e.inv a.2), ⟨Functor.Elements.isoMk e ?_⟩⟩
-    change F.map e.hom (F.map e.inv a.2) = a.2
+    let B := U.objPreimage a.obj
+    let e := U.objObjPreimageIso a.obj
+    refine ⟨(U ⋙ F).elementsMk B (F.map e.inv a.val), ⟨Functor.Elements.isoMk e ?_⟩⟩
+    change F.map e.hom (F.map e.inv a.val) = a.val
     rw [← Functor.map_comp_apply, e.inv_hom_id, F.map_id]
     rfl
 
@@ -869,7 +869,7 @@ private def basedMapOnElements {C : Type u} [Category.{v} C]
     (φ : BasedFunctor (BasedCategory.ofFunctor (Functor.Elements.π F))
       (BasedCategory.ofFunctor (Functor.Elements.π G)))
     (A : C) (a : F.obj A) : G.obj A :=
-  G.map (eqToHom (φ.w_obj (F.elementsMk A a))) (φ.obj (F.elementsMk A a)).2
+  G.map (eqToHom (φ.w_obj (F.elementsMk A a))) (φ.obj (F.elementsMk A a)).val
 
 /-- The map on values underlying a based functor is natural. -/
 private theorem basedMapOnElements_natural {C : Type u} [Category.{v} C]
@@ -900,7 +900,7 @@ private theorem classOf_eq_elementClass {C : Type u} [Category.{v} C]
     (F : C ⥤ Type x) {A : C} (a : (Functor.Elements.π F).Fiber A) :
     classOf (BasedCategory.ofFunctor (Functor.Elements.π F))
         (categoryOfElements_projection_isCofibered F) a =
-      elementClass F A (F.map (eqToHom a.2) a.1.2) := by
+      elementClass F A (F.map (eqToHom a.property) a.val.val) := by
   rcases a with ⟨@⟨B, a⟩, h⟩
   change B = A at h
   subst A
@@ -940,7 +940,7 @@ private theorem basedMapOnElements_lifts
     ⟨f ≫ eqToHom (φ.w_obj x).symm, by
       rw [Functor.map_comp_apply, ← hab]
       change G.map (eqToHom (φ.w_obj x).symm)
-        (G.map (eqToHom (φ.w_obj x)) (φ.obj x).2) = _
+        (G.map (eqToHom (φ.w_obj x)) (φ.obj x).val) = _
       rw [← Functor.map_comp_apply]
       simp⟩
   have hg : (Functor.Elements.π G).IsHomLift f g := by
@@ -961,7 +961,7 @@ private theorem basedMapOnElements_lifts
       have hi' := IsHomLift.fac' (Functor.Elements.π G) (𝟙 B) i
       simpa only [Functor.Elements.π, Functor.Elements.π_map, eqToHom_refl, Category.id_comp,
         Category.comp_id] using hi'
-    exact (congrArg (fun f ↦ G.map f (φ.obj (F.elementsMk B c)).2) hival).symm.trans i.map_val
+    exact (congrArg (fun f ↦ G.map f (φ.obj (F.elementsMk B c)).val) hival).symm.trans i.map_val
 
 /-- Conversely, the lifting property for a natural transformation of set-valued functors makes
 the induced based functor on categories of elements smooth. -/

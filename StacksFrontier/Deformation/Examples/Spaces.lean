@@ -232,8 +232,6 @@ private theorem existsUnique_comp_eq {P Q R : FlatAlgebraicSpaceFamily B hΛ hSp
   exact Hom.ext rfl <|
     g.cartesian.hom_ext (hleft.trans hmleft.symm) (d'.cartesian.w.trans hmright.symm)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site goes deep
 /-- Pullbacks of presheaves on the big fppf site over `Spec Λ` (instance search times out
 without this shortcut). -/
 private instance hasPullbacks_presheaf :

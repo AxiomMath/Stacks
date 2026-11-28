@@ -181,21 +181,22 @@ namespace Stacks.EtaleCohomology
 
 open _root_.AlgebraicGeometry
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
 
 /-- **The stalks of the level sheaves of `ℱ_ρ` are free `ℤ/ℓ^kℤ`-modules**, hence flat: the stalk
 at any geometric point is `(ℤ/ℓ^kℤ)^r` (`Stacks.EtaleCohomology.representationLevelStalkIso`,
 for a path from the geometric point to `x̄`, which exists because `X` is connected). -/
 theorem flat_sheafFiber_representationLevelSheaf
-    (ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) (k : ℕ)
-    (s : GeometricPoint X.1) :
+    (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) (k : ℕ)
+    (s : GeometricPoint X.obj) :
     Module.Flat (ZMod (ℓ ^ k))
-      ((geometricPointSitePoint B X.1 X.2 s).sheafFiber (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k)))
+      ((geometricPointSitePoint B X.obj X.property s).sheafFiber
+          (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k)))
         |>.obj (representationLevelSheaf B X x
           (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k)) := by
-  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso (X := X.1) (x := s) (x' := x)
-  let e : ((geometricPointSitePoint B X.1 X.2 s).sheafFiber
+  obtain ⟨t⟩ := nonempty_finiteEtaleFiberFunctorIso (X := X.obj) (x := s) (x' := x)
+  let e : ((geometricPointSitePoint B X.obj X.property s).sheafFiber
         (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k))) |>.obj (representationLevelSheaf B X x
           (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k)) ≃+
       ULift.{u + 1} (Fin r → ZMod (ℓ ^ k)) :=
@@ -208,14 +209,14 @@ attribute [local instance] Sheaf.monoidalCategory in
 small étale site: its stalks are free. This is the hypothesis under which the cup product
 `Stacks.ExtCup.cup` with coefficients in `ℱ_{ρ,k}` is defined. -/
 theorem exact_tensorRight_representationLevelSheaf
-    (ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) (k : ℕ) :
+    (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ) (k : ℕ) :
     (MonoidalCategory.tensorRight (representationLevelSheaf B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k)).Additive ∧
       PreservesFiniteLimits (MonoidalCategory.tensorRight (representationLevelSheaf B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k)) ∧
       PreservesFiniteColimits (MonoidalCategory.tensorRight (representationLevelSheaf B X x
         (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k)) :=
-  preservesFiniteLimits_tensorRight_of_flat B X.1 X.2 (ZMod (ℓ ^ k)) _
+  preservesFiniteLimits_tensorRight_of_flat B X.obj X.property (ZMod (ℓ ^ k)) _
     (flat_sheafFiber_representationLevelSheaf B X x ρ hρ k)
 
 end Stacks.EtaleCohomology

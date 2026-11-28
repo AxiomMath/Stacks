@@ -353,15 +353,15 @@ private lemma exists_annihilator_degree_one
   let RB := (Rep.ActionToRep ℤ G).obj B
   let RBInv := (Rep.invariantsFunctor ℤ G).obj RB
   change ↑RBInv at y0
-  obtain ⟨x, hx⟩ := surjective_action_forget_map_of_epi S.g hS.epi_g y0.1
-  have hx' : ConcreteCategory.hom gA.hom x = y0.1 := hx
+  obtain ⟨x, hx⟩ := surjective_action_forget_map_of_epi S.g hS.epi_g y0.val
+  have hx' : ConcreteCategory.hom gA.hom x = y0.val := hx
   have hy0 : ∀ g : G,
       ConcreteCategory.hom (B.ρ g).asHom (ConcreteCategory.hom gA.hom x) =
         ConcreteCategory.hom gA.hom x := by
     intro g
     rw [hx']
-    change (RB.ρ g) y0.1 = y0.1
-    exact y0.2 g
+    change (RB.ρ g) y0.val = y0.val
+    exact y0.property g
   obtain ⟨n, hn, z, hz, hgz⟩ := exists_invariant_multiple_of_action_hom hG A B
     (F₁.obj S.X₂).property S.X₂.property gA x hy0
   let RA := (Rep.ActionToRep ℤ G).obj A
@@ -369,7 +369,7 @@ private lemma exists_annihilator_degree_one
   let z0 : ↑RA.ρ.invariants := ⟨z, hz⟩
   have hmap : (F.map S.g).hom z0 = (n : ℤ) • y0 := by
     apply Subtype.ext
-    change ConcreteCategory.hom gA.hom z = (n : ℤ) • y0.1
+    change ConcreteCategory.hom gA.hom z = (n : ℤ) • y0.val
     rw [hgz, hx']
     rfl
   have hcomp : F.map S.g ≫ (e.app S.X₃).hom ≫ T.f = 0 := by
@@ -410,7 +410,7 @@ private lemma isTorsion_rightDerivedPlus_succ
 
 private lemma isIso_zsmul_id_of_module_rat
     {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    (M : ContinuousGModule.{u, max u v} G) [Module ℚ M.1.1.V]
+    (M : ContinuousGModule.{u, max u v} G) [Module ℚ M.obj.obj.V]
     (n : ℤ) (hn : n ≠ 0) : IsIso (n • 𝟙 M) := by
   let P₁ := ContAction.IsDiscrete (V := ModuleCat.{max u v} ℤ) (G := G)
   let P₂ := Action.IsContinuous (V := ModuleCat.{max u v} ℤ) (G := G)
@@ -418,10 +418,10 @@ private lemma isIso_zsmul_id_of_module_rat
   let f₂ := (ObjectProperty.ι P₂).map f₁
   have : IsIso f₂.hom := by
     apply (ConcreteCategory.isIso_iff_bijective _).mpr
-    change Function.Bijective (fun x : M.1.1.V ↦ n • x)
+    change Function.Bijective (fun x : M.obj.obj.V ↦ n • x)
     have hnq : (n : ℚ) ≠ 0 := by exact_mod_cast hn
     simpa only [Int.cast_smul_eq_zsmul] using
-      ((isUnit_iff_ne_zero.mpr hnq).smul_bijective (β := M.1.1.V))
+      ((isUnit_iff_ne_zero.mpr hnq).smul_bijective (β := M.obj.obj.V))
   have : IsIso f₂ := Action.isIso_of_hom_isIso f₂
   have : IsIso f₁ := isIso_of_reflects_iso f₁ (ObjectProperty.ι P₂)
   exact (ObjectProperty.fullyFaithfulι P₁).isIso_of_isIso_map (n • 𝟙 M)
@@ -457,7 +457,7 @@ the discrete coefficient module is a rational vector space. -/
 @[stacks 0DV3 "part (2)"]
 public theorem isZero_continuousGroupCohomology_of_module_rat
     (hG : Stacks.Chapter05.Tag_0BR1.IsProfiniteTop G) (i : ℕ) (hi : 0 < i)
-    (M : ContinuousGModule.{u, max u v} G) [Module ℚ M.1.1.V] :
+    (M : ContinuousGModule.{u, max u v} G) [Module ℚ M.obj.obj.V] :
     IsZero (continuousGroupCohomology G i M) := by
   let F := continuousGroupCohomologyFunctor G i
   have : F.Additive := by
@@ -468,7 +468,7 @@ public theorem isZero_continuousGroupCohomology_of_module_rat
   ext x
   obtain ⟨n, hn⟩ := continuousGroupCohomology_isTorsion G hG i hi M (x := x)
   have : IsIso ((n : ℤ) • 𝟙 M) :=
-    isIso_zsmul_id_of_module_rat M n (mem_nonZeroDivisors_iff_ne_zero.mp n.2)
+    isIso_zsmul_id_of_module_rat M n (mem_nonZeroDivisors_iff_ne_zero.mp n.property)
   have : IsIso ((n : ℤ) • 𝟙 (F.obj M)) := by
     rw [← F.map_id, ← F.map_zsmul]
     infer_instance

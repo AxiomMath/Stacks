@@ -343,7 +343,7 @@ theorem totalChernClassOfModule_eq_mul_of_shortExact (S : ShortComplex X.Modules
   refine TotalChowClass.eq_of_res_eq_of_rank S.X₁ S.X₃ fun V a b ha hb ↦ ?_
   have hS' : (S.map (Scheme.Modules.pullback V.ι)).ShortExact :=
     Scheme.Modules.shortExact_map_pullback_of_finiteLocallyFree V.ι S hS
-      ⟨hE₃.exists_isFiniteLocallyFreeData⟩
+      hE₃
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       (S.map (Scheme.Modules.pullback V.ι)).X₁ a := ha
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}

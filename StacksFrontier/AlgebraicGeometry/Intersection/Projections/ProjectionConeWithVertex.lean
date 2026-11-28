@@ -296,7 +296,7 @@ public theorem exists_isOpen_inter_projectionConeWithVertex_eq [IsAlgClosed k] [
     have hFclosed : IsClosed F := hpc.preimage (Scheme.Hom.continuous f)
     -- a closed point of `Z`, the second vertex of a collinear triple through `p`
     obtain ⟨z₀, hz₀Z, hz₀cl⟩ := nonempty_inter_closedPoints
-      (Set.nonempty_iff_ne_empty.mpr hZne) hZ.isLocallyClosed
+      (Set.ne_empty_iff_nonempty.mp hZne) hZ.isLocallyClosed
     have hz₀c : IsClosed ({z₀} : Set (projectiveSpaceOfModule k V)) :=
       (mem_closedPoints_iff).mp hz₀cl
     -- every closed point of the difference is in the image of the fibre

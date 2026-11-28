@@ -84,7 +84,7 @@ def primeWeil [IsNoetherian Y] (Z : PrimeDivisor Y) : WeilDivisor Y := by
 open Classical in
 /-- The coefficient of `primeWeil Z` at `Z'` is `1` if `Z' = Z` and `0` otherwise. -/
 theorem primeWeil_apply [IsNoetherian Y] (Z Z' : PrimeDivisor Y) :
-    (primeWeil Z).1 Z' = if Z' = Z then 1 else 0 := by
+    (primeWeil Z).val Z' = if Z' = Z then 1 else 0 := by
   classical
   simp only [primeWeil, Pi.single_apply]
 
@@ -93,9 +93,9 @@ variable [IsNoetherian X] [IsNoetherian Y]
 /-- **Restriction of Weil divisors** along an open immersion: the coefficient at a prime divisor
 `W` of `X` is the coefficient at the prime divisor of `Y` with the same generic point. -/
 def restrictWeil : WeilDivisor Y →+ WeilDivisor X where
-  toFun D := ⟨fun W => D.1 (primeDivisorMap j W), by
+  toFun D := ⟨fun W => D.val (primeDivisorMap j W), by
     rw [mem_weilDivisor_iff_finite_support]
-    exact ((mem_weilDivisor_iff_finite_support _).1 D.2).preimage
+    exact ((mem_weilDivisor_iff_finite_support _).1 D.property).preimage
       (primeDivisorMap_injective j).injOn⟩
   map_zero' := rfl
   map_add' _ _ := rfl
@@ -103,14 +103,15 @@ def restrictWeil : WeilDivisor Y →+ WeilDivisor X where
 /-- The coefficient of `restrictWeil j D` at `W` is the coefficient of `D` at
 `primeDivisorMap j W`. -/
 @[simp] theorem restrictWeil_apply (D : WeilDivisor Y) (W : PrimeDivisor X) :
-    (restrictWeil j D).1 W = D.1 (primeDivisorMap j W) := rfl
+    (restrictWeil j D).val W = D.val (primeDivisorMap j W) := rfl
 
 open Classical in
 /-- Extension of a Weil divisor by zero. -/
 def extendWeil (D : WeilDivisor X) : WeilDivisor Y :=
-  ⟨fun Z => if h : Z ∈ Set.range (primeDivisorMap j) then D.1 h.choose else 0, by
+  ⟨fun Z => if h : Z ∈ Set.range (primeDivisorMap j) then D.val h.choose else 0, by
     rw [mem_weilDivisor_iff_finite_support]
-    refine (((mem_weilDivisor_iff_finite_support _).1 D.2).image (primeDivisorMap j)).subset ?_
+    refine (((mem_weilDivisor_iff_finite_support _).1 D.property).image
+        (primeDivisorMap j)).subset ?_
     intro Z hZ
     simp only [Function.mem_support] at hZ
     split_ifs at hZ with h
@@ -122,8 +123,8 @@ open Classical in
 theorem restrictWeil_extendWeil (D : WeilDivisor X) : restrictWeil j (extendWeil j D) = D := by
   refine Subtype.ext (funext fun W => ?_)
   have h : primeDivisorMap j W ∈ Set.range (primeDivisorMap j) := ⟨W, rfl⟩
-  change (if h : primeDivisorMap j W ∈ Set.range (primeDivisorMap j) then D.1 h.choose
-    else 0) = D.1 W
+  change (if h : primeDivisorMap j W ∈ Set.range (primeDivisorMap j) then D.val h.choose
+    else 0) = D.val W
   rw [dite_eq_left h, primeDivisorMap_injective j h.choose_spec]
 
 /-- Restriction of Weil divisors along an open immersion is surjective. -/
@@ -180,12 +181,12 @@ theorem ker_restrictClass {ι : Type*} [Finite ι] (Z : ι → PrimeDivisor Y)
     have hf : restrictWeil j (principalDivisor Y f) = restrictWeil j D := by
       rw [restrictWeil_principalDivisor, MulEquiv.apply_symm_apply, hg]
     set E := D - principalDivisor Y f
-    have hE0 : ∀ W, E.1 (primeDivisorMap j W) = 0 := fun W => by
-      have := congrArg (fun F : WeilDivisor X => F.1 W) hf
+    have hE0 : ∀ W, E.val (primeDivisorMap j W) = 0 := fun W => by
+      have := congrArg (fun F : WeilDivisor X => F.val W) hf
       simp only [restrictWeil_apply] at this
-      change D.1 _ - (principalDivisor Y f).1 _ = 0
+      change D.val _ - (principalDivisor Y f).val _ = 0
       rw [this, sub_self]
-    have hEsum : E = ∑ i, E.1 (Z i) • primeWeil (Z i) := by
+    have hEsum : E = ∑ i, E.val (Z i) • primeWeil (Z i) := by
       refine Subtype.ext (funext fun Z' => ?_)
       rw [AddSubgroup.val_finsetSum, Finset.sum_apply]
       simp only [AddSubgroup.coe_zsmul, Pi.smul_apply, primeWeil_apply, smul_eq_mul, mul_ite,

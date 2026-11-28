@@ -1324,7 +1324,6 @@ theorem equationGysinCohomologyMap_comm_deRham (i : Z ⟶ X) [IsClosedImmersion 
     (edge_deRham π f p hvan hvan'
       (edgeCommutesWithAbelian (isClosed_equationsClosedSet f) (c + 1)))).trans ?_
   rw [gysinCohomologyMap_reindex_eq i π f p q hcut hvan₁ hvan']
-  rfl
 
 end DeRham
 

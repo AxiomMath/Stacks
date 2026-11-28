@@ -39,6 +39,10 @@ the same derived direct image (`AlgebraicGeometry.Scheme.Hom.formsDirectImageIso
 * [Stacks Project, Tag 0E7D](https://stacks.math.columbia.edu/tag/0E7D)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

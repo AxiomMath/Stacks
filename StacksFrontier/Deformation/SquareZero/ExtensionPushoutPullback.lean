@@ -158,7 +158,7 @@ public lemma towerConormal_self (t : (Algebra.Generators.self A B).toExtension.C
     (towerPresentationHom A B B).toExtensionHom x).trans ?_
   refine congrArg (Algebra.Extension.Cotangent.mk
     (P := (Algebra.Generators.self A B).toExtension)) (Subtype.ext ?_)
-  exact towerPolyHom_self A B x.1
+  exact towerPolyHom_self A B x.val
 
 /-- For the trivial tower `A → B → B`, restriction of conormal functionals is the identity. -/
 public lemma towerConormalPullback_self
@@ -294,7 +294,7 @@ public lemma pullback_val_mul_kernelInclusion
   change (b' : Y.B' × B).1 * kernelInclusion Y n = _
   rw [mul_kernelInclusion' Y]
   refine congrArg (kernelInclusion Y) ?_
-  have hb : reduction Y (b' : Y.B' × B).1 = algebraMap B C (b' : Y.B' × B).2 := b'.2
+  have hb : reduction Y (b' : Y.B' × B).1 = algebraMap B C (b' : Y.B' × B).2 := b'.property
   rw [hb, pullbackToB_apply]
   exact IsScalarTower.algebraMap_smul C (b' : Y.B' × B).2 n
 
@@ -347,7 +347,7 @@ public def pullbackExtension :
       kernelEquiv := ((pullbackKernelAddEquiv A B C Y).symm.linearEquiv B).symm
       map_I := by
         intro i
-        obtain rfl : i = 0 := Subtype.ext i.2
+        obtain rfl : i = 0 := Subtype.ext i.property
         simp only [map_zero, Submodule.coe_zero] }
 
 /-- The middle ring of the pullback extension is the fibre product. -/
@@ -368,7 +368,7 @@ public lemma pullbackMap_apply (z : ↥(pullbackSubalgebra A B C Y)) :
 omit [Module B N] [IsScalarTower B C N] in
 /-- The map `B'₂ → C'` is compatible with `B → C` on the quotients. -/
 public lemma pullbackMap_spec (z : ↥(pullbackSubalgebra A B C Y)) :
-    Y.toB (pullbackMap A B C Y z) = algebraMap B C (pullbackToB A B C Y z) := z.2
+    Y.toB (pullbackMap A B C Y z) = algebraMap B C (pullbackToB A B C Y z) := z.property
 
 /-- The map `B'₂ → C'` is the identity on the identified kernels `N`. -/
 public lemma pullbackMap_kernelInclusion (n : N) :
@@ -680,7 +680,7 @@ public def pushoutExtension : (algebraExtensionProblem A B N).CompatibleExtensio
       kernelEquiv := ((pushoutKernelAddEquiv c X).symm.linearEquiv B).symm
       map_I := by
         intro i
-        obtain rfl : i = 0 := Subtype.ext i.2
+        obtain rfl : i = 0 := Subtype.ext i.property
         simp only [map_zero, Submodule.coe_zero] }
 
 /-- The reduction of the pushout extension on a representative. -/

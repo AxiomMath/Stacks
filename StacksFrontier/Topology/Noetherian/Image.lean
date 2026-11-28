@@ -29,11 +29,11 @@ theorem IsLocallyNoetherianSpace.range_of_isOpenMap {X Y : Type*}
     (f : X → Y) (hf : Continuous f) (hopen : IsOpenMap f) :
     IsLocallyNoetherianSpace (Set.range f) := by
   intro y
-  obtain ⟨x, hx⟩ := y.2
+  obtain ⟨x, hx⟩ := y.property
   obtain ⟨U, hU_open, hx_U, hU_noeth⟩ := hX x
   -- The restricted map `g : ↥U → ↥(Set.range f)` sending `z ↦ ⟨f z.val, z.val, rfl⟩`.
   set g : ↥U → ↥(Set.range f) := fun z => ⟨f z.val, z.val, rfl⟩
-  have hg_cont : Continuous g := (hf.comp continuous_subtype_val).subtype_mk _
+  have hg_cont : Continuous g := (hf.comp continuous_subtypeVal).subtype_mk _
   -- `Set.range g` corresponds (via `Subtype.val`) to the open set `f '' U`.
   have hg_range : Set.range g = Subtype.val ⁻¹' (f '' U) := by
     ext w
@@ -42,7 +42,7 @@ theorem IsLocallyNoetherianSpace.range_of_isOpenMap {X Y : Type*}
     exact ⟨⟨x, hxU⟩, Subtype.ext hfx⟩
   refine ⟨Set.range g, ?_, ⟨⟨x, hx_U⟩, Subtype.ext hx⟩, NoetherianSpace.range _ hg_cont⟩
   rw [hg_range]
-  exact (hopen U hU_open).preimage continuous_subtype_val
+  exact (hopen U hU_open).preimage continuous_subtypeVal
 
 /-- Local Noetherianity transfers along a homeomorphism: the image of a Noetherian open
 neighbourhood is one. -/

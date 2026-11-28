@@ -124,7 +124,7 @@ public abbrev canonicalBaseChangeComparison
     (totalDerivedExtensionScalars.{u, u, u} g).comparison
     (totalDerivedExtensionScalars.{u, u, u} h).comparison
     (totalDerivedExtensionScalars.{u, u, u} g).isLeftDerived
-    (totalDerivedExtensionScalars.{u, u, u} h).isLeftDerived).2.1
+    (totalDerivedExtensionScalars.{u, u, u} h).isLeftDerived).2.val
 
 /-- **The underived comparison of Tag 065Z at the canonical derived functors**, the first
 component of `RingTheory.TorIndependence.derivedBaseChangeComparison`: the natural

@@ -4,6 +4,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.GeometricallyConnected
 public import StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactOpenGaloisDescent
 public import StacksFrontier.AlgebraicGeometry.Variety.Geometric.GaloisInvariantClosed
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Galois descent of closed subsets of an algebraic space

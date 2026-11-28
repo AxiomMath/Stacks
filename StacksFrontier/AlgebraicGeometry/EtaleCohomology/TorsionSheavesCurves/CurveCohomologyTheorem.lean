@@ -42,6 +42,10 @@ coefficient universe is `TorsionSheafSituation.curveStatements_of_base` and its 
 * [Stacks Project, Tag 0GJA](https://stacks.math.columbia.edu/tag/0GJA)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

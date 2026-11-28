@@ -119,8 +119,8 @@ abbrev extendedCechObject : DerivedCategory (ModuleCat.{max u v} R) :=
 theorem subsingleton_cechTerm_of_lt {n : ℕ} (h : r < n) : Subsingleton (Cech.cechTerm f M n) := by
   have hempty : IsEmpty {s : Finset (Fin r) // s.card = n} := by
     refine ⟨fun s => ?_⟩
-    have hs := Finset.card_le_univ s.1
-    rw [s.2] at hs
+    have hs := Finset.card_le_univ s.val
+    rw [s.property] at hs
     simp only [Fintype.card_fin] at hs
     omega
   exact ⟨fun x y => DFinsupp.ext fun s => hempty.elim s⟩
@@ -182,15 +182,15 @@ theorem subsingleton_hom_singleFunctor_extendedCechComplex_X
       · exact absurd rfl hi
       · exact hp
     have hWloc := (derivedPowerTorsionProperty_iff_forall_isZero_locDerived f I hI hIf W).mp hW
-    have hne : ∀ s : {s : Finset (Fin r) // s.card = p}, s.1.Nonempty := fun s =>
-      Finset.card_pos.mp (by rw [s.2]; exact hp)
+    have hne : ∀ s : {s : Finset (Fin r) // s.card = p}, s.val.Nonempty := fun s =>
+      Finset.card_pos.mp (by rw [s.property]; exact hp)
     refine subsingleton_hom_of_iso
       (((DerivedCategory.singleFunctor (ModuleCat.{max u v} R) q).mapIso
         (HomologicalComplex.extendXIso (Cech.cechComplex f M) ComplexShape.embeddingUpNat
           (i := p) (i' := (p : ℤ)) (by simp))).symm) ?_
     refine subsingleton_hom_singleFunctor_directSum
       (fun s : {s : Finset (Fin r) // s.card = p} => f (hne s).choose)
-      (fun s => ModuleCat.of R (Cech.cechMod f M s.1)) W (fun s => ?_) (fun s => ?_) q
+      (fun s => ModuleCat.of R (Cech.cechMod f M s.val)) W (fun s => ?_) (fun s => ?_) q
     · exact hWloc _
     · exact isUnit_algebraMap_cechMod f M (hne s).choose_spec
 
@@ -201,7 +201,7 @@ zero is the empty one, and localizing at the empty product inverts nothing. -/
 def cechTermZeroEquiv : Cech.cechTerm f M 0 ≃ₗ[R] M :=
   (DirectSum.linearEquivFunOnFintype R _ _).trans
     ((LinearEquiv.piUnique (R := R)
-      (fun s : ExtendedAlternatingCech.Idx r 0 => Cech.cechMod f M s.1)).trans
+      (fun s : ExtendedAlternatingCech.Idx r 0 => Cech.cechMod f M s.val)).trans
       (Stacks.CechBaseChange.cechModEmptyEquiv f M))
 
 /-- The degree-zero term of the integer-indexed Čech complex is `M`. -/

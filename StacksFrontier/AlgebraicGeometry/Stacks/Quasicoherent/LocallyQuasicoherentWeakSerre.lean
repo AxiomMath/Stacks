@@ -136,23 +136,23 @@ variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 /-- The restriction functor of **Stacks 06W1** is continuous. -/
 theorem isContinuous_smallEtaleRestrictionSiteFunctor (x : 𝒳) :
     (smallEtaleRestrictionSiteFunctor B E h S hS p hp x).IsContinuous
-      (SmallEtale.topology E (p.obj x).left.1 (contains_base B E h S hS p x))
+      (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
       (associatedTopology B S hS p (etaleTopology B)) :=
   (isContinuous_and_isCocontinuous_restrictToSmallEtale B E h S hS p hp x).1
 
 /-- The restriction functor of **Stacks 06W1** is cocontinuous. -/
 theorem isCocontinuous_smallEtaleRestrictionSiteFunctor (x : 𝒳) :
     (smallEtaleRestrictionSiteFunctor B E h S hS p hp x).IsCocontinuous
-      (SmallEtale.topology E (p.obj x).left.1 (contains_base B E h S hS p x))
+      (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
       (associatedTopology B S hS p (etaleTopology B)) :=
   (isContinuous_and_isCocontinuous_restrictToSmallEtale B E h S hS p hp x).2
 
 /-- The comparison of structure sheaves below the restriction functor. -/
 def smallEtaleStructureRestrictionHom (x : 𝒳) :
     letI := isContinuous_smallEtaleRestrictionSiteFunctor B E h S hS p hp x
-    SmallEtale.structureSheaf E (p.obj x).left.1 (contains_base B E h S hS p x) ⟶
+    SmallEtale.structureSheaf E (p.obj x).left.obj (contains_base B E h S hS p x) ⟶
       ((smallEtaleRestrictionSiteFunctor B E h S hS p hp x).sheafPushforwardContinuous
-          RingCat.{u} (SmallEtale.topology E (p.obj x).left.1 (contains_base B E h S hS p x))
+          RingCat.{u} (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
           (associatedTopology B S hS p (etaleTopology B))).obj
         (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)) :=
   letI := isContinuous_smallEtaleRestrictionSiteFunctor B E h S hS p hp x
@@ -164,7 +164,7 @@ def restrictModuleToSmallEtaleSheafFunctor (x : 𝒳) :
     SheafOfModules.{u}
         (ringStructureSheafCore B S hS p hp (etaleTopology B) (etaleTopology_le_topology B)) ⥤
       SheafOfModules.{u}
-        (SmallEtale.structureSheaf E (p.obj x).left.1 (contains_base B E h S hS p x)) :=
+        (SmallEtale.structureSheaf E (p.obj x).left.obj (contains_base B E h S hS p x)) :=
   letI := isContinuous_smallEtaleRestrictionSiteFunctor B E h S hS p hp x
   SheafOfModules.pushforward.{u} (smallEtaleStructureRestrictionHom B E h S hS p hp x)
 

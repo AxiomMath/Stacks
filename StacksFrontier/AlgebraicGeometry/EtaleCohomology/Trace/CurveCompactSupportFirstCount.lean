@@ -157,7 +157,7 @@ def torsionToConeTorsion : AddSubgroup.torsionBy A (n : ℤ) →+ coneTorsion n 
       fun a => by
         rw [mem_coneCycles]
         change ψ 0 = n • (a : A)
-        rw [map_zero, AddSubgroup.torsionBy.nsmul_iff.1 a.2])
+        rw [map_zero, AddSubgroup.torsionBy.nsmul_iff.1 a.property])
 
 variable {U : Type*} [AddCommGroup U] (θ : U →+ Q)
 
@@ -202,9 +202,9 @@ theorem finite_and_natCard_mul_le_of_cone [Finite V]
     | H p =>
       constructor
       · intro hx
-        obtain ⟨y, hy⟩ := (hker p.1.1).1 hx
-        have hp := (mem_coneCycles n ψ).1 p.2
-        have ht : (p.1.2 - ψ y) ∈ AddSubgroup.torsionBy A (n : ℤ) := by
+        obtain ⟨y, hy⟩ := (hker p.val.1).1 hx
+        have hp := (mem_coneCycles n ψ).1 p.property
+        have ht : (p.val.2 - ψ y) ∈ AddSubgroup.torsionBy A (n : ℤ) := by
           rw [AddSubgroup.torsionBy.nsmul_iff, smul_sub, ← hp, hy, map_nsmul]
           exact sub_self _
         refine ⟨⟨_, ht⟩, ?_⟩
@@ -229,7 +229,7 @@ theorem finite_and_natCard_mul_le_of_cone [Finite V]
     · rintro ⟨x, rfl⟩
       induction x using QuotientAddGroup.induction_on with
       | H p =>
-        have hp := (mem_coneCycles n ψ).1 p.2
+        have hp := (mem_coneCycles n ψ).1 p.property
         change n • (QuotientAddGroup.mk (p : Q × A).2 : A ⧸ ψ.range) = 0
         rw [← QuotientAddGroup.mk_nsmul, ← hp, QuotientAddGroup.eq_zero_iff]
         exact ⟨_, rfl⟩
@@ -245,7 +245,7 @@ theorem finite_and_natCard_mul_le_of_cone [Finite V]
     | H p =>
       intro hx
       obtain ⟨q', hq'⟩ := (QuotientAddGroup.eq_zero_iff _).1 hx
-      have hp := (mem_coneCycles n ψ).1 p.2
+      have hp := (mem_coneCycles n ψ).1 p.property
       have hk : ψ ((p : Q × A).1 - n • q') = 0 := by
         rw [map_sub, map_nsmul, hp, hq']
         exact sub_self _
@@ -454,7 +454,7 @@ theorem finite_rootsOfUnity_and_natCard_le_pow_natCard (Z : Scheme.{u}) [IsReduc
   have := Fintype.ofFinite Z
   let φ : rootsOfUnity m Γ(Z, ⊤) → Π z : Z, rootsOfUnity m (Z.residueField z) := fun x z =>
     ⟨Units.map (Z.Γevaluation z).hom.toMonoidHom x, by
-      rw [mem_rootsOfUnity, ← map_pow, (mem_rootsOfUnity _ _).1 x.2, map_one]⟩
+      rw [mem_rootsOfUnity, ← map_pow, (mem_rootsOfUnity _ _).1 x.property, map_one]⟩
   have hφ : Function.Injective φ := by
     intro x y hxy
     refine Subtype.ext (Units.ext ?_)
@@ -462,7 +462,7 @@ theorem finite_rootsOfUnity_and_natCard_le_pow_natCard (Z : Scheme.{u}) [IsReduc
     refine eq_zero_of_basicOpen_eq_bot _ ?_
     rw [Scheme.basicOpen_eq_bot_iff_forall_evaluation_eq_zero]
     intro z
-    have h := congrArg (fun f => ((f z.1 : (Z.residueField z.1)ˣ) : Z.residueField z.1)) hxy
+    have h := congrArg (fun f => ((f z.val : (Z.residueField z.val)ˣ) : Z.residueField z.val)) hxy
     simp only [φ, Units.coe_map] at h
     rw [map_sub, sub_eq_zero]
     exact h
@@ -585,7 +585,7 @@ abbrev boundaryDivisors : AddSubgroup (closedPoints Db →₀ ℤ) :=
 /-- A divisor on `Db` is a boundary divisor if and only if it vanishes at every closed point in
 the image of `D`. -/
 theorem mem_boundaryDivisors_iff (d : closedPoints Db →₀ ℤ) :
-    d ∈ boundaryDivisors q qb jD ↔ ∀ y : closedPoints Db, y.1 ∈ Set.range jD.base → d y = 0 := by
+    d ∈ boundaryDivisors q qb jD ↔ ∀ y : closedPoints Db, y.val ∈ Set.range jD.base → d y = 0 := by
   rw [AddMonoidHom.mem_ker]
   constructor
   · intro hd y hy
@@ -594,15 +594,15 @@ theorem mem_boundaryDivisors_iff (d : closedPoints Db →₀ ℤ) :
   · intro hd
     refine Finsupp.ext fun x => ?_
     rw [closedPointDivisorRestriction_apply, Finsupp.zero_apply]
-    exact hd _ ⟨x.1, rfl⟩
+    exact hd _ ⟨x.val, rfl⟩
 
 /-- The closed points of `Db` outside `D`. -/
 abbrev BoundaryPoints : Type u :=
-  {y : closedPoints Db // y.1 ∉ Set.range jD.base}
+  {y : closedPoints Db // y.val ∉ Set.range jD.base}
 
 /-- `d ↦ (d(z) mod n)_z` on boundary divisors. -/
 def boundaryReduction (n : ℕ) : boundaryDivisors q qb jD →+ (BoundaryPoints jD → ZMod n) where
-  toFun d := fun z => (((d : closedPoints Db →₀ ℤ) z.1 : ℤ) : ZMod n)
+  toFun d := fun z => (((d : closedPoints Db →₀ ℤ) z.val : ℤ) : ZMod n)
   map_zero' := by
     ext z
     simp
@@ -623,10 +623,10 @@ theorem surjective_boundaryReduction [Finite (BoundaryPoints jD)] (n : ℕ) [NeZ
     intro y hy
     refine Finsupp.mapDomain_of_notMem_range _ _ ?_
     rintro ⟨z, rfl⟩
-    exact z.2 hy
+    exact z.property hy
   refine ⟨⟨d, hd⟩, funext fun z => ?_⟩
-  change (((d z.1 : ℤ)) : ZMod n) = v z
-  rw [show d z.1 = _ from Finsupp.mapDomain_apply_of_injective Subtype.val_injective _ z,
+  change (((d z.val : ℤ)) : ZMod n) = v z
+  rw [show d z.val = _ from Finsupp.mapDomain_apply_of_injective Subtype.val_injective _ z,
     Finsupp.coe_equivFunOnFinite_symm]
   simp
 
@@ -638,8 +638,8 @@ theorem boundaryReduction_eq_zero_iff (n : ℕ) (x : boundaryDivisors q qb jD) :
   · intro hx
     have hdvd : ∀ y : closedPoints Db, (n : ℤ) ∣ (x : closedPoints Db →₀ ℤ) y := by
       intro y
-      by_cases hy : y.1 ∈ Set.range jD.base
-      · rw [(mem_boundaryDivisors_iff q qb jD _).1 x.2 y hy]
+      by_cases hy : y.val ∈ Set.range jD.base
+      · rw [(mem_boundaryDivisors_iff q qb jD _).1 x.property y hy]
         exact dvd_zero _
       · exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 (congrFun hx ⟨y, hy⟩)
     let e : closedPoints Db →₀ ℤ :=
@@ -647,7 +647,7 @@ theorem boundaryReduction_eq_zero_iff (n : ℕ) (x : boundaryDivisors q qb jD) :
     have he : e ∈ boundaryDivisors q qb jD := by
       rw [mem_boundaryDivisors_iff]
       intro y hy
-      simp [e, (mem_boundaryDivisors_iff q qb jD _).1 x.2 y hy]
+      simp [e, (mem_boundaryDivisors_iff q qb jD _).1 x.property y hy]
     refine ⟨⟨e, he⟩, Subtype.ext (Finsupp.ext fun y => ?_)⟩
     simp only [AddSubgroup.coe_nsmul, Finsupp.coe_smul, Pi.smul_apply, e,
       Finsupp.mapRange_apply, nsmul_eq_mul]
@@ -669,8 +669,8 @@ theorem eq_zero_of_nsmul_eq_zero_boundaryDivisors {n : ℕ} (hn : n ≠ 0)
 theorem eq_zero_of_isEmpty_boundaryPoints [IsEmpty (BoundaryPoints jD)]
     (x : boundaryDivisors q qb jD) : x = 0 :=
   Subtype.ext (Finsupp.ext fun y => by
-    by_cases hy : y.1 ∈ Set.range jD.base
-    · exact (mem_boundaryDivisors_iff q qb jD _).1 x.2 y hy
+    by_cases hy : y.val ∈ Set.range jD.base
+    · exact (mem_boundaryDivisors_iff q qb jD _).1 x.property y hy
     · exact isEmptyElim (⟨y, hy⟩ : BoundaryPoints jD))
 
 variable [IsLocallyNoetherian D] [IsLocallyNoetherian Db] [TopologicalSpace.NoetherianSpace D]
@@ -687,7 +687,7 @@ theorem range_boundaryClassMap :
   rw [ker_closedPointClassGroupRestriction]
   apply le_antisymm
   · rintro _ ⟨d, rfl⟩
-    have h := mem_closure_of_closedPointDivisorRestriction_eq_zero q qb jD d.1 d.2
+    have h := mem_closure_of_closedPointDivisorRestriction_eq_zero q qb jD d.val d.property
     have h' :=
       AddSubgroup.mem_map_of_mem (QuotientAddGroup.mk' (closedPointDivisorOfUnit Db).range) h
     rwa [AddMonoidHom.map_closure, Set.image_image] at h'
@@ -707,24 +707,21 @@ def closedPointClassGroupAddEquivQuotient :
     (QuotientAddGroup.quotientKerEquivOfSurjective _
       (surjective_closedPointClassGroupRestriction q qb jD))).symm
 
-include q in
-/-- The germ at the generic point of a global unit has trivial divisor on a curve. -/
+/-- The germ at the generic point of a global unit has trivial divisor. -/
 theorem closedPointDivisorOfUnit_germ_eq_zero (a : (Γ(D, ⊤))ˣ) :
     closedPointDivisorOfUnit D (Additive.ofMul
       (Units.map (D.presheaf.germ ⊤ (genericPoint D) trivial).hom.toMonoidHom a)) = 0 := by
   refine Finsupp.ext fun x => ?_
   rw [closedPointDivisorOfUnit_apply, Finsupp.zero_apply]
-  have hx := ne_genericPoint_of_mem_closedPoints_of_isCurve q x
-  have h := Stacks.AlgebraicGeometry.MeromorphicConstant.ord_algebraMap_of_isUnit D
-    (IsCurve.coheight_eq_one q hx) (u := D.presheaf.germ ⊤ x.1 trivial (a : Γ(D, ⊤)))
-    ((Units.isUnit a).map _)
-  have hg : algebraMap (D.presheaf.stalk x.1) D.functionField
-      (D.presheaf.germ ⊤ x.1 trivial (a : Γ(D, ⊤))) =
+  have h := Scheme.ord_algebraMap_eq_zero_of_isUnit
+    (a := D.presheaf.germ ⊤ x.val trivial (a : Γ(D, ⊤))) ((Units.isUnit a).map _)
+  have hg : algebraMap (D.presheaf.stalk x.val) D.functionField
+      (D.presheaf.germ ⊤ x.val trivial (a : Γ(D, ⊤))) =
         D.presheaf.germ ⊤ (genericPoint D) trivial (a : Γ(D, ⊤)) := by
-    change (D.presheaf.stalkSpecializes _).hom (D.presheaf.germ ⊤ x.1 trivial (a : Γ(D, ⊤))) = _
+    change (D.presheaf.stalkSpecializes _).hom (D.presheaf.germ ⊤ x.val trivial (a : Γ(D, ⊤))) = _
     rw [← CommRingCat.comp_apply]
     exact congrArg (fun f => (ConcreteCategory.hom f) (a : Γ(D, ⊤)))
-      (TopCat.Presheaf.germ_stalkSpecializes D.presheaf (U := ⊤) (y := x.1) trivial
+      (TopCat.Presheaf.germ_stalkSpecializes D.presheaf (U := ⊤) (y := x.val) trivial
         ((genericPoint_spec D).specializes trivial))
   rwa [hg] at h
 
@@ -738,7 +735,7 @@ def unitBoundaryDivisor : Additive (Γ(D, ⊤))ˣ →+ boundaryDivisors q qb jD 
     fun a => by
       rw [AddMonoidHom.mem_ker, AddMonoidHom.comp_apply,
         closedPointDivisorRestriction_closedPointDivisorOfUnit q qb jD]
-      convert closedPointDivisorOfUnit_germ_eq_zero q (Additive.toMul a) using 3
+      convert closedPointDivisorOfUnit_germ_eq_zero (Additive.toMul a) using 3
       ext
       simp
 
@@ -762,7 +759,7 @@ theorem boundaryClassMap_eq_zero_iff [IsNormal D] (x : boundaryDivisors q qb jD)
       Units.map (Stacks.Chow.functionFieldEquiv_openImmersion jD).toMonoidHom (Additive.toMul f)
     have hres := closedPointDivisorRestriction_closedPointDivisorOfUnit q qb jD f
     have hx0 : closedPointDivisorRestriction q qb jD ((boundaryDivisors q qb jD).subtype x) = 0 :=
-      x.2
+      x.property
     rw [hf, hx0] at hres
     have hord : ∀ y : D, Order.coheight y = 1 → Scheme.ord (g : D.functionField) y = 0 := by
       intro y hy
@@ -847,7 +844,7 @@ omit [IsAlgClosed K] [Smooth q] in
 theorem finite_boundaryPoints : Finite (BoundaryPoints jD) := by
   have := (finite_compl_range_of_isCurve q qb jD).to_subtype
   exact Finite.of_injective
-    (fun z : BoundaryPoints jD => (⟨z.1.1, z.2⟩ : ((Set.range jD.base)ᶜ : Set Db)))
+    (fun z : BoundaryPoints jD => (⟨z.val.val, z.property⟩ : ((Set.range jD.base)ᶜ : Set Db)))
     fun a b h => by
       simp only [Subtype.mk.injEq] at h
       exact Subtype.ext (Subtype.ext h)
@@ -943,7 +940,7 @@ theorem pow_le_natCard_sheafH_one_etaleConstantSheaf_zmod_of_isOpenImmersion {n 
         obtain ⟨z⟩ := hne
         have hdvd : (n : ℤ) ∣ curveClassGroupDegree qb (ψ x) :=
           (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).1 hx
-        obtain ⟨b, hb⟩ := exists_nsmul_eq_of_dvd_curveClassGroupDegree qb hn z.1 (ψ x) hdvd
+        obtain ⟨b, hb⟩ := exists_nsmul_eq_of_dvd_curveClassGroupDegree qb hn z.val (ψ x) hdvd
         exact ⟨b, hb.symm⟩
       have hdvd := AddSubgroup.index_dvd_of_le hle
     · exact fun h => hσ.1 (Nat.eq_zero_of_zero_dvd (h ▸ hdvd))
@@ -1102,7 +1099,7 @@ theorem not_isProper_comp_of_nonempty_boundaryPoints [Nonempty (BoundaryPoints j
   have huniv : Set.range jD.base = Set.univ :=
     IsClopen.eq_univ ⟨hcl, jD.isOpenEmbedding.isOpen_range⟩ (Set.range_nonempty _)
   obtain ⟨z⟩ := ‹Nonempty (BoundaryPoints jD)›
-  exact z.2 (Set.eq_univ_iff_forall.1 huniv _)
+  exact z.property (Set.eq_univ_iff_forall.1 huniv _)
 
 include q qb in
 omit [IsAlgClosed K] [Smooth q] [Smooth qb] in
@@ -1186,7 +1183,7 @@ theorem finite_and_natCard_rightDerivedPlus_one_extensionByZero_le
         fun hg => hmem z (hg ▸ hgen)⟩, hmem z⟩
   have hφ : Function.Injective φ := fun a b h =>
     (openImmersionReducedComplementι jD).isClosedEmbedding.injective
-      (congrArg (fun z : BoundaryPoints jD => z.1.1) h)
+      (congrArg (fun z : BoundaryPoints jD => z.val.val) h)
   have : Finite (Scheme.IdealSheafData.vanishingIdeal
       (openImmersionReducedComplementCloseds jD)).subscheme := Finite.of_injective φ hφ
   have hZ : Nat.card (Scheme.IdealSheafData.vanishingIdeal

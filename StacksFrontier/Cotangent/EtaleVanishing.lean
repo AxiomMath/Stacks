@@ -200,8 +200,8 @@ The multiplication map is surjective, so item (2) applies to it and gives
 `CommAlgCat.isZero_cotangentComplexDerived_of_torIndependent` and is passed through. -/
 theorem isZero_cotangentComplexDerived_of_weaklyEtale [Algebra.WeaklyEtale A B]
     {α : fundamentalVertex₁.{u, u} B (B ⊗[A] B) B ⟶ fundamentalVertex₂.{u, u} B B}
-    {β : fundamentalVertex₂.{u, u} B B ⟶ fundamentalVertex₃.{u, u} (B ⊗[A] B) B}
-    {γ : fundamentalVertex₃.{u, u} (B ⊗[A] B) B ⟶
+    {β : fundamentalVertex₂.{u, u} B B ⟶ fundamentalVertex₃.{u} (B ⊗[A] B) B}
+    {γ : fundamentalVertex₃.{u} (B ⊗[A] B) B ⟶
       (fundamentalVertex₁.{u, u} B (B ⊗[A] B) B)⟦(1 : ℤ)⟧}
     (hT : Triangle.mk α β γ ∈ distTriang (DerivedCategory (ModuleCat.{u} B))) :
     IsZero (cotangentComplexDerived.{u, u} A (CommAlgCat.of A B)) :=
@@ -219,8 +219,8 @@ triangle supplied by Proposition 08QX is
 `CommAlgCat.isZero_cotangentComplexDerived_of_etale_unconditional`. -/
 theorem isZero_cotangentComplexDerived_of_etale [Algebra.Etale A B]
     {α : fundamentalVertex₁.{u, u} B (B ⊗[A] B) B ⟶ fundamentalVertex₂.{u, u} B B}
-    {β : fundamentalVertex₂.{u, u} B B ⟶ fundamentalVertex₃.{u, u} (B ⊗[A] B) B}
-    {γ : fundamentalVertex₃.{u, u} (B ⊗[A] B) B ⟶
+    {β : fundamentalVertex₂.{u, u} B B ⟶ fundamentalVertex₃.{u} (B ⊗[A] B) B}
+    {γ : fundamentalVertex₃.{u} (B ⊗[A] B) B ⟶
       (fundamentalVertex₁.{u, u} B (B ⊗[A] B) B)⟦(1 : ℤ)⟧}
     (hT : Triangle.mk α β γ ∈ distTriang (DerivedCategory (ModuleCat.{u} B))) :
     IsZero (cotangentComplexDerived.{u, u} A (CommAlgCat.of A B)) :=

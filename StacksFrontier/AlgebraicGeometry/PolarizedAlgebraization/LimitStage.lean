@@ -106,7 +106,7 @@ theorem isIso_levelHom_app (hT : (T.tow d₀ hd₀).IsAdmissible) (n : ℕ) (k :
         exact T.inv_levelMap n r }
   let T1 := TensorProduct.congr eR ((T.tow d₀ hd₀).limGradingEquiv d).symm
   let φ3 : (T.tow d₀ hd₀).𝒜 n d → Γ((T.alg d₀ hd₀ n).piece (d : ℤ), ⊤) :=
-    fun x => (show (T.alg d₀ hd₀ n).sectionRing ⊤ from x.1) d
+    fun x => (show (T.alg d₀ hd₀ n).sectionRing ⊤ from x.val) d
   have hφ3 : Function.Bijective φ3 := by
     refine ⟨fun x y hxy => ?_, fun y => ⟨⟨DirectSum.of _ d y, ⟨y, rfl⟩⟩, by simp [φ3]⟩⟩
     obtain ⟨x, hx⟩ := x
@@ -129,7 +129,7 @@ theorem isIso_levelHom_app (hT : (T.tow d₀ hd₀).IsAdmissible) (n : ℕ) (k :
       have h3 : ∀ (a : T.globalRing.obj (op n)) (w : (T.tow d₀ hd₀).𝒜 n d),
           φ3 (a • w) = (show Γ(Spec (T.R.obj (op n)), ⊤) from a) • φ3 w := fun a w =>
         SheafGradedAlgebra.strHom_mul_apply (T.alg d₀ hd₀ n) ⊤ a
-          (show (T.alg d₀ hd₀ n).sectionRing ⊤ from w.1) d
+          (show (T.alg d₀ hd₀ n).sectionRing ⊤ from w.val) d
       have h4 : ((T.tow d₀ hd₀).pieceProj d n (((T.tow d₀ hd₀).limGradingEquiv d).symm b) :
           (T.tow d₀ hd₀).A n) = T.levelProj d₀ hd₀ n (b : (T.tow d₀ hd₀).Lim) := by
         rw [levelProj_apply, Stacks.GradedTowerLimit.GradedTower.coe_pieceProj,

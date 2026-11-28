@@ -293,11 +293,11 @@ theorem isDirectSummandOfFiniteFree_of_cofan {ι : Type}
   classical
   let s := {i | ¬ IsZero (M i)}
   let _ : Fintype s := hfin.fintype
-  let N : s → SheafOfModules.{w} (ringSheaf R) := fun i => M i.1
+  let N : s → SheafOfModules.{w} (ringSheaf R) := fun i => M i.val
   let t : Cofan M := Cofan.mk (⨁ N)
     (fun i => if hi : i ∈ s then biproduct.ι N ⟨i, hi⟩ else 0)
   have ht : IsColimit t := by
-    refine Cofan.IsColimit.mk t (fun d => biproduct.desc (fun i => d.inj i.1)) ?_ ?_
+    refine Cofan.IsColimit.mk t (fun d => biproduct.desc (fun i => d.inj i.val)) ?_ ?_
     · intro d i
       by_cases hi : i ∈ s
       · simp [t, hi]
@@ -305,9 +305,9 @@ theorem isDirectSummandOfFiniteFree_of_cofan {ι : Type}
         exact hzero.eq_of_src _ _
     · intro d f hf
       refine biproduct.hom_ext' _ _ fun i => ?_
-      simpa [t, i.2] using hf i.1
+      simpa [t, i.property] using hf i.val
   exact IsDirectSummandOfFiniteFree.of_iso (ringSheaf R) (hc.coconePointUniqueUpToIso ht)
-    (isDirectSummandOfFiniteFree_biproduct R N (fun i => hM i.1))
+    (isDirectSummandOfFiniteFree_biproduct R N (fun i => hM i.val))
 
 variable [∀ M, ((sheafTensor.{u, v, w, w, w} R).obj M).Additive]
 
@@ -398,7 +398,7 @@ theorem isStrictlyPerfect_tensorComplex
     apply isDirectSummandOfFiniteFree_of_cofan R _ _
       (Z.toGradedObject.isColimitCofanMapObj _ n)
     · apply ((hK.bounded.prod hL.bounded).preimage
-        (f := fun i : {pq : ℤ × ℤ | pq.1 + pq.2 = n} => i.1) Subtype.val_injective.injOn).subset
+        (f := fun i : {pq : ℤ × ℤ | pq.1 + pq.2 = n} => i.val) Subtype.val_injective.injOn).subset
       rintro ⟨⟨p, q⟩, hpq⟩ h
       change p ∈ s ∧ q ∈ t
       by_contra hh

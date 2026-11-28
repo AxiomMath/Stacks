@@ -320,11 +320,11 @@ theorem isImmersion_picardEqualizer_of_picardClassMap
 
 section Represents
 
-variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (q : F ⟶ s.base.1)
+variable (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (q : F ⟶ s.base.obj)
   (e : ∀ T : s.SchemesOver, s.picardFunctor.obj (Opposite.op T) ≃
     {x : F.obj (Opposite.op T.left) //
       q.app (Opposite.op T.left) x =
-        yonedaEquiv (show yoneda.obj T.left ⟶ s.base.1 from T.hom.hom)})
+        yonedaEquiv (show yoneda.obj T.left ⟶ s.base.obj from T.hom.hom)})
   (he : ∀ (T U : s.SchemesOver) (g : T ⟶ U) (x : s.picardFunctor.obj (Opposite.op U)),
     (e T (s.picardFunctor.map g.op x)).val = F.map g.left.op (e U x).val)
 
@@ -386,7 +386,7 @@ theorem isLocallySeparated_iff_of_represents :
     let hb : (schemeSpaceFunctor B S hS).obj a ⟶ s.base :=
       ObjectProperty.homMk (yonedaEquiv.symm (q.app _ x₀))
     let T : s.SchemesOver := CostructuredArrow.mk hb
-    have hT : yonedaEquiv (show yoneda.obj T.left ⟶ s.base.1 from T.hom.hom) = q.app _ x₀ :=
+    have hT : yonedaEquiv (show yoneda.obj T.left ⟶ s.base.obj from T.hom.hom) = q.app _ x₀ :=
       yonedaEquiv.apply_symm_apply _
     let x := (e T).symm ⟨x₀, hT.symm⟩
     let y := (e T).symm ⟨y₀, hq.symm.trans hT.symm⟩

@@ -214,11 +214,11 @@ theorem isDerivedLimit_adicReductionTower_derivedCompletePullback_of_proIso
     letI := isRightAdjoint_ι_isDerivedComplete_idealOfGlobalSections X g
     IsDerivedLimit
       (adicReductionTower X (idealOfGlobalSections X g)
-        ((derivedPullback.{u} f.toRingedToposSiteHom).obj M.1))
-      ((derivedCompletePullback f I (idealOfGlobalSections X g)).obj M).1 := by
+        ((derivedPullback.{u} f.toRingedToposSiteHom).obj M.obj))
+      ((derivedCompletePullback f I (idealOfGlobalSections X g)).obj M).obj := by
   let := isRightAdjoint_ι_isDerivedComplete_idealOfGlobalSections X g
   obtain ⟨θ, -⟩ := exists_iso_derivedCompletion_completionFunctor X g
-    ((derivedPullback.{u} f.toRingedToposSiteHom).obj M.1)
+    ((derivedPullback.{u} f.toRingedToposSiteHom).obj M.obj)
   exact IsDerivedLimit.of_objIso θ
     (isDerivedLimit_adicReductionTower_completionFunctor_of_proIso X g _ a)
 

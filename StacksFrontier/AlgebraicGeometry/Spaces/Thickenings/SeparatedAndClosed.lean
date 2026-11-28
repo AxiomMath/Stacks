@@ -71,8 +71,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for `HasPullbacks` on presheaves over the big fppf site is a deep instance search
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_SeparatedAndClosed :
@@ -214,7 +212,7 @@ end Square
 
 section Thickening
 
-variable {X Y : AlgebraicSpaces B S hS} {G : Subfunctor X.1} {H : Subfunctor Y.1}
+variable {X Y : AlgebraicSpaces B S hS} {G : Subfunctor X.obj} {H : Subfunctor Y.obj}
 
 /-- In a morphism of thickenings of algebraic spaces over `S` the
 morphism on the closed subspaces is universally closed if and only if the morphism on the
@@ -224,8 +222,8 @@ theorem universallyClosed_iff_universallyClosed_of_isThickening
     (hG : IsThickening B S hS X G) (hH : IsThickening B S hS Y H)
     (f : Arrow.mk G.ι ⟶ Arrow.mk H.ι) :
     UniversallyClosed B S hS f.left ↔ UniversallyClosed B S hS f.right :=
-  universallyClosed_iff_universallyClosed_of_isClosedImmersion_square B S hS hG.1.1 X.2
-    hH.1.1 Y.2 f.left f.right hG.1.2 hG.2 hH.1.2 (Arrow.w f)
+  universallyClosed_iff_universallyClosed_of_isClosedImmersion_square B S hS hG.1.1 X.property
+    hH.1.1 Y.property f.left f.right hG.1.2 hG.2 hH.1.2 (Arrow.w f)
 
 /-- In a morphism of thickenings of algebraic spaces over `S` the
 morphism on the closed subspaces is quasi-compact if and only if the morphism on the ambient
@@ -235,8 +233,8 @@ theorem isQuasiCompact_iff_isQuasiCompact_of_isThickening
     (hG : IsThickening B S hS X G) (hH : IsThickening B S hS Y H)
     (f : Arrow.mk G.ι ⟶ Arrow.mk H.ι) :
     IsQuasiCompact B S hS f.left ↔ IsQuasiCompact B S hS f.right :=
-  isQuasiCompact_iff_isQuasiCompact_of_isClosedImmersion_square B S hS hG.1.1 X.2
-    hH.1.1 Y.2 f.left f.right hG.1.2 hG.2 hH.1.2 (Arrow.w f)
+  isQuasiCompact_iff_isQuasiCompact_of_isClosedImmersion_square B S hS hG.1.1 X.property
+    hH.1.1 Y.property f.left f.right hG.1.2 hG.2 hH.1.2 (Arrow.w f)
 
 /-- In a morphism of thickenings of algebraic spaces over `S` the morphism on the closed
 subspaces is separated if and only if the morphism on the ambient spaces is. -/
@@ -245,8 +243,8 @@ theorem isSeparated_iff_isSeparated_of_isThickening
     (hG : IsThickening B S hS X G) (hH : IsThickening B S hS Y H)
     (f : Arrow.mk G.ι ⟶ Arrow.mk H.ι) :
     IsSeparated B S hS f.left ↔ IsSeparated B S hS f.right :=
-  isSeparated_iff_isSeparated_of_isClosedImmersion_square B S hS hG.1.1 X.2
-    hH.1.1 Y.2 f.left f.right hG.1.2 hG.2 hH.1.2 (Arrow.w f)
+  isSeparated_iff_isSeparated_of_isClosedImmersion_square B S hS hG.1.1 X.property
+    hH.1.1 Y.property f.left f.right hG.1.2 hG.2 hH.1.2 (Arrow.w f)
 
 end Thickening
 

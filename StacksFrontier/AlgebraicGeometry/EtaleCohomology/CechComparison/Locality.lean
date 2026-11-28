@@ -93,7 +93,7 @@ theorem exists_preZeroHypercover_restriction_eq_zero (F : Sheaf J AddCommGrpCat.
   refine ⟨S.preOneHypercover.toPreZeroHypercover, ?_, hS⟩
   rw [show S.preOneHypercover.toPreZeroHypercover.sieve₀ = S.preOneHypercover.sieve₀ from rfl,
     S.preOneHypercover_sieve₀]
-  exact S.2
+  exact S.property
 
 end Stacks.CechComparison
 

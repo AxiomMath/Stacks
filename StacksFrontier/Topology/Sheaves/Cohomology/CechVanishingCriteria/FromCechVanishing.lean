@@ -49,8 +49,10 @@ No new definitions are introduced.
   `Stacks.Cohomology.CechVanishing.wEqualsLocallyBijectiveOpensUnivLE` and
   `Stacks.Cohomology.CechVanishing.enoughInjectivesSheafOfModulesUnivLE` are the three
   conditions that make that right derived functor expressible, for the site of opens of a space
-  in `Type u` and a coefficient universe `v` with `UnivLE.{u, v}`. They are instances, so the
-  criterion assumes none of them.
+  in `Type u` and a coefficient universe `v` with `UnivLE.{u, v}`. The criterion assumes none of
+  them: the first two are theorems (Mathlib's plus construction does not reach `v`), supplied in
+  its statement by `haveI` as `Stacks.SheafOfModules.coefficientSheafification` and
+  `Stacks.SheafOfModules.coefficientLocallyBijective`, and the third is an instance.
 
 ## Implementation notes
 
@@ -89,6 +91,10 @@ Tag 01EP's `underlying_isFlasque`.
 
 * [Stacks Project, Tag 01EV](https://stacks.math.columbia.edu/tag/01EV)
 -/
+
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -400,22 +406,22 @@ private lemma flasque_under_chains_bounded {X : TopCat.{u}}
     (s : G.obj.obj (op U)) (c : Set (FlasqueUnder g s))
     (hc : IsChain (fun x y ↦ Nonempty (y ⟶ x)) c) :
     ∃ ub, ∀ a ∈ c, Nonempty (ub ⟶ a) := by
-  let f : c → Opens X := fun x ↦ x.1.right.1.unop
-  obtain ⟨t, ht, _⟩ : ∃! s₁, IsGluing F.obj f (fun x ↦ x.val.right.2) s₁ := by
+  let f : c → Opens X := fun x ↦ x.val.right.obj.unop
+  obtain ⟨t, ht, _⟩ : ∃! s₁, IsGluing F.obj f (fun x ↦ x.val.right.val) s₁ := by
     refine Sheaf.existsUnique_gluing F _ _ (fun i j ↦ ?_)
     obtain (rfl | h₁ | h₁) : i = j ∨ Nonempty (i.val ⟶ j.val) ∨ Nonempty (j.val ⟶ i.val) :=
       (em (i = j)).imp_right fun hij ↦ (hc i.property j.property fun he ↦ hij (Subtype.ext he)).symm
     · rfl
     all_goals
-      rw [← h₁.some.2.map_val]
+      rw [← h₁.some.right.map_val]
       dsimp
       rw [← Functor.map_comp_apply]
       rfl
-  have le₁ : iSup f ≤ U := iSup_le fun j ↦ leOfHom j.1.hom.1.unop
-  have le₂ : ∀ i, i ∈ c → unop i.right.1 ≤ iSup f := fun i hi ↦ le_iSup f ⟨i, hi⟩
+  have le₁ : iSup f ≤ U := iSup_le fun j ↦ leOfHom j.val.hom.hom.unop
+  have le₂ : ∀ i, i ∈ c → unop i.right.obj ≤ iSup f := fun i hi ↦ le_iSup f ⟨i, hi⟩
   use StructuredArrow.mk (Functor.Elements.homMk (homOfLE le₁).op
-    (eq_app_of_locally_eq ht (fun i ↦ leOfHom i.1.hom.1.unop)
-      (fun i ↦ (i.1.hom.map_val).symm)).symm :
+    (eq_app_of_locally_eq ht (fun i ↦ leOfHom i.val.hom.hom.unop)
+      (fun i ↦ (i.val.hom.map_val).symm)).symm :
       Functor.elementsMk _ _ s ⟶ (Functor.whiskerRight g.hom
         (CategoryTheory.forget AddCommGrpCat.{max u r})).mapElements.obj (Functor.elementsMk _ _ t))
   exact fun i hi ↦ ⟨StructuredArrow.homMk (Functor.Elements.homMk
@@ -429,14 +435,16 @@ private theorem epi_of_shortExact_generic {X : TopCat.{u}}
     [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u r}]
     (hS : S.ShortExact) [S.X₁.IsFlasque] (U : Opens X) :
     Epi (S.g.hom.app (op U)) := by
+  have :=
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u, u, max u r} (Opens.grothendieckTopology X)
   refine (AddCommGrpCat.epi_iff_surjective _).mpr (fun s ↦ ?_)
   obtain ⟨t, ht⟩ := exists_maximal_of_chains_bounded
     (flasque_under_chains_bounded S.g s)
     (fun ⟨f⟩ ⟨g⟩ ↦ ⟨g ≫ f⟩)
-  have tle : t.right.1.unop ≤ U := leOfHom t.hom.1.unop
-  have tcomp : s |_ t.right.1.unop = S.g.hom.app t.right.1 t.right.2 :=
+  have tle : t.right.obj.unop ≤ U := leOfHom t.hom.hom.unop
+  have tcomp : s |_ t.right.obj.unop = S.g.hom.app t.right.obj t.right.val :=
     t.hom.map_val
-  have : U ≤ t.right.1.unop := by
+  have : U ≤ t.right.obj.unop := by
     intro x hx
     have hloc : CategoryTheory.Sheaf.IsLocallySurjective S.g :=
       (CategoryTheory.Sheaf.isLocallySurjective_iff_epi'
@@ -460,13 +468,13 @@ private theorem epi_of_shortExact_generic {X : TopCat.{u}}
       change (S.g.hom.app (op W)) t₁ = S.X₃.obj.map (homOfLE Wle).op s
       rw [show S.X₃.obj.map (homOfLE Wle).op s = s |_ W by rfl]
       exact ht₁
-    let t₂ := t.right.2 |_ (t.right.1.unop ⊓ W) - t₁ |_ (t.right.1.unop ⊓ W)
-    have ht₂ : (S.g.hom.app (op (t.right.1.unop ⊓ W))) t₂ = 0 := by
-      have hA : (S.g.hom.app (op (t.right.1.unop ⊓ W)))
-          (t.right.2 |_ (t.right.1.unop ⊓ W)) = s |_ (t.right.1.unop ⊓ W) := by
+    let t₂ := t.right.val |_ (t.right.obj.unop ⊓ W) - t₁ |_ (t.right.obj.unop ⊓ W)
+    have ht₂ : (S.g.hom.app (op (t.right.obj.unop ⊓ W))) t₂ = 0 := by
+      have hA : (S.g.hom.app (op (t.right.obj.unop ⊓ W)))
+          (t.right.val |_ (t.right.obj.unop ⊓ W)) = s |_ (t.right.obj.unop ⊓ W) := by
         simp [map_restrict, ← tcomp, restrict_restrict]
-      have hB : (S.g.hom.app (op (t.right.1.unop ⊓ W)))
-          (t₁ |_ (t.right.1.unop ⊓ W)) = s |_ (t.right.1.unop ⊓ W) := by
+      have hB : (S.g.hom.app (op (t.right.obj.unop ⊓ W)))
+          (t₁ |_ (t.right.obj.unop ⊓ W)) = s |_ (t.right.obj.unop ⊓ W) := by
         rw [map_restrict, ht₁r, restrict_restrict]
       dsimp [t₂]
       rw [map_sub, hA, hB]
@@ -480,27 +488,27 @@ private theorem epi_of_shortExact_generic {X : TopCat.{u}}
       (((Functor.preservesFiniteLimits_tfae P).out 2 4 rfl rfl).mpr
         inferInstance S ⟨hS.exact, hS.mono_f⟩).1
     let E := (evaluation (Opens X)ᵒᵖ AddCommGrpCat.{max u r}).obj
-      (op (t.right.1.unop ⊓ W))
+      (op (t.right.obj.unop ⊓ W))
     have : E.Additive := by unfold E; infer_instance
-    have ht₃ : ∃ a : S.X₁.obj.obj (op (t.right.1.unop ⊓ W)),
-        S.f.hom.app (op (t.right.1.unop ⊓ W)) a = t₂ :=
+    have ht₃ : ∃ a : S.X₁.obj.obj (op (t.right.obj.unop ⊓ W)),
+        S.f.hom.app (op (t.right.obj.unop ⊓ W)) a = t₂ :=
       (ShortComplex.ab_exact_iff ((S.map P).map E)).mp
         (((Functor.exact_tfae E).out 2 4 rfl rfl).mpr
           ⟨inferInstance, inferInstance⟩ (S.map P) hleft) _ ht₂
     obtain ⟨t₃, ht₃⟩ := ht₃
     obtain ⟨t₄, ht₄⟩ := (AddCommGrpCat.epi_iff_surjective
       (S.X₁.obj.map (homOfLE inf_le_right).op)).mp inferInstance t₃
-    let f : Fin 2 → Opens X := ![t.right.1.unop, W]
+    let f : Fin 2 → Opens X := ![t.right.obj.unop, W]
     let sf : (i : Fin 2) → S.X₂.obj.obj (op (f i))
-      | 0 => t.right.2
+      | 0 => t.right.val
       | 1 => t₁ + (S.f.hom.app (op W)) t₄
     have hmap : ((S.f.hom.app (op W)) t₄) |_
-        (t.right.1.unop ⊓ W) = t₂ := by
+        (t.right.obj.unop ⊓ W) = t₂ := by
       rw [← TopCat.Presheaf.map_restrict S.f.hom inf_le_right t₄]
-      change (S.f.hom.app (op (t.right.1.unop ⊓ W)))
+      change (S.f.hom.app (op (t.right.obj.unop ⊓ W)))
         ((S.X₁.obj.map (homOfLE inf_le_right).op) t₄) = t₂
       rw [ht₄, ht₃]
-    have hglue : sf 0 |_ (t.right.1.unop ⊓ W) = sf 1 |_ (t.right.1.unop ⊓ W) := by
+    have hglue : sf 0 |_ (t.right.obj.unop ⊓ W) = sf 1 |_ (t.right.obj.unop ⊓ W) := by
       dsimp [sf, f]
       rw [restrict_sum, hmap]
       dsimp [t₂]
@@ -508,7 +516,7 @@ private theorem epi_of_shortExact_generic {X : TopCat.{u}}
     obtain ⟨t₅, ht₅, _⟩ : ∃! t₅, IsGluing S.X₂.obj f sf t₅ := by
       apply Sheaf.existsUnique_gluing
       simp only [IsCompatible, Fin.forall_fin_two]
-      have hcomm : f 1 ⊓ f 0 ≤ t.right.1.unop ⊓ W := by
+      have hcomm : f 1 ⊓ f 0 ≤ t.right.obj.unop ⊓ W := by
         simp only [f, Matrix.cons_val_zero, Matrix.cons_val_one]
         exact le_of_eq (inf_comm _ _)
       refine ⟨⟨rfl, hglue⟩, Eq.symm ?_, rfl⟩
@@ -516,10 +524,10 @@ private theorem epi_of_shortExact_generic {X : TopCat.{u}}
       -- `t.right.1.unop ⊓ W` are equal but differently presented, so the rewrite is done in
       -- term mode, where the equality is checked at default transparency.
       have e0 := TopCat.Presheaf.restrict_restrict (F := S.X₂.obj) hcomm
-        (show t.right.1.unop ⊓ W ≤ f 0 from by
+        (show t.right.obj.unop ⊓ W ≤ f 0 from by
           simp only [f, Matrix.cons_val_zero]; exact inf_le_left) (sf 0)
       have e1 := TopCat.Presheaf.restrict_restrict (F := S.X₂.obj) hcomm
-        (show t.right.1.unop ⊓ W ≤ f 1 from by
+        (show t.right.obj.unop ⊓ W ≤ f 1 from by
           simp only [f, Matrix.cons_val_one]; exact inf_le_right) (sf 1)
       exact e0.symm.trans
         ((congrArg (fun z ↦ restrictOpen z (f 1 ⊓ f 0) hcomm) hglue).trans e1)
@@ -558,8 +566,8 @@ private theorem epi_of_shortExact_generic {X : TopCat.{u}}
     have ht₆ : Nonempty (t₆ ⟶ t) :=
       ⟨StructuredArrow.homMk (Functor.Elements.homMk (homOfLE (le_iSup f 0)).op (ht₅ 0))
         (by cat_disch)⟩
-    exact leOfHom ((ht t₆) ht₆).some.right.1.unop ((le_iSup f 1) hW)
-  exact ⟨t.right.2 |_ U, by simp [map_restrict, ← tcomp, restrict_restrict]⟩
+    exact leOfHom ((ht t₆) ht₆).some.right.hom.unop ((le_iSup f 1) hW)
+  exact ⟨t.right.val |_ U, by simp [map_restrict, ← tcomp, restrict_restrict]⟩
 
 /-- The quotient in a short exact sequence of abelian sheaves whose first two terms are flasque
 is flasque. -/
@@ -605,6 +613,8 @@ private theorem flasqueProperty_shortExact {X : Type u} [TopologicalSpace X]
       (S.map (SheafOfModules.toSheaf R ⋙
         (sheafSections (Opens.grothendieckTopology X)
           AddCommGrpCat.{max u v}).obj (op U))).ShortExact := by
+  have :=
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u, u, max u v} (Opens.grothendieckTopology X)
   let G : SheafOfModules.{max u v} R ⥤ AddCommGrpCat.{max u v} :=
     SheafOfModules.toSheaf R ⋙
       (sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{max u v}).obj (op U)
@@ -757,22 +767,35 @@ The three conditions that make the right derived functor of sections on `SheafOf
 expressible — sheafification of `AddCommGrpCat.{v}`-valued presheaves, its inverting exactly the
 locally bijective morphisms, and injective resolutions — all hold for the site of opens of a
 space in `Type u` as soon as the coefficient universe dominates the space universe. They are
-supplied as instances rather than assumed, so that Tag 01EV below carries only the source's
-own hypothesis — the vanishing of the positive Čech cohomology — and so that a consumer can
-write its conclusion down at a prescribed coefficient universe. At `v = u`, the single universe
-of the Stacks Project, Mathlib already supplies all three and `UnivLE.{u, u}` as well, so the
-statement then has no instance argument whatsoever.
+supplied rather than assumed — the first two by `haveI` in the statement, through
+`Stacks.SheafOfModules.coefficientSheafification` and
+`Stacks.SheafOfModules.coefficientLocallyBijective` (Mathlib's plus construction does not reach
+a coefficient universe above the space universe), the third as an instance — so that Tag 01EV
+below carries only the source's own hypothesis — the vanishing of the positive Čech
+cohomology — and so that a consumer can write its conclusion down at a prescribed coefficient
+universe. At `v = u`, the single universe of the Stacks Project, the statement has no instance
+argument whatsoever.
 -/
 
 /-- Presheaves of abelian groups at a coefficient universe above the space universe sheafify:
-the site of opens of a space in `Type u` is essentially `v`-small. -/
-instance hasSheafifyOpensUnivLE {X : Type u} [TopologicalSpace X] [UnivLE.{u, v}] :
+the site of opens of a space in `Type u` is essentially `v`-small.
+
+Not an instance: Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover`)
+does not reach a coefficient universe `v` above `u` by instance search, since Mathlib states
+the preservation of filtered colimits by the forgetful functor only at the universe of the
+abelian groups; use it, or `Stacks.SheafOfModules.coefficientSheafification`, explicitly. -/
+theorem hasSheafifyOpensUnivLE {X : Type u} [TopologicalSpace X] [UnivLE.{u, v}] :
     HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{v} :=
   hasSheafifyEssentiallySmallSite _ _
 
 /-- That sheafification inverts exactly the locally bijective morphisms, again by essential
-`v`-smallness of the site of opens. -/
-instance wEqualsLocallyBijectiveOpensUnivLE {X : Type u} [TopologicalSpace X]
+`v`-smallness of the site of opens.
+
+Not an instance: its coefficient universe is not determined by the goal and includes the universe of
+the site, where instance search uses Mathlib's plus construction; use it explicitly, with its
+universes written, at a coefficient universe the plus construction does not reach. -/
+theorem wEqualsLocallyBijectiveOpensUnivLE {X : Type u} [TopologicalSpace X]
     [UnivLE.{u, v}] :
     (Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat.{v} :=
   GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
@@ -786,6 +809,9 @@ its homs, which also live in `Type u`, and `UnivLE.{v, v}` for the rings. -/
 instance enoughInjectivesSheafOfModulesUnivLE {X : Type u} [TopologicalSpace X]
     (R : Sheaf (Opens.grothendieckTopology X) RingCat.{v}) [UnivLE.{u, v}] :
     EnoughInjectives (SheafOfModules.{v} R) :=
+  haveI := Stacks.SheafOfModules.coefficientSheafification.{u, u, v} (Opens.grothendieckTopology X)
+  haveI :=
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u, u, v} (Opens.grothendieckTopology X)
   (SheafOfModules.enoughInjectives_of_univLE R : EnoughInjectives (SheafOfModules.{v} R))
 
 /-- **Stacks Project, Tag 01EV.** If all positive-degree Čech cohomology of a sheaf
@@ -798,10 +824,17 @@ public theorem isZero_rightDerived_sections_of_isZero_cechHomology
     (hF : ∀ {I : Type (max u v)} (U : I → Opens X) (p : ℕ), 0 < p →
       IsZero (((cechComplexFunctor U).obj
         (F.val.presheaf ⋙ AddCommGrpCat.uliftFunctor.{u, v})).homology p)) :
+    haveI :=
+      Stacks.SheafOfModules.coefficientSheafification.{u, u, v} (Opens.grothendieckTopology X)
+    haveI :=
+      Stacks.SheafOfModules.coefficientLocallyBijective.{u, u, v} (Opens.grothendieckTopology X)
     ∀ (U : Opens X) (p : ℕ), 0 < p →
       IsZero ((((SheafOfModules.toSheaf R ⋙
         (sheafSections (Opens.grothendieckTopology X) AddCommGrpCat.{v}).obj
           (op U)).rightDerived p).obj F)) := by
+  have := Stacks.SheafOfModules.coefficientSheafification.{u, u, v} (Opens.grothendieckTopology X)
+  have :=
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u, u, v} (Opens.grothendieckTopology X)
   intro U p hp
   -- Sheafification and local bijectivity at the lifted coefficient universe.
   let _ : HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u v} :=

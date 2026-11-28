@@ -187,7 +187,7 @@ theorem isClosedImmersion_toPolynomialModel_of_sup {i₀ i₁ : Fin (n + 1)}
     · exact TopologicalSpace.Opens.mem_iSup.mpr ⟨none, hy⟩
   · rintro (_ | b)
     · have : IsEmpty (Φ ⁻¹ᵁ W).toScheme :=
-        ⟨fun x => (x.2 : Φ x.1 ∈ (Set.range Φ)ᶜ) ⟨x.1, rfl⟩⟩
+        ⟨fun x => (x.property : Φ x.val ∈ (Set.range Φ)ᶜ) ⟨x.val, rfl⟩⟩
       change IsClosedImmersion (Φ ∣_ W)
       infer_instance
     · exact isClosedImmersion_morphismRestrict_basicOpen f s hs _

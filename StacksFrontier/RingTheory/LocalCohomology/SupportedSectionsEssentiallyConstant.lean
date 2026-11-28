@@ -214,7 +214,7 @@ theorem exists_mem_pow_smul_top_of_forall_smul_mem {A : Type u} [CommRing A] [Is
     rw [← Finset.univ_sum_single (φ x)]
     refine Submodule.sum_mem _ fun a _ => ?_
     have h := Submodule.mem_map_of_mem (f := LinearMap.single A (fun _ : s => N) a)
-      (hx a (by rw [← hs]; exact Submodule.subset_span a.2))
+      (hx a (by rw [← hs]; exact Submodule.subset_span a.property))
     rw [Submodule.map_smul''] at h
     rw [hφapp]
     exact Submodule.smul_mono le_rfl le_top h

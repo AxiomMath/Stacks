@@ -561,19 +561,19 @@ public theorem dualizingModule_isMaximalCohenMacaulay {A : Type u} [CommRing A]
   let F := cohenMacaulayExtDuality.{u, 0} K hK d
   have hforget := Classical.choice
     (cohenMacaulayExtDuality_forget.{u, 0} K hK d)
-  let eForget : ((F.functor.obj x).1) ≃ₗ[A]
+  let eForget : ((F.functor.obj x).obj) ≃ₗ[A]
       ((extIntoDualizingComplex.{u, 0} K d).obj
         (Opposite.op (ModuleCat.of A A))) := (hforget.app x).toLinearEquiv
   let eOmega := (eForget.trans (extModuleLinearEquivDualizingModule K hK hA)).trans
     ULift.moduleEquiv
-  have hdepthSrc : Module.depth A (IsLocalRing.maximalIdeal A) ((F.functor.obj x).1) =
-      (d : ℕ∞) := (F.functor.obj x).2.2.2
-  have : Nontrivial ((F.functor.obj x).1) := by
+  have hdepthSrc : Module.depth A (IsLocalRing.maximalIdeal A) ((F.functor.obj x).obj) =
+      (d : ℕ∞) := (F.functor.obj x).property.2.2
+  have : Nontrivial ((F.functor.obj x).obj) := by
     by_contra hn
-    have : Subsingleton ((F.functor.obj x).1) := not_nontrivial_iff_subsingleton.mp hn
+    have : Subsingleton ((F.functor.obj x).obj) := not_nontrivial_iff_subsingleton.mp hn
     exact ENat.natCast_ne_top d
       (hdepthSrc.symm.trans (depth_eq_top_of_subsingleton _))
-  have : Module.Finite A ((F.functor.obj x).1) := (F.functor.obj x).2.1
+  have : Module.Finite A ((F.functor.obj x).obj) := (F.functor.obj x).property.1
   have : Module.Finite A (dualizingModule K) := Module.Finite.equiv eOmega
   have : Nontrivial (dualizingModule K) := eOmega.toEquiv.nontrivial_congr.mp inferInstance
   have hdepthOmega := depth_eq_of_linearEquiv_of_smulTop_neTop eOmega
@@ -806,7 +806,7 @@ private theorem isOpen_unique_support {A : Type u} [CommRing A]
         (Module.isClosed_support (R := A) (M :=
       ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) j).obj H)))).isOpen_compl using 1
     ext p
-    simp [Z, hij, not_and]
+    simp [Z, hij, imp_iff_not_or]
 
 private theorem cohenMacaulay_congr {A : Type u} [CommRing A] [IsLocalRing A]
     {M : Type v} {N : Type w} [AddCommGroup M] [Module A M]
@@ -843,7 +843,7 @@ private theorem supportDim_eq_zero_of_support_points_eq_maximal
       q.asIdeal = IsLocalRing.maximalIdeal R) :
     Module.supportDim R N = 0 := by
   have : Subsingleton (Module.support R N) := ⟨fun a b =>
-    Subtype.ext (PrimeSpectrum.ext ((h a.1 a.2).trans (h b.1 b.2).symm))⟩
+    Subtype.ext (PrimeSpectrum.ext ((h a.val a.property).trans (h b.val b.property).symm))⟩
   have hne : Module.supportDim R N ≠ ⊥ :=
     Module.supportDim_ne_bot_of_nontrivial R N
   rw [Module.supportDim] at hne ⊢
@@ -957,8 +957,8 @@ public theorem isOpen_cohenMacaulayLocus
     {M : Type v} [AddCommGroup M] [Module A M] [Module.Finite A M]
     (ω : DerivedCategory (ModuleCat.{w} A)) (hω : Dualizing.IsDualizingComplex ω) :
     IsOpen {p : ↥(Module.support A M) |
-      Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime p.1.asIdeal)
-        (LocalizedModule.AtPrime p.1.asIdeal M)} := by
+      Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime p.val.asIdeal)
+        (LocalizedModule.AtPrime p.val.asIdeal M)} := by
   classical
   let : Small.{max u w} M := Module.Finite.small A M
   let N := ModuleCat.of A (Shrink.{max u w} M)
@@ -974,33 +974,34 @@ public theorem isOpen_cohenMacaulayLocus
   have ho := isOpen_unique_support H
     (Dualizing.dualizingDerivedHom_finiteCohomology.{u,max u w} A K hK X hXfin)
     (Dualizing.dualizingDerivedHom_bounded.{u,max u w} A K hK X hXfin hXbounded)
-  have hpull := ho.preimage (continuous_subtype_val :
+  have hpull := ho.preimage (continuous_subtypeVal :
     Continuous (Subtype.val : Module.support A M → PrimeSpectrum A))
   convert hpull using 1
   ext p
-  change Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime p.1.asIdeal)
-    (LocalizedModule.AtPrime p.1.asIdeal M) ↔ ∀ i j : ℤ,
-      p.1 ∈ Module.support A ((DerivedCategory.homologyFunctor (ModuleCat.{max u w} A) i).obj H) →
-      p.1 ∈ Module.support A ((DerivedCategory.homologyFunctor (ModuleCat.{max u w} A) j).obj H) →
+  change Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime p.val.asIdeal)
+    (LocalizedModule.AtPrime p.val.asIdeal M) ↔ ∀ i j : ℤ,
+      p.val ∈ Module.support A ((DerivedCategory.homologyFunctor (ModuleCat.{max u w} A) i).obj H) →
+      p.val ∈ Module.support A ((DerivedCategory.homologyFunctor (ModuleCat.{max u w} A) j).obj H) →
         i = j
-  rw [cohenMacaulay_congr (localizationEquiv e p.1)]
-  have : Nontrivial (LocalizedModule.AtPrime p.1.asIdeal M) := Module.mem_support_iff.mp p.2
-  have : Nontrivial (LocalizedModule.AtPrime p.1.asIdeal N) :=
-    (localizationEquiv e p.1).toEquiv.nontrivial_congr.mp inferInstance
+  rw [cohenMacaulay_congr (localizationEquiv e p.val)]
+  have : Nontrivial (LocalizedModule.AtPrime p.val.asIdeal M) :=
+    Module.mem_support_iff.mp p.property
+  have : Nontrivial (LocalizedModule.AtPrime p.val.asIdeal N) :=
+    (localizationEquiv e p.val).toEquiv.nontrivial_congr.mp inferInstance
   let Kp := (StacksDraft.PseudoCoherence.derivedExtensionScalars
-    (algebraMap A (Localization.AtPrime p.1.asIdeal))).obj K
-  let n := Dualizing.dualizingDimension K p.1
+    (algebraMap A (Localization.AtPrime p.val.asIdeal))).obj K
+  let n := Dualizing.dualizingDimension K p.val
   have hn : IsNormalizedDualizingComplex (Kp⟦-n⟧) :=
-    Dualizing.dualizingDimension_spec K hK p.1
+    Dualizing.dualizingDimension_spec K hK p.val
   refine (cohenMacaulay_iff_ext_unique Kp n hn).trans ?_
-  have hs (i : ℤ) : p.1 ∈ Module.support A
+  have hs (i : ℤ) : p.val ∈ Module.support A
       ((DerivedCategory.homologyFunctor (ModuleCat.{max u w} A) i).obj H) ↔
       Nontrivial (DerivedCategory.Ext
         ((DerivedCategory.singleFunctor
-          (ModuleCat.{max u w} (Localization.AtPrime p.1.asIdeal)) 0).obj
-          (ModuleCat.of (Localization.AtPrime p.1.asIdeal)
-            (LocalizedModule.AtPrime p.1.asIdeal N))) Kp i) :=
-    Module.mem_support_iff.trans (localizedHomologyExtEquiv N K hK p.1 i).nontrivial_congr
+          (ModuleCat.{max u w} (Localization.AtPrime p.val.asIdeal)) 0).obj
+          (ModuleCat.of (Localization.AtPrime p.val.asIdeal)
+            (LocalizedModule.AtPrime p.val.asIdeal N))) Kp i) :=
+    Module.mem_support_iff.trans (localizedHomologyExtEquiv N K hK p.val i).nontrivial_congr
   exact ⟨fun h i j hi hj => h i j ((hs i).mp hi) ((hs j).mp hj),
     fun h i j hi hj => h i j ((hs i).mpr hi) ((hs j).mpr hj)⟩
 
@@ -1011,25 +1012,25 @@ public theorem dense_cohenMacaulayLocus
     {A : Type u} [CommRing A] [IsNoetherianRing A]
     {M : Type v} [AddCommGroup M] [Module A M] [Module.Finite A M] :
     Dense {p : ↥(Module.support A M) |
-      Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime p.1.asIdeal)
-        (LocalizedModule.AtPrime p.1.asIdeal M)} := by
+      Module.IsCohenMacaulayAtMaximalIdeal (Localization.AtPrime p.val.asIdeal)
+        (LocalizedModule.AtPrime p.val.asIdeal M)} := by
   rw [dense_iff_inter_open]
   intro U hU hUne
   obtain ⟨x, hxU⟩ := hUne
   obtain ⟨V, hV, hUV⟩ := isOpen_induced_iff.mp hU
   have hxpre : x ∈ Subtype.val ⁻¹' V := hUV.symm ▸ hxU
-  have hxV : x.1 ∈ V := hxpre
+  have hxV : x.val ∈ V := hxpre
   obtain ⟨J, hJ, hJx⟩ :=
-    Ideal.exists_minimalPrimes_le (Module.mem_support_iff_of_finite.mp x.2)
+    Ideal.exists_minimalPrimes_le (Module.mem_support_iff_of_finite.mp x.property)
   let r : PrimeSpectrum A := ⟨J, hJ.isPrime⟩
-  have hrle : r ≤ x.1 := PrimeSpectrum.asIdeal_le_asIdeal r x.1 |>.mpr hJx
+  have hrle : r ≤ x.val := PrimeSpectrum.asIdeal_le_asIdeal r x.val |>.mpr hJx
   have hrsupp : r ∈ Module.support A M :=
     Module.mem_support_iff_of_finite.mpr hJ.le
   obtain ⟨T, hTb, hxt, hTV⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.mem_nhds_iff.mp
       (IsOpen.mem_nhds hV hxV)
   obtain ⟨f, rfl⟩ := hTb
-  have hfx : f ∉ x.1.asIdeal := (PrimeSpectrum.mem_basicOpen f x.1).mp hxt
+  have hfx : f ∉ x.val.asIdeal := (PrimeSpectrum.mem_basicOpen f x.val).mp hxt
   have hfr : r ∈ PrimeSpectrum.basicOpen f :=
     (PrimeSpectrum.mem_basicOpen f r).mpr fun h => hfx (hrle h)
   exact ⟨⟨r, hrsupp⟩, hUV ▸ hTV hfr, cohenMacaulay_at_minimal_support r hJ⟩

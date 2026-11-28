@@ -165,7 +165,7 @@ theorem flat_tfae_baseChange_henselization {Mh : Type y} [AddCommGroup Mh] [Modu
   let : Module.Flat R Rsh := IsHenselization.flat (L := K)
   let : IsLocalHom (algebraMap R Rsh) := IsHenselization.isLocalHom (L := K)
   let : IsLocalHom (algebraMap Rh Rsh) := by
-    apply ((IsLocalRing.local_hom_TFAE (algebraMap Rh Rsh)).out 3 1).mp
+    apply ((IsLocalRing.local_hom_tfae (algebraMap Rh Rsh)).out 3 1).mp
     rw [← IsHenselization.map_maximalIdeal (R := R) (Rh := Rh) (L := ResidueField R),
       Ideal.map_map, ← IsScalarTower.algebraMap_eq R Rh Rsh,
       IsHenselization.map_maximalIdeal (R := R) (Rh := Rsh) (L := K)]

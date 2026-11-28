@@ -157,17 +157,17 @@ lemma eq_of_eltOver_eq {R S : 𝒮} {a b : 𝒳} (f : R ⟶ S) {φ φ' : a ⟶ b
 
 /-- The element of a morphism of the fibre over `Y`, read in `𝒜 Y`. -/
 def fiberElt {Y : 𝒮} {a b : p.Fiber Y} (ψ : a ⟶ b) : 𝒜.obj (op Y) :=
-  haveI := ψ.2
-  ρ.eltOver (𝟙 Y) ψ.1
+  haveI := ψ.property
+  ρ.eltOver (𝟙 Y) ψ.val
 
 /-- The element of a composite of morphisms of a fibre is the product of their elements. -/
 @[simp]
 lemma fiberElt_comp {Y : 𝒮} {a b c : p.Fiber Y} (ψ : a ⟶ b) (ψ' : b ⟶ c) :
     ρ.fiberElt (ψ ≫ ψ') = ρ.fiberElt ψ * ρ.fiberElt ψ' := by
-  have := ψ.2
-  have := ψ'.2
-  have := (ψ ≫ ψ').2
-  have h := ρ.eltOver_comp (𝟙 Y) (𝟙 Y) ψ.1 ψ'.1
+  have := ψ.property
+  have := ψ'.property
+  have := (ψ ≫ ψ').property
+  have h := ρ.eltOver_comp (𝟙 Y) (𝟙 Y) ψ.val ψ'.val
   rw [op_id, 𝒜.map_id] at h
   exact (ρ.eltOver_congr (Category.comp_id _).symm rfl).trans h
 
@@ -187,7 +187,7 @@ lemma fiberElt_injective {Y : 𝒮} {a b : p.Fiber Y} :
 fibre over `Y`. -/
 lemma exists_fiberElt {Y : 𝒮} (a b : p.Fiber Y) (α : 𝒜.obj (op Y)) :
     ∃ ψ : a ⟶ b, ρ.fiberElt ψ = α := by
-  obtain ⟨φ, ⟨hφ, he⟩, -⟩ := ρ.existsUnique_eltOver a.2 b.2 (𝟙 Y) α
+  obtain ⟨φ, ⟨hφ, he⟩, -⟩ := ρ.existsUnique_eltOver a.property b.property (𝟙 Y) α
   exact ⟨⟨φ, hφ⟩, he⟩
 
 /-- The morphism between two objects of a fibre with a prescribed element. -/
@@ -230,7 +230,7 @@ variable [p.IsFibered]
 
 /-- The element of the chosen cartesian lift of `f : Y ⟶ X` ending at `z`. -/
 def cartElt {X Y : 𝒮} (z : p.Fiber X) (f : Y ⟶ X) : 𝒜.obj (op Y) :=
-  ρ.eltOver f (IsPreFibered.pullbackMap z.2 f)
+  ρ.eltOver f (IsPreFibered.pullbackMap z.property f)
 
 /-- The *normalized element* of a morphism `f₁^* z₁ ⟶ f₂^* z₂` between two chosen pullbacks: its
 element, corrected on both sides by the elements of the chosen cartesian lifts. It is the element
@@ -276,14 +276,15 @@ lifts of `b`: the element form of `CategoryTheory.Functor.pullbackFiberHom_fac`.
 lemma fiberElt_pullbackFiberHom {W Z : 𝒮} {y y' : p.Fiber W} (α : y ⟶ y') (b : Z ⟶ W) :
     ρ.fiberElt (pullbackFiberHom α b) * ρ.cartElt y' b =
       ρ.cartElt y b * 𝒜.map b.op (ρ.fiberElt α) := by
-  have := (pullbackFiberHom α b).2
-  have := α.2
-  have h₁ := ρ.eltOver_comp (𝟙 Z) b (pullbackFiberHom α b).1 (IsPreFibered.pullbackMap y'.2 b)
-  have h₂ := ρ.eltOver_comp b (𝟙 W) (IsPreFibered.pullbackMap y.2 b) α.1
+  have := (pullbackFiberHom α b).property
+  have := α.property
+  have h₁ := ρ.eltOver_comp (𝟙 Z) b (pullbackFiberHom α b).val (IsPreFibered.pullbackMap
+      y'.property b)
+  have h₂ := ρ.eltOver_comp b (𝟙 W) (IsPreFibered.pullbackMap y.property b) α.val
   rw [map_op_id_apply] at h₁
   refine h₁.symm.trans (Eq.trans ?_ h₂)
-  have key : (pullbackFiberHom α b).1 ≫ IsPreFibered.pullbackMap y'.2 b =
-      IsPreFibered.pullbackMap y.2 b ≫ α.1 := pullbackFiberHom_fac α b
+  have key : (pullbackFiberHom α b).val ≫ IsPreFibered.pullbackMap y'.property b =
+      IsPreFibered.pullbackMap y.property b ≫ α.val := pullbackFiberHom_fac α b
   exact ρ.eltOver_congr (by rw [Category.id_comp, Category.comp_id]) key
 
 /-- The normalized element of the base change of a morphism of a fibre is the restriction of its
@@ -299,15 +300,16 @@ lemma fiberElt_pullbackFiberCompIso'_hom {T V Z : 𝒮} (y : p.Fiber T) (f : V �
     (b : Z ⟶ T) (h : ε ≫ f = b) :
     ρ.fiberElt (pullbackFiberCompIso' y f ε b h).hom * ρ.cartElt y b =
       ρ.cartElt (pullbackFiber p y f) ε * 𝒜.map ε.op (ρ.cartElt y f) := by
-  have := (pullbackFiberCompIso' y f ε b h).hom.2
-  have h₁ := ρ.eltOver_comp (𝟙 Z) b (pullbackFiberCompIso' y f ε b h).hom.1
-    (IsPreFibered.pullbackMap y.2 b)
-  have h₂ := ρ.eltOver_comp ε f (IsPreFibered.pullbackMap (pullbackFiber p y f).2 ε)
-    (IsPreFibered.pullbackMap y.2 f)
+  have := (pullbackFiberCompIso' y f ε b h).hom.property
+  have h₁ := ρ.eltOver_comp (𝟙 Z) b (pullbackFiberCompIso' y f ε b h).hom.val
+    (IsPreFibered.pullbackMap y.property b)
+  have h₂ := ρ.eltOver_comp ε f (IsPreFibered.pullbackMap (pullbackFiber p y f).property ε)
+    (IsPreFibered.pullbackMap y.property f)
   rw [map_op_id_apply] at h₁
   refine h₁.symm.trans (Eq.trans ?_ h₂)
-  have key : (pullbackFiberCompIso' y f ε b h).hom.1 ≫ IsPreFibered.pullbackMap y.2 b =
-      IsPreFibered.pullbackMap (pullbackFiber p y f).2 ε ≫ IsPreFibered.pullbackMap y.2 f :=
+  have key : (pullbackFiberCompIso' y f ε b h).hom.val ≫ IsPreFibered.pullbackMap y.property b =
+      IsPreFibered.pullbackMap (pullbackFiber p y
+          f).property ε ≫ IsPreFibered.pullbackMap y.property f :=
     pullbackFiberCompIso'_hom_fac y f ε b h
   exact ρ.eltOver_congr (by rw [Category.id_comp, h]) key
 

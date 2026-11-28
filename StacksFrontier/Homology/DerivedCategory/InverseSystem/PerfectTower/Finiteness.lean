@@ -213,11 +213,11 @@ private lemma mapHomologyIso_comp
     { φK := 𝟙 _
       φH := 𝟙 _
       commi := by
-        simp [h₁, h₂, leftHomologyData_map_K]
+        simp [h₁, h₂]
       commf' := by
-        simp [h₁, h₂, leftHomologyData_map_K, ShortComplex.LeftHomologyData.map_f']
+        simp [h₁, h₂, ShortComplex.LeftHomologyData.map_f']
       commπ := by
-        simp [h₁, h₂, leftHomologyData_map_K, leftHomologyData_map_H] }
+        simp [h₁, h₂] }
   have hm : (S.mapHomologyIso (F ⋙ G)).hom = h₁.homologyIso.hom := by
     have h := d.homologyMap_comm
     simp only [ShortComplex.homologyMap_id, Category.id_comp] at h
@@ -299,10 +299,10 @@ private lemma restrictHomologyIsoOfHom_hom_app_Q {R S : Type} [CommRing R] [Comm
     Category.assoc, ShortComplex.homologyFunctorIso, Functor.isoWhiskerLeft,
     Functor.isoWhiskerRight, Iso.trans, Iso.symm, Functor.associator,
     NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app]
-  all_goals dsimp only [HomologicalComplex.homologyFunctor,
+  dsimp only [HomologicalComplex.homologyFunctor,
     HomologicalComplex.shortComplexFunctor, ShortComplex.homologyFunctor]
-  all_goals simp
-  all_goals rfl
+  simp
+  rfl
 
 
 private lemma restrictHomologyIsoOfHom_comp_Q
@@ -468,7 +468,7 @@ private def limitCohomologyCone {ℓ : ℕ} [Fact ℓ.Prime] (T : PerfectTower.{
       simp only [Functor.const_obj_map, cohomologyDiagram,
         Functor.ofOpSequence_map_homOfLE_succ]
       ext x
-      exact (x.2 n).symm)
+      exact (x.property n).symm)
 private def limitCohomologyConeIsLimit {ℓ : ℕ} [Fact ℓ.Prime]
     (T : PerfectTower.{v} ℓ) (i : ℤ) : IsLimit (limitCohomologyCone T i) where
   lift s := ModuleCat.ofHom

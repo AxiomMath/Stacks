@@ -5,6 +5,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.RelativeMorphismHom
 public import StacksFrontier.AlgebraicGeometry.Spaces.RelativeMorphismSheaf
 public import StacksFrontier.AlgebraicGeometry.Stacks.Criteria.RelativeMorphismsEtale
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Base change of the relative morphism functor (Stacks 05Y4)

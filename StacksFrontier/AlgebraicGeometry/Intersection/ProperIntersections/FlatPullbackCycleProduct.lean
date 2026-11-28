@@ -240,7 +240,7 @@ theorem flatPullback_torFormulaCycleIntersectionProduct (K : Type u) [Field K] {
         (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) n
         ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K) sY hY n α β,
           torFormulaCycleIntersectionProduct_mem_cyclesOfDimension (fieldChowSituation K) sY hY
-            n α β⟩).1 =
+            n α β⟩).val =
       ∑ᶠ q : Y × Y, (α q.1 * β q.2) •
         flatPullbackSubvarietyProductTotal K sX sY hX hY f hbase e he n q.1 q.2 := by
   have : LocallyOfFiniteType f := locallyOfFiniteType_of_isVariety_comp K sX sY f hbase
@@ -252,7 +252,7 @@ theorem flatPullback_torFormulaCycleIntersectionProduct (K : Type u) [Field K] {
   have key : ∀ q : Y × Y,
       (flatPullback (fieldChowSituation K) sX sY f hbase e
           (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) n
-          (torFormulaCycleProductSummandGroup (fieldChowSituation K) sY hY n α β q)).1 =
+          (torFormulaCycleProductSummandGroup (fieldChowSituation K) sY hY n α β q)).val =
         (α q.1 * β q.2) •
           flatPullbackSubvarietyProductTotal K sX sY hX hY f hbase e he n q.1 q.2 := by
     intro q
@@ -284,11 +284,11 @@ theorem flatPullback_torFormulaCycleIntersectionProduct (K : Type u) [Field K] {
     exact hfin.subset (Function.support_comp_subset (map_zero _) _)
   have hval : ((∑ᶠ q : Y × Y, flatPullback (fieldChowSituation K) sX sY f hbase e
           (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) n
-          (torFormulaCycleProductSummandGroup (fieldChowSituation K) sY hY n α β q)).1 :
+          (torFormulaCycleProductSummandGroup (fieldChowSituation K) sY hY n α β q)).val :
         AlgebraicCycle X ℤ) =
       ∑ᶠ q : Y × Y, (flatPullback (fieldChowSituation K) sX sY f hbase e
         (relativeDimension_of_flat_of_isVariety K sX sY f hbase e he) n
-        (torFormulaCycleProductSummandGroup (fieldChowSituation K) sY hY n α β q)).1 :=
+        (torFormulaCycleProductSummandGroup (fieldChowSituation K) sY hY n α β q)).val :=
     AddMonoidHom.map_finsum
       (cyclesOfDimension (fieldChowSituation K) sX (n + (e : ℤ))).subtype hfin'
   rw [torFormulaCycleIntersectionProduct_eq_finsum (fieldChowSituation K) sY hY n α β,

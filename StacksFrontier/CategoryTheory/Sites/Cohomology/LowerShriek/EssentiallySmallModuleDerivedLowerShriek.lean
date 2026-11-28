@@ -218,7 +218,7 @@ lemma isIso_totalLeftDerivedLowerShriekCounit_app
       (IsSumOfExtensionByZeroUnits (inverseImageRing J K f O))
       (fun _ _ => isSumOfExtensionByZeroUnits_biprod _)
       (exists_epi_isSumOfExtensionByZeroUnits_of_essentiallySmall _))
-  exact CategoryTheory.LeftDerivedByResolutions.isIso_app_of_derives _ _ h DerivedCategory.Qh _ _
+  exact h.isIso' _
     ⟨(HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj L,
       ⟨L, isPCellular_of_isStrictlyLE_zero _ L hL, ⟨Iso.refl _⟩⟩⟩
 

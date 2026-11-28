@@ -260,11 +260,10 @@ add_to_sga "4 V 7.2.0" "partial" AddCommGrpCat.free
 add_to_sga "4 V 7.2.0" "partial" AlgebraicTopology.AlternatingFaceMapComplex.obj
 add_to_sga "4 V 7.2.0" "partial" AlgebraicTopology.AlternatingFaceMapComplex.objD
 add_to_sga "4 V 7.2.0" "partial" AlgebraicTopology.AlternatingFaceMapComplex.obj_d_eq
-add_to_sga "4 V 7.2.0" "special case" AlgebraicTopology.SSet.singularChainComplexFunctor
 add_to_sga "4 V 7.2.0" "partial" AlgebraicTopology.alternatingFaceMapComplex
 add_to_sga "4 V 7.2.0" "partial" AlgebraicTopology.alternatingFaceMapComplex_obj_d
 add_to_sga "4 V 7.2.0" "partial" Condensed.freeAb
-add_to_sga "4 V 7.2.0" "partial" FreeAbelianGroup.uniqueEquiv
+add_to_sga "4 V 7.2.0" "partial" FreeAddCommGroup.uniqueEquiv
 add_to_sga "4 V 7.2.0" "special case" SSet.chainComplex
 add_to_sga "4 V 7.2.0" "special case" SSet.chainComplexFunctor
 add_to_sga "4 V 7.2.0" "special case" SSet.homology
@@ -328,7 +327,6 @@ instHasExactColimitsOfShapeOfHasFiniteLimitsOfPreservesColimitsOfShapeFunctorOpp
 add_to_sga "4 V 8.2.4" "special case" TensorProduct.directLimitLeft
 add_to_sga "4 V 8.2.4" "special case" TensorProduct.directLimitRight
 add_to_sga "4 V 8.2.11" "special case" Module.Flat.exists_factorization_of_finitePresentation
-add_to_sga "4 V 8.2.11" "special case" Module.Flat.exists_factorization_of_isFinitelyPresented
 add_to_sga "4 V 8.2.11" "(f), special case" Module.Flat.iff_forall_exists_factorization
 add_to_sga "4 VI 1.3" "Zariski case" AlgebraicGeometry.Scheme.OpenCover.compactSpace
 add_to_sga "4 VI 1.8" "(ii), special case"
@@ -417,7 +415,7 @@ add_to_sga "4 VI 1.33" "partial" MulAction.selfEquivSigmaOrbits'
 add_to_sga "4 VI 1.33" "the orbits cover E" MulAction.univ_eq_iUnion_orbit
 add_to_sga "4 VI 2.4.7" "partial" AlgebraicGeometry.instPrespectralSpaceCarrierCarrierCommRingCat
 add_to_sga "4 VI 2.15" "partial" TopologicalSpace.NoetherianSpace.isCompact
-add_to_sga "4 VI 2.15" "more general" TopologicalSpace.noetherianSpace_TFAE
+add_to_sga "4 VI 2.15" "more general" TopologicalSpace.noetherianSpace_tfae
 add_to_sga "4 VI 2.15" TopologicalSpace.noetherianSpace_iff_opens
 add_to_sga "4 VI 2.16" "more general" IsQuasiSeparated
 add_to_sga "4 VI 2.16" QuasiSeparatedSpace
@@ -434,7 +432,6 @@ add_to_sga "4 VI 2.17" LowerSet
 add_to_sga "4 VI 3.10" "Site part of 3.10" AlgebraicGeometry.Scheme.overGrothendieckTopology
 add_to_sga "4 VI 3.10" "partial" AlgebraicGeometry.Scheme.smallEtaleTopology
 add_to_sga "4 VI 3.10" "partial" AlgebraicGeometry.Scheme.smallGrothendieckTopology
-add_to_sga "4 VI 3.10" "partial" AlgebraicGeometry.Scheme.smallGrothendieckTopologyOfLE
 add_to_sga "4 VI 3.11" "b)" CategoryTheory.GrothendieckTopology.fullyFaithfulUliftYoneda
 add_to_sga "4 VI 3.11" "a)(1)" CategoryTheory.Limits.HasFiniteLimits
 add_to_sga "4 VI 3.11" "more general" CategoryTheory.Regular.hasStrongEpiMonoFactorisations
@@ -566,9 +563,6 @@ add_to_sga "4 VII 3.1" "special case" AlgebraicGeometry.Scheme.AffineEtale.sheaf
 open AlgebraicGeometry.Scheme in
 add_to_sga "4 VII 3.1" "special case"
   instIsEquivalenceSheafEtaleSmallEtaleTopologyAffineEtaleTopologySheafPushforwardContinuousSpec
-open AlgebraicGeometry.Scheme in
-add_to_sga "4 VII 3.1" "special case"
-  instIsEquivalenceSheafEtaleSmallEtaleTopologyAffineEtaleTopologySheafPushforwardContinuousSpec_1
 add_to_sga "4 VII 4.0" "partial" AlgebraicGeometry.Scheme.instPreservesFiniteLimitsEtaleOverForget
 add_to_sga "4 VII 4.2" AlgebraicGeometry.Scheme.fpqcPrecoverage
 add_to_sga "4 VII 4.2" AlgebraicGeometry.Scheme.fpqcTopology
@@ -791,11 +785,8 @@ add_to_sga "4 Vbis 3.0.2.2" "E = simplicial sets" SSet.Homotopy
 add_to_sga "4 Vbis 3.0.2.2" "special case" SSet.RelativeMorphism.Homotopy
 add_to_sga "4 Vbis 3.0.2.3" "E = simplicial sets"
   CategoryTheory.SimplicialObject.Homotopy.sSetChainComplexMap
-add_to_sga "4 Vbis 3.0.2.3" "E = simplicial sets"
-  CategoryTheory.SimplicialObject.Homotopy.singularChainComplexFunctorObjMap
 add_to_sga "4 Vbis 3.0.2.3" "Case E = C" CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy
 add_to_sga "4 Vbis 3.0.2.3" "E = simplicial sets" SSet.Homotopy.chainComplexMap
-add_to_sga "4 Vbis 3.0.2.3" "E = simplicial sets" SSet.Homotopy.singularChainComplexFunctorObjMap
 add_to_sga "4 Vbis 3.2.3" CategoryTheory.Functor.const
 add_to_sga "4 Vbis 3.2.3" CategoryTheory.SimplicialObject.const
 add_to_sga "4 Vbis 3.3" "special case" CommRingCat.instIsStableUnderCobaseChangeFlat

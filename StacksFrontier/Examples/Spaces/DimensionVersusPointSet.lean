@@ -713,11 +713,11 @@ theorem eq_or_coordinate_of_pointsMap_quotientMap_eq
     have hysub : Subsingleton ((sigmaOpenCover (relationComponent K)).X (Sum.inr p)) :=
       inferInstanceAs (Subsingleton (base K : Type u))
     have hydef : y = (default : base K) := Subsingleton.elim _ _
-    refine Or.inr ⟨⟨p.1.1, ?_⟩, ⟨p.1.2, ?_⟩⟩
-    · have ht : (relationTarget K).base w = (coordinate K p.1.1).base (default : base K) := by
+    refine Or.inr ⟨⟨p.val.1, ?_⟩, ⟨p.val.2, ?_⟩⟩
+    · have ht : (relationTarget K).base w = (coordinate K p.val.1).base (default : base K) := by
         rw [hcomp (relationTarget K), ι_inr_relationTarget, hydef]
       rw [hu, ht, coordinateChartPoint]
-    · have hsrc : (relationSource K).base w = (coordinate K p.1.2).base (default : base K) := by
+    · have hsrc : (relationSource K).base w = (coordinate K p.val.2).base (default : base K) := by
         rw [hcomp (relationSource K), ι_inr_relationSource, hydef]
       rw [hv, hsrc, coordinateChartPoint]
 

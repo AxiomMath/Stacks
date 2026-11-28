@@ -278,7 +278,7 @@ theorem irrelevant_le_map_exceptionalSubmoduleGradedHom :
   have hax : exceptionalSubmoduleGradedHom A f₁ f₂ (a : modificationRing A f₁ f₂) = x :=
     congrArg Subtype.val ha
   have ha' : (a : modificationRing A f₁ f₂) ∈ modificationSubmoduleGrading A f₁ f₂ i :=
-    (Stacks.GradedRegrading.mem_congr (coe_modificationSubmoduleGrading A f₁ f₂)).mp a.2
+    (Stacks.GradedRegrading.mem_congr (coe_modificationSubmoduleGrading A f₁ f₂)).mp a.property
   exact hax ▸ Ideal.mem_map_of_mem _ (mem_irrelevant_of_mem _ hi ha')
 
 /-- On degree-zero parts, the comparison isomorphism carries the structure map of the base change

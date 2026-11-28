@@ -118,7 +118,7 @@ form a basis of the global sections of the pullback of `F`, over every affine `T
 `D(g)` and every cartesian square over it. -/
 theorem exists_basicOpen_bijective_sum_pullbackGlobalSections [IsLocallyNoetherian P₀]
     [IsProper p₀] [Flat p₀] (F : Y₀.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible Y₀.presheaf Y₀.ringCatSheaf.2 F] (y₀ : P₀)
+    [AlgebraicGeometry.SheafOfModules.IsInvertible Y₀.presheaf Y₀.ringCatSheaf.property F] (y₀ : P₀)
     (hvan : ∀ (x : PrimeSpectrum Γ(P₀, ⊤)), P₀.isoSpec.hom y₀ = x → ∀ {Xp : Scheme.{u}}
       (fp : Xp ⟶ Spec (.of x.asIdeal.ResidueField)) (gp : Xp ⟶ Y₀),
       IsPullback gp fp p₀ (Spec.map (CommRingCat.ofHom

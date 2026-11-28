@@ -63,7 +63,6 @@ open Stacks.AlgebraicGeometry.ProjTrivialization (trivializingFun trivializingEq
 
 universe u w
 
-attribute [local instance_reducible] ProjectiveSpectrum.top
 attribute [local instance] ProjectiveSpectrum.isPrime
 
 /-! ### The trivializing coefficient in an arbitrary degree, along a graded homomorphism -/
@@ -93,33 +92,33 @@ theorem app_trivializingEquiv_symm_of_mem_one (n : ℤ) {f : A} (hf : f ∈ 𝒜
     ((AlgebraicGeometry.Proj.map φ hφ).app W).hom ((trivializingEquiv 𝒜 hf n hW).symm t) =
       (trivializingEquiv ℬ hg n hW').symm (sectionsMap φ hφ (n * ((1 : ℕ) : ℤ)) W t) := by
   refine Subtype.ext (funext fun y => eq_of_val_mul_eq ℬ n hW' y ?_)
-  have hy : ProjectiveSpectrum.comapFun φ hφ y.1 ∈ W := y.2
+  have hy : ProjectiveSpectrum.comapFun φ hφ y.val ∈ W := y.property
   calc HomogeneousLocalization.val
           ((((AlgebraicGeometry.Proj.map φ hφ).app W).hom
-            ((trivializingEquiv 𝒜 hf n hW).symm t)).1 y) * trivializingFun ℬ n hW' y
-      = fibreMap φ hφ y.1 (HomogeneousLocalization.val
-              (((trivializingEquiv 𝒜 hf n hW).symm t).1 ⟨_, hy⟩)) *
+            ((trivializingEquiv 𝒜 hf n hW).symm t)).val y) * trivializingFun ℬ n hW' y
+      = fibreMap φ hφ y.val (HomogeneousLocalization.val
+              (((trivializingEquiv 𝒜 hf n hW).symm t).val ⟨_, hy⟩)) *
           trivializingFun ℬ n hW' y :=
         congrArg (· * trivializingFun ℬ n hW' y) (val_app_proj_map φ hφ W _ y)
-    _ = fibreMap φ hφ y.1 (HomogeneousLocalization.val
-              (((trivializingEquiv 𝒜 hf n hW).symm t).1 ⟨_, hy⟩)) *
-          fibreMap φ hφ y.1 (trivializingFun 𝒜 n hW ⟨_, hy⟩) :=
-        congrArg (fibreMap φ hφ y.1 (HomogeneousLocalization.val
-              (((trivializingEquiv 𝒜 hf n hW).symm t).1 ⟨_, hy⟩)) * ·)
+    _ = fibreMap φ hφ y.val (HomogeneousLocalization.val
+              (((trivializingEquiv 𝒜 hf n hW).symm t).val ⟨_, hy⟩)) *
+          fibreMap φ hφ y.val (trivializingFun 𝒜 n hW ⟨_, hy⟩) :=
+        congrArg (fibreMap φ hφ y.val (HomogeneousLocalization.val
+              (((trivializingEquiv 𝒜 hf n hW).symm t).val ⟨_, hy⟩)) * ·)
           (fibreMap_trivializingFun φ hφ n hfg hW hW' y hy).symm
-    _ = fibreMap φ hφ y.1 (HomogeneousLocalization.val
-              (((trivializingEquiv 𝒜 hf n hW).symm t).1 ⟨_, hy⟩) *
+    _ = fibreMap φ hφ y.val (HomogeneousLocalization.val
+              (((trivializingEquiv 𝒜 hf n hW).symm t).val ⟨_, hy⟩) *
             trivializingFun 𝒜 n hW ⟨_, hy⟩) :=
-        (fibreMap_mul φ hφ y.1 _ _).symm
-    _ = fibreMap φ hφ y.1 (t.1 ⟨_, hy⟩) :=
-        congrArg (fibreMap φ hφ y.1)
+        (fibreMap_mul φ hφ y.val _ _).symm
+    _ = fibreMap φ hφ y.val (t.val ⟨_, hy⟩) :=
+        congrArg (fibreMap φ hφ y.val)
           (Stacks.AlgebraicGeometry.ProjTrivialization.val_trivializingEquiv_symm_mul
             𝒜 hf n hW t ⟨_, hy⟩)
-    _ = (sectionsMap φ hφ (n * ((1 : ℕ) : ℤ)) W t).1 y :=
+    _ = (sectionsMap φ hφ (n * ((1 : ℕ) : ℤ)) W t).val y :=
         (sectionsMap_apply φ hφ (n * ((1 : ℕ) : ℤ)) W t y).symm
     _ = HomogeneousLocalization.val
             (((trivializingEquiv ℬ hg n hW').symm
-              (sectionsMap φ hφ (n * ((1 : ℕ) : ℤ)) W t)).1 y) * trivializingFun ℬ n hW' y :=
+              (sectionsMap φ hφ (n * ((1 : ℕ) : ℤ)) W t)).val y) * trivializingFun ℬ n hW' y :=
         (Stacks.AlgebraicGeometry.ProjTrivialization.val_trivializingEquiv_symm_mul
           ℬ hg n hW' _ y).symm
 
@@ -146,8 +145,8 @@ def twistPowCoeff (n : ℤ) {f : S} (hf : f ∈ 𝒮 1) {W : Opens (ProjectiveSp
 theorem twistPowCoeff_val_mul (n : ℤ) {f : S} (hf : f ∈ 𝒮 1)
     {W : Opens (ProjectiveSpectrum.top 𝒮)} (hW : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f)
     (t : moduleSections 𝒮 (twistGrading 𝒮 (n * ((1 : ℕ) : ℤ))) W) (x : W) :
-    HomogeneousLocalization.val ((twistPowCoeff 𝒮 n hf hW t).1 x) * trivializingFun 𝒮 n hW x
-      = t.1 x :=
+    HomogeneousLocalization.val ((twistPowCoeff 𝒮 n hf hW t).val x) * trivializingFun 𝒮 n hW x
+      = t.val x :=
   val_trivializingEquiv_symm_mul 𝒮 hf n hW t x
 
 /-- The trivializing coefficient is additive. -/
@@ -179,7 +178,7 @@ theorem twistPowCoeff_map (n : ℤ) {f : S} (hf : f ∈ 𝒮 1)
           (twistPowCoeff 𝒮 n hf hV t) :=
   Subtype.ext (funext fun x => eq_of_val_mul_eq 𝒮 n hW x
     ((twistPowCoeff_val_mul 𝒮 n hf hW _ x).trans
-      (twistPowCoeff_val_mul 𝒮 n hf hV t ⟨x.1, hWV x.2⟩).symm))
+      (twistPowCoeff_val_mul 𝒮 n hf hV t ⟨x.val, hWV x.property⟩).symm))
 
 /-- **A cross identity between two degree-one elements becomes, in degree `n`, an identity of
 constant fractions times trivializing values.** If `z · g = w · f` in `𝒮`, then at every point of
@@ -189,9 +188,9 @@ theorem algebraMap_pow_mul_trivializingFun_comm (n : ℕ) {f g : S} {z w : S}
     {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hWf : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f) (hWg : W ≤ ProjectiveSpectrum.basicOpen 𝒮 g)
     (hzw : z * g = w * f) (x : W) :
-    algebraMap S (Localization x.1.asHomogeneousIdeal.toIdeal.primeCompl) z ^ n *
+    algebraMap S (Localization x.val.asHomogeneousIdeal.toIdeal.primeCompl) z ^ n *
         trivializingFun 𝒮 n hWg x
-      = algebraMap S (Localization x.1.asHomogeneousIdeal.toIdeal.primeCompl) w ^ n *
+      = algebraMap S (Localization x.val.asHomogeneousIdeal.toIdeal.primeCompl) w ^ n *
         trivializingFun 𝒮 n hWf x := by
   have hneg : (-(n : ℤ)).toNat = 0 := by omega
   have hpow : (z * g) ^ n = (w * f) ^ n := by rw [hzw]
@@ -212,21 +211,21 @@ theorem twistPowCoeff_mul_comm (n : ℤ) {f g : S} (hf : f ∈ 𝒮 1) (hg : g �
     {W : Opens (ProjectiveSpectrum.top 𝒮)}
     (hWf : W ≤ ProjectiveSpectrum.basicOpen 𝒮 f) (hWg : W ≤ ProjectiveSpectrum.basicOpen 𝒮 g)
     (u v : Γ(AlgebraicGeometry.Proj 𝒮, W))
-    (huv : ∀ x : W, HomogeneousLocalization.val (u.1 x) * trivializingFun 𝒮 n hWg x
-      = HomogeneousLocalization.val (v.1 x) * trivializingFun 𝒮 n hWf x)
+    (huv : ∀ x : W, HomogeneousLocalization.val (u.val x) * trivializingFun 𝒮 n hWg x
+      = HomogeneousLocalization.val (v.val x) * trivializingFun 𝒮 n hWf x)
     (t : moduleSections 𝒮 (twistGrading 𝒮 (n * ((1 : ℕ) : ℤ))) W) :
     twistPowCoeff 𝒮 n hf hWf t * u = twistPowCoeff 𝒮 n hg hWg t * v := by
   refine Subtype.ext (funext fun x => HomogeneousLocalization.val_injective _ ?_)
   have hA := twistPowCoeff_val_mul 𝒮 n hf hWf t x
   have hB := twistPowCoeff_val_mul 𝒮 n hg hWg t x
-  change HomogeneousLocalization.val ((twistPowCoeff 𝒮 n hf hWf t).1 x * u.1 x)
-      = HomogeneousLocalization.val ((twistPowCoeff 𝒮 n hg hWg t).1 x * v.1 x)
+  change HomogeneousLocalization.val ((twistPowCoeff 𝒮 n hf hWf t).val x * u.val x)
+      = HomogeneousLocalization.val ((twistPowCoeff 𝒮 n hg hWg t).val x * v.val x)
   rw [HomogeneousLocalization.val_mul, HomogeneousLocalization.val_mul]
   refine ((isUnit_trivializingFun 𝒮 n hWf x).mul
     (isUnit_trivializingFun 𝒮 n hWg x)).mul_right_cancel ?_
   linear_combination
-    (HomogeneousLocalization.val (u.1 x) * trivializingFun 𝒮 n hWg x) * hA -
-      (HomogeneousLocalization.val (v.1 x) * trivializingFun 𝒮 n hWf x) * hB + t.1 x * (huv x)
+    (HomogeneousLocalization.val (u.val x) * trivializingFun 𝒮 n hWg x) * hA -
+      (HomogeneousLocalization.val (v.val x) * trivializingFun 𝒮 n hWf x) * hB + t.val x * (huv x)
 
 end Stacks.AlgebraicGeometry.ProjTrivialization
 
@@ -245,33 +244,36 @@ opens of the degree-one generators of two sections `a, a'` of the centre on `U`,
 `(a⁽¹⁾)ⁿ` and multiplying by the `n`-th power of the pullback of `a` gives the same thing as
 dividing by `(a'⁽¹⁾)ⁿ` and multiplying by the `n`-th power of the pullback of `a'`. -/
 theorem twistPowCoeff_mul_chartBaseSectionRes_pow_comm (U : X.affineOpens) (a a' : I.ideal U)
-    {W : Opens (ProjectiveSpectrum.top ((reesSituation I).sectionRingGrading U.1))}
-    (hWa : W ≤ ProjectiveSpectrum.basicOpen ((reesSituation I).sectionRingGrading U.1)
-      (reesDegreeOne I U a).1)
-    (hWa' : W ≤ ProjectiveSpectrum.basicOpen ((reesSituation I).sectionRingGrading U.1)
-      (reesDegreeOne I U a').1)
-    (t : moduleSections ((reesSituation I).sectionRingGrading U.1)
-      (twistGrading ((reesSituation I).sectionRingGrading U.1) ((n : ℤ) * ((1 : ℕ) : ℤ))) W) :
-    twistPowCoeff ((reesSituation I).sectionRingGrading U.1) n (reesDegreeOne I U a).2 hWa t *
-        (reesSituation I).chartBaseSectionRes U.1 U.2 ((a : Γ(X, U.1)) ^ n) W
-      = twistPowCoeff ((reesSituation I).sectionRingGrading U.1) n (reesDegreeOne I U a').2
+    {W : Opens (ProjectiveSpectrum.top ((reesSituation I).sectionRingGrading U.val))}
+    (hWa : W ≤ ProjectiveSpectrum.basicOpen ((reesSituation I).sectionRingGrading U.val)
+      (reesDegreeOne I U a).val)
+    (hWa' : W ≤ ProjectiveSpectrum.basicOpen ((reesSituation I).sectionRingGrading U.val)
+      (reesDegreeOne I U a').val)
+    (t : moduleSections ((reesSituation I).sectionRingGrading U.val)
+      (twistGrading ((reesSituation I).sectionRingGrading U.val) ((n : ℤ) * ((1 : ℕ) : ℤ))) W) :
+    twistPowCoeff ((reesSituation I).sectionRingGrading U.val) n
+        (reesDegreeOne I U a).property hWa t *
+        (reesSituation I).chartBaseSectionRes U.val U.property ((a : Γ(X, U.val)) ^ n) W
+      = twistPowCoeff ((reesSituation I).sectionRingGrading U.val) n (reesDegreeOne I U a').property
           hWa' t *
-        (reesSituation I).chartBaseSectionRes U.1 U.2 ((a' : Γ(X, U.1)) ^ n) W := by
-  refine twistPowCoeff_mul_comm _ n (reesDegreeOne I U a).2 (reesDegreeOne I U a').2 hWa hWa'
+        (reesSituation I).chartBaseSectionRes U.val U.property ((a' : Γ(X, U.val)) ^ n) W := by
+  refine twistPowCoeff_mul_comm _ n (reesDegreeOne I U a).property
+      (reesDegreeOne I U a').property hWa hWa'
     _ _ (fun x => ?_) t
-  have hval : ∀ (r : Γ(X, U.1)), HomogeneousLocalization.val
-      (((reesSituation I).chartBaseSectionRes U.1 U.2 (r ^ n) W).1 x) =
-        algebraMap ((reesSituation I).sectionRing U.1)
-          (Localization x.1.asHomogeneousIdeal.toIdeal.primeCompl)
-          ((reesSituation I).sectionRingBaseMap U.1 r) ^ n := fun r =>
-    ((reesSituation I).chartBaseSectionRes_val_eq U.1 U.2 (r ^ n) x).trans
-      ((congrArg (algebraMap ((reesSituation I).sectionRing U.1)
-          (Localization x.1.asHomogeneousIdeal.toIdeal.primeCompl))
-        (map_pow ((reesSituation I).sectionRingBaseMap U.1) r n)).trans (map_pow _ _ n))
-  refine Eq.trans (congrArg (· * trivializingFun _ n hWa' x) (hval (a : Γ(X, U.1)))) ?_
-  refine Eq.trans ?_ (congrArg (· * trivializingFun _ n hWa x) (hval (a' : Γ(X, U.1)))).symm
+  have hval : ∀ (r : Γ(X, U.val)), HomogeneousLocalization.val
+      (((reesSituation I).chartBaseSectionRes U.val U.property (r ^ n) W).val x) =
+        algebraMap ((reesSituation I).sectionRing U.val)
+          (Localization x.val.asHomogeneousIdeal.toIdeal.primeCompl)
+          ((reesSituation I).sectionRingBaseMap U.val r) ^ n := fun r =>
+    ((reesSituation I).chartBaseSectionRes_val_eq U.val U.property (r ^ n) x).trans
+      ((congrArg (algebraMap ((reesSituation I).sectionRing U.val)
+          (Localization x.val.asHomogeneousIdeal.toIdeal.primeCompl))
+        (map_pow ((reesSituation I).sectionRingBaseMap U.val) r n)).trans (map_pow _ _ n))
+  refine Eq.trans (congrArg (· * trivializingFun _ n hWa' x) (hval (a : Γ(X, U.val)))) ?_
+  refine Eq.trans ?_ (congrArg (· * trivializingFun _ n hWa x) (hval (a' : Γ(X, U.val)))).symm
   exact algebraMap_pow_mul_trivializingFun_comm _ n hWa hWa'
-    (sectionRingBaseMap_mul_reesDegreeOne_comm I U (a : Γ(X, U.1)) (a' : Γ(X, U.1)) a a' rfl rfl)
+    (sectionRingBaseMap_mul_reesDegreeOne_comm I U (a : Γ(X, U.val)) (a' : Γ(X, U.val)) a
+        a' rfl rfl)
     x
 
 variable (U : X.affineOpens) (a : I.ideal U)
@@ -281,10 +283,10 @@ variable (U : X.affineOpens) (a : I.ideal U)
 /-- **A section of `𝒪_{X'}(n)` over an open of the chart at `a`, read on the relative-`Proj`
 chart over `U`** as a section of the absolute twisting sheaf of `Proj 𝒜(U)`. -/
 def chartTwistPowSections {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
-    moduleSections ((reesSituation I).sectionRingGrading U.1)
-      (twistGrading ((reesSituation I).sectionRingGrading U.1) ((n : ℤ) * ((1 : ℕ) : ℤ)))
+    moduleSections ((reesSituation I).sectionRingGrading U.val)
+      (twistGrading ((reesSituation I).sectionRingGrading U.val) ((n : ℤ) * ((1 : ℕ) : ℤ)))
       (Situation.relativeProjChart (reesSituation I) U ⁻¹ᵁ V) :=
   (Situation.twistSectionsIso ((reesSituation I).twistTransition ((n : ℤ) * ((1 : ℕ) : ℤ))) U
     (hV.trans (chartOpen_le_opensRange_relativeProjChart I U a))).hom t
@@ -292,12 +294,12 @@ def chartTwistPowSections {V : (blowUp I).Opens}
 /-- **Reading a section of `𝒪_{X'}(n)` on the chart turns the action of a function on the
 blowup into the action of its restriction to the chart.** -/
 theorem chartTwistPowSections_smul {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (r : ToType ((blowUp I).ringCatSheaf.obj.obj (op V)))
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     chartTwistPowSections I n U a hV (r • t)
       = (show ToType ((ProjectiveSpectrum.Proj.structureSheaf
-            ((reesSituation I).sectionRingGrading U.1)).obj.obj
+            ((reesSituation I).sectionRingGrading U.val)).obj.obj
             (op (Situation.relativeProjChart (reesSituation I) U ⁻¹ᵁ V)))
           from ((Situation.relativeProjChart (reesSituation I) U).app V).hom r) •
         chartTwistPowSections I n U a hV t :=
@@ -308,22 +310,22 @@ theorem chartTwistPowSections_smul {V : (blowUp I).Opens}
 `𝒪_{X'}(n)` over an open of the chart, divided by the trivializing section `(a⁽¹⁾)ⁿ` and read
 back as a section of the structure sheaf of the blowup. -/
 def chartTwistPowCoeff {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     Γ(blowUp I, V) :=
   (Situation.chartSectionsIso (reesSituation I) U
       (hV.trans (chartOpen_le_opensRange_relativeProjChart I U a))).inv.hom
-    (twistPowCoeff ((reesSituation I).sectionRingGrading U.1) n (reesDegreeOne I U a).2
+    (twistPowCoeff ((reesSituation I).sectionRingGrading U.val) n (reesDegreeOne I U a).property
       (preimage_relativeProjChart_le_basicOpen I U a hV) (chartTwistPowSections I n U a hV t))
 
 /-- **The chart reads the trivializing coefficient as the quotient of the section of `𝒪(n)` by
 the trivializing section `(a⁽¹⁾)ⁿ`.** -/
 theorem app_relativeProjChart_chartTwistPowCoeff {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     ((Situation.relativeProjChart (reesSituation I) U).app V).hom
         (chartTwistPowCoeff I n U a hV t)
-      = twistPowCoeff ((reesSituation I).sectionRingGrading U.1) n (reesDegreeOne I U a).2
+      = twistPowCoeff ((reesSituation I).sectionRingGrading U.val) n (reesDegreeOne I U a).property
           (preimage_relativeProjChart_le_basicOpen I U a hV)
           (chartTwistPowSections I n U a hV t) :=
   Situation.chartSectionsIso_hom_inv_apply (reesSituation I) U
@@ -332,11 +334,11 @@ theorem app_relativeProjChart_chartTwistPowCoeff {V : (blowUp I).Opens}
 /-- The trivializing coefficient of `t` is any section whose image on the relative-`Proj` chart is
 the quotient of the section of `𝒪(n)` read there. -/
 private theorem chartTwistPowCoeff_eq_of_app_eq {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V)))
     (z : Γ(blowUp I, V))
     (h : ((Situation.relativeProjChart (reesSituation I) U).app V).hom z
-      = twistPowCoeff ((reesSituation I).sectionRingGrading U.1) n (reesDegreeOne I U a).2
+      = twistPowCoeff ((reesSituation I).sectionRingGrading U.val) n (reesDegreeOne I U a).property
           (preimage_relativeProjChart_le_basicOpen I U a hV)
           (chartTwistPowSections I n U a hV t)) :
     chartTwistPowCoeff I n U a hV t = z :=
@@ -346,7 +348,7 @@ private theorem chartTwistPowCoeff_eq_of_app_eq {V : (blowUp I).Opens}
 
 /-- The trivializing coefficient is additive. -/
 theorem chartTwistPowCoeff_add {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (t t' : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     chartTwistPowCoeff I n U a hV (t + t')
       = chartTwistPowCoeff I n U a hV t + chartTwistPowCoeff I n U a hV t' := by
@@ -357,7 +359,7 @@ theorem chartTwistPowCoeff_add {V : (blowUp I).Opens}
 
 /-- **The trivializing coefficient is linear over the functions on the blowup.** -/
 theorem chartTwistPowCoeff_smul {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (r : ToType ((blowUp I).ringCatSheaf.obj.obj (op V)))
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     chartTwistPowCoeff I n U a hV (r • t)
@@ -370,15 +372,15 @@ theorem chartTwistPowCoeff_smul {V : (blowUp I).Opens}
 
 /-- The trivializing coefficient is a bijection onto the sections of the structure sheaf. -/
 theorem bijective_chartTwistPowCoeff {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1) :
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val) :
     Function.Bijective (chartTwistPowCoeff I n U a hV) := by
   have h1 : Function.Bijective (chartTwistPowSections I n U a hV) :=
     (Situation.twistSectionsIso ((reesSituation I).twistTransition ((n : ℤ) * ((1 : ℕ) : ℤ))) U
       (hV.trans (chartOpen_le_opensRange_relativeProjChart I U a))).toLinearEquiv.bijective
   have h2 : Function.Bijective
-      (twistPowCoeff ((reesSituation I).sectionRingGrading U.1) n (reesDegreeOne I U a).2
+      (twistPowCoeff ((reesSituation I).sectionRingGrading U.val) n (reesDegreeOne I U a).property
         (preimage_relativeProjChart_le_basicOpen I U a hV)) :=
-    (trivializingEquiv ((reesSituation I).sectionRingGrading U.1) (reesDegreeOne I U a).2 n
+    (trivializingEquiv ((reesSituation I).sectionRingGrading U.val) (reesDegreeOne I U a).property n
       (preimage_relativeProjChart_le_basicOpen I U a hV)).symm.bijective
   have h3 : Function.Bijective ((Situation.chartSectionsIso (reesSituation I) U
       (hV.trans (chartOpen_le_opensRange_relativeProjChart I U a))).inv.hom) :=
@@ -388,11 +390,11 @@ theorem bijective_chartTwistPowCoeff {V : (blowUp I).Opens}
 
 /-- **Reading a section of `𝒪_{X'}(n)` on the chart commutes with restriction.** -/
 theorem chartTwistPowSections_map {V W : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1) (hWV : W ≤ V)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val) (hWV : W ≤ V)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     chartTwistPowSections I n U a (hWV.trans hV)
         ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.restrictₛₗ (homOfLE hWV).op t)
-      = (twistingSheaf ((reesSituation I).sectionRingGrading U.1)
+      = (twistingSheaf ((reesSituation I).sectionRingGrading U.val)
           ((n : ℤ) * ((1 : ℕ) : ℤ))).val.restrictₛₗ
           (homOfLE (Scheme.Hom.preimage_mono
             (Situation.relativeProjChart (reesSituation I) U) hWV)).op
@@ -403,7 +405,7 @@ theorem chartTwistPowSections_map {V W : (blowUp I).Opens}
 
 /-- **The trivializing coefficient commutes with restriction.** -/
 theorem chartTwistPowCoeff_map {V W : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1) (hWV : W ≤ V)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val) (hWV : W ≤ V)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     ((blowUp I).presheaf.map (homOfLE hWV).op).hom (chartTwistPowCoeff I n U a hV t)
       = chartTwistPowCoeff I n U a (hWV.trans hV)
@@ -411,20 +413,20 @@ theorem chartTwistPowCoeff_map {V W : (blowUp I).Opens}
   refine (chartTwistPowCoeff_eq_of_app_eq I n U a (hWV.trans hV) _ _ ?_).symm
   refine Eq.trans (Situation.map_chartSectionsIso_hom (reesSituation I) U hWV _) ?_
   refine Eq.trans (congrArg (((AlgebraicGeometry.Proj
-      ((reesSituation I).sectionRingGrading U.1)).presheaf.map
+      ((reesSituation I).sectionRingGrading U.val)).presheaf.map
       (homOfLE (Scheme.Hom.preimage_mono
         (Situation.relativeProjChart (reesSituation I) U) hWV)).op).hom)
     (app_relativeProjChart_chartTwistPowCoeff I n U a hV t)) ?_
   rw [chartTwistPowSections_map]
-  exact (twistPowCoeff_map ((reesSituation I).sectionRingGrading U.1) n
-    (reesDegreeOne I U a).2 (preimage_relativeProjChart_le_basicOpen I U a hV)
+  exact (twistPowCoeff_map ((reesSituation I).sectionRingGrading U.val) n
+    (reesDegreeOne I U a).property (preimage_relativeProjChart_le_basicOpen I U a hV)
     (preimage_relativeProjChart_le_basicOpen I U a (hWV.trans hV))
     (Scheme.Hom.preimage_mono (Situation.relativeProjChart (reesSituation I) U) hWV)
     (chartTwistPowSections I n U a hV t)).symm
 
 /-- The trivialization of `𝒪_{X'}(n)` over an open of the chart at `a`. -/
 def chartTwistPowEquiv {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1) :
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val) :
     ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))
       ≃ₗ[ToType ((blowUp I).ringCatSheaf.obj.obj (op V))]
         ToType ((blowUp I).ringCatSheaf.obj.obj (op V)) :=
@@ -439,7 +441,7 @@ def chartTwistPowEquiv {V : (blowUp I).Opens}
 
 /-- The trivialization `chartTwistPowEquiv` sends a section to its trivializing coefficient. -/
 @[simp] theorem chartTwistPowEquiv_apply {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     chartTwistPowEquiv I n U a hV t = chartTwistPowCoeff I n U a hV t := rfl
 
@@ -462,7 +464,7 @@ theorem ideal_exceptionalIdeal_pow_eq_span_chartGenerator_pow :
 /-- The trivialization of the `n`-th power of the exceptional ideal sheaf over an open of the
 chart at `a`, by the `n`-th power of the pullback of `a`. -/
 def chartIdealPowEquiv {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1) :
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val) :
     ToType ((exceptionalIdealPowModule I n).val.obj (op V))
       ≃ₗ[ToType ((blowUp I).ringCatSheaf.obj.obj (op V))]
         ToType ((blowUp I).ringCatSheaf.obj.obj (op V)) :=
@@ -475,7 +477,7 @@ def chartIdealPowEquiv {V : (blowUp I).Opens}
 affine chart at `a`: divide by the trivializing section `(a⁽¹⁾)ⁿ`, then multiply by the `n`-th
 power of the pullback of `a`. -/
 def chartPowEquiv {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1) :
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val) :
     ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))
       ≃ₗ[ToType ((blowUp I).ringCatSheaf.obj.obj (op V))]
         ToType ((exceptionalIdealPowModule I n).val.obj (op V)) :=
@@ -485,7 +487,7 @@ def chartPowEquiv {V : (blowUp I).Opens}
 The image in the structure sheaf of the section of `(ℐ𝒪_{X'})ⁿ` attached to `t` is the
 trivializing coefficient of `t` times the `n`-th power of the restricted generator. -/
 theorem incl_app_chartPowEquiv {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     ((Stacks.CartierAffineLocal.incl (exceptionalIdeal I ^ n)).val.app (op V)).hom
         (chartPowEquiv I n U a hV t)
@@ -501,7 +503,7 @@ theorem incl_app_chartPowEquiv {V : (blowUp I).Opens}
 
 /-- **The chartwise comparison commutes with restriction.** -/
 theorem chartPowEquiv_map {V W : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1) (hWV : W ≤ V)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val) (hWV : W ≤ V)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     chartPowEquiv I n U a (hWV.trans hV)
         ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.restrictₛₗ (homOfLE hWV).op t)
@@ -530,8 +532,8 @@ theorem chartPowEquiv_map {V W : (blowUp I).Opens}
 are sent to in the structure sheaf do. -/
 private theorem chartPowEquiv_eq_of_mul_eq {U U' : X.affineOpens} {a : I.ideal U}
     {a' : I.ideal U'} {V : (blowUp I).Opens}
-    (hVa : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
-    (hVa' : V ≤ (Stacks.BlowUpChartCover.chartOpen I U' a').1)
+    (hVa : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
+    (hVa' : V ≤ (Stacks.BlowUpChartCover.chartOpen I U' a').val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V)))
     (h : chartTwistPowCoeff I n U a hVa t * chartGeneratorRes I U a hVa ^ n
       = chartTwistPowCoeff I n U' a' hVa' t * chartGeneratorRes I U' a' hVa' ^ n) :
@@ -544,22 +546,22 @@ private theorem chartPowEquiv_eq_of_mul_eq {U U' : X.affineOpens} {a : I.ideal U
 with `(ℐ𝒪_{X'})ⁿ`.** The identity is checked inside the single `Proj 𝒜(U)`, where it is
 `AlgebraicGeometry.twistPowCoeff_mul_chartBaseSectionRes_pow_comm`. -/
 theorem chartPowEquiv_agree_of_eq_base (a' : I.ideal U) {V : (blowUp I).Opens}
-    (hVa : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
-    (hVa' : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a').1)
+    (hVa : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
+    (hVa' : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a').val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     chartPowEquiv I n U a hVa t = chartPowEquiv I n U a' hVa' t := by
   refine chartPowEquiv_eq_of_mul_eq I n hVa hVa' t ?_
   refine Situation.injective_app_relativeProjChart (reesSituation I) U
     (hVa.trans (chartOpen_le_opensRange_relativeProjChart I U a)) ?_
-  have hgen : ∀ (b : I.ideal U) (hb : V ≤ (Stacks.BlowUpChartCover.chartOpen I U b).1),
+  have hgen : ∀ (b : I.ideal U) (hb : V ≤ (Stacks.BlowUpChartCover.chartOpen I U b).val),
       ((Situation.relativeProjChart (reesSituation I) U).app V).hom
           (chartGeneratorRes I U b hb ^ n)
-        = (reesSituation I).chartBaseSectionRes U.1 U.2 ((b : Γ(X, U.1)) ^ n)
+        = (reesSituation I).chartBaseSectionRes U.val U.property ((b : Γ(X, U.val)) ^ n)
             (Situation.relativeProjChart (reesSituation I) U ⁻¹ᵁ V) := fun b hb => by
     refine Eq.trans (congrArg ((Situation.relativeProjChart (reesSituation I) U).app V).hom
       ((congrArg (· ^ n) (chartGeneratorRes_eq_appLE I U b hb)).trans
         (map_pow _ _ n).symm)) ?_
-    exact (reesSituation I).app_relativeProjChart_appLE U ((b : Γ(X, U.1)) ^ n)
+    exact (reesSituation I).app_relativeProjChart_appLE U ((b : Γ(X, U.val)) ^ n)
       (hb.trans (Stacks.BlowUpChartCover.chartOpen_le I U b))
   refine Eq.trans (map_mul
     ((Situation.relativeProjChart (reesSituation I) U).app V).hom _ _) ?_
@@ -583,23 +585,23 @@ a smaller affine open of the base.** This is `AlgebraicGeometry.chartTwistCoeff_
 degree `n`: the coefficient is transported along the Tag 01NO chart transition by
 `Stacks.ProjTwistComparison.app_trivializingEquiv_symm_of_mem_one`. -/
 theorem chartTwistPowCoeff_eq_of_le {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
-    (hV' : V ≤ (Stacks.BlowUpChartCover.chartOpen I U' (restrictIdeal I h a)).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
+    (hV' : V ≤ (Stacks.BlowUpChartCover.chartOpen I U' (restrictIdeal I h a)).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     chartTwistPowCoeff I n U a hV t = chartTwistPowCoeff I n U' (restrictIdeal I h a) hV' t := by
-  have hWW : Situation.projInclusionMap (reesSituation I) U'.1 U.1 h U'.2 U.2 ⁻¹ᵁ
+  have hWW : Situation.projInclusionMap (reesSituation I) U'.val U.val h U'.property U.property ⁻¹ᵁ
         (Situation.relativeProjChart (reesSituation I) U ⁻¹ᵁ V)
-      ≤ ProjectiveSpectrum.basicOpen ((reesSituation I).sectionRingGrading U'.1)
-          (reesDegreeOne I U' (restrictIdeal I h a)).1 :=
+      ≤ ProjectiveSpectrum.basicOpen ((reesSituation I).sectionRingGrading U'.val)
+          (reesDegreeOne I U' (restrictIdeal I h a)).val :=
     (Scheme.Hom.preimage_mono _ (preimage_relativeProjChart_le_basicOpen I U a hV)).trans
       (projInclusionMap_preimage_basicOpen_reesDegreeOne I h a).le
   have hstep : (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf
-        ((reesSituation I).sectionRingGrading U'.1) ((n : ℤ) * ((1 : ℕ) : ℤ))).val.restrictₛₗ
+        ((reesSituation I).sectionRingGrading U'.val) ((n : ℤ) * ((1 : ℕ) : ℤ))).val.restrictₛₗ
         (homOfLE (Situation.preimage_relativeProjChart_eq (reesSituation I) h V).le).op
         (Stacks.ProjTwistComparison.sectionsMap
-          (Situation.gradedSectionRestriction (reesSituation I) U'.1 U.1 h)
-          (Situation.irrelevant_le_map_gradedSectionRestriction (reesSituation I) U'.1 U.1 h
-            U'.2 U.2) ((n : ℤ) * ((1 : ℕ) : ℤ))
+          (Situation.gradedSectionRestriction (reesSituation I) U'.val U.val h)
+          (Situation.irrelevant_le_map_gradedSectionRestriction (reesSituation I) U'.val U.val h
+            U'.property U.property) ((n : ℤ) * ((1 : ℕ) : ℤ))
           (Situation.relativeProjChart (reesSituation I) U ⁻¹ᵁ V)
           (chartTwistPowSections I n U a hV t))
       = chartTwistPowSections I n U' (restrictIdeal I h a) hV' t := by
@@ -611,45 +613,45 @@ theorem chartTwistPowCoeff_eq_of_le {V : (blowUp I).Opens}
     exact congrArg (fun i => ((Situation.twistChart (reesSituation I)
       ((n : ℤ) * ((1 : ℕ) : ℤ)) U').presheaf.map i).hom
       (Stacks.ProjTwistComparison.sectionsMap
-        (Situation.gradedSectionRestriction (reesSituation I) U'.1 U.1 h)
-        (Situation.irrelevant_le_map_gradedSectionRestriction (reesSituation I) U'.1 U.1 h
-          U'.2 U.2) ((n : ℤ) * ((1 : ℕ) : ℤ))
+        (Situation.gradedSectionRestriction (reesSituation I) U'.val U.val h)
+        (Situation.irrelevant_le_map_gradedSectionRestriction (reesSituation I) U'.val U.val h
+          U'.property U.property) ((n : ℤ) * ((1 : ℕ) : ℤ))
         (Situation.relativeProjChart (reesSituation I) U ⁻¹ᵁ V)
         (chartTwistPowSections I n U a hV t))) (Subsingleton.elim _ _)
   refine Situation.injective_app_relativeProjChart (reesSituation I) U'
     (hV'.trans (chartOpen_le_opensRange_relativeProjChart I U' (restrictIdeal I h a))) ?_
   refine Eq.trans (Situation.app_relativeProjChart_of_le (reesSituation I) h _) ?_
   refine Eq.trans (congrArg
-    (((Situation.projInclusionMap (reesSituation I) U'.1 U.1 h U'.2 U.2).appLE
+    (((Situation.projInclusionMap (reesSituation I) U'.val U.val h U'.property U.property).appLE
         (Situation.relativeProjChart (reesSituation I) U ⁻¹ᵁ V)
         (Situation.relativeProjChart (reesSituation I) U' ⁻¹ᵁ V)
         (Situation.preimage_relativeProjChart_eq (reesSituation I) h V).le).hom)
     (app_relativeProjChart_chartTwistPowCoeff I n U a hV t)) ?_
   refine Eq.trans (congrArg
-    (((AlgebraicGeometry.Proj ((reesSituation I).sectionRingGrading U'.1)).presheaf.map
+    (((AlgebraicGeometry.Proj ((reesSituation I).sectionRingGrading U'.val)).presheaf.map
       (homOfLE (Situation.preimage_relativeProjChart_eq (reesSituation I) h V).le).op).hom)
     (Stacks.ProjTwistComparison.app_trivializingEquiv_symm_of_mem_one
-      (Situation.gradedSectionRestriction (reesSituation I) U'.1 U.1 h)
-      (Situation.irrelevant_le_map_gradedSectionRestriction (reesSituation I) U'.1 U.1 h
-        U'.2 U.2) n
-      (reesDegreeOne I U a).2 (reesDegreeOne I U' (restrictIdeal I h a)).2
+      (Situation.gradedSectionRestriction (reesSituation I) U'.val U.val h)
+      (Situation.irrelevant_le_map_gradedSectionRestriction (reesSituation I) U'.val U.val h
+        U'.property U.property) n
+      (reesDegreeOne I U a).property (reesDegreeOne I U' (restrictIdeal I h a)).property
       (gradedSectionRestriction_reesDegreeOne I h a)
       (preimage_relativeProjChart_le_basicOpen I U a hV) hWW
       (chartTwistPowSections I n U a hV t))) ?_
-  refine Eq.trans (twistPowCoeff_map ((reesSituation I).sectionRingGrading U'.1) n
-    (reesDegreeOne I U' (restrictIdeal I h a)).2 hWW
+  refine Eq.trans (twistPowCoeff_map ((reesSituation I).sectionRingGrading U'.val) n
+    (reesDegreeOne I U' (restrictIdeal I h a)).property hWW
     (preimage_relativeProjChart_le_basicOpen I U' (restrictIdeal I h a) hV')
     (Situation.preimage_relativeProjChart_eq (reesSituation I) h V).le _).symm ?_
-  refine Eq.trans (congrArg (twistPowCoeff ((reesSituation I).sectionRingGrading U'.1) n
-    (reesDegreeOne I U' (restrictIdeal I h a)).2
+  refine Eq.trans (congrArg (twistPowCoeff ((reesSituation I).sectionRingGrading U'.val) n
+    (reesDegreeOne I U' (restrictIdeal I h a)).property
     (preimage_relativeProjChart_le_basicOpen I U' (restrictIdeal I h a) hV')) hstep) ?_
   exact (app_relativeProjChart_chartTwistPowCoeff I n U' (restrictIdeal I h a) hV' t).symm
 
 /-- **The chartwise comparison does not change under passing to the chart over a smaller affine
 open of the base.** -/
 theorem chartPowEquiv_agree_of_le {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
-    (hV' : V ≤ (Stacks.BlowUpChartCover.chartOpen I U' (restrictIdeal I h a)).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
+    (hV' : V ≤ (Stacks.BlowUpChartCover.chartOpen I U' (restrictIdeal I h a)).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     chartPowEquiv I n U a hV t = chartPowEquiv I n U' (restrictIdeal I h a) hV' t := by
   refine chartPowEquiv_eq_of_mul_eq I n hV hV' t ?_
@@ -663,39 +665,39 @@ defined. As for `AlgebraicGeometry.chartEquiv_agree`, the identity is checked on
 overlap by the parts lying over the affine opens inside `U ⊓ U'` and propagated by the sheaf
 condition. -/
 theorem chartPowEquiv_agree (k l : (U : X.affineOpens) × I.ideal U) {V : (blowUp I).Opens}
-    (hk : V ≤ (Stacks.BlowUpChartCover.chartOpen I k.1 k.2).1)
-    (hl : V ≤ (Stacks.BlowUpChartCover.chartOpen I l.1 l.2).1)
+    (hk : V ≤ (Stacks.BlowUpChartCover.chartOpen I k.1 k.2).val)
+    (hl : V ≤ (Stacks.BlowUpChartCover.chartOpen I l.1 l.2).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     chartPowEquiv I n k.1 k.2 hk t = chartPowEquiv I n l.1 l.2 hl t := by
   refine (OModuleLocalPresheaf.isSheaf_ofSheafOfModules (exceptionalIdealPowModule I n)
       (⊤ : (blowUp I).Opens)).eq_of_locally_eq (hV := le_top)
-    (fun T : {T : X.affineOpens // T.1 ≤ k.1.1 ⊓ l.1.1} =>
-      V ⊓ (Situation.relativeProjChart (reesSituation I) T.1).opensRange)
+    (fun T : {T : X.affineOpens // T.val ≤ k.1.val ⊓ l.1.val} =>
+      V ⊓ (Situation.relativeProjChart (reesSituation I) T.val).opensRange)
     (fun _ => inf_le_left) (le_iSup_inf_opensRange_relativeProjChart I k l hk hl) fun T => ?_
-  have side : ∀ (m : (U : X.affineOpens) × I.ideal U) (hTm : T.1 ≤ m.1)
-      (hm : V ≤ (Stacks.BlowUpChartCover.chartOpen I m.1 m.2).1)
-      (hZ : V ⊓ (Situation.relativeProjChart (reesSituation I) T.1).opensRange
-        ≤ (Stacks.BlowUpChartCover.chartOpen I T.1 (restrictIdeal I hTm m.2)).1),
+  have side : ∀ (m : (U : X.affineOpens) × I.ideal U) (hTm : T.val ≤ m.1)
+      (hm : V ≤ (Stacks.BlowUpChartCover.chartOpen I m.1 m.2).val)
+      (hZ : V ⊓ (Situation.relativeProjChart (reesSituation I) T.val).opensRange
+        ≤ (Stacks.BlowUpChartCover.chartOpen I T.val (restrictIdeal I hTm m.2)).val),
       (exceptionalIdealPowModule I n).val.restrictₛₗ
           (homOfLE (inf_le_left : V ⊓ (Situation.relativeProjChart (reesSituation I)
-            T.1).opensRange ≤ V)).op (chartPowEquiv I n m.1 m.2 hm t)
-        = chartPowEquiv I n T.1 (restrictIdeal I hTm m.2) hZ
+            T.val).opensRange ≤ V)).op (chartPowEquiv I n m.1 m.2 hm t)
+        = chartPowEquiv I n T.val (restrictIdeal I hTm m.2) hZ
           ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.restrictₛₗ
             (homOfLE (inf_le_left : V ⊓ (Situation.relativeProjChart (reesSituation I)
-              T.1).opensRange ≤ V)).op t) := fun m hTm hm hZ =>
+              T.val).opensRange ≤ V)).op t) := fun m hTm hm hZ =>
     (chartPowEquiv_map I n m.1 m.2 hm inf_le_left t).symm.trans
       (chartPowEquiv_agree_of_le I n hTm m.2 (inf_le_left.trans hm) hZ _)
-  have hZ : ∀ (m : (U : X.affineOpens) × I.ideal U) (hTm : T.1 ≤ m.1)
-      (hm : V ≤ (Stacks.BlowUpChartCover.chartOpen I m.1 m.2).1),
-      V ⊓ (Situation.relativeProjChart (reesSituation I) T.1).opensRange
-        ≤ (Stacks.BlowUpChartCover.chartOpen I T.1 (restrictIdeal I hTm m.2)).1 :=
+  have hZ : ∀ (m : (U : X.affineOpens) × I.ideal U) (hTm : T.val ≤ m.1)
+      (hm : V ≤ (Stacks.BlowUpChartCover.chartOpen I m.1 m.2).val),
+      V ⊓ (Situation.relativeProjChart (reesSituation I) T.val).opensRange
+        ≤ (Stacks.BlowUpChartCover.chartOpen I T.val (restrictIdeal I hTm m.2)).val :=
     fun m hTm hm => by
       rw [chartOpen_restrictIdeal_eq I hTm m.2]
       exact le_inf inf_le_right (inf_le_left.trans hm)
-  have hTk : T.1 ≤ k.1 := T.2.trans inf_le_left
-  have hTl : T.1 ≤ l.1 := T.2.trans inf_le_right
+  have hTk : T.val ≤ k.1 := T.property.trans inf_le_left
+  have hTl : T.val ≤ l.1 := T.property.trans inf_le_right
   exact (side k hTk hk (hZ k hTk hk)).trans
-    ((chartPowEquiv_agree_of_eq_base I n T.1 (restrictIdeal I hTk k.2)
+    ((chartPowEquiv_agree_of_eq_base I n T.val (restrictIdeal I hTk k.2)
       (restrictIdeal I hTl l.2) _ _ _).trans (side l hTl hl (hZ l hTl hl)).symm)
 
 /-- **The glueing datum of the comparison of `𝒪_{X'}(n)` with `(ℐ𝒪_{X'})ⁿ`**: the chartwise
@@ -705,7 +707,7 @@ def twistPowLocalEquiv :
       (OModuleLocalPresheaf.ofSheafOfModules (blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))) ⊤)
       (OModuleLocalPresheaf.ofSheafOfModules (exceptionalIdealPowModule I n) ⊤)
       ((U : X.affineOpens) × I.ideal U) where
-  cover k := (Stacks.BlowUpChartCover.chartOpen I k.1 k.2).1
+  cover k := (Stacks.BlowUpChartCover.chartOpen I k.1 k.2).val
   cover_le _ := le_top
   le_iSup_cover := (iSup_chartOpen_eq_top I).ge
   equiv k _ hV := chartPowEquiv I n k.1 k.2 hV
@@ -715,7 +717,7 @@ def twistPowLocalEquiv :
 /-- On the chart at `a`, the glued comparison of `𝒪_{X'}(n)` with `(ℐ𝒪_{X'})ⁿ` is the chartwise
 comparison at `a`. -/
 theorem twistPowLocalEquiv_gluedIso_hom_app_of_le {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     (((twistPowLocalEquiv I n).gluedIso).hom.val.app (op V)).hom t = chartPowEquiv I n U a hV t :=
   (twistPowLocalEquiv I n).glueLinearEquiv_eq
@@ -730,7 +732,7 @@ This is the description that makes the comparison canonical: it is the map induc
 inclusions `Iᵈ⁺ⁿ ⊆ Iᵈ` of the Rees algebra, and it does not depend on `a`
 (`AlgebraicGeometry.chartPowEquiv_agree`). -/
 theorem incl_app_twistPowLocalEquiv_gluedIso_hom {V : (blowUp I).Opens}
-    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).1)
+    (hV : V ≤ (Stacks.BlowUpChartCover.chartOpen I U a).val)
     (t : ToType ((blowUpTwist I ((n : ℤ) * ((1 : ℕ) : ℤ))).val.obj (op V))) :
     ((Stacks.CartierAffineLocal.incl (exceptionalIdeal I ^ n)).val.app (op V)).hom
         ((((twistPowLocalEquiv I n).gluedIso).hom.val.app (op V)).hom t)

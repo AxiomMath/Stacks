@@ -164,7 +164,7 @@ theorem range_idealTensorMul (J : Ideal A) :
     induction z with
     | tmul c j =>
       rw [idealTensorMul_tmul]
-      exact Ideal.mul_mem_left _ c (Ideal.mem_map_of_mem _ j.2)
+      exact Ideal.mul_mem_left _ c (Ideal.mem_map_of_mem _ j.property)
     | add z w hz hw => rw [map_add]; exact Submodule.add_mem _ hz hw
   · change Ideal.map (algebraMap A C) J ≤ LinearMap.range (idealTensorMul (C := C) J)
     rw [Ideal.map, Ideal.span_le]
@@ -253,7 +253,7 @@ theorem finrank_eq_one_of_simple_single {K : Type u} [Field K] (V : ModuleCat.{u
     rw [eq_top_iff]
     intro x _
     obtain ⟨w, rfl⟩ := hsurj x
-    exact w.2
+    exact w.property
   rw [← finrank_top K V, ← htop]
   exact finrank_span_singleton hv
 
@@ -314,7 +314,7 @@ theorem exists_linearEquiv_ideal_of_isDualizingRingModule {A : Type u} [CommRing
   obtain ⟨gens, hgens⟩ := Module.Finite.fg_top (R := A) (M := ω)
   obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples_of_finset S (gens.image φ)
   let d : A := b
-  have hd0 : d ≠ 0 := nonZeroDivisors.ne_zero b.2
+  have hd0 : d ≠ 0 := nonZeroDivisors.ne_zero b.property
   let R : Submodule A K := LinearMap.range (Algebra.linearMap A K)
   have hint : ∀ x : ω, d • φ x ∈ R := by
     intro x

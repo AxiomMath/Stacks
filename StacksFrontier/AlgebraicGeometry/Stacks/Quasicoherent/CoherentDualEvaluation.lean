@@ -60,6 +60,8 @@ along the diagonal.
 * [Stacks Project, Tag 0779](https://stacks.math.columbia.edu/tag/0779)
 -/
 
+attribute [local instance] AlgebraicGeometry.Stack.AlgebraicStacks.essentiallySmall_ringedSite
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory MonObj Opposite
@@ -165,8 +167,6 @@ end AlgebraicGeometry.RingedSite
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {𝒳 : AlgebraicStacks.{u, w} B S hS}
 
@@ -261,8 +261,6 @@ end AlgebraicGeometry.Stack.AlgebraicStacks
 
 namespace AlgebraicGeometry.Stack.FlatFppf
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
@@ -308,8 +306,6 @@ theorem injective_map_of_faithfullyFlat
 end AlgebraicGeometry.Stack.FlatFppf
 
 namespace AlgebraicGeometry.Stack
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 

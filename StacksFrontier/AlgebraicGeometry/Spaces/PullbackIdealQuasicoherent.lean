@@ -52,7 +52,6 @@ noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-attribute [local instance 5000] SheafOfModules.instAbelian
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
 universe u
@@ -62,26 +61,26 @@ namespace AlgebraicGeometry.Space
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 variable {X Y : AlgebraicSpaces B S hS} (f : Y ⟶ X) (hf : yoneda.relativelyRepresentable f.hom)
 
-variable (I : (SheafOfModules.unit (smallEtaleRingSheaf B S hS X.1 X.2)).Submodule)
+variable (I : (SheafOfModules.unit (smallEtaleRingSheaf B S hS X.obj X.property)).Submodule)
 
 /-- The composite `ℐ ⟶ 𝒪_X ⟶ f_*𝒪_Y`, which is `f♯` on sections. -/
 def idealToPushforwardUnit :
     I.toSheafOfModules ⟶ (SheafOfModules.pushforward.{u} (smallBaseChangeSharp B S hS f hf)).obj
-      (SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.1 Y.2)) :=
+      (SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.obj Y.property)) :=
   I.ι ≫ SheafOfModules.unitToPushforwardObjUnit (smallBaseChangeSharp B S hS f hf)
 
 /-- On sections over a chart `Q` of `X`, `idealToPushforwardUnit` sends a section `a` of `ℐ` to
 its pullback `chartIdealPullbackHom B S hS f hf Q a`. -/
-theorem idealToPushforwardUnit_val_app (Q : SmallEtale B S hS X.1)
+theorem idealToPushforwardUnit_val_app (Q : SmallEtale B S hS X.obj)
     (a : I.toSheafOfModules.val.obj (op Q)) :
     (idealToPushforwardUnit B S hS f hf I).val.app (op Q) a =
-      chartIdealPullbackHom B S hS f hf Q a.1 :=
+      chartIdealPullbackHom B S hS f hf Q a.val :=
   rfl
 
 /-- The adjoint `f^*ℐ ⟶ 𝒪_Y` of `ℐ ⟶ f_*𝒪_Y`. -/
 def pullbackIdealToUnit :
     (SheafOfModules.pullback.{u} (smallBaseChangeSharp B S hS f hf)).obj I.toSheafOfModules ⟶
-      SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.1 Y.2) :=
+      SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.obj Y.property) :=
   ((SheafOfModules.pullbackPushforwardAdjunction.{u}
     (smallBaseChangeSharp B S hS f hf)).homEquiv _ _).symm (idealToPushforwardUnit B S hS f hf I)
 
@@ -125,8 +124,8 @@ theorem pullbackIdealSubsheaf_eq_ker_cokernel :
             (cokernel.π P.ι) = 0 := by
         ext Q a
         change (cokernel.π P.ι).val.app _ (P.ι.val.app _
-          ⟨chartIdealPullbackHom B S hS f hf Q.unop a.1,
-            chartIdealPullbackHom_mem_pullbackIdealSubsheaf B S hS f hf I Q.unop a.2⟩) = 0
+          ⟨chartIdealPullbackHom B S hS f hf Q.unop a.val,
+            chartIdealPullbackHom_mem_pullbackIdealSubsheaf B S hS f hf I Q.unop a.property⟩) = 0
         change (P.ι ≫ cokernel.π P.ι).val.app _ _ = 0
         rw [cokernel.condition]
         rfl
@@ -152,7 +151,7 @@ theorem pullbackIdealSubsheaf_eq_ker_cokernel :
       rw [show l ≫ P.ι = k.ι from hl]
       rfl
     rw [← hxl]
-    exact (l.val.app W ⟨x, hxk⟩).2
+    exact (l.val.app W ⟨x, hxk⟩).property
 
 /-- **The inverse image of a quasi-coherent sheaf of ideals is quasi-coherent.**  For a
 representable morphism `f : Y ⟶ X` of algebraic spaces and a quasi-coherent sheaf of ideals
@@ -165,24 +164,25 @@ theorem isQuasicoherentOnSite_pullbackIdealSubsheaf
     (hI : I.toSheafOfModules.IsQuasicoherentOnSite) :
     (pullbackIdealSubsheaf B S hS f hf I).toSheafOfModules.IsQuasicoherentOnSite := by
   have : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (smallEtaleRingSheaf B S hS Y.1 Y.2)).IsClosedUnderKernels :=
-    isClosedUnderKernels_quasicoherentSheaves_smallEtale B S hS Y.1 Y.2
+      (smallEtaleRingSheaf B S hS Y.obj Y.property)).IsClosedUnderKernels :=
+    isClosedUnderKernels_quasicoherentSheaves_smallEtale B S hS Y.obj Y.property
   have : (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-      (smallEtaleRingSheaf B S hS Y.1 Y.2)).IsClosedUnderCokernels :=
-    isClosedUnderCokernels_quasicoherentSheaves B S hS Y.1 Y.2
+      (smallEtaleRingSheaf B S hS Y.obj Y.property)).IsClosedUnderCokernels :=
+    isClosedUnderCokernels_quasicoherentSheaves B S hS Y.obj Y.property
   have hsrc : ((SheafOfModules.pullback.{u} (smallBaseChangeSharp B S hS f hf)).obj
       I.toSheafOfModules).IsQuasicoherentOnSite :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((modulePullbackChartIso B S hS f hf).app I.toSheafOfModules)
       (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f _ hI)
-  have hunit : (SheafOfModules.unit (smallEtaleRingSheaf B S hS Y.1 Y.2)).IsQuasicoherentOnSite :=
+  have hunit : (SheafOfModules.unit
+      (smallEtaleRingSheaf B S hS Y.obj Y.property)).IsQuasicoherentOnSite :=
     SheafOfModules.isQuasicoherentOnSite_unit _
   rw [pullbackIdealSubsheaf_eq_ker_cokernel]
   exact SheafOfModules.IsQuasicoherentOnSite.of_iso
     (SheafOfModules.Submodule.kerIsoKernel _).symm
     ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u} _).prop_kernel _ hunit
       ((SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
-        (smallEtaleRingSheaf B S hS Y.1 Y.2)).prop_cokernel
+        (smallEtaleRingSheaf B S hS Y.obj Y.property)).prop_cokernel
           (pullbackIdealToUnit B S hS f hf I) hsrc hunit))
 
 end AlgebraicGeometry.Space

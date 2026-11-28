@@ -33,9 +33,9 @@ structure ThickeningDatum
   /-- The ambient algebraic space. -/
   ambient : AlgebraicGeometry.AlgebraicSpaces B S hS
   /-- The embedded source in the ambient algebraic space. -/
-  source : Subfunctor ambient.1
+  source : Subfunctor ambient.obj
   /-- The embedded source is the original algebraic space. -/
-  sourceIso : Z.1 ≅ source.toFunctor
+  sourceIso : Z.obj ≅ source.toFunctor
   /-- The structure map to the target. -/
   toBase : ambient ⟶ X
 
@@ -347,7 +347,7 @@ theorem exists_universalFirstOrderThickening_with_spec
       (Over.post B.inclusion) (AlgebraicGeometry.Space.sitePreRelation B S hS s' t')).obj
   let Q : AlgebraicGeometry.AlgebraicSpaces B S hS :=
     ⟨Qfun, AlgebraicGeometry.Space.isAlgebraicSpace_quotient_unconditional B S hS t' s'⟩
-  let qV' : yoneda.obj V' ⟶ Q.1 := AlgebraicGeometry.Space.quotientMap B S hS t' s'
+  let qV' : yoneda.obj V' ⟶ Q.obj := AlgebraicGeometry.Space.quotientMap B S hS t' s'
   have hqV'surj := AlgebraicGeometry.Space.quotientMap_surjective_unconditional B S hS t' s'
   have hqV'etale := AlgebraicGeometry.Space.quotientMap_etale_unconditional B S hS t' s'
   have hqV'kernel := AlgebraicGeometry.Space.quotientMap_isPullback B S hS t' s'
@@ -478,12 +478,12 @@ theorem exists_universalFirstOrderThickening_with_spec
   let Zinv : AlgebraicGeometry.Space.GroupoidInvariantLocallyClosedSubscheme B S hS
       P.target P.source :=
     ⟨A, hAimmersion, hAinv⟩
-  let Y : Subfunctor Q.1 :=
+  let Y : Subfunctor Q.obj :=
     AlgebraicGeometry.Space.descendedInvariantSubfunctor B S hS P Zinv
   have hqV'Etale : AlgebraicGeometry.Space.IsEtale B S hS qV' :=
     AlgebraicGeometry.Space.isEtale_of_presheaf_etale B S hS hqV'etale
   have hqV'Surj : AlgebraicGeometry.Space.IsSurjective B S hS qV' :=
-    (AlgebraicGeometry.Space.presheafSurjective_iff_isSurjective_yoneda B S hS Q.1 Q.property
+    (AlgebraicGeometry.Space.presheafSurjective_iff_isSurjective_yoneda B S hS Q.obj Q.property
       V' qV').mp hqV'surj
   have hYsheaf : Presheaf.IsSheaf (AlgebraicGeometry.BigFppfOver.topology B S hS) Y.toFunctor :=
     isSheaf_descendedInvariantSubfunctor B S hS P Zinv
@@ -583,7 +583,7 @@ theorem exists_universalFirstOrderThickening_with_spec
   obtain ⟨yToZ, hyToZ⟩ := bridge_descend_map_from_atlas B S hS
     Yalg.property Z.property.isSheaf K.source K.target aV
     hKA haVSurjP haVEtaleP D.sourceChart K.kernelPair.w
-  have hzToYInv : zToY ≫ yToZ = 𝟙 Z.1 := by
+  have hzToYInv : zToY ≫ yToZ = 𝟙 Z.obj := by
     apply bridge_maps_equal_of_atlas B S hS Z.property Z.property.isSheaf
       K.source K.target D.sourceChart K.kernelPair
       D.sourceSurjective D.sourceEtale
@@ -591,7 +591,7 @@ theorem exists_universalFirstOrderThickening_with_spec
       D.sourceChart ≫ (zToY ≫ yToZ) = aV ≫ yToZ := by
         rw [← Category.assoc, hzToY]
       _ = D.sourceChart := hyToZ
-      _ = D.sourceChart ≫ 𝟙 Z.1 := (Category.comp_id _).symm
+      _ = D.sourceChart ≫ 𝟙 Z.obj := (Category.comp_id _).symm
   have hyToZInv : yToZ ≫ zToY = 𝟙 Y.toFunctor := by
     apply bridge_maps_equal_of_atlas B S hS Yalg.property Yalg.property.isSheaf
       K.source K.target aV hKA haVSurjP haVEtaleP
@@ -600,7 +600,7 @@ theorem exists_universalFirstOrderThickening_with_spec
         rw [← Category.assoc, hyToZ]
       _ = aV := hzToY
       _ = aV ≫ 𝟙 Y.toFunctor := (Category.comp_id _).symm
-  let sourceIso : Z.1 ≅ Y.toFunctor := ⟨zToY, yToZ, hzToYInv, hyToZInv⟩
+  let sourceIso : Z.obj ≅ Y.toFunctor := ⟨zToY, yToZ, hzToYInv, hyToZInv⟩
   have hsourceIncl : sourceIso.hom ≫ Y.ι = gZ := by
     apply bridge_maps_equal_of_atlas B S hS Z.property Q.property.isSheaf
       K.source K.target D.sourceChart K.kernelPair
@@ -627,7 +627,7 @@ theorem exists_universalFirstOrderThickening_with_spec
       (AlgebraicGeometry.schemeSpaceMap pV) xAtlas hVuniv hxAtlasFormalEtale
   have hqVX : qV'alg ≫ gXalg = AlgebraicGeometry.schemeSpaceMap pV ≫ xAtlas :=
     ObjectProperty.hom_ext _ hgX
-  let ZV : Subfunctor (AlgebraicGeometry.schemeSpace V').1 :=
+  let ZV : Subfunctor (AlgebraicGeometry.schemeSpace V').obj :=
     Subfunctor.range (yoneda.map iV)
   have : Mono (yoneda.map iV) := inferInstance
   let eV : yoneda.obj D.V ≅ (Subfunctor.range (yoneda.map iV)).toFunctor :=

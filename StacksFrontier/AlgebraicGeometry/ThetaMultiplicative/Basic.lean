@@ -49,9 +49,8 @@ open scoped TensorProduct
 
 namespace Stacks.AlgebraicGeometry.ThetaMultiplicative
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 universe u w w'
 
@@ -72,8 +71,8 @@ public theorem localizedModule_mk_one_one (P : Submonoid A) :
 
 /-- The value of the unit section of the degree-zero twist at every point is `1`. -/
 public theorem absoluteTwistUnit_apply (V : Opens (ProjectiveSpectrum.top 𝒜)) (y : V) :
-    (absoluteTwistUnit 𝒜 V).1 y = 1 :=
-  (degreeSection_apply 𝒜 0 ⟨1, SetLike.one_mem_graded 𝒜⟩ ⟨y.1, trivial⟩).trans
+    (absoluteTwistUnit 𝒜 V).val y = 1 :=
+  (degreeSection_apply 𝒜 0 ⟨1, SetLike.one_mem_graded 𝒜⟩ ⟨y.val, trivial⟩).trans
     (localizedModule_mk_one_one _)
 
 /-! ### The comparison against the product and the unit -/

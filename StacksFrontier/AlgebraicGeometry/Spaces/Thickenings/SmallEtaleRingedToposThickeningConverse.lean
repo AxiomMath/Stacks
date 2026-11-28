@@ -48,8 +48,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- An algebraic space with a closed immersion into an affine scheme is affine. -/
 theorem isAffineSpace_of_isClosedImmersion_yoneda {R : AlgebraicSpaces B S hS}
     {T : BigFppfOver B S hS} [IsAffine ((BigFppfOver.toScheme B S hS).obj T)]
-    (m : R.1 ⟶ yoneda.obj T) (hm : IsClosedImmersion B S hS m) :
-    IsAffineSpace B S hS R.1 := by
+    (m : R.obj ⟶ yoneda.obj T) (hm : IsClosedImmersion B S hS m) :
+    IsAffineSpace B S hS R.obj := by
   obtain ⟨T', snd, fst, sq⟩ := hm.rep (𝟙 (yoneda.obj T))
   have : _root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme B S hS).map snd) := hm.2 _ _ _ sq
@@ -61,7 +61,7 @@ of reductions induced by `i` is an isomorphism. -/
 theorem isAffineSpace_pullback_of_isIso_spaceReductionMap {Z Z' : AlgebraicSpaces B S hS}
     (i : Z ⟶ Z') (hc : IsIso (spaceReductionMap i)) {T : BigFppfOver B S hS}
     [IsAffine ((BigFppfOver.toScheme B S hS).obj T)] (g : schemeSpace T ⟶ Z') :
-    IsAffineSpace B S hS (pullback i g).1 := by
+    IsAffineSpace B S hS (pullback i g).obj := by
   have hr := isThickeningHom_spaceReductionι Z
   have sq0 := IsPullback.of_hasPullback (spaceReductionι Z) (pullback.fst i g)
   have sqo := sq0.paste_vert (IsPullback.of_hasPullback i g)
@@ -76,7 +76,7 @@ theorem isAffineSpace_pullback_of_isIso_spaceReductionMap {Z Z' : AlgebraicSpace
     exact MorphismProperty.RespectsIso.precomp Q (spaceReductionMap i).hom
       (spaceReductionι Z').hom (isThickeningHom_spaceReductionι Z').isClosedImmersion
   exact isAffineSpace_of_isClosedImmersion_of_isSurjective B S hS _
-    (pullback (spaceReductionι Z) (pullback.fst i g)).2 (pullback i g).2
+    (pullback (spaceReductionι Z) (pullback.fst i g)).property (pullback i g).property
     (isClosedImmersion_of_isPullback B S hS sq0 hr.isClosedImmersion)
     ((surjectiveMorphismProperty B S hS).of_isPullback sq0 hr.surjective_pointsMap)
     (isAffineSpace_of_isClosedImmersion_yoneda (T := T)
@@ -88,7 +88,7 @@ Its base change along every affine étale chart of the target is affine. -/
 theorem isAffineHom_of_isIso_spaceReductionMap {Z Z' : AlgebraicSpaces B S hS} (i : Z ⟶ Z')
     (hc : IsIso (spaceReductionMap i)) :
     IsAffineHom B S hS i.hom := by
-  refine isAffineHom_of_affineChart B S hS (X := Z') Z.2 i.hom fun V hV => ?_
+  refine isAffineHom_of_affineChart B S hS (X := Z') Z.property i.hom fun V hV => ?_
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.obj.left) := hV
   let g : schemeSpace V.obj.left ⟶ Z' := ObjectProperty.homMk V.obj.hom
   obtain ⟨T, hT, ⟨e⟩⟩ := isAffineSpace_pullback_of_isIso_spaceReductionMap i hc g

@@ -8,6 +8,7 @@ public import StacksFrontier.Topology.Sheaves.ClosedImmersion.Pushforward
 public import StacksFrontier.Topology.Sheaves.OpenImmersion.ExtensionByInitial
 public import StacksFrontier.Topology.Sheaves.Sheaf.Abelian
 public import StacksFrontier.Topology.Sheaves.Stalk.Restrict
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # The canonical exact sequence of an open subset and its closed complement
@@ -52,7 +53,7 @@ variable {X : TopCat.{u}} (U : Opens X)
 
 /-- The inclusion `i : X ∖ U ⟶ X` of the closed complement of an open subset. -/
 def closedComplementInclusion : TopCat.of (Set.compl (U : Set X)) ⟶ X :=
-  TopCat.ofHom ⟨Subtype.val, continuous_subtype_val⟩
+  TopCat.ofHom ⟨Subtype.val, continuous_subtypeVal⟩
 
 /-- Inverse image of abelian sheaves along the inclusion of the closed complement. -/
 noncomputable abbrev closedComplementPullback :
@@ -75,7 +76,7 @@ private lemma isZero_stalk_closedComplementPushforward
     (F : TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of (Set.compl (U : Set X))))
     (x : X) (hx : x ∈ U) :
     IsZero (((closedComplementPushforward U).obj F).presheaf.stalk x) := by
-  have hi := U.2.isClosed_compl.isClosedEmbedding_subtypeVal
+  have hi := U.is_open'.isClosed_compl.isClosedEmbedding_subtypeVal
   have hnot : x ∉ Set.range (ConcreteCategory.hom (closedComplementInclusion U)) := by
     rintro ⟨z, rfl⟩
     exact z.property hx
@@ -136,7 +137,7 @@ private lemma pullbackPushforwardAdjunction_unit_comp_pullbackIso
       (Functor.sheafPullbackConstruction.sheafAdjunctionContinuous (Opens.map f)
         AddCommGrpCat.{u} (Opens.grothendieckTopology Y) (Opens.grothendieckTopology X)) F)
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalkFunctor in
+attribute [local implicit_reducible] TopCat.Presheaf.stalk in
 private lemma stalkPushforward_naturality (f : X ⟶ Y)
     {F G : TopCat.Presheaf AddCommGrpCat.{u} X} (α : F ⟶ G) (x : X) :
     (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (f x)).map
@@ -150,7 +151,7 @@ private lemma stalkPushforward_naturality (f : X ⟶ Y)
     TopCat.Presheaf.stalkPushforward_germ_assoc]
   exact (TopCat.Presheaf.stalkFunctor_map_germ ((Opens.map f).obj V) x hx α).symm
 
-attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalkFunctor in
+attribute [local implicit_reducible] TopCat.Presheaf.stalk in
 private lemma isIso_stalk_unit_of_isInducing (f : X ⟶ Y)
     (hf : Topology.IsInducing f) (F : TopCat.Sheaf AddCommGrpCat.{u} Y) (x : X) :
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} (f x)).map
@@ -212,13 +213,13 @@ private lemma isIso_stalk_closedComplement_unit_app
     IsIso ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map
       ((closedComplementAdjunction U).unit.app F).hom) :=
   isIso_stalk_unit_of_isInducing (closedComplementInclusion U)
-    U.2.isClosed_compl.isClosedEmbedding_subtypeVal.isInducing F ⟨x, hx⟩
+    U.is_open'.isClosed_compl.isClosedEmbedding_subtypeVal.isInducing F ⟨x, hx⟩
 
 /-- The composite of the two canonical adjunction maps is zero. -/
 lemma canonicalComplementMaps_comp_zero :
     (TopCat.Presheaf.extendByInitialSheafAdjunction U).counit ≫
       (closedComplementAdjunction U).unit = 0 := by
-  ext F
+  ext F : 2
   apply ((TopCat.Presheaf.extendByInitialSheafAdjunction U).homEquiv _ _).injective
   exact (closedComplementPushforward_restrict_isZero U
     ((closedComplementPullback U).obj F)).eq_of_tgt _ _

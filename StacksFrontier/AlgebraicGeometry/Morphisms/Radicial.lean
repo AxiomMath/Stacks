@@ -70,6 +70,7 @@ class IsRadicial : Prop where
 [Stacks Project, Tag 01S4], read off from `AlgebraicGeometry.tfae_universallyInjective`). -/
 theorem isRadicial_iff_universallyInjective : IsRadicial f ↔ UniversallyInjective f := by
   have h := (tfae_universallyInjective f).out 1 3
-  exact ⟨fun hf ↦ h.mpr ⟨hf.1, hf.2⟩, fun hf ↦ ⟨(h.mp hf).1, (h.mp hf).2⟩⟩
+  exact ⟨fun hf ↦ h.mpr ⟨hf.injective, hf.isPurelyInseparable_residueFieldMap⟩,
+      fun hf ↦ ⟨(h.mp hf).1, (h.mp hf).2⟩⟩
 
 end AlgebraicGeometry

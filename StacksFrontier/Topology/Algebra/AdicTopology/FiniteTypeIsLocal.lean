@@ -191,17 +191,10 @@ end FiniteTypeCompletion
 
 section Etale
 
-/-- A homomorphism of finite presentation is of finite type. -/
-public theorem finiteType_of_finitePresentation {R S : Type*} [CommRing R] [CommRing S]
-    {f : R →+* S} (hf : f.FinitePresentation) : f.FiniteType := by
-  let _ : Algebra R S := f.toAlgebra
-  have _ : Algebra.FinitePresentation R S := hf
-  exact Algebra.FiniteType.of_finitePresentation
-
 /-- An étale homomorphism is of finite type. -/
 public theorem finiteType_of_etale {R S : Type*} [CommRing R] [CommRing S]
     {f : R →+* S} (hf : f.Etale) : f.FiniteType :=
-  finiteType_of_finitePresentation (RingHom.Etale.finitePresentation hf)
+  RingHom.FiniteType.of_finitePresentation (RingHom.Etale.finitePresentation hf)
 
 end Etale
 

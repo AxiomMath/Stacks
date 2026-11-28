@@ -74,27 +74,27 @@ singleton: such an object is covered by the empty family. -/
 @[instance_reducible]
 private noncomputable def unique_sections_of_empty_etale_object
     (B : BigEtaleSite.{u}) (Z : B.Scheme)
-    (G : Sheaf (SmallEtale.topology B Z.1 Z.property) (Type (max (u + 1) v)))
-    (E : SmallEtale B Z.1 Z.property)
-    (hE : IsEmpty ((SmallEtale.toScheme B Z.1 Z.property).obj E)) :
+    (G : Sheaf (SmallEtale.topology B Z.obj Z.property) (Type (max (u + 1) v)))
+    (E : SmallEtale B Z.obj Z.property)
+    (hE : IsEmpty ((SmallEtale.toScheme B Z.obj Z.property).obj E)) :
     Unique (G.obj.obj (op E)) := by
   letI := hE
   have hE' : IsEmpty ((schemeBelowInclusion B.cutoff).obj
-      ((Over.forget (B.obj Z.1 Z.property)).obj
-        ((SmallEtale.inclusion B Z.1 Z.property).obj E))) := hE
+      ((Over.forget (B.obj Z.obj Z.property)).obj
+        ((SmallEtale.inclusion B Z.obj Z.property).obj E))) := hE
   letI := hE'
-  have hbotPre : (⊥ : Presieve E) ∈ SmallEtale.precoverage B Z.1 Z.property E := by
+  have hbotPre : (⊥ : Presieve E) ∈ SmallEtale.precoverage B Z.obj Z.property E := by
     rw [SmallEtale.mem_precoverage_iff]
     refine ⟨PreZeroHypercover.empty E, by simp, ?_⟩
-    change BigEtaleOver.IsCovering B Z.1 Z.property _
+    change BigEtaleOver.IsCovering B Z.obj Z.property _
     change B.IsCovering _
     refine ⟨?_, ?_⟩
     · simp only [IsEtaleCovering, PreZeroHypercover.presieve₀_map,
         PreZeroHypercover.presieve₀_empty, Presieve.map_bot, Scheme.etalePrecoverage]
       exact Scheme.bot_mem_precoverage (P := @Etale) _
     · simp
-  have hbot : (⊥ : Sieve E) ∈ SmallEtale.topology B Z.1 Z.property E := by
-    simpa using (SmallEtale.precoverage B Z.1 Z.property).generate_mem_toGrothendieck hbotPre
+  have hbot : (⊥ : Sieve E) ∈ SmallEtale.topology B Z.obj Z.property E := by
+    simpa using (SmallEtale.precoverage B Z.obj Z.property).generate_mem_toGrothendieck hbotPre
   exact Types.isTerminalEquivUnique _ (G.isTerminalOfBotCover E hbot)
 
 /-- The range of the underlying map of a composite lies in the range of the last map. -/
@@ -107,14 +107,14 @@ whose image is disjoint from it. -/
 private theorem exists_open_neighborhood_away_from_closed
     (B : BigEtaleSite.{u}) {Z X : B.Scheme}
     (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
-    (s : GeometricPoint X.1)
+    (s : GeometricPoint X.obj)
     (hs : s.hom default ∉ Set.range (B.inclusion.map i).base) :
-    ∃ (V : SmallEtale B X.1 X.property)
-      (_ : (geometricPointFiber B X.1 X.property s).obj V),
+    ∃ (V : SmallEtale B X.obj X.property)
+      (_ : (geometricPointFiber B X.obj X.property s).obj V),
       Disjoint (Set.range (B.inclusion.map V.obj.hom).base)
         (Set.range (B.inclusion.map i).base) := by
   let f := B.inclusion.map i
-  let U : X.1.Opens :=
+  let U : X.obj.Opens :=
     ⟨(Set.range f.base)ᶜ,
       (IsClosedImmersion.isClosedEmbedding f).isClosed_range.isOpen_compl⟩
   have hpoint : s.hom default ∈ U := hs
@@ -125,11 +125,11 @@ private theorem exists_open_neighborhood_away_from_closed
     exact Subsingleton.elim a default ▸ hxj
   have hR : B.Contains (Spec R) :=
     (Scheme.size_le_of_locallyOfFiniteType j).trans_lt X.property
-  let V : SmallEtale B X.1 X.property :=
-    ⟨Over.mk (ObjectProperty.homMk j : B.obj (Spec R) hR ⟶ B.obj X.1 X.property), by
+  let V : SmallEtale B X.obj X.property :=
+    ⟨Over.mk (ObjectProperty.homMk j : B.obj (Spec R) hR ⟶ B.obj X.obj X.property), by
       change Etale j
       infer_instance⟩
-  have hp : (geometricPointFiber B X.1 X.property s).obj V :=
+  have hp : (geometricPointFiber B X.obj X.property s).obj V :=
     ⟨IsOpenImmersion.lift j s.hom hrange, by
       simp [V]⟩
   refine ⟨V, hp, Set.disjoint_left.mpr ?_⟩
@@ -142,21 +142,21 @@ outside that subscheme. -/
 public theorem smallEtalePushforward_stalk_unique_of_not_mem_range
     (B : BigEtaleSite.{u}) {Z X : B.Scheme}
     (i : Z ⟶ X) [IsClosedImmersion (B.inclusion.map i)]
-    (G : Sheaf (SmallEtale.topology B Z.1 Z.property)
+    (G : Sheaf (SmallEtale.topology B Z.obj Z.property)
       (Type (max (u + 1) v)))
-    (s : GeometricPoint X.1)
+    (s : GeometricPoint X.obj)
     (hs : s.hom default ∉ Set.range (B.inclusion.map i).base) :
-    ∃! _ : (etaleStalk B X.1 X.property s
+    ∃! _ : (etaleStalk B X.obj X.property s
       (((smallEtaleBaseChange B i).sheafPushforwardContinuous
         (Type (max (u + 1) v))
-        (SmallEtale.topology B X.1 X.property)
-        (SmallEtale.topology B Z.1 Z.property)).obj G).obj), True := by
+        (SmallEtale.topology B X.obj X.property)
+        (SmallEtale.topology B Z.obj Z.property)).obj G).obj), True := by
   classical
   let P := smallEtaleBaseChange B i
   let H := P.sheafPushforwardContinuous (Type (max (u + 1) v))
-    (SmallEtale.topology B X.1 X.property)
-    (SmallEtale.topology B Z.1 Z.property)
-  let J := geometricPointFiber B X.1 X.property s
+    (SmallEtale.topology B X.obj X.property)
+    (SmallEtale.topology B Z.obj Z.property)
+  let J := geometricPointFiber B X.obj X.property s
   let I := J.Elementsᵒᵖ
   let F : I ⥤ Type (max (u + 1) v) := (Functor.Elements.π J).op ⋙ (H.obj G).obj
   obtain ⟨V, p, hdisjV⟩ := exists_open_neighborhood_away_from_closed B i s hs
@@ -168,8 +168,8 @@ public theorem smallEtalePushforward_stalk_unique_of_not_mem_range
     intro a
     let c := IsFiltered.max a e₀'
     let α : c.unop ⟶ e₀ := (IsFiltered.rightToMax a e₀').unop
-    let C : SmallEtale B X.1 X.property := c.unop.obj
-    let g := (SmallEtale.inclusion B X.1 X.property).map α.hom
+    let C : SmallEtale B X.obj X.property := c.unop.obj
+    let g := (SmallEtale.inclusion B X.obj X.property).map α.hom
     have hOver : g.left ≫ V.obj.hom = C.obj.hom := Over.w g
     have hfac : B.inclusion.map g.left ≫ B.inclusion.map V.obj.hom =
         B.inclusion.map C.obj.hom := by
@@ -178,7 +178,7 @@ public theorem smallEtalePushforward_stalk_unique_of_not_mem_range
         Set.range (B.inclusion.map V.obj.hom).base := by
       rw [← hfac]
       exact range_comp_base_subset _ _
-    have hEmpty : IsEmpty ((SmallEtale.toScheme B Z.1 Z.property).obj (P.obj C)) := by
+    have hEmpty : IsEmpty ((SmallEtale.toScheme B Z.obj Z.property).obj (P.obj C)) := by
       change IsEmpty (B.inclusion.obj ((Over.pullback i).obj C.obj).left)
       refine ⟨fun w => ?_⟩
       let fst := B.inclusion.map (Limits.pullback.fst C.obj.hom i)

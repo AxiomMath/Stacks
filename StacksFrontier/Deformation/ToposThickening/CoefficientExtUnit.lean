@@ -48,11 +48,6 @@ Nothing here is registered.
 * [Stacks Project, Tag 06YM](https://stacks.math.columbia.edu/tag/06YM)
 -/
 
-/- See `StacksFrontier/Deformation/ToposThickening/CoefficientSquareZeroReduction.lean`: this
-instance makes the universe unifier get stuck on sheaves of modules over a site in
-`Type (u + 1)`. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 @[expose] public noncomputable section
 
 open CategoryTheory

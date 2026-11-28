@@ -41,6 +41,11 @@ choices along `q` is again such a situation on `X'`: `V' = V ×_X X'` is affine 
 * [Stacks Project, Tag 0GV2](https://stacks.math.columbia.edu/tag/0GV2)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -62,17 +67,17 @@ local instance (priority := high) hasPullback_presheaf_ResolutionPropertySituati
 points of the opposite leg.** -/
 theorem preimage_range_pointsMap_of_isPullback' {P X Y Z : AlgebraicSpaces B S hS}
     {a : P ⟶ X} {b : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z} (sq : IsPullback a b f g) :
-    pointsMap B S hS Y.1 g.hom ⁻¹' Set.range (pointsMap B S hS X.1 f.hom) =
-      Set.range (pointsMap B S hS P.1 b.hom) := by
+    pointsMap B S hS Y.obj g.hom ⁻¹' Set.range (pointsMap B S hS X.obj f.hom) =
+      Set.range (pointsMap B S hS P.obj b.hom) := by
   ext y
   constructor
   · rintro ⟨x, hx⟩
     obtain ⟨w, -, hw⟩ := exists_point_of_isPullback B S hS sq x y hx
     exact ⟨w, hw⟩
   · rintro ⟨w, rfl⟩
-    refine ⟨pointsMap B S hS P.1 a.hom w, ?_⟩
-    change (pointsMap B S hS X.1 f.hom ∘ pointsMap B S hS P.1 a.hom) w =
-      (pointsMap B S hS Y.1 g.hom ∘ pointsMap B S hS P.1 b.hom) w
+    refine ⟨pointsMap B S hS P.obj a.hom w, ?_⟩
+    change (pointsMap B S hS X.obj f.hom ∘ pointsMap B S hS P.obj a.hom) w =
+      (pointsMap B S hS Y.obj g.hom ∘ pointsMap B S hS P.obj b.hom) w
     rw [← pointsMap_comp, ← pointsMap_comp, ← ObjectProperty.FullSubcategory.comp_hom,
       ← ObjectProperty.FullSubcategory.comp_hom, sq.w]
 
@@ -91,15 +96,15 @@ ideal is the inverse-image ideal `q'⁻¹ℐ · 𝒪_{Y'}`.
 The hypotheses `hI` and `hzero` say that, along every morphism into `Y`, the inverse-image ideal
 of `ℐ` is quasi-coherent of finite type and its zero locus is the preimage of that of `ℐ`. -/
 theorem exists_baseChange {X X' : AlgebraicSpaces B S hS}
-    {hqc : IsQuasiCompactSpace B S hS X.1} {hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1}
+    {hqc : IsQuasiCompactSpace B S hS X.obj} {hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj}
     (sit : ResolutionPropertyDescentSituation B S hS hZ X hqc hqs)
     (q : X' ⟶ X) (hq : IsAffineHom B S hS q.hom)
-    (hqc' : IsQuasiCompactSpace B S hS X'.1) (hqs' : IsAbsolutelyQuasiSeparated B S hS hZ X'.1)
+    (hqc' : IsQuasiCompactSpace B S hS X'.obj) (hqs' : IsAbsolutelyQuasiSeparated B S hS hZ X'.obj)
     (hI : ∀ {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ sit.Y),
       IsFiniteTypeQuasicoherentIdeal B S hS Y' (pullbackIdealImage B S hS g sit.I))
     (hzero : ∀ {Y' : AlgebraicSpaces B S hS} (g : Y' ⟶ sit.Y),
       idealZeroLocus B S hS Y' (pullbackIdealImage B S hS g sit.I) =
-        pointsMap B S hS Y'.1 g.hom ⁻¹' idealZeroLocus B S hS sit.Y sit.I) :
+        pointsMap B S hS Y'.obj g.hom ⁻¹' idealZeroLocus B S hS sit.Y sit.I) :
     ∃ (sit' : ResolutionPropertyDescentSituation B S hS hZ X' hqc' hqs') (q' : sit'.Y ⟶ sit.Y),
       IsPullback q' (πHom B S hS hZ sit') (πHom B S hS hZ sit) q ∧
         sit'.I = pullbackIdealImage B S hS q' sit.I := by
@@ -109,7 +114,7 @@ theorem exists_baseChange {X X' : AlgebraicSpaces B S hS}
   let π' : Y' ⟶ X' := ObjectProperty.homMk (pullback.fst q.hom sit.π)
   let q' : Y' ⟶ sit.Y := ObjectProperty.homMk (pullback.snd q.hom sit.π)
   have sqYh : IsPullback π'.hom q'.hom q.hom sit.π := AlgebraicSpaces.isPullback_hom B S hS sqY
-  let j' : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W) ⟶ Y'.1 :=
+  let j' : yoneda.obj ((BigAffineFppf.inclusion B S hS).obj W) ⟶ Y'.obj :=
     pullback.lift p (yoneda.map r ≫ sit.j) (by
       rw [sqV.w, Category.assoc]
       exact congrArg (yoneda.map r ≫ ·) sit.comp_eq.symm)
@@ -160,7 +165,7 @@ theorem exists_baseChange {X X' : AlgebraicSpaces B S hS}
 section DirectImage
 
 variable {X : AlgebraicSpaces B S hS}
-    {hqc : IsQuasiCompactSpace B S hS X.1} {hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1}
+    {hqc : IsQuasiCompactSpace B S hS X.obj} {hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj}
     (sit : ResolutionPropertyDescentSituation B S hS hZ X hqc hqs)
 
 /-- The abelian structure on modules, pinned at the universes in use. -/
@@ -198,11 +203,11 @@ noncomputable local instance (priority := high) abelianStructureModules_situatio
   SheafOfModules.instAbelian.{u} _
 
 /-- The ideal `ℐ` of the situation, as an `𝒪_Y`-module. -/
-noncomputable abbrev idealModule : Modules.{u, u} B S hS sit.Y.1 sit.Y.2 :=
+noncomputable abbrev idealModule : Modules.{u, u} B S hS sit.Y.obj sit.Y.property :=
   sit.I.toSheafOfModules
 
 /-- The structure sheaf `𝒪_Y`, as an `𝒪_Y`-module. -/
-noncomputable abbrev unitModule : Modules.{u, u} B S hS sit.Y.1 sit.Y.2 :=
+noncomputable abbrev unitModule : Modules.{u, u} B S hS sit.Y.obj sit.Y.property :=
   SheafOfModules.unit _
 
 /-- The inclusion `ℐ ⟶ 𝒪_Y` of the ideal of the situation, as a morphism of `𝒪_Y`-modules. -/
@@ -287,9 +292,9 @@ private theorem exact_mk_iff_of_arrowIso {C : Type*} [Category C] [Limits.HasZer
 /-- **From a map onto `π_*ℐ` to an exact sequence `ℰ ⟶ 𝒜 ⟶ 𝒩`.**  Let `α` identify an arrow
 `c₀ : 𝒜 ⟶ 𝒩` with `π_*𝒪_Y ⟶ π_*(𝒪_Y/ℐ)`.  An epimorphism `ℰ ⟶ π_*ℐ` gives a map `ℰ ⟶ 𝒜` with
 which `c₀` is exact. -/
-theorem exists_exact_of_epi_idealDirectImage {A N : Modules.{u, u} B S hS X.1 X.2}
+theorem exists_exact_of_epi_idealDirectImage {A N : Modules.{u, u} B S hS X.obj X.property}
     (c₀ : A ⟶ N) (α : Arrow.mk c₀ ≅ Arrow.mk (quotientDirectImageMap hZ sit))
-    {E : Modules.{u, u} B S hS X.1 X.2} (e : E ⟶ idealDirectImage B S hS hZ sit) [Epi e] :
+    {E : Modules.{u, u} B S hS X.obj X.property} (e : E ⟶ idealDirectImage B S hS hZ sit) [Epi e] :
     ∃ (g : E ⟶ A) (w : g ≫ c₀ = 0), (ShortComplex.mk g c₀ w).Exact := by
   let m := idealDirectImageMap hZ sit
   let e' : E ⟶ (modulePushforward B S hS (πHom B S hS hZ sit)).obj (idealModule hZ sit) :=
@@ -314,9 +319,9 @@ theorem exists_exact_of_epi_idealDirectImage {A N : Modules.{u, u} B S hS X.1 X.
 /-- **From an exact sequence `ℰ ⟶ 𝒜 ⟶ 𝒩` to an epimorphism onto `π_*ℐ`.**  Let `α` identify an
 arrow `c₀ : 𝒜 ⟶ 𝒩` with `π_*𝒪_Y ⟶ π_*(𝒪_Y/ℐ)`.  A map `ℰ ⟶ 𝒜` with which `c₀` is exact gives an
 epimorphism `ℰ ⟶ π_*ℐ`. -/
-theorem exists_epi_idealDirectImage_of_exact {A N : Modules.{u, u} B S hS X.1 X.2}
+theorem exists_epi_idealDirectImage_of_exact {A N : Modules.{u, u} B S hS X.obj X.property}
     (c₀ : A ⟶ N) (α : Arrow.mk c₀ ≅ Arrow.mk (quotientDirectImageMap hZ sit))
-    {E : Modules.{u, u} B S hS X.1 X.2} (g : E ⟶ A) (w : g ≫ c₀ = 0)
+    {E : Modules.{u, u} B S hS X.obj X.property} (g : E ⟶ A) (w : g ≫ c₀ = 0)
     (hg : (ShortComplex.mk g c₀ w).Exact) :
     ∃ e : E ⟶ idealDirectImage B S hS hZ sit, Epi e := by
   let g' := g ≫ α.hom.left
@@ -363,7 +368,7 @@ theorem isFinitePresentationOnSite_quotientDirectImage
 `𝒪_Y ⟶ 𝒪_Y/ℐ` with `𝒪_{Y'} ⟶ 𝒪_{Y'}/ℐ'`, the inverse image along `q` of `π_*𝒪_Y ⟶ π_*(𝒪_Y/ℐ)`
 is identified with `π'_*𝒪_{Y'} ⟶ π'_*(𝒪_{Y'}/ℐ')`. -/
 theorem nonempty_arrowIso_quotientDirectImageMap_baseChange {X' : AlgebraicSpaces B S hS}
-    {hqc' : IsQuasiCompactSpace B S hS X'.1} {hqs' : IsAbsolutelyQuasiSeparated B S hS hZ X'.1}
+    {hqc' : IsQuasiCompactSpace B S hS X'.obj} {hqs' : IsAbsolutelyQuasiSeparated B S hS hZ X'.obj}
     (sit' : ResolutionPropertyDescentSituation B S hS hZ X' hqc' hqs') (q : X' ⟶ X)
     (q' : sit'.Y ⟶ sit.Y) (sq : IsPullback q' (πHom B S hS hZ sit') (πHom B S hS hZ sit) q)
     (β : Arrow.mk ((modulePullback B S hS q').map (cokernel.π (idealIncl hZ sit))) ≅
@@ -391,7 +396,7 @@ end DirectImage
 section BaseChangeIso
 
 variable {X : AlgebraicSpaces B S hS}
-    {hqc : IsQuasiCompactSpace B S hS X.1} {hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1}
+    {hqc : IsQuasiCompactSpace B S hS X.obj} {hqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj}
     (sit : ResolutionPropertyDescentSituation B S hS hZ X hqc hqs)
 
 /-- **The base change of the situation, with the comparison of `π_*𝒪_Y ⟶ π_*(𝒪_Y/ℐ)`.**  Along
@@ -401,7 +406,7 @@ and the inverse image along `q` of `π_*𝒪_Y ⟶ π_*(𝒪_Y/ℐ)` is identifi
 `π'_*𝒪_{Y'} ⟶ π'_*(𝒪_{Y'}/ℐ')`.  If `π_*𝒪_Y` is of finite presentation, so is `π'_*𝒪_{Y'}`. -/
 theorem exists_baseChange_arrowIso {X' : AlgebraicSpaces B S hS} (q : X' ⟶ X)
     (hq : IsAffineHom B S hS q.hom)
-    (hqc' : IsQuasiCompactSpace B S hS X'.1) (hqs' : IsAbsolutelyQuasiSeparated B S hS hZ X'.1)
+    (hqc' : IsQuasiCompactSpace B S hS X'.obj) (hqs' : IsAbsolutelyQuasiSeparated B S hS hZ X'.obj)
     (hfp : (pushforwardStructureModule B S hS (πHom B S hS hZ sit)).IsFinitePresentationOnSite) :
     ∃ sit' : ResolutionPropertyDescentSituation B S hS hZ X' hqc' hqs',
       (pushforwardStructureModule B S hS (πHom B S hS hZ sit')).IsFinitePresentationOnSite ∧

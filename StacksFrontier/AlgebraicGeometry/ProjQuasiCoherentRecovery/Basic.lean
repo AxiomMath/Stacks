@@ -144,8 +144,7 @@ namespace Stacks.AlgebraicGeometry.ProjQuasiCoherentRecovery
 
 universe u w
 
-attribute [local instance_reducible] ProjectiveSpectrum.top TopCat.Sheaf
-attribute [local implicit_reducible] sheafCompose PresheafOfModules.presheaf
+attribute [local implicit_reducible] PresheafOfModules.presheaf
   SheafOfModules.toSheaf
 
 section Globalization

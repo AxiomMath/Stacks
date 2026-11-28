@@ -111,6 +111,6 @@ theorem K0toK0'_field_bijective_and_isoZ (k : Type u) [Field k] :
   · obtain ⟨p, ⟨ep⟩⟩ := K0OfProjGen.exists_gen_of_iso (R := k) M
     rw [K0OfProjGen.mkM_eq_mk_of_iso M ep, K0OfProjGen.rankEquiv,
       AddEquiv.ofBijective_apply, rankHomK0, AddMonoidHom.comp_apply]
-    change rankHom k (K0PrimeOfFinPres.mk k p.1) = _
+    change rankHom k (K0PrimeOfFinPres.mk k p.val) = _
     rw [rankHom_mk, K0'Gen.rankZ, ← ep.finrank_eq]
     rfl

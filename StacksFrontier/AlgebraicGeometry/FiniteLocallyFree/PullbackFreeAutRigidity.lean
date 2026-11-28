@@ -112,7 +112,7 @@ theorem bijective_pullback_map_free (he : Function.Bijective e.appTop) (I L : Ty
     convert hentry.comp (Equiv.bijective (Stacks.SheafOfModules.freeHomMatrixEquiv
       (R := Z.ringCatSheaf) (isTerminalTop (α := Z.Opens)) I L)) using 1
     · rfl
-    · exact heq_of_eq (funext hmat)
+    · exact funext hmat
   -- conjugating back by the free identifications
   have heq : (fun g : SheafOfModules.free (R := Z.ringCatSheaf) I ⟶
         SheafOfModules.free (R := Z.ringCatSheaf) L => (Scheme.Modules.pullback e).map g) =

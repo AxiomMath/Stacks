@@ -304,7 +304,7 @@ theorem injective_toMeromorphicSectionStalk (L : X.Modules)
   exact @isSMulRegular_of_invertible ↑(X.sheaf.presheaf.stalk x)
     ↑((Stacks.ModuleStalk.presheafOn (O := X.sheaf.presheaf) L.val).stalk x) _ _ _
     (Stacks.ModuleStalk.moduleStalk L.val x) hinv _
-    (Stacks.Divisors.regularGerms_le_nonZeroDivisors X.sheaf x c.2)
+    (Stacks.Divisors.regularGerms_le_nonZeroDivisors X.sheaf x c.property)
 
 /-! ### The canonical meromorphic image of an ordinary section -/
 

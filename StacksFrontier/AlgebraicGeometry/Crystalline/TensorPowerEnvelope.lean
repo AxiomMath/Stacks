@@ -383,7 +383,7 @@ private theorem DividedPowerEnvelope.homEquiv_symm_comp_algebraMap
     (hφ : J.map φ ≤ C.ideal)
     (h : IdealPair.Hom.comp (IdealPair.Hom.ofRingHom φ hφ) (IdealPair.Hom.ofRingHom f hJ) =
       IdealPair.Hom.ofDPMorphism a) :
-    ((D.homEquiv C a).symm ⟨_, h⟩).1.toRingHom.comp D.algebraMap.toRingHom = φ := by
+    ((D.homEquiv C a).symm ⟨_, h⟩).val.toRingHom.comp D.algebraMap.toRingHom = φ := by
   have hr := congrArg IdealPair.Hom.toRingHom
     ((congrArg Subtype.val ((D.homEquiv C a).apply_symm_apply ⟨_, h⟩)).symm.trans
       (D.homEquiv_apply C a _))
@@ -425,7 +425,7 @@ private theorem dividedPowerEnvelopeMapOfPresentationEquiv
     change (E.algebraMap.toRingHom.comp e.toRingHom).comp f = E.structureMap.toRingHom
     rw [RingHom.comp_assoc, he, E.algebraMap_comp]
   let data := (D.homEquiv E.object E.structureMap).symm ⟨pair, hover⟩
-  exact ⟨data.1, data.2, D.homEquiv_symm_comp_algebraMap E.object E.structureMap _ _ hover⟩
+  exact ⟨data.val, data.property, D.homEquiv_symm_comp_algebraMap E.object E.structureMap _ _ hover⟩
 
 /-- **Two divided power envelopes of corresponding ideals under an isomorphism of presentations
 are isomorphic as divided power rings.**
@@ -545,8 +545,8 @@ private theorem DividedPowerEnvelope.exists_dpMorphism_toDividedPowerPolynomial
     change MvPolynomial.eval₂Hom _ _ (MvPolynomial.C (f a)) = coeff (D.structureMap a)
     rw [MvPolynomial.eval₂Hom_C]
     exact congrArg (fun g : A →+* D.object.carrier => coeff (g a)) D.algebraMap_comp
-  exact ⟨((E.homEquiv Pdp (coeff.comp D.structureMap)).symm ⟨_, hbase⟩).1,
-    ((E.homEquiv Pdp (coeff.comp D.structureMap)).symm ⟨_, hbase⟩).2,
+  exact ⟨((E.homEquiv Pdp (coeff.comp D.structureMap)).symm ⟨_, hbase⟩).val,
+    ((E.homEquiv Pdp (coeff.comp D.structureMap)).symm ⟨_, hbase⟩).property,
     E.homEquiv_symm_comp_algebraMap Pdp (coeff.comp D.structureMap) _ _ hbase⟩
 
 /-- The divided power morphism from the divided power polynomial algebra over the envelope of
@@ -581,8 +581,8 @@ private theorem DividedPowerEnvelope.exists_dpMorphism_ofDividedPowerPolynomial
         Ideal.mem_sup_right (Ideal.subset_span ⟨i, rfl⟩)))
   let d := (D.homEquiv E.object E.structureMap).symm ⟨_, hover⟩
   obtain ⟨p, hp, hpX⟩ := (existsUnique_dPMorphism_from_setIndexedDividedPowerPolynomial
-    D.object W E.object d.1 fun i => ⟨_, hX i⟩).exists
-  refine ⟨p, by rw [hp]; exact d.2, ?_, hpX⟩
+    D.object W E.object d.val fun i => ⟨_, hX i⟩).exists
+  refine ⟨p, by rw [hp]; exact d.property, ?_, hpX⟩
   rw [hp]
   exact D.homEquiv_symm_comp_algebraMap _ _ _ _ hover
 
@@ -794,7 +794,7 @@ private noncomputable def tensorEnvelopeDifferenceEquivData (n : ℕ) :
 
 private theorem tensorEnvelopeDifferenceEquivData_algebraMap (n : ℕ)
     (y : MvPolynomial (Fin (n + 1) × ι) s.A) :
-    (tensorEnvelopeDifferenceEquivData s f n).1
+    (tensorEnvelopeDifferenceEquivData s f n).val
         ((polynomialDividedPowerEnvelope s
           (tensorPowerPresentation s f n)).algebraMap.toRingHom y) =
       (differenceEnvelope s f n).algebraMap.toRingHom (tensorDifferenceCoordinates s n y) :=
@@ -804,7 +804,7 @@ private noncomputable def tensorEnvelopeDifferenceEquiv (n : ℕ) :
     (polynomialDividedPowerEnvelope s
       (tensorPowerPresentation s f n)).object.carrier ≃+*
       (differenceEnvelope s f n).object.carrier :=
-  (tensorEnvelopeDifferenceEquivData s f n).1
+  (tensorEnvelopeDifferenceEquivData s f n).val
 
 private noncomputable def tensorEnvelopeDividedPowerEquiv (n : ℕ) :
     (polynomialDividedPowerEnvelope s
@@ -838,7 +838,7 @@ private theorem tensorEnvelopeDividedPowerEquiv_coprojection (n : ℕ)
           (polynomialDividedPowerEnvelope s f).object (ι × Fin n))
         ((polynomialDividedPowerEnvelope s f).algebraMap.toRingHom x) := by
   change dividedPowerPolynomialIndexEquiv (ι := ι) n (polynomialDividedPowerEnvelope s f).object
-    (addVariablesEquiv s f n ((tensorEnvelopeDifferenceEquivData s f n).1 _)) = _
+    (addVariablesEquiv s f n ((tensorEnvelopeDifferenceEquivData s f n).val _)) = _
   rw [tensorEnvelopeDifferenceEquivData_algebraMap, tensorDifferenceCoordinates_coprojection,
     (addVariablesEquiv_spec s f n).2.2.1]
   exact AlgEquiv.commutes _ _
@@ -850,7 +850,7 @@ private theorem tensorEnvelopeDividedPowerEquiv_coprojectionDifference (n : ℕ)
       dividedPowerPolynomialVariable
         (polynomialDividedPowerEnvelope s f).object q := by
   change dividedPowerPolynomialIndexEquiv (ι := ι) n (polynomialDividedPowerEnvelope s f).object
-    (addVariablesEquiv s f n ((tensorEnvelopeDifferenceEquivData s f n).1 _)) = _
+    (addVariablesEquiv s f n ((tensorEnvelopeDifferenceEquivData s f n).val _)) = _
   rw [tensorEnvelopeDifferenceEquivData_algebraMap,
     tensorDifferenceCoordinates_coprojectionDifference, (addVariablesEquiv_spec s f n).2.2.2]
   change DividedPowerAlgebra.map _
@@ -1405,7 +1405,7 @@ rings over `A`, by `Crystalline.tensorEnvelopeDPEquiv_isDPMorphism`,
     (polynomialDividedPowerEnvelope s (tensorPowerPresentation s f n)).object.carrier ≃+*
       setIndexedDividedPowerPolynomialAlgebra
         (polynomialDividedPowerEnvelope s f).object (ι × Fin n) :=
-  ((tensorEnvelopeDifferenceEquivData s f n).1.trans (addVariablesEquiv s f n)).trans
+  ((tensorEnvelopeDifferenceEquivData s f n).val.trans (addVariablesEquiv s f n)).trans
     (setIndexedDividedPowerPolynomialReindexEquiv
       (polynomialDividedPowerEnvelope s f).object
       (Equiv.ulift (α := ι × Fin n)))
@@ -1415,7 +1415,7 @@ private theorem tensorEnvelopeDPEquiv_apply (n : ℕ)
     tensorEnvelopeDPEquiv s f n y =
       setIndexedDividedPowerPolynomialReindexEquiv
         (polynomialDividedPowerEnvelope s f).object (Equiv.ulift (α := ι × Fin n))
-        (addVariablesEquiv s f n ((tensorEnvelopeDifferenceEquivData s f n).1 y)) :=
+        (addVariablesEquiv s f n ((tensorEnvelopeDifferenceEquivData s f n).val y)) :=
   rfl
 
 /-- **The identification of the envelope of `J(n)` is a divided power morphism.** -/
@@ -1475,7 +1475,7 @@ public theorem tensorEnvelopeDPEquiv_structureMap (n : ℕ) (a : s.A) :
     (differenceEnvelope s f n).algebraMap_comp
   have hbase₀ := congrArg (fun g : s.A →+* _ => g a)
     (polynomialDividedPowerEnvelope s f).algebraMap_comp
-  rw [tensorEnvelopeDPEquiv_apply, show (tensorEnvelopeDifferenceEquivData s f n).1
+  rw [tensorEnvelopeDPEquiv_apply, show (tensorEnvelopeDifferenceEquivData s f n).val
         ((polynomialDividedPowerEnvelope s
           (tensorPowerPresentation s f n)).structureMap.toRingHom a) =
       (differenceEnvelope s f n).algebraMap.toRingHom
@@ -1529,7 +1529,7 @@ public noncomputable def coprojectionEnvelopeMap (n : ℕ) :
       (polynomialDividedPowerEnvelope s (tensorPowerPresentation s f n)).object.dividedPowers :=
   (polynomialEnvelopeMap s f (tensorPowerPresentation s f n)
     (mvPolynomialCoprojection s.A (0 : Fin (n + 1)))
-    (tensorPowerPresentation_comp_coprojection s f 0)).1
+    (tensorPowerPresentation_comp_coprojection s f 0)).val
 
 /-- The map of envelopes induced by the coprojection is the coprojection on the image of `P`. -/
 public theorem coprojectionEnvelopeMap_algebraMap (n : ℕ) (x : MvPolynomial ι s.A) :
@@ -1597,7 +1597,7 @@ public theorem tensorEnvelopeDPEquiv_coprojectionEnvelopeMap (n : ℕ)
     apply polynomialEnvelopeMap_ext s f (tensorPowerPresentation s f n)
     · exact (polynomialEnvelopeMap s f (tensorPowerPresentation s f n)
         (mvPolynomialCoprojection s.A (0 : Fin (n + 1)))
-        (tensorPowerPresentation_comp_coprojection s f 0)).2
+        (tensorPowerPresentation_comp_coprojection s f 0)).property
     · ext a
       change b ((polynomialDividedPowerEnvelope s f).structureMap.toRingHom a) =
         (polynomialDividedPowerEnvelope s (tensorPowerPresentation s f n)).structureMap.toRingHom a

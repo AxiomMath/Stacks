@@ -152,10 +152,14 @@ that the sheaves at the levels are arbitrary — in particular nonzero, and in p
 injective — while the transitions are not invertible. See the module docstring. -/
 def zeroTransitionSystem
     (A : ∀ i : Iᵒᵖ, Sheaf (smallEtaleTopology (D.obj i)) AddCommGrpCat.{u + 1}) :
-    EtaleSheafSystem D AddCommGrpCat.{u + 1} where
-  obj := A
-  map _ := 0
-  map_comp _ _ := by simp
+    haveI (i : Iᵒᵖ) : HasSheafify (smallEtaleTopology (D.obj i)) AddCommGrpCat.{u + 1} :=
+      CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal _
+    EtaleSheafSystem D AddCommGrpCat.{u + 1} :=
+  haveI (i : Iᵒᵖ) : HasSheafify (smallEtaleTopology (D.obj i)) AddCommGrpCat.{u + 1} :=
+    CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal _
+  { obj := A
+    map _ := 0
+    map_comp _ _ := by simp }
 
 omit [∀ i : Iᵒᵖ, HasSheafify (smallEtaleTopology (D.obj i)) AddCommGrpCat.{u + 1}] in
 /-- The sheaf of `zeroTransitionSystem A` at the level `i` is `A i`. -/

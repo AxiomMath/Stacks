@@ -123,7 +123,7 @@ private lemma derivedBaseChange_iso
     Tg.functor Th.functor Tg.comparison Th.comparison
   let cmp := (RingTheory.TorIndependence.derivedBaseChangeComparison.{u, u, u, u, v,
       max u v + 1, max u v + 1, max u v + 1, max u v + 1} f g h i sq
-    Tg.functor Th.functor Tg.comparison Th.comparison).2.1
+    Tg.functor Th.functor Tg.comparison Th.comparison).2.val
   have : IsIso cmp := hcomp
   exact ⟨(asIso (cmp.app K)).symm⟩
 
@@ -261,10 +261,10 @@ private lemma isIso_comparison_app_of_torIndependent
   let : (ModuleCat.extendScalars.{u, u, max u v} (algebraMap R S)).IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{max u v, u, u} _).isLeftAdjoint
   let : (ModuleCat.extendScalars.{u, u, max u v} (algebraMap A B)).Additive :=
-    CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+    CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
       (by change PreservesFiniteColimits _; infer_instance)
   let : (ModuleCat.extendScalars.{u, u, max u v} (algebraMap R S)).Additive :=
-    CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+    CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
       (by change PreservesFiniteColimits _; infer_instance)
   let sq : (algebraMap A B).comp (algebraMap R A) =
       (algebraMap S B).comp (algebraMap R S) :=
@@ -272,16 +272,16 @@ private lemma isIso_comparison_app_of_torIndependent
   let τ := RingTheory.TorIndependence.derivedBaseChangeComparison
     (algebraMap R A) (algebraMap R S) (algebraMap A B) (algebraMap S B) sq
     LR LA αR αA
-  have : IsIso τ.2.1 :=
+  have : IsIso τ.2.val :=
     RingTheory.TorIndependence.derivedBaseChangeComparison_isIso_of_torIndependent
       hTor LR LA αR αA
   let : Algebra.IsPushout R S A B := Algebra.IsPushout.symm inferInstance
-  have : ∀ M, IsIso (τ.1.app M) := fun M ↦ isIso_pushoutComparison_app τ.1 τ.2.2.1 M
+  have : ∀ M, IsIso (τ.1.app M) := fun M ↦ isIso_pushoutComparison_app τ.1 τ.2.property.1 M
   have : IsIso τ.1 := NatIso.isIso_of_isIso_app τ.1
   have : IsIso ((NatTrans.mapHomologicalComplex τ.1 (ComplexShape.up ℤ)).app X) := by
     change IsIso ((NatIso.mapHomologicalComplex (asIso τ.1) (ComplexShape.up ℤ)).hom.app X)
     infer_instance
-  have hh := congrArg (fun η ↦ η.app X) τ.2.2.2
+  have hh := congrArg (fun η ↦ η.app X) τ.2.property.2
   dsimp only [Functor.whiskerLeft_app, NatTrans.comp_app, Functor.associator_hom_app,
     Functor.associator_inv_app, Functor.whiskerRight_app] at hh
   simp only [Category.id_comp] at hh

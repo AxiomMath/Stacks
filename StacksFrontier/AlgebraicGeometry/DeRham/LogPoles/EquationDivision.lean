@@ -54,7 +54,7 @@ theorem exists_of_local
     (huniq : ∀ {W : Opens X} (s s' : N.obj (op W)), W ≤ V → Q W s → Q W s' → s = s')
     (hex : ∀ x ∈ V, ∃ W : Opens X, W ≤ V ∧ x ∈ W ∧ ∃ s, Q W s) :
     ∃ s : N.obj (op V), ∀ x ∈ V, ∃ (W : Opens X) (hW : W ≤ V), x ∈ W ∧ Q W (N.resLE hW s) := by
-  choose W hWV hxW s hs using fun x : V => hex x.1 x.2
+  choose W hWV hxW s hs using fun x : V => hex x.val x.property
   have hcov : V ≤ ⨆ x, W x := fun y hy => Opens.mem_iSup.2 ⟨⟨y, hy⟩, hxW ⟨y, hy⟩⟩
   obtain ⟨g, hg, -⟩ := existsUnique_gluing_of_isSheafPresheaf hN W hWV hcov s fun k l =>
     huniq _ _ (inf_le_left.trans (hWV k)) (hres inf_le_left _ (hWV k) (hs k))

@@ -98,9 +98,9 @@ noncomputable def genericStalkSpec : BigFppfOver B S hS := by
   let R := T.presheaf.stalk z
   have hR : B.Contains (Spec R) := by
     have hcard : Cardinal.mk R ≤ T.size := by
-      let I : Type u := {V : T.affineOpens // z ∈ V.1}
-      let g : (i : I) × T.presheaf.obj (Opposite.op i.1.1) → R :=
-        fun i => (ConcreteCategory.hom (T.presheaf.germ i.1.1 z i.1.2)) i.2
+      let I : Type u := {V : T.affineOpens // z ∈ V.val}
+      let g : (i : I) × T.presheaf.obj (Opposite.op i.val.val) → R :=
+        fun i => (ConcreteCategory.hom (T.presheaf.germ i.1.val z i.1.property)) i.2
       have hg : Function.Surjective g := by
         intro r
         obtain ⟨V, hzV, hV, s, hs⟩ :=
@@ -108,16 +108,16 @@ noncomputable def genericStalkSpec : BigFppfOver B S hS := by
             T.isBasis_affineOpens T.presheaf z r
         exact ⟨⟨⟨⟨V, hV⟩, hzV⟩, s⟩, hs⟩
       calc
-        Cardinal.mk R ≤ Cardinal.mk ((i : I) × T.presheaf.obj (Opposite.op i.1.1)) :=
+        Cardinal.mk R ≤ Cardinal.mk ((i : I) × T.presheaf.obj (Opposite.op i.val.val)) :=
           Cardinal.mk_le_of_surjective hg
-        _ = Cardinal.sum (fun i : I => Cardinal.mk (T.presheaf.obj (Opposite.op i.1.1))) :=
+        _ = Cardinal.sum (fun i : I => Cardinal.mk (T.presheaf.obj (Opposite.op i.val.val))) :=
           Cardinal.mk_sigma _
         _ ≤ Cardinal.mk I * ⨆ i : I,
-            Cardinal.mk (T.presheaf.obj (Opposite.op i.1.1)) :=
+            Cardinal.mk (T.presheaf.obj (Opposite.op i.val.val)) :=
           Cardinal.sum_le_mk_mul_iSup _
         _ ≤ T.size * T.size :=
           mul_le_mul ((Cardinal.mk_subtype_le _).trans T.mk_affineOpens_le_size)
-            (ciSup_le' fun i => T.mk_sections_le_size i.1) (by positivity) (by positivity)
+            (ciSup_le' fun i => T.mk_sections_le_size i.val) (by positivity) (by positivity)
         _ = T.size := by rw [Cardinal.mul_eq_self T.aleph0_le_size]
     exact Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff
       B.cutoff_isStrongPrelimit R U.left.property
@@ -242,13 +242,12 @@ private theorem exists_genericPoint_specializes_of_isDecent
       η ∈ genericPoints (points B S hS X) ∧ η ⤳ x := by
   let : TopologicalSpace (points B S hS X) := pointTopology B S hS X
   have : QuasiSober (points B S hS X) :=
-    (stacksSober_iff_t0_and_quasiSober.mp
-      (stacksSober_points_of_isDecentSpace B S hS hX hdecentX)).2
+    quasiSober_points_of_isDecentSpace B S hS hX hdecentX
   obtain ⟨Z, hZ, hxZ⟩ :=
     exists_mem_irreducibleComponents_subset_of_isIrreducible (closure {x})
       isIrreducible_singleton.closure
   let η : genericPoints (points B S hS X) := genericPoints.ofComponent ⟨Z, hZ⟩
-  refine ⟨η.1, η.2, ?_⟩
+  refine ⟨η.val, η.property, ?_⟩
   rw [specializes_iff_mem_closure, (genericPoints.isGenericPoint_ofComponent ⟨Z, hZ⟩).def]
   exact hxZ (subset_closure (Set.mem_singleton x))
 
@@ -273,8 +272,7 @@ private theorem exists_genericPoint_preimage_specializes
   let := pointTopology B S hS X
   let := pointTopology B S hS Y
   have : T0Space (points B S hS Y) :=
-    (stacksSober_iff_t0_and_quasiSober.mp
-      (stacksSober_points_of_isDecentSpace B S hS hY hdecentY)).1
+    t0Space_points_of_isDecentSpace B S hS hY hdecentY
   obtain ⟨η, hη, hηx⟩ :=
     exists_genericPoint_specializes_of_isDecent B S hS hX hdecentX x
   refine ⟨η, hη, ?_, hηx⟩
@@ -695,8 +693,7 @@ private theorem pointsMap_fromGenericStalk
     pointsMap B S hS _ (fromGenericStalk B S hS hY hdenseY hfiniteY y hy) p = y := by
   let := pointTopology B S hS Y
   have : T0Space (points B S hS Y) :=
-    (stacksSober_iff_t0_and_quasiSober.mp
-      (stacksSober_points_of_isDecentSpace B S hS hY hdecentY)).1
+    t0Space_points_of_isDecentSpace B S hS hY hdecentY
   let T := BigFppfOver.toScheme B S hS
   let d := schematicGenericChart B S hS hY hdenseY hfiniteY y hy
   let A := genericStalkSpec B S hS hY hdenseY hfiniteY y hy

@@ -255,7 +255,7 @@ theorem lift_hom_ext (ψ : Twisting f (situationAlgebra A) 1 L) {W Y : Scheme.{u
   have : Epi ((ψ.pullback ((O p).ι ≫ q)).app ((p.deg + 1 : ℕ) : ℤ)) := by
     refine epi_pullback_app_of_preimage_eq_top ψ _ p ?_
     rw [Scheme.Hom.comp_preimage]
-    exact top_unique fun y _ => y.2
+    exact top_unique fun y _ => y.property
   exact h (O p) (p.deg + 1) (Nat.succ_pos p.deg)
 
 end General

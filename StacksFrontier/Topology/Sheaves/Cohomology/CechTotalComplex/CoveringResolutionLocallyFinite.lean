@@ -98,6 +98,7 @@ theorem isLocallyFinitelyNonzero_coveringFactor (hlf : LocallyFinite fun i => (U
 the covering complex: its component at `s` is the identity and its other components are zero. -/
 abbrev coveringTermInj (F : SheafOfModules.{w} R) (p : ℕ) (s : Fin (p + 1) → ι) :
     coveringFactor.{u, v, w, t} X R U F p s ⟶ ((coveringComplex.{u, v, w, t} X R U).obj F).X p :=
+  haveI := hasProducts_enlarged.{u, v, w, t} X R
   Stacks.SheafOfModules.LocallyFiniteProduct.deltaInj R (coveringFactor.{u, v, w, t} X R U F p)
     (Stacks.CategoryTheory.CechComplex.π U (infPushforwardOpens.{u, v, w, t} X R F) p)
     (Stacks.CategoryTheory.CechComplex.isLimitFan U (infPushforwardOpens.{u, v, w, t} X R F) p) s
@@ -116,6 +117,7 @@ def isColimitCoveringTermCofan (_hU : ⨆ i, U i = ⊤) (hlf : LocallyFinite fun
     IsColimit (Cofan.mk (((coveringComplex.{u, v, w, t} X R U).obj F).X p)
       (coveringTermInj.{u, v, w, t} X R U F p)) :=
   let _ := wEqualsLocallyBijective_opens.{u, max v w t} X
+  haveI := hasProducts_enlarged.{u, v, w, t} X R
   Stacks.SheafOfModules.LocallyFiniteProduct.isColimitCofanDeltaInj R
     (coveringFactor.{u, v, w, t} X R U F p) _
     (Stacks.CategoryTheory.CechComplex.isLimitFan U (infPushforwardOpens.{u, v, w, t} X R F) p)

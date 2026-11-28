@@ -173,7 +173,7 @@ theorem IsHCoveringOver.pullback_of_isOpenImmersion {X : Over S} {ι : Type v} {
     (isHCovering_pullback_of_forall_exists_isAffineOpen hf g.left fun U' hU' ↦
       ⟨g.left ''ᵁ U', hU'.image_of_isOpenImmersion g.left, by
         rintro _ ⟨z, rfl⟩
-        exact ⟨z.1, z.2, rfl⟩⟩)
+        exact ⟨z.val, z.property, rfl⟩⟩)
 
 /-- **Stacks 0ETY part (3) over an affine object of `Sch/S`.** The base change of an h covering of
 an affine object of `Sch/S` along an arbitrary morphism is an h covering. -/
@@ -418,7 +418,7 @@ theorem isHSheaf_of_isStandardAffineHSheaf {G : (Over S)ᵒᵖ ⥤ Type w}
   have hr : Set.range (⇑(overOpenι (Yc i) ((f i).left ⁻¹ᵁ V k) ≫ f i).left)
       ⊆ ((V k : X.left.Opens) : Set X.left) := by
     rintro _ ⟨y, rfl⟩
-    exact y.2
+    exact y.property
   have hlift := liftOverOpen_comp_overOpenι (overOpenι (Yc i) ((f i).left ⁻¹ᵁ V k) ≫ f i) (V k) hr
   rw [map_map_apply, ← hlift, ← map_map_apply, hts k,
     htt k _ _ i (overOpenι (Yc i) ((f i).left ⁻¹ᵁ V k)) hlift]
@@ -554,7 +554,7 @@ theorem isStandardAffineHSheaf_extension
   have hcE : IsLimit cE := isLimitWhiskerIciIncl l.unop (Cone.mk V π₀) hπ₀
   have hPE : ∀ m, lfpPart P (E.obj m) := fun m ↦ (D.obj _).property
   have haffE : ∀ m, IsAffine (E.obj m).left := fun m ↦ haffD _
-  have hgUE : ∀ m, g₀ ((iciIncl l.unop).op.obj m) ≫ U.1.ι = (E.obj m).hom := fun m ↦ hgUD _
+  have hgUE : ∀ m, g₀ ((iciIncl l.unop).op.obj m) ≫ U.val.ι = (E.obj m).hom := fun m ↦ hgUD _
   have hgfpE : ∀ m, FinitePresentation (g₀ ((iciIncl l.unop).op.obj m)) := fun m ↦ hgfpD _
   have hbotaff : IsAffine (E.obj (op (⊥ : M))).left := haffE _
   -- the descended covering, read in `Sch/S` over the least stage

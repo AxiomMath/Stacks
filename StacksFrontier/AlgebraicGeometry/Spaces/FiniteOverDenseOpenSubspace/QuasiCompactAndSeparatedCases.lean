@@ -27,8 +27,6 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] pointTopology
 attribute [local instance] CategoryTheory.MorphismProperty.relative_isStableUnderBaseChange
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site needs the larger budget
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_QuasiCompactAndSeparatedCases :
@@ -39,8 +37,6 @@ local instance (priority := high) hasPullback_presheaf_QuasiCompactAndSeparatedC
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasProducts` of presheaves on the big fppf site needs the larger budget
 /-- Small products of presheaves on the big fppf site (needed by `simp` side goals; instance
 search times out without this shortcut). -/
 local instance (priority := high) hasProducts_presheaf_QuasiCompactAndSeparatedCases :
@@ -69,12 +65,12 @@ private lemma exists_dense_open_subspace_containing_zero_points
   let I := {y : points B S hS Y |
     localRingDimension B S hS y = 0}
   let V₀ : I → {W : Subfunctor Y // IsOpenSubspace B S hS W} :=
-    fun y => ⟨(hnear y.1 y.2).choose, (hnear y.1 y.2).choose_spec.1⟩
+    fun y => ⟨(hnear y.val y.property).choose, (hnear y.val y.property).choose_spec.1⟩
   let O : TopologicalSpace.Opens (points B S hS Y) :=
     ⨆ y : I, e (V₀ y)
   let Vdata := e.symm O
-  let V : Subfunctor Y := Vdata.1
-  have hV : IsOpenSubspace B S hS V := Vdata.2
+  let V : Subfunctor Y := Vdata.val
+  have hV : IsOpenSubspace B S hS V := Vdata.property
   have hEv : e Vdata = O := by
     change e (e.symm O) = O
     exact e.apply_symm_apply O
@@ -89,7 +85,7 @@ private lemma exists_dense_open_subspace_containing_zero_points
     intro y hy
     let i : I := ⟨y, hy⟩
     have hyi : y ∈ (e (V₀ i) : Set (points B S hS Y)) := by
-      change y ∈ (e (V₀ i)).1
+      change y ∈ (e (V₀ i)).carrier
       rw [openSubspacesOrderIso_apply
         B S hS Y hY (V₀ i)]
       exact (hnear y hy).choose_spec.2
@@ -151,7 +147,7 @@ private theorem openSubspace_eq_top_of_closed_range_points
   let topData : {W : Subfunctor F // IsOpenSubspace B S hS W} :=
     ⟨⊤, top_isOpenSubspace B S hS hF⟩
   have htoprange : Set.range
-      (pointsMap B S hS topData.1.toFunctor topData.1.ι) = Set.univ := by
+      (pointsMap B S hS topData.val.toFunctor topData.val.ι) = Set.univ := by
     apply Set.eq_univ_of_forall
     intro x
     let eTop := topSubfunctorIso' (X := F)
@@ -162,7 +158,7 @@ private theorem openSubspace_eq_top_of_closed_range_points
     simpa [topData, eTop, topSubfunctorIso'] using hcomp.symm
   have htop : e Udata = e topData := by
     ext x
-    change x ∈ (e Udata).1 ↔ x ∈ (e topData).1
+    change x ∈ (e Udata).carrier ↔ x ∈ (e topData).carrier
     rw [openSubspacesOrderIso_apply
       B S hS F hF Udata,
       openSubspacesOrderIso_apply
@@ -510,7 +506,7 @@ private theorem exists_affine_open_neighborhood_of_representable
   obtain ⟨A, hA, hzA, _⟩ := exists_isAffineOpen_mem_and_subset
     (X := Q.obj T) (U := ⊤) (x := z) trivial
   have hAcontains : B.Contains A.toScheme :=
-    (Scheme.size_coe_opens_le (Q.obj T) A).trans_lt T.left.2
+    (Scheme.size_coe_opens_le (Q.obj T) A).trans_lt T.left.property
   let kScheme : B.inclusion.obj (B.obj hAcontains) ⟶ B.inclusion.obj T.left := A.ι
   let k₀ : B.obj hAcontains ⟶ T.left := B.inclusion.preimage kScheme
   let U : BigFppfOver B S hS := Over.mk (k₀ ≫ T.hom)
@@ -677,8 +673,7 @@ theorem zeroPoint_mem_dense_open
   let := pointTopology B S hS Y
   let := t0Space_points_of_isDecentSpace B S hS hY hYdecent
   let : QuasiSober (points B S hS Y) :=
-    (stacksSober_iff_t0_and_quasiSober.mp
-      (stacksSober_points_of_isDecentSpace B S hS hY hYdecent)).2
+    quasiSober_points_of_isDecentSpace B S hS hY hYdecent
   apply genericPoint_mem_dense_open_of_finite
     (genericPoints_finite_of_zero_finite B S hS hY hYdecent hYzero) hV.2
   · rw [← openSubspacesOrderIso_apply B S hS Y hY ⟨V, hV.1⟩]

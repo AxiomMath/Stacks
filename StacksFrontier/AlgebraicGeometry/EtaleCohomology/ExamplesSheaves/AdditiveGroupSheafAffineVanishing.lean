@@ -61,7 +61,8 @@ can be sheafified: this is the localized fppf site of the underlying scheme of `
 localization of the site's topology. -/
 theorem hasSheafify_topology_over (X : B.Schemes) :
     HasSheafify (B.topology.over X) AddCommGrpCat.{u} :=
-  inferInstanceAs (HasSheafify (BigFppfOver.topology B (B.inclusion.obj X) X.2) AddCommGrpCat.{u})
+  inferInstanceAs (HasSheafify (BigFppfOver.topology B (B.inclusion.obj X) X.property)
+      AddCommGrpCat.{u})
 
 attribute [local instance] hasSheafify_topology_over
 
@@ -122,13 +123,15 @@ theorem isZero_H'_sheafPushforwardContinuous_of_isAffine {S : Scheme.{u}} (hS : 
     refine Stacks.Cohomology.HigherDirectImageOnACover.isZero_rightDerived_pushforward_of_presieve
       v j G (fun V => ?_)
     refine ⟨fun W _ => IsAffine (B.inclusion.obj W.left), ?_, fun W g hg => ?_⟩
-    · have : (BigAffineFppf.inclusion B (B.inclusion.obj X) X.2).IsCoverDense
-          (BigFppfOver.topology B (B.inclusion.obj X) X.2) :=
-        Functor.IsDenseSubsite.isCoverDense (BigAffineFppf.topology B (B.inclusion.obj X) X.2) _ _
-      have hc : Sieve.coverByImage (BigAffineFppf.inclusion B (B.inclusion.obj X) X.2) V ∈
-          BigFppfOver.topology B (B.inclusion.obj X) X.2 V :=
-        Functor.IsCoverDense.is_cover (G := BigAffineFppf.inclusion B (B.inclusion.obj X) X.2)
-          (K := BigFppfOver.topology B (B.inclusion.obj X) X.2) V
+    · have : (BigAffineFppf.inclusion B (B.inclusion.obj X) X.property).IsCoverDense
+          (BigFppfOver.topology B (B.inclusion.obj X) X.property) :=
+        Functor.IsDenseSubsite.isCoverDense (BigAffineFppf.topology B (B.inclusion.obj X)
+            X.property) _ _
+      have hc : Sieve.coverByImage (BigAffineFppf.inclusion B (B.inclusion.obj X) X.property) V ∈
+          BigFppfOver.topology B (B.inclusion.obj X) X.property V :=
+        Functor.IsCoverDense.is_cover (G :=
+            BigAffineFppf.inclusion B (B.inclusion.obj X) X.property)
+          (K := BigFppfOver.topology B (B.inclusion.obj X) X.property) V
       refine J.superset_covering ?_ hc
       rintro W g ⟨s⟩
       exact ⟨_, s.lift, s.map, s.obj.property, s.fac⟩

@@ -139,7 +139,7 @@ theorem relativelyRepresentable_of_isAffineFormalAlgebraicSpaceULift
       Space.exists_comp_uliftFunctor_iso_of_isAlgebraicSpaceULift B S hS (hf T ξ)
     obtain ⟨q₀, hq₀⟩ : ∃ q₀ : P₀ ⟶ yoneda.obj T,
         L.map q₀ = eP.hom ≫ pullback.fst ξ f := L.map_surjective _
-    obtain ⟨r₀, hr₀⟩ : ∃ r₀ : P₀ ⟶ XS.1,
+    obtain ⟨r₀, hr₀⟩ : ∃ r₀ : P₀ ⟶ XS.obj,
         L.map r₀ = eP.hom ≫ pullback.snd ξ f ≫ eX.inv := L.map_surjective _
     have hjm : ∀ {Z : Cᵒᵖ ⥤ Type u} (g₁ g₂ : Z ⟶ P₀),
         g₁ ≫ q₀ = g₂ ≫ q₀ → g₁ ≫ r₀ = g₂ ≫ r₀ → g₁ = g₂ := by

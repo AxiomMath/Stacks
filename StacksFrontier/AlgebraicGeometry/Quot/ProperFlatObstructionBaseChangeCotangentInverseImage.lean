@@ -83,8 +83,8 @@ equivalence. -/
 def modelSetRestrictionAdjunction :
     modelSetRestriction B S hS X ⊣
       (smallEtaleModelRingedToposHom B S hS X).toToposHom.pushforward :=
-  (Equivalence.sheafCongr (smallEtaleModelTopology B S hS X.1) (SmallEtale.topology B S hS X.1)
-    (smallEtaleModelEquivalence B S hS X.1) (Type u)).symm.toAdjunction
+  (Equivalence.sheafCongr (smallEtaleModelTopology B S hS X.obj) (SmallEtale.topology B S hS X.obj)
+    (smallEtaleModelEquivalence B S hS X.obj) (Type u)).symm.toAdjunction
 
 /-- **The inverse image along `π_X` is restriction to the model**, on sheaves of sets: both are
 left adjoint to the direct image along `π_X`. -/
@@ -112,8 +112,8 @@ theorem smallEtaleModelRingedToposHom_fSharpInverseImageForget :
         ((smallEtaleRingedTopos B S hS X).forgetRing.obj (smallEtaleRingedTopos B S hS X).O) := by
   let t : (smallEtaleRingedTopos B S hS X).forgetRing.obj (smallEtaleRingedTopos B S hS X).O ⟶
       (smallEtaleModelRingedToposHom B S hS X).toToposHom.pushforward.obj
-        ((smallEtaleModelRingedSite B S hS X.1 X.2).toRingedTopos.forgetRing.obj
-          (smallEtaleModelRingedSite B S hS X.1 X.2).toRingedTopos.O) :=
+        ((smallEtaleModelRingedSite B S hS X.obj X.property).toRingedTopos.forgetRing.obj
+          (smallEtaleModelRingedSite B S hS X.obj X.property).toRingedTopos.O) :=
     (smallEtaleRingedTopos B S hS X).forgetRing.map (smallEtaleModelRingedToposHom B S hS X).fSharp
   have h := Adjunction.leftAdjointUniq_hom_app_comp_homEquiv_symm
     (smallEtaleModelRingedToposHom B S hS X).toToposHom.adj
@@ -131,7 +131,7 @@ theorem smallEtaleModelInverseRingedToposHom_fSharpInverseImageForget :
     (smallEtaleModelInverseRingedToposHom B S hS X).fSharpInverseImageForget =
       (smallEtaleModelInverseRingedToposHom B S hS X).toToposHom.adj.counit.app
         ((smallEtaleRingedTopos B S hS X).forgetRing.obj (smallEtaleRingedTopos B S hS X).O) := by
-  have h : (smallEtaleModelRingedSite B S hS X.1 X.2).toRingedTopos.forgetRing.map
+  have h : (smallEtaleModelRingedSite B S hS X.obj X.property).toRingedTopos.forgetRing.map
       (smallEtaleModelInverseRingedToposHom B S hS X).fSharp = 𝟙 _ := by
     refine Sheaf.hom_ext_sections fun U s => ?_
     rfl
@@ -143,8 +143,8 @@ theorem smallEtaleModelInverseRingedToposHom_fSharpInverseImageForget :
 /-- The direct image along `ρ_X` is an equivalence. -/
 instance isEquivalence_smallEtaleModelInverseRingedToposHom_pushforward :
     (smallEtaleModelInverseRingedToposHom B S hS X).toToposHom.pushforward.IsEquivalence :=
-  (Equivalence.sheafCongr (smallEtaleModelTopology B S hS X.1) (SmallEtale.topology B S hS X.1)
-    (smallEtaleModelEquivalence B S hS X.1) (Type u)).isEquivalence_inverse
+  (Equivalence.sheafCongr (smallEtaleModelTopology B S hS X.obj) (SmallEtale.topology B S hS X.obj)
+    (smallEtaleModelEquivalence B S hS X.obj) (Type u)).isEquivalence_inverse
 
 end Comparisons
 
@@ -274,7 +274,7 @@ def modelPullbackInverseImageSetIso :
 
 /-- The components of `modelPullbackInverseImageSetIso`. -/
 theorem modelPullbackInverseImageSetIso_hom_app
-    (F : Sheaf (SmallEtale.topology B S hS Y.1) (Type u)) :
+    (F : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u)) :
     (modelPullbackInverseImageSetIso g).hom.app F =
       (smallEtaleModelRingedToposHom B S hS X).toToposHom.inverseImage.map
           ((smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage.map
@@ -286,11 +286,11 @@ theorem modelPullbackInverseImageSetIso_hom_app
 /-- Restriction of sheaves of sets to the model preserves finite products. -/
 instance preservesFiniteProducts_modelRestriction (X : AlgebraicSpaces B S hS) :
     PreservesFiniteProducts ((smallEtaleModelEquiv B S hS X).inverse.sheafPushforwardContinuous
-      (Type u) (smallEtaleModelTopology B S hS X.1) (SmallEtale.topology B S hS X.1)) :=
+      (Type u) (smallEtaleModelTopology B S hS X.obj) (SmallEtale.topology B S hS X.obj)) :=
   inferInstanceAs (PreservesFiniteProducts (modelSetRestriction B S hS X))
 
 /-- `g_m⁻¹` preserves finite products. -/
-instance preservesFiniteProducts_smallEtaleModelPullbackRingedToposHom_inverseImage :
+theorem preservesFiniteProducts_smallEtaleModelPullbackRingedToposHom_inverseImage :
     PreservesFiniteProducts (smallEtaleModelPullbackRingedToposHom g).toToposHom.inverseImage :=
   haveI := (smallEtaleModelPullbackRingedToposHom g).toToposHom.preservesFiniteLimits
   inferInstance
@@ -302,18 +302,21 @@ instance preservesFiniteProducts_smallEtaleRingedToposHom_inverseImage :
   ⟨fun _ => PreservesFiniteLimits.preservesFiniteLimits _⟩
 
 /-- `F ↦ g_m⁻¹(F|_model)` preserves finite products. -/
-instance preservesFiniteProducts_modelRestriction_comp_inverseImage :
+theorem preservesFiniteProducts_modelRestriction_comp_inverseImage :
     PreservesFiniteProducts ((smallEtaleModelEquiv B S hS Y).inverse.sheafPushforwardContinuous
-      (Type u) (smallEtaleModelTopology B S hS Y.1) (SmallEtale.topology B S hS Y.1) ⋙
+      (Type u) (smallEtaleModelTopology B S hS Y.obj) (SmallEtale.topology B S hS Y.obj) ⋙
         (smallEtaleModelPullbackRingedToposHom g).toToposHom.inverseImage) :=
   inferInstanceAs (PreservesFiniteProducts (modelSetRestriction B S hS Y ⋙
     (smallEtaleModelPullbackRingedToposHom g).toToposHom.inverseImage))
 
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteProducts_modelRestriction_comp_inverseImage
+
 /-- `F ↦ (g⁻¹F)|_model` preserves finite products. -/
-instance preservesFiniteProducts_inverseImage_comp_modelRestriction :
+theorem preservesFiniteProducts_inverseImage_comp_modelRestriction :
     PreservesFiniteProducts ((smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage ⋙
       (smallEtaleModelEquiv B S hS X).inverse.sheafPushforwardContinuous
-        (Type u) (smallEtaleModelTopology B S hS X.1) (SmallEtale.topology B S hS X.1)) :=
+        (Type u) (smallEtaleModelTopology B S hS X.obj) (SmallEtale.topology B S hS X.obj)) :=
   inferInstanceAs (PreservesFiniteProducts
     ((smallEtaleRingedToposHom B S hS g).toToposHom.inverseImage ⋙
     modelSetRestriction B S hS X))
@@ -325,9 +328,9 @@ def modelPullbackInverseImageRingIso :
         inverseImageCommRingFunctor.{u, u, u, u, u, u}
           (smallEtaleModelPullbackRingedToposHom g).toToposHom ≅
       smallEtaleInverseImageRing B S hS g ⋙ modelRingRestriction (X := X) :=
-  restrictionSquareRingIso.{u} (J₁ := smallEtaleModelTopology B S hS Y.1)
-    (J₂ := smallEtaleModelTopology B S hS X.1) (K₁ := SmallEtale.topology B S hS Y.1)
-    (K₂ := SmallEtale.topology B S hS X.1)
+  restrictionSquareRingIso.{u} (J₁ := smallEtaleModelTopology B S hS Y.obj)
+    (J₂ := smallEtaleModelTopology B S hS X.obj) (K₁ := SmallEtale.topology B S hS Y.obj)
+    (K₂ := SmallEtale.topology B S hS X.obj)
     (hΦ := preservesFiniteProducts_smallEtaleModelPullbackRingedToposHom_inverseImage g)
     (hΨ := preservesFiniteProducts_smallEtaleRingedToposHom_inverseImage g)
     (smallEtaleModelEquiv B S hS Y).inverse
@@ -338,14 +341,14 @@ def modelPullbackInverseImageRingIso :
 /-- On underlying sheaves of sets, `modelPullbackInverseImageRingIso` is
 `modelPullbackInverseImageSetIso`. -/
 theorem forget_map_modelPullbackInverseImageRingIso_hom_app
-    (R : Sheaf (SmallEtale.topology B S hS Y.1) CommRingCat.{u}) :
-    (sheafCompose (smallEtaleModelTopology B S hS X.1) (forget CommRingCat.{u})).map
+    (R : Sheaf (SmallEtale.topology B S hS Y.obj) CommRingCat.{u}) :
+    (sheafCompose (smallEtaleModelTopology B S hS X.obj) (forget CommRingCat.{u})).map
         ((modelPullbackInverseImageRingIso g).hom.app R) =
       (modelPullbackInverseImageSetIso g).hom.app
-        ((sheafCompose (SmallEtale.topology B S hS Y.1) (forget CommRingCat.{u})).obj R) :=
-  forget_map_restrictionSquareRingIso_hom_app.{u} (J₁ := smallEtaleModelTopology B S hS Y.1)
-    (J₂ := smallEtaleModelTopology B S hS X.1) (K₁ := SmallEtale.topology B S hS Y.1)
-    (K₂ := SmallEtale.topology B S hS X.1)
+        ((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat.{u})).obj R) :=
+  forget_map_restrictionSquareRingIso_hom_app.{u} (J₁ := smallEtaleModelTopology B S hS Y.obj)
+    (J₂ := smallEtaleModelTopology B S hS X.obj) (K₁ := SmallEtale.topology B S hS Y.obj)
+    (K₂ := SmallEtale.topology B S hS X.obj)
     (hΦ := preservesFiniteProducts_smallEtaleModelPullbackRingedToposHom_inverseImage g)
     (hΨ := preservesFiniteProducts_smallEtaleRingedToposHom_inverseImage g)
     (h₁Φ := preservesFiniteProducts_modelRestriction_comp_inverseImage g)
@@ -386,13 +389,14 @@ theorem smallEtaleModelPullbackRingedToposHom_fSharpInverseImage :
       (modelPullbackInverseImageRingIso g).hom.app (smallEtaleRingedTopos B S hS Y).O ≫
         (modelRingRestriction (X := X)).map
           (smallEtaleRingedToposHom B S hS g).fSharpInverseImage := by
-  refine (sheafCompose (smallEtaleModelRingedSite B S hS X.1 X.2).toRingedTopos.J
+  refine (sheafCompose (smallEtaleModelRingedSite B S hS X.obj X.property).toRingedTopos.J
       (forget CommRingCat.{u})).map_injective
     ?_
   refine ((RingedToposHom.forgetRing_map_fSharpInverseImage_eq_fSharpInverseImageForget
     (smallEtaleModelPullbackRingedToposHom g)).trans
       (smallEtaleModelPullbackRingedToposHom_fSharpInverseImageForget g)).trans ?_
-  refine Eq.trans ?_ ((sheafCompose (smallEtaleModelRingedSite B S hS X.1 X.2).toRingedTopos.J
+  refine Eq.trans ?_ ((sheafCompose
+      (smallEtaleModelRingedSite B S hS X.obj X.property).toRingedTopos.J
     (forget CommRingCat.{u})).map_comp _ _).symm
   exact congrArg₂ (· ≫ ·) (forget_map_modelPullbackInverseImageRingIso_hom_app g _).symm
     (congrArg (modelSetRestriction B S hS X).map

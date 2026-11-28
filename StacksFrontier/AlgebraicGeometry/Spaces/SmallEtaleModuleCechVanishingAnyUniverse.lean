@@ -69,9 +69,12 @@ abbrev moduleSections (V : SmallEtale B S hS X.obj) : Type (u + 1) :=
 
 /-- The sections of `G` over a chart are a module over the coordinate ring of the chart's
 scheme, which is the ring of sections of the structure sheaf over the chart. -/
-instance moduleModuleSections (V : SmallEtale B S hS X.obj) :
+@[instance_reducible]
+def moduleModuleSections (V : SmallEtale B S hS X.obj) :
     Module (Γ(chartScheme V, ⊤) : Type u) (moduleSections B S hS X G V) :=
   inferInstanceAs (Module (chartRing B S hS X.obj X.property V) (G.val.obj (op V)))
+
+attribute [local instance] AlgebraicGeometry.Space.SmallEtale.moduleModuleSections
 
 /-- Restriction of sections of `G` along a morphism of étale charts. -/
 def moduleSectionsRestrict {V V' : SmallEtale B S hS X.obj} (g : V' ⟶ V) :
@@ -115,10 +118,13 @@ local instance moduleTerminalOverModuleSections :
 
 /-- The module structure on the sections over an object of the slice, in the coordinate-algebra
 spelling. -/
-instance moduleSliceAlgModuleSections (Zo : (Over W)ᵒᵖ) :
+@[instance_reducible]
+def moduleSliceAlgModuleSections (Zo : (Over W)ᵒᵖ) :
     Module (sliceAlg (B := B) (S := S) (hS := hS) (Y := X) Zo : Type u)
       (moduleSections B S hS X G Zo.unop.left) :=
   moduleModuleSections B S hS X G Zo.unop.left
+
+attribute [local instance] AlgebraicGeometry.Space.SmallEtale.moduleSliceAlgModuleSections
 
 /-- The bilinear data of the comparison: `(a, x) ↦ a • x|_V`. -/
 def moduleBaseChangeBilin (Zo : (Over W)ᵒᵖ) :
@@ -254,6 +260,8 @@ theorem isIso_moduleBaseChangeComparisonApp (hG : G.IsQuasicoherentOnSite)
     (bijective_moduleBaseChangeComparisonApp B S hS X G hG Zo hZ)
 
 end Slice
+
+attribute [local instance] AlgebraicGeometry.Space.SmallEtale.moduleSliceAlgModuleSections
 
 /-- **The Čech cohomology of a quasi-coherent module with sections in the universe of the étale
 charts vanishes in positive degrees on a finite affine covering family of an affine chart.** -/

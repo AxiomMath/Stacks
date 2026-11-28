@@ -322,7 +322,7 @@ public theorem proZero_of_isOpenImmersion_cover {X : Scheme.{u}} [CompactSpace X
     induction s using Finset.induction_on with
     | empty =>
       rw [Finset.sup_empty]
-      have : IsEmpty (⊥ : X.Opens).toScheme := ⟨fun x => by simpa using x.2⟩
+      have : IsEmpty (⊥ : X.Opens).toScheme := ⟨fun x => by simpa using x.property⟩
       exact fun n => ⟨n, le_rfl, (isZero_derivedCategory_of_isEmpty _).eq_of_src _ _⟩
     | insert a s _ ih =>
       rw [Finset.sup_insert]

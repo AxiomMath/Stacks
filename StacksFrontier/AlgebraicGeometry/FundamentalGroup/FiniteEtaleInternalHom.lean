@@ -838,9 +838,9 @@ private theorem relativeHom_isRepresentable {S Z X : Scheme.{u}} (f : Z ⟶ S) (
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ s) isOpen_univ
   let : IsAffine W := hW
   let V := g ⁻¹ᵁ W
-  let q : t → V := fun x ↦ ⟨x.1, by
-    change g.base x.1 ∈ W
-    rw [hbase x.1 x.2]
+  let q : t → V := fun x ↦ ⟨x.val, by
+    change g.base x.val ∈ W
+    rw [hbase x.val x.property]
     exact hsW⟩
   let : Fintype t := ht.fintype
   obtain ⟨Z', hZ', hsub⟩ :=

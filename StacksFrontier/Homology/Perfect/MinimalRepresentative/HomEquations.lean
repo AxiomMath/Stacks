@@ -368,10 +368,6 @@ private theorem hom_comp_eqToHom_add_sub_one
     f (i + 1 - 1) ≫ eqToHom (congrArg X (by omega : i + 1 - 1 = i)) = f i := by
   simp
 
--- The five families of dependent equations recording a homotopy equivalence are elaborated
--- against a dependent index type, which exceeds the default budget; this is the only
--- heartbeat raise in the module.
-set_option backward.isDefEq.respectTransparency false in
 /-- A homotopy equivalence, over the localization of `R` at a submonoid `S`, between a complex
 with prescribed terms and the localization of a complex over `R`, descends to a homotopy
 equivalence after inverting a single element of `S`. -/

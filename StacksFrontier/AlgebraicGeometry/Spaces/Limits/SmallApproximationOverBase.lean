@@ -214,7 +214,7 @@ theorem exists_finitePresentation_system_of_hasSmallNoetherianApproximation
   let E := ι ⋙ A.diagram
   let c' := (Cone.mk _ A.π).whisker ι
   have hc' : IsLimit c' := (Functor.Initial.isLimitWhiskerEquiv ι _).symm A.isLimit
-  let toK : ∀ x : I'ᵒᵖ, ι.obj x ⟶ k := fun x => (homOfLE x.unop.2).op
+  let toK : ∀ x : I'ᵒᵖ, ι.obj x ⟶ k := fun x => (homOfLE x.unop.property).op
   let t' : ∀ x : I'ᵒᵖ, E.obj x ⟶ YZ := fun x => A.diagram.map (toK x) ≫ t₀
   have ht'nat : ∀ {x y : I'ᵒᵖ} (f : x ⟶ y), E.map f ≫ t' y = t' x := by
     intro x y f

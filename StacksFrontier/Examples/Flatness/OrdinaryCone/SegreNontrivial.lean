@@ -84,7 +84,8 @@ private noncomputable def coeffComponent (d : ℕ) : Submodule k (MvPolynomial (
   add_mem' ha hb m := by
     rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; exact add_mem (ha m) (hb m)
   zero_mem' m := by rw [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]; exact zero_mem _
-  smul_mem' c A hA m := by rw [coeff_smul]; exact Submodule.smul_mem _ c (hA m)
+  smul_mem' c A hA m := by
+    rw [AddMonoidAlgebra.coeff_smul_apply]; exact Submodule.smul_mem _ c (hA m)
 
 /-- The coefficients of an element of `G_d ⊗ k[s, t]_d` lie in `G_d`. -/
 private theorem segreComponent_le_coeffComponent (d : ℕ) :

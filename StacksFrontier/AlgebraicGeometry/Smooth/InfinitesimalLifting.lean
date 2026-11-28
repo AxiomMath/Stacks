@@ -1394,10 +1394,8 @@ omit [IsNoetherianRing R] [IsLocalRing R] [IsNoetherianRing A] [IsNoetherianRing
 theorem isLocalRing_Bo : IsLocalRing (Bo R A P f hf m o) := by
   have : IsLocalRing (Abar A m) := isLocalRing_Abar A m
   have hsq := phiAlg_ker_sq R A P f hf m o
-  -- ker phiMap ≤ jacobson ⊥
-  have hnil : RingHom.ker (phiMap R A P f hf m o)
-      ≤ Ideal.jacobson (⊥ : Ideal (Bo R A P f hf m o)) := by
-    rw [Ideal.jacobson_bot]
+  -- ker phiMap ≤ jacobson radical
+  have hnil : RingHom.ker (phiMap R A P f hf m o) ≤ Ring.jacobson (Bo R A P f hf m o) := by
     refine le_trans ?_ (nilradical_le_jacobson (Bo R A P f hf m o))
     intro x hx
     rw [mem_nilradical]
@@ -1408,7 +1406,7 @@ theorem isLocalRing_Bo : IsLocalRing (Bo R A P f hf m o) := by
     rw [hsq] at this
     simpa using this
   have hlh : IsLocalHom (Ideal.Quotient.mk (RingHom.ker (phiMap R A P f hf m o))) :=
-    isLocalHom_of_le_jacobson_bot _ hnil
+    isLocalHom_of_le_jacobson hnil
   have hsurj : Function.Surjective (phiMap R A P f hf m o) := phiAlg_surjective R A P f hf m o
   have : IsLocalRing (Bo R A P f hf m o ⧸ RingHom.ker (phiMap R A P f hf m o)) := by
     have e : (Bo R A P f hf m o ⧸ RingHom.ker (phiMap R A P f hf m o)) ≃+* Abar A m :=
@@ -1844,7 +1842,7 @@ theorem algLifts_classifying_derivation
     set y : P := g0.val with hy
     symm
     change (-(Θ.compDer Δ)) y = o (Algebra.Extension.Cotangent.mk g0)
-    rw [Derivation.neg_apply]
+    rw [neg_apply]
     change -(Θ (Δ y)) = o (Algebra.Extension.Cotangent.mk g0)
     have hfy : f y = 0 := g0.property
     have hΔ : (Δ y : B') = - q₀ y := by

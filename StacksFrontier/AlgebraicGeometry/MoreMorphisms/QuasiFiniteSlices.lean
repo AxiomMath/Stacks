@@ -58,15 +58,16 @@ theorem surjective_and_ker_of_surjective_of_isLocalization
   have hcompl : ∀ a : A, φ a ∈ Q.primeCompl → a ∈ p.primeCompl := fun a h h' => h ((hmem a).2 h')
   have hmk' : ∀ (a : A) (s : p.primeCompl),
       ψ (IsLocalization.mk' T a s) =
-        IsLocalization.mk' W (φ a) (⟨φ s.1, fun h => s.2 ((hmem _).1 h)⟩ : Q.primeCompl) := by
+        IsLocalization.mk' W (φ
+            a) (⟨φ s.val, fun h => s.property ((hmem _).1 h)⟩ : Q.primeCompl) := by
     intro a s
     rw [eq_comm, IsLocalization.mk'_eq_iff_eq_mul, ← hψ, ← hψ, ← map_mul,
       IsLocalization.mk'_spec]
   refine ⟨fun w => ?_, ?_⟩
   · obtain ⟨⟨b, t⟩, rfl⟩ := IsLocalization.mk'_surjective Q.primeCompl w
     obtain ⟨a, rfl⟩ := hφ b
-    obtain ⟨a', ha'⟩ := hφ t.1
-    refine ⟨IsLocalization.mk' T a (⟨a', hcompl _ (ha' ▸ t.2)⟩ : p.primeCompl), ?_⟩
+    obtain ⟨a', ha'⟩ := hφ t.val
+    refine ⟨IsLocalization.mk' T a (⟨a', hcompl _ (ha' ▸ t.property)⟩ : p.primeCompl), ?_⟩
     rw [hmk']
     congr 1
     exact Subtype.ext ha'
@@ -75,18 +76,18 @@ theorem surjective_and_ker_of_surjective_of_isLocalization
       obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective p.primeCompl τ
       rw [RingHom.mem_ker, hmk', IsLocalization.mk'_eq_zero_iff] at hτ
       obtain ⟨t, ht⟩ := hτ
-      obtain ⟨a'', ha''⟩ := hφ t.1
+      obtain ⟨a'', ha''⟩ := hφ t.val
       have hker : a'' * a ∈ RingHom.ker φ := by
         rw [RingHom.mem_ker, map_mul, ha'']; exact ht
-      have hane : a'' ∈ p.primeCompl := hcompl _ (ha'' ▸ t.2)
-      obtain ⟨v, hv⟩ : IsUnit (algebraMap A T (a'' * s.1)) :=
-        IsLocalization.map_units T (⟨a'' * s.1, mul_mem hane s.2⟩ : p.primeCompl)
-      have hvinv : (↑v⁻¹ : T) * (algebraMap A T a'' * algebraMap A T s.1) = 1 := by
+      have hane : a'' ∈ p.primeCompl := hcompl _ (ha'' ▸ t.property)
+      obtain ⟨v, hv⟩ : IsUnit (algebraMap A T (a'' * s.val)) :=
+        IsLocalization.map_units T (⟨a'' * s.val, mul_mem hane s.property⟩ : p.primeCompl)
+      have hvinv : (↑v⁻¹ : T) * (algebraMap A T a'' * algebraMap A T s.val) = 1 := by
         rw [← map_mul, ← hv]; exact v.inv_val
       have key : IsLocalization.mk' T a s = algebraMap A T (a'' * a) * (↑v⁻¹ : T) := by
         rw [IsLocalization.mk'_eq_iff_eq_mul, map_mul,
-          show algebraMap A T a'' * algebraMap A T a * (↑v⁻¹ : T) * algebraMap A T s.1
-            = algebraMap A T a * ((↑v⁻¹ : T) * (algebraMap A T a'' * algebraMap A T s.1)) by ring,
+          show algebraMap A T a'' * algebraMap A T a * (↑v⁻¹ : T) * algebraMap A T s.val
+            = algebraMap A T a * ((↑v⁻¹ : T) * (algebraMap A T a'' * algebraMap A T s.val)) by ring,
           hvinv, mul_one]
       have hres : IsLocalization.mk' T a s ∈ Ideal.map (algebraMap A T) (RingHom.ker φ) := by
         rw [key]

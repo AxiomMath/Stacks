@@ -78,11 +78,11 @@ public theorem degGL_mapO (κ : GL (Fin n) (integralAdeles K)) : degGL k K (mapO
   · change ((mapO K n κ).val).det ∈ integralAdeles K
     rw [show (mapO K n κ).val = (integralAdeles K).subtype.mapMatrix κ.val from rfl,
       ← RingHom.map_det]
-    exact (κ.val.det).2
+    exact (κ.val.det).property
   · change ((mapO K n κ)⁻¹.val).det ∈ integralAdeles K
     rw [← map_inv, show (mapO K n κ⁻¹).val = (integralAdeles K).subtype.mapMatrix κ⁻¹.val from rfl,
       ← RingHom.map_det]
-    exact (κ⁻¹.val.det).2
+    exact (κ⁻¹.val.det).property
 
 /-- The degree vanishes on `GL_n(K)`: the determinant of `γ ∈ GL_n(K)` is a principal idele,
 whose divisor is principal, of degree `0`. -/
@@ -92,7 +92,7 @@ public theorem degGL_mapK (γ : GL (Fin n) (principalAdeles K)) : degGL k K (map
     change ((mapK K n γ).val).det ∈ principalAdeles K
     rw [show (mapK K n γ).val = (principalAdeles K).subtype.mapMatrix γ.val from rfl,
       ← RingHom.map_det]
-    exact (γ.val.det).2
+    exact (γ.val.det).property
   obtain ⟨c, hc⟩ := mem_principalAdeles.1 hmem
   have hc0 : c ≠ 0 := by
     rintro rfl

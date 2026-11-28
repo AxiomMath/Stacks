@@ -305,7 +305,6 @@ private noncomputable abbrev twoTermComplex {R : Type*} [Ring R]
   CochainComplex.mappingCone
     ((CochainComplex.singleFunctor (ModuleCat.{v} R) 0).map (ModuleCat.ofHom d))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Realizing a two-term homotopy equivalence, allowing a smaller source module. -/
 private theorem twoTermComplex_iso_of_homotopyEquiv
     {R : Type u} [CommRing R]
@@ -772,7 +771,7 @@ public theorem hasTorAmplitude_tfae_isLocalCompleteIntersection
         ⟨hfinQ, hprojQ⟩
       obtain ⟨s, hs, hlocal⟩ :=
         ((Module.finite_projective_tfae (R ⧸ I) I.Cotangent).out 2 7).mp hfp
-      refine ⟨s, ((↑) : s → R ⧸ I), ?_, fun x => hlocal x.1 x.2⟩
+      refine ⟨s, ((↑) : s → R ⧸ I), ?_, fun x => hlocal x.val x.property⟩
       simpa only [Subtype.range_coe] using hs
     have hregI :=
       Ideal.isRegular_of_projectiveDimension_ne_top_of_isFiniteLocallyFree_cotangent

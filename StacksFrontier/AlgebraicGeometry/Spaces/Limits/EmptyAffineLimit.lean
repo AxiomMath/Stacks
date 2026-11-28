@@ -73,7 +73,7 @@ variable (k : Type u) [Field k] (X : Type u)
 /-- The inclusion of polynomial rings `k[x_j : j ∈ s] → k[x_j : j ∈ t]` for `s ⊆ t`. -/
 noncomputable abbrev polyMap {s t : Finset X} (h : s ≤ t) :
     MvPolynomial s k →+* MvPolynomial t k :=
-  (MvPolynomial.rename fun j : s ↦ (⟨j.1, h j.2⟩ : t)).toRingHom
+  (MvPolynomial.rename fun j : s ↦ (⟨j.val, h j.property⟩ : t)).toRingHom
 
 /-- The inclusion `k[x_j : j ∈ s] → k[x_j : j ∈ t]` is injective. -/
 theorem polyMap_injective {s t : Finset X} (h : s ≤ t) : Function.Injective (polyMap k X h) :=

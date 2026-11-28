@@ -62,7 +62,7 @@ attribute [local instance] derivedMonoidalStructure
 -- of the proof below does not fire. Same attribute, for the same reason, as in the neighbour
 -- that defines `ringedSite`, `StacksDraft.Topology.Sheaves.Cohomology`
 -- `.HomComplexAndStrictPerfection.InternalHomComplexQuasiIso`.
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose Tensor.ringSheaf
+attribute [local implicit_reducible] Tensor.ringSheaf
 
 variable {X : TopCat.{u}} (Rc : TopCat.Sheaf CommRingCat.{u} X)
   [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{u}]

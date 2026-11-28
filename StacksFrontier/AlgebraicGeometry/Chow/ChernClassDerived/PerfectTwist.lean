@@ -204,7 +204,7 @@ theorem complexChern_twistComplex (C : ChowSituation.{u}) {Y : Scheme.{u}} (sY :
     res_complexChern_complexRankLocus]
   rcases (complexRankLocus hP ρ.down : Set Y).eq_empty_or_nonempty with he | hne
   · have : IsEmpty (complexRankLoci hP ρ).toScheme :=
-      ⟨fun y ↦ (Set.eq_empty_iff_forall_notMem.1 he) y.1 y.2⟩
+      ⟨fun y ↦ (Set.eq_empty_iff_forall_notMem.1 he) y.val y.property⟩
     exact (TotalChowClass.subsingleton_of_isEmpty _).elim _ _
   · have hρM : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
         ((twistComplex (pullbackComplex (complexRankLoci hP ρ).ι P)

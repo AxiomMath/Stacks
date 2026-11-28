@@ -74,7 +74,7 @@ namespace AlgebraicGeometry
 -- `(Spec R).ringCatSheaf` is a `TopCat.Sheaf`, which is a plain `def` for
 -- `CategoryTheory.Sheaf`; projecting a sheaf of modules over it is type-correct only once that
 -- one abbreviation unfolds, and until it does the rewrites in the proofs below do not fire.
-attribute [local implicit_reducible] TopCat.Sheaf AlgebraicGeometry.Scheme.Modules
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 universe u
 
@@ -95,7 +95,7 @@ same one. -/
 theorem isSheaf_specStructureRingPresheaf (R : CommRingCat.{u}) :
     Presheaf.IsSheaf (Opens.grothendieckTopology ↥(Spec R))
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf (Spec R).presheaf) :=
-  (Spec R).ringCatSheaf.2
+  (Spec R).ringCatSheaf.property
 
 /-- The structure sheaf of `Spec R` as a sheaf of commutative rings: the coefficient sheaf of the
 tensor product of sheaves of modules on `Spec R`. -/

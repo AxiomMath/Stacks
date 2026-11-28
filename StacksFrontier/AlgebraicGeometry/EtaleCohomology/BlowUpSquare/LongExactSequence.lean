@@ -51,6 +51,10 @@ restriction maps, and the two comparison maps into `Rc_*(K|_E)` become the restr
 * [Stacks Project, Tag 072X](https://stacks.math.columbia.edu/tag/072X)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

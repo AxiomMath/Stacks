@@ -109,7 +109,7 @@ lemma mem_adjoin_bot_iff {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
 lemma surjective_algebraMap_bot (A B : Type*) [CommRing A] [CommRing B] [Algebra A B] :
     Function.Surjective (algebraMap A ↥(⊥ : Subalgebra A B)) := by
   intro x
-  obtain ⟨a, ha⟩ := Algebra.mem_bot.mp x.2
+  obtain ⟨a, ha⟩ := Algebra.mem_bot.mp x.property
   exact ⟨a, Subtype.ext ha⟩
 
 /-- The kernel of the map onto the image of the base ring is the kernel of the structure map. -/

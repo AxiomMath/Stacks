@@ -258,7 +258,7 @@ theorem exists_mem_and_sectionOf_ne_zero [Infinite D.k] (h : D.Generates) (x : D
   -- the basic open of a nonzero polynomial is nonempty
   have hWne : ((D.parameterBase.basicOpen (D.parameterBaseΓEquiv G) :
       D.parameterBase.Opens) : Set D.parameterBase).Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro hempty
     have hbot : D.parameterBase.basicOpen (D.parameterBaseΓEquiv G) = ⊥ := by
       ext y
@@ -272,8 +272,8 @@ theorem exists_mem_and_sectionOf_ne_zero [Infinite D.k] (h : D.Generates) (x : D
   have hinter : ((U ⊓ D.parameterBase.basicOpen (D.parameterBaseΓEquiv G) :
       D.parameterBase.Opens) : Set D.parameterBase).Nonempty := by
     have hirr := (IrreducibleSpace.isIrreducible_univ D.parameterBase).2 U
-      (D.parameterBase.basicOpen (D.parameterBaseΓEquiv G)) U.2
-      (D.parameterBase.basicOpen (D.parameterBaseΓEquiv G)).2 (by simpa using hU)
+      (D.parameterBase.basicOpen (D.parameterBaseΓEquiv G)) U.is_open'
+      (D.parameterBase.basicOpen (D.parameterBaseΓEquiv G)).is_open' (by simpa using hU)
       (by simpa using hWne)
     simpa using hirr
   obtain ⟨c, -, hc⟩ := D.exists_parameterPoint_mem (D.finrank_pos_of_generates h x) _ hinter

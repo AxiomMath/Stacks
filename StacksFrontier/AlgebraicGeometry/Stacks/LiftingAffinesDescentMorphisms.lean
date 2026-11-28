@@ -41,8 +41,8 @@ base change, so a covering sieve contains such a family. -/
 theorem exists_point_of_ofArrows_mem_topology {U : SpacesEtale B S hS X} {I : Type*}
     {V : I → SpacesEtale B S hS X} {f : ∀ i, V i ⟶ U}
     (hf : Sieve.ofArrows V f ∈ topology B S hS X U)
-    (p : points B S hS ((toSpaces B S hS X).obj U).1) :
-    ∃ (i : I) (q : points B S hS ((toSpaces B S hS X).obj (V i)).1),
+    (p : points B S hS ((toSpaces B S hS X).obj U).obj) :
+    ∃ (i : I) (q : points B S hS ((toSpaces B S hS X).obj (V i)).obj),
       pointsMap B S hS _ ((toSpaces B S hS X).map (f i)).hom q = p := by
   rw [Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition] at hf
   obtain ⟨R, hR, hle⟩ := hf

@@ -299,9 +299,10 @@ theorem isLocallySurjective_symmetricAlgebraPieceMap
         exact (symPowInt_eq_zero_of_neg (Int.negSucc k) G (Int.negSucc_lt_zero k) (op V) _).trans
           (symPowInt_eq_zero_of_neg (Int.negSucc k) G (Int.negSucc_lt_zero k) (op V) _).symm
     | ofNat k =>
-        have hy2 : (y.1 : SymmetricAlgebra ((O ⋙ forget₂ _ RingCat).obj (op U))
+        have hy2 : (y.val : SymmetricAlgebra ((O ⋙ forget₂ _ RingCat).obj (op U))
             (G.obj (op U))) ∈
-            SymPow.symmetricPower k ((O ⋙ forget₂ _ RingCat).obj (op U)) (G.obj (op U)) := y.2
+            SymPow.symmetricPower k ((O ⋙ forget₂ _ RingCat).obj (op U)) (G.obj
+                (op U)) := y.property
         obtain ⟨S, hS, hz⟩ := locLift_of_mem J φ hφ k hy2
         refine J.superset_covering (fun V g hg => ?_) hS
         obtain ⟨z, hzmem, hzeq⟩ := hz g hg

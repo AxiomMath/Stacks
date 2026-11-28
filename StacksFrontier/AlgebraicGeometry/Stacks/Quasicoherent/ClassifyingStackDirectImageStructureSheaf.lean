@@ -54,10 +54,6 @@ attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
 attribute [local implicit_reducible] CategoryTheory.Bicategory.InducedBicategory
   AlgebraicGeometry.Stack.fibredCategory CategoryTheory.BasedCategory.ofFunctor
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 variable {C : BigFppfSite.{u}} {S : Scheme.{u}} (hS : C.Contains S)
 
 /-! ### Points of `(ℤ/2)_S` attached to simplices of the nerve -/

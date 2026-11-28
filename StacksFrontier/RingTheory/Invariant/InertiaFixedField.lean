@@ -111,7 +111,7 @@ theorem coe_mem_inertiaFixedField (q : Ideal (integralClosure A L)) [q.IsPrime]
     (x : inertiaInvariants A K L q) :
     ((x : localizedSubring q) : L) ∈ inertiaFixedField A K L q :=
   (IntermediateField.mem_fixedField_iff _ _).2 fun σ hσ =>
-    (mem_inertiaInvariants_iff A K L q _).mp x.2 σ hσ
+    (mem_inertiaInvariants_iff A K L q _).mp x.property σ hσ
 
 /-- **The inclusion of `(B_q)^I` into `L^I`**, the restriction of the inclusion
 `(B_q)^I ⊆ B_q ⊆ L`. -/
@@ -199,7 +199,7 @@ theorem exists_mem_inertiaInvariants_smul_eq (q : Ideal (integralClosure A L)) [
         (algebraMap (integralClosure A L) (localizedSubring q) s : L) := by
     intro σ hσ
     have hz : σ (z : L) = (z : L) :=
-      (IntermediateField.mem_fixedField_iff _ _).1 z.2 σ hσ
+      (IntermediateField.mem_fixedField_iff _ _).1 z.property σ hσ
     have hr' : σ (algebraMap A L r) = algebraMap A L r := by
       rw [IsScalarTower.algebraMap_apply A K L]
       exact σ.commutes _

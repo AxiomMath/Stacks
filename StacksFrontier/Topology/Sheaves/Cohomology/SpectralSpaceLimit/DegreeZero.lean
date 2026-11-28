@@ -235,8 +235,8 @@ theorem IsCohomologyMap.eq_sectionsRestrictMap {X Y : TopCat.{u}} (f : X ⟶ Y)
       (sections.{u, u} Y V).rightDerivedZeroIsoSelf.hom.app G ≫
         sectionsRestrictMap f φ V U h ≫
           (sections.{u, u} X U).toRightDerivedZero.app F := by
-    rw [← hstar, ← Category.assoc, Functor.rightDerivedZeroIsoSelf_hom_inv_id_app,
-      Category.id_comp]
+    rw [← hstar, ← Category.assoc ((sections.{u, u} Y V).rightDerivedZeroIsoSelf.hom.app G),
+      Functor.rightDerivedZeroIsoSelf_hom_inv_id_app, Category.id_comp]
   rw [hmeq]
   exact ((conj_assoc eG.hom _ _ _ eF.inv).trans
     (congrArg (fun z ↦ eG.hom ≫ z ≫ eF.inv) key)).trans

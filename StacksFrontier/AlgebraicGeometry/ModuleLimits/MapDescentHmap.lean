@@ -208,7 +208,7 @@ theorem exists_over_pullback_resLE_map_eq (hc : Limits.IsLimit c) (i : I) (k : O
     (EventualLimit.preimageCone D c i U)
     (EventualLimit.isLimitPreimageCone D c hc i U) k
     (isCompact_iff_compactSpace.mp
-      (QuasiCompact.isCompact_preimage (f := D.map k.hom) _ U.2 hU))
+      (QuasiCompact.isCompact_preimage (f := D.map k.hom) _ U.is_open' hU))
     M N ‹_› ‹_› ψ₁ ψ₂ h
 
 /-- **The chart data of a finite family of affine opens of a stage, at a stage where they agree on
@@ -266,7 +266,7 @@ theorem exists_agreeing_chartDescent_family (hc : Limits.IsLimit c) (i : I)
         (D.map k₀.hom ⁻¹ᵁ (V p.1 ⊓ V p.2)).ι).IsFinitePresentation :=
       isFinitePresentation_restrict _ _
     exact exists_over_pullback_resLE_map_eq D c hc i k₀
-      ((hVc p.1).inter_of_isOpen (hVc p.2) (V p.1).2 (V p.2).2) _ _ _ _
+      ((hVc p.1).inter_of_isOpen (hVc p.2) (V p.1).is_open' (V p.2).is_open') _ _ _ _
       (pullback_map_restrictHomOfLE_eq_of_isChartDescent (coneProj D c k₀.left)
         (stageHom D hk₀) (coneProj D c i) (coneProj_comp_stageHom D c hk₀)
         (coneProj_preimage_le D c i k₀ (V p.1)) (coneProj_preimage_le D c i k₀ (V p.2))

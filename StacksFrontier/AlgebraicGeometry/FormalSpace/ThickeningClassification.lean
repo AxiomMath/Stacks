@@ -84,12 +84,12 @@ private theorem quotient_factor_isThickening
   have hsurj : Function.Surjective f := Ideal.Quotient.factor_surjective hJI
   have hSpec : Function.Surjective (Spec.map (CommRingCat.ofHom f)) := by
     intro p
-    have : p.asIdeal.IsPrime := p.2
+    have : p.asIdeal.IsPrime := p.isPrime
     have hkerle : RingHom.ker f ≤ p.asIdeal := by
       intro x hx
       obtain ⟨n, hn⟩ := quotient_factor_locallyNilpotent hJI hI hJ.1 x (by
         simpa [f] using hx)
-      exact p.2.mem_of_pow_mem n (hn ▸ Ideal.zero_mem _)
+      exact p.isPrime.mem_of_pow_mem n (hn ▸ Ideal.zero_mem _)
     let q : PrimeSpectrum (R ⧸ I) :=
       ⟨p.asIdeal.map f, Ideal.map_isPrime_of_surjective hsurj hkerle⟩
     refine ⟨q, PrimeSpectrum.ext ?_⟩
@@ -115,11 +115,11 @@ omit [IsTopologicalRing A] [IsLinearTopology A A] in
 private theorem weakIdeals_directed :
     IsDirected (WeakIdeals A) (· ≤ ·) := by
   refine ⟨fun J K => ?_⟩
-  refine ⟨OrderDual.toDual ⟨J.1 ⊓ K.1,
-    ⟨J.2.1.inter K.2.1, fun x hx => J.2.2 x hx.1⟩⟩, ?_, ?_⟩
-  · change J.1 ⊓ K.1 ≤ J.1
+  refine ⟨OrderDual.toDual ⟨J.val ⊓ K.val,
+    ⟨J.property.1.inter K.property.1, fun x hx => J.property.2 x hx.1⟩⟩, ?_, ?_⟩
+  · change J.val ⊓ K.val ≤ J.val
     exact inf_le_left
-  · change J.1 ⊓ K.1 ≤ K.1
+  · change J.val ⊓ K.val ≤ K.val
     exact inf_le_right
 
 omit [IsTopologicalRing A] [IsLinearTopology A A] in
@@ -197,10 +197,10 @@ theorem quotientPresentation_transition_isThickening
     Stacks.Thickenings.IsThickening
       ((BigAffineFppf.toScheme B S hS).map (P.diagram.map f)) := by
   let q := Spec.map (CommRingCat.ofHom
-    (Ideal.Quotient.factor (show j.1 ≤ i.1 from leOfHom f)))
+    (Ideal.Quotient.factor (show j.val ≤ i.val from leOfHom f)))
   let g := (BigAffineFppf.toScheme B S hS).map (P.diagram.map f)
   have hq : Stacks.Thickenings.IsThickening q :=
-    quotient_factor_isThickening (show j.1 ≤ i.1 from leOfHom f) i.2 j.2
+    quotient_factor_isThickening (show j.val ≤ i.val from leOfHom f) i.property j.property
   have hArrow : Arrow.mk g ≅ Arrow.mk q :=
     Arrow.isoMk (P.quotientIso i) (P.quotientIso j)
       (P.quotientIso_natural f).symm
@@ -364,11 +364,11 @@ private theorem weakIdeal_le_of_colimit_stage_map
   let qK := P.quotientIso K
   let qL := P.quotientIso L
   let toSch := BigAffineFppf.toScheme B S hS
-  let fKL : A ⧸ L.1 →+* A ⧸ K.1 :=
-    Ideal.Quotient.factor (show L.1 ≤ K.1 from leOfHom (homOfLE hKL))
-  let fJL : A ⧸ L.1 →+* A ⧸ J.1 :=
-    Ideal.Quotient.factor (show L.1 ≤ J.1 from leOfHom (homOfLE hJL))
-  let coord : Spec (.of (A ⧸ J.1)) ⟶ Spec (.of (A ⧸ K.1)) :=
+  let fKL : A ⧸ L.val →+* A ⧸ K.val :=
+    Ideal.Quotient.factor (show L.val ≤ K.val from leOfHom (homOfLE hKL))
+  let fJL : A ⧸ L.val →+* A ⧸ J.val :=
+    Ideal.Quotient.factor (show L.val ≤ J.val from leOfHom (homOfLE hJL))
+  let coord : Spec (.of (A ⧸ J.val)) ⟶ Spec (.of (A ⧸ K.val)) :=
     qJ.inv ≫ toSch.map g ≫ qK.hom
   let coordOp := Spec.fullyFaithful.preimage coord
   have hcoord : coordOp ≫ (CommRingCat.ofHom fKL).op =
@@ -394,15 +394,15 @@ private theorem weakIdeal_le_of_colimit_stage_map
     simp only [unop_comp, Quiver.Hom.unop_op] at h
     have h' := congrArg CommRingCat.Hom.hom h
     simpa using h'
-  change K.1 ≤ J.1
+  change K.val ≤ J.val
   intro x hx
   have hval := congrArg
-    (fun ψ : A ⧸ L.1 →+* A ⧸ J.1 => ψ (Ideal.Quotient.mk L.1 x)) hcoordRing
-  change coordOp.unop.hom (fKL (Ideal.Quotient.mk L.1 x)) =
-    fJL (Ideal.Quotient.mk L.1 x) at hval
-  have hleft : fKL (Ideal.Quotient.mk L.1 x) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr hx
+    (fun ψ : A ⧸ L.val →+* A ⧸ J.val => ψ (Ideal.Quotient.mk L.val x)) hcoordRing
+  change coordOp.unop.hom (fKL (Ideal.Quotient.mk L.val x)) =
+    fJL (Ideal.Quotient.mk L.val x) at hval
+  have hleft : fKL (Ideal.Quotient.mk L.val x) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr hx
   rw [hleft, map_zero] at hval
-  have hright : fJL (Ideal.Quotient.mk L.1 x) = Ideal.Quotient.mk J.1 x := by
+  have hright : fJL (Ideal.Quotient.mk L.val x) = Ideal.Quotient.mk J.val x := by
     simp [fJL, Ideal.Quotient.factor_mk]
   rw [hright] at hval
   exact Ideal.Quotient.eq_zero_iff_mem.mp hval.symm
@@ -700,8 +700,8 @@ public noncomputable def sectionHomOfQuotientIso
     (T : BigFppfOver B S hS)
     (e : T ≅ (BigAffineFppf.inclusion B S hS).obj (P.diagram.obj J)) :
     A →+* Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
-  ((CommRingCat.ofHom (Ideal.Quotient.mk J.1)) ≫
-    (Scheme.ΓSpecIso (.of (A ⧸ J.1))).inv ≫
+  ((CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫
+    (Scheme.ΓSpecIso (.of (A ⧸ J.val))).inv ≫
     Scheme.Γ.map (((BigFppfOver.toScheme B S hS).mapIso e ≪≫
       P.quotientIso J).hom.op)).hom
 
@@ -791,16 +791,16 @@ public theorem quotient_ker_sections
     (he : (Sheaf.sheafifiedYoneda
       (BigFppfOver.topology B S hS)).map e.hom ≫
         quotientMap B S hS A X P J = f) :
-    RingHom.ker (inducedSectionHom B S hS A X P hA T f hf_repr hf_thick) = J.1 := by
+    RingHom.ker (inducedSectionHom B S hS A X P hA T f hf_repr hf_thick) = J.val := by
   rw [inducedSectionHom_quotient B S hS A X P hA T f hf_repr hf_thick J e he]
-  let g₁ := Scheme.ΓSpecIso (.of (A ⧸ J.1))
+  let g₁ := Scheme.ΓSpecIso (.of (A ⧸ J.val))
   let d := (BigFppfOver.toScheme B S hS).mapIso e ≪≫ P.quotientIso J
   let g₂ := Scheme.Γ.mapIso d.op
-  let ψ : A ⧸ J.1 →+* Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
+  let ψ : A ⧸ J.val →+* Γ((BigFppfOver.toScheme B S hS).obj T, ⊤) :=
     g₂.hom.hom.comp g₁.inv.hom
   have hψ : Function.Injective ψ := g₂.commRingCatIsoToRingEquiv.injective.comp
     g₁.commRingCatIsoToRingEquiv.symm.injective
-  change RingHom.ker (ψ.comp (Ideal.Quotient.mk J.1)) = J.1
+  change RingHom.ker (ψ.comp (Ideal.Quotient.mk J.val)) = J.val
   rw [RingHom.ker_comp_of_injective _ hψ, Ideal.mk_ker]
 
 end AlgebraicGeometry.FormalSpace

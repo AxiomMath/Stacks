@@ -459,7 +459,7 @@ theorem eq_of_pairingHom_eq (s : L.sections) {W : Opens X}
         ⟨X.sheaf.obj, Presheaf.isSheaf_of_isSheaf_comp _ (X.sheaf.obj)
           (forget₂ CommRingCat RingCat) ((structureSheaf X.sheaf).property)⟩).unit.app
       ((PresheafOfModules.tensorObj (O := X.sheaf.obj) ((powPre L 1)) ((powPre L (-1))))))
-      ((tensorLeftSection L s).app (op W) t) ((tensorLeftSection L s).app (op W) t') h2 x.2
+      ((tensorLeftSection L s).app (op W) t) ((tensorLeftSection L s).app (op W) t') h2 x.property
   refine Stacks.NonvanishingTrivialize.eq_of_res_eq V W iV
     (fun y hy => Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hxV ⟨y, hy⟩⟩) t t' fun y => ?_
   exact (bijective_tensorLeftSection_app L s ((leOfHom (iV y)).trans hW)).injective
@@ -523,7 +523,7 @@ theorem exists_pairingHom_eq_one_of_le (s : L.sections) {W : Opens X}
     (hW : W ≤ Stacks.NonvanishingTrivialize.nonvanishingOpen X L s) :
     ∃ t : (invPow L).val.obj (op W),
       (pairingHom L s).val.app (op W) t = unitOne W := by
-  choose V hVle hxV t ht using fun x : W => exists_nhd_pairingHom_eq_one L s hW x.2
+  choose V hVle hxV t ht using fun x : W => exists_nhd_pairingHom_eq_one L s hW x.property
   have hcover : W ≤ iSup V := fun y hy => Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hxV ⟨y, hy⟩⟩
   have hcompat : ∀ x y, Stacks.NonvanishingTrivialize.res
         (homOfLE (inf_le_left : V x ⊓ V y ≤ V x)) (t x) =

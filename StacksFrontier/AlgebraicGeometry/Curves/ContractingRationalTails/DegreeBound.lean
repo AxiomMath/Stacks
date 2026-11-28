@@ -125,10 +125,10 @@ theorem finrank_globalSections_intersection_eq_one_of_invertibleCurveDegree_lt
     (k' : Type u) [Field k'] [Algebra k k'] (f' : C.subscheme ⟶ Spec (.of k'))
     (hf : f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')) = C.subschemeι ≫ (X ↘ Spec (.of k)))
     [IsProper f'] [IsIso ((Scheme.ΓSpecIso (.of k')).inv ≫ f'.appTop)]
-    [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+    [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField f')]
     {S : ShortComplex C.subscheme.Modules} (hS : S.ShortExact)
-    [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2 S.X₂]
+    [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property S.X₂]
     (e₁ : S.X₁ ≅ Stacks.Duality.dualizingSheafOverField (C.subschemeι ≫ (X ↘ Spec (.of k))))
     (e₃ : S.X₃ ≅ (Scheme.Modules.pushforward (Scheme.IdealSheafData.inclusion
       (le_sup_left : C ≤ intersectionWithComplementaryCurveIdeal C))).obj
@@ -237,7 +237,7 @@ component.** By [Stacks, Tag 0AYW] the degree is the multiplicity-weighted sum o
 the reduced one-dimensional components, and multiplicities are nonnegative. -/
 theorem exists_componentDegree_neg_of_invertibleCurveDegree_neg {Y : Scheme.{u}}
     (g : Y ⟶ Spec (.of k)) [IsProper g] (hdim : topologicalKrullDim Y ≤ 1) (L : Y.Modules)
-    [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L]
+    [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     (hneg : invertibleCurveDegree k g hdim L < 0) :
     ∃ ξ : Stacks.AlgebraicGeometry.ComponentDegrees.genericPointsOne Y,
       Stacks.AlgebraicGeometry.ComponentDegrees.componentDegree k g hdim L 1 ξ < 0 := by
@@ -259,7 +259,7 @@ along the identity of `Spec k`. -/
 theorem invertibleCurveDegree_pullback_of_isIso {A B : Scheme.{u}} (e : A ⟶ B) [IsIso e]
     (g : B ⟶ Spec (.of k)) [IsProper g] (hA : topologicalKrullDim A ≤ 1)
     (hB : topologicalKrullDim B ≤ 1) (L : B.Modules)
-    [SheafOfModules.IsInvertible B.presheaf B.ringCatSheaf.2 L] :
+    [SheafOfModules.IsInvertible B.presheaf B.ringCatSheaf.property L] :
     invertibleCurveDegree k (e ≫ g) hA ((Scheme.Modules.pullback e).obj L) =
       invertibleCurveDegree k g hB L := by
   have hsq : IsPullback e (e ≫ g) g (Spec.map (CommRingCat.ofHom (algebraMap k k))) := by
@@ -275,7 +275,7 @@ in `Y`, and the degree over `k` of an invertible `ℳ` restricted to `C` is its 
 `Y`. -/
 theorem exists_idealSheafData_componentDegree [IsProper (X ↘ Spec (.of k))]
     (Y : X.IdealSheafData) (hYdim : topologicalKrullDim Y.subscheme ≤ 1) (M : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 M]
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M]
     (ξ : Stacks.AlgebraicGeometry.ComponentDegrees.genericPointsOne Y.subscheme) :
     ∃ (C : X.IdealSheafData) (_ : IsIntegral C.subscheme)
       (hCdim : topologicalKrullDim C.subscheme = 1),

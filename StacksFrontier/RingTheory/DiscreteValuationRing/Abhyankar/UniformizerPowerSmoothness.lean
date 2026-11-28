@@ -89,8 +89,8 @@ private theorem exists_integralClosure_ringEquiv_of_isIntegral
     [Algebra A C] [Algebra C E] [Algebra A E] [IsScalarTower A C E]
     [Algebra.IsIntegral A C] :
     ∃ e : integralClosure A E ≃+* integralClosure C E, ∀ a, (e a : E) = (a : E) :=
-  ⟨{ toFun := fun a ↦ ⟨a, a.2.tower_top⟩
-     invFun := fun a ↦ ⟨a, isIntegral_trans (R := A) (a : E) a.2⟩
+  ⟨{ toFun := fun a ↦ ⟨a, a.property.tower_top⟩
+     invFun := fun a ↦ ⟨a, isIntegral_trans (R := A) (a : E) a.property⟩
      left_inv := fun _ ↦ rfl
      right_inv := fun _ ↦ rfl
      map_mul' := fun _ _ ↦ rfl
@@ -102,7 +102,7 @@ private theorem isLocalHom_algebraMap_of_isDiscreteValuationRing
     [Algebra A C] [Algebra C D] [Algebra A D] [IsScalarTower A C D]
     [IsLocalHom (algebraMap A D)] (a : A) (ha : a ∈ IsLocalRing.maximalIdeal A)
     (ha0 : algebraMap A C a ≠ 0) : IsLocalHom (algebraMap C D) := by
-  apply ((IsLocalRing.local_hom_TFAE (algebraMap C D)).out 5 1).mp
+  apply ((IsLocalRing.local_hom_tfae (algebraMap C D)).out 5 1).mp
   have hne : (IsLocalRing.maximalIdeal D).comap (algebraMap C D) ≠ ⊥ := by
     intro h
     apply ha0
@@ -148,7 +148,7 @@ private theorem exists_integralClosure_hom_to_integrallyClosed
       ∀ x, algebraMap S E (f x) = (x : E) := by
   classical
   have hex (x : integralClosure A E) : ∃ s : S, algebraMap S E s = (x : E) :=
-    IsIntegrallyClosed.algebraMap_eq_of_integral x.2.tower_top
+    IsIntegrallyClosed.algebraMap_eq_of_integral x.property.tower_top
   let f : integralClosure A E → S := fun x ↦ (hex x).choose
   have hf (x) : algebraMap S E (f x) = (x : E) := (hex x).choose_spec
   refine ⟨{ toFun := f
@@ -182,7 +182,7 @@ private theorem exists_injective_localizationAtPrime_lift
   have hu (m : q.primeCompl) : IsUnit (f m) := by
     apply not_not.mp
     intro hn
-    exact m.2 (hq.ge hn)
+    exact m.property (hq.ge hn)
   let g : Localization.AtPrime q →+* T := IsLocalization.lift hu
   have hg (c : C) : g (algebraMap C _ c) = f c := IsLocalization.lift_eq hu c
   refine ⟨g, ?_, ?_, hg⟩
@@ -278,12 +278,7 @@ private theorem exists_integralClosure_localization_equiv
   obtain ⟨e, he⟩ := exists_localizationAtPrime_equiv_of_fractionRing C S E p rfl hp0
   exact ⟨f, hf, p, inferInstance, rfl, e.toRingEquiv, he⟩
 
-set_option maxHeartbeats 800000 in
--- Elaborating the many nested localization and tensor-product algebra structures here is
--- expensive.
-set_option synthInstance.maxHeartbeats 80000 in
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.isDefEq.respectTransparency.types false in
 private theorem formallySmoothNAdic_of_fractionRing_baseChange
     (A : Type u) (B : Type v) (K L K₁ E S T : Type*)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -407,7 +402,6 @@ set_option maxHeartbeats 1600000 in
 -- expensive.
 set_option synthInstance.maxHeartbeats 200000 in
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.isDefEq.respectTransparency.types false in
 theorem formallySmoothNAdic_of_uniformizer_pow_eq
     (A : Type u) (B : Type v) (K L K₁ E S T : Type*)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
@@ -436,7 +430,7 @@ theorem formallySmoothNAdic_of_uniformizer_pow_eq
     (htame : ringChar (IsLocalRing.ResidueField A) = 0 ∨
       Nat.Coprime (ringChar (IsLocalRing.ResidueField A))
           (ramificationIndex A B) ∧
-        Algebra.IsSeparableExtension (IsLocalRing.ResidueField A)
+        Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField A)
           (IsLocalRing.ResidueField B)) :
     RingHom.FormallySmoothNAdic.{z} (algebraMap S T) (IsLocalRing.maximalIdeal T) := by
   classical

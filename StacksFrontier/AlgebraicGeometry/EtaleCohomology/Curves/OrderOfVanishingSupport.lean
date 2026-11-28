@@ -203,13 +203,6 @@ theorem principalDivisor_apply [NoetherianSpace X] (g : X.functionField) (x : X)
     principalDivisor g x = ord g x :=
   rfl
 
-/-- The order of vanishing of the constant function `1` is zero at every point. -/
-@[simp]
-theorem ord_one (x : X) : ord (1 : X.functionField) x = 0 := by
-  have h := ord_mul (x := x) (f := (1 : X.functionField)) (g := 1) one_ne_zero one_ne_zero
-  rw [one_mul] at h
-  omega
-
 /-- The divisor of the constant rational function `1` is zero. -/
 @[simp]
 theorem principalDivisor_one [NoetherianSpace X] :

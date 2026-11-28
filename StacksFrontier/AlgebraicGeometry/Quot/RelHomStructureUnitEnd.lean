@@ -33,6 +33,8 @@ proof of Stacks 0DLC, part (3).  Nothing is registered.
 * [Stacks Project, Tag 0DLC](https://stacks.math.columbia.edu/tag/0DLC)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -45,12 +47,10 @@ section UnitIsoNaturality
 
 universe c c'
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 attribute [local instance] HasDerivedCategory.standard hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X : AlgebraicGeometry.RingedTopos.{u, c, u}}
-  {Y : AlgebraicGeometry.RingedTopos.{u, c', u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}}
+  {Y : AlgebraicGeometry.RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -114,8 +114,6 @@ end UnitIsoNaturality
 
 end Stacks.Cohomology.DerivedPullbackOfToposHom
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 attribute [local instance] AlgebraicGeometry.Space.inverseImageRingedSite_hasWeakSheafify_over
   AlgebraicGeometry.Space.inverseImageRingedSite_wEqualsLocallyBijective_over
   AlgebraicGeometry.Space.inverseImageRingedSite_hasDerivedCategory
@@ -146,13 +144,13 @@ def structureEndEquiv (X : AlgebraicSpaces B S hS) :
       (structureObject B S hS X ⟶ structureObject B S hS X) :=
   (Stacks.Cohomology.SiteModules.unitEndEquiv (structureRingSheaf B S hS X)).trans
     (Functor.FullyFaithful.ofFullyFaithful
-      (DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.1 X.2) 0)).homEquiv
+      (DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0)).homEquiv
 
 /-- `structureEndEquiv` is the image in degree zero of multiplication by the global section. -/
 theorem structureEndEquiv_apply (X : AlgebraicSpaces B S hS)
     (a : RingCat.sectionsSubring (structureRingSheaf B S hS X).obj) :
     structureEndEquiv B S hS X a =
-      (DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.1 X.2) 0).map
+      (DerivedCategory.singleFunctor (Modules.{u, u} B S hS X.obj X.property) 0).map
         (Stacks.Cohomology.SiteModules.unitEnd (structureRingSheaf B S hS X) a) :=
   rfl
 
@@ -228,8 +226,8 @@ theorem schemeGlobalSectionsEquiv_naturality {T T' : BigFppfOver B S hS} (g : T'
     schemeGlobalSectionsEquiv B S hS T'
         (globalSectionsRingHomSite B S hS ((schemeSpaceFunctor B S hS).map g) a) =
       ((BigFppfOver.toScheme B S hS).map g).appTop (schemeGlobalSectionsEquiv B S hS T a) := by
-  let d : ChartDiagram B S hS ((schemeSpaceFunctor B S hS).obj T').1
-      ((schemeSpaceFunctor B S hS).obj T).1 ((schemeSpaceFunctor B S hS).map g).hom :=
+  let d : ChartDiagram B S hS ((schemeSpaceFunctor B S hS).obj T').obj
+      ((schemeSpaceFunctor B S hS).obj T).obj ((schemeSpaceFunctor B S hS).map g).hom :=
     { U := idEtaleChart B S hS T'
       V := idEtaleChart B S hS T
       g := g

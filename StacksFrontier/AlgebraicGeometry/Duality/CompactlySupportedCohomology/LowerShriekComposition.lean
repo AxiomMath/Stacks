@@ -37,6 +37,9 @@ naturally in `L`, by [Stacks, Tag 0G51] (twice, and once more for `g ∘ f`) and
 * [Stacks Project, Tag 0G51](https://stacks.math.columbia.edu/tag/0G51)
 -/
 
+attribute [local instance] AlgebraicGeometry.faithful_boundedCoherentToPlusCoh
+attribute [local instance] AlgebraicGeometry.full_boundedCoherentToPlusCoh
+
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.

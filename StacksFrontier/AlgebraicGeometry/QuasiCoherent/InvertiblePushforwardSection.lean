@@ -76,7 +76,7 @@ variable {X : Scheme.{u}} (F : X.Modules) [F.IsQuasicoherent] [F.IsFiniteType]
 /-- The annihilators of the sections of a finite type quasi-coherent module, assembled into an
 ideal sheaf. -/
 private def annihilatorSheaf : X.IdealSheafData where
-  ideal U := Module.annihilator Γ(X, U.1) Γ(F, U.1)
+  ideal U := Module.annihilator Γ(X, U.val) Γ(F, U.val)
   map_ideal_basicOpen U f := map_annihilator_sections_basicOpen F U f
 
 /-- For a finite type quasi-coherent module the annihilator ideal sheaf has the annihilators of
@@ -89,15 +89,15 @@ private theorem annihilatorIdeal_eq_annihilatorSheaf :
 module of sections there. -/
 private theorem annihilatorIdeal_ideal (U : X.affineOpens) :
     (Scheme.Modules.annihilatorIdeal F).ideal U =
-      Module.annihilator Γ(X, U.1) Γ(F, U.1) := by
+      Module.annihilator Γ(X, U.val) Γ(F, U.val) := by
   rw [annihilatorIdeal_eq_annihilatorSheaf]
   rfl
 
 /-- A function on an affine open that vanishes on the scheme-theoretic support of `F`
 annihilates the sections of `F` there. -/
-private theorem mem_annihilator_of_subschemeι_app_eq_zero (V : X.affineOpens) (a : Γ(X, V.1))
-    (ha : ((Scheme.Modules.annihilatorIdeal F).subschemeι.app V.1).hom a = 0) :
-    a ∈ Module.annihilator Γ(X, V.1) Γ(F, V.1) := by
+private theorem mem_annihilator_of_subschemeι_app_eq_zero (V : X.affineOpens) (a : Γ(X, V.val))
+    (ha : ((Scheme.Modules.annihilatorIdeal F).subschemeι.app V.val).hom a = 0) :
+    a ∈ Module.annihilator Γ(X, V.val) Γ(F, V.val) := by
   rw [← annihilatorIdeal_ideal F V,
     ← (Scheme.Modules.annihilatorIdeal F).ker_subschemeι_app V]
   exact RingHom.mem_ker.mpr ha
@@ -111,7 +111,7 @@ private theorem smul_eq_zero_of_annihilatorIdeal_subschemeι_app_eq_zero
   let i := (Scheme.Modules.annihilatorIdeal F).subschemeι
   refine TopCat.Presheaf.IsSheaf.section_ext (U := op U) F.isSheaf fun x hx ↦ ?_
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   refine ⟨V, hVU, hxV, ?_⟩
   have hpre : i ⁻¹ᵁ V ≤ i ⁻¹ᵁ U := fun z hz ↦ hVU hz
   have hzero : i.appLE V (i ⁻¹ᵁ V) le_rfl (X.presheaf.map (homOfLE hVU).op a) = 0 := by
@@ -187,7 +187,7 @@ private theorem annihilatorIdeal_isSmallest (J : X.IdealSheafData)
     (Stacks.ClosedImmersion.pushforward_essImage_iff J.subschemeι F).mp ⟨G, ⟨e⟩⟩
   refine Scheme.IdealSheafData.le_def.mpr fun U a ha ↦ ?_
   rw [annihilatorIdeal_ideal F U]
-  refine Module.mem_annihilator.mpr fun m ↦ hkill U.1 a ?_ m
+  refine Module.mem_annihilator.mpr fun m ↦ hkill U.val a ?_ m
   exact RingHom.mem_ker.mp (by rw [J.ker_subschemeι_app U]; exact ha)
 
 /-- Every descent of `F` to its scheme-theoretic support is of finite type. -/
@@ -235,13 +235,13 @@ private theorem isQuasicoherent_of_sheafRank {Y : Scheme.{u}} (L : Y.Modules) (r
 invertible module over the functions on that open. -/
 private theorem invertible_sections_of_rank_one {Y : Scheme.{u}} (L : Y.Modules)
     [L.IsQuasicoherent] (h : L.IsFiniteLocallyFreeOfRank 1) (U : Y.affineOpens) :
-    Module.Invertible Γ(Y, U.1) Γ(L, U.1) := by
-  have : IsOpenImmersion U.2.fromSpec := U.2.isOpenImmersion_fromSpec
+    Module.Invertible Γ(Y, U.val) Γ(L, U.val) := by
+  have : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
   refine Stacks.PicardUFD.invertible_of_isFiniteLocallyFreeOfRank_one
-    ((_root_.tilde_isFiniteLocallyFreeOfRank_iff Γ(Y, U.1) Γ(L, U.1) 1).mp ?_)
+    ((_root_.tilde_isFiniteLocallyFreeOfRank_iff Γ(Y, U.val) Γ(L, U.val) 1).mp ?_)
   exact IsFiniteLocallyFreeOfRank.of_iso
-    (Stacks.Modules.tildeIsoRestrictFromSpec L U.2).symm
-    (IsFiniteLocallyFreeOfRank.restrict U.2.fromSpec h)
+    (Stacks.Modules.tildeIsoRestrictFromSpec L U.property).symm
+    (IsFiniteLocallyFreeOfRank.restrict U.property.fromSpec h)
 
 /-! ### An invertible direct image supported finitely over the base -/
 

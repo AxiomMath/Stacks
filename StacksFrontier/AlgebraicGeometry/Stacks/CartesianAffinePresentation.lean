@@ -71,7 +71,7 @@ theorem exists_finsupp_relations_of_bijective_liftBaseChange
     (h : Function.Bijective (rN.liftBaseChange Bc)) (c : NT →₀ Bc)
     (hc : (c.sum fun i r ↦ r • rN i) = 0) :
     ∃ d : Relations A NT →₀ Bc,
-      c = d.sum fun k r ↦ r • k.1.mapRange (algebraMap A Bc) (map_zero _) := by
+      c = d.sum fun k r ↦ r • k.val.mapRange (algebraMap A Bc) (map_zero _) := by
   classical
   let bT : (NT →₀ A) →ₗ[A] NT := Finsupp.linearCombination A id
   let bW : (NT →₀ Bc) →ₗ[Bc] NW := Finsupp.linearCombination Bc rN
@@ -90,13 +90,13 @@ theorem exists_finsupp_relations_of_bijective_liftBaseChange
   have hmem := Module.BaseChange.mem_span_image_ker_of_liftBaseChange bT bW rP rN hsqb hP h.1 hbT
     (z := c) (by simpa [bW, Finsupp.linearCombination_apply] using hc)
   have himg : rP '' (LinearMap.ker bT : Set (NT →₀ A)) =
-      Set.range fun k : Relations A NT ↦ rP k.1 := by
+      Set.range fun k : Relations A NT ↦ rP k.val := by
     ext x
     constructor
     · rintro ⟨q, hq, rfl⟩
       exact ⟨⟨q, by simpa [bT, Finsupp.linearCombination_apply] using hq⟩, rfl⟩
     · rintro ⟨k, rfl⟩
-      exact ⟨k.1, by simpa [bT, Finsupp.linearCombination_apply] using k.2, rfl⟩
+      exact ⟨k.val, by simpa [bT, Finsupp.linearCombination_apply] using k.property, rfl⟩
   rw [himg, Finsupp.mem_span_range_iff_exists_finsupp] at hmem
   exact hmem.imp fun _ h ↦ h.symm
 
@@ -147,7 +147,7 @@ theorem isPresentedByGlobalSections_over_of_isCartesianBetweenAffines
         (c.sum fun i r ↦ r • (show M.val.obj (op y) from M.val.map h.op i)) = 0 →
           ∃ d : Module.BaseChange.Relations (fibredSectionRing B S hS p z) (M.val.obj (op z)) →₀
               fibredSectionRing B S hS p y,
-            c = d.sum fun k r ↦ r • k.1.mapRange (fibredSectionRestrict h) (map_zero _) := by
+            c = d.sum fun k r ↦ r • k.val.mapRange (fibredSectionRestrict h) (map_zero _) := by
     intro y h hy
     let := fibredSectionAlgebra (B := B) (S := S) (hS := hS) (p := p) h
     let := fibredSectionsModule hp M y
@@ -163,7 +163,7 @@ theorem isPresentedByGlobalSections_over_of_isCartesianBetweenAffines
   refine (Stacks.SheafOfModules.FreeSheafification.isPresentedByGlobalSections_of_terminal
     (Over.mk (𝟙 z)) (Over.isTerminalMkId z) (M.over z) (M.val.obj (op z))
     (Module.BaseChange.Relations (fibredSectionRing B S hS p z) (M.val.obj (op z)))
-    (fun i ↦ i) (fun k ↦ k.1) (fun k ↦ k.2) ?_ ?_).1
+    (fun i ↦ i) (fun k ↦ k.val) (fun k ↦ k.property) ?_ ?_).1
   · intro V x
     obtain ⟨ι, y, φ, hyaff, hcov, -⟩ := FibredSite.exists_affine_fppf_ofArrows B S hS p hp V.left
     refine ⟨(Sieve.overEquiv V).symm (Sieve.ofArrows y φ),
@@ -204,7 +204,7 @@ theorem isPresentedByGlobalSections_over_of_isCartesianBetweenAffines
     change ∃ d' : Module.BaseChange.Relations (fibredSectionRing B S hS p z) (M.val.obj (op z)) →₀
         fibredSectionRing B S hS p W.left,
       c.mapRange (fibredSectionRestrict g.left) (map_zero _) =
-        d'.sum fun k r ↦ r • k.1.mapRange (fibredSectionRestrict W.hom) (map_zero _)
+        d'.sum fun k r ↦ r • k.val.mapRange (fibredSectionRestrict W.hom) (map_zero _)
     refine ⟨d.mapRange (fibredSectionRestrict e) (map_zero _), ?_⟩
     have hcomp : c.mapRange (fibredSectionRestrict g.left) (map_zero _) =
         cj.mapRange (fibredSectionRestrict e) (map_zero _) := by
@@ -215,8 +215,8 @@ theorem isPresentedByGlobalSections_over_of_isCartesianBetweenAffines
     refine Finset.sum_congr rfl fun k _ ↦ congrArg (_ • ·) ?_
     ext i
     simp only [Finsupp.mapRange_apply]
-    show fibredSectionRestrict e (fibredSectionRestrict (φ j ≫ V.hom) (k.1 i)) =
-      fibredSectionRestrict W.hom (k.1 i)
+    show fibredSectionRestrict e (fibredSectionRestrict (φ j ≫ V.hom) (k.val i)) =
+      fibredSectionRestrict W.hom (k.val i)
     rw [← fibredSectionRestrict_comp, ← Category.assoc, ← he, Over.w g]
 
 end AlgebraicGeometry.Stack

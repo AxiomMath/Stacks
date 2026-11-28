@@ -81,8 +81,8 @@ sending `U` to the morphisms `s̄ ⟶ U` over `S`. -/
 public def geometricPointFiber : SmallEtale B S hS ⥤ Type u where
   obj U := {p : s.source ⟶ (SmallEtale.toScheme B S hS).obj U //
     p ≫ B.inclusion.map U.obj.hom = s.hom}
-  map {U V} f := ↾ (fun p => ⟨p.1 ≫ (SmallEtale.toScheme B S hS).map f, by
-    rw [Category.assoc, SmallEtale.toScheme_map_comp, p.2]⟩)
+  map {U V} f := ↾ (fun p => ⟨p.val ≫ (SmallEtale.toScheme B S hS).map f, by
+    rw [Category.assoc, SmallEtale.toScheme_map_comp, p.property]⟩)
   map_id U := by ext; simp
   map_comp f g := by ext; simp
 
@@ -90,7 +90,7 @@ public def geometricPointFiber : SmallEtale B S hS ⥤ Type u where
 private def neighborhoodInclusion : (geometricPointFiber B S hS s).Elements ⥤
     (Scheme.pointSmallEtale s.hom).fiber.Elements where
   obj U := .mk (obj := MorphismProperty.Over.mk _ (B.inclusion.map U.obj.obj.hom) U.obj.property)
-    (Over.homMk U.val.1 U.val.2)
+    (Over.homMk U.val.val U.val.property)
   map {U V} f := Functor.Elements.homMk
     (MorphismProperty.Over.homMk ((SmallEtale.toScheme B S hS).map f.hom)
       (SmallEtale.toScheme_map_comp B S hS f.hom) (by trivial))
@@ -109,7 +109,7 @@ private instance : (neighborhoodInclusion B S hS s).Full where
 /-- Every neighborhood has an affine refinement inside the chosen size cutoff. -/
 private theorem exists_neighborhood_refinement
     (U : (Scheme.pointSmallEtale s.hom).fiber.Elements) :
-    ∃ V, IsAffine ((SmallEtale.toScheme B S hS).obj V.1) ∧
+    ∃ V, IsAffine ((SmallEtale.toScheme B S hS).obj V.obj) ∧
       Nonempty ((neighborhoodInclusion B S hS s).obj V ⟶ U) := by
   let p : s.source ⟶ U.obj.left := U.val.left
   obtain ⟨R, j, hj, y, hy⟩ : ∃ (R : CommRingCat.{u}) (j : Spec R ⟶ U.obj.left)
@@ -136,7 +136,7 @@ affine one. -/
 public theorem exists_isAffine_refinement_geometricPointFiber
     (a : (geometricPointFiber B S hS s).Elements) :
     ∃ b : (geometricPointFiber B S hS s).Elements,
-      IsAffine ((SmallEtale.toScheme B S hS).obj b.1) ∧ Nonempty (b ⟶ a) := by
+      IsAffine ((SmallEtale.toScheme B S hS).obj b.obj) ∧ Nonempty (b ⟶ a) := by
   obtain ⟨V, hV, ⟨f⟩⟩ :=
     exists_neighborhood_refinement B S hS s ((neighborhoodInclusion B S hS s).obj a)
   exact ⟨V, hV, ⟨(neighborhoodInclusion B S hS s).preimage f⟩⟩
@@ -158,7 +158,7 @@ public instance geometricPointFiber_initiallySmall :
   let G := neighborhoodInclusion B S hS s
   obtain ⟨T, hT, h⟩ := InitiallySmall.exists_small_weakly_initial_set.{u}
     (Scheme.pointSmallEtale s.hom).fiber.Elements
-  choose V _hVaff hV using fun t : T => exists_neighborhood_refinement B S hS s t.1
+  choose V _hVaff hV using fun t : T => exists_neighborhood_refinement B S hS s t.val
   have : Small.{u} T := hT
   apply initiallySmall_of_small_weakly_initial_set (Set.range V)
   intro U

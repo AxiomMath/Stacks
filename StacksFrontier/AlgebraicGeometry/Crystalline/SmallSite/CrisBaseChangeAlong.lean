@@ -35,6 +35,13 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation.SmallSite
 * [Stacks Project, Tag 01I9](https://stacks.math.columbia.edu/tag/01I9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite
@@ -310,7 +317,7 @@ theorem exists_sum_eq_crisBaseChangeAlong
     rw [TensorProduct.span_tmul_eq_top]
     exact Submodule.mem_top
   obtain ⟨n, c, w, hw⟩ := Submodule.mem_span_set'.mp hz
-  choose a b hab using fun j ↦ (w j).2
+  choose a b hab using fun j ↦ (w j).property
   refine ⟨n, fun j ↦ siteRingAlong k.hom (c j • a j), b, ?_⟩
   rw [← hw, map_sum]
   refine Finset.sum_congr rfl fun j _ ↦ ?_

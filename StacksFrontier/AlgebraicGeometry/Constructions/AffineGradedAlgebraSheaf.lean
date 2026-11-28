@@ -85,7 +85,7 @@ variable {R : CommRingCat.{u}} {B : Type u} [CommRing B] [Algebra R B]
 /-- **The graded multiplication of `B`**, as an `A`-bilinear map of graded pieces. -/
 def mulₗ (i j : ℤ) : ↥(𝒞 i) →ₗ[R] ↥(𝒞 j) →ₗ[R] ↥(𝒞 (i + j)) :=
   LinearMap.mk₂ R
-    (fun x y => ⟨(x : B) * (y : B), hmul i j x.2 y.2⟩)
+    (fun x y => ⟨(x : B) * (y : B), hmul i j x.property y.property⟩)
     (fun _ _ _ => Subtype.ext (add_mul _ _ _))
     (fun c x y => Subtype.ext (smul_mul_assoc c (x : B) (y : B)))
     (fun _ _ _ => Subtype.ext (mul_add _ _ _))

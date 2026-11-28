@@ -41,6 +41,13 @@ Everything is in the namespace `Crystalline.GlobalCrystallineSituation.SmallSite
 * `isQuasicoherentOnSite_stratSheaf` — the sheaf of a stratified module is quasi-coherent.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry Simplicial

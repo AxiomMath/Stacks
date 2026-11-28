@@ -49,6 +49,13 @@ Stacks 08FW. The conclusion is local, Stacks 08FU (3).
 * [Stacks Project, Tag 08FW](https://stacks.math.columbia.edu/tag/08FW)
 -/
 
+attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.hasSheafify_over'
+attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteColimits
+attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovFPreservesFiniteLimits
+attribute [local instance] AlgebraicGeometry.RingedSite.InvertibleDerived.ovF_additive
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.InvertibleDerived.wEqualsLocallyBijective_over'
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry

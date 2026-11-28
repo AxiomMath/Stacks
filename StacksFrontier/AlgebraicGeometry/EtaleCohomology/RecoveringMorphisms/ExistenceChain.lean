@@ -107,8 +107,8 @@ listed there.
      of `Type (max (u + 1) v)` — that is the `F : smallEtaleTopos.{u, max (u + 1) v} B S hS` of
      `AlgebraicGeometry.existsUnique_open_of_isSubterminal` — whereas the small étale ringed topos
      of this chain is `Sheaf _ (Type u)`: `AlgebraicGeometry.smallEtaleRingedSite` is a
-     `RingedSite.{u + 1, u, u}`, so its `toRingedTopos` has `O : Sheaf _ CommRingCat.{u}` and
-     `RingedTopos.Topos` is `Sheaf _ (Type u)`.  Since `max (u + 1) v` is never `u`, the formalized
+     `RingedSite.{u + 1, u, u}`, so as a ringed topos it has `O : Sheaf _ CommRingCat.{u}` and
+     `RingedSite.Topos` is `Sheaf _ (Type u)`.  Since `max (u + 1) v` is never `u`, the formalized
      04HV **cannot be applied to `g⁻¹h_V`**; attempting it reports `stuck at solving universe
      constraint max (u + 1) ?v =?= u`.  What is needed is 04HV for `Type u`-valued sheaves.  Note
      that the sheaf of an open is easier there, not harder: `AlgebraicGeometry.openRepresentable`
@@ -165,7 +165,7 @@ listed there.
    `StacksFrontier/AlgebraicGeometry/Spaces/AtlasMorphismDescent.lean`, which is [Stacks Project,
    Tag 0262] part (3).  This link additionally needs the bridge described below,
    and a relocalization at the universe of the small étale ringed topos of an algebraic space:
-   `AlgebraicGeometry.Space.smallEtaleRingedTopos` is a `RingedTopos.{u, u + 1, u}`, whereas the
+   `AlgebraicGeometry.Space.smallEtaleRingedTopos` is a `RingedSite.{u + 1, u, u}`, whereas the
    relocalized morphism of Tag 04J8 in
    `StacksFrontier/CategoryTheory/Sites/Modules/Localization/RingedToposRelocalizedMorphism.lean`
    is stated for ringed topoi whose sections are in `Type u`; that mismatch is already recorded
@@ -237,14 +237,14 @@ listed there.
 
      **The universe obstruction.**  It is *not* that the
      localization forces the sections of the structure sheaf into the universe of the site's
-     objects.  What `AlgebraicGeometry.RingedTopos.elementSite` forces is that the sections and
+     objects.  What `AlgebraicGeometry.RingedSite.elementSite` forces is that the sections and
      the *morphisms* share a universe — `CostructuredArrow yoneda F.obj` only typechecks when
      `F` is valued in the universe `yoneda` lands in — and that holds here:
-     `Space.smallEtaleRingedTopos` is a `RingedTopos.{u, u + 1, u}`, morphisms and sections both
+     `Space.smallEtaleRingedTopos` is a `RingedSite.{u + 1, u, u}`, morphisms and sections both
      at `u`.  The *object* universe is genuinely free, and the localization preserves the shape:
      by the comma-category arithmetic the site of elements has objects in `Type (max u₁ v₁)` and
      morphisms in `Type v₁`, so `localizedRingedTopos` would be typed
-     `RingedTopos.{v, max u v, v}` and at `{u, u + 1, u}` that is `{u, u + 1, u}` again.
+     `RingedSite.{max u v, v, v}` and at `{u + 1, u, u}` that is `{u + 1, u, u}` again.
      If the four `variable` lines of
      `CategoryTheory/Sites/Modules/Localization/ToposLocalization.lean` are rewritten accordingly,
      two things break, in this order.
@@ -266,7 +266,7 @@ listed there.
         `Type (max u v)`.  `[EssentiallySmall.{v} X.C]` is free at `u = v` by
         `essentiallySmallSelf`, so adding it as a hypothesis costs nothing downstream, and it
         holds for the small étale site by `Space.SmallEtale.instEssentiallySmall`.
-     2. `localizationInverseImageCommRingIso` and `localizationMorphism` then report
+     2. `localizationInverseImageCommRingIso` and `sheafLocalizationMorphism` then report
         `stuck at solving universe constraint v =?= max (max u v) ?w` against
         `UnivLE.{max (max u v) ?w, max (max u v) ?w}`.  Adding the four `HasSheafCompose` side
         conditions of `restrictionCommRingIso` as hypotheses does **not** remove it, so it is not
@@ -537,10 +537,11 @@ bullets below:
   The instantiation is not free: the two sides' structure sheaves are compared by
   `representedCommRingStructureIso` rather than being definitionally equal, so the hypothesis
   `IsIso f.fSharp` of 04H7 (2) has to be produced from that comparison.  Note also that 04H7 (2)
-  is about `AlgebraicGeometry.RingedTopos.IsLocallyRinged`, the condition on a ringed topos, and
-  what the bridge has to transport is `AlgebraicGeometry.RingedToposHom.IsLocallyRinged`, the
-  cartesian-units-square condition of Stacks 04HA on a *morphism*; those are different predicates
-  and no declaration transports the second along an equivalence either.
+  is about `AlgebraicGeometry.RingedSite.IsLocallyRinged`, the condition on a ringed topos (on the
+  ringed site presenting it), and what the bridge has to transport is
+  `AlgebraicGeometry.RingedToposHom.IsLocallyRinged`, the cartesian-units-square condition of
+  Stacks 04HA on a *morphism*; those are different predicates and no declaration transports the
+  second along an equivalence either.
 
   The route that reduces the morphism-level transport to one new fact: write the conjugate of
   `(g, g^♯)` as the composite of the equivalence's ringed-topos morphism, `(g, g^♯)`, and the
@@ -554,7 +555,7 @@ bullets below:
   `AlgebraicGeometry.RingedToposHom.isLocallyRinged_of_isIso_fSharpInverseImage` of
   `StacksFrontier/AlgebraicGeometry/Spaces/SmallEtaleRingedToposIsoLocallyRinged.lean`, proved
   at two independent pairs of site universes and one common section universe.
-  Its inputs are in the same file: `AlgebraicGeometry.RingedTopos.unitsMapOf_id`,
+  Its inputs are in the same file: `AlgebraicGeometry.RingedSite.unitsMapOf_id`,
   `unitsMapOf_comp`, `isIso_unitsMapOf` and `isPullback_unitsSquare_of_isIso`.
 
   **Use that one, not the corollary, and do not build the backward direction as a formal
@@ -571,7 +572,7 @@ bullets below:
   That is what `Spaces/RepresentedSmallEtaleRingedToposEquivalence.lean` does.
 
   That fact does **not**
-  have to be proved from `AlgebraicGeometry.RingedTopos.ReflectsUnitsObj` and
+  have to be proved from `AlgebraicGeometry.RingedSite.ReflectsUnitsObj` and
   `isPullback_unitsSquare_of_family`: a conservative family of points is the route for a structure
   map that is *not* invertible.  Here the map of units subsheaves is functorial, hence invertible
   when the structure map is, and a commutative square whose two horizontal arrows are isomorphisms
@@ -581,17 +582,17 @@ bullets below:
 
   One practical note on elaboration.  The statement of the square these
   proofs go through mentions
-  `RingedTopos.unitsιOf ((inverseImageCommRingFunctor f.toToposHom).obj Y.O)`, and writing that
+  `RingedSite.unitsιOf ((inverseImageCommRingFunctor f.toToposHom).obj Y.O)`, and writing that
   spelling out in a *type ascription* in a module downstream of
   `StacksFrontier/CategoryTheory/Sites/Modules/LocallyRingedSites/ToposHomUnitsSquare.lean` exhausts
-  the 200,000-heartbeat budget in `isDefEq`, with `RingedTopos.ofStructureSheaf` unfolded over five
+  the 200,000-heartbeat budget in `isDefEq`, with `RingedSite.ofStructureSheaf` unfolded over five
   million times; inside that file the same expression is cheap.  Let the type be inferred from
   `f.fSharpInverseImage`, as `isPullback_unitsSquare_of_isIso` does, instead of ascribing it.
 * **Not an issue.** Nothing about universes: the two sides already agree.
   `smallEtaleRingedSite` is a `RingedSite.{u + 1, u, u}` (`SmallEtaleRingedSite.lean:127`), so
-  `AlgebraicGeometry.RingedSite.toRingedTopos` of it is a `RingedTopos.{u, u + 1, u}`, which is
-  the universe shape of `AlgebraicGeometry.Space.smallEtaleRingedTopos`.  This is
-  why the bridge is a question about vocabulary and not about raising a universe.
+  as a ringed topos it is a `RingedSite.{u + 1, u, u}`, which is the universe shape of
+  `AlgebraicGeometry.Space.smallEtaleRingedTopos`.  This is why the bridge is a question about
+  vocabulary and not about raising a universe.
 
 An alternative to the transport is to restate `Clause04I7` over a
 `BigFppfSite` directly and prove link 1 there; the scheme-level development of

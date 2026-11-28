@@ -32,8 +32,6 @@ costs more than 200 000 heartbeats in `whnf` and the statement does not elaborat
 
 @[expose] public noncomputable section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory Opposite
 open TopologicalSpace

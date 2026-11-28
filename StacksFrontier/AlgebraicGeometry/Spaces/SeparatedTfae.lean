@@ -14,6 +14,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.SeparatedVariants
 public import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.FibreProducts
 public import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.QuasiCompactLocal
 public import StacksFrontier.CategoryTheory.Sites.Localization.RelocalizeRepresentable
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Local criteria for the separation axioms of a morphism of algebraic spaces

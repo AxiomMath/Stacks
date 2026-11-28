@@ -167,7 +167,7 @@ theorem isIso_restrict_unitHom_sectionIsomorphismOpen :
     (sectionIsomorphismOpen X F s).toScheme.ringCatSheaf _ fun y => ?_
   exact (NatIso.isIso_map_iff
     (Scheme.Modules.restrictStalkNatIso (sectionIsomorphismOpen X F s).ι y)
-    (F.unitHomEquiv.symm s)).mpr y.2
+    (F.unitHomEquiv.symm s)).mpr y.property
 
 /-- **The trivialization `𝒪_U ≅ ℱ|_U`**: the identification `𝒪_X|_U ≅ 𝒪_U` followed by the
 restriction of the morphism determined by `s`, which

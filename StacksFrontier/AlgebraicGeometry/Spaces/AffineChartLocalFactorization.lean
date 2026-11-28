@@ -74,13 +74,13 @@ theorem exists_affine_etale_nbhd_through_atlas {X : (BigFppfOver B S hS)ᵒᵖ �
   have := hj i
   obtain ⟨Vo, hVo, hpV, hVsub⟩ := exists_isAffineOpen_mem_and_subset (X := G.obj P) (x := p)
     (U := (G.map q') ⁻¹ᵁ (G.map (j i)).opensRange) ⟨w, hw⟩
-  have hcont : B.Contains Vo.toScheme := Scheme.size_lt_of_isOpenImmersion Vo.ι P.left.2
+  have hcont : B.Contains Vo.toScheme := Scheme.size_lt_of_isOpenImmersion Vo.ι P.left.property
   let V : BigFppfOver B S hS := BigFppfOver.mk B S hS hcont (Vo.ι ≫ B.inclusion.map P.hom)
   let vP : V ⟶ P := Over.homMk (ObjectProperty.homMk Vo.ι) (by apply ObjectProperty.hom_ext; rfl)
   have hGvP : G.map vP = Vo.ι := rfl
   have hrange : Set.range (Vo.ι ≫ G.map q') ⊆ Set.range (G.map (j i)) := by
     rintro _ ⟨v, rfl⟩
-    exact hVsub v.2
+    exact hVsub v.property
   let mS : Vo.toScheme ⟶ G.obj (W i) :=
     AlgebraicGeometry.IsOpenImmersion.lift (G.map (j i)) (Vo.ι ≫ G.map q') hrange
   have hmS : mS ≫ G.map (j i) = Vo.ι ≫ G.map q' := AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
@@ -165,24 +165,24 @@ theorem exists_affine_etale_cover_through_affine_chart {X : (BigFppfOver B S hS)
     (fun t => Set.range (G.map (ev t))) (fun t => (G.map (ev t)).isOpenMap.isOpen_range)
     (fun t _ => Set.mem_iUnion.2 ⟨t, hevt t⟩)
   let K := ↥s
-  let Vk : K → BigFppfOver B S hS := fun k => V k.1
-  let Wk : K → BigFppfOver B S hS := fun k => W (i k.1)
+  let Vk : K → BigFppfOver B S hS := fun k => V k.val
+  let Wk : K → BigFppfOver B S hS := fun k => W (i k.val)
   let T₁ := BigFppfOver.sigmaObj B S hS Vk
   let U₀ := BigFppfOver.sigmaObj B S hS Wk
-  obtain ⟨w, hw⟩ := exists_sigmaIncl_comp_eq Vk fun k => ev k.1
+  obtain ⟨w, hw⟩ := exists_sigmaIncl_comp_eq Vk fun k => ev k.val
   obtain ⟨g, hg⟩ := exists_sigmaIncl_comp_eq Vk fun k =>
-    m k.1 ≫ BigFppfOver.sigmaIncl B S hS Wk k
-  obtain ⟨σ, hσ⟩ := exists_sigmaIncl_comp_eq Wk fun k => j (i k.1)
+    m k.val ≫ BigFppfOver.sigmaIncl B S hS Wk k
+  obtain ⟨σ, hσ⟩ := exists_sigmaIncl_comp_eq Wk fun k => j (i k.val)
   have hσE : Etale (G.map σ) := by
     refine etale_toScheme_of_sigmaIncl B S hS Wk σ fun k => ?_
     rw [hσ]
-    have := hjopen (i k.1)
+    have := hjopen (i k.val)
     infer_instance
-  refine ⟨T₁, U₀, w, g, yoneda.map σ ≫ f, isAffine_toScheme_sigmaObj fun k => hVaff k.1,
-    isAffine_toScheme_sigmaObj fun k => hWaff (i k.1), ?_, ?_, ?_, ?_⟩
+  refine ⟨T₁, U₀, w, g, yoneda.map σ ≫ f, isAffine_toScheme_sigmaObj fun k => hVaff k.val,
+    isAffine_toScheme_sigmaObj fun k => hWaff (i k.val), ?_, ?_, ?_, ?_⟩
   · refine etale_toScheme_of_sigmaIncl B S hS Vk w fun k => ?_
     rw [hw]
-    exact hevE k.1
+    exact hevE k.val
   · refine ⟨fun t => ?_⟩
     obtain ⟨t', ht's, v, rfl⟩ := Set.mem_iUnion₂.1 (hs (Set.mem_univ t))
     let k : K := ⟨t', ht's⟩
@@ -194,7 +194,7 @@ theorem exists_affine_etale_cover_through_affine_chart {X : (BigFppfOver B S hS)
     rw [← NatTrans.naturality_apply, ← Functor.map_comp_apply, ← op_comp, hw]
     change f.app _ ((BigFppfOver.sigmaIncl B S hS Vk k ≫ g) ≫ σ) = _
     rw [hg, Category.assoc, hσ]
-    exact hfac k.1
+    exact hfac k.val
 
 end AlgebraicGeometry.Space
 

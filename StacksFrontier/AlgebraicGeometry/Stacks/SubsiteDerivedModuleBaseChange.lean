@@ -423,7 +423,7 @@ variable (hf : AlgebraicStacks.IsFlat B S hS f)
 /-- Cocontinuity of the restriction of a flat 1-morphism to the flat-fppf sites, **Stacks 07AT**
 (2), as a local instance. -/
 local instance instIsCocontinuousSiteFunctor :
-    (siteFunctor B S hS f hf).1.IsCocontinuous (topology B S hS 𝒳) (topology B S hS 𝒴) :=
+    (siteFunctor B S hS f hf).val.IsCocontinuous (topology B S hS 𝒳) (topology B S hS 𝒴) :=
   siteFunctor_isCocontinuous B S hS f hf
 
 /-- The direct image `f'_*` of sheaves of modules along the restriction `f'` of a flat
@@ -432,10 +432,10 @@ forces. -/
 abbrev restrictedModulePushforward :
     _root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳) ⥤
       _root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒴) :=
-  pushforwardCocontinuous.{u + 1} (siteFunctor B S hS f hf).1
+  pushforwardCocontinuous.{u + 1} (siteFunctor B S hS f hf).val
     (restrictedStructureMap B S hS B.topology le_rfl f (objectProperty B S hS 𝒳)
       (objectProperty B S hS 𝒴) (topology B S hS 𝒳) (topology B S hS 𝒴)
-      (siteFunctor B S hS f hf).1 (siteFunctor B S hS f hf).2)
+      (siteFunctor B S hS f hf).val (siteFunctor B S hS f hf).property)
 
 variable
   [HasDerivedCategory.{dC} (_root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))]
@@ -483,7 +483,8 @@ theorem nonempty_moduleInverseImage_comp_derivedPushforward_iso
       Rf ⋙ (moduleInverseImage B S hS 𝒴).mapDerivedCategory) :=
   nonempty_subsiteInverseImage_comp_derivedPushforward_iso B S hS B.topology le_rfl f
     (objectProperty B S hS 𝒳) (objectProperty B S hS 𝒴) (topology B S hS 𝒳)
-    (topology B S hS 𝒴) (siteFunctor B S hS f hf).1 (siteFunctor B S hS f hf).2 Rf Rf' αf αf'
+    (topology B S hS 𝒴) (siteFunctor B S hS f hf).val (siteFunctor B S hS f
+        hf).property Rf Rf' αf αf'
     hzero hKinj
 
 variable
@@ -525,7 +526,8 @@ theorem nonempty_derivedLowerShriek_comp_moduleInverseImage_iso
     Nonempty (Lg ⋙ fStar ≅ f'Star ⋙ Lg') :=
   nonempty_derivedSubsiteLowerShriek_comp_inverseImage_iso B S hS B.topology le_rfl f
     (objectProperty B S hS 𝒳) (objectProperty B S hS 𝒴) (topology B S hS 𝒳)
-    (topology B S hS 𝒴) (siteFunctor B S hS f hf).1 (siteFunctor B S hS f hf).2 Rf Rf' αf αf'
+    (topology B S hS 𝒴) (siteFunctor B S hS f hf).val (siteFunctor B S hS f
+        hf).property Rf Rf' αf αf'
     fStar f'Star Lg Lg' adjf adjf' adjg adjg' hzero hKinj
 
 end FlatFppf
@@ -583,7 +585,7 @@ variable (hf : AlgebraicStacks.IsSmooth B S hS f)
 /-- Cocontinuity of the restriction of a smooth 1-morphism to the lisse-étale sites,
 **Stacks 07AT** (1), as a local instance. -/
 local instance instIsCocontinuousSiteFunctor :
-    (siteFunctor.{u, w} B S hS f hf).1.IsCocontinuous (topology.{u, w} B S hS 𝒳)
+    (siteFunctor.{u, w} B S hS f hf).val.IsCocontinuous (topology.{u, w} B S hS 𝒳)
       (topology.{u, w} B S hS 𝒴) :=
   siteFunctor_isCocontinuous.{u, w} B S hS f hf
 
@@ -593,11 +595,11 @@ forces. -/
 abbrev restrictedModulePushforward :
     _root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒳) ⥤
       _root_.SheafOfModules.{u + 1} (subsiteRingStructureSheaf B S hS 𝒴) :=
-  pushforwardCocontinuous.{u + 1} (siteFunctor.{u, w} B S hS f hf).1
+  pushforwardCocontinuous.{u + 1} (siteFunctor.{u, w} B S hS f hf).val
     (restrictedStructureMap B S hS (etaleTopology B) (etaleTopology_le_topology B) f
       (smoothObject.{u, w} B S hS 𝒳) (smoothObject.{u, w} B S hS 𝒴)
       (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴)
-      (siteFunctor.{u, w} B S hS f hf).1 (siteFunctor.{u, w} B S hS f hf).2)
+      (siteFunctor.{u, w} B S hS f hf).val (siteFunctor.{u, w} B S hS f hf).property)
 
 variable
   [HasDerivedCategory.{dC} (_root_.SheafOfModules.{u + 1} (ambientRingStructureSheaf B S hS 𝒳))]
@@ -647,7 +649,7 @@ theorem nonempty_moduleInverseImage_comp_derivedPushforward_iso
   nonempty_subsiteInverseImage_comp_derivedPushforward_iso B S hS (etaleTopology B)
     (etaleTopology_le_topology B) f (smoothObject.{u, w} B S hS 𝒳)
     (smoothObject.{u, w} B S hS 𝒴) (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴)
-    (siteFunctor.{u, w} B S hS f hf).1 (siteFunctor.{u, w} B S hS f hf).2 Rf Rf' αf αf'
+    (siteFunctor.{u, w} B S hS f hf).val (siteFunctor.{u, w} B S hS f hf).property Rf Rf' αf αf'
     hzero hKinj
 
 variable
@@ -690,7 +692,7 @@ theorem nonempty_derivedLowerShriek_comp_moduleInverseImage_iso
   nonempty_derivedSubsiteLowerShriek_comp_inverseImage_iso B S hS (etaleTopology B)
     (etaleTopology_le_topology B) f (smoothObject.{u, w} B S hS 𝒳)
     (smoothObject.{u, w} B S hS 𝒴) (topology.{u, w} B S hS 𝒳) (topology.{u, w} B S hS 𝒴)
-    (siteFunctor.{u, w} B S hS f hf).1 (siteFunctor.{u, w} B S hS f hf).2 Rf Rf' αf αf'
+    (siteFunctor.{u, w} B S hS f hf).val (siteFunctor.{u, w} B S hS f hf).property Rf Rf' αf αf'
     fStar f'Star Lg Lg' adjf adjf' adjg adjg' hzero hKinj
 
 end LisseEtale

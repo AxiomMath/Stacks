@@ -28,18 +28,22 @@ sites no global `HasDerivedCategory` instance applies, and the standard model is
 local instance.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules_2
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteColimits_toSpacesEtaleModules_2
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_toSpacesEtaleModules_2
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry.BigEtaleSpaceSite
 
-attribute [local instance 5000] SheafOfModules.instAbelian
 -- No global `HasDerivedCategory` instance applies to modules on the small étale sites; at low
 -- priority the standard model chooses nothing where a global one exists.
 attribute [local instance low] HasDerivedCategory.standard
@@ -104,7 +108,7 @@ theorem smallEtaleDerivedModulePullbackCompToSpacesEtaleDerivedModulesIso_comp
     (hf : Space.IsEtale T.fppfSite S T.fppf_mem f.hom)
     (hg : Space.IsEtale T.fppfSite S T.fppf_mem g.hom)
     (hgf : Space.IsEtale T.fppfSite S T.fppf_mem (g ≫ f).hom)
-    (K : DerivedCategory (Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.1 X.2)) :
+    (K : DerivedCategory (Space.Modules.{u, u} T.fppfSite S T.fppf_mem X.obj X.property)) :
     letI := Space.spacesEtaleHasDerivedCategory T.fppfSite S T.fppf_mem X
     letI := Space.spacesEtaleHasDerivedCategory T.fppfSite S T.fppf_mem Y
     letI := Space.spacesEtaleHasDerivedCategory T.fppfSite S T.fppf_mem Z

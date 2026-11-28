@@ -268,9 +268,9 @@ theorem eq_zero_of_forall_stalk_eq_zero {X : TopCat.{u}} {R : TopCat.Sheaf RingC
   classical
   let P : TopCat.Presheaf AddCommGrpCat.{u} X := M.val.presheaf
   have hlocal (x : {x : X // x ∈ W}) :
-      ∃ (V : Opens X) (f : V ⟶ W), x.1 ∈ V ∧ P.map f.op s = 0 := by
-    obtain ⟨V, hxV, f, g, heq⟩ := TopCat.Presheaf.germ_eq P x.1 x.2 x.2 s 0
-      (by simpa using h x.1 x.2 ((P.germ W x.1 x.2) s))
+      ∃ (V : Opens X) (f : V ⟶ W), x.val ∈ V ∧ P.map f.op s = 0 := by
+    obtain ⟨V, hxV, f, g, heq⟩ := TopCat.Presheaf.germ_eq P x.val x.property x.property s 0
+      (by simpa using h x.val x.property ((P.germ W x.val x.property) s))
     exact ⟨V, f, hxV, by simpa using heq⟩
   choose V f hxV hzero using hlocal
   have hS : Sieve.ofArrows V f ∈ Opens.grothendieckTopology X W := by

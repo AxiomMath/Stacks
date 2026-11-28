@@ -140,7 +140,7 @@ theorem isPullback_fromPreimage {C : Type u} [Category.{v} C] {F G : C ⥤ Type 
     simp only [NatTrans.comp_app, ConcreteCategory.comp_apply] at h
     change p.app T _ ∈ W.obj T
     rw [← h]
-    exact ((Limits.pullback.fst W.ι p).app T z).2
+    exact ((Limits.pullback.fst W.ι p).app T z).property
   refine IsPullback.of_iso_pullback hsq
     ⟨Limits.pullback.lift (W.fromPreimage p) ((W.preimage p).ι) (W.fromPreimage_ι p),
       Subfunctor.lift (Limits.pullback.snd W.ι p) hle, ?_, ?_⟩
@@ -185,7 +185,7 @@ theorem mem_obj_iff_exists {C : Type u} [Category.{v} C] {F : Cᵒᵖ ⥤ Type v
     exact hy
   · rintro ⟨χ, rfl⟩
     rw [yonedaEquiv_comp]
-    exact (yonedaEquiv χ).2
+    exact (yonedaEquiv χ).property
 
 end CategoryTheory.Subfunctor
 
@@ -235,7 +235,7 @@ structure morphism of `U`. -/
 noncomputable def subschemeObject : BigFppfOver B S hS :=
   haveI := hZ
   Over.mk (⟨Z.arrow ≫ U.hom.hom⟩ :
-    B.obj (contains_of_isImmersion B U.left.2 Z.arrow) ⟶ B.obj hS)
+    B.obj (contains_of_isImmersion B U.left.property Z.arrow) ⟶ B.obj hS)
 
 /-- The inclusion of an immersed subscheme of `U` into `U`, as a morphism of the site. -/
 noncomputable def subschemeι : subschemeObject B S hS Z hZ ⟶ U :=
@@ -887,22 +887,23 @@ private theorem isAlgebraicSpace_and_presheaf_iff
     (hPI : P ≤ @AlgebraicGeometry.IsImmersion.{u})
     (hdesc : IsEffectiveDescentAlongSurjectiveEtale B S hS (@AlgebraicGeometry.IsImmersion.{u}))
     (hX : IsAlgebraicSpace B S hS X) (Z : InvariantLocallyClosedSubscheme B S hS hs) :
-    (IsAlgebraicSpace B S hS (invariantSubspace B S hS φ Z.1).toFunctor ∧
+    (IsAlgebraicSpace B S hS (invariantSubspace B S hS φ Z.val).toFunctor ∧
       (P.inverseImage (BigFppfOver.toScheme B S hS)).presheaf
-        (invariantSubspace B S hS φ Z.1).ι) ↔ P Z.1.arrow := by
+        (invariantSubspace B S hS φ Z.val).ι) ↔ P Z.val.arrow := by
   have hRI : P.RespectsIso := MorphismProperty.IsStableUnderBaseChange.respectsIso
-  have hle : IsLocallyClosedSubspace B S hS (invariantSubspace B S hS φ Z.1) :=
+  have hle : IsLocallyClosedSubspace B S hS (invariantSubspace B S hS φ Z.val) :=
     isAlgebraicSpace_and_presheaf_invariantSubspace B S hS hs he hdesc
-      hX Z.1 Z.2.1 Z.2.1 Z.2.2
+      hX Z.val Z.property.1 Z.property.1 Z.property.2
   refine ⟨fun hc => ?_, fun hP => ⟨hle.1,
-    presheaf_invariantSubspace_of_isLocalAtTarget B S hS hs he Z.1 Z.2.1 hP Z.2.2 hle.2.rep⟩⟩
+    presheaf_invariantSubspace_of_isLocalAtTarget B S hS hs he Z.val Z.property.1 hP Z.property.2
+        hle.2.rep⟩⟩
   have hP : P ((BigFppfOver.toScheme B S hS).map (hc.2.rep.snd φ)) := hc.2.property_snd φ
   have hIm := hPI _ hP
-  have hZeq : Subobject.mk ((BigFppfOver.toScheme B S hS).map (hc.2.rep.snd φ)) = Z.1 :=
+  have hZeq : Subobject.mk ((BigFppfOver.toScheme B S hS).map (hc.2.rep.snd φ)) = Z.val :=
     subschemePoints_injective B S hS
-      ((isImmersion_mk_arrow_iff B S hS).1 hIm) Z.2.1
+      ((isImmersion_mk_arrow_iff B S hS).1 hIm) Z.property.1
       ((subschemePoints_mk_snd B S hS φ hc.2.rep).trans
-        (preimage_invariantSubspace B S hS hs Z.1 Z.2.2))
+        (preimage_invariantSubspace B S hS hs Z.val Z.property.2))
   rw [← hZeq]
   exact (property_mk_arrow_iff B S hS P).1 hP
 
@@ -921,18 +922,18 @@ noncomputable def invariantLocallyClosedSubschemeEquiv
     (hX : IsAlgebraicSpace B S hS X) :
     {e : InvariantLocallyClosedSubscheme B S hS hs ≃
       LocallyClosedQuotientSubspace B S hS (X := X) //
-      ∀ Z, ((e Z).1.preimage φ) = subschemePoints B S hS Z.1} := by
-  refine ⟨Equiv.ofBijective (fun Z => ⟨invariantSubspace B S hS φ Z.1,
+      ∀ Z, ((e Z).val.preimage φ) = subschemePoints B S hS Z.val} := by
+  refine ⟨Equiv.ofBijective (fun Z => ⟨invariantSubspace B S hS φ Z.val,
       isAlgebraicSpace_and_presheaf_invariantSubspace B S hS hs he hdesc
-        hX Z.1 Z.2.1 Z.2.1 Z.2.2⟩) ⟨?_, ?_⟩,
-    fun Z => preimage_invariantSubspace B S hS hs Z.1 Z.2.2⟩
+        hX Z.val Z.property.1 Z.property.1 Z.property.2⟩) ⟨?_, ?_⟩,
+    fun Z => preimage_invariantSubspace B S hS hs Z.val Z.property.2⟩
   · intro Z₁ Z₂ h
-    refine Subtype.ext (subschemePoints_injective B S hS Z₁.2.1 Z₂.2.1 ?_)
-    rw [← preimage_invariantSubspace B S hS hs Z₁.1 Z₁.2.2,
-      ← preimage_invariantSubspace B S hS hs Z₂.1 Z₂.2.2]
-    exact congrArg (fun W => Subfunctor.preimage W.1 φ) h
+    refine Subtype.ext (subschemePoints_injective B S hS Z₁.property.1 Z₂.property.1 ?_)
+    rw [← preimage_invariantSubspace B S hS hs Z₁.val Z₁.property.2,
+      ← preimage_invariantSubspace B S hS hs Z₂.val Z₂.property.2]
+    exact congrArg (fun W => Subfunctor.preimage W.val φ) h
   · intro W
-    obtain ⟨Z, hZ, hWZ⟩ := exists_invariantSubspace_eq B S hS hs he hX W.1 W.2
+    obtain ⟨Z, hZ, hWZ⟩ := exists_invariantSubspace_eq B S hS hs he hX W.val W.property
     exact ⟨⟨Z, hZ⟩, Subtype.ext hWZ⟩
 
 include hs he in
@@ -943,8 +944,8 @@ theorem closed_iff
       (@AlgebraicGeometry.IsImmersion.{u}))
     (hX : IsAlgebraicSpace B S hS X) (Z : InvariantLocallyClosedSubscheme B S hS hs) :
     IsClosedSubspace B S hS
-        ((invariantLocallyClosedSubschemeEquiv B S hS hs he hdesc hX).1 Z).1 ↔
-      AlgebraicGeometry.IsClosedImmersion Z.1.arrow := by
+        ((invariantLocallyClosedSubschemeEquiv B S hS hs he hdesc hX).val Z).val ↔
+      AlgebraicGeometry.IsClosedImmersion Z.val.arrow := by
   exact isAlgebraicSpace_and_presheaf_iff B S hS hs he
     (fun _ _ _ hf => by have := hf; infer_instance) hdesc hX Z
 
@@ -956,8 +957,8 @@ theorem open_iff
       (@AlgebraicGeometry.IsImmersion.{u}))
     (hX : IsAlgebraicSpace B S hS X) (Z : InvariantLocallyClosedSubscheme B S hS hs) :
     IsOpenSubspace B S hS
-        ((invariantLocallyClosedSubschemeEquiv B S hS hs he hdesc hX).1 Z).1 ↔
-      AlgebraicGeometry.IsOpenImmersion Z.1.arrow := by
+        ((invariantLocallyClosedSubschemeEquiv B S hS hs he hdesc hX).val Z).val ↔
+      AlgebraicGeometry.IsOpenImmersion Z.val.arrow := by
   have hloc : MorphismProperty.IsLocalAtTarget (@AlgebraicGeometry.IsOpenImmersion.{u})
       Scheme.fpqcPrecoverage := Stacks.Descent.isLocalAtTarget_fpqcPrecoverage _
   exact isAlgebraicSpace_and_presheaf_iff B S hS hs he

@@ -230,7 +230,7 @@ theorem not_exists_isReduced_represents_autFunctor_gluedCurve :
     have := finite_autFunctor_gluedCurve k pts hpts
     have h1 : Finite (pointOver k ⟶ G) :=
       Finite.of_equiv _ (e.app (op (pointOver k))).toEquiv.symm
-    exact Finite.of_injective (fun p ↦ (Over.homMk p.1 p.2 : pointOver k ⟶ G)) fun p q h ↦
+    exact Finite.of_injective (fun p ↦ (Over.homMk p.val p.property : pointOver k ⟶ G)) fun p q h ↦
       Subtype.ext (congrArg (fun φ : pointOver k ⟶ G ↦ φ.left) h)
   have hinj : ∀ φ₁ φ₂ : dualNumbersOver k ⟶ G,
       dualNumbersClosedPoint k ≫ φ₁ = dualNumbersClosedPoint k ≫ φ₂ → φ₁ = φ₂ := by

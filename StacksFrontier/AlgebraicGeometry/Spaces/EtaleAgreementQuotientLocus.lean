@@ -96,13 +96,13 @@ theorem agreementOpenSubspace_ι_comp_eq (hY : Presheaf.IsSheaf (BigFppfOver.top
   have hloc : ∀ k : Kt, ∃ (b : BigFppfOver B S hS) (i : b ⟶ T.unop),
       _root_.AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map i) ∧
       (∀ p : FieldValuedPoint B S hS (yoneda.obj T.unop),
-        pointsMap B S hS (yoneda.obj T.unop) q (p.class B S hS (yoneda.obj T.unop)) ∈ k.1 →
+        pointsMap B S hS (yoneda.obj T.unop) q (p.class B S hS (yoneda.obj T.unop)) ∈ k.val →
           schemePoint B S hS T.unop p ∈ Set.range ((BigFppfOver.toScheme B S hS).map i)) ∧
-      Z.map i.op x ∈ (openSubspaceOfPoints B S hS Z k.1).obj (op b) := by
+      Z.map i.op x ∈ (openSubspaceOfPoints B S hS Z k.val).obj (op b) := by
     intro k
-    obtain ⟨V, hV, hpoints⟩ := (isOpen_pointTopology_iff B S hS k.1).1 k.2.1 T.unop q
+    obtain ⟨V, hV, hpoints⟩ := (isOpen_pointTopology_iff B S hS k.val).1 k.property.1 T.unop q
     obtain ⟨b, i, hi, hir, hiuniv⟩ := exists_restrict_bigFppfOver T.unop ⟨V, hV⟩
-    have hkey := range_yoneda_map_eq_preimage_openSubspaceOfPoints B S hS k.1 q i V hir
+    have hkey := range_yoneda_map_eq_preimage_openSubspaceOfPoints B S hS k.val q i V hir
       hiuniv hpoints
     refine ⟨b, i, hi, fun p hp => hir ▸ (hpoints p).1 hp, ?_⟩
     have hmem : (𝟙 b : b ⟶ b) ≫ i ∈ (Subfunctor.range (yoneda.map i)).obj (op b) :=
@@ -122,7 +122,7 @@ theorem agreementOpenSubspace_ι_comp_eq (hY : Presheaf.IsSheaf (BigFppfOver.top
     obtain ⟨W, ⟨hWo, hWe⟩, hpW⟩ := hp
     exact ⟨⟨W, hWo, hWe⟩, hcover ⟨W, hWo, hWe⟩ p hpW⟩
   · rw [← NatTrans.naturality_apply, ← NatTrans.naturality_apply]
-    exact congrArg (fun m => m.app (op (b k)) ⟨_, hmem k⟩) k.2.2
+    exact congrArg (fun m => m.app (op (b k)) ⟨_, hmem k⟩) k.property.2
 
 /-- Every open subspace of an algebraic space on which two morphisms agree is contained in
 their agreement locus. -/

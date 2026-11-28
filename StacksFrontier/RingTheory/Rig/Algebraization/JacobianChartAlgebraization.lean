@@ -611,23 +611,24 @@ public theorem smul_mem_span_differential_of_jacobianChart
     (hw : w ∈ LinearMap.range (completedNaiveCotangentComplex B P).differential) :
     P.toAlgHom b • w ∈ Submodule.span B.carrier (Set.range fun j : Fin m ↦
       (completedNaiveCotangentComplex B P).differential
-        (Algebra.Extension.Cotangent.mk (P := P.extension) ⟨(f j).1, (f j).2⟩)) := by
+        (Algebra.Extension.Cotangent.mk (P := P.extension) ⟨(f j).val, (f j).property⟩)) := by
   classical
   set K := completedNaiveCotangentComplex B P
   obtain ⟨x, rfl⟩ := hw
   obtain ⟨g, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective (P := P.extension) x
-  obtain ⟨y, hy, z, hz, hyz⟩ := Submodule.mem_sup.mp (hrelations g.1 g.2)
+  obtain ⟨y, hy, z, hz, hyz⟩ := Submodule.mem_sup.mp (hrelations g.val g.property)
   obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp hy
   have hzker : z ∈ P.extension.ker := Ideal.pow_le_self two_ne_zero hz
   let bR : P.extension.Ring := b
   let cR : Fin m → P.extension.Ring := c
   have hmk : Algebra.Extension.Cotangent.mk (P := P.extension) (bR • g) =
-      ∑ j, cR j • Algebra.Extension.Cotangent.mk (P := P.extension) ⟨(f j).1, (f j).2⟩ +
+      ∑ j, cR j • Algebra.Extension.Cotangent.mk (P := P.extension) ⟨(f j).val, (f j).property⟩ +
         Algebra.Extension.Cotangent.mk (P := P.extension) ⟨z, hzker⟩ := by
-    have hsum : bR • g = ∑ j, cR j • (⟨(f j).1, (f j).2⟩ : P.extension.ker) + ⟨z, hzker⟩ := by
+    have hsum : bR • g =
+        ∑ j, cR j • (⟨(f j).val, (f j).property⟩ : P.extension.ker) + ⟨z, hzker⟩ := by
       apply Subtype.ext
-      let g' : P.completedPolynomialRing := g.1
-      have e1 : b * g' = ∑ j, c j * (f j).1 + z := by rw [← hyz, ← hc]
+      let g' : P.completedPolynomialRing := g.val
+      have e1 : b * g' = ∑ j, c j * (f j).val + z := by rw [← hyz, ← hc]
       rw [Submodule.coe_add, Submodule.coe_sum]
       simp only [Submodule.coe_smul, smul_eq_mul]
       exact e1
@@ -754,14 +755,14 @@ public theorem exists_pow_smul_cotangent_eq_bot_of_jacobianChart
     exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
   -- the chart of `B`
   let u₀ : Fin m → (Fin r → B.carrier) := fun j ↦
-    K.differential (Algebra.Extension.Cotangent.mk (P := P.extension) ⟨(f j).1, (f j).2⟩)
+    K.differential (Algebra.Extension.Cotangent.mk (P := P.extension) ⟨(f j).val, (f j).property⟩)
   let Δ₀ := (cramerBlock hk₀ u₀).det
   have hΔ₀b : Δ₀ ∣ P.toAlgHom b := by
     have h1 : cramerBlock hk₀ u₀ =
         (P.toAlgHom : P.completedPolynomialRing →+* B.carrier).mapMatrix
           (Matrix.of fun i j : Fin m ↦ K.partialDeriv (Fin.castLE hm i) (f j)) := by
       ext i j
-      exact congrFun (K.differential_mk ⟨(f j).1, (f j).2⟩) _
+      exact congrFun (K.differential_mk ⟨(f j).val, (f j).property⟩) _
     change (cramerBlock hk₀ u₀).det ∣ _
     rw [h1, ← RingHom.map_det]
     exact hjacobian
@@ -1001,7 +1002,7 @@ public theorem exists_finiteType_adicCompletion_algEquiv_of_jacobianChart
   have hgker : ∀ j, g j ∈ P.restrictedKer := by
     intro j
     rw [P.mem_restrictedKer_iff, hge j]
-    exact (f j).2
+    exact (f j).property
   obtain ⟨b', hb'⟩ := hjacobian
   -- the accuracy of the approximation
   set e := (t + 1) * (1 + t * (c₁ - 1)) with he
@@ -1135,8 +1136,8 @@ public theorem exists_finiteType_adicCompletion_algEquiv_of_jacobianChart
       exact sub_mem (Ideal.mem_sup_left (Ideal.mul_mem_left _ _
         (Ideal.mem_span_singleton_self _))) (Ideal.mem_sup_right (hF _))
     have hNak : (I.map (algebraMap A B.carrier)) ^ (1 + t * (c₁ - 1)) ≤ Ideal.span {Dψ} := by
-      refine Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-        (IsAdicComplete.le_jacobson_bot (I.map (algebraMap A B.carrier)))
+      refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+        (IsAdicComplete.le_jacobson (I.map (algebraMap A B.carrier)))
         (hN.trans (sup_le_sup_left ?_ _))
       rw [smul_eq_mul, ← pow_succ']
       exact Ideal.pow_le_pow_right (by omega)

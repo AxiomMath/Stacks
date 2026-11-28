@@ -501,7 +501,7 @@ theorem isFinite_of_isAlteration_of_topologicalKrullDim_le_one {X Y : Scheme.{u}
   have hgen : f (genericPoint X) = genericPoint Y :=
     ((tfae_isDominant_of_isIntegral f).out 1 2).mp hf.2.1
   have hηY : genericPoint Y ∈ U :=
-    (genericPoint_spec Y).mem_open_set_iff U.2 |>.mpr (by simpa using hUne)
+    (genericPoint_spec Y).mem_open_set_iff U.is_open' |>.mpr (by simpa using hUne)
   have hηU : genericPoint X ∈ f ⁻¹ᵁ U := by
     change f (genericPoint X) ∈ U
     rwa [hgen]
@@ -510,7 +510,7 @@ theorem isFinite_of_isAlteration_of_topologicalKrullDim_le_one {X Y : Scheme.{u}
     · obtain ⟨-, ⟨W, hW, rfl⟩, hxW, -⟩ := Y.isBasis_affineOpens.exists_subset_of_mem_open
         (Set.mem_univ (f (genericPoint X))) isOpen_univ
       obtain ⟨-, ⟨V, hV, rfl⟩, hxV, hVW⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
-        hxW (f ⁻¹ᵁ W).2
+        hxW (f ⁻¹ᵁ W).is_open'
       exact ⟨⟨W, hW⟩, ⟨V, hV⟩, hxV, hVW, f.finiteType_appLE hW hV hVW⟩
     · have h2 : ((f ∣_ U) ≫ U.ι).QuasiFiniteAt (⟨genericPoint X, hηU⟩ : (f ⁻¹ᵁ U)) :=
         (Scheme.Hom.quasiFiniteAt_comp_iff (f := f ∣_ U) (g := U.ι)).mpr

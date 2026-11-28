@@ -80,12 +80,11 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.ReflexivePowers
 
--- `(Spec R).Modules` and `TopCat.Sheaf` are plain `def`s; the statements below mix them with
--- `SheafOfModules (structureSheafRing _)`, which they unfold to, and a goal mentioning both is
+-- `(Spec R).Modules` is a plain `def`; the statements below mix it with
+-- `SheafOfModules (structureSheafRing _)`, which it unfolds to, and a goal mentioning both is
 -- not type-correct at `implicit` transparency until they do unfold, so no `rw` fires.
-attribute [local implicit_reducible] TopCat.Sheaf TopCat.Presheaf.IsSheaf
-  AlgebraicGeometry.Scheme.Modules Stacks.SheafOfModules.Tensor.ringSheaf
-  structureSheafRing CategoryTheory.sheafCompose AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
+  Stacks.SheafOfModules.Tensor.ringSheaf structureSheafRing
   Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 attribute [local instance] Stacks.SheafOfModules.OnSpace.monoidal

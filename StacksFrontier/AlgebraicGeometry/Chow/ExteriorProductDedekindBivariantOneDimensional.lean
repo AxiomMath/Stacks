@@ -150,7 +150,7 @@ theorem exists_cycle_mem_range_of_mem_genericPoints_of_dimensionFunction_eq_one
     ∃ P : CycleGroup C sX (1 - p),
       QuotientAddGroup.mk' (rationalEquivalences C sX (1 - p)) P ∈
           (bivariantCapBaseFundamentalClass C (gysinSystemOfInvertible C) sX p).range ∧
-        ∀ x, P.1 x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
+        ∀ x, P.val x = ∑ᶠ j ∈ y ⁻¹' {x}, (1 : ℤ) := by
   by_cases hJ : IsEmpty J
   · refine ⟨0, zero_mem _, fun x ↦ ?_⟩
     rw [Set.eq_empty_of_isEmpty (y ⁻¹' {x}), finsum_mem_empty]
@@ -220,15 +220,15 @@ theorem bivariantCapBaseFundamentalClass_surjective_of_forall_not_isZeroDimensio
   have hv := fun M ↦ exists_cycle_mem_range_of_multiplicity C sX p a
     (fun x ↦ sX.base x ∉ genericPoints C.S)
     (fun y hlf hδ hQ ↦ exists_cycle_mem_range_of_notMem_genericPoints C sX p hS y hlf hδ hQ) M
-  obtain ⟨P₁, hP₁, hP₁y⟩ := hh fun i ↦ (a.1 i).toNat
-  obtain ⟨P₂, hP₂, hP₂y⟩ := hh fun i ↦ (-a.1 i).toNat
-  obtain ⟨P₃, hP₃, hP₃y⟩ := hv fun i ↦ (a.1 i).toNat
-  obtain ⟨P₄, hP₄, hP₄y⟩ := hv fun i ↦ (-a.1 i).toNat
+  obtain ⟨P₁, hP₁, hP₁y⟩ := hh fun i ↦ (a.val i).toNat
+  obtain ⟨P₂, hP₂, hP₂y⟩ := hh fun i ↦ (-a.val i).toNat
+  obtain ⟨P₃, hP₃, hP₃y⟩ := hv fun i ↦ (a.val i).toNat
+  obtain ⟨P₄, hP₄, hP₄y⟩ := hv fun i ↦ (-a.val i).toNat
   have hsub : a = P₁ - P₂ + (P₃ - P₄) := by
     refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
-    change a.1 x = P₁.1 x - P₂.1 x + (P₃.1 x - P₄.1 x)
+    change a.val x = P₁.val x - P₂.val x + (P₃.val x - P₄.val x)
     rw [hP₁y, hP₂y, hP₃y, hP₄y]
-    by_cases hx : x ∈ Function.support (a.1 : X → ℤ)
+    by_cases hx : x ∈ Function.support (a.val : X → ℤ)
     · by_cases hg : sX.base x ∈ genericPoints C.S <;> simp [hx, hg]
     · simp at hx
       simp [hx]

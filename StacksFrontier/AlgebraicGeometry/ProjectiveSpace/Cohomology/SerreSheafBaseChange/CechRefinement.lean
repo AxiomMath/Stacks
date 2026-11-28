@@ -493,12 +493,12 @@ theorem refineOrd_apply {p : ℕ}
     (v : CechCochains.OrdCochain (X := TopCat.of Y.carrier) V' (abSections G) p)
     (k : CechCochains.OrdIndex (I := I) p) :
     refineOrd f F G φ U' V' hc' v k =
-      res (abSections F) (cechInter_le_map_cechInter f U' V' id hc' k.1)
+      res (abSections F) (cechInter_le_map_cechInter f U' V' id hc' k.val)
         (ConcreteCategory.hom ((RingedSpaceModuleAdjunction.homEquiv f F G φ).val.app
-          (op (CechCochains.inter (X := TopCat.of Y.carrier) V' k.1))) (v k)) :=
-  congrArg (fun t => res (abSections F) (cechInter_le_map_cechInter f U' V' id hc' k.1)
+          (op (CechCochains.inter (X := TopCat.of Y.carrier) V' k.val))) (v k)) :=
+  congrArg (fun t => res (abSections F) (cechInter_le_map_cechInter f U' V' id hc' k.val)
     (ConcreteCategory.hom ((RingedSpaceModuleAdjunction.homEquiv f F G φ).val.app
-      (op (CechCochains.inter (X := TopCat.of Y.carrier) V' k.1))) t))
+      (op (CechCochains.inter (X := TopCat.of Y.carrier) V' k.val))) t))
     (congrFun (CechCochains.pi_c (X := TopCat.of Y.carrier) V' (abSections G) p v) k)
 
 omit [HasSheafify (Opens.grothendieckTopology (X : TopCat)) AddCommGrpCat]

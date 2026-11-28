@@ -183,7 +183,7 @@ theorem conormalClass_polynomialUnit_eq {X Y Z : C}
       (presentationConormalSequence.{v, u, w, z} J A B a E α).X₁.val.map (k ≫ g).op c := by
   have hmem : (freeAlgebraSheaf J A E).obj.map k.op (x : (freeAlgebraSheaf J A E).obj.obj (op Y))
       ∈ kernelIdeal (presentation J A B a E α).hom (op Z) :=
-    map_kernel (presentation J A B a E α).hom k.op x.2
+    map_kernel (presentation J A B a E α).hom k.op x.property
   refine Eq.trans (congrArg (conormalClass.{v, u, w, z} J A (freeAlgebraSheaf J A E) B
     (freeAlgebraSheafCoefficientMap J A E) (presentation J A B a E α) (op Z))
     (Subtype.ext hqu :
@@ -373,7 +373,7 @@ theorem conormalKernelLiftSieve_mem (X : C)
   refine J.transitive hS _ (fun Y g hgS ↦ ?_)
   obtain ⟨x, hxc, hxd⟩ := hcl Y g hgS
   obtain ⟨S', hS', hpol⟩ := exists_covering_polynomial_kernelIdeal_lift J A B E₂ a α₂
-    (x : (freeAlgebraSheaf J A E₂).obj.obj (op Y)) x.2
+    (x : (freeAlgebraSheaf J A E₂).obj.obj (op Y)) x.property
   refine covers_of_forall_covers J _ g S' hS' (fun Z k hkS' ↦ ?_)
   obtain ⟨q, hqker, hqunit⟩ := hpol Z k hkS'
   obtain ⟨S'', hS'', hder⟩ := exists_covering_forall_pderiv_mem.{v, u, w, z} J A B E₂ a α₂

@@ -608,18 +608,18 @@ private lemma exists_finite_cover_equations {B Ξ : Type u} [CommRing B] [CommRi
   obtain ⟨r, u, N, hru, hy, hinv⟩ := exists_equations_of_isStandardOpenImmersion (R := B) g
   exact ⟨r, u, N, hru, fun y _ ↦ hy y, hinv⟩
 
-/-- **A local isomorphism descends to a subalgebra of finite type over `ℤ`.** If `T` is a local
-isomorphism over `B`, then there is a ring `A` of finite type over `ℤ` with a map to `B` and a
-local isomorphism `A → T'` whose base change along `A → B` is `T`. -/
-private lemma exists_intermediate_isLocalIso (B T : Type u) [CommRing B] [CommRing T]
-    [Algebra B T] [Algebra.IsLocalIso B T] :
+/-- `exists_intermediate_isLocalIso` for `B ⊗[A₀] T₀`, with `T₀` étale over a ring `A₀` of finite
+type over `ℤ`. The base ring `A₀` is a variable: were it a subalgebra of `B`, instance search for
+the algebra structures of the intermediate subalgebras `interAlg A₀ B s` would also try the
+instances of subalgebras at `A₀`. -/
+private lemma exists_intermediate_isLocalIso_tensorProduct {A₀ B T₀ : Type u} [CommRing A₀]
+    [CommRing B] [CommRing T₀] [Algebra A₀ B] [Algebra A₀ T₀] [Algebra.Etale A₀ T₀]
+    [Algebra.IsLocalIso B (B ⊗[A₀] T₀)] (hA₀ : Algebra.FiniteType ℤ A₀) :
     ∃ (A : Type u) (_ : CommRing A) (_ : Algebra A B) (T' : Type u) (_ : CommRing T')
       (_ : Algebra A T'), Algebra.FiniteType ℤ A ∧ Algebra.IsLocalIso A T' ∧
-      Nonempty (T ≃ₐ[B] B ⊗[A] T') := by
+      Nonempty (B ⊗[A₀] T₀ ≃ₐ[B] B ⊗[A] T') := by
   classical
-  obtain ⟨A₀, T₀, _, _, hA₀fg, hT₀et, ⟨e⟩⟩ := Algebra.Etale.exists_subalgebra_fg ℤ B T
-  have hLI : Algebra.IsLocalIso B (B ⊗[A₀] T₀) := Algebra.IsLocalIso.of_algEquiv e
-  obtain ⟨s₀, hs₀⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra ↥A₀ T₀).FG)
+  obtain ⟨s₀, hs₀⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra A₀ T₀).FG)
   obtain ⟨G, hGspan, hdata⟩ := exists_finite_cover_equations (B := B) (Ξ := B ⊗[A₀] T₀)
     (s₀.image (fun t ↦ (1 : B) ⊗ₜ[A₀] t))
   choose! r u N hru hy hinv using hdata
@@ -632,14 +632,14 @@ private lemma exists_intermediate_isLocalIso (B T : Type u) [CommRing B] [CommRi
     obtain ⟨f, hf⟩ := h1
     exact ⟨f, by simpa using hf.2⟩
   -- all the data lives over one subalgebra of finite type
-  obtain ⟨s₁, hs₁⟩ := exists_interMap_eq_finset (A₀ := ↥A₀) (B := B) (T₀ := T₀)
+  obtain ⟨s₁, hs₁⟩ := exists_interMap_eq_finset (A₀ := A₀) (B := B) (T₀ := T₀)
     (G ∪ G.image u ∪ G.image c)
   set sfin : Finset B := s₁ ∪ (G.image r ∪ G.image b ∪
     (G ×ˢ s₀.image (fun t ↦ (1 : B) ⊗ₜ[A₀] t)).image (fun q ↦ a q.1 q.2)) with hsfin
-  have hmemA : ∀ x ∈ sfin, x ∈ interAlg ↥A₀ B sfin := fun x hx ↦
+  have hmemA : ∀ x ∈ sfin, x ∈ interAlg A₀ B sfin := fun x hx ↦
     Algebra.subset_adjoin (by simpa using hx)
   have hliftex : ∀ ξ ∈ G ∪ G.image u ∪ G.image c,
-      ∃ x : ↥(interAlg ↥A₀ B sfin) ⊗[↥A₀] T₀, interMap ↥A₀ B T₀ sfin x = ξ := fun ξ hξ ↦
+      ∃ x : ↥(interAlg A₀ B sfin) ⊗[A₀] T₀, interMap A₀ B T₀ sfin x = ξ := fun ξ hξ ↦
     exists_interMap_eq_mono Finset.subset_union_left (hs₁ ξ hξ)
   choose! lift hlift using hliftex
   -- membership bookkeeping
@@ -651,35 +651,46 @@ private lemma exists_intermediate_isLocalIso (B T : Type u) [CommRing B] [CommRi
   have hcmem : ∀ g ∈ G, c g ∈ G ∪ G.image u ∪ G.image c := fun g hg ↦ by
     simp only [Finset.mem_union, Finset.mem_image]
     exact Or.inr ⟨g, hg, rfl⟩
-  have hrmem : ∀ g ∈ G, r g ∈ interAlg ↥A₀ B sfin := fun g hg ↦ by
+  have hrmem : ∀ g ∈ G, r g ∈ interAlg A₀ B sfin := fun g hg ↦ by
     refine hmemA _ ?_
     simp only [hsfin, Finset.mem_union, Finset.mem_image]
     exact Or.inr (Or.inl (Or.inl ⟨g, hg, rfl⟩))
-  have hbmem : ∀ g ∈ G, b g ∈ interAlg ↥A₀ B sfin := fun g hg ↦ by
+  have hbmem : ∀ g ∈ G, b g ∈ interAlg A₀ B sfin := fun g hg ↦ by
     refine hmemA _ ?_
     simp only [hsfin, Finset.mem_union, Finset.mem_image]
     exact Or.inr (Or.inl (Or.inr ⟨g, hg, rfl⟩))
-  have hamem : ∀ g ∈ G, ∀ t ∈ s₀, a g ((1 : B) ⊗ₜ[↥A₀] t) ∈ interAlg ↥A₀ B sfin :=
+  have hamem : ∀ g ∈ G, ∀ t ∈ s₀, a g ((1 : B) ⊗ₜ[A₀] t) ∈ interAlg A₀ B sfin :=
     fun g hg t ht ↦ by
       refine hmemA _ ?_
       simp only [hsfin, Finset.mem_union, Finset.mem_image]
-      exact Or.inr (Or.inr ⟨(g, (1 : B) ⊗ₜ[↥A₀] t),
+      exact Or.inr (Or.inr ⟨(g, (1 : B) ⊗ₜ[A₀] t),
         Finset.mem_product.mpr ⟨hg, Finset.mem_image.mpr ⟨t, ht, rfl⟩⟩, rfl⟩)
-  have hLIdown : Algebra.IsLocalIso ↥(interAlg ↥A₀ B sfin)
-      (↥(interAlg ↥A₀ B sfin) ⊗[↥A₀] T₀) :=
+  have hLIdown : Algebra.IsLocalIso ↥(interAlg A₀ B sfin) (↥(interAlg A₀ B sfin) ⊗[A₀] T₀) :=
     isLocalIso_interAlg sfin s₀ hs₀ G r b u c N n' m' a n m lift
       (fun g hg ↦ hlift g (hgmem g hg)) (fun g hg ↦ hlift (u g) (humem g hg))
       (fun g hg ↦ hlift (c g) (hcmem g hg)) hrmem hbmem hamem hc hru
       (fun g hg t ht ↦ ha g hg _ (Finset.mem_image.mpr ⟨t, ht, rfl⟩)) hb
   -- finite type over `ℤ`
-  have hftA : Algebra.FiniteType ℤ ↥(interAlg ↥A₀ B sfin) := by
-    have h0 : Algebra.FiniteType ℤ ↥A₀ := ⟨A₀.fg_top.mpr hA₀fg⟩
-    have h1 : Algebra.FiniteType ↥A₀ ↥(interAlg ↥A₀ B sfin) :=
-      ⟨(Subalgebra.fg_top _).mpr ⟨sfin, rfl⟩⟩
-    exact Algebra.FiniteType.trans h0 h1
-  exact ⟨↥(interAlg ↥A₀ B sfin), inferInstance, inferInstance, _, inferInstance, inferInstance,
+  have hftA : Algebra.FiniteType ℤ ↥(interAlg A₀ B sfin) :=
+    hA₀.trans ⟨(Subalgebra.fg_top _).mpr ⟨sfin, rfl⟩⟩
+  exact ⟨↥(interAlg A₀ B sfin), inferInstance, inferInstance, _, inferInstance, inferInstance,
     hftA, hLIdown,
-    ⟨e.trans (Algebra.TensorProduct.cancelBaseChange ↥A₀ ↥(interAlg ↥A₀ B sfin) B B T₀).symm⟩⟩
+    ⟨(Algebra.TensorProduct.cancelBaseChange A₀ ↥(interAlg A₀ B sfin) B B T₀).symm⟩⟩
+
+/-- **A local isomorphism descends to a subalgebra of finite type over `ℤ`.** If `T` is a local
+isomorphism over `B`, then there is a ring `A` of finite type over `ℤ` with a map to `B` and a
+local isomorphism `A → T'` whose base change along `A → B` is `T`. -/
+private lemma exists_intermediate_isLocalIso (B T : Type u) [CommRing B] [CommRing T]
+    [Algebra B T] [Algebra.IsLocalIso B T] :
+    ∃ (A : Type u) (_ : CommRing A) (_ : Algebra A B) (T' : Type u) (_ : CommRing T')
+      (_ : Algebra A T'), Algebra.FiniteType ℤ A ∧ Algebra.IsLocalIso A T' ∧
+      Nonempty (T ≃ₐ[B] B ⊗[A] T') := by
+  obtain ⟨A₀, T₀, _, _, hA₀fg, hT₀et, ⟨e⟩⟩ := Algebra.Etale.exists_subalgebra_fg ℤ B T
+  have hLI : Algebra.IsLocalIso B (B ⊗[A₀] T₀) := Algebra.IsLocalIso.of_algEquiv e
+  obtain ⟨A, _, _, T', _, _, hA, hT', ⟨e'⟩⟩ :=
+    exists_intermediate_isLocalIso_tensorProduct (A₀ := ↥A₀) (B := B) (T₀ := T₀)
+      ⟨A₀.fg_top.mpr hA₀fg⟩
+  exact ⟨A, _, _, T', _, _, hA, hT', ⟨e.trans e'⟩⟩
 
 /-! ## Spreading out a local isomorphism over a filtered colimit -/
 

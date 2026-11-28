@@ -153,7 +153,7 @@ theorem exists_lift_hilbertLocusHom_iff {T : Scheme.{u}} (t : T ⟶ quotGrassman
     refine ⟨(exists_lift_flatLocus_iff _).1 ⟨w ≫ (hilbertLocus.{u} n r P).ι, by
       rw [hilbertLocusHom, Category.assoc]⟩, fun t' d => ?_⟩
     rw [hilbertLocusHom, ← Category.assoc, fibreHilbert_pullback_comp_flatLocus]
-    exact (w t').2 d
+    exact (w t').property d
   · rintro ⟨hflat, hhil⟩
     obtain ⟨s, rfl⟩ := (exists_lift_flatLocus_iff t).2 hflat
     have hrange : Set.range s ⊆ Set.range (hilbertLocus.{u} n r P).ι := by

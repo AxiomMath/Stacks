@@ -183,7 +183,7 @@ theorem isIso_formalSpectrumInclusion_bot (D : QuotientSystem B S hS A)
     IsIso (formalSpectrumInclusion D (OrderDual.toDual (botIndex hbot))) := by
   have ht : IsTerminal (OrderDual.toDual (botIndex hbot)) :=
     IsTerminal.ofUniqueHom
-      (fun J ↦ homOfLE (show (⊥ : Ideal A) ≤ (OrderDual.ofDual J).1 from bot_le))
+      (fun J ↦ homOfLE (show (⊥ : Ideal A) ≤ (OrderDual.ofDual J).val from bot_le))
       (fun _ _ ↦ Subsingleton.elim _ _)
   exact isIso_ι_of_isTerminal ht _
 
@@ -244,7 +244,7 @@ theorem isRepresentableEtale_formalSpectrumMap_of_bot [IsTopologicalRing A]
     (hbotC : TopologicalRing.IsWeakIdealOfDefinition (⊥ : Ideal C))
     (het : g.toRingHom.Etale) :
     IsRepresentableEtale B S hS (formalSpectrumMap hA g) := by
-  have hle : (botIndex hbotA).1 ≤ Ideal.comap g.toRingHom (botIndex hbotC).1 := bot_le
+  have hle : (botIndex hbotA).val ≤ Ideal.comap g.toRingHom (botIndex hbotC).val := bot_le
   have heq : formalSpectrumMap hA g =
       (formalSpectrumIsoOfBot E hbotC).inv ≫
         (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map

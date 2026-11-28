@@ -688,7 +688,7 @@ theorem mem_range_projectiveLineSOverlapPiece (p : Spec (.of (Polynomial k))) :
       rw [show ((projectiveLineSOverlapPiece k).base c) =
         (projectiveLineSXPiece k).base ((projectiveLineSOverlapInclusion k).base c) from rfl,
         hid, Ideal.mem_comap, affineLineSOnXChart_X]
-      exact notMem_of_isUnit ((projectiveLineSOverlapInclusion k).base c).2 hinv
+      exact notMem_of_isUnit ((projectiveLineSOverlapInclusion k).base c).isPrime hinv
     · rw [show ((projectiveLineSOverlapPiece k).base c) =
         (projectiveLineSXPiece k).base ((projectiveLineSOverlapInclusion k).base c) from rfl,
         key]
@@ -775,7 +775,7 @@ def projectiveLineSCover : (Spec (.of (Polynomial k))).OpenCover where
     · by_cases hX : (Polynomial.X : Polynomial k) ∈ p.asIdeal
       · have hX1 : (Polynomial.X + 1 : Polynomial k) ∉ p.asIdeal := by
           intro hmem
-          exact p.2.ne_top (Ideal.eq_top_of_isUnit_mem _
+          exact p.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _
             (by simpa using Ideal.sub_mem _ hmem hX) isUnit_one)
         obtain ⟨b, hb⟩ := (mem_range_projectiveLineSYPiece k p).mpr hX1
         exact ⟨.ySide, b, hb⟩
@@ -1118,7 +1118,7 @@ theorem exists_mem_projectiveLineSPiece (p : Spec (.of (Polynomial k))) :
   by_cases hX : (Polynomial.X : Polynomial k) ∈ p.asIdeal
   · refine Or.inr ((mem_range_projectiveLineSYPiece k p).mpr ?_)
     intro hmem
-    exact p.2.ne_top (Ideal.eq_top_of_isUnit_mem _
+    exact p.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _
       (by simpa using Ideal.sub_mem _ hmem hX) isUnit_one)
   · exact Or.inl ((mem_range_projectiveLineSXPiece k p).mpr hX)
 
@@ -1195,7 +1195,7 @@ theorem range_projectiveLineSChartMap_inter_subset :
       PrimeSpectrum.mem_basicOpen]
     intro hmul
     rcases (PrimeSpectrum.comap (algebraMap (Polynomial k) (affineLineAwayOne k))
-      b).2.mem_or_mem hmul with h | h
+      b).isPrime.mem_or_mem hmul with h | h
     · exact hXα h
     · exact hX1α h
   obtain ⟨c, hc⟩ := hmem
@@ -1317,7 +1317,7 @@ theorem eq_affineLineOne_of_X_sub_one_mem (y : Spec (.of (Polynomial k)))
   have hle : Ideal.span {(Polynomial.X - 1 : Polynomial k)} ≤ y.asIdeal := by
     rw [Ideal.span_le]
     simpa using hy
-  exact (hmax.eq_of_le y.2.ne_top hle).symm
+  exact (hmax.eq_of_le y.isPrime.ne_top hle).symm
 
 /-- The coordinate does not vanish at the point `1`. -/
 theorem X_notMem_affineLineOne :

@@ -107,8 +107,6 @@ namespace Stacks.AlgebraicGeometry.Tag07ZGTwist
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable {S : Scheme.{u}}
 
@@ -121,18 +119,18 @@ variable {S : Scheme.{u}}
 of the relative twists, followed by the chart identification on the `(m + n)`-th twist, is the
 tensor product of the chart identifications followed by Tag 01MU's multiplication map. -/
 public theorem chartTwistIso_mul (A : SheafGradedAlgebra S) (m n : ℤ) (U : S.affineOpens) :
-    TwistMulLeg.pbMul ((relativeProj A).chart U.1 U.2) (relativeTwistMul A m n) ≫
+    TwistMulLeg.pbMul ((relativeProj A).chart U.val U.property) (relativeTwistMul A m n) ≫
         (chartTwistIso A (m + n) U).hom =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-          ⟨((AlgebraicGeometry.Proj (A.grading U.1)).toRingedSpace).presheaf,
-            ((AlgebraicGeometry.Proj (A.grading U.1)).toRingedSpace).IsSheaf⟩)).map
+          ⟨((AlgebraicGeometry.Proj (A.grading U.val)).toRingedSpace).presheaf,
+            ((AlgebraicGeometry.Proj (A.grading U.val)).toRingedSpace).IsSheaf⟩)).map
           (((chartTwistIso A m U).hom, (chartTwistIso A n U).hom) : (_, _) ⟶ (_, _))) ≫
-        twistMultiplicationMap (A.grading U.1) m n :=
+        twistMultiplicationMap (A.grading U.val) m n :=
   TwistMulLeg.mul_of_comparison_gen
     ((Stacks.PullbackTensorIso.pullbackTensorIso
-      ((relativeProj A).chart U.1 U.2).toLRSHom.toShHom).app
+      ((relativeProj A).chart U.val U.property).toLRSHom.toShHom).app
         (relativeTwist A m, relativeTwist A n))
-    (TwistMulLeg.pbMul_eq ((relativeProj A).chart U.1 U.2) (relativeTwistMul A m n))
+    (TwistMulLeg.pbMul_eq ((relativeProj A).chart U.val U.property) (relativeTwistMul A m n))
     (pullback_chart_relativeTwistMul A m n U)
 
 variable {A B : SheafGradedAlgebra S} (ψ : SheafGradedAlgebraHom A B)
@@ -156,8 +154,8 @@ the relative twists of `A`. -/
 public theorem chartSourceIso_eq_legIso (x : ℤ) (U : S.affineOpens) :
     chartSourceIso ψ x U =
       TwistMulLeg.legIso (pieceIncl ψ U) (relativeMapHom ψ) (chartDomainIso ψ U).inv
-        (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-        ((relativeProj A).chart U.1 U.2) (pieceIncl_comp_relativeMapHom ψ U)
+        (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+        ((relativeProj A).chart U.val U.property) (pieceIncl_comp_relativeMapHom ψ U)
         (chartTwistIso A x U) := rfl
 
 /-- **The target identification of `θ` over a piece is the generic leg identification**, at the
@@ -166,8 +164,8 @@ identification of the relative twists of `B`. True by `rfl`, for the same reason
 public theorem chartTargetIso_eq_legIso (x : ℤ) (U : S.affineOpens) :
     chartTargetIso ψ x U =
       TwistMulLeg.legIso (pieceIncl ψ U) ψ.relativeMapDomain.ι (chartDomainIso ψ U).inv
-        (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
-        ((relativeProj B).chart U.1 U.2) (pieceIncl_comp_ι ψ U)
+        (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
+        ((relativeProj B).chart U.val U.property) (pieceIncl_comp_ι ψ U)
         (chartTwistIso B x U) := rfl
 
 /-- **The source leg of `θ` is multiplicative**, in the `legIso` spelling. `leg_mul` at the
@@ -178,27 +176,27 @@ public theorem legA_mul_leg (m n : ℤ) (U : S.affineOpens) :
     TwistMulLeg.pbMul (pieceIncl ψ U)
           (TwistMulLeg.pbMul (relativeMapHom ψ) (relativeTwistMul A m n)) ≫
         (TwistMulLeg.legIso (pieceIncl ψ U) (relativeMapHom ψ) (chartDomainIso ψ U).inv
-          (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-          ((relativeProj A).chart U.1 U.2) (pieceIncl_comp_relativeMapHom ψ U)
+          (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+          ((relativeProj A).chart U.val U.property) (pieceIncl_comp_relativeMapHom ψ U)
           (chartTwistIso A (m + n) U)).hom =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((chartImage ψ U).toScheme.toRingedSpace).presheaf,
             ((chartImage ψ U).toScheme.toRingedSpace).IsSheaf⟩)).map
           (((TwistMulLeg.legIso (pieceIncl ψ U) (relativeMapHom ψ) (chartDomainIso ψ U).inv
-            (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-            ((relativeProj A).chart U.1 U.2) (pieceIncl_comp_relativeMapHom ψ U)
+            (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+            ((relativeProj A).chart U.val U.property) (pieceIncl_comp_relativeMapHom ψ U)
             (chartTwistIso A m U)).hom,
           (TwistMulLeg.legIso (pieceIncl ψ U) (relativeMapHom ψ) (chartDomainIso ψ U).inv
-            (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-            ((relativeProj A).chart U.1 U.2) (pieceIncl_comp_relativeMapHom ψ U)
+            (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+            ((relativeProj A).chart U.val U.property) (pieceIncl_comp_relativeMapHom ψ U)
             (chartTwistIso A n U)).hom) : (_, _) ⟶ (_, _))) ≫
         TwistMulLeg.pbMul (chartDomainIso ψ U).inv
-          (TwistMulLeg.pbMul (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-            (twistMultiplicationMap (A.grading U.1) m n)) :=
+          (TwistMulLeg.pbMul (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+            (twistMultiplicationMap (A.grading U.val) m n)) :=
   TwistMulLeg.leg_mul (pieceIncl ψ U) (relativeMapHom ψ) (chartDomainIso ψ U).inv
-    (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-    ((relativeProj A).chart U.1 U.2) (pieceIncl_comp_relativeMapHom ψ U)
-    (relativeTwistMul A m n) (twistMultiplicationMap (A.grading U.1) m n)
+    (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+    ((relativeProj A).chart U.val U.property) (pieceIncl_comp_relativeMapHom ψ U)
+    (relativeTwistMul A m n) (twistMultiplicationMap (A.grading U.val) m n)
     (chartTwistIso A m U) (chartTwistIso A n U) (chartTwistIso A (m + n) U)
     (chartTwistIso_mul A m n U)
 
@@ -210,27 +208,27 @@ public theorem legB_mul_leg (m n : ℤ) (U : S.affineOpens) :
     TwistMulLeg.pbMul (pieceIncl ψ U)
           (TwistMulLeg.pbMul ψ.relativeMapDomain.ι (relativeTwistMul B m n)) ≫
         (TwistMulLeg.legIso (pieceIncl ψ U) ψ.relativeMapDomain.ι (chartDomainIso ψ U).inv
-          (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
-          ((relativeProj B).chart U.1 U.2) (pieceIncl_comp_ι ψ U)
+          (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
+          ((relativeProj B).chart U.val U.property) (pieceIncl_comp_ι ψ U)
           (chartTwistIso B (m + n) U)).hom =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((chartImage ψ U).toScheme.toRingedSpace).presheaf,
             ((chartImage ψ U).toScheme.toRingedSpace).IsSheaf⟩)).map
           (((TwistMulLeg.legIso (pieceIncl ψ U) ψ.relativeMapDomain.ι (chartDomainIso ψ U).inv
-            (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
-            ((relativeProj B).chart U.1 U.2) (pieceIncl_comp_ι ψ U)
+            (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
+            ((relativeProj B).chart U.val U.property) (pieceIncl_comp_ι ψ U)
             (chartTwistIso B m U)).hom,
           (TwistMulLeg.legIso (pieceIncl ψ U) ψ.relativeMapDomain.ι (chartDomainIso ψ U).inv
-            (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
-            ((relativeProj B).chart U.1 U.2) (pieceIncl_comp_ι ψ U)
+            (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
+            ((relativeProj B).chart U.val U.property) (pieceIncl_comp_ι ψ U)
             (chartTwistIso B n U)).hom) : (_, _) ⟶ (_, _))) ≫
         TwistMulLeg.pbMul (chartDomainIso ψ U).inv
-          (TwistMulLeg.pbMul (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
-            (twistMultiplicationMap (B.grading U.1) m n)) :=
+          (TwistMulLeg.pbMul (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
+            (twistMultiplicationMap (B.grading U.val) m n)) :=
   TwistMulLeg.leg_mul (pieceIncl ψ U) ψ.relativeMapDomain.ι (chartDomainIso ψ U).inv
-    (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
-    ((relativeProj B).chart U.1 U.2) (pieceIncl_comp_ι ψ U)
-    (relativeTwistMul B m n) (twistMultiplicationMap (B.grading U.1) m n)
+    (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
+    ((relativeProj B).chart U.val U.property) (pieceIncl_comp_ι ψ U)
+    (relativeTwistMul B m n) (twistMultiplicationMap (B.grading U.val) m n)
     (chartTwistIso B m U) (chartTwistIso B n U) (chartTwistIso B (m + n) U)
     (chartTwistIso_mul B m n U)
 
@@ -256,8 +254,8 @@ public theorem legA_mul (m n : ℤ) (U : S.affineOpens) :
             ((chartImage ψ U).toScheme.toRingedSpace).IsSheaf⟩)).map
           (((chartSourceIso ψ m U).hom, (chartSourceIso ψ n U).hom) : (_, _) ⟶ (_, _))) ≫
         TwistMulLeg.pbMul (chartDomainIso ψ U).inv
-          (TwistMulLeg.pbMul (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-            (twistMultiplicationMap (A.grading U.1) m n)) := by
+          (TwistMulLeg.pbMul (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+            (twistMultiplicationMap (A.grading U.val) m n)) := by
   refine Eq.trans
     (whisker_eq _ (congrArg Iso.hom (chartSourceIso_eq_legIso ψ (m + n) U))) ?_
   exact Eq.trans (legA_mul_leg ψ m n U)
@@ -280,8 +278,8 @@ public theorem legB_mul (m n : ℤ) (U : S.affineOpens) :
             ((chartImage ψ U).toScheme.toRingedSpace).IsSheaf⟩)).map
           (((chartTargetIso ψ m U).hom, (chartTargetIso ψ n U).hom) : (_, _) ⟶ (_, _))) ≫
         TwistMulLeg.pbMul (chartDomainIso ψ U).inv
-          (TwistMulLeg.pbMul (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
-            (twistMultiplicationMap (B.grading U.1) m n)) := by
+          (TwistMulLeg.pbMul (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
+            (twistMultiplicationMap (B.grading U.val) m n)) := by
   refine Eq.trans
     (whisker_eq _ (congrArg Iso.hom (chartTargetIso_eq_legIso ψ (m + n) U))) ?_
   exact Eq.trans (legB_mul_leg ψ m n U)
@@ -299,31 +297,31 @@ public theorem legB_mul (m n : ℤ) (U : S.affineOpens) :
 comparisons that conjugate the tensor product of the comparison maps cancelled, one off each
 side. -/
 public theorem midMul (m n : ℤ) (U : S.affineOpens) :
-    TwistMulLeg.pbMul (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-          (twistMultiplicationMap (A.grading U.1) m n) ≫
-        twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) (m + n) =
+    TwistMulLeg.pbMul (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+          (twistMultiplicationMap (A.grading U.val) m n) ≫
+        twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) (m + n) =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
-          ⟨((mapDomain (A.grading U.1) (B.grading U.1)
-            (ψ.sectionHom U.1)).toScheme.toRingedSpace).presheaf,
-            ((mapDomain (A.grading U.1) (B.grading U.1)
-            (ψ.sectionHom U.1)).toScheme.toRingedSpace).IsSheaf⟩)).map
-          (((twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) m),
-            (twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) n)) :
+          ⟨((mapDomain (A.grading U.val) (B.grading U.val)
+            (ψ.sectionHom U.val)).toScheme.toRingedSpace).presheaf,
+            ((mapDomain (A.grading U.val) (B.grading U.val)
+            (ψ.sectionHom U.val)).toScheme.toRingedSpace).IsSheaf⟩)).map
+          (((twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) m),
+            (twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) n)) :
             (_, _) ⟶ (_, _))) ≫
-        TwistMulLeg.pbMul (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
-          (twistMultiplicationMap (B.grading U.1) m n) :=
+        TwistMulLeg.pbMul (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
+          (twistMultiplicationMap (B.grading U.val) m n) :=
   TwistMulLeg.mul_of_comparison_split_gen
     ((Stacks.PullbackTensorIso.pullbackTensorIso
-      (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).toLRSHom.toShHom).app
-        (twistingSheaf (A.grading U.1) m, twistingSheaf (A.grading U.1) n))
+      (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).toLRSHom.toShHom).app
+        (twistingSheaf (A.grading U.val) m, twistingSheaf (A.grading U.val) n))
     ((Stacks.PullbackTensorIso.pullbackTensorIso
-      (mapDomain (A.grading U.1) (B.grading U.1)
-        (ψ.sectionHom U.1)).ι.toLRSHom.toShHom).app
-        (twistingSheaf (B.grading U.1) m, twistingSheaf (B.grading U.1) n))
-    (TwistMulLeg.pbMul_eq (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-      (twistMultiplicationMap (A.grading U.1) m n))
-    (TwistMulLeg.pbMul_eq (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
-      (twistMultiplicationMap (B.grading U.1) m n))
+      (mapDomain (A.grading U.val) (B.grading U.val)
+        (ψ.sectionHom U.val)).ι.toLRSHom.toShHom).app
+        (twistingSheaf (B.grading U.val) m, twistingSheaf (B.grading U.val) n))
+    (TwistMulLeg.pbMul_eq (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+      (twistMultiplicationMap (A.grading U.val) m n))
+    (TwistMulLeg.pbMul_eq (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
+      (twistMultiplicationMap (B.grading U.val) m n))
     (bundle_mult_twistMap_chart ψ m n U)
 
 /-- **The inverse image of Tag 01MY's clause along the chart identification of the domains of
@@ -332,20 +330,21 @@ definition.** The middle factor of `relativeTwistChart` is the inverse image alo
 family is multiplicative. -/
 public theorem mid_mul (m n : ℤ) (U : S.affineOpens) :
     TwistMulLeg.pbMul (chartDomainIso ψ U).inv
-          (TwistMulLeg.pbMul (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-            (twistMultiplicationMap (A.grading U.1) m n)) ≫
+          (TwistMulLeg.pbMul (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+            (twistMultiplicationMap (A.grading U.val) m n)) ≫
         (Scheme.Modules.pullback (chartDomainIso ψ U).inv).map
-          (twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) (m + n)) =
+          (twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) (m + n)) =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((chartImage ψ U).toScheme.toRingedSpace).presheaf,
             ((chartImage ψ U).toScheme.toRingedSpace).IsSheaf⟩)).map
           ((((Scheme.Modules.pullback (chartDomainIso ψ U).inv).map
-            (twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) m)),
+            (twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) m)),
           ((Scheme.Modules.pullback (chartDomainIso ψ U).inv).map
-            (twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) n))) : (_, _) ⟶ (_, _))) ≫
+            (twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) n))) : (_, _) ⟶
+                (_, _))) ≫
         TwistMulLeg.pbMul (chartDomainIso ψ U).inv
-          (TwistMulLeg.pbMul (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
-            (twistMultiplicationMap (B.grading U.1) m n)) :=
+          (TwistMulLeg.pbMul (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
+            (twistMultiplicationMap (B.grading U.val) m n)) :=
   TwistMulLeg.mul_pullback (chartDomainIso ψ U).inv (midMul ψ m n U)
 
 /-! ### The clause over one piece
@@ -362,7 +361,7 @@ public theorem relativeTwistChart_eq_comp (x : ℤ) (U : S.affineOpens) :
     relativeTwistChart ψ x U =
       (chartSourceIso ψ x U).hom ≫
         (Scheme.Modules.pullback (chartDomainIso ψ U).inv).map
-            (twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) x) ≫
+            (twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) x) ≫
           (chartTargetIso ψ x U).inv := rfl
 
 /-- **The inverse image of `θ_x` along the inclusion of a piece, unfolded into the three factors of
@@ -372,7 +371,7 @@ public theorem pullback_relativeTwistMap_eq_comp (x : ℤ) (U : S.affineOpens) :
     (Scheme.Modules.pullback (pieceIncl ψ U)).map (relativeTwistMap ψ x) =
       (chartSourceIso ψ x U).hom ≫
         (Scheme.Modules.pullback (chartDomainIso ψ U).inv).map
-            (twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) x) ≫
+            (twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) x) ≫
           (chartTargetIso ψ x U).inv :=
   (relativeTwistMap_chart ψ x U).trans (relativeTwistChart_eq_comp ψ x U)
 
@@ -483,10 +482,10 @@ public theorem chart_mul (m n : ℤ) (U : S.affineOpens) :
         TwistMulLeg.pbMul (pieceIncl ψ U)
           (TwistMulLeg.pbMul ψ.relativeMapDomain.ι (relativeTwistMul B m n)) :=
   mul_of_three_split_gen (pieceIncl ψ U) (relativeMapHom ψ) ψ.relativeMapDomain.ι
-    (chartDomainIso ψ U).inv (mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))
-    (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1)).ι
+    (chartDomainIso ψ U).inv (mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))
+    (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val)).ι
     (relativeTwistMul A m n) (relativeTwistMul B m n)
-    (twistMultiplicationMap (A.grading U.1) m n) (twistMultiplicationMap (B.grading U.1) m n)
+    (twistMultiplicationMap (A.grading U.val) m n) (twistMultiplicationMap (B.grading U.val) m n)
     (chartTargetIso ψ m U) (chartTargetIso ψ n U) (chartTargetIso ψ (m + n) U)
     (relativeTwistChart_eq_comp ψ m U) (relativeTwistChart_eq_comp ψ n U)
     (relativeTwistChart_eq_comp ψ (m + n) U)
@@ -502,17 +501,17 @@ public theorem chart_mul_comp (m n : ℤ) (U : S.affineOpens) :
           (TwistMulLeg.pbMul (relativeMapHom ψ) (relativeTwistMul A m n)) ≫
         ((chartSourceIso ψ (m + n) U).hom ≫
           (Scheme.Modules.pullback (chartDomainIso ψ U).inv).map
-              (twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) (m + n)) ≫
+              (twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) (m + n)) ≫
             (chartTargetIso ψ (m + n) U).inv) =
       ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
           ⟨((chartImage ψ U).toScheme.toRingedSpace).presheaf,
             ((chartImage ψ U).toScheme.toRingedSpace).IsSheaf⟩)).map
           ((((chartSourceIso ψ m U).hom ≫
             (Scheme.Modules.pullback (chartDomainIso ψ U).inv).map
-                (twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) m) ≫
+                (twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) m) ≫
               (chartTargetIso ψ m U).inv), ((chartSourceIso ψ n U).hom ≫
             (Scheme.Modules.pullback (chartDomainIso ψ U).inv).map
-                (twistMap (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) n) ≫
+                (twistMap (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) n) ≫
               (chartTargetIso ψ n U).inv)) : (_, _) ⟶ (_, _))) ≫
         TwistMulLeg.pbMul (pieceIncl ψ U)
           (TwistMulLeg.pbMul ψ.relativeMapDomain.ι (relativeTwistMul B m n)) := by

@@ -78,7 +78,7 @@ namespace AlgebraicGeometry
 -- projecting a sheaf of modules over it is type-correct only once that abbreviation unfolds,
 -- and until it does the rewrites below do not fire. Same precedent as
 -- `StacksFrontier/AlgebraicGeometry/Schemes/ZariskiAndSeparation/AffineTensor.lean`.
-attribute [local implicit_reducible] TopCat.Sheaf AlgebraicGeometry.Scheme.Modules
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 universe u v w
 

@@ -46,7 +46,7 @@ theorem ι_etaleStalkIsoSmallEtaleStalkAb_hom (t : GeometricPoint X)
         (op ((geometricPointFiber B X hX t).elementsMk U x)) ≫
         (etaleStalkIsoSmallEtaleStalkAb B hX t F).hom =
       (Scheme.pointSmallEtale t.hom).toPresheafFiber ((SmallEtale.toEtaleSite B X hX).obj U)
-        (Over.homMk x.1 x.2) F.obj :=
+        (Over.homMk x.val x.property) F.obj :=
   Functor.Final.ι_colimitIso_hom (neighborhoodInclusionPublic B X hX t).op
     ((Functor.Elements.π (Scheme.pointSmallEtale t.hom).fiber).op ⋙ F.obj)
     (op ((geometricPointFiber B X hX t).elementsMk U x))

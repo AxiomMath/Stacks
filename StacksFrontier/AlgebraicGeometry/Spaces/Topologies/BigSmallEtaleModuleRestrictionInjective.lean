@@ -139,7 +139,8 @@ variable {T} {X : T.Spaces} (n : ℤ)
 spaces-étale site of `X`. -/
 theorem mono_zsmul_id_unit
     (hreg : ∀ (U : Space.SpacesEtale T.fppfSite S T.fppf_mem X)
-      (a : Space.globalFunctions' T.fppfSite S T.fppf_mem U.1.left.obj), (n : _) * a = 0 → a = 0) :
+      (a : Space.globalFunctions' T.fppfSite S T.fppf_mem U.obj.left.obj),
+          (n : _) * a = 0 → a = 0) :
     Mono (n • 𝟙 (SheafOfModules.unit.{u + 1} (spacesEtaleRingSheaf T X))) := by
   refine (SheafOfModules.forget _).mono_of_mono_map ?_
   refine PresheafOfModules.mono_of_injective fun U => ?_
@@ -160,7 +161,7 @@ injective `𝒪`-module `I` on the big étale site of `X` containing `𝒪`. The
 `I` to the spaces-étale site of `X` is not an injective `𝒪_X`-module. -/
 theorem not_injective_restrictModules_under
     (hreg : ∀ (U : Space.SpacesEtale T.fppfSite S T.fppf_mem X)
-      (a : Space.globalFunctions' T.fppfSite S T.fppf_mem U.1.left.obj), (n : _) * a = 0 → a = 0)
+      (a : Space.globalFunctions' T.fppfSite S T.fppf_mem U.obj.left.obj), (n : _) * a = 0 → a = 0)
     (V : Over X) (hV : (n : Space.globalFunctions' T.fppfSite S T.fppf_mem V.left.obj) = 0)
     (hVnt : (1 : Space.globalFunctions' T.fppfSite S T.fppf_mem V.left.obj) ≠ 0) :
     ¬ Injective ((restrictModules.{u, u + 1} T X).obj
@@ -226,20 +227,20 @@ functions of every algebraic space étale over `S`: every étale chart of such a
 étale, hence flat, over `S`. -/
 theorem eq_zero_of_intCast_mul_eq_zero_of_spacesEtale
     (U : Space.SpacesEtale T.fppfSite S T.fppf_mem (baseSpace T))
-    (a : Space.globalFunctions' T.fppfSite S T.fppf_mem U.1.left.obj)
-    (ha : (n : Space.globalFunctions' T.fppfSite S T.fppf_mem U.1.left.obj) * a = 0) :
+    (a : Space.globalFunctions' T.fppfSite S T.fppf_mem U.obj.left.obj)
+    (ha : (n : Space.globalFunctions' T.fppfSite S T.fppf_mem U.obj.left.obj) * a = 0) :
     a = 0 := by
   apply Subtype.ext
   funext j
-  let Y := (BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj j.unop.1.left
-  let s : Γ(Y, ⊤) := a.1 j
+  let Y := (BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj j.unop.obj.left
+  let s : Γ(Y, ⊤) := a.val j
   have hs : (n : Γ(Y, ⊤)) * s = 0 :=
-    congrArg (fun b : Space.globalFunctions' T.fppfSite S T.fppf_mem U.1.left.obj => b.1 j) ha
-  let ψ : yoneda.obj j.unop.1.left ⟶ yoneda.obj (Over.mk (𝟙 (T.fppfSite.obj T.fppf_mem))) :=
-    j.unop.1.hom ≫ U.1.hom.hom
+    congrArg (fun b : Space.globalFunctions' T.fppfSite S T.fppf_mem U.obj.left.obj => b.val j) ha
+  let ψ : yoneda.obj j.unop.obj.left ⟶ yoneda.obj (Over.mk (𝟙 (T.fppfSite.obj T.fppf_mem))) :=
+    j.unop.obj.hom ≫ U.obj.hom.hom
   have hψ : (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme T.fppfSite S T.fppf_mem)).presheaf ψ :=
-    U.2 _ _ j.unop.2
+    U.property _ _ j.unop.property
   have hg : (MorphismProperty.inverseImage (@Etale : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme T.fppfSite S T.fppf_mem)) (yoneda.preimage ψ) :=
     MorphismProperty.of_relative_map (F := yoneda)
@@ -271,9 +272,9 @@ theorem intCast_globalFunctions_residuePoint :
     (n : Space.globalFunctions' T.fppfSite S T.fppf_mem (residuePoint T z).left.obj) = 0 := by
   apply Subtype.ext
   funext j
-  let Y := (BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj j.unop.1.left
+  let Y := (BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj j.unop.obj.left
   let W := residuePointSite T z
-  let g : j.unop.1.left ⟶ W := yoneda.preimage j.unop.1.hom
+  let g : j.unop.obj.left ⟶ W := yoneda.preimage j.unop.obj.hom
   have h0 : (n : Γ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W, ⊤)) = 0 := by
     change (n : Γ(Spec (S.residueField z), ⊤)) = 0
     rw [← map_intCast (Scheme.ΓSpecIso (S.residueField z)).inv.hom, hz, map_zero]
@@ -290,7 +291,7 @@ theorem one_ne_zero_globalFunctions_residuePoint :
   let W := residuePointSite T z
   have h10 : (1 : Γ((BigFppfOver.toScheme T.fppfSite S T.fppf_mem).obj W, ⊤)) = 0 :=
     congrArg (fun b : Space.globalFunctions' T.fppfSite S T.fppf_mem
-      (residuePoint T z).left.obj => b.1 (op (Space.idEtaleChart T.fppfSite S T.fppf_mem W))) h
+      (residuePoint T z).left.obj => b.val (op (Space.idEtaleChart T.fppfSite S T.fppf_mem W))) h
   have h10' : (1 : Γ(Spec (S.residueField z), ⊤)) = 0 := h10
   have := congrArg (Scheme.ΓSpecIso (S.residueField z)).hom.hom h10'
   rw [map_one, map_zero] at this

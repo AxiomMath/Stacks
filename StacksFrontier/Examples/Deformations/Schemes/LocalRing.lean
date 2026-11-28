@@ -244,8 +244,9 @@ noncomputable def stalkFlatHom
       exact ⟨c, rfl⟩
     have hn : IsNilpotent (RingHom.ker (residueBaseHom Q.base).hom.toRingHom) := by
       change IsNilpotent (RingHom.ker (Deformation.Artin.residueMap Q.base))
-      rw [residueMap_ker, ← IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal Q.base) bot_ne_top]
-      exact IsArtinianRing.isNilpotent_jacobson_bot
+      rw [residueMap_ker, ← IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal Q.base) bot_ne_top,
+        Ideal.jacobson_bot]
+      exact IsArtinianRing.isNilpotent_jacobson _
     refine isPushout_of_flat_of_residue _ _ _ _
       (FlatAlgebraCategory.baseMap (residueBaseHom Q.base))
       (FlatAlgebraCategory.structureMap

@@ -233,9 +233,9 @@ public theorem compose_inverseArrow_app
   set x : H.Evaluation T := H.source.app T a
   set y : H.Evaluation T := H.target.app T a
   set f₀ : x ⟶ y := (H.evaluationArrowEquiv T x y).symm ⟨a, rfl, rfl⟩
-  have hval : (H.evaluationArrowEquiv T x y f₀).1 = a :=
+  have hval : (H.evaluationArrowEquiv T x y f₀).val = a :=
     congrArg Subtype.val (Equiv.apply_symm_apply _ _)
-  have hinv : (H.evaluationArrowEquiv T y x (Groupoid.inv f₀)).1 =
+  have hinv : (H.evaluationArrowEquiv T y x (Groupoid.inv f₀)).val =
       Deformation.inverseArrow H T a := rfl
   have hcomp := H.evaluationArrowEquiv_comp T f₀ (Groupoid.inv f₀)
   rw [Groupoid.comp_inv, H.evaluationArrowEquiv_id] at hcomp
@@ -318,7 +318,7 @@ public def objectsInclusion (F : FinitePartUniversalOpen G) :
 
 /-- The pair classified by the inclusion of the object space is the universal pair. -/
 public theorem objectsInclusion_spec (F : FinitePartUniversalOpen G) :
-    (finiteOpenSubspaceEquiv C S hS G.source F.objects).1 F.objectsInclusion =
+    (finiteOpenSubspaceEquiv C S hS G.source F.objects).val F.objectsInclusion =
       F.universalOpen :=
   F.universalOpen_spec
 
@@ -418,11 +418,11 @@ public theorem exists_targetSquares (F : FinitePartUniversalOpen G)
       (fun k : F.arrows.obj ⟶
           (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS G.source).toFunctor =>
         k.app (op V) (yonedaEquiv h)) F.target_comp_objectsInclusion
-  have spec₁ := (finiteOpenSubspaceEquiv C S hS G.source F.objects).2 F.objectsInclusion V
+  have spec₁ := (finiteOpenSubspaceEquiv C S hS G.source F.objects).property F.objectsInclusion V
     (h ≫ F.target.hom)
-  have spec₂ := (finiteOpenSubspaceEquiv C S hS G.source F.arrows).2 F.targetClassify V h
+  have spec₂ := (finiteOpenSubspaceEquiv C S hS G.source F.arrows).property F.targetClassify V h
   rw [F.objectsInclusion_spec, hpair] at spec₁
-  rw [show (finiteOpenSubspaceEquiv C S hS G.source F.arrows).1 F.targetClassify =
+  rw [show (finiteOpenSubspaceEquiv C S hS G.source F.arrows).val F.targetClassify =
     F.targetPair from Equiv.apply_symm_apply _ _] at spec₂
   obtain ⟨-, j₁, sq₁, hj₁⟩ := spec₁
   obtain ⟨-, j₂, sq₂, hj₂⟩ := spec₂

@@ -75,7 +75,7 @@ theorem exists_associatedCycle_apply_eq_and_hasLengthAt (sX : X ⟶ D.space) (hX
       (isClosed_moduleSupport D.site D.base D.base_mem hX.1 F) ≤ (k : EInt))
     {Z : IntegralClosedSubspace D.site D.base D.base_mem X}
     (hZ : deltaDimension D sX Z = k) :
-    ∃ n : ℕ, (associatedCycle D sX hX F k γ hγ hdim).1 Z = n ∧
+    ∃ n : ℕ, (associatedCycle D sX hX F k γ hγ hdim).val Z = n ∧
       HasLengthAt D.site D.base D.base_mem hX.1 F (Z.ambientGenericPoint D.site D.base D.base_mem)
         n ∧
       ∀ xbar : GeometricPoint D.site D.base D.base_mem X,

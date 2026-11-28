@@ -171,7 +171,7 @@ def ChartedAt (k : K) (A : Subalgebra ℤ (F.obj k)) : Prop := IsChartedSubalgeb
 
 /-- The charted condition carried by a pair of the index. -/
 lemma isChartedSubalgebra_sub (j : StageSubalgebra F (ChartedAt b)) :
-    IsChartedSubalgebra (sub j) (b (stage j)) := j.2.2
+    IsChartedSubalgebra (sub j) (b (stage j)) := j.2.property
 
 /-- **Each component of the second leg is an open immersion.**  This is the open-model half of
 `AlgebraicGeometry.IsChartedSubalgebra`, read at a pair. -/

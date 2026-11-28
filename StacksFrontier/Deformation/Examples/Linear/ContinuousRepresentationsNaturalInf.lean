@@ -94,28 +94,28 @@ element of residue `c`. -/
 theorem exists_isFirstOrderReduction_tangentScaling :
     let xε := P.obj (dualNumbersUnder (p := continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)
       (x := x))
-    ∃ eps : xε.1.left.obj.base,
+    ∃ eps : xε.val.left.obj.base,
       IsFirstOrderReduction (κ := k) (V := V) eps
-        xε.1.hom.hom.base.hom.toRingHom xε.1.hom.hom.map ∧
-      ∀ c : k, ∃ c₀ : xε.1.left.obj.base, xε.1.hom.hom.base.hom c₀ = c ∧
+        xε.val.hom.hom.base.hom.toRingHom xε.val.hom.hom.map ∧
+      ∀ c : k, ∃ c₀ : xε.val.left.obj.base, xε.val.hom.hom.base.hom c₀ = c ∧
         (P.map (tangentScaling (p := continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀)
           (x := x) c)).left.hom.base.hom eps = c₀ * eps := by
   intro xε
   let p := continuousDeformationProjection (Λ := Λ) V ρ₀ hρ₀
   let D := dualNumbersUnder (p := p) (x := x)
   let := residueAlgebra (p.obj x)
-  have hR : xε.1.left.obj.base = D.right := xε.2
+  have hR : xε.val.left.obj.base = D.right := xε.property
   obtain ⟨f, hf, hfs⟩ := exists_ringEquiv_of_eq hR
   let e : D.right ≃+* DualNumber k :=
     (Deformation.dualNumbersEquiv (Λ := (p.obj x : Type w)) (k := k)).toRingEquiv
-  let eR : xε.1.left.obj.base ≃+* DualNumber k := f.trans e
+  let eR : xε.val.left.obj.base ≃+* DualNumber k := f.trans e
   have hfst : ∀ z, TrivSqZeroExt.fst (e z) = TrivSqZeroExt.fst z := fun z ↦
     Deformation.dualNumbersEquiv_fst (Λ := (p.obj x : Type w)) (k := k) z
   have hsnd : ∀ z, TrivSqZeroExt.snd (e z) = ULift.down (TrivSqZeroExt.snd z) := fun z ↦
     congrArg (fun y : D.right ↦ ULift.down (TrivSqZeroExt.snd y))
       ((AlgEquiv.ofBijective (Deformation.dualNumbersUp (Λ := (p.obj x : Type w)) (k := k))
         Deformation.dualNumbersUp_bijective).apply_symm_apply z)
-  let π := xε.1.hom.hom.base
+  let π := xε.val.hom.hom.base
   -- the reduction to the residue field is the first coordinate of the dual numbers
   have hresD : ∀ z : D.right, π.hom ((eqToHom hR.symm).hom z) = TrivSqZeroExt.fst z := by
     intro z
@@ -200,24 +200,24 @@ def localizedAutomorphismTangentLinearEquivH0 :
     obtain ⟨c₀, hc₀, hb⟩ := hsc c
     let s := tangentScaling (p := p) (x := x) c
     let T := (P.map s).left.hom
-    have hψT : ∀ mm, xε.1.hom.hom.map (T.map mm) = xε.1.hom.hom.map mm := fun mm ↦
+    have hψT : ∀ mm, xε.val.hom.hom.map (T.map mm) = xε.val.hom.hom.map mm := fun mm ↦
       congrArg
-        (fun q : FiniteProjectiveRepresentation.Hom xε.1.left.obj
+        (fun q : FiniteProjectiveRepresentation.Hom xε.val.left.obj
           (continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀).obj ↦ q.map mm)
-        (congrArg (fun q : xε.1.left ⟶ (continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀) ↦ q.hom)
+        (congrArg (fun q : xε.val.left ⟶ (continuousSpecialFiber (Λ := Λ) V ρ₀ hρ₀) ↦ q.hom)
           (Over.w (P.map s)))
-    have hc₀' : xε.1.hom.hom.base.hom.toRingHom c₀ = c := hc₀
+    have hc₀' : xε.val.hom.hom.base.hom.toRingHom c₀ = c := hc₀
     have hTlift : ∀ v : V, T.map (epsLift hfo v) = epsLift hfo (c • v) := by
       intro v
       obtain ⟨n, hn⟩ := hfo.surjective v
       calc T.map (epsLift hfo v)
-          = T.map (epsLift hfo (xε.1.hom.hom.map n)) :=
+          = T.map (epsLift hfo (xε.val.hom.hom.map n)) :=
             congrArg (fun m ↦ T.map (epsLift hfo m)) hn.symm
         _ = T.map (eps • n) := congrArg T.map (epsLift_apply_map hfo n)
         _ = T.base.hom eps • T.map n := T.map_smul eps n
         _ = (c₀ * eps) • T.map n := congrArg (· • T.map n) hb
         _ = c₀ • (eps • T.map n) := mul_smul c₀ eps (T.map n)
-        _ = c₀ • epsLift hfo (xε.1.hom.hom.map (T.map n)) :=
+        _ = c₀ • epsLift hfo (xε.val.hom.hom.map (T.map n)) :=
           congrArg (c₀ • ·) (epsLift_apply_map hfo (T.map n)).symm
         _ = c₀ • epsLift hfo v :=
           congrArg (fun m ↦ c₀ • epsLift hfo m) ((hψT n).trans hn)
@@ -230,15 +230,15 @@ def localizedAutomorphismTangentLinearEquivH0 :
         (FiniteProjectiveRepresentation.Hom.ext ?_ (AddMonoidHom.ext fun mm ↦ ?_)))
       · change 𝟙 _ ≫ T.base = T.base ≫ 𝟙 _
         rw [Category.id_comp, Category.comp_id]
-      · change T.map (epsEndo hfo w.1 mm) = epsEndo hfo (c • w).1 (T.map mm)
-        calc T.map (epsEndo hfo w.1 mm)
-            = T.map (mm + epsLift hfo (w.1 (xε.1.hom.hom.map mm))) := rfl
-          _ = T.map mm + T.map (epsLift hfo (w.1 (xε.1.hom.hom.map mm))) := T.map.map_add _ _
-          _ = T.map mm + epsLift hfo (c • w.1 (xε.1.hom.hom.map mm)) :=
+      · change T.map (epsEndo hfo w.val mm) = epsEndo hfo (c • w).val (T.map mm)
+        calc T.map (epsEndo hfo w.val mm)
+            = T.map (mm + epsLift hfo (w.val (xε.val.hom.hom.map mm))) := rfl
+          _ = T.map mm + T.map (epsLift hfo (w.val (xε.val.hom.hom.map mm))) := T.map.map_add _ _
+          _ = T.map mm + epsLift hfo (c • w.val (xε.val.hom.hom.map mm)) :=
             congrArg (T.map mm + ·) (hTlift _)
-          _ = T.map mm + epsLift hfo ((c • w).1 (xε.1.hom.hom.map (T.map mm))) :=
-            congrArg (fun m ↦ T.map mm + epsLift hfo ((c • w).1 m)) (hψT mm).symm
-          _ = epsEndo hfo (c • w).1 (T.map mm) := rfl
+          _ = T.map mm + epsLift hfo ((c • w).val (xε.val.hom.hom.map (T.map mm))) :=
+            congrArg (fun m ↦ T.map mm + epsLift hfo ((c • w).val m)) (hψT mm).symm
+          _ = epsEndo hfo (c • w).val (T.map mm) := rfl
     exact (transportAut_eq_iff P s _ _).2 hcomm
   let E₀ : localizedAutomorphismFunctorTangent P ≃
       groupCohomology (Rep.of (Representation.linHom ρ₀ ρ₀)) 0 :=

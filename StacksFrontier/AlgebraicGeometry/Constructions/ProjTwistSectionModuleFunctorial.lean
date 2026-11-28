@@ -114,8 +114,7 @@ namespace Stacks.AlgebraicGeometry.ProjTwistedSections
 universe u w
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 
 /-! ### Tensoring a sum of morphisms with an identity
 

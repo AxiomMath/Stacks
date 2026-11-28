@@ -462,7 +462,7 @@ theorem hasFinitePresentationApproximation_of_isElementaryDistinguishedSquare
       U₀.ι.app (op Y) ω = p.app (op Y) k → ω ∈ T₀.obj (op Y) →
         k ∈ (idealPoints B S hS J₀).obj (op Y) := by
     intro Y k ω hω hωT
-    have hkU : p.app (op Y) k ∈ U₀.obj (op Y) := hω ▸ ω.2
+    have hkU : p.app (op Y) k ∈ U₀.obj (op Y) := hω ▸ ω.property
     obtain ⟨k', hk'⟩ := (mem_obj_iff_exists_comp B S hS U₀ sq (op Y) k).1 hkU
     have hp₀k : p₀.app (op Y) k' = ω := by
       have h1 := congrArg (fun m => m.app (op Y) k') sq.w
@@ -541,7 +541,7 @@ theorem hasFinitePresentationApproximation_of_isElementaryDistinguishedSquare
     have hb : b ∈ Ω.obj (op Y) := by
       change f.app (op Y) b ∈ U₀.obj (op Y)
       rw [← hab]
-      exact a.2
+      exact a.property
     have hfa : (U₀.fromPreimage f).app (op Y) ⟨b, hb⟩ = a := Subtype.ext hab.symm
     have h2 : b ∈ T₂.obj (op Y) ↔
         (⟨b, hb⟩ : Ω.toFunctor.obj (op Y)) ∈ (T₂.preimage Ω.ι).obj (op Y) := Iff.rfl
@@ -611,11 +611,11 @@ end Induction
 
 /-- A sheaf of ideals on a chart vanishes on the base change of a closed subspace exactly when
 the closed subscheme it cuts out contains that base change. -/
-theorem le_chartKer_iff (X : AlgebraicSpaces B S hS) (D : ClosedSubspaces B S hS X.1)
-    {U : BigFppfOver B S hS} (φ : yoneda.obj U ⟶ X.1)
+theorem le_chartKer_iff (X : AlgebraicSpaces B S hS) (D : ClosedSubspaces B S hS X.obj)
+    {U : BigFppfOver B S hS} (φ : yoneda.obj U ⟶ X.obj)
     (J : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData) :
-    J ≤ chartKer B S hS X D φ ↔ D.1.preimage φ ≤ idealPoints B S hS J := by
-  rw [chartKer_eq, ← idealPoints_le_iff, idealPoints_ker_rep_snd D.2.2]
+    J ≤ chartKer B S hS X D φ ↔ D.val.preimage φ ≤ idealPoints B S hS J := by
+  rw [chartKer_eq, ← idealPoints_le_iff, idealPoints_ker_rep_snd D.property.2]
 
 /-- **A closed subspace of a quasi-compact quasi-separated algebraic space is approximated from
 above by closed subspaces of finite presentation, compatibly with a quasi-compact étale chart.**
@@ -631,25 +631,25 @@ by Noetherian approximation: the affine case is
 elementary distinguished square is
 `AlgebraicGeometry.Space.hasFinitePresentationApproximation_of_isElementaryDistinguishedSquare`. -/
 theorem exists_isFinitePresentation_le_chartKer (hZ : B.Contains (⊤_ Scheme.{u}))
-    (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.1)
-    (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1) (C : ClosedSubspaces B S hS X.1)
+    (X : AlgebraicSpaces B S hS) (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj) (C : ClosedSubspaces B S hS X.obj)
     {U : BigFppfOver B S hS} [CompactSpace ((BigFppfOver.toScheme B S hS).obj U)]
-    (p : yoneda.obj U ⟶ X.1)
+    (p : yoneda.obj U ⟶ X.obj)
     (hp : MorphismProperty.presheaf (MorphismProperty.inverseImage @Etale
       (BigFppfOver.toScheme B S hS)) p)
     (J₀ : ((BigFppfOver.toScheme B S hS).obj U).IdealSheafData) (hJ₀ : J₀.IsFiniteType)
     (hJ₀C : J₀ ≤ chartKer B S hS X C p) :
-    ∃ T : ClosedSubspaces B S hS X.1, IsFinitePresentation B S hS T.1.ι ∧ C.1 ≤ T.1 ∧
+    ∃ T : ClosedSubspaces B S hS X.obj, IsFinitePresentation B S hS T.val.ι ∧ C.val ≤ T.val ∧
       J₀ ≤ chartKer B S hS X T p := by
-  have hP : HasFinitePresentationApproximation B S hS X.1 :=
+  have hP : HasFinitePresentationApproximation B S hS X.obj :=
     qcqs_induction_on_self B S hS hZ X hXqc hXqs
       (fun Y _ => HasFinitePresentationApproximation B S hS Y)
       (fun V hV => hasFinitePresentationApproximation_of_isAffineSpace hV)
       (fun W V U₀ f _ h _ hWqs hU₀qc hVa hU₀ _ _ =>
         hasFinitePresentationApproximation_of_isElementaryDistinguishedSquare hZ
-          W.1.left.property hWqs h hU₀qc hVa
+          W.obj.left.property hWqs h hU₀qc hVa
           hU₀)
-  obtain ⟨T, hTc, hTf, hCT, hTp⟩ := hP X.2 C.1 C.2 U p hp J₀ hJ₀
+  obtain ⟨T, hTc, hTf, hCT, hTp⟩ := hP X.property C.val C.property U p hp J₀ hJ₀
     ((le_chartKer_iff B S hS X C p J₀).1 hJ₀C)
   exact ⟨⟨T, hTc⟩, hTf, hCT, (le_chartKer_iff B S hS X ⟨T, hTc⟩ p J₀).2 hTp⟩
 

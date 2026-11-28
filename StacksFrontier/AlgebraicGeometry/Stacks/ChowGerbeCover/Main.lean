@@ -76,17 +76,17 @@ theorem SectionFamily.hasSectionCoverOver_of_le
               ∃ j, y ∈ Set.range (Space.pointsMap B S hS (W j) (ι j))) ∧
           ∀ j, Nonempty (x j ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS (hW j) hV.1 (q j)))
     (h0CPI : ∀ {X Y : AlgebraicSpaces B S hS},
-      Space.IsQuasiCompactSpace B S hS Y.1 →
-      Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.1 →
-      ∀ (U W : Space.OpenSubspaces B S hS Y.1) (hUW : U.1 ≤ W.1),
-      Space.IsQuasiCompactSpace B S hS U.1.toFunctor →
-      Space.IsQuasiCompactSpace B S hS W.1.toFunctor →
+      Space.IsQuasiCompactSpace B S hS Y.obj →
+      Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj →
+      ∀ (U W : Space.OpenSubspaces B S hS Y.obj) (hUW : U.val ≤ W.val),
+      Space.IsQuasiCompactSpace B S hS U.val.toFunctor →
+      Space.IsQuasiCompactSpace B S hS W.val.toFunctor →
       ∀ (f : X ⟶ Space.openSubspace B S hS Y W), Space.IsProper B S hS f.hom →
-      ∀ (s : U.1.toFunctor ⟶ X.1), s ≫ f.hom = Subfunctor.homOfLe hUW →
+      ∀ (s : U.val.toFunctor ⟶ X.obj), s ≫ f.hom = Subfunctor.homOfLe hUW →
       ∃ (Y' : AlgebraicSpaces B S hS) (b : Y' ⟶ Y), Space.IsAdmissibleBlowup B S hS U b ∧
-        ∃ s' : (W.1.preimage b.hom).toFunctor ⟶ X.1, s' ≫ f.hom = W.1.fromPreimage b.hom ∧
+        ∃ s' : (W.val.preimage b.hom).toFunctor ⟶ X.obj, s' ≫ f.hom = W.val.fromPreimage b.hom ∧
           Subfunctor.homOfLe (fun T _ hx => hUW T hx :
-            U.1.preimage b.hom ≤ W.1.preimage b.hom) ≫ s' = U.1.fromPreimage b.hom ≫ s)
+            U.val.preimage b.hom ≤ W.val.preimage b.hom) ≫ s' = U.val.fromPreimage b.hom ≫ s)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {hY : IsAlgebraicSpace B S hS Y}
     {𝒳 : AlgebraicStacks.{u, w} B S hS} {f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY}
     (hf : IsSeparated B S hS f) (V : Subfunctor Y) (hV : Space.IsOpenSubspace B S hS V)
@@ -177,17 +177,17 @@ theorem hasProperCompactifiableCover_of_isFlat_of
               ∃ j, y ∈ Set.range (Space.pointsMap B S hS (W j) (ι j))) ∧
           ∀ j, Nonempty (x j ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS (hW j) hV.1 (q j)))
     (h0CPI : ∀ {X Y : AlgebraicSpaces B S hS},
-      Space.IsQuasiCompactSpace B S hS Y.1 →
-      Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.1 →
-      ∀ (U W : Space.OpenSubspaces B S hS Y.1) (hUW : U.1 ≤ W.1),
-      Space.IsQuasiCompactSpace B S hS U.1.toFunctor →
-      Space.IsQuasiCompactSpace B S hS W.1.toFunctor →
+      Space.IsQuasiCompactSpace B S hS Y.obj →
+      Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj →
+      ∀ (U W : Space.OpenSubspaces B S hS Y.obj) (hUW : U.val ≤ W.val),
+      Space.IsQuasiCompactSpace B S hS U.val.toFunctor →
+      Space.IsQuasiCompactSpace B S hS W.val.toFunctor →
       ∀ (f : X ⟶ Space.openSubspace B S hS Y W), Space.IsProper B S hS f.hom →
-      ∀ (s : U.1.toFunctor ⟶ X.1), s ≫ f.hom = Subfunctor.homOfLe hUW →
+      ∀ (s : U.val.toFunctor ⟶ X.obj), s ≫ f.hom = Subfunctor.homOfLe hUW →
       ∃ (Y' : AlgebraicSpaces B S hS) (b : Y' ⟶ Y), Space.IsAdmissibleBlowup B S hS U b ∧
-        ∃ s' : (W.1.preimage b.hom).toFunctor ⟶ X.1, s' ≫ f.hom = W.1.fromPreimage b.hom ∧
+        ∃ s' : (W.val.preimage b.hom).toFunctor ⟶ X.obj, s' ≫ f.hom = W.val.fromPreimage b.hom ∧
           Subfunctor.homOfLe (fun T _ hx => hUW T hx :
-            U.1.preimage b.hom ≤ W.1.preimage b.hom) ≫ s' = U.1.fromPreimage b.hom ≫ s)
+            U.val.preimage b.hom ≤ W.val.preimage b.hom) ≫ s' = U.val.fromPreimage b.hom ≫ s)
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     {𝒳 : AlgebraicStacks.{u, w} B S hS} (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
     (V : Subfunctor Y) (hV : Space.IsOpenSubspace B S hS V)
@@ -248,20 +248,20 @@ theorem hasProperCompactifiableCover_of_isGerbeOver_of
       ∃ (Y' : AlgebraicSpaces B S hS) (b : Y' ⟶ ⟨Y, hY⟩),
         Space.IsAdmissibleBlowup B S hS ⟨V, hV⟩ b ∧
         ∃ P : ObjectProperty (twoFibreProductSquare B S hS
-            (algebraicSpaceStackMap.{u, w} B S hS Y'.2 hY b.hom) f).pt.val.val.obj,
+            (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f).pt.val.val.obj,
           IsClosedSubstack _ P ∧
           (∀ x, ((twoFibreProductSquare B S hS
-              (algebraicSpaceStackMap.{u, w} B S hS Y'.2 hY b.hom) f).fst.hom.hom.obj
+              (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f).fst.hom.hom.obj
                 x).fiber.as ∈ (V.preimage b.hom).obj (Opposite.op ((twoFibreProductSquare B S hS
-                  (algebraicSpaceStackMap.{u, w} B S hS Y'.2 hY b.hom) f).fst.hom.hom.obj
+                  (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f).fst.hom.hom.obj
                     x).base) →
             P x) ∧
           ∀ hP : IsAlgebraicStack.{u, w} B S hS (fullSubcategoryBased _ P),
             IsFlat B S hS (fullSubcategoryInclusion _ P hP ≫ (twoFibreProductSquare B S hS
-              (algebraicSpaceStackMap.{u, w} B S hS Y'.2 hY b.hom) f).fst) ∧
+              (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f).fst) ∧
             IsFinitePresentation B S hS (fullSubcategoryInclusion _ P hP ≫
               (twoFibreProductSquare B S hS
-                (algebraicSpaceStackMap.{u, w} B S hS Y'.2 hY b.hom) f).fst))
+                (algebraicSpaceStackMap.{u, w} B S hS Y'.property hY b.hom) f).fst))
     (h0CQ6 : ∀ {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}, IsAlgebraicSpace B S hS Y →
       Space.IsQuasiCompactSpace B S hS Y →
       Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y →
@@ -283,17 +283,17 @@ theorem hasProperCompactifiableCover_of_isGerbeOver_of
               ∃ j, y ∈ Set.range (Space.pointsMap B S hS (W j) (ι j))) ∧
           ∀ j, Nonempty (x j ≫ f ≅ algebraicSpaceStackMap.{u, w} B S hS (hW j) hV.1 (q j)))
     (h0CPI : ∀ {X Y : AlgebraicSpaces B S hS},
-      Space.IsQuasiCompactSpace B S hS Y.1 →
-      Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.1 →
-      ∀ (U W : Space.OpenSubspaces B S hS Y.1) (hUW : U.1 ≤ W.1),
-      Space.IsQuasiCompactSpace B S hS U.1.toFunctor →
-      Space.IsQuasiCompactSpace B S hS W.1.toFunctor →
+      Space.IsQuasiCompactSpace B S hS Y.obj →
+      Space.IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj →
+      ∀ (U W : Space.OpenSubspaces B S hS Y.obj) (hUW : U.val ≤ W.val),
+      Space.IsQuasiCompactSpace B S hS U.val.toFunctor →
+      Space.IsQuasiCompactSpace B S hS W.val.toFunctor →
       ∀ (f : X ⟶ Space.openSubspace B S hS Y W), Space.IsProper B S hS f.hom →
-      ∀ (s : U.1.toFunctor ⟶ X.1), s ≫ f.hom = Subfunctor.homOfLe hUW →
+      ∀ (s : U.val.toFunctor ⟶ X.obj), s ≫ f.hom = Subfunctor.homOfLe hUW →
       ∃ (Y' : AlgebraicSpaces B S hS) (b : Y' ⟶ Y), Space.IsAdmissibleBlowup B S hS U b ∧
-        ∃ s' : (W.1.preimage b.hom).toFunctor ⟶ X.1, s' ≫ f.hom = W.1.fromPreimage b.hom ∧
+        ∃ s' : (W.val.preimage b.hom).toFunctor ⟶ X.obj, s' ≫ f.hom = W.val.fromPreimage b.hom ∧
           Subfunctor.homOfLe (fun T _ hx => hUW T hx :
-            U.1.preimage b.hom ≤ W.1.preimage b.hom) ≫ s' = U.1.fromPreimage b.hom ≫ s)
+            U.val.preimage b.hom ≤ W.val.preimage b.hom) ≫ s' = U.val.fromPreimage b.hom ≫ s)
     : ∀ (Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hY : IsAlgebraicSpace B S hS Y)
       (𝒳 : AlgebraicStacks.{u, w} B S hS) (f : 𝒳 ⟶ algebraicSpaceStack.{u, w} B S hS Y hY)
       (V : Subfunctor Y) (hV : Space.IsOpenSubspace B S hS V),

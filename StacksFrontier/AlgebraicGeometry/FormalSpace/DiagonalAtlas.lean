@@ -1206,7 +1206,6 @@ theorem exists_representing_object_of_glued
       rw [hfh, hi]
       simp only [Category.assoc]
       rw [Iso.inv_hom_id_assoc]
-      exact Category.assoc _ _ _
     have key : H.map iso.hom ≫ eP.hom ≫ ρ.hom ≫ (e.app (U ⨯ V)).hom =
         (uliftYoneda.{u + 1}).map f := by
       rw [← h0, hnat, Iso.inv_hom_id_assoc]
@@ -1250,7 +1249,7 @@ theorem exists_fibreProduct_representing_object
         z ∈ Set.range ((BigFppfOver.toScheme B S hS).map c.toProd)},
       ∃ c : FibreProductChart B S hS α β,
         (k : (BigFppfOver.toScheme B S hS).obj (U ⨯ V)) ∈
-          Set.range ((BigFppfOver.toScheme B S hS).map c.toProd) := fun k => k.2
+          Set.range ((BigFppfOver.toScheme B S hS).map c.toProd) := fun k => k.property
   choose ch hchmem using hch
   obtain ⟨W', kk, Q, w', hQ, hw', hkOI, hkcov, hw₁, hw₂⟩ :=
     exists_glued_atlas_of_fibreProductCharts B S hS (fun k => k.val)

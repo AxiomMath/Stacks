@@ -244,20 +244,20 @@ them: purity of `𝒢` relative to `B` is not even expressible without them.
 def IsTargetPureRelative (D : ModuleMapSituation.{u, u} B S hS)
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G) : Prop :=
-  ∀ y : points B S hS D.Y.1, IsPureAbove (D.targetPrePureSituation hft hdec hGft y)
+  ∀ y : points B S hS D.Y.obj, IsPureAbove (D.targetPrePureSituation hft hdec hGft y)
 
 /-- **Stacks 0CVD part (4) for the target module of a situation of Stacks 083F.**  The module
 `𝒢` is *universally pure relative to `B`*: it is universally pure above every point of `B`. -/
 def IsTargetUniversallyPureRelative (D : ModuleMapSituation.{u, u} B S hS)
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G) : Prop :=
-  ∀ y : points B S hS D.Y.1, IsUniversallyPureAbove (D.targetPrePureSituation hft hdec hGft y)
+  ∀ y : points B S hS D.Y.obj, IsUniversallyPureAbove (D.targetPrePureSituation hft hdec hGft y)
 
 /-- Purity of `𝒢` relative to `B` is Stacks 0CVD part (5) for the bridged situation, at any
 chosen point of `B`: the purity predicates of Stacks 0CVD quantify the chosen point away. -/
 theorem isTargetPureRelative_iff_isPureRelative (D : ModuleMapSituation.{u, u} B S hS)
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
-    (hGft : SheafOfModules.IsFiniteTypeOnSite D.G) (y : points B S hS D.Y.1) :
+    (hGft : SheafOfModules.IsFiniteTypeOnSite D.G) (y : points B S hS D.Y.obj) :
     D.IsTargetPureRelative hft hdec hGft ↔
       IsPureRelative (D.targetPrePureSituation hft hdec hGft y) :=
   Iff.rfl
@@ -267,7 +267,7 @@ at any chosen point of `B`. -/
 theorem isTargetUniversallyPureRelative_iff_isUniversallyPureRelative
     (D : ModuleMapSituation.{u, u} B S hS)
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
-    (hGft : SheafOfModules.IsFiniteTypeOnSite D.G) (y : points B S hS D.Y.1) :
+    (hGft : SheafOfModules.IsFiniteTypeOnSite D.G) (y : points B S hS D.Y.obj) :
     D.IsTargetUniversallyPureRelative hft hdec hGft ↔
       IsUniversallyPureRelative (D.targetPrePureSituation hft hdec hGft y) :=
   Iff.rfl
@@ -309,9 +309,9 @@ with `𝒢 ≅ i_*ℋ`. -/
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
     {Z : AlgebraicSpaces B S hS} (i : Z ⟶ D.X) (hi : IsClosedImmersion B S hS i.hom)
-    (H : Modules.{u, u} B S hS Z.1 Z.2) (hHft : SheafOfModules.IsFiniteTypeOnSite H)
+    (H : Modules.{u, u} B S hS Z.obj Z.property) (hHft : SheafOfModules.IsFiniteTypeOnSite H)
     (hHqc : H.IsQuasicoherentOnSite)
-    (e : D.G ≅ (modulePushforward B S hS i).obj H) (y : points B S hS D.Y.1) :
+    (e : D.G ≅ (modulePushforward B S hS i).obj H) (y : points B S hS D.Y.obj) :
     ClosedSubspaceModule (D.targetPrePureSituation hft hdec hGft y) where
   Z := Z
   i := i
@@ -340,7 +340,7 @@ theorem isTargetUniversallyPureRelative_of_pushforward
     (hft : IsFiniteType B S hS D.f.hom) (hdec : IsDecent B S hS D.f.hom)
     (hGft : SheafOfModules.IsFiniteTypeOnSite D.G)
     {Z : AlgebraicSpaces B S hS} (i : Z ⟶ D.X) (hi : IsClosedImmersion B S hS i.hom)
-    (H : Modules.{u, u} B S hS Z.1 Z.2) (hHft : SheafOfModules.IsFiniteTypeOnSite H)
+    (H : Modules.{u, u} B S hS Z.obj Z.property) (hHft : SheafOfModules.IsFiniteTypeOnSite H)
     (hHqc : H.IsQuasicoherentOnSite)
     (e : D.G ≅ (modulePushforward B S hS i).obj H)
     (hZB : IsProper B S hS (i.hom ≫ D.f.hom)) :
@@ -361,7 +361,7 @@ space and the second is that `Z ⟶ B` is a closed immersion, so this says exact
 is an algebraic space and that `F_zero ⟶ B` is a closed immersion, of finite presentation
 when `ℱ` is of finite type. -/
 def ZeroLocusRepresentation (D : ModuleMapSituation.{u, u} B S hS) : Prop :=
-  ∃ Z : Subfunctor D.Y.1, IsClosedSubspace B S hS Z ∧
+  ∃ Z : Subfunctor D.Y.obj, IsClosedSubspace B S hS Z ∧
     (SheafOfModules.IsFiniteTypeOnSite D.F → IsFinitePresentation B S hS Z.ι) ∧
     ∀ T : D.SchemesOver, D.IsZeroAt (modulePullbackSystem B S hS) T ↔
       ∃ k : yoneda.obj T.left ⟶ Z.toFunctor, k ≫ Z.ι = T.hom.hom
@@ -478,7 +478,7 @@ theorem is0CWC_of_hasFlatChartWithClosedZeroLocus (hdev : DevissageInput B S hS)
     Is0CWC B S hS := by
   intro D hf hGfp hGflat hdec hGft hpure
   have hft := isFiniteType_of_isFinitePresentation B S hS hf
-  have hpure' : ∀ y : points B S hS D.Y.1,
+  have hpure' : ∀ y : points B S hS D.Y.obj,
       IsPureRelative (D.targetPrePureSituation hft hdec hGft y) :=
     fun y => (D.isTargetPureRelative_iff_isPureRelative hft hdec hGft y).1 hpure
   exact ⟨D.zeroSubfunctor,
@@ -533,11 +533,11 @@ theorem zeroLocusRepresentation_of_isFinitePresentation
       ((SheafOfModules.toSheaf _).obj D.G))
     (hdec : IsDecent B S hS D.f.hom)
     {Z : AlgebraicSpaces B S hS} (i : Z ⟶ D.X) (hi : IsClosedImmersion B S hS i.hom)
-    (H : Modules.{u, u} B S hS Z.1 Z.2) (hHft : SheafOfModules.IsFiniteTypeOnSite H)
+    (H : Modules.{u, u} B S hS Z.obj Z.property) (hHft : SheafOfModules.IsFiniteTypeOnSite H)
     (hHqc : H.IsQuasicoherentOnSite)
     (e : D.G ≅ (modulePushforward B S hS i).obj H)
-    (hZsupp : Set.range (pointsMap B S hS Z.1 i.hom) ⊆
-      supportOfSheaf B S hS D.X.1 ((SheafOfModules.toSheaf _).obj D.G)) :
+    (hZsupp : Set.range (pointsMap B S hS Z.obj i.hom) ⊆
+      supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.G)) :
     D.ZeroLocusRepresentation :=
   is0CWC_of_hasFlatChartWithClosedZeroLocus hdev D hf hGfp hGflat hdec hGft
     (D.isTargetUniversallyPureRelative_of_pushforward
@@ -551,7 +551,7 @@ theorem zeroLocusRepresentation_of_isFinitePresentation
 /-- **The situation of Stacks 083F obtained by replacing the source space and both modules**,
 keeping the target `B` and hence the category of test schemes over it. -/
 def replaceSource (D : ModuleMapSituation.{u, u} B S hS) (X' : AlgebraicSpaces B S hS)
-    (f' : X' ⟶ D.Y) (F' G' : Modules.{u, u} B S hS X'.1 X'.2)
+    (f' : X' ⟶ D.Y) (F' G' : Modules.{u, u} B S hS X'.obj X'.property)
     (hF' : F'.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite) (u' : F' ⟶ G') :
     ModuleMapSituation.{u, u} B S hS where
   X := X'
@@ -566,7 +566,7 @@ def replaceSource (D : ModuleMapSituation.{u, u} B S hS) (X' : AlgebraicSpaces B
 /-- Replacing the source of a situation keeps its target `D.Y`. -/
 @[simp]
 theorem replaceSource_Y (D : ModuleMapSituation.{u, u} B S hS) (X' : AlgebraicSpaces B S hS)
-    (f' : X' ⟶ D.Y) (F' G' : Modules.{u, u} B S hS X'.1 X'.2)
+    (f' : X' ⟶ D.Y) (F' G' : Modules.{u, u} B S hS X'.obj X'.property)
     (hF' : F'.IsQuasicoherentOnSite) (hG' : G'.IsQuasicoherentOnSite) (u' : F' ⟶ G') :
     (D.replaceSource X' f' F' G' hF' hG' u').Y = D.Y :=
   rfl
@@ -595,14 +595,14 @@ structure FinitePresentationReduction (D : ModuleMapSituation.{u, u} B S hS) whe
   Properness of `Z ⟶ B` is *not* a field: it follows from this together with hypothesis (3) of
   Stacks 083M, by Stacks 0CZE and Stacks 0CZC, and that derivation is
   `AlgebraicGeometry.Space.ModuleMapSituation.FinitePresentationReduction.isProper`. -/
-  range_pointsMap_subset_support : Set.range (pointsMap B S hS Z.1 i.hom) ⊆
-    supportOfSheaf B S hS D.X.1 ((SheafOfModules.toSheaf _).obj D.G)
+  range_pointsMap_subset_support : Set.range (pointsMap B S hS Z.obj i.hom) ⊆
+    supportOfSheaf B S hS D.X.obj ((SheafOfModules.toSheaf _).obj D.G)
   /-- `Z ⟶ B` is decent, which purity of `ℋ` relative to `B` needs in order to be stated:
   it holds because a closed immersion is decent, Stacks 03L1, and `f` is decent whenever
   Situation 083F is read inside Situation 0CV6. -/
   isDecent : IsDecent B S hS (i.hom ≫ D.f.hom)
   /-- The module `ℋ` on `Z`, Stacks 0CZ6 part (3). -/
-  H : Modules.{u, u} B S hS Z.1 Z.2
+  H : Modules.{u, u} B S hS Z.obj Z.property
   /-- `ℋ` is quasi-coherent, Stacks 0CZ6 part (3). -/
   quasicoherent_H : H.IsQuasicoherentOnSite
   /-- `ℋ` is of finite type, Stacks 0CZ6 part (3). -/

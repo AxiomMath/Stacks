@@ -168,7 +168,7 @@ theorem quasiSeparated_of_isRelativelyAmple (hL : Stacks.RelativeAmple.IsRelativ
     (fun V : S.affineOpens => V) (iSup_affineOpens_eq_top S) ?_
   intro V
   exact Stacks.AmplePullbackPart1.quasiSeparatedSpace_of_isAmple _
-    (hL.isAmple_preimage f L V.1 V.2)
+    (hL.isAmple_preimage f L V.val V.property)
 
 /-- **The source of a morphism carrying a relatively ample module over a base carrying an ample
 module is a quasi-separated space.**

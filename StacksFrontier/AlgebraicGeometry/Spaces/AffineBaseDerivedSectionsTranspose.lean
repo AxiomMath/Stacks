@@ -38,6 +38,9 @@ restriction of scalars along `R ⟶ R'`, the base change map
 * `AlgebraicGeometry.Space.homEquiv_symm_affineBaseDerivedSectionsPushforwardComp`: its transpose.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

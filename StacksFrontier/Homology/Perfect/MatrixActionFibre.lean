@@ -136,20 +136,6 @@ section Fibre
 
 open StacksDraft.PseudoCoherence
 
-/-- The stupid truncation `σ^{≥k}R` of a complex strictly bounded above by `c` is strictly
-bounded above by `c`. -/
-instance isStrictlyLE_stupidTrunc {C : Type*} [Category C] [Preadditive C] [HasZeroObject C]
-    (R : CochainComplex C ℤ) (c k : ℤ) [R.IsStrictlyLE c] :
-    CochainComplex.IsStrictlyLE (R.stupidTrunc (ComplexShape.embeddingUpIntGE k)) c := by
-  rw [CochainComplex.isStrictlyLE_iff]
-  intro n hn
-  by_cases hk : k ≤ n
-  · exact (R.isZero_of_isStrictlyLE c n hn).of_iso
-      (R.stupidTruncXIso (ComplexShape.embeddingUpIntGE k) (i := (n - k).toNat)
-        (by change k + ((n - k).toNat : ℤ) = n; omega))
-  · exact R.isZero_stupidTrunc_X _ n
-      ((ComplexShape.notMem_range_embeddingUpIntGE_iff k n).2 (by omega))
-
 /-- Tensoring a complex `P` strictly bounded above by `b` with the inclusion `σ^{≥k}R ⟶ R` is an
 isomorphism in every total degree `≥ b + k`. -/
 lemma isIso_mapBifunctorMap_ιStupidTrunc_f (P : CochainComplex (ModuleCat.{u} A) ℤ) (b : ℤ)
@@ -227,7 +213,7 @@ theorem fibreCohomologyVanishes_of_resolution (p : Ideal A) [p.IsPrime]
   have hiso : IsIso (HomologicalComplex.homologyMap (HomologicalComplex.mapBifunctorMap (𝟙 P)
       (R.ιStupidTrunc (ComplexShape.embeddingUpIntGE k)) (matrixAction A)
         (ComplexShape.up ℤ)) i) :=
-    StacksDraft.StupidTruncation.isIso_homologyMap_of_isIso_f_prev_next _ i
+    HomologicalComplex.isIso_homologyMap_of_isIso_f _ i
       (isIso_mapBifunctorMap_ιStupidTrunc_f A P b R k _ (by simp; omega))
       (isIso_mapBifunctorMap_ιStupidTrunc_f A P b R k _ (by omega))
       (isIso_mapBifunctorMap_ιStupidTrunc_f A P b R k _ (by simp; omega))

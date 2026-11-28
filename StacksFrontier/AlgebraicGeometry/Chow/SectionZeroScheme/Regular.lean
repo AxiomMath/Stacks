@@ -105,11 +105,11 @@ theorem isRegularZeroSchemeSequence_liftSection (C : ChowSituation.{u}) {X P : S
   have hI' : I' = Iσ.comap j := zeroSchemeOfSection_liftSection τ σ r
   have hIσ : Iσ = I.comap π := zeroSchemeOfSection_pullback π F (r + 2) s
   intro ξ' hξ'
-  set z : D.subscheme := I'.subschemeι ξ'.1 with hzdef
+  set z : D.subscheme := I'.subschemeι ξ'.val with hzdef
   set y : P := j z with hydef
   set x : X := π y with hxdef
   have hz' : z ∈ I'.support :=
-    I'.range_subschemeι.subset ⟨ξ'.1, rfl⟩
+    I'.range_subschemeι.subset ⟨ξ'.val, rfl⟩
   have hz : z ∈ (Iσ.comap j).support := hI' ▸ hz'
   have hyσ : y ∈ Iσ.support := by
     rwa [Scheme.IdealSheafData.support_comap] at hz
@@ -164,7 +164,7 @@ theorem isRegularZeroSchemeSequence_liftSection (C : ChowSituation.{u}) {X P : S
     (by rwa [List.length_map, List.length_ofFn]) hmapJ
   refine ⟨List.ofFn h, List.length_ofFn, hreg', ?_⟩
   change Ideal.ofList (List.ofFn h) = _
-  rw [Ideal.ofList_ofFn, ← hh, IdealSheafData.ker_subschemeι_stalkMap_eq I' ξ'.1]
+  rw [Ideal.ofList_ofFn, ← hh, IdealSheafData.ker_subschemeι_stalkMap_eq I' ξ'.val]
 
 end Stacks.Chow.SectionZeroScheme
 

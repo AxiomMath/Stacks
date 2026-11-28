@@ -66,6 +66,9 @@ inputs are read off membership of `D_{ctf}` directly, over objects of the site a
 * [Stacks Project, Tag 094G](https://stacks.math.columbia.edu/tag/094G)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.moduleSheafOverConstantCoefficientsOverFiber_preservesZeroMorphisms
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Stacks.EtaleCohomology
@@ -128,18 +131,18 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_of_isLocallyConstant
   intro U
   obtain ⟨I, V, f, hcov, hconst⟩ := hF.exists_cover U
   let I' := {i : I // Nonempty ((SmallEtale.toScheme B X.obj X.property).obj (V i))}
-  refine ⟨I', fun i => V i.1, fun i => f i.1, ?_, fun i => ?_⟩
+  refine ⟨I', fun i => V i.val, fun i => f i.val, ?_, fun i => ?_⟩
   · rw [SmallEtale.ofArrows_mem_topology_iff] at hcov ⊢
     intro x
     obtain ⟨i, y, hy⟩ := hcov x
     exact ⟨⟨i, ⟨y⟩⟩, y, hy⟩
-  · obtain ⟨E, ⟨e⟩⟩ := (hconst i.1).mem_essImage
+  · obtain ⟨E, ⟨e⟩⟩ := (hconst i.val).mem_essImage
     refine ⟨E, ?_, ⟨e⟩⟩
-    obtain ⟨y⟩ := i.2
-    let t := GeometricPoint.ofPoint ((SmallEtale.toScheme B X.obj X.property).obj (V i.1)) y
-    let s := t.map (B.inclusion.map (V i.1).obj.hom)
+    obtain ⟨y⟩ := i.property
+    let t := GeometricPoint.ofPoint ((SmallEtale.toScheme B X.obj X.property).obj (V i.val)) y
+    let s := t.map (B.inclusion.map (V i.val).obj.hom)
     let Ψ := (geometricSitePoint B X s).ulift.{u + 1}
-    let z : Ψ.fiber.obj (V i.1) := ULift.up ⟨t.hom, rfl⟩
+    let z : Ψ.fiber.obj (V i.val) := ULift.up ⟨t.hom, rfl⟩
     let eE : E ≅ (etaleModuleStalkFunctor.{u, u + 1, u} B X Λ s).obj F :=
       (constantSheafFiberIsoOfPoint Λ (Ψ.over z) E).symm ≪≫
         (Ψ.over z).sheafFiber.mapIso e ≪≫
@@ -207,7 +210,7 @@ theorem exists_isGE_isLE_of_isLocallyConstant_homology [ConnectedSpace X.obj]
   obtain ⟨@⟨U, x⟩⟩ := IsCofiltered.nonempty (C := Ψ.fiber.Elements)
   obtain ⟨V, -, y, a, b, -, hab⟩ :=
     exists_hasTorAmplitude_derivedRestriction_of_point T _ hloc Ψ x
-  have hz : B.inclusion.map V.obj.hom (y.down.1 default) ∈
+  have hz : B.inclusion.map V.obj.hom (y.down.val default) ∈
       (siteEtaleImageOpen B X.obj X.property V : Set X.obj) := ⟨_, rfl⟩
   have hvan : ∀ n : ℤ, n < a ∨ b < n →
       IsZero ((DerivedCategory.homologyFunctor

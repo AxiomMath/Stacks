@@ -66,7 +66,6 @@ theorem singleFunctorCompHomologyFunctorIso_inv_app_eq_genClass (i : ℤ) :
           ((CochainComplex.singleFunctor (ModuleCat.{u} R) i).obj (ModuleCat.of R R)) := by
     simp [DerivedCategory.singleFunctorCompHomologyFunctorIso,
       DerivedCategory.singleFunctorsPostcompQIso]
-    rfl
   have h₂ := HomologicalComplex.singleObjCyclesSelfIso_inv_homologyπ (C := ModuleCat.{u} R)
     (ComplexShape.up ℤ) i (ModuleCat.of R R)
   refine h₁.trans ?_

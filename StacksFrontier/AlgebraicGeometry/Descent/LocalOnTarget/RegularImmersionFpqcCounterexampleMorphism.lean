@@ -95,7 +95,7 @@ theorem isMaximal_span_singleton_prime (p : ℕ) (hp : p.Prime) :
 range is the zero locus of its kernel `(p)`; and `(p)` is maximal, so the only prime of `ℤ`
 containing it is itself. -/
 theorem range_primeResidueHom (p : Nat.Primes) :
-    Set.range (primeResidueHom p).base = {primePointSpecInt (p : ℕ) p.2} := by
+    Set.range (primeResidueHom p).base = {primePointSpecInt (p : ℕ) p.property} := by
   have hker : RingHom.ker (Int.castRingHom (ZMod (p : ℕ))) = Ideal.span {((p : ℕ) : ℤ)} := by
     simpa using ZMod.ker_intCastRingHom (p : ℕ)
   have hrange : Set.range (primeResidueHom p).base
@@ -106,7 +106,7 @@ theorem range_primeResidueHom (p : Nat.Primes) :
   ext x
   simp only [PrimeSpectrum.mem_zeroLocus]
   exact ⟨fun hle => PrimeSpectrum.ext
-    ((isMaximal_span_singleton_prime (p : ℕ) p.2).eq_of_le x.2.ne_top hle).symm,
+    ((isMaximal_span_singleton_prime (p : ℕ) p.property).eq_of_le x.isPrime.ne_top hle).symm,
     fun h => h ▸ le_rfl⟩
 
 /-! ### The counterexample morphism -/
@@ -120,7 +120,7 @@ noncomputable def counterexampleHom :
 /-- Every nonzero prime ideal of `ℤ` is `(p)` for a prime number `p`: the closed points of
 `Spec ℤ` are exactly the points `(p)`. -/
 theorem closedPointsSpecInt_eq_iUnion :
-    closedPointsSpecInt = ⋃ p : Nat.Primes, {primePointSpecInt (p : ℕ) p.2} := by
+    closedPointsSpecInt = ⋃ p : Nat.Primes, {primePointSpecInt (p : ℕ) p.property} := by
   ext x
   simp only [Set.mem_iUnion, Set.mem_singleton_iff]
   constructor
@@ -132,12 +132,12 @@ theorem closedPointsSpecInt_eq_iUnion :
       exact hx (by simp [hg', h])
     have hgp : Prime g := by
       rw [← Ideal.span_singleton_prime hg0, ← hg']
-      exact x.2
+      exact x.isPrime
     refine ⟨⟨g.natAbs, Int.prime_iff_natAbs_prime.mp hgp⟩, PrimeSpectrum.ext ?_⟩
     rw [hg']
     exact Ideal.span_singleton_eq_span_singleton.mpr (Int.associated_natAbs g)
   · rintro ⟨p, rfl⟩
-    exact primePointSpecInt_mem (p : ℕ) p.2
+    exact primePointSpecInt_mem (p : ℕ) p.property
 
 /-- **The range of the counterexample morphism is the set of closed points of `Spec ℤ`.** -/
 theorem range_counterexampleHom :

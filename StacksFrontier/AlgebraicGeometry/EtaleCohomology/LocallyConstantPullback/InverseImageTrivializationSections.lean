@@ -92,7 +92,6 @@ private theorem unit_app_constantSheafAdj {T : C} (hT : IsTerminal T) (E : A) :
     (constantSheafAdj J A hT).unit.app E =
       (toSheafify J ((Functor.const Cᵒᵖ).obj E)).app (op T) := by
   simp [constantSheafAdj, Adjunction.comp_unit_app, sheafificationAdjunction_unit_app]
-  rfl
 
 /-- **The inverse image of a constant sheaf is the constant sheaf, on sections over the final
 object.** The constant sections of the constant sheaf on `D` at the final object `T'` are, under

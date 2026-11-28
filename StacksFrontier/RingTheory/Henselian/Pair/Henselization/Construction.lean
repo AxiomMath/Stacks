@@ -115,7 +115,7 @@ private theorem Pairs.exists_away (A : Pairs R I) (g : (A.left.obj : Type u))
     Algebra.Etale.comp R (A.left.obj : Type u) (Localization.Away g)
   have hunits : ∀ y : Submonoid.powers g, IsUnit (A.hom.hom (y : (A.left.obj : Type u))) := by
     intro y
-    obtain ⟨n, hn⟩ := y.2
+    obtain ⟨n, hn⟩ := y.property
     simp only [← hn, map_pow]
     exact hg.pow n
   obtain ⟨aug, haug⟩ : ∃ aug : Localization.Away g →ₐ[R] R ⧸ I,
@@ -382,7 +382,7 @@ private theorem map_le_jacobson :
       (⊥ : Ideal (henselization R I : Type u)).jacobson := by
   rw [← ker_aug R I]
   intro x hx
-  rw [Ideal.mem_jacobson_bot]
+  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff]
   intro y
   apply (isUnit_iff_aug_isUnit R I _).2
   change aug R I x = 0 at hx
@@ -398,7 +398,7 @@ private theorem unique_etale_map_of_quotient {S : Type u} {B : Type v}
     f = g := by
   have hunit : IsUnit (Algebra.TensorProduct.lift f g (fun _ _ => Commute.all _ _)
       (Algebra.FormallyUnramified.elem R S)) := by
-    refine Ideal.isUnit_of_sub_one_mem_jacobson_bot _ (hJ ?_)
+    refine Ideal.isUnit_of_sub_one_mem_jacobson _ (Ideal.jacobson_bot.le (hJ ?_))
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one]
     exact sub_eq_zero.2 (map_lift_elem_eq_one R f g (Ideal.Quotient.mkₐ R J) hfg)
   exact AlgHom.ext fun x => hunit.mul_right_cancel (mul_lift_elem_eq R f g x)

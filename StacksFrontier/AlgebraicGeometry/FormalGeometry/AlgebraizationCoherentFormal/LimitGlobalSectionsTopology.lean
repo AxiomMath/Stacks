@@ -130,7 +130,7 @@ theorem exists_ker_le_pow_smul_top_of_iInf_induced_eq
   change x ∈ ((I ^ k • (⊤ : Submodule R M) : Submodule R M) : Set M)
   rw [hVeq, Set.mem_iInter]
   intro j
-  have hxj : g j x = 0 := hmono j n (hn j.2) hx
+  have hxj : g j x = 0 := hmono j n (hn j.property) hx
   let : TopologicalSpace (N j) := ⊥
   obtain ⟨W, hW, hWV⟩ := (mem_nhds_induced (fun x : M ↦ g j x) 0 (V j)).mp (hV j)
   refine hWV ?_

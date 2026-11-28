@@ -180,7 +180,7 @@ public theorem isHenselization_of_henselizationPair
   let : IsLocalRing Ah := hlocal
   have hJ : J = maximalIdeal Ah := IsLocalRing.eq_maximalIdeal hJmax
   have hlocalHom : IsLocalHom (algebraMap A Ah) := by
-    apply ((local_hom_TFAE (algebraMap A Ah)).out 5 1).mp
+    apply ((local_hom_tfae (algebraMap A Ah)).out 5 1).mp
     rw [← hJ]
     apply le_antisymm
     · intro x hx

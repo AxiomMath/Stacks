@@ -21,7 +21,7 @@ present; at limit stages the union is taken. The category `Sch_α` is the full s
 union of the stages below an ordinal `β` of uncountable cofinality.
 
 Here the stages are `AlgebraicGeometry.bigSchemeCategoryStage`, the transfinite iteration
-(`transfiniteIterate`) of `AlgebraicGeometry.bigSchemeCategoryStep`, and the category is the full
+(`supTransfiniteIterate`) of `AlgebraicGeometry.bigSchemeCategoryStep`, and the category is the full
 subcategory on `AlgebraicGeometry.bigSchemeCategory S₀ β`.
 
 ## Main definitions
@@ -102,7 +102,7 @@ public noncomputable def bigSchemeCategoryStep (Q : ObjectProperty Scheme.{u}) :
     ObjectProperty Scheme.{u} :=
   Q ⊔ (⨆ S : SmallCategoryOfSet ℕ, Q.strictLimitsOfShape S.obj) ⊔
     (⨆ S : SmallCategoryOfSet ℕ, Q.strictColimitsOfShape S.obj) ⊔
-    (⨆ X : Subtype Q, sizeLeRepresentatives (Cardinal.stacksBound X.1.size))
+    (⨆ X : Subtype Q, sizeLeRepresentatives (Cardinal.stacksBound X.val.size))
 
 /-- A step of the construction keeps every scheme already present. -/
 public theorem le_bigSchemeCategoryStep (Q : ObjectProperty Scheme.{u}) :
@@ -118,7 +118,7 @@ public theorem small_bigSchemeCategoryStep (Q : ObjectProperty Scheme.{u})
 /-- The stage indexed by the ordinal `β` in the proof of Stacks 000J, starting from `S₀`. -/
 public noncomputable def bigSchemeCategoryStage (S₀ : Set Scheme.{u}) (β : Ordinal.{u}) :
     ObjectProperty Scheme.{u} :=
-  transfiniteIterate bigSchemeCategoryStep β (· ∈ S₀)
+  supTransfiniteIterate bigSchemeCategoryStep β (· ∈ S₀)
 
 /-- The objects of the category `Sch_α` of Stacks 000J constructed from `S₀` and an ordinal `β`
 of uncountable cofinality: the union of the stages below `β`, which for `β` a limit ordinal is
@@ -132,18 +132,18 @@ variable {S₀ : Set Scheme.{u}} {β : Ordinal.{u}}
 /-- The stages of the construction increase. -/
 public theorem bigSchemeCategoryStage_mono {o o' : Ordinal.{u}} (h : o ≤ o') :
     bigSchemeCategoryStage S₀ o ≤ bigSchemeCategoryStage S₀ o' :=
-  monotone_transfiniteIterate _ _ le_bigSchemeCategoryStep h
+  supTransfiniteIterate_mono _ le_bigSchemeCategoryStep h
 
 /-- The stage indexed by a successor ordinal is a step applied to the previous stage. -/
 public theorem bigSchemeCategoryStage_succ (o : Ordinal.{u}) :
     bigSchemeCategoryStage S₀ (Order.succ o) =
       bigSchemeCategoryStep (bigSchemeCategoryStage S₀ o) :=
-  transfiniteIterate_succ _ _ _ (not_isMax o)
+  supTransfiniteIterate_succ _ _ o
 
 /-- Every stage of the construction is a set of schemes. -/
 public instance small_bigSchemeCategoryStage [Small.{u} S₀] (o : Ordinal.{u}) :
     ObjectProperty.Small.{u} (bigSchemeCategoryStage S₀ o) :=
-  small_transfiniteIterate _ (fun Q hQ => @small_bigSchemeCategoryStep Q hQ) _
+  small_supTransfiniteIterate _ (fun Q hQ => @small_bigSchemeCategoryStep Q hQ) _
     (inferInstanceAs (Small.{u} S₀)) o
 
 /-- The objects of `Sch_α` form a set. -/
@@ -155,7 +155,7 @@ public instance small_bigSchemeCategory [Small.{u} S₀] :
 public theorem bigSchemeCategory_of_mem {X : Scheme.{u}} (hX : X ∈ S₀) :
     bigSchemeCategory S₀ β X := by
   have h : bigSchemeCategoryStage S₀ ⊥ X := by
-    simp only [bigSchemeCategoryStage, transfiniteIterate_bot]
+    simp only [bigSchemeCategoryStage, supTransfiniteIterate_bot]
     exact hX
   exact bigSchemeCategoryStage_mono bot_le X h
 
@@ -177,7 +177,7 @@ public theorem isSuccLimit_of_aleph0_lt_cof : Order.IsSuccLimit β :=
 /-- An object of `Sch_α` lies in some stage below `β`. -/
 public theorem bigSchemeCategory_iff {X : Scheme.{u}} :
     bigSchemeCategory S₀ β X ↔ ∃ o < β, bigSchemeCategoryStage S₀ o X :=
-  transfiniteIterate_apply_iff_of_isSuccLimit _ _ (isSuccLimit_of_aleph0_lt_cof hβ) X
+  supTransfiniteIterate_apply_iff_of_isSuccLimit _ _ (isSuccLimit_of_aleph0_lt_cof hβ) X
 
 /-- A step applied to a stage below `β` stays inside `Sch_α`. -/
 public theorem bigSchemeCategory_of_step {o : Ordinal.{u}} (ho : o < β) {X : Scheme.{u}}
@@ -213,7 +213,8 @@ public theorem exists_bigSchemeCategory_iso_limit {J : Type*} [Category* J]
     ∃ X : (bigSchemeCategory S₀ β).FullSubcategory,
       Nonempty ((bigSchemeCategory S₀ β).ι.obj X ≅ limit (F ⋙ (bigSchemeCategory S₀ β).ι)) := by
   obtain ⟨o, ho, hFo⟩ :=
-    exists_lt_forall_bigSchemeCategoryStage hβ (fun j => (F.obj j).1) (fun j => (F.obj j).2)
+    exists_lt_forall_bigSchemeCategoryStage hβ (fun j => (F.obj j).obj) (fun j =>
+        (F.obj j).property)
   obtain ⟨S, ⟨e⟩⟩ := exists_smallCategoryOfSet_equivalence J
   let G := e.functor ⋙ F ⋙ (bigSchemeCategory S₀ β).ι
   have hG : bigSchemeCategoryStep (bigSchemeCategoryStage S₀ o) (limit G) := by
@@ -232,7 +233,8 @@ public theorem exists_bigSchemeCategory_iso_colimit {J : Type*} [Category* J]
       Nonempty ((bigSchemeCategory S₀ β).ι.obj X ≅
         colimit (F ⋙ (bigSchemeCategory S₀ β).ι)) := by
   obtain ⟨o, ho, hFo⟩ :=
-    exists_lt_forall_bigSchemeCategoryStage hβ (fun j => (F.obj j).1) (fun j => (F.obj j).2)
+    exists_lt_forall_bigSchemeCategoryStage hβ (fun j => (F.obj j).obj) (fun j =>
+        (F.obj j).property)
   obtain ⟨S, ⟨e⟩⟩ := exists_smallCategoryOfSet_equivalence J
   let G := e.functor ⋙ F ⋙ (bigSchemeCategory S₀ β).ι
   have hG : bigSchemeCategoryStep (bigSchemeCategoryStage S₀ o) (colimit G) := by

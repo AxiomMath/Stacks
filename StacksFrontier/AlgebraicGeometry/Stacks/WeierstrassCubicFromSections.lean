@@ -355,7 +355,7 @@ theorem fromOfGlobalSections_comp_mapMap {Y : Scheme.{u}} (f : coordRingOf (C.ma
         (f.comp (mapHom C φ : coordRingOf C →+* coordRingOf (C.map φ))) hfφ := by
   refine (Proj.openCoverOfMapIrrelevantEqTop (gradingOf C) _ hfφ).hom_ext _ _ fun c => ?_
   obtain ⟨d, t, h0d, hd⟩ := c
-  have hφt : mapHom C φ t ∈ gradingOf (C.map φ) d := (mapHom C φ).2 hd
+  have hφt : mapHom C φ t ∈ gradingOf (C.map φ) d := (mapHom C φ).map_mem hd
   change (Y.basicOpen (f (mapHom C φ t))).ι ≫ Proj.fromOfGlobalSections (gradingOf (C.map φ)) f hf ≫
       Proj.map (mapHom C φ) (irrelevant_le_map_mapHom C φ) =
     (Y.basicOpen (f (mapHom C φ t))).ι ≫ Proj.fromOfGlobalSections (gradingOf C) _ hfφ

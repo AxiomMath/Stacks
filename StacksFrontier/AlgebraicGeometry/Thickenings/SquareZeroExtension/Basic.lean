@@ -97,10 +97,8 @@ public def thickenedSpace (X : Scheme.{u}) (A : TopCat.Sheaf CommRingCat.{u} X) 
     SheafedSpace CommRingCat.{u} where
   carrier := X.carrier
   presheaf := A.presheaf
-  IsSheaf := A.2
+  IsSheaf := A.property
 
-attribute [-instance] Stacks.SheafOfModules.coefficientSheafification
-  Stacks.SheafOfModules.coefficientLocallyBijective in
 /-- A relative square-zero extension of `𝒪_X`, including its quasi-coherent kernel. -/
 public structure SquareZeroExtension {X S : Scheme.{u}} (f : X ⟶ S) where
   /-- The extension sheaf. -/

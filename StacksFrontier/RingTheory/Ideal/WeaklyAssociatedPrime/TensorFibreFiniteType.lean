@@ -220,7 +220,7 @@ theorem isWeaklyAssociatedPrime_iff_of_isLocalization
     change Disjoint (U : Set R) (Ideal.under R q : Set R)
     rw [IsLocalization.disjoint_under_iff U S]
     exact hq.ne_top
-  have heq : (e ⟨q, hq⟩).1 = p := rfl
+  have heq : (e ⟨q, hq⟩).val = p := rfl
   constructor
   · rintro ⟨n, hn⟩
     obtain ⟨⟨m, s⟩, hsm⟩ := IsLocalizedModule.surj U f n
@@ -243,15 +243,15 @@ theorem isWeaklyAssociatedPrime_iff_of_isLocalization
     have hpd' : Disjoint (U : Set R) (p' : Set R) :=
       Set.disjoint_of_subset_right hp'le hpd
     let z' : {J : Ideal S // J.IsPrime} := e.symm ⟨p', hp'.1, hpd'⟩
-    let q' : Ideal S := z'.1
+    let q' : Ideal S := z'.val
     have hq' : q'.IsPrime := z'.property
-    have hz' : (e z').1 = p' := by
+    have hz' : (e z').val = p' := by
       simp [z']
     have hporder : e z' ≤ e ⟨q, hq⟩ := Subtype.coe_le_coe.mp (by rwa [hz', heq])
     have hq'le : z' ≤ ⟨q, hq⟩ := e.le_iff_le.mp hporder
     have hAnnR' : annihilatorOfElem_semiring (R := R) m ≤
         Ideal.comap (algebraMap R S) q' := by
-      change annihilatorOfElem_semiring (R := R) m ≤ (e z').1
+      change annihilatorOfElem_semiring (R := R) m ≤ (e z').val
       rw [hz']
       exact hp'.2
     have hAnnq' : (S ∙ f m).annihilator ≤ q' := by
@@ -259,7 +259,7 @@ theorem isWeaklyAssociatedPrime_iff_of_isLocalization
         (annOfElem_localized_le_iff U f m q' hq').mpr hAnnR'
     have hRorder := e.monotone (Subtype.mk_le_mk.mpr (hn'.2 ⟨hq', hAnnq'⟩ hq'le) :
       (⟨q, hq⟩ : {J : Ideal S // J.IsPrime}) ≤ z')
-    simpa [heq, hz'] using (Subtype.mk_le_mk.mp hRorder : (e ⟨q, hq⟩).1 ≤ (e z').1)
+    simpa [heq, hz'] using (Subtype.mk_le_mk.mp hRorder : (e ⟨q, hq⟩).val ≤ (e z').val)
   · rintro ⟨m, hm⟩
     change (R ∙ m).annihilator.IsMinimalPrime p at hm
     have hAnnq : (S ∙ f m).annihilator ≤ q := by
@@ -270,11 +270,11 @@ theorem isWeaklyAssociatedPrime_iff_of_isLocalization
     refine ⟨⟨hq, hAnnq⟩, ?_⟩
     intro q' hq' hq'le
     let z' : {J : Ideal S // J.IsPrime} := ⟨q', hq'.1⟩
-    let p' : Ideal R := (e z').1
+    let p' : Ideal R := (e z').val
     have hp' : p'.IsPrime := (e z').property.1
     have hp'le : p' ≤ p := by
       have horder : e z' ≤ e ⟨q, hq⟩ := e.monotone hq'le
-      change (e z').1 ≤ p
+      change (e z').val ≤ p
       rw [← heq]
       exact Subtype.mk_le_mk.mp horder
     have hAnnp' : (R ∙ m).annihilator ≤ p' := by

@@ -172,7 +172,7 @@ def dlogCocycle : CechCochains.cocycles1 (stdCover A m)
       (Scheme.Hom.logarithmicDifferentialSheafHom (projToSpecCoeff A (m + 1))).hom 1
       (twistOneCocycle A m).val,
     Stacks.Cohomology.CechOne.cechD_push _ _ 1 _
-      ((CechCochains.mem_cocycles1_iff _ _ _).mp (twistOneCocycle A m).2)⟩
+      ((CechCochains.mem_cocycles1_iff _ _ _).mp (twistOneCocycle A m).property)⟩
 
 /-- **The Euler sequence carries `d log (T_{i₁} / T_{i₀})` to the Čech coboundary of the local
 splittings `eᵢ / Tᵢ`.** -/
@@ -208,7 +208,8 @@ theorem boundary_euler_one_eq_cechCocycleClass :
         (sectionClass (SheafOfModules.unit (ringSheaf (projSpace A m).sheaf))
           (1 : (ProjectiveSpectrum.Proj.structureSheaf (polyGrading A (m + 1))).obj.obj (op ⊤))) =
       cechCocycleClass (stdCover A m) (top_eq_iSup_stdCover A m) (projDifferentials A (m + 1))
-        (dlogCocycle A m).val ((CechCochains.mem_cocycles1_iff _ _ _).mp (dlogCocycle A m).2) :=
+        (dlogCocycle A m).val ((CechCochains.mem_cocycles1_iff _ _ _).mp
+            (dlogCocycle A m).property) :=
   boundary_sectionClass (stdCover A m) (top_eq_iSup_stdCover A m) (shortExact_eulerSC A m) _
     (eulerLift A m) (push_eulerSurjection_eulerLift A m) (dlogCocycle A m).val _
     (push_eulerFirstArrow_dlogCocycle A m)

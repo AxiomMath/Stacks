@@ -271,7 +271,7 @@ def chartΓLinearMap (hf : f ∈ 𝒜 e) (he : 0 < e) (n : ℤ) :
                  LocalizedModule.Away f A)),
            smul_mem_gradedPiece 𝒜 _ hf n ρ
              (sectionsTwistEquivGradedPiece 𝒜 hf he n
-               ((chartSectionsIso 𝒜 (twistM 𝒜 n) hf he).hom x)).2⟩ :=
+               ((chartSectionsIso 𝒜 (twistM 𝒜 n) hf he).hom x)).property⟩ :=
       Subtype.ext (coe_sectionsTwistEquivGradedPiece_smul 𝒜 hf he n ρ _)
     have h3 := intChartSection_smul ψ hf (ψ.chartOpen_eq hf he).le he n ρ
       (sectionsTwistEquivGradedPiece 𝒜 hf he n

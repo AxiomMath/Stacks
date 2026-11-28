@@ -128,18 +128,18 @@ namespace Stacks.Curves
 private theorem isSeminormalRing_multicross (k : Type*) [Field k] (n : ℕ) :
     IsSeminormalRing (Stacks.Curves.multicross k n) := by
   intro x y hxy
-  have h (i : Fin n) : ∃ z : PowerSeries k, x.1 i = z ^ 2 ∧ y.1 i = z ^ 3 := by
+  have h (i : Fin n) : ∃ z : PowerSeries k, x.val i = z ^ 2 ∧ y.val i = z ^ 3 := by
     apply ExistsUnique.exists
     apply isSeminormalRing_of_isIntegrallyClosed
-    exact congrArg (fun f : Stacks.Curves.multicross k n => f.1 i) hxy
+    exact congrArg (fun f : Stacks.Curves.multicross k n => f.val i) hxy
   choose z hz₂ hz₃ using h
   have hz : z ∈ Stacks.Curves.multicross k n := by
     intro i j
     apply Stacks.RingTheory.Seminormal.eq_of_sq_eq_of_cube_eq
     · rw [← map_pow, ← map_pow, ← hz₂ i, ← hz₂ j]
-      exact x.2 i j
+      exact x.property i j
     · rw [← map_pow, ← map_pow, ← hz₃ i, ← hz₃ j]
-      exact y.2 i j
+      exact y.property i j
   let z' : Stacks.Curves.multicross k n := ⟨z, hz⟩
   have hx : x = z' ^ 2 := Subtype.ext (funext hz₂)
   have hy : y = z' ^ 3 := Subtype.ext (funext hz₃)
@@ -147,8 +147,8 @@ private theorem isSeminormalRing_multicross (k : Type*) [Field k] (n : ℕ) :
   apply Subtype.ext
   funext i
   exact Stacks.RingTheory.Seminormal.eq_of_sq_eq_of_cube_eq
-    (congrArg (fun f : Stacks.Curves.multicross k n => f.1 i) (hw.1.symm.trans hx))
-    (congrArg (fun f : Stacks.Curves.multicross k n => f.1 i) (hw.2.symm.trans hy))
+    (congrArg (fun f : Stacks.Curves.multicross k n => f.val i) (hw.1.symm.trans hx))
+    (congrArg (fun f : Stacks.Curves.multicross k n => f.val i) (hw.2.symm.trans hy))
 
 private theorem isSeminormalRing_of_retract {R S : Type*} [CommRing R] [CommRing S]
     (i : R →+* S) (r : S →+* R) (h : r.comp i = RingHom.id R)
@@ -207,17 +207,17 @@ private theorem isReduced_tensor_adicCompletion_of_isNagataRing
     (hB : IsNagataRing B) (p : Ideal A) [p.IsPrime]
     (Ap : Type*) [CommRing Ap] [Algebra A Ap] [IsLocalization.AtPrime Ap p] [IsLocalRing Ap] :
     IsReduced (AdicCompletion (maximalIdeal Ap) Ap ⊗[A] B) := by
-  have : IsNoetherianRing B := hB.1
+  have : IsNoetherianRing B := hB.isNoetherianRing
   have hred (q : p.primesOver B) :
-      IsReduced (AdicCompletion (maximalIdeal (Localization.AtPrime q.1))
-        (Localization.AtPrime q.1)) := by
-    have hq : IsNagataRing (Localization.AtPrime q.1) :=
-      isNagata_of_isLocalization B q.1.primeCompl (Localization.AtPrime q.1) hB
-    exact (reducedness_and_adicCompletion.{_, 0} (Localization.AtPrime q.1)).2.2 hq
+      IsReduced (AdicCompletion (maximalIdeal (Localization.AtPrime q.val))
+        (Localization.AtPrime q.val)) := by
+    have hq : IsNagataRing (Localization.AtPrime q.val) :=
+      isNagata_of_isLocalization B q.val.primeCompl (Localization.AtPrime q.val) hB
+    exact (reducedness_and_adicCompletion.{_, 0} (Localization.AtPrime q.val)).2.2 hq
       |>.mp inferInstance
   let := hred
   obtain ⟨e⟩ := AdicCompletion.nonempty_algEquiv_pi_primesOver (S := B) p Ap
-    (fun q => Localization.AtPrime q.1)
+    (fun q => Localization.AtPrime q.val)
   exact isReduced_of_injective
     ((Algebra.TensorProduct.comm A _ _).toRingEquiv.trans e.toRingEquiv).toRingHom
     ((Algebra.TensorProduct.comm A _ _).toRingEquiv.trans e.toRingEquiv).injective
@@ -357,18 +357,18 @@ private def multicrossEqLocusRingEquiv {k : Type*} [CommRing k] {m n : ℕ}
       ((multicrossResidue (k := k) j).comp
         (RingHom.snd (Stacks.Curves.multicross k m) (Stacks.Curves.multicross k n))) ≃+*
         Stacks.Curves.multicross k (m + n) where
-  toFun f := ⟨Fin.append f.1.1.1 f.1.2.1, by
+  toFun f := ⟨Fin.append f.val.1.val f.val.2.val, by
     intro a b
     refine Fin.addCases (fun a => ?_) (fun a => ?_) a <;>
       refine Fin.addCases (fun b => ?_) (fun b => ?_) b
-    · simpa using f.1.1.2 a b
+    · simpa using f.val.1.property a b
     · simp only [Fin.append_left, Fin.append_right]
-      exact (f.1.1.2 a i).trans (f.2.trans (f.1.2.2 j b))
+      exact (f.val.1.property a i).trans (f.property.trans (f.val.2.property j b))
     · simp only [Fin.append_left, Fin.append_right]
-      exact (f.1.2.2 a j).trans (f.2.symm.trans (f.1.1.2 i b))
-    · simpa using f.1.2.2 a b⟩
-  invFun f := ⟨(⟨fun a => f.1 (a.castAdd n), fun a b => f.2 _ _⟩,
-    ⟨fun b => f.1 (b.natAdd m), fun a b => f.2 _ _⟩), f.2 _ _⟩
+      exact (f.val.2.property a j).trans (f.property.symm.trans (f.val.1.property i b))
+    · simpa using f.val.2.property a b⟩
+  invFun f := ⟨(⟨fun a => f.val (a.castAdd n), fun a b => f.property _ _⟩,
+    ⟨fun b => f.val (b.natAdd m), fun a b => f.property _ _⟩), f.property _ _⟩
   left_inv f := by
     apply Subtype.ext
     apply Prod.ext <;> apply Subtype.ext <;> funext a <;> simp
@@ -418,21 +418,21 @@ private def ringEquivEqLocusOfIsPullback
           (congrArg Prod.fst (hw b)).symm)
     · exact hgab
   · intro b
-    obtain ⟨a, ha, hb⟩ := CategoryTheory.Limits.Types.exists_of_isPullback ht (ρ b.1.1) b.1 (by
-      change (ρ b.1.1, ρ b.1.1) = (ρ b.1.1, σ b.1.2)
-      exact Prod.ext rfl b.2)
+    obtain ⟨a, ha, hb⟩ := CategoryTheory.Limits.Types.exists_of_isPullback ht (ρ b.val.1) b.val (by
+      change (ρ b.val.1, ρ b.val.1) = (ρ b.val.1, σ b.val.2)
+      exact Prod.ext rfl b.property)
     exact ⟨a, Subtype.ext hb⟩
 
 private def eqLocus_left_id_ringEquiv {k R : Type u} [CommRing k] [CommRing R]
     (ρ : R →+* k) :
     ((RingHom.id k).comp (RingHom.fst k R)).eqLocus
       (ρ.comp (RingHom.snd k R)) ≃+* R where
-  toFun x := x.1.2
+  toFun x := x.val.2
   invFun r := ⟨(ρ r, r), rfl⟩
   left_inv x := by
     apply Subtype.ext
     apply Prod.ext
-    · exact x.2.symm
+    · exact x.property.symm
     · rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl
@@ -587,7 +587,7 @@ private theorem app_injective_of_isGlueingTwoPoints
     intro s t hst
     exact sub_eq_zero.mp (hz (s - t) (by simp [hst]))
   intro s hs
-  apply TopCat.Presheaf.IsSheaf.section_ext X.sheaf.2
+  apply TopCat.Presheaf.IsSheaf.section_ext X.sheaf.property
   intro y hy
   by_cases heq : y = (a ≫ f) (IsLocalRing.closedPoint k)
   · subst y
@@ -618,7 +618,7 @@ private theorem exists_section_of_locally_mem_range
       (t : Γ(Y, V)), f.app V t =
         X.presheaf.map (homOfLE (f.preimage_mono hVU)).op s) :
     ∃ t : Γ(Y, U), f.app U t = s := by
-  choose V hyV hVU t ht using fun y : U => hlocal y.1 y.2
+  choose V hyV hVU t ht using fun y : U => hlocal y.val y.property
   have hcover : U ≤ iSup V := by
     intro y hy
     exact Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hyV ⟨y, hy⟩⟩
@@ -1217,7 +1217,7 @@ private theorem surjective_of_isGlueingTwoPoints {k : Type u} [Field k] [IsAlgCl
       rw [← SetLike.mem_coe, hU]
       exact hy
     obtain ⟨z, hz⟩ := Surjective.surj (f := f ∣_ U) ⟨y, hyU⟩
-    refine ⟨z.1, ?_⟩
+    refine ⟨z.val, ?_⟩
     simpa only [morphismRestrict_base_coe] using congrArg Subtype.val hz
 
 private theorem isIso_stalkMap_of_isGlueingTwoPoints_of_ne
@@ -1814,7 +1814,7 @@ private theorem exists_adicCompletion_ringEquiv_multicross_one
   rw [hzero] at hbound
   have heq : Ring.deltaInvariant A = numberOfBranchesOfLocalRing A - 1 := by
     rw [hzero]
-    exact (le_zero_iff.mp hbound).symm
+    exact (nonpos_iff_eq_zero.mp hbound).symm
   obtain ⟨n, hn, e, he⟩ :=
     Ring.adicCompletion_algEquiv_multicross_of_deltaInvariant_eq
       k A hNagata hdim hres heq
@@ -1994,11 +1994,11 @@ private theorem isRegularLocalRing_stalk_of_isRegular
     {X : Scheme.{u}} (h : AlgebraicGeometry.IsRegular X) (x : X) :
     IsRegularLocalRing (X.presheaf.stalk x) := by
   obtain ⟨U, hx, hU⟩ := h x
-  let : IsRegularRing Γ(X, U.1) := hU
-  let : Algebra Γ(X, U.1) (X.presheaf.stalk x) :=
+  let : IsRegularRing Γ(X, U.val) := hU
+  let : Algebra Γ(X, U.val) (X.presheaf.stalk x) :=
     X.presheaf.algebra_section_stalk ⟨x, hx⟩
-  let p := (U.2.primeIdealOf ⟨x, hx⟩).asIdeal
-  let : IsLocalization p.primeCompl (X.presheaf.stalk x) := U.2.isLocalization_stalk ⟨x, hx⟩
+  let p := (U.property.primeIdealOf ⟨x, hx⟩).asIdeal
+  let : IsLocalization p.primeCompl (X.presheaf.stalk x) := U.property.isLocalization_stalk ⟨x, hx⟩
   exact IsRegularRing.isRegularLocalRing_of_isLocalization p (X.presheaf.stalk x)
 
 section
@@ -2156,7 +2156,7 @@ private theorem not_dualNumber_coefficient_sequence_of_seminormalCompletion
     (hr : Function.Surjective r)
     (hd : Function.Surjective (fun b => (q b).snd))
     (hker : ∀ b, (q b).snd = 0 → ∃ a, i a = b) : False := by
-  let : IsNoetherianRing A := hA.1
+  let : IsNoetherianRing A := hA.isNoetherianRing
   obtain ⟨⟨e, he⟩, hfinite⟩ := finite_of_dualNumber_coefficient_sequence i q r hconst hr hd hker
   let : Algebra A B := i.toAlgebra
   let : Module.Finite A B := hfinite
@@ -2530,7 +2530,7 @@ private theorem exists_affineOpen_with_single_singularPoint
       exact hy ▸ AlgebraicGeometry.ringKrullDim_stalk_le_topologicalKrullDim y
   · intro y hy
     apply Subtype.ext
-    apply hV y.1 (hUV y.2)
+    apply hV y.val (hUV y.property)
     intro hreg
     apply hy
     let : IsRegularLocalRing (X.presheaf.stalk (U.ι y)) := hreg
@@ -2879,7 +2879,7 @@ private theorem isAlmostIso_normalization
   have hRreg : AlgebraicGeometry.IsRegular R.toScheme := by
     apply ((AlgebraicGeometry.isRegular_tfae R.toScheme).out 1 2).mpr
     refine ⟨inferInstance, fun y => ?_⟩
-    exact (AlgebraicGeometry.mem_regularLocus_opens_iff R y).mpr y.2
+    exact (AlgebraicGeometry.mem_regularLocus_opens_iff R y).mpr y.property
   have hRnormal : AlgebraicGeometry.IsNormal R.toScheme :=
     AlgebraicGeometry.isNormal_of_isRegular R.toScheme hRreg
   refine ⟨⟨?_, ?_, ?_, ?_, ?_, R, hSing,

@@ -68,9 +68,9 @@ universe constraint.  The universe-pinned
 `AlgebraicGeometry.Space.enoughInjectives_modules_ringUniverse`,
 `AlgebraicGeometry.Space.isGrothendieckAbelian_modules_ringUniverse` and
 `AlgebraicGeometry.Space.hasProduct_truncGETower_modules` are therefore registered as local
-instances, and `attribute [local instance 5000] SheafOfModules.instAbelian` is needed for the
-same reason, exactly as in
-`StacksFrontier/AlgebraicGeometry/Spaces/QuasicoherentDerivedFunctorAmplitudeUnbounded.lean`.  The
+instances, exactly as in
+`StacksFrontier/AlgebraicGeometry/Spaces/QuasicoherentDerivedFunctorAmplitudeUnbounded.lean`; the
+abelian structure is Mathlib's `SheafOfModules.instAbelian`, found by instance search.  The
 object property of quasi-coherence is introduced as a local definition `P` in the proof rather
 than as a declaration of its own: the copy `qcohU` of that file is `private`, and a second
 top-level copy of it would be a duplicate declaration.
@@ -83,12 +83,13 @@ top-level copy of it would be a duplicate declaration.
 * [Stacks Project, Tag 08U1](https://stacks.math.columbia.edu/tag/08U1)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Stacks.DerivedLimit Stacks.SmallDerivedCategory
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 universe u
 

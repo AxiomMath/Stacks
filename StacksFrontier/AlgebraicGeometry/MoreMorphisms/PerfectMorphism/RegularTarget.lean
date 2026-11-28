@@ -55,20 +55,20 @@ perfect. -/
 public theorem perfect_of_isRegular {X S : Scheme.{u}} (f : X ⟶ S) (hS : IsRegular S)
     [LocallyOfFiniteType f] : Perfect f := by
   choose U hxU hU using hS
-  refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := @Perfect) (fun s => (U s).1)
+  refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := @Perfect) (fun s => (U s).val)
     (eq_top_iff.mpr fun s _ => TopologicalSpace.Opens.mem_iSup.mpr ⟨s, hxU s⟩) fun s => ?_
-  have (W : X.Opens) (hW : IsAffineOpen W) (e : W ≤ f ⁻¹ᵁ (U s).1) :
+  have (W : X.Opens) (hW : IsAffineOpen W) (e : W ≤ f ⁻¹ᵁ (U s).val) :
       (f.appLE _ W e).hom.Perfect := by
     have := hU s
-    have := f.finiteType_appLE (U s).2 hW e
+    have := f.finiteType_appLE (U s).property hW e
     algebraize [(f.appLE _ W e).hom]
     exact RingHom.perfect_algebraMap.mpr (Algebra.Perfect.of_finiteType_of_isRegularRing _ _)
   refine HasRingHomProperty.of_iSup_eq_top (P := @Perfect) (fun V => V)
     (iSup_affineOpens_eq_top _) fun V => ?_
   refine (congrArg (fun φ => φ.hom.Perfect)
-    (morphismRestrict_appLE f (U s).1 ⊤ V.1 le_top)).mpr ?_
-  refine (f.appLE_congr _ (U s).1.ι_image_top rfl fun φ => φ.hom.Perfect).mpr ?_
-  exact this _ (V.2.image_of_isOpenImmersion _) _
+    (morphismRestrict_appLE f (U s).val ⊤ V.val le_top)).mpr ?_
+  refine (f.appLE_congr _ (U s).val.ι_image_top rfl fun φ => φ.hom.Perfect).mpr ?_
+  exact this _ (V.property.image_of_isOpenImmersion _) _
 
 end AlgebraicGeometry
 

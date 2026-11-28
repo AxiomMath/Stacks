@@ -340,7 +340,7 @@ independent: `𝓛` is the tuple of invertible modules the tag twists by, and `�
 resolves coherent modules. -/
 theorem exists_eulerPolynomial_twistedSheaf_of_epi_coproduct [IsProper f]
     (L : Fin m → X.Modules)
-    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 (L i)]
+    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
     (hTcoh : ∀ a : ι, SheafOfModules.IsCoherent (T a))
     (hTfin : ∀ (a : ι) (n : ℕ), FiniteDimensional k (cohomologyOverField k f (T a) n))
     (hgen : ∀ G : X.Modules, SheafOfModules.IsCoherent G →
@@ -396,8 +396,8 @@ theorem exists_coproduct_family_of_forall_finiteDimensional
       (∀ (a : J) (n : ℕ), FiniteDimensional k (cohomologyOverField k f (S a) n)) ∧
       ∀ G : X.Modules, SheafOfModules.IsCoherent G →
         ∃ (r : ℕ) (d : Fin r → J), ∃ φ : (∐ fun j => S (d j)) ⟶ G, Epi φ := by
-  refine ⟨{G : X.Modules // SheafOfModules.IsCoherent G}, Subtype.val, fun a => a.2,
-    fun a n => h a.1 a.2 n, fun G hG => ⟨1, fun _ => ⟨G, hG⟩,
+  refine ⟨{G : X.Modules // SheafOfModules.IsCoherent G}, Subtype.val, fun a => a.property,
+    fun a n => h a.val a.property n, fun G hG => ⟨1, fun _ => ⟨G, hG⟩,
       Sigma.desc fun _ => 𝟙 G, ?_⟩⟩
   have : IsSplitEpi (Sigma.desc fun _ : Fin 1 => 𝟙 G) :=
     IsSplitEpi.mk' ⟨Sigma.ι (fun _ : Fin 1 => G) 0, by simp⟩

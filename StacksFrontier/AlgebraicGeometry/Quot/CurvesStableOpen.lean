@@ -208,9 +208,9 @@ theorem curvesStable_isOpenSubstack_and_factors_iff_of_prestable
         (curvesSubstackInclusion B hZ (IsStableCurveFamily B hZ)
           (isOpenCurvesLocus_isStableCurveFamily_of_prestable hPre hrel).prop_of_hom)) ∧
     ∀ (U : BigFppfOver B integerBase hZ)
-      (y : BigFppfOver B U.left.1 U.left.2 ⥤ CurveFamily B hZ),
+      (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
-      ((∃ z : BigFppfOver B U.left.1 U.left.2 ⥤
+      ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsStableCurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsStableCurveFamily B hZ) = y) ↔
         IsStableCurveFamily B hZ (y.obj (Over.mk (𝟙 U.left)))) :=
@@ -240,7 +240,7 @@ theorem forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple_of
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -252,7 +252,7 @@ theorem forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple_of
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -280,7 +280,7 @@ theorem forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple_of
   have key : ∀ C : X.IdealSheafData, IsIntegral C.subscheme →
       (C.support : Set X) ∈ irreducibleComponents X →
       ∀ hCdim : topologicalKrullDim C.subscheme = 1,
-      ∀ _ : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      ∀ _ : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))),
       0 < invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim.le
@@ -294,7 +294,7 @@ theorem forall_not_isRationalTail_and_not_isRationalBridge_of_isAmple_of
     rw [Stacks.Chow.topologicalKrullDim_subscheme]
     exact topologicalKrullDim_eq_one_of_mem_irreducibleComponents hdim hirr
   have hinvC : ∀ C : X.IdealSheafData,
-      SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k)))) := fun C =>
     SheafOfModules.isInvertible_pullback C.subschemeι _
@@ -324,7 +324,7 @@ theorem two_le_genus_of_isAmple_dualizingSheafOverField_of
     (h0C19 : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
       [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] [IsGorenstein X]
       (hdim : topologicalKrullDim X = 1) [ConnectedSpace X]
-      [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+      [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
         (Stacks.Duality.dualizingSheafOverField f)],
       invertibleCurveDegree k f hdim.le (Stacks.Duality.dualizingSheafOverField f) =
         2 * (genus f : ℤ) - 2)
@@ -374,7 +374,7 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_iff_isAmple_dualizingSheafOver
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -386,7 +386,7 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_iff_isAmple_dualizingSheafOver
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -395,7 +395,7 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_iff_isAmple_dualizingSheafOver
     (h0C19 : ∀ (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f]
       [IsIso ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop)] [IsGorenstein X]
       (hdim : topologicalKrullDim X = 1) [ConnectedSpace X]
-      [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+      [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
         (Stacks.Duality.dualizingSheafOverField f)],
       invertibleCurveDegree k f hdim.le (Stacks.Duality.dualizingSheafOverField f) =
         2 * (genus f : ℤ) - 2)
@@ -508,7 +508,7 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback_of
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -520,7 +520,7 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_of_isPullback_of
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -597,7 +597,7 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_of_iso_of
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -609,7 +609,7 @@ theorem hasGenusTwoNoRationalTailNoRationalBridge_of_iso_of
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -676,7 +676,7 @@ theorem hasStableFibres_curveFamilyOverFieldOfProper_iff_of
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -688,7 +688,7 @@ theorem hasStableFibres_curveFamilyOverFieldOfProper_iff_of
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -815,7 +815,7 @@ theorem isStableCurveFamily_curveFamilyOverFieldOfProper_iff_of
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalTail k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -827,7 +827,7 @@ theorem isStableCurveFamily_curveFamilyOverFieldOfProper_iff_of
       Stacks.Curves.HasAtWorstNodalSingularities k X →
       ∀ C : X.IdealSheafData, IsRationalBridge k X C →
       ∀ (hCdim : topologicalKrullDim C.subscheme ≤ 1)
-      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+      [SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
         ((Scheme.Modules.pullback C.subschemeι).obj
           (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))))],
       invertibleCurveDegree k (C.subschemeι ≫ (X ↘ Spec (.of k))) hCdim
@@ -910,9 +910,9 @@ theorem curvesStable_isOpenSubstack_and_factors_iff_of_inputs
             (isOpenCurvesLocus_isPrestableCurveFamily_of
               (isOpenCurvesLocus_isH01CurveFamily_of hopen hpush)) hrel).prop_of_hom)) ∧
     (∀ (U : BigFppfOver B integerBase hZ)
-      (y : BigFppfOver B U.left.1 U.left.2 ⥤ CurveFamily B hZ),
+      (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
-      ((∃ z : BigFppfOver B U.left.1 U.left.2 ⥤
+      ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsStableCurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsStableCurveFamily B hZ) = y) ↔
         IsStableCurveFamily B hZ (y.obj (Over.mk (𝟙 U.left))))) ∧
@@ -921,12 +921,12 @@ theorem curvesStable_isOpenSubstack_and_factors_iff_of_inputs
       (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
       (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
       (U : BigFppfOver B integerBase hZ)
-      (y : BigFppfOver B U.left.1 U.left.2 ⥤ CurveFamily B hZ),
+      (y : BigFppfOver B U.left.obj U.left.property ⥤ CurveFamily B hZ),
       y ⋙ curvesProjectionOver B hZ = Over.map U.hom →
       (y.obj (Over.mk (𝟙 U.left)) ≅ curveFamilyOverFieldOfProper B hZ g k hW hproper hdim) →
       letI : ((BigFppfOver.toScheme B integerBase hZ).obj T).Over (Spec (.of k)) :=
         ⟨(BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW⟩
-      (((∃ z : BigFppfOver B U.left.1 U.left.2 ⥤
+      (((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsStableCurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsStableCurveFamily B hZ) = y) ↔
         (Stacks.Curves.HasAtWorstNodalSingularities k
@@ -936,7 +936,7 @@ theorem curvesStable_isOpenSubstack_and_factors_iff_of_inputs
             ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW).appTop ∧
           HasGenusTwoNoRationalTailNoRationalBridge k
             ((BigFppfOver.toScheme B integerBase hZ).map g ≫ eqToHom hW))) ∧
-      ((∃ z : BigFppfOver B U.left.1 U.left.2 ⥤
+      ((∃ z : BigFppfOver B U.left.obj U.left.property ⥤
           ObjectProperty.FullSubcategory (IsStableCurveFamily B hZ),
           z ⋙ ObjectProperty.ι (IsStableCurveFamily B hZ) = y) ↔
         (Stacks.Curves.HasAtWorstNodalSingularities k

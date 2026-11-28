@@ -8,6 +8,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.QuotientSheafRestriction
 public import StacksFrontier.AlgebraicGeometry.Spaces.Representable.FpqcLocal
 public import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.Continuous
 import StacksCore.Tactic.EgaSgaAttribute
+import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # A quotient that is an algebraic space is presented by its relation
@@ -79,7 +80,7 @@ private theorem isPullback_of_jointly_injective_of_exists
   let ct : PullbackCone (q.app T) (q.app T) :=
     PullbackCone.mk (t.app T) (s.app T) (congr_app hcomm T)
   have hct : IsLimit ct := by
-    apply (PullbackCone.isLimitEquivBijective ct).2
+    apply (PullbackCone.isLimitEquivBijective ct).invFun
     constructor
     · intro a b hab
       exact hinj T a b (congrArg (fun x => x.val.1) hab) (congrArg (fun x => x.val.2) hab)

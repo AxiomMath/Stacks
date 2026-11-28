@@ -43,13 +43,17 @@ over the base is pseudo-coherent", carried along a base change.
 * `AlgebraicGeometry.Space.isPseudoCoherent_derivedModulePushforward_of_noetherianModel`
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated TopologicalSpace
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -69,16 +73,17 @@ closed and proper over `Y₀`, and `X₁ = X₀ ×_{Y₀} Y₁` for an affine `Y
 `P ∈ D(𝒪_{X₁})` supported on `a⁻¹T₀`. -/
 theorem isPseudoCoherent_derivedModulePushforward_of_noetherianModel
     {X₀ X₁ Y₀ Y₁ : AlgebraicSpaces B S hS}
-    (hY₀ : IsNoetherian B S hS B.contains_terminal Y₀.1) (hY₀a : IsAffineSpace B S hS Y₀.1)
-    (hY₁ : IsAffineSpace B S hS Y₁.1) (f₀ : X₀ ⟶ Y₀) (hf₀ : IsFinitePresentation B S hS f₀.hom)
-    (hfl₀ : IsFlat B S hS f₀.hom) (T₀ : Set (points B S hS X₀.1)) (hT₀ : IsClosed T₀)
-    (hT₀p : IsProperOver B S hS X₀.2 Y₀.2 f₀.hom
+    (hY₀ : IsNoetherian B S hS B.contains_terminal Y₀.obj) (hY₀a : IsAffineSpace B S hS Y₀.obj)
+    (hY₁ : IsAffineSpace B S hS Y₁.obj) (f₀ : X₀ ⟶ Y₀) (hf₀ : IsFinitePresentation B S hS f₀.hom)
+    (hfl₀ : IsFlat B S hS f₀.hom) (T₀ : Set (points B S hS X₀.obj)) (hT₀ : IsClosed T₀)
+    (hT₀p : IsProperOver B S hS X₀.property Y₀.property f₀.hom
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf₀.1) T₀ hT₀)
     (y : Y₁ ⟶ Y₀) (f₁ : X₁ ⟶ Y₁) (a : X₁ ⟶ X₀) (sq : IsPullback a f₁ f₀ y)
-    (P : DerivedCategory (Modules.{u, u} B S hS X₁.1 X₁.2))
-    (hP : (smallEtaleRingedSite B S hS X₁.1 X₁.2).IsPerfect P)
-    (hPs : CohomologySupportedOn B S hS X₁.1 X₁.2 (pointsMap B S hS X₁.1 a.hom ⁻¹' T₀) P) :
-    (smallEtaleRingedSite B S hS Y₁.1 Y₁.2).IsPseudoCoherent
+    (P : DerivedCategory (Modules.{u, u} B S hS X₁.obj X₁.property))
+    (hP : (smallEtaleRingedSite B S hS X₁.obj X₁.property).IsPerfect P)
+    (hPs : CohomologySupportedOn B S hS X₁.obj X₁.property
+        (pointsMap B S hS X₁.obj a.hom ⁻¹' T₀) P) :
+    (smallEtaleRingedSite B S hS Y₁.obj Y₁.property).IsPseudoCoherent
       ((derivedModulePushforward B S hS f₁).obj P) := by
   have hft₀ := isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf₀.1
   have hf₁ : IsFinitePresentation B S hS f₁.hom :=
@@ -93,47 +98,54 @@ theorem isPseudoCoherent_derivedModulePushforward_of_noetherianModel
     IsAffineHom.of_isPullback (AlgebraicSpaces.isPullback_hom _ _ _ sq.flip)
       (isAffineHom_of_isAffineSpace B S hS y.hom hY₁ hY₀a)
   have hX₀N := hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B S hS
-    X₀.2 Y₀.2 f₀.hom hft₀ hY₀.2.2
-  have hX₀ : IsNoetherian B S hS B.contains_terminal X₀.1 := ⟨hX₀qc, hX₀qs, hX₀N⟩
+    X₀.property Y₀.property f₀.hom hft₀ hY₀.2.2
+  have hX₀ : IsNoetherian B S hS B.contains_terminal X₀.obj := ⟨hX₀qc, hX₀qs, hX₀N⟩
   have hT₀c : IsCompact T₀ᶜ := by
-    have := noetherianSpace_of_isQuasiCompact_of_isLocallyNoetherian B S hS X₀.1 X₀.2 hX₀qc hX₀N
+    have :=
+      noetherianSpace_of_isQuasiCompact_of_isLocallyNoetherian B S hS X₀.obj X₀.property hX₀qc hX₀N
     exact NoetherianSpace.isCompact _
   let R₁ := derivedModulePushforward B S hS f₁
   let : R₁.CommShift ℤ := derivedModulePushforward_commShift B S hS f₁
   let : R₁.IsTriangulated := derivedModulePushforward_isTriangulated B S hS f₁
-  let Φ := (smallEtaleRingedSite B S hS Y₁.1 Y₁.2).isPseudoCoherentObject.inverseImage R₁
+  let Φ := (smallEtaleRingedSite B S hS Y₁.obj Y₁.property).isPseudoCoherentObject.inverseImage R₁
   have : Φ.IsClosedUnderIsomorphisms :=
-    ⟨fun e h => (smallEtaleRingedSite B S hS Y₁.1 Y₁.2).isPseudoCoherentObject.prop_of_iso
+    ⟨fun e h => (smallEtaleRingedSite B S hS Y₁.obj Y₁.property).isPseudoCoherentObject.prop_of_iso
       (R₁.mapIso e) h⟩
   have : Φ.IsStableUnderRetracts :=
-    ⟨fun r h => (smallEtaleRingedSite B S hS Y₁.1 Y₁.2).isPseudoCoherentObject.prop_of_retract
+    ⟨fun r h =>
+        (smallEtaleRingedSite B S hS Y₁.obj Y₁.property).isPseudoCoherentObject.prop_of_retract
       (r.map R₁) h⟩
   refine prop_of_isPerfect_of_cohomologySupportedOn_preimage a ha hX₁qc hX₁qs hX₀qc hX₀qs T₀ hT₀
     hT₀c Φ (fun G₀ hG₀ hG₀q hG₀s => ?_) P hP hPs
   -- the base change of `Rf₀_*G₀` along `y`
   have hiso := isIso_smallEtaleDerivedBaseChangeMap_of_isFlat sq hf₀.2.1 hf₀.2.2 hfl₀ G₀ hG₀q
-  refine (smallEtaleRingedSite B S hS Y₁.1 Y₁.2).isPseudoCoherentObject.prop_of_iso
+  refine (smallEtaleRingedSite B S hS Y₁.obj Y₁.property).isPseudoCoherentObject.prop_of_iso
     (@asIso _ _ _ _ _ hiso)
     (isPseudoCoherent_smallEtaleDerivedModulePullback y _ ?_)
   -- `Rf₀_*G₀ ∈ D^b_{Coh}(𝒪_{Y₀})`
   have hG₀pc := RingedSite.isPseudoCoherent_of_isPerfect_general
-    (X := smallEtaleRingedSite B S hS X₀.1 X₀.2) (E := G₀) hG₀
-  obtain ⟨-, hcoh⟩ := (isPseudoCoherent_iff_of_isNoetherian B S hS X₀.1 X₀.2 B.contains_terminal
+    (X := smallEtaleRingedSite B S hS X₀.obj X₀.property) (E := G₀) hG₀
+  obtain ⟨-, hcoh⟩ := (isPseudoCoherent_iff_of_isNoetherian B S hS X₀.obj X₀.property
+      B.contains_terminal
     hX₀ G₀ hG₀q).1 hG₀pc
-  have hcoh' : ∀ i : ℤ, IsCoherent B S hS X₀.1 X₀.2
-      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X₀.1 X₀.2) i).obj G₀) := fun i =>
-    (isCoherent_iff_isCoherentOnSite B S hS X₀.1 X₀.2 _).2 (hcoh i)
+  have hcoh' : ∀ i : ℤ, IsCoherent B S hS X₀.obj X₀.property
+      ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X₀.obj X₀.property) i).obj
+          G₀) := fun i =>
+    (isCoherent_iff_isCoherentOnSite B S hS X₀.obj X₀.property _).2 (hcoh i)
   obtain ⟨lo, hi, hlohi⟩ := exists_isZero_homology_of_isPerfect B S hS X₀ hX₀qc G₀ hG₀
-  have hbd : DerivedCategoryB.derivedCategoryBBounded (isCoherent.{u, u} B S hS X₀.1 X₀.2) G₀ :=
+  have hbd : DerivedCategoryB.derivedCategoryBBounded (isCoherent.{u, u} B S hS X₀.obj
+      X₀.property) G₀ :=
     ⟨⟨⟨lo, fun n hn => hlohi n (Or.inl hn)⟩, ⟨hi, fun n hn => hlohi n (Or.inr hn)⟩⟩, hcoh'⟩
   have hRf := derivedCategoryBBounded_derivedModulePushforward_of_hasProperSupport B S hS
     B.contains_terminal f₀ hft₀ hY₀ G₀ hbd
-    (hasProperSupport_homology_of_cohomologySupportedOn_of_isCoherent B S hS X₀.2 Y₀.2 f₀.hom
+    (hasProperSupport_homology_of_cohomologySupportedOn_of_isCoherent B S hS X₀.property
+        Y₀.property f₀.hom
       hft₀ hT₀ hT₀p G₀ hG₀s hcoh')
   let eR := (derivedModulePushforwardIsoTotalRightDerived B S hS f₀).app G₀
   obtain ⟨d, hd⟩ := hRf.1.2
   exact isPseudoCoherent_of_isCoherent_homology_of_isNoetherian B S hS Y₀ B.contains_terminal hY₀
-    _ (fun i => isCoherent_of_iso B S hS Y₀.2 ((DerivedCategory.homologyFunctor _ i).mapIso eR.symm)
+    _ (fun i =>
+        isCoherent_of_iso B S hS Y₀.property ((DerivedCategory.homologyFunctor _ i).mapIso eR.symm)
       (hRf.2 i))
     ⟨d, fun i hi' => (hd i hi').of_iso ((DerivedCategory.homologyFunctor _ i).mapIso eR)⟩
 

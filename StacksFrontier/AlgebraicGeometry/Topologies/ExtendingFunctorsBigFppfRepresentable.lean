@@ -193,7 +193,7 @@ lemma representsEqualizer_of_isIso {X Y : C} (snd : X ⟶ Y) (a b : P.obj (op Y)
     (c : uliftYoneda.{w}.obj X ⟶ (sectionEqualizer P a b).toFunctor)
     (hc : c ≫ (sectionEqualizer P a b).ι = uliftYoneda.map snd) [IsIso c] :
     RepresentsEqualizer P snd a b := by
-  have happ : ∀ (Z : C) (ψ : Z ⟶ X), ((c.app (op Z)) (ULift.up ψ)).1 = ULift.up (ψ ≫ snd) :=
+  have happ : ∀ (Z : C) (ψ : Z ⟶ X), ((c.app (op Z)) (ULift.up ψ)).val = ULift.up (ψ ≫ snd) :=
     fun Z ψ => congrArg (fun k => k.app (op Z) (ULift.up ψ)) hc
   refine ⟨fun Z ψ ψ' h => ?_, fun Z φ => ⟨fun hφ => ?_, ?_⟩⟩
   · have hinj : Function.Injective (c.app (op Z)) :=
@@ -204,7 +204,7 @@ lemma representsEqualizer_of_isIso {X Y : C} (snd : X ⟶ Y) (a b : P.obj (op Y)
       ⟨ULift.up φ, hφ⟩
     exact ⟨ψ, congrArg ULift.down ((happ Z ψ).symm.trans (congrArg Subtype.val hψ))⟩
   · rintro ⟨ψ, rfl⟩
-    have := ((c.app (op Z)) (ULift.up ψ)).2
+    have := ((c.app (op Z)) (ULift.up ψ)).property
     rw [happ] at this
     exact this
 
@@ -261,12 +261,12 @@ lemma isPullback_sectionEqualizerYoneda {X Y W : C} {snd : X ⟶ W} (q : W ⟶ Y
   rw [Types.isPullback_iff]
   refine ⟨congrArg (fun k => k.app Z) hw, fun x₁ y₁ hxy => h.1 _ x₁ y₁ hxy.2,
     fun x₂ x₃ hx => ?_⟩
-  · have hx' : x₂.1 = x₃ ≫ q := hx
-    have hmem : P.map x₂.1.op a = P.map x₂.1.op b := x₂.2
+  · have hx' : x₂.val = x₃ ≫ q := hx
+    have hmem : P.map x₂.val.op a = P.map x₂.val.op b := x₂.property
     rw [hx', op_comp, Functor.map_comp_apply, Functor.map_comp_apply] at hmem
     obtain ⟨ψ, hψ⟩ := (h.2 _ x₃).1 hmem
     refine ⟨ψ, Subtype.ext ?_, hψ⟩
-    change ψ ≫ snd ≫ q = x₂.1
+    change ψ ≫ snd ≫ q = x₂.val
     rw [hx', ← hψ, Category.assoc]
 
 /-- **A representing pullback of the equalizer subfunctor along the identity represents the
@@ -289,9 +289,9 @@ lemma representsEqualizer_of_isPullback {X Y : C} {snd : X ⟶ Y} {a b : P.obj (
     rw [Functor.map_comp, Functor.map_preimage, h.lift_snd]
   · rintro ⟨ψ, rfl⟩
     have := congrArg (fun k => (k.app (op Z) ψ)) h.w
-    have hmem := ((fst.app (op Z)) ψ).2
-    change P.map (((fst.app (op Z)) ψ).1).op a = P.map (((fst.app (op Z)) ψ).1).op b at hmem
-    have e : ((fst.app (op Z)) ψ).1 = ψ ≫ snd := by simpa using this
+    have hmem := ((fst.app (op Z)) ψ).property
+    change P.map (((fst.app (op Z)) ψ).val).op a = P.map (((fst.app (op Z)) ψ).val).op b at hmem
+    have e : ((fst.app (op Z)) ψ).val = ψ ≫ snd := by simpa using this
     rwa [e] at hmem
 
 /-- **On a subcanonical site, two sections whose equalizer is representable and covering are
@@ -310,7 +310,7 @@ lemma eq_of_representsEqualizer {J : GrothendieckTopology C} [J.Subcanonical] {X
     intro Z
     rw [isIso_iff_bijective]
     refine ⟨fun ψ ψ' hψ => h.1 _ ψ ψ' (congrArg Subtype.val hψ), fun φ => ?_⟩
-    obtain ⟨ψ, hψ⟩ := (h.2 _ φ.1).1 φ.2
+    obtain ⟨ψ, hψ⟩ := (h.2 _ φ.val).1 φ.property
     exact ⟨ψ, Subtype.ext hψ⟩
   have hsheaf : Presieve.IsSheaf J E.toFunctor :=
     Presieve.isSheaf_iso J (asIso c) ((isSheaf_iff_isSheaf_of_type J _).1 (J.yoneda.obj X).property)
@@ -485,7 +485,8 @@ theorem isCoveringSheafOnSubcategory_sectionEqualizer
     (Functor.whiskerLeft (toBigFppfOver B hS).op (sectionEqualizer F' a b).ι)
     (Functor.whiskerLeft (toBigFppfOver B hS).op (uliftYonedaEquiv.symm a))
     (Functor.whiskerLeft (toBigFppfOver B hS).op (uliftYonedaEquiv.symm b))
-    (fun Z => Subtype.val_injective) (fun Z q hq => ⟨⟨q, by simpa using hq⟩, rfl⟩) ?_
+    (fun Z => Subtype.val_injective)
+    (fun Z q hq => ⟨⟨q, (mem_sectionEqualizer a b q).2 (by simpa using hq)⟩, rfl⟩) ?_
     (isCoveringSheafOnSubcategory_uliftYoneda B hS T X Y f hcov)
     (hFs X Y f hcov).isSeparatedFor
   ext Z ⟨q, hq⟩
@@ -504,7 +505,9 @@ theorem limitPreserving_sectionEqualizer
       (sectionEqualizer.{max w (u + 1)} F' a b).toFunctor :=
   limitPreserving_of_isEqualizer _ (sectionEqualizer F' a b).ι (uliftYonedaEquiv.symm a)
     (uliftYonedaEquiv.symm b) (fun Z => Subtype.val_injective)
-    (fun Z e => e.2) (fun Z q hq => ⟨⟨q, by simpa using hq⟩, rfl⟩) hT hFl
+    (fun Z e => e.property) (fun Z q hq =>
+        ⟨⟨q, (mem_sectionEqualizer a b q).2 (by simpa using hq)⟩, rfl⟩)
+    hT hFl
 
 omit [IsLocallyNoetherian S] in
 /-- Limit preservation of a functor follows from that of its lift to a larger universe. -/
@@ -551,7 +554,7 @@ theorem representsEqualizer_of_locallyNoetherian
       ((LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ F') snd a b) :
     RepresentsEqualizer.{max w (u + 1)} F'
         ((LocallyNoetherianOver.toBigFppfOver B S hS).map snd) a b ∧
-      LocallyOfFinitePresentation (B.inclusion.map X.1.hom) := by
+      LocallyOfFinitePresentation (B.inclusion.map X.obj.hom) := by
   let ι := LocallyNoetherianOver.toBigFppfOver B S hS
   have hι : ι.FullyFaithful := ObjectProperty.fullyFaithfulι _
   let E := sectionEqualizer.{max w (u + 1)} F' a b
@@ -712,15 +715,15 @@ theorem exists_representsEqualizer_of_isAffineOverAffineOpen_of_affineLfp
   · let A := BigFppfOver.toScheme B S hS
     have := preservesLimitsOfShape_walkingCospan_toScheme B hS
     have hpb := (IsPullback.of_hasPullback (ι.map snd₀) (c'.π.app l)).map A
-    have hV : LocallyOfFinitePresentation (B.inclusion.map (G.obj (D.obj l)).1.hom) :=
+    have hV : LocallyOfFinitePresentation (B.inclusion.map (G.obj (D.obj l)).obj.hom) :=
       (D.obj l).property.2
-    have hw : A.map (ι.map snd₀) ≫ B.inclusion.map (G.obj (D.obj l)).1.hom =
-        B.inclusion.map X₀.1.hom := by
+    have hw : A.map (ι.map snd₀) ≫ B.inclusion.map (G.obj (D.obj l)).obj.hom =
+        B.inclusion.map X₀.obj.hom := by
       rw [← Over.w snd₀.hom]
       exact (B.inclusion.map_comp _ _).symm
     have hft : LocallyOfFiniteType (A.map (ι.map snd₀)) := by
       have : LocallyOfFiniteType
-          (A.map (ι.map snd₀) ≫ B.inclusion.map (G.obj (D.obj l)).1.hom) := by
+          (A.map (ι.map snd₀) ≫ B.inclusion.map (G.obj (D.obj l)).obj.hom) := by
         rw [hw]
         infer_instance
       exact LocallyOfFiniteType.of_comp this
@@ -760,21 +763,21 @@ theorem exists_isAffineOverAffineOpen_bigFppfOver_cover (Z : BigFppfOver B S hS)
   let X := Zc.obj
   let ι := {V : X.left.Opens // IsAffineOverAffineOpen (overOpen X V)}
   let Yc : ι → (IsContainedOver B (S := S)).FullSubcategory := fun i =>
-    ⟨overOpen X i.1, (Scheme.size_coe_opens_le X.left i.1).trans_lt Zc.property⟩
-  let fc : ∀ i, Yc i ⟶ Zc := fun i => ObjectProperty.homMk (overOpenι X i.1)
-  have hsurj : ∀ z : X.left, ∃ i : ι, z ∈ Set.range ((overOpenι X i.1).left) := by
+    ⟨overOpen X i.val, (Scheme.size_coe_opens_le X.left i.val).trans_lt Zc.property⟩
+  let fc : ∀ i, Yc i ⟶ Zc := fun i => ObjectProperty.homMk (overOpenι X i.val)
+  have hsurj : ∀ z : X.left, ∃ i : ι, z ∈ Set.range ((overOpenι X i.val).left) := by
     intro z
     obtain ⟨V, -, hzV, -, hV⟩ := exists_isAffineOverAffineOpen_nbhd X z ⊤ trivial
     exact ⟨⟨V, hV⟩, ⟨⟨z, hzV⟩, rfl⟩⟩
   refine ⟨ι, fun i => (toBigFppfOver B hS).obj (Yc i), fun i => (toBigFppfOver B hS).map (fc i),
-    fun i => i.2, fun i => ?_, hsurj, fun {G} hG x y hxy => ?_⟩
-  · change IsOpenImmersion i.1.ι
+    fun i => i.property, fun i => ?_, hsurj, fun {G} hG x y hxy => ?_⟩
+  · change IsOpenImmersion i.val.ι
     infer_instance
   · have hcov : Presieve.ofArrows (fun i => (Yc i).obj)
         (fun i => (IsContainedOver B (S := S)).ι.map (fc i)) ∈
         coveringPrecoverage S .zariski Zc.obj := by
       rw [ofArrows_mem_coveringPrecoverage_iff]
-      exact ⟨hsurj, fun i => (inferInstance : IsOpenImmersion i.1.ι)⟩
+      exact ⟨hsurj, fun i => (inferInstance : IsOpenImmersion i.val.ι)⟩
     exact (hG Zc Yc fc hcov).isSeparatedFor.ext fun _ _ ⟨i⟩ => hxy i
 
 omit [IsLocallyNoetherian S] in

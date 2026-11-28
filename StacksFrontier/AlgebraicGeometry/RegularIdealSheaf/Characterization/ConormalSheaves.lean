@@ -36,13 +36,6 @@ open Stacks.RingTheory.QuasiRegular
 open scoped BigOperators
 universe u v
 
-/- The structure sheaf of a `RingedSpace` is packaged as a `TopCat.Sheaf`, while every
-sheafification and every `sheafCompose` below speaks of
-`Sheaf (Opens.grothendieckTopology _)`.  The two are the same definition, so unification is
-allowed to see through these abbreviations. -/
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local implicit_reducible] SheafOfModules.toSheaf PresheafOfModules.presheaf
-
 namespace Stacks.AlgebraicGeometry.RegularIdealSheaf
 
 /-- A section generating an ideal sheaf over `U` is a section of that ideal sheaf. -/
@@ -131,7 +124,7 @@ instance (n : ℕ) : IsScalarTower R (R ⧸ I) (SymmetricPower I n) :=
   (symmetricPower_torsion I n).isScalarTower
 
 /-- The product of `n` elements of `I`, as an element of `Iⁿ`. -/
-noncomputable def product (n : ℕ) : MultilinearMap R (fun _ : Fin n => I) ↥(I ^ n) :=
+noncomputable def product (n : ℕ) : (Fin n → I) →ₘₗ[R] ↥(I ^ n) :=
   ((MultilinearMap.mkPiAlgebra R (Fin n) R).compLinearMap (fun _ => I.subtype)).codRestrict
     (I ^ n) (fun a => by
       change (∏ i, (a i : R)) ∈ I ^ n
@@ -140,7 +133,7 @@ noncomputable def product (n : ℕ) : MultilinearMap R (fun _ : Fin n => I) ↥(
 
 /-- The product of `n` elements of `I`, read modulo `Iⁿ⁺¹`. -/
 noncomputable def productClass (n : ℕ) :
-    MultilinearMap R (fun _ : Fin n => I) (GradedPiece I n) :=
+    (Fin n → I) →ₘₗ[R] GradedPiece I n :=
   (Submodule.mkQ _).compMultilinearMap (product I n)
 
 /-- The `R`-linear extension of the product of letters to all words. -/
@@ -379,14 +372,6 @@ wholesale. Naming them here is what makes the three local constructions as trans
 Mathlib abbreviations they expand into. -/
 open Stacks.AlgebraicGeometry.RegularIdealSheaf.Conormal in
 attribute [local implicit_reducible] quotientPresheaf quotientSheaf gradedPresheaf
-/- The remaining chain runs through Mathlib's free-module and sheaf-pullback machinery:
-`PresheafOfModules.freeObj F` has `obj V := (ModuleCat.free (R.obj V)).obj (F.obj V)`, and
-`Sheaf.over`/`overPullback` bottom out in `Functor.sheafPushforwardContinuous`. Those three are
-the only `def`s in it -- every other step is already an `abbrev` -- so naming them lets
-unification reach the `Finsupp` module structure that the free presheaf of modules is built
-from, and the sections functor that `Sheaf.over` is. -/
-attribute [local implicit_reducible] PresheafOfModules.freeObj ModuleCat.free
-  CategoryTheory.Functor.sheafPushforwardContinuous
 
 namespace Stacks.AlgebraicGeometry.RegularIdealSheaf.Conormal
 variable (X : RingedSpace.{u})

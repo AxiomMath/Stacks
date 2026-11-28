@@ -84,7 +84,7 @@ private theorem exists_stage_nbhd_of_isLimit {J : Type u} [Category.{u} J] [IsCo
   rw [TopologicalSpace.Opens.isBasis_iff_nbhd] at hbasis
   obtain ⟨W, hW, haW, hWU⟩ := hbasis (U := ⟨U, hU⟩) ha
   obtain ⟨j, V, -, rfl⟩ := hW
-  exact ⟨j, V, V.2, haW, fun _ ha' ↦ hWU ha'⟩
+  exact ⟨j, V, V.is_open', haW, fun _ ha' ↦ hWU ha'⟩
 
 /-- In a cofiltered limit of schemes with affine transition morphisms, the preimages of the
 open sets of the stages form a neighbourhood basis. -/

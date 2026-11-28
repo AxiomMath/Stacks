@@ -132,18 +132,18 @@ theorem finite_irreducibleComponents_of_isCompact_blowUp {X : Scheme.{u}} (I : X
   obtain ⟨W, hKW, hWcompact⟩ := exists_opens_superset_isCompact
     (K := b '' (V : Set (blowUp I))) (hV.image b.continuous)
   have hVW : ∀ y ∈ (V : Set (blowUp I)), b y ∈ (W : Set X) := fun y hy => hKW ⟨y, hy, rfl⟩
-  set g : V.toScheme → W.toScheme := fun v => ⟨b v.1, hVW v.1 v.2⟩
+  set g : V.toScheme → W.toScheme := fun v => ⟨b v.val, hVW v.val v.property⟩
   have hforward : ∀ v : V.toScheme, v ∈ genericPoints V.toScheme →
       g v ∈ genericPoints W.toScheme := by
     intro v hv
-    have hvb' : v.1 ∈ genericPoints (blowUp I) :=
+    have hvb' : v.val ∈ genericPoints (blowUp I) :=
       apply_mem_genericPoints V.ι hv
     exact mem_genericPoints_of_apply_mem W.ι ((bijOn_genericPoints_blowUpToBase I).1 hvb').1
   have hinj : Set.InjOn g (genericPoints V.toScheme) := by
     intro v₁ hv₁ v₂ hv₂ heq
-    have hv₁' : v₁.1 ∈ genericPoints (blowUp I) :=
+    have hv₁' : v₁.val ∈ genericPoints (blowUp I) :=
       apply_mem_genericPoints V.ι hv₁
-    have hv₂' : v₂.1 ∈ genericPoints (blowUp I) :=
+    have hv₂' : v₂.val ∈ genericPoints (blowUp I) :=
       apply_mem_genericPoints V.ι hv₂
     exact Subtype.ext
       ((bijOn_genericPoints_blowUpToBase I).2.1 hv₁' hv₂' (congrArg Subtype.val heq))

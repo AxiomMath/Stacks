@@ -102,7 +102,7 @@ noncomputable def diagonalAnnihilatorTargetEquiv (A : Type u) (B' : Type v) (B :
       exact ⟨z, rfl⟩)
   refine LinearEquiv.ofBijective fJ ⟨fun a b hab => hInj (congrArg Subtype.val hab), ?_⟩
   intro j
-  obtain ⟨z, hz⟩ := (show j.1 ∈ LinearMap.range f by rw [hRange]; exact j.2)
+  obtain ⟨z, hz⟩ := (show j.val ∈ LinearMap.range f by rw [hRange]; exact j.property)
   exact ⟨z, Subtype.ext hz⟩
 
 /-- The equivalence `diagonalAnnihilatorTargetEquiv` sends an element to its image under
@@ -173,16 +173,16 @@ private theorem tensorContract_diagonalAnnihilatorBaseChange
     tensorContract A B φ
         (diagonalAnnihilatorBaseChange A F.middle B (y ⊗ₜ[F.middle] j')) =
       y * algebraMap F.middle B (tensorContract A F.middle
-        (φ.comp (IsScalarTower.toAlgHom A F.middle B).toLinearMap) j'.1) := by
+        (φ.comp (IsScalarTower.toAlgHom A F.middle B).toLinearMap) j'.val) := by
   set ι : F.middle →ₐ[A] B := IsScalarTower.toAlgHom A F.middle B with hι
   have hM : diagonalAnnihilatorBaseChange A F.middle B (1 ⊗ₜ[F.middle] j') =
-      Algebra.TensorProduct.map ι ι j'.1 := by
+      Algebra.TensorProduct.map ι ι j'.val := by
     simp [diagonalAnnihilatorBaseChange, LinearMap.toSpanSingleton_apply, hι]
-  have hmem : Algebra.TensorProduct.map ι ι j'.1 ∈ diagonalAnnihilator A B := by
+  have hmem : Algebra.TensorProduct.map ι ι j'.val ∈ diagonalAnnihilator A B := by
     rw [← hM]
-    exact (diagonalAnnihilatorBaseChangeEquiv F (1 ⊗ₜ[F.middle] j')).2
+    exact (diagonalAnnihilatorBaseChangeEquiv F (1 ⊗ₜ[F.middle] j')).property
   have hsmul : diagonalAnnihilatorBaseChange A F.middle B (y ⊗ₜ[F.middle] j') =
-      y • Algebra.TensorProduct.map ι ι j'.1 := by
+      y • Algebra.TensorProduct.map ι ι j'.val := by
     rw [← hM, ← map_smul]
     congr 1
     rw [TensorProduct.smul_tmul']
@@ -221,7 +221,7 @@ theorem noetherPairing_selfFactorization_tmul
     (φ : Module.Dual A B) (b : B) (j : ↑(diagonalAnnihilator A B)) :
     noetherPairing (selfFactorization A B)
         (dualizingModule.tmul (selfFactorization A B) φ b) j =
-      b * tensorContract A B φ j.1 := by
+      b * tensorContract A B φ j.val := by
   refine (noetherPairing_apply_of_eq_baseChange (selfFactorization A B) φ b 1 j j
     (diagonalAnnihilatorBaseChange_self j)).trans ?_
   change b * 1 * algebraMap B B (tensorContract A B φ (j : B ⊗[A] B)) = _
@@ -266,7 +266,7 @@ private theorem noetherPairing_naturality_selfFactorization_tmul [IsNoetherianRi
               (φ.comp (IsScalarTower.toAlgHom A F.middle B).toLinearMap) b)
             (diagonalAnnihilatorBaseChangeEquiv F (y ⊗ₜ[F.middle] j')) =
           b * y * algebraMap F.middle B (tensorContract A F.middle
-            (φ.comp (IsScalarTower.toAlgHom A F.middle B).toLinearMap) j'.1) :=
+            (φ.comp (IsScalarTower.toAlgHom A F.middle B).toLinearMap) j'.val) :=
         noetherPairing_apply_of_eq_baseChange F _ b y j' _ rfl
       rw [h1, h2, h3, tensorContract_diagonalAnnihilatorBaseChange]
       ring

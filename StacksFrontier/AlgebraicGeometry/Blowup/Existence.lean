@@ -173,7 +173,7 @@ theorem reesAlgebra_le_reesDivisible (hIb : I.map φ = Ideal.span {b}) :
 becomes the principal ideal `(b)` in `B`. -/
 theorem exists_algebraMap_eq_reesEval (hIb : I.map φ = Ideal.span {b}) (f : reesAlgebra I) :
     ∃ c : B, algebraMap B (Localization.Away b) c = reesEval φ b (f : R[X]) :=
-  reesAlgebra_le_reesDivisible φ I b hIb f.2
+  reesAlgebra_le_reesDivisible φ I b hIb f.property
 
 /-- **Division by powers of `b`.** If `I` becomes the principal ideal `(b)` in `B` and `b` is a
 nonzerodivisor, then the Rees algebra of `I` maps to `B`: a homogeneous element of degree `n`,
@@ -236,7 +236,7 @@ def reesDegOne {x : R} (hx : x ∈ I) : reesAlgebra I :=
 
 /-- `Stacks.Blowup.reesDegOne I hx` is homogeneous of degree one. -/
 theorem reesDegOne_mem_reesGrading {x : R} (hx : x ∈ I) : reesDegOne I hx ∈ reesGrading I 1 :=
-  (reesMonomial I 1 ⟨x, by simpa using hx⟩).2
+  (reesMonomial I 1 ⟨x, by simpa using hx⟩).property
 
 /-- `x⁽¹⁾` is the monomial `x·T`. -/
 theorem coe_reesDegOne {x : R} (hx : x ∈ I) :
@@ -268,7 +268,7 @@ theorem eq_reesDivide (hIb : I.map φ = Ideal.span {b}) (hb : b ∈ nonZeroDivis
     (h1 : ∀ (x : R) (hx : x ∈ I), b * ψ (reesDegOne I hx) = φ x) :
     ψ = reesDivide φ I b hIb hb := by
   refine reesHom_ext I (fun r => by rw [h0, reesDivide_algebraMap]) fun y hy => ?_
-  have hy1 : ((y : R[X])).coeff 1 ∈ I := by simpa using y.2 1
+  have hy1 : ((y : R[X])).coeff 1 ∈ I := by simpa using y.property 1
   rw [show y = reesDegOne I hy1 from Subtype.ext (coe_eq_monomial I hy)]
   refine sub_eq_zero.mp ((mem_nonZeroDivisors_iff.mp hb).1 _ ?_)
   rw [mul_sub, h1 _ hy1, mul_reesDivide_reesDegOne, sub_self]

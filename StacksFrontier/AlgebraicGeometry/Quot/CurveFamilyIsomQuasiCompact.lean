@@ -70,8 +70,6 @@ theorem exists_hom_baseMap_eq_of_comp {F F₁ F₂ : CurveFamily B hZ} (α : F�
       α δ f hf
   exact ⟨χ, hχ⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_CurveFamilyIsomQuasiCompact :
@@ -176,15 +174,15 @@ theorem isQuasiCompactSpace_isomFunctor_of_isLimitPreserving
   let D' := D ⋙ BigAffineFppf.inclusion B integerBase hZ
   let c' := (BigAffineFppf.inclusion B integerBase hZ).mapCone c
   let p := (curvesFiberedCategory B hZ).val.p
-  let : p.IsFibered := (curvesFiberedCategory B hZ).2.isFibered
+  let : p.IsFibered := (curvesFiberedCategory B hZ).property.isFibered
   have hEq := hlim _ D c (isLimit_affineSiteStageCone B hZ F.base)
   have hdesc := Deformation.Artin.descentObj_of_essSurj p D' c'
   obtain ⟨i, xi, δ, hδ⟩ := hdesc ⟨F, rfl⟩
   obtain ⟨j, yj, ε, hε⟩ := hdesc ⟨G, hb⟩
   let k := IsCofiltered.min i j
   have hp := CurveDeformation.curvesProjectionOver_isFiberedInGroupoids (B := B) (hZ := hZ)
-  obtain ⟨xk, α, hα⟩ := hp.exists_lift (D'.map (IsCofiltered.minToLeft i j)) xi.1 xi.2
-  obtain ⟨yk, β, hβ⟩ := hp.exists_lift (D'.map (IsCofiltered.minToRight i j)) yj.1 yj.2
+  obtain ⟨xk, α, hα⟩ := hp.exists_lift (D'.map (IsCofiltered.minToLeft i j)) xi.val xi.property
+  obtain ⟨yk, β, hβ⟩ := hp.exists_lift (D'.map (IsCofiltered.minToRight i j)) yj.val yj.property
   obtain ⟨hxk, hxi, hα'⟩ := baseMap_eq_of_isHomLift α _ hα
   obtain ⟨hyk, hyj, hβ'⟩ := baseMap_eq_of_isHomLift β _ hβ
   obtain ⟨h₀, hxi', hδ'⟩ := baseMap_eq_of_isHomLift δ _ hδ

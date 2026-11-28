@@ -206,15 +206,17 @@ private lemma small_openSubspaceSubfunctors (B : BigFppfSite.{u}) (S : Scheme.{u
   obtain ⟨U, a, ha, he⟩ := hF.exists_atlas
   have hls := isLocallySurjective_of_isAlgebraicSpace B S hS hF a ha he
   apply small_of_injective (f := fun A : {A : Subfunctor F // IsOpenSubspace B S hS A} =>
-    openRangeCode B S hS A.1 A.2.2 a)
+    openRangeCode B S hS A.val A.property.2 a)
   intro A A' hAA'
   apply Subtype.ext
-  have hpre : A.1.preimage a = A'.1.preimage a :=
-    preimage_eq_of_openRangeCode_eq B S hS A.2.2 A'.2.2 a hAA'
+  have hpre : A.val.preimage a = A'.val.preimage a :=
+    preimage_eq_of_openRangeCode_eq B S hS A.property.2 A'.property.2 a hAA'
   exact le_antisymm
-    (subfunctor_le_of_preimage_le_of_isLocallySurjective A.1 A'.1 hF.isSheaf A'.2.1.isSheaf a
+    (subfunctor_le_of_preimage_le_of_isLocallySurjective A.val A'.val hF.isSheaf
+        A'.property.1.isSheaf a
       hls hpre.le)
-    (subfunctor_le_of_preimage_le_of_isLocallySurjective A'.1 A.1 hF.isSheaf A.2.1.isSheaf a
+    (subfunctor_le_of_preimage_le_of_isLocallySurjective A'.val A.val hF.isSheaf
+        A.property.1.isSheaf a
       hls hpre.ge)
 
 -- `AlgebraicGeometry.Space.isFinite_of_isPullback` is NOT declared here. It is Stacks

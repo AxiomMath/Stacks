@@ -246,9 +246,9 @@ structure ValuativeSquare (f : 𝒳 ⟶ 𝒴) where
   /-- The generic point of `𝒳`. -/
   x : schemeFibredCategory B S hS
       (siteObject B S hS field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)) ⟶ 𝒳.1
+        (Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ base)) ⟶ 𝒳.val
   /-- The special point of `𝒴`. -/
-  y : schemeFibredCategory B S hS (siteObject B S hS ring_mem base) ⟶ 𝒴.1
+  y : schemeFibredCategory B S hS (siteObject B S hS ring_mem base) ⟶ 𝒴.val
   /-- The 2-morphism making the square 2-commute. -/
   γ : (j ≫ y) ⟶ (x ≫ f.hom)
 

@@ -92,7 +92,7 @@ theorem exists_hasImageIn_through_point {V : BigFppfOver B S hS}
   have : AlgebraicGeometry.IsClosedImmersion i := by
     change AlgebraicGeometry.IsClosedImmersion Ide.subschemeι
     infer_instance
-  have hZC : B.Contains Ide.subscheme := B.contains_of_mono i V.left.2
+  have hZC : B.Contains Ide.subscheme := B.contains_of_mono i V.left.property
   let Zo : BigFppfOver B S hS := BigFppfOver.mk B S hS hZC (i ≫ B.inclusion.map V.hom)
   let zV : Zo ⟶ V := Over.homMk (ObjectProperty.homMk i)
     (by apply ObjectProperty.hom_ext; rfl)
@@ -368,7 +368,7 @@ theorem exists_etale_affine_chart_factorization_over {W : FormalSpace.FppfSheaf 
   let Oobj := openObj hS O hOC
   -- the open subscheme `V ×_S O` of `V`
   let VOs : (Tf.obj V).Opens := sV ⁻¹ᵁ O
-  have hVOC : B.Contains (VOs : Scheme.{u}) := B.contains_of_mono VOs.ι V.left.2
+  have hVOC : B.Contains (VOs : Scheme.{u}) := B.contains_of_mono VOs.ι V.left.property
   let VO : BigFppfOver B S hS := BigFppfOver.mk B S hS hVOC (VOs.ι ≫ sV)
   let jO : VO ⟶ V := Over.homMk (ObjectProperty.homMk VOs.ι)
     (by apply ObjectProperty.hom_ext; rfl)

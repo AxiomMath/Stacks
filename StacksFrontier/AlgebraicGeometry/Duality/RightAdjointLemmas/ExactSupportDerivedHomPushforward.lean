@@ -123,23 +123,33 @@ theorem siteSheafHomExactSupport_eq : S.siteSheafHomExactSupport = S.sheafHomExa
 /-- Additivity of `i_*`, registered at the retyped functor, which is what
 `CategoryTheory.Functor.mapHomologicalComplex` and `CategoryTheory.Functor.mapDerivedCategory`
 consume. -/
-instance additive_siteModulePushforward : S.siteModulePushforward.Additive :=
+theorem additive_siteModulePushforward : S.siteModulePushforward.Additive :=
   inferInstanceAs (modulePushforward S.i).Additive
 
+attribute [local instance]
+  RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.additive_siteModulePushforward
+
 /-- Additivity of `ℰom(𝒪_Z, -)`, registered at the retyped functor. -/
-instance additive_siteSheafHomExactSupport : S.siteSheafHomExactSupport.Additive :=
+theorem additive_siteSheafHomExactSupport : S.siteSheafHomExactSupport.Additive :=
   inferInstanceAs S.sheafHomExactSupport.Additive
 
+attribute [local instance]
+  RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces.additive_siteSheafHomExactSupport
+
 /-- Left exactness of `i_*`, registered at the retyped functor. -/
-instance preservesFiniteLimits_siteModulePushforward :
+theorem preservesFiniteLimits_siteModulePushforward :
     PreservesFiniteLimits S.siteModulePushforward :=
   inferInstanceAs (PreservesFiniteLimits (modulePushforward S.i))
 
+attribute [local instance] preservesFiniteLimits_siteModulePushforward
+
 /-- Right exactness of `i_*` along a closed quotient morphism ([Stacks, Tag 08KS]), registered at
 the retyped functor. -/
-instance preservesFiniteColimits_siteModulePushforward :
+theorem preservesFiniteColimits_siteModulePushforward :
     PreservesFiniteColimits S.siteModulePushforward :=
   inferInstanceAs (PreservesFiniteColimits (modulePushforward S.i))
+
+attribute [local instance] preservesFiniteColimits_siteModulePushforward
 
 /-- The adjunction `i_* ⊣ ℰom(𝒪_Z, -)` of [Stacks, Tag 0A75], retyped. -/
 def siteAdjunction : S.siteModulePushforward ⊣ S.siteSheafHomExactSupport :=
@@ -168,7 +178,7 @@ theorem siteDerivedSheafHomExactSupport_eq :
 /-- **Stacks Project, Tag 08BJ for sheaf Hom with exact support.** If `𝒦` is a K-injective
 complex of `𝒪_X`-modules then `ℰom(𝒪_Z, 𝒦)` is a K-injective complex of `𝒪_Z`-modules: sheaf
 Hom with exact support is the right adjoint of the exact functor `i_*`. -/
-instance isKInjective_mapHomologicalComplex_siteSheafHomExactSupport
+theorem isKInjective_mapHomologicalComplex_siteSheafHomExactSupport
     (I : CochainComplex
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf S.ambientSite.O)) ℤ)
     [I.IsKInjective] :
@@ -176,6 +186,8 @@ instance isKInjective_mapHomologicalComplex_siteSheafHomExactSupport
       ((S.siteSheafHomExactSupport.mapHomologicalComplex (ComplexShape.up ℤ)).obj I) :=
   CochainComplex.isKInjective_mapHomologicalComplex_of_exact S.siteSheafHomExactSupport
     S.siteModulePushforward S.siteAdjunction I
+
+attribute [local instance] isKInjective_mapHomologicalComplex_siteSheafHomExactSupport
 
 /-- A K-injective complex computes the right derived functor of sheaf Hom with exact support:
 `R ℰom(𝒪_Z, -)` at the class of a K-injective complex `𝒦` is the class of `ℰom(𝒪_Z, 𝒦)`. -/

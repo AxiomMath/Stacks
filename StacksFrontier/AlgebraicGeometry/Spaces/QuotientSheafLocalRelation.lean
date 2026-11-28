@@ -200,7 +200,7 @@ theorem toQuotientSheaf_apply_eq_iff_exists_cover (J : GrothendieckTopology C)
         ∃ r : F.obj Y ⟶ R, r ≫ j.target = F.map f ≫ a ∧ r ≫ j.source = F.map f ≫ b := by
   rw [toQuotientSheaf_apply_eq_iff_relSieve_mem F j J hj]
   refine ⟨fun h => ⟨⟨relSieveOfPoints F j a b, h⟩, fun _ _ hf => hf⟩, fun ⟨W, hW⟩ => ?_⟩
-  exact J.superset_covering (fun _ f hf => hW f hf) W.2
+  exact J.superset_covering (fun _ f hf => hW f hf) W.property
 
 end Stacks.Groupoids
 

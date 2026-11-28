@@ -69,7 +69,7 @@ theorem exists_quasicoherent_representative_locallySmall (X : Scheme.{u}) [Compa
   let e : F.obj M ≅ G := F.objObjPreimageIso G
   let K₀ := (DerivedCategory.Q (C := P.FullSubcategory)).objPreimage M
   let e₀ : DerivedCategory.Q.obj K₀ ≅ M := (DerivedCategory.Q).objObjPreimageIso M
-  refine ⟨(P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀, fun i => (K₀.X i).2, ⟨?_⟩⟩
+  refine ⟨(P.ι.mapHomologicalComplex (ComplexShape.up ℤ)).obj K₀, fun i => (K₀.X i).property, ⟨?_⟩⟩
   exact (P.ι.mapDerivedCategoryFactors.app K₀).symm ≪≫ P.ι.mapDerivedCategory.mapIso e₀ ≪≫
     (DerivedCategoryB.derivedCategoryB P).ι.mapIso e
 
@@ -152,7 +152,7 @@ theorem exists_finiteTypeQuasicoherentSubobject_epi_comp_of_qcqs {X : Scheme.{u}
   let fromSmallObj : K → I := e.symm.functor.obj
   let unitHom : ∀ i : I, i ⟶ fromSmallObj (toSmallObj i) := fun i => (e.unitIso.app i).hom
   let : Preorder K :=
-    { le A B := (fromSmallObj A).1 ≤ (fromSmallObj B).1
+    { le A B := (fromSmallObj A).val ≤ (fromSmallObj B).val
       le_refl _ := le_rfl
       le_trans _ _ _ h₁ h₂ := le_trans h₁ h₂ }
   let : Category K := Preorder.smallCategory K
@@ -161,23 +161,23 @@ theorem exists_finiteTypeQuasicoherentSubobject_epi_comp_of_qcqs {X : Scheme.{u}
     { directed A B := by
         obtain ⟨C, hAC, hBC⟩ := exists_ge_ge (fromSmallObj A) (fromSmallObj B)
         refine ⟨toSmallObj C, ?_, ?_⟩
-        · change (fromSmallObj A).1 ≤ (fromSmallObj (toSmallObj C)).1
+        · change (fromSmallObj A).val ≤ (fromSmallObj (toSmallObj C)).val
           exact le_trans hAC (leOfHom (unitHom C))
-        · change (fromSmallObj B).1 ≤ (fromSmallObj (toSmallObj C)).1
+        · change (fromSmallObj B).val ≤ (fromSmallObj (toSmallObj C)).val
           exact le_trans hBC (leOfHom (unitHom C)) }
   have : IsFiltered K := inferInstance
   let toI : K ⥤ I :=
     { obj := fromSmallObj
       map := fun {A B} h => by
         have hle : A ≤ B := leOfHom h
-        change (fromSmallObj A).1 ≤ (fromSmallObj B).1 at hle
+        change (fromSmallObj A).val ≤ (fromSmallObj B).val at hle
         exact homOfLE hle
       map_id := by intro A; apply Subsingleton.elim
       map_comp := by intro A B C f g; apply Subsingleton.elim }
-  let imgK : K → Subobject F := fun A => (toI.obj A).1
+  let imgK : K → Subobject F := fun A => (toI.obj A).val
   let Msup : Subobject F := ⨆ A : K, imgK A
   have hle : ∀ S : J, img S ≤ Msup := fun S =>
-    (show (⟨img S, ⟨S, rfl⟩⟩ : I).1 ≤ _ from leOfHom (unitHom _)).trans
+    (show (⟨img S, ⟨S, rfl⟩⟩ : I).val ≤ _ from leOfHom (unitHom _)).trans
       (le_iSup imgK (toSmallObj ⟨img S, ⟨S, rfl⟩⟩))
   have harrow : ∀ S : J, factorThruImageSubobject (S.obj.arrow ≫ f) ≫
       Subobject.ofLE (img S) Msup (hle S) ≫ Msup.arrow = S.obj.arrow ≫ f := by

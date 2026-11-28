@@ -23,6 +23,10 @@ shift.
   `Ω^0 ⊗^L Ω^b[n] ⟶ Ω^c[n]` for `0 + b = c`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open scoped Stacks.StandardDerivedModel Stacks.Topology.SheafTensorAdditiveOnOpens

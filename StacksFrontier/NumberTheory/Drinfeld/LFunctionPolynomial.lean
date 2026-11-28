@@ -190,7 +190,7 @@ public theorem IsAbsolutelyIrreducible.eq_zero_of_forall_mulVec_eq
   have hstab : ∀ g, ∀ v ∈ W, (ρ g : Matrix (Fin 2) (Fin 2) E) *ᵥ v ∈ W := by
     intro g v hv n hn
     have hconj : g⁻¹ * n * g ∈ N := by
-      simpa using Subgroup.Normal.conj_mem inferInstance n hn g⁻¹
+      simpa using Subgroup.Normal.conj_mem n hn g⁻¹
     change (ρ n : Matrix (Fin 2) (Fin 2) E) *ᵥ ((ρ g : Matrix (Fin 2) (Fin 2) E) *ᵥ v) =
       (ρ g : Matrix (Fin 2) (Fin 2) E) *ᵥ v
     rw [mulVec_mulVec_eq_of_mul_eq ρ (c := g) (d := g⁻¹ * n * g) (by group), hv _ hconj]
@@ -215,7 +215,7 @@ public theorem IsAbsolutelyIrreducible.span_mulVec_sub_eq_top
     induction hu using Submodule.span_induction with
     | mem w hw =>
       obtain ⟨n, hn, v, rfl⟩ := hw
-      refine Submodule.subset_span ⟨g * n * g⁻¹, Subgroup.Normal.conj_mem inferInstance n hn g,
+      refine Submodule.subset_span ⟨g * n * g⁻¹, Subgroup.Normal.conj_mem n hn g,
         (ρ g : Matrix (Fin 2) (Fin 2) E) *ᵥ v, ?_⟩
       rw [Matrix.mulVec_sub, mulVec_mulVec_eq_of_mul_eq ρ (c := g * n * g⁻¹) (d := g) (by group)]
     | zero =>

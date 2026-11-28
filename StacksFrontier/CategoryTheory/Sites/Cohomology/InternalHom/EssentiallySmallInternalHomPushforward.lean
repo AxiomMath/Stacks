@@ -34,8 +34,6 @@ universe u v w
 
 namespace AlgebraicGeometry.RingedSite
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 
 variable {X Y : RingedSite.{u, v, w}} [EssentiallySmall.{w} X.C] [EssentiallySmall.{w} Y.C]
   [HasWeakSheafify X.J AddCommGrpCat.{w}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]

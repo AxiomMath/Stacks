@@ -99,7 +99,7 @@ public theorem kernelPresentationIdeal_unit_eq_span (B : DividedPowerRing.{u})
   refine sup_eq_left.mpr (Ideal.span_le.mpr ?_)
   rintro y ⟨n, r, r₀, hn, hr, rfl⟩
   have hs1 := sum_unit_eq r (fun _ a ↦ a * g) (by simp)
-  have hrg : r () ∈ B.ideal := hg _ (by rw [← hs1, hr]; exact r₀.2)
+  have hrg : r () ∈ B.ideal := hg _ (by rw [← hs1, hr]; exact r₀.property)
   have key : r.sum (fun t a ↦
       algebraMap (B : Type u) (DividedPowerAlgebra (B : Type u) (Unit →₀ (B : Type u))) a *
         dividedPowerPolynomialVariable (B : Type u) t) -
@@ -129,7 +129,7 @@ public theorem ker_presentation_eq_span_of_regular (B : DividedPowerRing.{u})
     (J : Ideal (B : Type u)) (hJ : B.ideal.map (RingHom.id (B : Type u)) ≤ J)
     (hf : J = B.ideal ⊔ Ideal.span (Set.range (fun _ : Unit ↦ g)))
     (D : DividedPowerEnvelope B (RingHom.id (B : Type u)) J hJ) :
-    RingHom.ker (surjectiveDividedPowerPolynomialMap B Unit J hJ (fun _ ↦ g) hf D).1.toRingHom =
+    RingHom.ker (surjectiveDividedPowerPolynomialMap B Unit J hJ (fun _ ↦ g) hf D).val.toRingHom =
       Ideal.span {dividedPowerPolynomialVariable (B : Type u) (ι := Unit) () -
         algebraMap (B : Type u) (DividedPowerAlgebra (B : Type u) (Unit →₀ (B : Type u))) g} :=
   (ker_surjectiveDividedPowerPolynomialMap B Unit J hJ (fun _ ↦ g) hf D).trans
@@ -148,7 +148,7 @@ public def envelopeEquivQuotientSingleRelation (B : DividedPowerRing.{u})
             g)}) ≃+* (D.object : Type u) :=
   (Ideal.quotEquivOfEq (ker_presentation_eq_span_of_regular B g hg J hJ hf D).symm).trans
     (RingHom.quotientKerEquivOfSurjective
-      (surjectiveDividedPowerPolynomialMap B Unit J hJ (fun _ ↦ g) hf D).2.2.2)
+      (surjectiveDividedPowerPolynomialMap B Unit J hJ (fun _ ↦ g) hf D).property.2.2)
 
 /-! ### Monic relations over a polynomial ring -/
 
@@ -219,7 +219,7 @@ public theorem ker_presentation_pthRootRelation (B : DividedPowerRing.{u}) (p : 
     (D : DividedPowerEnvelope (polynomialDividedPowerRing B)
       (RingHom.id (Polynomial (B : Type u))) J hJ) :
     RingHom.ker (surjectiveDividedPowerPolynomialMap (polynomialDividedPowerRing B) Unit J hJ
-        (fun _ ↦ Polynomial.X ^ p - Polynomial.C lam) hf D).1.toRingHom =
+        (fun _ ↦ Polynomial.X ^ p - Polynomial.C lam) hf D).val.toRingHom =
       Ideal.span {(dividedPowerPolynomialVariable (Polynomial (B : Type u)) (ι := Unit) () -
         algebraMap (Polynomial (B : Type u))
           (DividedPowerAlgebra (Polynomial (B : Type u)) (Unit →₀ Polynomial (B : Type u)))

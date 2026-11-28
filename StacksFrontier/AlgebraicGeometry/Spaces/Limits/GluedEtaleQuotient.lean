@@ -471,8 +471,6 @@ theorem w_baseMap : w ≫ baseMap w hw ι hU hws = yoneda.map ι ≫ qmap w hw �
 
 /-! ### Quasi-separatedness of the quotient -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `inferInstance` search for pullbacks of presheaves on the big fppf site times out
 /-- Pullbacks of presheaves on the big fppf site over `Spec ℤ` (instance search times out
 without this shortcut). -/
 instance hasPullbacks_presheaf_GluedEtaleQuotient :

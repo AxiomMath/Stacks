@@ -343,7 +343,7 @@ public noncomputable def dividedPowerDifferentialsCoordinateEquiv
         (coefficientDividedPowerRing A) W)]
         (W →₀ ↑(setIndexedDividedPowerPolynomialDividedPowerRing
           (coefficientDividedPowerRing A) W)) :=
-  (dividedPowerDifferentialsCoordinateEquivData A W).1
+  (dividedPowerDifferentialsCoordinateEquivData A W).val
 
 /-- **The coordinate equivalence sends `d x_i` to the `i`-th coordinate vector.**  Together with
 `Crystalline.dividedPowerDifferentialsCoordinateEquiv` this is the statement that `Ω¹_{P/A,δ}` is
@@ -356,7 +356,7 @@ public theorem dividedPowerDifferentialsCoordinateEquiv_apply_variable
           (coefficientDividedPowerRing A) W).dividedPowers
         (dividedPowerPolynomialVariable (coefficientDividedPowerRing A) i)) =
       Finsupp.single i 1 :=
-  (dividedPowerDifferentialsCoordinateEquivData A W).2 i
+  (dividedPowerDifferentialsCoordinateEquivData A W).property i
 
 /-- **The basis of `Ω¹_{P/A,δ}` given by the differentials of the variables**, for
 `P = A⟨x_w : w ∈ W⟩` the divided power polynomial algebra on an arbitrary family of variables.

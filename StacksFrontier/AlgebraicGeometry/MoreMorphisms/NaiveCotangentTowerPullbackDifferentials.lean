@@ -315,7 +315,7 @@ theorem crossingStepTwo_hom_apply (U : P.Opens)
       (AlgebraicGeometry.inverseImageStructureMap g)).inv.val.app
       (op ((Opens.map ((ringedSpaceHom i).hom.base)).obj U))) hcompat).symm.trans (hiso _)
   have hspec := (inverseImageDerivation ((ringedSpaceHom i).hom.base)
-    (universalDerivation (AlgebraicGeometry.inverseImageStructureMap g))).2 (op U) t
+    (universalDerivation (AlgebraicGeometry.inverseImageStructureMap g))).property (op U) t
   have hnat := (_root_.SheafOfModules.pullbackPushforwardAdjunction (ringHom i)).unit.naturality
     (pullbackDifferentialsIso ((ringedSpaceHom i).hom.base)
       (AlgebraicGeometry.inverseImageStructureMap g)).inv

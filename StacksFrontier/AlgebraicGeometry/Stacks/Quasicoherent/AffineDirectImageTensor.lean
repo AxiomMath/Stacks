@@ -41,9 +41,6 @@ functors:
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w v₁ u₁ w₁
 
 namespace Stacks.SheafOfModules

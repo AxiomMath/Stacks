@@ -195,7 +195,7 @@ theorem rationalChowCap_one_zero (C : ChowSituation.{u}) {Y : Scheme.{u}} (sY : 
     rationalChowCap C (gysinSystemOfInvertible C) sY ((0 : ℕ) : ℤ)
       (1 ⊗ₜ (1 : TotalChowClass C sY) 0) = 1 := by
   refine rationalChowHomology_linearMap_ext C sY fun n q α => ?_
-  rw [rationalChowCap_of_tmul, one_mul, Module.End.one_apply]
+  rw [rationalChowCap_of_tmul, one_mul, one_apply_eq_self]
   refine of_tmul_eq_of_tmul_of_heq C sY (by simp) q ?_
   refine (chowCohomologyCap_heq_idRule_ofGysinSystem C _ sY _ _ n α).trans ?_
   change (1 : TotalChowClass C sY).op (𝟙 Y) n 0 _ ≍ α
@@ -231,7 +231,7 @@ def capCompatibleSubring :
     simp only [Prod.fst_mul, Prod.snd_mul, h1, h2]
     refine LinearMap.ext fun t => ?_
     simp only [LinearMap.comp_apply, LinearMap.sum_apply, map_sum,
-      Module.End.mul_apply]
+      mul_apply_eq_comp]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [← LinearMap.comp_apply (rationalChowBaseChange k k' sX), hx (p - j), LinearMap.comp_apply,
       ← LinearMap.comp_apply (rationalChowBaseChange k k' sX), hy j, LinearMap.comp_apply]
@@ -361,8 +361,8 @@ theorem chernPairRing_le_capCompatibleSubring :
 /-- The first projection of the ring of pairs, into the ring of Chern classes of `X`. -/
 def chernPairFst : chernPairRing k k' sX E r →+* chernRing (fieldChowSituation k) sX :=
   RingHom.codRestrict ((RingHom.fst _ _).comp (Subring.subtype _)) (chernRing _ sX) fun x => by
-    have hx : x.1 ∈ Subring.comap (RingHom.fst _ _) (chernRing _ sX) := by
-      refine Subring.closure_le.mpr ?_ x.2
+    have hx : x.val ∈ Subring.comap (RingHom.fst _ _) (chernRing _ sX) := by
+      refine Subring.closure_le.mpr ?_ x.property
       rintro _ ⟨i, rfl⟩
       exact Subring.subset_closure (homPart_totalChern_mem_chernSet _ sX E r i)
     exact hx
@@ -372,8 +372,8 @@ def chernPairSnd : chernPairRing k k' sX E r →+*
     chernRing (fieldChowSituation k') (pullback.snd sX (B₀).g) :=
   RingHom.codRestrict ((RingHom.snd _ _).comp (Subring.subtype _)) (chernRing _ _) fun x => by
     have := AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback (pullback.fst sX (B₀).g) E r
-    have hx : x.1 ∈ Subring.comap (RingHom.snd _ _) (chernRing _ (pullback.snd sX (B₀).g)) := by
-      refine Subring.closure_le.mpr ?_ x.2
+    have hx : x.val ∈ Subring.comap (RingHom.snd _ _) (chernRing _ (pullback.snd sX (B₀).g)) := by
+      refine Subring.closure_le.mpr ?_ x.property
       rintro _ ⟨i, rfl⟩
       exact Subring.subset_closure (homPart_totalChern_mem_chernSet _ _ _ r i)
     exact hx
@@ -405,7 +405,7 @@ theorem capCompatible_powerSumTotal (p : ℕ) :
           p := by
       rw [map_powerSumEval]
       rfl
-    have hmem := chernPairRing_le_capCompatibleSubring k k' sX E r (powerSumEval a p).2
+    have hmem := chernPairRing_le_capCompatibleSubring k k' sX E r (powerSumEval a p).property
     simp only [powerSumTotal, ite_eq_right hp, ← h1, ← h2]
     exact hmem
 
@@ -471,7 +471,7 @@ include hU in
 nonempty. -/
 theorem finite_nonempty_of_isClopenDecomposition [CompactSpace X] :
     {i | (U i : Set X).Nonempty}.Finite :=
-  (Stacks.Topology.locallyFinite_of_disjoint_open_cover _ (fun i ↦ (U i).2) hU.exists_mem
+  (Stacks.Topology.locallyFinite_of_disjoint_open_cover _ (fun i ↦ (U i).is_open') hU.exists_mem
     fun _ _ hij ↦ TopologicalSpace.Opens.coe_disjoint.2
       (hU.disjoint _ _ hij)).finite_nonempty_of_compact
 
@@ -500,7 +500,7 @@ theorem sum_properChowPushforward_chowGroupRestrict (S : Finset I)
       exact chowGroupRestrict_properChowPushforward_opens_of_disjoint _ _ _ _
         (hU.disjoint j i hj) _ _ _
     · exact fun h ↦ (h (hS i hi)).elim
-  · have : IsEmpty (U i).toScheme := ⟨fun y ↦ hi ⟨y.1, y.2⟩⟩
+  · have : IsEmpty (U i).toScheme := ⟨fun y ↦ hi ⟨y.val, y.property⟩⟩
     have := subsingleton_chowGroup_of_isEmpty C ((U i).ι ≫ sX) m
     exact Subsingleton.elim _ _
 
@@ -911,7 +911,7 @@ theorem codimensionToRationalChow_eq_sum [CompactSpace Z] (i : ℕ) (S : Finset 
   refine Finset.sum_subset hS fun d _ hd => ?_
   have := (isClopenDecomposition_dimPart sZ).isProper_ι d
   have : IsEmpty (dimPart sZ d).toScheme :=
-    ⟨fun y ↦ hd ((mem_nonemptyDimParts K sZ).2 ⟨y.1, y.2⟩)⟩
+    ⟨fun y ↦ hd ((mem_nonemptyDimParts K sZ).2 ⟨y.val, y.property⟩)⟩
   have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation K) (partBase sZ d)
     ((d : ℤ) - i)
   rw [← properChowPushforward_dimPart_eq_chowCodimTotal, Subsingleton.elim (α d) 0, map_zero,

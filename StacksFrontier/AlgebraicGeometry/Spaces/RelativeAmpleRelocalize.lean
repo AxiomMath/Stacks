@@ -78,8 +78,8 @@ theorem relativelyRepresentable_of_relocalize {X Y : (BigFppfOver B W hW)ᵒᵖ 
 /-- Relative ampleness over `S` of the extended morphism gives relative ampleness over `W` of the
 module read over `W`. -/
 theorem isRelativelyAmple_of_isRelativelyAmple_relocalize {X Y : AlgebraicSpaces B W hW}
-    {f : X ⟶ Y} {M : Modules.{u, u} B S hS (relocalizeSpace B hW hS h X).1
-      (relocalizeSpace B hW hS h X).2}
+    {f : X ⟶ Y} {M : Modules.{u, u} B S hS (relocalizeSpace B hW hS h X).obj
+      (relocalizeSpace B hW hS h X).property}
     (hamp : IsRelativelyAmple B S hS (relocalizeSpaceMap h f) M) :
     IsRelativelyAmple B W hW f ((moduleDerelocalize B W S hW hS h X).obj M) := by
   refine ⟨relativelyRepresentable_of_relocalize h hamp.1, fun T U g p q hsq => ?_⟩
@@ -95,12 +95,12 @@ theorem isRelativelyAmple_of_isRelativelyAmple_relocalize {X Y : AlgebraicSpaces
 /-- Relative ampleness over `W` of an invertible module read over `W` gives relative ampleness over
 `S` of the extended morphism. -/
 theorem isRelativelyAmple_relocalize_of_isRelativelyAmple {X Y : AlgebraicSpaces B W hW}
-    {f : X ⟶ Y} {M : Modules.{u, u} B S hS (relocalizeSpace B hW hS h X).1
-      (relocalizeSpace B hW hS h X).2}
+    {f : X ⟶ Y} {M : Modules.{u, u} B S hS (relocalizeSpace B hW hS h X).obj
+      (relocalizeSpace B hW hS h X).property}
     (hM : Stacks.SheafOfModules.IsInvertible
-      (structurePresheaf B S hS (relocalizeSpace B hW hS h X).1)
+      (structurePresheaf B S hS (relocalizeSpace B hW hS h X).obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-        (relocalizeSpace B hW hS h X).1 (relocalizeSpace B hW hS h X).2).O)).property M)
+        (relocalizeSpace B hW hS h X).obj (relocalizeSpace B hW hS h X).property).O)).property M)
     (hamp : IsRelativelyAmple B W hW f ((moduleDerelocalize B W S hW hS h X).obj M)) :
     IsRelativelyAmple B S hS (relocalizeSpaceMap h f) M := by
   refine ⟨relativelyRepresentable_relocalize h hamp.1, fun T' U' g' p' q' hsq => ?_⟩
@@ -159,12 +159,12 @@ theorem isRelativelyAmple_relocalize_of_isRelativelyAmple {X Y : AlgebraicSpaces
 the module `M` read over `W` is ample relative to `f` exactly when `M` is ample relative to
 `Λ f`. -/
 theorem isRelativelyAmple_moduleDerelocalize_iff {X Y : AlgebraicSpaces B W hW}
-    (f : X ⟶ Y) (M : Modules.{u, u} B S hS (relocalizeSpace B hW hS h X).1
-      (relocalizeSpace B hW hS h X).2)
+    (f : X ⟶ Y) (M : Modules.{u, u} B S hS (relocalizeSpace B hW hS h X).obj
+      (relocalizeSpace B hW hS h X).property)
     (hM : Stacks.SheafOfModules.IsInvertible
-      (structurePresheaf B S hS (relocalizeSpace B hW hS h X).1)
+      (structurePresheaf B S hS (relocalizeSpace B hW hS h X).obj)
       ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-        (relocalizeSpace B hW hS h X).1 (relocalizeSpace B hW hS h X).2).O)).property M) :
+        (relocalizeSpace B hW hS h X).obj (relocalizeSpace B hW hS h X).property).O)).property M) :
     IsRelativelyAmple B W hW f ((moduleDerelocalize B W S hW hS h X).obj M) ↔
       IsRelativelyAmple B S hS (relocalizeSpaceMap h f) M :=
   ⟨isRelativelyAmple_relocalize_of_isRelativelyAmple h hM,

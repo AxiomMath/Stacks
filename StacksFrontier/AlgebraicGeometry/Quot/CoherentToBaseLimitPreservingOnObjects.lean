@@ -72,8 +72,8 @@ theorem isLimitPreservingOnObjects_coherentToBaseCFG (D : CoherentSituation B S 
   obtain ⟨L, ⟨⟨⟩⟩, g⟩ := y
   change L = incl.obj (E.obj i) at hy
   subst hy
-  let A₀ : CoherentObject D := x.1
-  have hA₀ : A₀.T.left = (incl.mapCone c).pt := x.2
+  let A₀ : CoherentObject D := x.val
+  have hA₀ : A₀.T.left = (incl.mapCone c).pt := x.property
   let γ₀ : A₀.T ⟶ CostructuredArrow.mk g := γ.down
   have hγl : γ₀.left = eqToHom hA₀ ≫ incl.map (c.π.app i) := by
     have : q.IsHomLift (incl.map (c.π.app i)) γ := hγ.toIsHomLift
@@ -131,7 +131,7 @@ theorem isLimitPreservingOnObjects_coherentToBaseCFG (D : CoherentSituation B S 
       (coherentToBaseFunctor D.categoryData).map (𝟙 A₀) ≫ γ := by
     refine ULift.ext (CostructuredArrow.hom_ext _ _ ?_)
     change (cT.π.app j ≫ γ'.down).left =
-      ((Equiv.cast (D.categoryData.hom_type A₀ A₀) (𝟙 A₀)).base ≫ γ₀).left
+      ((D.categoryData.homEquiv (A := A₀) (A' := A₀) (𝟙 A₀)).base ≫ γ₀).left
     rw [D.categoryData.identity A₀]
     change (eqToHom hA₀ ≫ incl.map (c.π.app j.left)) ≫ incl.map (E.map j.hom) =
       (𝟙 A₀.T ≫ γ₀).left

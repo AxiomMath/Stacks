@@ -324,10 +324,6 @@ private theorem isIso_pullback_snd_of_isLocallySurjective {C : Type*} [Category 
       (ha.trans (NatTrans.naturality_apply g.hom l.op c).symm)
     exact ⟨b, hb₂⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasLimit (cospan _ _)` and `IsIso` of sheaves on the big fppf site
-set_option maxHeartbeats 1000000 in
--- elaborating the pullbacks of sheaves on the big fppf site times out at the default limit
 /-- **Stacks 0ENU.** The morphism `X ⟶ 𝔸¹_k` descended from `(x, y) ↦ x + y` is an isomorphism
 over `𝔸¹_k ∖ {0}`: its base change along the inclusion of the punctured affine line is an
 isomorphism. No hypothesis on the field is needed. -/

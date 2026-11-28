@@ -45,7 +45,7 @@ theorem TensorProduct.exists_smul_mem_range_includeRight (R B : Type*) [CommRing
   induction t using TensorProduct.inductionOn with
   | tmul a b =>
     obtain ⟨⟨r, t⟩, ht⟩ := IsLocalization.surj (nonZeroDivisors R) a
-    refine ⟨t, nonZeroDivisors.ne_zero t.2, r • b, ?_⟩
+    refine ⟨t, nonZeroDivisors.ne_zero t.property, r • b, ?_⟩
     change (1 : FractionRing R) ⊗ₜ[R] (r • b) = (t : R) • (a ⊗ₜ[R] b)
     rw [TensorProduct.smul_tmul', _root_.Algebra.smul_def (t : R) a, mul_comm, ht,
       Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
@@ -160,7 +160,7 @@ theorem exists_span_points_of_not_isIntegral {R B k : Type u} [CommRing R]
   obtain ⟨q, hq⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp hM
   have hle : Algebra.adjoin R (Set.range (j ∘ y)) ≤ (⊥ : Subalgebra R k).comap (ρ' (c m)) :=
     Algebra.adjoin_le (by rintro _ ⟨i, rfl⟩; exact ⟨c m, (hρ' _ i).symm⟩)
-  choose r hr using fun i => hle (q i).2
+  choose r hr using fun i => hle (q i).property
   refine ⟨M, (Submodule.mem_span_range_iff_exists_fun _).mpr ⟨r, ?_⟩⟩
   have h1 := congrArg (ρ' (c m)) hq
   simp only [map_sum, map_smul, Subalgebra.smul_def, smul_eq_mul, map_mul] at h1

@@ -175,7 +175,7 @@ theorem exists_pow_basis_lift [IsNoetherianRing A] (I : Ideal A) [I.IsMaximal] (
   have hmks : ∀ w : Fin (Module.finrank (A ⧸ I) V) → ↥(I ^ j),
       ∑ i, (Submodule.Quotient.mk (w i) : V) = Submodule.Quotient.mk (∑ i, w i) :=
     fun w => (map_sum (Submodule.mkQ _) w _).symm
-  refine ⟨Module.finrank (A ⧸ I) V, fun i => x i, fun i => (x i).2, ?_, ?_⟩
+  refine ⟨Module.finrank (A ⧸ I) V, fun i => x i, fun i => (x i).property, ?_, ?_⟩
   · intro z hz
     choose c hc using fun i => Ideal.Quotient.mk_surjective (bV.repr
       (Submodule.Quotient.mk ⟨z, hz⟩) i)

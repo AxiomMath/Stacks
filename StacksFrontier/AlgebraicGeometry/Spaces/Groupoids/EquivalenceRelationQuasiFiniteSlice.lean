@@ -774,7 +774,7 @@ public theorem exists_slice_locallyQuasiFinite
   let I : Type u := {x : H.groupoid.objects.left //
     AlgebraicGeometry.IsFiniteTypePoint x}
   have hLocalSlice (i : I) :=
-    exists_affine_slice_reach H.groupoid i.1 i.2 hCMsource hCMtarget
+    exists_affine_slice_reach H.groupoid i.val i.property hCMsource hCMtarget
   choose Ui gi ui hui hAffine hImm hLfp hSlice using hLocalSlice
   have hUiSize (i : I) : (Ui i).left.size ≤ H.groupoid.objects.left.size := by
     have : IsImmersion (gi i).left := hImm i
@@ -794,7 +794,7 @@ public theorem exists_slice_locallyQuasiFinite
     rw [hsize]
     exact hU0size
   have hXsize : B.Contains X :=
-    coproduct_small_of_bounded_by_base B hXbase (fun i : I => i.1)
+    coproduct_small_of_bounded_by_base B hXbase (fun i : I => i.val)
       (fun i j hij => Subtype.ext hij) (fun i => (Ui i).left) hUiSize
   let UsiteBase : B.Schemes := B.obj hXsize
   let pS' : B.inclusion.obj UsiteBase ⟶ B.inclusion.obj (B.obj hS) := pS

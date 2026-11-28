@@ -173,15 +173,15 @@ abbrev DegreeCoverIndex : Type u := {p : Opens X × ℤ // ∃ i, V i = p.1 ∧ 
 
 /-- The family of opens indexed by `DegreeCoverIndex V ℓ` covers `X` when `V` does. -/
 theorem iSup_degreeCoverIndex (hV : ⨆ i, V i = ⊤) :
-    ⨆ p : DegreeCoverIndex V ℓ, p.1.1 = ⊤ := by
+    ⨆ p : DegreeCoverIndex V ℓ, p.val.1 = ⊤ := by
   rw [eq_top_iff, ← hV]
   exact iSup_le fun i => le_iSup_of_le (⟨(V i, ℓ i), i, rfl, rfl⟩ : DegreeCoverIndex V ℓ) le_rfl
 
 /-- The local datum of the degree projection: over the member `p` of the cover it is the
 identity if the degree of `p` satisfies `P`, and zero otherwise. -/
 def degreeProjLocal (M : _root_.SheafOfModules.{u} R) (P : ℤ → Prop) [DecidablePred P]
-    (p : DegreeCoverIndex V ℓ) : TopCat.Sheaf.LocalModuleHom M.val M.val p.1.1 where
-  app W _ := if P p.1.2 then 𝟙 _ else 0
+    (p : DegreeCoverIndex V ℓ) : TopCat.Sheaf.LocalModuleHom M.val M.val p.val.1 where
+  app W _ := if P p.val.2 then 𝟙 _ else 0
   naturality := by
     intro W W' hW hW' s
     split_ifs
@@ -194,7 +194,7 @@ the overlap of two members of different degrees. -/
 theorem degreeProjLocal_app_eq {M : _root_.SheafOfModules.{u} R}
     (hM : ∀ i j, ℓ i ≠ ℓ j → IsZero ((_root_.SheafOfModules.overFunctor R (V i ⊓ V j)).obj M))
     (P : ℤ → Prop) [DecidablePred P] (p q : DegreeCoverIndex V ℓ) (W : Opens X)
-    (hp : W ≤ p.1.1) (hq : W ≤ q.1.1) :
+    (hp : W ≤ p.val.1) (hq : W ≤ q.val.1) :
     (degreeProjLocal V ℓ M P p).app W hp = (degreeProjLocal V ℓ M P q).app W hq := by
   obtain ⟨⟨U, a⟩, i, hi, ha⟩ := p
   obtain ⟨⟨U', b⟩, j, hj, hb⟩ := q

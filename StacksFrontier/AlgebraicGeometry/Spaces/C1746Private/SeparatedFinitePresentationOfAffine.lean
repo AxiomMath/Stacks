@@ -58,8 +58,6 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 local notation "𝒯" => BigFppfOver.toScheme B S hS
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_SeparatedFinitePresentationOfAffine :
@@ -92,11 +90,11 @@ theorem exists_isPullback_of_isAffine {Q : MorphismProperty Scheme.{u}}
       IsPullback s (yoneda.map P) a ξ ∧ Q ((𝒯).map P) := by
   classical
   let Vi : ((𝒯).obj V).affineOpens → BigFppfOver B S hS :=
-    fun W => BigFppfOver.opensRestrictObj B S hS V W.1
+    fun W => BigFppfOver.opensRestrictObj B S hS V W.val
   let ui : ∀ W : ((𝒯).obj V).affineOpens, Vi W ⟶ V :=
-    fun W => BigFppfOver.opensRestrictHom B S hS V W.1
+    fun W => BigFppfOver.opensRestrictHom B S hS V W.val
   choose Z s q hpb hprop using
-    fun W : ((𝒯).obj V).affineOpens => h (Vi W) (yoneda.map (ui W) ≫ ξ) W.2
+    fun W : ((𝒯).obj V).affineOpens => h (Vi W) (yoneda.map (ui W) ≫ ξ) W.property
   let t : ∀ W : ((𝒯).obj V).affineOpens, yoneda.obj (Z W) ⟶ pullback ξ a := fun W =>
     pullback.lift (yoneda.map (q W) ≫ yoneda.map (ui W)) (s W) (by
       rw [Category.assoc]
@@ -114,7 +112,7 @@ theorem exists_isPullback_of_isAffine {Q : MorphismProperty Scheme.{u}}
     Presheaf.isSheaf_pullback _ ξ a (BigFppfOver.isSheaf_yoneda_obj B S hS V) hF hG
   obtain ⟨Y, e, P, he, hP⟩ := exists_representing_over_of_openCover_of_size_le B S hS hQ hFV
     (pullback.fst ξ a) (V := Vi) (W := Z) (u := ui) (p := q) (q := t)
-    (fun W => inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion W.1.ι))
+    (fun W => inferInstanceAs (_root_.AlgebraicGeometry.IsOpenImmersion W.val.ι))
     (fun y => by
       obtain ⟨W, hW, hyW, -⟩ :=
         exists_isAffineOpen_mem_and_subset (U := ⊤) (x := y) (by trivial)
@@ -122,10 +120,10 @@ theorem exists_isPullback_of_isAffine {Q : MorphismProperty Scheme.{u}}
     hpbW hprop (μ := ((𝒯).obj V).size) V.left.property
     (fun (W : ((𝒯).obj V).affineOpens) => by
       obtain ⟨h₁, h₂⟩ := hQft _ (hprop W)
-      have hW : _root_.AlgebraicGeometry.IsOpenImmersion (W.1 : ((𝒯).obj V).Opens).ι :=
+      have hW : _root_.AlgebraicGeometry.IsOpenImmersion (W.val : ((𝒯).obj V).Opens).ι :=
         inferInstance
       exact (Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact ((𝒯).map (q W))).trans
-        (@Scheme.size_le_of_isOpenImmersion _ _ (W.1 : ((𝒯).obj V).Opens).ι hW))
+        (@Scheme.size_le_of_isOpenImmersion _ _ (W.val : ((𝒯).obj V).Opens).ι hW))
   refine ⟨Y, e.inv ≫ pullback.snd ξ a, P, ?_, hP⟩
   have hc : CommSq (yoneda.map P) (e.inv ≫ pullback.snd ξ a) ξ a :=
     ⟨by rw [← he, Category.assoc, Category.assoc, pullback.condition]⟩

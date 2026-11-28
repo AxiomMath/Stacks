@@ -34,7 +34,7 @@ This module is a helper and carries no `@[stacks]` attribute.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf MonoidalCategory
-open AlgebraicGeometry (RingedTopos)
+open AlgebraicGeometry (RingedSite)
 open scoped CategoryTheory.Prod
 
 universe v u v' u' w w'
@@ -204,13 +204,30 @@ theorem pairing_comp_chain {𝒟 : Type*} [Category* 𝒟] [HasBinaryProducts �
   simp only [← Category.assoc, prod.map_map, hpe, Category.id_comp, prod.map_id_id,
     Category.comp_id]
 
+/-- **A pairing followed by a transpose, cancelled by a triangle identity.** Let `T₀` be a
+pairing out of `W₁ × Φ B` and `M` a morphism out of its target which factors as `x ≫ Φ m`. If
+`T₀ ≫ x` is `Φ` of a pairing `T` of `A` and `B'`, precomposed with `p × q`, if `T ≫ m` is a pairing
+`T'` of `A` and `B` precomposed with `𝟙 × e`, and if `q ≫ Φ e = 𝟙`, then `T₀ ≫ M` is `Φ T'`
+precomposed with `p × 𝟙`. The factors `Φ m` and `Φ e` are taken through equations `y = Φ m` and
+`r = Φ e`, so that `y` and `r` may be given in another spelling. -/
+theorem pairing_comp_eq_of_triangle {A B B' N N' : 𝒞} {W₁ M₀ : 𝒟} {T₀ : W₁ ⨯ Φ.obj B ⟶ M₀}
+    {M : M₀ ⟶ Φ.obj N'} {x : M₀ ⟶ Φ.obj N} {y : Φ.obj N ⟶ Φ.obj N'} {p : W₁ ⟶ Φ.obj A}
+    {q : Φ.obj B ⟶ Φ.obj B'} {r : Φ.obj B' ⟶ Φ.obj B} {e : B' ⟶ B} {T : A ⨯ B' ⟶ N}
+    {m : N ⟶ N'} {T' : A ⨯ B ⟶ N'} (htri : q ≫ r = 𝟙 (Φ.obj B)) (hr : r = Φ.map e)
+    (hM : M = x ≫ y) (hy : y = Φ.map m)
+    (hU : T₀ ≫ x = prod.map p q ≫ (PreservesLimitPair.iso Φ A B').inv ≫ Φ.map T)
+    (hR : T ≫ m = prod.map (𝟙 A) e ≫ T') :
+    T₀ ≫ M = prod.map p (𝟙 (Φ.obj B)) ≫ (PreservesLimitPair.iso Φ A B).inv ≫ Φ.map T' := by
+  rw [hM, hy, ← Category.assoc, hU,
+    prodMap_comp_preservesLimitPair_iso_inv_comp_map_comp Φ p q e T m T' hR, ← hr, htri]
+
 end Products
 
 section ProjectionFormula
 
 open Stacks.Sheaves.RingedToposModules
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -251,9 +268,42 @@ theorem tensorSectionPairing_comp_unit_comp_pullbackTensorIso
   exact congrArg _ ((pairingApp_tensorSectionPairing F _ U a b).trans
     (Tensor.sheafificationForgetAdjunction_unit_app_app_apply _ _ U _).symm)
 
+/-- The underlying morphism of sheaves of sets of the projection-formula map
+`F ⊗ f_*G ⟶ f_*(f^*F ⊗ G)` is that of the adjoint transpose of the comparison
+`f^*(F ⊗ f_*G) ≅ f^*F ⊗ f^*f_*G`, followed by that of `f_*` of `𝟙 ⊗ ε`, `ε` being the counit
+of `f^* ⊣ f_*` at `G`. -/
+theorem moduleSheafFunctor_map_pushforwardTensorMap
+    (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))
+    (G : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)) :
+    (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map (pushforwardTensorMap f F G) =
+      (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+          ((pullbackAdjPushforwardModules f).unit.app
+              (((Functor.uncurry.obj (Tensor.sheafTensor Y.O))).obj
+                (F, (pushforwardModules f).obj G)) ≫
+            (pushforwardModules f).map ((pullbackTensorIso f).hom.app
+              (F, (pushforwardModules f).obj G))) ≫
+        (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map ((pushforwardModules f).map
+          (((Tensor.sheafTensor X.O).obj ((f.pullbackModules).obj F)).map
+            ((pullbackAdjPushforwardModules f).counit.app G))) := by
+  have hB : ((Functor.uncurry.obj (Tensor.sheafTensor X.O))).map
+      (𝟙 ((f.pullbackModules).obj F) ×ₘ (pullbackAdjPushforwardModules f).counit.app G) =
+      ((Tensor.sheafTensor X.O).obj ((f.pullbackModules).obj F)).map
+        ((pullbackAdjPushforwardModules f).counit.app G) :=
+    (NatTrans.congr_app ((Tensor.sheafTensor X.O).map_id _) _ =≫ _).trans
+      (Category.id_comp (((Tensor.sheafTensor X.O).obj _).map _))
+  rw [pushforwardTensorMap_eq, Stacks.ProjectionFormula.adjunctionTensorMapSnd,
+    Adjunction.homEquiv_unit, hB, CategoryTheory.Functor.map_comp (pushforwardModules f),
+    ← Category.assoc, CategoryTheory.Functor.map_comp (moduleSheafFunctor _)]
+
 /-- **The pairing of the projection-formula map** `F ⊗ f_*G ⟶ f_*(f^*F ⊗ G)`: two local
 sections are paired by `f_*` of the universal pairing of `f^*F` and `G`, applied to the unit
-image of the first and to the second. -/
+image of the first and to the second.
+
+The underlying morphism of the map is that of the transpose of the comparison of Tag 03EL followed
+by `f_*` of `𝟙 ⊗ ε` (`moduleSheafFunctor_map_pushforwardTensorMap`); the first is computed on
+pairings by `tensorSectionPairing_comp_unit_comp_pullbackTensorIso`, the counit passes through the
+universal pairing by `tensorSectionPairing_comp_map_right`, and the triangle identity of
+`f^* ⊣ f_*` cancels it against the unit, which is `pairing_comp_eq_of_triangle`. -/
 theorem tensorSectionPairing_comp_pushforwardTensorMap
     (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))
     (G : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)) :
@@ -264,30 +314,17 @@ theorem tensorSectionPairing_comp_pushforwardTensorMap
         (PreservesLimitPair.iso f.toToposHom.pushforward
           (moduleSheaf (Tensor.ringSheaf X.O) ((f.pullbackModules).obj F))
           (moduleSheaf (Tensor.ringSheaf X.O) G)).inv ≫
-        f.toToposHom.pushforward.map (tensorSectionPairing ((f.pullbackModules).obj F) G) := by
-  have hB : ((Functor.uncurry.obj (Tensor.sheafTensor X.O))).map
-      (𝟙 ((f.pullbackModules).obj F) ×ₘ (pullbackAdjPushforwardModules f).counit.app G) =
-      ((Tensor.sheafTensor X.O).obj ((f.pullbackModules).obj F)).map
-        ((pullbackAdjPushforwardModules f).counit.app G) :=
-    (NatTrans.congr_app ((Tensor.sheafTensor X.O).map_id _) _ =≫ _).trans
-      (Category.id_comp (((Tensor.sheafTensor X.O).obj _).map _))
-  have hR := tensorSectionPairing_comp_map_right (A := (f.pullbackModules).obj F)
-    ((pullbackAdjPushforwardModules f).counit.app G)
-  have htri := congrArg (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
-    ((pullbackAdjPushforwardModules f).right_triangle_components G)
-  rw [CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_id] at htri
-  rw [pushforwardTensorMap_eq, Stacks.ProjectionFormula.adjunctionTensorMapSnd,
-    Adjunction.homEquiv_unit, hB, CategoryTheory.Functor.map_comp (pushforwardModules f),
-    ← Category.assoc, CategoryTheory.Functor.map_comp (moduleSheafFunctor _), ← Category.assoc,
-    tensorSectionPairing_comp_unit_comp_pullbackTensorIso]
-  have hpf : ∀ {M M' : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O)} (m : M ⟶ M'),
-      (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map ((pushforwardModules f).map m) =
-        f.toToposHom.pushforward.map ((moduleSheafFunctor (Tensor.ringSheaf X.O)).map m) :=
-    fun _ => Sheaf.hom_ext_sections fun _ _ => rfl
-  rw [hpf] at htri
-  rw [hpf]
-  refine (prodMap_comp_preservesLimitPair_iso_inv_comp_map_comp _ _ _ _ _ _ _ hR).trans ?_
-  exact congrArg (fun z => prod.map _ z ≫ _) htri
+        f.toToposHom.pushforward.map (tensorSectionPairing ((f.pullbackModules).obj F) G) :=
+  pairing_comp_eq_of_triangle f.toToposHom.pushforward
+    (((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map_comp _ _).symm.trans
+      ((congrArg (moduleSheafFunctor (Tensor.ringSheaf Y.O)).map
+        ((pullbackAdjPushforwardModules f).right_triangle_components G)).trans
+          ((moduleSheafFunctor (Tensor.ringSheaf Y.O)).map_id _)))
+    (moduleSheafFunctor_map_pushforwardModules_map f _)
+    (moduleSheafFunctor_map_pushforwardTensorMap f F G)
+    (moduleSheafFunctor_map_pushforwardModules_map f _)
+    (tensorSectionPairing_comp_unit_comp_pullbackTensorIso f F G)
+    (tensorSectionPairing_comp_map_right ((pullbackAdjPushforwardModules f).counit.app G))
 
 end ProjectionFormula
 
@@ -297,7 +334,7 @@ namespace Deformation.ToposThickening
 
 open Stacks.SheafOfModules Stacks.Sheaves.ToposPushforward
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]

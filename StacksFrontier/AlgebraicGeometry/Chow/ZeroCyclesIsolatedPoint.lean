@@ -198,9 +198,9 @@ theorem isReduced_opens_singleton_subscheme (a : I.subscheme)
   have hfield := I.isField_stalk_subscheme_of_stalk_eq_maximalIdeal a h
   have : ∀ z : U.toScheme, _root_.IsReduced ↑(U.toScheme.presheaf.stalk z) := by
     intro z
-    have hz : z.1 = a := hU z.1 z.2
-    let : Field ↑(I.subscheme.presheaf.stalk z.1) :=
-      (show IsField ↑(I.subscheme.presheaf.stalk z.1) by rwa [hz]).toField
+    have hz : z.val = a := hU z.val z.property
+    let : Field ↑(I.subscheme.presheaf.stalk z.val) :=
+      (show IsField ↑(I.subscheme.presheaf.stalk z.val) by rwa [hz]).toField
     exact isReduced_of_injective ((U.stalkIso z).hom.hom)
       (ConcreteCategory.bijective_of_isIso (U.stalkIso z).hom).1
   exact isReduced_of_isReduced_stalk U.toScheme

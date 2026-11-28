@@ -179,7 +179,7 @@ theorem diag_preimage_chartOpen :
     simp only [pullback.lift_fst, Scheme.Hom.comp_apply] at h
     change U.ι _ = x at h
     rw [← h]
-    exact ((pullback.fst (chartMap hUV) (chartMap hUV)) p).2
+    exact ((pullback.fst (chartMap hUV) (chartMap hUV)) p).property
   · intro hx
     exact ⟨chartDiagonal hUV ⟨x, hx⟩, congrArg (fun k : U.toScheme ⟶ pullback f f => k ⟨x, hx⟩)
       (chartDiagonal_comp_chartSquareι hUV)⟩

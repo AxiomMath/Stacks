@@ -155,9 +155,9 @@ theorem fppfTopology_changeBaseFiberedInGroupoids (B : BigFppfSite.{u}) (S S' : 
     (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (BigFppfOver B S hS)) :
     fppfTopology B S' hS' (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳) =
       fppfTopology B S hS 𝒳 := by
-  let _ : 𝒳.val.p.IsFibered := 𝒳.2.isFibered
+  let _ : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
   let _ : (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p.IsFibered :=
-    (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).2.isFibered
+    (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).property.isFibered
   change (changeBaseFiberedInGroupoids B S S' hS hS' g 𝒳).val.p.inheritedTopology
       (B.topology.over (B.obj hS')) = 𝒳.val.p.inheritedTopology (B.topology.over (B.obj hS))
   rw [← Functor.inheritedTopology_comp_overForget' (B.obj hS') _ B.topology,

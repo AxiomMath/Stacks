@@ -104,13 +104,13 @@ on every stratum of a single constructible stratification of a given affine open
 public theorem exists_stratification_isFiniteLocallyConstant
     (F : I ⥤ Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
     (hF : ∀ i, IsConstructibleSetSheaf B X (F.obj i)) (U : X.obj.affineOpens) :
-    ∃ r : ConstructibleStratification B X U.1, ∀ (k : Fin r.n) (i : I),
+    ∃ r : ConstructibleStratification B X U.val, ∀ (k : Fin r.n) (i : I),
       IsFiniteLocallyConstant
         (SmallEtale.topology B (r.piece k).obj (r.piece k).property)
         ((smallEtaleSetPullback B (r.inclusion k)).obj (F.obj i)) := by
   classical
   choose s hs using fun i => hF i U
-  exact ⟨ConstructibleStratification.refineFinite s (ConstructibleStratification.single B X U.1),
+  exact ⟨ConstructibleStratification.refineFinite s (ConstructibleStratification.single B X U.val),
     fun k i => ConstructibleStratification.isFiniteLocallyConstant_of_refines _ (F.obj i) (hs i)
       (ConstructibleStratification.refineFinite_refines s _ i) k⟩
 

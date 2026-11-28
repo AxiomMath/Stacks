@@ -131,12 +131,13 @@ degree, an arrow into its object of the family from another one, and a section o
 perfect complex over the slice object that arrow defines. -/
 def Idx : Type t :=
   Σ (m : ℤ) (i j : ι) (a : {a : c j ⟶ c i // A.S m i a}) (d : ℤ) (l : ι) (h : c l ⟶ c j),
-    A.Sec m i j a.1 a.2 d l h
+    A.Sec m i j a.val a.property d l h
 
 /-- The generator attached to an index: the image of the section under the approximation. -/
 def gen : A.Idx → GenType c K
   | ⟨m, i, j, a, d, l, h, p⟩ =>
-    ⟨d, l, ((A.α m i j a.1 a.2).f d).val.app (op (Over.mk (h ≫ A.g m i j a.1 a.2))) p⟩
+    ⟨d, l, ((A.α m i j a.val a.property).f d).val.app
+        (op (Over.mk (h ≫ A.g m i j a.val a.property))) p⟩
 
 /-- **The generators of a dense choice of approximations.** -/
 def gens : Gens c K := Set.range A.gen
@@ -152,7 +153,7 @@ theorem mk_gens_le {ν : Cardinal.{t}} (hν : ℵ₀ ≤ ν) (hι : #ι ≤ ν)
     (fun j => mk_sigma_le_of_le hν ((Cardinal.mk_subtype_le _).trans (hHom j i))
       (fun a => mk_sigma_int_le hν (fun d => mk_sigma_le_of_le hν hι
         (fun l => mk_sigma_le_of_le hν (hHom l j) (fun h =>
-          mk_sections_le_of_isStrictlyPerfect (A.hP m i j a.1 a.2) d _ hν (hO l))))))))
+          mk_sections_le_of_isStrictlyPerfect (A.hP m i j a.val a.property) d _ hν (hO l))))))))
 
 variable [hc : (inducedFunctor c).IsCoverDense X.J]
 

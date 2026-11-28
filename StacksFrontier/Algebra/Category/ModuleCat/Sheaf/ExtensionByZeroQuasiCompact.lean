@@ -122,7 +122,7 @@ variable {C : Type u₁} [Category.{v₁} C] {J : GrothendieckTopology C} {R : S
 theorem isSeparated_presheaf (N : SheafOfModules.{t} R) :
     Presieve.IsSeparated J (N.val.presheaf ⋙ forget AddCommGrpCat.{t}) :=
   ((isSheaf_iff_isSheaf_of_type ..).1
-    ((sheafCompose J (forget AddCommGrpCat.{t})).obj ⟨_, N.isSheaf⟩).2).isSeparated
+    ((sheafCompose J (forget AddCommGrpCat.{t})).obj ⟨_, N.isSheaf⟩).property).isSeparated
 
 /-- **Two sections of a sheaf of modules which agree after restriction along the members of a
 covering family agree.** -/
@@ -185,7 +185,7 @@ theorem exists_finite_epi_sigmaDesc_extensionByZeroUnitMap {U : C}
     (hU : J.IsQuasiCompactObject U) (𝒰 : PreZeroHypercover.{max u₁ v₁} U)
     (h𝒰 : 𝒰.sieve₀ ∈ J U) :
     ∃ T : Set 𝒰.I₀, T.Finite ∧
-      Epi (Sigma.desc fun i : T => extensionByZeroUnitMap.{u₁, v₁, w, t} R (𝒰.f i.1)) := by
+      Epi (Sigma.desc fun i : T => extensionByZeroUnitMap.{u₁, v₁, w, t} R (𝒰.f i.val)) := by
   obtain ⟨T, hTfin, hTcov⟩ :=
     QuasiCompact.exists_finite_restrictIndex_sieve₀_mem hU 𝒰 h𝒰
   exact ⟨T, hTfin,

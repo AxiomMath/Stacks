@@ -120,7 +120,7 @@ theorem freeAtPointOfRank_strictTransformSheaf {X S : Scheme.{u}} (f : X ⟶ S) 
       Set.range W.ι.base := by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨v, rfl⟩
-    exact v.2
+    exact v.property
   set m : V₀.toScheme ⟶ W.toScheme :=
     IsOpenImmersion.lift W.ι (V₀.ι ≫ pullback.fst f (blowUpToBase I)) hrange with hm
   have hmfac : m ≫ W.ι = V₀.ι ≫ pullback.fst f (blowUpToBase I) :=

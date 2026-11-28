@@ -227,7 +227,7 @@ theorem isDualityPerfect_extensionByZeroOfRestriction_unitSheaf_of_curve (hℓ :
       exact (Set.ext_iff.1 hrange _).1 ⟨b, rfl⟩
     have hnV' : Set.range n.base ⊆ (V' : Set Y) := by
       rintro y ⟨b, rfl⟩
-      exact (N.ι.base b).2
+      exact (N.ι.base b).property
     -- duality at the skyscraper of `z`
     let Vz : Y.Opens := ⟨{z}ᶜ, hzcl.isOpen_compl⟩
     have : Nonempty Vz := ⟨⟨x₀, fun h => hzV (by rw [Set.mem_singleton_iff.1 h] at hx₀; exact hx₀)⟩⟩

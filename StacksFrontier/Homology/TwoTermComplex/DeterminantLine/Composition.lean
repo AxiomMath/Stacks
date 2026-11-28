@@ -45,14 +45,14 @@ private def kernelTowerInclusion (f : A →ₗ[R] B) (g : B →ₗ[R] C) :
     LinearMap.ker f →ₗ[R] LinearMap.ker (g.comp f) :=
   (LinearMap.ker f).subtype.codRestrict (LinearMap.ker (g.comp f)) (by
     intro z
-    change g (f z.1) = 0
+    change g (f z.val) = 0
     rw [z.property, map_zero])
 
 private def kernelTowerProjection (f : A →ₗ[R] B) (g : B →ₗ[R] C) :
     LinearMap.ker (g.comp f) →ₗ[R] LinearMap.ker g :=
   (f.domRestrict (LinearMap.ker (g.comp f))).codRestrict (LinearMap.ker g) (by
     intro z
-    change g (f z.1) = 0
+    change g (f z.val) = 0
     exact z.property)
 
 omit [Module.Finite R A] [Module.Projective R A] [Module.Finite R B] [Module.Projective R B]
@@ -60,7 +60,7 @@ omit [Module.Finite R A] [Module.Projective R A] [Module.Finite R B] [Module.Pro
 private theorem kernelTowerProjection_surjective (f : A →ₗ[R] B) (g : B →ₗ[R] C)
     (hf : Function.Surjective f) : Function.Surjective (kernelTowerProjection f g) := by
   intro z
-  obtain ⟨a, ha⟩ := hf z.1
+  obtain ⟨a, ha⟩ := hf z.val
   refine ⟨⟨a, ?_⟩, ?_⟩
   · change g (f a) = 0
     rw [ha]
@@ -75,8 +75,8 @@ private theorem kernelTower_exact (f : A →ₗ[R] B) (g : B →ₗ[R] C) :
   intro z
   constructor
   · intro hz
-    refine ⟨⟨z.1, ?_⟩, ?_⟩
-    · change f z.1 = 0
+    refine ⟨⟨z.val, ?_⟩, ?_⟩
+    · change f z.val = 0
       simpa [kernelTowerProjection] using congrArg Subtype.val hz
     · exact Subtype.ext rfl
   · rintro ⟨y, rfl⟩
@@ -355,7 +355,7 @@ public theorem determinantEquivOfSurjectiveQuasiIso_comp
   have hproj (q : LinearMap.ker c.neg) :
       eb (kernelTowerProjection a.neg b.neg q) =
         kernelTowerProjection a.zero b.zero (ec q) :=
-    Subtype.ext (LinearMap.congr_fun a.comm q.1).symm
+    Subtype.ext (LinearMap.congr_fun a.comm q.val).symm
   have hnat
       (x : ProjectiveDeterminant.module (R := R) (M := LinearMap.ker a.neg))
       (z : ProjectiveDeterminant.module (R := R) (M := LinearMap.ker b.neg)) :

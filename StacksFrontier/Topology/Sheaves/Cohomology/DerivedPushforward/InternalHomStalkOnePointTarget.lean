@@ -79,9 +79,6 @@ variable (X : RingedSpace.{u, u}) (x : X.carrier)
 
 attribute [local instance] stalkCommRing
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
-
 /-! ### `RHom` over the local ring, computed on the one-point space -/
 
 /-- **`RHom` over `𝒪_{X,x}`, as computed on the one-point space `Y = {x}`**: the derived internal

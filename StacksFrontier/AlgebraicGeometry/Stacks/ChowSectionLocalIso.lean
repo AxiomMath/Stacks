@@ -120,7 +120,7 @@ theorem _root_.CategoryTheory.Subfunctor.range_le_preimage_of_comp_eq.{v} {C : T
   rintro T _ ⟨y, rfl⟩
   change g.app T (ι.app T y) ∈ V.obj T
   rw [← NatTrans.comp_app_apply, h, NatTrans.comp_app_apply]
-  exact (q.app T y).2
+  exact (q.app T y).property
 
 /-- For a mono `ι` with `ι ≫ g = q ≫ V.ι`, the inclusion of the range of `ι` into `V.preimage g`
 followed by `V.fromPreimage g` is `q` transported along `range ι ≅ H`. -/
@@ -199,7 +199,7 @@ theorem exists_finite_cover_iso_of_isGerbeOver (V : Subfunctor Y)
             (Subfunctor.homOfLe (hOV j) ≫ V'.fromPreimage g ≫ Subfunctor.homOfLe hV'U) ≫ xb) := by
   have hV'a := hV'.1
   let k : V'.toFunctor ⟶ V.toFunctor :=
-    Subfunctor.lift (V'.ι ≫ p) (by rintro T _ ⟨y, rfl⟩; exact hV'V T y.2)
+    Subfunctor.lift (V'.ι ≫ p) (by rintro T _ ⟨y, rfl⟩; exact hV'V T y.property)
   let ρ := algebraicSpaceStackMap.{u, w} B S hS hV'a hU.1 (Subfunctor.homOfLe hV'U)
   have hρ : algebraicSpaceStackMap.{u, w} B S hS hV'a hU.1 (Subfunctor.homOfLe hV'U) ≫
       algebraicSpaceStackMap.{u, w} B S hS hU.1 hY (U.ι ≫ p) =

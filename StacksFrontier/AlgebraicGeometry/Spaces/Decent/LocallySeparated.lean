@@ -216,13 +216,13 @@ private theorem isOpenImmersion_of_mono_to_coproduct_fields
     IsOpenImmersion f := by
   obtain ⟨J, e, he⟩ := exists_iso_coproduct_spec_of_mono k f
   have : IsOpenImmersion (Sigma.desc
-      (fun j : J ↦ Sigma.ι (fun i ↦ Spec (.of (k i))) j.1)) := by
+      (fun j : J ↦ Sigma.ι (fun i ↦ Spec (.of (k i))) j.val)) := by
     apply isOpenImmersion_sigmaDesc
     intro i j hij
     change Disjoint _ _
     rw [Set.disjoint_left]
     rintro z ⟨a, rfl⟩ ⟨b, hab⟩
-    have heq := (sigmaι_eq_iff (fun i ↦ Spec (.of (k i))) j.1 i.1 b a).mp hab
+    have heq := (sigmaι_eq_iff (fun i ↦ Spec (.of (k i))) j.val i.val b a).mp hab
     exact hij (Subtype.ext (congrArg Sigma.fst heq).symm)
   rw [← he]
   infer_instance
@@ -561,16 +561,12 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 attribute [local instance] AlgebraicGeometry.preservesPullbacks_bigFppfOverToScheme
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over presheaves on the big fppf site times out at the default limit
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without
 this shortcut). -/
 private instance (priority := high) hasLimitsOfShape_discrete_presheaf_locallySeparated
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (J : Type) :
     HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over presheaves on the big fppf site times out at the default limit
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_locallySeparated
@@ -743,7 +739,7 @@ private theorem exists_monomorphic_chart_representative
   have : _root_.AlgebraicGeometry.IsAffineHom (T.fromSpecResidueField z) :=
     ⟨fun _ _ => IsAffineOpen.of_subsingleton (fun _ _ _ _ => Subsingleton.elim _ _)⟩
   have hK : B.Contains (Spec (T.residueField z)) :=
-    (Scheme.size_le_of_mono_quasiCompact (T.fromSpecResidueField z)).trans_lt U.left.2
+    (Scheme.size_le_of_mono_quasiCompact (T.fromSpecResidueField z)).trans_lt U.left.property
   let kobj := B.obj hK
   let i : kobj ⟶ U.left := B.inclusion.preimage (T.fromSpecResidueField z)
   let q : FieldValuedPoint B S hS (yoneda.obj U) :=

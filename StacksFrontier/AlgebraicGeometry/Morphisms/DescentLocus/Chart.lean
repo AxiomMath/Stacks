@@ -169,7 +169,8 @@ theorem descendsFromBase_of_exists_lift_chart
     (hl : ∃ l : T ⟶ M.chart.left, l ≫ M.chart.hom = h ≫ Spec.map (CommRingCat.ofHom St.φ)) :
     DescendsFromBase f E (h ≫ hV.fromSpec) := by
   have sq := St.isPullback_stageMap h
-  have hr := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso (St.stageIso h)
+  have hr := AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
+    (St.stageIso h)
     (Scheme.Modules.isFiniteLocallyFreeOfRank_pullback_fst f E (h ≫ hV.fromSpec) hR)
   obtain ⟨e⟩ := M.nonempty_iso_free_of_exists_lift sq hr hl
   exact AlgebraicGeometry.descendsFromBase_of_nonempty_iso_free f E (h ≫ hV.fromSpec) M.r

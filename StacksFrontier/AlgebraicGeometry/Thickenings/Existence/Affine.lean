@@ -497,7 +497,7 @@ public lemma comap_sq_eq_bot_of_isOpenImmersion
     intro U
     change ((J.comap v).ideal U) ^ 2 ≤ (⊥ : Scheme.IdealSheafData Z).ideal U
     rw [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion]
-    let V : Y.affineOpens := ⟨v ''ᵁ U, U.2.image_of_isOpenImmersion v⟩
+    let V : Y.affineOpens := ⟨v ''ᵁ U, U.property.image_of_isOpenImmersion v⟩
     exact (comap_sq_eq_bot_of_injective
       (ConcreteCategory.bijective_of_isIso (v.appIso U).inv).1 (ideal_sq_eq_bot hJ V)).le
   · exact bot_le
@@ -513,7 +513,7 @@ private lemma isFirstOrderThickening_morphismRestrict {Z Z' : Scheme.{u}} (i : Z
   let : IsClosedImmersion i := hi.1
   apply Scheme.IdealSheafData.ext
   funext W
-  let A : Z'.affineOpens := ⟨U.ι ''ᵁ W, W.2.image_of_isOpenImmersion U.ι⟩
+  let A : Z'.affineOpens := ⟨U.ι ''ᵁ W, W.property.image_of_isOpenImmersion U.ι⟩
   have hker := Scheme.ker_ideal_of_isPullback_of_isOpenImmersion i (i ∣_ U)
     (i ⁻¹ᵁ U).ι U.ι (isPullback_morphismRestrict i U) W
   change ((i ∣_ U).ker.ideal W) ^ 2 = ⊥
@@ -551,7 +551,7 @@ of the closed subscheme. -/
 noncomputable def thickeningOpenImage {Z Z' : Scheme.{u}} (i : Z ⟶ Z')
     (hi : IsThickening i) (V : Z.Opens) : Z'.Opens := by
   let e := thickeningHomeomorph i hi
-  exact ⟨e '' V, e.isOpenMap _ V.2⟩
+  exact ⟨e '' V, e.isOpenMap _ V.is_open'⟩
 
 /-- `thickeningOpenImage i hi V` pulls back to `V` along the inclusion. -/
 lemma preimage_thickeningOpenImage {Z Z' : Scheme.{u}} (i : Z ⟶ Z')

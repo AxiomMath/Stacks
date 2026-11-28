@@ -48,6 +48,10 @@ tags of the section use.
 * [Stacks Project, Tag 0A1H](https://stacks.math.columbia.edu/tag/0A1H)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
@@ -255,18 +259,7 @@ theorem levelRestrictionMap_naturality (n : ℕ) {E E' : DerivedCategory S.X.lef
       S.levelRestrictionMap n E ≫
         (ModuleCat.restrictScalars (S.limitProjection n)).mapDerivedCategory.map
           (S.levelTensorMap n u) := by
-  have h₁ : ((derivedTensorProductFunctor S.X.left.toRingedSpace.sheaf).obj
-        (S.derivedPushforwardSystemOfModel.obj ⟨n⟩)).map u ≫
-      ((derivedTensorProductFunctor S.X.left.toRingedSpace.sheaf).map
-        ((closedImmersionDerivedPushforwardSingleIso (S.closedImmersion n)).hom.app
-          (S.F n))).app E' =
-      ((derivedTensorProductFunctor S.X.left.toRingedSpace.sheaf).map
-        ((closedImmersionDerivedPushforwardSingleIso (S.closedImmersion n)).hom.app
-          (S.F n))).app E ≫
-      ((derivedTensorProductFunctor S.X.left.toRingedSpace.sheaf).obj
-        ((derivedPushforward (S.closedImmersion n).toLRSHom.toShHom).obj
-          (S.levelSheafStandard n))).map u :=
-    ((derivedTensorProductFunctor S.X.left.toRingedSpace.sheaf).map
+  have h₁ := ((derivedTensorProductFunctor S.X.left.toRingedSpace.sheaf).map
       ((closedImmersionDerivedPushforwardSingleIso (S.closedImmersion n)).hom.app
         (S.F n))).naturality u
   have h₂ := Stacks.Cohomology.DerivedProjectionFormula.projectionFormulaMap_natural_right

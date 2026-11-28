@@ -8,6 +8,7 @@ public import StacksFrontier.CategoryTheory.Sites.Cohomology.HigherDirectImage.C
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.HigherDirectImage.CohomologyViaSectionComplex
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.Localization.AbelianSheavesOnALocalizedSite
 import StacksCore.Tactic.StacksAttribute
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # Descent of a cohomology class along a single covering morphism

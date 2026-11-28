@@ -281,8 +281,8 @@ public theorem isMovableOff_pointCycle_of_isOpenImmersion (k V : Type u) [Field 
   obtain ⟨W, hWrank, π, hfin, hπ, hmax, hcl⟩ :=
     ProjectiveSpaceOfModule.exists_isFinite_excess_clauses_of_le_of_isOpenImmersion k V hV iX
       hdimX hnN hrn j₀ hU z (by rw [hdimNX, hzr])
-      (fun y : ↥Ty ↦ closure ({j₀.base y.1} : Set X)) (fun _ ↦ isClosed_closure)
-      (d' := fun y ↦ dimN y.1) (fun y ↦ y.2.2) (fun y ↦ le_of_eq (hdimNX y.1))
+      (fun y : ↥Ty ↦ closure ({j₀.base y.val} : Set X)) (fun _ ↦ isClosed_closure)
+      (d' := fun y ↦ dimN y.val) (fun y ↦ y.property.2) (fun y ↦ le_of_eq (hdimNX y.val))
   have := hfin
   have : Nontrivial ↥W := Module.nontrivial_of_finrank_pos (R := k) (by rw [hWrank]; omega)
   set sP : projectiveSpaceOfModule k ↥W ⟶ (fieldChowSituation k).S :=
@@ -320,7 +320,7 @@ public theorem isMovableOff_pointCycle_of_isOpenImmersion (k V : Type u) [Field 
       CycleGroup (fieldChowSituation k) sY (r : ℤ) := fun c ↦
     cycleGroupCongrDegree (fieldChowSituation k) sY h00
       (flatPullback (fieldChowSituation k) sY sP πY hπYs 0 hr0 (r : ℤ) c) with hpulldef
-  have hpull_apply : ∀ c x, (pull c).1 x = c.1 (πY.base x) *
+  have hpull_apply : ∀ c x, (pull c).val x = c.val (πY.base x) *
       flatPullbackWeight (fieldChowSituation k) sY πY ((r : ℤ) + ((0 : ℕ) : ℤ)) x := fun c x ↦ by
     exact flatPullback_apply (fieldChowSituation k) sY sP πY hπYs 0 hr0 (r : ℤ) c x
   have hpull_sub : ∀ c₁ c₂, pull c₁ - pull c₂ =
@@ -335,7 +335,7 @@ public theorem isMovableOff_pointCycle_of_isOpenImmersion (k V : Type u) [Field 
   -- moving `[π(Z)]` inside `𝐏(W)`
   obtain ⟨γ, hγrat, hγprop⟩ :=
     ProjectiveSpaceOfModule.exists_rationallyEquivalent_pointCycle_forall_intersectProperly k ↥W
-      hWrank (πY.base z) hy0 (fun y : ↥Ty ↦ π.base '' closure ({j₀.base y.1} : Set X))
+      hWrank (πY.base z) hy0 (fun y : ↥Ty ↦ π.base '' closure ({j₀.base y.val} : Set X))
       (fun _ ↦ (himg isClosed_closure).1)
       (fun _ ↦ isIrreducible_singleton.closure.image _ π.continuous.continuousOn)
   set P := pull (pointCycle (fieldChowSituation k) sP (r : ℤ) (πY.base z) hy0) with hPdef
@@ -348,11 +348,11 @@ public theorem isMovableOff_pointCycle_of_isOpenImmersion (k V : Type u) [Field 
         (flatPullbackFactorsThroughRationalEquivalence_general (fieldChowSituation k) sY sP πY
           hπYs 0 hr0 (r : ℤ) _ hγrat)
     · refine AlgebraicCycle.intersectProperly_of_forall_closure fun x y hx hy ↦ ?_
-      have hγx : γ.1 (πY.base x) ≠ 0 := by
+      have hγx : γ.val (πY.base x) ≠ 0 := by
         rw [hpull_apply] at hx
         exact left_ne_zero_of_mul hx
       have hxr : relativeDimension (fieldChowSituation k).dimensionFunction sY x = (r : ℤ) :=
-        (mem_cyclesOfDimension_iff_forall_point _ _ _ _).mp (pull γ).2 x hx
+        (mem_cyclesOfDimension_iff_forall_point _ _ _ _).mp (pull γ).property x hx
       have hxN : dimN x = r := hrel x hxr
       by_cases hyn : n ≤ dimN y
       · exact hIP x y hxN (hbig x y hxN hyn)
@@ -391,17 +391,17 @@ public theorem isMovableOff_pointCycle_of_isOpenImmersion (k V : Type u) [Field 
             add_le_add le_rfl ((himg isClosed_closure).2.trans (hdimNX y).le)
   -- the remainder `π^*[π(Z)] - [Z]` is movable by induction
   set R := P - pointCycle (fieldChowSituation k) sY (r : ℤ) z hz with hRdef
-  have hP1 : P.1 z = 1 :=
+  have hP1 : P.val z = 1 :=
     flatPullback_pointCycle_apply_eq_one (fieldChowSituation k) sY sP πY hπYs (r : ℤ) hr0 z hz
       hy0 hmax
   have hRmov : IsMovableOff (fieldChowSituation k) sY (r : ℤ) β R := by
     refine isMovableOff_of_forall_pointCycle R fun x hx hRx ↦ ?_
-    have hRx' : P.1 x - (if x = z then 1 else 0) ≠ 0 := by
+    have hRx' : P.val x - (if x = z then 1 else 0) ≠ 0 := by
       rwa [← pointCycle_apply (fieldChowSituation k) sY (r : ℤ) z hz x]
     have hxz : x ≠ z := by
       rintro rfl
       exact hRx' (by rw [hP1, ite_eq_left rfl, sub_self])
-    have hPx : P.1 x ≠ 0 := by simpa [hxz] using hRx'
+    have hPx : P.val x ≠ 0 := by simpa [hxz] using hRx'
     have hπx : πY.base x = πY.base z := by
       rw [hPdef, hpull_apply, pointCycle_apply] at hPx
       by_contra hne

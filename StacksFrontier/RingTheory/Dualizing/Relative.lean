@@ -180,7 +180,7 @@ theorem isRelativeDualizingComplex_iff (R A : Type u) [CommRing R] [CommRing A]
             (Algebra.TensorProduct.lmul' R : A ⊗[R] A →ₐ[R] A).toRingHom).obj
               ((diagonalDerivedExtension R A).obj K) ≅
             (DerivedCategory.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A))) :=
-  ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+  ⟨fun h => ⟨h.relativelyPerfect, h.diagonalDerivedHom⟩, fun h => ⟨h.1, h.2⟩⟩
 
 end
 

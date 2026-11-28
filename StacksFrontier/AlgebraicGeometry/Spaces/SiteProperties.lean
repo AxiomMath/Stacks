@@ -76,7 +76,7 @@ theorem Scheme.size_empty_le_aleph0 : (∅ : Scheme.{u}).size ≤ ℵ₀ := by
   · have : Subsingleton (∅ : Scheme.{u}).affineOpens :=
       ⟨fun U V => Subtype.ext (SetLike.ext fun x => isEmptyElim x)⟩
     exact (Cardinal.le_one_iff_subsingleton.mpr this).trans Cardinal.one_le_aleph0
-  · have : Subsingleton Γ((∅ : Scheme.{u}), U.1) := inferInstance
+  · have : Subsingleton Γ((∅ : Scheme.{u}), U.val) := inferInstance
     exact (Cardinal.le_one_iff_subsingleton.mpr this).trans Cardinal.one_le_aleph0
 
 namespace BigFppfSite
@@ -90,7 +90,7 @@ theorem contains_empty : B.Contains (∅ : Scheme.{u}) :=
 /-- A big fppf site is closed under binary coproducts of schemes. -/
 theorem contains_coprod {X Y : Scheme.{u}} (hX : B.Contains X) (hY : B.Contains Y) :
     B.Contains (X ⨿ Y) := by
-  let Z : ULift.{u} WalkingPair → Scheme.{u} := fun i => i.1.casesOn X Y
+  let Z : ULift.{u} WalkingPair → Scheme.{u} := fun i => i.down.casesOn X Y
   have hZ : ∀ i, (Z i).size < B.cutoff := by
     intro i
     cases i with

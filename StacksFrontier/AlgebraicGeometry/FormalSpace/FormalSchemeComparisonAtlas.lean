@@ -264,7 +264,7 @@ variable (hV : IsFormalScheme (X.obj.restrict V))
 theorem mem_chartOpens_apply
     (z : ((BigFppfOver.toScheme B S hS).obj (chartObject B S hS X V T x) : Type u)) :
     ((schemeToFormalScheme.map (chartOpens B S hS X V T x).ι ≫ x.down).hom).toHom.base z ∈ V :=
-  z.2
+  z.property
 
 /-- The point of `𝔛|_𝔘` over `g⁻¹(𝔘)` obtained by factoring the restriction of `g` to `g⁻¹(𝔘)`
 through the open immersion `𝔛|_𝔘 ⟶ 𝔛`. -/

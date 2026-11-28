@@ -43,11 +43,6 @@ universe r u₁ t₁ t₂ t₃ t₄
 
 namespace Stacks.Cohomology.DerivedLowerShriek.ULiftComparison
 
--- the abelian structure of the library on sheaves of modules whose sections contain the site
--- would be met first by instance search here, with a universe constraint it cannot solve
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 section Resolution
 
 variable {C : Type u₁} [Category.{r} C] {J : GrothendieckTopology C} (R : Sheaf J RingCat.{r})
@@ -143,8 +138,9 @@ variable {C : Type u₁} [Category.{r} C] {D : Type u₁} [Category.{r} D]
 
 /-- A functor of abelian categories preserving finite limits and colimits of size `r` is additive,
 preserves finite colimits and preserves homology. -/
-private theorem additive_and_preservesHomology_of_preservesColimitsOfSize.{r'}
-    {A : Type*} [Category A] [Abelian A] {B : Type*} [Category B] [Abelian B] (F : A ⥤ B)
+private theorem additive_and_preservesHomology_of_preservesColimitsOfSize.{r', vA, uA, vB, uB}
+    {A : Type uA} [Category.{vA} A] [Abelian A] {B : Type uB} [Category.{vB} B] [Abelian B]
+    (F : A ⥤ B)
     [PreservesFiniteLimits F] [PreservesColimitsOfSize.{r', r'} F] :
     F.Additive ∧ PreservesFiniteColimits F ∧ F.PreservesHomology := by
   have : PreservesColimitsOfSize.{0, 0} F := preservesColimitsOfSize_shrink _

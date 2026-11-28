@@ -430,8 +430,8 @@ theorem ramificationIdx_dvd_finrank_of_isLocalRing
   let : Unique (p.primesOver S) :=
     { default := Ideal.primesOver.mk p q
       uniq P := Subtype.ext (IsLocalRing.eq_maximalIdeal
-        (Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := R) P.1 (by
-          rw [← Ideal.over_def P.1 p]
+        (Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := R) P.val (by
+          rw [← Ideal.over_def P.val p]
           infer_instance))) }
   have h := Ideal.sum_ramification_inertia_eq_finrank p S
   have heq : q.ramificationIdx R * q.inertiaDeg R = Module.finrank R S := by
@@ -759,7 +759,7 @@ theorem
       (inferInstance : Algebra R (T i)).toSMul := fun i =>
     IsScalarTower.of_algebraMap_eq fun a => by
       apply Subtype.ext
-      exact IsScalarTower.algebraMap_apply K₁ (H (j i)) (F i) a.1
+      exact IsScalarTower.algebraMap_apply K₁ (H (j i)) (F i) a.val
   let : ∀ i, IsScalarTower A R (S i) := fun i =>
     IsScalarTower.of_algebraMap_eq fun a => ((f i).commutes a).symm
   let : ∀ i, IsDiscreteValuationRing.IsExtension R (S i) := fun i =>

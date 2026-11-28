@@ -90,7 +90,7 @@ theorem isContinuous_stableSubmoduleRep
     (actionOfRepresentation R G P (stableSubmoduleRep N P hP)).IsContinuous := by
   rw [isContinuous_actionOfRepresentation_iff]
   intro x
-  convert isOpen_stabilizer R G N x.1 using 1
+  convert isOpen_stabilizer R G N x.val using 1
   ext g
   simp only [Set.mem_ofPred_eq, Subtype.ext_iff]
   rfl
@@ -110,7 +110,7 @@ def stableSubmoduleHom {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
   (homEquiv R G _ _).symm
     ⟨h.hom.hom.hom.hom.restrict hPQ, fun g x ↦ by
       apply Subtype.ext
-      exact ConcreteCategory.congr_hom (h.hom.hom.comm g) x.1⟩
+      exact ConcreteCategory.congr_hom (h.hom.hom.comm g) x.val⟩
 
 /-- The inclusion of a `G`-stable submodule. -/
 def stableSubmoduleι (N : Stacks.Injectives.ContinuousModule.{u, v, w} R G)
@@ -153,14 +153,14 @@ lemma stableSubmoduleHom_id (N : Stacks.Injectives.ContinuousModule.{u, v, w} R 
 /-- A finite `G`-stable submodule, as a finite `R`-module with a continuous `G`-action. -/
 abbrev FiniteStableSubmodule.toFinite {N : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (P : FiniteStableSubmodule N) : FiniteTypeContinuousModule.{u, v, w} R G :=
-  ⟨stableSubmoduleObj N P.1 P.2.1, (continuousModuleIsFG_iff _ _ _).2 P.2.2⟩
+  ⟨stableSubmoduleObj N P.val P.property.1, (continuousModuleIsFG_iff _ _ _).2 P.property.2⟩
 
 /-- The morphism of finite stable submodules induced by a morphism carrying the first into the
 second. -/
 def FiniteStableSubmodule.hom {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P : FiniteStableSubmodule N) (Q : FiniteStableSubmodule N')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) : P.toFinite ⟶ Q.toFinite :=
-  ObjectProperty.homMk (stableSubmoduleHom h P.1 P.2.1 Q.1 Q.2.1 hPQ)
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val) : P.toFinite ⟶ Q.toFinite :=
+  ObjectProperty.homMk (stableSubmoduleHom h P.val P.property.1 Q.val Q.property.1 hPQ)
 
 /-- The morphism of finite stable submodules induced by a composite is the composite of the
 induced morphisms. -/
@@ -169,7 +169,8 @@ lemma FiniteStableSubmodule.hom_comp
     {N N' N'' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (h' : N' ⟶ N'') (P : FiniteStableSubmodule N) (Q : FiniteStableSubmodule N')
     (Q' : FiniteStableSubmodule N'')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) (hQQ' : ∀ x ∈ Q.1, h'.hom.hom.hom.hom x ∈ Q'.1) :
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val)
+        (hQQ' : ∀ x ∈ Q.val, h'.hom.hom.hom.hom x ∈ Q'.val) :
     FiniteStableSubmodule.hom h P Q hPQ ≫ FiniteStableSubmodule.hom h' Q Q' hQQ' =
       FiniteStableSubmodule.hom (h ≫ h') P Q' (fun x hx ↦ hQQ' _ (hPQ x hx)) :=
   ObjectProperty.hom_ext _ (stableSubmoduleHom_comp _ _ _ _ _ _ _ _ _ _)
@@ -184,7 +185,7 @@ lemma FiniteStableSubmodule.hom_id {N : Stacks.Injectives.ContinuousModule.{u, v
 /-- The inclusion of a finite stable submodule of a finite module, in the finite modules. -/
 def FiniteStableSubmodule.ι {M : FiniteTypeContinuousModule.{u, v, w} R G}
     (P : FiniteStableSubmodule M.obj) : P.toFinite ⟶ M :=
-  ObjectProperty.homMk (stableSubmoduleι M.obj P.1 P.2.1)
+  ObjectProperty.homMk (stableSubmoduleι M.obj P.val P.property.1)
 
 /-- **The diagram of finite `G`-stable submodules** of `N`, with the inclusions. -/
 abbrev finiteStableSubmoduleDiagram (N : Stacks.Injectives.ContinuousModule.{u, v, w} R G) :
@@ -200,7 +201,7 @@ abbrev finiteStableSubmoduleDiagram (N : Stacks.Injectives.ContinuousModule.{u, 
 lemma FiniteStableSubmodule.hom_comp_diagram_map
     {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P : FiniteStableSubmodule N) (Q Q' : FiniteStableSubmodule N')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) (i : Q ⟶ Q') :
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val) (i : Q ⟶ Q') :
     FiniteStableSubmodule.hom h P Q hPQ ≫ (finiteStableSubmoduleDiagram N').map i =
       FiniteStableSubmodule.hom h P Q' (fun x hx ↦ leOfHom i (hPQ x hx)) :=
   finiteType_hom_ext fun _ ↦ rfl
@@ -211,7 +212,7 @@ lemma FiniteStableSubmodule.hom_comp_diagram_map
 lemma FiniteStableSubmodule.diagram_map_comp_hom
     {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P P' : FiniteStableSubmodule N) (Q : FiniteStableSubmodule N')
-    (i : P ⟶ P') (hP'Q : ∀ x ∈ P'.1, h.hom.hom.hom.hom x ∈ Q.1) :
+    (i : P ⟶ P') (hP'Q : ∀ x ∈ P'.val, h.hom.hom.hom.hom x ∈ Q.val) :
     (finiteStableSubmoduleDiagram N).map i ≫ FiniteStableSubmodule.hom h P' Q hP'Q =
       FiniteStableSubmodule.hom h P Q (fun x hx ↦ hP'Q x (leOfHom i hx)) :=
   finiteType_hom_ext fun _ ↦ rfl
@@ -227,7 +228,8 @@ lemma FiniteStableSubmodule.diagram_map_comp_ι {M : FiniteTypeContinuousModule.
 /-- `FiniteStableSubmodule.hom` depends only on the morphism, not on the proof. -/
 lemma FiniteStableSubmodule.hom_congr {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     {h h' : N ⟶ N'} (e : h = h') (P : FiniteStableSubmodule N) (Q : FiniteStableSubmodule N')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) (hPQ' : ∀ x ∈ P.1, h'.hom.hom.hom.hom x ∈ Q.1) :
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val)
+        (hPQ' : ∀ x ∈ P.val, h'.hom.hom.hom.hom x ∈ Q.val) :
     FiniteStableSubmodule.hom h P Q hPQ = FiniteStableSubmodule.hom h' P Q hPQ' := by
   subst e; rfl
 
@@ -258,20 +260,20 @@ lemma isGStable_bot (N : Stacks.Injectives.ContinuousModule.{u, v, w} R G) :
 /-- The sum of two finite stable submodules. -/
 def FiniteStableSubmodule.sup {N : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (P Q : FiniteStableSubmodule N) : FiniteStableSubmodule N :=
-  ⟨P.1 ⊔ Q.1, P.2.1.sup Q.2.1, Module.Finite.iff_fg.2
-      ((Module.Finite.iff_fg.1 P.2.2).sup (Module.Finite.iff_fg.1 Q.2.2))⟩
+  ⟨P.val ⊔ Q.val, P.property.1.sup Q.property.1, Module.Finite.iff_fg.2
+      ((Module.Finite.iff_fg.1 P.property.2).sup (Module.Finite.iff_fg.1 Q.property.2))⟩
 
 omit [IsTopologicalGroup G] in
 /-- A finite stable submodule is contained in its sum with another. -/
 lemma FiniteStableSubmodule.le_sup_left {N : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (P Q : FiniteStableSubmodule N) : P ≤ P.sup Q :=
-  (_root_.le_sup_left : P.1 ≤ P.1 ⊔ Q.1)
+  (_root_.le_sup_left : P.val ≤ P.val ⊔ Q.val)
 
 omit [IsTopologicalGroup G] in
 /-- A finite stable submodule is contained in the sum of another with it. -/
 lemma FiniteStableSubmodule.le_sup_right {N : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (P Q : FiniteStableSubmodule N) : Q ≤ P.sup Q :=
-  (_root_.le_sup_right : Q.1 ≤ P.1 ⊔ Q.1)
+  (_root_.le_sup_right : Q.val ≤ P.val ⊔ Q.val)
 
 /-- The finite stable submodules are directed under inclusion. -/
 instance (N : Stacks.Injectives.ContinuousModule.{u, v, w} R G) :
@@ -286,17 +288,17 @@ instance (N : Stacks.Injectives.ContinuousModule.{u, v, w} R G) :
 /-- The image of a finite stable submodule under a morphism. -/
 def FiniteStableSubmodule.map {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P : FiniteStableSubmodule N) : FiniteStableSubmodule N' :=
-  ⟨P.1.map h.hom.hom.hom.hom, fun g y hy ↦ by
+  ⟨P.val.map h.hom.hom.hom.hom, fun g y hy ↦ by
       obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.1 hy
-      refine Submodule.mem_map.2 ⟨(N.obj.obj.ρ g).asHom.hom x, P.2.1 g x hx, ?_⟩
+      refine Submodule.mem_map.2 ⟨(N.obj.obj.ρ g).asHom.hom x, P.property.1 g x hx, ?_⟩
       exact ConcreteCategory.congr_hom (h.hom.hom.comm g) x,
-    haveI := P.2.2; inferInstance⟩
+    haveI := P.property.2; inferInstance⟩
 
 omit [IsTopologicalGroup G] in
 /-- A morphism carries a finite stable submodule into its image. -/
 lemma FiniteStableSubmodule.mem_map {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P : FiniteStableSubmodule N) :
-    ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ (P.map h).1 :=
+    ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ (P.map h).val :=
   fun _ hx ↦ Submodule.mem_map_of_mem hx
 
 variable {D : Type w'} [Category.{w''} D] [HasColimitsOfSize.{w, w} D]
@@ -311,7 +313,7 @@ def finiteSubmoduleExtensionObj (N : Stacks.Injectives.ContinuousModule.{u, v, w
 of `N'` containing `h(P)`. -/
 def finiteSubmoduleExtensionι {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P : FiniteStableSubmodule N) (Q : FiniteStableSubmodule N')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) :
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val) :
     F.obj P.toFinite ⟶ finiteSubmoduleExtensionObj F N' :=
   F.map (FiniteStableSubmodule.hom h P Q hPQ) ≫
     colimit.ι (finiteStableSubmoduleDiagram N' ⋙ F) Q
@@ -321,7 +323,7 @@ def finiteSubmoduleExtensionι {N N' : Stacks.Injectives.ContinuousModule.{u, v,
 lemma finiteSubmoduleExtensionι_of_le
     {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P : FiniteStableSubmodule N) (Q Q' : FiniteStableSubmodule N')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) (hQQ' : Q ≤ Q') :
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val) (hQQ' : Q ≤ Q') :
     finiteSubmoduleExtensionι F h P Q hPQ =
       finiteSubmoduleExtensionι F h P Q' (fun x hx ↦ hQQ' (hPQ x hx)) := by
   unfold finiteSubmoduleExtensionι
@@ -336,7 +338,8 @@ taken.** -/
 lemma finiteSubmoduleExtensionι_indep
     {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P : FiniteStableSubmodule N) (Q Q' : FiniteStableSubmodule N')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) (hPQ' : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q'.1) :
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val)
+        (hPQ' : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q'.val) :
     finiteSubmoduleExtensionι F h P Q hPQ = finiteSubmoduleExtensionι F h P Q' hPQ' := by
   rw [finiteSubmoduleExtensionι_of_le F h P Q (Q.sup Q') hPQ (Q.le_sup_left Q'),
     finiteSubmoduleExtensionι_of_le F h P Q' (Q.sup Q') hPQ' (Q.le_sup_right Q')]
@@ -346,7 +349,7 @@ lemma finiteSubmoduleExtensionι_indep
 lemma diagram_map_comp_finiteSubmoduleExtensionι
     {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') {P P' : FiniteStableSubmodule N} (i : P ⟶ P') (Q : FiniteStableSubmodule N')
-    (hP'Q : ∀ x ∈ P'.1, h.hom.hom.hom.hom x ∈ Q.1) :
+    (hP'Q : ∀ x ∈ P'.val, h.hom.hom.hom.hom x ∈ Q.val) :
     (finiteStableSubmoduleDiagram N ⋙ F).map i ≫ finiteSubmoduleExtensionι F h P' Q hP'Q =
       finiteSubmoduleExtensionι F h P Q (fun x hx ↦ hP'Q x (leOfHom i hx)) := by
   unfold finiteSubmoduleExtensionι
@@ -371,7 +374,7 @@ of `h` to `P ⟶ Q`, for any finite stable submodule `Q` containing `h(P)`. -/
 lemma ι_finiteSubmoduleExtensionMap
     {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P : FiniteStableSubmodule N) (Q : FiniteStableSubmodule N')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) :
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val) :
     colimit.ι (finiteStableSubmoduleDiagram N ⋙ F) P ≫ finiteSubmoduleExtensionMap F h =
       F.map (FiniteStableSubmodule.hom h P Q hPQ) ≫
         colimit.ι (finiteStableSubmoduleDiagram N' ⋙ F) Q := by
@@ -382,7 +385,7 @@ lemma ι_finiteSubmoduleExtensionMap
 lemma ι_finiteSubmoduleExtensionMap_assoc
     {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P : FiniteStableSubmodule N) (Q : FiniteStableSubmodule N')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) {Z : D}
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val) {Z : D}
     (k : finiteSubmoduleExtensionObj F N' ⟶ Z) :
     colimit.ι (finiteStableSubmoduleDiagram N ⋙ F) P ≫ finiteSubmoduleExtensionMap F h ≫ k =
       F.map (FiniteStableSubmodule.hom h P Q hPQ) ≫
@@ -434,7 +437,7 @@ lemma map_comp_finiteSubmoduleExtensionIncl
 lemma finiteSubmoduleExtensionIncl_comp_map
     {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (P : FiniteStableSubmodule N) (Q : FiniteStableSubmodule N')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) :
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val) :
     finiteSubmoduleExtensionIncl F P ≫ (finiteSubmoduleExtension F).map h =
       F.map (FiniteStableSubmodule.hom h P Q hPQ) ≫ finiteSubmoduleExtensionIncl F Q :=
   ι_finiteSubmoduleExtensionMap F h P Q hPQ
@@ -541,8 +544,9 @@ variable [Preadditive D] [F.Additive]
 morphisms. -/
 lemma FiniteStableSubmodule.hom_add {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h h' : N ⟶ N') (P : FiniteStableSubmodule N) (Q : FiniteStableSubmodule N')
-    (hPQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1) (hPQ' : ∀ x ∈ P.1, h'.hom.hom.hom.hom x ∈ Q.1) :
-    FiniteStableSubmodule.hom (h + h') P Q (fun x hx ↦ Q.1.add_mem (hPQ x hx) (hPQ' x hx)) =
+    (hPQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val)
+        (hPQ' : ∀ x ∈ P.val, h'.hom.hom.hom.hom x ∈ Q.val) :
+    FiniteStableSubmodule.hom (h + h') P Q (fun x hx ↦ Q.val.add_mem (hPQ x hx) (hPQ' x hx)) =
       FiniteStableSubmodule.hom h P Q hPQ + FiniteStableSubmodule.hom h' P Q hPQ' :=
   finiteType_hom_ext fun _ ↦ rfl
 
@@ -552,12 +556,12 @@ instance finiteSubmoduleExtension_additive : (finiteSubmoduleExtension F).Additi
     apply colimit.hom_ext
     intro P
     let Q := (P.map h).sup (P.map h')
-    have hQ : ∀ x ∈ P.1, h.hom.hom.hom.hom x ∈ Q.1 :=
+    have hQ : ∀ x ∈ P.val, h.hom.hom.hom.hom x ∈ Q.val :=
       fun x hx ↦ (P.map h).le_sup_left (P.map h') (P.mem_map h x hx)
-    have hQ' : ∀ x ∈ P.1, h'.hom.hom.hom.hom x ∈ Q.1 :=
+    have hQ' : ∀ x ∈ P.val, h'.hom.hom.hom.hom x ∈ Q.val :=
       fun x hx ↦ (P.map h).le_sup_right (P.map h') (P.mem_map h' x hx)
     refine (ι_finiteSubmoduleExtensionMap F (h + h') P Q
-      (fun x hx ↦ Q.1.add_mem (hQ x hx) (hQ' x hx))).trans ?_
+      (fun x hx ↦ Q.val.add_mem (hQ x hx) (hQ' x hx))).trans ?_
     refine (congrArg (F.map · ≫ colimit.ι (finiteStableSubmoduleDiagram N' ⋙ F) Q)
       (FiniteStableSubmodule.hom_add h h' P Q hQ hQ')).trans ?_
     refine (congrArg (· ≫ colimit.ι (finiteStableSubmoduleDiagram N' ⋙ F) Q)
@@ -633,19 +637,19 @@ def FiniteStableSubmodule.orbitSpan (N : Stacks.Injectives.ContinuousModule.{u, 
 /-- A finite set is contained in the span of its orbits. -/
 lemma FiniteStableSubmodule.subset_orbitSpan
     (N : Stacks.Injectives.ContinuousModule.{u, v, w} R G) (s : Set N.obj.obj.V) (hs : s.Finite) :
-    s ⊆ (FiniteStableSubmodule.orbitSpan N s hs).1 := fun x hx ↦
+    s ⊆ (FiniteStableSubmodule.orbitSpan N s hs).val := fun x hx ↦
   Submodule.subset_span (Set.mem_biUnion hx ⟨1, by simp [End.one_asHom]⟩)
 
 /-- The orbit span of a finite set is the smallest finite stable submodule containing it. -/
 lemma FiniteStableSubmodule.orbitSpan_le
     (N : Stacks.Injectives.ContinuousModule.{u, v, w} R G) (s : Set N.obj.obj.V) (hs : s.Finite)
-    (P : FiniteStableSubmodule N) (h : s ⊆ P.1) : FiniteStableSubmodule.orbitSpan N s hs ≤ P := by
-  change Submodule.span R _ ≤ P.1
+    (P : FiniteStableSubmodule N) (h : s ⊆ P.val) : FiniteStableSubmodule.orbitSpan N s hs ≤ P := by
+  change Submodule.span R _ ≤ P.val
   rw [Submodule.span_le]
   intro y hy
   simp only [Set.mem_iUnion, Set.mem_range] at hy
   obtain ⟨z, hz, g, rfl⟩ := hy
-  exact P.2.1 g z (h hz)
+  exact P.property.1 g z (h hz)
 
 /-- **Finite stable submodules lift along a surjection**: every finite stable submodule of the
 target is contained in the image of a finite stable submodule of the source, spanned by the
@@ -654,11 +658,11 @@ lemma FiniteStableSubmodule.exists_le_map
     {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (hsurj : Function.Surjective h.hom.hom.hom.hom) (Q : FiniteStableSubmodule N') :
     ∃ P : FiniteStableSubmodule N, Q ≤ P.map h := by
-  obtain ⟨t, ht⟩ := Module.Finite.iff_fg.1 Q.2.2
+  obtain ⟨t, ht⟩ := Module.Finite.iff_fg.1 Q.property.2
   choose b hb using hsurj
   refine ⟨FiniteStableSubmodule.orbitSpan N (b '' (t : Set N'.obj.obj.V))
     (t.finite_toSet.image b), ?_⟩
-  change Q.1 ≤ Submodule.map h.hom.hom.hom.hom _
+  change Q.val ≤ Submodule.map h.hom.hom.hom.hom _
   rw [← ht, Submodule.span_le]
   intro q hq
   refine Submodule.mem_map.2 ⟨b q, FiniteStableSubmodule.subset_orbitSpan N _ _ ⟨q, hq, rfl⟩,
@@ -675,15 +679,15 @@ variable [IsNoetherianRing R] [CompactSpace G]
 def FiniteStableSubmodule.comap {N N' : Stacks.Injectives.ContinuousModule.{u, v, w} R G}
     (h : N ⟶ N') (hinj : Function.Injective h.hom.hom.hom.hom) (P : FiniteStableSubmodule N') :
     FiniteStableSubmodule N :=
-  ⟨P.1.comap h.hom.hom.hom.hom, fun g x hx ↦ by
-      change h.hom.hom.hom.hom ((N.obj.obj.ρ g).asHom.hom x) ∈ P.1
+  ⟨P.val.comap h.hom.hom.hom.hom, fun g x hx ↦ by
+      change h.hom.hom.hom.hom ((N.obj.obj.ρ g).asHom.hom x) ∈ P.val
       rw [show h.hom.hom.hom.hom ((N.obj.obj.ρ g).asHom.hom x) =
         (N'.obj.obj.ρ g).asHom.hom (h.hom.hom.hom.hom x) from
           ConcreteCategory.congr_hom (h.hom.hom.comm g) x]
-      exact P.2.1 g _ hx,
-    haveI := P.2.2
-    Module.Finite.of_injective (h.hom.hom.hom.hom.restrict (p := P.1.comap h.hom.hom.hom.hom)
-      (q := P.1) (fun _ hx ↦ hx)) (fun x y hxy ↦ Subtype.ext (hinj (congrArg Subtype.val hxy)))⟩
+      exact P.property.1 g _ hx,
+    haveI := P.property.2
+    Module.Finite.of_injective (h.hom.hom.hom.hom.restrict (p := P.val.comap h.hom.hom.hom.hom)
+      (q := P.val) (fun _ hx ↦ hx)) (fun x y hxy ↦ Subtype.ext (hinj (congrArg Subtype.val hxy)))⟩
 
 /-- Preimage of finite stable submodules under an injective morphism, as a functor. -/
 def FiniteStableSubmodule.comapFunctor
@@ -784,15 +788,15 @@ theorem finiteSubmoduleExtension_map_shortExact
   let gP (P : FiniteStableSubmodule S.X₂) : P.toFinite ⟶ (img.obj P).toFinite :=
     FiniteStableSubmodule.hom S.g P (img.obj P) (P.mem_map S.g)
   have hzP : ∀ P, fP P ≫ gP P = 0 := fun P ↦
-    ObjectProperty.hom_ext _ (continuousModule_hom_ext fun x ↦ Subtype.ext (hzero x.1))
+    ObjectProperty.hom_ext _ (continuousModule_hom_ext fun x ↦ Subtype.ext (hzero x.val))
   have hSP : ∀ P, (ShortComplex.mk (fP P) (gP P) (hzP P)).ShortExact := fun P ↦ by
     refine shortExact_of_elements _ (fun x y hxy ↦ Subtype.ext (hf (congrArg Subtype.val hxy)))
       ?_ ?_
     · rintro ⟨_, ⟨y, hy, rfl⟩⟩
       exact ⟨⟨y, hy⟩, rfl⟩
     · intro y hy
-      obtain ⟨x, hx⟩ := hex y.1 (congrArg Subtype.val hy)
-      exact ⟨⟨x, show S.f.hom.hom.hom.hom x ∈ P.1 from hx ▸ y.2⟩, Subtype.ext hx⟩
+      obtain ⟨x, hx⟩ := hex y.val (congrArg Subtype.val hy)
+      exact ⟨⟨x, show S.f.hom.hom.hom.hom x ∈ P.val from hx ▸ y.property⟩, Subtype.ext hx⟩
   let T : ShortComplex (FiniteStableSubmodule S.X₂ ⥤ D) :=
     { X₁ := pre ⋙ finiteStableSubmoduleDiagram S.X₁ ⋙ F
       X₂ := finiteStableSubmoduleDiagram S.X₂ ⋙ F

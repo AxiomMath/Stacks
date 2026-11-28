@@ -70,6 +70,13 @@ diagonal, the faces and the level map; `System.isUnital_iff`, `System.isCocycle_
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -1034,15 +1041,14 @@ theorem restrict_comp {A A' A'' : 𝒜} (k' : A'' ⟶ A') (k : A' ⟶ A) (z : E.
   rfl
 
 /-- **The descended presheaf of modules** on `𝒜` over the structure presheaf `O`: its value at
-`A` is `sections A`, its restriction maps are `restrict`. -/
+`A` is `sections A`, its restriction maps are `restrict`, turned into morphisms to the
+restriction of scalars by `ModuleCat.semilinearMapAddEquiv`. -/
 noncomputable def presheaf : PresheafOfModules.{max u v₁} (O ⋙ forget₂ CommRingCat RingCat) where
   obj X := ModuleCat.of ((O ⋙ forget₂ CommRingCat RingCat).obj X) (E.sections X.unop)
-  map {X Y} f := ModuleCat.ofHom
-    (Y := (ModuleCat.restrictScalars ((O ⋙ forget₂ CommRingCat RingCat).map f).hom).obj
-      (ModuleCat.of ((O ⋙ forget₂ CommRingCat RingCat).obj Y) (E.sections Y.unop)))
-    { toFun := E.restrict f.unop
-      map_add' := map_add _
-      map_smul' := map_smulₛₗ (E.restrict f.unop) }
+  map {X Y} f := ModuleCat.semilinearMapAddEquiv ((O ⋙ forget₂ CommRingCat RingCat).map f).hom
+    (ModuleCat.of ((O ⋙ forget₂ CommRingCat RingCat).obj X) (E.sections X.unop))
+    (ModuleCat.of ((O ⋙ forget₂ CommRingCat RingCat).obj Y) (E.sections Y.unop))
+    (E.restrict f.unop)
   map_id X := by
     ext z
     exact E.restrict_id z

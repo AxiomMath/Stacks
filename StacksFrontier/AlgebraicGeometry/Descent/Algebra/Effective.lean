@@ -446,12 +446,12 @@ theorem exists_subalgebra_tensorEquiv
   have hmem := mem_invariantSubmodule_iff R A B θ hleft hright hcoc
   let sub : ↥(invariantSubalgebra R A B θ hleft) ≃ₗ[R]
       ↥(ModuleCat.invariantSubmodule R A (moduleDescentDatum R A B θ hleft hright hcoc)) :=
-    { toFun := fun x ↦ ⟨x.1, (hmem x.1).mpr x.2⟩
-      invFun := fun y ↦ ⟨y.1, (hmem y.1).mp y.2⟩
+    { toFun := fun x ↦ ⟨x.val, (hmem x.val).mpr x.property⟩
+      invFun := fun y ↦ ⟨y.val, (hmem y.val).mp y.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
       map_add' := fun _ _ ↦ rfl
-      map_smul' := fun r x ↦ Subtype.ext (IsScalarTower.algebraMap_smul A r (x.1 : B)).symm }
+      map_smul' := fun r x ↦ Subtype.ext (IsScalarTower.algebraMap_smul A r (x.val : B)).symm }
   let full : (A ⊗[R] ↥(invariantSubalgebra R A B θ hleft)) ≃ₗ[R]
       (A ⊗[R] ↥(ModuleCat.invariantSubmodule R A (moduleDescentDatum R A B θ hleft hright hcoc))) :=
     TensorProduct.congr (LinearEquiv.refl R A) sub
@@ -477,7 +477,7 @@ theorem exists_subalgebra_tensorEquiv
   refine ⟨AlgEquiv.ofBijective g hbij, hgtmul, fun a b c ↦ ?_⟩
   change θ (g (a ⊗ₜ[R] c) ⊗ₜ[R] b) = a ⊗ₜ[R] g (b ⊗ₜ[R] c)
   rw [hgtmul, hgtmul]
-  exact transition_smul_tmul_of_mem R A B θ hleft hright c.2 a b
+  exact transition_smul_tmul_of_mem R A B θ hleft hright c.property a b
 
 /-- A faithfully flat ring map is universally injective: the special case of Tag 05CK that
 `Algebra.UniversallyInjective` is phrased in. -/

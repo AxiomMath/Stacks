@@ -41,14 +41,16 @@ Combined, the vanishing of `H¹(T, 𝒪_T)` for a scheme `T` over `Spec K` gives
 * [Stacks Project, Tag 04SG](https://stacks.math.columbia.edu/tag/04SG)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.abelian_sheafOfModules_representedStructureRingSheaf
+attribute [local instance]
+  AlgebraicGeometry.Space.enoughInjectives_sheafOfModules_representedStructureRingSheaf
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
 
 universe u
 
@@ -68,32 +70,36 @@ sites of `X` and `Y` are equivalent (`AlgebraicGeometry.Space.SmallEtale.congr`)
 underlying schemes, so that the structure sheaves correspond. -/
 theorem isZero_rightDerived_unit_iff_of_iso {X Y : AlgebraicSpaces B S hS} (φ : X ≅ Y)
     (n : ℕ) :
-    have := hasInjectiveResolutions_modules B S hS X.1 X.2
-    have := hasInjectiveResolutions_modules B S hS Y.1 Y.2
+    have := hasInjectiveResolutions_modules B S hS X.obj X.property
+    have := hasInjectiveResolutions_modules B S hS Y.obj Y.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O)).rightDerived
+      (Stacks.SheafOfModules.Tensor.ringSheaf
+          (smallEtaleRingedSite B S hS X.obj X.property).O)).rightDerived
         n).obj (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O))) ↔
+          (Stacks.SheafOfModules.Tensor.ringSheaf
+              (smallEtaleRingedSite B S hS X.obj X.property).O))) ↔
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.1 Y.2).O)).rightDerived
+      (Stacks.SheafOfModules.Tensor.ringSheaf
+          (smallEtaleRingedSite B S hS Y.obj Y.property).O)).rightDerived
         n).obj (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.1 Y.2).O))) := by
+          (Stacks.SheafOfModules.Tensor.ringSheaf
+              (smallEtaleRingedSite B S hS Y.obj Y.property).O))) := by
   intro _ _
   let e := SmallEtale.congr B S hS ((ObjectProperty.ι _).mapIso φ)
-  have : e.functor.IsContinuous (SmallEtale.topology B S hS X.1)
-      (SmallEtale.topology B S hS Y.1) :=
+  have : e.functor.IsContinuous (SmallEtale.topology B S hS X.obj)
+      (SmallEtale.topology B S hS Y.obj) :=
     SmallEtale.congr_functor_isContinuous B S hS _
-  have : e.inverse.IsContinuous (SmallEtale.topology B S hS Y.1)
-      (SmallEtale.topology B S hS X.1) :=
+  have : e.inverse.IsContinuous (SmallEtale.topology B S hS Y.obj)
+      (SmallEtale.topology B S hS X.obj) :=
     Functor.isContinuous_iff_coverPreserving.2 (SmallEtale.congr_inverse_coverPreserving B S hS _)
-  let R : Sheaf (SmallEtale.topology B S hS Y.1) RingCat.{u} :=
-    Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.1 Y.2).O
+  let R : Sheaf (SmallEtale.topology B S hS Y.obj) RingCat.{u} :=
+    Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.obj Y.property).O
   have : HasInjectiveResolutions (SheafOfModules.{u} R) :=
-    hasInjectiveResolutions_modules B S hS Y.1 Y.2
+    hasInjectiveResolutions_modules B S hS Y.obj Y.property
   have : HasInjectiveResolutions (SheafOfModules.{u} (Stacks.SheafOfModules.reindexRing
-      (SmallEtale.topology B S hS X.1) e R)) :=
-    hasInjectiveResolutions_modules B S hS X.1 X.2
-  exact (isZero_rightDerived_unit_reindex_iff (SmallEtale.topology B S hS X.1) e R n).symm
+      (SmallEtale.topology B S hS X.obj) e R)) :=
+    hasInjectiveResolutions_modules B S hS X.obj X.property
+  exact (isZero_rightDerived_unit_reindex_iff (SmallEtale.topology B S hS X.obj) e R n).symm
 
 end Iso
 
@@ -110,31 +116,34 @@ when `Hⁿ(X, 𝒪_X) = 0`. The small étale sites of `Λ_h X` and of `X` are eq
 (`AlgebraicGeometry.Space.SmallEtale.relocalizeEquivalence`, Stacks 04SG), with the same
 structure sheaf. -/
 theorem isZero_rightDerived_unit_relocalizeSpace_iff (X : AlgebraicSpaces B W hW) (n : ℕ) :
-    have := hasInjectiveResolutions_modules B S hS (relocalizeSpace B hW hS h X).1
-      (relocalizeSpace B hW hS h X).2
-    have := hasInjectiveResolutions_modules B W hW X.1 X.2
+    have := hasInjectiveResolutions_modules B S hS (relocalizeSpace B hW hS h X).obj
+      (relocalizeSpace B hW hS h X).property
+    have := hasInjectiveResolutions_modules B W hW X.obj X.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-        (relocalizeSpace B hW hS h X).1 (relocalizeSpace B hW hS h X).2).O)).rightDerived
+        (relocalizeSpace B hW hS h X).obj (relocalizeSpace B hW hS h X).property).O)).rightDerived
         n).obj (SheafOfModules.unit
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-            (relocalizeSpace B hW hS h X).1 (relocalizeSpace B hW hS h X).2).O))) ↔
+            (relocalizeSpace B hW hS h X).obj (relocalizeSpace B hW hS h X).property).O))) ↔
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B W hW X.1 X.2).O)).rightDerived
+      (Stacks.SheafOfModules.Tensor.ringSheaf
+          (smallEtaleRingedSite B W hW X.obj X.property).O)).rightDerived
         n).obj (SheafOfModules.unit
-          (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B W hW X.1 X.2).O))) := by
+          (Stacks.SheafOfModules.Tensor.ringSheaf
+              (smallEtaleRingedSite B W hW X.obj X.property).O))) := by
   intro _ _
-  let R : Sheaf (SmallEtale.topology B S hS (relocalizeSpace B hW hS h X).1) RingCat.{u} :=
+  let R : Sheaf (SmallEtale.topology B S hS (relocalizeSpace B hW hS h X).obj) RingCat.{u} :=
     Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-      (relocalizeSpace B hW hS h X).1 (relocalizeSpace B hW hS h X).2).O
+      (relocalizeSpace B hW hS h X).obj (relocalizeSpace B hW hS h X).property).O
   have : HasInjectiveResolutions (SheafOfModules.{u} R) :=
-    hasInjectiveResolutions_modules B S hS (relocalizeSpace B hW hS h X).1
-      (relocalizeSpace B hW hS h X).2
+    hasInjectiveResolutions_modules B S hS (relocalizeSpace B hW hS h X).obj
+      (relocalizeSpace B hW hS h X).property
   have : HasInjectiveResolutions (SheafOfModules.{u} (Stacks.SheafOfModules.reindexRing
-      (SmallEtale.topology B W hW X.1) (SmallEtale.relocalizeEquivalence B W S hW hS h X.1) R)) :=
-    hasInjectiveResolutions_modules B W hW X.1 X.2
-  exact isZero_rightDerived_unit_reindex_iff (SmallEtale.topology B W hW X.1)
-    (SmallEtale.relocalizeEquivalence B W S hW hS h X.1) R n
+      (SmallEtale.topology B W hW X.obj)
+          (SmallEtale.relocalizeEquivalence B W S hW hS h X.obj) R)) :=
+    hasInjectiveResolutions_modules B W hW X.obj X.property
+  exact isZero_rightDerived_unit_reindex_iff (SmallEtale.topology B W hW X.obj)
+    (SmallEtale.relocalizeEquivalence B W S hW hS h X.obj) R n
 
 end Relocalize
 
@@ -151,13 +160,14 @@ algebraic space `h_T = AlgebraicGeometry.schemeSpace U`. This is
 `AlgebraicGeometry.Space.representedCohomologyAssociatedModuleIso` at `𝓕 = 𝒪_T`, whose associated
 module is the structure sheaf. -/
 theorem isZero_rightDerived_unit_schemeSpace_iff (U : BigFppfOver B (Spec (.of K)) hK) (n : ℕ) :
-    have := hasInjectiveResolutions_modules B (Spec (.of K)) hK (schemeSpace U).1
-      (schemeSpace U).2
+    have := hasInjectiveResolutions_modules B (Spec (.of K)) hK (schemeSpace U).obj
+      (schemeSpace U).property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B (Spec (.of K)) hK
-        (schemeSpace U).1 (schemeSpace U).2).O)).rightDerived n).obj
+        (schemeSpace U).obj (schemeSpace U).property).O)).rightDerived n).obj
           (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of K)) hK (schemeSpace U).1 (schemeSpace U).2).O))) ↔
+            (smallEtaleRingedSite B (Spec (.of K)) hK (schemeSpace U).obj
+                (schemeSpace U).property).O))) ↔
     IsZero (((SheafOfModules.evaluation
         ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj U).ringCatSheaf (op ⊤)).rightDerived n).obj
           (SheafOfModules.unit _)) := by
@@ -205,12 +215,12 @@ theorem isZero_rightDerived_one_unit_of_iso_relocalizeSpace
     (hH1 : IsZero (((SheafOfModules.evaluation
         ((BigFppfOver.toScheme B (Spec (.of K)) hK).obj U).ringCatSheaf
           (Opposite.op ⊤)).rightDerived 1).obj (SheafOfModules.unit _))) :
-    have := hasInjectiveResolutions_modules B (Spec (.of A)) hA Z.1 Z.2
+    have := hasInjectiveResolutions_modules B (Spec (.of A)) hA Z.obj Z.property
     IsZero (((globalSectionsFunctor.{u + 1, u, u, u}
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B (Spec (.of A)) hA Z.1 Z.2).O)).rightDerived 1).obj
+        (smallEtaleRingedSite B (Spec (.of A)) hA Z.obj Z.property).O)).rightDerived 1).obj
           (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf
-            (smallEtaleRingedSite B (Spec (.of A)) hA Z.1 Z.2).O)))) := by
+            (smallEtaleRingedSite B (Spec (.of A)) hA Z.obj Z.property).O)))) := by
   intro _
   have h₁ := (isZero_rightDerived_unit_schemeSpace_iff U 1).2 hH1
   have h₂ := (isZero_rightDerived_unit_iff_of_iso φ 1).1 h₁

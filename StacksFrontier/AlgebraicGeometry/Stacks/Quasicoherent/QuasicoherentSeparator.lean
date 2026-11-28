@@ -239,7 +239,7 @@ theorem hasSeparator_quasicoherentModules_of_essentiallySmall
     rintro Y ⟨Z, hZ, ⟨e⟩⟩ k
     exact (e.cancel_iso_inv_left _ _).1 (by simpa only [Category.assoc] using hfg Z hZ (e.inv ≫ k))
   let β := Shrink.{u} (Subtype Q)
-  let f : β → C := fun b ↦ ((equivShrink.{u} (Subtype Q)).symm b).1
+  let f : β → C := fun b ↦ ((equivShrink.{u} (Subtype Q)).symm b).val
   have hOf : Q ≤ ObjectProperty.ofObj f := by
     intro A hA
     apply (ObjectProperty.ofObj_iff f A).2

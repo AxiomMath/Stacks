@@ -89,7 +89,7 @@ theorem formallySmooth_stalkMap_of_formallySmooth {f : X ⟶ Y} (hf : FormallySm
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f.base x)) isOpen_univ
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hxU (U.2.preimage f.base.hom.continuous)
+    X.isBasis_affineOpens.exists_subset_of_mem_open hxU (U.is_open'.preimage f.base.hom.continuous)
   have hVU' : V ≤ f ⁻¹ᵁ U := hVU
   let : IsAffine (V : Scheme.{u}) := hV
   let : IsAffine (U : Scheme.{u}) := hU

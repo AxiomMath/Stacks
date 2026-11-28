@@ -22,14 +22,14 @@ for instance on `i⁻¹𝒪_{X'}` for a first order thickening `i : X ⟶ X'`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
 universe v u w v' u' w'
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem.CompatibleFirstOrderThickening
 
-variable {X : RingedTopos.{v, u, w}} {B : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {B : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]

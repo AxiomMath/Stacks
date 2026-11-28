@@ -247,8 +247,8 @@ public theorem topologicalKrullDim_secantDirections_le [IsAlgClosed k] [FiniteDi
     refine hmain.trans ?_
     refine Topology.IsInducing.topologicalKrullDim_le
       (f := fun z : ↥((projectionDomain k V (pointSubmodule k V x)).ι.base ⁻¹' X) =>
-        (⟨(projectionDomain k V (pointSubmodule k V x)).ι.base z.1, z.2⟩ : ↥X)) ?_
-    refine Topology.IsInducing.of_comp (by fun_prop) continuous_subtype_val ?_
+        (⟨(projectionDomain k V (pointSubmodule k V x)).ι.base z.val, z.property⟩ : ↥X)) ?_
+    refine Topology.IsInducing.of_comp (by fun_prop) continuous_subtypeVal ?_
     exact (projectionDomain k V (pointSubmodule k V x)).ι.isOpenEmbedding.isInducing.comp
       Topology.IsInducing.subtypeVal
   · have hempty : (projectionDomain k V (pointSubmodule k V x)).ι.base ⁻¹' X = ∅ :=
@@ -325,7 +325,7 @@ public theorem eq_of_projection_eq_of_notMem_secantCone [IsAlgClosed k] [Module.
         (f ∘ₗ (pointSubmodule k V x).subtype) hg := by
     refine projection_eq_linearFunctionalPoint_of_mem k V (pointSubmodule k V x) _ _ hg
       (pointSubmodule k V p ⊓ pointSubmodule k V x) (fun w hw => ?_) hline
-    refine Submodule.mem_inf.mpr ⟨?_, w.2⟩
+    refine Submodule.mem_inf.mpr ⟨?_, w.property⟩
     rw [hker]
     exact LinearMap.mem_ker.mpr hw
   have h2 : projection k V (pointSubmodule k V x) ⟨p, hpd⟩ =
@@ -366,7 +366,7 @@ public theorem exists_isClosed_singleton_notMem_secantCone [IsAlgClosed k]
       rw [← h0, pointSubmodule_linearFunctionalPoint]
     have hw : (w : V) ∈ LinearMap.ker f := by
       rw [← hps]
-      exact w.2
+      exact w.property
     simpa using LinearMap.mem_ker.mp hw
   have hqD : linearFunctionalPoint k V f hf ∈
       ((projectionDomain k V (pointSubmodule k V x) :

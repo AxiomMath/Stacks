@@ -95,6 +95,13 @@ the library does not have; see `Crystalline.GlobalCrystallineSituation.affineSit
 * [Stacks Project, Tag 07I9](https://stacks.math.columbia.edu/tag/07I9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -117,7 +124,7 @@ theorem mem_of_mem_affineOpens {X : Scheme.{u}}
   have hcov : Sieve.generate R ∈ Opens.grothendieckTopology X V := by
     intro x hx
     obtain ⟨_, ⟨A, hA, rfl⟩, hxA, hAV⟩ :=
-      X.isBasis_affineOpens.exists_subset_of_mem_open hx V.2
+      X.isBasis_affineOpens.exists_subset_of_mem_open hx V.is_open'
     exact ⟨A, homOfLE hAV, ⟨A, 𝟙 _, homOfLE hAV, ⟨⟨A, hA⟩, rfl, hAV⟩, by simp⟩, hxA⟩
   have hR : R ≤ I.toSubmodule.toSubfunctor.sieveOfSection s := by
     rintro W f ⟨A, rfl, hAV⟩

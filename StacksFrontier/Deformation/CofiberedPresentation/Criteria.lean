@@ -298,11 +298,11 @@ theorem hasMinimalPresentation_of_isFiniteDimensionalDeformationCategory [IsNoet
   let P := presentationGroupoid p U f.toFunctor f.w hpre.cofibered
   refine ⟨P.toGroupoidInFunctors, Q.minimal, Q.smooth, Q.prorepresentable, ?_⟩
   let pm := presentationMorphism p U f.toFunctor f.w P
-  have hpm : pm.1.IsEquivalence := Q.quotientEquivalence
-  let _ : pm.1.Full := presentationMorphism_full p U f.toFunctor f.w P hpre.cofibered
-  let _ : pm.1.Faithful := presentationMorphism_faithful p U f.toFunctor f.w P
-  let _ : pm.1.EssSurj := hpm.essSurj
-  exact ⟨presentationOfQuotientEquivalence P.toGroupoidInFunctors p pm.1 pm.2.1⟩
+  have hpm : pm.val.IsEquivalence := Q.quotientEquivalence
+  let _ : pm.val.Full := presentationMorphism_full p U f.toFunctor f.w P hpre.cofibered
+  let _ : pm.val.Faithful := presentationMorphism_faithful p U f.toFunctor f.w P
+  let _ : pm.val.EssSurj := hpm.essSurj
+  exact ⟨presentationOfQuotientEquivalence P.toGroupoidInFunctors p pm.val pm.property.1⟩
 
 /-- The tangent module at the rank-one module of a prorepresentable functor, viewed as a
 deformation category over `𝒞_Λ`, is finite-dimensional, by Schlessinger's theorem. -/
@@ -475,8 +475,8 @@ theorem isFiniteDimensionalDeformationCategory_of_hasSmoothPresentation [IsNoeth
     isCofiberedInGroupoids_of_equivalenceOver e hQ.predeformation.cofibered
   have hne : Nonempty (p.Fiber (residueFieldObject.{u, v, w} Λ k)) := by
     obtain ⟨E⟩ := hQ.predeformation.specialFiber
-    exact ⟨⟨e.hom.functor.obj (E.inverse.obj ⟨PUnit.unit⟩).1,
-      (Functor.congr_obj e.hom.w _).trans (E.inverse.obj ⟨PUnit.unit⟩).2⟩⟩
+    exact ⟨⟨e.hom.functor.obj (E.inverse.obj ⟨PUnit.unit⟩).val,
+      (Functor.congr_obj e.hom.w _).trans (E.inverse.obj ⟨PUnit.unit⟩).property⟩⟩
   have hp : IsDeformationCategory.{u, v, w} p := by
     have h₁ : IsCofiberedInGroupoids
         (e.inv.functor ⋙ Grothendieck.forget (evaluationFunctor G)) := by rwa [e.inv.w]

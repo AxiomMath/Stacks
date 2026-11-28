@@ -116,7 +116,7 @@ theorem finite_inter_preimage_singleton_of_etale {T V : Scheme.{u}} (f : T ⟶ V
       ext t
       constructor
       · rintro ⟨a, ha, rfl⟩
-        refine ⟨?_, a.2⟩
+        refine ⟨?_, a.property⟩
         change f (A.ι a) = v
         rw [← hgpt a, show g a = ⟨v, hv⟩ from ha]
         rfl
@@ -144,7 +144,8 @@ theorem exists_isAffineOpen_le_preimage {X Y : Scheme.{u}} (g : X ⟶ Y) (t : X)
   obtain ⟨-, ⟨V', hV', rfl⟩, hvV', -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (g t)) isOpen_univ
   obtain ⟨-, ⟨A, hA, rfl⟩, htA, hAle⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open (show t ∈ g ⁻¹ᵁ V' from hvV') (g ⁻¹ᵁ V').2
+    X.isBasis_affineOpens.exists_subset_of_mem_open (show t ∈
+        g ⁻¹ᵁ V' from hvV') (g ⁻¹ᵁ V').is_open'
   exact ⟨A, V', hA, hV', hAle, htA⟩
 
 namespace Space
@@ -282,7 +283,7 @@ theorem finite_chartFibre_of_jointlySurjective
   have hOopen : ∀ a, IsOpen (O a) := fun a => hqrOpen (idx a) _ <| by
     rw [isOpen_pointTopology_yoneda_iff_isOpen_image,
       Set.image_preimage_eq _ (surjective_pointsToScheme B S hS (T (idx a)))]
-    exact (aff a).2
+    exact (aff a).is_open'
   have := @compactSpace_points_yoneda B S hS U hU
   obtain ⟨fs, hfs⟩ := isCompact_univ.elim_finite_subcover O hOopen
     (fun a _ => Set.mem_iUnion.2 ⟨a, hMem a⟩)

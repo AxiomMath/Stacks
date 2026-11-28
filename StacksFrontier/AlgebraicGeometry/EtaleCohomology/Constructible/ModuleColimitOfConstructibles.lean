@@ -79,6 +79,10 @@ tag is registered.
 * [Stacks, Tag 03S8](https://stacks.math.columbia.edu/tag/03S8)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -147,7 +151,9 @@ This is one inclusion only; Stacks 09YT itself, with both inclusions, is
 public theorem isConstructibleAbelianSheaf_of_hasFiniteZModShriekPresentation_of_qcqs
     {F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}}
     (hF : HasFiniteZModShriekPresentation B X (IsQCQSEtaleObject B X) F) :
+    haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
     IsConstructibleAbelianSheaf B X F :=
+  haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
   isConstructibleAbelianSheaf_of_hasFiniteZModShriekPresentation B X
     (abelianShriekZModIsConstructible B) ‹CompactSpace X.obj› ‹QuasiSeparatedSpace X.obj› hF
 
@@ -162,7 +168,9 @@ characterization with both inclusions is
 public theorem isConstructibleAbelianSheaf_of_affineZModShriekPresentation_of_qcqs
     {F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}}
     (hF : HasFiniteZModShriekPresentation B X (SmallEtale.IsAffine B X.obj X.property) F) :
+    haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
     IsConstructibleAbelianSheaf B X F :=
+  haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
   isConstructibleAbelianSheaf_of_affineZModShriekPresentation B X
     (abelianShriekZModIsConstructible B) ‹CompactSpace X.obj› ‹QuasiSeparatedSpace X.obj› hF
 

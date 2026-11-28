@@ -214,7 +214,7 @@ theorem exists_mono_biproduct_lift_locallyConstant {X : Scheme.{u}} [IsNoetheria
     exact notMem_etaleModuleSupport Λ _ (s x) (hs x) (hz x)
   obtain ⟨S, hS⟩ := exists_finset_forall_exists_notMem_of_isConstructible T hT hxT
   let e : Fin S.card ≃ S := S.equivFin.symm
-  let c : Fin S.card → X := fun k => (e k).1
+  let c : Fin S.card → X := fun k => (e k).val
   refine ⟨S.card, fun k => Y (c k), fun k => f (c k), fun k => hf (c k), fun k => hfp (c k),
     fun k => M (c k), fun k => hM (c k), fun k => φ (c k),
     mono_biproduct_lift_of_forall_exists_notMem_etaleModuleSupport Λ _ fun y => ?_,

@@ -319,7 +319,7 @@ theorem isZero_continuousGroupCohomology_of_three_le_of_annihilated
     (AddCommGrpCat.mono_iff_injective eM.hom).mp inferInstance
   have hma : (m : ℤ) • a = 0 := hinj (by rw [map_zsmul, map_zero]; exact hm)
   apply (AddCommGrpCat.mono_iff_injective _).mp
-    (hmono (m : ℤ) (mem_nonZeroDivisors_iff_ne_zero.mp m.2))
+    (hmono (m : ℤ) (mem_nonZeroDivisors_iff_ne_zero.mp m.property))
   change (m : ℤ) • a = (m : ℤ) • 0
   rwa [smul_zero]
 

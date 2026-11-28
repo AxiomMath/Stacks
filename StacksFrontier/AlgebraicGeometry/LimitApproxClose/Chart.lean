@@ -110,7 +110,7 @@ def HasAwayNumerators (A : Subalgebra ℤ R) (r : R) : Prop :=
     Algebra.adjoin ℤ (s : Set (Localization.Away r)) = ⊤ ∧
       ∀ x ∈ s, ∃ (a : A) (m : ℕ),
         x * algebraMap R (Localization.Away r) r ^ m =
-          algebraMap R (Localization.Away r) a.1
+          algebraMap R (Localization.Away r) a.val
 
 /-- Chart data survives enlarging the subalgebra. -/
 lemma HasAwayNumerators.mono {A B : Subalgebra ℤ R} (hAB : A ≤ B) {r : R}
@@ -118,7 +118,7 @@ lemma HasAwayNumerators.mono {A B : Subalgebra ℤ R} (hAB : A ≤ B) {r : R}
   obtain ⟨s, hs, hnum⟩ := h
   refine ⟨s, hs, fun x hx ↦ ?_⟩
   obtain ⟨a, m, ham⟩ := hnum x hx
-  exact ⟨⟨a.1, hAB a.2⟩, m, ham⟩
+  exact ⟨⟨a.val, hAB a.property⟩, m, ham⟩
 
 /-- **Chart data makes the map of localizations surjective.** -/
 lemma HasAwayNumerators.surjective_awayMap {A : Subalgebra ℤ R} {r : R} (hr : r ∈ A)
@@ -142,12 +142,12 @@ lemma HasAwayNumerators.surjective_awayMap {A : Subalgebra ℤ R} {r : R} (hr : 
     refine ⟨algebraMap A (Localization.Away rA) a * IsLocalization.Away.invSelf rA ^ n, ?_⟩
     have hmap : g.toRingHom (algebraMap A (Localization.Away rA) a *
         IsLocalization.Away.invSelf rA ^ n) =
-        algebraMap R (Localization.Away r) a.1 * IsLocalization.Away.invSelf r ^ n := by
+        algebraMap R (Localization.Away r) a.val * IsLocalization.Away.invSelf r ^ n := by
       simp [g, f, rA, IsLocalization.Away.mapₐ, IsLocalization.Away.invSelf,
         IsLocalization.Away.map, IsLocalization.map_mk']
     rw [hmap]
     calc
-      algebraMap R (Localization.Away r) a.1 * IsLocalization.Away.invSelf r ^ n =
+      algebraMap R (Localization.Away r) a.val * IsLocalization.Away.invSelf r ^ n =
           (x * algebraMap R (Localization.Away r) r ^ n) *
             IsLocalization.Away.invSelf r ^ n := by rw [hax]
       _ = x := by

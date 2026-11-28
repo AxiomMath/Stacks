@@ -385,7 +385,7 @@ theorem isIso_derivedComparison_app_single_of_affineBases (H : IsPullback g' f' 
     IsIso ((derivedComparison G H.w hG).app
       ((DerivedCategory.Plus.singleFunctor
         (SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) 0).obj F)) := by
-  refine isIso_of_isIso_derivedPullback _ (fun p : AffinePair g => p.1.2)
+  refine isIso_of_isIso_derivedPullback _ (fun p : AffinePair g => p.val.2)
     (isOpenCover_affinePairs g) ?_
   rintro ⟨⟨U, V⟩, hU, hV, hUV⟩
   change IsIso ((modulePullback V.ι.toLRSHom.toShHom).rightDerivedFunctorPlus.map

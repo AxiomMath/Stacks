@@ -713,8 +713,8 @@ theorem exists_finiteExtension_smoothAt_normalization_of_forall_affine
   have := isLocallyNoetherian_of_isRegular hR
   -- a finite cover of the image of `X` by affine opens with Nagata rings of sections
   choose V₀ hxV hVN using hN
-  set V : S → S.Opens := fun x ↦ (V₀ x).1 with hVdef
-  have hVa : ∀ x, IsAffineOpen (V x) := fun x ↦ (V₀ x).2
+  set V : S → S.Opens := fun x ↦ (V₀ x).val with hVdef
+  have hVa : ∀ x, IsAffineOpen (V x) := fun x ↦ (V₀ x).property
   obtain ⟨t, ht⟩ := (isCompact_range f.continuous).elim_finite_subcover
     (fun x ↦ (V x : Set S)) (fun x ↦ (V x).isOpen)
     (fun s _ ↦ Set.mem_iUnion.mpr ⟨s, hxV s⟩)

@@ -75,7 +75,7 @@ theorem dimPart_self_eq_top (h : RelativeDimension sX d) : dimPart sX d = ⊤ :=
 empty schemes. -/
 theorem isEmpty_dimPart_of_ne (h : RelativeDimension sX d) {e : ℕ} (he : e ≠ d) :
     IsEmpty (dimPart sX e).toScheme :=
-  ⟨fun y ↦ he (eq_of_mem_dimPart sX h y.2)⟩
+  ⟨fun y ↦ he (eq_of_mem_dimPart sX h y.property)⟩
 
 /-- For a smooth morphism of constant relative dimension `d`, the inclusion of the part of
 dimension `d` is an isomorphism. -/

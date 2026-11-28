@@ -54,9 +54,6 @@ sheaves, which exceeds the heartbeat budget inside the sections formulas.
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks

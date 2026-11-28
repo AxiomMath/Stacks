@@ -330,7 +330,7 @@ algebra structure map of `f^* f_* 𝒪_Y` gives the identity of `𝒪_Y`. -/
 theorem algebraPullbackPushforwardCounit_structure (f : Y ⟶ X) :
     ((algebraPullback B S hS f).obj (pushforwardAlgebra B S hS (Over.mk f))).hom ≫
         algebraPullbackPushforwardCounit B S hS f =
-      𝟙 (structureSheaf B S hS Y.1 Y.2) := by
+      𝟙 (structureSheaf B S hS Y.obj Y.property) := by
   dsimp only [algebraPullbackPushforwardCounit]
   exact IsPushout.inr_desc _ _ _ _
 

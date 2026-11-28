@@ -524,10 +524,10 @@ theorem exists_degreeFiltration_symmetricPower_cover_of_quasiCompact
     intro x _
     change x ∉ ⋃ ij : {ij : Fin 1 × Fin 1 // ij.1 ≠ ij.2},
       Set.range ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
-        (haOpen.rep.snd (fiberPowerPair a haRep 0 ij.1.1 ij.1.2)))
+        (haOpen.rep.snd (fiberPowerPair a haRep 0 ij.val.1 ij.val.2)))
     rintro h
     obtain ⟨ij, _⟩ := Set.mem_iUnion.mp h
-    exact ij.2 (Subsingleton.elim _ _)
+    exact ij.property (Subsingleton.elim _ _)
   have hWZeroSurj : (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u})
       (AlgebraicGeometry.BigFppfOver.toScheme B S hS)).presheaf (w 0) := by

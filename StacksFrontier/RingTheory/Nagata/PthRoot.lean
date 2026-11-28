@@ -352,7 +352,7 @@ theorem isDomain_adjoinRoot {A : Type*} [CommRing A] [IsDomain A] {p : ℕ} [Fac
       = X ^ p - C (algebraMap A (FractionRing A) a) := by
     simp
   rw [hmap]
-  exact X_pow_sub_C_irreducible_of_prime hp hK
+  exact irreducible_X_pow_sub_C_of_prime hp hK
 
 /-! ### The fraction field has no `p`-th root either -/
 
@@ -446,7 +446,7 @@ public theorem solution {A : Type*} [CommRing A] [IsLocalRing A] [IsDomain A]
   refine ⟨fun ⟨b, hb⟩ => ⟨algebraMap A (AdicCompletion (maximalIdeal A) A) b, by
     rw [← map_pow, hb]⟩, ?_⟩
   rintro ⟨α, hα⟩
-  have : IsNoetherianRing A := hA.1
+  have : IsNoetherianRing A := hA.isNoetherianRing
   have : Fact p.Prime := ⟨(CharP.char_is_prime_or_zero A p).resolve_right hp⟩
   have hred : IsReduced (AdicCompletion (maximalIdeal A) A) :=
     IsAnalyticallyUnramified.of_isNagataRing hA

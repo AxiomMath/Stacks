@@ -137,11 +137,11 @@ the geometric fibre of `g₁` to the lift of the corresponding point of the geom
 public theorem fiberPointElement_comp_fiberBaseChangeArrow (W : SmallEtale B Z.obj Z.property)
     (w : (geometricPointFiber B Z.obj Z.property (s.map (B.inclusion.map b))).obj W) :
     (fiberPointElement B g₁ s (baseChange B b W) (geometricPointFiberBaseChangeEquiv B b s W w)
-        y).1 ≫ (SmallEtale.toScheme B Y₁.obj Y₁.property).map
+        y).val ≫ (SmallEtale.toScheme B Y₁.obj Y₁.property).map
           (fiberBaseChangeArrow B b' g₁ g b sq W) ≫
         B.inclusion.map (pullback.fst (baseChange B g W).obj.hom b') =
       (fiberPointElement B g (s.map (B.inclusion.map b)) W w
-        (fiberPointBaseChange B b' g₁ g b sq s y)).1 := by
+        (fiberPointBaseChange B b' g₁ g b sq s y)).val := by
   have hL : (SmallEtale.toScheme B Y₁.obj Y₁.property).map
         (fiberBaseChangeArrow B b' g₁ g b sq W) ≫
         B.inclusion.map (pullback.fst (baseChange B g W).obj.hom b') =
@@ -176,6 +176,10 @@ variable [LocallyOfFiniteType (B.inclusion.map g)] [LocallyOfFiniteType (B.inclu
 is the map `(g_! G)_{b(s)} ⟶ G_{b'(ȳ)}` of Stacks 0F78 at the point `b' ∘ ȳ` of the geometric
 fibre of `g` over `b ∘ s`. -/
 public theorem properSupportBaseChange_stalkEval :
+    haveI :=
+      AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Z₁.obj Z₁.property
+    haveI :=
+      AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Y₁.obj Y₁.property
     (etaleStalkSmallEtalePullObjIso B b s AddCommGrpCat.{max (u + 1) v}
         ((properSupportFunctor.{u, max (u + 1) v} B g).obj G)).inv ≫
         (etaleStalkPresheafFunctor B Z₁.obj Z₁.property s AddCommGrpCat.{max (u + 1) v}).map
@@ -185,6 +189,10 @@ public theorem properSupportBaseChange_stalkEval :
           AddCommGrpCat.{max (u + 1) v} G).hom =
       properSupportStalkEval.{u, v} B g G (s.map (B.inclusion.map b))
         (fiberPointBaseChange B b' g₁ g b sq s y) := by
+  have :=
+    AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Z₁.obj Z₁.property
+  have :=
+    AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Y₁.obj Y₁.property
   apply colimit.hom_ext
   rintro ⟨@⟨W, w⟩⟩
   refine ConcreteCategory.hom_ext _ _ fun τ => ?_

@@ -78,6 +78,17 @@ The application to schemes of finite type over a field, where `cd(g)` and `cd(h)
 * [Stacks Project, Tag 0F11](https://stacks.math.columbia.edu/tag/0F11)
 -/
 
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.hasMapBifunctor_sheafTensor
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.isGrothendieckAbelian_ringedTopos
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.preservesColimitsOfShape_pullback
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullbackCommShift
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullback_isTriangulated
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pushforwardCommShift
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_additive
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_obj_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -247,7 +258,7 @@ theorem isIso_tensorBaseChangeMap_obj_of_isGE [QuasiCompact g] [QuasiSeparated g
     infer_instance
   · exact hasTorAmplitudeGE_Q_obj Λ _ _
       (Stacks.SheafOfModules.DerivedTensorProduct.isKFlat_stupidTruncGE
-        (X := (ringedTopos Λ X).toRingedSite) K hK hflat _)
+        (X := (ringedTopos Λ X)) K hK hflat _)
       (fun i hi => CochainComplex.isZero_of_isStrictlyGE _ _ i hi)
 
 /-- **[Stacks, Tag 0F1N] from [Stacks, Tag 0F1J], for an arbitrary commutative square with `g`

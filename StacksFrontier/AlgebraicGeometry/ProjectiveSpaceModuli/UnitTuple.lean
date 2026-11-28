@@ -216,7 +216,7 @@ theorem exists_isAffineOpen_comp_eq_homOfCoords (g : T ⟶ projectiveSpaceAtUniv
   set s' : Fin (n + 1) → Γ(M', ⊤) := fun k => pullbackGlobalSections W.ι t.bundle (t.coord k)
   have hnv : ∀ y : W, y ∈ Stacks.NonvanishingOpen.nonvanishingOpen W M' (s' i) := fun y =>
     Stacks.TwistPullbackPinned.mem_nonvanishingLocus_pullbackGlobalSections W.ι t.bundle
-      (t.coord i) (hWi y.2)
+      (t.coord i) (hWi y.property)
   have hφ := isIso_unitHomEquiv_symm_sectionsOfTop M' (s' i) hnv
   set φ := M'.unitHomEquiv.symm (Stacks.Divisors.sectionsOfTop M' (s' i))
   let β : M' ≅ Stacks.Ample.unitModule W := (@asIso _ _ _ _ φ hφ).symm

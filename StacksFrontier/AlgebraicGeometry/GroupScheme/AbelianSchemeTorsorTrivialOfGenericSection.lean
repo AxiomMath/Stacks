@@ -389,12 +389,12 @@ public theorem isTrivial_of_nonempty_genericPoint_of_extend_of_local
       (F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G' hG')) (w : W),
       ∃ (U : BigFppfOver B W hW) (u : U.left.obj), Etale (B.inclusion.map U.hom) ∧
         IsAffine U.left.obj ∧ (B.inclusion.map U.hom).base u = w ∧
-        Nonempty (F.1.presheaf.obj (op U))) :
+        Nonempty (F.val.presheaf.obj (op U))) :
     ∀ F : Stacks.Cohomology.Torsors.AbelianTorsor (pointsSheaf B W hW G hG),
-      Nonempty (F.1.presheaf.obj (op (genericPointObj B W hW hK))) → F.1.IsTrivial := by
+      Nonempty (F.val.presheaf.obj (op (genericPointObj B W hW hK))) → F.val.IsTrivial := by
   intro F ⟨s⟩
   have : Smooth G.hom := smooth_of_isAbelianScheme G
-  let P := F.1
+  let P := F.val
   have hmap : ∀ {X Y Z : BigFppfOver B W hW} (a : X ⟶ Y) (b : Y ⟶ Z) (z : P.presheaf.obj (op Z)),
       P.presheaf.map (a ≫ b).op z = P.presheaf.map a.op (P.presheaf.map b.op z) := by
     intro X Y Z a b z
@@ -470,7 +470,7 @@ public theorem isTrivial_of_nonempty_genericPoint_of_extend_of_local
         (P.presheaf.map (fibreProductSnd (V w₁) (V w₂)).op (x w₂)) := by
       rw [← hmap, fibreProductLift_snd]
     rw [h₁, h₂, hQ])
-  exact PseudoTorsor.isTrivial_of_terminal_section Over.mkIdTerminal F.1 t
+  exact PseudoTorsor.isTrivial_of_terminal_section Over.mkIdTerminal F.val t
 
 end AlgebraicGeometry
 

@@ -435,11 +435,11 @@ public def residueTangentEquiv :
           (((Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
-                ⟨x, hx⟩).1
+                ⟨x, hx⟩).val
           (((Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
-                ⟨x, hx⟩).2
+                ⟨x, hx⟩).property
           hp hRS).functor.obj
         (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B) : Type max (u + 1) v w) :=
   letI : p.IsFibered := hp.isFibered
@@ -468,11 +468,11 @@ public theorem liftEquiv_residueTangentEquiv
           (((Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
-                ⟨x, hx⟩).1
+                ⟨x, hx⟩).val
           (((Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
               (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
-                ⟨x, hx⟩).2
+                ⟨x, hx⟩).property
           hp hRS).liftEquiv (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)
         (residueTangentEquiv A k B S hS toS hA p x hx hp hRS hk hAk hkk z) =
       canonicalFieldBaseChangeEquiv A k B S hS toS hA p x hx hp hRS hk hAk hkk
@@ -511,10 +511,10 @@ public def canonicalTangentMapRestrict (θ : Ω[A⁄Λ] →ₗ[A] k) :
     ((tangentFunctor k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk p
         (((Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
-            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).1
+            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).val
         (((Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
-            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).2
+            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).property
         hp hRS).functor.obj
       (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B) : Type max (u + 1) v w) :=
   residueTangentEquiv A k B S hS toS hA p x hx hp hRS hk hAk hkk

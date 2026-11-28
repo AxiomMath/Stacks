@@ -111,9 +111,11 @@ def goodComparison (V' : SmallEtale.GoodChart B Y.obj Y.property) :
   (exists_goodComparison g hg V'.obj V'.property).choose
 
 /-- The comparison on a good chart is an isomorphism. -/
-instance isIso_goodComparison (V' : SmallEtale.GoodChart B Y.obj Y.property) :
+theorem isIso_goodComparison (V' : SmallEtale.GoodChart B Y.obj Y.property) :
     IsIso (goodComparison g hg V') :=
   (exists_goodComparison g hg V'.obj V'.property).choose_spec.1
+
+attribute [local instance] AlgebraicGeometry.isIso_goodComparison
 
 /-- The comparison on a good chart carries `pr₂^* b` to `g⁻¹(b) ≫ g^♯`. -/
 theorem isComparison_goodComparison (V' : SmallEtale.GoodChart B Y.obj Y.property) :
@@ -327,6 +329,8 @@ def twoIsoGlueHom :
   commutes := pushforwardIso_commutes g hg
 
 end Assembly
+
+attribute [local instance] AlgebraicGeometry.isIso_goodComparison
 
 /-- **The existence clause of Stacks 04I7 holds.** -/
 theorem clause04I7 (B : BigEtaleSite.{u}) : Clause04I7 B :=

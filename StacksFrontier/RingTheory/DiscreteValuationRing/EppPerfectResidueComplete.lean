@@ -998,7 +998,7 @@ theorem exists_ringHom_powerSeries_of_equalCharacteristic
   · exact (PowerSeries.map_injective φ φ.injective).comp e.symm.injective
   -- A uniformizer going to a uniformizer is locality, read through the residue square: the
   -- constant coefficient of the image of a nonunit is the image of `0`.
-  · refine ((local_hom_TFAE _).out 4 1).mp fun a ha => ?_
+  · refine ((local_hom_tfae _).out 4 1).mp fun a ha => ?_
     have hres : residue A a = 0 := (residue_eq_zero_iff a).mpr ha
     have hcc : PowerSeries.constantCoeff
         ((PowerSeries.map φ).comp (e.symm : A →+* PowerSeries (ResidueField A)) a) = 0 := by
@@ -1045,7 +1045,7 @@ theorem exists_isExtension_powerSeries_of_equalCharacteristic
   refine ⟨alg, ?_, ?_, ?_⟩
   · exact isExtension_of_injective_of_isLocalHom A _ hfinj hfloc
   · rw [hmap, hfπ]
-    exact PowerSeries.X_irreducible
+    exact PowerSeries.irreducible_X
   · exact hfres
 
 /-! ### Injectivity of link 1's lift — `IsExtension Λ B`
@@ -1134,7 +1134,7 @@ theorem exists_isExtension_of_lift
   have hinj : Function.Injective φ :=
     injective_of_comp_algebraMap_eq A Λ B hAB hπ hπΛ φ hcomm
   have hlocφ : IsLocalHom φ := by
-    refine ((IsLocalRing.local_hom_TFAE φ).out 4 1).mp fun x hx => ?_
+    refine ((IsLocalRing.local_hom_tfae φ).out 4 1).mp fun x hx => ?_
     have hqz : Ideal.Quotient.mk (IsLocalRing.maximalIdeal B) (φ x) = 0 :=
       (RingHom.congr_fun hψφ x).trans (RingHom.mem_ker.mp (hψker hx))
     simpa [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem] using hqz

@@ -8,6 +8,7 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 public import StacksFrontier.Algebra.Homology.DerivedCategory.Products
 public import StacksFrontier.Topology.Sheaves.Cohomology.CechOfPresheavesOfModules.TermFunctorExactness
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The countable Milnor functor
@@ -187,7 +188,7 @@ private lemma mappingCoconeMap_f {F G : Tower.{u, v} (A := A)} (f : F ⟶ G) (i 
           (CochainComplex.mappingCocone.inl (oneMinusShift G)).v i i (add_zero i) +
       (CochainComplex.mappingCocone.snd (oneMinusShift F)).v i (i + -1) rfl ≫
         (towerProductMap f).f (i + -1) ≫
-          (CochainComplex.mappingCocone.inr (oneMinusShift G)).1.v (i + -1) i (by omega) := by
+          (CochainComplex.mappingCocone.inr (oneMinusShift G)).val.v (i + -1) i (by omega) := by
   dsimp [mappingCoconeMap]
   change (mappingConeMap f).f (i + (-1 : ℤ)) = _
   dsimp only [mappingConeMap, oneMinusShiftArrowMap,
@@ -228,7 +229,7 @@ public def milnorDegreeIso (F : Tower.{u, v} (A := A)) (i : ℤ) :
     ((CochainComplex.mappingCocone.snd (oneMinusShift F)).v i (i + -1) rfl)
   inv := biprod.desc
     ((CochainComplex.mappingCocone.inl (oneMinusShift F)).v i i (add_zero i))
-    ((CochainComplex.mappingCocone.inr (oneMinusShift F)).1.v (i + -1) i (by omega))
+    ((CochainComplex.mappingCocone.inr (oneMinusShift F)).val.v (i + -1) i (by omega))
   hom_inv_id := by
     rw [biprod.lift_desc]
     exact CochainComplex.mappingCocone.id_X _ i (i + -1) rfl

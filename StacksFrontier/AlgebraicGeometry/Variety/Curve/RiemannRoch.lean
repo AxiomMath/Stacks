@@ -137,9 +137,9 @@ public theorem curveChernDegree_eq_sum (hdim : topologicalKrullDim X ≤ 1)
       = ((1 : ℤ) : EInt))
     (n : J → ℤ)
     (hpres : ∀ x : X,
-      (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (𝟙 X) 1).1 x =
+      (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (𝟙 X) 1).val x =
         ∑ᶠ j : J, n j *
-          (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (W j).subschemeι 1).1 x) :
+          (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (W j).subschemeι 1).val x) :
     curveChernDegree k p hdim chern =
       ∑ j : J, n j * cycleDegree (fieldChowSituation k) p (IsLocalRing.closedPoint k)
         (firstChernComponentCycle (fieldChowSituation k) p 0 chern (W j) (hW j) (hDim j)) := by
@@ -174,9 +174,9 @@ public theorem curveDegree_eq_curveChernDegree (hdim : topologicalKrullDim X ≤
       = ((1 : ℤ) : EInt))
     (n : J → ℤ)
     (hpres : ∀ x : X,
-      (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (𝟙 X) 1).1 x =
+      (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (𝟙 X) 1).val x =
         ∑ᶠ j : J, n j *
-          (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (W j).subschemeι 1).1 x)
+          (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (W j).subschemeι 1).val x)
     (d : J → ℤ) (hcomponents : curveDegree k p hdim E r = ∑ j : J, n j * d j)
     (hintegral : ∀ j, d j = cycleDegree (fieldChowSituation k) p (IsLocalRing.closedPoint k)
       (firstChernComponentCycle (fieldChowSituation k) p 0 chern (W j) (hW j) (hDim j))) :
@@ -241,7 +241,7 @@ public theorem curveDegree_eq_zero_of_isInvertible_of_topologicalKrullDim_le_zer
     [SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} L 1] :
     curveDegree k p hdim L 1 = 0 := by
   have := discreteTopology_of_isProper_of_topologicalKrullDim_le_zero k p hdim0
-  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L :=
+  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L :=
     ‹SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L›
   rw [← invertibleCurveDegree_eq_curveDegree_one k p hdim L,
     invertibleCurveDegree_eq_zero_of_discreteTopology k p hdim L]
@@ -341,9 +341,9 @@ public theorem curveDegree_eq_curveChernDegreeOfModule (hdim : topologicalKrullD
       = ((1 : ℤ) : EInt))
     (n : J → ℤ)
     (hpres : ∀ x : X,
-      (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (𝟙 X) 1).1 x =
+      (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (𝟙 X) 1).val x =
         ∑ᶠ j : J, n j *
-          (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (W j).subschemeι 1).1 x)
+          (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p (W j).subschemeι 1).val x)
     (d : J → ℤ) (hcomponents : curveDegree k p hdim E r = ∑ j : J, n j * d j)
     (hintegral : ∀ j, d j = cycleDegree (fieldChowSituation k) p (IsLocalRing.closedPoint k)
       (firstChernComponentCycle (fieldChowSituation k) p 0 (curveFirstChernRule k p E r chern)

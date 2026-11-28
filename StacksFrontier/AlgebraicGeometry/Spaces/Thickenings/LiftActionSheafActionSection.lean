@@ -159,16 +159,16 @@ variable {Bb X' Y : AlgebraicSpaces C S hS}
 
 namespace ChartLiftPresentation
 
-variable {p : X' ⟶ Bb} {q : Y ⟶ Bb} {Z : ClosedSubspaces C S hS X'.1}
-  {a : (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces C S hS) ⟶ Y}
-  {U' : SmallEtale C S hS X'.1}
+variable {p : X' ⟶ Bb} {q : Y ⟶ Bb} {Z : ClosedSubspaces C S hS X'.obj}
+  {a : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) ⟶ Y}
+  {U' : SmallEtale C S hS X'.obj}
   (P : ChartLiftPresentation C S hS p q a.hom U')
 
 /-- **The étale chart of the subspace that a chart presentation presents.**  The object `P.sub`
 of the big fppf site, with the chart morphism `P.subChart`, is an étale chart of `X`: it is the
 base change of the étale chart `U'` of `X'` along the inclusion of `X`, which is what the
 cartesian square `P.isPullback` says. -/
-abbrev subEtaleChart : SmallEtale C S hS Z.1.toFunctor :=
+abbrev subEtaleChart : SmallEtale C S hS Z.val.toFunctor :=
   presentedSubspaceChart C S hS Z U' P.incl P.subChart P.isPullback
 
 /-- The chart square of `q` carried by the presentation, read as a commuting square of morphisms
@@ -185,7 +185,8 @@ followed by the chart of `Y`.  This is the pointwise clause of
 into the chart and landing in `X` factors through `P.sub`, and there the presented lift agrees
 with `a`. -/
 theorem subChart_comp :
-    chartToSpace C S hS (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces C S hS) P.subEtaleChart ≫ a =
+    chartToSpace C S hS (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S
+        hS) P.subEtaleChart ≫ a =
       schemeSpaceMap (P.incl ≫ P.liftHom) ≫
         (ObjectProperty.homMk P.tgtChart : schemeSpace P.tgt ⟶ Y) := by
   apply ObjectProperty.hom_ext
@@ -207,7 +208,7 @@ def chartSourceIso
       (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme C S hS)).presheaf P.bseChart) :
     (modulePullback C S hS (chartToSpace C S hS
-          (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces C S hS) P.subEtaleChart)).obj
+          (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) P.subEtaleChart)).obj
         ((modulePullback C S hS a).obj (sheafOfDifferentials C S hS q)) ≅
       (representedAssociatedModule C S hS P.sub (schemeSpace P.sub).property).obj
         P.chartCotangent :=
@@ -226,7 +227,7 @@ presentation. -/
 def chartTargetIso :
     letI := P.isFirstOrderThickening.1
     (modulePullback C S hS (chartToSpace C S hS
-          (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces C S hS) P.subEtaleChart)).obj
+          (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS) P.subEtaleChart)).obj
         (conormalModule C S hS X' Z) ≅
       (representedAssociatedModule C S hS P.sub (schemeSpace P.sub).property).obj
         (Stacks.Thickenings.conormalModules P.inclScheme) :=
@@ -267,13 +268,13 @@ def actionSectionAddEquiv
     Stacks.Conormal.conormalSheaf_isQuasicoherent P.inclScheme
   letI := Stacks.Smooth.thickeningKerModule P.isFirstOrderThickening
   (AddEquiv.mk' (smallEtaleInternalHomChartAssociatedLinearEquiv C S hS
-        (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces C S hS)
+        (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS)
         ((modulePullback C S hS a).obj (sheafOfDifferentials C S hS q))
         (conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
         (Stacks.Thickenings.conormalModules P.inclScheme)
         (chartSourceIso C S hS P hw hv) (chartTargetIso C S hS P))
       (smallEtaleInternalHomChartAssociatedLinearEquiv_add C S hS
-        (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces C S hS)
+        (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces C S hS)
         ((modulePullback C S hS a).obj (sheafOfDifferentials C S hS q))
         (conormalModule C S hS X' Z) P.subEtaleChart P.chartCotangent
         (Stacks.Thickenings.conormalModules P.inclScheme)

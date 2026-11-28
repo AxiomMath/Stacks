@@ -195,8 +195,8 @@ theorem exists_relationPresentation_of_sum_tmul_eq_zero {n : ℕ} (h : Fin n →
       (Finsupp.support_single_subset.trans (by simpa using hsT i))]
     exact (linearCombId_single (R := R) (s i)).symm
   · intro p
-    rw [hfin _ (hkT _ (ma.equivFin.symm p).2)]
-    exact ((qq p).2).2
+    rw [hfin _ (hkT _ (ma.equivFin.symm p).property)]
+    exact ((qq p).2).property
   · intro j
     have key := congrArg (fun y => (finsuppScalarRight R R M N) y (t j)) hen2
     simp only [hen_def, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply,

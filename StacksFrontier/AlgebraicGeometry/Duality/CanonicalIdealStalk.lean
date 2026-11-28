@@ -70,7 +70,7 @@ theorem injective_germ_comp_appTop {B : Type u} [CommRing B] [IsDomain B] {X : S
   have hbot : (Spec (.of B)).basicOpen s = ⊥ := by
     by_contra hne
     obtain ⟨x', hx'⟩ := f.denseRange.exists_mem_open ((Spec (.of B)).basicOpen s).isOpen
-      (Set.nonempty_iff_ne_empty.mpr (SetLike.coe_set_eq.not.mpr hne :
+      (Set.ne_empty_iff_nonempty.mp (SetLike.coe_set_eq.not.mpr hne :
         ((Spec (.of B)).basicOpen s : Set (Spec (.of B))) ≠ (⊥ : (Spec (.of B)).Opens)))
     have : x' ∈ f ⁻¹ᵁ (Spec (.of B)).basicOpen s := hx'
     rwa [Scheme.preimage_basicOpen_top, ht, Scheme.basicOpen_zero] at this
@@ -114,7 +114,7 @@ theorem surjective_liftBaseChange_toStalk :
   have hunit : IsUnit ((specGerm y).hom (s : R)) := by
     have hy : y ∈ (Spec R).basicOpen ((Scheme.ΓSpecIso R).inv.hom (s : R)) := by
       rw [basicOpen_eq_of_affine]
-      exact s.2
+      exact s.property
     exact (Scheme.mem_basicOpen_top _ _ y).mp hy
   obtain ⟨v, hv⟩ := hunit
   refine ⟨(↑v⁻¹ : (Spec R).presheaf.stalk y) ⊗ₜ[R] a, ?_⟩

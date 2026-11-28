@@ -66,7 +66,7 @@ restriction functor `AlgebraicGeometry.moduleRestriction` of Tag 03S3 part (3).
 The finite-Tor-dimension half is not obtained here from Tag 08H5, derived inverse image
 preserves Tor amplitude, applied on the constant coefficient ringed sites:
 `Stacks.SheafOfModules.DerivedTensorProduct.hasTorAmplitude_derivedPullback` is stated for a
-morphism of `AlgebraicGeometry.RingedTopos.{u, u, u}`, whose three universes coincide, whereas
+morphism of `AlgebraicGeometry.RingedSite.{u, u, u}`, whose three universes coincide, whereas
 `AlgebraicGeometry.constantCoefficientRingedSite` is a `AlgebraicGeometry.RingedSite.{u + 1, u,
 max (u + 1) w r}`, whose objects and morphisms live in different universes. Even at matching
 universes the argument would need the comparison identifying the change of coefficients composed

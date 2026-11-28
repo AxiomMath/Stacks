@@ -451,7 +451,6 @@ theorem exists_toBottom_restriction_eq_zero (q : ℕ) (ξ : Sheaf.H.{u + 1} G q)
       (lvlπ.{u, u} D c B hD hX hc (bottom D c B hD hX hc))
       (lvlπ.{u, u} D c B hD hX hc (bottom D c B hD hX hc)) (lvlπ_bottom_eq _), hξ,
       Ext.zero_comp, Ext.zero_comp]
-    rfl
   obtain ⟨A', f, hf⟩ := exists_extRestrictionMap_levelComparison_eq_zero G q
     (Over.mk (𝟙 (bottom D c B hD hX hc))) _ hy
   refine ⟨A'.left, ?_⟩
@@ -503,10 +502,10 @@ private theorem exists_le_restriction_eq_and_eq_zero {I : Type u} [Preorder I]
             (D.map (homOfLE h).op) (c.π.app (op i₀)) (c.w (homOfLE h).op).symm).inv.app G))
           (add_zero q) = x := by
   let J := {i : I // i₀ ≤ i}
-  let : OrderBot J := { bot := ⟨i₀, le_rfl⟩, bot_le := fun a => a.2 }
+  let : OrderBot J := { bot := ⟨i₀, le_rfl⟩, bot_le := fun a => a.property }
   have : IsDirected J (· ≤ ·) := ⟨fun a b => by
-    obtain ⟨k, hak, hbk⟩ := directed_of (· ≤ ·) a.1 b.1
-    exact ⟨⟨k, a.2.trans hak⟩, hak, hbk⟩⟩
+    obtain ⟨k, hak, hbk⟩ := directed_of (· ≤ ·) a.val b.val
+    exact ⟨⟨k, a.property.trans hak⟩, hak, hbk⟩⟩
   have : Nonempty J := ⟨⊥⟩
   let incl : J ⥤ I := (Subtype.mono_coe (fun i : I => i₀ ≤ i)).functor
   have : incl.Final := by
@@ -528,20 +527,21 @@ private theorem exists_le_restriction_eq_and_eq_zero {I : Type u} [Preorder I]
   refine ⟨fun q ξ hξ => ?_, fun q x => ?_⟩
   · obtain ⟨j, hj⟩ := exists_toBottom_restriction_eq_zero (D := D') (c := c') (B := B) (hD := hD)
       (hX := hX) (hc := hc') G q ξ hξ
-    refine ⟨(idx D' c' B hD hX hc' j).unop.1, (idx D' c' B hD hX hc' j).unop.2, ?_⟩
-    rwa [show D.map (homOfLE (idx D' c' B hD hX hc' j).unop.2).op = toBottom D' c' B hD hX hc' j
+    refine ⟨(idx D' c' B hD hX hc' j).unop.val, (idx D' c' B hD hX hc' j).unop.property, ?_⟩
+    rwa [show D.map (homOfLE (idx D' c' B hD hX hc' j).unop.property).op =
+        toBottom D' c' B hD hX hc' j
       from congrArg D.map (Subsingleton.elim _ _)]
   · obtain ⟨j, y, hy⟩ := exists_toBottom_restriction_eq (D := D') (c := c') (B := B) (hD := hD)
       (hX := hX) (hc := hc') G q x
-    refine ⟨(idx D' c' B hD hX hc' j).unop.1, (idx D' c' B hD hX hc' j).unop.2, ?_⟩
-    have key : ∀ (f : D.obj (op (idx D' c' B hD hX hc' j).unop.1) ⟶ D.obj (op i₀))
+    refine ⟨(idx D' c' B hD hX hc' j).unop.val, (idx D' c' B hD hX hc' j).unop.property, ?_⟩
+    have key : ∀ (f : D.obj (op (idx D' c' B hD hX hc' j).unop.val) ⟶ D.obj (op i₀))
         (hf : f = toBottom D' c' B hD hX hc' j)
-        (hπ : c.π.app (op i₀) = c.π.app (op (idx D' c' B hD hX hc' j).unop.1) ≫ f),
+        (hπ : c.π.app (op i₀) = c.π.app (op (idx D' c' B hD hX hc' j).unop.val) ≫ f),
         ∃ y : Sheaf.H.{u + 1} ((etaleAbelianInverseImage.{u, 0} f).obj G) q,
           (etaleCohomologyRestrictionMap.{u, 0, u + 1}
-              (c.π.app (op (idx D' c' B hD hX hc' j).unop.1)) _ q y).comp
+              (c.π.app (op (idx D' c' B hD hX hc' j).unop.val)) _ q y).comp
             (Ext.mk₀ ((etaleAbelianInverseImageCompIso'.{u, 0}
-              (c.π.app (op (idx D' c' B hD hX hc' j).unop.1)) f (c.π.app (op i₀)) hπ).inv.app G))
+              (c.π.app (op (idx D' c' B hD hX hc' j).unop.val)) f (c.π.app (op i₀)) hπ).inv.app G))
             (add_zero q) = x := by
       intro f hf hπ
       subst hf

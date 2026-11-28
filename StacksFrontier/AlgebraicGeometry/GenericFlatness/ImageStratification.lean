@@ -157,9 +157,9 @@ private theorem exists_lt_closeds_of_nonempty_open {S : Scheme.{u}}
       rw [range_subschemeι_vanishingIdeal] at hs'
       exact hs'
     · obtain ⟨x⟩ := hU
-      have hxC : (Scheme.IdealSheafData.vanishingIdeal C).subschemeι.base x.1 ∈ (C : Set S) := by
+      have hxC : (Scheme.IdealSheafData.vanishingIdeal C).subschemeι.base x.val ∈ (C : Set S) := by
         rw [← range_subschemeι_vanishingIdeal]
-        exact ⟨x.1, rfl⟩
+        exact ⟨x.val, rfl⟩
       exact (hj.injective.mem_set_image.mp (hDCeq.ge hxC)) x.property
   · refine TopologicalSpace.Opens.ext ?_
     change (Scheme.IdealSheafData.vanishingIdeal C).subschemeι.base ⁻¹'
@@ -410,7 +410,7 @@ theorem hasImageBaseChangeStratification {S : Scheme.{u}}
     have : IsNoetherian J.subscheme := ⟨⟩
     have : Nonempty J.subscheme := by
       have hCne : (C : Set T).Nonempty :=
-        Set.nonempty_iff_ne_empty.mpr fun h ↦ hC (SetLike.coe_injective h)
+        Set.ne_empty_iff_nonempty.mp fun h ↦ hC (SetLike.coe_injective h)
       rw [← range_subschemeι_vanishingIdeal] at hCne
       obtain ⟨-, y, -⟩ := hCne
       exact ⟨y⟩

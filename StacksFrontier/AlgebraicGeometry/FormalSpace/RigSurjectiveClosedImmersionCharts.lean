@@ -177,14 +177,14 @@ private theorem exists_dvr_ker_le_of_isPrime' {A : Type u} [CommRing A] [Topolog
         (∀ I : Ideal A, TopologicalRing.IsIdealOfDefinition I →
           Ideal.map φ I ≤ IsLocalRing.maximalIdeal R) ∧ #R ≤ #A := by
   classical
-  have hjac : I₀ ≤ Ideal.jacobson (⊥ : Ideal A) := IsAdicComplete.le_jacobson_bot I₀
+  have hjac : I₀ ≤ Ring.jacobson A := IsAdicComplete.le_jacobson I₀
   have hne : p ⊔ I₀ ≠ ⊤ := by
     intro htop
     have h1 : (1 : A) ∈ p ⊔ I₀ := htop ▸ Submodule.mem_top
     rw [Submodule.mem_sup] at h1
     obtain ⟨x, hx, a, ha, hxa⟩ := h1
     have hu : IsUnit x := by
-      have h2 := Ideal.mem_jacobson_bot.mp (hjac ha) (-1)
+      have h2 := Ring.mem_jacobson_iff.mp (hjac ha) (-1)
       rwa [show a * (-1) + 1 = x by linear_combination -hxa] at h2
     exact hp.ne_top (Ideal.eq_top_of_isUnit_mem p hx hu)
   obtain ⟨m, hm, hmle⟩ := Ideal.exists_le_maximal _ hne

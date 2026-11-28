@@ -133,8 +133,6 @@ attribute [local instance] SmallEtale.isRightAdjoint_overPost_addCommGrp
 
 variable (B : BigEtaleSite.{u}) (X : B.Scheme)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for this right adjoint exceeds the default heartbeat budget
 /-- Pushforward of abelian sheaves along small étale base change, with coefficients in
 `AddCommGrpCat.{max (u + 1) w}`, is a right adjoint. Supplied locally because instance search
 for it exceeds the default heartbeat budget. -/
@@ -154,13 +152,13 @@ This is the nonemptiness half of the weak Serre criterion. -/
 public theorem isConstructibleAbelianSheaf_zero' : IsConstructibleAbelianSheaf B X
     (0 : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{max (u + 1) w}) := by
   intro V
-  refine ⟨ConstructibleStratification.singleReduced B X V.1, fun i => ?_⟩
+  refine ⟨ConstructibleStratification.singleReduced B X V.val, fun i => ?_⟩
   have h0 := Stacks.ConstantSheaf.isFiniteLocallyConstant_zero.{u, u + 1, w}
-    (SmallEtale.topology B ((ConstructibleStratification.singleReduced B X V.1).piece i).obj
-      ((ConstructibleStratification.singleReduced B X V.1).piece i).property)
+    (SmallEtale.topology B ((ConstructibleStratification.singleReduced B X V.val).piece i).obj
+      ((ConstructibleStratification.singleReduced B X V.val).piece i).property)
   exact Stacks.ConstantSheaf.isFiniteLocallyConstant_congr _
     (((smallEtaleBaseChange B
-      ((ConstructibleStratification.singleReduced B X V.1).inclusion i)).sheafPullback
+      ((ConstructibleStratification.singleReduced B X V.val).inclusion i)).sheafPullback
       AddCommGrpCat.{max (u + 1) w} _ _).mapZeroObject).symm
 
 /-- **Stacks 03RZ (2).** The constructible sheaves of abelian groups on the small étale site of a

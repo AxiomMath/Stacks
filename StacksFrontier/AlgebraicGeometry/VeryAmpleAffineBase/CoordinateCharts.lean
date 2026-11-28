@@ -76,10 +76,6 @@ universe u w
 
 namespace Stacks.CoordinateDictionary
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
-
 variable {A : Type u} {σ : Type w} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜] {X : Scheme.{u}} (α : X ⟶ AlgebraicGeometry.Proj 𝒜)
 
@@ -189,7 +185,7 @@ theorem resO_ratio_eq_pullbackAwayCoord_of_le_preimage
     (hs : ∀ i, s i = e.hom.app ⊤ (coordSection 𝒜 α (y i))) (i k : ι) {W : X.Opens}
     (hle : W ≤ α ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen 𝒜 ((y i : A))) :
     resO (hle.trans (preimage_basicOpen_le_nvCover 𝒜 α hgen e y s hs i)) (ratio s i k) =
-      pullbackAwayCoord 𝒜 α (y i).2 hle (y k) :=
+      pullbackAwayCoord 𝒜 α (y i).property hle (y k) :=
   resO_ratio_eq_pullbackAwayCoord 𝒜 α e y s hs i k
     (hle.trans (preimage_basicOpen_le_nvCover 𝒜 α hgen e y s hs i)) hle
 

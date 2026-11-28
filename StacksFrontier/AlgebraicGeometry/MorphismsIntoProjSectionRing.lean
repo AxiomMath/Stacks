@@ -273,7 +273,7 @@ theorem psiPullbackSectionRing_apply_homogeneous (hd : 0 < d)
   let := veroneseGradingGradedRing 𝒜 d hd
   Eq.trans
     (congrArg (psiPullbackSectionSumHom 𝒜 φ)
-      (DirectSum.decompose_of_mem (veroneseGrading 𝒜 d) a.2))
+      (DirectSum.decompose_of_mem (veroneseGrading 𝒜 d) a.property))
     (psiPullbackSectionSumHom_of 𝒜 φ n a)
 
 /-! ### Equation 27.12.0.3 in one statement -/

@@ -261,7 +261,7 @@ public theorem isLocallyGeneratedByOnSite_of_comparisonPushforward
     _root_.SheafOfModules.IsLocallyGeneratedByOnSite M r := by
   intro U
   obtain ⟨T, hT⟩ := hM U
-  refine ⟨⟨T.1, h _ T.2⟩, fun V f hf => ?_⟩
+  refine ⟨⟨T.val, h _ T.property⟩, fun V f hf => ?_⟩
   obtain ⟨σ, hσ⟩ := hT V f hf
   exact ⟨generatingSectionsOfComparisonPushforward (over_le_over_of_le h V) (R.over V)
     (M.over V) σ, hσ⟩

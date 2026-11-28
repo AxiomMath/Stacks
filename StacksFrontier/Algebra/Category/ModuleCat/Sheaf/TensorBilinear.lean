@@ -180,10 +180,6 @@ private lemma eq_iff_forall_prodProd' {X Y Z E : Sheaf J (Type w)} {m m' : X ⨯
         (sectionsFunctor J U).map m' (Functor.prodObjMk x (Functor.prodObjMk y z)) :=
   ⟨fun h _ _ _ _ ↦ by rw [h], hom_ext_prodProd'⟩
 
-set_option synthInstance.maxHeartbeats 1000000 in
--- The instance search for the binary products in the statement became slow in Mathlib v4.35.0.
-set_option maxHeartbeats 2000000 in
--- Elaborating the statement and proof with these slow instance searches needs more heartbeats.
 /-- The element of a binary product of sheaves of sets determined by a pair of local sections,
 written through the inverse of the product comparison of the sections functor. This records
 that `CategoryTheory.Functor.prodObjMk` for the sections functor is the pairing of sections
@@ -478,10 +474,10 @@ def bilinearEquivPresheafTensorHom :
     { q : moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B ⟶
         moduleSheaf (commRingSheaf J O hO) N //
       IsBilinearPairing (commRingSheaf J O hO) q } ≃ (A.val ⊗ B.val ⟶ N.val) where
-  toFun q := tensorHomOfPairing q.2
+  toFun q := tensorHomOfPairing q.property
   invFun t := ⟨pairingOfTensorHom t, isBilinearPairing_pairingOfTensorHom t⟩
   left_inv q := Subtype.ext (pairing_ext _ fun U a b ↦
-    pairingApp_pairingOfTensorHom (tensorHomOfPairing q.2) U a b)
+    pairingApp_pairingOfTensorHom (tensorHomOfPairing q.property) U a b)
   right_inv t := PresheafOfModules.hom_ext fun U ↦
     ModuleCat.MonoidalCategory.tensor_ext fun a b ↦
       pairingApp_pairingOfTensorHom t U a b

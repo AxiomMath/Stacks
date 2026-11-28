@@ -7,6 +7,7 @@ public import StacksFrontier.AlgebraicGeometry.Descent.GlueDataOverBase
 public import StacksFrontier.AlgebraicGeometry.Descent.Scheme.CanonicalInvariantOpen
 public import StacksFrontier.AlgebraicGeometry.Descent.Scheme.EffectiveCriterion
 import StacksCore.Tactic.EgaSgaAttribute
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # The scheme descending a descent datum

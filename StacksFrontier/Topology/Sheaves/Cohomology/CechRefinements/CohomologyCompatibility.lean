@@ -403,7 +403,6 @@ noncomputable section
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
-attribute [local implicit_reducible] TopCat.Sheaf
 
 /-- The four-term rearrangement used by `Stacks.Cohomology.scalarRestrictionUnit_resolution`,
 stated on variables so that it can be instantiated at the two definitionally equal spellings of
@@ -680,16 +679,6 @@ noncomputable section
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
-attribute [local implicit_reducible] TopCat.Sheaf
-
--- The Čech-acyclicity inputs are stated at `structureSheafRing X`, the injective resolutions
--- and the pushforward complex at `Modules X = SheafOfModules (ringCatSheaf X)`, i.e. at
--- `(sheafCompose _ (forget₂ _ _)).obj X.sheaf`.  The two are the same category, but
--- `Injective` and the zero morphism are found by instance search, which must therefore be able
--- to unfold the two Mathlib definitions standing between the survivor's explicit-constructor
--- reduct and that one.
-attribute [local instance_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 /-- The commutative square of [Stacks, Tag 01FD] on the total complexes, stated on variables:
 two roofs out of `A` agree as soon as the four squares relating them commute. -/

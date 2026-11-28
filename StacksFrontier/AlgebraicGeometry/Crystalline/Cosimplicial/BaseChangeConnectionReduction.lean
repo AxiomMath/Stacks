@@ -36,6 +36,13 @@ The rings `R'_b`, the modules `N'_b`, `Ω'_b`, the maps `θ_b`, `λ_b`, `Θ_b`, 
 compatibility maps are data and hypotheses: nothing here constructs them.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory DividedPowers Simplicial

@@ -41,16 +41,11 @@ underlying sheaves of sets where both sides are composites of the given 2-cells.
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open Stacks.Sheaves.RingedToposModules
 
--- The universe-polymorphic abelian structures on sheaves of modules, imported with
--- `CategoryTheory.Adjunction.comp_assoc_eq`, leave the universe constraints here stuck.
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry.RingedToposHom
 
 universe v u w
 
-variable {En Em Cn Cm Ts T Zt : RingedTopos.{v, u, w}}
+variable {En Em Cn Cm Ts T Zt : RingedSite.{u, v, w}}
   [En.J.HasSheafCompose (forget RingCat.{w})] [Em.J.HasSheafCompose (forget RingCat.{w})]
   [Cn.J.HasSheafCompose (forget RingCat.{w})] [Cm.J.HasSheafCompose (forget RingCat.{w})]
   [Ts.J.HasSheafCompose (forget RingCat.{w})] [T.J.HasSheafCompose (forget RingCat.{w})]

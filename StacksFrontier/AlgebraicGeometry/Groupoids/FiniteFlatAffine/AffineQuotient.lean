@@ -84,15 +84,15 @@ private theorem finite_maximalSpectrum_of_orbit {A B : Type u} [CommRing A] [Com
     hF.to_subtype
   refine Finite.of_surjective
     (fun q : {q : PrimeSpectrum B | PrimeSpectrum.comap t q = p₀.toPrimeSpectrum} ↦
-      (⟨(PrimeSpectrum.comap s q.1).asIdeal, ?_⟩ : MaximalSpectrum A)) ?_
-  · have hqt : Ideal.comap t q.1.asIdeal = p₀.asIdeal := by
+      (⟨(PrimeSpectrum.comap s q.val).asIdeal, ?_⟩ : MaximalSpectrum A)) ?_
+  · have hqt : Ideal.comap t q.val.asIdeal = p₀.asIdeal := by
       simpa only [PrimeSpectrum.comap_asIdeal, MaximalSpectrum.toPrimeSpectrum] using
-        congrArg PrimeSpectrum.asIdeal q.2
-    have _ : q.1.asIdeal.IsMaximal := by
-      refine Ideal.isMaximal_of_isIntegral_of_isMaximal_comap t htint q.1.asIdeal ?_
+        congrArg PrimeSpectrum.asIdeal q.property
+    have _ : q.val.asIdeal.IsMaximal := by
+      refine Ideal.isMaximal_of_isIntegral_of_isMaximal_comap t htint q.val.asIdeal ?_
       rw [hqt]
       exact p₀.isMaximal
-    exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal s hsint q.1.asIdeal
+    exact Ideal.isMaximal_comap_of_isIntegral_of_isMaximal s hsint q.val.asIdeal
   · intro p
     obtain ⟨q, hqt, hqs⟩ := horbit p
     exact ⟨⟨q, hqt⟩, MaximalSpectrum.ext (congrArg PrimeSpectrum.asIdeal hqs)⟩

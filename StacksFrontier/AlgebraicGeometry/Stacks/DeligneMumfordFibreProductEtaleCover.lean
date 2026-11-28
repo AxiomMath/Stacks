@@ -159,7 +159,7 @@ private theorem exists_etaleChart_of_isDM
       (cc : fibredCategory B S hS U ⟶
         (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).pt)
       (h : U ⟶ V)
-      (_e : (associatedMap B S hS h).1 ≅
+      (_e : (associatedMap B S hS h).val ≅
         cc ≫ (CatFiberedInGroupoids.twoFibreProductSquare.{u, u, u + 1, u + 1} f.hom b.hom).snd),
       IsRelativelyEtale B S hS cc ∧
       IsSurjectiveOnObjects B S hS (fibredCategory B S hS U).val.p
@@ -299,9 +299,9 @@ theorem hasSurjectiveEtaleSmoothDiagramOver_of_isDM_of_forward
   have hccOutet : IsRelativelyEtale B S hS ccOut :=
     isRelativelyEtale_comp B S hS k₂.hom outer.snd hk₂et houtersndet
   -- the top horizontal morphism of the outer rectangle is `h₂ ≫ h₁`
-  let eOut : (associatedMap B S hS (h₂ ≫ h₁)).1 ≅ ccOut ≫ Kout.fst :=
+  let eOut : (associatedMap B S hS (h₂ ≫ h₁)).val ≅ ccOut ≫ Kout.fst :=
     eqToIso (associatedMap_comp B S hS h₂ h₁) ≪≫
-      Bicategory.whiskerLeftIso (associatedMap B S hS h₂).1 e₁ ≪≫
+      Bicategory.whiskerLeftIso (associatedMap B S hS h₂).val e₁ ≪≫
       Bicategory.whiskerRightIso k₂.isoFst (cc₁ ≫ Jg.snd) ≪≫
       Bicategory.whiskerRightIso (Bicategory.whiskerLeftIso k₂.hom outer.iso) Jg.snd
   let aOut : algebraicSpaceStack.{u, w} B S hS U₁ hU₁ ⟶ 𝒳 :=

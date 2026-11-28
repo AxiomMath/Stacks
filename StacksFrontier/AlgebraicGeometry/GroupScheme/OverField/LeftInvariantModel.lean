@@ -102,7 +102,7 @@ theorem exists_localRationalAction_of_functionFieldAction [IsAlgClosed k] [IsInt
   set D'' := canonicalDomain G X V π hπ D
   have hθD : θ ∈ D'' := ⟨⟨⟨θ, hθE⟩, show onePi G X V π hπ ⟨θ, hθE⟩ ∈ D by
     rwa [hθgen], rfl⟩, hθμ⟩
-  have hdense : Dense (D'' : Set (G ⊗ G).left) := D''.2.dense ⟨θ, hθD⟩
+  have hdense : Dense (D'' : Set (G ⊗ G).left) := D''.is_open'.dense ⟨θ, hθD⟩
   let L : D''.toScheme ⟶ X.left :=
     IsOpenImmersion.lift D.ι _ (canonicalDomain_range G X V π hπ D) ≫ F
   let R : D''.toScheme ⟶ X.left :=

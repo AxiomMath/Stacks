@@ -43,8 +43,6 @@ namespace Stacks.AlgebraicGeometry.ProjStalkGlobalSections
 universe u w t
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable {S M : Type u} {σ : Type w} {τ : Type t}
   [CommRing S] [AddCommGroup M] [Module S M]

@@ -172,7 +172,6 @@ public theorem rightDerivedCompNatIso_hom_app_eq_rightDerivedCompIso [G.Preserve
   rw [rightDerivedCompNatIso_hom_app E F G n h X,
     Stacks.Cohomology.DerivedCompTransport.rightDerivedCompIso_hom_app,
     mapComplexHomologyIso_refl_hom_app F G n]
-  rfl
 
 /-- **Grothendieck's comparison with the pointwise hypothesis agrees with the one for an exact
 functor.** When `G` is exact, `Stacks.Cohomology.AffineBase.rightDerivedCompNatIso` is

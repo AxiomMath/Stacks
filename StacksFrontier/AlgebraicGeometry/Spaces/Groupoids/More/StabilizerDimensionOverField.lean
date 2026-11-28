@@ -143,7 +143,7 @@ private theorem fieldMap_factors_reducedClosedSubscheme
     apply Scheme.IdealSheafData.vanishingIdeal_antimono
     change closure (Set.range f) ⊆ (Z : Set X)
     rw [hrange]
-    exact closure_minimal (Set.singleton_subset_iff.mpr hxZ) Z.2
+    exact closure_minimal (Set.singleton_subset_iff.mpr hxZ) Z.isClosed'
   have hIker : (Scheme.IdealSheafData.vanishingIdeal Z).subschemeι.ker ≤ f.ker := by
     rw [Scheme.IdealSheafData.ker_subschemeι]
     exact hI
@@ -476,10 +476,10 @@ private theorem identityPoint_dimension_le_stabilizer {k : Type u} [Field k]
     G.toGroupoidInFunctors.evaluationGroupoid (Opposite.op V)
   have hsourceId : G.source.hom.app (Opposite.op V) pid.value = x := by
     rw [hpidvalue]
-    exact (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op V) x x (𝟙 x)).2.1
+    exact (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op V) x x (𝟙 x)).property.1
   have htargetId : G.target.hom.app (Opposite.op V) pid.value = x := by
     rw [hpidvalue]
-    exact (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op V) x x (𝟙 x)).2.2
+    exact (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op V) x x (𝟙 x)).property.2
   have hR (m : G.arrows.obj ⟶ G.objects.obj) (hm : m.app (Opposite.op V) pid.value = x) :
       m.app (Opposite.op r.siteObject) r.value = G.objects.obj.map j.op x := by
     rw [← hj, m.naturality_apply j.op pid.value]

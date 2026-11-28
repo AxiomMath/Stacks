@@ -72,7 +72,7 @@ private lemma nonempty_of_dense_irreducible_fibres
     (hfib : ∀ y ∈ D, IrreducibleSpace {x : X // f x = y}) :
     Nonempty X :=
   let ⟨y, hy⟩ := hD.nonempty
-  ⟨(hfib y hy).toNonempty.some.1⟩
+  ⟨(hfib y hy).toNonempty.some.val⟩
 
 /-- If `Y` is irreducible and `f : X → Y` is a continuous open map whose
 topological fibres are irreducible for `y` in a dense subset, then `X` is
@@ -91,7 +91,7 @@ private lemma preirreducibleSpace_of_isOpenMap_dense_irreducible_fibres
   have := hfib y₀ hy₀D
   obtain ⟨⟨x₀, _⟩, _, hx₀U, hx₀V⟩ :=
     (IrreducibleSpace.isIrreducible_univ {x : X // f x = y₀}).isPreirreducible _ _
-      (hU.preimage continuous_subtype_val) (hV.preimage continuous_subtype_val)
+      (hU.preimage continuous_subtypeVal) (hV.preimage continuous_subtypeVal)
       ⟨⟨xU, hfxU⟩, trivial, hxU⟩ ⟨⟨xV, hfxV⟩, trivial, hxV⟩
   exact ⟨x₀, trivial, hx₀U, hx₀V⟩
 

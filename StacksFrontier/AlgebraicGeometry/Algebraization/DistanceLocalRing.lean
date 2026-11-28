@@ -139,22 +139,22 @@ public theorem distanceFunction_closedPoint_eq_coheight
   have hupper : distanceFunction (Spec (.of A)) Z ys ≤ Order.coheight y := by
     let e := AlgebraicGeometry.specOrderIsoPrimeSpectrum (.of A)
     let f : ↥(closure ({ys} : Set (Spec (.of A)))) ≃o OrderDual ↥(Set.Ici y) := {
-      toFun x := OrderDual.toDual ⟨specPointToPrimeSpectrum x.1,
+      toFun x := OrderDual.toDual ⟨specPointToPrimeSpectrum x.val,
         (by
-          change y ≤ specPointToPrimeSpectrum x.1
+          change y ≤ specPointToPrimeSpectrum x.val
           exact (PrimeSpectrum.le_iff_specializes _ _).mpr <|
-            (specializes_specPointToPrimeSpectrum_iff ys x.1).mp
-              (specializes_iff_mem_closure.mpr x.2))⟩
+            (specializes_specPointToPrimeSpectrum_iff ys x.val).mp
+              (specializes_iff_mem_closure.mpr x.property))⟩
       invFun q := by
         let p : Set.Ici y := OrderDual.ofDual q
         refine ⟨e.symm (OrderDual.toDual (p : PrimeSpectrum A)), ?_⟩
         apply specializes_iff_mem_closure.mp
         apply (specializes_specPointToPrimeSpectrum_iff ys _).mpr
         rw [hys]
-        exact (PrimeSpectrum.le_iff_specializes _ _).mp p.2
+        exact (PrimeSpectrum.le_iff_specializes _ _).mp p.property
       left_inv x := by
         apply Subtype.ext
-        change e.symm (e x.1) = x.1
+        change e.symm (e x.val) = x.val
         exact e.symm_apply_apply _
       right_inv q := by
         apply OrderDual.ext
@@ -162,7 +162,7 @@ public theorem distanceFunction_closedPoint_eq_coheight
         simp [e, specPointToPrimeSpectrum,
           AlgebraicGeometry.specOrderIsoPrimeSpectrum]
       map_rel_iff' {a b} := by
-        change e a.1 ≤ e b.1 ↔ a.1 ≤ b.1
+        change e a.val ≤ e b.val ↔ a.val ≤ b.val
         exact e.map_rel_iff
     }
     have hpoint :

@@ -723,7 +723,6 @@ def cotangentToChart (U : X.Opens) (n : SimplexCategory) :
       exact congrArg (CommAlgCat.standardResolutionAugmentationHom.{u, u} Λ _ (op n))
         (Iso.inv_hom_id_apply (chartResolutionIso Λ X structureMap U n) q))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `cotangentToChart` is semilinear along `𝒪_X(U) → ULift 𝒪_X(U)`. -/
 theorem cotangentToChart_smul (U : X.Opens) (n : SimplexCategory)
     (b : sectionCotangentAlgebra Λ X structureMap U)
@@ -790,7 +789,6 @@ theorem chartCotangentDesc_resolutionToChartDifferentials (U : X.Opens) (n : Sim
       chartAugmentationHom_resolutionToChartHom]
     exact (CommAlgCat.cotangentTerm_one_tmul_smul (op n) q x).symm
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `cotangentToChart` undoes `chartCotangentDesc`: the composite
 `Ω_{ULift Γ(A_{n,U})/ULift Λ} → L^{-n}_{𝒪_X(U)/Λ} → ULift 𝒪_X(U) ⊗ Ω_{ULift Γ(A_{n,U})/ULift Λ}` is
 `m ↦ 1 ⊗ m`. -/
@@ -855,7 +853,6 @@ theorem cotangentToChart_chartCotangentDesc (U : X.Opens) (n : SimplexCategory)
     rw [TensorProduct.tmul_smul, TensorProduct.smul_tmul', TensorProduct.smul_tmul', hp]
     rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `chartToCotangent` is a left inverse of `cotangentToChart`. -/
 theorem chartToCotangent_cotangentToChart (U : X.Opens) (n : SimplexCategory)
     (x : CommAlgCat.cotangentTerm.{u, u} Λ (sectionCotangentAlgebra Λ X structureMap U) (op n)) :

@@ -29,6 +29,10 @@ the Čech complex computes `Rf_*`
   `Rf_*(𝒪_𝒳[0]) ≅ Q(K)`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial
@@ -40,10 +44,6 @@ namespace AlgebraicGeometry.Stack.ClassifyingZModTwo
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
 
 variable {C : BigFppfSite.{u}} {S : Scheme.{u}} (hS : C.Contains S)
 

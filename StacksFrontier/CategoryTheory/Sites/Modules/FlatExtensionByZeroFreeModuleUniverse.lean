@@ -71,7 +71,9 @@ Which identifications between the two fit in the elaboration budget is not what 
 terms suggests.
 
 * **Objects are cheap.** `extensionTensorPullback X.O.obj U A.val H = sliceTensorObj X U A H`
-  is `rfl` inside the budget, and stays so under `Stacks.Sites.OverModules.extensionFunctor`
+  is `rfl` inside the budget (in the kernel because `sliceTensorObj` is written with
+  `AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorObj`; see its docstring), and stays
+  so under `Stacks.Sites.OverModules.extensionFunctor`
   with that functor left *reducible*, under `presheafExtendByZero`, and under both of those
   followed by `sheafifyModules`. No `local irreducible` is needed for any of them, and the
   attribute on `extensionFunctor` below is therefore not what pays for the comparison.
@@ -267,7 +269,6 @@ open Stacks.SheafOfModules.Tensor (ringSheaf sheafification sheafificationIso)
 open AlgebraicGeometry.SheafOfModules.PresheafOfModules (tensorRight)
 open Stacks.SheafOfModules.TensorColimits (tensorCommIso
   tensorSheafificationIsoGeneral)
-open AlgebraicGeometry.SheafOfModules (presheafTensorLeft)
 open Stacks.Sites.ExtensionByZero.OfEssentiallySmall (natIso_inv_square
   comp_eq_comp_of_three_squares comp_eq_comp_of_five_squares map_comp_eq_map_comp_of_eq)
 
@@ -320,18 +321,20 @@ noncomputable def tensorLeftMapApp (A : SheafOfModules.{a} (ringSheaf O)) :
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
   [J.WEqualsLocallyBijective AddCommGrpCat] [HasWeakSheafify J AddCommGrpCat] in
 /-- **Tensoring in the first and in the second variable commute**, with the first variable read
-through `AlgebraicGeometry.SheafOfModules.presheafTensorLeft`. -/
+through the native `PresheafOfModules.tensorBifunctor`, the spelling
+`Stacks.SheafOfModules.TensorColimits.tensorSheafificationIsoGeneral` is built in. -/
 lemma presheafTensorLeft_naturality
     {G G' : PresheafOfModules.{a} (ringSheaf O).obj} (γ : G ⟶ G')
     {A B : PresheafOfModules.{a} (ringSheaf O).obj} (φ : A ⟶ B) :
-    (presheafTensorLeft J O G).map φ ≫ (tensorRight (O := O.obj) B).map γ =
-      (tensorRight (O := O.obj) A).map γ ≫ (presheafTensorLeft J O G').map φ := by
+    ((PresheafOfModules.tensorBifunctor.{v, u, w, a, a} O.obj).obj G).map φ ≫
+        (tensorRight (O := O.obj) B).map γ =
+      (tensorRight (O := O.obj) A).map γ ≫
+        ((PresheafOfModules.tensorBifunctor.{v, u, w, a, a} O.obj).obj G').map φ := by
   refine PresheafOfModules.hom_ext fun Y => ?_
-  refine ModuleCat.hom_ext <| LinearMap.ext fun t => ?_
-  induction t using TensorProduct.inductionOn with
-  | add x y hx hy =>
-    exact (map_add _ x y).trans ((congrArg₂ (· + ·) hx hy).trans (map_add _ x y).symm)
-  | tmul x y => rfl
+  apply ModuleCat.hom_ext
+  apply TensorProduct.ext
+  ext x y
+  rfl
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)]
   [J.WEqualsLocallyBijective AddCommGrpCat] [HasWeakSheafify J AddCommGrpCat] in
@@ -373,13 +376,16 @@ omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 `P`, at a free module universe: Mathlib's sheafification of `F ⊗ η`, for `η : P ⟶ P^#` the
 sheafification unit read in the plain forgetful functor, followed by the passage from Mathlib's
 sheafification to the sealed `Stacks.SheafOfModules.Tensor.sheafification` that `sheafTensor`
-ends with. -/
+ends with. The tensor product is read through the native `PresheafOfModules.tensorBifunctor`, as
+in the definition: read through the objectwise tensor product of
+`AlgebraicGeometry.SheafOfModules.PresheafOfModules`, the naturality square below makes the
+kernel compare the two tensor products of presheaves of modules, which is over budget. -/
 lemma tensorSheafificationIsoGeneral_hom_app
     (G : SheafOfModules.{a} (ringSheaf O))
     (P : PresheafOfModules.{a} (ringSheaf O).obj) :
     (tensorSheafificationIsoGeneral J O G).hom.app P =
       (sheafifyModules J O).map
-          ((presheafTensorLeft J O G.val).map
+          (((PresheafOfModules.tensorBifunctor.{v, u, w, a, a} O.obj).obj G.val).map
             ((PresheafOfModules.sheafificationAdjunction.{a} (𝟙 (ringSheaf O).obj)).unit.app P ≫
               (Stacks.SheafOfModules.Tensor.forgetCompRestrictScalarsIdIso O).hom.app
                 ((sheafifyModules J O).obj P))) ≫
@@ -399,9 +405,12 @@ lemma tensorSheafificationIsoGeneral_naturality
         tensorLeftMapApp J O α ((sheafifyModules J O).obj P) := by
   rw [tensorSheafificationIsoGeneral_hom_app, tensorSheafificationIsoGeneral_hom_app,
     tensorLeftMapApp]
-  exact ((reassoc_of% (map_comp_eq_map_comp_of_eq (sheafifyModules J O)
-    (presheafTensorLeft_naturality J O α.val _).symm)) _).trans
-    ((congrArg (_ ≫ ·) (NatTrans.naturality _ _)).trans (Category.assoc _ _ _).symm)
+  exact (((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _)
+      (map_comp_eq_map_comp_of_eq (sheafifyModules J O)
+        (presheafTensorLeft_naturality J O α.val _).symm))).trans (Category.assoc _ _ _)).trans
+    ((congrArg (_ ≫ ·) ((eqToIso
+      (Stacks.SheafOfModules.Tensor.sheafification_def O).symm).hom.naturality _)).trans
+        (Category.assoc _ _ _).symm)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- **Stacks 05NB is natural in the fixed tensor factor**, read in the inverse direction. -/
@@ -461,11 +470,18 @@ pinned to `((ringSheaf X.O).over U).obj`: the spelling the fourth step of
 `SheafOfModules.overFunctor`. `Stacks.Sites.OverModules.extensionTensorPullback` is the other
 spelling, in which it is `PresheafOfModules.pushforward₀ (Over.forget U)`; the two are
 definitionally equal, and each statement below is written in whichever of them makes its
-junction with the next one syntactic. -/
+junction with the next one syntactic.
+
+It is written with `AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorObj`, the value of
+`(tensorRight (A.over U).val).obj H`. Against `extensionTensorPullback`, which goes through
+`Functor.obj`, the kernel then compares the arguments of `tensorObj`, which is cheap. Written
+through `Functor.obj` as well, the comparison unfolds both tensor products down to their scalar
+actions, and `presheafExtensionTensorIso_naturality_right` does not fit in the kernel's budget. -/
 noncomputable abbrev sliceTensorObj (A : SheafOfModules.{a} (ringSheaf X.O))
     (H : PresheafOfModules.{a} ((ringSheaf X.O).over U).obj) :
     PresheafOfModules.{a} ((ringSheaf X.O).over U).obj :=
-  (tensorRight (O := (X.O.over U).obj) (A.over U).val).obj H
+  AlgebraicGeometry.SheafOfModules.PresheafOfModules.tensorObj (O := (X.O.over U).obj) H
+    (A.over U).val
 
 /-- Sheafification of presheaves of modules on the slice, with the ring sheaf pinned to the
 spelling `(ringSheaf X.O).over U` in which the fourth step of

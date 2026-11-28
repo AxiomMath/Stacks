@@ -97,9 +97,7 @@ theorem bijective_app_of_isIso_restrictFunctor {X : Scheme.{u}} {M N : X.Modules
 variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S]
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
+attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 /-- The ideal underlying a point of the projective spectrum is prime. -/
 local instance instIsPrimeOfPoint (x : ProjectiveSpectrum.top 𝒮) :
@@ -113,9 +111,9 @@ degree-zero fraction `1/1`. -/
 theorem one_mem_moduleSections {c : ℤ} (hc : c = 0) (W : Opens (ProjectiveSpectrum.top 𝒮)) :
     (fun _ => 1) ∈ moduleSections 𝒮 (twistGrading (S := S) 𝒮 c) W := by
   intro y
-  refine ⟨W, y.2, 𝟙 _, 0, 1, 1, ?_, SetLike.one_mem_graded 𝒮,
-    fun z => z.1.isPrime.one_notMem, fun z =>
-      (Localization.mk_self ⟨(1 : S), z.1.isPrime.one_notMem⟩).symm⟩
+  refine ⟨W, y.property, 𝟙 _, 0, 1, 1, ?_, SetLike.one_mem_graded 𝒮,
+    fun z => z.val.isPrime.one_notMem, fun z =>
+      (Localization.mk_self ⟨(1 : S), z.val.isPrime.one_notMem⟩).symm⟩
   have hgrad : twistGrading (S := S) 𝒮 c ((0 : ℕ) : ℤ) = homogeneousSubmodule (S := S) 𝒮 0 := by
     rw [twistGrading_apply, hc]
     simpa using integerGrading_natCast (S := S) 𝒮 0
@@ -129,14 +127,14 @@ def oneSection {c : ℤ} (hc : c = 0) (W : Opens (ProjectiveSpectrum.top 𝒮)) 
 
 /-- The section `oneSection` takes the value `1` at every point of its domain. -/
 @[simp] theorem oneSection_apply {c : ℤ} (hc : c = 0) (W : Opens (ProjectiveSpectrum.top 𝒮))
-    (y : W) : (oneSection 𝒮 hc W).1 y = 1 := rfl
+    (y : W) : (oneSection 𝒮 hc W).val y = 1 := rfl
 
 /-! ### Evaluating the multiplication map on the presheaf tensor product -/
 
 /-- Evaluation of a section of `𝒪(c)` at a point of its domain, as an additive map. -/
 def twistEvalHom (c : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W) :
-    moduleSections 𝒮 (twistGrading (S := S) 𝒮 c) W →+ ModuleFiber (M := S) 𝒮 y.1 where
-  toFun s := s.1 y
+    moduleSections 𝒮 (twistGrading (S := S) 𝒮 c) W →+ ModuleFiber (M := S) 𝒮 y.val where
+  toFun s := s.val y
   map_zero' := rfl
   map_add' _ _ := rfl
 
@@ -145,7 +143,8 @@ def twistEvalHom (c : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W) :
 sheafification unit followed by the multiplication map, as an additive map. -/
 def multEvalHom (a b : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W) :
     ((PresheafOfModules.tensorObj (O := (AlgebraicGeometry.Proj 𝒮).toRingedSpace.presheaf)
-      (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val)).obj (op W) →+ ModuleFiber (M := S) 𝒮 y.1 :=
+      (twistingSheaf 𝒮 a).val (twistingSheaf 𝒮 b).val)).obj (op W) →+ ModuleFiber (M :=
+          S) 𝒮 y.val :=
   (twistEvalHom 𝒮 (a + b) W y).comp
     ((((twistMultiplicationMap 𝒮 a b).val.app (op W)).hom.toAddMonoidHom).comp
       (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
@@ -158,7 +157,7 @@ def multEvalHom (a b : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W) :
 theorem multEvalHom_tmul (a b : ℤ) (W : Opens (ProjectiveSpectrum.top 𝒮)) (y : W)
     (ς : moduleSections 𝒮 (twistGrading (S := S) 𝒮 a) W)
     (τ : moduleSections 𝒮 (twistGrading (S := S) 𝒮 b) W) :
-    multEvalHom 𝒮 a b W y (ς ⊗ₜ[_] τ) = ς.1 y * τ.1 y :=
+    multEvalHom 𝒮 a b W y (ς ⊗ₜ[_] τ) = ς.val y * τ.val y :=
   TwistTensor.twistMultiplicationMap_tmul 𝒮 a b W ς τ y
 
 /-- `multEvalHom` commutes with finite sums. -/
@@ -203,7 +202,7 @@ theorem multEvalHom_eq_one {a b : ℤ} (hab : a + b = 0)
     exact (PresheafOfModules.naturality_apply (twistMultiplicationMap 𝒮 a b).val i.op z).trans
       (congrArg (fun s => (twistingSheaf 𝒮 (a + b)).val.map i.op s) hz)
   exact congrArg
-    (fun s : moduleSections 𝒮 (twistGrading (S := S) 𝒮 (a + b)) W => s.1 y) hstep
+    (fun s : moduleSections 𝒮 (twistGrading (S := S) 𝒮 (a + b)) W => s.val y) hstep
 
 /-- If `a = d` and the value at `x` under `multEvalHom` of an element of the presheaf tensor
 product is `1`, then `x` lies in the ratio locus for `d`. -/

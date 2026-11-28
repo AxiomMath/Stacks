@@ -150,6 +150,10 @@ complexes it rests on is not available.
 * [Stacks Project, Tag 0G7I](https://stacks.math.columbia.edu/tag/0G7I)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

@@ -279,8 +279,8 @@ instance boundedFiniteLocallyFreeHomotopyProperty_isTriangulated
       refine ⟨a - n, ?_⟩
       let : E.IsStrictlyGE a := ha
       exact E.isStrictlyGE_shift a n (a - n) (by omega)
-    · obtain ⟨b, hb⟩ := (CochainComplex.minus_iff E).mp hE.1.2
-      apply (CochainComplex.minus_iff _).mpr
+    · obtain ⟨b, hb⟩ := (CochainComplex.minus_iff _ E).mp hE.1.2
+      apply (CochainComplex.minus_iff _ _).mpr
       refine ⟨b - n, ?_⟩
       let : E.IsStrictlyLE b := hb
       exact E.isStrictlyLE_shift b n (b - n) (by omega)
@@ -296,9 +296,9 @@ instance boundedFiniteLocallyFreeHomotopyProperty_isTriangulated
       let : K.IsStrictlyGE a := ha
       let : L.IsStrictlyGE b := hb
       exact CochainComplex.isStrictlyGE_mappingCone f a b _
-    · obtain ⟨a, ha⟩ := (CochainComplex.minus_iff K).mp hK.1.2
-      obtain ⟨b, hb⟩ := (CochainComplex.minus_iff L).mp hL.1.2
-      apply (CochainComplex.minus_iff _).mpr
+    · obtain ⟨a, ha⟩ := (CochainComplex.minus_iff _ K).mp hK.1.2
+      obtain ⟨b, hb⟩ := (CochainComplex.minus_iff _ L).mp hL.1.2
+      apply (CochainComplex.minus_iff _ _).mpr
       refine ⟨max a b, ?_⟩
       let : K.IsStrictlyLE a := ha
       let : L.IsStrictlyLE b := hb

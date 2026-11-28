@@ -168,6 +168,10 @@ does not take.
 * [Stacks Project, Tag 099E](https://stacks.math.columbia.edu/tag/099E)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -194,8 +198,8 @@ an instance: for `r = 0` it would compete with
 def uniqueIdxCard (r : ℕ) : Unique (Idx r (r : ℤ)) where
   default := ⟨Finset.univ, by simp⟩
   uniq S := Subtype.ext (Finset.eq_univ_of_card _ (by
-    have h : (S.1.card : ℤ) = (r : ℤ) := S.2
-    have h' : S.1.card = r := by exact_mod_cast h
+    have h : (S.val.card : ℤ) = (r : ℤ) := S.property
+    have h' : S.val.card = r := by exact_mod_cast h
     simp [h']))
 
 /-- **The top term of the extended alternating Čech complex on `r` sections is the single factor
@@ -407,14 +411,14 @@ theorem isZero_awayModule_of_forall_globalSectionVal_eq_zero
   exact congrArg _ (Subsingleton.elim x 0)
 
 variable [HasWeakSheafify X.J AddCommGrpCat.{u}]
-  [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}]
+  [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
 /-- The subfamily inclusion of the constant family of units of length `r` into the one of
 length `s`, for `r ≤ s`. -/
 def oneFamilyEmbedding (hle : r ≤ s) : Fin r ↪o Fin s := Fin.castLEOrderEmb hle
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] [HasWeakSheafify X.J AddCommGrpCat.{u}]
-  [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}] in
+  [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The constant family of units of length `s`, restricted along `oneFamilyEmbedding`, is the
 constant family of units of length `r`. -/
 theorem oneFamily_oneFamilyEmbedding (hle : r ≤ s) (i : Fin r) :
@@ -432,7 +436,7 @@ theorem quasiIso_sheafifiedCechRestrict_oneFamily (hr : 0 < r) (hle : r ≤ s) :
     rw [span_range_restrictGlobalSections_oneFamily X (lt_of_lt_of_le hr hle) V,
       span_range_restrictGlobalSections_oneFamily X hr V]
 
-omit [HasWeakSheafify X.J CommRingCat.{u}] [HasSheafify X.J AddCommGrpCat.{u}] in
+omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **And it is a map over `𝒪`.** -/
 theorem sheafifiedCechRestrict_oneFamily_comp_augmentation (hle : r ≤ s) :
     sheafifiedCechRestrict X (oneFamily X r) (oneFamily X s) (oneFamilyEmbedding hle)
@@ -460,8 +464,7 @@ theorem isEmpty_iso_sheafifiedCech_oneFamily (hrs : r < s)
     ((sheafifiedCechIsoExtendedAlternatingCech X (oneFamily X r)).symm ≪≫ e ≪≫
       sheafifiedCechIsoExtendedAlternatingCech X (oneFamily X s))⟩
 
-omit [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasSheafify X.J AddCommGrpCat.{u}] in
+omit [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **Equalising the lengths does not help: `(1, 0)` and `(1, 1)` have the same length, generate
 the same sheaf of ideals, and their Čech complexes are not isomorphic.** In degree two the first
 is `𝒪_{1 · 0} = 𝒪_0`, which is zero because inverting `0` makes every ring of sections trivial,

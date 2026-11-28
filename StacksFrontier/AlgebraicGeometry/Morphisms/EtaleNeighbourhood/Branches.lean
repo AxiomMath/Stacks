@@ -461,8 +461,8 @@ private theorem encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk
   have hp : hV.fromSpec p = x := hV.fromSpec_primeIdealOf ⟨x, hxV⟩
   let ePoint : {Z : irreducibleComponents X // x ∈ (Z : Set X)} ≃
     {Z : irreducibleComponents X // hV.fromSpec p ∈ (Z : Set X)} :=
-    { toFun := fun Z => ⟨Z.1, by simpa [hp] using Z.2⟩
-      invFun := fun Z => ⟨Z.1, by simpa [hp] using Z.2⟩
+    { toFun := fun Z => ⟨Z.val, by simpa [hp] using Z.property⟩
+      invFun := fun Z => ⟨Z.val, by simpa [hp] using Z.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
   let eOpen := irreducibleComponentsThrough_equiv_of_isOpenEmbedding
@@ -481,8 +481,8 @@ private theorem encard_irreducibleComponentsThrough_eq_minimalPrimes_stalk
   let eCompSpec : {Z : irreducibleComponents (PrimeSpectrum Γ(X, V)) //
       p ∈ (Z : Set (PrimeSpectrum Γ(X, V)))} ≃
       PrimeSpectrum.irreducibleComponentsThrough Γ(X, V) p.asIdeal :=
-    { toFun := fun Z => ⟨Z.1, Z.1.property, Z.2⟩
-      invFun := fun Z => ⟨⟨Z.1, Z.2.1⟩, Z.2.2⟩
+    { toFun := fun Z => ⟨Z.val, Z.val.property, Z.property⟩
+      invFun := fun Z => ⟨⟨Z.val, Z.property.1⟩, Z.property.2⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
   exact Set.encard_congr <| (componentThrough_equiv_subtype x).trans
@@ -805,7 +805,7 @@ theorem numberOfGeometricBranches_eq_iSup_encard
       rw [U.map_point]
       exact hxV
     obtain ⟨_, ⟨W, hW, rfl⟩, hpointW, hWO⟩ :=
-      U.scheme.isBasis_affineOpens.exists_subset_of_mem_open hpointO O.2
+      U.scheme.isBasis_affineOpens.exists_subset_of_mem_open hpointO O.is_open'
     let B := Γ(U.scheme, W)
     let hW' : IsAffineOpen W := hW
     let iVW : W ≤ U.toBase ⁻¹ᵁ V := hWO
@@ -895,8 +895,8 @@ theorem numberOfGeometricBranches_eq_iSup_encard
       apply Set.encard_congr
       let ePoint : {C : irreducibleComponents U.scheme // U.point ∈ (C : Set U.scheme)} ≃
           {C : irreducibleComponents U.scheme // hW'.fromSpec z ∈ (C : Set U.scheme)} :=
-        { toFun := fun C => ⟨C.1, by simpa [hzpoint] using C.2⟩
-          invFun := fun C => ⟨C.1, by simpa [hzpoint] using C.2⟩
+        { toFun := fun C => ⟨C.val, by simpa [hzpoint] using C.property⟩
+          invFun := fun C => ⟨C.val, by simpa [hzpoint] using C.property⟩
           left_inv := fun _ => rfl
           right_inv := fun _ => rfl }
       let eOpen := irreducibleComponentsThrough_equiv_of_isOpenEmbedding
@@ -1043,10 +1043,10 @@ private theorem finite_minimalPrimes_le_stageOf_cocone
   classical
   let T := (c.pt : Type u)
   let witness : {q // q ∈ s} → {q // q ∈ s} → T := fun q q' =>
-    if h : q.1 = q'.1 then 0 else Classical.choose
+    if h : q.val = q'.val then 0 else Classical.choose
       (Set.not_subset_iff_exists_mem_notMem.mp
         (fun hle => h (le_antisymm hle
-          ((hs q'.1 q'.2).2 ⟨(hs q.1 q.2).isPrime, bot_le⟩ hle))))
+          ((hs q'.val q'.property).2 ⟨(hs q.val q.property).isPrime, bot_le⟩ hle))))
   let elems : Finset T :=
     (s.attach ×ˢ s.attach).image fun p => witness p.1 p.2
   obtain ⟨i, hi⟩ := exists_app_eq_finset c hc elems
@@ -1190,7 +1190,7 @@ theorem numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough
         Set.encard {Z ∈ irreducibleComponents U.obj.scheme | U.obj.point ∈ Z} := by
     let e : {U : EtaleNeighborhood X x // U.IsElementary} ≃
         ElementaryEtaleNeighborhood X x :=
-      { toFun := fun U => ⟨U.1, U.2⟩
+      { toFun := fun U => ⟨U.val, U.property⟩
         invFun := fun U => ⟨U.obj, U.property⟩
         left_inv := fun U => by cases U; rfl
         right_inv := fun U => by cases U; rfl }
@@ -1198,7 +1198,7 @@ theorem numberOfBranches_eq_iSup_encard_irreducibleComponentsThrough
       (⨆ (U : EtaleNeighborhood X x) (_ : U.IsElementary),
           Set.encard {Z ∈ irreducibleComponents U.scheme | U.point ∈ Z}) =
         ⨆ U : {U : EtaleNeighborhood X x // U.IsElementary},
-          Set.encard {Z ∈ irreducibleComponents U.1.scheme | U.1.point ∈ Z} :=
+          Set.encard {Z ∈ irreducibleComponents U.val.scheme | U.val.point ∈ Z} :=
         iSup_subtype'
       _ = ⨆ U : ElementaryEtaleNeighborhood X x,
           Set.encard {Z ∈ irreducibleComponents U.obj.scheme | U.obj.point ∈ Z} :=

@@ -45,7 +45,6 @@ open CategoryTheory CategoryTheory.Limits
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
-attribute [local instance 5000] SheafOfModules.instAbelian
 attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 
 universe u
@@ -188,7 +187,7 @@ variable {X₀ X₁ X₂ : AlgebraicSpaces B S hS}
 /-- `y_*x_*M ≅ M` for `x ≫ y = 𝟙` (the comparison of Stacks 03LU and the unit law), in the
 spelling of the morphisms of small étale ringed topoi. -/
 def pushforwardModulesRetractionIsoApp (x : X₀ ⟶ X₁) (y : X₁ ⟶ X₀) (hxy : x ≫ y = 𝟙 X₀)
-    (M : Modules.{u, u} B S hS X₀.1 X₀.2) :
+    (M : Modules.{u, u} B S hS X₀.obj X₀.property) :
     (smallEtaleRingedToposHom B S hS y).pushforwardModules.obj
         ((smallEtaleRingedToposHom B S hS x).pushforwardModules.obj M) ≅ M :=
   (pushforwardModulesCompAt B S hS x y).app M ≪≫

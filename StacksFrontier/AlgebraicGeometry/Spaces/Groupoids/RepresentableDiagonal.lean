@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Category
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.RepresentableByAlgebraicSpaces
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation.BigFppfSite
 public import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.FibreProducts
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The diagonal of a transformation representable by algebraic spaces

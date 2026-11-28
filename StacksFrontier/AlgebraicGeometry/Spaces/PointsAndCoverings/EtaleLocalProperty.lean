@@ -5,6 +5,7 @@ public import StacksFrontier.AlgebraicGeometry.Descent.LocalOnSource.Defs
 public import StacksFrontier.AlgebraicGeometry.Spaces.Basic
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.RelativeProperties
 public import StacksFrontier.RingTheory.Etale.Height
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Properties of algebraic spaces defined by properties of schemes

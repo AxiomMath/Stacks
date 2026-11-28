@@ -338,7 +338,7 @@ theorem freeModuleLinearMap_equivariant [Fintype Q] (X : FiniteTypeContinuousMod
   rw [← Equiv.sum_comp (Equiv.mulLeft g)]
   refine Finset.sum_congr rfl fun q _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   rw [Equiv.coe_mulLeft, MulAction.Quotient.smul_mk, smul_eq_mul, inv_mul_cancel_left, map_mul,
-    Module.End.mul_apply]
+    mul_apply_eq_comp]
 
 omit [Finite Λ] [IsTopologicalGroup Q] [CompactSpace Q] in
 /-- `f ↦ Σ_q Σ_j f(q)_j • q s_j` is surjective when the `s_j` generate `X`. -/
@@ -352,7 +352,7 @@ theorem freeModuleLinearMap_surjective [Fintype Q] (X : FiniteTypeContinuousModu
     else 0, ?_⟩
   simp only [freeModuleLinearMap, LinearMap.coe_mk, AddHom.coe_mk]
   rw [Finset.sum_eq_single 1]
-  · simp only [↓reduceIte, map_one, Module.End.one_apply]
+  · simp only [↓reduceIte, map_one, one_apply_eq_self]
     exact hc
   · intro q _ hq
     have : (q : Q ⧸ (botOpenSubgroup Q : Subgroup Q)) ≠ ((1 : Q) : Q ⧸ _) := fun h ↦ hq (by

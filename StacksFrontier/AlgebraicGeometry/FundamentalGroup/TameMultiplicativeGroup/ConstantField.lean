@@ -101,7 +101,7 @@ theorem linearIndependent_of_isAlgebraic (hs : Transcendental F s)
       _ = 0 := by rw [hg, smul_zero]
   -- the numerators as polynomials in `s`
   have hrange : ∀ j, ∃ P : F[X], aeval s P = (c j : K) := fun j ↦ by
-    have := (c j).2
+    have := (c j).property
     change (c j : K) ∈ Algebra.adjoin F {s} at this
     rw [Algebra.adjoin_singleton_eq_range_aeval] at this
     exact this
@@ -132,7 +132,8 @@ theorem linearIndependent_of_isAlgebraic (hs : Transcendental F s)
       rw [Algebra.smul_def, mul_comm]
       rfl
     exact (linearIndependent_iff'.mp hv) t _ h'
-  have hPi : P i = 0 := Polynomial.ext fun n ↦ by rw [hcoeff n i hi, coeff_zero]
+  have hPi : P i = 0 :=
+    AddMonoidAlgebra.ext <| Finsupp.ext fun n ↦ by rw [hcoeff n i hi, coeff_zero]
   have hci : algebraMap A K (c i) = 0 := by
     change (c i : K) = 0
     rw [← hP i, hPi, map_zero]
@@ -150,7 +151,7 @@ theorem isAlgebraic_of_isIntegral_adjoin (hs : Transcendental F s)
     intro u _ hu h n
     have := Polynomial.isPrincipalIdealRing_adjoin F hu
     rw [minpoly.isIntegrallyClosed_eq_field_fractions' K h, coeff_map]
-    exact ((minpoly (Algebra.adjoin F {u}) x).coeff n).2
+    exact ((minpoly (Algebra.adjoin F {u}) x).coeff n).property
   have hlift : minpoly K x ∈ lifts (algebraMap F K) := by
     rw [lifts_iff_coeff_lifts]
     intro n
@@ -171,7 +172,7 @@ private theorem linearIndependent_integralClosure (hs : Transcendental F s)
     (hv : LinearIndependent F v) : LinearIndependent K fun i ↦ (v i : N) :=
   linearIndependent_of_isAlgebraic hs
     (hv.map' (integralClosure F N).val.toLinearMap (LinearMap.ker_eq_bot.mpr Subtype.val_injective))
-    fun i ↦ (v i).2.isAlgebraic
+    fun i ↦ (v i).property.isAlgebraic
 
 /-- **The constants of a finite extension of `F(s)` are a finite extension of `F`**, of degree at
 most `[N : K]`. -/
@@ -203,7 +204,7 @@ theorem span_integralClosure_eq_top (hs : Transcendental F s)
   have htop : Submodule.span K (Set.range v) = ⊤ :=
     Submodule.eq_top_of_finrank_eq (le_antisymm (Submodule.finrank_le _) (h.trans hrank.symm.le))
   rw [eq_top_iff, ← htop]
-  exact Submodule.span_mono (Set.range_subset_iff.mpr fun i ↦ (b i).2)
+  exact Submodule.span_mono (Set.range_subset_iff.mpr fun i ↦ (b i).property)
 
 end AlgebraicGeometry.TameMultiplicativeGroup
 

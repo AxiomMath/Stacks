@@ -141,13 +141,13 @@ public theorem exists_monodromy_logarithm_of_inertia
   have : CompactSpace J := isCompact_iff_compactSpace.mp hJ.isCompact
   let t' : J →* Multiplicative ℤ_[ℓ] := t.comp (Subgroup.inclusion inf_le_left)
   have ht' : Continuous t' :=
-    htc.comp (continuous_subtype_val.subtype_mk fun x => (inf_le_left : J ≤ _) x.2)
+    htc.comp (continuous_subtypeVal.subtype_mk fun x => (inf_le_left : J ≤ _) x.property)
   have hker : ∀ τ : J, t' τ = 1 → ρ τ = 1 := fun τ h =>
-    map_eq_one_of_forall_exists_coprime_pow_mem hρ τ.2.2 (htker _ h)
+    map_eq_one_of_forall_exists_coprime_pow_mem hρ τ.property.2 (htker _ h)
   obtain ⟨T, hgen⟩ := Stacks.FundamentalGroup.exists_forall_exists_eq_mul_of_compactSpace t' ht'
-  refine ⟨T, T.2.1, T.2.2, fun σ hσI hσ v hv =>
+  refine ⟨T, T.property.1, T.property.2, fun σ hσI hσ v hv =>
     mulVec_eq_of_tame hρ t' ht' hker T hgen hv ⟨σ, hσI, hσ⟩, fun Fr hFrD hFr => ?_⟩
   have hq : 2 ≤ q := Finite.one_lt_card
-  exact exists_monodromy_logarithm_of_tame hρ hq T.2.2 (hτ Fr hFrD hFr T T.2.1)
+  exact exists_monodromy_logarithm_of_tame hρ hq T.property.2 (hτ Fr hFrD hFr T T.property.1)
 
 end Stacks.EtaleCohomology

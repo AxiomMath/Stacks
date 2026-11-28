@@ -70,16 +70,16 @@ private theorem contains_affineOpen
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens) :
-    B.Contains V.1.toScheme := by
-  change V.1.toScheme.size < B.cutoff
-  exact (Scheme.size_coe_opens_le _ V.1).trans_lt T.left.2
+    B.Contains V.val.toScheme := by
+  change V.val.toScheme.size < B.cutoff
+  exact (Scheme.size_coe_opens_le _ V.val).trans_lt T.left.property
 
 private noncomputable def object_open
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (T : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens) :
     BigFppfOver B S hS := by
-  let m : B.obj (contains_affineOpen B S hS T V) ⟶ T.left := B.inclusion.preimage V.1.ι
+  let m : B.obj (contains_affineOpen B S hS T V) ⟶ T.left := B.inclusion.preimage V.val.ι
   exact Over.mk (m ≫ T.hom)
 
 private noncomputable def object_open_inclusion
@@ -87,7 +87,8 @@ private noncomputable def object_open_inclusion
     (T : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens) :
     object_open B S hS T V ⟶ T := by
-  let m : B.inclusion.obj (B.obj (contains_affineOpen B S hS T V)) ⟶ B.inclusion.obj T.left := V.1.ι
+  let m : B.inclusion.obj (B.obj
+      (contains_affineOpen B S hS T V)) ⟶ B.inclusion.obj T.left := V.val.ι
   exact Over.homMk (B.inclusion.preimage m) (by simp [object_open, m])
 
 private theorem object_open_map_eq
@@ -95,9 +96,9 @@ private theorem object_open_map_eq
     (T : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj T).affineOpens) :
     (BigFppfOver.toScheme B S hS).map
-        (object_open_inclusion B S hS T V) = V.1.ι := by
+        (object_open_inclusion B S hS T V) = V.val.ι := by
   let vhom : B.inclusion.obj (B.obj (contains_affineOpen B S hS T V)) ⟶
-    B.inclusion.obj T.left := V.1.ι
+    B.inclusion.obj T.left := V.val.ι
   change B.inclusion.map (B.inclusion.preimage vhom) = vhom
   exact B.inclusion.map_preimage vhom
 
@@ -121,7 +122,7 @@ private theorem ofArrows_object_open_mem_zariskiPrecoverage
     rw [object_open_map_eq]
     rfl
   · rw [object_open_map_eq]
-    exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion V.1.ι)
+    exact inferInstanceAs (AlgebraicGeometry.IsOpenImmersion V.val.ι)
 
 /-- Precomposing a lift of `yoneda.map w ≫ s` with `yoneda.map e` lifts `yoneda.map (e ≫ w) ≫ s`. -/
 private theorem yoneda_map_comp_lift_comp {C : Type*} [Category C] {F G : Cᵒᵖ ⥤ Type _}

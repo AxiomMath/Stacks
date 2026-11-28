@@ -139,7 +139,7 @@ theorem exists_open_restriction_square (hp : p.IsFiberedInGroupoids) {x Y : F} (
         ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (p.map r)) := by
   let V := AlgebraicGeometry.BigFppfOver.toScheme B S hS
   have hOc : B.Contains O := lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion O.ι)
-    (p.obj Y).left.2
+    (p.obj Y).left.property
   let W := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj Y) hOc O.ι
   let j : W ⟶ p.obj Y := AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj Y) hOc O.ι
   obtain ⟨y, r, hr⟩ := hp.exists_lift j Y rfl
@@ -149,7 +149,7 @@ theorem exists_open_restriction_square (hp : p.IsFiberedInGroupoids) {x Y : F} (
   let f₀ := V.map (p.map f)
   let Pop : (V.obj (p.obj x)).Opens := f₀ ⁻¹ᵁ O
   have hPc : B.Contains Pop :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Pop.ι) (p.obj x).left.2
+    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion Pop.ι) (p.obj x).left.property
   let P := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj x) hPc Pop.ι
   let ta : P ⟶ p.obj x :=
     AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj x) hPc Pop.ι
@@ -259,16 +259,17 @@ theorem exists_seq_of_mem_closure (X : Scheme.{u}) [IsNoetherian X] {E : Set X} 
   have : Countable M := hMc.to_subtype
   have : Infinite M := hMinf.to_subtype
   obtain ⟨e⟩ : Nonempty (M ≃ ℕ) := nonempty_equiv_of_countable
-  refine ⟨fun n => (e.symm n).1, fun n => hME (e.symm n).2, ?_, ?_⟩
+  refine ⟨fun n => (e.symm n).val, fun n => hME (e.symm n).property, ?_, ?_⟩
   · intro n m hnm hspec
     apply hnm
     apply e.symm.injective
-    exact Subtype.ext (specialization_eq_of_mem_maximalPoints (e.symm n).2 (e.symm m).2 hspec)
-  · have hrv : Set.range (fun n => (e.symm n).1) = M := by
+    exact Subtype.ext (specialization_eq_of_mem_maximalPoints (e.symm n).property
+        (e.symm m).property hspec)
+  · have hrv : Set.range (fun n => (e.symm n).val) = M := by
       ext m
       constructor
       · rintro ⟨n, rfl⟩
-        exact (e.symm n).2
+        exact (e.symm n).property
       · intro hm
         exact ⟨e ⟨m, hm⟩, by simp⟩
     rw [hrv]
@@ -418,8 +419,8 @@ theorem isOpenVersality_of_faithful (hp : p.IsFiberedInGroupoids) [p.Faithful]
       ∀ (x : F) (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
         IsFiniteTypePoint u₀ →
         IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx →
-        ∃ W : U.left.Opens, u₀ ∈ W.1 ∧
-          ∀ u ∈ W.1, IsFiniteTypePoint u →
+        ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
+          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
             IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx := by
   classical
   intro U hU x hx u₀ _ hvers
@@ -431,7 +432,7 @@ theorem isOpenVersality_of_faithful (hp : p.IsFiberedInGroupoids) [p.Faithful]
   obtain ⟨U₁, hU₁aff, hu₀U₁, hU₁G⟩ :=
     exists_isAffineOpen_mem_and_subset (X := V.obj (p.obj x)) (U := fS ⁻¹ᵁ G) (x := u₀) hu₀G
   have hU₁c : B.Contains U₁ :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion U₁.ι) (p.obj x).left.2
+    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion U₁.ι) (p.obj x).left.property
   let T₁ := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj x) hU₁c U₁.ι
   let j₁ : T₁ ⟶ p.obj x := AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj x) hU₁c U₁.ι
   obtain ⟨x₁, ρ, hρ⟩ := hp.exists_lift j₁ x rfl

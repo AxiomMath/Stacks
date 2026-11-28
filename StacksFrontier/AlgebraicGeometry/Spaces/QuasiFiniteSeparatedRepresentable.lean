@@ -78,8 +78,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` for presheaves on the big fppf site is found only after a deep search
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 private instance hasPullbacks_presheaf_qfSepRep (B : BigFppfSite.{u}) (S : Scheme.{u})
@@ -142,7 +140,7 @@ private theorem exists_affine_open_chart
   let p : Spec (.of x.carrier) ⟶ P.obj U := P.map x.value
   obtain ⟨O, hO, hxO, _⟩ := exists_isAffineOpen_mem_and_subset
     (X := P.obj U) (x := p (IsLocalRing.closedPoint x.carrier)) (U := ⊤) trivial
-  let A₀ : B.Schemes := ⟨O.toScheme, (Scheme.size_coe_opens_le _ O).trans_lt U.left.2⟩
+  let A₀ : B.Schemes := ⟨O.toScheme, (Scheme.size_coe_opens_le _ O).trans_lt U.left.property⟩
   let i₀ : A₀ ⟶ U.left := ObjectProperty.homMk O.ι
   let A : BigFppfOver B S hS := Over.mk (i₀ ≫ U.hom)
   let i : A ⟶ U := Over.homMk i₀
@@ -321,7 +319,7 @@ private theorem isRepresentable_of_schematic_neighborhoods
     let e := openSubspacesOrderIso B S hS X hX
     have he : e ⟨schematicLocus B S hS X, hL⟩ = e ⟨⊤, htop⟩ := by
       apply SetLike.coe_injective
-      change (e ⟨schematicLocus B S hS X, hL⟩).1 = (e ⟨⊤, htop⟩).1
+      change (e ⟨schematicLocus B S hS X, hL⟩).carrier = (e ⟨⊤, htop⟩).carrier
       dsimp only [e]
       rw [openSubspacesOrderIso_apply, openSubspacesOrderIso_apply,
         Set.range_eq_univ.mpr hsurj,

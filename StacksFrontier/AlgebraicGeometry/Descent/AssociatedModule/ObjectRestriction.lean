@@ -141,7 +141,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (T : BigFppf
 public abbrev objScheme : Scheme.{u} := (toScheme B S hS).obj T
 
 /-- The scheme of an object of the big fppf category over `S` is one of the site. -/
-public theorem contains_objScheme : B.Contains (objScheme B S hS T) := T.left.2
+public theorem contains_objScheme : B.Contains (objScheme B S hS T) := T.left.property
 
 /-- The structure morphism `f : X ⟶ S` of an object of the big fppf category over `S`. -/
 public abbrev objHom : objScheme B S hS T ⟶ S := T.hom.hom

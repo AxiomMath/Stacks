@@ -145,8 +145,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_etaleSplitQuasiFiniteReduction :
@@ -159,8 +157,6 @@ private instance (priority := high) hasPullback_presheaf_etaleSplitQuasiFiniteRe
 
 /-! ### The first paragraph: reduction to an affine base -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default
 /-- **An affine étale neighbourhood of the target over which the relevant set of points of the
 base change is finite.** Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S` which is
 locally of finite type, let `y` be a point of `|Y|` and let `x₁, …, x_n` be points of `|X|`
@@ -493,26 +489,26 @@ theorem exists_affine_siteObject_of_etaleNeighborhood
       AlgebraicGeometry.Etale ((BigFppfOver.toScheme B S hS).map ν) ∧
       κ u' = U.point ∧
       (BigFppfOver.toScheme B S hS).map ν u' = s := by
-  obtain ⟨W, hmem⟩ : ∃ W : U.scheme.affineOpens, U.point ∈ W.1 := by
+  obtain ⟨W, hmem⟩ : ∃ W : U.scheme.affineOpens, U.point ∈ W.val := by
     obtain ⟨-, ⟨V, hV, rfl⟩, hmemV, -⟩ := U.scheme.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ U.point) isOpen_univ
     exact ⟨⟨V, hV⟩, hmemV⟩
-  have hWaff : IsAffine (W.1 : Scheme.{u}) := W.2
-  have _ : AlgebraicGeometry.LocallyOfFiniteType (W.1.ι ≫ U.toBase) := inferInstance
-  have _ : AlgebraicGeometry.QuasiCompact (W.1.ι ≫ U.toBase) :=
+  have hWaff : IsAffine (W.val : Scheme.{u}) := W.property
+  have _ : AlgebraicGeometry.LocallyOfFiniteType (W.val.ι ≫ U.toBase) := inferInstance
+  have _ : AlgebraicGeometry.QuasiCompact (W.val.ι ≫ U.toBase) :=
     quasiCompact_of_compactSpace_of_isAffine _ hY₀ inferInstance
   obtain ⟨Zu, ν, e, hν⟩ := exists_siteObject_toScheme_map_eq B S hS
-    (contains_of_locallyOfFiniteType_of_quasiCompact B S hS (W.1.ι ≫ U.toBase))
-    (W.1.ι ≫ U.toBase)
-  have key : ∀ {T : Scheme.{u}} (f : (W.1 : Scheme.{u}) ⟶ T) (x : (W.1 : Scheme.{u})),
+    (contains_of_locallyOfFiniteType_of_quasiCompact B S hS (W.val.ι ≫ U.toBase))
+    (W.val.ι ≫ U.toBase)
+  have key : ∀ {T : Scheme.{u}} (f : (W.val : Scheme.{u}) ⟶ T) (x : (W.val : Scheme.{u})),
       (e.hom ≫ f) (e.inv x) = f x := fun f x => by
     simp
-  refine ⟨Zu, ν, e.hom ≫ W.1.ι, e.inv ⟨U.point, hmem⟩, IsAffine.of_isIso e.hom, inferInstance,
+  refine ⟨Zu, ν, e.hom ≫ W.val.ι, e.inv ⟨U.point, hmem⟩, IsAffine.of_isIso e.hom, inferInstance,
     by rw [Category.assoc, hν], by rw [hν]; infer_instance, ?_, ?_⟩
-  · exact key W.1.ι _
+  · exact key W.val.ι _
   · rw [hν]
-    exact (key (W.1.ι ≫ U.toBase) _).trans
-      ((Scheme.Hom.comp_apply W.1.ι U.toBase ⟨U.point, hmem⟩).trans U.map_point)
+    exact (key (W.val.ι ≫ U.toBase) _).trans
+      ((Scheme.Hom.comp_apply W.val.ι U.toBase ⟨U.point, hmem⟩).trans U.map_point)
 
 end AlgebraicGeometry.Space
 

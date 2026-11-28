@@ -99,7 +99,7 @@ theorem existsUnique_smul_eq_of_fibres (s : Γ(L, ⊤))
   have hinj : Function.Injective (sectionCocycle fT (sqCover U gT) L) :=
     fun x y hxy => sectionCochain_injective (sqCover U gT) L (iSup_sqCover U hU gT)
       (congrArg (fun z : LinearMap.ker (cechD fT (sqCover U gT) L) =>
-        altCochain fT (sqCover U gT) L z.1) hxy)
+        altCochain fT (sqCover U gT) L z.val) hxy)
   obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1
     (hspan.symm ▸ Submodule.mem_top :
       sectionCocycle fT (sqCover U gT) L t ∈

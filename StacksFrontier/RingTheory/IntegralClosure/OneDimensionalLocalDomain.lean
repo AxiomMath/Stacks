@@ -183,7 +183,7 @@ theorem isUnit_algebraMap_of_mem_primeCompl (m : Ideal ↥(integralClosure A F))
     [m.IsPrime] (y : m.primeCompl) :
     IsUnit (algebraMap ↥(integralClosure A F) F (y : ↥(integralClosure A F))) :=
   let := isFractionRing_integralClosure A F
-  isUnit_iff_ne_zero.mpr fun h => y.2 (by
+  isUnit_iff_ne_zero.mpr fun h => y.property (by
     rw [IsFractionRing.to_map_eq_zero_iff.mp h]
     exact Ideal.zero_mem _)
 
@@ -242,7 +242,7 @@ maximal ideal of the localization. -/
 theorem isLocalHom_algebraMap_localization (m : Ideal ↥(integralClosure A F)) [m.IsMaximal] :
     IsLocalHom (algebraMap A (Localization.AtPrime m)) := by
   let := liesOver_maximalIdeal A F m
-  refine ((local_hom_TFAE (algebraMap A (Localization.AtPrime m))).out 4 1).mp ?_
+  refine ((local_hom_tfae (algebraMap A (Localization.AtPrime m))).out 4 1).mp ?_
   intro a ha
   change algebraMap A (Localization.AtPrime m) a ∈ maximalIdeal _
   rw [IsScalarTower.algebraMap_apply A ↥(integralClosure A F) (Localization.AtPrime m)]

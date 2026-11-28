@@ -21,6 +21,20 @@ In Situation [Stacks, Tag 0DIK], let `K` be as in [Stacks, Tag 0DIL] and `E` per
 * [Stacks Project, Tag 0CQF](https://stacks.math.columbia.edu/tag/0CQF)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
+attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
+attribute [local instance]
+  AlgebraicGeometry.Space.derivedCategoryB_isQuasicoherentOnSite_isStableUnderShift
+attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
+attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
+attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
+attribute [local instance] AlgebraicGeometry.Space.isTriangulated_representedAffineDerivedSections
+attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceQuasicoherentProp
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
@@ -155,9 +169,6 @@ end Stacks.CategoryTheory.TowerStep
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 attribute [local instance] HasDerivedCategory.standard
 
 section Spaces
@@ -243,7 +254,7 @@ def isLimitStageSeqCone :
       change IsIso (𝟙 _)
       infer_instance
     exact NatIso.isIso_of_isIso_app α
-  refine (IsLimit.postcomposeHomEquiv (asIso α) _).1
+  refine (IsLimit.postcomposeHomEquiv (asIso α) _).toFun
     (IsLimit.ofIsoLimit (isLimitBaseSectionsCone D.system)
       (Cone.ext (Iso.refl _) fun n ↦ ?_))
   exact ((Category.id_comp _).trans (Category.comp_id _)).symm
@@ -428,10 +439,8 @@ namespace AlgebraicGeometry.Space
 
 /- `D_QCoh(𝒪_X)` and its triangulated structure are read at the standard model, with the
 instances of `DerivedExistencePseudoCoherent`. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
-attribute [local instance] HasDerivedCategory.standard SheafOfModules.instAbelian
+attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
+attribute [local instance] HasDerivedCategory.standard
 
 namespace SeparatedDerivedExistenceSystem
 

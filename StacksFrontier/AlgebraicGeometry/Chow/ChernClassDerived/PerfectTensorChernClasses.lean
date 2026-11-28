@@ -161,7 +161,7 @@ theorem SplitChart.range_subset_eulerLocus (χ : SplitChart C sX H₁ y)
   rintro _ ⟨t, rfl⟩
   set v := ((H₁.componentOpens sX y).ι.base (χ.T.π.base t))
   have hv : v ∈ complexRankLocus H₁.locallyBounded (complexRank H₁.locallyBounded y) :=
-    H₁.complexRank_eq_of_mem_componentOpens sX (χ.T.π.base t).2
+    H₁.complexRank_eq_of_mem_componentOpens sX (χ.T.π.base t).property
   have h := chiDerivedFibre_eq_sum_of_mem_complexRankLocus perfect H₁
     (complexRank H₁.locallyBounded y) ⟨v, hv⟩
   refine (mem_eulerLocus perfect).mpr ?_

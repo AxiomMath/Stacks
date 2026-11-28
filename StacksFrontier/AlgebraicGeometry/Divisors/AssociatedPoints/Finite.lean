@@ -74,7 +74,7 @@ theorem associatedPoints_inter_finite {X : Scheme.{u}} [IsLocallyNoetherian X] (
   obtain ⟨Us, hUs, hUs_finite, hUs_sup⟩ := X.isBasis_affineOpens.exists_finite_of_isCompact hU
   have : Fintype Us := hUs_finite.fintype
   refine (Set.finite_iUnion fun i : Us =>
-    associatedPoints_inter_affine_finite F i.1 (hUs i.2)).subset ?_
+    associatedPoints_inter_affine_finite F i.val (hUs i.property)).subset ?_
   rintro x ⟨hxAss, hxU⟩
   rw [hUs_sup, sSup_eq_iSup] at hxU
   obtain ⟨i, hi⟩ := Opens.mem_iSup.mp hxU

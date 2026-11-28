@@ -1286,18 +1286,18 @@ theorem exists_affine_chart_through {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     exists_isAffineOpen_mem_and_subset (X := T) (x := t) (U := ⊤)
       (show t ∈ (⊤ : T.Opens) from trivial)
   have hOopen : ∀ t, IsOpen ((G.map r).base '' (O t : Set T)) := fun t =>
-    (G.map r).isOpenMap _ (O t).2
+    (G.map r).isOpenMap _ (O t).is_open'
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun t => (G.map r).base '' (O t : Set T))
     hOopen (fun x _ => by
       obtain ⟨t, rfl⟩ := hrsurj.surj x
       exact Set.mem_iUnion.2 ⟨t, ⟨t, (hOmem t).1, rfl⟩⟩)
   let I := {t // t ∈ s}
-  let Yf : I → Scheme.{u} := fun i => (O i.1 : T.Opens).toScheme
-  let a' : (∐ Yf) ⟶ T := Sigma.desc fun i => (O i.1 : T.Opens).ι
+  let Yf : I → Scheme.{u} := fun i => (O i.val : T.Opens).toScheme
+  let a' : (∐ Yf) ⟶ T := Sigma.desc fun i => (O i.val : T.Opens).ι
   have hAsmall : (∐ Yf).size < B.cutoff := by
     apply Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
       Cardinal.mk_le_aleph0 Yf
-    exact fun i => Scheme.size_lt_of_isOpenImmersion ((O i.1 : T.Opens).ι) W.left.property
+    exact fun i => Scheme.size_lt_of_isOpenImmersion ((O i.val : T.Opens).ι) W.left.property
   have ha'Etale : Etale a' := by
     have : HasRingHomProperty @Etale RingHom.Etale := inferInstance
     have : IsZariskiLocalAtSource @Etale :=
@@ -1309,7 +1309,7 @@ theorem exists_affine_chart_through {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
   let g : V ⟶ W := Over.homMk (B.inclusion.preimage
     (show B.inclusion.obj (B.obj hAsmall) ⟶ B.inclusion.obj W.left from a'))
   have hgmap : G.map g = a' := B.inclusion.map_preimage _
-  have hAff : ∀ i, IsAffine (Yf i) := fun i => hOaff i.1
+  have hAff : ∀ i, IsAffine (Yf i) := fun i => hOaff i.val
   have _ : IsAffine (∐ Yf) := inferInstance
   have hVaff : IsAffine (G.obj V) := by change IsAffine (∐ Yf); infer_instance
   have hcomp : Etale (G.map (g ≫ r)) := by

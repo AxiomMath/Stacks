@@ -111,9 +111,9 @@ theorem isZero_of_span_eq_top_of_isZero_localizedModule {R : Type u} [CommRing R
     IsZero M := by
   refine isZero_iff_subsingleton.mpr (subsingleton_of_forall_eq 0 fun x => ?_)
   refine Module.eq_zero_of_isLocalized_span s hs
-    (fun r : s => LocalizedModule (Submonoid.powers r.1) M)
-    (fun r : s => LocalizedModule.mkLinearMap (Submonoid.powers r.1) M) x (fun r => ?_)
-  exact (isZero_iff_subsingleton.mp (h r.1 r.2)).elim _ _
+    (fun r : s => LocalizedModule (Submonoid.powers r.val) M)
+    (fun r : s => LocalizedModule.mkLinearMap (Submonoid.powers r.val) M) x (fun r => ?_)
+  exact (isZero_iff_subsingleton.mp (h r.val r.property)).elim _ _
 
 end ModuleCat
 
@@ -130,8 +130,8 @@ def HasFundamentalTriangle : Prop :=
   ∀ (A B C : Type u) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra A C]
     [Algebra B C] [IsScalarTower A B C],
     ∃ (α : fundamentalVertex₁.{u, u} A B C ⟶ fundamentalVertex₂.{u, u} A C)
-      (β : fundamentalVertex₂.{u, u} A C ⟶ fundamentalVertex₃.{u, u} B C)
-      (γ : fundamentalVertex₃.{u, u} B C ⟶ (fundamentalVertex₁.{u, u} A B C)⟦(1 : ℤ)⟧),
+      (β : fundamentalVertex₂.{u, u} A C ⟶ fundamentalVertex₃.{u} B C)
+      (γ : fundamentalVertex₃.{u} B C ⟶ (fundamentalVertex₁.{u, u} A B C)⟦(1 : ℤ)⟧),
       Triangle.mk α β γ ∈ distTriang (DerivedCategory (ModuleCat.{u} C))
 
 /-- **[Stacks, Tag 08R2] item (5)**, with the triangle supplied by Proposition 08QX. If `P → B`

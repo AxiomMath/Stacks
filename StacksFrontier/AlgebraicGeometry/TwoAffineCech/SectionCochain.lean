@@ -68,7 +68,7 @@ theorem cechD_sectionAlt (s : Γ(F, ⊤)) : cechD f U F (sectionAlt f U F s) = 0
 /-- The underlying Čech cochain of an alternating `0`-cochain. -/
 def altCochain (x : (Stacks.Cech.alternatingCechModuleComplex f U F).X 0) :
     CechCochains.Cochain U F.presheaf 0 :=
-  x.1
+  x.val
 
 /-- An alternating `0`-cochain is determined by its underlying Čech cochain. -/
 theorem altCochain_injective : Function.Injective (altCochain f U F) :=

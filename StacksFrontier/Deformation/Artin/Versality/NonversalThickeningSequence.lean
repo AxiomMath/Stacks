@@ -94,8 +94,8 @@ namespace Deformation.Artin
 universe u v w
 
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
-  AlgebraicGeometry.Scheme.Modules.Hom TopCat.Sheaf
-  CategoryTheory.Functor.Fiber CategoryTheory.Functor.Fiber.fiberInclusion
+  AlgebraicGeometry.Scheme.Modules.Hom CategoryTheory.Functor.Fiber
+  CategoryTheory.Functor.Fiber.fiberInclusion
   CategoryTheory.Functor.ChoiceOfPullbacks.pullbackFunctor
   CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.toFunctorToCategoricalPullback
 
@@ -901,9 +901,9 @@ private theorem exists_compatible_maps_of_fiberSquareComparison
     (i : V ⟶ Z) (j : W ⟶ Z) (h : f ≫ i = g ≫ j)
     (he : (fiberSquareComparison p c f g i j h).IsEquivalence)
     (x : p.Fiber U) (a : p.Fiber V) (b : p.Fiber W)
-    (α : x.1 ⟶ a.1) (hα : p.IsHomLift f α)
-    (β : x.1 ⟶ b.1) (hβ : p.IsHomLift g β) :
-    ∃ z : p.Fiber Z, ∃ ai : a.1 ⟶ z.1, ∃ bj : b.1 ⟶ z.1,
+    (α : x.val ⟶ a.val) (hα : p.IsHomLift f α)
+    (β : x.val ⟶ b.val) (hβ : p.IsHomLift g β) :
+    ∃ z : p.Fiber Z, ∃ ai : a.val ⟶ z.val, ∃ bj : b.val ⟶ z.val,
       p.IsHomLift i ai ∧ p.IsHomLift j bj ∧ α ≫ ai = β ≫ bj := by
   let := c.isFibered
   let := hα
@@ -1001,12 +1001,12 @@ public theorem exists_compatible_maps_over_affine_pushout
     (x : p.Fiber ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj U))
     (a : p.Fiber ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj V))
     (b : p.Fiber ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj W))
-    (α : x.1 ⟶ a.1)
+    (α : x.val ⟶ a.val)
     (hα : p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map f) α)
-    (β : x.1 ⟶ b.1)
+    (β : x.val ⟶ b.val)
     (hβ : p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map g) β) :
     ∃ z : p.Fiber ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj Z),
-      ∃ ai : a.1 ⟶ z.1, ∃ bj : b.1 ⟶ z.1,
+      ∃ ai : a.val ⟶ z.val, ∃ bj : b.val ⟶ z.val,
         p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map i) ai ∧
         p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map j) bj ∧
         α ≫ ai = β ≫ bj := by
@@ -1040,15 +1040,15 @@ public theorem exists_compatible_maps_over_scheme_square
       (affineSiteObj B S hS A hA)))
     (b : p.Fiber ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj
       (affineSiteObj B S hS T hT)))
-    (α : x.1 ⟶ a.1)
+    (α : x.val ⟶ a.val)
     (hα : p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map
       (affineSiteHom B S hS (hA := hU) (hT := hA) f)) α)
-    (β : x.1 ⟶ b.1)
+    (β : x.val ⟶ b.val)
     (hβ : p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map
       (affineSiteHom B S hS (hA := hU) (hT := hT) g)) β) :
     ∃ z : p.Fiber ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).obj
         (affineSiteObj B S hS P hP)),
-      ∃ ai : a.1 ⟶ z.1, ∃ bj : b.1 ⟶ z.1,
+      ∃ ai : a.val ⟶ z.val, ∃ bj : b.val ⟶ z.val,
         p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map
           (affineSiteHom B S hS (hA := hA) (hT := hP) i)) ai ∧
         p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map
@@ -1132,9 +1132,9 @@ private theorem exists_compatible_maps_over_square
     ⟨b, (overSiteObj_post_inverse B S hS (p.obj b)).symm⟩
     α (affineSiteHom_actual_lift B S hS p α)
     β (affineSiteHom_actual_lift B S hS p β)
-  let e : (q.obj z.1).left = P.left := congrArg V.obj z.2
+  let e : (q.obj z.val).left = P.left := congrArg V.obj z.property
   have key : ∀ {c : F} {hc : B.Contains (q.obj c).left} [IsAffine (q.obj c).left]
-      (k : c ⟶ z.1) (m : q.obj c ⟶ P),
+      (k : c ⟶ z.val) (m : q.obj c ⟶ P),
       p.IsHomLift ((AlgebraicGeometry.BigAffineFppf.inclusion B S hS).map
         (affineSiteHom B S hS (hA := hc) (hT := hP) m)) k →
       (q.map k).left ≫ eqToHom e = m.left := by
@@ -1146,7 +1146,7 @@ private theorem exists_compatible_maps_over_square
     rw [affineSiteHom_toScheme] at hh
     simp only [Functor.map_comp, eqToHom_map] at hh
     exact comp_eqToHom_of_id_comp _ hh.symm
-  exact ⟨z.1, ai, bj, e, key ai i hai, key bj j hbj, hc⟩
+  exact ⟨z.val, ai, bj, e, key ai i hai, key bj j hbj, hc⟩
 
 end CompatibleMaps
 
@@ -1441,9 +1441,9 @@ public theorem exists_sequence_firstOrderThickenings_without_localRetraction
     exact ⟨γ, z₀, t, s, inferInstance, inferInstance, by simpa [V] using hs, hcc, hγ⟩
   let Ar := Σ a : F, {α : x ⟶ a // Pr α}
   have hnext (n : ℕ) (a : Ar) : ∃ (b : F) (δ : a.1 ⟶ b),
-      Pr (a.2.1 ≫ δ) ∧ Qr n a.2.1 δ := by
+      Pr (a.2.val ≫ δ) ∧ Qr n a.2.val δ := by
     obtain ⟨b, β, hβ, hexact, hbad⟩ := hsingle n
-    exact exists_extension_by_pushout B S hS p hp hRS a.2.1 β a.2.2 hβ (u n)
+    exact exists_extension_by_pushout B S hS p hp hRS a.2.val β a.2.property hβ (u n)
       hexact.2 hbad
   choose nextObj nextMap nextFirst nextGood using hnext
   have hId : Pr (𝟙 x) := by
@@ -1457,15 +1457,15 @@ public theorem exists_sequence_firstOrderThickenings_without_localRetraction
     simp
   let initial : Ar := ⟨x, 𝟙 x, hId⟩
   let next (n : ℕ) (a : Ar) : Ar :=
-    ⟨nextObj n a, a.2.1 ≫ nextMap n a, nextFirst n a⟩
+    ⟨nextObj n a, a.2.val ≫ nextMap n a, nextFirst n a⟩
   let seq : ℕ → Ar := Nat.rec initial next
   let xs : ℕ → F := fun n => (seq n).1
-  let fromX : ∀ n, x ⟶ xs n := fun n => (seq n).2.1
+  let fromX : ∀ n, x ⟶ xs n := fun n => (seq n).2.val
   let step : ∀ n, xs n ⟶ xs (n + 1) := fun n => nextMap n (seq n)
   refine ⟨xs, step, fromX, rfl, rfl, fun _ => rfl, ?_⟩
   dsimp only
   intro n
-  exact ⟨(seq (n + 1)).2.2, nextGood n (seq n)⟩
+  exact ⟨(seq (n + 1)).2.property, nextGood n (seq n)⟩
 
 end Deformation.Artin
 

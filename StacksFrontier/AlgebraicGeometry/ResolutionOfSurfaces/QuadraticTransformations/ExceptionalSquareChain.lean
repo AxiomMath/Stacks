@@ -313,7 +313,7 @@ public theorem exists_pointBlowupChain_comp_eq_pointBlowUpToBase {A B : Scheme.{
   have hgen : g (genericPoint B) = genericPoint A := by
     simpa [genericPoints_eq_singleton, Set.bijOn_singleton] using hbg.bijOn
   have hdense : Dense ((g ⁻¹ᵁ Vc : B.Opens) : Set B) := by
-    refine (g ⁻¹ᵁ Vc : B.Opens).2.dense ⟨genericPoint B, ?_⟩
+    refine (g ⁻¹ᵁ Vc : B.Opens).is_open'.dense ⟨genericPoint B, ?_⟩
     change g (genericPoint B) ∈ Vc
     rw [hgen]
     exact genericPoint_notMem_supportSet _
@@ -323,7 +323,7 @@ public theorem exists_pointBlowupChain_comp_eq_pointBlowUpToBase {A B : Scheme.{
       dense_domain := hdense
       hom := (g ∣_ Vc) ≫ (asIso (pointBlowUpToBase ha ∣_ Vc)).inv ≫
         (pointBlowUpToBase ha ⁻¹ᵁ Vc).ι }
-  have : fpm.IsOver A := by
+  have : fpm.IsOver (B ↘ A) (pointBlowUp ha ↘ A) := by
     refine ⟨?_⟩
     change ((g ∣_ Vc) ≫ (asIso (pointBlowUpToBase ha ∣_ Vc)).inv ≫
       (pointBlowUpToBase ha ⁻¹ᵁ Vc).ι) ≫ pointBlowUpToBase ha = (g ⁻¹ᵁ Vc).ι ≫ g

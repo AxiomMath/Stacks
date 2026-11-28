@@ -60,8 +60,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` on presheaves over the big fppf site is expensive
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_ClosedSubspaceSquareGlueing :
@@ -424,7 +422,7 @@ theorem le_of_isElementaryDistinguishedSquare (hW : IsAlgebraicSpace B S hS W)
   refine le_of_isFppfCovering B S hS
     (isFppfCovering_elementaryDistinguishedSquare B S hS hW U₀ f h) φ hG hA' ?_
   rintro (_ | _) Y y η hy hη
-  · exact h₀ Y y hy (hη ▸ η.2)
+  · exact h₀ Y y hy (hη ▸ η.property)
   · exact h₂ Y y η hy hη
 
 /-- A property of morphisms of algebraic spaces respecting isomorphisms holds for the chosen

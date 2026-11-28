@@ -101,7 +101,7 @@ theorem isIntegral_iff_mem_range_lTensor [Algebra.Smooth R S]
         map_add' := fun p q => Subtype.ext (map_add ι p q)
         map_smul' := fun r p => Subtype.ext (map_smul ι r p) }
     have hι'surj : Function.Surjective ι' := fun z =>
-      (((hι z.1).1 ((mem_integralClosure_iff R M).1 z.2)).imp fun _ h => Subtype.ext h)
+      (((hι z.val).1 ((mem_integralClosure_iff R M).1 z.property)).imp fun _ h => Subtype.ext h)
     have hcomp : (integralClosure R M).val.toLinearMap ∘ₗ ι' = ι := rfl
     rw [← hcomp, LinearMap.lTensor_comp, LinearMap.range_comp,
       LinearMap.range_eq_top.2 (LinearMap.lTensor_surjective S hι'surj), Submodule.map_top]
@@ -112,7 +112,8 @@ theorem isIntegral_iff_mem_range_lTensor [Algebra.Smooth R S]
     exact ⟨z, by rw [← coe_toIntegralClosure, hz]⟩
   · rintro ⟨z, rfl⟩
     rw [← coe_toIntegralClosure]
-    exact (mem_integralClosure_iff S (S ⊗[R] M)).1 (TensorProduct.toIntegralClosure R S M z).2
+    exact (mem_integralClosure_iff S (S ⊗[R] M)).1 (TensorProduct.toIntegralClosure R S M
+        z).property
 
 /-- **Integrality descends along a finite faithfully flat family of smooth base changes.**  If
 the product of the structure maps of a finite family of smooth `R`-algebras `T i` is faithfully
@@ -309,7 +310,7 @@ theorem range_locallyIntegralSectionsInclusion (A : AlgebraSheaf.{u, u} B S hS F
     letI := chartSectionsAlgebra A U
     x ∈ LinearMap.range (locallyIntegralSectionsInclusion A U) ↔
       x ∈ A.locallyIntegralSections (op U) :=
-  ⟨fun ⟨a, ha⟩ => ha ▸ a.2, fun h => ⟨⟨x, h⟩, rfl⟩⟩
+  ⟨fun ⟨a, ha⟩ => ha ▸ a.property, fun h => ⟨⟨x, h⟩, rfl⟩⟩
 
 /-- **Over an affine étale chart a locally integral section of a quasi-coherent algebra sheaf is
 integral over the structure sheaf.** -/

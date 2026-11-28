@@ -383,7 +383,7 @@ private lemma flat_of_flat_of_map_comap_maximalIdeal
   let p := (IsLocalRing.maximalIdeal D).comap (algebraMap A D)
   let R := Localization.AtPrime p
   have hu : ∀ y : p.primeCompl, IsUnit (algebraMap A D y) := fun y =>
-    IsLocalRing.notMem_maximalIdeal.mp y.2
+    IsLocalRing.notMem_maximalIdeal.mp y.property
   let g : R →+* D := IsLocalization.lift hu
   let : Algebra R D := g.toAlgebra
   let : IsScalarTower A R D := IsScalarTower.of_algebraMap_eq' (IsLocalization.lift_comp hu).symm

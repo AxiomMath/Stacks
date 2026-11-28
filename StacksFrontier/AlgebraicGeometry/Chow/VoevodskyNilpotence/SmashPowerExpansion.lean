@@ -66,22 +66,22 @@ def smashPointAux : (n : ℕ) → (Fin n → Bool) →
   | 0, _ => ⟨𝟙 _, Category.id_comp _⟩
   | n + 1, s =>
     let p := smashPointAux n (Fin.init s)
-    ⟨pullback.lift p.1 (cond (s (Fin.last n)) x' x)
-        (p.2.trans (cond_comp_eq_id k f x x' hx hx' _).symm), by
+    ⟨pullback.lift p.val (cond (s (Fin.last n)) x' x)
+        (p.property.trans (cond_comp_eq_id k f x x' hx hx' _).symm), by
       change pullback.lift _ _ _ ≫ pullback.fst _ _ ≫ _ = _
       rw [pullback.lift_fst_assoc]
-      exact p.2⟩
+      exact p.property⟩
 
 /-- **The rational point `P_s` of `X^n`** whose `i`-th coordinate is `x'` if `s i` and `x`
 otherwise. -/
 def smashPoint (n : ℕ) (s : Fin n → Bool) :
     (fieldChowSituation k).S ⟶ (smashPointDifference k f x x' hx hx' n).Y.left :=
-  (smashPointAux k f x x' hx hx' n s).1
+  (smashPointAux k f x x' hx hx' n s).val
 
 /-- `P_s` is a rational point of `X^n`. -/
 theorem smashPoint_comp (n : ℕ) (s : Fin n → Bool) :
     smashPoint k f x x' hx hx' n s ≫ (smashPointDifference k f x x' hx hx' n).Y.hom = 𝟙 _ :=
-  (smashPointAux k f x x' hx hx' n s).2
+  (smashPointAux k f x x' hx hx' n s).property
 
 /-- The point of the empty fibre power is the base point. -/
 theorem smashPoint_zero (s : Fin 0 → Bool) : smashPoint k f x x' hx hx' 0 s = 𝟙 _ :=

@@ -232,7 +232,7 @@ theorem existsUnique_isOpen_preimage_eq_of_mem_fpqcPrecoverage {I : Type v} {T :
       obtain ⟨i, x⟩ := p
       exact hmem i x
     rw [he]
-    exact isOpen_sigma_iff.mpr fun i ↦ (W i).2
+    exact isOpen_sigma_iff.mpr fun i ↦ (W i).is_open'
   refine ⟨⟨Z, hopen⟩, fun i ↦ TopologicalSpace.Opens.ext (hpre i), fun V hV ↦ ?_⟩
   refine TopologicalSpace.Opens.ext (Set.ext fun t ↦ ?_)
   obtain ⟨i, x, hx⟩ := hjs t

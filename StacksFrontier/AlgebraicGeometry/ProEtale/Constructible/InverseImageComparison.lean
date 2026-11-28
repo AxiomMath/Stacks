@@ -70,7 +70,9 @@ def forget₂ProetaleModuleInverseImageIso {Z X : Scheme.{u}} (g : Z ⟶ X)
         ((proetaleModuleInverseImage.{u, v, w} g Λ).obj G) ≅
       (Abelian.proetaleInverseImage.{u, max v w} g).obj
         ((sheafCompose _ (forget₂ (ModuleCat.{max (u + 1) v w} Λ)
-          AddCommGrpCat.{max (u + 1) v w})).obj G) := by
+          AddCommGrpCat.{max (u + 1) v w})).obj G) :=
+  haveI := hasSheafify_proetale.{u, max v w} Z
+  by
   let bc := Scheme.proetaleBaseChange g
   have := preservesSheafification_forget₂_moduleCat_ofLeftAdjoint.{v, max (u + 1) w} Λ
     (Scheme.ProEt.topology Z)

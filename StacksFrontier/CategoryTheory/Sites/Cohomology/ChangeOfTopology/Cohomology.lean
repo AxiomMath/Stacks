@@ -9,6 +9,7 @@ public import StacksFrontier.CategoryTheory.Abelian.InjectiveResolution.DescHomo
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.ChangeOfTopology.ComparisonClass
 import StacksCore.Tactic.StacksAttribute
 import StacksFrontier.CategoryTheory.Sites.AbelianSheavesAbelian
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-! # Cohomology under a change of topology
 
@@ -158,8 +159,7 @@ private def resolutionDesc (a : F ⟶ K.X 0) (ha : a ≫ K.d 0 1 = 0) :
   let g₁ : J.cocomplex.X 1 ⟶ K.X 1 := J.exact₀.descToInjective
     (g₀ ≫ K.d 0 1) (by
       dsimp
-      rw (transparency := .default) [← Category.assoc, hg₀, ha]
-      rfl)
+      rw (transparency := .default) [← Category.assoc, hg₀, ha])
   have hg₁ : J.cocomplex.d 0 1 ≫ g₁ = g₀ ≫ K.d 0 1 :=
     J.exact₀.comp_descToInjective _ _
   refine CochainComplex.mkHom _ _ g₀ g₁ hg₁.symm ?_
@@ -243,7 +243,6 @@ private lemma comparisonValue_naturality (i : ℕ) {F F' : A} (f : F ⟶ F')
     dsimp
     rw (transparency := .default) [← Category.assoc, hb, Category.assoc, hφ',
       ← Category.assoc, hφ, ← T.map_comp, ← T.map_comp, ha]
-    rfl
   have hh := (G.mapHomotopy h).homologyMap_eq i
   dsimp [comparisonValue]
   rw [← Category.assoc, ← Category.assoc,
@@ -592,7 +591,6 @@ private lemma mono_homologyMap_map_of_exact {A : Type*} [Category* A] [Abelian A
     dsimp [f]
     rw (transparency := .default) [Preadditive.comp_sub, ← Category.assoc, hφ, hψ₀,
       Category.comp_id, sub_self]
-    rfl
   have hf (i : ℕ) (hi : i ≤ n) :
       f i ≫ J.cocomplex.d i (i + 1) = J.cocomplex.d i (i + 1) ≫ f (i + 1) := by
     dsimp [f]
@@ -992,7 +990,7 @@ theorem mem_range_cohomologyComparisonAt_iff (S : CohomologyComparison C) (n : �
   · rintro ⟨R, hR⟩
     exact (S.coarseCoverage.toGrothendieck.over X).superset_covering
       (fun Z g hg ↦ (restriction_eq_zero_iff_boundary (S.fineCoverage.toGrothendieck.over X)
-        (injectiveResolution F) g n z).1 (hR ⟨Z, g, hg⟩)) R.2
+        (injectiveResolution F) g n z).1 (hR ⟨Z, g, hg⟩)) R.property
 
 /-- **The change-of-topology map on cohomology is natural in the object of the localized
 site**: it commutes with the restriction maps along `k : U' ⟶ U`. -/

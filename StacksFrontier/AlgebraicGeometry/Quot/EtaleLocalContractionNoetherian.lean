@@ -293,11 +293,11 @@ theorem hasEtaleLocalExtension_of_isNoetherianRing (R : Type u) [CommRing R] [Is
   have hρ : IsColimit cc :=
     isColimitOfPreserves Fg (Dualizing.fgSubalgebraCoconeIsColimit R (Completion 𝔭))
   let Rd := Dualizing.fgSubalgebraDiagram R (Completion 𝔭) ⋙ Fg
-  have hft : ∀ i : Dualizing.FGSubalgebra R (Completion 𝔭), Algebra.FiniteType R i.1 :=
-    fun i => (Subalgebra.fg_iff_finiteType _).mp i.2
+  have hft : ∀ i : Dualizing.FGSubalgebra R (Completion 𝔭), Algebra.FiniteType R i.val :=
+    fun i => (Subalgebra.fg_iff_finiteType _).mp i.property
   have hRd : ∀ i, B.Contains (Spec (Rd.obj i)) := fun i => by
     have := hft i
-    exact contains_spec_of_finiteType B hR i.1
+    exact contains_spec_of_finiteType B hR i.val
   let ε : (𝒯).obj (integerSiteObject B hZ hΛc) ≅ Spec cc.pt := Iso.refl _
   let D := Space.specStageDiagram (hZ := hZ) Rd hRd
   let cn := Space.specStageCone Rd hRd cc.ι ε
@@ -305,7 +305,7 @@ theorem hasEtaleLocalExtension_of_isNoetherianRing (R : Type u) [CommRing R] [Is
   have hD : ∀ j, IsAffine ((𝒯).obj (D.obj j)) := fun j =>
     inferInstanceAs (IsAffine (Spec (Rd.obj j.unop)))
   let τ : ∀ j, D.obj j ⟶ integerSiteObject B hZ hR := fun j =>
-    integerSiteMap B hZ (hRd j.unop) hR (Spec.map (CommRingCat.ofHom (algebraMap R j.unop.1)))
+    integerSiteMap B hZ (hRd j.unop) hR (Spec.map (CommRingCat.ofHom (algebraMap R j.unop.val)))
   have hτ : ∀ {i j : (Dualizing.FGSubalgebra R (Completion 𝔭))ᵒᵖ} (e : i ⟶ j),
       D.map e ≫ τ j = τ i := by
     intro i j e
@@ -318,7 +318,7 @@ theorem hasEtaleLocalExtension_of_isNoetherianRing (R : Type u) [CommRing R] [Is
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
     change (𝟙 _ ≫ Spec.map (cc.ι.app j.unop)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R j.unop.1)) =
+      Spec.map (CommRingCat.ofHom (algebraMap R j.unop.val)) =
         Spec.map (CommRingCat.ofHom (toCompletion 𝔭))
     rw [Category.id_comp, ← Spec.map_comp]
     congr 1
@@ -338,9 +338,9 @@ theorem hasEtaleLocalExtension_of_isNoetherianRing (R : Type u) [CommRing R] [Is
   have sqqYM' : IsPullback qYM (yoneda.map q) gM (yoneda.map πM) := sqqYM
   -- the approximation of the inclusion of the stage into the completion (Stacks 0CAU)
   have := hft M.unop
-  let ρ' : M.unop.1 →+* Completion 𝔭 := M.unop.1.val.toRingHom
-  have hρ' : ρ'.comp (algebraMap R M.unop.1) = toCompletion 𝔭 :=
-    RingHom.ext fun r => M.unop.1.val.commutes r
+  let ρ' : M.unop.val →+* Completion 𝔭 := M.unop.val.val.toRingHom
+  have hρ' : ρ'.comp (algebraMap R M.unop.val) = toCompletion 𝔭 :=
+    RingHom.ext fun r => M.unop.val.val.commutes r
   obtain ⟨q', hq', -, φa, hφa, ⟨E⟩⟩ :=
     exists_etaleApproximation_of_ringHom_completion 𝔭 hG 1 le_rfl ρ' hρ'
   have : Algebra.FiniteType R E.carrier := inferInstance
@@ -371,14 +371,14 @@ theorem hasEtaleLocalExtension_of_isNoetherianRing (R : Type u) [CommRing R] [Is
   let σ : U ⟶ D.obj M :=
     integerSiteMap B hZ hU (hRd M.unop) (Spec.map (CommRingCat.ofHom E.toCarrier))
   have hσring : Spec.map (CommRingCat.ofHom E.toCarrier) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R M.unop.1)) =
+      Spec.map (CommRingCat.ofHom (algebraMap R M.unop.val)) =
         Spec.map (CommRingCat.ofHom (algebraMap R E.carrier)) := by
     rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
     congr 2
     exact E.toCarrier_base
   have hσ : σ ≫ τ M = e := (integerSiteMap_comp _ _).trans (congrArg _ hσring)
   have hring : (CommRingCat.ofHom E.toCarrier ≫ CommRingCat.ofHom κU :
-      CommRingCat.of M.unop.1 ⟶ CommRingCat.of K) =
+      CommRingCat.of M.unop.val ⟶ CommRingCat.of K) =
         CommRingCat.ofHom ρ' ≫ CommRingCat.ofHom κW := by
     ext x
     have h := residue_toCarrier_eq E x

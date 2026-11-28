@@ -99,7 +99,7 @@ theorem exists_restrict_eq_smul_of_isQuasicoherent {A : CommRingCat.{u}} (L : (S
     subst hU
     exact (isIso_fromTildeΓ_iff_isLocalizing L).mp hIso g
   obtain ⟨⟨m, s⟩, hms⟩ := IsLocalizedModule.surj (self := hloc) _ _ a
-  obtain ⟨n, hn⟩ := s.2
+  obtain ⟨n, hn⟩ := s.property
   exact ⟨m, n, Eq.symm (Eq.trans (((Scheme.Modules.smul_Spec_def (g ^ n) a).symm).trans
     (congrArg (fun r : A => r • a) hn)) hms)⟩
 

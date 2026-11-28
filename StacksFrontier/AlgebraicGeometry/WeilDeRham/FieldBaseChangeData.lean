@@ -157,7 +157,7 @@ structure FieldBaseChangeData (𝔇 : FirstChernClassData k F) (𝔇' : FirstChe
   c₁_compat : ∀ (X : (SmoothProjectiveScheme k).FullSubcategory)
     (L : ((toScheme k).obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-      ((toScheme k).obj X).ringCatSheaf.2 L),
+      ((toScheme k).obj X).ringCatSheaf.property L),
     twistEquiv 𝔇 𝔇' tateEquiv cohEquiv X 1 (1 ⊗ₜ 𝔇.c₁ X (picardClassOf _ L hL)) =
       𝔇'.c₁ ((fieldBaseChange k k').obj X)
         (picardClassOf _ ((Scheme.Modules.pullback (fieldBaseChangeProj X)).obj L)
@@ -231,7 +231,7 @@ theorem tateTwistCoordinates_twistHom (X : (SmoothProjectiveScheme k).FullSubcat
 theorem twistHom_c₁ (X : (SmoothProjectiveScheme k).FullSubcategory)
     (L : ((toScheme k).obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-      ((toScheme k).obj X).ringCatSheaf.2 L) :
+      ((toScheme k).obj X).ringCatSheaf.property L) :
     B.twistHom X 1 (𝔇.c₁ X (picardClassOf _ L hL)) =
       𝔇'.c₁ ((fieldBaseChange k k').obj X)
         (picardClassOf _ ((Scheme.Modules.pullback (fieldBaseChangeProj X)).obj L)

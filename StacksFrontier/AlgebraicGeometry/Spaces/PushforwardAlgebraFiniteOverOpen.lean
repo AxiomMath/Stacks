@@ -61,11 +61,11 @@ finite presentation over `U`, whose map on global sections is therefore finite a
 presentation; the structure-algebra map is that map followed by a ring isomorphism. -/
 theorem finite_and_finitePresentation_pushforwardAlgebra_algebraMap_of_range_le
     (f : X ⟶ Y) (hf : yoneda.relativelyRepresentable f.hom)
-    {V : Subfunctor Y.1} (hV : IsOpenImmersion B S hS V.ι)
+    {V : Subfunctor Y.obj} (hV : IsOpenImmersion B S hS V.ι)
     (hfin : IsFinite B S hS (pullback.snd f.hom V.ι))
     (hfp : IsFinitePresentation B S hS (pullback.snd f.hom V.ι))
-    (U : SmallEtale B S hS Y.1)
-    (hU : IsAffine ((SmallEtale.toOver B S hS Y.1 ⋙ BigFppfOver.toScheme B S hS).obj U))
+    (U : SmallEtale B S hS Y.obj)
+    (hU : IsAffine ((SmallEtale.toOver B S hS Y.obj ⋙ BigFppfOver.toScheme B S hS).obj U))
     (hUV : Subfunctor.range U.obj.hom ≤ V) :
     RingHom.Finite ((pushforwardAlgebra B S hS (Over.mk f)).algebraMap (op U)) ∧
       RingHom.FinitePresentation

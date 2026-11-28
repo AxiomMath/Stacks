@@ -76,7 +76,7 @@ lemma det_stdIdem {r : ℕ} (hr : r ≤ n) :
   rw [stdIdem, det_diagonal]
   split_ifs with h
   · subst h
-    exact Finset.prod_eq_one fun i _ => (ite_eq_left_iff.2 fun h => (h i.2).elim)
+    exact Finset.prod_eq_one fun i _ => (ite_eq_left_iff.2 fun h => (h i.isLt).elim)
   · exact Finset.prod_eq_zero (i := ⟨r, by omega⟩) (Finset.mem_univ _) (by simp)
 
 lemma eq_conj_of_semiconjBy {M D : Matrix (Fin n) (Fin n) F} (c : (Matrix (Fin n) (Fin n) F)ˣ)
@@ -184,7 +184,7 @@ theorem rankLocus_eq_zeroLocus {r : ℕ} (hr : r ≤ n) :
     Set.mem_ofPred_eq, ← charpoly_eq_stdCharpoly_iff (matrixAt_mul_self p) hr, matrixAt,
     RingHom.mapMatrix_apply, charpoly_map, ← map_stdCharpoly
       (algebraMap (IdemRing k n) p.asIdeal.ResidueField), ← sub_eq_zero, ← Polynomial.map_sub,
-    Polynomial.ext_iff]
+    AddMonoidAlgebra.ext_iff, Finsupp.ext_iff]
   simp only [coeff_map, coeff_zero, SetLike.mem_coe, Ideal.algebraMap_residueField_eq_zero]
 
 theorem isClosed_rankLocus {r : ℕ} (hr : r ≤ n) : IsClosed (rankLocus k n r) := by

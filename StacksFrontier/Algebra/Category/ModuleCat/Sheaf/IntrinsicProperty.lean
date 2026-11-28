@@ -35,21 +35,21 @@ This file states and proves all of that.
 
 ## Main definitions
 
-* `AlgebraicGeometry.RingedTopos.ModuleProperty`: a property of sheaves of modules on ringed
+* `AlgebraicGeometry.RingedSite.ModuleProperty`: a property of sheaves of modules on ringed
   sites, step (1) of the method.
-* `AlgebraicGeometry.RingedTopos.ModuleProperty.IsIntrinsic`: **the definition of an intrinsic
+* `AlgebraicGeometry.RingedSite.ModuleProperty.IsIntrinsic`: **the definition of an intrinsic
   property.**
-* `AlgebraicGeometry.RingedTopos.ModuleProperty.SpecialCocontinuousInvariant`: condition (2).
-* `AlgebraicGeometry.RingedTopos.ModuleProperty.SitePullbackStable`: condition (3).
+* `AlgebraicGeometry.RingedSite.ModuleProperty.SpecialCocontinuousInvariant`: condition (2).
+* `AlgebraicGeometry.RingedSite.ModuleProperty.SitePullbackStable`: condition (3).
 
 ## Main results
 
-* `AlgebraicGeometry.RingedTopos.ModuleProperty.isIntrinsic_of_specialCocontinuousInvariant`:
+* `AlgebraicGeometry.RingedSite.ModuleProperty.isIntrinsic_of_specialCocontinuousInvariant`:
   **a property satisfying (1) and (2) is intrinsic**, by Lemma 03CR.
-* `AlgebraicGeometry.RingedTopos.ModuleProperty.pullbackModules_of_sitePullbackStable`: **a
+* `AlgebraicGeometry.RingedSite.ModuleProperty.pullbackModules_of_sitePullbackStable`: **a
   property satisfying (1), (2) and (3) is preserved under pullback along an arbitrary morphism
   of ringed topoi**, again by Lemma 03CR.
-* `AlgebraicGeometry.RingedTopos.ModuleProperty.isIntrinsic_isFree` and its six companions:
+* `AlgebraicGeometry.RingedSite.ModuleProperty.isIntrinsic_isFree` and its six companions:
   **each of the seven properties of Definition 03DE is intrinsic**, being free first among them.
 
 ## Implementation notes
@@ -77,7 +77,7 @@ topoi whose underlying morphism of topoi is the one `u` defines
 (`Functor.isMorphismOfSites_of_preservesFiniteLimits`); that is a morphism of ringed sites given
 by `u`.
 
-**Universes.**  The ringed sites are `RingedTopos.{w, w, w}`, the universes of a Stacks site, the
+**Universes.**  The ringed sites are `RingedSite.{w, w, w}`, the universes of a Stacks site, the
 generality at which Lemma 03CR is available.
 
 ## References
@@ -94,7 +94,7 @@ generality at which Lemma 03CR is available.
 open CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.ToposPushforward
 
-namespace AlgebraicGeometry.RingedTopos
+namespace AlgebraicGeometry.RingedSite
 
 universe w
 
@@ -102,7 +102,7 @@ universe w
 Section 03DG: for every site `(C, J)` with a sheaf of commutative rings `O` and every sheaf of
 `O`-modules `F`, a proposition `P(C, O, F)`. -/
 abbrev ModuleProperty : Type (w + 1) :=
-  ∀ X : RingedTopos.{w, w, w},
+  ∀ X : RingedSite.{w, w, w},
     SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) → Prop
 
 namespace ModuleProperty
@@ -114,14 +114,14 @@ variable (P : ModuleProperty.{w})
 equivalence and its structure map `f♯` is an isomorphism. -/
 @[stacks 03DG "the definition of an intrinsic property of sheaves of modules"]
 def IsIntrinsic : Prop :=
-  ∀ {X Y : RingedTopos.{w, w, w}} (f : RingedToposHom X Y)
+  ∀ {X Y : RingedSite.{w, w, w}} (f : RingedToposHom X Y)
     [f.toToposHom.pushforward.IsEquivalence] [IsIso f.fSharp]
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)),
     P Y F ↔ P X (f.toModulesHom.pullbackModules.obj F)
 
 /-- The property does not distinguish isomorphic sheaves of modules. -/
 def IsIsoInvariant : Prop :=
-  ∀ (X : RingedTopos.{w, w, w})
+  ∀ (X : RingedSite.{w, w, w})
     {F G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)}, (F ≅ G) →
     P X F → P X G
 
@@ -138,16 +138,16 @@ def IsRingIsoInvariant : Prop :=
 
 /-- The ringed site `(C', g_*O)` attached to a dense subsite inclusion `v : C ⥤ C'` of a ringed
 site `(C, O)`, `g : Sh(C) ⟶ Sh(C')` being the equivalence of topoi attached to `v`. -/
-noncomputable abbrev denseSubsiteRingedTopos (X : RingedTopos.{w, w, w}) {C' : Type w}
+noncomputable abbrev denseSubsiteRingedTopos (X : RingedSite.{w, w, w}) {C' : Type w}
     [SmallCategory C'] (J' : GrothendieckTopology C') (v : X.C ⥤ C') [v.IsDenseSubsite X.J J'] :
-    RingedTopos.{w, w, w} where
+    RingedSite.{w, w, w} where
   C := C'
   J := J'
   O := (Functor.IsDenseSubsite.morphismOfTopoi X.J J' v).pushforwardRing.obj X.O
 
 /-- The equivalence of ringed topoi `(g, id) : (Sh(C), O) ⟶ (Sh(C'), g_*O)` attached to a dense
 subsite inclusion `v : C ⥤ C'`. -/
-noncomputable abbrev denseSubsiteHom (X : RingedTopos.{w, w, w}) {C' : Type w}
+noncomputable abbrev denseSubsiteHom (X : RingedSite.{w, w, w}) {C' : Type w}
     [SmallCategory C'] (J' : GrothendieckTopology C') (v : X.C ⥤ C') [v.IsDenseSubsite X.J J'] :
     RingedToposHom X (denseSubsiteRingedTopos X J' v) where
   toToposHom := Functor.IsDenseSubsite.morphismOfTopoi X.J J' v
@@ -158,7 +158,7 @@ noncomputable abbrev denseSubsiteHom (X : RingedTopos.{w, w, w}) {C' : Type w}
 sheaf of rings `O` on `C` and every `O`-module `F`, `P(C, O, F) ⇔ P(C', g_*O, g_*F)`, where
 `g : Sh(C) ⟶ Sh(C')` is the equivalence of topoi attached to `u`. -/
 def SpecialCocontinuousInvariant : Prop :=
-  ∀ (X : RingedTopos.{w, w, w}) {C' : Type w} [SmallCategory C'] (J' : GrothendieckTopology C')
+  ∀ (X : RingedSite.{w, w, w}) {C' : Type w} [SmallCategory C'] (J' : GrothendieckTopology C')
     (u : X.C ⥤ C') [u.IsCocontinuous X.J J'] [u.IsDenseSubsite X.J J']
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)),
     P X F ↔ P (denseSubsiteRingedTopos X J' u)
@@ -171,7 +171,7 @@ every `O_D`-module `F`, `P(D, O_D, F) ⇒ P(C, O_C, f^*F)`.  The morphism of rin
 morphism of ringed topoi whose underlying morphism of topoi is the one Proposition 00X6
 attaches to `u`. -/
 def SitePullbackStable : Prop :=
-  ∀ (X Y : RingedTopos.{w, w, w}) (u : Y.C ⥤ X.C) [u.IsContinuous Y.J X.J] [HasFiniteLimits Y.C]
+  ∀ (X Y : RingedSite.{w, w, w}) (u : Y.C ⥤ X.C) [u.IsContinuous Y.J X.J] [HasFiniteLimits Y.C]
     [PreservesFiniteLimits u] (f : RingedToposHom X Y),
     f.toToposHom = (Functor.isMorphismOfSites_of_preservesFiniteLimits u Y.J X.J).morphismOfTopoi →
     ∀ F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O),
@@ -186,7 +186,7 @@ condition (2) says equivalently that `P(C', g_*O, G) ⇔ P(C, O, g^*G)` for ever
 `G`: the unit `G ⟶ g_*g^*G` of the adjunction of Stacks 03D7 is an isomorphism, `g^*` being an
 equivalence. -/
 theorem iff_pullbackModules_denseSubsiteHom (hiso : P.IsIsoInvariant)
-    (h2 : P.SpecialCocontinuousInvariant) (X : RingedTopos.{w, w, w}) {C' : Type w}
+    (h2 : P.SpecialCocontinuousInvariant) (X : RingedSite.{w, w, w}) {C' : Type w}
     [SmallCategory C'] (J' : GrothendieckTopology C') (u : X.C ⥤ C') [u.IsDenseSubsite X.J J']
     (G : SheafOfModules.{w}
       (Stacks.SheafOfModules.Tensor.ringSheaf (denseSubsiteRingedTopos X J' u).O)) :
@@ -208,7 +208,7 @@ the middle arrow.  The two vertical arrows are the equivalences `(g, id)` and `(
 to dense subsite inclusions, and the property crosses them by condition (2); the square is
 consumed through its 2-isomorphism, and `e^*e_*F ≅ F` is the counit of Stacks 03D7. -/
 theorem pullbackModules_of_square (hiso : P.IsIsoInvariant) (h2 : P.SpecialCocontinuousInvariant)
-    {X Y : RingedTopos.{w, w, w}} (f : RingedToposHom X Y)
+    {X Y : RingedSite.{w, w, w}} (f : RingedToposHom X Y)
     {C' : Type w} [SmallCategory C'] {J' : GrothendieckTopology C'} {a : X.C ⥤ C'}
     [a.IsDenseSubsite X.J J'] {D' : Type w} [SmallCategory D'] {K' : GrothendieckTopology D'}
     {b : Y.C ⥤ D'} [b.IsDenseSubsite Y.J K']
@@ -251,7 +251,7 @@ is the same argument for the inverse equivalence. -/
   well defined on ringed topoi, i.e. intrinsic"]
 theorem isIntrinsic_of_specialCocontinuousInvariant (hiso : P.IsIsoInvariant)
     (hring : P.IsRingIsoInvariant) (h2 : P.SpecialCocontinuousInvariant) : P.IsIntrinsic := by
-  have key : ∀ {X Y : RingedTopos.{w, w, w}} (f : RingedToposHom X Y)
+  have key : ∀ {X Y : RingedSite.{w, w, w}} (f : RingedToposHom X Y)
       [f.toToposHom.pushforward.IsEquivalence] [IsIso f.fSharp]
       (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)),
       P Y F → P X (f.toModulesHom.pullbackModules.obj F) := by
@@ -286,7 +286,7 @@ with finite limits, which condition (3) crosses. -/
   pullback of modules along arbitrary morphisms of ringed topoi"]
 theorem pullbackModules_of_sitePullbackStable (hiso : P.IsIsoInvariant)
     (h2 : P.SpecialCocontinuousInvariant) (h3 : P.SitePullbackStable)
-    {X Y : RingedTopos.{w, w, w}} (f : RingedToposHom X Y)
+    {X Y : RingedSite.{w, w, w}} (f : RingedToposHom X Y)
     (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) (hF : P Y F) :
     P X (f.toModulesHom.pullbackModules.obj F) := by
   obtain ⟨C', instC', J', D', instD', K', a, b, c, insta, instb, hflC, hflD, hsubJ, hsubK,
@@ -300,7 +300,7 @@ does not distinguish isomorphic modules: the reverse implication is the pullback
 inverse equivalence, carried back by
 `AlgebraicGeometry.RingedToposHom.pullbackModulesInverseObjIso`. -/
 theorem isIntrinsic_of_forall_pullbackModules (hiso : P.IsIsoInvariant)
-    (hpull : ∀ {X Y : RingedTopos.{w, w, w}} (f : RingedToposHom X Y)
+    (hpull : ∀ {X Y : RingedSite.{w, w, w}} (f : RingedToposHom X Y)
       (F : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)),
       P Y F → P X (f.toModulesHom.pullbackModules.obj F)) : P.IsIntrinsic := by
   intro X Y f _ _ F
@@ -312,7 +312,7 @@ theorem isIntrinsic_of_forall_pullbackModules (hiso : P.IsIsoInvariant)
     (hpull (inverse (X := X) (Y := Y) f) _ hP)⟩
 
 /-- A property satisfying conditions (1), (2) and (3) of Section 03DG is intrinsic; unlike
-`AlgebraicGeometry.RingedTopos.ModuleProperty.isIntrinsic_of_specialCocontinuousInvariant`, this
+`AlgebraicGeometry.RingedSite.ModuleProperty.isIntrinsic_of_specialCocontinuousInvariant`, this
 needs no invariance under an isomorphism of structure sheaves. -/
 theorem isIntrinsic_of_sitePullbackStable (hiso : P.IsIsoInvariant)
     (h2 : P.SpecialCocontinuousInvariant) (h3 : P.SitePullbackStable) : P.IsIntrinsic :=
@@ -389,6 +389,6 @@ theorem isIntrinsic_isFinitelyPresentedByGlobalSections :
 
 end ModuleProperty
 
-end AlgebraicGeometry.RingedTopos
+end AlgebraicGeometry.RingedSite
 
 end

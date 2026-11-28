@@ -200,9 +200,9 @@ theorem exists_coherent_generic_of_isFinite_surjective (f : Y ⟶ X)
         I.subschemeι (genericPoint I.subscheme) ∉ J.support →
         ∃ G' : G.Submodule,
           G'.toSheafOfModules.IsCoherent ∧
-          (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.1)),
-            (Scheme.Modules.Hom.app G'.ι U.1 s : Γ(G, U.1)) ∈
-              J.ideal U • (⊤ : Submodule Γ(X, U.1) Γ(G, U.1))) ∧
+          (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
+            (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
+              J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
           Function.Surjective
             (((TopCat.Presheaf.stalkFunctor Ab
               (I.subschemeι (genericPoint I.subscheme))).map
@@ -226,7 +226,7 @@ theorem exists_coherent_generic_of_isFinite_surjective (f : Y ⟶ X)
       PushforwardIdealSubsheaf.isZero_hgroup_idealPowSmul_pushforward f J F 1 Nat.one_pos⟩
     have hobj := IdealPowerSmul.obj_idealPowSmul J 1 ((Scheme.Modules.pushforward f).obj F) U
     rw [pow_one] at hobj
-    exact hobj.le s.2
+    exact hobj.le s.property
 
 /-! ### [Stacks, Tag 01YQ] on [Stacks, Tag 01YE] and [Stacks, Tag 01YL] alone -/
 

@@ -56,28 +56,28 @@ morphism of the image to the representable algebraic space of `S` over `S'`. -/
 theorem exists_holdsOnEveryEtaleChartAtPoint_spacesOverSmallerBaseFunctor
     {B : BigFppfSite.{u}} {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
     (g : B.obj hS ⟶ B.obj hS') (F : AlgebraicSpaces B S hS)
-    (y : points B S' hS' ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).1.left) :
-    ∃ x : points B S hS F.1,
+    (y : points B S' hS' ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.left) :
+    ∃ x : points B S hS F.obj,
       ∀ (Q : ∀ {X Y : GermOfScheme.{u}}, MorphismOfGerms X Y → Prop),
         MorphismOfGerms.IsEtaleLocalOnSourceAndTarget Q →
-        HoldsOnEveryEtaleChartAtPoint B S hS Q (terminal.from F.1) x →
+        HoldsOnEveryEtaleChartAtPoint B S hS Q (terminal.from F.obj) x →
         HoldsOnEveryEtaleChartAtPoint B S' hS' Q
-          ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).1.hom y := by
-  let E := ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).1.left
-  let φ : (OverShriek.relocalizePresheafFunctor g).obj F.1 ⟶ E :=
+          ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.hom y := by
+  let E := ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.left
+  let φ : (OverShriek.relocalizePresheafFunctor g).obj F.obj ⟶ E :=
     (spacesOverSmallerBaseFunctorForgetIso B S S' hS hS' g).inv.app F
-  let ψ : E ⟶ (OverShriek.relocalizePresheafFunctor g).obj F.1 :=
+  let ψ : E ⟶ (OverShriek.relocalizePresheafFunctor g).obj F.obj :=
     (spacesOverSmallerBaseFunctorForgetIso B S S' hS hS' g).hom.app F
   have hψφ : ψ ≫ φ = 𝟙 E := (spacesOverSmallerBaseFunctorForgetIso B S S' hS hS' g).hom_inv_id_app F
-  obtain ⟨x, hx⟩ := pointsRelocalize_surjective B S S' hS hS' g F.1 (pointsMap B S' hS' _ ψ y)
+  obtain ⟨x, hx⟩ := pointsRelocalize_surjective B S S' hS hS' g F.obj (pointsMap B S' hS' _ ψ y)
   refine ⟨x, fun Q hQ H => ?_⟩
-  obtain ⟨c⟩ := exists_etaleChartAtPoint B S hS F.2 F.2 (𝟙 F.1) x
+  obtain ⟨c⟩ := exists_etaleChartAtPoint B S hS F.property F.property (𝟙 F.obj) x
   have hx' : pointsMap B S hS _ c.a (c.representative.class B S hS _) = x := c.maps_to
   -- The terminal representable presheaf over `S`.
   let eT : yoneda.obj (Over.mk (𝟙 (B.obj hS)) : BigFppfOver B S hS) ≅ ⊤_ _ :=
     (IsTerminal.isTerminalObj yoneda _ Over.mkIdTerminal).uniqueUpToIso terminalIsTerminal
   -- The pointed chart over `S` whose target chart is the terminal representable presheaf.
-  let c₁ : EtaleChartAtPoint B S hS (terminal.from F.1) x :=
+  let c₁ : EtaleChartAtPoint B S hS (terminal.from F.obj) x :=
     { U := c.U
       V := Over.mk (𝟙 (B.obj hS))
       a := c.a
@@ -96,7 +96,7 @@ theorem exists_holdsOnEveryEtaleChartAtPoint_spacesOverSmallerBaseFunctor
     MorphismProperty.RespectsIso.postcomp _ φ _
       ((presheaf_relocalizeChart_iff B S S' hS hS' g (@Etale.{u}) c.a).mpr c.a_etale)
   have hcomm : yoneda.map (relocalizeOverHom B S S' hS hS' g c.U) ≫ 𝟙 _ =
-      a' ≫ ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).1.hom := by
+      a' ≫ ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.hom := by
     rw [Category.comp_id, Category.assoc, relocalizeToYoneda_eq,
       relocalizeChart_comp_relocalizeToYoneda]
   have hmaps : pointsMap B S' hS' _ a'
@@ -107,7 +107,7 @@ theorem exists_holdsOnEveryEtaleChartAtPoint_spacesOverSmallerBaseFunctor
       pointsMap_id]
     rfl
   let c' : EtaleChartAtPoint B S' hS'
-      ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).1.hom y :=
+      ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.hom y :=
     { U := (Over.map g).obj c.U
       V := Over.mk g
       a := a'
@@ -129,12 +129,12 @@ representable algebraic space of `S` over `S'`. -/
 theorem relativeDimensionLE_spacesOverSmallerBaseFunctor
     {B : BigFppfSite.{u}} {S S' : Scheme.{u}} {hS : B.Contains S} {hS' : B.Contains S'}
     (g : B.obj hS ⟶ B.obj hS') (F : AlgebraicSpaces B S hS)
-    (h : ∀ x : points B S hS F.1, ∃ e : ℕ, e ≤ 1 ∧
+    (h : ∀ x : points B S hS F.obj, ∃ e : ℕ, e ≤ 1 ∧
       HoldsOnEveryEtaleChartAtPoint B S hS (@HasFiberDimensionAt.{u} (e : ℕ∞))
-        (terminal.from F.1) x) :
+        (terminal.from F.obj) x) :
     ∀ y, ∃ e : ℕ, e ≤ 1 ∧
       HoldsOnEveryEtaleChartAtPoint B S' hS' (@HasFiberDimensionAt.{u} (e : ℕ∞))
-        ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).1.hom y := by
+        ((spacesOverSmallerBaseFunctor B S S' hS hS' g).obj F).obj.hom y := by
   intro y
   obtain ⟨x, hx⟩ := exists_holdsOnEveryEtaleChartAtPoint_spacesOverSmallerBaseFunctor g F y
   obtain ⟨e, he, hxe⟩ := h x

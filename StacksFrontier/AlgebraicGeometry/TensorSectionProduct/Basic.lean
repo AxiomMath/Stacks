@@ -102,7 +102,6 @@ quasi-separatedness of the source of a relatively ample module).
 
 @[expose] public noncomputable section
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf
 
 open CategoryTheory Category AlgebraicGeometry Opposite MonoidalCategory TopologicalSpace
 open Stacks.Ample Stacks.ModuleStalk Stacks.SectionProduct

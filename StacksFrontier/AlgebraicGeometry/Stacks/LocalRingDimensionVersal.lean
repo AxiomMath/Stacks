@@ -377,12 +377,12 @@ theorem twoMul_ringKrullDim_eq_of_chartPoints (D : VersalSituation.{u, w})
   let eψ := PresheafOfCategories.fiberIsoOfSectionOfObj_eq eQ
     (rfl : T.pt.val.val.p.obj r₀ = w₀.left) (Functor.congr_obj hK w₀) hsec
   let r₀' : T.pt.val.val.obj := r₀
-  let ψ : r₀' ⟶ K.obj w₀ := eψ.hom.1
+  let ψ : r₀' ⟶ K.obj w₀ := eψ.hom.val
   have : IsIso ψ := (Functor.Fiber.fiberInclusion.mapIso eψ).isIso_hom
   have hψ : (T.pt.val.val.p ⋙ Over.post D.B.inclusion).map ψ = eqToHom (hr₀.trans
       ((Deformation.Artin.transport_obj_eq D.B D.hS (Over.forget W) T.pt.val.val.p K hK w₀).trans
         hw₀).symm) := by
-    have hL : T.pt.val.val.p.IsHomLift (𝟙 w₀.left) ψ := eψ.hom.2
+    have hL : T.pt.val.val.p.IsHomLift (𝟙 w₀.left) ψ := eψ.hom.property
     have hmap := IsHomLift.fac' T.pt.val.val.p (𝟙 w₀.left) ψ
     change (Over.post D.B.inclusion).map (T.pt.val.val.p.map ψ) = _
     rw [hmap]

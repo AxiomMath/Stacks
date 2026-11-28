@@ -115,14 +115,15 @@ private lemma stratSeq_Iio_stratification (α₀ : Ordinal.{v})
       Set.univ \ ⋃ (j : Set.Iio α₀) (_ : j < i), f (stratSeq f j)) ∧
       (∀ i : Set.Iio α₀, (stratSeq f i).Nonempty) ∧
       (⋃ i : Set.Iio α₀, f (stratSeq f i)) = Set.univ := by
-  have hreindex : ∀ β ≤ α₀, (⋃ (j : Set.Iio α₀) (_ : j.1 < β), f (stratSeq f j.1)) =
+  have hreindex : ∀ β ≤ α₀, (⋃ (j : Set.Iio α₀) (_ : j.val < β), f (stratSeq f j.val)) =
       ⋃ (γ : Ordinal.{v}) (_ : γ < β), f (stratSeq f γ) := fun β hβ => by
     ext x
     simp only [Set.mem_iUnion, exists_prop]
-    exact ⟨fun ⟨j, hj, hx⟩ => ⟨j.1, hj, hx⟩, fun ⟨γ, hγ, hx⟩ => ⟨⟨γ, hγ.trans_le hβ⟩, hγ, hx⟩⟩
-  refine ⟨fun i => ?_, fun i => hmin i.1 i.2, ?_⟩
-  · change stratSeq f i.1 = Set.univ \ ⋃ (j : Set.Iio α₀) (_ : j.1 < i.1), f (stratSeq f j.1)
-    rw [stratSeq_eq f i.1, hreindex i.1 i.2.le]
+    exact ⟨fun ⟨j, hj, hx⟩ => ⟨j.val, hj, hx⟩, fun ⟨γ, hγ, hx⟩ => ⟨⟨γ, hγ.trans_le hβ⟩, hγ, hx⟩⟩
+  refine ⟨fun i => ?_, fun i => hmin i.val i.property, ?_⟩
+  · change stratSeq f i.val = Set.univ \ ⋃ (j : Set.Iio α₀) (_ : j.val <
+      i.val), f (stratSeq f j.val)
+    rw [stratSeq_eq f i.val, hreindex i.val i.property.le]
   · have h := stratSeq_eq f α₀
     rw [hα₀, ← hreindex α₀ le_rfl] at h
     refine Set.eq_univ_of_univ_subset ((Set.sdiff_eq_empty.1 h.symm).trans ?_)
@@ -140,11 +141,11 @@ theorem exists_wellOrdered_stratification :
   let α₀ := Ordinal.lt_wf.min {α | stratSeq f α = ∅} ⟨α, hα⟩
   have hα₀ : stratSeq f α₀ = ∅ := Ordinal.lt_wf.min_mem {α | stratSeq f α = ∅} ⟨α, hα⟩
   have hmin : ∀ β < α₀, (stratSeq f β).Nonempty := fun β hβ =>
-    Set.nonempty_iff_ne_empty.2 fun h =>
+    Set.ne_empty_iff_nonempty.1 fun h =>
       Ordinal.lt_wf.not_lt_min {α | stratSeq f α = ∅} h hβ
   obtain ⟨h1, h2, h3⟩ := stratSeq_Iio_stratification f α₀ hα₀ hmin
-  exact ⟨Set.Iio α₀, inferInstance, inferInstance, fun i => stratSeq f i.1, h1,
-    fun i => isClosed_stratSeq f hopen i.1, h2, h3⟩
+  exact ⟨Set.Iio α₀, inferInstance, inferInstance, fun i => stratSeq f i.val, h1,
+    fun i => isClosed_stratSeq f hopen i.val, h2, h3⟩
 
 omit [TopologicalSpace X] in
 /-- An initial segment between two well-ordered stratifications for the same `f` matches their
@@ -191,7 +192,7 @@ private lemma exists_orderIso_of_initialSeg (f : Set X → Set X) (hsub : ∀ T,
       have hx : x ∈ ⋃ i, f (T i) := hTcov ▸ Set.mem_univ x
       obtain ⟨j, hj⟩ := Set.mem_iUnion.1 hx
       exact Set.mem_iUnion₂.2 ⟨g j, hlt j, by rwa [hg j]⟩
-    exact (hT'ne m).ne_empty (Set.subset_eq_empty (hsub _) hempty)
+    exact (hT'ne m).ne_empty (Set.eq_empty_of_subset (hsub _) hempty)
   exact ⟨OrderIso.ofRelIsoLT (RelIso.ofSurjective g.toRelEmbedding hsurj), hg⟩
 
 omit [TopologicalSpace X] in
@@ -244,7 +245,7 @@ noncomputable def stratificationLength (f : Set X → Set X) : Ordinal.{v} :=
 omit [TopologicalSpace X] in
 /-- **The index set of the canonical stratification**: the ordinals below its length, well-ordered
 by the order of ordinals. -/
-def stratificationIndex (f : Set X → Set X) : Set Ordinal.{v} :=
+noncomputable def stratificationIndex (f : Set X → Set X) : Set Ordinal.{v} :=
   Set.Iio (stratificationLength f)
 
 omit [TopologicalSpace X] in
@@ -252,7 +253,7 @@ omit [TopologicalSpace X] in
 theorem stratificationSeq_nonempty (f : Set X → Set X) {α : Ordinal.{v}}
     (hα : α ∈ stratificationIndex f) :
     (stratificationSeq f α).Nonempty :=
-  Set.nonempty_iff_ne_empty.2 fun h =>
+  Set.ne_empty_iff_nonempty.1 fun h =>
     (csInf_le' (s := {α : Ordinal.{v} | stratificationSeq f α = ∅}) h).not_gt hα
 
 include hopen in
@@ -282,7 +283,7 @@ theorem isWellOrderedStratification_stratificationIndex :
   obtain ⟨h1, h2, h3⟩ := stratSeq_Iio_stratification f (stratificationLength f)
     (stratificationSeq_stratificationLength f hsub hopen hne) fun β hβ =>
     stratificationSeq_nonempty f hβ
-  exact ⟨h1, fun i => isClosed_stratificationSeq f hopen i.1, h2, h3⟩
+  exact ⟨h1, fun i => isClosed_stratificationSeq f hopen i.val, h2, h3⟩
 
 end TopologicalSpace
 

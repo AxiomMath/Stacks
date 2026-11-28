@@ -623,7 +623,6 @@ def strictSchemeMonoidal (X : Scheme.{u}) :
 
 attribute [local instance] schemeMonoidal strictSchemeMonoidal
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf
 
 variable (X : Scheme.{u})
 

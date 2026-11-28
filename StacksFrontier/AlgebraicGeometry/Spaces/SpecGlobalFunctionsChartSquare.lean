@@ -232,16 +232,16 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- A `u`-model of the ring of global functions of an algebraic space over `S`: the `Shrink` of
 that `u`-small ring. -/
 def globalFunctionsModel (X : AlgebraicSpaces B S hS) : Type u :=
-  Shrink.{u} (globalFunctions B S hS X.1)
+  Shrink.{u} (globalFunctions B S hS X.obj)
 
 /-- The commutative ring structure on the `u`-model of the ring of global functions. -/
 noncomputable instance (X : AlgebraicSpaces B S hS) :
     CommRing (globalFunctionsModel B S hS X) :=
-  inferInstanceAs (CommRing (Shrink.{u} (globalFunctions B S hS X.1)))
+  inferInstanceAs (CommRing (Shrink.{u} (globalFunctions B S hS X.obj)))
 
 /-- The identification of the `u`-model with the ring of global functions. -/
 def globalFunctionsModelEquiv (X : AlgebraicSpaces B S hS) :
-    globalFunctionsModel B S hS X ≃+* globalFunctions B S hS X.1 :=
+    globalFunctionsModel B S hS X ≃+* globalFunctions B S hS X.obj :=
   Shrink.ringEquiv _
 
 /-! ### Functors of points of a morphism of schemes -/
@@ -272,15 +272,15 @@ The hypothesis `hp` is the chart formula of `AlgebraicGeometry.Space.exists_spec
 which determines `p`. -/
 @[stacks 084U]
 theorem commSq_chart_specOfGlobalFunctions (X : AlgebraicSpaces B S hS)
-    (V : SmallEtale B S hS X.1) (A : Type u) [CommRing A]
-    (e : A ≃+* globalFunctions B S hS X.1) {n : ℕ} (g : Fin n → MvPolynomial (Fin n) A)
-    (h : Fin n → Γ((BigFppfOver.toScheme B S hS).obj V.1.left, ⊤))
+    (V : SmallEtale B S hS X.obj) (A : Type u) [CommRing A]
+    (e : A ≃+* globalFunctions B S hS X.obj) {n : ℕ} (g : Fin n → MvPolynomial (Fin n) A)
+    (h : Fin n → Γ((BigFppfOver.toScheme B S hS).obj V.obj.left, ⊤))
     (hrel : ∀ l, MvPolynomial.eval₂
       ((globalFunctionsChartRestriction B S hS X V).comp e.toRingHom) h (g l) = 0)
-    (p : X.1 ⟶ schemePoints B S hS (Spec (CommRingCat.of A)))
-    (hp : yonedaEquiv (V.1.hom ≫ p) =
+    (p : X.obj ⟶ schemePoints B S hS (Spec (CommRingCat.of A)))
+    (hp : yonedaEquiv (V.obj.hom ≫ p) =
       specMapOfGlobalHom A ((globalFunctionsChartRestriction B S hS X V).comp e.toRingHom)) :
-    V.1.hom ≫ p =
+    V.obj.hom ≫ p =
       yonedaEquiv.symm (specMapOfGlobalHom (presentationAlgebra g)
           (coordinateHom g ((globalFunctionsChartRestriction B S hS X V).comp e.toRingHom)
             h hrel)) ≫

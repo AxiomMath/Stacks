@@ -322,7 +322,7 @@ theorem fixes_restrictOpens (z : U) (hz : IsClosed ({z} : Set U))
   intro V s hs
   rw [mem_basicOpen_iff_mem_basicOpen_image j] at hs ⊢
   simpa only [restrictOpens_onSections, restrictOpensSection, Iso.hom_inv_id_apply] using
-    hfix ⟨j ''ᵁ V, V.2.image_of_isOpenImmersion j⟩ _ hs
+    hfix ⟨j ''ᵁ V, V.property.image_of_isOpenImmersion j⟩ _ hs
 
 /-- **A vector field vanishing on every member of an open cover is zero.** -/
 theorem eq_zero_of_restrictOpens_eq_zero {ι : Type*} {U : ι → Scheme.{u}} (j : ∀ i, U i ⟶ X)
@@ -369,7 +369,7 @@ theorem smoothOfRelativeDimension_one_of_isCurve [IsCurve k g] [Smooth g] :
 
 /-- **The sheaf of differentials of a smooth curve is invertible.** -/
 instance isInvertible_relativeDifferentials_of_isCurve [IsCurve k g] [Smooth g] :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Scheme.Hom.relativeDifferentials g) :=
   haveI := smoothOfRelativeDimension_one_of_isCurve g
   Stacks.ModuleDescent.isInvertible_of_isFiniteLocallyFreeOfRank_one X _

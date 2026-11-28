@@ -623,7 +623,7 @@ add_to_ega "IV 2.5.8.8" "special case" Module.finite_iff_isArtinianRing
 add_to_ega "IV 2.5.8.8" "partial" RingHom.FaithfullyFlat.isStableUnderBaseChange
 add_to_ega "IV 2.5.8.8" Subalgebra.center
 add_to_ega "IV 2.5.8.8" "partial, special case"
-  Submodule.exists_injOn_mkQ_image_span_eq_of_span_eq_map_mkQ_of_le_jacobson_bot
+  Submodule.exists_injOn_mkQ_image_span_eq_of_span_eq_map_mkQ_of_le_jacobson
 add_to_ega "IV 2.5.8.8" "partial, special case" Submodule.exists_mem_addIdeal_and_span_image_eq_top
 add_to_ega "IV 2.5.8.8" "partial, special case"
   Submodule.span_image_eq_top_of_span_image_toLocalizedQuotient'_eq_top
@@ -633,12 +633,12 @@ add_to_ega "IV 2.5.8.9" "special case" FiniteDimensional.nonempty_linearEquiv_of
 add_to_ega "IV 2.5.8.9" "partial" IsBaseChange.finrank_eq
 add_to_ega "IV 2.5.8.9" "partial" IsSemisimpleRing.exists_linearEquiv_ideal_of_isSimpleModule
 add_to_ega "IV 2.5.8.9" "partial" IsSemisimpleRing.isSemisimpleModule
+add_to_ega "IV 2.5.8.9" "special case" IsSimpleRing.nonempty_linearEquiv_of_isSimpleModule
 add_to_ega "IV 2.5.8.9" "the equalities [W'" Module.finrank_baseChange
 add_to_ega "IV 2.5.8.9" "partial" directSum_simple_module_over_simple_algebra
 add_to_ega "IV 2.5.8.9" "more general" directSum_simple_module_over_simple_algebra'
 add_to_ega "IV 2.5.8.9" "partial" directSum_simple_module_over_simple_ring
 add_to_ega "IV 2.5.8.9" "more general" linearEquiv_iff_finrank_eq_over_simple_ring
-add_to_ega "IV 2.5.8.9" "special case" linearEquiv_of_isSimpleModule_over_simple_ring
 add_to_ega "IV 2.6.1" "clause (i), special case"
   AlgebraicGeometry.Flat.surjective_descendsAlong_surjective_inf_flat_inf_quasicompact
 add_to_ega "IV 2.6.1" "(ii), special case" AlgebraicGeometry.injective_isZariskiLocalAtTarget

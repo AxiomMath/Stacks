@@ -109,7 +109,7 @@ theorem etale_faithfullyFlat_retracts_quotient
   obtain ⟨s, hs⟩ := hZcompact.elim_finite_subcover
     (fun f : I => (PrimeSpectrum.basicOpen (f : A) : Set (PrimeSpectrum A)))
     (fun f => PrimeSpectrum.isOpen_basicOpen) hcover
-  let f : s → I := fun i => i.1
+  let f : s → I := fun i => i.val
   let E : Option s → Type u := fun j =>
     match j with
     | none => C
@@ -172,7 +172,7 @@ theorem etale_faithfullyFlat_retracts_quotient
       rw [hmap]
       exact Ideal.eq_top_of_isUnit_mem
         (I := Ideal.map (algebraMap A (Localization.Away (f i : A))) I)
-        (Ideal.mem_map_of_mem (algebraMap A (Localization.Away (f i : A))) (f i).2)
+        (Ideal.mem_map_of_mem (algebraMap A (Localization.Away (f i : A))) (f i).property)
         (IsLocalization.Away.algebraMap_isUnit (f i : A))
     ext x
     change ψ (x none) = 0 ↔ x ∈ J

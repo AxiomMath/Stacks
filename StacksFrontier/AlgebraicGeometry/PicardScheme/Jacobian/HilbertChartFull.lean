@@ -61,7 +61,7 @@ theorem exists_representableBy_cohomologySubfunctor_spec
           Z = Z') :
     ∃ (W : H.left.Opens) (R : (cohomologySubfunctor f σ hσ h0B91 hbc θ).toFunctor.RepresentableBy
       (Over.mk (W.ι ≫ H.hom))), ∀ {T : Over S} (a : T ⟶ Over.mk (W.ι ≫ H.hom)),
-        smallEquiv _ ((Multiplicative.toAdd (R.homEquiv a).1 : group f σ hσ T) :
+        smallEquiv _ ((Multiplicative.toAdd (R.homEquiv a).val : group f σ hσ T) :
           Stacks.Picard.smallOfScheme (bc f T)) = chartClass f σ hσ θ hH (a ≫ chartι W) := by
   obtain ⟨W, hW⟩ := exists_chartOpen f h0B91 hbc hH
   let F := cohomologySubfunctor f σ hσ h0B91 hbc θ
@@ -113,25 +113,25 @@ theorem exists_representableBy_cohomologySubfunctor_spec
       (congrArg CommaMorphism.left (hH.family.injective hZ)))
   have hsurj : ∀ {T : Over S}, Function.Surjective (toF (T := T)) := by
     intro T x
-    set c : Stacks.Picard.ofScheme (bc f T) := smallEquiv _ ((Multiplicative.toAdd x.1 :
+    set c : Stacks.Picard.ofScheme (bc f T) := smallEquiv _ ((Multiplicative.toAdd x.val :
       group f σ hσ T) : Stacks.Picard.smallOfScheme (bc f T))
-    obtain ⟨Z, n, hZ⟩ := hexists T _ x.2
+    obtain ⟨Z, n, hZ⟩ := hexists T _ x.property
     let m : T ⟶ H := hH.family.symm Z
     have hmZ : hH.family m = Z := hH.family.apply_symm_apply Z
     have hmW : Set.range m.left ⊆ (W : Set H.left) := by
       rw [← hW, hmZ, hZ, hasInvertibleDirectImage_add_bcProj_iff f h0B91 hbc]
-      exact x.2
+      exact x.property
     obtain ⟨a, ham⟩ : ∃ a : T ⟶ Over.mk (W.ι ≫ H.hom), a ≫ chartι W = m :=
       ⟨Over.homMk (IsOpenImmersion.lift W.ι m.left (by simpa using hmW)) (by
           change IsOpenImmersion.lift W.ι m.left _ ≫ W.ι ≫ H.hom = T.hom
           rw [IsOpenImmersion.lift_fac_assoc, Over.w m]),
         Over.OverMorphism.ext (IsOpenImmersion.lift_fac _ _ _)⟩
     refine ⟨a, Subtype.ext ?_⟩
-    change cls a = x.1
+    change cls a = x.val
     refine ext_functor f σ hσ ?_
     rw [hcls a, ham, chartClass, hmZ, abelNormalized, hZ, add_sub_right_comm, add_sub_cancel_right,
       normalize_add_bcProj, normalize_eq_self f σ hσ T c
-        ((mem_group_iff f σ hσ T _).1 (Multiplicative.toAdd x.1 : group f σ hσ T).2)]
+        ((mem_group_iff f σ hσ T _).1 (Multiplicative.toAdd x.val : group f σ hσ T).property)]
   refine ⟨W, { homEquiv := Equiv.ofBijective toF ⟨hinj, hsurj⟩, homEquiv_comp := ?_ }, hcls⟩
   intro T T' b a
   apply Subtype.ext

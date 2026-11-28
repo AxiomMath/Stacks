@@ -167,8 +167,8 @@ theorem continuous_tensorProductLiftOfCompat (α : A →+* T) (β : C →+* T) (
   have hle : tensorProductSubmodule (I.restrictScalars R) (J.restrictScalars R) ≤ N := by
     refine sup_le ?_ ?_ <;> rw [TensorProduct.range_map_eq_span_tmul, Submodule.span_le] <;>
       rintro _ ⟨a, c, rfl⟩ <;> change L (_ ⊗ₜ[R] _) ∈ K <;> rw [tensorProductLiftOfCompat_tmul]
-    · exact K.mul_mem_right _ a.2
-    · exact K.mul_mem_left _ c.2
+    · exact K.mul_mem_right _ a.property
+    · exact K.mul_mem_left _ c.property
   exact fun x hx ↦ hle hx
 
 end Tensor

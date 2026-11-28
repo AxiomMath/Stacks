@@ -16,6 +16,7 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 public import Mathlib.RingTheory.RingHom.FaithfullyFlat
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import StacksFrontier.RingTheory.Etale.FilteredColimit.Colimit
+import Mathlib.CategoryTheory.Abelian.FunctorCategory
 import StacksCore.Tactic.EgaSgaAttribute
 
 /-!

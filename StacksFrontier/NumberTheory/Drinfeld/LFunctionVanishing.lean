@@ -248,9 +248,9 @@ public theorem span_coinvariantVectors_eq_top
     by_cases hij : i = j
     · subst hij
       simp [L, Matrix.mulVec_single]
-      try rfl
+      rfl
     · simp [L, Matrix.mulVec_single, hij]
-      try rfl
+      rfl
   change L w ∈ _
   rw [← (Pi.basisFun ℚ_[ℓ] (Fin m)).sum_equivFun w, map_sum]
   refine Submodule.sum_mem _ fun j _ => ?_
@@ -501,15 +501,15 @@ variable (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (AlgebraicGeometry.SmallEtale.topology B S.1 S.property)
-      (AlgebraicGeometry.SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.1 T.property),
-    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.1 T.property).over V)
+      (AlgebraicGeometry.SmallEtale.topology B S.obj S.property)
+      (AlgebraicGeometry.SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : AlgebraicGeometry.SmallEtale B T.obj T.property),
+    HasWeakSheafify ((AlgebraicGeometry.SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (AlgebraicGeometry.SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [AlgebraicGeometry.IsNoetherian X.1] [Fact ℓ.Prime]
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ AlgebraicGeometry.Spec (.of k))
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ AlgebraicGeometry.Spec (.of k))
   [AlgebraicGeometry.LocallyOfFiniteType f] [AlgebraicGeometry.QuasiCompact f]
   [AlgebraicGeometry.IsSeparated f]
   (j : AlgebraicGeometry.CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar]

@@ -181,33 +181,33 @@ theorem exists_affine_etale_chart_of_fieldValuedPoint
     refine ⟨Fintype.card orbit - 1, ⟨?_⟩⟩
     exact (finCongr (Nat.succ_pred_eq_of_pos Fintype.card_pos)).trans
       (Fintype.equivFin orbit).symm
-  set c : Fin (n + 1) → (Q ⟶ A) := fun i => (e i).1 ≫ haRep.fst' xP with hc
+  set c : Fin (n + 1) → (Q ⟶ A) := fun i => (e i).val ≫ haRep.fst' xP with hc
   have hinj : Function.Injective c := by
     intro i j hij
     refine e.injective (Subtype.ext (haRep.hom_ext' ?_ ?_))
     · exact hij
-    · rw [hsame _ (e i).2, hsame _ (e j).2]
+    · rw [hsame _ (e i).property, hsame _ (e j).property]
   have hover : ∀ i, yoneda.map (c i) ≫ aA = yoneda.map r ≫ xP := by
     intro i
-    change yoneda.map ((e i).1 ≫ haRep.fst' xP) ≫ aA = yoneda.map r ≫ xP
+    change yoneda.map ((e i).val ≫ haRep.fst' xP) ≫ aA = yoneda.map r ≫ xP
     rw [Functor.map_comp, Category.assoc, haRep.map_fst', haRep.w,
-      ← Category.assoc, ← Functor.map_comp, hsame _ (e i).2]
+      ← Category.assoc, ← Functor.map_comp, hsame _ (e i).property]
   have hequiv : ∀ γ : L ≃ₐ[p.carrier] L, ∃ τ : Equiv.Perm (Fin (n + 1)),
       ∀ i, aut γ ≫ c i = c (τ i) := by
     intro γ
-    have hmem : ∀ i : Fin (n + 1), aut γ ≫ (e i).1 ∈ orbit := by
+    have hmem : ∀ i : Fin (n + 1), aut γ ≫ (e i).val ∈ orbit := by
       intro i
-      obtain ⟨δ, hδ⟩ := (e i).2
+      obtain ⟨δ, hδ⟩ := (e i).property
       refine ⟨δ.trans γ, ?_⟩
-      change aut (δ.trans γ) ≫ i₀ = aut γ ≫ (e i).1
+      change aut (δ.trans γ) ≫ i₀ = aut γ ≫ (e i).val
       rw [← hautcomp, Category.assoc]
       exact congrArg (fun k => aut γ ≫ k) hδ
-    let σ : Fin (n + 1) → Fin (n + 1) := fun i => e.symm ⟨aut γ ≫ (e i).1, hmem i⟩
+    let σ : Fin (n + 1) → Fin (n + 1) := fun i => e.symm ⟨aut γ ≫ (e i).val, hmem i⟩
     have hσ : ∀ i, aut γ ≫ c i = c (σ i) := by
       intro i
-      have hval : (e (σ i)).1 = aut γ ≫ (e i).1 :=
-        congrArg Subtype.val (e.apply_symm_apply ⟨aut γ ≫ (e i).1, hmem i⟩)
-      change aut γ ≫ (e i).1 ≫ haRep.fst' xP = (e (σ i)).1 ≫ haRep.fst' xP
+      have hval : (e (σ i)).val = aut γ ≫ (e i).val :=
+        congrArg Subtype.val (e.apply_symm_apply ⟨aut γ ≫ (e i).val, hmem i⟩)
+      change aut γ ≫ (e i).val ≫ haRep.fst' xP = (e (σ i)).val ≫ haRep.fst' xP
       rw [hval, Category.assoc]
     refine ⟨Equiv.ofBijective σ (Finite.injective_iff_bijective.mp ?_), hσ⟩
     intro i j hij

@@ -39,6 +39,13 @@ derived category of abelian groups of a larger universe (`F` a universe lift).
 * [Stacks Project, Tag 0133](https://stacks.math.columbia.edu/tag/0133)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 universe u v w uC vC wC

@@ -48,6 +48,9 @@ drawn from a big étale site. This file removes both restrictions.
 * [Stacks Project, Tag 09Z1](https://stacks.math.columbia.edu/tag/09Z1)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -120,8 +123,11 @@ theorem isIso_etaleAbelianBaseChange_app_smallSubpresheafSheaf (h : g' ≫ f = f
       AddCommGrpCat.uliftFunctor.{v, u + 1}.PreservesLeftKanExtensions
         (smallEtaleBaseChange i).op := fun _ ↦ inferInstance
   have : ∀ S : Scheme.{u}, S.smallEtaleTopology.PreservesSheafification
-      AddCommGrpCat.uliftFunctor.{v, u + 1} :=
-    fun _ ↦ preservesSheafification_uliftFunctor.{u + 1, u, u + 1, v}
+      AddCommGrpCat.uliftFunctor.{v, u + 1} := fun S ↦
+    have := wEqualsLocallyBijective_smallEtaleTopology.{u, v} S
+    have : S.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
+      wEqualsLocallyBijective_smallEtaleTopology.{u, 0} S
+    preservesSheafification_uliftFunctor.{u + 1, u, u + 1, v}
   have : X.smallEtaleTopology.WEqualsLocallyBijective AddCommGrpCat.{u + 1} :=
     wEqualsLocallyBijective_smallEtaleTopology.{u, 0} X
   exact isIso_etaleAbelianBaseChange_app_of_iso_sheafCompose.{u, v, 0} f g g' f'

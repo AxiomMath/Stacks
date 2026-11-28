@@ -131,7 +131,7 @@ theorem exists_etale_picardPullback_eq_zero (T : s.SchemesOver) (y : s.basePicar
   let x := (pointsEquivScheme B S hS T.left).symm t
   obtain ⟨V, a, ha, ⟨w, hw⟩, ⟨e⟩⟩ :=
     mem_etaleRankOneFreeLocus_of_isInvertibleModule (s.baseSpaceAt T) N hN x
-  obtain ⟨Uc, p, hp⟩ := exists_chart_point B S hS V.1 V.2 w
+  obtain ⟨Uc, p, hp⟩ := exists_chart_point B S hS V.obj V.property w
   let c : yoneda.obj Uc.obj.left ⟶ yoneda.obj T.left := Uc.obj.hom ≫ a.hom
   let γ : Uc.obj.left ⟶ T.left := Yoneda.fullyFaithful.preimage c
   have hγ : yoneda.map γ = c := Yoneda.fullyFaithful.map_preimage c

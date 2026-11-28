@@ -444,7 +444,7 @@ the uniformity inside each affine open by flat base change and across a cover by
 quasi-compactness. -/
 theorem isDirectImageAdicBounded : IsDirectImageAdicBounded f J F :=
   Stacks.AffineOpenSectionsBaseChange.isDirectImageAdicBounded_of_affineOpens_self f J F
-    fun V => exists_bound_sections f V.2 J F
+    fun V => exists_bound_sections f V.property J F
 
 /-- **[Stacks, Tag 02OC] in degree zero, in the relative sheaf form, with no hypothesis.** The
 comparison `δ : (f_*𝓕) ^∧ ⟶ f_*(𝓕 ^∧)` induces a monomorphism on inverse limits.

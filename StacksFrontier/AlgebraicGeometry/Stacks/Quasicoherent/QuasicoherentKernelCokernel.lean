@@ -98,8 +98,6 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (SheafOfModules.isQuasicoherentOnSite.{u + 1, u, u, u}
       (ringStructureSheafCore B S hS p hp .fppf)).ι]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for cokernels preserved by the inclusion of quasi-coherent modules
 /-- **Stacks 0GQL, part (1).**  Let `φ : 𝓕 → 𝓖` be a map of quasi-coherent `𝒪_𝒳`-modules.  The
 cokernel of `φ` in `QCoh(𝒪_𝒳)`, included into `Mod(𝒪_𝒳)` together with its projection, is a
 cokernel of `φ` in `Mod(𝒪_𝒳)`.
@@ -122,8 +120,6 @@ def isColimitCokernelCoforkMapQuasicoherentInclusion
         (ringStructureSheafCore B S hS p hp .fppf)).ι.map φ) 0) :=
   isColimitOfHasCokernelOfPreservesColimit _ _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `PreservesCokernel` along the inclusion of quasi-coherent modules
 /-- **Stacks 0GQL, part (1), the quasi-coherence half.**  The cokernel of a map of quasi-coherent
 `𝒪_𝒳`-modules computed in `Mod(𝒪_𝒳)` is quasi-coherent, because it is isomorphic to the
 inclusion of the cokernel computed in `QCoh(𝒪_𝒳)`. -/
@@ -272,9 +268,9 @@ def isLimitKernelForkFlatBaseChangeQuasicoherator
       Q.map (kernel.ι (i.map φ)) ≫ e.hom.app F := rfl
   refine KernelFork.IsLimit.ofι _ _
     (fun {W'} g' hg' =>
-      (KernelFork.IsLimit.lift' hQlim (g' ≫ adj.unit.app F) (hfork g' hg')).1) ?_ ?_
+      (KernelFork.IsLimit.lift' hQlim (g' ≫ adj.unit.app F) (hfork g' hg')).val) ?_ ?_
   · intro W' g' hg'
-    have hl := (KernelFork.IsLimit.lift' hQlim (g' ≫ adj.unit.app F) (hfork g' hg')).2
+    have hl := (KernelFork.IsLimit.lift' hQlim (g' ≫ adj.unit.app F) (hfork g' hg')).property
     simp only [Fork.ι_ofι] at hl
     rw [hι, ← Category.assoc, hl, Category.assoc]
     simp [h2 F]

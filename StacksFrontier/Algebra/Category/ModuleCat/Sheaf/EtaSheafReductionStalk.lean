@@ -149,10 +149,6 @@ Bockstein half and the square are isolated there as
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
 
 open Stacks.SheafOfModules.TensorStalkRingedSpace (ringStalk grpStalk)
@@ -204,7 +200,7 @@ universe to be `max u v` rather than the diagonal `u` used here. -/
 private theorem preservesHomology_restrictScalars {R S : Type u} [Ring R] [Ring S]
     (φ : R →+* S) : (ModuleCat.restrictScalars.{u} φ).PreservesHomology :=
   ((Functor.exact_tfae (ModuleCat.restrictScalars.{u} φ)).out 2 3).mp
-    (Stacks.Cohomology.ModuleComparison.restrictScalars_map_exact φ)
+    (ModuleCat.restrictScalars_map_exact φ)
 
 /-- **A functor that reflects isomorphisms and preserves homology may be cancelled from the
 right of a degreewise-applied composite.**  Everything is a variable, so that the single

@@ -141,7 +141,7 @@ private theorem eq_of_map_eq_of_le_jacobson_mul
     have h := congrArg (Ideal.comap f) heq
     simpa only [Ideal.comap_map_of_surjective' f hf] using h
   apply le_antisymm hJN
-  apply Submodule.le_of_le_smul_of_le_jacobson_bot hN hm
+  apply Submodule.le_of_le_smul_of_le_jacobson hN (hm.trans_eq Ideal.jacobson_bot)
   calc
     N ≤ N ⊔ RingHom.ker f := le_sup_left
     _ = J ⊔ RingHom.ker f := hsup.symm
@@ -296,7 +296,7 @@ private theorem isIntegrallyClosedIn_of_isIntegrallyClosed_atMaximal
   apply isIntegrallyClosedIn_iff.mpr
   refine ⟨IsLocalization.injective S hM, fun {x} hx => ?_⟩
   obtain ⟨⟨r, s⟩, hrs⟩ := IsLocalization.surj M x
-  have hr : r ∈ Ideal.span {s.1} := by
+  have hr : r ∈ Ideal.span {s.val} := by
     apply Ideal.mem_of_localization_maximal
     intro m hm
     obtain ⟨hdom, hclosed⟩ := hlocal m
@@ -305,10 +305,10 @@ private theorem isIntegrallyClosedIn_of_isIntegrallyClosed_atMaximal
     let f : R →+* Fm := (algebraMap Rm Fm).comp (algebraMap R Rm)
     have hf (t : M) : IsUnit (f t) := by
       apply isUnit_iff_ne_zero.mpr
-      change algebraMap Rm Fm (algebraMap R Rm t.1) ≠ 0
+      change algebraMap Rm Fm (algebraMap R Rm t.val) ≠ 0
       intro hz
       exact nonZeroDivisors.ne_zero
-        (IsLocalization.nonZeroDivisors_le_comap m.primeCompl Rm (hM t.2))
+        (IsLocalization.nonZeroDivisors_le_comap m.primeCompl Rm (hM t.property))
         ((IsFractionRing.injective Rm Fm) (hz.trans (map_zero _).symm))
     let g : S →+* Fm := IsLocalization.lift hf
     have hg (a : R) : g (algebraMap R S a) = f a := IsLocalization.lift_eq hf a
@@ -319,7 +319,7 @@ private theorem isIntegrallyClosedIn_of_isIntegrallyClosed_atMaximal
     refine ⟨y, ?_⟩
     apply IsFractionRing.injective Rm Fm
     rw [map_mul, hy]
-    change f r = f s.1 * g x
+    change f r = f s.val * g x
     rw [← hg, ← hg, ← map_mul, mul_comm, hrs]
   obtain ⟨y, hy⟩ := Ideal.mem_span_singleton.mp hr
   refine ⟨y, ?_⟩
@@ -434,7 +434,7 @@ private theorem residueFieldMapEquivOfSurjective_apply_residue
     residueFieldMapEquivOfSurjective f hf (IsLocalRing.residue R x) =
       IsLocalRing.residue S (f x) := rfl
 
-private theorem isSeparableExtension_residueField_iff_of_surjective_square
+private theorem isTranscendentalSeparable_residueField_iff_of_surjective_square
     {R S R' S' : Type*} [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
     [IsLocalRing R] [IsLocalRing S] [IsLocalRing R'] [IsLocalRing S']
     [Algebra R S] [Algebra R' S']
@@ -442,9 +442,10 @@ private theorem isSeparableExtension_residueField_iff_of_surjective_square
     (a : R →+* R') (b : S →+* S') [IsLocalHom a] [IsLocalHom b]
     (ha : Function.Surjective a) (hb : Function.Surjective b)
     (hsq : b.comp (algebraMap R S) = (algebraMap R' S').comp a) :
-    Algebra.IsSeparableExtension (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField S) ↔
-      Algebra.IsSeparableExtension (IsLocalRing.ResidueField R') (IsLocalRing.ResidueField S') := by
-  apply Algebra.IsSeparableExtension.iff_of_ringEquiv
+    Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField S) ↔
+      Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField R')
+        (IsLocalRing.ResidueField S') := by
+  apply Algebra.IsTranscendentalSeparable.iff_of_ringEquiv
     (residueFieldMapEquivOfSurjective a ha) (residueFieldMapEquivOfSurjective b hb)
   intro x
   obtain ⟨r, rfl⟩ := IsLocalRing.residue_surjective x
@@ -495,7 +496,7 @@ private theorem map_maximalIdeal_eq_iff_of_surjective_square
       (by simpa only [pow_two] using hker) (IsLocalRing.map_maximalIdeal_le f)
     rw [hmap, h, hb']
 
-private theorem map_maximalIdeal_eq_and_isSeparableExtension_iff_of_surjective_square
+private theorem map_maximalIdeal_eq_and_isTranscendentalSeparable_iff_of_surjective_square
     {R S R' S' : Type*} [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
     [IsLocalRing R] [IsLocalRing S] [IsLocalRing R'] [IsLocalRing S']
     [IsNoetherianRing S] [Algebra R S] [Algebra R' S']
@@ -504,25 +505,27 @@ private theorem map_maximalIdeal_eq_and_isSeparableExtension_iff_of_surjective_s
     (hsq : b.comp (algebraMap R S) = (algebraMap R' S').comp a)
     (hker : RingHom.ker b ≤ IsLocalRing.maximalIdeal S ^ 2) :
     ((IsLocalRing.maximalIdeal R).map (algebraMap R S) = IsLocalRing.maximalIdeal S ∧
-      Algebra.IsSeparableExtension (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField S)) ↔
+      Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField S)) ↔
     ((IsLocalRing.maximalIdeal R').map (algebraMap R' S') = IsLocalRing.maximalIdeal S' ∧
-      Algebra.IsSeparableExtension (IsLocalRing.ResidueField R') (IsLocalRing.ResidueField S')) :=
+      Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField R')
+        (IsLocalRing.ResidueField S')) :=
         by
   have : IsLocalHom a := IsLocalHom.of_surjective a ha
   have : IsLocalHom b := IsLocalHom.of_surjective b hb
   exact and_congr
     (map_maximalIdeal_eq_iff_of_surjective_square _ _ a b ha hb hsq hker)
-    (isSeparableExtension_residueField_iff_of_surjective_square a b ha hb hsq)
+    (isTranscendentalSeparable_residueField_iff_of_surjective_square a b ha hb hsq)
 
-private theorem formallySmoothNAdic_iff_map_maximalIdeal_eq_and_isSeparableExtension
+private theorem formallySmoothNAdic_iff_map_maximalIdeal_eq_and_isTranscendentalSeparable
     (R : Type u) (S : Type v)
     [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
     [Algebra R S] [IsExtension R S] :
     RingHom.FormallySmoothNAdic.{max u v} (algebraMap R S) (IsLocalRing.maximalIdeal S) ↔
       (IsLocalRing.maximalIdeal R).map (algebraMap R S) = IsLocalRing.maximalIdeal S ∧
-        Algebra.IsSeparableExtension (IsLocalRing.ResidueField R) (IsLocalRing.ResidueField S) := by
-  rw [formallySmooth_iff_weaklyUnramified_and_isSeparableExtension R S]
+        Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField R)
+          (IsLocalRing.ResidueField S) := by
+  rw [formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable R S]
   apply and_congr_left
   intro _
   obtain ⟨_, hpow, hunique, _⟩ := ramificationIndex_characterization R S
@@ -594,11 +597,11 @@ theorem formallySmoothNAdic_iff_of_common_surjective_square
     (hker' : RingHom.ker b' ≤ IsLocalRing.maximalIdeal S' ^ 2) :
     RingHom.FormallySmoothNAdic.{max u₁ v₁} (algebraMap R S) (IsLocalRing.maximalIdeal S) ↔
       RingHom.FormallySmoothNAdic.{max u₂ v₂} (algebraMap R' S') (IsLocalRing.maximalIdeal S') := by
-  rw [formallySmoothNAdic_iff_map_maximalIdeal_eq_and_isSeparableExtension,
-    formallySmoothNAdic_iff_map_maximalIdeal_eq_and_isSeparableExtension]
-  exact (map_maximalIdeal_eq_and_isSeparableExtension_iff_of_surjective_square
+  rw [formallySmoothNAdic_iff_map_maximalIdeal_eq_and_isTranscendentalSeparable,
+    formallySmoothNAdic_iff_map_maximalIdeal_eq_and_isTranscendentalSeparable]
+  exact (map_maximalIdeal_eq_and_isTranscendentalSeparable_iff_of_surjective_square
     a b ha hb hsq hker).trans
-    (map_maximalIdeal_eq_and_isSeparableExtension_iff_of_surjective_square
+    (map_maximalIdeal_eq_and_isTranscendentalSeparable_iff_of_surjective_square
       a' b' ha' hb' hsq' hker').symm
 
 noncomputable def integralClosureBaseChangeOfReducedTensorEquiv
@@ -623,7 +626,7 @@ noncomputable def integralClosureBaseChangeOfReducedTensorEquiv
   let i : integralClosure A F →ₐ[A] integralClosure B T :=
     ((IsScalarTower.toAlgHom A F T).comp (integralClosure A F).val).codRestrict
       ((integralClosure B T).restrictScalars A) (fun x =>
-        (x.2.map (IsScalarTower.toAlgHom A F T)).tower_top)
+        (x.property.map (IsScalarTower.toAlgHom A F T)).tower_top)
   letI : Algebra (integralClosure A F) (integralClosure B T) := i.toRingHom.toAlgebra
   have : IsScalarTower A (integralClosure A F) (integralClosure B T) :=
     IsScalarTower.of_algebraMap_eq (fun a => (i.commutes a).symm)

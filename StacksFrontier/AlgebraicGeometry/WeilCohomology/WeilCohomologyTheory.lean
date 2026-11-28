@@ -54,7 +54,7 @@ variable {F : Type*} [Field F] {A : Type*} [Ring A] [Algebra F A] (𝒜 : ℤ �
 
 /-- The cup product `H^a × H^b → H^{a+b}` on graded pieces. -/
 def gradedPieceMul (a b : ℤ) : 𝒜 a →ₗ[F] 𝒜 b →ₗ[F] 𝒜 (a + b) :=
-  LinearMap.mk₂ F (fun x y ↦ ⟨x * y, SetLike.GradedMul.mul_mem x.2 y.2⟩)
+  LinearMap.mk₂ F (fun x y ↦ ⟨x * y, SetLike.GradedMul.mul_mem x.property y.property⟩)
     (fun _ _ _ ↦ Subtype.ext (add_mul _ _ _)) (fun _ _ _ ↦ Subtype.ext (smul_mul_assoc _ _ _))
     (fun _ _ _ ↦ Subtype.ext (mul_add _ _ _)) (fun _ _ _ ↦ Subtype.ext (mul_smul_comm _ _ _))
 

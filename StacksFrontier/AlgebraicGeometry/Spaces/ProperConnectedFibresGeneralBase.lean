@@ -388,7 +388,7 @@ Noetherian hypothesis on `Y`. -/
 theorem connectedPullback_of_isProper_of_isSurjective_of_isIso_fSharp
     {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsProper B S hS f.hom) (hfs : IsSurjective B S hS f.hom)
-    [IsIso (smallEtaleRingedToposHom B S hS f).fSharp] (y : GeometricPoint B S hS Y.1) :
+    [IsIso (smallEtaleRingedToposHom B S hS f).fSharp] (y : GeometricPoint B S hS Y.obj) :
     ConnectedPullback B S hS f.hom (yonedaEquiv.symm y.val.value) := by
   refine (connectedSpace_geometricFiber_iff_forall_scheme_etaleNeighborhood B S hS X.property
     Y.property f.hom y).2 fun U W e => ?_

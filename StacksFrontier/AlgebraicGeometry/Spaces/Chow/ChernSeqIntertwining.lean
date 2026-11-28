@@ -58,7 +58,7 @@ theorem map_segreInverseSeq_of_intertwines (h : ∀ i x, φ (t i x) = t' i (φ x
       congr 1
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [AddMonoid.End.coe_mul, AddMonoid.End.coe_mul, Function.comp_apply, Function.comp_apply,
-        h, ih j j.2]
+        h, ih j j.isLt]
 
 /-- **A homomorphism intertwining two Segre sequences intertwines their Chern sequences.** -/
 theorem map_chernSeq_of_intertwines (h : ∀ i x, φ (t i x) = t' i (φ x)) (n : ℕ) (x : M) :

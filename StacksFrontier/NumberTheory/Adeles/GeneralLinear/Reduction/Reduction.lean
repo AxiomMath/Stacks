@@ -99,7 +99,7 @@ public theorem val_det_mem_of_mem_range {ι : Type*} [Fintype ι] [DecidableEq �
   rw [Matrix.GeneralLinearGroup.val_det_apply]
   change (S.subtype.mapMatrix (h : Matrix ι ι S)).det ∈ S
   rw [← RingHom.map_det]
-  exact (h : Matrix ι ι S).det.2
+  exact (h : Matrix ι ι S).det.property
 
 end Embeddings
 

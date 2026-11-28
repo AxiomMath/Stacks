@@ -414,7 +414,7 @@ theorem nonempty_scheme_zero : Nonempty (scheme (0 : k)) := by
   rw [dehomCoeff_equation_zero_zero] at e
   have : Nontrivial Γ(scheme (0 : k), U) := e.symm.toEquiv.nontrivial
   obtain ⟨x⟩ : Nonempty U.toScheme := Nonempty.map hU.isoSpec.inv inferInstance
-  exact ⟨x.1⟩
+  exact ⟨x.val⟩
 
 /-- **The degenerate conic `V(T₁² + T₂²) ⊆ ℙ²_k` is irreducible** when `-1` is not a square in
 `k`: its homogeneous coordinate ring is a domain. -/

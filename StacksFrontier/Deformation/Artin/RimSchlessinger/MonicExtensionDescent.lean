@@ -209,7 +209,7 @@ theorem exists_lift_of_monicExtension
     rw [hcompMk, hcompMk]
     congr 1
     ext d
-    exact d.2.symm
+    exact d.property.symm
   have hpb : IsPullback ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map lAm).appTop
       ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map lBm).appTop
       ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map gAm).appTop

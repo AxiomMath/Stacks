@@ -228,7 +228,7 @@ theorem exists_mem_isRelativeQuasiRegularImmersion_of_dim_eq (f : X ⟶ S) [Flat
     rw [hIa]
     exact Ideal.subset_span ⟨i, rfl⟩
   obtain ⟨b, hab, hdetu⟩ := Stacks.RingTheory.exists_matrix_isUnit_det_map φ a gV
-    (fun i => hTV ▸ haI i) hareg.1 hmaxR (hIa.symm.trans hIg)
+    (fun i => hTV ▸ haI i) hareg.toIsWeaklyRegular hmaxR (hIa.symm.trans hIg)
   have hPle : Ideal.map (f.stalkMap x).hom (IsLocalRing.maximalIdeal (S.presheaf.stalk (f x)))
       ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
     refine IsLocalRing.le_maximalIdeal fun htop => ?_

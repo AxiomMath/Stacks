@@ -190,7 +190,7 @@ theorem layerToGradedCoherentKZero_surjective (k : ℤ) :
       ⟨coherentDimensionKZeroMk C f (k - 1) k F, layerToGradedCoherentKZero_mk C f k F⟩, rfl⟩
   intro z
   obtain ⟨x, rfl⟩ := toGradedCoherentKZero_surjective C f k z
-  obtain ⟨y, hy, hyx⟩ := hle x.2
+  obtain ⟨y, hy, hyx⟩ := hle x.property
   rw [show x = y from Subtype.ext hyx.symm]
   exact hy
 
@@ -332,7 +332,8 @@ theorem cycleGroup_hom_ext [CompactSpace X] (k : ℤ) {A : Type*} [AddCommGroup 
         ψ (cycleAssociatedToClosedSubscheme C f (integralComponentAt x).subschemeι k)) :
     φ = ψ := by
   refine AddMonoidHom.ext fun α => ?_
-  have hfin : (Function.support fun x : X => α.1 x • integralComponentLayerClass C f k x).Finite :=
+  have hfin : (Function.support fun x : X => α.val x •
+      integralComponentLayerClass C f k x).Finite :=
     (finite_support_cycleGroup C f k α).subset fun x hx => by
       by_contra hx'
       rw [Function.notMem_support] at hx'

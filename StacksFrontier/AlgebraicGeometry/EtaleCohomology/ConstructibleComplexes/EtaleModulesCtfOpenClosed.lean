@@ -81,7 +81,7 @@ public theorem isConstructibleFlatModuleSheaf_of_isZero (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
     (hF : IsZero F) :
     IsConstructibleFlatModuleSheaf B X Λ F := fun U =>
-  ⟨ConstructibleStratification.singleReduced B X U.1, fun _ =>
+  ⟨ConstructibleStratification.singleReduced B X U.val, fun _ =>
     isFiniteProjectiveLocallyConstant_smallEtaleSheafPullback B Λ _ F
       (isFiniteProjectiveLocallyConstant_of_isZero B Λ X F hF)⟩
 

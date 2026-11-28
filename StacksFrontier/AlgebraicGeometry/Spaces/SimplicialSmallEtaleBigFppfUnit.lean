@@ -211,12 +211,18 @@ def degreeHomSquare :
   degreeTwoSquare U n
 
 /-- The degree square of `h` is Guitart exact. -/
-instance degreeHomSquare_guitartExact : (degreeHomSquare a n).GuitartExact :=
+theorem degreeHomSquare_guitartExact : (degreeHomSquare a n).GuitartExact :=
   degreeTwoSquare_guitartExact U n
 
+attribute [local instance]
+  AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeHomSquare_guitartExact
+
 /-- The natural transformation of the degree square of `h` is an isomorphism. -/
-instance isIso_degreeHomSquare_natTrans : IsIso (degreeHomSquare a n) :=
+theorem isIso_degreeHomSquare_natTrans : IsIso (degreeHomSquare a n) :=
   inferInstanceAs (IsIso (degreeInclusionCompToBigFppfTotalIso U n).inv)
+
+attribute [local instance]
+  AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.isIso_degreeHomSquare_natTrans
 
 /-- A presheaf on the total site maps the components of the degree square to identities. -/
 theorem comp_map_degreeHomSquare_app {D : Type*} [Category* D]
@@ -355,6 +361,12 @@ theorem isIso_degreeRingedSiteHom_unit_app
     (@BigFppfSpaceSite.isIso_unit_app_of_isQuasicoherentOnSite _ _ _ G (by assumption))
 
 end Degree
+
+attribute [local instance]
+  AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.degreeHomSquare_guitartExact
+
+attribute [local instance]
+  AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.isIso_degreeHomSquare_natTrans
 
 /-- **The unit of `h` is invertible on quasi-coherent modules** (Stacks 0DH0, 0DGN (6)): for a
 quasi-coherent `𝒪_U`-module `G` the unit `G ⟶ h_*h^*G` is an isomorphism. In each degree `n` it

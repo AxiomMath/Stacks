@@ -84,7 +84,6 @@ noncomputable def dualTensorSystem
 
 section Proof
 
-set_option backward.isDefEq.respectTransparency false
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
 open CochainComplex HomComplex

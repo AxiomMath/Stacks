@@ -321,13 +321,13 @@ theorem universalSection_restrict_fibre_ne_zero
           (D.restrictedParameterSpace (rationalPointOpen eU x₀)).ι)
         ((Scheme.Modules.pullback D.parameterProjection).obj D.L) D.universalSection ≠ 0 := by
   let := D.isInvertible
-  have hbase : D.parameterBaseMap.base ((D.rationalPointSection (x₀ ≫ U.ι)).base u.1) = u.1 :=
-    D.parameterBaseMap_rationalPointSection (x₀ ≫ U.ι) hx u.1
-  have hmem : (D.rationalPointSection (x₀ ≫ U.ι)).base u.1 ∈
+  have hbase : D.parameterBaseMap.base ((D.rationalPointSection (x₀ ≫ U.ι)).base u.val) = u.val :=
+    D.parameterBaseMap_rationalPointSection (x₀ ≫ U.ι) hx u.val
+  have hmem : (D.rationalPointSection (x₀ ≫ U.ι)).base u.val ∈
       D.parameterBaseMap ⁻¹ᵁ rationalPointOpen eU x₀ := by
     change D.parameterBaseMap.base _ ∈ rationalPointOpen eU x₀
     rw [hbase]
-    exact u.2
+    exact u.property
   have hfib : (D.parameterBaseMap ∣_ rationalPointOpen eU x₀).base ⟨_, hmem⟩ = u :=
     Subtype.ext ((morphismRestrict_base_coe _ _ _).trans hbase)
   obtain ⟨z, hz⟩ :=
@@ -335,7 +335,7 @@ theorem universalSection_restrict_fibre_ne_zero
   refine Stacks.Divisors.ne_zero_of_notMem_supportSet_comap
     ((Scheme.Modules.pullback D.parameterProjection).obj D.L) D.universalSection _ (z := z) ?_
   rw [Scheme.Hom.comp_apply, hz]
-  exact (mem_rationalPointOpen_iff eU x₀ u.1).mp u.2
+  exact (mem_rationalPointOpen_iff eU x₀ u.val).mp u.property
 
 /-! ### The rational point is not a base point -/
 

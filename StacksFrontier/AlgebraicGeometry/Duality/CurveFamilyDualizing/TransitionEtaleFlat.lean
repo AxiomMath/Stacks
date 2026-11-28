@@ -49,8 +49,6 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback derivedP
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 /-- **The adjunct of a transported map**, with every object a variable. For adjunctions
 `F ⊣ R`, `F' ⊣ R'`, functors `Lf`, `Lg` and an identification `ε : Lg ⋙ F' ≅ F ⋙ Lf`, the
 adjunct of `ξ : Δ ⟶ L` transported to `Δ'` (through `δ : Δ ≅ F O`, `ε`, `ν : Lg O ≅ O'`,

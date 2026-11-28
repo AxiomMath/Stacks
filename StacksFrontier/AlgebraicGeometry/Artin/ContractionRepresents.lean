@@ -149,7 +149,7 @@ private theorem hasEtaleLocalProperty_yoneda (V : BigFppfOver B S hS)
 variable (V : BigFppfOver B S hS) (x : yoneda.obj V ⟶ X)
 
 /-- The closed subset `Z = x⁻¹T ⊆ |V|` of the triple of `x : V ⟶ X`. -/
-abbrev preT : Set (Space.points B S hS (yoneda.obj V)) :=
+noncomputable abbrev preT : Set (Space.points B S hS (yoneda.obj V)) :=
   Space.pointsMap B S hS (yoneda.obj V) x ⁻¹' s.T
 
 /-- The restriction `V ∖ Z ⟶ X ∖ T` of `x : V ⟶ X`. -/
@@ -456,10 +456,10 @@ theorem subset_preT_of_ι_whiskerRight_eq {Z : Set (Space.points B S hS (yoneda.
     rw [Space.hasImageIn_iff_range_subset]
     rintro _ ⟨z, rfl⟩
     rwa [Space.FieldValuedPoint.pointsMap_eq_class]
-  have happ : ULift.up (x.app (op N) q.value) = (φ.app (op N) ⟨ULift.up q.value, hn⟩).1 :=
+  have happ : ULift.up (x.app (op N) q.value) = (φ.app (op N) ⟨ULift.up q.value, hn⟩).val :=
     congrArg (fun ψ => ψ.app (op N) ⟨ULift.up q.value, hn⟩) h
   have hmem : Space.HasImageIn B S hS X s.T N (x.app (op N) q.value) := by
-    have hprop := (φ.app (op N) ⟨ULift.up q.value, hn⟩).2
+    have hprop := (φ.app (op N) ⟨ULift.up q.value, hn⟩).property
     rwa [← happ] at hprop
   rw [Space.hasImageIn_iff_range_subset, ← yonedaEquiv_symm_naturality_right] at hmem
   let z : Space.points B S hS (yoneda.obj N) :=

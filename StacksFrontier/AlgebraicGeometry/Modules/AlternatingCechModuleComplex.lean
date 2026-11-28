@@ -275,7 +275,7 @@ theorem cechModuleDiff_comp (p : ℕ) :
 theorem alternatingCechModuleDiff_comp (p : ℕ) :
     alternatingCechModuleDiff f U F p ≫ alternatingCechModuleDiff f U F (p + 1) = 0 := by
   ext s
-  exact Subtype.ext (CechCochains.cechD_cechD U F.presheaf p s.1)
+  exact Subtype.ext (CechCochains.cechD_cechD U F.presheaf p s.val)
 
 /-- The usual Čech complex of a sheaf of modules, as a complex of `A`-modules. -/
 def cechModuleComplex : CochainComplex (ModuleCat.{u} A) ℕ :=
@@ -373,9 +373,9 @@ theorem alternatingCechModuleComplex_inclusion_f (p : ℕ) :
 cochain, and the scalar action on it is again the action through the structural map. -/
 theorem alternatingCechModuleComplex_smul_eval (p : ℕ) (a : A)
     (s : (alternatingCechModuleComplex f U F).X p) (i : Fin (p + 1) → I) :
-    (((alternatingCechModuleComplex_forget f U F).hom.f p).hom (a • s)).1 i =
+    (((alternatingCechModuleComplex_forget f U F).hom.f p).hom (a • s)).val i =
       (f.appLE ⊤ (CechCochains.inter U i) (by simp)).hom ((toSpecΓ (CommRingCat.of A)).hom a) •
-        (((alternatingCechModuleComplex_forget f U F).hom.f p).hom s).1 i :=
+        (((alternatingCechModuleComplex_forget f U F).hom.f p).hom s).val i :=
   rfl
 
 /-- Forgetting the module structures, the `A`-linear comparison is the canonical inclusion of
@@ -403,7 +403,7 @@ theorem subsingleton_alternatingSubmodule [Fintype I] {m : ℕ} (hm : Fintype.ca
     have := Fintype.card_le_of_injective i hi
     simp only [Fintype.card_fin] at this
     omega
-  exact ⟨fun s t => Subtype.ext ((hzero _ s.2).trans (hzero _ t.2).symm)⟩
+  exact ⟨fun s t => Subtype.ext ((hzero _ s.property).trans (hzero _ t.property).symm)⟩
 
 /-- **A finite family of opens gives an alternating Čech complex that vanishes in high
 degrees.** It is zero in every degree at least the cardinality of the index type. -/

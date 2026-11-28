@@ -139,7 +139,7 @@ theorem surjective_sections_of_isWeaklyContractible_large [Small.{v} C]
     rw [← Category.assoc, Iso.inv_hom_id_assoc]
     apply Sigma.hom_ext
     intro i
-    simp only [PreservesCoproduct.inv_hom, ι_comp_sigmaComparison_assoc, ← L.map_comp_assoc,
+    simp only [PreservesCoproduct.iso_inv, ι_comp_sigmaComparison_assoc, ← L.map_comp_assoc,
       Stacks.WeaklyContractible.piPre, Sigma.ι_comp_desc]
     apply uliftYonedaEquiv.{max u t}.injective
     rw [Sigma.ι_comp_desc_assoc]

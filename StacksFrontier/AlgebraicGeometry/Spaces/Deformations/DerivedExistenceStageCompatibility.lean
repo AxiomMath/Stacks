@@ -399,9 +399,6 @@ theorem modulePushforwardCompIso'_eq_trans (f : X ⟶ Y) (g : Y ⟶ Z) :
 
 end Mates
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 
 namespace SeparatedDerivedExistenceSystem
 

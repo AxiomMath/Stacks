@@ -374,12 +374,12 @@ theorem locApp_descentDataHom_eq {M N : S.Modules}
       (e : hk' ≫ f k = V.ι), locApp V.ι (pullHom (F := modulePullbackPseudofunctor)
         (M₁ := M) (M₂ := N) (f₁ := f k) (f₂ := f k) (φ.hom k) hk' V.ι V.ι e e) V hVV =
           locApp (f k) (φ.hom k) V hk := fun k hk ↦ by
-    have hfac := IsOpenImmersion.lift_fac (f k) V.ι fun _ ⟨y, hy⟩ ↦ hy ▸ hk y.2
+    have hfac := IsOpenImmersion.lift_fac (f k) V.ι fun _ ⟨y, hy⟩ ↦ hy ▸ hk y.property
     exact ⟨_, hfac, locApp_pullHom (f k) _ V.ι hfac (φ.hom k) V hVV hk⟩
   obtain ⟨hi, hfi, ei⟩ := key i hVi
   obtain ⟨hj, hfj, ej⟩ := key j hVj
   have hcompat := ((Pseudofunctor.DescentData.subtypeCompatibleHomEquiv
-    modulePullbackPseudofunctor f).symm φ).2 i j (Over.mk V.ι)
+    modulePullbackPseudofunctor f).symm φ).property i j (Over.mk V.ι)
       (Over.homMk hi (by simpa using hfi)) (Over.homMk hj (by simpa using hfj))
       (Over.OverMorphism.ext (by simpa using hfi.trans hfj.symm))
   rw [← ei, ← ej]
@@ -426,8 +426,8 @@ theorem existsUnique_hom_of_locally (hU : ⨆ i, U i = ⊤)
       (fun i ↦ { app := fun V hV ↦ β i V hV
                  naturality := fun V W hV hW k x ↦ hnat i V W hV hW k x })
       (fun i j V hi hj ↦ funext fun x ↦ hagree i j V hi hj x)
-    exact ⟨fun V x ↦ ψ.1.app (op V) x,
-      fun V W k x ↦ (NatTrans.naturality_apply ψ.1 k.op x).symm,
+    exact ⟨fun V x ↦ ψ.hom.app (op V) x,
+      fun V W k x ↦ (NatTrans.naturality_apply ψ.hom k.op x).symm,
       fun i V hV x ↦ congrFun (hψ i V hV) x⟩
   -- an arbitrary open is covered by its traces on the `U i`
   have hcov : ∀ V : S.Opens, V ≤ ⨆ i, V ⊓ U i := fun V ↦ by

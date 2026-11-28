@@ -211,7 +211,7 @@ theorem CurveFamily.exists_schemeSpace_of_base_eq {K : Type u} [Field K]
   have hrep := G.isRepresentable_total_of_base_eq (K := K)
     (congrArg (BigFppfOver.toScheme B integerBase hZ).obj hG)
   obtain ⟨T, ⟨ε⟩⟩ : ∃ T : BigFppfOver B integerBase hZ, Nonempty (G.total ≅ schemeSpace T) :=
-    ⟨G.total.1.reprX, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso G.total.1.reprW.symm⟩⟩
+    ⟨G.total.obj.reprX, ⟨(ObjectProperty.fullyFaithfulι _).preimageIso G.total.obj.reprW.symm⟩⟩
   obtain ⟨q, hq⟩ := exists_schemeSpaceMap_eq (ε.inv ≫ G.toBase)
   exact ⟨T, ε, q, by rw [hq, Iso.hom_inv_id_assoc]⟩
 

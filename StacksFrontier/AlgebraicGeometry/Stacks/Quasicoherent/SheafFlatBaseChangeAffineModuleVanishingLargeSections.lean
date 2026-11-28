@@ -44,10 +44,6 @@ the sections nor the cohomology
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 universe u
 
 namespace AlgebraicGeometry.Stack

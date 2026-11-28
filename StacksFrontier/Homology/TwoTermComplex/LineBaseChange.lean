@@ -147,7 +147,7 @@ theorem baseChangeEquiv_trans [Module.Finite R M] [Module.Projective R M]
         baseChangeEquiv (R := R) (A := A) (M := M) ((1 : A) ⊗ₜ[R] x)) :
           ExteriorAlgebra C (C ⊗[A] (A ⊗[R] M))) = _
   rw [coe_baseChangeEquiv_tmul, coe_baseChangeEquiv_tmul, coe_baseChangeEquiv_tmul]
-  exact exteriorAlgebraBaseChange_trans A C x.1
+  exact exteriorAlgebraBaseChange_trans A C x.val
 
 end Transitivity
 
@@ -198,8 +198,8 @@ theorem lineCongr_delta (d : K₁ →ₗ[R] K₀) (d' : L₁ →ₗ[R] L₀) (e�
     apply (ProjectiveDeterminant.mapEquiv e₁).injective
     rw [LinearEquiv.apply_symm_apply]
     apply Subtype.ext
-    change x.1 = ExteriorAlgebra.map e₁.toLinearMap
-      (ExteriorAlgebra.map e₁.symm.toLinearMap x.1)
+    change x.val = ExteriorAlgebra.map e₁.toLinearMap
+      (ExteriorAlgebra.map e₁.symm.toLinearMap x.val)
     rw [← AlgHom.comp_apply, ExteriorAlgebra.map_comp_map]
     simp
   rw [hx]
@@ -223,8 +223,8 @@ theorem _root_.ProjectiveDeterminant.mapEquiv_trans {M N P : Type*} [AddCommGrou
     ProjectiveDeterminant.mapEquiv (e.trans f) =
       (ProjectiveDeterminant.mapEquiv e).trans (ProjectiveDeterminant.mapEquiv f) := by
   ext x
-  change ExteriorAlgebra.map (e.trans f).toLinearMap x.1 =
-    ExteriorAlgebra.map f.toLinearMap (ExteriorAlgebra.map e.toLinearMap x.1)
+  change ExteriorAlgebra.map (e.trans f).toLinearMap x.val =
+    ExteriorAlgebra.map f.toLinearMap (ExteriorAlgebra.map e.toLinearMap x.val)
   rw [← AlgHom.comp_apply, ExteriorAlgebra.map_comp_map]
   rfl
 
@@ -233,7 +233,7 @@ theorem _root_.ProjectiveDeterminant.mapEquiv_refl {M : Type*} [AddCommGroup M] 
     [Module.Finite R M] [Module.Projective R M] :
     ProjectiveDeterminant.mapEquiv (LinearEquiv.refl R M) = LinearEquiv.refl R _ := by
   ext x
-  change ExteriorAlgebra.map LinearMap.id x.1 = x.1
+  change ExteriorAlgebra.map LinearMap.id x.val = x.val
   simp
 
 /-- `lineCongr` is compatible with composition. -/

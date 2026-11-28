@@ -154,7 +154,7 @@ theorem isImmersion_iff (S : CartesianFiniteTypeMorphism.{u}) :
     have _ : IsClosedImmersion S.j := S.targetThickening.1
     let V : S.Y.Opens := S.f.coborderRange
     obtain ⟨hi, hj, -, hj_apply, hcomm⟩ := exists_homeomorph_comm S
-    let V' : S.Y'.Opens := ⟨hj '' (V : Set S.Y), hj.isOpenMap _ V.2⟩
+    let V' : S.Y'.Opens := ⟨hj '' (V : Set S.Y), hj.isOpenMap _ V.is_open'⟩
     have hV : V ≤ S.j ⁻¹ᵁ V' := fun y hy ↦ ⟨y, hy, hj_apply y⟩
     have hfV (x : S.X) : S.f x ∈ V := by
       rw [← S.f.liftCoborder_ι]

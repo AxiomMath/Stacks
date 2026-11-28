@@ -465,11 +465,11 @@ private theorem finrank_cohomologyOverField_zero_pullback_divisor_eq_one [IsAlgC
   have hdisc : DiscreteTopology (D.subscheme : Type u) :=
     discreteTopology_of_isProper_of_topologicalKrullDim_le_zero k (D.subschemeι ≫ f)
       (topologicalKrullDim_divisorSubscheme_le_zero hdim D)
-  have hNpre : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 N := hN
-  have hpull : SheafOfModules.IsInvertible D.subscheme.presheaf D.subscheme.ringCatSheaf.2
+  have hNpre : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N := hN
+  have hpull : SheafOfModules.IsInvertible D.subscheme.presheaf D.subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback D.subschemeι).obj N) :=
     Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback D.subschemeι N hNpre
-  have _ : Stacks.SheafOfModules.IsInvertible D.subscheme.presheaf D.subscheme.ringCatSheaf.2
+  have _ : Stacks.SheafOfModules.IsInvertible D.subscheme.presheaf D.subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback D.subschemeι).obj N) :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
   obtain ⟨e⟩ : Nonempty ((Scheme.Modules.pullback D.subschemeι).obj N ≅

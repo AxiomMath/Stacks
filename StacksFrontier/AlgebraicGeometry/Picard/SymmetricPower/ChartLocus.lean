@@ -50,7 +50,7 @@ theorem injective_of_surjective_of_isFiniteLocallyFreeOfRank {R : Type*} [CommRi
   let A : Matrix (Fin (k + 1)) (LinearMap.ker φ) R := fun i j => (j : Fin (k + 1) → R) i
   have hker : Submodule.span R (Set.range fun j : LinearMap.ker φ => fun i => A i j) =
       LinearMap.ker φ :=
-    le_antisymm (Submodule.span_le.2 (Set.range_subset_iff.2 fun j => j.2))
+    le_antisymm (Submodule.span_le.2 (Set.range_subset_iff.2 fun j => j.property))
       fun x hx => Submodule.subset_span ⟨⟨x, hx⟩, rfl⟩
   have hminor := fittingIdeal_eq_minorIdeal_of_presentation (M := M) A k
     ((Submodule.quotEquivOfEq _ _ hker).trans (φ.quotKerEquivOfSurjective hφ))

@@ -46,8 +46,6 @@ universe u v
 
 namespace AlgebraicGeometry.Space
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` through the functor category on the big fppf site
 /-- Presheaves of types on the big fppf site have pullbacks (supplied once, since instance search
 for them through the functor category times out). -/
 local instance (priority := high) hasPullbacks_presheaf_elementaryDistinguishedSquarePushout

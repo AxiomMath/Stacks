@@ -184,7 +184,7 @@ theorem exists_opens_preimage_eq_of_universalHomeomorphism (f : X ⟶ Y)
     ∃! W : Y.Opens, f ⁻¹ᵁ W = U := by
   have hf : IsHomeomorph f.base :=
     UniversalHomeomorphism.universally_isHomeomorph _ _ _ .of_id_snd
-  refine ⟨⟨f.base '' (U : Set X), hf.isOpenMap _ U.2⟩, ?_, ?_⟩
+  refine ⟨⟨f.base '' (U : Set X), hf.isOpenMap _ U.is_open'⟩, ?_, ?_⟩
   · exact TopologicalSpace.Opens.ext (Set.preimage_image_eq _ hf.injective)
   · rintro W rfl
     exact TopologicalSpace.Opens.ext (Set.image_preimage_eq _ hf.surjective).symm

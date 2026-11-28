@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import StacksCore.Tactic.StacksAttribute
+import StacksFrontier.Homology.HomologyColimit
 public import StacksFrontier.Algebra.Homology.SpectralSequence.HomologicalFiltration
 public import StacksFrontier.Algebra.Module.ProjResComplexFlat
 public import StacksFrontier.Homology.DerivedCategory.MapHomologyIso
@@ -69,132 +70,16 @@ private lemma extendScalarsComplex_preservesColimitsOfShape
   let := hzero
   infer_instance
 
-/-- The short complex around a fixed degree commutes with degreewise colimits. -/
-private lemma shortComplexFunctor_preservesColimitsOfShape
-    {R : Type u} [CommRing R] {J : Type (max u v)} [SmallCategory J]
-    (i : ℤ) :
-    PreservesColimitsOfShape J
-      (HomologicalComplex.shortComplexFunctor (ModuleCat.{max u v} R)
-        (ComplexShape.up ℤ) i) := by
-  constructor
-  intro K
-  apply preservesColimit_of_preserves_colimit_cocone (colimit.isColimit K)
-  refine ShortComplex.isColimitOfIsColimitπ _ ?_ ?_ ?_
-  · exact isColimitOfPreserves
-      (HomologicalComplex.eval (ModuleCat.{max u v} R) (ComplexShape.up ℤ)
-        ((ComplexShape.up ℤ).prev i)) (colimit.isColimit K)
-  · exact isColimitOfPreserves
-      (HomologicalComplex.eval (ModuleCat.{max u v} R) (ComplexShape.up ℤ) i)
-      (colimit.isColimit K)
-  · exact isColimitOfPreserves
-      (HomologicalComplex.eval (ModuleCat.{max u v} R) (ComplexShape.up ℤ)
-        ((ComplexShape.up ℤ).next i)) (colimit.isColimit K)
-
-set_option backward.isDefEq.respectTransparency false in
-private noncomputable def shortComplexHomologyFunctorIso
-    {R : Type u} [CommRing R] {J : Type (max u v)} [SmallCategory J]
-    (K : J ⥤ ShortComplex (ModuleCat.{max u v} R)) :
-    K ⋙ ShortComplex.homologyFunctor (ModuleCat.{max u v} R) ≅
-      ((ShortComplex.functorEquivalence J (ModuleCat.{max u v} R)).inverse.obj K).homology :=
-  NatIso.ofComponents
-    (fun j => ((ShortComplex.functorEquivalence J (ModuleCat.{max u v} R)).inverse.obj K)
-      |>.mapHomologyIso ((evaluation J (ModuleCat.{max u v} R)).obj j))
-    (by
-      intro i j f
-      have hK : ShortComplex.homologyMap (K.map f) =
-          ShortComplex.homologyMap
-            (((ShortComplex.functorEquivalence J (ModuleCat.{max u v} R)).inverse.obj K)
-              |>.mapNatTrans ((evaluation J (ModuleCat.{max u v} R)).map f)) := rfl
-      simp only [Functor.comp_map, ShortComplex.homologyFunctor_map]
-      rw [hK, ((ShortComplex.functorEquivalence J (ModuleCat.{max u v} R)).inverse.obj
-        K).homologyMap_mapNatTrans ((evaluation J (ModuleCat.{max u v} R)).map f)]
-      simp)
-
-set_option backward.isDefEq.respectTransparency false in
-private noncomputable def shortComplexColimCocone
-    {R : Type u} [CommRing R] {J : Type (max u v)} [SmallCategory J]
-    (K : J ⥤ ShortComplex (ModuleCat.{max u v} R)) : Cocone K where
-  pt := (ShortComplex.functorEquivalence J (ModuleCat.{max u v} R)).inverse.obj K |>.map
-    (colim (J := J) (C := ModuleCat.{max u v} R))
-  ι :=
-    { app := fun j => ShortComplex.homMk (colimit.ι (K ⋙ ShortComplex.π₁) j)
-        (colimit.ι (K ⋙ ShortComplex.π₂) j) (colimit.ι (K ⋙ ShortComplex.π₃) j)
-        (by dsimp [ShortComplex.map]; rw [ι_colimMap]; rfl)
-        (by dsimp [ShortComplex.map]; rw [ι_colimMap]; rfl)
-      naturality := by
-        intro i j f
-        refine ShortComplex.hom_ext _ _ ?_ ?_ ?_
-        · simpa using colimit.w (K ⋙ ShortComplex.π₁) f
-        · simpa using colimit.w (K ⋙ ShortComplex.π₂) f
-        · simpa using colimit.w (K ⋙ ShortComplex.π₃) f }
-
-set_option backward.isDefEq.respectTransparency false in
-private noncomputable def shortComplexColimIsColimit
-    {R : Type u} [CommRing R] {J : Type (max u v)} [SmallCategory J]
-    (K : J ⥤ ShortComplex (ModuleCat.{max u v} R)) :
-    IsColimit (shortComplexColimCocone K) :=
-  ShortComplex.isColimitOfIsColimitπ _
-    (colimit.isColimit (K ⋙ ShortComplex.π₁))
-    (colimit.isColimit (K ⋙ ShortComplex.π₂))
-    (colimit.isColimit (K ⋙ ShortComplex.π₃))
-
-set_option backward.isDefEq.respectTransparency false in
-private lemma shortComplexHomology_preservesFilteredColimits
-    {R : Type u} [CommRing R] {J : Type (max u v)}
-    [SmallCategory J] [IsFiltered J] :
-    PreservesColimitsOfShape J
-      (ShortComplex.homologyFunctor (ModuleCat.{max u v} R)) := by
-  let := exactFilteredColimitsOfModules (R := R) (J := J)
-  have hPFL : PreservesFiniteLimits (colim (J := J) (C := ModuleCat.{max u v} R)) :=
-    inferInstance
-  have hPC : PreservesColimitsOfSize (colim (J := J) (C := ModuleCat.{max u v} R)) :=
-    inferInstance
-  have hPH : (colim (J := J) (C := ModuleCat.{max u v} R)).PreservesHomology :=
-    { preservesKernels := fun {X Y} f => inferInstance
-      preservesCokernels := fun {X Y} f => inferInstance }
-  constructor
-  intro K
-  apply preservesColimit_of_preserves_colimit_cocone
-    (t := shortComplexColimCocone K) (shortComplexColimIsColimit K)
-  refine IsColimit.ofIsoColimit
-    (colimit.isColimit (K ⋙ ShortComplex.homologyFunctor (ModuleCat.{max u v} R)))
-    (Cocone.ext
-      (HasColimit.isoOfNatIso (shortComplexHomologyFunctorIso K) ≪≫
-        (((ShortComplex.functorEquivalence J (ModuleCat.{max u v} R)).inverse.obj K)
-          |>.mapHomologyIso (colim (J := J) (C := ModuleCat.{max u v} R))).symm) ?_)
-  intro j
-  simp only [Functor.mapCocone_ι_app, colimit.cocone_ι, Iso.trans_hom,
-    HasColimit.ι_isoOfNatIso_hom_assoc]
-  simp only [shortComplexHomologyFunctorIso, NatIso.ofComponents_hom_app]
-  set S := (ShortComplex.functorEquivalence J (ModuleCat.{max u v} R)).inverse.obj K with hS
-  let α : ((evaluation J (ModuleCat.{max u v} R)).obj j) ⟶
-      (colim (J := J) (C := ModuleCat.{max u v} R)) :=
-    { app := fun F => colimit.ι F j, naturality := by intro F G η; simp }
-  rw [ShortComplex.homologyFunctor_map, Iso.symm_hom,
-    ← ShortComplex.homologyMap_mapNatTrans S α]
-  have hmaps : S.mapNatTrans α = (shortComplexColimCocone K).ι.app j := by
-    refine ShortComplex.hom_ext _ _ ?_ ?_ ?_ <;>
-      simp only [shortComplexColimCocone, S, ShortComplex.functorEquivalence,
-        ShortComplex.mapNatTrans, α, ShortComplex.homMk_τ₁,
-        ShortComplex.homMk_τ₂, ShortComplex.homMk_τ₃] <;> rfl
-  rw [hmaps]
-
+/-- Cohomology of complexes of modules commutes with filtered colimits whose index category may
+live in a larger universe than the ring. -/
 lemma homology_preservesFilteredColimits
     {R : Type u} [CommRing R] {J : Type (max u v)}
     [SmallCategory J] [IsFiltered J] (i : ℤ) :
     PreservesColimitsOfShape J
       (HomologicalComplex.homologyFunctor (ModuleCat.{max u v} R)
-        (ComplexShape.up ℤ) i) := by
-  have h : PreservesColimitsOfShape J
-      (HomologicalComplex.shortComplexFunctor (ModuleCat.{max u v} R)
-        (ComplexShape.up ℤ) i ⋙
-          ShortComplex.homologyFunctor (ModuleCat.{max u v} R)) := by
-    let := shortComplexFunctor_preservesColimitsOfShape (R := R) (J := J) i
-    let := shortComplexHomology_preservesFilteredColimits (R := R) (J := J)
-    infer_instance
-  exact preservesColimitsOfShape_of_natIso
-    (HomologicalComplex.homologyFunctorIso (ModuleCat.{max u v} R)
-      (ComplexShape.up ℤ) i).symm
+        (ComplexShape.up ℤ) i) :=
+  have := exactFilteredColimitsOfModules (R := R) (J := J)
+  Stacks.HomologyColimit.preservesColimitsOfShape_homologyFunctor _ i
 
 private lemma kernel_comp_eq_zero_of_square
     {C : Type*} [Category C] [HasZeroMorphisms C] [HasKernels C]
@@ -602,9 +487,9 @@ lemma mk_tensorRight_term_le
     (hK : ∀ i, #(K.X i) ≤ κ) (hP : ∀ i, #(P.X i) ≤ κ) (i : ℤ) :
     #(((CategoryTheory.MonoidalCategory.tensorRight P).obj K).X i) ≤ κ := by
   change #(∐ (fun p : {p : ℤ × ℤ // p.1 + p.2 = i} =>
-    ModuleCat.of R (TensorProduct R (K.X p.1.1) (P.X p.1.2))) : ModuleCat.{u} R) ≤ κ
+    ModuleCat.of R (TensorProduct R (K.X p.val.1) (P.X p.val.2))) : ModuleCat.{u} R) ≤ κ
   exact mk_countable_coproduct_le _ hκ fun p =>
-    mk_tensorProduct_le_of_le hκ (by simpa using hK p.1.1) (by simpa using hP p.1.2)
+    mk_tensorProduct_le_of_le hκ (by simpa using hK p.val.1) (by simpa using hP p.val.2)
 
 /-- Countable unions preserve an infinite cardinal bound. -/
 private lemma countable_union_cardinal_bound

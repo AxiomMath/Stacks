@@ -132,7 +132,7 @@ variable {S S' T W : Scheme.{u}}
 
 /-- Quadruples over `f` that are equal give equal points of `F(T)` with the same degree. -/
 private theorem F.mk_quot_congr {f : T ⟶ S} (d : {d : ℤ // 0 < d})
-    {R R' : Quadruple f A d.1} (h : R = R') :
+    {R R' : Quadruple f A d.val} (h : R = R') :
     (⟨f, Quot.mk (UnionRel (f := f) (A := A)) ⟨d, R⟩⟩ : F A T) = ⟨f, Quot.mk _ ⟨d, R'⟩⟩ :=
   h ▸ rfl
 

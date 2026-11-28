@@ -126,8 +126,9 @@ public theorem preimage_coe_support_eq_zeroLocus_map {S : Scheme.{u}} [IsAffine 
     g.base ⁻¹' (ℐ.support : Set S) =
       PrimeSpectrum.zeroLocus (Ideal.map ρ (ℐ.ideal ⟨⊤, isAffineOpen_top S⟩) : Set B) := by
   rw [Scheme.IdealSheafData.coe_support_eq_zeroLocus_top, ← S.toSpecΓ_preimage_zeroLocus]
-  change (g ≫ S.isoSpec.hom).base ⁻¹' _ = _
-  rw [hg]
+  change (g ≫ S.isoSpec.hom).base ⁻¹'
+    PrimeSpectrum.zeroLocus (ℐ.ideal ⟨⊤, isAffineOpen_top S⟩ : Set Γ(S, ⊤)) = _
+  simp only [hg]
   ext p
   change ℐ.ideal ⟨⊤, isAffineOpen_top S⟩ ≤ p.asIdeal.comap ρ ↔
     (ℐ.ideal ⟨⊤, isAffineOpen_top S⟩).map ρ ≤ p.asIdeal

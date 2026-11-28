@@ -141,8 +141,8 @@ theorem exists_hom_of_cover_of_arrSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS 
   let aB := E.objPreimage ⟨y', hy'⟩
   let e := E.objObjPreimageIso ⟨y', hy'⟩
   let a : schemeFibredCategory B S hS c' ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom aB
-  let ε₀ : aB.obj (Over.mk (𝟙 c')) ⟶ y' := e.hom.1
-  have hε₀ : 𝒳.val.p.IsHomLift (𝟙 c') ε₀ := e.hom.2
+  let ε₀ : aB.obj (Over.mk (𝟙 c')) ⟶ y' := e.hom.val
+  have hε₀ : 𝒳.val.p.IsHomLift (𝟙 c') ε₀ := e.hom.property
   let P := sectionsAlg c' k
   let ι : specOver P ⟶ c' := sectionsHom c' k
   have : Algebra.FinitePresentation A' P.obj := finitePresentation_of_chart k
@@ -164,7 +164,7 @@ theorem exists_hom_of_cover_of_arrSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS 
     exists_arrowChart_finitePresentation_of_isLocallyOfFinitePresentation a ι h𝒳
       (harr.isLocallyOfFinitePresentation a ι hθ)
       (AlgHom.id A' P.obj)
-  have hC : Cardinal.mk C₁.obj < B.cutoff := C₁.2
+  have hC : Cardinal.mk C₁.obj < B.cutoff := C₁.property
   obtain ⟨hFF, hFP⟩ := faithfullyFlat_finitePresentation_of_chart k f₁
   -- the chart point over `C₁` and its reduction
   let q := (thk (kerIdeal i) hI (descNerve T' hC 0)).q
@@ -578,8 +578,8 @@ theorem exists_lift_of_cover_of_arrSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS
   let aB := E.objPreimage ⟨y', hy'⟩
   let e := E.objObjPreimageIso ⟨y', hy'⟩
   let a : schemeFibredCategory B S hS c' ⟶ 𝒳 := Bicategory.InducedBicategory.mkHom aB
-  let ε₀ : aB.obj (Over.mk (𝟙 c')) ⟶ y' := e.hom.1
-  have hε₀ : 𝒳.val.p.IsHomLift (𝟙 c') ε₀ := e.hom.2
+  let ε₀ : aB.obj (Over.mk (𝟙 c')) ⟶ y' := e.hom.val
+  have hε₀ : 𝒳.val.p.IsHomLift (𝟙 c') ε₀ := e.hom.property
   let P := sectionsAlg c' k
   let ι : specOver P ⟶ c' := sectionsHom c' k
   have : Algebra.FinitePresentation A' P.obj := finitePresentation_of_chart k
@@ -601,7 +601,7 @@ theorem exists_lift_of_cover_of_arrSpace (h𝒳 : IsAlgebraicStack.{u, w} B S hS
     exists_arrowChart_finitePresentation_of_isLocallyOfFinitePresentation a ι h𝒳
       (harr.isLocallyOfFinitePresentation a ι hθ)
       (AlgHom.id A' P.obj)
-  have hC : Cardinal.mk C₁.obj < B.cutoff := C₁.2
+  have hC : Cardinal.mk C₁.obj < B.cutoff := C₁.property
   obtain ⟨hFF, hFP⟩ := faithfullyFlat_finitePresentation_of_chart k f₁
   let q := (thk (kerIdeal i) hI (descNerve T' hC 0)).q
   let u : P.obj →ₐ[A'] (descNerve T' hC 0).obj := f₁.hom.hom.comp (AlgHom.id A' P.obj)

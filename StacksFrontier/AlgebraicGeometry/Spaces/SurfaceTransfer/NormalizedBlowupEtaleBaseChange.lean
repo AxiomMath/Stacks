@@ -54,8 +54,6 @@ attribute [local instance] pointTopology
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is slow
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_NormalizedBlowupEtaleBaseChange :
@@ -106,12 +104,12 @@ theorem isIso_of_isPullback_of_isBlowupAtClosedPoint_of_isEtale {T A A' W : Alge
   refine h.isIso_of_isEffectiveCartierDivisor
     (isEffectiveCartierDivisor_of_isEmpty_points B S hS T _ ⟨fun w => ?_⟩)
   have hw := Set.mem_range_self (f := pointsMap B S hS _
-    (preimageClosedSubspace φ (closedPointSubspace B S hS a ha)).1.ι) w
-  have hrange := subspacePointSet_preimage B S hS φ.hom (closedPointSubspace B S hS a ha).1
+    (preimageClosedSubspace φ (closedPointSubspace B S hS a ha)).val.ι) w
+  have hrange := subspacePointSet_preimage B S hS φ.hom (closedPointSubspace B S hS a ha).val
   simp only [subspacePointSet] at hrange
   change _ ∈ Set.range (pointsMap B S hS
-    ((closedPointSubspace B S hS a ha).1.preimage φ.hom).toFunctor
-    ((closedPointSubspace B S hS a ha).1.preimage φ.hom).ι) at hw
+    ((closedPointSubspace B S hS a ha).val.preimage φ.hom).toFunctor
+    ((closedPointSubspace B S hS a ha).val.preimage φ.hom).ι) at hw
   rw [hrange, range_pointsMap_ι_closedPointSubspace a ha, hfib] at hw
   exact hw
 

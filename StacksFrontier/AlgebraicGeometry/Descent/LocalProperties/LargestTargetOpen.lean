@@ -227,16 +227,16 @@ lemma property_largestTargetOpen (P Q : MorphismProperty Scheme.{u})
         exact openImmersion_mem Q hQ f))
   let ι : Type u := {U : Y.Opens | P (f ∣_ U)}
   let V : ι → (largestTargetOpen P f).toScheme.Opens := fun i =>
-    (largestTargetOpen P f).ι ⁻¹ᵁ i.1
+    (largestTargetOpen P f).ι ⁻¹ᵁ i.val
   have htop : ⨆ i, V i = ⊤ := by
     ext y
     change y ∈ (⨆ i, V i) ↔ True
     rw [TopologicalSpace.Opens.mem_iSup]
     refine ⟨fun _ => trivial, fun _ => ?_⟩
-    obtain ⟨W, hW, hyW⟩ := TopologicalSpace.Opens.mem_sSup.mp y.2
+    obtain ⟨W, hW, hyW⟩ := TopologicalSpace.Opens.mem_sSup.mp y.property
     exact ⟨⟨W, hW⟩, hyW⟩
   exact IsZariskiLocalAtTarget.of_iSup_eq_top V htop fun i =>
-    restrict_of_subset P f i.1 (largestTargetOpen P f) (le_sSup i.2) i.2
+    restrict_of_subset P f i.val (largestTargetOpen P f) (le_sSup i.property) i.property
 
 /-- **Stacks Project, Tag 06QP.** Every open over which the property holds lies in the
 largest open. -/
@@ -250,7 +250,7 @@ change has the property lies in the largest open. -/
 lemma range_le_largestTargetOpen (P Q : MorphismProperty Scheme.{u})
     (hQ : IsDescentMorphismClass Q) [P.IsLocalAtTarget (Scheme.precoverage Q)]
     {X Y Y' : Scheme.{u}} (f : X ⟶ Y) (g : Y' ⟶ Y) (hg : Q g)
-    (hfg : P (pullback.snd f g)) : Set.range g ⊆ (largestTargetOpen P f).1 := by
+    (hfg : P (pullback.snd f g)) : Set.range g ⊆ (largestTargetOpen P f).carrier := by
   have hopen : IsOpenMap g := by
     rcases hQ with hQ | hQ | hQ | hQ <;> subst Q
     · have : Flat g := hg.1

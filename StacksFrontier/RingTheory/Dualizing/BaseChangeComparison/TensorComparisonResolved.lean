@@ -243,13 +243,14 @@ theorem quasiIso_baseChangeResolution' (hP : CochainComplex.KFlat.{uR, max v uA 
   quasiIso_baseChangeResolution.{uR, uA, uRp, v} hTor baseChangeR comparisonR baseChangeA
     comparisonA P p hP
 
-set_option linter.checkUnivs false in
-/-- The K-flatness of the base-changed resolution. -/
-theorem kFlat_baseChangeResolution (hP : CochainComplex.KFlat.{uR, max v uA uRp} P) :
-    CochainComplex.KFlat.{uRp, max (max v uR) uRp (max uA uRp)}
-      (((ModuleCat.extendScalars.{uR, uRp, max v uR uA uRp} (algebraMap R R')).mapHomologicalComplex
+/-- The K-flatness of the base-changed resolution.  It does not involve `A`, so its module
+universe is `max v uR uRp`. -/
+theorem kFlat_baseChangeResolution (P : CochainComplex (ModuleCat.{max v uR uRp} R) ℤ)
+    (hP : CochainComplex.KFlat.{uR, max v uRp} P) :
+    CochainComplex.KFlat.{uRp, max (max v uR) uRp}
+      (((ModuleCat.extendScalars.{uR, uRp, max v uR uRp} (algebraMap R R')).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj P) :=
-  CochainComplex.KFlat.ScalarBaseChange.kFlat_extendScalars.{uR, uRp, max v uA}
+  CochainComplex.KFlat.ScalarBaseChange.kFlat_extendScalars.{uR, uRp, v}
     (algebraMap R R') P hP
 
 
@@ -963,7 +964,7 @@ theorem tensorComparisonCompatibilityOf_resolved_of_chain
       max v uR} (algebraMap A (TensorProduct R A R')) baseChangeA comparisonA _
       (CochainComplex.KFlat.ScalarBaseChange.kFlat_extendScalars.{uR, uA, max v uRp}
         (algebraMap R A) K hK)
-  have hL := kFlat_baseChangeResolution.{uR, uA, uRp, v} (R' := R') K hK
+  have hL := kFlat_baseChangeResolution.{uR, uRp, max v uA} (R' := R') K hK
   have Hs := tensorComparisonResolved_source.{uR, uA, uRp, v} hTor baseChangeR comparisonR
     baseChangeA comparisonA Ff alphaf P hP p K hK hP' e hval
   have Ht := tensorComparisonResolved_target.{uR, uA, uRp, v} baseChangeR comparisonR
@@ -1212,7 +1213,7 @@ theorem exists_restrictScalars_map_derivedHomBaseChange_app_eq_of_inputs
                 (derivedAlgebraSingle.{uR, uA, max v uRp} (algebraMap R A)) K ≫ tIso.inv := by
   obtain ⟨P, p, hP, -, hp, -⟩ := CochainComplex.KFlat.exists_kFlat_resolution.{uR, max v uA uRp}
     (algebraComplex.{max v uRp} (algebraMap R A))
-  have hP' := kFlat_baseChangeResolution.{uR, uA, uRp, v} (R' := R') P hP
+  have hP' := kFlat_baseChangeResolution.{uR, uRp, max v uA} (R' := R') P hP
   have := quasiIso_baseChangeResolution'.{uR, uA, uRp, v} hTor baseChangeR comparisonR
     baseChangeA comparisonA P p hP
   exact ⟨_, _, restrictScalars_map_derivedHomBaseChange_app_eq_of_pf hTor baseChangeR comparisonR

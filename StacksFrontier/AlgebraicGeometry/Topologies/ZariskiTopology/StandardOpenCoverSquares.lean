@@ -332,7 +332,7 @@ public def almostChaotic : GrothendieckTopology (SmallAffineZariski B S hS) wher
   pullback_stable' U V T a hT := by
     rcases hT with hU | rfl
     · have := hU
-      exact Or.inl ((toScheme B S hS).map a).base.hom.1.isEmpty
+      exact Or.inl ((toScheme B S hS).map a).base.hom.toFun.isEmpty
     · exact Or.inr (by ext b; simp)
   transitive' U T hT R hR := by
     rcases hT with hU | rfl

@@ -55,23 +55,23 @@ public theorem underlyingLevelFunctor_annihilated (n : ℕ)
     (P : FiniteLevelSheaf.{u, u + 1} B X ℓ n) :
     (ℓ ^ (n + 1)) • (𝟙 ((underlyingLevelFunctor B X ℓ n).obj P)) = 0 := by
   have h := (underlyingLevelFunctor B X ℓ n).congr_map
-    (zmodSheaf_nsmul_id (SmallEtale.topology B X.1 X.property) (ℓ ^ (n + 1)) P)
+    (zmodSheaf_nsmul_id (SmallEtale.topology B X.obj X.property) (ℓ ^ (n + 1)) P)
   simpa only [Functor.map_nsmul, Functor.map_zero,
     (underlyingLevelFunctor B X ℓ n).map_id] using h
 
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
   ((smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.1 S.property)
-    (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+    (SmallEtale.topology B S.obj S.property)
+    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.1 X.property)
+  (SmallEtale.topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 
-variable [Fact ℓ.Prime] [IsNoetherian X.1]
+variable [Fact ℓ.Prime] [IsNoetherian X.obj]
 
 namespace LAdicSheaf
 
@@ -148,7 +148,7 @@ public theorem underlyingLAdicLevel_annihilated (F : LAdicSheaf.{u, u + 1} B X �
 /-- A map out of an object into level `n` of the underlying tower kills `ℓⁿ⁺¹` when
 precomposed with multiplication by `ℓⁿ⁺¹`. -/
 private theorem nsmul_id_comp_eq_zero (F : LAdicSheaf.{u, u + 1} B X ℓ) (n : ℕ)
-    {A : Sheaf (SmallEtale.topology B X.1 X.property) AddCommGrpCat.{u + 1}}
+    {A : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1}}
     (t : A ⟶ underlyingLAdicLevel B X ℓ F n) :
     ((ℓ ^ (n + 1)) • (𝟙 A)) ≫ t = 0 := by
   simpa only [Preadditive.nsmul_comp, Preadditive.comp_nsmul,
@@ -291,7 +291,7 @@ public theorem torsion_divisibility_of_verschiebung_kernel_eq
     (F : LAdicSheaf.{u, u + 1} B X ℓ) {n m : ℕ} (hnm : n ≤ m)
     (hker : kernelSubobject (initialVerschiebung B X ℓ F n) =
       kernelSubobject (initialVerschiebung B X ℓ F m))
-    (A : Sheaf (SmallEtale.topology B X.1 X.property) AddCommGrpCat.{u + 1})
+    (A : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (g : A ⟶ underlyingLAdicLevel B X ℓ F m) (hg : (ℓ ^ m) • g = 0) :
     ((ℓ ^ n) • g) ≫ cokernel.π ((ℓ ^ (n + 1)) • (𝟙 (underlyingLAdicLevel B X ℓ F m))) = 0 := by
   let g₀ := g ≫ underlyingTransitionLE B X ℓ F (Nat.zero_le m)
@@ -315,7 +315,7 @@ the ℓ-adic sheaf, a map into level `m` killed by `ℓᵐ` becomes divisible by
 multiplication by `ℓⁿ`. -/
 public theorem underlyingLAdic_torsion_divisibility (F : LAdicSheaf.{u, u + 1} B X ℓ) :
     ∃ c : ℕ, ∀ (n m : ℕ), c ≤ n → (hnm : n ≤ m) →
-      ∀ (A : Sheaf (SmallEtale.topology B X.1 X.property) AddCommGrpCat.{u + 1})
+      ∀ (A : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
         (g : A ⟶ underlyingLAdicLevel B X ℓ F m), (ℓ ^ m) • g = 0 →
         ((ℓ ^ n) • g) ≫
           cokernel.π ((ℓ ^ (n + 1)) • (𝟙 (underlyingLAdicLevel B X ℓ F m))) = 0 := by

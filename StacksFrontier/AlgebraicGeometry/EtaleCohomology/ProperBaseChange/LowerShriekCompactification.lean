@@ -81,6 +81,10 @@ for abelian sheaves (`Stacks.EtaleCohomology.CohomologyCommutesWithBaseChange`),
 * [Stacks Project, Tag 0F7I](https://stacks.math.columbia.edu/tag/0F7I)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

@@ -110,7 +110,7 @@ theorem sum_properChowPushforward_chowGroupRestrict_of_isClopenDecomposition
       exact chowGroupRestrict_properChowPushforward_opens_of_disjoint _ _ _ _
         (hU.disjoint d i.down hd) _ _ _
     · exact fun h ↦ (h hi).elim
-  · have : IsEmpty (U i.down).toScheme := ⟨fun y ↦ hi (hs _ ⟨y.1, y.2⟩)⟩
+  · have : IsEmpty (U i.down).toScheme := ⟨fun y ↦ hi (hs _ ⟨y.val, y.property⟩)⟩
     have := subsingleton_chowGroup_of_isEmpty C ((U i.down).ι ≫ sX) m
     exact Subsingleton.elim _ _
 
@@ -359,7 +359,7 @@ theorem correspondencePullback_tmul_of_isOpenImmersion {A B G : Scheme.{u}}
 private theorem isEmpty_dimPart_of_notMem_nonemptyDimParts {X : Scheme.{u}}
     (sX : X ⟶ (fieldChowSituation k).S) [Smooth sX] [CompactSpace X] {d : ℕ}
     (hd : d ∉ nonemptyDimParts k sX) : IsEmpty (dimPart sX d).toScheme := by
-  exact ⟨fun y ↦ hd ((mem_nonemptyDimParts k sX).2 ⟨_, y.2⟩)⟩
+  exact ⟨fun y ↦ hd ((mem_nonemptyDimParts k sX).2 ⟨_, y.property⟩)⟩
 
 /-- The Chow groups of the part `X_d` vanish when `d` is not among the nonempty dimensions. -/
 private theorem subsingleton_chowGroup_partBase_of_notMem_nonemptyDimParts {X : Scheme.{u}}
@@ -513,13 +513,13 @@ omit [IsSeparated sX] [IsSeparated sY] in
 /-- The piece `Y_e ∩ f⁻¹(X_d)` is empty when `X_d` is. -/
 theorem isEmpty_graphPieceOpen_of_left (f : Y ⟶ X) {d : ℕ} (e : ℕ)
     (h : IsEmpty (dimPart sX d).toScheme) : IsEmpty (graphPieceOpen sX sY f d e).toScheme :=
-  ⟨fun y ↦ h.false ⟨_, y.2⟩⟩
+  ⟨fun y ↦ h.false ⟨_, y.property⟩⟩
 
 omit [IsSeparated sX] [IsSeparated sY] in
 /-- The piece `Y_e ∩ f⁻¹(X_d)` is empty when `Y_e` is. -/
 theorem isEmpty_graphPieceOpen_of_right (f : Y ⟶ X) (d : ℕ) {e : ℕ}
     (h : IsEmpty (dimPart sY e).toScheme) : IsEmpty (graphPieceOpen sX sY f d e).toScheme :=
-  ⟨fun y ↦ h.false y.1⟩
+  ⟨fun y ↦ h.false y.val⟩
 
 omit [IsSeparated sX] [IsSeparated sY] in
 /-- A term of the decomposition of `CH_*(Y)` by the pieces vanishes on an empty piece. -/

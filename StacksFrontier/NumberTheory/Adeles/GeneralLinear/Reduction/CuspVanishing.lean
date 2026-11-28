@@ -159,7 +159,7 @@ public theorem isOpen_conjIntegralSubgroup (b : GL (Fin n) (AdeleRing K)) (r : �
     simp only [SetLike.mem_coe, mem_conjIntegralSubgroup, Set.mem_iInter, Set.mem_preimage]
   rw [this]
   exact isOpen_iInter_of_finite fun p => isOpen_iInter_of_finite fun q => hO.preimage
-    (((continuous_const.matrix_mul continuous_subtype_val).matrix_mul
+    (((continuous_const.matrix_mul continuous_subtypeVal).matrix_mul
       continuous_const).matrix_elem p q)
 
 /-- For `y ∈ conjIntegralSubgroup n b r`, `b (1 + y) = κ b` with `κ = 1 + b y b⁻¹ ∈ GL_n(O)`. -/
@@ -171,7 +171,7 @@ public theorem exists_mapO_mul_eq {b : GL (Fin n) (AdeleRing K)} {a : Fin n → 
     (y : Matrix (Fin n) (Fin n) (AdeleRing K)) *
       ((b⁻¹ : GL (Fin n) (AdeleRing K)) : Matrix (Fin n) (Fin n) (AdeleRing K)) with hP
   have hPN : P ∈ unipotentRadical (AdeleRing K) n r :=
-    mul_mul_mem_unipotentRadical hb.1 hb.inv.1 y.2
+    mul_mul_mem_unipotentRadical hb.1 hb.inv.1 y.property
   set W : Matrix (Fin n) (Fin n) (integralAdeles K) := Matrix.of fun p q => ⟨P p q, hy p q⟩
   have hW : W ∈ unipotentRadical (integralAdeles K) n r := fun p q h =>
     Subtype.ext (hPN p q h)
@@ -300,7 +300,7 @@ public theorem exists_principalUnipotent_level {b : GL (Fin n) (AdeleRing K)}
         · simp only [hC, Matrix.of_apply, heq, hpq'.1, hpq'.2, and_self, ↓reduceIte]
           exact hκP p q hpq'.1 hpq'.2
         · have hP0 : P p q = 0 :=
-            mul_mul_mem_unipotentRadical hb.1 hb.inv.1 (z - c).2 p q hpq'
+            mul_mul_mem_unipotentRadical hb.1 hb.inv.1 (z - c).property p q hpq'
           rw [hC, Matrix.of_apply, ite_eq_right_iff.2 fun h => absurd h.2 hpq', hP0]
           simp
       · rw [hC, Matrix.of_apply, ite_eq_right_iff]

@@ -165,7 +165,7 @@ public theorem range_quotientMap :
       ((ker_quotientGradedHom_le_span k V W).trans ?_)
     rw [Ideal.span_le]
     rintro _ ⟨w, rfl⟩
-    exact (mem_pointSubmodule_iff k V p (w : V)).mp (hp w.2)
+    exact (mem_pointSubmodule_iff k V p (w : V)).mp (hp w.property)
 
 /-- **A projective linear subspace is homeomorphic to the projective space of the quotient.** -/
 public theorem topologicalKrullDim_linearSubspace :

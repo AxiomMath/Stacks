@@ -127,8 +127,8 @@ open Stacks.Cohomology.KFlatDerivedPullback (derivedPullback_commShift)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
 attribute [local implicit_reducible] structureSheafRing
-  StacksDraft.KFlat.modulePullback TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+  StacksDraft.KFlat.modulePullback
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-! ### The obligation, read in the first variable at the pinned spelling -/
 

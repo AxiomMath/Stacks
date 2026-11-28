@@ -40,6 +40,10 @@ the sharpened reduction of the bundle.
 * [Stacks Project, Tag 03RM](https://stacks.math.columbia.edu/tag/03RM)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Scheme
@@ -66,7 +70,7 @@ theorem finite_ext_succ_X₁_of_shortExact {C : Type*} [Category C] [Abelian C] 
   classical
   let φ := fun x : Abelian.Ext X S.X₁ (n + 1) => x.comp (Abelian.Ext.mk₀ S.f) (add_zero (n + 1))
   have : Finite (Set.range φ) := hf.to_subtype
-  choose r hr using fun z : Set.range φ => z.2
+  choose r hr using fun z : Set.range φ => z.property
   let F : Set.range φ × T → Abelian.Ext X S.X₁ (n + 1) :=
     fun p => r p.1 + (p.2 : Abelian.Ext X S.X₃ n).comp hS.extClass rfl
   refine Finite.of_surjective F fun x => ?_
@@ -221,7 +225,7 @@ theorem finite_sheafH_one_rootsOfUnitySheaf_of_finite {ℓ : ℕ} (hℓk : IsUni
   refine finite_sheafH_succ_rootsOfUnitySheaf_of_finite hSE 0 T hT ?_
   refine Set.Finite.subset (Set.finite_range fun c : {c : Sheaf.H.{w}
       (Stacks.Kummer.multiplicativeSheaf.{u, v} X) 1 // ℓ • c = 0} =>
-      (show Abelian.Ext _ S.X₂ 1 from c.1)) ?_
+      (show Abelian.Ext _ S.X₂ 1 from c.val)) ?_
   rintro _ ⟨x, rfl⟩
   refine ⟨⟨x.comp (Abelian.Ext.mk₀ S.f) (add_zero 1), ?_⟩, rfl⟩
   change ℓ • x.comp (Abelian.Ext.mk₀ S.f) (add_zero 1) = 0

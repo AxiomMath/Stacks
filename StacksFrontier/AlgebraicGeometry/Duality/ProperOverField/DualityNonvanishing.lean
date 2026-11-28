@@ -105,7 +105,7 @@ theorem singleFunctor_map_comp_ne_zero (A : X.Modules) [A.IsQuasicoherent]
     exact map_zero _
   apply hlam
   ext w
-  obtain ⟨c, rfl⟩ := (finrank_eq_one_iff_of_nonzero' v hv).1 hV w
+  obtain ⟨c, rfl⟩ := (finrank_eq_one_iff_of_ne_zero' v hv).1 hV w
   exact (lamA.map_smul c v).trans ((congrArg (c • ·) (hcomp _)).trans (smul_zero c))
 
 end Stacks.Duality

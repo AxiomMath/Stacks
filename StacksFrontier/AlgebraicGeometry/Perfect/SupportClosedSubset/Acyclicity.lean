@@ -9,6 +9,7 @@ public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorStalkRingedS
 public import StacksFrontier.Topology.Sheaves.Cohomology.Cech.AugmentationContractible
 public import StacksFrontier.Topology.Sheaves.Cohomology.Cech.OrderedComplex
 public import StacksFrontier.Topology.Sheaves.Modules.Exactness
+public import Mathlib.Algebra.Homology.ShortComplex.Ab
 
 /-!
 # Acyclicity of the extended alternating Čech complex away from the equations
@@ -254,7 +255,7 @@ public theorem acyclic_on_equationsComplement
     (structureSheafRing U.toScheme.toRingedSpace)
       (K'.sc n)).2
   intro x
-  obtain ⟨i, hxi⟩ := Opens.mem_iSup.mp x.2
+  obtain ⟨i, hxi⟩ := Opens.mem_iSup.mp x.property
   have hOrig :
       (SheafOfModules.stalkShortComplex
         (structureSheafRing X.toRingedSpace) (K.sc n)

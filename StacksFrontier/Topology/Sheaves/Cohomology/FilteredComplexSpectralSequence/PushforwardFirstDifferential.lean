@@ -67,13 +67,13 @@ morphism of filtered complexes.** Its outer components are `gr^{p + 1}φ` and `g
 def grShortComplexMap {M N : Filtered A} (φ : M ⟶ N) (p : ℤ) :
     M.grShortComplex p ⟶ N.grShortComplex p where
   τ₁ := cokernel.map (M.succStep (p + 1)) (N.succStep (p + 1)) (φ.natTrans.app _)
-    (φ.natTrans.app _) (FilteredObject.step_natTrans_app φ _)
+    (φ.natTrans.app _) (FilteredObject.step_natTrans_app φ _).symm
   τ₂ := cokernel.map (M.succStep (p + 1) ≫ M.succStep p) (N.succStep (p + 1) ≫ N.succStep p)
-    (φ.natTrans.app _) (φ.natTrans.app _) (by
+    (φ.natTrans.app _) (φ.natTrans.app _) (Eq.symm (by
       rw [Category.assoc, FilteredObject.step_natTrans_app, ← Category.assoc,
-        FilteredObject.step_natTrans_app, Category.assoc])
+        FilteredObject.step_natTrans_app, Category.assoc]))
   τ₃ := cokernel.map (M.succStep p) (N.succStep p) (φ.natTrans.app _)
-    (φ.natTrans.app _) (FilteredObject.step_natTrans_app φ _)
+    (φ.natTrans.app _) (FilteredObject.step_natTrans_app φ _).symm
   comm₁₂ := coequalizer.hom_ext (by
     simp only [cokernel.π_desc_assoc, cokernel.π_desc, Category.assoc]
     rw [← Category.assoc, ← Category.assoc, ← FilteredObject.step_natTrans_app φ])

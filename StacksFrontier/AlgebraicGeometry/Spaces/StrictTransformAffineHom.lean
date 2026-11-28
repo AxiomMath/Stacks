@@ -88,10 +88,10 @@ theorem isAffineHom_strictTransformPullbackToBlowUp (hf : IsAffineHom B S hS f.h
 to `(b, E)` is affine: it is the closed immersion `X' ⟶ X ×_A A'`, which is affine by Stacks
 07U2, followed by the projection `X ×_A A' ⟶ A'`, which is affine by Stacks 03WI. -/
 theorem isAffineHom_strictTransformSpaceToBlowUp (hf : IsAffineHom B S hS f.hom)
-    (E : Subfunctor A'.1) :
+    (E : Subfunctor A'.obj) :
     IsAffineHom B S hS (strictTransformSpaceToBlowUp B S hS f b E).hom :=
   isAffineHom_comp B S hS _ _
-    (isAffineHom_of_isClosedImmersion B S hS _ (strictTransform B S hS f b E).2.2)
+    (isAffineHom_of_isClosedImmersion B S hS _ (strictTransform B S hS f b E).property.2)
     (isAffineHom_strictTransformPullbackToBlowUp B S hS f b hf)
 
 end AlgebraicGeometry.Space

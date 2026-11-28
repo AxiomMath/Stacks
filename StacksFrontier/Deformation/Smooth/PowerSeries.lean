@@ -137,7 +137,7 @@ private theorem relativeCotangent_isTorsionByMaximalIdeal
     change (a : S) * (x : S) ∈
       (RingHom.ker (algebraMap Λ k)).map (algebraMap Λ S) + maximalIdeal S ^ 2
     have hprod : (a : S) * (x : S) ∈ maximalIdeal S * maximalIdeal S :=
-      Ideal.mul_mem_mul ha x.2
+      Ideal.mul_mem_mul ha x.property
     have hprod' : (a : S) * (x : S) ∈ maximalIdeal S ^ 2 := by
       simpa [pow_two] using hprod
     exact Submodule.mem_sup.mpr ⟨0, Ideal.zero_mem _, a * (x : S),
@@ -575,15 +575,15 @@ private theorem smooth_lift_to_complete
   classical
   let F (n : ℕ) := {s : S ⟶ artinianToComplete.obj
     (AdicTruncation.obj T (n + 1)) // f ≫ s = r ≫ quotientProjection T (n + 1)}
-  have step (n : ℕ) (s : F n) := smooth_lift_truncation f hs r n s.1 s.2
+  have step (n : ℕ) (s : F n) := smooth_lift_truncation f hs r n s.val s.property
   let seq : ∀ n, F n := fun n => Nat.rec (motive := F) ⟨s₀, h₀⟩
     (fun n s => ⟨(step n s).choose, (step n s).choose_spec.2⟩) n
-  have hseq (n : ℕ) : (seq (n + 1)).1 ≫ artinianToComplete.map
-      (AdicTruncation.transition T (n + 1)) = (seq n).1 :=
+  have hseq (n : ℕ) : (seq (n + 1)).val ≫ artinianToComplete.map
+      (AdicTruncation.transition T (n + 1)) = (seq n).val :=
     (step n (seq n)).choose_spec.1
   let a : ℕ → ℕ := fun n => n + 2
   have ha : StrictMono a := fun i j h => Nat.add_lt_add_right h 2
-  let maps (n : ℕ) : S →+* T ⧸ maximalIdeal T ^ a n := (seq n).1.hom.toRingHom
+  let maps (n : ℕ) : S →+* T ⧸ maximalIdeal T ^ a n := (seq n).val.hom.toRingHom
   have hc : ∀ {n}, (Ideal.Quotient.factorPow (maximalIdeal T)
       (ha.monotone (Nat.le_succ n))).comp (maps (n + 1)) = maps n := by
     intro n
@@ -592,14 +592,14 @@ private theorem smooth_lift_to_complete
       (AdicTruncation.obj T (n + 1)) => z.hom x) (hseq n)
   let s := IsAdicComplete.StrictMono.liftRingHom (maximalIdeal T) ha maps hc
   have hm (n : ℕ) (x : S) : Ideal.Quotient.mk (maximalIdeal T ^ a n) (s x) =
-      (seq n).1.hom x := IsAdicComplete.StrictMono.mk_liftRingHom _ _ _ _ x
+      (seq n).val.hom x := IsAdicComplete.StrictMono.mk_liftRingHom _ _ _ _ x
   have hbase : s.comp f.hom.toRingHom = r.hom.toRingHom := by
     apply DFunLike.coe_injective
     apply IsHausdorff.StrictMono.funext' (maximalIdeal T) ha
     intro n x
     rw [RingHom.coe_comp, Function.comp_apply, hm]
     exact congrArg (fun z : R ⟶ artinianToComplete.obj
-      (AdicTruncation.obj T (n + 1)) => z.hom x) (seq n).2
+      (AdicTruncation.obj T (n + 1)) => z.hom x) (seq n).property
   let sl : S →ₐ[Λ] T :=
     { toRingHom := s
       commutes' := fun c => by
@@ -711,12 +711,12 @@ private theorem exists_rebasePowerSeriesMap_of_cotangentBasis
   let xs : Fin n → S := fun i => (x i).val
   let _ : Algebra R S := f.hom.toRingHom.toAlgebra
   obtain ⟨g, hgX, _⟩ := @exists_algHom_mvPowerSeries_of_mem_maximalIdeal
-    R S _ _ (f.hom.toRingHom.toAlgebra) _ _ _ _ n xs (fun i => (x i).2)
+    R S _ _ (f.hom.toRingHom.toAlgebra) _ _ _ _ n xs (fun i => (x i).property)
   have hC (r : R) : g (MvPowerSeries.C r) = f.hom r := g.commutes r
   let _ : IsLocalHom f.hom.toRingHom := f.isLocal
   have hlocal : IsLocalHom g.toRingHom :=
     eval₂Hom_isLocalHom n f.hom.toRingHom xs g.toRingHom hC hgX
-      (fun i => (x i).2)
+      (fun i => (x i).property)
   exact ⟨rebasePowerSeriesMap f n g.toRingHom hC hlocal, hgX, hxclass⟩
 
 private noncomputable def rebasePowerSeriesStructureMap
@@ -778,7 +778,7 @@ private theorem rebasePowerSeries_relativeCotangent_span_X
   let xx : Q := (x : ↑(rebasePowerSeries R n))
   have hx0mem : MvPowerSeries.constantCoeff xx ∈ maximalIdeal R :=
     (Stacks.MvPowerSeries.RegularParameters.mem_maximalIdeal_iff_constantCoeff_mem
-      (x : ↑(rebasePowerSeries R n))).mp x.2
+      (x : ↑(rebasePowerSeries R n))).mp x.property
   let c0 := MvPowerSeries.constantCoeff xx
   have hbase : MvPowerSeries.C c0 ∈ (maximalIdeal R).map (algebraMap R Q) :=
     Ideal.mem_map_of_mem (algebraMap R Q) hx0mem

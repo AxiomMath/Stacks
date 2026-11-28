@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.Descent.FrobeniusColimitMap
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # Composing the functors induced on the colimit category along an endofunctor

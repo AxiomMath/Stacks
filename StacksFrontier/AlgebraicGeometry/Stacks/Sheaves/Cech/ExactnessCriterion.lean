@@ -100,7 +100,8 @@ public theorem exact_of_exact_inverseImage_of_covering_image
     ext x s
     obtain ⟨R, hR, hRimage⟩ := hcover x.unop
     have hsep : Presheaf.IsSeparated
-        (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q τ) D.obj := D.2.isSeparated
+        (AlgebraicGeometry.BigFppfOver.associatedTopology B S hS q
+            τ) D.obj := D.property.isSeparated
     apply hsep x.unop R hR
     intro y g hg
     obtain ⟨z, ⟨e⟩⟩ := hRimage g hg
@@ -165,7 +166,8 @@ public theorem exact_of_exact_inverseImage_of_covering_image
   }
   let G := Subfunctor.range (Functor.whiskerRight C.g.hom (forget Ab))
   have hType : ∀ A : Sheaf J Ab.{a}, Presieve.IsSheaf J (A.obj ⋙ forget Ab) := fun A =>
-    (isSheaf_iff_isSheaf_of_type J _).mp (GrothendieckTopology.HasSheafCompose.isSheaf A.obj A.2)
+    (isSheaf_iff_isSheaf_of_type J _).mp (GrothendieckTopology.HasSheafCompose.isSheaf A.obj
+        A.property)
   have hX₃Type := hType C.X₃
   have hmem : ∀ (U : 𝒳ᵒᵖ) (x : C.X₂.obj.obj U),
       G.sieveOfSection (C.g.hom.app U x) ∈ J U.unop := by
@@ -197,7 +199,7 @@ public theorem exact_of_exact_inverseImage_of_covering_image
   let p : C.X₂ ⟶ Q := Sheaf.homEquiv.symm p0
   let j0 : Qpre ⟶ C.X₃.obj := {
     app := fun U => AddCommGrpCat.ofHom {
-      toFun := fun x => x.1
+      toFun := fun x => x.val
       map_zero' := rfl
       map_add' := by intro x y; rfl }
     naturality := by intro U V i; ext x; rfl }
@@ -219,15 +221,15 @@ public theorem exact_of_exact_inverseImage_of_covering_image
     change Presheaf.IsLocallySurjective J p.hom
     refine ⟨?_⟩
     intro U s
-    apply J.superset_covering ?_ s.2
+    apply J.superset_covering ?_ s.property
     intro V i hi
     obtain ⟨x, hx⟩ : ∃ x, (Functor.whiskerRight C.g.hom (forget Ab)).app (op V) x =
-        (C.X₃.obj ⋙ forget Ab).map i.op s.1 := by
+        (C.X₃.obj ⋙ forget Ab).map i.op s.val := by
       simpa [G, Subfunctor.range_obj] using hi
     change ∃ x, (p.hom.app (op V)) x = Qpre.map i.op s
     refine ⟨x, Subtype.ext ?_⟩
     change (ConcreteCategory.hom (C.g.hom.app (op V))) x =
-      (ConcreteCategory.hom (C.X₃.obj.map i.op)) s.1
+      (ConcreteCategory.hom (C.X₃.obj.map i.op)) s.val
     exact hx
   let : Epi p := Sheaf.epi_of_isLocallySurjective p
   have hfp : C.f ≫ p = 0 :=

@@ -61,7 +61,7 @@ theorem isDirected_isColimit_galoisGroup_isLimit [IsGalois k K] :
   have : Nonempty (FiniteGaloisIntermediateField k K) := ⟨⊥⟩
   refine ⟨⟨this, inferInstance⟩, ⟨?_⟩, ⟨fun L₁ L₂ f ↦ ?_,
     ⟨InfiniteGalois.continuousMulEquivToLimit k K, fun _ _ ↦ rfl⟩⟩,
-    fun L ↦ ⟨InfiniteGalois.restrictNormalHom_continuous L.1,
+    fun L ↦ ⟨InfiniteGalois.restrictNormalHom_continuous L.toIntermediateField,
       AlgEquiv.restrictNormalHom_surjective K⟩⟩
   · have : HasColimitsOfShape (FiniteGaloisIntermediateField k K) RingCat.{v} :=
       HasColimitsOfSize.has_colimits_of_shape _
@@ -71,7 +71,7 @@ theorem isDirected_isColimit_galoisGroup_isLimit [IsGalois k K] :
       (fun (x : K) ↦ ⟨adjoin k {x}, ⟨x, subset_adjoin k {x} rfl⟩, rfl⟩) ?_)
     rintro L₁ L₂ ⟨x, hx⟩ ⟨y, hy⟩ (h : x = y)
     exact ⟨L₁ ⊔ L₂, homOfLE le_sup_left, homOfLE le_sup_right, Subtype.ext h⟩
-  · let : Algebra L₂.unop L₁.unop := RingHom.toAlgebra (Subsemiring.inclusion <| leOfHom f.1)
+  · let : Algebra L₂.unop L₁.unop := RingHom.toAlgebra (Subsemiring.inclusion <| leOfHom f.unop)
     have : IsScalarTower k L₂.unop L₁.unop := IsScalarTower.of_algebraMap_eq (congrFun rfl)
     exact AlgEquiv.restrictNormalHom_surjective (F := k) (K₁ := L₂.unop) L₁.unop
 

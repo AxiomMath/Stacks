@@ -537,7 +537,7 @@ theorem exists_isAffineOpen_etale_appLE {Z X W : Scheme.{u}} (p : W ⟶ Z) [Etal
   -- The prime of `w` contracts to the prime of `p w`.
   have hcomap : (hUZ.primeIdealOf ⟨p w, hzU⟩).asIdeal =
       (hUW.primeIdealOf ⟨w, hw⟩).asIdeal.comap (p.appLE UZ UW hWZ).hom :=
-    congr($(IsAffineOpen.comap_primeIdealOf_appLE UZ hUZ UW hUW hWZ hw).1).symm
+    congr($(IsAffineOpen.comap_primeIdealOf_appLE UZ hUZ UW hUW hWZ hw).asIdeal).symm
   refine ⟨UW, hUW, hw, hWZ, hWX, p.etale_appLE hUZ hUW hWZ, hcomap, ?_, ?_⟩
   · -- The residue field extension is bijective, because `p` is residually trivial at `w`.
     have hcompZ : (Spec.map (p.appLE UZ UW hWZ) ≫ hUZ.fromSpec).residueFieldMap

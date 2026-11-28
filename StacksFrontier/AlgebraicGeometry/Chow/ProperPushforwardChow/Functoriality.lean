@@ -283,8 +283,8 @@ theorem properPushforward_comp (C : ChowSituation.{u}) {X Y Z : Scheme.{u}} (sX 
     with hwg'
   set wfg : X → ℤ :=
     fun x ↦ if wx x = wz (g.base (f.base x)) then ((f ≫ g).residueDegree x : ℤ) else 0 with hwfg
-  have hmapf : AlgebraicCycle.map f wx wy c.1 =
-      Function.locallyFinsupp.map f.base wf f.isSpectralMap c.1 := by
+  have hmapf : AlgebraicCycle.map f wx wy c.val =
+      Function.locallyFinsupp.map f.base wf f.isSpectralMap c.val := by
     ext y
     simp [AlgebraicCycle.map, AlgebraicCycle.mapCoeff, hwf]
   have hmapg : AlgebraicCycle.map g wy wz =
@@ -292,18 +292,18 @@ theorem properPushforward_comp (C : ChowSituation.{u}) {X Y Z : Scheme.{u}} (sX 
     funext d
     ext z'
     simp [AlgebraicCycle.map, AlgebraicCycle.mapCoeff, hwg']
-  have hmapfg : AlgebraicCycle.map (f ≫ g) wx wz c.1 =
+  have hmapfg : AlgebraicCycle.map (f ≫ g) wx wz c.val =
       Function.locallyFinsupp.map (g.base ∘ f.base) wfg
-        (g.isSpectralMap.comp f.isSpectralMap) c.1 := by
+        (g.isSpectralMap.comp f.isSpectralMap) c.val := by
     ext z'
     refine finsum_mem_congr rfl fun x _ ↦ ?_
     by_cases hdim : wx x = wz (g.base (f.base x)) <;>
       simp [AlgebraicCycle.mapCoeff, hwfg, hdim]
-  change AlgebraicCycle.map g wy wz (AlgebraicCycle.map f wx wy c.1) z =
-    AlgebraicCycle.map (f ≫ g) wx wz c.1 z
+  change AlgebraicCycle.map g wy wz (AlgebraicCycle.map f wx wy c.val) z =
+    AlgebraicCycle.map (f ≫ g) wx wz c.val z
   rw [hmapf, hmapg, hmapfg]
   exact congrArg (fun d : AlgebraicCycle Z ℤ ↦ d z)
-    (locallyFinsupp_map_comp_of_weight_mul f g c.1 wf wg' wfg
+    (locallyFinsupp_map_comp_of_weight_mul f g c.val wf wg' wfg
       (properPushforward_weight_comp C sX sY sZ f g hf hg))
 
 /-- **Stacks 02R5.** Proper pushforward of `k`-cycles is functorial, read on a single cycle. -/

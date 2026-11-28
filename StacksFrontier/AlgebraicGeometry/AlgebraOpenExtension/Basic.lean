@@ -1,6 +1,9 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.RelativeSpecBaseChange.Adjunction
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
+-- Imported for the priority it gives Mathlib's `hasColimitsEssentiallySmallSite`.
+public import StacksFrontier.CategoryTheory.Sites.AbelianSheafificationExistence
 
 /-!
 # Extending a sheaf of algebras across an open immersion: the fibre product
@@ -97,10 +100,10 @@ fibre products, its underlying sheaf of rings is the fibre product of the underl
 rings, and the structure morphism from `𝒪_X` is induced; none of it has to be built by hand, and
 the algebra structure on the extension is not separate data.
 
-The one instance that must be spelled out is `HasPullbacks` for sheaves of commutative rings:
+`HasPullbacks` for sheaves of commutative rings is recorded as a shortcut instance, as
+`Stacks.AffineAlgebraEquivalence.hasPushouts_topCatSheafCommRingCat` is for pushouts:
 `TopCat.Sheaf CommRingCat X` is reducibly `CategoryTheory.Sheaf (Opens.grothendieckTopology X)
-CommRingCat`, but instance search does not see through the former, exactly as
-`Stacks.AffineAlgebraEquivalence.hasPushouts_topCatSheafCommRingCat` records for pushouts.
+CommRingCat`.
 
 ## References
 

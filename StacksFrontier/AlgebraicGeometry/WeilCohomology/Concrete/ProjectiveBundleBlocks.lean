@@ -172,8 +172,8 @@ abbrev projectiveBundleGraphOpen (d : ℕ) :
 theorem projectiveBundleGraphOpen_eq_top (d : ℕ) : projectiveBundleGraphOpen X E n d = ⊤ := by
   ext x
   simp only [TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
-  have hx : x.1 ∈ (SmoothProjectiveScheme.bundleProj X E n).hom.left ⁻¹ᵁ dimPart X.obj.hom d :=
-    dimPart_projectiveBundle X E n d ▸ x.2
+  have hx : x.val ∈ (SmoothProjectiveScheme.bundleProj X E n).hom.left ⁻¹ᵁ dimPart X.obj.hom d :=
+    dimPart_projectiveBundle X E n d ▸ x.property
   exact hx
 
 /-- The inclusion of `P_{d+n} ∩ p⁻¹(X_d)` into `P_{d+n}` is an isomorphism. -/

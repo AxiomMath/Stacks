@@ -98,8 +98,6 @@ variable {𝒞 : BigFppfSite.{u}} {S : Scheme.{u}} {hS : 𝒞.Contains S}
   {G : Type (max (u + 1) v)} [Group G] [Small.{u} G]
   (hG : 𝒞.Contains (constantGroupScheme G S).X.left)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site goes deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_absGrpQuotConstData :
@@ -110,8 +108,6 @@ local instance (priority := high) hasPullback_presheaf_absGrpQuotConstData
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site goes deep
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without
 this shortcut). -/
 local instance (priority := high) hasLimitsOfShapeDiscrete_presheaf_absGrpQuotConstData

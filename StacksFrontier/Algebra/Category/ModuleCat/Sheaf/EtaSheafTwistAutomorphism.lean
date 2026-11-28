@@ -45,9 +45,6 @@ crossed to `η_I F^•` by `Stacks.IdealTorsion.Eta.etaObj_d_eq`.
 
 @[expose] public noncomputable section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u

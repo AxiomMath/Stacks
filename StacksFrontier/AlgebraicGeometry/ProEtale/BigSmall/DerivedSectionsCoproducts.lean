@@ -271,7 +271,6 @@ private lemma totalFlipIso_hom_naturality {A : Type*} [Category* A] [Preadditive
         (HomologicalComplex₂.total.map φ (up ℤ)).f n := by
     rw [HomologicalComplex.comp_f, ← Category.assoc,
       HomologicalComplex₂.ιTotal_totalFlipIso_f_hom]
-    rfl
   refine e1.trans (Eq.trans ?_ e2.symm)
   have s1 : (ψ.f i₂).f i₁ ≫ (ComplexShape.σ (up ℤ) (up ℤ) (up ℤ) i₁ i₂ •
         Z'.ιTotal (up ℤ) i₁ i₂ n h') =

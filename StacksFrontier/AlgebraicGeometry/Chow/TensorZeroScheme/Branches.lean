@@ -153,7 +153,7 @@ private theorem zeroScheme_le_of_linearMap {P : X.Modules}
     zeroScheme X (tensorModules M N) e ≤ zeroScheme X P c := by
   refine Scheme.IdealSheafData.ofIdeals_mono fun U => Ideal.span_mono ?_
   rintro _ ⟨φ, rfl⟩
-  exact ⟨φ ∘ₗ ℓ U.1, congrArg φ (h U.1)⟩
+  exact ⟨φ ∘ₗ ℓ U.val, congrArg φ (h U.val)⟩
 
 /-- **The zero scheme of `a ⊗ b` contains the zero scheme of `a`** as a closed subscheme: the
 defining ideal of `Z(a ⊗ b)` is contained in that of `Z(a)`, since a functional on the sections

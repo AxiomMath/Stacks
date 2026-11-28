@@ -47,6 +47,10 @@ slice because restriction is exact and commutes with extension of scalars
 * [Stacks Project, Tag 0GLY](https://stacks.math.columbia.edu/tag/0GLY)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
@@ -91,11 +95,12 @@ theorem tensorUnitMap_over (M : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor
   let x' : M.val.obj (op W.unop.left) := x
   have k1 := key (x' ⊗ₜ[O.obj.obj (op W.unop.left)]
     Stacks.Sheaves.FlatNeighbourhood.restrictedOne α (op W.unop.left))
-  refine Eq.trans ?_ (((tensorUnitMap (overRingHom α V) (M.over V)).2 W x).symm)
+  refine Eq.trans ?_ (((tensorUnitMap (overRingHom α V) (M.over V)).property W x).symm)
   refine Eq.trans ?_ k1
   exact congrArg (fun z => ((Stacks.SheafOfModules.TensorPower.overTensorSheafIso O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf O).property V M
-      (RestrictedRingModule α)).hom.val.app W).hom z) ((tensorUnitMap α M).2 (op W.unop.left) x)
+      (RestrictedRingModule α)).hom.val.app W).hom z) ((tensorUnitMap α M).property
+          (op W.unop.left) x)
 
 section Quotient
 
@@ -278,17 +283,15 @@ def overRingModuleMapArrowIso₀ :
 
 attribute [local instance] HasDerivedCategory.standard
 
+omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})] in
 /-- Restriction to a slice is right exact. -/
-instance : PreservesFiniteColimits
+theorem preservesFiniteColimits_overFunctor_ringedSite : PreservesFiniteColimits
     (SheafOfModules.overFunctor.{u}
       ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O)) V) :=
   Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteColimits V
 
-/-- Restriction to a slice is left exact. -/
-instance : PreservesFiniteLimits
-    (SheafOfModules.overFunctor.{u}
-      ((Stacks.SheafOfModules.Tensor.ringSheaf.{u, u, u} (ringedSite J O).O)) V) :=
-  Stacks.SheafOfModules.LocalCokernel.overFunctor_preservesFiniteLimits V
+attribute [local instance]
+  Stacks.SheafOfModules.DerivedRestrictScalars.preservesFiniteColimits_overFunctor_ringedSite
 
 /-- **The restriction of `η[0]` to a slice, in `D(𝒪|_V)`**, is the image of the restricted map
 `η|_V` in degree zero: derived restriction is computed degreewise
@@ -316,6 +319,9 @@ def overRingModuleMapArrowIso :
       (Arrow.mk (RingedSite.ringModuleMap (ringedSite J O) α)))
 
 end Restriction
+
+attribute [local instance]
+  Stacks.SheafOfModules.DerivedRestrictScalars.preservesFiniteColimits_overFunctor_ringedSite
 
 section Generation
 

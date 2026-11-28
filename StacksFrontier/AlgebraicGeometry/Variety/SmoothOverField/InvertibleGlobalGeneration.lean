@@ -78,8 +78,8 @@ private lemma exists_finset_avoiding_submodules
       obtain ⟨C, hCfin, hCc, hCi, hCZ⟩ :=
         NoetherianSpace.exists_finite_set_isClosed_irreducible hZ
       let : Finite C := hCfin.to_subtype
-      let x (c : C) : T := (hCi c.1 c.2).nonempty.choose
-      have hx (c : C) : x c ∈ c.1 := (hCi c.1 c.2).nonempty.choose_spec
+      let x (c : C) : T := (hCi c.val c.property).nonempty.choose
+      have hx (c : C) : x c ∈ c.val := (hCi c.val c.property).nonempty.choose_spec
       obtain ⟨v, hv⟩ := Submodule.exists_forall_notMem_of_forall_ne_top
         (fun c : C ↦ B (x c)) (fun c ↦ hB (x c))
       obtain ⟨S, hSn, hS⟩ := ih (Z ∩ {x | v ∈ B x}) (hZ.inter (hclosed v)) (by
@@ -148,7 +148,7 @@ private lemma topologicalKrullDim_ne_top_of_finiteType
     (genericPoints.finite (NoetherianSpace.finite_irreducibleComponents (α := X))).to_subtype
   rw [topologicalKrullDim_eq_iSup_trdeg_residueField k X f]
   exact iSup_ne_top fun x ↦ ne_of_lt <| WithBot.coe_lt_coe.mpr (Cardinal.toENat_lt_top.mpr
-    (trdeg_residueField_lt_aleph0 k X f x.1))
+    (trdeg_residueField_lt_aleph0 k X f x.val))
 
 private lemma span_singleton_eq_top_of_notMem_maximalIdeal_smul
     {R M : Type*} [CommRing R] [IsLocalRing R] [AddCommGroup M] [Module R M]
@@ -477,7 +477,8 @@ theorem exists_submodule_generatingSections_finrank_le_dimension_add_one
       ∃ W : Submodule k V,
         FiniteDimensional k W ∧
         Module.finrank k W ≤ ((topologicalKrullDim X).unbotD 0).toNat + 1 ∧
-        Epi (L.freeHomEquiv.symm (fun w : W ↦ Stacks.SheafOfModules.sectionsOfTop L (s w.1))) := by
+        Epi (L.freeHomEquiv.symm
+            (fun w : W ↦ Stacks.SheafOfModules.sectionsOfTop L (s w.val))) := by
   classical
   intro s hs
   let : Algebra k Γ(X, ⊤) := ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom.toAlgebra
@@ -502,7 +503,7 @@ theorem exists_submodule_generatingSections_finrank_le_dimension_add_one
   let W : Submodule k V := Submodule.span k (S : Set V)
   refine ⟨W, inferInstance, (finrank_span_finset_le_card S).trans hSn, ?_⟩
   refine (generates_iff_stalkwise_generates (structureSheaf X.sheaf) L
-    (fun w : W ↦ Stacks.SheafOfModules.sectionsOfTop L (s w.1))).mpr fun x => ?_
+    (fun w : W ↦ Stacks.SheafOfModules.sectionsOfTop L (s w.val))).mpr fun x => ?_
   obtain ⟨v, hv, hnv⟩ := hS x (Set.mem_univ x)
   let R : Type u := X.presheaf.stalk x
   let M : Type u := L.presheaf.stalk x
@@ -520,7 +521,7 @@ theorem exists_submodule_generatingSections_finrank_le_dimension_add_one
       {(TopCat.Presheaf.Γgerm L.val.presheaf x).hom (s v)} = ⊤ :=
     span_singleton_eq_top_of_notMem_maximalIdeal_smul e hnv'
   have hspan : Submodule.span R
-      (Set.range fun w : W ↦ (TopCat.Presheaf.Γgerm L.val.presheaf x).hom (s w.1)) = ⊤ :=
+      (Set.range fun w : W ↦ (TopCat.Presheaf.Γgerm L.val.presheaf x).hom (s w.val)) = ⊤ :=
     top_le_iff.mp <| htop.symm.trans_le <|
       Submodule.span_mono (Set.singleton_subset_iff.mpr ⟨⟨v, Submodule.subset_span hv⟩, rfl⟩)
   simpa only [sectionsOfTopEvalTop] using

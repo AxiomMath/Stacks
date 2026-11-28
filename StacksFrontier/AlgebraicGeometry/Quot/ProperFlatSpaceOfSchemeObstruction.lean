@@ -45,12 +45,13 @@ The comparison is the chain
 * [Stacks Project, Tag 0D1R](https://stacks.math.columbia.edu/tag/0D1R)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Abelian
-
-attribute [-instance] AlgebraicGeometry.Space.modelHasSheafifyULift
-  AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 universe u
 

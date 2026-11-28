@@ -211,7 +211,7 @@ abbrev uliftUnitPresheaf :
 /-- The restriction of the lifted structure sheaf of `𝒳` to the small étale site of the scheme
 below `x` is the lifted structure sheaf of that small étale site. -/
 def restrictModuleToSmallEtaleULiftUnitIso (x : 𝒳) :
-    (PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.1
+    (PresheafOfModules.unit (SmallEtale.structureSheaf E (p.obj x).left.obj
         (contains_base B E h S hS p x)).obj).uliftSections.{t} ≅
       restrictModuleToSmallEtale B E h S hS p hp x τ hτ
         (uliftUnitPresheaf.{u, t} B S hS p hp τ hτ) :=
@@ -228,7 +228,7 @@ theorem isIso_restrictModulePullbackComparisonUnivLE_uliftUnitPresheaf {x y : �
       (uliftUnitPresheaf.{u, t} B S hS p hp τ hτ)) := by
   refine PresheafOfModules.isIso_homEquiv_symm_of_iso_uliftUnit
     (smallEtaleStructureComparison B E h S hS p hp φ τ hτ)
-    (SmallEtale.finalIsTerminal E (p.obj y).left.1 (contains_base B E h S hS p y))
+    (SmallEtale.finalIsTerminal E (p.obj y).left.obj (contains_base B E h S hS p y))
     (smallEtaleBaseChange_finalIsTerminal E (smallEtaleBaseMorphism B E h S hS p φ))
     (restrictModuleToSmallEtaleULiftUnitIso.{u, t} B E h S hS p hp τ hτ y)
     (restrictModuleToSmallEtaleULiftUnitIso.{u, t} B E h S hS p hp τ hτ x)
@@ -273,7 +273,7 @@ theorem isLocallyQuasicoherent_uliftUnitPresheaf :
   refine ⟨h0, fun x => ?_⟩
   have hM := restrictModuleToSmallEtale_isSheaf B E h S hS p hp x _ h0
   refine ⟨hM, ?_⟩
-  let Rs := SmallEtale.structureSheaf E (p.obj x).left.1 (contains_base B E h S hS p x)
+  let Rs := SmallEtale.structureSheaf E (p.obj x).left.obj (contains_base B E h S hS p x)
   let e : SheafOfModules.uliftForPresentation.{_, _, _, _, t} (SheafOfModules.unit Rs) ≅
       ⟨_, hM⟩ :=
     (SheafOfModules.fullyFaithfulForget Rs).preimageIso

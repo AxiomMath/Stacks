@@ -237,9 +237,9 @@ theorem isRepresentableEtale_comp_of_isRigEtale_of_isRigSurjective_diagonal
       simp only at hK h ⊢
       rw [hcl] at hK
       subst hK
-      exact etale_quotientMap_map_of_flat c.toRingHom hcflat hft I.1 hKw.1
+      exact etale_quotientMap_map_of_flat c.toRingHom hcflat hft I.val hKw.1
         (TopologicalRing.formallyUnramified_quotient_of_isIdempotentElem_ker μ' hμ'c hl hr hJ'
-          I.1 (I.1.map c.toRingHom) hKw.1 h))
+          I.val (I.val.map c.toRingHom) hKw.1 h))
   rw [heq]
   exact IsRepresentableEtale.comp B S hS (isRepresentableEtale_of_isIso B S hS eU.hom) hspf
 

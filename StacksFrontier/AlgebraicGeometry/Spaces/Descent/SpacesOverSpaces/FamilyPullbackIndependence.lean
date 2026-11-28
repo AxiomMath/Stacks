@@ -2,6 +2,7 @@ module
 
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.Descent.SpacesOverSpaces.FamilyPullbackFunctor
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Independence of the morphism of families in the pullback of descent data

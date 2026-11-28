@@ -121,8 +121,6 @@ instance isCohenMacaulay_isLocal_etale :
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search for pullbacks of presheaves on the big fppf site is expensive
 /-- Pullbacks of presheaves on the big fppf site of `S`, found once so that later searches
 do not repeat the expensive instance search. -/
 theorem hasLimit_cospan_presheaf_etaleCharts {X Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -150,17 +148,17 @@ abbrev FiberHasEtaleLocalProperty {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
 /-- The field-valued point of `Y` carried by the residue field of a point `v` of a scheme
 chart `g : h_V ⟶ Y` of `Y`. -/
 def chartResidueFieldPoint {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y) (v : V.left.1)
-    (hv : B.Contains (Spec (.of (V.left.1.residueField v)))) : FieldValuedPoint B S hS Y :=
+    (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y) (v : V.left.obj)
+    (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) : FieldValuedPoint B S hS Y :=
   FieldValuedPoint.map B S hS (yoneda.obj V) g
-    ⟨V.left.1.residueField v, hv, V.left.1.fromSpecResidueField v ≫ V.hom.1,
+    ⟨V.left.obj.residueField v, hv, V.left.obj.fromSpecResidueField v ≫ V.hom.hom,
       residueFieldMap B S hS V v hv⟩
 
 /-- The morphism out of the spectrum of the field of `chartResidueFieldPoint` is the
 residue-field point of the chart followed by the chart. -/
 theorem yonedaEquiv_symm_value_chartResidueFieldPoint
     {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y)
-    (v : V.left.1) (hv : B.Contains (Spec (.of (V.left.1.residueField v)))) :
+    (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :
     yonedaEquiv.symm (chartResidueFieldPoint B S hS V g v hv).value =
       yoneda.map (residueFieldMap B S hS V v hv) ≫ g := by
   have h1 : yoneda.map (residueFieldMap B S hS V v hv) =
@@ -177,7 +175,7 @@ This is the every-chart reading of the standing hypothesis of Tag 0E0W, one of t
 conditions of Tag 0CUW which the definition of a locally Noetherian fibre names. -/
 abbrev HasLocallyNoetherianFibers {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y) : Prop :=
   ∀ (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y), IsEtale B S hS g →
-    ∀ (v : V.left.1) (hv : B.Contains (Spec (.of (V.left.1.residueField v)))),
+    ∀ (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))),
       FiberHasEtaleLocalProperty B S hS f
         (fun T : Scheme.{u} => IsLocallyNoetherian T) (chartResidueFieldPoint B S hS V g v hv)
 
@@ -186,7 +184,7 @@ abbrev HasLocallyNoetherianFibers {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} 
 @[stacks 0E0W "the fibre condition on an étale scheme chart of the target"]
 abbrev HasCohenMacaulayFibersOnChart {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Y)
     (V : BigFppfOver B S hS) (g : yoneda.obj V ⟶ Y) : Prop :=
-  ∀ (v : V.left.1) (hv : B.Contains (Spec (.of (V.left.1.residueField v)))),
+  ∀ (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))),
     FiberHasEtaleLocalProperty B S hS f
       (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay T)
       (chartResidueFieldPoint B S hS V g v hv)
@@ -251,7 +249,7 @@ private lemma isPullback_lift_fst {C : Type*} [Category C] [HasPullbacks C]
       _ = c.fst ≫ pullback.fst b f ≫ b := by
         simpa only [Category.assoc] using congrArg (fun k => k ≫ b) c.condition.symm
       _ = c.fst ≫ pullback.snd b f ≫ f := by rw [pullback.condition]
-    all_goals simp only [Category.assoc]
+    simp only [Category.assoc]
   · intro c
     apply pullback.hom_ext
     · simpa only [Category.assoc, pullback.lift_fst_assoc, pullback.lift_fst] using
@@ -271,8 +269,8 @@ variable {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 chart, obtained by base change of the atlas of the whole square. -/
 private def chartFiberAtlasMap (f : X ⟶ Y) (V : BigFppfOver B S hS)
     (g : yoneda.obj V ⟶ Y) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g)
-    (h : U ⟶ V) (comm : a ≫ pullback.snd f g = yoneda.map h) (v : V.left.1)
-    (hv : B.Contains (Spec (.of (V.left.1.residueField v)))) :
+    (h : U ⟶ V) (comm : a ≫ pullback.snd f g = yoneda.map h) (v : V.left.obj)
+    (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :
     yoneda.obj (pullback h (residueFieldMap B S hS V v hv)) ⟶
       pullback (pullback.snd f g) (yoneda.map (residueFieldMap B S hS V v hv)) :=
   (PreservesPullback.iso yoneda h (residueFieldMap B S hS V v hv)).hom ≫
@@ -283,8 +281,8 @@ private def chartFiberAtlasMap (f : X ⟶ Y) (V : BigFppfOver B S hS)
 
 private theorem chartFiberAtlas_isPullback (f : X ⟶ Y) (V : BigFppfOver B S hS)
     (g : yoneda.obj V ⟶ Y) (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ pullback f g)
-    (h : U ⟶ V) (comm : a ≫ pullback.snd f g = yoneda.map h) (v : V.left.1)
-    (hv : B.Contains (Spec (.of (V.left.1.residueField v)))) :
+    (h : U ⟶ V) (comm : a ≫ pullback.snd f g = yoneda.map h) (v : V.left.obj)
+    (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :
     IsPullback (chartFiberAtlasMap B S hS f V g U a h comm v hv)
       (yoneda.map (pullback.fst h (residueFieldMap B S hS V v hv)))
       (pullback.fst (pullback.snd f g)
@@ -309,7 +307,7 @@ private theorem chartFiberAtlas_properties (f : X ⟶ Y) (V : BigFppfOver B S hS
     (haEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
-    (v : V.left.1) (hv : B.Contains (Spec (.of (V.left.1.residueField v)))) :
+    (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :
     (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)))
@@ -339,8 +337,8 @@ theorem hasEtaleLocalProperty_fiberAt_iff
     (haEtale : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS))) a)
-    (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage] (v : V.left.1)
-    (hv : B.Contains (Spec (.of (V.left.1.residueField v)))) :
+    (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage] (v : V.left.obj)
+    (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :
     FiberHasEtaleLocalProperty B S hS f P (chartResidueFieldPoint B S hS V g v hv) ↔
       P (((BigFppfOver.toScheme B S hS).map h).fiber v) := by
   set T := BigFppfOver.toScheme B S hS with hTdef
@@ -364,8 +362,8 @@ theorem hasEtaleLocalProperty_fiberAt_iff
       (pullback.congrHom (f₁ := f) rfl
         (yonedaEquiv_symm_value_chartResidueFieldPoint B S hS V g v hv))
   have eScheme : T.obj (pullback h r) ≅ (T.map h).fiber v := by
-    change T.obj (pullback h r) ≅ pullback (T.map h) (V.left.1.fromSpecResidueField v)
-    have hr : T.map r = V.left.1.fromSpecResidueField v := rfl
+    change T.obj (pullback h r) ≅ pullback (T.map h) (V.left.obj.fromSpecResidueField v)
+    have hr : T.map r = V.left.obj.fromSpecResidueField v := rfl
     rw [← hr]
     exact PreservesPullback.iso T h r
   refine hvalue.trans (hIso.trans (hAtlas.trans ⟨?_, ?_⟩))
@@ -502,16 +500,16 @@ theorem isCohenMacaulay_tfae_etaleCharts (hX : IsAlgebraicSpace B S hS X)
     obtain ⟨U, a, h, comm, haSurjective, haEtale⟩ :=
       exists_surjective_etale_atlas_over_chart B S hS hX hY f V g
     have fiber_iff (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
-        (v : V.left.1) (hv : B.Contains (Spec (.of (V.left.1.residueField v)))) :=
+        (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :=
       hasEtaleLocalProperty_fiberAt_iff B S hS hX hY f V g U a h comm haSurjective haEtale P v hv
     refine ⟨U, a, h, comm, haSurjective, haEtale, fun v => ?_, ?_, ?_⟩
     · exact (fiber_iff (fun W : Scheme.{u} => IsLocallyNoetherian W) v
-        (B.residueField_spec_contains V.left.2 v)).mp
-        (hf V g hg v (B.residueField_spec_contains V.left.2 v))
+        (B.residueField_spec_contains V.left.property v)).mp
+        (hf V g hg v (B.residueField_spec_contains V.left.property v))
     · intro hchart v
       exact (fiber_iff (fun W : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay W) v
-        (B.residueField_spec_contains V.left.2 v)).mp
-        (hchart v (B.residueField_spec_contains V.left.2 v))
+        (B.residueField_spec_contains V.left.property v)).mp
+        (hchart v (B.residueField_spec_contains V.left.property v))
     · intro hscheme v hv
       exact (fiber_iff (fun W : Scheme.{u} => _root_.AlgebraicGeometry.IsCohenMacaulay W) v
         hv).mpr (hscheme v)
@@ -852,15 +850,15 @@ theorem exists_compatible_affine_chart_square (hX : IsAlgebraicSpace B S hS X)
   set Z := (C.map g) ⁻¹ᵁ W with hZ
   set UW : BigFppfOver B S hS :=
     Over.mk (show B.obj (Scheme.size_lt_of_isOpenImmersion Z.ι
-      U.chart.obj.left.left.property) ⟶ B.obj hS from ⟨Z.ι ≫ U.chart.obj.left.hom.1⟩) with hUW
+      U.chart.obj.left.left.property) ⟶ B.obj hS from ⟨Z.ι ≫ U.chart.obj.left.hom.hom⟩) with hUW
   set VW : BigFppfOver B S hS :=
     Over.mk (show B.obj (Scheme.size_lt_of_isOpenImmersion W.ι
-      V.chart.obj.left.left.property) ⟶ B.obj hS from ⟨W.ι ≫ V.chart.obj.left.hom.1⟩) with hVW
+      V.chart.obj.left.left.property) ⟶ B.obj hS from ⟨W.ι ≫ V.chart.obj.left.hom.hom⟩) with hVW
   set iU : UW ⟶ U.chart.obj.left := Over.homMk ⟨Z.ι⟩ with hiU
   set iV : VW ⟶ V.chart.obj.left := Over.homMk ⟨W.ι⟩ with hiV
   set gW : UW ⟶ VW := Over.homMk ⟨(C.map g) ∣_ W⟩ (by
     apply B.inclusion.map_injective
-    change (C.map g ∣_ W) ≫ (W.ι ≫ V.chart.obj.left.hom.1) = Z.ι ≫ U.chart.obj.left.hom.1
+    change (C.map g ∣_ W) ≫ (W.ι ≫ V.chart.obj.left.hom.hom) = Z.ι ≫ U.chart.obj.left.hom.hom
     rw [← Category.assoc, morphismRestrict_ι, Category.assoc]
     congr 1
     exact congrArg B.inclusion.map g.w) with hgW
@@ -880,7 +878,7 @@ theorem exists_compatible_affine_chart_square (hX : IsAlgebraicSpace B S hS X)
     Over.homMk ⟨IsOpenImmersion.lift Z.ι (C.map U.point) hrange⟩ (by
       apply B.inclusion.map_injective
       change IsOpenImmersion.lift Z.ι (C.map U.point) hrange ≫
-        (Z.ι ≫ U.chart.obj.left.hom.1) = x.val.toBase
+        (Z.ι ≫ U.chart.obj.left.hom.hom) = x.val.toBase
       rw [← Category.assoc, IsOpenImmersion.lift_fac]
       exact congrArg B.inclusion.map U.point.w) with hq'
   have hq : q' ≫ iU = U.point :=

@@ -104,6 +104,11 @@ generic point `ζ` of `Z`, where the length of `𝒪_Z` is one because `Z` is in
 * [Stacks Project, Tag 07TY](https://stacks.math.columbia.edu/tag/07TY)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_structureSheaf
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -432,28 +437,28 @@ theorem IntegralClosedSubspace.geometricLength_modulePushforward_eq_degree
       (Z.subspace.ι ≫ f) hZf.2.1.1 hXLN⟩
   have hg : IsProper B S hS g.hom := hZf
   have hgt := pointsMap_ι_comp_eq_pointsMap_toClosureImage B S hS hX hXdec f Z
-  have hfibre : {z : points B S hS ZA.1 | pointsMap B S hS ZA.1 g.hom z = η} = {ζ} :=
+  have hfibre : {z : points B S hS ZA.obj | pointsMap B S hS ZA.obj g.hom z = η} = {ζ} :=
     IntegralClosedSubspace.setOf_pointsMap_eq_eq_singleton B S hS hY hX hXdec f hf Z h0 hη
-  have hmax : ∀ z ∈ supportOfSheaf B S hS ZA.1
+  have hmax : ∀ z ∈ supportOfSheaf B S hS ZA.obj
       ((SheafOfModules.toSheaf _).obj (structureSheafModule B S hS ZA)),
-      η ∈ closure {pointsMap B S hS ZA.1 g.hom z} → pointsMap B S hS ZA.1 g.hom z = η := by
+      η ∈ closure {pointsMap B S hS ZA.obj g.hom z} → pointsMap B S hS ZA.obj g.hom z = η := by
     intro z _ hcl
-    have hmem : pointsMap B S hS ZA.1 g.hom z ∈ closure {η} := by
+    have hmem : pointsMap B S hS ZA.obj g.hom z ∈ closure {η} := by
       rw [hη]
       exact ⟨_, (hgt z).symm⟩
     exact ((specializes_iff_mem_closure.2 hcl).antisymm (specializes_iff_mem_closure.2 hmem)).eq
   have hL := geometricLength_modulePushforward_toNat_eq_finsum B S hS (Z := ZA) (Y := XA) hZdec
     hXdec hXLN g hg (structureSheafModule B S hS ZA) η (hfibre ▸ Set.finite_singleton ζ) hmax
-    ybar hybar (canonicalGeometricPoint B S hS ZA.1) (canonicalGeometricPoint_image B S hS ZA.1)
+    ybar hybar (canonicalGeometricPoint B S hS ZA.obj) (canonicalGeometricPoint_image B S hS ZA.obj)
   rw [hfibre, finsum_mem_singleton] at hL
-  have hgenZ : ζ ∈ genericPoints (points B S hS ZA.1) := by
-    have : IrreducibleSpace (points B S hS ZA.1) := Z.isIntegralSpace.2.2
+  have hgenZ : ζ ∈ genericPoints (points B S hS ZA.obj) := by
+    have : IrreducibleSpace (points B S hS ZA.obj) := Z.isIntegralSpace.2.2
     change closure {ζ} ∈ irreducibleComponents _
     rw [Z.closure_singleton_genericPoint B S hS, irreducibleComponents_eq_singleton]
     rfl
   have hone := geometricLength_structureSheafModule_eq_one_of_isIntegralSpace B S hS ZA
-    Z.isIntegralSpace (canonicalGeometricPoint B S hS ZA.1 ζ)
-    ((canonicalGeometricPoint_image B S hS ZA.1 ζ).symm ▸ hgenZ)
+    Z.isIntegralSpace (canonicalGeometricPoint B S hS ZA.obj ζ)
+    ((canonicalGeometricPoint_image B S hS ZA.obj ζ).symm ▸ hgenZ)
   have hdeg : residueFieldDegreeAt B S hS hX hZdec hXdec g.hom ζ =
       residueFieldDegreeAt B S hS W.isClosedSubspace.1 hZdec hWdec t ζ := by
     change residueFieldDegreeAt B S hS hX hZdec hXdec (Z.subspace.ι ≫ f) ζ = _
@@ -569,14 +574,12 @@ theorem IntegralClosedSubspace.supportOfSheaf_modulePushforward_eq
 
 section HigherDirectImages
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 
 /-- A module which is a zero object has empty support. -/
 theorem supportOfSheaf_eq_empty_of_isZero (X : AlgebraicSpaces B S hS)
-    {M : Modules.{u, u} B S hS X.1 X.2} (hM : IsZero M) :
-    supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj M) = ∅ := by
+    {M : Modules.{u, u} B S hS X.obj X.property} (hM : IsZero M) :
+    supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj M) = ∅ := by
   refine Set.subset_empty_iff.1
     ((supportOfSheaf_subset_iff_forall_sectionSupportedIn B S hS X M ∅).2 fun W s => ?_)
   have hs : s = 0 := by
@@ -597,13 +600,14 @@ restriction of `R^q g_* G` to `V` is the higher direct image along that base cha
 support of a module is étale local (Stacks 07TY). -/
 @[sga "6 X 4.4" "partial"]
 theorem notMem_supportOfSheaf_rightDerived_modulePushforward_of_finite
-    {Z X : AlgebraicSpaces B S hS} (hZdec : IsDecentSpace B S hS Z.1)
-    (hXdec : IsDecentSpace B S hS X.1) (g : Z ⟶ X) (hg : IsProper B S hS g.hom)
-    (G : Modules.{u, u} B S hS Z.1 Z.2) (hG : G.IsQuasicoherentOnSite) {η : points B S hS X.1}
-    (hfin : {z : points B S hS Z.1 | pointsMap B S hS Z.1 g.hom z = η}.Finite)
+    {Z X : AlgebraicSpaces B S hS} (hZdec : IsDecentSpace B S hS Z.obj)
+    (hXdec : IsDecentSpace B S hS X.obj) (g : Z ⟶ X) (hg : IsProper B S hS g.hom)
+    (G : Modules.{u, u} B S hS Z.obj
+        Z.property) (hG : G.IsQuasicoherentOnSite) {η : points B S hS X.obj}
+    (hfin : {z : points B S hS Z.obj | pointsMap B S hS Z.obj g.hom z = η}.Finite)
     (q : ℕ) (hq : 0 < q) :
-    have := hasInjectiveResolutions_modules B S hS Z.1 Z.2
-    η ∉ supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj
+    have := hasInjectiveResolutions_modules B S hS Z.obj Z.property
+    η ∉ supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj
         (((modulePushforward B S hS g).rightDerived q).obj G)) := by
   intro _ hmem
   obtain ⟨d, e, hpb, -, -, hfinite, he, -, -⟩ :=
@@ -613,9 +617,9 @@ theorem notMem_supportOfSheaf_rightDerived_modulePushforward_of_finite
   let UA := chartSpace B S hS Z d.U
   let f' : UA ⟶ VA := ObjectProperty.homMk (yoneda.map d.g)
   have sq : IsPullback (chartToSpace B S hS Z d.U) f' g (chartToSpace B S hS X d.V) :=
-    isPullback_homMk B S hS Z.2 (isAlgebraicSpace_yoneda B S hS _) X.2
+    isPullback_homMk B S hS Z.property (isAlgebraicSpace_yoneda B S hS _) X.property
       (isAlgebraicSpace_yoneda B S hS _) hpb
-  have := hasInjectiveResolutions_modules B S hS UA.1 UA.2
+  have := hasInjectiveResolutions_modules B S hS UA.obj UA.property
   have hiso := (moduleHigherPushforwardEtaleBaseChangeIso B S hS _ f' g _ sq
     (isEtale_chartToSpace B S hS X d.V) q).app G
   -- the base change is affine, so its higher direct images vanish
@@ -639,12 +643,12 @@ theorem notMem_supportOfSheaf_rightDerived_modulePushforward_of_finite
     hiso.symm
   have hempty := supportOfSheaf_eq_empty_of_isZero B S hS VA (hzero.of_iso hiso')
   rw [supportOfSheaf_chartToSpace B S hS X d.V] at hempty
-  have hpt : pointsMap B S hS VA.1 (chartToSpace B S hS X d.V).hom
-      ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj d.V)).symm e) = η :=
-    (chartSchemeToPoints_eq_pointsMap_pointsEquivScheme_symm B S hS X.1 d.V e).symm.trans he
+  have hpt : pointsMap B S hS VA.obj (chartToSpace B S hS X d.V).hom
+      ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj d.V)).symm e) = η :=
+    (chartSchemeToPoints_eq_pointsMap_pointsEquivScheme_symm B S hS X.obj d.V e).symm.trans he
   refine (Set.eq_empty_iff_forall_notMem.1 hempty)
-    ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj d.V)).symm e) ?_
-  exact (congrArg (· ∈ supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj
+    ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj d.V)).symm e) ?_
+  exact (congrArg (· ∈ supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj
     (((modulePushforward B S hS g).rightDerived q).obj G))) hpt).mpr hmem
 
 /-- **The higher direct images of `𝒪_Z` vanish at the generic point of `f(Z)`, Stacks 0EDJ.**
@@ -724,7 +728,7 @@ theorem IntegralClosedSubspace.supportOfSheaf_rightDerived_modulePushforward_sub
     refine notMem_supportOfSheaf_rightDerived_modulePushforward_of_finite B S hS (Z := ZA)
       (X := XA) Z.isIntegralSpace.2.1 hXdec g
       (isProper_ι_comp B S hS hY hX f hf Z) _ inferInstance ?_ (q + 1) q.succ_pos hx
-    convert Set.finite_empty
+    convert Set.finite_empty using 1
     refine Set.eq_empty_iff_forall_notMem.2 fun z hz => hxf ?_
     rw [← hz, IntegralClosedSubspace.subspacePointSet_closureImage B S hS hX hXdec f Z]
     refine subset_closure ⟨pointsMap B S hS Z.subspace.toFunctor Z.subspace.ι z, ⟨z, rfl⟩, ?_⟩

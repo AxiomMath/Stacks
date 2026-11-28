@@ -113,7 +113,7 @@ instance isEffectiveCartierDivisor_diagonalDivisor [IsCurve k f] [Smooth f] :
 
 /-- The module `𝒪(Δ_C)` of the diagonal is invertible. -/
 instance isInvertible_diagonalDivisorSheaf [IsCurve k f] [Smooth f] :
-    SheafOfModules.IsInvertible (pullback f f).presheaf (pullback f f).ringCatSheaf.2
+    SheafOfModules.IsInvertible (pullback f f).presheaf (pullback f f).ringCatSheaf.property
       (divisorSheaf (diagonalDivisor f)) :=
   Stacks.Divisors.isInvertible_divisorSheaf (diagonalDivisor f)
 

@@ -199,7 +199,7 @@ theorem isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat_right
   have := isIso_rightAdjointSquare_of_torIndependent sq (torIndependent_of_flat_right f g)
   rw [twistedInverseImageBaseChangeMap_eq_rightAdjointBaseChange sq]
   let I := {VV : Y.affineOpens × Y'.affineOpens // (VV.2 : Y'.Opens) ≤ g ⁻¹ᵁ (VV.1 : Y.Opens)}
-  have hU : TopologicalSpace.IsOpenCover (fun i : I => f' ⁻¹ᵁ (i.1.2 : Y'.Opens)) := by
+  have hU : TopologicalSpace.IsOpenCover (fun i : I => f' ⁻¹ᵁ (i.val.2 : Y'.Opens)) := by
     refine TopologicalSpace.IsOpenCover.mk (eq_top_iff.2 fun x _ => ?_)
     obtain ⟨V, hV⟩ := (TopologicalSpace.IsOpenCover.mk (iSup_affineOpens_eq_top Y)).exists_mem
       (g.base (f'.base x))
@@ -207,8 +207,8 @@ theorem isIso_twistedInverseImageBaseChangeMap_app_of_isProper_of_flat_right
       exists_isAffineOpen_mem_and_subset (x := f'.base x) (U := g ⁻¹ᵁ (V : Y.Opens)) hV
     exact TopologicalSpace.Opens.mem_iSup.2 ⟨⟨(V, ⟨V', hV'⟩), hV'V⟩, hxV'⟩
   exact isIso_of_forall_isIso_quasiCoherentDerivedPullback _ hU _ fun i =>
-    isIso_map_rightAdjointBaseChange_app_of_isAffineOpen_of_flat_right sq _ i.1.1.2 _ i.1.2.2 i.2
-      K hK
+    isIso_map_rightAdjointBaseChange_app_of_isAffineOpen_of_flat_right sq _ i.val.1.property _
+      i.val.2.property i.property K hK
 
 end Stacks.Duality
 

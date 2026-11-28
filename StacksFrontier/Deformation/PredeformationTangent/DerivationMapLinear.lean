@@ -127,7 +127,7 @@ theorem derivationClassMap_eq_gamma {V : FGModuleCat.{w} k}
         𝓕.p h𝓕 A₀ i₀ hi₀ V x₀ hx₀).baseMap_eq D a).symm
   obtain ⟨y, φ, hfac, hγ⟩ := d.gamma_pushforward D
   have hφ : 𝓕.p.IsHomLift (d.baseMap D) φ :=
-    IsHomLift.of_fac' 𝓕.p (d.baseMap D) φ hx₀ y.2 hfac
+    IsHomLift.of_fac' 𝓕.p (d.baseMap D) φ hx₀ y.property hfac
   have hmap := map_classOf 𝓕 h𝓕.cofibered (d.baseMap D) ⟨x₀, hx₀⟩ y φ
   have hy := classOf_eq 𝓕 h𝓕.cofibered y
   have hEq := isomorphismClasses_obj 𝓕 h𝓕.cofibered

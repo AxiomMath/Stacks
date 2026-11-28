@@ -145,7 +145,7 @@ theorem AffineStratification.nonempty_subscheme {X : Scheme.{u}} {m : ℕ}
       rw [hfr]
       simpa using range_reducedInducedInclusion (s.strata i.castSucc) hTX
     obtain ⟨K, hK, hKr, f', hfi', hfa', hf'r⟩ := exists_affine_immersion_range_eq_image f
-      ⟨f ⁻¹' (I.support : Set X), I.support.2.preimage f.continuous⟩
+      ⟨f ⁻¹' (I.support : Set X), I.support.isClosed'.preimage f.continuous⟩
     have hf'range : Set.range f' = (I.support : Set X) ∩ s.strata i.castSucc := by
       rw [hf'r]
       change f '' (f ⁻¹' (I.support : Set X)) = _

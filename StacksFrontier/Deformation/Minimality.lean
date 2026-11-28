@@ -104,7 +104,7 @@ public def IsMinimal
           e.functor ⋙ (associatedMorphism (quotientProjection_cofibered G) ξ
             pushforwards).toBasedFunctor.toFunctor //
         ∀ X : G.objects.Elements,
-          CategoryTheory.Functor.IsHomLift p (𝟙 X.1) (α.hom.app X) }
+          CategoryTheory.Functor.IsHomLift p (𝟙 X.obj) (α.hom.app X) }
 
 /-- **Stacks Project, Tag 06KM, part (2).** A minimal groupoid in functors has a minimal versal
 formal object of its quotient: the object `ξ` whose associated morphism the quotient morphism
@@ -141,7 +141,7 @@ public theorem exists_quotientMorphism_iso_associatedMorphism_of_isMinimal
               pushforwards).toBasedFunctor.toFunctor //
           ∀ X : G.objects.Elements,
             CategoryTheory.Functor.IsHomLift
-              (Grothendieck.forget (evaluationFunctor G)) (𝟙 X.1) (α.hom.app X) } :=
+              (Grothendieck.forget (evaluationFunctor G)) (𝟙 X.obj) (α.hom.app X) } :=
   hG
 
 end GroupoidInFunctors

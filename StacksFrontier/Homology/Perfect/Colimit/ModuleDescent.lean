@@ -146,8 +146,8 @@ theorem finite_projective_retract
 /-- An idempotent endomorphism fixes every element of its range. -/
 private theorem idempotent_apply_of_mem_range
     {A : Type uR} [CommRing A] {M : Type uM} [AddCommGroup M] [Module A M]
-    (e : M →ₗ[A] M) (he : e.comp e = e) (x : e.range) : e x.1 = x.1 := by
-  obtain ⟨y, hy⟩ := x.2
+    (e : M →ₗ[A] M) (he : e.comp e = e) (x : e.range) : e x.val = x.val := by
+  obtain ⟨y, hy⟩ := x.property
   rw [← hy, ← LinearMap.comp_apply, he]
 
 /-- A finite projective module has an explicit idempotent image model. -/
@@ -222,8 +222,8 @@ noncomputable def split_range_equiv
   · apply LinearMap.ext
     intro x
     apply Subtype.ext
-    change e x.1 = x.1
-    obtain ⟨y, hy⟩ := x.2
+    change e x.val = x.val
+    obtain ⟨y, hy⟩ := x.property
     rw [← hy, ← LinearMap.comp_apply, he]
   · apply LinearMap.ext
     intro x
@@ -312,8 +312,8 @@ noncomputable def idempotent_range_baseChange_equiv
     apply LinearMap.ext
     intro x
     apply Subtype.ext
-    change e x.1 = x.1
-    obtain ⟨y, hy⟩ := x.2
+    change e x.val = x.val
+    obtain ⟨y, hy⟩ := x.property
     rw [← hy, ← LinearMap.comp_apply, he]
   have hri' : (r.baseChange B).comp (i.baseChange B) = LinearMap.id := by
     rw [← LinearMap.baseChange_comp, hri, LinearMap.baseChange_id]

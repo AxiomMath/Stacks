@@ -105,14 +105,14 @@ end Abelian
 
 section Sheaves
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
-  (ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
+  (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
 
 /-- **The pairing of coefficients `ℱ_ρ ⊗ ℱ_{ρ^∨} → ℤ/ℓ^kℤ` at level `k`**, on sections over `U`:
 the evaluation pairing `⟨x, y⟩ = Σ xᵢ yᵢ`, invariant under `π₁(X, x̄)`, carried to the finite
 locally constant sheaves by the canonical equivalence of Tag 0DV5 (2). The target is the level
 sheaf of the trivial representation of rank one. -/
-def representationLevelPairing (k : ℕ) (U : (SmallEtale B X.1 X.2)ᵒᵖ) :
+def representationLevelPairing (k : ℕ) (U : (SmallEtale B X.obj X.property)ᵒᵖ) :
     (representationLevelAbelian B X x (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x)
         ρ hρ k).obj.obj U →+
       (representationLevelAbelian B X x
@@ -121,12 +121,12 @@ def representationLevelPairing (k : ℕ) (U : (SmallEtale B X.1 X.2)ᵒᵖ) :
         (representationLevelAbelian B X x
           (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x)
           (trivialRepresentation (ℓ := ℓ)) continuous_const k).obj.obj U :=
-  Stacks.ConstantSheaf.finiteLocallyConstantPairing (SmallEtale.topology B X.1 X.2)
+  Stacks.ConstantSheaf.finiteLocallyConstantPairing (SmallEtale.topology B X.obj X.property)
     (canonicalFiniteLocallyConstantSetsEquivalence B X x) _ _ _ (levelEvaluation ρ hρ k)
     (levelEvaluation_equivariant ρ hρ k) U
 
 /-- The pairing of coefficients commutes with restriction. -/
-theorem representationLevelPairing_naturality (k : ℕ) {U V : (SmallEtale B X.1 X.2)ᵒᵖ}
+theorem representationLevelPairing_naturality (k : ℕ) {U V : (SmallEtale B X.obj X.property)ᵒᵖ}
     (f : U ⟶ V)
     (a : (representationLevelAbelian B X x
       (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k).obj.obj U)
@@ -147,7 +147,7 @@ theorem representationLevelPairing_naturality (k : ℕ) {U V : (SmallEtale B X.1
 
 /-- **The pairing of coefficients is `ℤ/ℓ^kℤ`-bilinear** on the sections of the level sheaves of
 `ℤ/ℓ^kℤ`-modules. -/
-def representationLevelBilinear (k : ℕ) (U : (SmallEtale B X.1 X.2)ᵒᵖ) :
+def representationLevelBilinear (k : ℕ) (U : (SmallEtale B X.obj X.property)ᵒᵖ) :
     (representationLevelSheaf B X x (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x)
         ρ hρ k).obj.obj U →ₗ[ZMod (ℓ ^ k)]
       (representationLevelSheaf B X x (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x)
@@ -172,7 +172,7 @@ def representationLevelBilinear (k : ℕ) (U : (SmallEtale B X.1 X.2)ᵒᵖ) :
     (fun c a b => (AddMonoidHom.toZModLinearMap (ℓ ^ k) (p a)).map_smul c b)
 
 /-- The pairing of coefficients commutes with restriction, as a bilinear map. -/
-theorem representationLevelBilinear_naturality (k : ℕ) {U V : (SmallEtale B X.1 X.2)ᵒᵖ}
+theorem representationLevelBilinear_naturality (k : ℕ) {U V : (SmallEtale B X.obj X.property)ᵒᵖ}
     (f : U ⟶ V)
     (a : (representationLevelSheaf B X x
       (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x) ρ hρ k).obj.obj U)
@@ -195,7 +195,7 @@ attribute [local instance] Sheaf.monoidalCategory
 
 /-- The morphisms of presheaves of `ℤ/ℓ^kℤ`-modules on the small étale site inverted by
 sheafification form a monoidal class, for the large-universe tensor product. -/
-instance isMonoidal_W_smallEtale_zmodPow (k : ℕ) : ((SmallEtale.topology B X.1 X.2).W
+instance isMonoidal_W_smallEtale_zmodPow (k : ℕ) : ((SmallEtale.topology B X.obj X.property).W
     (A := ModuleCat.{u + 1} (ZMod (ℓ ^ k)))).IsMonoidal :=
   ModuleCat.isMonoidal_W_lifted.{u + 1} (ZMod (ℓ ^ k)) _
 

@@ -180,7 +180,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 underlying the fibre square is the presheaf fibre product, where a section is a compatible
 pair of sections. -/
 theorem prodTwo_section_ext (U : SpacesEtale B S hS X) {T : (BigFppfOver B S hS)ᵒᵖ}
-    {a b : (underlying B S hS X (prodTwo B S hS X U)).1.obj T}
+    {a b : (underlying B S hS X (prodTwo B S hS X U)).obj.obj T}
     (h₁ : ((toSpaces B S hS X).map
         (pullback.fst (toFinal B S hS U) (toFinal B S hS U))).hom.app T a =
       ((toSpaces B S hS X).map
@@ -256,7 +256,7 @@ theorem translationLocus_fst_mem_translationSieve (act : G →* Aut Y)
 site of `X` is the composite of the maps on sections. -/
 private theorem toSpaces_map_app_comp_apply {V W Z : SpacesEtale B S hS X} (f : V ⟶ W) (g : W ⟶ Z)
     {k : V ⟶ Z} (h : f ≫ g = k) (T : (BigFppfOver B S hS)ᵒᵖ)
-    (x : (SpacesEtale.underlying B S hS X V).1.obj T) :
+    (x : (SpacesEtale.underlying B S hS X V).obj.obj T) :
     ((SpacesEtale.toSpaces B S hS X).map g).hom.app T
         (((SpacesEtale.toSpaces B S hS X).map f).hom.app T x) =
       ((SpacesEtale.toSpaces B S hS X).map k).hom.app T x := by
@@ -267,8 +267,8 @@ private theorem toSpaces_map_app_comp_apply {V W Z : SpacesEtale B S hS X} (f : 
 /-- A point of `A` and a point of `C` with the same image in `D` lift to a point of the fibre
 product `A ×_D C`, which maps to the point of `A`. -/
 private theorem exists_point_pullback_fst {A C D : SpacesEtale B S hS X} (f : A ⟶ D) (g : C ⟶ D)
-    (x : points B S hS (SpacesEtale.underlying B S hS X A).1)
-    (w : points B S hS (SpacesEtale.underlying B S hS X C).1)
+    (x : points B S hS (SpacesEtale.underlying B S hS X A).obj)
+    (w : points B S hS (SpacesEtale.underlying B S hS X C).obj)
     (hw : pointsMap B S hS _ ((SpacesEtale.toSpaces B S hS X).map f).hom x =
       pointsMap B S hS _ ((SpacesEtale.toSpaces B S hS X).map g).hom w) :
     ∃ y, pointsMap B S hS _
@@ -282,7 +282,7 @@ structure morphism of `Y` is surjective on points: the fibre product of an objec
 over `X` is again an object of the site, it maps to `Y`, and it is surjective on the points of
 `V` by Tag 03H4. -/
 theorem SpacesEtale.splittingSieve_mem_of_isSurjective
-    (hsurj : IsSurjective B S hS Y.1.hom.hom) (V : SpacesEtale B S hS X) :
+    (hsurj : IsSurjective B S hS Y.obj.hom.hom) (V : SpacesEtale B S hS X) :
     splittingSieve Y V ∈ SpacesEtale.topology B S hS X V := by
   classical
   rw [SpacesEtale.mem_topology_iff_sievePointwiseCover]
@@ -298,13 +298,13 @@ free on the objects of the spaces-étale site.** An object of the site that the 
 not cover has a point, and a point is a field-valued point, whose field spectrum is such a test
 object. -/
 theorem actsFreelyOnObject_of_eq_one_of_nonempty (act : G →* Aut Y)
-    (hfr : ∀ {T : (BigFppfOver B S hS)ᵒᵖ} (ξ : (SpacesEtale.underlying B S hS X Y).1.obj T),
+    (hfr : ∀ {T : (BigFppfOver B S hS)ᵒᵖ} (ξ : (SpacesEtale.underlying B S hS X Y).obj.obj T),
       Nonempty ((BigFppfOver.toScheme B S hS).obj T.unop) →
       ∀ g : G, ((SpacesEtale.toSpaces B S hS X).map (act g).asIso.hom).hom.app T ξ = ξ → g = 1) :
     ActsFreelyOnObject act (SpacesEtale.topology B S hS X) := by
   classical
   intro V φ g hφ
-  by_cases hV : IsEmpty (points B S hS (SpacesEtale.underlying B S hS X V).1)
+  by_cases hV : IsEmpty (points B S hS (SpacesEtale.underlying B S hS X V).obj)
   · exact Or.inl (SpacesEtale.bot_mem_topology_of_isEmpty_points B S hS X V hV)
   refine Or.inr ?_
   obtain ⟨x⟩ := not_isEmpty_iff.mp hV
@@ -330,16 +330,16 @@ of another field-valued point of `V` defining the *same* point. Over that field 
 two sections are translates of each other, which is the assertion. -/
 theorem exists_translation_point (act : G →* Aut Y)
     (horb : ∀ {T : (BigFppfOver B S hS)ᵒᵖ}
-      (ξ η : (SpacesEtale.underlying B S hS X Y).1.obj T),
-      Y.1.hom.hom.app T ξ = Y.1.hom.hom.app T η →
+      (ξ η : (SpacesEtale.underlying B S hS X Y).obj.obj T),
+      Y.obj.hom.hom.app T ξ = Y.obj.hom.hom.app T η →
       ∃ R : Sieve T.unop, R ∈ BigFppfOver.topology B S hS T.unop ∧
         ∀ ⦃b : BigFppfOver B S hS⦄ (f : b ⟶ T.unop), R.arrows f →
           ∃ g : G, ((SpacesEtale.toSpaces B S hS X).map (act g).asIso.hom).hom.app (op b)
-              ((SpacesEtale.underlying B S hS X Y).1.map f.op η) =
-            (SpacesEtale.underlying B S hS X Y).1.map f.op ξ)
+              ((SpacesEtale.underlying B S hS X Y).obj.map f.op η) =
+            (SpacesEtale.underlying B S hS X Y).obj.map f.op ξ)
     {V : SpacesEtale B S hS X} (φ ψ : V ⟶ Y)
-    (x : points B S hS (SpacesEtale.underlying B S hS X V).1) :
-    ∃ (g : G) (w : points B S hS (SpacesEtale.underlying B S hS X Y).1),
+    (x : points B S hS (SpacesEtale.underlying B S hS X V).obj) :
+    ∃ (g : G) (w : points B S hS (SpacesEtale.underlying B S hS X Y).obj),
       pointsMap B S hS _
           ((SpacesEtale.toSpaces B S hS X).map (translationPair act φ ψ g)).hom x =
         pointsMap B S hS _
@@ -354,7 +354,7 @@ theorem exists_translation_point (act : G →* Aut Y)
   obtain ⟨g, hg⟩ := hRtr f hf
   have hnat : ∀ χ : V ⟶ Y, ((SpacesEtale.toSpaces B S hS X).map χ).hom.app
         (op (FieldValuedPoint.siteObject B S hS _ p')) p'.value =
-      (SpacesEtale.underlying B S hS X Y).1.map f.op
+      (SpacesEtale.underlying B S hS X Y).obj.map f.op
         (((SpacesEtale.toSpaces B S hS X).map χ).hom.app
           (op (FieldValuedPoint.siteObject B S hS _ p)) p.value) := fun χ => by
     rw [← hval]
@@ -399,13 +399,13 @@ This is what upgrades the fppf-local statement of Tag 071S to the étale-local s
 `CategoryTheory.IsOrbitQuotient` asks for. -/
 theorem translationSieve_mem_of_orbitSieve (act : G →* Aut Y)
     (horb : ∀ {T : (BigFppfOver B S hS)ᵒᵖ}
-      (ξ η : (SpacesEtale.underlying B S hS X Y).1.obj T),
-      Y.1.hom.hom.app T ξ = Y.1.hom.hom.app T η →
+      (ξ η : (SpacesEtale.underlying B S hS X Y).obj.obj T),
+      Y.obj.hom.hom.app T ξ = Y.obj.hom.hom.app T η →
       ∃ R : Sieve T.unop, R ∈ BigFppfOver.topology B S hS T.unop ∧
         ∀ ⦃b : BigFppfOver B S hS⦄ (f : b ⟶ T.unop), R.arrows f →
           ∃ g : G, ((SpacesEtale.toSpaces B S hS X).map (act g).asIso.hom).hom.app (op b)
-              ((SpacesEtale.underlying B S hS X Y).1.map f.op η) =
-            (SpacesEtale.underlying B S hS X Y).1.map f.op ξ)
+              ((SpacesEtale.underlying B S hS X Y).obj.map f.op η) =
+            (SpacesEtale.underlying B S hS X Y).obj.map f.op ξ)
     {V : SpacesEtale B S hS X} (φ ψ : V ⟶ Y) :
     translationSieve act φ ψ ∈ SpacesEtale.topology B S hS X V := by
   classical

@@ -93,9 +93,6 @@ variable (Λ : Type u) [CommRing Λ] (B : BigFppfSite.{u})
   (X : (BigFppfOver B (Spec (CommRingCat.of Λ)) hS)ᵒᵖ ⥤ Type u)
   (hX : IsAlgebraicSpace B (Spec (CommRingCat.of Λ)) hS X)
 
-attribute [-instance] CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
-  CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
-
 attribute [local instance] hasSheafify_addCommGrpCat_topology wEqualsLocallyBijective_topology
 
 /-- The ring of functions on the affine space of a chart is the polynomial algebra it is

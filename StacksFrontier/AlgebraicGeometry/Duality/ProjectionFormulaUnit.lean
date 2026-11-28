@@ -93,9 +93,6 @@ case `H = 𝒪_S`; the dévissage from it needs `H` to be a quotient of a free m
 
 @[expose] public section
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf TopCat.Sheaf
-  AlgebraicGeometry.SheafedSpace.sheaf
-
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
 
 open scoped CategoryTheory.Prod TensorProduct

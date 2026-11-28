@@ -354,33 +354,33 @@ at the generic point of `Z`. -/
 def cycleGroupEquivScheme (h : IsDeltaCompatible D U sX C s₀) (k : ℤ) :
     CycleGroup D sX k ≃+ Stacks.Chow.CycleGroup C s₀ k where
   toFun α :=
-    ⟨schemeCycleOfLocallyFiniteSupport α.1
-      ((mem_cyclesOfDimension_iff_mem_scheme h k α.1).1 α.2).1,
-      ((mem_cyclesOfDimension_iff_mem_scheme h k α.1).1 α.2).2⟩
+    ⟨schemeCycleOfLocallyFiniteSupport α.val
+      ((mem_cyclesOfDimension_iff_mem_scheme h k α.val).1 α.property).1,
+      ((mem_cyclesOfDimension_iff_mem_scheme h k α.val).1 α.property).2⟩
   invFun c :=
-    ⟨fun Z => c.1 (Z.schemeGenericPoint D.site D.base D.base_mem U), by
-      have hc : LocallyFiniteSupport fun x => c.1
+    ⟨fun Z => c.val (Z.schemeGenericPoint D.site D.base D.base_mem U), by
+      have hc : LocallyFiniteSupport fun x => c.val
           (((IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U).symm
             x).schemeGenericPoint D.site D.base D.base_mem U) := by
         rw [algebraicCycle_comp_schemeGenericPoint]
-        exact c.1.locallyFiniteSupport
+        exact c.val.locallyFiniteSupport
       refine (mem_cyclesOfDimension_iff_mem_scheme h k
-        (fun Z => c.1 (Z.schemeGenericPoint D.site D.base D.base_mem U))).2 ⟨hc, ?_⟩
+        (fun Z => c.val (Z.schemeGenericPoint D.site D.base D.base_mem U))).2 ⟨hc, ?_⟩
       have heq : schemeCycleOfLocallyFiniteSupport
-          (fun Z => c.1 (Z.schemeGenericPoint D.site D.base D.base_mem U)) hc = c.1 :=
+          (fun Z => c.val (Z.schemeGenericPoint D.site D.base D.base_mem U)) hc = c.val :=
         Function.locallyFinsuppWithin.ext fun x =>
-          congrFun (algebraicCycle_comp_schemeGenericPoint c.1) x
+          congrFun (algebraicCycle_comp_schemeGenericPoint c.val) x
       rw [heq]
-      exact c.2⟩
+      exact c.property⟩
   left_inv α := by
     apply Subtype.ext
     funext Z
-    change α.1 ((IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U).symm
-      (IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U Z)) = α.1 Z
+    change α.val ((IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U).symm
+      (IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U Z)) = α.val Z
     rw [Equiv.symm_apply_apply]
   right_inv c :=
     Subtype.ext (Function.locallyFinsuppWithin.ext fun x =>
-      congrFun (algebraicCycle_comp_schemeGenericPoint c.1) x)
+      congrFun (algebraicCycle_comp_schemeGenericPoint c.val) x)
   map_add' _ _ := rfl
 
 /-- The coefficient of the image of a cycle at a point of `U` is the coefficient of the cycle
@@ -388,8 +388,8 @@ at the corresponding integral closed subspace of `h_U`. -/
 @[simp]
 theorem cycleGroupEquivScheme_apply (h : IsDeltaCompatible D U sX C s₀) (k : ℤ)
     (α : CycleGroup D sX k) (x : (BigFppfOver.toScheme D.site D.base D.base_mem).obj U) :
-    (cycleGroupEquivScheme sX s₀ h k α).1 x =
-      α.1 ((IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U).symm x) :=
+    (cycleGroupEquivScheme sX s₀ h k α).val x =
+      α.val ((IntegralClosedSubspace.equivSchemePoints D.site D.base D.base_mem U).symm x) :=
   rfl
 
 /-- The coefficient of the inverse image of a cycle on `U` at an integral closed subspace of
@@ -398,8 +398,8 @@ theorem cycleGroupEquivScheme_apply (h : IsDeltaCompatible D U sX C s₀) (k : �
 theorem cycleGroupEquivScheme_symm_apply (h : IsDeltaCompatible D U sX C s₀) (k : ℤ)
     (c : Stacks.Chow.CycleGroup C s₀ k)
     (Z : IntegralClosedSubspace D.site D.base D.base_mem (yoneda.obj U)) :
-    ((cycleGroupEquivScheme sX s₀ h k).symm c).1 Z =
-      c.1 (Z.schemeGenericPoint D.site D.base D.base_mem U) :=
+    ((cycleGroupEquivScheme sX s₀ h k).symm c).val Z =
+      c.val (Z.schemeGenericPoint D.site D.base D.base_mem U) :=
   rfl
 
 end CycleGroup

@@ -56,7 +56,7 @@ universe v u w v' u' w'
 
 section ChainApply
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -102,7 +102,7 @@ theorem pullbackTensorHomEquiv_eq_iff_pairingApp_unit
                           (Stacks.SheafOfModules.Tensor.sheafTensor Y.O))).obj (F, G)) ≫
                       (pushforwardModules f).map h).val),
                 isBilinearPairing_pairingOfTensorHom
-                  (hO := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property) _⟩).1 W a b := by
+                  (hO := (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property) _⟩).val W a b := by
   rw [pullbackTensorHomEquiv_eq_iff_pairingApp f F G N h t, pullbackTensorStep1_apply,
     pullbackTensorStep2_apply]
 

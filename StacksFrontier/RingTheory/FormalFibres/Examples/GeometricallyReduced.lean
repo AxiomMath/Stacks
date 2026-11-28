@@ -76,8 +76,6 @@ section
 
 section
 
-set_option maxRecDepth 4096
-
 public section
 
 open scoped TensorProduct
@@ -141,10 +139,10 @@ private theorem geometricReducedness_of_geometricLocalizations
   let ι := {p : Ideal R // p ∈ minimalPrimes R}
   have : Finite ι := (minimalPrimes.finite_of_isNoetherianRing R).to_subtype
   let : Fintype ι := Fintype.ofFinite ι
-  have : ∀ i : ι, i.1.IsPrime := fun i ↦ Ideal.IsMinimalPrime.isPrime i.2
-  let g : ∀ i : ι, R →ₐ[k] Localization.AtPrime i.1 := fun i ↦ by
-    have : i.1.IsPrime := Ideal.IsMinimalPrime.isPrime i.2
-    exact IsScalarTower.toAlgHom k R (Localization.AtPrime i.1)
+  have : ∀ i : ι, i.val.IsPrime := fun i ↦ Ideal.IsMinimalPrime.isPrime i.property
+  let g : ∀ i : ι, R →ₐ[k] Localization.AtPrime i.val := fun i ↦ by
+    have : i.val.IsPrime := Ideal.IsMinimalPrime.isPrime i.property
+    exact IsScalarTower.toAlgHom k R (Localization.AtPrime i.val)
   have hg : Function.Injective (AlgHom.pi g) := by
     apply (injective_iff_map_eq_zero _).mpr
     intro x hx
@@ -158,16 +156,16 @@ private theorem geometricReducedness_of_geometricLocalizations
       exact (‹p.IsPrime›.mem_or_mem hprod).resolve_left s.property
     simpa [Ideal.sInf_minimalPrimes, Ideal.radical_bot_of_isReduced] using hm
   have : ∀ i : ι,
-      IsReduced (AlgebraicClosure k ⊗[k] Localization.AtPrime i.1) := by
+      IsReduced (AlgebraicClosure k ⊗[k] Localization.AtPrime i.val) := by
     intro i
-    have : i.1.IsPrime := Ideal.IsMinimalPrime.isPrime i.2
-    have : Algebra.IsGeometricallyReduced k (Localization.AtPrime i.1) := h i.1
+    have : i.val.IsPrime := Ideal.IsMinimalPrime.isPrime i.property
+    have : Algebra.IsGeometricallyReduced k (Localization.AtPrime i.val) := h i.val
     exact (Algebra.isGeometricallyReduced_field_iff k _).mp inferInstance
   have hprod : IsReduced
-      (AlgebraicClosure k ⊗[k] (∀ i : ι, Localization.AtPrime i.1)) :=
+      (AlgebraicClosure k ⊗[k] (∀ i : ι, Localization.AtPrime i.val)) :=
     isReduced_of_injective
       (Algebra.TensorProduct.piRight k k (AlgebraicClosure k)
-        (fun i : ι ↦ Localization.AtPrime i.1)) (AlgEquiv.injective _)
+        (fun i : ι ↦ Localization.AtPrime i.val)) (AlgEquiv.injective _)
   have hinj : Function.Injective
       (Algebra.TensorProduct.map (AlgHom.id k (AlgebraicClosure k)) (AlgHom.pi g)) :=
     Module.Flat.lTensor_preserves_injective_linearMap _ hg

@@ -187,7 +187,7 @@ theorem isEffectiveCartierDivisor_centralFibreIdeal [Infinite k] :
   refine Stacks.Divisors.isEffectiveCartierDivisor_of_forall_exists_affineOpen _ fun x => ?_
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem x
   have : Nonempty (U : (cubicSurface k).Opens) := ⟨⟨x, hxU⟩⟩
-  refine ⟨U, U.2, hxU, _, IsRegular.of_ne_zero fun h0 => cubicSurfaceCoordinate_ne_zero k ?_,
+  refine ⟨U, U.property, hxU, _, IsRegular.of_ne_zero fun h0 => cubicSurfaceCoordinate_ne_zero k ?_,
     Stacks.Divisors.ideal_ofIdealTop_span_singleton _ U⟩
   exact map_injective_of_isIntegral (cubicSurface k) (homOfLE le_top)
     (h0.trans (map_zero _).symm)

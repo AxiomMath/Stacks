@@ -60,7 +60,7 @@ def algebraLocalizationAtPrimeBase :
   (IsLocalization.lift (M := (f.base x).asIdeal.primeCompl)
     (S := Localization.AtPrime (f.base x).asIdeal) (g := algebraMap A K)
     (fun y => IsLocalization.map_units K
-      ⟨y.1, Ideal.primeCompl_le_nonZeroDivisors _ y.2⟩)).toAlgebra
+      ⟨y.val, Ideal.primeCompl_le_nonZeroDivisors _ y.property⟩)).toAlgebra
 
 /-- The structure map of `K` over `A` factors through the localization of `A` at the prime
 under `x`. -/

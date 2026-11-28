@@ -159,7 +159,7 @@ theorem etale_of_isKerBaseChange {i : X ⟶ X'} {f : X ⟶ Y} {f' : X' ⟶ Y'} {
   let g : ↥(RingHom.ker (j.app V').hom) →ₗ[Γ(Y', V')] ↥(RingHom.ker (i.app U').hom) :=
     { toFun x := ⟨(f'.appLE V' U' e).hom (x : Γ(Y', V')), by
         rw [RingHom.mem_ker, ← RingHom.comp_apply, hsq, RingHom.comp_apply,
-          RingHom.mem_ker.mp x.2, map_zero]⟩
+          RingHom.mem_ker.mp x.property, map_zero]⟩
       map_add' x y := by ext; simp
       map_smul' r x := Subtype.ext (map_mul (f'.appLE V' U' e).hom r (x : Γ(Y', V'))) }
   have hg : ∀ x, (g x : Γ(X', U')) = (f'.appLE V' U' e).hom (x : Γ(Y', V')) := fun _ => rfl

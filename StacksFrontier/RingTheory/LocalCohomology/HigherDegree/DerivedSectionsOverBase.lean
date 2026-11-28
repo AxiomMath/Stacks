@@ -229,7 +229,7 @@ derived category is `Stacks.LocalCohomology.derivedSectionsOverBase`. -/
 theorem derivedSectionsMinus_obj (f : V ⟶ Spec (.of A))
     (F : SheafOfModules.{u} V.ringCatSheaf) (a : ℤ)
     (hvanish : ∀ n : ℕ, a < (n : ℤ) → IsZero (cohomologyOverBase.{u, u} A f F n)) :
-    (derivedSectionsMinus A f F a hvanish).1 = derivedSectionsOverBase A f F :=
+    (derivedSectionsMinus A f F a hvanish).obj = derivedSectionsOverBase A f F :=
   rfl
 
 end Stacks.LocalCohomology

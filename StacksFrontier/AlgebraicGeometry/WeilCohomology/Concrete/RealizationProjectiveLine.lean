@@ -232,7 +232,7 @@ theorem exists_isInvertible_image_corrFunctor_map_projectiveLineFibrePoint :
       (fibrePointMap hA hB hC x hx n) (pointRestrict_fibrePoint hA hB hC x hx n)), ?_, ?_, ?_⟩
   · funext n
     ext v
-    exact congrArg Subtype.val (fibrePoint_apply_of_mem_ker hA hB hC x hx n v v.2)
+    exact congrArg Subtype.val (fibrePoint_apply_of_mem_ker hA hB hC x hx n v v.property)
   · funext n
     ext v
     rfl

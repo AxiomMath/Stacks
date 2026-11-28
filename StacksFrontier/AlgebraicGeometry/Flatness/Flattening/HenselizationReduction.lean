@@ -201,7 +201,7 @@ private theorem isLocalHom_of_comap_eq {R T' : Type*} (T : Type*) [CommRing R] [
     [CommRing T] [CommRing T'] [Algebra R T] [Algebra R T'] [Algebra T T'] [IsScalarTower R T T']
     [IsLocalRing T'] {q : Ideal T} (hq' : (maximalIdeal T').comap (algebraMap T T') = q)
     (hq : q.comap (algebraMap R T) = maximalIdeal R) : IsLocalHom (algebraMap R T') := by
-  refine ((local_hom_TFAE (algebraMap R T')).out 5 1).mp ?_
+  refine ((local_hom_tfae (algebraMap R T')).out 5 1).mp ?_
   rw [IsScalarTower.algebraMap_eq R T T', ← Ideal.comap_comap, hq', hq]
 
 /-- **The reduction of Stacks 0AT4 to the henselian case.** Let `A → B` be a local homomorphism

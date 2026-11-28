@@ -110,7 +110,7 @@ theorem exists_fin_curveDiagram_of_single {V XV : Scheme.{u}} (pV : XV ⟶ V)
     rw [morphismRestrict_comp]
     exact MorphismProperty.comp_mem _ _ _ this hW
   · rintro ⟨x, hx⟩
-    obtain ⟨y, rfl⟩ := hν's.1 x
+    obtain ⟨y, rfl⟩ := hν's.surj x
     exact ⟨⟨y, hx⟩, Subtype.ext (morphismRestrict_base_coe ν' W ⟨y, hx⟩)⟩
   · exact ⟨fun s => (hWs s).imp fun _ h => h.2⟩
 
@@ -394,7 +394,7 @@ theorem exists_curveDiagram_of_isReduced {X S : Scheme.{u}} (f : X ⟶ S) [IsSep
       (IsPullback.of_hasPullback ν'.left w'.left)).mp hcl', ?_⟩
   · rw [Over.w ν', Over.w qbar', Over.w jY']
   · intro s
-    obtain ⟨z, hz⟩ := hsu'.1 s
+    obtain ⟨z, hz⟩ := hsu'.surj s
     refine ⟨pullback.fst ν'.left w'.left z, ⟨pullback.snd ν'.left w'.left z, ?_⟩, ?_⟩
     · rw [← Scheme.Hom.comp_apply, ← pullback.condition, Scheme.Hom.comp_apply]
     · simpa only [Scheme.Hom.comp_apply] using hz
@@ -444,7 +444,7 @@ theorem exists_curveDiagram_single {X S : Scheme.{u}} (f : X ⟶ S) [IsSeparated
       (IsZariskiLocalAtTarget.restrict (P := @IsClosedImmersion) inferInstance U)
   have hρs : Surjective ρ := by
     refine ⟨fun y => ?_⟩
-    obtain ⟨x', hx'U, hx'⟩ := y.2
+    obtain ⟨x', hx'U, hx'⟩ := y.property
     refine ⟨⟨x', hx'U⟩, U.ι.isOpenEmbedding.injective ?_⟩
     change (ρ ≫ U.ι) ⟨x', hx'U⟩ = U.ι y
     rw [hρ]

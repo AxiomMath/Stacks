@@ -107,7 +107,6 @@ lemma baseRingToSections_eq_appTop :
         ((Scheme.ΓSpecIso Γ(S, ⊤)).inv.hom r))) = g.appTop.hom r
   rw [h1]
   simp
-  rfl
 
 end AlgebraMap
 

@@ -204,7 +204,7 @@ theorem isFiniteLocallyFreeOfRank_familyKernel {T : Over S} [IsAffine T.left]
     Module.IsFiniteLocallyFreeOfRank Γ(T.left, ⊤)
       (Γ(T.left, ⊤) ⊗[Γ(S, ⊤)] Γ(X.left, ⊤) ⧸ familyKernel Z) d := by
   rw [← isFamilyIdeal_map_iff, map_familyKernel]
-  exact (affineFamilyEquiv X d T Z).2
+  exact (affineFamilyEquiv X d T Z).property
 
 /-- The quotient `(Γ(T) ⊗_R A) / K_Z` attached to a family is a finite `Γ(T)`-module. -/
 instance finite_familyKernel {T : Over S} [IsAffine T.left] (Z : HilbertFamily X T d) :
@@ -233,7 +233,7 @@ theorem familyKernel_chartFamily (T : Over S) [IsAffine T.left]
     {t : Fin d → Γ(X.left, ⊤) → Γ(T.left, ⊤)} (ht : IsChartFunction Γ(S, ⊤) w t) :
     familyKernel (chartFamily X w T ht) = chartIdeal Γ(S, ⊤) w t := by
   rw [familyKernel, chartFamily]
-  change Ideal.comap _ ((affineFamilyEquiv X d T) ((affineFamilyEquiv X d T).symm _)).1 = _
+  change Ideal.comap _ ((affineFamilyEquiv X d T) ((affineFamilyEquiv X d T).symm _)).val = _
   rw [Equiv.apply_symm_apply]
   exact Ideal.comap_map_of_bijective _ (tensorHom_bijective X T)
 

@@ -215,7 +215,7 @@ theorem exists_mul_sub_mem_maximalIdeal (r : affineBlowupBaseCompletion I f Q) :
         maximalIdeal (affineBlowupBaseCompletion I f Q) := by
   obtain ⟨y, hy⟩ := exists_sub_mem_map_baseCompletion I f Q r
   obtain ⟨a, t, rfl⟩ := IsLocalization.exists_mk'_eq (Q.under A).primeCompl y
-  refine ⟨a, t, t.2, ?_⟩
+  refine ⟨a, t, t.property, ?_⟩
   have hle : (I.map (algebraMap A (Localization.AtPrime (Q.under A)))).map
       (algebraMap _ (affineBlowupBaseCompletion I f Q)) ≤
         maximalIdeal (affineBlowupBaseCompletion I f Q) := by
@@ -480,9 +480,9 @@ theorem map_le_maximalIdeal_of_isPrime [IsNoetherianRing A]
     (Algebra.FiniteType.isNoetherianRing A (affineBlowup I f))
   have := AdicCompletion.isAdicComplete_self _
     (Ideal.fg_of_isNoetherianRing (I.map (algebraMap A (Localization.AtPrime Q))))
-  have hjac := IsAdicComplete.le_jacobson_bot ((I.map (algebraMap A (Localization.AtPrime Q))).map
+  have hjac := (IsAdicComplete.le_jacobson ((I.map (algebraMap A (Localization.AtPrime Q))).map
     (algebraMap _ (AdicCompletion (I.map (algebraMap A (Localization.AtPrime Q)))
-      (Localization.AtPrime Q))))
+      (Localization.AtPrime Q))))).trans_eq Ideal.jacobson_bot.symm
   obtain ⟨M, hM, -⟩ := Ideal.exists_le_maximal p' (Ideal.IsPrime.ne_top ‹_›)
   have h1 : (1 : AdicCompletion (I.map (algebraMap A (Localization.AtPrime Q)))
       (Localization.AtPrime Q)) ∈ (⊥ : Ideal _).jacobson := by

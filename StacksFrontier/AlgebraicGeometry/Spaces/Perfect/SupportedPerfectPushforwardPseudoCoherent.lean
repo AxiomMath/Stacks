@@ -42,13 +42,20 @@ is `AlgebraicGeometry.Space.isPseudoCoherent_derivedModulePushforward_of_noether
   which is proper over `Y`, through the module `𝒪_W = 𝒪_X / 𝓘_W`.
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalence_functor_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -140,53 +147,55 @@ theorem isPseudoCoherent_derivedModulePushforward_of_specBase
     {X : AlgebraicSpaces B (Spec (.of A)) hA} (f : X ⟶ schemeSpace (Over.mk (𝟙 (B.obj hA))))
     (hf : IsFinitePresentation B (Spec (.of A)) hA f.hom)
     (hfl : IsFlat B (Spec (.of A)) hA f.hom)
-    (F : Modules.{u, u} B (Spec (.of A)) hA X.1 X.2) (hF : F.IsFinitePresentation)
-    (hsupp : HasProperSupport B (Spec (.of A)) hA X.2 (schemeSpace (Over.mk (𝟙 (B.obj hA)))).2
+    (F : Modules.{u, u} B (Spec (.of A)) hA X.obj X.property) (hF : F.IsFinitePresentation)
+    (hsupp : HasProperSupport B (Spec (.of A)) hA X.property
+        (schemeSpace (Over.mk (𝟙 (B.obj hA)))).property
       f.hom (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B _ hA hf.1)
       ((SheafOfModules.toSheaf _).obj F))
-    (P : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X.1 X.2))
-    (hP : (smallEtaleRingedSite B (Spec (.of A)) hA X.1 X.2).IsPerfect P)
-    (hPs : CohomologySupportedOn B (Spec (.of A)) hA X.1 X.2
-      (supportOfSheaf B (Spec (.of A)) hA X.1 ((SheafOfModules.toSheaf _).obj F)) P) :
-    (smallEtaleRingedSite B (Spec (.of A)) hA (schemeSpace (Over.mk (𝟙 (B.obj hA)))).1
-        (schemeSpace (Over.mk (𝟙 (B.obj hA)))).2).IsPseudoCoherent
+    (P : DerivedCategory (Modules.{u, u} B (Spec (.of A)) hA X.obj X.property))
+    (hP : (smallEtaleRingedSite B (Spec (.of A)) hA X.obj X.property).IsPerfect P)
+    (hPs : CohomologySupportedOn B (Spec (.of A)) hA X.obj X.property
+      (supportOfSheaf B (Spec (.of A)) hA X.obj ((SheafOfModules.toSheaf _).obj F)) P) :
+    (smallEtaleRingedSite B (Spec (.of A)) hA (schemeSpace (Over.mk (𝟙 (B.obj hA)))).obj
+        (schemeSpace (Over.mk (𝟙 (B.obj hA)))).property).IsPseudoCoherent
       ((derivedModulePushforward B (Spec (.of A)) hA f).obj P) := by
   obtain ⟨A₀, _, _, _, hA₀, g, hg, Y₀, y, X₀, f₀, hf₀, F₀, a, hY₀a, hY₀N, hfl₀, hF₀fp, hF₀q, -,
-    hF₀supp, hpb, ⟨eF⟩⟩ := exists_flatNoetherianProductModel B X.2 f.hom hf hfl F hF hsupp
+    hF₀supp, hpb, ⟨eF⟩⟩ := exists_flatNoetherianProductModel B X.property f.hom hf hfl F hF hsupp
   let bh := relocalizeBaseHom B hA hA₀ g
   let y₁ := bh ≫ schemeSpaceMap y
   have hst : relocalizeHom B hA hA₀ g f ≫ bh =
-      ObjectProperty.homMk (OverShriek.viewStructureMap g X.1) :=
-    ObjectProperty.hom_ext _ (relocalizeHom_comp_relocalizeBaseHom B hA hA₀ g X.2 f)
+      ObjectProperty.homMk (OverShriek.viewStructureMap g X.obj) :=
+    ObjectProperty.hom_ext _ (relocalizeHom_comp_relocalizeBaseHom B hA hA₀ g X.property f)
   have hsq₀ : IsPullback (𝟙 _) (relocalizeHom B hA hA₀ g f)
-      (ObjectProperty.homMk (OverShriek.viewStructureMap g X.1)) bh :=
+      (ObjectProperty.homMk (OverShriek.viewStructureMap g X.obj)) bh :=
     IsPullback.of_horiz_isIso ⟨by rw [Category.id_comp, hst]⟩
   have sq₁ : IsPullback a (relocalizeHom B hA hA₀ g f) f₀ y₁ := by
     simpa only [Category.id_comp] using hsq₀.paste_horiz hpb
   have : IsAffine ((BigFppfOver.toScheme B (Spec (.of A₀)) hA₀).obj (Over.mk g)) :=
     inferInstanceAs (IsAffine (Spec (.of A)))
   have hY₁ : IsAffineSpace B (Spec (.of A₀)) hA₀
-      (relocalizeSpace B hA hA₀ g (schemeSpace (Over.mk (𝟙 (B.obj hA))))).1 :=
+      (relocalizeSpace B hA hA₀ g (schemeSpace (Over.mk (𝟙 (B.obj hA))))).obj :=
     (isAffineSpace_yoneda B _ hA₀ (Over.mk g) inferInstance).of_iso
       ((ObjectProperty.ι _).mapIso (asIso bh).symm)
-  have hY₀ : IsAffineSpace B (Spec (.of A₀)) hA₀ (schemeSpace Y₀).1 :=
+  have hY₀ : IsAffineSpace B (Spec (.of A₀)) hA₀ (schemeSpace Y₀).obj :=
     isAffineSpace_yoneda B _ hA₀ Y₀ hY₀a
   obtain ⟨hcl₀, hp₀⟩ := hF₀supp
   have hF₀ft := isFiniteTypeOnSite_of_isFinitePresentation F₀ hF₀fp
   -- the relocalization of `P` is supported on the inverse image of the support of `F₀`
-  have hρP : CohomologySupportedOn B _ hA₀ _ (relocalizeSpace B hA hA₀ g X).2
-      (pointsMap B _ hA₀ (relocalizeSpace B hA hA₀ g X).1 a.hom ⁻¹'
-        supportOfSheaf B _ hA₀ X₀.1 ((SheafOfModules.toSheaf _).obj F₀))
-      ((relocalizeDerivedFunctor B hA hA₀ g X.1 X.2).obj P) := by
+  have hρP : CohomologySupportedOn B _ hA₀ _ (relocalizeSpace B hA hA₀ g X).property
+      (pointsMap B _ hA₀ (relocalizeSpace B hA hA₀ g X).obj a.hom ⁻¹'
+        supportOfSheaf B _ hA₀ X₀.obj ((SheafOfModules.toSheaf _).obj F₀))
+      ((relocalizeDerivedFunctor B hA hA₀ g X.obj X.property).obj P) := by
     intro i
-    refine ((cohomologySupportedOn_relocalizeDerivedFunctor_obj B hA hA₀ g X.1 X.2 _ P hPs) i).trans
+    refine ((cohomologySupportedOn_relocalizeDerivedFunctor_obj B hA hA₀ g X.obj X.property _ P
+        hPs) i).trans
       (le_of_eq ?_)
     rw [← supportOfSheaf_relocalizeModulesEquivalence_functor_obj,
       supportOfSheaf_eq_of_iso B _ hA₀ (relocalizeSpace B hA hA₀ g X) eF,
       supportOfSheaf_modulePullback_eq B _ hA₀ a F₀ hF₀q hF₀ft]
   have hpc := isPseudoCoherent_derivedModulePushforward_of_noetherianModel hY₀N hY₀ hY₁ f₀ hf₀
     hfl₀ _ hcl₀ hp₀ y₁ (relocalizeHom B hA hA₀ g f) a sq₁ _
-    (isPerfect_relocalizeDerivedFunctor_obj B hA hA₀ g X.1 X.2 P hP) hρP
+    (isPerfect_relocalizeDerivedFunctor_obj B hA hA₀ g X.obj X.property P hP) hρP
   -- back to `Spec A`
   have h₁ := (smallEtaleRingedSite B _ hA₀ _ _).isPseudoCoherentObject.prop_of_iso
     (relocalizeDerivedPushforwardObjIso B hA hA₀ g f P).symm hpc
@@ -209,16 +218,16 @@ presentation, `ℱ` an `𝒪_X`-module of finite presentation with support prope
 theorem isPseudoCoherent_derivedModulePushforward_of_schemeBase (g : B.obj hA ⟶ B.obj hS)
     {X : AlgebraicSpaces B S hS} (f : X ⟶ schemeSpace (Over.mk g))
     (hf : IsFinitePresentation B S hS f.hom) (hfl : IsFlat B S hS f.hom)
-    (F : Modules.{u, u} B S hS X.1 X.2) (hF : F.IsFinitePresentation)
-    (hsupp : HasProperSupport B S hS X.2 (schemeSpace (Over.mk g)).2 f.hom
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsFinitePresentation)
+    (hsupp : HasProperSupport B S hS X.property (schemeSpace (Over.mk g)).property f.hom
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1)
       ((SheafOfModules.toSheaf _).obj F))
-    (P : DerivedCategory (Modules.{u, u} B S hS X.1 X.2))
-    (hP : (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect P)
-    (hPs : CohomologySupportedOn B S hS X.1 X.2
-      (supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj F)) P) :
-    (smallEtaleRingedSite B S hS (schemeSpace (Over.mk g)).1
-        (schemeSpace (Over.mk g)).2).IsPseudoCoherent
+    (P : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
+    (hP : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect P)
+    (hPs : CohomologySupportedOn B S hS X.obj X.property
+      (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F)) P) :
+    (smallEtaleRingedSite B S hS (schemeSpace (Over.mk g)).obj
+        (schemeSpace (Over.mk g)).property).IsPseudoCoherent
       ((derivedModulePushforward B S hS f).obj P) := by
   obtain ⟨XT, e, he⟩ := exists_relocalizeSpace_iso B hA hS g X f
   have hft := isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1
@@ -230,7 +239,7 @@ theorem isPseudoCoherent_derivedModulePushforward_of_schemeBase (g : B.obj hA �
   have : IsIso bh.hom := (inferInstance : IsIso ((ObjectProperty.ι _).map bh))
   have sq : IsPullback e.hom (relocalizeHom B hA hS g fT) f bh :=
     IsPullback.of_horiz_isIso ⟨he⟩
-  let E := relocalizeModulesEquivalence B hA hS g XT.1 XT.2
+  let E := relocalizeModulesEquivalence B hA hS g XT.obj XT.property
   -- the module on `X_T`
   let F' := (modulePullback B S hS e.hom).obj F
   have hFq := isQuasicoherentOnSite_of_isFinitePresentation F hF
@@ -238,30 +247,30 @@ theorem isPseudoCoherent_derivedModulePushforward_of_schemeBase (g : B.obj hA �
   have hF'fp : F'.IsFinitePresentation := isFinitePresentation_modulePullback e.hom F hF
   let FT := E.inverse.obj F'
   have hFTfp : FT.IsFinitePresentation :=
-    isFinitePresentation_relocalizeModulesEquivalence_inverse B hA hS g XT.1 XT.2 _ hF'fp
+    isFinitePresentation_relocalizeModulesEquivalence_inverse B hA hS g XT.obj XT.property _ hF'fp
   have hlftrel : IsLocallyOfFiniteType B S hS (relocalizeHom B hA hS g fT).hom :=
     (isLocallyOfFiniteType_relocalize_iff B _ hA S hS g fT.hom).2 hftT
-  have hF'supp : HasProperSupport B S hS (relocalizeSpace B hA hS g XT).2
-      (relocalizeSpace B hA hS g (schemeSpace (Over.mk (𝟙 (B.obj hA))))).2
+  have hF'supp : HasProperSupport B S hS (relocalizeSpace B hA hS g XT).property
+      (relocalizeSpace B hA hS g (schemeSpace (Over.mk (𝟙 (B.obj hA))))).property
       (relocalizeHom B hA hS g fT).hom hlftrel ((SheafOfModules.toSheaf _).obj F') :=
     ⟨isClosed_supportOfSheaf_modulePullback B S hS e.hom F hFft,
       isProperOver_supportOfSheaf_modulePullback B S hS sq hft F hFq hFft hsupp.2⟩
-  have hFTsupp : HasProperSupport B _ hA XT.2 (schemeSpace (Over.mk (𝟙 (B.obj hA)))).2 fT.hom
-      hftT ((SheafOfModules.toSheaf _).obj FT) :=
-    (hasProperSupport_relocalizeModulesEquivalence_inverse_iff B hA hS g XT.2
-      (schemeSpace (Over.mk (𝟙 (B.obj hA)))).2 fT.hom hftT F').2 hF'supp
+  have hFTsupp : HasProperSupport B _ hA XT.property (schemeSpace (Over.mk (𝟙 (B.obj hA)))).property
+      fT.hom hftT ((SheafOfModules.toSheaf _).obj FT) :=
+    (hasProperSupport_relocalizeModulesEquivalence_inverse_iff B hA hS g XT.property
+      (schemeSpace (Over.mk (𝟙 (B.obj hA)))).property fT.hom hftT F').2 hF'supp
   -- the perfect object on `X_T`
-  let PT := (relocalizeInverse B hA hS g XT.1 XT.2).obj
+  let PT := (relocalizeInverse B hA hS g XT.obj XT.property).obj
     ((smallEtaleDerivedModulePullback B S hS e.hom).obj P)
-  have hPT : (smallEtaleRingedSite B _ hA XT.1 XT.2).IsPerfect PT :=
-    isPerfect_relocalizeModulesEquivalence_inverse_mapDerivedCategory_obj B hA hS g XT.1 XT.2 _
-      (isPerfect_smallEtaleDerivedModulePullback e.hom P hP)
-  have hPTs : CohomologySupportedOn B _ hA XT.1 XT.2
-      (supportOfSheaf B _ hA XT.1 ((SheafOfModules.toSheaf _).obj FT)) PT := by
+  have hPT : (smallEtaleRingedSite B _ hA XT.obj XT.property).IsPerfect PT :=
+    isPerfect_relocalizeModulesEquivalence_inverse_mapDerivedCategory_obj B hA hS g XT.obj
+      XT.property _ (isPerfect_smallEtaleDerivedModulePullback e.hom P hP)
+  have hPTs : CohomologySupportedOn B _ hA XT.obj XT.property
+      (supportOfSheaf B _ hA XT.obj ((SheafOfModules.toSheaf _).obj FT)) PT := by
     have h₀ := cohomologySupportedOn_smallEtaleDerivedModulePullback e.hom P hPs
     rw [← supportOfSheaf_modulePullback_eq B S hS e.hom F hFq hFft] at h₀
-    have h₁ := cohomologySupportedOn_relocalizeInverse_obj B hA hS g XT.1 XT.2 _ _ h₀
-    rwa [← supportOfSheaf_relocalize B hA hS g XT.2] at h₁
+    have h₁ := cohomologySupportedOn_relocalizeInverse_obj B hA hS g XT.obj XT.property _ _ h₀
+    rwa [← supportOfSheaf_relocalize B hA hS g XT.property] at h₁
   have hT := isPseudoCoherent_derivedModulePushforward_of_specBase fT hfT hflT FT hFTfp hFTsupp
     PT hPT hPTs
   -- back to `S`
@@ -269,7 +278,7 @@ theorem isPseudoCoherent_derivedModulePushforward_of_schemeBase (g : B.obj hA �
   have h₁ := (smallEtaleRingedSite B S hS _ _).isPseudoCoherentObject.prop_of_iso
     (relocalizeDerivedPushforwardObjIso B hA hS g fT PT ≪≫
       (derivedModulePushforward B S hS (relocalizeHom B hA hS g fT)).mapIso
-        ((relocalizeInverseEquivalence B hA hS g XT.1 XT.2).counitIso.app _)) hρ
+        ((relocalizeInverseEquivalence B hA hS g XT.obj XT.property).counitIso.app _)) hρ
   have hiso := isIso_smallEtaleDerivedBaseChangeMap_of_isEtale B S hS f bh
     (relocalizeHom B hA hS g fT) e.hom sq (isEtale_of_isIso B S hS bh.hom)
     (Functor.relativelyRepresentable.of_isIso yoneda bh.hom) P
@@ -290,16 +299,16 @@ and let `P` be a perfect object of `D(𝒪_X)` whose cohomology sheaves are supp
 support of `ℱ`. Then `Rf_*P` is pseudo-coherent. -/
 theorem isPseudoCoherent_derivedModulePushforward_of_isAffineSpace {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom) (hfl : IsFlat B S hS f.hom)
-    (hY : IsAffineSpace B S hS Y.1)
-    (F : Modules.{u, u} B S hS X.1 X.2) (hF : F.IsFinitePresentation)
-    (hsupp : HasProperSupport B S hS X.2 Y.2 f.hom
+    (hY : IsAffineSpace B S hS Y.obj)
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsFinitePresentation)
+    (hsupp : HasProperSupport B S hS X.property Y.property f.hom
       (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1)
       ((SheafOfModules.toSheaf _).obj F))
-    (P : DerivedCategory (Modules.{u, u} B S hS X.1 X.2))
-    (hP : (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect P)
-    (hPs : CohomologySupportedOn B S hS X.1 X.2
-      (supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj F)) P) :
-    (smallEtaleRingedSite B S hS Y.1 Y.2).IsPseudoCoherent
+    (P : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
+    (hP : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect P)
+    (hPs : CohomologySupportedOn B S hS X.obj X.property
+      (supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F)) P) :
+    (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent
       ((derivedModulePushforward B S hS f).obj P) := by
   obtain ⟨V, hV, ⟨i⟩⟩ := hY
   let W := (BigFppfOver.toScheme B S hS).obj V
@@ -322,13 +331,13 @@ theorem isPseudoCoherent_derivedModulePushforward_of_isAffineSpace {X Y : Algebr
   have hFq := isQuasicoherentOnSite_of_isFinitePresentation F hF
   have hFft := isFiniteTypeOnSite_of_isFinitePresentation F hF
   let F' := (modulePullback B S hS (𝟙 X)).obj F
-  have hsuppF' : supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj F') =
-      supportOfSheaf B S hS X.1 ((SheafOfModules.toSheaf _).obj F) := by
+  have hsuppF' : supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F') =
+      supportOfSheaf B S hS X.obj ((SheafOfModules.toSheaf _).obj F) := by
     rw [supportOfSheaf_modulePullback_eq B S hS (𝟙 X) F hFq hFft]
-    change pointsMap B S hS X.1 (𝟙 X.1) ⁻¹' _ = _
+    change pointsMap B S hS X.obj (𝟙 X.obj) ⁻¹' _ = _
     rw [pointsMap_id, Set.preimage_id]
-  have hsupp' : HasProperSupport B S hS X.2 (schemeSpace (Over.mk g)).2 (f ≫ j.inv).hom
-      (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf'.1)
+  have hsupp' : HasProperSupport B S hS X.property (schemeSpace (Over.mk g)).property
+      (f ≫ j.inv).hom (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf'.1)
       ((SheafOfModules.toSheaf _).obj F') :=
     ⟨isClosed_supportOfSheaf_modulePullback B S hS (𝟙 X) F hFft,
       isProperOver_supportOfSheaf_modulePullback B S hS sq hft F hFq hFft hsupp.2⟩
@@ -351,31 +360,33 @@ that `W ⟶ Y` is proper, and let `P` be a perfect object of `D(𝒪_X)` support
 `Rf_*P` is pseudo-coherent. -/
 theorem isPseudoCoherent_derivedModulePushforward_of_isProper_closedSubspace
     {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsFinitePresentation B S hS f.hom)
-    (hfl : IsFlat B S hS f.hom) (hY : IsAffineSpace B S hS Y.1)
-    (W : ClosedSubspaces B S hS X.1) (hW : IsFinitePresentation B S hS W.1.ι)
-    (hWp : IsProper B S hS (W.1.ι ≫ f.hom))
-    (P : DerivedCategory (Modules.{u, u} B S hS X.1 X.2))
-    (hP : (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect P)
-    (hPs : CohomologySupportedOn B S hS X.1 X.2
-      (Set.range (pointsMap B S hS W.1.toFunctor W.1.ι)) P) :
-    (smallEtaleRingedSite B S hS Y.1 Y.2).IsPseudoCoherent
+    (hfl : IsFlat B S hS f.hom) (hY : IsAffineSpace B S hS Y.obj)
+    (W : ClosedSubspaces B S hS X.obj) (hW : IsFinitePresentation B S hS W.val.ι)
+    (hWp : IsProper B S hS (W.val.ι ≫ f.hom))
+    (P : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
+    (hP : (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect P)
+    (hPs : CohomologySupportedOn B S hS X.obj X.property
+      (Set.range (pointsMap B S hS W.val.toFunctor W.val.ι)) P) :
+    (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent
       ((derivedModulePushforward B S hS f).obj P) := by
   have hft := isLocallyOfFiniteType_of_isLocallyOfFinitePresentation B S hS hf.1
   -- the module `𝒪_W = 𝒪_X / 𝓘_W`
-  let F : Modules.{u, u} B S hS X.1 X.2 := cokernel (definingIdealSheaf B S hS X W).ι
+  let F : Modules.{u, u} B S hS X.obj X.property := cokernel (definingIdealSheaf B S hS X W).ι
   have hI : SheafOfModules.IsFiniteTypeOnSite (definingIdealSheaf B S hS X W).toSheafOfModules :=
     kernelIdealSheaf_eq_definingIdealSheaf B S hS X W ▸
       isFiniteTypeOnSite_kernelIdealSheaf_of_isFinitePresentation B S hS
-        (subspaceInclusion B S hS X W) W.2.2 hW
+        (subspaceInclusion B S hS X W) W.property.2 hW
   have hF : F.IsFinitePresentation :=
     SheafOfModules.isFinitePresentation_of_isFinitePresentationOnSite' F
       (isFinitePresentationOnSite_cokernel_definingIdealSheaf B S hS X W hI)
   have hsuppF := supportOfSheaf_cokernel_definingIdealSheaf B S hS X W
-  have hcl := isClosed_range_pointsMap_of_isClosedImmersion B S hS X.2 W.1.ι W.2.2
-  have hsupp : HasProperSupport B S hS X.2 Y.2 f.hom hft ((SheafOfModules.toSheaf _).obj F) :=
-    (congrArg (fun T => ∃ hT : IsClosed T, IsProperOver B S hS X.2 Y.2 f.hom hft T hT)
-      hsuppF).mpr ⟨hcl, (isProper_reducedClosedSubspace_iff_exists B S hS X.2 Y.2 f.hom hft _
-        hcl).2 ⟨W.1, W.2, rfl, hWp⟩⟩
+  have hcl := isClosed_range_pointsMap_of_isClosedImmersion B S hS X.property W.val.ι W.property.2
+  have hsupp :
+      HasProperSupport B S hS X.property Y.property f.hom hft ((SheafOfModules.toSheaf _).obj F) :=
+    (congrArg (fun T => ∃ hT : IsClosed T, IsProperOver B S hS X.property Y.property f.hom hft T hT)
+      hsuppF).mpr ⟨hcl,
+          (isProper_reducedClosedSubspace_iff_exists B S hS X.property Y.property f.hom hft _
+        hcl).2 ⟨W.val, W.property, rfl, hWp⟩⟩
   exact isPseudoCoherent_derivedModulePushforward_of_isAffineSpace f hf hfl hY F hF hsupp P hP
     (hsuppF ▸ hPs)
 

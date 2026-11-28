@@ -34,7 +34,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale
 import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.AlgebraicGeometry.Normalization
 import Mathlib.AlgebraicGeometry.OpenImmersion
-import Mathlib.AlgebraicGeometry.OrderOfVanishing
+import Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic
+import Mathlib.AlgebraicGeometry.OrderOfVanishing.DVR
 import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 import Mathlib.AlgebraicGeometry.Properties

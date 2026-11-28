@@ -70,6 +70,8 @@ forgetful functor of `CommRingCat`; that instance is available on this site.
 * [Stacks Project, Tag 0EN8](https://stacks.math.columbia.edu/tag/0EN8)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_commRingCat
+
 @[expose] public section
 
 open CategoryTheory Opposite
@@ -222,13 +224,13 @@ sections of the structure sheaves, and this turns it into invertibility in the s
 meromorphic functions. -/
 theorem isUnit_chartMeromorphicFunctionPullback {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : PullbacksMeromorphicSections B S hS f.hom)
-    (d : ChartDiagram B S hS X.1 Y.1 f.hom)
-    (b : (structurePresheaf B S hS Y.1).obj (op d.V))
-    (hb : IsRegularSection B S hS Y.1 d.V b) :
+    (d : ChartDiagram B S hS X.obj Y.obj f.hom)
+    (b : (structurePresheaf B S hS Y.obj).obj (op d.V))
+    (hb : IsRegularSection B S hS Y.obj d.V b) :
     IsUnit (chartMeromorphicFunctionPullback B S hS f hf d
-      (((toMeromorphicFunctionSheaf B S hS Y.1 Y.2).hom.app (op d.V)).hom b)) := by
+      (((toMeromorphicFunctionSheaf B S hS Y.obj Y.property).hom.app (op d.V)).hom b)) := by
   rw [chartMeromorphicFunctionPullback_toMeromorphicFunctionSheaf]
-  exact isUnit_toMeromorphicFunctionSheaf B S hS X.1 X.2 d.U _ (hf d b hb)
+  exact isUnit_toMeromorphicFunctionSheaf B S hS X.obj X.property d.U _ (hf d b hb)
 
 end AlgebraicGeometry.Space
 

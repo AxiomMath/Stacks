@@ -163,14 +163,14 @@ theorem exists_affineOpen_ideal_mul_eq_span (I J : X.IdealSheafData)
     AlgebraicGeometry.exists_basicOpen_le_affine_inter hU hV x ⟨hxU, hxV⟩
   let U' : X.affineOpens := ⟨U, hU⟩
   let V' : X.affineOpens := ⟨V, hV⟩
-  let a' : Γ(X, U'.1) := a
-  let b' : Γ(X, V'.1) := b
+  let a' : Γ(X, U'.val) := a
+  let b' : Γ(X, V'.val) := b
   let W : X.affineOpens := X.affineBasicOpen a'
   have hWU : W ≤ U' := X.affineBasicOpen_le a'
-  have hWV : W.1 ≤ V'.1 := hab.trans_le (X.affineBasicOpen_le b')
-  let fW : Γ(X, W.1) := (X.presheaf.map (homOfLE hWU).op).hom f
-  let gW : Γ(X, W.1) := (X.presheaf.map (homOfLE hWV).op).hom g
-  refine ⟨W.1, W.2, hxW, fW * gW,
+  have hWV : W.val ≤ V'.val := hab.trans_le (X.affineBasicOpen_le b')
+  let fW : Γ(X, W.val) := (X.presheaf.map (homOfLE hWU).op).hom f
+  let gW : Γ(X, W.val) := (X.presheaf.map (homOfLE hWV).op).hom g
+  refine ⟨W.val, W.property, hxW, fW * gW,
     (isRegular_res_of_eq_basicOpen hWU a' f rfl hf).mul
       (isRegular_res_of_eq_basicOpen hWV b' g hab hg), ?_⟩
   change I.ideal W * J.ideal W = _

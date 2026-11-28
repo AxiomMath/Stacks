@@ -51,7 +51,7 @@ def RegularDescentTraceFormula {k : Type u} [Field k] [Fintype k] {Z : Scheme.{u
     (m : ℕ) (hcard' : Fintype.card k' = p ^ (q * m)),
     ∃ (hs : ∀ s : rationalPoints (pullback.snd fZ (specAlgebraMap k k')),
         StacksDraft.Perfect.IsPerfect (DerivedCategory.Q.obj
-          (rationalPointStalkComplex.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ M)) H) kbar s.1
+          (rationalPointStalkComplex.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ M)) H) kbar s.val
             (baseChangeSingle (MonoidAlgebra (ZMod (ℓ ^ M)) H) fZ k'
               (C.descentSheaf.{u, 0, 0, 0} (MonoidAlgebra (ZMod (ℓ ^ M)) H)
                 (ULift.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) H)) (groupRingRightAction ℓ M H))))))
@@ -71,7 +71,7 @@ def RegularDescentTraceFormula {k : Type u} [Field k] [Fintype k] {Z : Scheme.{u
         ∑ᶠ s : rationalPoints (pullback.snd fZ (specAlgebraMap k k')),
           perfectDerivedTrace (MonoidAlgebra (ZMod (ℓ ^ M)) H) ⟨_, hs s⟩ (DerivedCategory.Q.map
             (rationalPointStalkFrobenius.{u, 0} (MonoidAlgebra (ZMod (ℓ ^ M)) H) kbar p (q * m)
-              hcard' s.1
+              hcard' s.val
               (baseChangeSingle (MonoidAlgebra (ZMod (ℓ ^ M)) H) fZ k'
                 (C.descentSheaf.{u, 0, 0, 0} (MonoidAlgebra (ZMod (ℓ ^ M)) H)
                   (ULift.{u + 1} (MonoidAlgebra (ZMod (ℓ ^ M)) H)) (groupRingRightAction ℓ M H)))))
@@ -82,9 +82,9 @@ theorem sum_closedPointsDegreeLE_ite_dvd {k : Type u} [Field k] [Finite k] {Z : 
     (fZ : Z ⟶ Spec (.of k)) [LocallyOfFiniteType fZ] [QuasiCompact fZ] {A : Type*}
     [AddCommMonoid A] (G : closedPoints Z → A) {m N : ℕ} (hm : 0 < m) (hmN : m ≤ N) :
     ∑ x ∈ closedPointsDegreeLE fZ N,
-        (if residueDegree fZ x.1 ∣ m then residueDegree fZ x.1 • G x else 0) =
-      ∑ x ∈ (closedPointsDegreeLE fZ m).filter (fun x => residueDegree fZ x.1 ∣ m),
-        residueDegree fZ x.1 • G x := by
+        (if residueDegree fZ x.val ∣ m then residueDegree fZ x.val • G x else 0) =
+      ∑ x ∈ (closedPointsDegreeLE fZ m).filter (fun x => residueDegree fZ x.val ∣ m),
+        residueDegree fZ x.val • G x := by
   classical
   rw [← Finset.sum_filter]
   congr 1
@@ -160,11 +160,11 @@ theorem compactSupportCharSeriesInverts_of_galoisCovering (hΛ : ((Nat.card Λ :
       (_ : TraceDetectionHypothesis (functorRep Φ eO b) N) (gP : closedPoints Z.obj → R),
       (∀ m, 0 < m → m ≤ N → ∃ h : Q ⟶ Q, (∀ i, (h.f i).hom = (g.f i).hom ^ m) ∧
         alternatingTrace R Q hQ h = ∑ x ∈ closedPointsDegreeLE fZ N,
-          if residueDegree fZ x.1 ∣ m then
-            residueDegree fZ x.1 • Stacks.CharSeriesTraceDetection.q R
-              (gP x ^ (m / residueDegree fZ x.1)) else 0) ∧
+          if residueDegree fZ x.val ∣ m then
+            residueDegree fZ x.val • Stacks.CharSeriesTraceDetection.q R
+              (gP x ^ (m / residueDegree fZ x.val)) else 0) ∧
       ∀ x ∈ closedPointsDegreeLE fZ N, finiteProjectiveLocalCharSeries B Z Λ FZ fZ hfin hproj x =
-        (1 - (PowerSeries.X : PowerSeries Λ) ^ residueDegree fZ x.1 •
+        (1 - (PowerSeries.X : PowerSeries Λ) ^ residueDegree fZ x.val •
           (functorRep Φ eO b (gP x)).map (PowerSeries.C (R := Λ))).det := by
     intro N
     set M := a + Nat.log ℓ N with hM
@@ -226,8 +226,8 @@ theorem compactSupportCharSeriesInverts_of_galoisCovering (hΛ : ((Nat.card Λ :
     let eO := groupRingRankOneEquiv ℓ M H
     let b := twistBasis ℓ M H Λ E ρ bE
     let gP : closedPoints Z.obj → R := fun x =>
-      have := finite_residueField fZ x.1 x.2
-      τ (C.pointElement (lift x.1) (hlift x.1) (frobeniusPointHom Z.obj x.1))
+      have := finite_residueField fZ x.val x.property
+      τ (C.pointElement (lift x.val) (hlift x.val) (frobeniusPointHom Z.obj x.val))
     refine ⟨R, inferInstance, Ψ, inferInstance, O, eO, r, b, Q, hQ, g, e, he,
       traceDetectionHypothesis_zmod_monoidAlgebra ℓ M a N (functorRep Ψ eO b) hℓa hM.le, gP,
       fun m hm hmN => ?_, fun x _ => ?_⟩
@@ -244,13 +244,13 @@ theorem compactSupportCharSeriesInverts_of_galoisCovering (hΛ : ((Nat.card Λ :
       rw [alternatingTrace_endPow_eq_perfectDerivedTrace hQ g ⟨_, hperf⟩ _ eM heR m, htr,
         sum_closedPointsDegreeLE_ite_dvd fZ _ hm hmN]
       refine Finset.sum_congr rfl fun x _ => ?_
-      have := finite_residueField fZ x.1 x.2
-      rw [descentSheafLocalValue, dite_eq_left ‹Finite (Z.obj.residueField x.1)›]
+      have := finite_residueField fZ x.val x.property
+      rw [descentSheafLocalValue, dite_eq_left ‹Finite (Z.obj.residueField x.val)›]
       congr 2
       simp only [gP, τ]
       rw [MonoidAlgebra.single_pow, one_pow, inv_pow]
     · exact finiteProjectiveLocalCharSeries_eq_det_functorRep ℓ M H Λ E ρ B Z FZ fZ hfin hproj C
-        eF bE x (lift x.1) (hlift x.1)
+        eF bE x (lift x.val) (hlift x.val)
   obtain ⟨R, _, Φ, _, O, eO, r, b, Q, hQ, g, e, he, -, -, -, -⟩ := key 0
   have hK : StacksDraft.Perfect.IsPerfect (DerivedCategory.Plus.ι.obj
       (compactSupportFrobeniusCohomology.{u, 0} Λ fZ J kbar

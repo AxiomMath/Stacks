@@ -184,7 +184,7 @@ private lemma idSnd3 (K L : (kFlatComplexes (curriedTensor D)).FullSubcategory) 
         ((Functor.const J : D ⥤ (J ⥤ D)).mapHomologicalComplex (ComplexShape.up ℤ)))
         (fun K => kFlat_constMapHomologicalComplex K.obj K.property)).hom.app L = 𝟙 _ := rfl
   exact idComp4 (by rfl)
-      (by simp [h1]; try rfl) (by rfl)
+      (by simp [h1]; rfl) (by rfl)
       (by rfl)
 
 omit [HasColimitsOfSize.{0, 0} D] in

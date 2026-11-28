@@ -50,7 +50,7 @@ private theorem range_le_preimage_of_fac {i : A ⟶ F} {g : F ⟶ G} {f : A ⟶ 
 /-- If `i ≫ g = f ≫ Z.ι`, then the range of `i` lies in `Z.preimage g`. -/
 private theorem range_le_preimage_of_comp_eq {Z : Subfunctor G} {i : A ⟶ F} {g : F ⟶ G}
     {f : A ⟶ Z.toFunctor} (h : i ≫ g = f ≫ Z.ι) : range i ≤ Z.preimage g :=
-  range_le_preimage_of_fac h (by rintro Q _ ⟨a, rfl⟩; exact (f.app Q a).2)
+  range_le_preimage_of_fac h (by rintro Q _ ⟨a, rfl⟩; exact (f.app Q a).property)
 
 /-- If `i ≫ g = f ≫ Z.ι`, the lift of `i` to `Z.preimage g` followed by the projection to `Z`
 is `f`. -/
@@ -68,7 +68,7 @@ private theorem isIso_lift_of_le (j : A ⟶ F) [hj : Mono j] {Z : Subfunctor F} 
   refine ⟨fun a b hab => ?_, fun c => ?_⟩
   · exact (NatTrans.mono_iff_mono_app j |>.1 hj Q |> (mono_iff_injective _).1)
       (congrArg Subtype.val hab)
-  · obtain ⟨a, ha⟩ := hge Q c.2
+  · obtain ⟨a, ha⟩ := hge Q c.property
     exact ⟨a, Subtype.ext ha⟩
 
 /-- If `i = i' ≫ s` with `s` and `i'` monomorphisms, the range of `i` lies in `D`, and the range
@@ -158,14 +158,14 @@ theorem exists_isPullback_closedImmersion_cut (hZ : B.Contains (⊤_ Scheme.{u})
       i' ≫ yoneda.map s = i ∧ IsPullback f i' C₀.ι (yoneda.map s ≫ g) := by
   have hT := isAlgebraicSpace_yoneda B S hS T
   let P : AlgebraicSpaces B S hS := ⟨yoneda.obj T, hT⟩
-  have hPqc : IsQuasiCompactSpace B S hS P.1 :=
+  have hPqc : IsQuasiCompactSpace B S hS P.obj :=
     isQuasiCompactSpace_of_isFinitePresentation B S hS g hX hXqc hgfp
-  have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ P.1 :=
+  have hPqs : IsAbsolutelyQuasiSeparated B S hS hZ P.obj :=
     isAbsolutelyQuasiSeparated_of_isQuasiSeparated B S hS hZ hT hXqs hgfp.2.2
   -- `D = T ×_X C` and `Y` inside it
-  let D : Subfunctor P.1 := C₀.preimage g
+  let D : Subfunctor P.obj := C₀.preimage g
   have hD : IsClosedSubspace B S hS D := isClosedSubspace_preimage B S hS g C₀ hX hT hC₀
-  let YP : Subfunctor P.1 := Subfunctor.range i
+  let YP : Subfunctor P.obj := Subfunctor.range i
   have hYP : IsClosedSubspace B S hS YP :=
     isClosedSubspace_range_of_isClosedImmersion B S hS i (isAlgebraicSpace_yoneda B S hS Y) hi
   have hYPD : YP ≤ D := Subfunctor.range_le_preimage_of_comp_eq hig
@@ -176,20 +176,21 @@ theorem exists_isPullback_closedImmersion_cut (hZ : B.Contains (⊤_ Scheme.{u})
   -- cut `T` down
   obtain ⟨Ts, hTsfp, hYTs, hTsD⟩ := exists_isFinitePresentation_inf_le hZ P hPqc hPqs ⟨D, hD⟩
     ⟨YP, hYP⟩ hYPD (isFinitePresentation_range_preimage_ι hX hC₀ hffp hgfp hi hig)
-  have hTrep := Ts.2.2.1
+  have hTrep := Ts.property.2.1
   let T' := hTrep.pullback (𝟙 (yoneda.obj T))
   let s' : T' ⟶ T := hTrep.snd (𝟙 _)
-  let fs : yoneda.obj T' ⟶ Ts.1.toFunctor := hTrep.fst (𝟙 _)
-  have sqTs : IsPullback fs (yoneda.map s') Ts.1.ι (𝟙 _) := hTrep.isPullback (𝟙 _)
+  let fs : yoneda.obj T' ⟶ Ts.val.toFunctor := hTrep.fst (𝟙 _)
+  have sqTs : IsPullback fs (yoneda.map s') Ts.val.ι (𝟙 _) := hTrep.isPullback (𝟙 _)
   have hs'ci : IsClosedImmersion B S hS (yoneda.map s') := by
     have : (closedImmersionPresheafProperty B S hS).IsStableUnderBaseChange :=
       MorphismProperty.relative_isStableUnderBaseChange _
-    exact MorphismProperty.of_isPullback sqTs Ts.2.2
+    exact MorphismProperty.of_isPullback sqTs Ts.property.2
   have hs'fp : IsFinitePresentation B S hS (yoneda.map s') :=
-    IsFinitePresentation.of_isPullback B S hS (isAlgebraicSpace_yoneda B S hS T') Ts.2.1 hT hT
+    IsFinitePresentation.of_isPullback B S hS (isAlgebraicSpace_yoneda B S hS
+        T') Ts.property.1 hT hT
       sqTs hTsfp
   have hmono_s : Mono (yoneda.map s') := mono_of_isClosedImmersion B S hS _ hs'ci
-  have hsTs : Subfunctor.range (yoneda.map s') ≤ Ts.1 :=
+  have hsTs : Subfunctor.range (yoneda.map s') ≤ Ts.val :=
     Subfunctor.range_le_preimage_of_comp_eq (g := 𝟙 _) sqTs.w.symm
   let i' : yoneda.obj Y ⟶ yoneda.obj T' :=
     sqTs.lift (Subfunctor.lift i hYTs) i (by rw [Subfunctor.lift_ι, Category.comp_id])

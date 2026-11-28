@@ -176,8 +176,8 @@ theorem sum_alternating_length_tor'_shortExact (D : ℕ)
     have : Subsingleton (LinearMap.range (Stacks.Tor.Tor'δFirst hS Q D).hom) := by
       have := ModuleCat.subsingleton_of_isZero hD
       refine ⟨fun a b => Subtype.ext ?_⟩
-      obtain ⟨x, hx⟩ := a.2
-      obtain ⟨y, hy⟩ := b.2
+      obtain ⟨x, hx⟩ := a.property
+      obtain ⟨y, hy⟩ := b.property
       rw [← hx, ← hy, Subsingleton.elim x y]
     simp [dd, Module.length_eq_zero]
   rw [sum_alternating_telescope _ _ _ dd uu vv D (fun i _ => ha i) hb hc, hdD, mul_zero, zero_sub,
@@ -242,7 +242,7 @@ theorem ker_liftBaseChange_eq_range :
     have := congrArg (LinearMap.liftBaseChange T p) hw
     rw [LinearMap.liftBaseChange_tmul, LinearMap.liftBaseChange_tmul, one_smul, one_smul] at this
     rw [← this]
-    exact k.2
+    exact k.property
 
 include hp in
 /-- The map `T ⊗_S S^j → N` induced by a surjection `p : S^j → N` is surjective. -/
@@ -277,7 +277,7 @@ theorem ker_coverKerMap (hfS : IsSMulRegular S f) :
     have : f • (k : Fin j → S) = f • v := congrArg Subtype.val hk
     have hkv : (k : Fin j → S) = v := isSMulRegular_pi hfS j this
     rw [← hkv]
-    exact k.2
+    exact k.property
   · intro hv
     exact ⟨⟨v, hv⟩, Submodule.mem_top, rfl⟩
 
@@ -331,13 +331,14 @@ theorem length_ker_comp_of_surjective {R X Y W : Type u} [CommRing R] [AddCommGr
   let i : LinearMap.ker h →ₗ[R] LinearMap.ker (g ∘ₗ h) :=
     LinearMap.codRestrict _ (LinearMap.ker h).subtype (fun x => by
       change g (h x) = 0
-      rw [LinearMap.mem_ker.mp x.2, map_zero])
+      rw [LinearMap.mem_ker.mp x.property, map_zero])
   let q : LinearMap.ker (g ∘ₗ h) →ₗ[R] LinearMap.ker g :=
-    LinearMap.codRestrict _ (h ∘ₗ (LinearMap.ker (g ∘ₗ h)).subtype) (fun x => x.2)
+    LinearMap.codRestrict _ (h ∘ₗ (LinearMap.ker (g ∘ₗ h)).subtype) (fun x => x.property)
   refine Module.length_eq_add_of_exact i q (fun a b hab => Subtype.ext (congrArg
     (fun z : LinearMap.ker (g ∘ₗ h) => (z : X)) hab)) (fun y => ?_) ?_
   · obtain ⟨x, hx⟩ := hh y
-    exact ⟨⟨x, by rw [LinearMap.mem_ker, LinearMap.comp_apply, hx]; exact y.2⟩, Subtype.ext hx⟩
+    exact ⟨⟨x, by rw [LinearMap.mem_ker, LinearMap.comp_apply, hx]; exact y.property⟩,
+        Subtype.ext hx⟩
   · rw [LinearMap.exact_iff]
     ext x
     simp only [LinearMap.mem_ker, LinearMap.mem_range]
@@ -345,7 +346,7 @@ theorem length_ker_comp_of_surjective {R X Y W : Type u} [CommRing R] [AddCommGr
     · intro hx
       exact ⟨⟨x, congrArg Subtype.val hx⟩, rfl⟩
     · rintro ⟨y, rfl⟩
-      exact Subtype.ext y.2
+      exact Subtype.ext y.property
 
 /-- The length of the range of a map of modules is unchanged by composing with isomorphisms. -/
 theorem length_range_conj {R : Type u} [CommRing R] {X X' Y Y' : ModuleCat.{u} R} (g : X ⟶ Y)

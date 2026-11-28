@@ -106,7 +106,7 @@ theorem rTensor_injective_of_annihilated_pow {R : Type u₁} [CommRing R]
       intro a ha x
       refine Subtype.ext ?_
       change a • (x : Q) = 0
-      refine Submodule.smul_induction_on x.2 ?_ ?_
+      refine Submodule.smul_induction_on x.property ?_ ?_
       · intro b hb y _
         rw [smul_smul]
         exact hn (a * b) (by rw [pow_succ]; exact Ideal.mul_mem_mul ha hb) y

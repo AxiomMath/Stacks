@@ -299,7 +299,7 @@ lemma ker_stalkMap_pullback_fst_specQuotient (w : ↑(pullback g ι[J])) :
         (eqToIso (congrArg (Spec (.of A)).presheaf.stalk h0)).commRingCatIsoToRingEquiv.surjective
     obtain ⟨o', hmo⟩ := Algebra.TensorProduct.includeLeft_surjective
       ((Spec (.of A)).presheaf.stalk ((pullback.fst g ι[J] ≫ g).base w)) (X.presheaf.stalk x)
-      hsurjRB m.1
+      hsurjRB m.val
     have hmu := IsLocalization.map_units ((pullback g ι[J]).presheaf.stalk w) m
     rw [← hmo] at hmu hm0
     have hu : IsUnit (((pullback.fst g ι[J]).stalkMap w).hom o') := by
@@ -505,7 +505,7 @@ it lies over `u`, the restriction of `F_n` to `U_n` is the pullback of `F|_U` by
 as flatness of `M / I^{n+1} M`. -/
 theorem flat_quotient_pow_of_isFlatOver_adicFibre (F : Modules.{u, u} B (Spec (.of A)) hA X hX)
     (hF : F.IsQuasicoherentOnSite) (n : ℕ)
-    (hflat : IsFlatOver B (Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).2
+    (hflat : IsFlatOver B (Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).property
       (adicFibreSnd A I B hA f n)
       ((modulePullback B (Spec (.of A)) hA (adicFibreFst A I B hA hX f n)).obj F))
     (U : SmallEtale B (Spec (.of A)) hA X) (u : etaleChartScheme B (Spec (.of A)) hA U)
@@ -598,7 +598,7 @@ of Stacks 05VV along `AlgebraicGeometry.Space.adicFibreSnd`; coherence is
 theorem preimage_zeroLocus_subset_flatLocus_of_isFlatOver_adicFibre [IsNoetherianRing A]
     (hf : IsLocallyOfFinitePresentation B (Spec (.of A)) hA f)
     (F : Modules.{u, u} B (Spec (.of A)) hA X hX) [IsCoherent B (Spec (.of A)) hA X hX F]
-    (hflat : ∀ n : ℕ, IsFlatOver B (Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).2
+    (hflat : ∀ n : ℕ, IsFlatOver B (Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).property
       (adicFibreSnd A I B hA f n)
       ((modulePullback B (Spec (.of A)) hA (adicFibreFst A I B hA hX f n)).obj F)) :
     IsOpen (flatLocus B (Spec (.of A)) hA hX f F) ∧

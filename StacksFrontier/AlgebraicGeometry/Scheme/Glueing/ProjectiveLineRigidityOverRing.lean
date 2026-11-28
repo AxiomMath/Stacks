@@ -47,8 +47,9 @@ namespace Polynomial
 variable {R : Type u} [CommRing R]
 
 /-- Multiplication by `X` is injective. -/
-theorem eq_of_X_mul_eq_X_mul {a b : R[X]} (h : X * a = X * b) : a = b :=
-  Polynomial.ext fun n ↦ by simpa [coeff_X_mul] using congrArg (coeff · (n + 1)) h
+theorem eq_of_X_mul_eq_X_mul {a b : R[X]} (h : X * a = X * b) : a = b := by
+  ext n
+  simpa [coeff_X_mul] using congr($(h).coeff (n + 1))
 
 /-- A polynomial `x p₁` with an inverse under composition has `p₁` a unit. -/
 theorem isUnit_of_X_mul_comp_eq_X {p₁ p' : R[X]} (h : p'.comp (X * p₁) = X) :

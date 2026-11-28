@@ -125,13 +125,13 @@ public theorem completionLimitUniversal_down
       (Ideal.Quotient.factor (Ideal.pow_le_pow_right hme)).comp
           (cone e he).toRingHom = (cone m hm).toRingHom) :
     ∃! g : DividedPowers.DPMorphism δ
-        (DividedPowers.completedDividedPowers I γ p hp).1,
+        (DividedPowers.completedDividedPowers I γ p hp).val,
       ∀ e (he : N ≤ e),
         (AdicCompletion.evalₐ (DividedPowers.pAdicIdeal (A := A) p) e).toRingHom.comp
             g.toRingHom = (cone e he).toRingHom := by
   classical
   change (∀ e (he : N ≤ e),
-      ((DividedPowers.completedDividedPowers I γ p hp).1).IsDPMorphism
+      ((DividedPowers.completedDividedPowers I γ p hp).val).IsDPMorphism
         (DividedPowers.quotientDividedPowers I γ p e (hlevel e he).1 (hlevel e he).2)
         (AdicCompletion.evalₐ (DividedPowers.pAdicIdeal (A := A) p) e).toRingHom) ∧ _ at hlimit
   obtain ⟨_, hUniversal⟩ := hlimit
@@ -209,14 +209,14 @@ public noncomputable def completedQuotientBridge (e : ℕ)
       DividedPowers.completionIdeal (presentationEnvelope s f).object.ideal s.p hp)
     (hhatStable : (DividedPowers.completedDividedPowers
         (presentationEnvelope s f).object.ideal
-        (presentationEnvelope s f).object.dividedPowers s.p hp).1.IsSubDPIdeal
+        (presentationEnvelope s f).object.dividedPowers s.p hp).val.IsSubDPIdeal
       (DividedPowers.pAdicIdeal
         (A := AdicCompletion
           (DividedPowers.pAdicIdeal (A := (presentationEnvelope s f).object) s.p)
           (presentationEnvelope s f).object) s.p ^ e))
     (hEval : (DividedPowers.completedDividedPowers
         (presentationEnvelope s f).object.ideal
-        (presentationEnvelope s f).object.dividedPowers s.p hp).1.IsDPMorphism
+        (presentationEnvelope s f).object.dividedPowers s.p hp).val.IsDPMorphism
       (DividedPowers.quotientDividedPowers (presentationEnvelope s f).object.ideal
         (presentationEnvelope s f).object.dividedPowers s.p e hD hDstable)
       (AdicCompletion.evalₐ
@@ -224,7 +224,7 @@ public noncomputable def completedQuotientBridge (e : ℕ)
     let D := (presentationEnvelope s f).object
     let Dhat := AdicCompletion (DividedPowers.pAdicIdeal (A := D) s.p) D
     let Ihat := DividedPowers.completionIdeal D.ideal s.p hp
-    let γhat := (DividedPowers.completedDividedPowers D.ideal D.dividedPowers s.p hp).1
+    let γhat := (DividedPowers.completedDividedPowers D.ideal D.dividedPowers s.p hp).val
     {φ : (Dhat ⧸ DividedPowers.pAdicIdeal (A := Dhat) s.p ^ e) ≃+*
         (D ⧸ DividedPowers.pAdicIdeal (A := D) s.p ^ e) //
       (∀ x : D, φ (Ideal.Quotient.mk (DividedPowers.pAdicIdeal (A := Dhat) s.p ^ e)
@@ -244,7 +244,7 @@ public noncomputable def completedQuotientBridge (e : ℕ)
   let Dhat := AdicCompletion P D
   let Phat := DividedPowers.pAdicIdeal (A := Dhat) s.p
   let Ihat := DividedPowers.completionIdeal D.ideal s.p hp
-  let γhat := (DividedPowers.completedDividedPowers D.ideal D.dividedPowers s.p hp).1
+  let γhat := (DividedPowers.completedDividedPowers D.ideal D.dividedPowers s.p hp).val
   let qD : D →+* D ⧸ P ^ e := Ideal.Quotient.mk (P ^ e)
   let qhat : Dhat →+* Dhat ⧸ Phat ^ e := Ideal.Quotient.mk (Phat ^ e)
   let QD : DividedPowerRing :=
@@ -287,7 +287,7 @@ public noncomputable def completedQuotientBridge (e : ℕ)
     refine ⟨hαIdeal, ?_⟩
     intro n x hx
     let xhat : Ihat := ⟨α x, hαIdeal (Ideal.mem_map_of_mem α hx)⟩
-    have hn := (DividedPowers.completedDividedPowers D.ideal D.dividedPowers s.p hp).2
+    have hn := (DividedPowers.completedDividedPowers D.ideal D.dividedPowers s.p hp).property
       n x hx xhat rfl
     simpa [xhat, α] using hn
   let φ : Dhat ⧸ Phat ^ e ≃+* D ⧸ P ^ e :=
@@ -367,7 +367,7 @@ public noncomputable def eventually_completed_quotient_equiv
             (DividedPowers.pAdicIdeal (A := D) s.p ^ e),
         let Dhat := AdicCompletion (DividedPowers.pAdicIdeal (A := D) s.p) D
         let Ihat := DividedPowers.completionIdeal D.ideal s.p hp
-        let γhat := (DividedPowers.completedDividedPowers D.ideal D.dividedPowers s.p hp).1
+        let γhat := (DividedPowers.completedDividedPowers D.ideal D.dividedPowers s.p hp).val
         Σ' hhat : DividedPowers.pAdicIdeal (A := Dhat) s.p ^ e ≤ Ihat,
         Σ' hhatStable : γhat.IsSubDPIdeal (DividedPowers.pAdicIdeal (A := Dhat) s.p ^ e),
         {φ : (Dhat ⧸ (DividedPowers.pAdicIdeal (A := Dhat) s.p ^ e)) ≃+*
@@ -398,7 +398,7 @@ public noncomputable def eventually_completed_quotient_equiv
   have hDLimit := Classical.choose_spec hDData
   let Dhat := AdicCompletion (DividedPowers.pAdicIdeal (A := D) s.p) D
   let Ihat := DividedPowers.completionIdeal D.ideal s.p hp
-  let γhat := (DividedPowers.completedDividedPowers D.ideal D.dividedPowers s.p hp).1
+  let γhat := (DividedPowers.completedDividedPowers D.ideal D.dividedPowers s.p hp).val
   let hpHat := completionIdeal_prime_nilpotent D.ideal s.p hp
   letI : Algebra (DividedPowers.IntegersAtPrime s.p) Dhat :=
     (((algebraMap D Dhat).comp
@@ -492,12 +492,12 @@ public noncomputable def levelCrystallineThickening
     rw [← Ideal.map_map]
     exact Ideal.map_mono hbaseIdeal
   let eEnvData := envelopeQuotientEquiv b (levelKernel s f e) hlevelJ lvl
-  let eTotal : (E ⧸ E.ideal) ≃+* s.C := eEnvData.1.trans eC
+  let eTotal : (E ⧸ E.ideal) ≃+* s.C := eEnvData.val.trans eC
   have hgen (x : P) :
       eTotal (Ideal.Quotient.mk E.ideal
         (lvl.algebraMap.toRingHom (qP x))) = f x := by
     dsimp [eTotal]
-    rw [eEnvData.2 (qP x)]
+    rw [eEnvData.property (qP x)]
     exact heC_mk x
   let toC : s.C →+* E ⧸ E.ideal := eTotal.symm.toRingHom
   have hcommute :

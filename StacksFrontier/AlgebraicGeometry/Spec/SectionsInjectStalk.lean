@@ -156,7 +156,7 @@ theorem eq_zero_of_germ_eq_zero (q : PrimeSpectrum R)
     rw [e]; exact _root_.map_zero _
   -- ... hence on a basic open `D(g)` with `g ∉ q`.
   obtain ⟨_, ⟨_, ⟨g, rfl⟩, rfl⟩, hqg, hgW'⟩ :=
-    PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open hqW' W'.2
+    PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open hqW' W'.is_open'
   have hgW'' : specBasicOpen g ≤ W' := hgW'
   have hgW : specBasicOpen g ≤ W := hgW''.trans (leOfHom iU)
   have hres : (tilde M).presheaf.map (homOfLE hgW).op t = 0 := by
@@ -168,7 +168,7 @@ theorem eq_zero_of_germ_eq_zero (q : PrimeSpectrum R)
   refine TopCat.Presheaf.IsSheaf.section_ext (tilde M).isSheaf (U := op W) (s := t) (t := 0) ?_
   intro y hy
   obtain ⟨_, ⟨_, ⟨a, rfl⟩, rfl⟩, hya, haW⟩ :=
-    PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open hy W.2
+    PrimeSpectrum.isBasis_basic_opens.exists_subset_of_mem_open hy W.is_open'
   have haW' : specBasicOpen a ≤ W := haW
   refine ⟨specBasicOpen a, haW', hya, ?_⟩
   rw [show (tilde M).presheaf.map (homOfLE haW').op 0 = 0 from _root_.map_zero _]

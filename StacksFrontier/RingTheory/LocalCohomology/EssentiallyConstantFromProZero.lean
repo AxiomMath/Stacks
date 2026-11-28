@@ -289,7 +289,7 @@ def idealPowerCokernelShortComplex {N : Type u} [AddCommGroup N] [Module A N]
       apply LinearMap.ext
       intro y
       apply Subtype.ext
-      exact (Submodule.Quotient.mk_eq_zero L).2 y.2.1)
+      exact (Submodule.Quotient.mk_eq_zero L).2 y.property.1)
 
 /-- The sequence `0 → L ∩ IⁿN → IⁿN → IⁿQ → 0` is short exact. -/
 theorem idealPowerCokernelShortComplex_shortExact {N : Type u} [AddCommGroup N] [Module A N]
@@ -297,8 +297,8 @@ theorem idealPowerCokernelShortComplex_shortExact {N : Type u} [AddCommGroup N] 
   exact := by
     rw [ShortComplex.moduleCat_exact_iff]
     intro y hy
-    have hy' : L.mkQ y.1 = 0 := congrArg Subtype.val hy
-    exact ⟨⟨y.1, (Submodule.Quotient.mk_eq_zero L).1 hy', y.2⟩, rfl⟩
+    have hy' : L.mkQ y.val = 0 := congrArg Subtype.val hy
+    exact ⟨⟨y.val, (Submodule.Quotient.mk_eq_zero L).1 hy', y.property⟩, rfl⟩
   mono_f := (ModuleCat.mono_iff_injective _).2 (Submodule.inclusion_injective inf_le_right)
   epi_g := by
     rw [ModuleCat.epi_iff_surjective]
@@ -642,10 +642,10 @@ theorem exists_forall_localCohomology_idealPowerTower_eq_zero_of_inclusion [IsNo
   let φa : ↥(I ^ a • (⊤ : Submodule A M)) →ₗ[A] ↥(I ^ a • L) := φ.restrict hmema
   have hφa : Function.Bijective φa := by
     refine ⟨(injective_iff_map_eq_zero _).2 fun x hx => Subtype.ext ?_, fun y => ?_⟩
-    · exact hinj a (le_max_right _ _) x.1 x.2 (congrArg Subtype.val hx)
+    · exact hinj a (le_max_right _ _) x.val x.property (congrArg Subtype.val hx)
     · have hy : (y : Fin r → M) ∈ Submodule.map φ (I ^ a • (⊤ : Submodule A M)) := by
         rw [hmap]
-        exact y.2
+        exact y.property
       obtain ⟨x, hx, hxy⟩ := hy
       exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩
   let e := LinearEquiv.ofBijective φa hφa

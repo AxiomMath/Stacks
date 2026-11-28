@@ -288,9 +288,9 @@ noncomputable def extend {X Y : BigFppfOver B S hS} (j : X ⟶ Y)
     (hj : Space.IsFinitePresentation B S hS (yoneda.map j)) :
     FinitePresentationSpacesOver B S hS X ⥤ FinitePresentationSpacesOver B S hS Y :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ Over.map (yoneda.map j))
-    fun F => ⟨F.2.1, Space.isFinitePresentation_comp B S hS F.2.1
+    fun F => ⟨F.property.1, Space.isFinitePresentation_comp B S hS F.property.1
       (isAlgebraicSpace_yoneda B S hS X) (isAlgebraicSpace_yoneda B S hS Y) F.obj.hom
-      (yoneda.map j) F.2.2 hj⟩
+      (yoneda.map j) F.property.2 hj⟩
 
 /-- The extension of a morphism, as a morphism over `Y`, is its image under `Over.map`. -/
 @[simp]

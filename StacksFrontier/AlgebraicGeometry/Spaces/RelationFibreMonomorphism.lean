@@ -250,8 +250,6 @@ private theorem exists_mono_quotientSheafDesc (B : BigFppfSite.{u}) (S : Scheme.
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance synthesis for the pullback `pullback f f` of presheaves on the big fppf site
 /-- A scheme property tested after representable base change on the two projections of a
 represented kernel pair holds for the two projections themselves. -/
 private theorem kernelPair_property (P : MorphismProperty Scheme.{u})
@@ -343,8 +341,6 @@ private theorem hasMonomorphicFieldRepresentative_of_mono_comp {x : points B S h
   rw [hfm]
   infer_instance
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance synthesis for the sheafification and the pullbacks of presheaves on the big fppf site
 private theorem hasMonomorphicFieldRepresentative_of_quotient
     [HasSheafify (BigFppfOver.topology B S hS) (Type u)]
     (hFsh : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F) {x : points B S hS F}

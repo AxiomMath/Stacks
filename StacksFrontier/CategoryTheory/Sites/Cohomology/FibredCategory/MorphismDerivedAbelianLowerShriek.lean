@@ -27,6 +27,11 @@ input, the acyclicity statement of Stacks 07AC for `g_!`, supplied by
 * [Stacks Project, Tag 07AC](https://stacks.math.columbia.edu/tag/07AC)
 -/
 
+open Stacks.Sites.FibredCategory.MorphismSituation in
+attribute [local instance] hasPointwiseLeftDerivedFunctor_abelianLowerShriekOnHomotopy
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.hasSheafifySourceTopology
+attribute [local instance] Stacks.Sites.FibredCategory.MorphismSituation.hasSheafifyTotalTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory

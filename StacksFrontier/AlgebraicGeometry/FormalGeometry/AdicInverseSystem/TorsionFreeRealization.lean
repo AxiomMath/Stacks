@@ -142,7 +142,7 @@ theorem scalarIdealData_ideal_eq_map {X : Scheme.{u}}
 scalar. -/
 theorem scalarIdealData_ideal {X : Scheme.{u}}
     (f : End (𝟭 (SheafOfModules.{u} X.ringCatSheaf))) (U : X.affineOpens) :
-    (scalarIdealData f).ideal U = Ideal.span {scalarAt f U.1} := by
+    (scalarIdealData f).ideal U = Ideal.span {scalarAt f U.val} := by
   rw [scalarIdealData_ideal_eq_map, Ideal.map_span]
   simp only [Set.image_singleton]
   rw [(scalarAt_res f (homOfLE le_top)).symm]
@@ -168,25 +168,25 @@ theorem principalPower_kills_cokernel {X : Scheme.{u}}
     rw [scalarIdealData_ideal f U]
     apply Submodule.smul_le.mpr
     intro a ha x _
-    have ha' : a ∈ Ideal.span {scalarAt f U.1 ^ n} := by
+    have ha' : a ∈ Ideal.span {scalarAt f U.val ^ n} := by
       simpa [Ideal.span_singleton_pow] using ha
     obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.mp ha'
-    have hax : a • x = scalarAt f U.1 ^ n • (b • x) := by
+    have hax : a • x = scalarAt f U.val ^ n • (b • x) := by
       calc
-        a • x = (b * scalarAt f U.1 ^ n) • x := by rw [hb]
-        _ = (scalarAt f U.1 ^ n * b) • x := by rw [mul_comm]
-        _ = scalarAt f U.1 ^ n • (b • x) := (smul_smul _ _ _).symm
-    have hc : ((f ^ n).asHom.app M).val.app (op U.1) ≫ π.val.app (op U.1) = 0 := by
+        a • x = (b * scalarAt f U.val ^ n) • x := by rw [hb]
+        _ = (scalarAt f U.val ^ n * b) • x := by rw [mul_comm]
+        _ = scalarAt f U.val ^ n • (b • x) := (smul_smul _ _ _).symm
+    have hc : ((f ^ n).asHom.app M).val.app (op U.val) ≫ π.val.app (op U.val) = 0 := by
       have hc0 := congrArg (fun q => q.val) (cokernel.condition ((f ^ n).asHom.app M))
-      have hc1 := congrArg (fun q => q.app (op U.1)) hc0
-      change ((f ^ n).asHom.app M).val.app (op U.1) ≫ π.val.app (op U.1) = 0 at hc1
+      have hc1 := congrArg (fun q => q.app (op U.val)) hc0
+      change ((f ^ n).asHom.app M).val.app (op U.val) ≫ π.val.app (op U.val) = 0 at hc1
       exact hc1
-    have hzero : (π.val.app (op U.1)).hom
-        ((Scheme.Modules.Hom.app ((f ^ n).asHom.app M) U.1) (b • x)) = 0 := by
+    have hzero : (π.val.app (op U.val)).hom
+        ((Scheme.Modules.Hom.app ((f ^ n).asHom.app M) U.val) (b • x)) = 0 := by
       have hz := congrArg (fun q => q.hom (b • x)) hc
       exact hz
-    refine (mem_kernelSubmodule_iff π (op U.1) (a • x)).mpr ?_
-    rw [hax, ← scalarActionLocal_pow f M U.1 n (b • x)]
+    refine (mem_kernelSubmodule_iff π (op U.val) (a • x)).mpr ?_
+    rw [hax, ← scalarActionLocal_pow f M U.val n (b • x)]
     exact hzero
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.Hom.ext
@@ -208,7 +208,7 @@ theorem principalPower_mem_idealPower {X : Scheme.{u}}
   have hT : T ∈ Opens.grothendieckTopology X V := by
     rw [Opens.mem_grothendieckTopology]
     intro z hz
-    obtain ⟨V', hV', hzV', hV'V⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hz V.2
+    obtain ⟨V', hV', hzV', hV'V⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hz V.is_open'
     obtain ⟨W, hWaff, hWV'⟩ := hV'
     let A : X.affineOpens := ⟨W, hWaff⟩
     have hAV : (A : X.Opens) ≤ V := by
@@ -223,26 +223,26 @@ theorem principalPower_mem_idealPower {X : Scheme.{u}}
     change M.val.map (homOfLE hAV).op (((f ^ n).asHom.app M).val.app (op V) x) ∈
       P.toSubmodule.obj (op (A : X.Opens))
     have hgen := (idealPowerMultiple_le_iff (scalarIdealData f) n M P).mp le_rfl A
-    have hr : scalarAt f A.1 ^ n ∈ (scalarIdealData f).ideal A ^ n := by
+    have hr : scalarAt f A.val ^ n ∈ (scalarIdealData f).ideal A ^ n := by
       rw [scalarIdealData_ideal f A]
       exact Ideal.pow_mem_pow (Ideal.mem_span_singleton_self _) n
     let xA : Γ(M, A) := M.val.map (homOfLE hAV).op x
-    have hmul : scalarAt f A.1 ^ n • xA ∈
+    have hmul : scalarAt f A.val ^ n • xA ∈
         (scalarIdealData f).ideal A ^ n • (⊤ : Submodule Γ(X, A) Γ(M, A)) :=
       Submodule.smul_mem_smul hr Submodule.mem_top
     have hres : M.val.map (homOfLE hAV).op (((f ^ n).asHom.app M).val.app (op V) x) =
-        scalarAt f A.1 ^ n • xA := by
+        scalarAt f A.val ^ n • xA := by
       have hn := congrArg (fun q => q.hom x)
         (((f ^ n).asHom.app M).val.naturality (homOfLE hAV).op)
       have hn' : M.val.map (homOfLE hAV).op (((f ^ n).asHom.app M).val.app (op V) x) =
-          ((f ^ n).asHom.app M).val.app (op A.1) xA := by
-        have hpoint : (((f ^ n).asHom.app M).val.app (op A.1)).hom
+          ((f ^ n).asHom.app M).val.app (op A.val) xA := by
+        have hpoint : (((f ^ n).asHom.app M).val.app (op A.val)).hom
             ((M.val.map (homOfLE hAV).op).hom x) =
             (M.val.map (homOfLE hAV).op).hom
               (((f ^ n).asHom.app M).val.app (op V) x) := hn
         exact hpoint.symm
       rw [hn']
-      exact scalarActionLocal_pow f M A.1 n xA
+      exact scalarActionLocal_pow f M A.val n xA
     rw [hres]
     exact hgen hmul
   exact P.isSheaf s hT

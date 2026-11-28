@@ -168,8 +168,8 @@ def levelSystem {ι : Type*}
       P V fun k => quotientAlgebraMap Λ h (y k)) :
     OpenNormalSubgroup G ⥤ Type _ where
   obj U := {y : ι → MonoidAlgebra Λ (G ⧸ (U : Subgroup G)) // P U y}
-  map {U V} f := ↾fun y => ⟨fun k => quotientAlgebraMap Λ (leOfHom f) (y.1 k),
-    hmap (leOfHom f) _ y.2⟩
+  map {U V} f := ↾fun y => ⟨fun k => quotientAlgebraMap Λ (leOfHom f) (y.val k),
+    hmap (leOfHom f) _ y.property⟩
   map_id U := by ext y; simp [quotientAlgebraMap_refl]
   map_comp f g := by ext y; simp [quotientAlgebraMap_quotientAlgebraMap]
 
@@ -179,7 +179,7 @@ theorem levelSystem_map_coe {ι : Type*}
     {hmap : ∀ ⦃U V : OpenNormalSubgroup G⦄ (h : U ≤ V) y, P U y →
       P V fun k => quotientAlgebraMap Λ h (y k)} {U V : OpenNormalSubgroup G} (f : U ⟶ V)
     (y : (levelSystem P hmap).obj U) :
-    ((levelSystem P hmap).map f y).1 = fun k => quotientAlgebraMap Λ (leOfHom f) (y.1 k) :=
+    ((levelSystem P hmap).map f y).val = fun k => quotientAlgebraMap Λ (leOfHom f) (y.val k) :=
   rfl
 
 end Squares
@@ -293,7 +293,7 @@ theorem exists_forall_eval_of_finite {ι : Type*} [Finite ι]
   have (U : OpenNormalSubgroup G) : Nonempty ((levelSystem P hmap).obj U) :=
     let ⟨y, hy⟩ := hne U; ⟨⟨y, hy⟩⟩
   obtain ⟨s, hs⟩ := nonempty_sections_of_finite_cofiltered_system (levelSystem P hmap)
-  refine ⟨fun k => mk (fun U => (s U).1 k) fun U V h => ?_, fun U => (s U).2⟩
+  refine ⟨fun k => mk (fun U => (s U).val k) fun U V h => ?_, fun U => (s U).property⟩
   exact congrFun ((levelSystem_map_coe (homOfLE h) (s U)).symm.trans
     (congrArg Subtype.val (hs (homOfLE h)))) k
 

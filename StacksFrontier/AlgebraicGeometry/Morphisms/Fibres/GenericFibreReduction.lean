@@ -48,7 +48,7 @@ private theorem eq_of_specializes_genericPoints {Y : Scheme} {η y : Y}
 private theorem prime_stalk_eq_closedPoint {Y : Scheme} {η : Y}
     (hη : η ∈ genericPoints Y) (p : PrimeSpectrum (Y.presheaf.stalk η)) :
     p = IsLocalRing.closedPoint (Y.presheaf.stalk η) := by
-  let p' : Spec (Y.presheaf.stalk η) := ⟨p.asIdeal, p.2⟩
+  let p' : Spec (Y.presheaf.stalk η) := ⟨p.asIdeal, p.isPrime⟩
   apply (Y.fromSpecStalk η).isEmbedding.injective
   change (Y.fromSpecStalk η) p' = (Y.fromSpecStalk η) _
   have hp : (Y.fromSpecStalk η) p' ⤳ η := by

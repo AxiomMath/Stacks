@@ -267,7 +267,7 @@ theorem bivariantConnectedComponentRestriction_topChernTotalClass (p : ℕ)
       (t ≫ (X.connectedComponentOpens
         ((Scheme.Hom.continuous (𝟙 X)).connectedComponentsMap i)).ι).base y ∈
         rankLocus E (Scheme.Modules.rankOnConnectedComponent E i) := fun t y ↦
-    connectedComponentOpens_connectedComponentsMap_le_rankLocus E i (t.base y).2
+    connectedComponentOpens_connectedComponentsMap_le_rankLocus E i (t.base y).property
   refine (bivariantConnectedComponentRestriction_eq_of_idRule_eq C sX _
     (if p = Scheme.Modules.rankOnConnectedComponent E i then totalChernOfFiniteLocallyFree C sX E p
       else 0) i fun {T} t _ k α ↦ ?_).trans ?_

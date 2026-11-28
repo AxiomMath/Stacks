@@ -85,7 +85,7 @@ prime divisor `Z` is the order `v_Z(f)`. -/
 @[stacks 02AR "rational_function_weil_divisor"]
 theorem rationalFunctionWeilDivisor_apply [IsNoetherian X] [IsIntegral X]
     (f : X.functionFieldˣ) (Z : PrimeDivisor X) :
-    (rationalFunctionWeilDivisor X f).1 Z = X.ord (f : X.functionField) Z.genericPoint :=
+    (rationalFunctionWeilDivisor X f).val Z = X.ord (f : X.functionField) Z.genericPoint :=
   rfl
 
 /-- **Stacks 02AR part (3), clause (b).** If the rational function `f` lies in the local ring
@@ -94,7 +94,7 @@ theorem rationalFunctionWeilDivisor_apply [IsNoetherian X] [IsIntegral X]
 theorem rationalFunctionWeilDivisor_apply_of_eq_algebraMap [IsNoetherian X] [IsIntegral X]
     (f : X.functionFieldˣ) (Z : PrimeDivisor X) (a : X.presheaf.stalk Z.genericPoint)
     (hf : (f : X.functionField) = algebraMap _ X.functionField a) :
-    (rationalFunctionWeilDivisor X f).1 Z =
+    (rationalFunctionWeilDivisor X f).val Z =
       ((Module.length (X.presheaf.stalk Z.genericPoint)
         ((X.presheaf.stalk Z.genericPoint) ⧸ Ideal.span {a})).toNat : ℤ) := by
   have ha : a ≠ 0 := by
@@ -110,7 +110,7 @@ theorem rationalFunctionWeilDivisor_apply_of_eq_algebraMap_unit [IsNoetherian X]
     (f : X.functionFieldˣ) (Z : PrimeDivisor X) (u : (X.presheaf.stalk Z.genericPoint)ˣ)
     (hf : (f : X.functionField) =
       algebraMap _ X.functionField (u : X.presheaf.stalk Z.genericPoint)) :
-    (rationalFunctionWeilDivisor X f).1 Z = 0 := by
+    (rationalFunctionWeilDivisor X f).val Z = 0 := by
   rw [rationalFunctionWeilDivisor_apply_of_eq_algebraMap f Z _ hf,
     Ideal.span_singleton_eq_top.mpr u.isUnit]
   have : Subsingleton ((X.presheaf.stalk Z.genericPoint) ⧸ (⊤ : Ideal _)) :=
@@ -125,7 +125,7 @@ theorem rationalFunctionWeilDivisor_apply_of_eq_div [IsNoetherian X] [IsIntegral
     (f : X.functionFieldˣ) (Z : PrimeDivisor X) (a b : X.presheaf.stalk Z.genericPoint)
     (hf : (f : X.functionField) =
       algebraMap _ X.functionField a / algebraMap _ X.functionField b) :
-    (rationalFunctionWeilDivisor X f).1 Z =
+    (rationalFunctionWeilDivisor X f).val Z =
       ((Module.length (X.presheaf.stalk Z.genericPoint)
         ((X.presheaf.stalk Z.genericPoint) ⧸ Ideal.span {a})).toNat : ℤ) -
       ((Module.length (X.presheaf.stalk Z.genericPoint)

@@ -90,7 +90,7 @@ namespace AlgebraicGeometry
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ}
   (L : Fin r → X.Modules)
-  [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 (L i)]
+  [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
 
 /-- **[Stacks, Tag 0BEM] from its two geometric inputs, for every coherent sheaf.** This is
 `AlgebraicGeometry.exists_eulerPolynomial_twistedSheaf_of_dimension_descent` with the

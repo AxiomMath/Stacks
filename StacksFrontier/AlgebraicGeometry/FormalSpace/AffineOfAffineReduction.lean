@@ -221,7 +221,7 @@ theorem isRepresentableThickeningULift_liftSheafMap_of_isThickeningHom
       (@Stacks.Thickenings.IsThickening : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)) f.hom).mpr ⟨hci.rep, ?_⟩
   intro a b g fst snd hpb
-  exact ⟨hci.property g fst snd hpb, (hsurj.property g fst snd hpb).1⟩
+  exact ⟨hci.property g fst snd hpb, (hsurj.property g fst snd hpb).surj⟩
 
 /-! ### An algebraic space whose reduction is an affine scheme -/
 

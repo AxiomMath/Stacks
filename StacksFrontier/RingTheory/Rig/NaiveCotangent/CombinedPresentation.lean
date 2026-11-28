@@ -1071,7 +1071,7 @@ public theorem combinedDifferential_mk
     P.combinedDifferential s ψ hψ KC (Algebra.Extension.Cotangent.mk g) =
       fun k : Fin (P.variableCount + s) =>
         (P.combinedPresentation s (ψ.restrictScalars A) hψ).toAlgHom
-          (KC.partialDeriv k g.1) :=
+          (KC.partialDeriv k g.val) :=
   KC.differential_mk g
 
 /-- The presenting surjection of the combined presentation restricted along the inclusion of
@@ -1113,22 +1113,22 @@ public theorem combinedDifferential_comp_innerCotangentMap :
     · rw [NaiveCotangent.finInl_apply_castAdd]
       change (P.combinedPresentation s (ψ.restrictScalars A) hψ).toAlgHom
           (KC.partialDeriv (Fin.castAdd s i)
-            (P.combinedInclusion s (g : P.extension.ker).1)) = _
+            (P.combinedInclusion s (g : P.extension.ker).val)) = _
       have h1 := P.partialDeriv_combinedInclusion s i (KB.partialDeriv i)
         (KC.partialDeriv (Fin.castAdd s i)) (KB.partialDeriv_continuous i)
         (KC.partialDeriv_continuous (Fin.castAdd s i)) (KB.partialDeriv_polynomial i)
-        (KC.partialDeriv_polynomial (Fin.castAdd s i)) (g : P.extension.ker).1
+        (KC.partialDeriv_polynomial (Fin.castAdd s i)) (g : P.extension.ker).val
       exact (congrArg (fun z => (P.combinedPresentation s (ψ.restrictScalars A) hψ).toAlgHom z)
         h1.symm).trans (P.toAlgHom_combinedInclusion s ψ hψ _)
     · rw [NaiveCotangent.finInl_apply_natAdd]
       change (P.combinedPresentation s (ψ.restrictScalars A) hψ).toAlgHom
           (KC.partialDeriv (Fin.natAdd P.variableCount j)
-            (P.combinedInclusion s (g : P.extension.ker).1)) = _
+            (P.combinedInclusion s (g : P.extension.ker).val)) = _
       have h2 := P.partialDeriv_natAdd_combinedInclusion s j
         (KC.partialDeriv (Fin.natAdd P.variableCount j))
         (KC.partialDeriv_continuous (Fin.natAdd P.variableCount j))
         (KC.partialDeriv_polynomial (Fin.natAdd P.variableCount j))
-        (g : P.extension.ker).1
+        (g : P.extension.ker).val
       exact (congrArg (fun z => (P.combinedPresentation s (ψ.restrictScalars A) hψ).toAlgHom z)
         h2).trans (map_zero _)
 
@@ -1163,9 +1163,9 @@ public theorem outerDifferential_comp_outerCotangentMap
   refine (cotangentMapOfDerivation_mk (Algebra.Extension.ofSurjective ψ hψ)
     (F j) _).trans ?_
   change ψ (F j (P.combinedProjection s (g : (P.combinedPresentation s
-      (ψ.restrictScalars A) hψ).extension.ker).1)) =
+      (ψ.restrictScalars A) hψ).extension.ker).val)) =
     ψ (P.combinedProjection s (KC.partialDeriv (Fin.natAdd P.variableCount j)
-      (g : (P.combinedPresentation s (ψ.restrictScalars A) hψ).extension.ker).1))
+      (g : (P.combinedPresentation s (ψ.restrictScalars A) hψ).extension.ker).val))
   exact congrArg ψ (P.partialDeriv_combinedProjection s j
     (KC.partialDeriv (Fin.natAdd P.variableCount j)) (F j)
     (KC.partialDeriv_continuous (Fin.natAdd P.variableCount j)) (hFc j)

@@ -81,11 +81,11 @@ theorem isEmpty_dimPart_of_relativeDimension {S Y : Scheme.{u}} (sY : Y ⟶ S) [
     {n : ℕ} (h : RelativeDimension sY n) {m : ℕ} (hm : m ≠ n) :
     IsEmpty (dimPart sY m).toScheme := by
   refine ⟨fun y => ?_⟩
-  have h1 : y.1 ∈ dimPart sY n :=
+  have h1 : y.val ∈ dimPart sY n :=
     mem_dimPart_of_relativeDimension sY (𝟙 Y) (by simpa only [Category.id_comp] using h)
       (by rw [Scheme.Hom.opensRange_of_isIso]; trivial)
   exact (TopologicalSpace.Opens.coe_disjoint.2
-    ((isClopenDecomposition_dimPart sY).disjoint m n hm)).le_bot ⟨y.2, h1⟩
+    ((isClopenDecomposition_dimPart sY).disjoint m n hm)).le_bot ⟨y.property, h1⟩
 
 /-- **The part of `X'` of dimension `d` contains the inverse image of the part of `X` of
 dimension `d`.** -/
@@ -160,9 +160,9 @@ theorem chowGroupRestrict_baseChangeChowPullback_partPushforward_of_ne {d e : �
   · rfl
   · rintro ⟨z, hz⟩
     have h1 : (dimPart (pullback.snd sX (𝔅).g) e).ι.base y ∈ dimPart (pullback.snd sX (𝔅).g) d :=
-      mem_dimPart_pullbackSnd k k' sX _ (by rw [← hz]; exact z.2)
+      mem_dimPart_pullbackSnd k k' sX _ (by rw [← hz]; exact z.property)
     have h2 : (dimPart (pullback.snd sX (𝔅).g) e).ι.base y ∈ dimPart (pullback.snd sX (𝔅).g) e :=
-      y.2
+      y.property
     exact (TopologicalSpace.Opens.coe_disjoint.2
       ((isClopenDecomposition_dimPart (pullback.snd sX (𝔅).g)).disjoint d e hde)).le_bot ⟨h1, h2⟩
 

@@ -603,11 +603,11 @@ public theorem coneStageHom_memberCone_smallEtaleBaseChangeMap
     (φ : Z.obj.left ⟶ Z'.obj.left) (hφ : φ ≫ Z'.obj.hom = Z.obj.hom) (J : {J : I // j ≤ J}) :
     coneStageHom B (memberSystem B Dg j Z) (memberCone B Dg c hX j Z)
         (memberCone_contains B Dg c hX j Z) J ≫
-        smallEtaleBaseChangeMap B (systemStageHom B Dg J.2) φ hφ =
+        smallEtaleBaseChangeMap B (systemStageHom B Dg J.property) φ hφ =
       smallEtaleBaseChangeMap B (coneStageHom B Dg c hX j) φ hφ ≫
         coneStageHom B (memberSystem B Dg j Z') (memberCone B Dg c hX j Z')
           (memberCone_contains B Dg c hX j Z') J :=
-  memberBaseChangeMap_smallEtaleBaseChangeMap B _ _ _ (coneStageHom_comp B Dg c hX J.2) φ hφ
+  memberBaseChangeMap_smallEtaleBaseChangeMap B _ _ _ (coneStageHom_comp B Dg c hX J.property) φ hφ
 
 /-- The transition morphisms of member systems commute with base change maps. -/
 public theorem systemStageHom_memberSystem_smallEtaleBaseChangeMap
@@ -615,8 +615,8 @@ public theorem systemStageHom_memberSystem_smallEtaleBaseChangeMap
     (φ : Z.obj.left ⟶ Z'.obj.left) (hφ : φ ≫ Z'.obj.hom = Z.obj.hom) {J J' : {J : I // j ≤ J}}
     (h : J ≤ J') :
     systemStageHom B (memberSystem B Dg j Z) h ≫
-        smallEtaleBaseChangeMap B (systemStageHom B Dg J.2) φ hφ =
-      smallEtaleBaseChangeMap B (systemStageHom B Dg J'.2) φ hφ ≫
+        smallEtaleBaseChangeMap B (systemStageHom B Dg J.property) φ hφ =
+      smallEtaleBaseChangeMap B (systemStageHom B Dg J'.property) φ hφ ≫
         systemStageHom B (memberSystem B Dg j Z') h :=
   memberBaseChangeMap_smallEtaleBaseChangeMap B _ _ _ (systemStageHom_comp B Dg _ _) φ hφ
 
@@ -736,13 +736,14 @@ public theorem exists_stage_transitions (hc : IsLimit c)
       smallEtaleConstantTransport B A
           (systemStageHom B (memberSystem B Dg j (smallEtaleTripleObj B (W n) (W m) (W l))) h)
           (smallEtaleConstantTransport B A
-              (tripleFstBC B (W n) (W m) (W l) (systemStageHom B Dg J₀.2)) (τ₀ n m).hom ≫
+              (tripleFstBC B (W n) (W m) (W l) (systemStageHom B Dg J₀.property)) (τ₀ n m).hom ≫
             smallEtaleConstantTransport B A
-              (tripleSndBC B (W n) (W m) (W l) (systemStageHom B Dg J₀.2)) (τ₀ m l).hom) =
+              (tripleSndBC B (W n) (W m) (W l) (systemStageHom B Dg J₀.property)) (τ₀ m l).hom) =
         smallEtaleConstantTransport B A
           (systemStageHom B (memberSystem B Dg j (smallEtaleTripleObj B (W n) (W m) (W l))) h)
           (smallEtaleConstantTransport B A
-            (tripleFstThdBC B (W n) (W m) (W l) (systemStageHom B Dg J₀.2)) (τ₀ n l).hom) := by
+            (tripleFstThdBC B (W n) (W m) (W l) (systemStageHom B Dg J₀.property))
+                (τ₀ n l).hom) := by
     intro n m l
     refine exists_stage_transport_eq_of_transport_eq B
       (memberSystem B Dg j (smallEtaleTripleObj B (W n) (W m) (W l)))
@@ -761,7 +762,7 @@ public theorem exists_stage_transitions (hc : IsLimit c)
   let τ₁ := fun n m => SmallEtaleGluing.constantTransport B A
     (systemStageHom B (memberSystem B Dg j (smallEtaleOverlapObj B (W n) (W m))) hJ₀₁)
     (τ₀ n m)
-  refine ⟨J₁.1, J₁.2, τ₁, fun n m l => ?_, fun n m => ?_⟩
+  refine ⟨J₁.val, J₁.property, τ₁, fun n m l => ?_, fun n m => ?_⟩
   · change smallEtaleConstantTransport B A _ (smallEtaleConstantTransport B A _ (τ₀ n m).hom) ≫
       smallEtaleConstantTransport B A _ (smallEtaleConstantTransport B A _ (τ₀ m l).hom) =
       smallEtaleConstantTransport B A _ (smallEtaleConstantTransport B A _ (τ₀ n l).hom)

@@ -30,6 +30,9 @@ the restricted projection `F_{T'}|_{X_T} ⟶ (F_{T'}/K')|_{X_T}`.
 * [Stacks Project, Tag 0CZV](https://stacks.math.columbia.edu/tag/0CZV)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -97,9 +100,12 @@ noncomputable def restrictBaseChangeModuleIso :
   ((D.baseChangeComparison h).app D.F).symm
 
 /-- Shortcut: `F_T ≅ F_{T'}|_{X_T}` is a monomorphism (instance search times out without it). -/
-instance (priority := high) mono_restrictBaseChangeModuleIso_inv :
+theorem mono_restrictBaseChangeModuleIso_inv :
     Mono (D.restrictBaseChangeModuleIso h).inv :=
   IsIso.mono_of_iso _
+
+attribute [local instance 10000]
+  AlgebraicGeometry.Space.QuotientSituation.mono_restrictBaseChangeModuleIso_inv
 
 /-- **The restriction of a quotient of `F_{T'}` to `X_T` is a given quotient of `F_T`** exactly
 when the kernel of `F_{T'}|_{X_T} ⟶ (F_{T'}/K')|_{X_T}` is the image of `K` under

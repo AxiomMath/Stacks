@@ -193,12 +193,12 @@ theorem discreteTopology_inter_complementaryComponents [T0Space X] [NoetherianSp
     (finite_inter_complementaryComponents X hdim R hR).to_subtype
   have _ : T1Space ((R ∩ complementaryComponents X R : Set X) : Set X) := by
     refine ⟨fun x ↦ ?_⟩
-    have h := isClosed_singleton_of_mem_inter_complementaryComponents X hdim R hR x.2
+    have h := isClosed_singleton_of_mem_inter_complementaryComponents X hdim R hR x.property
     have he : ({x} : Set ((R ∩ complementaryComponents X R : Set X) : Set X))
         = Subtype.val ⁻¹' ({(x : X)} : Set X) := by
       ext y; simp [Subtype.ext_iff]
     rw [he]
-    exact h.preimage continuous_subtype_val
+    exact h.preimage continuous_subtypeVal
   infer_instance
 
 end Topological

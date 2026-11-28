@@ -574,7 +574,8 @@ public lemma stalkMapL_injective_of_mono
     {F G : SheafOfModules.{u} Oₓ} (f : F ⟶ G) [Mono f] (x : X) :
     Function.Injective (stalkMapL X F.val G.val f.val x) := by
   let T := SheafOfModules.toSheaf Oₓ
-  change Function.Injective ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map (T.map f).1).hom
+  change Function.Injective
+      ((TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map (T.map f).hom).hom
   exact (AddCommGrpCat.mono_iff_injective _).mp
     ((TopCat.Presheaf.mono_iff_stalk_mono (T.map f)).mp (Functor.map_mono T f) x)
 

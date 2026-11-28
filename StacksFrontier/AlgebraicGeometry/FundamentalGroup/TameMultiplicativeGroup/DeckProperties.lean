@@ -199,10 +199,10 @@ private theorem exists_dvd_towerN_aux (n : ℕ) (hn0 : n ≠ 0) (hcop : (Fintype
 
 /-- Every prime power `ℓ^e` with `ℓ ∤ q` divides some `N_m = q^{m!} - 1`. -/
 theorem exists_dvd_towerN (ℓ : CoprimePrimes (Fintype.card k)) (e : ℕ) :
-    ∃ m, ℓ.1 ^ e ∣ towerN k m :=
-  exists_dvd_towerN_aux k _ (pow_ne_zero _ ℓ.2.1.ne_zero)
+    ∃ m, ℓ.val ^ e ∣ towerN k m :=
+  exists_dvd_towerN_aux k _ (pow_ne_zero _ ℓ.property.1.ne_zero)
     (Nat.Coprime.pow_right _
-      (Nat.coprime_comm.mp ((Nat.Prime.coprime_iff_not_dvd ℓ.2.1).mpr ℓ.2.2)))
+      (Nat.coprime_comm.mp ((Nat.Prime.coprime_iff_not_dvd ℓ.property.1).mpr ℓ.property.2)))
 
 /-- Every integer `n ≥ 1` divides some `m!`. -/
 theorem exists_dvd_factorial (n : ℕ) (hn : n ≠ 0) : ∃ m : ℕ, n ∣ m.factorial :=
@@ -217,7 +217,7 @@ theorem mem_towerField_of_ringHom (m : ℕ) (g : towerField k m →+* Omega k) (
   congr 1
   refine Subtype.ext ?_
   rw [IntermediateField.coe_pow]
-  exact (mem_frobField k).mp a.2
+  exact (mem_frobField k).mp a.property
 
 /-- **The action is transitive on the fibre.** Every ring map `𝔽_{m!}[X]_X → Ω` over `k[x]_x` is
 the base point composed with the action of some `γ ∈ Γ`. -/
@@ -255,23 +255,23 @@ theorem exists_eq_towerPoint_comp_deck (m : ℕ) (ψ : Ring (towerField k m) →
   obtain ⟨j, hjN, hj⟩ := (isPrimitiveRoot_towerZeta k m).eq_pow_of_pow_eq_one hst
   -- the element of `Γ`
   refine ⟨⟨Multiplicative.ofAdd (j : RestrictedProfiniteIntegers (Fintype.card k)),
-    Multiplicative.ofAdd (-((i.1 : ℕ) : ProfiniteIntegers))⟩, ?_⟩
+    Multiplicative.ofAdd (-((i.val : ℕ) : ProfiniteIntegers))⟩, ?_⟩
   refine ringHom_ext_ring (towerField k m) (fun a ↦ ?_) ?_
-  · have hτ : ((frobAut k m)⁻¹ ^ (redF m (-((i.1 : ℕ) : ProfiniteIntegers))).val) =
-        frobAut k m ^ i.1 := by
-      have hdvd : m.factorial ∣ i.1 + (redF m (-((i.1 : ℕ) : ProfiniteIntegers))).val := by
+  · have hτ : ((frobAut k m)⁻¹ ^ (redF m (-((i.val : ℕ) : ProfiniteIntegers))).val) =
+        frobAut k m ^ i.val := by
+      have hdvd : m.factorial ∣ i.val + (redF m (-((i.val : ℕ) : ProfiniteIntegers))).val := by
         rw [← ZMod.natCast_eq_zero_iff, Nat.cast_add, ZMod.natCast_zmod_val, map_neg, map_natCast,
           add_neg_cancel]
       obtain ⟨c, hc⟩ := hdvd
-      have h1 : frobAut k m ^ i.1 *
-          frobAut k m ^ (redF m (-((i.1 : ℕ) : ProfiniteIntegers))).val = 1 := by
+      have h1 : frobAut k m ^ i.val *
+          frobAut k m ^ (redF m (-((i.val : ℕ) : ProfiniteIntegers))).val = 1 := by
         rw [← pow_add, hc, pow_mul, frobAut_pow_factorial, one_pow]
       rw [inv_pow, ← eq_inv_of_mul_eq_one_left h1]
     change ψ (algebraMap _ _ (C a)) =
       towerPoint k m (scaleHom _ _ (coeffHom _ _ (algebraMap _ (Ring (towerField k m)) (C a))))
     rw [coeffHom_C, scaleHom_C, towerPoint_algebraMap, eval₂_C]
     change ψ (algebraMap _ _ (C a)) = (((((frobAut k m)⁻¹ ^
-      (redF m (-((i.1 : ℕ) : ProfiniteIntegers))).val) a : towerField k m)) : Omega k)
+      (redF m (-((i.val : ℕ) : ProfiniteIntegers))).val) a : towerField k m)) : Omega k)
     rw [hτ, frobAut_pow_apply, IntermediateField.coe_pow]
     have hρ : ((ρ a : towerField k m) : Omega k) =
         ψ (algebraMap _ (Ring (towerField k m)) (C a)) := by
@@ -377,7 +377,7 @@ theorem eq_one_of_forall_deck_eq_one (γ : Gamma (inverseCharacter (Fintype.card
   have hr' : γ.right = 1 := by
     have := eq_of_forall_restrictedMod_eq 1 Nat.factorial (fun m ↦ Nat.factorial_ne_zero m)
       (fun m ↦ Nat.coprime_one_right _)
-      (fun ℓ e ↦ exists_dvd_factorial _ (pow_ne_zero _ ℓ.2.1.ne_zero))
+      (fun ℓ e ↦ exists_dvd_factorial _ (pow_ne_zero _ ℓ.property.1.ne_zero))
       (z := Multiplicative.toAdd γ.right) (w := 0) (fun m ↦ by rw [hr m, map_zero])
     exact toAdd_eq_zero.mp this
   exact SemidirectProduct.ext hl' hr'

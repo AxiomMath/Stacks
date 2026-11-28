@@ -37,6 +37,10 @@ the input of the algebraization of closed subspaces, Stacks 08BG.
 * [Stacks Project, Tag 087X](https://stacks.math.columbia.edu/tag/087X)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -122,7 +126,7 @@ private theorem idealPowerMultiple_ι_comp_cokernel_π_eq_zero (I : Ideal A)
     rw [idealPowerMultiple_baseIdealSubmodule, h n]
     exact le_sup_right
   ext U x
-  exact (cokernel_π_app_eq_zero_iff B _ hA X hX (𝒥 n) U x.1).2 (hle U x.2)
+  exact (cokernel_π_app_eq_zero_iff B _ hA X hX (𝒥 n) U x.val).2 (hle U x.property)
 
 section Tower
 
@@ -135,7 +139,7 @@ variable (I : Ideal A)
 def structureQuotientTowerTransition (n : ℕ) : cokernel (𝒥 (n + 1)).ι ⟶ cokernel (𝒥 n).ι :=
   cokernel.desc _ (cokernel.π (𝒥 n).ι) (by
     ext U x
-    exact (cokernel_π_app_eq_zero_iff B _ hA X hX (𝒥 n) U x.1).2 (h𝒥 n U x.2))
+    exact (cokernel_π_app_eq_zero_iff B _ hA X hX (𝒥 n) U x.val).2 (h𝒥 n U x.property))
 
 /-- The projection `𝒪_X ⟶ 𝒪_X / 𝒥_{n+1}` followed by the transition map to `𝒪_X / 𝒥_n` is the
 projection `𝒪_X ⟶ 𝒪_X / 𝒥_n`. -/
@@ -190,7 +194,7 @@ theorem exists_iso_idealPowerQuotient_idealQuotient
       exact congrArg (fun k => k.val.app U ⟨x, hx⟩) this
   have hinv : (𝒥 n).ι ≫ cokernel.π (𝒥 (n + 1)).ι ≫ ρ = 0 := by
     ext U x
-    exact hK U x.2
+    exact hK U x.property
   refine ⟨{ hom := cokernel.desc _ t ht
             inv := cokernel.desc _ (cokernel.π (𝒥 (n + 1)).ι ≫ ρ) hinv
             hom_inv_id := ?_

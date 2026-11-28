@@ -160,9 +160,9 @@ inverse images.
 It is what makes pullback of Picard classes additive, and it is proved by
 `AlgebraicGeometry.Space.modulePullbackPicardTensorIso`. -/
 def ModulePullbackTensorIso (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) : Prop :=
-  ∀ {V W : AlgebraicSpaces B S hS} (q : W ⟶ V) (L N : Modules.{u, u} B S hS V.1 V.2),
-    Nonempty ((modulePullback B S hS q).obj (picardTensorModule B S hS V.2 L N) ≅
-      picardTensorModule B S hS W.2 ((modulePullback B S hS q).obj L)
+  ∀ {V W : AlgebraicSpaces B S hS} (q : W ⟶ V) (L N : Modules.{u, u} B S hS V.obj V.property),
+    Nonempty ((modulePullback B S hS q).obj (picardTensorModule B S hS V.property L N) ≅
+      picardTensorModule B S hS W.property ((modulePullback B S hS q).obj L)
         ((modulePullback B S hS q).obj N))
 
 /-- **The inverse image of a tensor product of modules on an algebraic space is the tensor
@@ -172,9 +172,9 @@ which addition of Picard classes is tensor product through
 `AlgebraicGeometry.Space.modulesTensorObjIso` on each side. -/
 theorem modulePullbackPicardTensorIso : ModulePullbackTensorIso B S hS := by
   intro V W q L N
-  exact ⟨(modulePullback B S hS q).mapIso (modulesTensorObjIso B S hS V.1 V.2 L N).symm ≪≫
+  exact ⟨(modulePullback B S hS q).mapIso (modulesTensorObjIso B S hS V.obj V.property L N).symm ≪≫
     modulePullbackTensorIso B S hS q L N ≪≫
-    modulesTensorObjIso B S hS W.1 W.2 ((modulePullback B S hS q).obj L)
+    modulesTensorObjIso B S hS W.obj W.property ((modulePullback B S hS q).obj L)
       ((modulePullback B S hS q).obj N)⟩
 
 /-- **Pullback of Picard classes is additive.**  Addition in the Picard group is the tensor

@@ -138,7 +138,7 @@ theorem cechLocAugmentationEmpty_app_mk (V : Cᵒᵖ) (x : R.obj V) :
           (R.obj V) x) = x := by
   change Stacks.LocalCohomology.cechTermZeroEquiv (f V) (ModuleCat.of (R.obj V) (R.obj V))
       (DirectSum.lof (R.obj V) (ExtendedAlternatingCech.Idx r 0)
-        (fun s => Cech.cechMod (f V) (R.obj V) s.1) default
+        (fun s => Cech.cechMod (f V) (R.obj V) s.val) default
         (LocalizedModule.mkLinearMap (Cech.cechSub (f V) (∅ : Finset (Fin r)))
           (R.obj V) x)) = x
   rw [Stacks.LocalCohomology.cechTermZeroEquiv_lof,
@@ -234,7 +234,7 @@ omit [HasWeakSheafify X.J CommRingCat] [HasWeakSheafify X.J AddCommGrpCat]
 canonical map `𝒪 ⟶ 𝒪_{f_A}`. -/
 theorem unitToCechPresheafTermZero_comp_cechTermProj (A : AlternatingCech.Idx r 0) :
     unitToCechPresheafTermZero X f ≫ cechTermProj X f 0 A =
-      unitToCechSummandPresheaf X f A.1 := by
+      unitToCechSummandPresheaf X f A.val := by
   obtain rfl : A = default := Subsingleton.elim A default
   exact (Category.assoc _ _ _).trans
     ((congrArg (fun m => unitToCechSummandPresheaf X f ∅ ≫ m)
@@ -361,24 +361,24 @@ theorem unitToSheafifiedCechZero_comp_iso_hom_f_zero :
   refine Pi.hom_ext _ _ fun A => ?_
   have hproj : (sheafifiedCechIsoExtendedAlternatingCech X f).hom.f 0 ≫
         Pi.π (fun S : AlternatingCech.Idx r 0 =>
-          awayModule X (prodGlobalSection f S.1)) A =
+          awayModule X (prodGlobalSection f S.val)) A =
       (moduleSheafificationFunctor X).map ((cechPresheafComplexIsoAlternating X f).hom.f 0 ≫
-          Pi.π (fun S : AlternatingCech.Idx r 0 => (cechSummandFunctor X f).obj S.1) A) ≫
-        (cechSummandSheafificationIso X f A.1).hom := by
+          Pi.π (fun S : AlternatingCech.Idx r 0 => (cechSummandFunctor X f).obj S.val) A) ≫
+        (cechSummandSheafificationIso X f A.val).hom := by
     change ((moduleSheafificationFunctor X).map ((cechPresheafComplexIsoAlternating X f).hom.f 0) ≫
         (AlternatingCech.mapTermIso (moduleSheafificationFunctor X) (cechSummandFunctor X f)
             (0 : ℤ)).hom ≫
           AlternatingCech.mapTerm (cechSummandFunctorSheafificationIso X f).hom (0 : ℤ)) ≫
         Pi.π (fun S : AlternatingCech.Idx r 0 =>
-          awayModule X (prodGlobalSection f S.1)) A = _
+          awayModule X (prodGlobalSection f S.val)) A = _
     exact CategoryTheory.Iso.map_comp_comp_comp_pi _ _ _ _ _ _ _ _
       (AlternatingCech.mapTerm_comp_pi (cechSummandFunctorSheafificationIso X f).hom 0 A)
       (AlternatingCech.mapTermIso_hom_comp_pi (moduleSheafificationFunctor X)
         (cechSummandFunctor X f) 0 A)
   have hchi : unitToCechPresheafComplexZero X f ≫
         ((cechPresheafComplexIsoAlternating X f).hom.f 0 ≫
-          Pi.π (fun S : AlternatingCech.Idx r 0 => (cechSummandFunctor X f).obj S.1) A) =
-      unitToCechSummandPresheaf X f A.1 := by
+          Pi.π (fun S : AlternatingCech.Idx r 0 => (cechSummandFunctor X f).obj S.val) A) =
+      unitToCechSummandPresheaf X f A.val := by
     rw [cechPresheafComplexIsoAlternating_hom_f_zero]
     refine (congrArg (unitToCechPresheafComplexZero X f ≫ ·) (Category.assoc _ _ _)).trans
       ((CategoryTheory.Iso.comp_inv_comp_hom_comp (unitToCechPresheafTermZero X f)
@@ -389,7 +389,7 @@ theorem unitToSheafifiedCechZero_comp_iso_hom_f_zero :
   exact ((Category.assoc _ _ _).trans
     ((congrArg (fun m => unitToSheafifiedCechZero X f ≫ m) hproj).trans
       ((toModuleSheafification_comp_map_comp X _ hchi _).trans
-        (toModuleSheafification_comp_cechSummandSheafificationIso X f A.1)))).trans
+        (toModuleSheafification_comp_cechSummandSheafificationIso X f A.val)))).trans
     (extendedAlternatingCechAugmentation_comp_pi X f A).symm
 
 /-- **The identification of the two Čech complexes of [Stacks, Tag 099E] respects the

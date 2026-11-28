@@ -88,7 +88,6 @@ universe u
 
 attribute [local implicit_reducible] _root_.SheafOfModules.forget PresheafOfModules.restrictScalars
   ModuleCat.restrictScalars ModuleCat.RestrictScalars.obj' TensorSheafification.structureSheaf
-  TopCat.Presheaf.IsSheaf TopCat.Sheaf AlgebraicGeometry.SheafedSpace.sheaf
 
 section GradedHomLocalization
 
@@ -679,7 +678,7 @@ public theorem gradedHomComparison_of (n : ℤ)
     DirectSum.Decomposition (fun i => (B i).comap e.toAddMonoidHom) := by
   classical
   let e' (i : ι) : (B i).comap e.toAddMonoidHom ≃+ B i := {
-    toFun x := ⟨e x, x.2⟩
+    toFun x := ⟨e x, x.property⟩
     invFun y := ⟨e.symm y, by simp⟩
     left_inv x := by apply Subtype.ext; simp
     right_inv y := by apply Subtype.ext; simp
@@ -1013,7 +1012,7 @@ private lemma exists_degreeZero_numerator (s : L.sections)
           (sectionRingGrading (sectionSiteRing X)
             (sectionSiteSheaf X) L)
           (gradedHomGrading X L F G) (homogeneousSection X L s) :=
-    z.2
+    z.property
   exact (mem_degreeZero_iff
     (S := sectionRing (sectionSiteRing X)
       (sectionSiteSheaf X) L)
@@ -1109,7 +1108,7 @@ public def degreeZeroLocalizationMap
           (Localization.Away s) a) • x) ∈ _
         rw [map_smul]
         exact (GradedModuleDegreeZeroLocalization A C s).smul_mem a hx
-  exact { toFun := fun x => ⟨f x, hf x x.2⟩
+  exact { toFun := fun x => ⟨f x, hf x x.property⟩
           map_zero' := Subtype.ext f.map_zero
           map_add' := fun x y => Subtype.ext (f.map_add x y) }
 
@@ -1252,7 +1251,7 @@ theorem localizedModule_mk_eq_zero_iff {R M : Type*} [CommRing R] [AddCommGroup 
     (LocalizedModule.zero_mk 1).symm, LocalizedModule.mk_eq]
   constructor
   · rintro ⟨u, h⟩
-    obtain ⟨e, he⟩ := u.2
+    obtain ⟨e, he⟩ := u.property
     refine ⟨e, ?_⟩
     rw [show r ^ e = (u : R) from he]
     simpa [Submonoid.smul_def] using h

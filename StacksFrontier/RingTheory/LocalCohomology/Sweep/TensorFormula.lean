@@ -569,7 +569,7 @@ private theorem isIso_derivedSectionsWithSupportIn_map_of_closed
   have hstage : ∀ J : ClosedSupportIdeal A T,
       IsIso (((closedSupportDiagram.{u, v} A T n).map f).app J) := by
     intro J
-    have := hclosed (OrderDual.ofDual J).1 (OrderDual.ofDual J).2
+    have := hclosed (OrderDual.ofDual J).val (OrderDual.ofDual J).property
     change IsIso ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) n).map
       ((derivedSectionsWithSupportIn.{u, v} A (ClosedSupportIdeal.support A J)).map f))
     infer_instance

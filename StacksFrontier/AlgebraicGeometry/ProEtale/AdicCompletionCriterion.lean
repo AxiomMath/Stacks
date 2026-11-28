@@ -777,7 +777,7 @@ private lemma idealPowerProduct_obj_of_surjective_sections
   set S₀ := (idealPowerActionPresheaf X I F n).toSubfunctor.sieveOfSection x with hS₀
   let ι : Type (max u v) := Σ W : X.C, {a : W ⟶ U // S₀.arrows a}
   let V : ι → X.C := fun i => i.1
-  let f : ∀ i, V i ⟶ U := fun i => i.2.1
+  let f : ∀ i, V i ⟶ U := fun i => i.2.val
   have hcov : Sieve.ofArrows V f ∈ X.J U := by
     refine X.J.superset_covering (fun W g hg => ?_) hx
     exact Sieve.ofArrows_mk V f (⟨W, ⟨g, hg⟩⟩ : ι)
@@ -785,7 +785,7 @@ private lemma idealPowerProduct_obj_of_surjective_sections
     intro W g hg
     rw [Sieve.mem_ofArrows_iff] at hg
     obtain ⟨i, a, rfl⟩ := hg
-    exact S₀.downward_closed i.2.2 a
+    exact S₀.downward_closed i.2.property a
   have hex (i : ι) : ∃ l : PowerExpression
       (I.toSubmodule.obj (op (V i)) :
         Ideal ((Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj.obj (op (V i))))

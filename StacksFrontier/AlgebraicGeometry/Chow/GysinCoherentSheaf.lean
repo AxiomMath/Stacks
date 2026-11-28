@@ -158,9 +158,9 @@ private lemma not_smulRegular_of_mem_maximalIdeal_of_finiteLength
     obtain ⟨y, rfl⟩ := hsurj m
     change a • y ∈ IsLocalRing.maximalIdeal R • (⊤ : Submodule R M)
     exact Submodule.smul_mem_smul ha (show y ∈ (⊤ : Submodule R M) from trivial)
-  have hbot := Submodule.eq_bot_of_le_smul_of_le_jacobson_bot
+  have hbot := Submodule.eq_bot_of_le_smul_of_le_jacobson
     (IsLocalRing.maximalIdeal R) (⊤ : Submodule R M) Module.Finite.fg_top hsub
-    (IsLocalRing.maximalIdeal_le_jacobson ⊥)
+    (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge
   obtain ⟨m, hm⟩ := (nontrivial_iff_exists_ne (0 : M)).mp ‹Nontrivial M›
   have hmbot : m ∈ (⊥ : Submodule R M) := by rw [← hbot]; trivial
   exact hm (by simpa using hmbot)
@@ -392,34 +392,34 @@ private def overStalkMap (X : AlgebraicGeometry.RingedSpace.{u, u})
     pt := grpStalk X G.val x
     ι := {
       app := fun V =>
-        (abPresheaf F).map (homOfLE (show V.unop.1 ⊓ U ≤ V.unop.1 from inf_le_left)).op ≫
+        (abPresheaf F).map (homOfLE (show V.unop.val ⊓ U ≤ V.unop.val from inf_le_left)).op ≫
         AddCommGrpCat.ofHom (φ.val.app (.op (Over.mk
-          (homOfLE (show V.unop.1 ⊓ U ≤ U from inf_le_right))))).hom.toAddMonoidHom ≫
-        (abPresheaf G).germ (V.unop.1 ⊓ U) x ⟨V.unop.2, hx⟩
+          (homOfLE (show V.unop.val ⊓ U ≤ U from inf_le_right))))).hom.toAddMonoidHom ≫
+        (abPresheaf G).germ (V.unop.val ⊓ U) x ⟨V.unop.property, hx⟩
       naturality := by
         intro V W f
         dsimp
         simp only [Category.comp_id]
         ext m
-        have hj : W.unop.1 ⊓ U ≤ V.unop.1 ⊓ U := inf_le_inf f.unop.le le_rfl
+        have hj : W.unop.val ⊓ U ≤ V.unop.val ⊓ U := inf_le_inf f.unop.le le_rfl
         have hm : (abPresheaf F).map
-              (homOfLE (show W.unop.1 ⊓ U ≤ W.unop.1 from inf_le_left)).op
+              (homOfLE (show W.unop.val ⊓ U ≤ W.unop.val from inf_le_left)).op
               ((abPresheaf F).map
-                (homOfLE (show W.unop.1 ≤ V.unop.1 from f.unop.le)).op m) =
+                (homOfLE (show W.unop.val ≤ V.unop.val from f.unop.le)).op m) =
             (abPresheaf F).map (homOfLE hj).op
               ((abPresheaf F).map
-                (homOfLE (show V.unop.1 ⊓ U ≤ V.unop.1 from inf_le_left)).op m) :=
-          (abPresheaf_map_map F (show W.unop.1 ≤ V.unop.1 from f.unop.le) inf_le_left
+                (homOfLE (show V.unop.val ⊓ U ≤ V.unop.val from inf_le_left)).op m) :=
+          (abPresheaf_map_map F (show W.unop.val ≤ V.unop.val from f.unop.le) inf_le_left
               (inf_le_left.trans f.unop.le) m).trans
-            (abPresheaf_map_map F (show V.unop.1 ⊓ U ≤ V.unop.1 from inf_le_left) hj
+            (abPresheaf_map_map F (show V.unop.val ⊓ U ≤ V.unop.val from inf_le_left) hj
               (hj.trans inf_le_left) m).symm
-        refine Eq.trans (congrArg (fun t => (abPresheaf G).germ (W.unop.1 ⊓ U) x
-          ⟨W.unop.2, hx⟩ (overApp φ
-            (hj.trans (show V.unop.1 ⊓ U ≤ U from inf_le_right)) t)) hm) ?_
-        refine Eq.trans (congrArg ((abPresheaf G).germ (W.unop.1 ⊓ U) x ⟨W.unop.2, hx⟩)
-          (overApp_naturality φ (show V.unop.1 ⊓ U ≤ U from inf_le_right) hj
+        refine Eq.trans (congrArg (fun t => (abPresheaf G).germ (W.unop.val ⊓ U) x
+          ⟨W.unop.property, hx⟩ (overApp φ
+            (hj.trans (show V.unop.val ⊓ U ≤ U from inf_le_right)) t)) hm) ?_
+        refine Eq.trans (congrArg ((abPresheaf G).germ (W.unop.val ⊓ U) x ⟨W.unop.property, hx⟩)
+          (overApp_naturality φ (show V.unop.val ⊓ U ≤ U from inf_le_right) hj
             ((abPresheaf F).map
-              (homOfLE (show V.unop.1 ⊓ U ≤ V.unop.1 from inf_le_left)).op m))) ?_
+              (homOfLE (show V.unop.val ⊓ U ≤ V.unop.val from inf_le_left)).op m))) ?_
         exact (abPresheaf G).germ_res_apply (homOfLE hj) x _ _ } }
 
 private lemma overStalkMap_germ (X : AlgebraicGeometry.RingedSpace.{u, u})
@@ -598,22 +598,22 @@ private lemma smulRegular_frameCoordinate_of_mono_section
         ⟨((X.toRingedSpace)).presheaf, ((X.toRingedSpace)).IsSheaf⟩)).map
         (((𝟙 F), (L.unitHomEquiv.symm s)) : (_, _) ⟶ (_, _)))))
     (U : X.affineOpens)
-    (eU : L.over U.1 ≅ SheafOfModules.unit (X.ringCatSheaf.over U.1))
-    (x : X) (hxU : x ∈ U.1) :
+    (eU : L.over U.val ≅ SheafOfModules.unit (X.ringCatSheaf.over U.val))
+    (x : X) (hxU : x ∈ U.val) :
     IsSMulRegular (F.presheaf.stalk x)
-      (X.presheaf.germ U.1 x hxU
+      (X.presheaf.germ U.val x hxU
         (Stacks.Divisors.frameSections X L eU
           (L.presheaf.map (homOfLE le_top).op (s.eval (.op ⊤))))) := by
-  have hcoord : (eU.hom.val.app (.op (Over.mk (𝟙 U.1)))).hom (s.eval (.op U.1)) =
+  have hcoord : (eU.hom.val.app (.op (Over.mk (𝟙 U.val)))).hom (s.eval (.op U.val)) =
       Stacks.Divisors.frameSections X L eU
         (L.presheaf.map (homOfLE le_top).op (s.eval (.op ⊤))) := by
-    change _ = (eU.hom.val.app (.op (Over.mk (𝟙 U.1)))).hom
+    change _ = (eU.hom.val.app (.op (Over.mk (𝟙 U.val)))).hom
       (L.presheaf.map (homOfLE le_top).op (s.eval (.op ⊤)))
     congr 1
     exact (PresheafOfModules.sections_property s (homOfLE le_top).op).symm
   intro m n h
   rw [← hcoord] at h
-  exact injective_smul_frameCoordinate_of_mono_section X.toRingedSpace F L s hs U.1
+  exact injective_smul_frameCoordinate_of_mono_section X.toRingedSpace F L s hs U.val
     eU x hxU h
 
 
@@ -682,7 +682,7 @@ private lemma mem_supp_of_cycleAssociatedToCoherentSheaf_ne_zero
     (hF : schemeDeltaDimension C
       ((reducedSupport F).subschemeι ≫ p) ≤
         ((k + 1 : ℤ) : EInt))
-    {x : X} (hx : (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).1 x ≠ 0) :
+    {x : X} (hx : (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).val x ≠ 0) :
     x ∈ SheafOfModules.supp F := by
   rw [cycleAssociatedToCoherentSheaf_apply] at hx
   split_ifs at hx with h
@@ -706,7 +706,7 @@ private lemma dimension_pullback_support_le_of_avoid
   let Z := reducedSupport G
   rw [schemeDeltaDimension_eq_iSup]
   refine iSup_le fun W => ?_
-  let ξ := W.2.1.genericPoint
+  let ξ := W.property.1.genericPoint
   have hξG : Z.subschemeι ξ ∈ SheafOfModules.supp G := by
     rw [← coe_support_reducedSupport G, ← Scheme.IdealSheafData.range_subschemeι]
     exact ⟨ξ, rfl⟩
@@ -766,7 +766,7 @@ private lemma intersection_cycle_nonzero_mem_pullback_support
     (D : X.IdealSheafData) (F : X.Modules) [F.IsCoherent]
     (y : X) (hy : y ∈ SheafOfModules.supp F) (x : D.subscheme)
     (h : (cycleAssociatedToClosedSubscheme C (D.subschemeι ≫ p)
-      (((reducedPointClosure y).comap D.subschemeι).subschemeι) k).1 x ≠ 0) :
+      (((reducedPointClosure y).comap D.subschemeι).subschemeι) k).val x ≠ 0) :
     x ∈ SheafOfModules.supp ((Scheme.Modules.pullback D.subschemeι).obj F) := by
   let : F.IsFiniteType := (inferInstance : F.IsCoherent).isFiniteType
   have hx := closedSubscheme_cycle_nonzero_mem_support C (D.subschemeι ≫ p)
@@ -798,9 +798,9 @@ private lemma gysin_coherent_cycle_representative
     let D := Stacks.Divisors.zeroScheme X L (s.eval (.op ⊤))
     ∃ β : CycleGroup C (D.subschemeι ≫ p) k,
       gysinHomomorphismOfInvertible C p k L (s.eval (.op ⊤)) α = QuotientAddGroup.mk β ∧
-      ∀ x : D.subscheme, β.1 x = ∑ᶠ y : {y : X // α.1 y ≠ 0}, α.1 y.1 *
+      ∀ x : D.subscheme, β.val x = ∑ᶠ y : {y : X // α.val y ≠ 0}, α.val y.val *
         (cycleAssociatedToClosedSubscheme C (D.subschemeι ≫ p)
-          (((reducedPointClosure y.1).comap D.subschemeι).subschemeι) k).1 x := by
+          (((reducedPointClosure y.val).comap D.subschemeι).subschemeι) k).val x := by
   classical
   dsimp only
   apply gysinHomomorphism_eq_finsum_intersections
@@ -845,7 +845,7 @@ private lemma length_stalk_fromSpecStalk_eq_length_localized
         (LocalizedModule q.asIdeal.primeCompl (F.presheaf.stalk z)) := by
   obtain ⟨_, ⟨U, hU, rfl⟩, hzU, -⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ z) isOpen_univ
-  have hyU : X.fromSpecStalk z q ∈ U := (specializes_fromSpecStalk z q).mem_open U.2 hzU
+  have hyU : X.fromSpecStalk z q ∈ U := (specializes_fromSpecStalk z q).mem_open U.is_open' hzU
   let : Algebra Γ(X, U) (X.presheaf.stalk z) := (X.presheaf.germ U z hzU).hom.toAlgebra
   let : Algebra Γ(X, U) (X.presheaf.stalk (X.fromSpecStalk z q)) :=
     (X.presheaf.germ U (X.fromSpecStalk z q) hyU).hom.toAlgebra
@@ -938,7 +938,7 @@ private lemma cycleAssociatedToCoherentSheaf_fromSpecStalk
     (hq :
       q ∈ Module.support (X.presheaf.stalk z) (F.presheaf.stalk z))
     (hqne : q ≠ IsLocalRing.closedPoint (X.presheaf.stalk z)) :
-    ((cycleAssociatedToCoherentSheaf C p F (k + 1) hF).1
+    ((cycleAssociatedToCoherentSheaf C p F (k + 1) hF).val
         (X.fromSpecStalk z q) =
       ((Module.length (Localization.AtPrime q.asIdeal)
         (LocalizedModule q.asIdeal.primeCompl (F.presheaf.stalk z))).toNat : ℤ)) := by
@@ -984,10 +984,10 @@ private lemma gysin_sum_eq_sum_minimalSupport
       relativeDimension C.dimensionFunction p y = k + 1 →
       y ∉ (D.support : Set X)) :
     ((∑ᶠ y : {y : X //
-          (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).1 y ≠ 0},
-        (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).1 y.1 *
+          (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).val y ≠ 0},
+        (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).val y.val *
           (cycleAssociatedToClosedSubscheme C (D.subschemeι ≫ p)
-            (((reducedPointClosure y.1).comap D.subschemeι).subschemeι) k).1 x) =
+            (((reducedPointClosure y.val).comap D.subschemeι).subschemeι) k).val x) =
       ∑ᶠ q ∈ {q : PrimeSpectrum (X.presheaf.stalk (D.subschemeι x)) |
           Minimal (· ∈ Module.support (X.presheaf.stalk (D.subschemeι x))
             (F.presheaf.stalk (D.subschemeι x))) q},
@@ -1034,11 +1034,11 @@ private lemma gysin_sum_eq_sum_minimalSupport
   have hterm : ∀ q ∈ {q : PrimeSpectrum (X.presheaf.stalk (D.subschemeι x)) |
         Minimal (· ∈ Module.support (X.presheaf.stalk (D.subschemeι x))
           (F.presheaf.stalk (D.subschemeι x))) q},
-      (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).1
+      (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).val
           (X.fromSpecStalk (D.subschemeι x) q) *
         (cycleAssociatedToClosedSubscheme C (D.subschemeι ≫ p)
           (((reducedPointClosure (X.fromSpecStalk (D.subschemeι x) q)).comap
-            D.subschemeι).subschemeι) k).1 x =
+            D.subschemeι).subschemeι) k).val x =
       ((Module.length (X.presheaf.stalk (D.subschemeι x))
           ((X.presheaf.stalk (D.subschemeι x)) ⧸
             (Ideal.span {a} ⊔ q.asIdeal))).toNat : ℤ) *
@@ -1060,23 +1060,23 @@ private lemma gysin_sum_eq_sum_minimalSupport
           (F.presheaf.stalk (D.subschemeι x))) q} :=
     fun q _ q' _ h => fromSpecStalk_injective _ h
   have hP : ∀ y ∈ Function.support (fun y : X =>
-        (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).1 y *
+        (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).val y *
           (cycleAssociatedToClosedSubscheme C (D.subschemeι ≫ p)
-            (((reducedPointClosure y).comap D.subschemeι).subschemeι) k).1 x),
-      ((cycleAssociatedToCoherentSheaf C p F (k + 1) hF).1 y ≠ 0 ↔
+            (((reducedPointClosure y).comap D.subschemeι).subschemeι) k).val x),
+      ((cycleAssociatedToCoherentSheaf C p F (k + 1) hF).val y ≠ 0 ↔
         y ∈ (fun q : PrimeSpectrum (X.presheaf.stalk (D.subschemeι x)) =>
             X.fromSpecStalk (D.subschemeι x) q) ''
           {q : PrimeSpectrum (X.presheaf.stalk (D.subschemeι x)) |
             Minimal (· ∈ Module.support (X.presheaf.stalk (D.subschemeι x))
               (F.presheaf.stalk (D.subschemeι x))) q}) := by
     intro y hy
-    have hy' : (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).1 y *
+    have hy' : (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).val y *
         (cycleAssociatedToClosedSubscheme C (D.subschemeι ≫ p)
-          (((reducedPointClosure y).comap D.subschemeι).subschemeι) k).1 x ≠ 0 := hy
-    have hα : (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).1 y ≠ 0 :=
+          (((reducedPointClosure y).comap D.subschemeι).subschemeι) k).val x ≠ 0 := hy
+    have hα : (cycleAssociatedToCoherentSheaf C p F (k + 1) hF).val y ≠ 0 :=
       fun h => hy' (by rw [h, zero_mul])
     have hβ : (cycleAssociatedToClosedSubscheme C (D.subschemeι ≫ p)
-        (((reducedPointClosure y).comap D.subschemeι).subschemeι) k).1 x ≠ 0 :=
+        (((reducedPointClosure y).comap D.subschemeι).subschemeι) k).val x ≠ 0 :=
       fun h => hy' (by rw [h, mul_zero])
     refine ⟨fun _ => ?_, fun _ => hα⟩
     have hysupp := mem_supp_of_cycleAssociatedToCoherentSheaf_ne_zero C p k F hF hα
@@ -1230,7 +1230,7 @@ theorem gysinHomomorphismOfInvertible_cycleAssociatedToCoherentSheaf
       let : Module.Finite (X.presheaf.stalk z) (F.presheaf.stalk z) :=
         _root_.SheafOfModules.finite_stalk X.sheaf F z
       obtain ⟨U, eU, _, hzU, _⟩ := exists_affine_frame_subset X L z ⊤ trivial
-      let a : X.presheaf.stalk z := (X.presheaf.germ U.1 z hzU).hom
+      let a : X.presheaf.stalk z := (X.presheaf.germ U.val z hzU).hom
         (Stacks.Divisors.frameSections X L eU
           (L.presheaf.map (homOfLE le_top).op (s.eval (.op ⊤))))
       have hker : RingHom.ker (D.subschemeι.stalkMap x).hom = Ideal.span {a} :=
@@ -1301,13 +1301,13 @@ theorem gysinHomomorphismOfInvertible_cycleAssociatedToCoherentSheaf
     · rw [ite_eq_right (fun h => hxG h.1)]
       apply finsum_eq_zero_of_forall_eq_zero
       intro y
-      have hyF := mem_supp_of_cycleAssociatedToCoherentSheaf_ne_zero C p k F hF y.2
+      have hyF := mem_supp_of_cycleAssociatedToCoherentSheaf_ne_zero C p k F hF y.property
       by_cases hcy :
           (cycleAssociatedToClosedSubscheme C (D.subschemeι ≫ p)
-            (((reducedPointClosure y.1).comap D.subschemeι).subschemeι) k).1 x = 0
+            (((reducedPointClosure y.val).comap D.subschemeι).subschemeι) k).val x = 0
       · rw [hcy, mul_zero]
       · exact (hxG (intersection_cycle_nonzero_mem_pullback_support
-          C p k D F y.1 hyF x hcy)).elim
+          C p k D F y.val hyF x hcy)).elim
   · rw [ite_eq_right (fun h => hd h.2), ← hcoeff x]
     by_contra hne
     have hδ := cycle_dimension_at_support C

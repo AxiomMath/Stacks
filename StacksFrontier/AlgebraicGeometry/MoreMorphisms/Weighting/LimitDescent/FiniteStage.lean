@@ -155,14 +155,15 @@ private lemma factor_finite_range_function
     hk (Finset.mem_image.mpr ⟨n, hn, rfl⟩)
   let a (n : ℤ) (hn : n ∈ t) : k ⟶ i n := Classical.choice (hik n hn)
   let Eₖ : {n : ℤ // n ∈ t} → Set (D.F.obj k) := fun n =>
-    (D.F.map (a n.1 n.2)).hom ⁻¹' E n.1
+    (D.F.map (a n.val n.property)).hom ⁻¹' E n.val
   have hEₖ (n : {n : ℤ // n ∈ t}) : Topology.IsConstructible (Eₖ n) := by
-    exact isConstructible_preimage_of_isSpectralMap (D.isSpectralMap (a n.1 n.2)) (hE n.1)
+    exact isConstructible_preimage_of_isSpectralMap (D.isSpectralMap
+        (a n.val n.property)) (hE n.val)
   have hEq (n : {n : ℤ // n ∈ t}) :
-      D.projFun k ⁻¹' Eₖ n = {x | f x = n.1} := by
-    exact (preimage_projFun_preimage_map D (a n.1 n.2) (E n.1)).trans (hdesc n.1)
+      D.projFun k ⁻¹' Eₖ n = {x | f x = n.val} := by
+    exact (preimage_projFun_preimage_map D (a n.val n.property) (E n.val)).trans (hdesc n.val)
   let g : ({n : ℤ // n ∈ t} → Bool) → ℤ := fun p ↦
-    if hp : ∃ n, p n = true then (Classical.choose hp).1 else 0
+    if hp : ∃ n, p n = true then (Classical.choose hp).val else 0
   let fᵢ : D.F.obj k → ℤ := fun x ↦ g (fun n ↦ decide (x ∈ Eₖ n))
   refine ⟨k, fᵢ, ?_, ?_, ?_⟩
   · apply (Set.finite_range g).subset
@@ -178,7 +179,7 @@ private lemma factor_finite_range_function
       rfl
     have hn : D.projFun k x ∈ Eₖ (Classical.choose hmem) :=
       of_decide_eq_true (Classical.choose_spec hmem)
-    have hnval : f x = (Classical.choose hmem).1 := by
+    have hnval : f x = (Classical.choose hmem).val := by
       change x ∈ D.projFun k ⁻¹' Eₖ (Classical.choose hmem) at hn
       rw [hEq] at hn
       exact hn
@@ -273,7 +274,7 @@ private lemma isClopen_constructibleTopology_of_isConstructible
     {E : Set X} (hE : Topology.IsConstructible E) :
     @IsClopen X (constructibleTopology X) E := by
   induction hE using Topology.IsConstructible.empty_union_induction with
-  | open_retrocompact U hU hUc => exact hUc.isCompact.isClopen_constructibleTopology hU
+  | open_retrocompact U hU hUc => exact hUc.isCompact.isClopen_constructibleTopology_of_isOpen hU
   | union s _ t _ hs ht => exact @IsClopen.union X (constructibleTopology X) s t hs ht
   | compl s _ hs => exact @IsClopen.compl X (constructibleTopology X) s hs
 

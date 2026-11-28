@@ -801,13 +801,16 @@ theorem dEb_relation (j i l : Fin Pres.variableCount) :
     rw [Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply, smul_eq_mul, map_sub, map_sum,
       Derivation.leibniz, Derivation.map_algebraMap, smul_zero, add_zero, smul_eq_mul]
     simp only [Derivation.leibniz, smul_eq_mul]
-  rw [hδ, map_sub, sub_eq_zero, map_sum, map_mul] at h0
+  have hsum : ∀ g : Fin Pres.variableCount → Pres.completedPolynomialRing,
+      D.φ (∑ m, g m) = ∑ m, D.φ (g m) := fun g ↦
+    map_sum D.φ.toAddMonoidHom g Finset.univ
+  rw [hδ, D.φ.map_sub, sub_eq_zero, hsum, D.φ.map_mul] at h0
   have hu : D.φ (algebraMap A Pres.completedPolynomialRing (a ^ D.c)) = D.sc D.c :=
     D.π_incl_algebraMap _
   rw [hu] at h0
   refine Eq.trans ?_ h0
   refine Finset.sum_congr rfl fun m _ ↦ ?_
-  rw [map_add, map_mul, map_mul]
+  rw [D.φ.map_add, D.φ.map_mul, D.φ.map_mul]
   rfl
 
 /-- `E · E₁ = 0` on the normal bundle: the derivative of `E` along the fibre coordinates lands in
@@ -1100,7 +1103,7 @@ theorem isUnit_det : IsUnit (1 + D.α • (Matrix.of D.E1b)ᵀ).det := by
   have hα : D.α ∈ D.obj.adicIdeal := by
     rw [D.α_eq_algebraMap_C]
     exact Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ (Ideal.mem_span_singleton_self a))
-  have hJ : D.obj.adicIdeal ≤ (⊥ : Ideal D.obj.carrier).jacobson := hc.le_jacobson_bot
+  have hJ : D.obj.adicIdeal ≤ Ring.jacobson D.obj.carrier := hc.le_jacobson
   set q := Ideal.Quotient.mk D.obj.adicIdeal
   have hq : q (1 + D.α • (Matrix.of D.E1b)ᵀ).det = 1 := by
     rw [RingHom.map_det, RingHom.mapMatrix_apply, Matrix.map_add _ (map_add q),
@@ -1108,7 +1111,7 @@ theorem isUnit_det : IsUnit (1 + D.α • (Matrix.of D.E1b)ᵀ).det := by
       Ideal.Quotient.eq_zero_iff_mem.mpr hα, zero_smul, add_zero, Matrix.det_one]
   have hmem : (1 + D.α • (Matrix.of D.E1b)ᵀ).det - 1 ∈ D.obj.adicIdeal := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, hq, map_one, sub_self]
-  have := (Ideal.mem_jacobson_bot.mp (hJ hmem)) 1
+  have := Ring.mem_jacobson_iff.mp (hJ hmem) 1
   rwa [mul_one, sub_add_cancel] at this
 
 /-- **The completed normal bundle is rig-étale over `(A[X], (a))`.** -/
@@ -1176,7 +1179,7 @@ theorem isRigEtale : IsRigEtale D.obj := by
   · refine hspan.trans (Ideal.span_le.mpr ?_)
     rintro _ rfl
     refine Module.mem_annihilator.mpr fun z ↦ Subtype.ext ?_
-    exact hk z.1 z.2
+    exact hk z.val z.property
   · refine hspan.trans (Ideal.span_le.mpr ?_)
     rintro _ rfl
     refine Module.mem_annihilator.mpr fun m ↦ ?_

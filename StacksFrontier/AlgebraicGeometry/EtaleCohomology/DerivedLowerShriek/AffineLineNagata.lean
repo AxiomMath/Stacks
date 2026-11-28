@@ -388,19 +388,19 @@ theorem exists_isConstructibleEtaleModule_homology_derivedLowerShriek_affineLine
   -- `O` is dense in the fibres of `f'`
   have hd : ∀ s, Dense ((f'.fiberι s) ⁻¹' Set.range κ.base) := fun s => by
     refine dense_fiberι_preimage_of_isPreirreducible f' s κ.isOpenEmbedding.isOpen_range ?_ ?_
-    · have h := (hirrf s.1).preimage P.ι.isOpenEmbedding
+    · have h := (hirrf s.val).preimage P.ι.isOpenEmbedding
       convert h using 1
       ext x
       simp only [Set.mem_preimage, Set.mem_singleton_iff]
-      have hc : (f'.base x).1 = f.base (P.ι.base x) := morphismRestrict_base_coe f W x
+      have hc : (f'.base x).val = f.base (P.ι.base x) := morphismRestrict_base_coe f W x
       exact ⟨fun h => by rw [← hc, h], fun h => Subtype.ext (hc.trans h)⟩
     · rintro -
-      obtain ⟨_, ⟨y, rfl⟩, hy⟩ := s.2
+      obtain ⟨_, ⟨y, rfl⟩, hy⟩ := s.property
       refine ⟨κ y, ?_, ⟨y, rfl⟩⟩
       simp only [Set.mem_preimage, Set.mem_singleton_iff]
       apply Subtype.ext
       have h2 : P.ι.base (κ.base y) = o'.base y := by rw [← Scheme.Hom.comp_apply, hκ]
-      have hc : (f'.base (κ.base y)).1 = f.base (P.ι.base (κ.base y)) :=
+      have hc : (f'.base (κ.base y)).val = f.base (P.ι.base (κ.base y)) :=
         morphismRestrict_base_coe f W _
       rw [hc, h2]
       exact hy

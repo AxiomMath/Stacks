@@ -93,7 +93,7 @@ section Universal
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
-variable {X₀ : RingedTopos.{v₁, u₁, w₁}} {B₀ : RingedTopos.{v₂, u₂, w₂}}
+variable {X₀ : RingedSite.{u₁, v₁, w₁}} {B₀ : RingedSite.{u₂, v₂, w₂}}
   [X₀.J.HasSheafCompose (forget RingCat.{w₁})] [B₀.J.HasSheafCompose (forget RingCat.{w₂})]
   [X₀.J.HasSheafCompose (forget₂ CommRingCat.{w₁} RingCat.{w₁})]
   [B₀.J.HasSheafCompose (forget₂ CommRingCat.{w₂} RingCat.{w₂})]
@@ -112,9 +112,9 @@ def solutionHomOfUniversal (hc : P₀.CIsUniversal) {P Q : P₀.CompatibleFirstO
 
 end Universal
 
-variable {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.1}
-  (hZ : IsFirstOrderThickening B S hS Y' Z.1) {X : AlgebraicSpaces B S hS}
-  {f : X ⟶ (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)}
+variable {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
+  (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
+  {f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)}
 
 namespace Deformation
 

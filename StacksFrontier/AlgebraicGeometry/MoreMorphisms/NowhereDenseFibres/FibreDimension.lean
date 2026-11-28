@@ -77,7 +77,7 @@ theorem exists_nat_topologicalKrullDimAt_fiber_of_mem_genericPoints {X S : Schem
   have : IsLocallyNoetherian (f.fiber (f x)) :=
     LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField (f x))
   have hopen : IsOpen ((f.fiberι (f x)) ⁻¹' (((iSup U : X.Opens) : Set X))) :=
-    (iSup U).2.preimage (f.fiberι (f x)).continuous
+    (iSup U).is_open'.preimage (f.fiberι (f x)).continuous
   have hxUnion : x ∈ (((iSup U : X.Opens) : Set X)) := by
     simpa only [Set.mem_preimage, f.fiberι_asFiber] using
       scheme_genericPoints_mem_dense_open (f.fiber (f x)) hopen (hdense (f x)) hx

@@ -274,7 +274,7 @@ lemma isBaseChangeAlong_chartSectionₛₗ (U : Y.affineOpens) (M : ModuleCat.{u
     (Y.presheaf.map (homOfLE (Y.basicOpen_le g)).op).hom
   let : IsScalarTower Γ(Y, U) Γ(Y, Y.basicOpen g) Γ(chartSheaf U M, Y.basicOpen g) :=
     IsScalarTower.of_algebraMap_smul fun _ _ ↦ rfl
-  have : IsLocalization.Away g Γ(Y, Y.basicOpen g) := U.2.isLocalization_basicOpen g
+  have : IsLocalization.Away g Γ(Y, Y.basicOpen g) := U.property.isLocalization_basicOpen g
   have : IsLocalizedModule (Submonoid.powers g)
       (semilinearToLinear _ (chartSectionₛₗ U M (Y.basicOpen_le g))) :=
     isLocalizedModule_chartSectionBasicOpen U M g
@@ -388,11 +388,12 @@ theorem exists_transData :
     (fun k : Y.affineOpens => (k : Y.Opens)) (fun k i => IsBasicIn (i : Y.Opens) k)
     (fun _ _ h => h.le)
     (fun i j V hV x hx => by
-      obtain ⟨k, hk, hk', hxk, hkV⟩ := exists_isBasicIn_pair i.2 j.2 hV hx
-      exact ⟨⟨k, hk.isAffineOpen i.2⟩, hk, hk', hxk, hkV⟩)
+      obtain ⟨k, hk, hk', hxk, hkV⟩ := exists_isBasicIn_pair i.property j.property hV hx
+      exact ⟨⟨k, hk.isAffineOpen i.property⟩, hk, hk', hxk, hkV⟩)
     (fun i j m V hV x hx => by
-      obtain ⟨k, hk, hk', hk'', hxk, hkV⟩ := exists_isBasicIn_triple i.2 j.2 m.2 hV hx
-      exact ⟨⟨k, hk.isAffineOpen i.2⟩, hk, hk', hk'', hxk, hkV⟩)
+      obtain ⟨k, hk, hk', hk'', hxk, hkV⟩ :=
+        exists_isBasicIn_triple i.property j.property m.property hV hx
+      exact ⟨⟨k, hk.isAffineOpen i.property⟩, hk, hk', hk'', hxk, hkV⟩)
     (fun k i j hi hj => T.chartTrans k i j hi hj)
     (fun k l i j hki hkj hli hlj h s => T.chartTrans_res k l i j hki hkj hli hlj h s)
     (fun k i j m hi hj hm s => T.chartTrans_trans k i j m hi hj hm s)
@@ -469,13 +470,15 @@ lemma ext_of_map_eq {U V : Y.affineOpens} (hVU : (V : Y.Opens) ≤ U) {a b : T.o
   suffices x = y by rw [this]
   refine sections_eq_of_basis
     (κ := {W : Y.affineOpens // IsBasicIn (V : Y.Opens) W ∧ IsBasicIn (U : Y.Opens) W})
-    (W := fun k => (k.1 : Y.Opens)) T.sheaf (T := (V : Y.Opens)) (fun V' hV' z hz => ?_)
+    (W := fun k => (k.val : Y.Opens)) T.sheaf (T := (V : Y.Opens)) (fun V' hV' z hz => ?_)
     le_rfl x y (fun k hk => ?_)
-  · obtain ⟨k, hk, hk', hzk, hkV⟩ := exists_isBasicIn_pair V.2 U.2 (V := V')
+  · obtain ⟨k, hk, hk', hzk, hkV⟩ := exists_isBasicIn_pair V.property U.property (V := V')
       (fun w hw => ⟨hV' hw, hVU (hV' hw)⟩) hz
-    exact ⟨⟨⟨k, hk.isAffineOpen V.2⟩, hk, hk'⟩, hzk, hkV⟩
-  · exact (T.sectionsEquiv k.1).injective <| (T.sectionsEquiv_res_of_isBasicIn k.2.1 x).trans
-      ((h k.1 k.2.1 k.2.2).trans (T.sectionsEquiv_res_of_isBasicIn k.2.1 y).symm)
+    exact ⟨⟨⟨k, hk.isAffineOpen V.property⟩, hk, hk'⟩, hzk, hkV⟩
+  · exact (T.sectionsEquiv k.val).injective <| (T.sectionsEquiv_res_of_isBasicIn
+      k.property.1 x).trans
+      ((h k.val k.property.1 k.property.2).trans
+          (T.sectionsEquiv_res_of_isBasicIn k.property.1 y).symm)
 
 /-- **`sectionsEquiv` is compatible with the restriction maps** of `T̃` and of `T`, between any
 two affine opens `V ≤ U`. -/
@@ -688,7 +691,7 @@ theorem shortExact_sheafMap (f : T₁ ⟶ T₂) (g : T₂ ⟶ T₃)
 /-- **Support.** If for every affine open `U` the support of `T.obj U` in `Spec Γ(Y, U)` lies over
 `Z ∩ U` under `Spec Γ(Y, U) ≅ U`, then the support of `T̃` is contained in `Z`. -/
 theorem supp_sheaf_subset (T : AffineSystem Y) {Z : Set Y}
-    (hZ : ∀ U : Y.affineOpens, Module.support Γ(Y, U) (T.obj U) ⊆ U.2.fromSpec ⁻¹' Z) :
+    (hZ : ∀ U : Y.affineOpens, Module.support Γ(Y, U) (T.obj U) ⊆ U.property.fromSpec ⁻¹' Z) :
     SheafOfModules.supp T.sheaf ⊆ Z := by
   rintro y ⟨m, hm⟩
   by_contra hyZ
@@ -736,7 +739,7 @@ def ofQuasicoherent (F : Y.Modules) [F.IsQuasicoherent] : AffineSystem Y where
     rfl
   map_comp h₁ h₂ x := res_comp F (homOfLE h₂) (homOfLE h₁) (homOfLE (h₂.trans h₁)) x
   isBaseChange {U V} h := Stacks.AlgebraicGeometry.QuasicoherentBaseChange.isBaseChange_restrictₗ
-    F V.2 U.2 h
+    F V.property U.property h
 
 /-- The modules of `ofQuasicoherent F` are the sections of `F`. -/
 @[simp]

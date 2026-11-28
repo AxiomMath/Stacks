@@ -59,8 +59,6 @@ namespace Crystalline
 attribute [local instance] monoidalCategorySchemeModules braidedCategorySchemeModules
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
-  CategoryTheory.sheafCompose TopCat.Sheaf AlgebraicGeometry.SheafedSpace.sheaf
-  TopCat.Presheaf.IsSheaf
 
 variable (X : Scheme.{u}) (N : X.Modules)
 

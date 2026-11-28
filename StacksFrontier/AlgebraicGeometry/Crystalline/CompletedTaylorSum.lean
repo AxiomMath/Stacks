@@ -109,6 +109,13 @@ assumed about `p` in `E`: in particular `Crystalline.exists_isCompletedTaylorSum
 * [Stacks Project, Tag 07HM](https://stacks.math.columbia.edu/tag/07HM)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open scoped TensorProduct

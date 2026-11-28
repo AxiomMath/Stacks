@@ -619,9 +619,9 @@ theorem primeDegreeSolvable_of_wildPrimeDegreeSolvable (p : ℕ) [Fact p.Prime]
       have htame : ringChar (IsLocalRing.ResidueField A) = 0 ∨
           Nat.Coprime (ringChar (IsLocalRing.ResidueField A))
               (IsDiscreteValuationRing.ramificationIndex A C) ∧
-            Algebra.IsSeparableExtension (IsLocalRing.ResidueField A)
+            Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField A)
               (IsLocalRing.ResidueField C) := by
-        refine Or.inr ⟨?_, Algebra.isSeparableExtension_of_perfectField _ _⟩
+        refine Or.inr ⟨?_, Algebra.isTranscendentalSeparable_of_perfectField _ _⟩
         rw [ringChar.eq (IsLocalRing.ResidueField A) p]
         have hd : IsDiscreteValuationRing.ramificationIndex B C ∣ Module.finrank L M := by
           rw [IsFractionRing.finrank_eq B L C M, ramificationIndex_eq_ramificationIdx B C]

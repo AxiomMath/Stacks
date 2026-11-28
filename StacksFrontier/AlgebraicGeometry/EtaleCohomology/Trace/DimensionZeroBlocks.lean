@@ -290,21 +290,21 @@ def sectionsTwistEndo :
 /-- The `k̄`-point `ȳ ≫ π̄` of `Y_k̄`. -/
 abbrev frobeniusSection (y : EtaleSections (pullback.snd Y.hom (specAlgebraMap k kbar))) :
     EtaleSections (pullback.snd Y.hom (specAlgebraMap k kbar)) :=
-  ⟨y.1 ≫ geometricFrobeniusBaseChange Y kbar p q hcard, by
-    rw [Category.assoc, geometricFrobeniusBaseChange_comp_snd, y.2]⟩
+  ⟨y.val ≫ geometricFrobeniusBaseChange Y kbar p q hcard, by
+    rw [Category.assoc, geometricFrobeniusBaseChange_comp_snd, y.property]⟩
 
 /-- The morphism `ȳ ⟶ π̄^* ȳ₂` of étale `Y_k̄`-schemes attached to `ȳ₂ = ȳ ≫ π̄`. -/
 def sectionFrobeniusLift {y y₂ : EtaleSections (pullback.snd Y.hom (specAlgebraMap k kbar))}
-    (h : y₂.1 = y.1 ≫ geometricFrobeniusBaseChange Y kbar p q hcard) :
+    (h : y₂.val = y.val ≫ geometricFrobeniusBaseChange Y kbar p q hcard) :
     etaleSectionObj _ y ⟶
       (smallEtaleBaseChange (geometricFrobeniusBaseChange Y kbar p q hcard)).obj
         (etaleSectionObj _ y₂) :=
   MorphismProperty.Over.homMk
-    (pullback.lift (𝟙 _) y.1 ((Category.id_comp _).trans h)) (pullback.lift_snd _ _ _)
+    (pullback.lift (𝟙 _) y.val ((Category.id_comp _).trans h)) (pullback.lift_snd _ _ _)
 
 /-- The twist at the `k̄`-point `ȳ₂` followed by restriction along `ȳ ⟶ π̄^* ȳ₂`. -/
 def pointTwist {y y₂ : EtaleSections (pullback.snd Y.hom (specAlgebraMap k kbar))}
-    (h : y₂.1 = y.1 ≫ geometricFrobeniusBaseChange Y kbar p q hcard) :
+    (h : y₂.val = y.val ≫ geometricFrobeniusBaseChange Y kbar p q hcard) :
     restrictionSections Λ Y kbar (etaleSectionObj _ y₂) ⟶
       restrictionSections Λ Y kbar (etaleSectionObj _ y) :=
   Functor.whiskerRight (frobeniusBaseChangeTwist.{u, r} Λ Y kbar p q hcard)
@@ -324,7 +324,7 @@ omit [IsAlgClosed kbar] in
 restriction to `ȳ₂ = ȳ ≫ π̄` followed by the twist at `ȳ₂`. -/
 lemma sectionsTwistEndo_comp_blockRestriction
     {y y₂ : EtaleSections (pullback.snd Y.hom (specAlgebraMap k kbar))}
-    (h : y₂.1 = y.1 ≫ geometricFrobeniusBaseChange Y kbar p q hcard) :
+    (h : y₂.val = y.val ≫ geometricFrobeniusBaseChange Y kbar p q hcard) :
     sectionsTwistEndo Λ Y kbar p q hcard ≫ blockRestriction Λ Y kbar y =
       blockRestriction Λ Y kbar y₂ ≫ pointTwist Λ Y kbar p q hcard h := by
   ext L : 2
@@ -351,7 +351,7 @@ lemma sectionsTwistEndo_comp_blockRestriction
 /-- **The diagonal block at a point not fixed by `π̄` vanishes.** -/
 lemma blockInclusion_comp_sectionsTwistEndo_comp_blockRestriction_of_ne
     (y : EtaleSections (pullback.snd Y.hom (specAlgebraMap k kbar)))
-    (hy : y.1 ≫ geometricFrobeniusBaseChange Y kbar p q hcard ≠ y.1) :
+    (hy : y.val ≫ geometricFrobeniusBaseChange Y kbar p q hcard ≠ y.val) :
     blockInclusion Λ Y kbar y ≫ sectionsTwistEndo Λ Y kbar p q hcard ≫
       blockRestriction Λ Y kbar y = 0 := by
   rw [sectionsTwistEndo_comp_blockRestriction Λ Y kbar p q hcard (y₂ := frobeniusSection Y kbar p q
@@ -361,7 +361,7 @@ lemma blockInclusion_comp_sectionsTwistEndo_comp_blockRestriction_of_ne
 /-- **The diagonal block at a point fixed by `π̄` is the twist there.** -/
 lemma blockInclusion_comp_sectionsTwistEndo_comp_blockRestriction_of_eq
     (y : EtaleSections (pullback.snd Y.hom (specAlgebraMap k kbar)))
-    (hy : y.1 = y.1 ≫ geometricFrobeniusBaseChange Y kbar p q hcard) :
+    (hy : y.val = y.val ≫ geometricFrobeniusBaseChange Y kbar p q hcard) :
     blockInclusion Λ Y kbar y ≫ sectionsTwistEndo Λ Y kbar p q hcard ≫
       blockRestriction Λ Y kbar y = pointTwist Λ Y kbar p q hcard hy := by
   rw [sectionsTwistEndo_comp_blockRestriction Λ Y kbar p q hcard hy,
@@ -384,7 +384,7 @@ instance (V : (fieldBaseChange Y kbar).Etale) : (restrictionSections Λ Y kbar V
 /-- The `k̄`-points of `Y_k̄` fixed by `π̄`. -/
 abbrev FixedSections : Type u :=
   {y : EtaleSections (pullback.snd Y.hom (specAlgebraMap k kbar)) //
-    y.1 = y.1 ≫ geometricFrobeniusBaseChange Y kbar p q hcard}
+    y.val = y.val ≫ geometricFrobeniusBaseChange Y kbar p q hcard}
 
 open scoped Classical in
 /-- **Step 2 of [Stacks, Tag 03UG], block form.**  For `Y` finite étale over `k` and a complex
@@ -401,22 +401,23 @@ theorem perfectDerivedTrace_sectionsTwistEndo_eq_sum
         (ComplexShape.up ℤ)).obj C))) :
     perfectDerivedTrace Λ ⟨_, hC⟩ (DerivedCategory.Q.map
         ((NatTrans.mapHomologicalComplex (sectionsTwistEndo Λ Y kbar p q hcard) _).app C)) =
-      ∑ y : FixedSections Y kbar p q hcard, perfectDerivedTrace Λ ⟨_, hP y.1⟩
+      ∑ y : FixedSections Y kbar p q hcard, perfectDerivedTrace Λ ⟨_, hP y.val⟩
         (DerivedCategory.Q.map
-          ((NatTrans.mapHomologicalComplex (pointTwist Λ Y kbar p q hcard y.2) _).app C)) := by
+          ((NatTrans.mapHomologicalComplex (pointTwist Λ Y kbar p q hcard y.property) _).app
+              C)) := by
   rw [perfectDerivedTrace_mapHomologicalComplex_eq_sum
     (restrictionSections Λ Y kbar (baseChangeTop Y kbar)) Finset.univ
     (fun y => restrictionSections Λ Y kbar (etaleSectionObj _ y)) (blockRestriction Λ Y kbar)
     (blockInclusion Λ Y kbar) (sum_blockRestriction_comp_blockInclusion Λ Y kbar) _ C hC hP,
     ← Fintype.sum_subtype_add_sum_subtype
       (fun y : EtaleSections (pullback.snd Y.hom (specAlgebraMap k kbar)) =>
-        y.1 = y.1 ≫ geometricFrobeniusBaseChange Y kbar p q hcard)]
+        y.val = y.val ≫ geometricFrobeniusBaseChange Y kbar p q hcard)]
   rw [Fintype.sum_eq_zero (fun y : {y // ¬ _} => _) (fun y => ?_), add_zero]
   · refine Fintype.sum_congr _ _ fun y => ?_
     simp only [blockInclusion_comp_sectionsTwistEndo_comp_blockRestriction_of_eq Λ Y kbar p q hcard
-      y.1 y.2]
-  · rw [blockInclusion_comp_sectionsTwistEndo_comp_blockRestriction_of_ne Λ Y kbar p q hcard y.1
-      (fun h => y.2 h.symm)]
+      y.val y.property]
+  · rw [blockInclusion_comp_sectionsTwistEndo_comp_blockRestriction_of_ne Λ Y kbar p q hcard y.val
+      (fun h => y.property h.symm)]
     convert perfectDerivedTrace_zero Λ _
     rw [← DerivedCategory.Q.map_zero]
     congr 1

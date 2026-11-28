@@ -151,7 +151,7 @@ theorem exists_isOpenImmersion_pointClosure {U X : Scheme.{u}} (j : U ⟶ X) [Is
   have : IsReduced V.toScheme := isReduced_of_isOpenImmersion V.ι
   have hCrange : Set.range (V.ι ≫ IZ.subschemeι).base ⊆ Set.range j.base := by
     rintro _ ⟨v, rfl⟩
-    exact v.2
+    exact v.property
   set g : V.toScheme ⟶ U := IsOpenImmersion.lift j (V.ι ≫ IZ.subschemeι) hCrange
   have hgfac : g ≫ j = V.ι ≫ IZ.subschemeι := IsOpenImmersion.lift_fac _ _ _
   -- The image of `V` in `U` lies in the closure of `{x}`, so `V` factors through `W`.

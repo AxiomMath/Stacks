@@ -160,11 +160,11 @@ theorem exists_isGreatest_isIso_pullback_snd (B : BigFppfSite.{u}) (S : Scheme.{
   have : P.IsLocalAtTarget (Topology.precoverage.{u, u + 1} .etale B S hS) :=
     isomorphisms_isLocalAtTarget_etale B S hS
   let V := largestOpenSubspace B S hS .etale etale_ne_fpqc P f'
-  refine ⟨V.1.1, ⟨V.1.2,
-    (isIso_pullback_snd_iff_hom B S hS f' (openInclusion B S hS V.1)).mp V.2.1⟩, ?_⟩
+  refine ⟨V.val.val, ⟨V.val.property,
+    (isIso_pullback_snd_iff_hom B S hS f' (openInclusion B S hS V.val)).mp V.property.1⟩, ?_⟩
   intro W hW
   let W' : {W' : Subfunctor X'.obj // IsOpenSubspace B S hS W'} := ⟨W, hW.1⟩
-  exact V.2.2 W' ((isIso_pullback_snd_iff_hom B S hS f' (openInclusion B S hS W')).mpr hW.2)
+  exact V.property.2 W' ((isIso_pullback_snd_iff_hom B S hS f' (openInclusion B S hS W')).mpr hW.2)
 
 /-- **The étale descent step.** If `f` becomes an isomorphism after base change along an étale
 morphism `a : T ⟶ X`, then the image in `|X|` of every point of `|T|` lies in the point set of
@@ -190,13 +190,13 @@ private theorem mem_isomorphismLocus_of_isEtale_isIso_pullback
   have : P.IsLocalAtTarget (Topology.precoverage.{u, u + 1} .etale B S hS) :=
     isomorphisms_isLocalAtTarget_etale B S hS
   let V := largestOpenSubspace B S hS .etale etale_ne_fpqc P f'
-  have hV : IsIso (pullback.snd f V.1.1.ι) :=
-    (isIso_pullback_snd_iff_hom B S hS f' (openInclusion B S hS V.1)).mp V.2.1
-  have hVU : V.1.1 ≤ U := hU.2 ⟨V.1.2, hV⟩
+  have hV : IsIso (pullback.snd f V.val.val.ι) :=
+    (isIso_pullback_snd_iff_hom B S hS f' (openInclusion B S hS V.val)).mp V.property.1
+  have hVU : V.val.val ≤ U := hU.2 ⟨V.val.property, hV⟩
   obtain ⟨b, hb⟩ := factorsThrough_largestOpenSubspace B S hS .etale etale_ne_fpqc P f' a' ha
     ((isIso_pullback_snd_iff_hom B S hS f' a').mpr hfa)
-  let b' : T ⟶ V.1.1.toFunctor := b.hom
-  have hb' : b' ≫ V.1.1.ι = a := congrArg (fun k => k.hom) hb
+  let b' : T ⟶ V.val.val.toFunctor := b.hom
+  have hb' : b' ≫ V.val.val.ι = a := congrArg (fun k => k.hom) hb
   refine range_pointsMap_le B S hS hVU ⟨pointsMap B S hS T b' t, ?_⟩
   rw [← pointsMap_comp_apply, hb']
 

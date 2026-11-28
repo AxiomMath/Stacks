@@ -101,18 +101,18 @@ theorem germ_mem_nonZeroDivisors_of_isEffectiveCartierDivisor
       nonZeroDivisors (X.presheaf.stalk (I.subschemeι y)) := by
   obtain ⟨V, hxV, f, hf, hgen⟩ :=
     Stacks.CartierAffineLocal.exists_affineOpen_nonZeroDivisor I hI (I.subschemeι y)
-  have hW : IsAffineOpen (I.subschemeι ⁻¹ᵁ (V : X.Opens)) := V.2.preimage I.subschemeι
+  have hW : IsAffineOpen (I.subschemeι ⁻¹ᵁ (V : X.Opens)) := V.property.preimage I.subschemeι
   have hsurj : Function.Surjective
       (I.subschemeι.appLE (V : X.Opens) (I.subschemeι ⁻¹ᵁ (V : X.Opens)) le_rfl).hom := by
     rw [Scheme.Hom.appLE_eq_app]
-    exact Scheme.Hom.app_surjective _ (V : X.Opens) V.2
+    exact Scheme.Hom.app_surjective _ (V : X.Opens) V.property
   have hVker : RingHom.ker (I.subschemeι.stalkMap y).hom =
       Ideal.span {(X.presheaf.germ (V : X.Opens) (I.subschemeι y) hxV).hom f} := by
-    rw [Stacks.Flatness.ker_stalkMap_eq_map_germ I.subschemeι V.2 hW le_rfl hxV hxV hsurj,
+    rw [Stacks.Flatness.ker_stalkMap_eq_map_germ I.subschemeι V.property hW le_rfl hxV hxV hsurj,
       Scheme.Hom.appLE_eq_app, I.ker_subschemeι_app V, hgen, Ideal.map_span,
       Set.image_singleton]
   exact Stacks.Divisors.mem_nonZeroDivisors_of_span_singleton_eq (ht.symm.trans hVker)
-    (Stacks.Divisors.germ_mem_nonZeroDivisors V.2
+    (Stacks.Divisors.germ_mem_nonZeroDivisors V.property
       (isRegular_iff_mem_nonZeroDivisors.mpr hf) _ hxV)
 
 /-- The stalk maps of a smooth morphism are formally smooth. -/

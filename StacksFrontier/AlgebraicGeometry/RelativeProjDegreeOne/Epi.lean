@@ -199,7 +199,7 @@ public theorem exists_local_lift (D : TwistData A)
   obtain ⟨z, -, hz⟩ := hyU
   obtain ⟨g, hgz⟩ := Stacks.AlgebraicGeometry.ProjDegreeOneTriv.exists_mem_basicOpen_degreeOne
     (A.grading U) (hgen U hU) z
-  obtain ⟨a₁, ha₁⟩ := (A.mem_grading_iff U (g : A.sectionRing U)).mp g.2
+  obtain ⟨a₁, ha₁⟩ := (A.mem_grading_iff U (g : A.sectionRing U)).mp g.property
   have hgeq : g = ⟨DirectSum.of (A.sectionPieces U) 1 a₁, A.of_mem_grading U a₁⟩ :=
     Subtype.ext ha₁.symm
   subst hgeq

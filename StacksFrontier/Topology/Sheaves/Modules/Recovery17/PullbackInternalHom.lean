@@ -97,22 +97,22 @@ private theorem finitePresentation_of_ringEquiv_linearPresentation
       change eM (l (eι.symm (a • z))) = a • eM (l (eι.symm z))
       rw [hc, map_smul, heM, e.apply_symm_apply] }
   let eKer : LinearMap.ker l ≃+ LinearMap.ker lS := {
-    toFun := fun z => ⟨eι z.1, by
-      change eM (l (eι.symm (eι z.1))) = 0
+    toFun := fun z => ⟨eι z.val, by
+      change eM (l (eι.symm (eι z.val))) = 0
       rw [eι.symm_apply_apply]
       simp⟩
-    invFun := fun z => ⟨eι.symm z.1,
-      eM.injective ((show eM (l (eι.symm z.1)) = 0 from z.2).trans eM.map_zero.symm)⟩
-    left_inv := fun z => Subtype.ext (eι.symm_apply_apply z.1)
-    right_inv := fun z => Subtype.ext (eι.apply_symm_apply z.1)
-    map_add' := fun z w => Subtype.ext (eι.map_add z.1 w.1) }
+    invFun := fun z => ⟨eι.symm z.val,
+      eM.injective ((show eM (l (eι.symm z.val)) = 0 from z.property).trans eM.map_zero.symm)⟩
+    left_inv := fun z => Subtype.ext (eι.symm_apply_apply z.val)
+    right_inv := fun z => Subtype.ext (eι.apply_symm_apply z.val)
+    map_add' := fun z w => Subtype.ext (eι.map_add z.val w.val) }
   let rS : (σ →₀ S) →ₗ[S] LinearMap.ker lS := {
     toFun := fun z => eKer (r (eσ.symm z))
     map_add' := by
       intro z w
       apply Subtype.ext
-      change eι (r (eσ.symm (z + w))).1 =
-        eι (r (eσ.symm z)).1 + eι (r (eσ.symm w)).1
+      change eι (r (eσ.symm (z + w))).val =
+        eι (r (eσ.symm z)).val + eι (r (eσ.symm w)).val
       rw [eσ.symm.map_add, r.map_add]
       exact eι.map_add _ _
     map_smul' := by
@@ -122,7 +122,7 @@ private theorem finitePresentation_of_ringEquiv_linearPresentation
         simp [eσ, Finsupp.mapRange.addEquiv_apply, Finsupp.mapRange_apply,
           map_mul]
       apply Subtype.ext
-      change eι ((r (eσ.symm (a • z))).1) = a • eι ((r (eσ.symm z)).1)
+      change eι ((r (eσ.symm (a • z))).val) = a • eι ((r (eσ.symm z)).val)
       rw [hc, r.map_smul]
       ext i
       simp [eσ, eι, Finsupp.mapRange.addEquiv_apply,
@@ -238,12 +238,12 @@ private theorem finitePresentation_of_surjections_ringEquiv
     obtain ⟨a, ha⟩ := hg b
     exact ⟨eA a, by simpa using ha⟩
   let eKer : LinearMap.ker g ≃ₗ[K] LinearMap.ker (g.comp eA.symm.toLinearMap) :=
-    { toFun := fun z => ⟨eA z.1, by simp⟩
-      invFun := fun z => ⟨eA.symm z.1, z.2⟩
-      left_inv := fun z => Subtype.ext (eA.symm_apply_apply z.1)
-      right_inv := fun z => Subtype.ext (eA.apply_symm_apply z.1)
-      map_add' := fun z w => Subtype.ext (eA.map_add z.1 w.1)
-      map_smul' := fun a z => Subtype.ext (eA.map_smul a z.1) }
+    { toFun := fun z => ⟨eA z.val, by simp⟩
+      invFun := fun z => ⟨eA.symm z.val, z.property⟩
+      left_inv := fun z => Subtype.ext (eA.symm_apply_apply z.val)
+      right_inv := fun z => Subtype.ext (eA.apply_symm_apply z.val)
+      map_add' := fun z w => Subtype.ext (eA.map_add z.val w.val)
+      map_smul' := fun a z => Subtype.ext (eA.map_smul a z.val) }
   exact finitePresentation_of_ringEquiv_linearPresentation e eB heB
     (g.comp eA.symm.toLinearMap) (eKer.toLinearMap.comp (ρ.comp eC.symm.toLinearMap)) hl
     (eKer.surjective.comp (hρ.comp eC.symm.surjective))
@@ -781,7 +781,6 @@ private theorem pullbackSheafHomComparison_stalk_bijective
           eH.germ_apply U hyU sU tU
         rw [hEG', ← heHval', hq, htU, hEF', htU]
         simp [bc, IsBaseChange.equiv_tmul, LinearMap.baseChangeHom_apply]
-        rfl
   have hgen (p : M →ₗ[R] N) :
       lhs ((1 : S) ⊗ₜ[R] p) = bc ((1 : S) ⊗ₜ[R] p) := by
     refine LinearMap.ext fun z => ?_

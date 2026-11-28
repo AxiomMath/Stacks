@@ -280,7 +280,7 @@ theorem preimageSquare_of_isLiftOver (U' : SpacesEtale C S hS X')
           a) ≫ subspaceInclusion C S hS Y' ⟨H, hH.1⟩ := by
   have hpb := (spacesBaseChange C S hS (IsThickening.inclusion C S hS hG)).isPullback U'
   have hw := conormalEtaleRestrictionSquare C S hS
-    ((SpacesEtale.inclusion C S hS X').obj U').hom (⟨G, hG.1⟩ : ClosedSubspaces C S hS X'.1)
+    ((SpacesEtale.inclusion C S hS X').obj U').hom (⟨G, hG.1⟩ : ClosedSubspaces C S hS X'.obj)
   have hc := congrArg (hpb.lift _ _ hw ≫ ·) h.2
   simp only [← Category.assoc] at hc
   erw [hpb.lift_fst _ _ hw, hpb.lift_snd _ _ hw] at hc

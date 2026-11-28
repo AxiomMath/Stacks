@@ -52,8 +52,6 @@ attribute [local instance] Space.pointTopology
 
 variable {B : BigFppfSite.{u}} {hZ : B.Contains integerBase}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is deep
 /-- Limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimits_presheaf_CurvesOpenSubstackRelative
@@ -98,7 +96,8 @@ theorem IsOpenCurvesLocus.and_of_baseLocus {P Q : ObjectProperty (CurveFamily B 
         asIso eMap, by simpa [eMap] using h.w⟩
     exact key G.base W hW
   -- The restriction of `G` to `V`, as a cartesian lift of `V ⟶ S`.
-  have hfib : (curvesProjectionOver B hZ).IsFiberedInGroupoids := (curvesFiberedCategory B hZ).2
+  have hfib : (curvesProjectionOver B hZ).IsFiberedInGroupoids := (curvesFiberedCategory B
+      hZ).property
   obtain ⟨GV, φ, hφ⟩ := hfib.exists_lift j G rfl
   obtain ⟨i, hfac⟩ : ∃ i : GV.base ≅ V, φ.baseMap = i.hom ≫ j := by
     refine ⟨eqToIso (IsHomLift.domain_eq (curvesProjectionOver B hZ) j φ), ?_⟩

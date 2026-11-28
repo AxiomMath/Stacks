@@ -76,17 +76,17 @@ private theorem isCohenMacaulayLocalRing_stalk_affineOpen {X : Scheme.{u}} (U : 
     (hU : IsAffineOpen U) (x : U) [IsAffine U.toScheme] [IsLocallyNoetherian X]
     [IsNoetherianRing ((Spec (Γ(U.toScheme, ⊤))).presheaf.stalk
       (U.toScheme.isoSpec.hom x))] :
-    IsCohenMacaulayLocalRing (X.presheaf.stalk x.1) ↔
+    IsCohenMacaulayLocalRing (X.presheaf.stalk x.val) ↔
     IsCohenMacaulayLocalRing
         ((Spec (Γ(U.toScheme, ⊤))).presheaf.stalk (U.toScheme.isoSpec.hom x)) := by
   have : IsNoetherianRing (U.toScheme.presheaf.stalk x) :=
-    isNoetherianRing_of_ringEquiv (X.presheaf.stalk x.1)
+    isNoetherianRing_of_ringEquiv (X.presheaf.stalk x.val)
       (U.stalkIso x).commRingCatIsoToRingEquiv.symm
   have : IsLocalRing (U.toScheme.presheaf.stalk x) :=
     (U.stalkIso x).commRingCatIsoToRingEquiv.symm.isLocalRing
-  have : IsNoetherianRing (Γ(X, U)).1 := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
-  have : IsNoetherianRing (Γ(U.toScheme, ⊤)).1 :=
-    isNoetherianRing_of_ringEquiv (Γ(X, U)).1 U.topIso.commRingCatIsoToRingEquiv.symm
+  have : IsNoetherianRing (Γ(X, U)).carrier := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩
+  have : IsNoetherianRing (Γ(U.toScheme, ⊤)).carrier :=
+    isNoetherianRing_of_ringEquiv (Γ(X, U)).carrier U.topIso.commRingCatIsoToRingEquiv.symm
   have : IsIso (U.toScheme.isoSpec.hom.stalkMap x) :=
     (isIso_iff_isIso_stalkMap U.toScheme.isoSpec.hom).mp inferInstance |>.2 x
   exact (isCohenMacaulayLocalRing_iff_of_ringEquiv
@@ -145,7 +145,7 @@ private theorem isCohenMacaulayLocalRing_stalk_fieldBaseChange {X X' : Scheme.{u
   let xV : V := ⟨u x', ⟨z, hz⟩⟩
   let V' : X'.Opens := u ⁻¹ᵁ V
   have hV' : IsAffineOpen V' := hV.preimage u
-  let xV' : V' := ⟨x', xV.2⟩
+  let xV' : V' := ⟨x', xV.property⟩
   have H' := Scheme.Hom.isPullback_resLE H (US := ⊤) (UT := ⊤) (UX := V) (UY := V')
     (by simp) (by simp) (by simp [V'])
   let uV := u.resLE V V' (by simp [V'])
@@ -158,10 +158,10 @@ private theorem isCohenMacaulayLocalRing_stalk_fieldBaseChange {X X' : Scheme.{u
   have : IsAffine ((⊤ : (Spec (CommRingCat.of K)).Opens).toScheme) := isAffineOpen_top _
   have hPO : IsPushout (fV.appTop) (vV.appTop) (uV.appTop) (gV.appTop) :=
     isPushout_appTop_of_isPullback H'
-  let R := (Γ(((⊤ : (Spec (CommRingCat.of k)).Opens).toScheme), ⊤)).1
-  let K₀ := (Γ(((⊤ : (Spec (CommRingCat.of K)).Opens).toScheme), ⊤)).1
-  let A := (Γ(V.toScheme, ⊤)).1
-  let B := (Γ(V'.toScheme, ⊤)).1
+  let R := (Γ(((⊤ : (Spec (CommRingCat.of k)).Opens).toScheme), ⊤)).carrier
+  let K₀ := (Γ(((⊤ : (Spec (CommRingCat.of K)).Opens).toScheme), ⊤)).carrier
+  let A := (Γ(V.toScheme, ⊤)).carrier
+  let B := (Γ(V'.toScheme, ⊤)).carrier
   let eR : R ≃+* k :=
     (Scheme.Opens.topIso (⊤ : (Spec (CommRingCat.of k)).Opens)).trans
       (Scheme.ΓSpecIso (CommRingCat.of k)) |>.commRingCatIsoToRingEquiv

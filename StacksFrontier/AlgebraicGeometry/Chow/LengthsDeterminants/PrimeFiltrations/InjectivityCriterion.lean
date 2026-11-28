@@ -63,15 +63,15 @@ private theorem symbol_localized_eq_residue_mul_smul
     (a : R) (ha : a ∉ q) (hxy : x 0 = a • y 0)
     (eX eY : AdmissibleSequence (Localization.AtPrime q) (LocalizedModule q.primeCompl N))
     (hL : moduleLength (Localization.AtPrime q) (LocalizedModule q.primeCompl N) = l + 1)
-    (heX : ∀ i, eX.1 i = LocalizedModule.mk (x (Fin.cast hL i)) 1)
-    (heY : ∀ i, eY.1 i = LocalizedModule.mk (y (Fin.cast hL i)) 1)
+    (heX : ∀ i, eX.val i = LocalizedModule.mk (x (Fin.cast hL i)) 1)
+    (heY : ∀ i, eY.val i = LocalizedModule.mk (y (Fin.cast hL i)) 1)
     (eQX eQY : AdmissibleSequence (Localization.AtPrime q)
       (LocalizedModule q.primeCompl (N ⧸ (R ∙ y 0))))
     (hQ : moduleLength (Localization.AtPrime q)
       (LocalizedModule q.primeCompl (N ⧸ (R ∙ y 0))) = l)
-    (heQX : ∀ i, eQX.1 i = LocalizedModule.mk
+    (heQX : ∀ i, eQX.val i = LocalizedModule.mk
       ((R ∙ y 0).mkQ (x (Fin.cast hQ i).succ)) 1)
-    (heQY : ∀ i, eQY.1 i = LocalizedModule.mk
+    (heQY : ∀ i, eQY.val i = LocalizedModule.mk
       ((R ∙ y 0).mkQ (y (Fin.cast hQ i).succ)) 1)
     (b : IsLocalRing.ResidueField (Localization.AtPrime q)) (hb : b ≠ 0)
     (hdet : symbol eQX = b • symbol eQY) :
@@ -126,7 +126,7 @@ private theorem symbol_localized_eq_residue_mul_smul
   obtain ⟨au, hau⟩ :=
     (IsLocalization.AtPrime.isUnit_to_map_iff S q a).mpr ha
   let eKa : AdmissibleSequence S K :=
-    ⟨fun j => (au : S) • eK.1 j, admissible_units_smul eK.1 eK.2 (fun _ => au)⟩
+    ⟨fun j => (au : S) • eK.val j, admissible_units_smul eK.val eK.property (fun _ => au)⟩
   have hKa : symbol eKa = IsLocalRing.residue S (algebraMap R S a) • symbol eK := by
     rw [symbol_units_smul]
     simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, hKn, pow_one, hau]
@@ -134,7 +134,7 @@ private theorem symbol_localized_eq_residue_mul_smul
     rw [← hau]
     exact (Units.isUnit au |>.map (IsLocalRing.residue S)).ne_zero
   have heKa : symbol eKa ≠ 0 := by rw [hKa]; exact smul_ne_zero hres heK
-  have hyQgen : Submodule.span S (Set.range eQY.1) = ⊤ := by
+  have hyQgen : Submodule.span S (Set.range eQY.val) = ⊤ := by
     have hgen := span_localized_generators_eq_top q.primeCompl
       (fun j : Fin l => V.mkQ (y j.succ)) (span_quotient_tail_eq_top y hy)
     rw [← (Fin.castOrderIso hQ).surjective.range_comp] at hgen
@@ -146,19 +146,19 @@ private theorem symbol_localized_eq_residue_mul_smul
     fun j => LocalizedModule.mk (x (Fin.cast hQ j).succ) 1
   let ty : Fin (moduleLength S Q) → L :=
     fun j => LocalizedModule.mk (y (Fin.cast hQ j).succ) 1
-  have htx (j) : p (tx j) = eQX.1 j :=
+  have htx (j) : p (tx j) = eQX.val j :=
     (LocalizedModule.map_mk q.primeCompl V.mkQ _ _).trans (heQX j).symm
-  have hty (j) : p (ty j) = eQY.1 j :=
+  have hty (j) : p (ty j) = eQY.val j :=
     (LocalizedModule.map_mk q.primeCompl V.mkQ _ _).trans (heQY j).symm
   change moduleLength S L = l + 1 at hL
   change moduleLength S Q = l at hQ
   have hlen : moduleLength S L = moduleLength S K + moduleLength S Q := by omega
   have hcons (e : AdmissibleSequence S L) (w : Fin (l + 1) → N)
-      (he : ∀ j, e.1 j = LocalizedModule.mk (w (Fin.cast hL j)) 1)
+      (he : ∀ j, e.val j = LocalizedModule.mk (w (Fin.cast hL j)) 1)
       (t : Fin (moduleLength S Q) → L)
       (ht : ∀ j, t j = LocalizedModule.mk (w (Fin.cast hQ j).succ) 1)
       (z' : K) (hz' : i z' = LocalizedModule.mk (w 0) 1) (j) :
-      e.1 j = Fin.append (fun _ : Fin (moduleLength S K) => i z') t (Fin.cast hlen j) := by
+      e.val j = Fin.append (fun _ : Fin (moduleLength S K) => i z') t (Fin.cast hlen j) := by
     generalize hj : Fin.cast hlen j = j'
     have hj' : j = Fin.cast hlen.symm j' := by rw [← hj]; rfl
     subst j
@@ -453,7 +453,7 @@ private theorem ordFrac_algebraMap_eq_length
     intro htop
     have hzero : Ring.ordMonoidWithZeroHom D a = 0 := by
       simp [Ring.ordMonoidWithZeroHom, ha', htop]
-    rw [Ring.ordFrac_eq_ord D (x := a) ha, hzero] at hfrac
+    rw [Ring.ordFrac_eq_ord D (x := a), hzero] at hfrac
     exact hfrac rfl
   have hord : Ring.ord D a = (n : ℕ∞) := by
     dsimp [n]
@@ -463,7 +463,7 @@ private theorem ordFrac_algebraMap_eq_length
       ((Multiplicative.ofAdd (n : ℤ) : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) := by
     simp [Ring.ordMonoidWithZeroHom, ha', hord]
   have hunzero : WithZero.unzero hfrac = Multiplicative.ofAdd (n : ℤ) := by
-    rw [← WithZero.coe_inj, WithZero.coe_unzero, Ring.ordFrac_eq_ord D (x := a) ha,
+    rw [← WithZero.coe_inj, WithZero.coe_unzero, Ring.ordFrac_eq_ord D (x := a),
       hvalue]
   rw [hunzero]
   simp [n]

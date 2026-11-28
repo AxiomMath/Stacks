@@ -320,7 +320,7 @@ private def affineDerivedTensorIsoOfKFlat (R : CommRingCat.{u})
       ((tilde.functor R).mapDerivedCategoryFactors.{u + 1, u}.app P') ≪≫
     (Stacks.Cohomology.TorAmplitude.derTensor.{u, u} (Spec R).toRingedSpace).comparison _ _
       (kFlat_tilde P hP) (kFlat_tilde P' hP') ≪≫
-    (DerivedCategory.Q.{u}).mapIso (affineTensorComplexIso R P P').1.symm ≪≫
+    (DerivedCategory.Q.{u}).mapIso (affineTensorComplexIso R P P').val.symm ≪≫
     ((tilde.functor R).mapDerivedCategoryFactors.{u + 1, u}.app (P ⊗ P')).symm ≪≫
     (tildeDS R).mapIso
       ((CochainComplex.DerivedTensor.canonicalDerivedTensorProduct

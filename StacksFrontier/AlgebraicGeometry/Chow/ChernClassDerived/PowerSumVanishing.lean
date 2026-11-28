@@ -209,7 +209,7 @@ theorem exists_forall_ge_eq_zero_of_res [CompactSpace X] {I : Type u} {U : I →
   rw [map_zero]
   by_cases hi : i ∈ t
   · exact hN i p (le_trans (Finset.le_sup hi) hp)
-  · have : IsEmpty (U i : Scheme.{u}) := ⟨fun x ↦ ht i hi _ x.2⟩
+  · have : IsEmpty (U i : Scheme.{u}) := ⟨fun x ↦ ht i hi _ x.property⟩
     exact (subsingleton_of_isEmpty _).elim _ _
 
 variable (C sX) in
@@ -355,7 +355,7 @@ theorem chernRingVanishingIdeal_pow_eq_bot {m : ℕ} (U : Fin m → X.Opens)
   change (chernRing C sX).subtype _ = _
   rw [hmap]
   exact prod_ofFn_eq_zero_of_res_eq_zero U hU _ fun a ↦
-    (mem_chernRingVanishingIdeal C sX U _).mp (f a).2 a
+    (mem_chernRingVanishingIdeal C sX U _).mp (f a).property a
 
 end ConstantRank
 

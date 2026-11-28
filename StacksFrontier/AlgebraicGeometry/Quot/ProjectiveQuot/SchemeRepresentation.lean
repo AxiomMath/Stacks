@@ -74,7 +74,7 @@ theorem subsingleton_hilbertFamilies_of_lt (hr : 1 ≤ r) {P : Polynomial ℚ}
     (hlt : freeRank.{u} n r (regularityIndex.{u} n r P) < quotRank.{u} n r P)
     (T : Scheme.{u}) : Subsingleton (hilbertFamilies n r P T) :=
   ⟨fun K K' => by
-    have := isEmpty_of_mem_hilbertFamilies_of_lt hr hlt K.2
+    have := isEmpty_of_mem_hilbertFamilies_of_lt hr hlt K.property
     have : Subsingleton (Subobject (freeModule n r T)) :=
       subsingleton_subobject_freeModule_of_isEmpty
     exact Subtype.ext (Subsingleton.elim _ _)⟩
@@ -101,7 +101,7 @@ theorem exists_isProper_iso_hilbertFunctor (n r : ℕ) (hr : 1 ≤ r) (P : Polyn
       (@equivOfSubsingletonOfSubsingleton ((hilbertFunctor.{u} n r P).obj T)
         ((yoneda.obj (∅ : Scheme.{u}) ⋙ uliftFunctor.{u + 1}).obj T)
         (subsingleton_hilbertFamilies_of_lt hr hlt T.unop) (hsub T)
-        (fun K => have := isEmpty_of_mem_hilbertFamilies_of_lt hr hlt K.2
+        (fun K => have := isEmpty_of_mem_hilbertFamilies_of_lt hr hlt K.property
           ULift.up (isInitialOfIsEmpty.to _))
         (fun f => have : IsEmpty T.unop :=
             ⟨fun t => isEmptyElim ((show T.unop ⟶ (∅ : Scheme.{u}) from f.down) t)⟩

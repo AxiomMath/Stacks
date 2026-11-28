@@ -179,8 +179,6 @@ private lemma polynomial_C_mul_X_sub_one_regular
       simpa using (isUnit_neg_one : IsUnit (-1 : R)).mem_nonZeroDivisors)
   exact fun p hp ↦ h.1 p hp
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def localizationAwayHomologyIso {R : Type u} [CommRing R] (g : R)
     (K : DerivedCategory (ModuleCat.{u} R)) (n : ℤ) :
     (DerivedCategory.homologyFunctor
@@ -343,7 +341,6 @@ private noncomputable def mapDerivedCategorySquareIso
     G'.mapDerivedCategory.mapIso (F'.mapDerivedCategoryFactors.app P).symm ≪≫
     G'.mapDerivedCategory.mapIso (F'.mapDerivedCategory.mapIso a)
 
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def localizedTensorEquiv
     {R : Type u} {A : Type u} [CommRing R] [CommRing A] [Algebra R A]
     (g : R) (M : Type u) [AddCommGroup M] [Module A M] :
@@ -369,7 +366,6 @@ private noncomputable def localizedTensorEquiv
     IsLocalizedModule.restrictScalars_powers g (TensorProduct.mk A B M 1)
   exact (IsLocalizedModule.isBaseChange (Submonoid.powers g) (Localization.Away g) t).equiv
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma localizedTensorEquiv_tmul
     {R : Type u} {A : Type u} [CommRing R] [CommRing A] [Algebra R A]
     (g : R) (M : Type u) [AddCommGroup M] [Module A M]
@@ -396,7 +392,6 @@ private lemma localizedTensorEquiv_tmul
     IsLocalizedModule.restrictScalars_powers g (TensorProduct.mk A B M 1)
   exact IsBaseChange.equiv_tmul _ r x
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma localizedTensorEquiv_one_tmul
     {R : Type u} {A : Type u} [CommRing R] [CommRing A] [Algebra R A]
     (g : R) (M : Type u) [AddCommGroup M] [Module A M] (x : M) :
@@ -412,7 +407,6 @@ private lemma localizedTensorEquiv_one_tmul
   change (Localization.awayMap (algebraMap R A) g) 1 * 1 = 1
   rw [map_one, one_mul]
 
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def localizationBaseChangeIsoApp
     {R : Type u} {A : Type u} [CommRing R] [CommRing A]
     (p : R →+* A) (g : R) (M : ModuleCat.{u} A) :
@@ -456,7 +450,6 @@ private lemma extendScalarsAlgebraMapObjIso_inv_tmul
   simp [_root_.PseudoCoherence.extendScalarsAlgebraMapObjIso, TensorProduct.congr_symm]
 
 open scoped ChangeOfRings in
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def localizationBaseChangeIso
     {R : Type u} {A : Type u} [CommRing R] [CommRing A] (p : R →+* A) (g : R) :
     ModuleCat.restrictScalars.{u} p ⋙
@@ -469,8 +462,7 @@ private noncomputable def localizationBaseChangeIso
       (Localization.awayMap p g).toAlgebra
     apply ModuleCat.ExtendScalars.hom_ext
     intro x
-    simp only [Functor.comp_obj, Functor.comp_map, ModuleCat.hom_comp, LinearMap.coe_comp,
-      Function.comp_apply, ModuleCat.ExtendScalars.map_tmul, ModuleCat.restrictScalars.map_apply]
+    simp only [Functor.comp_obj, Functor.comp_map, ModuleCat.hom_comp, LinearMap.coe_comp]
     have hX := localizedTensorEquiv_one_tmul (A := A) g X (show X from x)
     have hY := localizedTensorEquiv_one_tmul (A := A) g Y (φ (show X from x))
     dsimp only at hX hY
@@ -487,7 +479,6 @@ private noncomputable def localizationBaseChangeIso
         (congrArg t (extendScalarsAlgebraMapObjIso_inv_tmul
           (S := Localization.Away (p g)) X 1 (show X from x)).symm)))
 
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def localizationAwayRestrictScalarsIso
     {R : Type u} {A : Type u} [CommRing R] [CommRing A]
     (p : R →+* A) (g : R) (K : DerivedCategory (ModuleCat.{u} A)) :

@@ -123,7 +123,7 @@ private theorem topologicalKrullDimAt_preimage_eq_of_etale {P Q : Scheme.{u}} (�
   have : QuasiSober (↥((φ : P → Q) ⁻¹' A)) :=
     (hA.preimage φ.continuous).isClosedEmbedding_subtypeVal.quasiSober
   exact Topology.topologicalKrullDimAt_eq_of_isOpenMap_of_specializes_injective r
-    (continuous_induced_rng.mpr (φ.continuous.comp continuous_subtype_val))
+    (continuous_induced_rng.mpr (φ.continuous.comp continuous_subtypeVal))
     (φ.isOpenMap.restrictPreimage A) hrInj
     ((Flat.generalizingMap φ).restrictPreimage A) ⟨p, hp⟩
 
@@ -217,7 +217,7 @@ private lemma supp_pushforward_subset_range {X Y : Scheme.{u}} (i : Y ⟶ X)
   let Gsh : TopCat.Sheaf AddCommGrpCat.{u} Y.toTopCat := ⟨F.presheaf, F.isSheaf⟩
   have hz : IsTerminal (((Scheme.Modules.pushforward i).obj F).presheaf.stalk x) := by
     change IsTerminal (TopCat.Presheaf.stalk
-      ((TopCat.Sheaf.pushforward AddCommGrpCat i.base).obj Gsh).1 x)
+      ((TopCat.Sheaf.pushforward AddCommGrpCat i.base).obj Gsh).obj x)
     exact ClosedImmersionSheaves.isTerminalStalkPushforwardOfNotMemRange
       i.base Gsh.property i.isClosedEmbedding x hnot
   obtain ⟨a, ha⟩ := hx
@@ -428,7 +428,7 @@ theorem exists_etaleNeighborhood_oneStepDevissageAt {X S : Scheme.{u}} (f : X �
     have hdimB : topologicalKrullDim B ≤
         topologicalKrullDim (Set.range (j : k.fiber q → D.toBase.fiber q)) := by
       let ι₀ : B → Set.range (j : k.fiber q → D.toBase.fiber q) :=
-        fun z => ⟨z.1, hBsubset z.2⟩
+        fun z => ⟨z.val, hBsubset z.property⟩
       have hind : Topology.IsInducing ι₀ := by
         apply Topology.IsInducing.subtypeVal.of_comp_iff.mp
         convert Topology.IsInducing.subtypeVal (t := B) using 1

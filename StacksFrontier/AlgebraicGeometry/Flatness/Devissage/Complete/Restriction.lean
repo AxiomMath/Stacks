@@ -146,9 +146,9 @@ def fiberSupportHomeo {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.IsFini
     simpa using p.property.2⟩
   left_inv p := Subtype.ext ((f.fiberHomeo s).symm_apply_apply p.val)
   right_inv p := Subtype.ext (f.fiberι_fiberHomeo_symm s _)
-  continuous_toFun := ((f.fiberι s).continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((f.fiberι s).continuous.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    ((f.fiberHomeo s).symm.continuous.comp (continuous_subtype_val.subtype_mk _)).subtype_mk _
+    ((f.fiberHomeo s).symm.continuous.comp (continuous_subtypeVal.subtype_mk _)).subtype_mk _
 
 /-- If a point of an open embedding's source has maximal local dimension in the target, then
 the two spaces have the same dimension and the point has maximal local dimension in the
@@ -172,14 +172,11 @@ def restrictedSupportHomeo {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules) [F.I
     {p : U.toScheme // f.resLE V U hUV p = s ∧
         p ∈ SheafOfModules.supp (F.restrict U.ι)} ≃ₜ
       {p : U.toScheme // f p.val = s.val ∧ p.val ∈ SheafOfModules.supp F} :=
-  Homeomorph.setCongr (by
-    ext p
-    change ((f.resLE V U hUV) p = s ∧ p ∈ SheafOfModules.supp (F.restrict U.ι)) ↔
-      (f p.val = s.val ∧ p.val ∈ SheafOfModules.supp F)
+  (Homeomorph.refl _).subtype fun p ↦ by
     rw [supp_restrict F U]
     exact ⟨fun h ↦
         ⟨(Scheme.Hom.coe_resLE_apply f hUV p).symm.trans (congrArg Subtype.val h.1), h.2⟩,
-      fun h ↦ ⟨Subtype.ext ((Scheme.Hom.coe_resLE_apply f hUV p).trans h.1), h.2⟩⟩)
+      fun h ↦ ⟨Subtype.ext ((Scheme.Hom.coe_resLE_apply f hUV p).trans h.1), h.2⟩⟩
 
 /-- Restricting to an open containing a point of maximal local dimension in the support on
 its fibre keeps both the dimension of that support and the maximality at the point. -/
@@ -216,11 +213,10 @@ lemma restrictedSupportDimension {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules
       (restrictedSupportHomeo f F V U hUV ((f.resLE V U hUV) ⟨x, hx⟩)) with he'
   set e'' : {p : U.toScheme // f p.val = ((f.resLE V U hUV) ⟨x, hx⟩).val ∧
       p.val ∈ SheafOfModules.supp F} ≃ₜ (U.ι ⁻¹' P) :=
-    Homeomorph.setCongr (by
-      ext p
+    (Homeomorph.refl _).subtype fun p ↦ by
       change (f p.val = ((f.resLE V U hUV) ⟨x, hx⟩).val ∧ _) ↔ (f p.val = f x ∧ _)
       rw [hs]
-      rfl) with he''
+      rfl with he''
   have hj : Topology.IsOpenEmbedding (e.symm ∘ P.restrictPreimage U.ι ∘ e'' ∘ e') :=
     e.symm.isOpenEmbedding.comp
       ((U.ι.isOpenEmbedding.restrictPreimage P).comp
@@ -250,7 +246,7 @@ def restrictedFiberHomeo {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens) (U : X.O
       exact (Scheme.Hom.coe_resLE_apply f hUV ((f.resLE V U hUV).fiberι s p)).symm.trans
         (congrArg Subtype.val ((f.resLE V U hUV).fiberHomeo s p).property)⟩, by
     simpa only [Scheme.Hom.fiberι_fiberHomeo_symm] using
-      ((f.resLE V U hUV).fiberι s p).2⟩
+      ((f.resLE V U hUV).fiberι s p).property⟩
   invFun p := ((f.resLE V U hUV).fiberHomeo s).symm
     ⟨⟨f.fiberι s.val p, p.property⟩, by
       apply Subtype.ext
@@ -265,9 +261,9 @@ def restrictedFiberHomeo {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens) (U : X.O
     apply (f.fiberι s.val).isEmbedding.injective
     simp only [Scheme.Hom.fiberι_fiberHomeo_symm]
   continuous_toFun := Continuous.subtype_mk ((f.fiberHomeo s.val).symm.continuous.comp
-    ((continuous_subtype_val.comp ((f.resLE V U hUV).fiberι s).continuous).subtype_mk _)) _
+    ((continuous_subtypeVal.comp ((f.resLE V U hUV).fiberι s).continuous).subtype_mk _)) _
   continuous_invFun := ((f.resLE V U hUV).fiberHomeo s).symm.continuous.comp
-    ((((f.fiberι s.val).continuous.comp continuous_subtype_val).subtype_mk _).subtype_mk _)
+    ((((f.fiberι s.val).continuous.comp continuous_subtypeVal).subtype_mk _).subtype_mk _)
 
 /-- A nonempty open part of a fibre of a morphism locally of finite type with geometrically
 irreducible fibres has the dimension of the whole fibre. -/

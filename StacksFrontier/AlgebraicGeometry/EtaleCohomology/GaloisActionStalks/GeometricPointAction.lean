@@ -60,7 +60,7 @@ theorem etaleStalkSmul_eq_geometricPointStalkMap
       (geometricPointFiberMap B (Spec (.of K)) hK a).app X p := by
     apply Subtype.ext
     rw [coe_galoisFiberAction_of_extends B K hK sbar σ τ.toRingHom (fun x ↦ (hτ x).symm) p]
-    change _ = a.hom ≫ p.1
+    change _ = a.hom ≫ p.val
     rw [ha]
   rw [hp]
   exact (colimit.ι_pre ((Functor.Elements.π (geometricPointFiber B (Spec (.of K)) hK sbar)).op ⋙

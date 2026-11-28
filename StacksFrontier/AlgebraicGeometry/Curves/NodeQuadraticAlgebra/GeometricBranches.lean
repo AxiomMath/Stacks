@@ -191,7 +191,7 @@ delta invariant one and two geometric branches. -/
 public theorem deltaInvariant_eq_one_and_two_geometricBranches_of_isNodalAlgebra
     (k : Type u) (A : Type v) [Field k] [CommRing A] [IsLocalRing A] [Algebra k A]
     (hNagata : IsNagataRing A) (hA : IsNodalAlgebra k A) :
-    Algebra.IsSeparableExtension k (ResidueField A) ∧ IsReduced A ∧ ringKrullDim A = 1 ∧
+    Algebra.IsTranscendentalSeparable k (ResidueField A) ∧ IsReduced A ∧ ringKrullDim A = 1 ∧
       Ring.deltaInvariant A = 1 ∧ numberOfGeometricBranchesOfLocalRing A = 2 :=
   have : IsNoetherianRing A := hNagata.isNoetherianRing
   ⟨hA.1, hA.2.1, ringKrullDim_eq_one_of_isNodalAlgebra k A hA,

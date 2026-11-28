@@ -128,7 +128,7 @@ private theorem exists_isImpurity_of_finiteNeighborhoodAt (P : PrePureSituation.
       (pullback.condition (f := gQ) (g := U.toBase))
   /- Lift the specialization along the étale, hence open, morphism `pVT`. -/
   obtain ⟨v', hv'spec, hv't⟩ :=
-    liftsGeneralizations_of_isOpenMap pVT pVT.isOpenMap hvt D.specializes
+    generalizingMap_of_isOpenMap pVT pVT.isOpenMap (hvt ▸ D.specializes : D.t' ⤳ pVT.base v)
   have huu' : pVU.base v' ⤳ U.point := by
     have := hv'spec.map pVU.continuous
     rwa [hv] at this

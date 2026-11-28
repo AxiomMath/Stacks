@@ -49,6 +49,29 @@ in the namespace `CategoryTheory`.
 * [Stacks Project, Tag 0DL9](https://stacks.math.columbia.edu/tag/0DL9)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+  (hasLeftDerivedFunctor_pullbackOnHomotopy_augmentationRingedToposHom
+    hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentationRingedToposHom
+    hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
+    hasLeftDerivedFunctor_pullbackOnHomotopy_strictRingedToposHom)
+
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_augmentationRingedToposHom
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_strictAugmentationRingedToposHom
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_strictRingedToposHom
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Stacks.CategoryTheory.Hypercovering
@@ -57,9 +80,6 @@ open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 open scoped Simplicial
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 namespace CategoryTheory
 

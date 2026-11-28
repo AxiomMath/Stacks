@@ -77,8 +77,6 @@ attribute [local implicit_reducible] CategoryTheory.Functor.Fiber
 
 universe u u₁ u₂ v₁ v₂ v w z
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site exceeds the default limit
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_IsomorphismSheafAlgebraic
@@ -145,50 +143,48 @@ noncomputable def isomPresheafIsoOfIso
     p.isomPresheaf x y ≅ p.isomPresheaf x' y' := by
   let m := Functor.morPresheafFiberIso p e e'
   refine NatIso.ofComponents (fun W => Equiv.toIso {
-    toFun := fun z => ⟨m.hom.app W z.1, ?_⟩
-    invFun := fun z => ⟨m.inv.app W z.1, ?_⟩
+    toFun := fun z => ⟨m.hom.app W z.val, ?_⟩
+    invFun := fun z => ⟨m.inv.app W z.val, ?_⟩
     left_inv := ?_
     right_inv := ?_ }) ?_
-  · change IsIso (m.hom.app W z.1)
-    let : IsIso z.1 := by exact z.2
+  · change IsIso (m.hom.app W z.val)
+    let : IsIso z.val := by exact z.property
     let : IsIso (Functor.pullbackFiberHom e.inv W.unop.hom) :=
       isIso_pullbackFiberHom e.symm W.unop.hom
     let : IsIso (Functor.pullbackFiberHom e'.hom W.unop.hom) :=
       isIso_pullbackFiberHom e' W.unop.hom
-    change IsIso (Functor.pullbackFiberHom e.inv W.unop.hom ≫ z.1 ≫
+    change IsIso (Functor.pullbackFiberHom e.inv W.unop.hom ≫ z.val ≫
       Functor.pullbackFiberHom e'.hom W.unop.hom)
     infer_instance
-  · change IsIso (m.inv.app W z.1)
-    let : IsIso z.1 := by exact z.2
+  · change IsIso (m.inv.app W z.val)
+    let : IsIso z.val := by exact z.property
     let : IsIso (Functor.pullbackFiberHom e.hom W.unop.hom) :=
       isIso_pullbackFiberHom e W.unop.hom
     let : IsIso (Functor.pullbackFiberHom e'.inv W.unop.hom) :=
       isIso_pullbackFiberHom e'.symm W.unop.hom
-    change IsIso (Functor.pullbackFiberHom e.hom W.unop.hom ≫ z.1 ≫
+    change IsIso (Functor.pullbackFiberHom e.hom W.unop.hom ≫ z.val ≫
       Functor.pullbackFiberHom e'.inv W.unop.hom)
     infer_instance
   · intro z; apply Subtype.ext
-    change m.inv.app W (m.hom.app W z.1) = z.1
-    exact m.hom_inv_id_app_apply W z.1
+    change m.inv.app W (m.hom.app W z.val) = z.val
+    exact m.hom_inv_id_app_apply W z.val
   · intro z; apply Subtype.ext
-    change m.hom.app W (m.inv.app W z.1) = z.1
-    exact m.inv_hom_id_app_apply W z.1
+    change m.hom.app W (m.inv.app W z.val) = z.val
+    exact m.inv_hom_id_app_apply W z.val
   · intro W W' f
     ext z
     apply Subtype.ext
-    exact m.hom.naturality_apply f z.1
+    exact m.hom.naturality_apply f z.val
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site exceeds the default limit
 private theorem isAlgebraicSpace_iteratedSliceFiber
     (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
     (V : BigFppfOver C S hS)
     {P : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (q : P ⟶ yoneda.obj V) (hP : IsAlgebraicSpace C S hS P) :
-    IsAlgebraicSpace C V.left.1 V.left.2
+    IsAlgebraicSpace C V.left.obj V.left.property
       ((Over.iteratedSliceBackward V).op ⋙ OverShriek.fiber (𝟙 _) q) := by
   let R := OverShriek.relocalizeRestrict V.hom
-  let T : BigFppfOver C V.left.1 V.left.2 := Over.mk (𝟙 _)
+  let T : BigFppfOver C V.left.obj V.left.property := Over.mk (𝟙 _)
   let F := (Over.iteratedSliceBackward V).op ⋙ OverShriek.fiber (𝟙 _) q
   let a : yoneda.obj T ⟶ R.obj (yoneda.obj V) := {
     app := fun W => ↾fun _ => Over.homMk W.unop.hom
@@ -205,11 +201,11 @@ private theorem isAlgebraicSpace_iteratedSliceFiber
       apply Over.OverMorphism.ext
       exact (Over.w g.unop).symm }
   let i : F ⟶ R.obj P := {
-    app := fun _ => ↾fun z => z.1
+    app := fun _ => ↾fun z => z.val
     naturality := by intros; rfl }
   have hi : b ≫ a = i ≫ R.map q := by
     ext W z
-    exact z.2.symm
+    exact z.property.symm
   have hp : IsPullback b i a (R.map q) := by
     apply IsPullback.of_isLimit (c := PullbackCone.mk b i hi)
     refine PullbackCone.IsLimit.mk hi (fun s => {
@@ -229,14 +225,14 @@ private theorem isAlgebraicSpace_iteratedSliceFiber
       ext W z
       apply Subtype.ext
       exact congrArg (fun k => k.app W z) hm₂
-  have hRP := isAlgebraicSpace_relocalizeRestrict C V.left.1 S V.left.2 hS
+  have hRP := isAlgebraicSpace_relocalizeRestrict C V.left.obj S V.left.property hS
     V.hom P hP
-  have hRV := isAlgebraicSpace_relocalizeRestrict C V.left.1 S V.left.2 hS
+  have hRV := isAlgebraicSpace_relocalizeRestrict C V.left.obj S V.left.property hS
     V.hom (yoneda.obj V) (isAlgebraicSpace_yoneda C S hS V)
-  have hT := isAlgebraicSpace_yoneda C V.left.1 V.left.2 T
-  exact AlgebraicGeometry.Space.isAlgebraicSpace_of_iso C V.left.1 V.left.2
+  have hT := isAlgebraicSpace_yoneda C V.left.obj V.left.property T
+  exact AlgebraicGeometry.Space.isAlgebraicSpace_of_iso C V.left.obj V.left.property
     (hp.isoPullback).symm
-    (isAlgebraicSpace_pullback C V.left.1 V.left.2 a (R.map q) hT hRP hRV)
+    (isAlgebraicSpace_pullback C V.left.obj V.left.property a (R.map q) hT hRP hRV)
 
 /-- The restriction along the iterated slice of the arrow fibre of two points of the object space
 is an algebraic space. -/
@@ -245,7 +241,7 @@ private theorem isAlgebraicSpace_iteratedSlice_arrowFiberOver
     {B : AlgebraicSpaces C S hS}
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (V : BigFppfOver C S hS) (x y : G.objects.obj.obj (Opposite.op V)) :
-    IsAlgebraicSpace C V.left.1 V.left.2
+    IsAlgebraicSpace C V.left.obj V.left.property
       ((Over.iteratedSliceBackward V).op ⋙ arrowFiberOver G V x y) :=
   isAlgebraicSpace_iteratedSliceFiber C S hS V _ (arrowFiber_isAlgebraicSpace C S hS G V x y)
 
@@ -269,7 +265,7 @@ theorem pullbackFiberCompIso_naturality
       exact Functor.pullbackFiberMap_isHomLift p x ((Over.map f).map g)
     have hcomp : p.IsHomLift (𝟙 A.left)
         (Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f A.hom).hom) :=
-      (Functor.pullbackFiberCompIso x f A.hom).hom.2
+      (Functor.pullbackFiberCompIso x f A.hom).hom.property
     exact @IsHomLift.comp_lift_id_left' _ _ _ _ p _ _ _ A.left
       (Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f A.hom).hom)
       hcomp _ _ g.left (p.pullbackFiberMap x ((Over.map f).map g)) hmap
@@ -279,7 +275,7 @@ theorem pullbackFiberCompIso_naturality
           (Functor.pullbackFiberCompIso x f A'.hom).hom) := by
     have hcomp : p.IsHomLift (𝟙 A'.left)
         (Functor.Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f A'.hom).hom) :=
-      (Functor.pullbackFiberCompIso x f A'.hom).hom.2
+      (Functor.pullbackFiberCompIso x f A'.hom).hom.property
     have hmap : p.IsHomLift g.left (p.pullbackFiberMap (p.pullbackFiber x f) g) :=
       Functor.pullbackFiberMap_isHomLift p (p.pullbackFiber x f) g
     exact @IsHomLift.comp_lift_id_right' _ _ _ _ p _ _ _ _ _ g.left
@@ -309,31 +305,31 @@ noncomputable def isomPresheafPullbackCompIso
   let comparisonX (A : Over V) := Functor.pullbackFiberCompIso x f A.hom
   let comparisonY (A : Over V) := Functor.pullbackFiberCompIso y f A.hom
   refine NatIso.ofComponents (fun A => Equiv.toIso {
-    toFun := fun z => ⟨(comparisonX A.unop).inv ≫ z.1 ≫ (comparisonY A.unop).hom, ?_⟩
-    invFun := fun z => ⟨(comparisonX A.unop).hom ≫ z.1 ≫ (comparisonY A.unop).inv, ?_⟩
+    toFun := fun z => ⟨(comparisonX A.unop).inv ≫ z.val ≫ (comparisonY A.unop).hom, ?_⟩
+    invFun := fun z => ⟨(comparisonX A.unop).hom ≫ z.val ≫ (comparisonY A.unop).inv, ?_⟩
     left_inv := ?_
     right_inv := ?_ }) ?_
-  · let : IsIso z.1 := z.2; change IsIso _; infer_instance
-  · let : IsIso z.1 := z.2; change IsIso _; infer_instance
+  · let : IsIso z.val := z.property; change IsIso _; infer_instance
+  · let : IsIso z.val := z.property; change IsIso _; infer_instance
   · intro z; apply Subtype.ext; simp [Category.assoc]
   · intro z; apply Subtype.ext; simp [Category.assoc]
   · intro A A' g
     ext z
     apply Subtype.ext
     change (comparisonX A'.unop).inv ≫
-        p.morRestrict (p.pullbackFiber x f) (p.pullbackFiber y f) g.unop z.1 ≫
+        p.morRestrict (p.pullbackFiber x f) (p.pullbackFiber y f) g.unop z.val ≫
         (comparisonY A'.unop).hom =
       p.morRestrict x y ((Over.map f).map g.unop)
-        ((comparisonX A.unop).inv ≫ z.1 ≫ (comparisonY A.unop).hom)
+        ((comparisonX A.unop).inv ≫ z.val ≫ (comparisonY A.unop).hom)
     apply Functor.morRestrict_uniq p x y ((Over.map f).map g.unop)
     change Functor.Fiber.fiberInclusion.map
         ((comparisonX A'.unop).inv ≫
-          p.morRestrict (p.pullbackFiber x f) (p.pullbackFiber y f) g.unop z.1 ≫
+          p.morRestrict (p.pullbackFiber x f) (p.pullbackFiber y f) g.unop z.val ≫
           (comparisonY A'.unop).hom) ≫
         Functor.IsPreFibered.pullbackMap y.property (A'.unop.hom ≫ f) =
       p.pullbackFiberMap x ((Over.map f).map g.unop) ≫
         Functor.Fiber.fiberInclusion.map
-          ((comparisonX A.unop).inv ≫ z.1 ≫ (comparisonY A.unop).hom) ≫
+          ((comparisonX A.unop).inv ≫ z.val ≫ (comparisonY A.unop).hom) ≫
         Functor.IsPreFibered.pullbackMap y.property (A.unop.hom ≫ f)
     dsimp only [comparisonX, comparisonY]
     simp only [Functor.map_comp]
@@ -377,7 +373,7 @@ private lemma quotientPrestackFiberSection_image
     (V : BigFppfOver C S hS)
     (z : (quotientPrestack G).p.Fiber V) :
     ((Functor.fiberFunctorOfCompEq
-      (isFibredOneMorphism_toQuotientStack G).comp_eq V).obj z).1 =
+      (isFibredOneMorphism_toQuotientStack G).comp_eq V).obj z).val =
       (pointwiseToQuotientStack G).obj
         ⟨V, quotientPrestackFiberSection G V z⟩ := by
   rcases z with ⟨z, hz⟩
@@ -447,8 +443,8 @@ theorem isomPresheaf_locallyAlgebraicSpace
     ∃ R ∈ BigFppfOver.topology C S hS T,
       ∀ ⦃V : BigFppfOver C S hS⦄ ⦃f : V ⟶ T⦄,
         R.arrows f →
-          ∃ F : (BigFppfOver C V.left.1 V.left.2)ᵒᵖ ⥤ Type u,
-            IsAlgebraicSpace C V.left.1 V.left.2 F ∧
+          ∃ F : (BigFppfOver C V.left.obj V.left.property)ᵒᵖ ⥤ Type u,
+            IsAlgebraicSpace C V.left.obj V.left.property F ∧
               Nonempty (F ⋙ uliftFunctor.{u + 1, u} ≅
                 (Over.iteratedSliceBackward V).op ⋙ (Over.map f).op ⋙
                   (quotientStack G).p.isomPresheaf x y) := by
@@ -478,9 +474,9 @@ theorem isomPresheaf_locallyHoldsOnEveryEtaleChart
     ∃ R ∈ BigFppfOver.topology C S hS T,
       ∀ ⦃V : BigFppfOver C S hS⦄ ⦃f : V ⟶ T⦄,
         R.arrows f →
-          ∃ F : (BigFppfOver C V.left.1 V.left.2)ᵒᵖ ⥤ Type u,
-            IsAlgebraicSpace C V.left.1 V.left.2 F ∧
-            Space.HoldsOnEveryEtaleChart C V.left.1 V.left.2 Q (terminal.from F) ∧
+          ∃ F : (BigFppfOver C V.left.obj V.left.property)ᵒᵖ ⥤ Type u,
+            IsAlgebraicSpace C V.left.obj V.left.property F ∧
+            Space.HoldsOnEveryEtaleChart C V.left.obj V.left.property Q (terminal.from F) ∧
               Nonempty (F ⋙ uliftFunctor.{u + 1, u} ≅
                 (Over.iteratedSliceBackward V).op ⋙ (Over.map f).op ⋙
                   (quotientStack G).p.isomPresheaf x y) := by
@@ -491,7 +487,7 @@ theorem isomPresheaf_locallyHoldsOnEveryEtaleChart
     isAlgebraicSpace_iteratedSlice_arrowFiberOver C S hS G V x' y', ?_, e⟩
   have hfibre := Space.holdsOnEveryEtaleChart_toYonedaId_iteratedSliceFiber C S hS Q V _
     (hQ V x' y' hxy)
-  exact Space.holdsOnEveryEtaleChart_of_isTerminal C V.left.1 V.left.2
+  exact Space.holdsOnEveryEtaleChart_of_isTerminal C V.left.obj V.left.property
     (Over.mkIdTerminal.isTerminalObj yoneda _) terminalIsTerminal _ _ hfibre
 
 /-- The isomorphism sheaf of two objects of the quotient stack of a groupoid whose source map is
@@ -507,9 +503,9 @@ theorem isomPresheaf_locallyIsLocallyOfFiniteType
     ∃ R ∈ BigFppfOver.topology C S hS T,
       ∀ ⦃V : BigFppfOver C S hS⦄ ⦃f : V ⟶ T⦄,
         R.arrows f →
-          ∃ F : (BigFppfOver C V.left.1 V.left.2)ᵒᵖ ⥤ Type u,
-            IsAlgebraicSpace C V.left.1 V.left.2 F ∧
-            Space.IsLocallyOfFiniteType C V.left.1 V.left.2 (terminal.from F) ∧
+          ∃ F : (BigFppfOver C V.left.obj V.left.property)ᵒᵖ ⥤ Type u,
+            IsAlgebraicSpace C V.left.obj V.left.property F ∧
+            Space.IsLocallyOfFiniteType C V.left.obj V.left.property (terminal.from F) ∧
               Nonempty (F ⋙ uliftFunctor.{u + 1, u} ≅
                 (Over.iteratedSliceBackward V).op ⋙ (Over.map f).op ⋙
                   (quotientStack G).p.isomPresheaf x y) :=
@@ -1065,8 +1061,8 @@ theorem exists_shrunk_isomPresheaf
     (T : BigFppfOver C S hS)
     (x y : (quotientStack G).p.Fiber T) :
     let I := (Over.iteratedSliceBackward T).op ⋙ (quotientStack G).p.isomPresheaf x y
-    ∃ F : (BigFppfOver C T.left.1 T.left.2)ᵒᵖ ⥤ Type u,
-      Presheaf.IsSheaf (BigFppfOver.topology C T.left.1 T.left.2) F ∧
+    ∃ F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u,
+      Presheaf.IsSheaf (BigFppfOver.topology C T.left.obj T.left.property) F ∧
       (∃ e : ∀ U, I.obj U ≃ F.obj U,
         ∀ ⦃U V⦄ (f : U ⟶ V) (z : I.obj U), e V (I.map f z) = F.map f (e U z)) ∧
       ∀ (V : BigFppfOver C S hS) (f : V ⟶ T) (a b : G.objects.obj.obj (op V)),
@@ -1074,7 +1070,7 @@ theorem exists_shrunk_isomPresheaf
           Functor.pullbackFiber (quotientStack G).p x f) →
         ((pointwiseToQuotientStackFiber G V).obj b ≅
           Functor.pullbackFiber (quotientStack G).p y f) →
-        IsAlgebraicSpace C T.left.1 T.left.2 (yoneda.obj (Over.mk f.left) ⨯ F) := by
+        IsAlgebraicSpace C T.left.obj T.left.property (yoneda.obj (Over.mk f.left) ⨯ F) := by
   classical
   dsimp only
   let I := (Over.iteratedSliceBackward T).op ⋙ (quotientStack G).p.isomPresheaf x y
@@ -1122,9 +1118,9 @@ theorem exists_shrunk_isomPresheaf
     exact hlocalSmall f.left hf'
   have hsmallP : ∀ ⦃A : Over T⦄ (g : A ⟶ Over.mk (𝟙 T)), Small.{u} (P.obj (op A)) :=
     fun _ g => small_of_locally_small_on_sieve_essentiallySmall hP R' hR' hlocalSmall' g
-  have hsmallI : ∀ U : (BigFppfOver C T.left.1 T.left.2)ᵒᵖ, Small.{u} (I.obj U) :=
+  have hsmallI : ∀ U : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ, Small.{u} (I.obj U) :=
     fun U => hsmallP (Over.mkIdTerminal.from ((Over.iteratedSliceBackward T).obj U.unop))
-  let F : (BigFppfOver C T.left.1 T.left.2)ᵒᵖ ⥤ Type u := {
+  let F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u := {
     obj U := Shrink (I.obj U)
     map {U V} f := TypeCat.ofHom
       ((equivShrink (I.obj V)).toFun ∘ I.map f ∘ (equivShrink (I.obj U)).symm)
@@ -1186,8 +1182,6 @@ theorem exists_shrunk_isomPresheaf
     exact (isAlgebraicSpace_restrict_iff_product C V.left.obj T.left.obj
       V.left.property T.left.property f.left F).mp hres
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site exceeds the default limit
 /-- The sheaf `Isom(x, y)` of isomorphisms between two objects of the quotient stack of a groupoid
 in algebraic spaces, read on the big fppf site of the scheme the test object lies over, is an
 algebraic space over that scheme.
@@ -1203,8 +1197,8 @@ theorem isAlgebraicSpace_isomPresheaf
     (T : BigFppfOver C S hS)
     (x y : (quotientStack G).p.Fiber T) :
     let I := (Over.iteratedSliceBackward T).op ⋙ (quotientStack G).p.isomPresheaf x y
-    ∃ F : (BigFppfOver C T.left.1 T.left.2)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace C T.left.1 T.left.2 F ∧
+    ∃ F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace C T.left.obj T.left.property F ∧
         ∃ e : ∀ U, I.obj U ≃ F.obj U,
           ∀ ⦃U V⦄ (f : U ⟶ V) (z : I.obj U), e V (I.map f z) = F.map f (e U z) := by
   classical

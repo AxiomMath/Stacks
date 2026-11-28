@@ -151,13 +151,14 @@ theorem subsingleton_rightDerived_pullback_ι [Flat π] [IsProper π] (hfp : Fin
         (Stacks.Picard.picardRepresentative _ (c + schemePullbackClass π n)).obj)) := by
   obtain ⟨N₀, -, ⟨eN⟩⟩ := hc
   set M : Y.Modules := (Stacks.Picard.picardRepresentative Y.toRingedSpace c).obj
-  have hM : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 M :=
+  have hM : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M :=
     (Stacks.Picard.picardRepresentative Y.toRingedSpace c).property
   obtain ⟨hMfp, hMflat⟩ := isFinitePresentation_and_isFlatOver_of_isInvertible π M hM
   obtain ⟨e'⟩ := nonempty_iso_single_of_isOpenImmersion π V.ι (π ∣_ V) (π ⁻¹ᵁ V).ι
     (isPullback_morphismRestrict π V).flip hfp M hMfp hMflat eN
   have : IsAffine V.toScheme := hV
-  have : SheafOfModules.IsQuasicoherent M := Stacks.Picard.isQuasicoherent_of_isInvertible M hM
+  have : SheafOfModules.IsQuasicoherent.{u, u, u} M :=
+    Stacks.Picard.isQuasicoherent_of_isInvertible M hM
   have : ((Scheme.Modules.pullback (π ⁻¹ᵁ V).ι).obj M).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback _ M
   have hvanM := subsingleton_rightDerived_of_iso_single e' p hp
@@ -195,7 +196,7 @@ private theorem unit_inv_app_pushforward_hom_app_one (L : Y.Modules)
 /-- **The section `e(1)` of a module with `𝒪_T ≅ π_*ℒ` is nonzero on every fibre**, as soon as
 every point of `T` has an affine neighbourhood over which `ℒ` has no higher cohomology. -/
 theorem pullbackGlobalSections_fiberι_ne_zero_of_iso [IsProper π] [Flat π] (L : Y.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L)
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L)
     (e : (SheafOfModules.unit T.ringCatSheaf : T.Modules) ≅ (Scheme.Modules.pushforward π).obj L)
     (hvan : ∀ t : T, ∃ V : T.Opens, IsAffineOpen V ∧ t ∈ V ∧ ∀ p : ℕ, 0 < p → Subsingleton
       (((AlgebraicGeometry.moduleGlobalSections (π ⁻¹ᵁ V)).rightDerived p).obj
@@ -212,7 +213,7 @@ theorem pullbackGlobalSections_fiberι_ne_zero_of_iso [IsProper π] [Flat π] (L
 `pullbackGlobalSections_fiberι_ne_zero_of_iso`: no higher cohomology, and one-dimensional global
 sections. -/
 theorem cohomologyOverField_fiber_of_iso [IsProper π] [Flat π] (L : Y.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L)
+    (hL : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L)
     (e : (SheafOfModules.unit T.ringCatSheaf : T.Modules) ≅ (Scheme.Modules.pushforward π).obj L)
     (hvan : ∀ t : T, ∃ V : T.Opens, IsAffineOpen V ∧ t ∈ V ∧ ∀ p : ℕ, 0 < p → Subsingleton
       (((AlgebraicGeometry.moduleGlobalSections (π ⁻¹ᵁ V)).rightDerived p).obj

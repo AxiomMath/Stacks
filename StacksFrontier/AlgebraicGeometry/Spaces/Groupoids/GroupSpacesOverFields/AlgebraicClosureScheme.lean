@@ -162,8 +162,6 @@ private theorem groupTranslation_factors_schematicLocus
   exact congrArg (fun f => f ≫ ((Over.forget Y).mapIso
     (GrpObj.mulRight (A := A.X) p)).hom) hz
 
-set_option synthInstance.maxHeartbeats 100000 in
--- instance search for the group-object and cartesian monoidal structures on `Over Y`
 /-- **The schematic locus is translation-invariant on sections.** If some section `q` of a group
 algebraic space over `Y` factors through the schematic locus, then every section `p` does: `p` is
 the right translate of the identity section by `p`, and the identity section is the right

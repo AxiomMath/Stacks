@@ -19,6 +19,9 @@ isomorphism. The proof reads the map of Equation 0DKF as the ring-level map of S
 square of geometric stalks and applies Stacks 0DJ8 to the covering family of these squares.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 /- Instances that come into scope here only through the base versions of imported modules,
 and that would change the elaboration below (universe joins, the small model of `D(R)`). -/
 attribute [-instance] SheafOfModules.hasBinBiprod
@@ -28,11 +31,6 @@ attribute [-instance] SheafOfModules.hasBinBiprod
 open CategoryTheory CategoryTheory.Limits
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 10000] HasDerivedCategory.standard
 

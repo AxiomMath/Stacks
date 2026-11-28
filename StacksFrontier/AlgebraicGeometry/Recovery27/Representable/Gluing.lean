@@ -46,7 +46,6 @@ namespace AlgebraicGeometry.Grassmannian
 attribute [local instance 10000] CategoryTheory.CategoryStruct.toQuiver
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.Hom
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.pullback
@@ -208,7 +207,7 @@ private noncomputable def coordinateChartMap (k n : ℕ)
     yoneda.obj (coordinateChartScheme.{u} ι) ⟶
       functor.{u} k n :=
   yonedaEquiv.symm
-    ((coordinateChartPointsEquiv (coordinateChartScheme.{u} ι) k n ι (𝟙 _)).1)
+    ((coordinateChartPointsEquiv (coordinateChartScheme.{u} ι) k n ι (𝟙 _)).val)
 
 /-- `coordinateChartMap` viewed as a morphism to the chart subfunctor. -/
 private noncomputable def coordinateChartMapToSubfunctor (k n : ℕ)
@@ -233,16 +232,16 @@ private lemma coordinateChartMap_apply (k n : ℕ)
     (ι : Fin (n - k) ↪ Fin n) (S : Scheme.{u})
     (g : S ⟶ coordinateChartScheme.{u} ι) :
     (coordinateChartMap k n ι).app (op S) g =
-      (coordinateChartPointsEquiv S k n ι g).1 := by
+      (coordinateChartPointsEquiv S k n ι g).val := by
   have hmap := map_yonedaEquiv (coordinateChartMap k n ι) g
   simp only [coordinateChartMap, Equiv.apply_symm_apply] at hmap
   have h := congrArg Subtype.val
     (coordinateChartPointsEquiv_naturality g k n ι (𝟙 _))
   calc
     _ = (functor.{u} k n).map g.op
-          ((coordinateChartPointsEquiv (coordinateChartScheme.{u} ι) k n ι (𝟙 _)).1) :=
+          ((coordinateChartPointsEquiv (coordinateChartScheme.{u} ι) k n ι (𝟙 _)).val) :=
       hmap.symm
-    _ = (coordinateChartPointsEquiv S k n ι g).1 := by
+    _ = (coordinateChartPointsEquiv S k n ι g).val := by
       dsimp [Subfunctor.toFunctor] at h
       simpa only [Category.comp_id] using h.symm
 
@@ -638,7 +637,7 @@ public noncomputable def chartQuotientMap {T : Scheme.{u}} (k n : ℕ) (ι : Fin
     (g : T ⟶ Spec (.of (MvPolynomial (ChartIndex.{u} ι) (ULift.{u} ℤ)))) :
     SheafOfModules.free (R := T.ringCatSheaf) (ULift.{u} (Fin n)) ⟶
       SheafOfModules.free (R := T.ringCatSheaf) (ULift.{u} (Fin (n - k))) :=
-  (chartNormalizedQuotient k n ι g).1
+  (chartNormalizedQuotient k n ι g).val
 
 /-- The quotient classified by a morphism into the chart attached to `ι` sends `e_{ι i}` to
 `f_i`. -/
@@ -647,7 +646,7 @@ public theorem ιFree_comp_chartQuotientMap {T : Scheme.{u}} (k n : ℕ) (ι : F
     SheafOfModules.ιFree (R := T.ringCatSheaf) (ULift.up.{u} (ι i)) ≫ chartQuotientMap k n ι g =
       SheafOfModules.ιFree (ULift.up.{u} i) := by
   have h := congrArg (fun f => SheafOfModules.ιFree (R := T.ringCatSheaf)
-    (ULift.up i) ≫ f) (chartNormalizedQuotient k n ι g).2
+    (ULift.up i) ≫ f) (chartNormalizedQuotient k n ι g).property
   simp only [Category.comp_id] at h
   rw [← h, ← Category.assoc]
   exact congrArg (fun f => f ≫ chartQuotientMap k n ι g)
@@ -662,7 +661,7 @@ public theorem chartQuotientMap_coeff {T : Scheme.{u}} (k n : ℕ) (ι : Fin (n 
     (hj : j ∉ Set.range ι) (i : Fin (n - k)) :
     (((SheafOfModules.unit T.ringCatSheaf).unitHomEquiv
         (SheafOfModules.ιFree (R := T.ringCatSheaf) (ULift.up.{u} j) ≫ chartQuotientMap k n ι g ≫
-          SheafOfModules.freeProjection (ULift.up.{u} i))).1 (op ⊤) : Γ(T, ⊤)) =
+          SheafOfModules.freeProjection (ULift.up.{u} i))).val (op ⊤) : Γ(T, ⊤)) =
       AffineSpace.toSpecMvPolyIntEquiv _ g (ULift.up (⟨j, hj⟩, i)) := by
   have h1 := freeSectionsEquiv_unitHom_apply T (n - k)
     (SheafOfModules.ιFree (R := T.ringCatSheaf) (ULift.up j) ≫ chartQuotientMap k n ι g) i
@@ -681,7 +680,7 @@ quotient. -/
 private lemma homEquiv_comp_chartMap {T : Scheme.{u}} (k n : ℕ)
     (ι : Fin (n - k) ↪ Fin n) (g : T ⟶ coordinateChartScheme.{u} ι) :
     (representableBy.{u} k n).homEquiv (g ≫ chartMap k n ι) =
-      (coordinateChartPointsEquiv T k n ι g).1 := by
+      (coordinateChartPointsEquiv T k n ι g).val := by
   rw [(representableBy.{u} k n).homEquiv_comp]
   have h2 : (representableBy.{u} k n).homEquiv (chartMap k n ι) =
       yonedaEquiv (coordinateChartMap.{u} k n ι) :=
@@ -731,7 +730,7 @@ public theorem exists_comp_chartMap_eq_of_isIso {T : Scheme.{u}} {k n : ℕ}
       g ≫ chartMap k n ι = h ≫ chartMap k n κ := by
   let q := normalizedQuotientPresentation T k n κ (chartNormalizedQuotient k n κ h)
   have hcond : coordinateChartCondition k n ι T
-      ((coordinateChartPointsEquiv T k n κ h).1) := by
+      ((coordinateChartPointsEquiv T k n κ h).val) := by
     refine ⟨q, ?_, ?_⟩
     · change (functorData.{u} k n).objEquiv T
         (((functorData.{u} k n).objEquiv T).symm ⟦q⟧) = _
@@ -740,7 +739,7 @@ public theorem exists_comp_chartMap_eq_of_isIso {T : Scheme.{u}} {k n : ℕ}
         (fun i : ULift.{u} (Fin (n - k)) => ULift.up (ι i.down)) ≫ chartQuotientMap k n κ h)
       infer_instance
   let y : (coordinateChartSubfunctor.{u} k n ι).obj (op T) :=
-    ⟨(coordinateChartPointsEquiv T k n κ h).1, hcond⟩
+    ⟨(coordinateChartPointsEquiv T k n κ h).val, hcond⟩
   refine ⟨(coordinateChartPointsEquiv T k n ι).symm y, ?_⟩
   apply (representableBy.{u} k n).homEquiv.injective
   rw [homEquiv_comp_chartMap, homEquiv_comp_chartMap, Equiv.apply_symm_apply]

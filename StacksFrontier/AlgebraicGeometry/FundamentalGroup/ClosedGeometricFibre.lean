@@ -84,7 +84,7 @@ theorem exists_specializes_mem_range_pullback_fst_of_isLocalHom [IsProper f] (z 
   have hle : maximalIdeal A ≤ (f.base z').asIdeal := fun a ha ↦
     (PrimeSpectrum.mem_zeroLocus _ _).mp hz'mem ha
   have hfz : f.base z' = closedPoint A :=
-    PrimeSpectrum.ext (le_antisymm (le_maximalIdeal (f.base z').2.ne_top) hle)
+    PrimeSpectrum.ext (le_antisymm (le_maximalIdeal (f.base z').isPrime.ne_top) hle)
   rw [Scheme.Pullback.range_fst, Set.mem_preimage, hfz]
   exact ⟨closedPoint κ, comap_closedPoint ψ⟩
 

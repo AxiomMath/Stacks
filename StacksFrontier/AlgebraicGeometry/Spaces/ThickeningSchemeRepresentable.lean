@@ -91,7 +91,7 @@ The inclusion `G.ι` is integral by Stacks 081Y, injective on points because it 
 monomorphism, and surjective on points by the definition of a thickening, so Stacks 07VV
 applies in the direction that goes from the source. -/
 theorem isRepresentable_of_isRepresentable_thickening {X' : AlgebraicSpaces B S hS}
-    {G : Subfunctor X'.1} (hG : IsThickening B S hS X' G)
+    {G : Subfunctor X'.obj} (hG : IsThickening B S hS X' G)
     (hGrep : G.toFunctor.IsRepresentable)
     (h09YA : ∀ {Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : Y ⟶ Z),
       IsAlgebraicSpace B S hS Y → IsAlgebraicSpace B S hS Z → IsIntegralHom B S hS g →
@@ -106,7 +106,7 @@ theorem isRepresentable_of_isRepresentable_thickening {X' : AlgebraicSpaces B S 
       IsAlgebraicSpace B S hS Y → IsAlgebraicSpace B S hS Z → IsFinite B S hS g →
       IsFinitePresentation B S hS g → IsSurjective B S hS g → IsAffineSpace B S hS Y →
       IsAffineSpace B S hS Z) :
-    X'.1.IsRepresentable :=
+    X'.obj.IsRepresentable :=
   isRepresentable_of_isIntegralHom_of_bijective B S hS hG.1.1 X'.property G.ι
     (isIntegralHom_ι_of_isThickening B S hS hG)
     ⟨pointsMap_injective_of_mono B S hS G.ι, hG.2⟩ hGrep h09YA h07SQ hFinitePresentation
@@ -121,7 +121,7 @@ A thickening is a closed immersion, hence integral by Stacks 081Y, it is a monom
 therefore injective on points, and it is surjective on points, so Stacks 07VV applies in the
 direction that goes from the source. -/
 theorem isRepresentable_of_isThickeningHom {X X' : AlgebraicSpaces B S hS} (i : X ⟶ X')
-    (hi : IsThickeningHom B S hS i) (hXrep : X.1.IsRepresentable)
+    (hi : IsThickeningHom B S hS i) (hXrep : X.obj.IsRepresentable)
     (h09YA : ∀ {Y Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (g : Y ⟶ Z),
       IsAlgebraicSpace B S hS Y → IsAlgebraicSpace B S hS Z → IsIntegralHom B S hS g →
       IsQuasiCompactSpace B S hS Z →
@@ -135,7 +135,7 @@ theorem isRepresentable_of_isThickeningHom {X X' : AlgebraicSpaces B S hS} (i : 
       IsAlgebraicSpace B S hS Y → IsAlgebraicSpace B S hS Z → IsFinite B S hS g →
       IsFinitePresentation B S hS g → IsSurjective B S hS g → IsAffineSpace B S hS Y →
       IsAffineSpace B S hS Z) :
-    X'.1.IsRepresentable := by
+    X'.obj.IsRepresentable := by
   have := hi.mono
   exact isRepresentable_of_isIntegralHom_of_bijective B S hS X.property X'.property i.hom
     (isIntegralHom_of_isClosedImmersion B S hS i.hom hi.isClosedImmersion)

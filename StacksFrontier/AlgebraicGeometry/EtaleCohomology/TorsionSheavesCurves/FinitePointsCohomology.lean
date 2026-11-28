@@ -56,6 +56,10 @@ ground field, Tags 0A5A and 0A58.
 * [Stacks Project, Tag 03YU](https://stacks.math.columbia.edu/tag/03YU)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.Scheme

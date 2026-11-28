@@ -306,12 +306,12 @@ private noncomputable def derivationCotangent
         change Ideal.Quotient.mk _ (D (a * (x : R))) =
           Ideal.Quotient.mk _ a * Ideal.Quotient.mk _ (D x)
         rw [D.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul,
-          Ideal.Quotient.eq_zero_iff_mem.mpr x.2, zero_mul, add_zero] }
+          Ideal.Quotient.eq_zero_iff_mem.mpr x.property, zero_mul, add_zero] }
   let g' : CotangentSpace R →ₗ[R] R ⧸ maximalIdeal R := Ideal.Cotangent.lift g fun x y => by
     change Ideal.Quotient.mk _ (D ((x : R) * y)) = 0
     rw [D.leibniz, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul,
-      Ideal.Quotient.eq_zero_iff_mem.mpr x.2,
-      Ideal.Quotient.eq_zero_iff_mem.mpr y.2]
+      Ideal.Quotient.eq_zero_iff_mem.mpr x.property,
+      Ideal.Quotient.eq_zero_iff_mem.mpr y.property]
     simp
   exact g'.extendScalarsOfSurjective Ideal.Quotient.mk_surjective
 
@@ -495,7 +495,7 @@ private theorem exists_derivation_apply_ne_zero_of_finiteType
   obtain ⟨d, hd⟩ := exists_derivation_of_range (g • D.restrictScalars ℤ) h'
   refine ⟨d, fun hz => ?_⟩
   have hgf := hd f
-  simp only [hz, map_zero, Derivation.smul_apply, Derivation.restrictScalars_apply,
+  simp only [hz, map_zero, smul_apply, Derivation.restrictScalars_apply,
     Algebra.smul_def] at hgf
   exact (mul_ne_zero
     ((map_ne_zero_iff (algebraMap B K) (IsFractionRing.injective B K)).2 hg) hf) hgf.symm
@@ -876,7 +876,7 @@ private theorem isJ0_of_finite_of_isSeparable_fractionRing
   let := hsep
   have : Algebra.FormallyEtale (FractionRing A) (FractionRing B) :=
     Algebra.FormallyEtale.of_isSeparable _ _
-  exact (Algebra.FormallySmooth.iff_isSeparableExtension _ _).mp inferInstance
+  exact (Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).mp inferInstance
 
 /-- In characteristic zero the finite regular subring has separable fraction field extension. -/
 private theorem isJ0_of_isPrecomplete_maximalIdeal_of_charZero
@@ -1246,7 +1246,7 @@ the form a scheme of dimension one needs: the section ring of an affine open of 
 one-dimensional scheme has Krull dimension *at most* one, and may well have dimension zero. -/
 public lemma isJ2_of_isNagataRing_of_krullDimLE_one (R : Type u) [CommRing R]
     (hR : IsNagataRing R) [Ring.KrullDimLE 1 R] : IsJ2 R := by
-  have : IsNoetherianRing R := hR.1
+  have : IsNoetherianRing R := hR.isNoetherianRing
   apply ((isJ2_tfae R).out 4 1).mp
   intro p L _ _ _ _
   let : Algebra R L := ((algebraMap p.asIdeal.ResidueField L).comp
@@ -1263,7 +1263,7 @@ public lemma isJ2_of_isNagataRing_of_krullDimLE_one (R : Type u) [CommRing R]
     rw [IsScalarTower.algebraMap_apply R A K]
   let B := integralClosure A L
   have : Module.Finite A B :=
-    module_finite_integralClosure_of_isJapaneseRing (hR.2 p.asIdeal) K L
+    module_finite_integralClosure_of_isJapaneseRing (hR.isJapaneseRing_quotient p.asIdeal) K L
   have : IsNoetherianRing B := IsNoetherianRing.of_finite A B
   have : Ring.KrullDimLE 1 A := Ring.krullDimLE_iff.mpr
     ((ringKrullDim_quotient_le p.asIdeal).trans (Ring.krullDimLE_iff.mp ‹Ring.KrullDimLE 1 R›))

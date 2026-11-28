@@ -351,15 +351,15 @@ public theorem galoisEquivEtaleFundamentalGroup_apply
     (p : finiteEtaleFiber
       (algebraicClosureGeometricPoint K Ω) Y)
     (f : Spec (.of L) ⟶ Y.left)
-    (hf : p.1 = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ f) :
-    ((((galoisEquivEtaleFundamentalGroup K L Ω) σ).asIso.app Y).hom p).1 =
+    (hf : p.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ f) :
+    ((((galoisEquivEtaleFundamentalGroup K L Ω) σ).asIso.app Y).hom p).val =
       Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
         Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ f := by
   classical
   have hbase : f ≫ Y.hom = Spec.map (CommRingCat.ofHom (algebraMap K L)) :=
     comp_eq_spec_algebraMap_of_spec_comp_eq K L Ω Y.hom f (by
       rw [← Category.assoc, ← hf]
-      exact p.2)
+      exact p.property)
   let y := (finiteEtaleFiberIso K L Ω).inv.app Y p
   have hy : (finiteEtaleFiberIso K L Ω).hom.app Y y = p := by
     dsimp [y]

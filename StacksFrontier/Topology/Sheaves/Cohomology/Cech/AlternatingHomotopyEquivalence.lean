@@ -172,8 +172,8 @@ theorem alternatingCechInclusion_homotopyEquivalence
         apply AddMonoidHom.ext
         intro s
         apply Subtype.ext
-        change CechCochains.c U G p (CechCochains.pi U G p s.1) = s.1
-        exact CechCochains.c_pi_of_isAlternating U G p s.1 s.2)
+        change CechCochains.c U G p (CechCochains.pi U G p s.val) = s.val
+        exact CechCochains.c_pi_of_isAlternating U G p s.val s.property)
       homotopyInvHomId := by
         convert (cechComparisonProjection_homotopic_id U G).some using 1
         apply HomologicalComplex.Hom.ext

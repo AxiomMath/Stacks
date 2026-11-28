@@ -166,7 +166,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 modules on `U` and transition morphisms `α : a^*ℱ ⟶ b^*ℱ`, `β : a^*𝒢 ⟶ b^*𝒢` along two morphisms
 `a, b : V ⟶ U`, the square `α ≫ b^*f = a^*f ≫ β`. -/
 def TransitionCommutes {U V : AlgebraicSpaces B S hS} {a b : V ⟶ U}
-    {F G : Modules.{u, u} B S hS U.1 U.2}
+    {F G : Modules.{u, u} B S hS U.obj U.property}
     (α : (modulePullback B S hS a).obj F ⟶ (modulePullback B S hS b).obj F)
     (β : (modulePullback B S hS a).obj G ⟶ (modulePullback B S hS b).obj G) (f : F ⟶ G) :
     Prop :=
@@ -212,14 +212,14 @@ def schemeTransitionReindex {V : BigFppfOver B S hS} (h : V ⟶ R) :
 /-- The transport along an equality of morphisms, inside the contraction isomorphism of two
 inverse images of represented morphisms, is `AlgebraicGeometry.Space.pullbackTransport`. -/
 private theorem eqToIso_congrArg_modulePullback_app_hom {T Y : AlgebraicSpaces B S hS}
-    {a b : T ⟶ Y} (h : a = b) (F : Modules.{u, u} B S hS Y.1 Y.2) :
+    {a b : T ⟶ Y} (h : a = b) (F : Modules.{u, u} B S hS Y.obj Y.property) :
     ((eqToIso (congrArg (modulePullback B S hS) h)).app F).hom = pullbackTransport F h := by
   subst h
   rfl
 
 /-- Transporting along an equality of morphisms and back is the identity. -/
 private theorem pullbackTransport_comp_symm {T Y : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS Y.1 Y.2) {a b : T ⟶ Y} (h : a = b) :
+    (F : Modules.{u, u} B S hS Y.obj Y.property) {a b : T ⟶ Y} (h : a = b) :
     pullbackTransport F h ≫ pullbackTransport F h.symm = 𝟙 _ := by
   subst h
   simp [pullbackTransport]
@@ -228,8 +228,8 @@ private theorem pullbackTransport_comp_symm {T Y : AlgebraicSpaces B S hS}
 contraction of Stacks 03LU followed by the transport to the represented composite. -/
 private theorem representedModulePullbackCompIso_app_hom {W V U : BigFppfOver B S hS}
     (h : W ⟶ V) (g : V ⟶ U)
-    (F : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS U).1
-      (representedAlgebraicSpace B S hS U).2) :
+    (F : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS U).obj
+      (representedAlgebraicSpace B S hS U).property) :
     ((representedModulePullbackCompIso B S hS h g).app F).hom =
       ((modulePullbackCompIso B S hS (X := ⟨yoneda.obj W, isAlgebraicSpace_yoneda B S hS W⟩)
         (Y := ⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩)
@@ -279,8 +279,9 @@ private theorem reindex_reading {D Dr : Type*} [Category D] [Category Dr] (Pg : 
 /-- `reindex_reading` for a reindexing `AlgebraicGeometry.Space.transitionReindex`, the two
 contractions of inverse images being those of the reindexing itself. -/
 private theorem transitionReindex_eq_of_readings {W V Y : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS Y.1 Y.2) {a b : V ⟶ Y} (f : W ⟶ V)
-    {Kt Ks : Modules.{u, u} B S hS V.1 V.2} {Bt Bs Ct Cs Et Es : Modules.{u, u} B S hS W.1 W.2}
+    (F : Modules.{u, u} B S hS Y.obj Y.property) {a b : V ⟶ Y} (f : W ⟶ V)
+    {Kt Ks : Modules.{u, u} B S hS V.obj V.property}
+    {Bt Bs Ct Cs Et Es : Modules.{u, u} B S hS W.obj W.property}
     (trT : (modulePullback B S hS (f ≫ a)).obj F ⟶ Bt)
     (trS : (modulePullback B S hS (f ≫ b)).obj F ⟶ Bs)
     (trS' : Bs ⟶ (modulePullback B S hS (f ≫ b)).obj F) (htrS : trS ≫ trS' = 𝟙 _)
@@ -535,8 +536,6 @@ open GroupoidInAlgebraicSpaces
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   (P : Presentation B S hS X.obj X.property)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits in presheaves on `BigFppfOver B S hS` exceeds the default budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_PresentationSchemeDescent :

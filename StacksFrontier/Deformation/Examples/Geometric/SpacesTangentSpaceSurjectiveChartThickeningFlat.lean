@@ -37,12 +37,12 @@ namespace AlgebraicGeometry.Space.SquareZeroExtension
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 variable {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
-  (W : SmallEtale B S hS X.1)
-  (s : unitModule B S hS X.2 ⟶ E.I) (t : E.I ⟶ unitModule B S hS X.2)
+  (W : SmallEtale B S hS X.obj)
+  (s : unitModule B S hS X.property ⟶ E.I) (t : E.I ⟶ unitModule B S hS X.property)
   (hst : s ≫ t = 𝟙 _) (hts : t ≫ s = 𝟙 _)
 
 /-- The sections `r` of `𝒪_X` go to `r · s(1)`. -/
-theorem generator_app (V : (SmallEtale B S hS X.1)ᵒᵖ)
+theorem generator_app (V : (SmallEtale B S hS X.obj)ᵒᵖ)
     (r : (smallEtaleRingedTopos B S hS X).O.obj.obj V) :
     ((E.I.val.obj V).smul r).asHom.hom
         (s.val.app V (1 : (structureRingSheaf B S hS X).obj.obj V)) = s.val.app V r := by
@@ -63,14 +63,15 @@ theorem chartData_of_generator (O : (E.chartRealizedScheme W).Opens) (hO : IsAff
         (∀ c, ((E.chartInclusion W).app O).hom c = 0 → ∃ d, incl d = c) ∧
         (∀ d, ((E.chartInclusion W).app O).hom (incl d) = 0) ∧
         ∀ d d', incl d * incl d' = 0 := by
-  let V : (SmallEtale B S hS X.1)ᵒᵖ := op ((chartOpens B S hS W).obj O)
+  let V : (SmallEtale B S hS X.obj)ᵒᵖ := op ((chartOpens B S hS W).obj O)
   let eq := chartΓEquiv W (op O)
-  have hA : IsAffineChart B S hS X.1 ((chartOpens B S hS W).obj O) :=
+  have hA : IsAffineChart B S hS X.obj ((chartOpens B S hS W).obj O) :=
     hO.preimage (E.chartInclusion W)
   have hT : ∀ m, s.val.app V (t.val.app V m) = m := fun m =>
     congrArg (fun φ : E.I ⟶ E.I => φ.val.app V m) hts
   have hS' : ∀ r, t.val.app V (s.val.app V r) = r := fun r =>
-    congrArg (fun φ : unitModule B S hS X.2 ⟶ unitModule B S hS X.2 => φ.val.app V r) hst
+    congrArg (fun φ : unitModule B S hS X.property ⟶ unitModule B S hS X.property =>
+        φ.val.app V r) hst
   let incl : Γ(chartScheme W, E.chartInclusion W ⁻¹ᵁ O) →+ Γ(E.chartRealizedScheme W, O) :=
     (E.ι V).comp ((s.val.app V).hom.toAddMonoidHom.comp eq.symm.toAddMonoidHom)
   refine ⟨fun c' => ?_, incl, ?_, fun c => ?_, fun c hc => ?_, fun d => ?_, fun d d' => ?_⟩
@@ -94,7 +95,7 @@ theorem chartData_of_generator (O : (E.chartRealizedScheme W).Opens) (hO : IsAff
   · exact E.square_zero V _ _
 
 /-- The section `s(1)` of `ℐ` over a chart, restricted to a smaller chart, is `s(1)`. -/
-theorem ι_generator_map {V V' : (SmallEtale B S hS X.1)ᵒᵖ} (m : V ⟶ V') :
+theorem ι_generator_map {V V' : (SmallEtale B S hS X.obj)ᵒᵖ} (m : V ⟶ V') :
     E.A.obj.map m (E.ι V (s.val.app V (1 : (structureRingSheaf B S hS X).obj.obj V))) =
       E.ι V' (s.val.app V' (1 : (structureRingSheaf B S hS X).obj.obj V')) := by
   refine (E.naturality m _).symm.trans (congrArg (E.ι V') ?_)

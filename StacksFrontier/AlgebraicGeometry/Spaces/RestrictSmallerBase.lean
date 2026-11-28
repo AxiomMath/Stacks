@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.KernelPairRelation
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation
 public import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.FibreProducts
 public import StacksFrontier.CategoryTheory.Sites.Localization.Relocalize
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Restriction of an algebraic space to a smaller base scheme (Stacks 03I5 (1))

@@ -302,10 +302,10 @@ theorem exists_primary_completeOrthogonalIdempotents (Λ : Type r) [Ring Λ] [Fi
   set n := ringChar Λ with hn
   have hn0 : n ≠ 0 := CharP.ringChar_ne_zero_of_finite Λ
   let ι := {p // p ∈ n.primeFactors}
-  let ℓ : ι → ℕ := fun p => p.1
-  let a : ι → ℕ := fun p => n.factorization p.1
+  let ℓ : ι → ℕ := fun p => p.val
+  let a : ι → ℕ := fun p => n.factorization p.val
   let q : ι → ℕ := fun p => ℓ p ^ a p
-  have hprime : ∀ i, (ℓ i).Prime := fun i => Nat.prime_of_mem_primeFactors i.2
+  have hprime : ∀ i, (ℓ i).Prime := fun i => Nat.prime_of_mem_primeFactors i.property
   have hcop : Pairwise (Function.onFun Nat.Coprime q) := fun i j hij =>
     Nat.Coprime.pow _ _ ((Nat.coprime_primes (hprime i) (hprime j)).2
       (fun h => hij (Subtype.ext h)))

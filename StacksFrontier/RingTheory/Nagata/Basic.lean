@@ -341,9 +341,7 @@ With `K = FractionRing R`, `S = LaurentPolynomial R`, `T = LaurentPolynomial K` 
 and `exists_fg_containing` combines them.
 -/
 
--- `IsDomain R` is used only via instance synthesis in the proof (to build the
--- `Field (FractionRing …)` instance); the section-var linter is a false positive here.
-set_option linter.unusedSectionVars false in
+omit [IsDomain R] in
 /-- **Piece (1)→(4a): integral over `R` ⇒ integral over `S` inside `L`.**
 Every element `x` of the integral closure of `R` in `K = FractionRing R`,
 transported into `L = FractionRing (LaurentPolynomial K)` via the (injective)
@@ -827,6 +825,27 @@ theorem isN2_of_finite_of_isN2
   intro L _ _ _ _ _
   exact isN2_step R S L hinj hfin hS
 
+@[expose] public section
+
+/-- The integral closure of a Noetherian normal domain in a finite separable
+extension is finite over the base ring. -/
+@[stacks 032L,
+  ega "II 6.3.10" "special case",
+  ega "II 7.3.12" "special case",
+  ega "IV 14.5.5" "finiteness of A₁ over A",
+  ega "IV 18.10.15" "partial"]
+theorem Noetherian_normal_domain_finite_separable_extension
+    (R : Type*) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
+    (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
+    (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L] [Algebra.IsSeparable K L]
+    [Algebra R L] [IsScalarTower R K L] :
+    Module.Finite R (integralClosure R L) :=
+  have : IsNoetherian R (integralClosure R L) :=
+    IsIntegralClosure.isNoetherian R K L _
+  Module.IsNoetherian.finite R _
+
+end
+
 -- ===== merged from Sec161/Tag032M =====
 
 /-!
@@ -885,34 +904,10 @@ theorem N1_iff_N2 (R K : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R]
       exact fun {x} hx => ⟨⟨x, isIntegral_trans x hx⟩, rfl⟩
     have hnoeth : IsNoetherianRing R' := IsNoetherianRing.of_finite R R'
     exact isN_core R R' L L hfin (AlgHom.id R L) Function.injective_id
-      (IsIntegralClosure.finite R' K L _)
+      (Noetherian_normal_domain_finite_separable_extension R' K L)
   · -- N2 → N1: instantiate the N-2 hypothesis at L = K.
     exact fun h => h K
 
 end
 end
-end
-
-@[expose] public section
-set_option linter.unusedVariables false
-set_option linter.style.show false
-
-
-/-- The integral closure of a Noetherian normal domain in a finite separable
-extension is finite over the base ring. -/
-@[stacks 032L,
-  ega "II 6.3.10" "special case",
-  ega "II 7.3.12" "special case",
-  ega "IV 14.5.5" "finiteness of A₁ over A",
-  ega "IV 18.10.15" "partial"]
-theorem Noetherian_normal_domain_finite_separable_extension
-    (R : Type*) [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R]
-    (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K]
-    (L : Type*) [Field L] [Algebra K L] [FiniteDimensional K L] [Algebra.IsSeparable K L]
-    [Algebra R L] [IsScalarTower R K L] :
-    Module.Finite R (integralClosure R L) :=
-  have : IsNoetherian R (integralClosure R L) :=
-    IsIntegralClosure.isNoetherian R K L _
-  Module.IsNoetherian.finite R _
-
 end

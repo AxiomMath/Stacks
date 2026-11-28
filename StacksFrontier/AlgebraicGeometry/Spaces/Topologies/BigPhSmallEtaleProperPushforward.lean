@@ -94,8 +94,8 @@ instance isIso_phToBigEtaleMorphism_counit (X : P.Spaces) :
     IsIso (phToBigEtaleMorphism P E h X).adj.counit :=
   letI := phToBigEtale_isContinuous P E h X
   Functor.isIso_counit_of_fullyFaithful_leftAdjoint (Type (u + 1))
-    (Over.postEquiv (canonicalSpaceEquivalence P E h).1 (X := X)).inverse
-    (Over.postEquiv (canonicalSpaceEquivalence P E h).1 (X := X)).toAdjunction
+    (Over.postEquiv (canonicalSpaceEquivalence P E h).val (X := X)).inverse
+    (Over.postEquiv (canonicalSpaceEquivalence P E h).val (X := X)).toAdjunction
     (E.bigEtaleTopology (etaleSpace P E h X)) (BigPHSpaceOver.topology P X)
     (phToBigEtaleMorphism P E h X).adj
 

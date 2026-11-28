@@ -29,7 +29,7 @@ variable (F) in
 /-- The identification of `F(α₀, …, αᵢ)` with `F(α₀, …, α_{i-1})(αᵢ)`, as a ring map. -/
 def adjoinImageIioSuccToAdjoinSimple (α : ℕ → E) (i : ℕ) :
     adjoin F (α '' Set.Iio (i + 1)) →+* adjoin (adjoin F (α '' Set.Iio i)) {α i} where
-  toFun y := ⟨y, (adjoin_image_Iio_succ α i).le y.2⟩
+  toFun y := ⟨y, (adjoin_image_Iio_succ α i).le y.property⟩
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl
@@ -39,7 +39,7 @@ variable (F) in
 /-- `IntermediateField.adjoinImageIioSuccToAdjoinSimple` is the identity on elements. -/
 theorem adjoinImageIioSuccToAdjoinSimple_apply (α : ℕ → E) (i : ℕ)
     (y : adjoin F (α '' Set.Iio (i + 1))) :
-    adjoinImageIioSuccToAdjoinSimple F α i y = ⟨y, (adjoin_image_Iio_succ α i).le y.2⟩ :=
+    adjoinImageIioSuccToAdjoinSimple F α i y = ⟨y, (adjoin_image_Iio_succ α i).le y.property⟩ :=
   rfl
 
 variable (F) in

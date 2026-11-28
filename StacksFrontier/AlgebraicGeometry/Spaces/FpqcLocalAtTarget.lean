@@ -687,7 +687,7 @@ public theorem isLocalAtTarget_fpqc_of_affineDescent
     rcases hfpqc.2 T h.hom with ⟨U, hfin, hU, hfactor⟩
     let : Finite U.I₀ := hfin
     let d := affineCoproductData B S hS U
-    let g := d.2
+    let g := d.g
     let inc := BigAffineFppf.inclusion B S hS
     have hpiece (j : Shrink.{u, u + 1} U.I₀) :
         P (pullback.snd f
@@ -746,7 +746,7 @@ public theorem isLocalAtTarget_fpqc_of_affineDescent
           _ = (toScheme.map b ≫ toScheme.map (ιsite j)) ≫ d.coprodIso.hom := by simp
           _ = toScheme.map b ≫ (toScheme.map (ιsite j) ≫ d.coprodIso.hom) := by simp
           _ = toScheme.map b ≫ Sigma.ι F j := by rw [hD j]
-      have hpt (x : (toScheme.obj Z).1) :
+      have hpt (x : (toScheme.obj Z).toLocallyRingedSpace) :
           Sigma.ι F i ((toScheme.map a) x) = Sigma.ι F j ((toScheme.map b) x) :=
         congrArg (fun q => q x) hsum
       have hempty : IsEmpty (toScheme.obj Z) := by
@@ -997,7 +997,7 @@ public theorem isLocalAtTarget_fpqc_of_affineDescent
       have hy' := hy
       change ((BigAffineFppf.toScheme B S hS).map (U.f j)) y = x at hy'
       let y' : ((BigAffineFppf.toScheme B S hS).obj
-          (U.X (e.symm (e j)))).1 := by
+          (U.X (e.symm (e j)))).toLocallyRingedSpace := by
         exact hj.symm ▸ y
       refine ⟨(BigAffineFppf.toScheme B S hS).map (d.incl (e j)) y', ?_⟩
       calc

@@ -94,19 +94,20 @@ private theorem encard_irreducibleComponents_through_eq_of_isOpenEmbedding
   let t : Set (Set Z) := {D ∈ irreducibleComponents Z | e y ∈ D}
   let F : s → t := fun C =>
     ⟨closure (e '' (C : Set Y)),
-      closure_image_component_mem e he y C.2.1 C.2.2,
-      subset_closure ⟨y, C.2.2, rfl⟩⟩
+      closure_image_component_mem e he y C.property.1 C.property.2,
+      subset_closure ⟨y, C.property.2, rfl⟩⟩
   let G : t → s := fun D =>
     ⟨e ⁻¹' (D : Set Z),
-      preimage_mem_irreducibleComponents D.2.1 he ⟨e y, D.2.2, ⟨y, rfl⟩⟩,
-      D.2.2⟩
+      preimage_mem_irreducibleComponents D.property.1 he ⟨e y, D.property.2, ⟨y, rfl⟩⟩,
+      D.property.2⟩
   have hGF : Function.LeftInverse G F := fun C => Subtype.ext <| Set.Subset.antisymm
-    (C.2.1.2 (preimage_mem_irreducibleComponents (F C).2.1 he ⟨e y, (F C).2.2, ⟨y, rfl⟩⟩).1
+    (C.property.1.2
+        (preimage_mem_irreducibleComponents (F C).property.1 he ⟨e y, (F C).property.2, ⟨y, rfl⟩⟩).1
       (fun z hz => subset_closure ⟨z, hz, rfl⟩))
     (fun z hz => subset_closure ⟨z, hz, rfl⟩)
   have hFG : Function.RightInverse G F := fun D => Subtype.ext <|
     closure_image_preimage_of_isPreirreducible e he.isOpenMap (D : Set Z)
-      ⟨y, D.2.2⟩ D.2.1.1.2 (isClosed_of_mem_irreducibleComponents _ D.2.1)
+      ⟨y, D.property.2⟩ D.property.1.1.2 (isClosed_of_mem_irreducibleComponents _ D.property.1)
   exact Set.encard_congr ⟨F, G, hGF, hFG⟩
 
 /-! ### Fibres of étale neighbourhoods as étale neighbourhoods of the fibre -/

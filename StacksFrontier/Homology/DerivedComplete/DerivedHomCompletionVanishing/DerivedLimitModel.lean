@@ -264,7 +264,6 @@ private theorem exists_isKInjective_iso
   exact ⟨I, hInjective, ⟨(DerivedCategory.Q.objObjPreimageIso K).symm ≪≫
     asIso (DerivedCategory.Q.map comparison)⟩⟩
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem differenceCocone_isDerivedLimit
     (A : Type u) [CommRing A] (f : A)
     (I : CochainComplex (ModuleCat.{u} A) ℤ) :

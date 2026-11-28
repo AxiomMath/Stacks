@@ -197,7 +197,7 @@ theorem exists_fg_mem_comoduleSubmodule (hF : F.IsQuasicoherentOnSite)
   have hmem := hrange t
   rw [ht] at hmem
   obtain ⟨T, hTsub, hT⟩ := Submodule.mem_span_finite_of_mem_span hmem
-  choose m hm using fun x : (T : Set (F.val.obj (op w))) => hTsub x.2
+  choose m hm using fun x : (T : Set (F.val.obj (op w))) => hTsub x.property
   refine ⟨Submodule.span _ (Set.range m), Submodule.fg_span (Set.finite_range m), ?_⟩
   refine mem_comoduleSubmodule_of_isUniversalPair hF hpr ?_
   refine Submodule.span_mono ?_ hT

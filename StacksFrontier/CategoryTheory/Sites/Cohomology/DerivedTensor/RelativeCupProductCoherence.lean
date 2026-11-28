@@ -338,7 +338,7 @@ attribute [local instance] HasDerivedCategory.standard
 pair: `(P, Q) ↦ P ⊗^L_𝒪 Q`.  This is the shape the abstract cup product consumes, and it is the
 same bifunctor `Stacks.Cohomology.RelativeCupProductOnRingedTopoi.relativeCupProduct` is built
 from. -/
-abbrev uncurriedDerivedTensor (W : RingedTopos.{u, u, u})
+abbrev uncurriedDerivedTensor (W : RingedSite.{u, u, u})
     [HasSheafify W.J AddCommGrpCat.{u}] [W.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).Additive]
     [∀ M, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} W.O).obj M).Additive]
@@ -357,7 +357,7 @@ section OneMorphism
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -495,7 +495,7 @@ section TwoMorphisms
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y Z : RingedTopos.{u, u, u}}
+variable {X Y Z : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

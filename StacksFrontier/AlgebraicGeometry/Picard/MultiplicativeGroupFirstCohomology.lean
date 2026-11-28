@@ -92,6 +92,8 @@ reason.
 * [Stacks Project, Tag 09NU](https://stacks.math.columbia.edu/tag/09NU)
 -/
 
+attribute [local instance] Stacks.Picard.BaseSites.basePicardGroupAddCommGroup
+
 @[expose] public noncomputable section
 
 open CategoryTheory

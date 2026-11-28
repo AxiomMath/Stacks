@@ -119,7 +119,7 @@ private theorem isLocalizationAtPrime_of_piAlgEquiv
   apply (isLocalization_iff _ _).mpr
   refine ⟨?_, ?_, ?_⟩
   · intro denominator
-    exact notMem_maximalIdeal.mp denominator.2
+    exact notMem_maximalIdeal.mp denominator.property
   · intro value
     refine ⟨(equiv.symm (Pi.single element value), 1), ?_⟩
     change value * projection 1 = projection (equiv.symm (Pi.single element value))
@@ -198,7 +198,7 @@ private theorem exists_strictHenselization_of_finite_indEtale_of_isLocalization
               (maximalIdeal T).ResidueField _ closureAlgebra closure T _ _ algebra) := by
   have hunits : ∀ denominator : q.primeCompl, IsUnit (algebraMap B T denominator) := by
     intro denominator
-    exact notMem_maximalIdeal.mp fun hmem => denominator.2 (hq ▸ hmem)
+    exact notMem_maximalIdeal.mp fun hmem => denominator.property (hq ▸ hmem)
   let lift : S →+* T := IsLocalization.lift hunits
   let : Algebra S T := lift.toAlgebra
   let : IsScalarTower B S T := .of_algebraMap_eq fun element =>
@@ -418,17 +418,18 @@ private theorem weightedFiberSum_of_finite_pi
       apply (PrimeSpectrum.comapEquiv equiv.toRingEquiv).symm.injective
       exact heq
     exact congrArg Sigma.fst (PrimeSpectrum.sigmaToPi_injective factors heq')
-  have hsurjective : ∀ target : fiber, ∃ element, point element = target.1 := by
+  have hsurjective : ∀ target : fiber, ∃ element, point element = target.val := by
     intro target
-    let mapped := (PrimeSpectrum.comapEquiv equiv.toRingEquiv) target.1
+    let mapped := (PrimeSpectrum.comapEquiv equiv.toRingEquiv) target.val
     obtain ⟨⟨element, prime⟩, hprime⟩ := PrimeSpectrum.sigmaToPi_bijective factors |>.2 mapped
     have hcomap : prime.asIdeal.comap (algebraMap R (factors element)) = maximalIdeal R := by
-      have htarget := congrArg PrimeSpectrum.asIdeal target.2
-      have hprimeTarget : PrimeSpectrum.comap (projection element).toRingHom prime = target.1 := by
+      have htarget := congrArg PrimeSpectrum.asIdeal target.property
+      have hprimeTarget : PrimeSpectrum.comap (projection
+          element).toRingHom prime = target.val := by
         have heq := congrArg (PrimeSpectrum.comap equiv.toRingHom) hprime
         change PrimeSpectrum.comap equiv.toRingHom
-          (PrimeSpectrum.comap (Pi.evalRingHom factors element) prime) = target.1
-        exact heq.trans ((PrimeSpectrum.comapEquiv equiv.toRingEquiv).symm_apply_apply target.1)
+          (PrimeSpectrum.comap (Pi.evalRingHom factors element) prime) = target.val
+        exact heq.trans ((PrimeSpectrum.comapEquiv equiv.toRingEquiv).symm_apply_apply target.val)
       rw [← hprimeTarget] at htarget
       simpa [Ideal.comap_comap, AlgHom.comp_algebraMap, closedPoint] using htarget
     have hmaximal : prime.asIdeal.IsMaximal :=
@@ -439,9 +440,9 @@ private theorem weightedFiberSum_of_finite_pi
     refine ⟨element, ?_⟩
     have heq := congrArg (PrimeSpectrum.comap equiv.toRingHom) hprime
     change PrimeSpectrum.comap equiv.toRingHom
-      (PrimeSpectrum.comap (Pi.evalRingHom factors element) (closedPoint _)) = target.1
+      (PrimeSpectrum.comap (Pi.evalRingHom factors element) (closedPoint _)) = target.val
     rw [← heqprime]
-    exact heq.trans ((PrimeSpectrum.comapEquiv equiv.toRingEquiv).symm_apply_apply target.1)
+    exact heq.trans ((PrimeSpectrum.comapEquiv equiv.toRingEquiv).symm_apply_apply target.val)
   let enumeration : index ≃ fiber := Equiv.ofBijective
     (fun element => ⟨point element, hpoint element⟩)
     ⟨fun _ _ heq => hinjective (congrArg Subtype.val heq), fun target => by

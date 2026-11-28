@@ -39,6 +39,13 @@ extended to the exterior powers by the completed wedge of one-forms
 * [Stacks Project, Lemma 60.21.4, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open DividedPowers
@@ -87,7 +94,7 @@ theorem mk_ιMulti_eq_of_sub_mem {n : ℕ} (x y : Fin i → X)
     hsum, map_sum, Finset.sum_eq_single (∅ : Finset (Fin i))]
   · simp
   · intro s _ hs
-    obtain ⟨j, hj⟩ := Finset.nonempty_iff_ne_empty.mpr hs
+    obtain ⟨j, hj⟩ := Finset.ne_empty_iff_nonempty.mp hs
     refine mk_ιMulti_eq_zero_of_mem p R X i _ j ?_
     rw [Finset.piecewise_eq_of_mem _ _ _ hj]
     exact h j
@@ -189,7 +196,7 @@ def completedIotaMulti :
       rw [AdicCompletion.smul_eval, ← hra, ← hrc]
       rfl
     rw [AdicCompletion.smul_eval, key (c • a) (rc • ra) hca, key a ra hra.symm,
-      AlternatingMap.map_update_smul, ← hrc]
+      AlternatingMap.map_update_smul, RingHom.id_apply, ← hrc]
     rfl
   map_eq_zero_of_eq' := by
     intro v j k hjk hne
@@ -225,7 +232,7 @@ local notation "Ip" => pAdicIdeal (A := B) p
 /-- **The completed divided powers `δ̂`** on the completed divided power ideal of `B̂`,
 [Stacks, Tag 07KD] part (3). -/
 abbrev completionDividedPowers : DividedPowers (completionIdeal J p hp) :=
-  (completedDividedPowers J hJ p hp).1
+  (completedDividedPowers J hJ p hp).val
 
 /-- **The completion `(B̂, Ĵ, δ̂)` as a divided power ring.** -/
 abbrev completionDPRing : DividedPowerRing.{v} :=
@@ -291,7 +298,7 @@ def completedFormsDPDerivationOfCompletion :
       (dividedPowerDifferentials (A := A) hJ)).symm
       ((dividedPowerDifferentialRelations (A := A) hJ).mkQ
         (KaehlerDifferential.D A B (algebraMap A B a)))) = 0
-    rw [Derivation.map_algebraMap, map_zero, map_zero, map_zero]
+    rw [Derivation.map_algebraMap, map_zero, LinearEquiv.map_zero, map_zero]
   map_dpow' n hn x hx := completedFormsDifferential_dpow p A hJ hp hn hx
 
 /-- The divided power derivation `B̂ → Ω̂¹_B` is the universal differential of `Ω̂¹_B`. -/

@@ -77,7 +77,7 @@ theorem exists_injectiveRepresentative {C : Type*} [Category C] [Abelian C] [Eno
   have hiso : IsIso (DerivedCategory.Q.map i.hom) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ i.hom).2 hi
   refine ⟨((InjectiveObject.ι C).mapHomologicalComplex (ComplexShape.up ℤ)).obj M.obj,
-    ?_, fun j => (M.obj.X j).2, ⟨e ≪≫ @asIso _ _ _ _ _ hiso⟩⟩
+    ?_, fun j => (M.obj.X j).property, ⟨e ≪≫ @asIso _ _ _ _ _ hiso⟩⟩
   infer_instance
 
 end Dualizing
@@ -102,7 +102,7 @@ theorem quasiIso_homothety_shift {R : Type u} [CommRing R]
       change (e.hom.f 0).hom (ULift.up
         (a.down • CochainComplex.HomComplex.Cochain.ofHom (𝟙 I))) =
         ULift.up (a.down • CochainComplex.HomComplex.Cochain.ofHom (𝟙 (I⟦n⟧)))
-      exact congrArg ULift.up ((homComplexSelfShiftIso I n).2 a.down)
+      exact congrArg ULift.up ((homComplexSelfShiftIso I n).property a.down)
     · exact (HomologicalComplex.isZero_single_obj_X (.up ℤ) 0
         (AddCommGrpCat.of (ULift.{v} R)) j hj).eq_of_src _ _
   rw [← hcomm]

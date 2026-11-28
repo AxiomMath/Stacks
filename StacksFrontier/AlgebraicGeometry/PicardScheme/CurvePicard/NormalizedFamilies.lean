@@ -39,7 +39,7 @@ theorem eq_of_comap_eq_of_isOpenImmersion {Y : Scheme.{u}} {ι : Type*} {Z : ι 
     (g : ∀ i, Z i ⟶ Y) [∀ i, IsOpenImmersion (g i)]
     (hg : ⋃ i, Set.range (g i).base = Set.univ) {I J : Y.IdealSheafData}
     (h : ∀ i, I.comap (g i) = J.comap (g i)) : I = J := by
-  have : ∀ p : Σ i, (Z i).affineOpens, IsAffine (p.2 : (Z p.1).Opens) := fun p => p.2.2
+  have : ∀ p : Σ i, (Z i).affineOpens, IsAffine (p.2 : (Z p.1).Opens) := fun p => p.2.property
   refine Scheme.IdealSheafData.eq_of_comap_eq_of_iUnion_range_eq_univ
     (Z := fun p : Σ i, (Z i).affineOpens => ((p.2 : (Z p.1).Opens) : Scheme.{u}))
     (fun p => (p.2 : (Z p.1).Opens).ι ≫ g p.1) ?_ fun p => ?_

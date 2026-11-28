@@ -266,6 +266,8 @@ theorem W_toPresheaf_sectionwiseCotangentTermComparison_comp (n : ℕ) :
 theorem isLocallyInjective_liftSectionwiseCotangentTermComparison (n : ℕ) :
     PresheafOfModules.IsLocallyInjective J
       (liftSectionwiseCotangentTermComparison.{u, v, w, w'} J a n) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have := (W_toPresheaf_sectionwiseCotangentTermComparison_comp J a n).isLocallyInjective
   exact Stacks.Sheaves.UniverseLift.isLocallyInjective_uliftFunctor.{u, v, max u v w, w'}
     ((PresheafOfModules.toPresheaf _).map
@@ -276,6 +278,8 @@ theorem isLocallyInjective_liftSectionwiseCotangentTermComparison (n : ℕ) :
 theorem isLocallySurjective_liftSectionwiseCotangentTermComparison (n : ℕ) :
     PresheafOfModules.IsLocallySurjective J
       (liftSectionwiseCotangentTermComparison.{u, v, w, w'} J a n) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have := (W_toPresheaf_sectionwiseCotangentTermComparison_comp J a n).isLocallySurjective
   exact Stacks.Sheaves.UniverseLift.isLocallySurjective_uliftFunctor.{u, v, max u v w, w'}
     ((PresheafOfModules.toPresheaf _).map
@@ -568,10 +572,12 @@ universe u
 
 /-- The universe lift of sheaves of `𝒪_X`-modules on the Zariski site of a scheme, to sections
 in the next universe, is additive. -/
-instance liftTargetModules_zariski_additive (X : Scheme.{u}) :
+theorem liftTargetModules_zariski_additive (X : Scheme.{u}) :
     (CategoryTheory.Sheaf.liftTargetModules.{u, u, u, u + 1} (Opens.grothendieckTopology ↥X)
       X.zariskiRingedTopos.O).Additive :=
   CategoryTheory.Sheaf.liftTargetModules_additive.{u, u, u, u + 1} _ _
+
+attribute [local instance] AlgebraicGeometry.Scheme.liftTargetModules_zariski_additive
 
 namespace Hom
 

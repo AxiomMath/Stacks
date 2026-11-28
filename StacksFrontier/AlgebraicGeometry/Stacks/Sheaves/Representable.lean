@@ -65,20 +65,20 @@ private lemma faithful_of_terminal {a b : X} (f g : a ⟶ b) (h : p.map f = p.ma
 
 /-- A fibre object determines a base morphism to the image of the terminal object. -/
 private def terminalClassMap (U : C) : StacksRepresentableCFG.IsoClass p U → (U ⟶ p.obj t) :=
-  Quotient.lift (fun x : p.Fiber U => eqToHom x.2.symm ≫ p.map (ht.from x.1)) (by
+  Quotient.lift (fun x : p.Fiber U => eqToHom x.property.symm ≫ p.map (ht.from x.val)) (by
     rintro a b ⟨i⟩
     have hi := (i.hom).property
     have h := congrArg p.map (ht.hom_ext
-      (Functor.Fiber.fiberInclusion.map i.hom ≫ ht.from b.1) (ht.from a.1))
+      (Functor.Fiber.fiberInclusion.map i.hom ≫ ht.from b.val) (ht.from a.val))
     have hmap : p.map (Functor.Fiber.fiberInclusion.map i.hom) =
-        eqToHom a.2 ≫ eqToHom b.2.symm := by
+        eqToHom a.property ≫ eqToHom b.property.symm := by
       have hfac := IsHomLift.fac' p (𝟙 U) (Functor.Fiber.fiberInclusion.map i.hom)
       dsimp only [Functor.Fiber.fiberInclusion] at hfac ⊢
       simpa only [Category.id_comp] using hfac
-    rw [p.map_comp (Functor.Fiber.fiberInclusion.map i.hom) (ht.from b.1)] at h
+    rw [p.map_comp (Functor.Fiber.fiberInclusion.map i.hom) (ht.from b.val)] at h
     rw [hmap] at h
-    have hcancel : eqToHom a.2.symm ≫ eqToHom a.2 = 𝟙 U := by simp
-    have hh := (congrArg (eqToHom a.2.symm ≫ ·) h).symm
+    have hcancel : eqToHom a.property.symm ≫ eqToHom a.property = 𝟙 U := by simp
+    have hh := (congrArg (eqToHom a.property.symm ≫ ·) h).symm
     dsimp only [Functor.Fiber.fiberInclusion] at hh ⊢
     simpa only [← Category.assoc, hcancel, Category.id_comp] using hh)
 
@@ -90,14 +90,15 @@ private lemma terminalClassMap_bijective (U : C) :
     induction a using Quotient.inductionOn with | _ a =>
     induction b using Quotient.inductionOn with | _ b =>
     intro h
-    change eqToHom a.2.symm ≫ p.map (ht.from a.1) =
-      eqToHom b.2.symm ≫ p.map (ht.from b.1) at h
-    let f : U ⟶ p.obj t := eqToHom a.2.symm ≫ p.map (ht.from a.1)
-    have ha : p.IsHomLift f (ht.from a.1) := IsHomLift.of_fac' p f _ a.2 rfl (by simp [f])
-    have hb : p.IsHomLift f (ht.from b.1) :=
-      IsHomLift.of_fac' p f _ b.2 rfl (by dsimp [f]; rw [h]; simp)
+    change eqToHom a.property.symm ≫ p.map (ht.from a.val) =
+      eqToHom b.property.symm ≫ p.map (ht.from b.val) at h
+    let f : U ⟶ p.obj t := eqToHom a.property.symm ≫ p.map (ht.from a.val)
+    have ha : p.IsHomLift f (ht.from a.val) := IsHomLift.of_fac' p f _ a.property rfl (by simp [f])
+    have hb : p.IsHomLift f (ht.from b.val) :=
+      IsHomLift.of_fac' p f _ b.property rfl (by dsimp [f]; rw [h]; simp)
     exact Quotient.sound ⟨Functor.Fiber.isoMk
-      (Stacks.RepresentableMorphism.ClassifyingFunctor.vertIso p hp f (ht.from a.1) (ht.from b.1) ha
+      (Stacks.RepresentableMorphism.ClassifyingFunctor.vertIso p hp f (ht.from a.val)
+          (ht.from b.val) ha
         hb)
       (Stacks.RepresentableMorphism.ClassifyingFunctor.vertIso_isHomLift p hp f _ _ ha hb)⟩
   · intro f
@@ -124,9 +125,9 @@ private lemma representableCFG_of_terminal : Stacks.RepresentableMorphism.IsRepr
       IsHomLift.fac' p (𝟙 U) (Functor.Fiber.fiberInclusion.map g)]
   · intro U V f x y hxy
     obtain ⟨φ, hφ, _⟩ := hxy
-    change eqToHom y.2.symm ≫ p.map (ht.from y.1) =
-      f ≫ eqToHom x.2.symm ≫ p.map (ht.from x.1)
-    rw [ht.hom_ext (ht.from y.1) (φ ≫ ht.from x.1), p.map_comp, IsHomLift.fac' p f φ]
+    change eqToHom y.property.symm ≫ p.map (ht.from y.val) =
+      f ≫ eqToHom x.property.symm ≫ p.map (ht.from x.val)
+    rw [ht.hom_ext (ht.from y.val) (φ ≫ ht.from x.val), p.map_comp, IsHomLift.fac' p f φ]
     simp
 
 end Terminal

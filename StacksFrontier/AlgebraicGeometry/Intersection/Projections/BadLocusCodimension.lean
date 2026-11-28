@@ -564,7 +564,7 @@ public theorem det_eq_zero_of_comp_eq_zero {f : Module.Dual k V} (hf : f ≠ 0) 
   have hgv : g ((↑u⁻¹ : Module.End k V) v) = v := by
     have h : ((u : Module.End k V) * (↑u⁻¹ : Module.End k V)) v = v := by
       rw [u.mul_inv]; rfl
-    rwa [Module.End.mul_apply, hu] at h
+    rwa [mul_apply_eq_comp, hu] at h
   rw [← hgv]
   exact LinearMap.congr_fun hfg _
 

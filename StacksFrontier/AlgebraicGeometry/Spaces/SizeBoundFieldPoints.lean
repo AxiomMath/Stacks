@@ -259,11 +259,11 @@ theorem mk_obj_le_two_pow_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max
   let good : I → Prop := fun i =>
     ∃ (L : Type u) (_ : Field L), #L ≤ μ ∧ Nonempty ((V i).obj ≅ Spec (.of L))
   choose ι hom hhom hgood hres using exists_map_siteMapOver_eq_app hfs hfe V hV hcont hTS
-  let ψ : Y.obj (op U) → ULift.{w} (Σ i : {i // good i}, ((V i.1).obj ⟶ X₀)) :=
+  let ψ : Y.obj (op U) → ULift.{w} (Σ i : {i // good i}, ((V i.val).obj ⟶ X₀)) :=
     fun y => ULift.up ⟨⟨ι y, hgood y⟩, hom y⟩
-  have hres₂ : ∀ y s, (ψ y).down = s → ∃ hh, Y.map (π s.1.1).op y =
+  have hres₂ : ∀ y s, (ψ y).down = s → ∃ hh, Y.map (π s.1.val).op y =
       f.app _ (ULift.up (homOfSchemeHom B S hS
-        (T := BigFppfOver.siteObjectOver B S hS U (hcont s.1.1) (V s.1.1).hom) (T' := U₀)
+        (T := BigFppfOver.siteObjectOver B S hS U (hcont s.1.val) (V s.1.val).hom) (T' := U₀)
           s.2 hh)) := by
     rintro y s rfl
     exact ⟨hhom y, hres y⟩
@@ -283,11 +283,12 @@ theorem mk_obj_le_two_pow_of_atlas {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max
     hI.trans (mul_le_two_pow hμ (hμ.trans (cantor μ).le)
       (power_le_power_left two_ne_zero (max_le hμ
         ((T.mk_sections_le_size ⟨⊤, isAffineOpen_top T⟩).trans hTS))))
-  calc #(Y.obj (op U)) ≤ #(ULift.{w} (Σ i : {i // good i}, ((V i.1).obj ⟶ X₀))) :=
+  calc #(Y.obj (op U)) ≤ #(ULift.{w} (Σ i : {i // good i}, ((V i.val).obj ⟶ X₀))) :=
         mk_le_of_injective hinj
-    _ = Cardinal.lift.{w} #(Σ i : {i // good i}, ((V i.1).obj ⟶ X₀)) := mk_uLift _
+    _ = Cardinal.lift.{w} #(Σ i : {i // good i}, ((V i.val).obj ⟶ X₀)) := mk_uLift _
     _ ≤ Cardinal.lift.{w} (2 ^ μ) := lift_le.mpr <| mk_sigma_hom_le
-        (fun i : {i // good i} => (V i.1).obj) X₀ hμ hU₀ ((mk_subtype_le _).trans hIμ) fun i => i.2
+        (fun i : {i // good i} =>
+            (V i.val).obj) X₀ hμ hU₀ ((mk_subtype_le _).trans hIμ) fun i => i.property
 
 /-- **Axiom `[-1]` for algebraic spaces, as a cardinal bound.** For an algebraic space `Y` over
 `S` with values in `Type (max w u)` there is a cardinal `ν` with `size S ≤ ν < cutoff` bounding

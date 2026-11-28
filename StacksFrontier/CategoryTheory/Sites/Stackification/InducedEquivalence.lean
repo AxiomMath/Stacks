@@ -189,7 +189,7 @@ theorem locally_essImage_of_essImage_comp (hq : q.IsFiberedInGroupoids)
     (a := (fiberFunctorOfCompEq hF.comp_eq V).obj a) (b := z) φ.hom
   refine ⟨R, hR, fun W g hg => ?_⟩
   obtain ⟨u, -⟩ := hlift g hg
-  have hu : q.IsHomLift (𝟙 W) (Fiber.fiberInclusion.map u) := u.2
+  have hu : q.IsHomLift (𝟙 W) (Fiber.fiberInclusion.map u) := u.property
   have := hq.isStronglyCartesian_homLift (𝟙 W) (Fiber.fiberInclusion.map u)
   have hiso : IsIso (Fiber.fiberInclusion.map u) :=
     IsStronglyCartesian.isIso_of_base_isIso q (𝟙 W) (Fiber.fiberInclusion.map u)

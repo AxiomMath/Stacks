@@ -287,7 +287,7 @@ variable [F.IsQuasicoherent] [G.IsQuasicoherent] [Epi u] {T : Scheme.{u}}
 def splitClassifyingMorphism (g : T ⟶ X)
     (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) : T ⟶ projectiveBundle X F :=
   ((tautologicalDatum F).classifyingMorphismOver ((Scheme.Modules.pullback g).obj F) (Iso.refl _)
-    (S.splitQuotient c)).1
+    (S.splitQuotient c)).val
 
 omit [G.IsQuasicoherent] [Epi u] in
 /-- The classifying morphism of `ρ_c` lies over `g`. -/
@@ -296,7 +296,7 @@ theorem splitClassifyingMorphism_comp (g : T ⟶ X)
     (c : (Scheme.Modules.pullback g).obj G ⟶ Scheme.unitModule T) :
     S.splitClassifyingMorphism g c ≫ projectiveBundleToBase X F = g :=
   ((tautologicalDatum F).classifyingMorphismOver ((Scheme.Modules.pullback g).obj F) (Iso.refl _)
-    (S.splitQuotient c)).2
+    (S.splitQuotient c)).property
 
 omit [G.IsQuasicoherent] [Epi u] in
 /-- The classifying morphism of `ρ_c` pulls back `ρ_c`. -/

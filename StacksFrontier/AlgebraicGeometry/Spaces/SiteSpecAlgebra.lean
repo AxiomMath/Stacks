@@ -284,7 +284,7 @@ theorem contains_Spec_of_finiteType (Z : BigFppfOver B S hS)
       rw [ringHomOf_hom]; exact RingHom.finiteType_algebraMap.mpr inferInstance)
   have : LocallyOfFiniteType f := inferInstance
   have hcov : (⨆ _ : ULift.{u} Unit,
-      (⟨⊤, isAffineOpen_top _⟩ : (Spec (CommRingCat.of R)).affineOpens).1) = ⊤ := by
+      (⟨⊤, isAffineOpen_top _⟩ : (Spec (CommRingCat.of R)).affineOpens).val) = ⊤ := by
     ext x; simp
   have hI : Cardinal.mk (ULift.{u} Unit) ≤
       ((toScheme B S hS).obj Z).size ^ Cardinal.aleph0 :=

@@ -134,7 +134,7 @@ theorem subsingleton_spec_dualNumber (κ : Type u) [Field κ] :
     rcases DualNumber.ideal_trichotomy v.asIdeal with hb | hs | ht
     · exact (hne v hb).elim
     · exact hs
-    · exact (v.isPrime.1 ht).elim
+    · exact (v.isPrime.ne_top' ht).elim
   rw [hspan z, hspan w]
 
 /-- The inclusion of a commutative ring into its dual numbers, as a morphism of `CommRingCat`.
@@ -321,7 +321,7 @@ theorem surjective_dottedStalkHom (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType 
     ring⟩
   let D := dottedToDerivation p x θ
   have hres (r : k) : X.residue x (α r) = e r := rfl
-  have hbase (r : k) : D.1 (α r) = 0 := by
+  have hbase (r : k) : D.val (α r) = 0 := by
     have hα : α r = p.stalkMap x
         ((Spec (.of k)).presheaf.germ ⊤ (p x) (by trivial)
           ((Scheme.ΓSpecIso (.of k)).inv r)) := by
@@ -331,7 +331,7 @@ theorem surjective_dottedStalkHom (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType 
       exact Scheme.Hom.germ_stalkMap_apply p ⊤ x (by trivial)
         ((Scheme.ΓSpecIso (.of k)).inv r)
     rw [hα]
-    exact D.2 _
+    exact D.property _
   have hDne : D ≠ 0 := by
     intro hd
     refine hθ ?_
@@ -339,7 +339,7 @@ theorem surjective_dottedStalkHom (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType 
       θ = derivationToDotted p x D := (derivationToDotted_dottedToDerivation p x θ).symm
       _ = derivationToDotted p x 0 := by rw [hd]
       _ = 0 := rfl
-  obtain ⟨c, hc⟩ : ∃ c : R, D.1 c ≠ 0 := by
+  obtain ⟨c, hc⟩ : ∃ c : R, D.val c ≠ 0 := by
     by_contra! hn
     exact hDne (Subtype.ext (Derivation.ext hn))
   let g := (dottedStalkHom p x θ).hom
@@ -350,31 +350,31 @@ theorem surjective_dottedStalkHom (p : X ⟶ Spec (.of k)) [LocallyOfFiniteType 
   let r : k := e.symm z.fst
   let q : k := e.symm (X.residue x c)
   let c₀ : R := c - α q
-  let ell : k := e.symm (z.snd / D.1 c)
+  let ell : k := e.symm (z.snd / D.val c)
   have hq : X.residue x (α q) = X.residue x c := by
     rw [hres q]
     exact e.apply_symm_apply _
   have hresc₀ : X.residue x c₀ = 0 := by
     change X.residue x (c - α q) = 0
     rw [map_sub, hq, sub_self]
-  have hDc₀ : D.1 c₀ = D.1 c := by
+  have hDc₀ : D.val c₀ = D.val c := by
     simp [c₀, map_sub, hbase]
   refine ⟨α r + α ell * c₀, ?_⟩
   apply TrivSqZeroExt.ext
   · change (g (α r + α ell * c₀)).fst = z.fst
     rw [hfst, map_add, map_mul, hres r, hres ell, hresc₀, mul_zero, add_zero]
     exact e.apply_symm_apply _
-  · change D.1 (α r + α ell * c₀) = z.snd
-    have hderiv : D.1 (α r + α ell * c₀) = X.residue x (α ell) * D.1 c₀ := by
+  · change D.val (α r + α ell * c₀) = z.snd
+    have hderiv : D.val (α r + α ell * c₀) = X.residue x (α ell) * D.val c₀ := by
       calc
-        D.1 (α r + α ell * c₀) = D.1 (α r) + D.1 (α ell * c₀) := map_add _ _ _
-        _ = 0 + (α ell • D.1 c₀ + c₀ • D.1 (α ell)) := by rw [hbase r, D.1.leibniz]
-        _ = X.residue x (α ell) * D.1 c₀ := by
+        D.val (α r + α ell * c₀) = D.val (α r) + D.val (α ell * c₀) := map_add _ _ _
+        _ = 0 + (α ell • D.val c₀ + c₀ • D.val (α ell)) := by rw [hbase r, D.val.leibniz]
+        _ = X.residue x (α ell) * D.val c₀ := by
           rw [hbase ell]
-          change 0 + (X.residue x (α ell) * D.1 c₀ + X.residue x c₀ * 0) = _
+          change 0 + (X.residue x (α ell) * D.val c₀ + X.residue x c₀ * 0) = _
           rw [hresc₀]
           ring
-    rw [hderiv, hDc₀, show X.residue x (α ell) = z.snd / D.1 c by
+    rw [hderiv, hDc₀, show X.residue x (α ell) = z.snd / D.val c by
       rw [hres ell]; exact e.apply_symm_apply _]
     exact div_mul_cancel₀ _ hc
 
@@ -423,7 +423,7 @@ theorem isClosedImmersion_of_source_subsingleton {Z : Scheme.{u}} (i : Z ⟶ X)
     by_cases hempty : s = ∅
     · simp [hempty]
     have himage : i.base '' s = {x} := by
-      obtain ⟨z, hz⟩ := Set.nonempty_iff_ne_empty.mpr hempty
+      obtain ⟨z, hz⟩ := Set.ne_empty_iff_nonempty.mp hempty
       refine Set.eq_singleton_iff_unique_mem.mpr ⟨⟨z, hz, hi z⟩, ?_⟩
       rintro _ ⟨w, -, rfl⟩
       exact hi w

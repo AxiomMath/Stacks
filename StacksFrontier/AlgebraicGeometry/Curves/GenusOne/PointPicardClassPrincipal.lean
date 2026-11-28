@@ -76,7 +76,7 @@ def closedPointClassGroupAddEquivOfScheme :
 theorem closedPointClassGroupAddEquivOfScheme_single (x : closedPoints X) :
     closedPointClassGroupAddEquivOfScheme k f
         (QuotientAddGroup.mk (Finsupp.single x 1) : closedPointClassGroup X) =
-      pointPicardClass k f x.2 := by
+      pointPicardClass k f x.property := by
   rw [closedPointClassGroupAddEquivOfScheme, AddEquiv.trans_apply,
     closedPointClassGroupAddEquivSchemePicard_single]
   exact (AddEquiv.symm_apply_eq _).2 rfl
@@ -102,15 +102,9 @@ theorem exists_ord_germToFunctionField_eq (U : X.Opens) [Nonempty U] {x : X} (hx
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · exact absurd (hnu ▸ (by simp : IsUnit ((u : X.presheaf.stalk x) * ϖ ^ 0))) hbu
     · exact hn
-  have hord : Ring.ord (X.presheaf.stalk x) b = n := by
-    rw [hnu, Ring.ord_mul_of_isUnit_left u.isUnit,
-      Ring.ord_pow (mem_nonZeroDivisors_of_ne_zero hϖ.ne_zero), Ring.ord_of_irreducible hϖ,
-      nsmul_eq_mul, mul_one]
-  have hco : Order.coheight x = 1 :=
-    coheight_eq_one (f := f) (ne_genericPoint_of_mem_closedPoints_of_isCurve f ⟨x, hx⟩)
   refine ⟨n, hn, ?_⟩
   rw [← Scheme.algebraMap_germ_eq_germToFunctionField X hxU a]
-  exact Stacks.Chow.ord_algebraMap_eq_ringOrd hco hb0 hord
+  exact Scheme.ord_algebraMap_eq_of_eq_unit_mul_pow b u hϖ n hnu
 
 end ClassGroup
 
@@ -170,8 +164,7 @@ theorem exists_nsmul_pointPicardClass_mem_closure (U : X.Opens) {x : X} (hxU : x
         exact ⟨hpU, fun h => hpx (Subtype.ext h)⟩
       have hunit := (Scheme.mem_basicOpen X a p hpU).mp hpu
       rw [← Scheme.algebraMap_germ_eq_germToFunctionField X hpU a]
-      exact Scheme.ord_algebraMap_of_isUnit
-        (coheight_eq_one (f := f) (ne_genericPoint_of_mem_closedPoints_of_isCurve f p)) hunit
+      exact Scheme.ord_algebraMap_eq_zero_of_isUnit hunit
   set Φ := closedPointClassGroupAddEquivOfScheme k f
   have hD : (QuotientAddGroup.mk D : closedPointClassGroup X) = 0 :=
     (QuotientAddGroup.eq_zero_iff D).mpr (AddMonoidHom.mem_range.mpr ⟨φ, rfl⟩)
@@ -189,9 +182,9 @@ theorem exists_nsmul_pointPicardClass_mem_closure (U : X.Opens) {x : X} (hxU : x
   refine AddSubgroup.sum_mem _ fun p hp => ?_
   rw [QuotientAddGroup.mk'_apply, QuotientAddGroup.mk_zsmul, map_zsmul,
     closedPointClassGroupAddEquivOfScheme_single]
-  have hmem : pointPicardClass k f p.2 ∈
+  have hmem : pointPicardClass k f p.property ∈
       {c | ∃ (q : X) (hq : IsClosed ({q} : Set X)), q ∉ U ∧ c = pointPicardClass k f hq} :=
-    ⟨p.1, p.2, hE p hp, rfl⟩
+    ⟨p.val, p.property, hE p hp, rfl⟩
   exact AddSubgroup.zsmul_mem _ (AddSubgroup.subset_closure hmem) _
 
 end AlgebraicGeometry.IsCurve

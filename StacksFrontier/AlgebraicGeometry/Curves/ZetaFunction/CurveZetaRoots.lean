@@ -54,9 +54,10 @@ theorem natCard_setOf_iterate_closedPointPerm (Ψ : C ≅ C) (m : ℕ) :
     Nat.card {y : ClosedPoint C | (⇑(closedPointPerm Ψ))^[m] y = y} =
       Nat.card {x : C | IsClosed ({x} : Set C) ∧ Ψ.hom.base^[m] x = x} := by
   refine Nat.card_congr
-    { toFun := fun y => ⟨y.1.1, y.1.2, by rw [← iterate_closedPointPerm_val, y.2]⟩
-      invFun := fun x => ⟨⟨x.1, x.2.1⟩, Subtype.ext (by
-        rw [iterate_closedPointPerm_val]; exact x.2.2)⟩
+    { toFun := fun y => ⟨y.val.val, y.val.property,
+        by rw [← iterate_closedPointPerm_val, y.property]⟩
+      invFun := fun x => ⟨⟨x.val, x.property.1⟩, Subtype.ext (by
+        rw [iterate_closedPointPerm_val]; exact x.property.2)⟩
       left_inv := fun y => rfl
       right_inv := fun x => rfl }
 

@@ -46,7 +46,7 @@ attribute [local instance] extendScalars_isLeftAdjoint
 
 private theorem extendScalars_additive (f : A →+* B) :
     (ModuleCat.extendScalars.{u, uB, max u uB v} f).Additive :=
-  CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+  CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
     (by change CategoryTheory.Limits.PreservesFiniteColimits _; infer_instance)
 
 attribute [local instance] extendScalars_additive

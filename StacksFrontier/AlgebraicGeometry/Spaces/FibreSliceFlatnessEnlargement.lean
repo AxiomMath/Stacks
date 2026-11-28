@@ -115,29 +115,29 @@ homomorphism of Stacks 04NG not depending on the neighbourhood.  It is the form 
 Stacks 06MD states it, `AlgebraicGeometry.Stack.FibreIsRegularSequenceAt`. -/
 @[stacks 06LW "the flatness half of the conclusion"]
 theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_geometricFiber
-    (X Y F : AlgebraicSpaces B S hS) (g : X.1 ⟶ Y.1)
+    (X Y F : AlgebraicSpaces B S hS) (g : X.obj ⟶ Y.obj)
     (hgflat : IsFlat B S hS g) (hglfp : IsLocallyOfFinitePresentation B S hS g)
     {r : ℕ} (fs : Fin r → (SheafOfModules.unit (structureRingSheaf B S hS X)).sections)
     {k : Type u} [Field k] (hk : B.Contains (Spec (.of k))) (b : Spec (.of k) ⟶ S)
-    (t : yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)) ⟶ Y.1)
-    (ξ : F ⟶ X) {π : F.1 ⟶ yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS))}
+    (t : yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS)) ⟶ Y.obj)
+    (ξ : F ⟶ X) {π : F.obj ⟶ yoneda.obj (Over.mk (⟨b⟩ : B.obj hk ⟶ B.obj hS))}
     (sq : IsPullback ξ.hom π g t)
-    (z : GeometricPoint B S hS F.1)
+    (z : GeometricPoint B S hS F.obj)
     (hreg : ∀ Nx : SmallEtaleNeighborhood (geometricPointMap ξ.hom z),
-      RingTheory.Sequence.IsRegular (etaleLocalRing B S hS F.1 z)
-        (List.ofFn fun i : Fin r => etaleLocalRingMap F.2 ξ.hom z
-          (etaleLocalRingGerm B S hS X.1 (geometricPointMap ξ.hom z) (op Nx)
+      RingTheory.Sequence.IsRegular (etaleLocalRing B S hS F.obj z)
+        (List.ofFn fun i : Fin r => etaleLocalRingMap F.property ξ.hom z
+          (etaleLocalRingGerm B S hS X.obj (geometricPointMap ξ.hom z) (op Nx)
             ((fs i).eval (op Nx.chart))))) :
-    ∃ (W : Subfunctor X.1) (_ : IsOpenSubspace B S hS W),
-      pointsMap B S hS F.1 ξ.hom z.image ∈
+    ∃ (W : Subfunctor X.obj) (_ : IsOpenSubspace B S hS W),
+      pointsMap B S hS F.obj ξ.hom z.image ∈
           Set.range (pointsMap B S hS W.toFunctor W.ι) ∧
         IsFlat B S hS (((vanishingSubfunctor B S hS X fs).preimage W.ι).ι ≫ W.ι ≫ g) := by
   classical
-  obtain ⟨V, q, hqS, hqE⟩ := Y.2.exists_atlas
+  obtain ⟨V, q, hqS, hqE⟩ := Y.property.exists_atlas
   obtain ⟨z', c, ρ, hπc, hρ, himg⟩ := exists_geometricPoint_factorThroughChart B S hS V q hqS
     hk b t π z.image
   have hF' : IsAlgebraicSpace B S hS (pullback π (yoneda.map c)) :=
-    isAlgebraicSpace_pullback B S hS π (yoneda.map c) F.2
+    isAlgebraicSpace_pullback B S hS π (yoneda.map c) F.property
       (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS _)
   obtain ⟨z'', hz''⟩ := exists_geometricPoint_pullback_fst_eq B S hS π z' c hπc
   have hflatc : IsFlat B S hS (yoneda.map c) :=
@@ -160,10 +160,10 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_geometricF
   obtain ⟨rz, ⟨dz, hdz⟩, ⟨dz', hdz'⟩⟩ := GeometricPoint.exists_common_extension z z' rfl himg
   have hregz' := (forall_isRegular_etaleLocalRingMap_germ_iff_of_dominates B S hS ξ fs dz'
     hdz').2 ((forall_isRegular_etaleLocalRingMap_germ_iff_of_dominates B S hS ξ fs dz hdz).1 hreg)
-  have hdomzz : FieldValuedPoint.Dominates B S hS F.1
+  have hdomzz : FieldValuedPoint.Dominates B S hS F.obj
       (geometricPointMap (pullback.fst π (yoneda.map c)) z'').val z'.val := by
     rw [hz'']
-    exact FieldValuedPoint.dominates_refl B S hS F.1 z'.val
+    exact FieldValuedPoint.dominates_refl B S hS F.obj z'.val
   obtain ⟨dzz, hdzz⟩ := hdomzz
   have hregzz := (forall_isRegular_etaleLocalRingMap_germ_iff_of_dominates B S hS ξ fs dzz
     hdzz).1 hregz'
@@ -173,34 +173,34 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_geometricF
         (etaleLocalRing B S hS (pullback π (yoneda.map c)) z'')
         (List.ofFn fun i : Fin r =>
           etaleLocalRingMap hF' (pullback.fst π (yoneda.map c) ≫ ξ.hom) z''
-            (etaleLocalRingGerm B S hS X.1
+            (etaleLocalRingGerm B S hS X.obj
               (geometricPointMap (pullback.fst π (yoneda.map c) ≫ ξ.hom) z'') (op Nx)
               ((fs i).eval (op Nx.chart)))) := by
     intro Nx
-    have e1 : (List.ofFn fun i : Fin r => etaleLocalRingGerm B S hS X.1
+    have e1 : (List.ofFn fun i : Fin r => etaleLocalRingGerm B S hS X.obj
           (geometricPointMap (pullback.fst π (yoneda.map c) ≫ ξ.hom) z'') (op Nx)
           ((fs i).eval (op Nx.chart))).map
         (etaleLocalRingMap hF' (pullback.fst π (yoneda.map c) ≫ ξ.hom) z'') =
         List.ofFn fun i : Fin r =>
           etaleLocalRingMap hF' (pullback.fst π (yoneda.map c) ≫ ξ.hom) z''
-            (etaleLocalRingGerm B S hS X.1
+            (etaleLocalRingGerm B S hS X.obj
               (geometricPointMap (pullback.fst π (yoneda.map c) ≫ ξ.hom) z'') (op Nx)
               ((fs i).eval (op Nx.chart))) := List.map_ofFn
-    have e2 : (List.ofFn fun i : Fin r => etaleLocalRingGerm B S hS X.1
+    have e2 : (List.ofFn fun i : Fin r => etaleLocalRingGerm B S hS X.obj
           (geometricPointMap ξ.hom (geometricPointMap (pullback.fst π (yoneda.map c)) z''))
           (op Nx) ((fs i).eval (op Nx.chart))).map
-        (etaleLocalRingMap F.2 ξ.hom
+        (etaleLocalRingMap F.property ξ.hom
           (geometricPointMap (pullback.fst π (yoneda.map c)) z'')) =
-        List.ofFn fun i : Fin r => etaleLocalRingMap F.2 ξ.hom
+        List.ofFn fun i : Fin r => etaleLocalRingMap F.property ξ.hom
           (geometricPointMap (pullback.fst π (yoneda.map c)) z'')
-          (etaleLocalRingGerm B S hS X.1
+          (etaleLocalRingGerm B S hS X.obj
             (geometricPointMap ξ.hom (geometricPointMap (pullback.fst π (yoneda.map c)) z''))
             (op Nx) ((fs i).eval (op Nx.chart))) := List.map_ofFn
     refine (iff_of_eq (congrArg (RingTheory.Sequence.IsRegular
       (etaleLocalRing B S hS (pullback π (yoneda.map c)) z'')) e1)).1 ?_
-    refine (isRegular_map_etaleLocalRingMap_comp_iff_of_isFlatAt B S hS hF' F.2
+    refine (isRegular_map_etaleLocalRingMap_comp_iff_of_isFlatAt B S hS hF' F.property
       (pullback.fst π (yoneda.map c)) ξ.hom z'' hflatat _).2 ?_
-    exact (iff_of_eq (congrArg (RingTheory.Sequence.IsRegular (etaleLocalRing B S hS F.1
+    exact (iff_of_eq (congrArg (RingTheory.Sequence.IsRegular (etaleLocalRing B S hS F.obj
       (geometricPointMap (pullback.fst π (yoneda.map c)) z''))) e2)).2 (hregzz Nx)
   have hsq' : IsPullback (pullback.fst π (yoneda.map c) ≫ ξ.hom)
       (pullback.snd π (yoneda.map c)) g (yoneda.map ρ ≫ q) := by
@@ -214,9 +214,9 @@ theorem exists_isOpenSubspace_isFlat_vanishingSubfunctor_of_isRegular_geometricF
   refine ⟨W, hW, ?_, hflat⟩
   have hpt : pointsMap B S hS (pullback π (yoneda.map c))
       (pullback.fst π (yoneda.map c) ≫ ξ.hom) z''.image =
-      pointsMap B S hS F.1 ξ.hom z.image := by
+      pointsMap B S hS F.obj ξ.hom z.image := by
     rw [pointsMap_comp]
-    exact congrArg (pointsMap B S hS F.1 ξ.hom)
+    exact congrArg (pointsMap B S hS F.obj ξ.hom)
       (((geometricPointMap_image (pullback.fst π (yoneda.map c)) z'').symm.trans
         (congrArg GeometricPoint.image hz'')).trans himg)
   rwa [← hpt]

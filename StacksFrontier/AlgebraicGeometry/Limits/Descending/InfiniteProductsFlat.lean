@@ -57,13 +57,13 @@ variable {C : Type u'} [Category.{v'} C] [HasFiniteProducts C] {I : Type w} (X :
 
 /-- The morphism into the subproduct of `X` indexed by a finite set `J` with components `h`. -/
 noncomputable def finiteSubproductLift (J : (Finset (Discrete I))ᵒᵖ) {Z : C}
-    (h : ∀ x : J.unop, Z ⟶ X x.1.as) : Z ⟶ (liftToFinsetObj (Discrete.functor X)).obj J :=
+    (h : ∀ x : J.unop, Z ⟶ X x.val.as) : Z ⟶ (liftToFinsetObj (Discrete.functor X)).obj J :=
   Pi.lift h
 
 /-- The components of `finiteSubproductLift X J h` are the morphisms `h`. -/
 @[reassoc (attr := simp)]
 lemma finiteSubproductLift_π (J : (Finset (Discrete I))ᵒᵖ) {Z : C}
-    (h : ∀ x : J.unop, Z ⟶ X x.1.as) (x : J.unop) :
+    (h : ∀ x : J.unop, Z ⟶ X x.val.as) (x : J.unop) :
     finiteSubproductLift X J h ≫ finiteSubproductπ X J x = h x :=
   Pi.lift_comp_π _ _
 
@@ -77,9 +77,9 @@ noncomputable def liftToFinsetObjSdiffIso {J K : (Finset (Discrete I))ᵒᵖ} (g
         (liftToFinsetObj (Discrete.functor X)).obj (Opposite.op (J.unop \ K.unop)) where
   hom := prod.lift ((liftToFinsetObj (Discrete.functor X)).map g)
     ((liftToFinsetObj (Discrete.functor X)).map (homOfLE Finset.sdiff_subset).op)
-  inv := finiteSubproductLift X J fun x => if hx : x.1 ∈ K.unop then
-      prod.fst ≫ finiteSubproductπ X K ⟨x.1, hx⟩
-    else prod.snd ≫ finiteSubproductπ X _ ⟨x.1, Finset.mem_sdiff.2 ⟨x.2, hx⟩⟩
+  inv := finiteSubproductLift X J fun x => if hx : x.val ∈ K.unop then
+      prod.fst ≫ finiteSubproductπ X K ⟨x.val, hx⟩
+    else prod.snd ≫ finiteSubproductπ X _ ⟨x.val, Finset.mem_sdiff.2 ⟨x.property, hx⟩⟩
   hom_inv_id := by
     refine finiteSubproduct_hom_ext X fun x => ?_
     rw [Category.assoc, Category.id_comp, finiteSubproductLift_π]
@@ -90,10 +90,10 @@ noncomputable def liftToFinsetObjSdiffIso {J K : (Finset (Discrete I))ᵒᵖ} (g
     refine prod.hom_ext ?_ ?_
     · refine finiteSubproduct_hom_ext X fun y => ?_
       rw [Category.assoc, Category.assoc, prod.lift_fst_assoc, finiteSubproductπ_naturality,
-        Category.id_comp, finiteSubproductLift_π, dite_eq_left y.2]
+        Category.id_comp, finiteSubproductLift_π, dite_eq_left y.property]
     · refine finiteSubproduct_hom_ext X fun y => ?_
       rw [Category.assoc, Category.assoc, prod.lift_snd_assoc, finiteSubproductπ_naturality,
-        Category.id_comp, finiteSubproductLift_π, dite_eq_right (Finset.mem_sdiff.1 y.2).2]
+        Category.id_comp, finiteSubproductLift_π, dite_eq_right (Finset.mem_sdiff.1 y.property).2]
 
 /-- The transition morphism of the system of finite subproducts is the first projection of
 `liftToFinsetObjSdiffIso`. -/
@@ -170,7 +170,7 @@ with property `P`. -/
 theorem liftToFinsetObj_obj_hom_mem [P.IsMultiplicative] [P.IsStableUnderBaseChange]
     {S : Scheme.{u}} {I : Type w} (X : I → Over S) (hX : ∀ i, P (X i).hom)
     (J : (Finset (Discrete I))ᵒᵖ) : P ((liftToFinsetObj (Discrete.functor X)).obj J).hom :=
-  finiteProduct_hom_mem P (fun x : J.unop => X x.1.as) fun x => hX x.1.as
+  finiteProduct_hom_mem P (fun x : J.unop => X x.val.as) fun x => hX x.val.as
 
 /-- Every transition morphism of the system of finite subproducts of a family of objects of
 `Over S` whose structure morphisms have a property `P` as in `finiteProduct_hom_mem` has
@@ -251,7 +251,7 @@ theorem isOpenMap_product_hom {I : Type u} (S : Scheme.{u}) (T : I → Scheme.{u
       rw [Category.assoc, finiteSubproductsCone_π_app_finiteSubproductπ,
         finiteSubproductsConeLiftOf_π]
       ext
-      simp [w, dite_eq_left a.2]
+      simp [w, dite_eq_left a.property]
     have h1 : (q ≫ (finiteSubproductsCone X).π.app J).left = p := congrArg (·.left) hq
     obtain ⟨t⟩ : Nonempty (Spec (.of κ)) := inferInstance
     refine ⟨q.left t, ?_⟩

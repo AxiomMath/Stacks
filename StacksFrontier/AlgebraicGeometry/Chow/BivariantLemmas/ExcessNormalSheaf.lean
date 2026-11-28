@@ -202,7 +202,7 @@ theorem schemeDeltaDimension_le_sub_of_flat_of_surjective (C : ChowSituation.{u}
     schemeDeltaDimension C sZ ≤ ((n - (r : ℤ) : ℤ) : EInt) := by
   have hmeets : ∀ V : irreducibleComponents Z, ∃ x : P, p.base x ∈ (V : Set Z) := by
     intro V
-    obtain ⟨z, hz⟩ := V.2.1.nonempty
+    obtain ⟨z, hz⟩ := V.property.1.nonempty
     obtain ⟨x, hx⟩ := hsurj z
     exact ⟨x, hx ▸ hz⟩
   have h := schemeDeltaDimension_comp_eq_add C sZ p r hrel hmeets

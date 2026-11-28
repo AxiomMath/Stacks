@@ -20,6 +20,14 @@ universe uC vC w w' t s
 
 noncomputable section
 
+/- The coefficients up to the section `NoWeakening` sit at `max s t`, above the universe of the
+space, where Mathlib's plus construction does not reach. Sheafification there is
+`Stacks.SheafOfModules.coefficientSheafification`, installed as a local instance in this section
+only: the section `NoWeakening` works at `t := s`, where Mathlib's instance applies. -/
+section UnivLE
+
+attribute [local instance high] Stacks.SheafOfModules.coefficientSheafification
+
 variable {X : TopCat.{s}} (Z : Set X)
 
 /-- **The restriction of abelian sheaves to a subset, at a coefficient universe independent of
@@ -323,8 +331,8 @@ theorem cohomologyOfClosedMapCompUnivLE_zero_apply (U : OpenNhdsSet Z)
       (gen.{max s t} U.obj)).trans (congrArg _ (sectionsEquiv_eq_app_gen.{max s t} U.obj F g).symm)
   rw [cohomologyOfClosedMapCompUnivLE_apply]
   dsimp only [extSectionsAddEquiv, AddEquiv.trans_apply]
-  rw [addEquiv₀_mk₀_comp.{max s t}, hmap, sectionsAddEquiv_apply.{max s t},
-    sectionsAddEquiv_apply.{max s t}]
+  rw [addEquiv₀_mk₀_comp.{max s t} (freeRestrictionMapUnivLE.{t} Z U), hmap,
+    sectionsAddEquiv_apply.{max s t}, sectionsAddEquiv_apply.{max s t}]
   exact key _
 
 /-- In degree zero the neighbourhood-cohomology diagram is the neighbourhood-sections diagram, at
@@ -717,7 +725,7 @@ theorem isIso_cohomologyOfClosedMapUnivLE
 
 end Induction
 
-
+end UnivLE
 
 section NoWeakening
 

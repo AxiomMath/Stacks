@@ -86,6 +86,10 @@ Stacks 08P8 even though lower shriek on abelian sheaves does not use it.
 * [Stacks Project, Tag 08RX](https://stacks.math.columbia.edu/tag/08RX)
 -/
 
+attribute [local instance]
+  Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyBaseTopology
+attribute [local instance] Stacks.Sites.FibredCategory.FibredCategorySituation.hasSheafifyTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

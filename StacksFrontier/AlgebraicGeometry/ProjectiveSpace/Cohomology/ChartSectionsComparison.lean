@@ -140,8 +140,8 @@ def awayGradingAddEquivTwistSections (R : Type u) [CommRing R] (n : ℕ) (d : �
     Stacks.ProjectiveCohomology.awayGrading
         (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R)
         (chartDenom_mem_homogeneousSubmodule n s) d ≃+ twistSections R n d s where
-  toFun z := ⟨z.1, (mem_awayGrading_iff_mem_twistSections R n d s z.1).1 z.2⟩
-  invFun y := ⟨y.1, (mem_awayGrading_iff_mem_twistSections R n d s y.1).2 y.2⟩
+  toFun z := ⟨z.val, (mem_awayGrading_iff_mem_twistSections R n d s z.val).1 z.property⟩
+  invFun y := ⟨y.val, (mem_awayGrading_iff_mem_twistSections R n d s y.val).2 y.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_add' _ _ := rfl
@@ -300,7 +300,7 @@ theorem chartLocalizedMap_smul (R : Type u) [CommRing R] (n : ℕ) (d : ℤ)
     chartLocalizedMap R n d s t hs hst (r • z) = r • chartLocalizedMap R n d s t hs hst z := by
   induction z using LocalizedModule.induction_on with
   | h x u =>
-    obtain ⟨N, hN⟩ := u.2
+    obtain ⟨N, hN⟩ := u.property
     obtain rfl : u = chartPow R n s N := Subtype.ext hN.symm
     rw [LocalizedModule.smul'_mk, chartLocalizedMap_mk, chartLocalizedMap_mk,
       LocalizedModule.smul'_mk, smul_mul_assoc]
@@ -451,8 +451,8 @@ theorem coe_twistChartEquivTwistSections_inclusion (R : Type u) [CommRing R] (n 
     simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearEquiv.coe_coe,
       chartLocalizedLinearMap, LinearMap.coe_mk, AddHom.coe_mk]
     rw [coe_twistChartEquivTwistSections_single R n d t
-      (laurentMonomials_mono (Finset.coe_subset.2 hst) e.2) _ hw, hb,
-      chartLocalizedMap_laurentFrac R n d s t hs hst e.2]
+      (laurentMonomials_mono (Finset.coe_subset.2 hst) e.property) _ hw, hb,
+      chartLocalizedMap_laurentFrac R n d s t hs hst e.property]
   exact DFunLike.congr_fun key z
 
 /-- **The monomial model of the sections of `𝒪(d)` is natural in the standard open.** For

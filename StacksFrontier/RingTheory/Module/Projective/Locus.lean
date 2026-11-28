@@ -831,9 +831,9 @@ theorem isOpen_injLocus (φ : P₁ →ₗ[R] P₂) [Module.Finite R P₁] [Modul
       + (Module.rankAtStalk (P₂ ⧸ LinearMap.range φ) (x : PrimeSpectrum R) : ℤ)
       - (Module.rankAtStalk P₂ (x : PrimeSpectrum R) : ℤ) with hh
   have hlcP1 : IsLocallyConstant fun x : U => Module.rankAtStalk P₁ (x : PrimeSpectrum R) :=
-    (Module.isLocallyConstant_rankAtStalk (M := P₁)).comp_continuous continuous_subtype_val
+    (Module.isLocallyConstant_rankAtStalk (M := P₁)).comp_continuous continuous_subtypeVal
   have hlcP2 : IsLocallyConstant fun x : U => Module.rankAtStalk P₂ (x : PrimeSpectrum R) :=
-    (Module.isLocallyConstant_rankAtStalk (M := P₂)).comp_continuous continuous_subtype_val
+    (Module.isLocallyConstant_rankAtStalk (M := P₂)).comp_continuous continuous_subtypeVal
   have hlcC : IsLocallyConstant fun x : U =>
       Module.rankAtStalk (P₂ ⧸ LinearMap.range φ) (x : PrimeSpectrum R) :=
     Module.isLocallyConstant_rankAtStalk_freeLocus

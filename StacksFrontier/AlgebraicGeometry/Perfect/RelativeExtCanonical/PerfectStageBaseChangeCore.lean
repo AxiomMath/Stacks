@@ -34,6 +34,10 @@ and these are natural in `P` for the maps `K(p)` and `L(p)` of
   `Stacks.Cohomology.RelativeExtCanonical.stageLBaseChangeIso_naturality`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry
@@ -48,8 +52,7 @@ open Stacks.Cohomology.RelativeExt
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] structureSheafRing TopCat.Sheaf TopCat.Presheaf.IsSheaf
-  Stacks.SheafOfModules.Tensor.ringSheaf AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-! ### The standard model, named
 
@@ -311,7 +314,7 @@ theorem isPerfectStd_stageK_of_baseChange
       ((derivedPullback g).obj (stageK f (G := G) P))) :
     (Stacks.SheafOfModules.ringedSite S'.sheaf).IsPerfect
       (stageK f' (G := G') ((derivedPullback g').obj P)) :=
-  RingedSite.isPerfect_of_iso _ hgK (stageKBaseChangeIso f g f' g' bc P hP hP')
+  RingedSite.isPerfect_of_iso.{u, u, u, u, u + 1} _ hgK (stageKBaseChangeIso f g f' g' bc P hP hP')
 
 end BaseChange
 

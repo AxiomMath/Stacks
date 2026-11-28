@@ -40,6 +40,16 @@ to `D⁺(Mod_A)`.
 * [Stacks Project, Tag 07LH](https://stacks.math.columbia.edu/tag/07LH)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 attribute [local instance] SheafOfModules.hasDerivedCategory
 
 @[expose] public section
@@ -57,9 +67,12 @@ variable {S : GlobalCrystallineSituation.{u}} (T : Situation07MW S)
   [HasDerivedCategory (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
   [HasDerivedCategory (TwistedModules T.toBase)]
   [HasDerivedCategory (Sheaf (smallTopology S) AddCommGrpCat.{u + 1})]
-  [HasDerivedCategory (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
+  [haveI := instHasSheafifyOpensAddCommGrpCat S;
+    HasDerivedCategory (Sheaf (opensTopology S) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory AddCommGrpCat.{u + 1}]
-  [HasDerivedCategory (Sheaf (Opens.grothendieckTopology
+  [haveI := instHasSheafifyOpensSpaceAddCommGrpCat
+       T.crystallineThickening.obj.thickening.target.scheme;
+    HasDerivedCategory (Sheaf (Opens.grothendieckTopology
     T.crystallineThickening.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
 
 /-- **Stacks Project, Tag 07MW, part (3).**  Let `p` be a prime, `(A, I, γ)` a divided power

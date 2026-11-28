@@ -143,7 +143,7 @@ theorem eq_zero_of_map_eq_zero_of_isLocallyConstantWith (Q : ModuleCat.{u + 1} �
     have hvU : v ∈ Set.range (U₀.ι ≫ (fi i).left) := ⟨⟨a, haU⟩, ha⟩
     obtain ⟨v', ⟨u, rfl⟩, W', g', hg', w', hw'⟩ := (mem_closure_iff.1 hv) _ hopen hvU
     -- on the fibre product with `W'` the section vanishes, hence `f u = 0`
-    have hfu : f u.1 = 0 := by
+    have hfu : f u.val = 0 := by
       obtain ⟨p, hp₁, hp₂⟩ := Scheme.Pullback.exists_preimage_pullback (f := U₀.ι ≫ (fi i).left)
         (g := g'.left) u w' hw'.symm
       let P : (Vi i).left.Etale :=
@@ -165,23 +165,23 @@ theorem eq_zero_of_map_eq_zero_of_isLocallyConstantWith (Q : ModuleCat.{u + 1} �
       rw [← hres hP, h0, map_zero] at h1
       have h2 : f (U₀.ι ((pullback.fst (U₀.ι ≫ (fi i).left) g'.left) p)) = 0 := h1.symm
       rwa [hp₁] at h2
-    have hfa : f a = 0 := (u.2 : f u.1 = f a).symm.trans hfu
+    have hfa : f a = 0 := (u.property : f u.val = f a).symm.trans hfu
     refine ⟨C.obj O₀, toV O₀, ?_, ⟨⟨a, haU⟩, ha⟩⟩
     refine hΘinj O₀ ?_
     rw [map_zero]
     ext x
     have hx := hΘnat h₀ ((G.obj.map (toV T).op).hom t) x
     rw [← hres h₀] at hx
-    exact hx.trans ((x.2 : f x.1 = f a).trans hfa)
+    exact hx.trans ((x.property : f x.val = f a).trans hfa)
   -- `Z` is everything, so `S` covers `V`
   obtain ⟨w⟩ : Nonempty W.left := inferInstance
   have hZ : Z = Set.univ := IsClopen.eq_univ ⟨hZc, hZo⟩ ⟨g.left w, W, g, ht, w, rfl⟩
   refine etaleModule_section_eq_zero_of_mem Λ G t S ?_ fun _ g' hg' => hg'
   let ι := Σ (W' : X.Etale), {g' : W' ⟶ V // S g'}
   refine X.smallEtaleTopology.superset_covering (S := Sieve.ofArrows (fun x : ι => x.1)
-    (fun x => x.2.1)) ?_ ((ofArrows_mem_smallEtaleTopology_iff _).2 ?_)
+    (fun x => x.2.val)) ?_ ((ofArrows_mem_smallEtaleTopology_iff _).2 ?_)
   · rintro _ _ ⟨_, h, _, ⟨x⟩, rfl⟩
-    exact S.downward_closed x.2.2 h
+    exact S.downward_closed x.2.property h
   · refine Set.eq_univ_of_forall fun v => ?_
     have hv : v ∈ Z := hZ ▸ Set.mem_univ v
     obtain ⟨W', g', hg', hv'⟩ := hv

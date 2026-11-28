@@ -380,7 +380,7 @@ theorem FiniteOpenFactorization.exists_cover {A : Type u} {B : Type v} [CommRing
   obtain ⟨T, hTS, hT⟩ := Submodule.mem_span_finite_of_mem_span
     (show (1 : B) ∈ Ideal.span S from hS ▸ Submodule.mem_top)
   obtain ⟨a, -, ha⟩ := Submodule.mem_span_finset.mp hT
-  choose c hc hcb using fun t : T ↦ hTS t.2
+  choose c hc hcb using fun t : T ↦ hTS t.property
   refine ⟨T, inferInstance, c, fun t ↦ a t, hc, ?_⟩
   rw [← ha, ← Finset.sum_coe_sort T]
   refine Finset.sum_congr rfl fun t _ ↦ ?_

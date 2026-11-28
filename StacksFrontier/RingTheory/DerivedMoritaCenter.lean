@@ -66,18 +66,18 @@ def centerOpAlgEquiv (A : Type*) [Ring A] [Algebra R A] :
     rw [Subalgebra.mem_center_iff]
     intro b
     induction b using MulOpposite.rec' with | _ b => ?_
-    rw [← MulOpposite.op_mul, ← MulOpposite.op_mul, Subalgebra.mem_center_iff.1 a.2 b]⟩
+    rw [← MulOpposite.op_mul, ← MulOpposite.op_mul, Subalgebra.mem_center_iff.1 a.property b]⟩
   invFun c := ⟨MulOpposite.unop (c : Aᵐᵒᵖ), by
     rw [Subalgebra.mem_center_iff]
     intro g
     apply MulOpposite.op_injective
     rw [MulOpposite.op_mul, MulOpposite.op_mul, MulOpposite.op_unop,
-      Subalgebra.mem_center_iff.1 c.2 (MulOpposite.op g)]⟩
+      Subalgebra.mem_center_iff.1 c.property (MulOpposite.op g)]⟩
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' a b := Subtype.ext (by
     change MulOpposite.op ((a : A) * b) = MulOpposite.op (a : A) * MulOpposite.op (b : A)
-    rw [← MulOpposite.op_mul, Subalgebra.mem_center_iff.1 a.2 (b : A)])
+    rw [← MulOpposite.op_mul, Subalgebra.mem_center_iff.1 a.property (b : A)])
   map_add' _ _ := rfl
   commutes' _ := rfl
 

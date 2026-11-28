@@ -113,7 +113,7 @@ theorem isIso_modulePullback_map_of_isSheafOfDifferentialsMap
 /-- The comparison map `c_{h'} = dh' : (h')^*Ω_{X/Y} ⟶ Ω_{Z'/Y}` of Stacks 04CX for the
 universal first-order thickening `t` of `h`, restricted along the closed immersion
 `i : Z ⟶ Z'`, is an isomorphism. -/
-instance isIso_modulePullback_map_sheafOfDifferentialsMap
+theorem isIso_modulePullback_map_sheafOfDifferentialsMap
     (t : UniversalFirstOrderThickening B S hS h) (p : X ⟶ Y) :
     IsIso ((modulePullback B S hS t.sourceToAmbient).map
       (sheafOfDifferentialsMap B S hS t.toBase p (t.toBase ≫ p) (𝟙 Y)
@@ -121,6 +121,8 @@ instance isIso_modulePullback_map_sheafOfDifferentialsMap
   t.isIso_modulePullback_map_of_isSheafOfDifferentialsMap p
     (isSheafOfDifferentialsMap_sheafOfDifferentialsMap B S hS t.toBase p (t.toBase ≫ p) (𝟙 Y)
       (Category.comp_id (t.toBase ≫ p)).symm)
+
+attribute [local instance] isIso_modulePullback_map_sheafOfDifferentialsMap
 
 /-- The isomorphism `h^*Ω_{X/Y} ≅ Ω_{Z'/Y} ⊗ 𝒪_Z` of Stacks 060E, for the universal first-order
 thickening `t` of `h : Z ⟶ X`: the identification `h^*Ω_{X/Y} = i^*(h')^*Ω_{X/Y}` coming from

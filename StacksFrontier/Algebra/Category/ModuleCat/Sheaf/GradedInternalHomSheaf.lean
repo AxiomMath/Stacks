@@ -732,17 +732,17 @@ map on it is `SheafOfModules.gradedSheafHomComp m n` on the summand of index `(m
 `SheafHom^gr_A(L, M) ⊗_O SheafHom^gr_A(K, L)`"]
 noncomputable def gradedSheafHomCompSum (k : ℤ) :
     (∐ fun p : {p : ℤ × ℤ // p.1 + p.2 = k} =>
-      gradedSheafHomTensor O K L M p.1.1 p.1.2) ⟶ gradedLocalHomSheaf K M k :=
-  Sigma.desc fun p => gradedSheafHomComp O p.1.1 p.1.2 ≫
-    eqToHom (congrArg (gradedLocalHomSheaf K M) (by have := p.2; omega))
+      gradedSheafHomTensor O K L M p.val.1 p.val.2) ⟶ gradedLocalHomSheaf K M k :=
+  Sigma.desc fun p => gradedSheafHomComp O p.val.1 p.val.2 ≫
+    eqToHom (congrArg (gradedLocalHomSheaf K M) (by have := p.property; omega))
 
 /-- On the summand of index `(m, n)`, the graded composition map is
 `SheafOfModules.gradedSheafHomComp m n`. -/
 theorem ι_gradedSheafHomCompSum (k : ℤ) (p : {p : ℤ × ℤ // p.1 + p.2 = k}) :
     Sigma.ι (fun p : {p : ℤ × ℤ // p.1 + p.2 = k} =>
-        gradedSheafHomTensor O K L M p.1.1 p.1.2) p ≫ gradedSheafHomCompSum O k =
-      gradedSheafHomComp O p.1.1 p.1.2 ≫
-        eqToHom (congrArg (gradedLocalHomSheaf K M) (by have := p.2; omega)) :=
+        gradedSheafHomTensor O K L M p.val.1 p.val.2) p ≫ gradedSheafHomCompSum O k =
+      gradedSheafHomComp O p.val.1 p.val.2 ≫
+        eqToHom (congrArg (gradedLocalHomSheaf K M) (by have := p.property; omega)) :=
   Sigma.ι_comp_desc _ _
 
 end CompositionMap
@@ -789,11 +789,11 @@ def toSections (f : GradedHomOfDegree M L n) : (gradedLocalHomSheaf M L n).secti
 /-- The homogeneous homomorphism of degree `n` assembled from a global section of
 `SheafHom^n_A(M, L)`. -/
 def ofSections (s : (gradedLocalHomSheaf M L n).sections) : GradedHomOfDegree M L n :=
-  ofLocal (fun U => s.1 (op U)) (fun g => s.2 g.op)
+  ofLocal (fun U => s.val (op U)) (fun g => s.property g.op)
 
 /-- A homogeneous homomorphism is determined by the global section it defines. -/
 theorem toSections_injective : Function.Injective (toSections (M := M) (L := L) (n := n)) :=
-  fun _ _ h => eq_of_toLocal fun U => congrArg (fun s => s.1 (op U)) h
+  fun _ _ h => eq_of_toLocal fun U => congrArg (fun s => s.val (op U)) h
 
 /-- The zero homomorphism of degree `n`. -/
 instance : Zero (GradedHomOfDegree M L n) := ⟨ofLocal (fun _ => 0) (by intros; rfl)⟩
@@ -822,16 +822,16 @@ instance : SMul ℤ (GradedHomOfDegree M L n) :=
 a compatible family of local homomorphisms. -/
 theorem smul_toLocal_restrict (a : Stacks.Cohomology.SiteModules.GlobalSectionRing R)
     (f : GradedHomOfDegree M L n) {U U' : C} (g : U' ⟶ U) :
-    (a.1 (op U) • f.toLocal U).restrict g = a.1 (op U') • f.toLocal U' :=
+    (a.val (op U) • f.toLocal U).restrict g = a.val (op U') • f.toLocal U' :=
   (GradedLocalHom.restrict_smul g _ _).trans (by
     rw [f.restrict_toLocal g]
-    exact congrArg (fun r => r • f.toLocal U') (a.2 g.op))
+    exact congrArg (fun r => r • f.toLocal U') (a.property g.op))
 
 /-- The multiple of a homomorphism of degree `n` by a global section `a` of `R`: on sections over
 `U` it is multiplication by `a|_U` after the homomorphism. -/
 instance : SMul (Stacks.Cohomology.SiteModules.GlobalSectionRing R)
     (GradedHomOfDegree M L n) :=
-  ⟨fun a f => ofLocal (fun U => a.1 (op U) • f.toLocal U) (smul_toLocal_restrict a f)⟩
+  ⟨fun a f => ofLocal (fun U => a.val (op U) • f.toLocal U) (smul_toLocal_restrict a f)⟩
 
 /-- The global section of the zero homomorphism is zero. -/
 theorem toSections_zero : toSections (0 : GradedHomOfDegree M L n) = 0 :=
@@ -888,8 +888,8 @@ theorem add_app (f g : GradedHomOfDegree M L n) (i j : ℤ) (hij : i + n = j) :
 theorem smul_app_apply (a : Stacks.Cohomology.SiteModules.GlobalSectionRing R)
     (f : GradedHomOfDegree M L n) (i j : ℤ) (hij : i + n = j) (U : Cᵒᵖ)
     (x : (M.piece i).val.obj U) :
-    ((a • f).app i j hij).val.app U x = a.1 U • (f.app i j hij).val.app U x :=
-  congrArg (· • (f.app i j hij).val.app U x) (ring_map_top U.unop (a.1 (op U.unop)))
+    ((a • f).app i j hij).val.app U x = a.val U • (f.app i j hij).val.app U x :=
+  congrArg (· • (f.app i j hij).val.app U x) (ring_map_top U.unop (a.val (op U.unop)))
 
 end GradedHomOfDegree
 
@@ -912,20 +912,20 @@ noncomputable def gradedHomLinearEquivSections (M L : GradedModule.{t, a, w} A) 
   left_inv f := GradedHomOfDegree.eq_of_toLocal fun U =>
     GradedHomOfDegree.toLocal_ofLocal (fun U => f.toLocal U) (fun g => f.restrict_toLocal g) U
   right_inv s := Subtype.ext (funext fun (U : Cᵒᵖ) =>
-    GradedHomOfDegree.toLocal_ofLocal (fun U => s.1 (op U)) (fun g => s.2 g.op) U.unop)
+    GradedHomOfDegree.toLocal_ofLocal (fun U => s.val (op U)) (fun g => s.property g.op) U.unop)
 
 /-- The global section of `SheafHom^n_A(M, L)` attached to `f` has value `f|_U` over `U`. -/
 theorem gradedHomLinearEquivSections_apply (M L : GradedModule.{t, a, w} A) (n : ℤ)
     (f : GradedHomOfDegree M L n) (U : Cᵒᵖ) :
-    (gradedHomLinearEquivSections M L n f).1 U = f.toLocal U.unop := rfl
+    (gradedHomLinearEquivSections M L n f).val U = f.toLocal U.unop := rfl
 
 /-- The identification of `Hom^gr` with global sections takes composition of homomorphisms to
 composition of local homomorphisms. -/
 theorem gradedHomLinearEquivSections_comp_local {K L M : GradedModule.{t, a, w} A} {m n : ℤ}
     (g : GradedHomOfDegree L M m) (f : GradedHomOfDegree K L n) (U : Cᵒᵖ) :
-    (gradedHomLinearEquivSections K M (n + m) (g.comp f)).1 U =
-      ((gradedHomLinearEquivSections L M m g).1 U).comp
-        ((gradedHomLinearEquivSections K L n f).1 U) :=
+    (gradedHomLinearEquivSections K M (n + m) (g.comp f)).val U =
+      ((gradedHomLinearEquivSections L M m g).val U).comp
+        ((gradedHomLinearEquivSections K L n f).val U) :=
   GradedHomOfDegree.toLocal_comp g f U.unop
 
 end GlobalSections
@@ -951,16 +951,16 @@ the section `g ⊗ f` of the tensor product, over every object. -/
 @[stacks 0FR3 "the identification with global sections is compatible with composition"]
 theorem gradedHomLinearEquivSections_comp {m n : ℤ} (g : GradedHomOfDegree L M m)
     (f : GradedHomOfDegree K L n) (X : Cᵒᵖ) :
-    (gradedHomLinearEquivSections K M (n + m) (g.comp f)).1 X =
+    (gradedHomLinearEquivSections K M (n + m) (g.comp f)).val X =
       PresheafOfModules.Hom.app (gradedSheafHomComp O (K := K) (L := L) (M := M) m n).val X
         (PresheafOfModules.Hom.app ((PresheafOfModules.sheafificationAdjunction
           (𝟙 (CategoryTheory.Sheaf.toRingCat J O).obj)).unit.app
             (PresheafOfModules.tensorObj (gradedLocalHomPresheafOver O L M m)
               (gradedLocalHomPresheafOver O K L n))) X
           ((show (gradedLocalHomPresheafOver O L M m).obj X from
-              (gradedHomLinearEquivSections L M m g).1 X) ⊗ₜ
+              (gradedHomLinearEquivSections L M m g).val X) ⊗ₜ
             (show (gradedLocalHomPresheafOver O K L n).obj X from
-              (gradedHomLinearEquivSections K L n f).1 X))) :=
+              (gradedHomLinearEquivSections K L n f).val X))) :=
   (gradedHomLinearEquivSections_comp_local g f X).trans
     (gradedSheafHomComp_tmul O m n X _ _).symm
 

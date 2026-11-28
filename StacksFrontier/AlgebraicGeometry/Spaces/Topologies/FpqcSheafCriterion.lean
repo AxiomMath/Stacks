@@ -84,7 +84,7 @@ satisfies the sheaf condition for every étale covering family of the slice inde
 `Type (u + 1)`. -/
 theorem isSheafFor_of_isEtaleCovering (h₁ : IsEtaleSheafOnSlice B S hS X F) {U : Over X}
     {I : Type (u + 1)} {V : I → Over X} (f : ∀ i, V i ⟶ U)
-    (hf : IsEtaleCovering B S hS (fun i ↦ (V i).left.1) (fun i ↦ (f i).left.hom)) :
+    (hf : IsEtaleCovering B S hS (fun i ↦ (V i).left.obj) (fun i ↦ (f i).left.hom)) :
     Presieve.IsSheafFor F (Presieve.ofArrows V f) := by
   have he : Presieve.ofArrows (fun i : ULift.{u + 2} I ↦ V i.down) (fun i ↦ f i.down) =
       Presieve.ofArrows V f :=
@@ -98,7 +98,7 @@ affine schemes of the big fppf site, indexed by its points. -/
 theorem exists_affine_etale_cover (U : Over X) :
     ∃ (W : points B S hS U.left.obj → BigAffineFppf B S hS)
       (b : ∀ x, yoneda.obj ((BigAffineFppf.inclusion B S hS).obj (W x)) ⟶ U.left.obj),
-      IsEtaleCovering B S hS (fun x ↦ (slicePoint B S hS X U (b x)).left.1)
+      IsEtaleCovering B S hS (fun x ↦ (slicePoint B S hS X U (b x)).left.obj)
         (fun x ↦ (slicePointHom B S hS X U (b x)).left.hom) := by
   obtain ⟨W, b, hWaff, -, -, hcov⟩ :=
     exists_isEtaleCovering_affine B S hS U.left.obj U.left.property

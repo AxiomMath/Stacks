@@ -67,9 +67,9 @@ def continuousModuleRingInvariants :
     Stacks.Injectives.ContinuousModule.{u, v, w} R G ⥤ ModuleCat.{w} R where
   obj M := ModuleCat.of R (continuousModuleInvariantsSubmodule R G M)
   map {M N} f := ModuleCat.ofHom
-    { toFun := fun x ↦ ⟨f.hom.hom.hom x.1, fun g ↦
-        (ConcreteCategory.congr_hom (f.hom.hom.comm g) x.1).symm.trans
-          (congrArg _ ((x.2 : ∀ g : G, _) g))⟩
+    { toFun := fun x ↦ ⟨f.hom.hom.hom x.val, fun g ↦
+        (ConcreteCategory.congr_hom (f.hom.hom.comm g) x.val).symm.trans
+          (congrArg _ ((x.property : ∀ g : G, _) g))⟩
       map_add' := fun _ _ ↦ Subtype.ext (map_add _ _ _)
       map_smul' := fun _ _ ↦ Subtype.ext (map_smul _ _ _) }
 
@@ -78,7 +78,7 @@ def continuousModuleRingInvariants :
 lemma continuousModuleRingInvariants_map_coe
     {M N : Stacks.Injectives.ContinuousModule.{u, v, w} R G} (f : M ⟶ N)
     (x : (continuousModuleRingInvariants R G).obj M) :
-    (((continuousModuleRingInvariants R G).map f) x).1 = f.hom.hom.hom x.1 := rfl
+    (((continuousModuleRingInvariants R G).map f) x).val = f.hom.hom.hom x.val := rfl
 
 /-- The invariants functor is additive. -/
 instance continuousModuleRingInvariants_additive :
@@ -109,7 +109,7 @@ def continuousModuleTrivialInvariantsAdj :
             { hom := ψ ≫ ModuleCat.ofHom (continuousModuleInvariantsSubmodule R G M).subtype
               comm := fun g ↦ by
                 ext n
-                exact ((ψ n).2 g).symm })
+                exact ((ψ n).property g).symm })
           left_inv := fun φ ↦ rfl
           right_inv := fun ψ ↦ rfl }
       homEquiv_naturality_left_symm := fun _ _ ↦ rfl
@@ -134,8 +134,8 @@ variable (R : Type u) [CommRing R] (G : Type v) [Group G] [TopologicalSpace G]
 def continuousModuleRingInvariantsIso :
     continuousModuleRingInvariants.{u, v, w} R G ≅ continuousModuleInvariants.{u, v, w} R G :=
   NatIso.ofComponents (fun _ ↦ LinearEquiv.toModuleIso
-    { toFun := fun x ↦ ⟨x.1, fun g ↦ x.2 g⟩
-      invFun := fun x ↦ ⟨x.1, fun g ↦ x.2 g⟩
+    { toFun := fun x ↦ ⟨x.val, fun g ↦ x.property g⟩
+      invFun := fun x ↦ ⟨x.val, fun g ↦ x.property g⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
       map_add' := fun _ _ ↦ rfl

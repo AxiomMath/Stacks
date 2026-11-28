@@ -97,6 +97,9 @@ inclusion of the small Zariski site is representably flat
 * [Stacks Project, Tag 06VN](https://stacks.math.columbia.edu/tag/06VN)
 -/
 
+attribute [local instance] Stacks.Adequate.BigSite.enoughInjectives_sheaf_addCommGrpCat_self
+attribute [local instance] Stacks.Adequate.BigSite.hasSheafify_addCommGrpCat_self
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits

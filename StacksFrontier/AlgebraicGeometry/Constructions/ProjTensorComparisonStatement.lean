@@ -68,7 +68,6 @@ namespace Stacks.ProjTensorComparison
 universe u
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable (k : Type u) [Field k]
 

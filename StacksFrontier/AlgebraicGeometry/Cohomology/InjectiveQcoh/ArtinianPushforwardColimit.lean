@@ -408,7 +408,7 @@ filtration steps at the levels it prescribes. -/
 private abbrev ArtinianStage (R : Type u) [CommRing R] (α : Type u)
     (E : α → Type u) [∀ a, AddCommGroup (E a)] [∀ a, Module R (E a)]
     (P : ∀ a, ℕ → Submodule R (E a)) (i : StageIndex α) :=
-  DirectSum {a // a ∈ (i.1 : Set α)} fun a => P a.1 (i.2 a.1)
+  DirectSum {a // a ∈ (i.1 : Set α)} fun a => P a.val (i.2 a.val)
 
 /-- The transition map between the modules of two stages, given on each summand by the
 inclusion of filtration steps followed by the inclusion into the larger direct sum. -/
@@ -420,9 +420,10 @@ private noncomputable def artinianStageMap
     (i j : StageIndex α) (hij : i ≤ j) :
     ArtinianStage R α E P i →ₗ[R] ArtinianStage R α E P j :=
   DirectSum.toModule R {a // a ∈ (i.1 : Set α)} (ArtinianStage R α E P j) fun a =>
-    DirectSum.lof R {a // a ∈ (j.1 : Set α)} (fun b => P b.1 (j.2 b.1)) ⟨a.1, hij.1 a.2⟩ ∘ₗ
-      (Submodule.inclusion (hP a.1 (i.2 a.1) (j.2 a.1) (hij.2 a.1)) :
-        P a.1 (i.2 a.1) →ₗ[R] P a.1 (j.2 a.1))
+    DirectSum.lof R {a // a ∈ (j.1 : Set α)} (fun b => P b.val (j.2 b.val))
+        ⟨a.val, hij.1 a.property⟩ ∘ₗ
+      (Submodule.inclusion (hP a.val (i.2 a.val) (j.2 a.val) (hij.2 a.val)) :
+        P a.val (i.2 a.val) →ₗ[R] P a.val (j.2 a.val))
 
 /-- The map from the module of a stage into the whole direct sum, given on each summand by the
 inclusion of the filtration step into that summand. -/
@@ -432,7 +433,7 @@ private noncomputable def artinianStageToTotal
     (P : ∀ a, ℕ → Submodule R (E a)) (i : StageIndex α) :
     ArtinianStage R α E P i →ₗ[R] DirectSum α E :=
   DirectSum.toModule R {a // a ∈ (i.1 : Set α)} (DirectSum α E) fun a =>
-    DirectSum.lof R α E a.1 ∘ₗ (P a.1 (i.2 a.1)).subtype
+    DirectSum.lof R α E a.val ∘ₗ (P a.val (i.2 a.val)).subtype
 
 /-- The maps of the stages into the whole direct sum are compatible with the transition
 maps. -/
@@ -459,10 +460,10 @@ private theorem artinianStageToTotal_lof
     {R : Type u} [CommRing R] {α : Type u} [DecidableEq α]
     (E : α → Type u) [∀ a, AddCommGroup (E a)] [∀ a, Module R (E a)]
     (P : ∀ a, ℕ → Submodule R (E a)) (i : StageIndex α)
-    (a : {a // a ∈ (i.1 : Set α)}) (x : P a.1 (i.2 a.1)) :
+    (a : {a // a ∈ (i.1 : Set α)}) (x : P a.val (i.2 a.val)) :
     artinianStageToTotal E P i
-      (DirectSum.lof R {a // a ∈ (i.1 : Set α)} (fun a => P a.1 (i.2 a.1)) a x) =
-      DirectSum.lof R α E a.1 x.1 := by
+      (DirectSum.lof R {a // a ∈ (i.1 : Set α)} (fun a => P a.val (i.2 a.val)) a x) =
+      DirectSum.lof R α E a.val x.val := by
   dsimp [artinianStageToTotal]
   rw [DirectSum.toModule_lof]
   rfl
@@ -476,24 +477,24 @@ private theorem artinianStageToTotal_injective
     Function.Injective (artinianStageToTotal E P i) := by
   classical
   have hcomp (a : {a // a ∈ (i.1 : Set α)}) :
-      (DirectSum.component R α E a.1).comp (artinianStageToTotal E P i) =
-        (P a.1 (i.2 a.1)).subtype.comp
+      (DirectSum.component R α E a.val).comp (artinianStageToTotal E P i) =
+        (P a.val (i.2 a.val)).subtype.comp
           (DirectSum.component R {a // a ∈ (i.1 : Set α)}
-            (fun a => P a.1 (i.2 a.1)) a) := by
+            (fun a => P a.val (i.2 a.val)) a) := by
     apply DirectSum.linearMap_ext
     intro b
     ext x
     simp only [LinearMap.comp_apply]
     rw [artinianStageToTotal_lof]
-    by_cases hba : b.1 = a.1
+    by_cases hba : b.val = a.val
     · have : b = a := Subtype.ext hba
       subst b
       simp
     · have hba' : b ≠ a := fun h => hba (congrArg Subtype.val h)
       simp [DirectSum.component.of, hba, hba']
   intro x y h
-  refine DirectSum.ext_component R fun a => (P a.1 (i.2 a.1)).subtype_injective ?_
-  simpa only [← LinearMap.comp_apply, hcomp a] using congrArg (DirectSum.component R α E a.1) h
+  refine DirectSum.ext_component R fun a => (P a.val (i.2 a.val)).subtype_injective ?_
+  simpa only [← LinearMap.comp_apply, hcomp a] using congrArg (DirectSum.component R α E a.val) h
 
 /-- The image of the module of a stage in the whole direct sum, as a submodule. -/
 private noncomputable abbrev ArtinianStageSubmodule
@@ -571,7 +572,7 @@ private theorem filteredStageDirectSumEquiv
         let i : StageIndex α := ({a}, fun _ => n)
         let ai : {a // a ∈ (i.1 : Set α)} := ⟨a, by simp [i]⟩
         let z : ArtinianStage R α E P i :=
-          DirectSum.lof R {a // a ∈ (i.1 : Set α)} (fun a => P a.1 (i.2 a.1))
+          DirectSum.lof R {a // a ∈ (i.1 : Set α)} (fun a => P a.val (i.2 a.val))
             ai ⟨x, hn⟩
         let zi : ArtinianStageSubmodule E P i :=
           ⟨artinianStageToTotal E P i z, LinearMap.mem_range_self _ z⟩
@@ -580,7 +581,7 @@ private theorem filteredStageDirectSumEquiv
           (fun i => (ArtinianStageSubmodule E P i).subtype)
           (by
             intro i j hij x
-            change ((f i j hij x : ArtinianStageSubmodule E P j) : DirectSum α E) = x.1
+            change ((f i j hij x : ArtinianStageSubmodule E P j) : DirectSum α E) = x.val
             rfl)
           (Module.DirectLimit.of R (StageIndex α) G f i zi) = _
         rw [Module.DirectLimit.lift_of]

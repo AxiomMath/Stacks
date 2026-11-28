@@ -359,8 +359,8 @@ def addEquivLocallyConstantCharacters :
     Additive (PontryaginDual A) ≃+ locallyConstantCharacters (Additive A) where
   toFun χ := ⟨torsionLift (charHom (Additive.toMul χ))
     (isOfFinOrder_apply χ.toMul), isLocallyConstant_torsionLift χ.toMul⟩
-  invFun f := Additive.ofMul (⟨toCircleHom f.1,
-    ((mem_locallyConstantCharacters.mp f.2).comp
+  invFun f := Additive.ofMul (⟨toCircleHom f.val,
+    ((mem_locallyConstantCharacters.mp f.property).comp
       (fun x ↦ Additive.toMul (ratCircleToCircle x))).continuous⟩ : A →ₜ* Circle)
   left_inv χ := congrArg Additive.ofMul (PontryaginDual.ext fun a ↦
     DFunLike.congr_fun (toCircleHom_torsionLift (charHom (Additive.toMul χ))

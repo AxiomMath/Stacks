@@ -36,6 +36,13 @@ a crystal runs on: its cosimplicial structure maps are the maps induced by the p
 * [Stacks Project, Tag 07J5](https://stacks.math.columbia.edu/tag/07J5)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory

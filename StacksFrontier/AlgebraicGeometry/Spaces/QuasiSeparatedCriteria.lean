@@ -4,6 +4,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.RepresentableByA
 public import StacksFrontier.AlgebraicGeometry.Spaces.Immersions
 public import StacksFrontier.AlgebraicGeometry.Spaces.MapDescFiniteness
 public import StacksFrontier.AlgebraicGeometry.Spaces.ZariskiCover
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Criteria for a morphism of algebraic spaces to be quasi-separated

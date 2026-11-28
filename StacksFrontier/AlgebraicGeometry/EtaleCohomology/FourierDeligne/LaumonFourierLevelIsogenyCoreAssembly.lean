@@ -201,45 +201,45 @@ def LaumonFourierRepresentationLevelIsogenyInput : Prop :=
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.1 S.property)
-        (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+        (SmallEtale.topology B S.obj S.property)
+        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [Fact ℓ.Prime]
-    (X : B.Scheme) [ConnectedSpace X.1] [IsNoetherian X.1] (x : GeometricPoint X.1)
+    (X : B.Scheme) [ConnectedSpace X.obj] [IsNoetherian X.obj] (x : GeometricPoint X.obj)
     (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
     (b : Module.Basis (Fin d) ℚ_[ℓ] E) (O : Type) [CommRing O] [Algebra ℤ_[ℓ] O] [Algebra O E]
     [IsLocalization (Submonoid.powers (ℓ : O)) E]
     (hOE : ∀ c : ℤ_[ℓ], algebraMap O E (algebraMap ℤ_[ℓ] O c) = algebraMap ℚ_[ℓ] E c)
     (G : LAdicSheaf.CoefficientSheaf B X ℓ O) {r : ℕ}
-    (ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+    (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
     (φ : G.toLAdicSheaf ⟶ LAdicSheaf.representationSheaf B X x ρ hρ)
     (ψ₀ : LAdicSheaf.representationSheaf B X x ρ hρ ⟶ G.toLAdicSheaf) (N : ℕ)
     (hφψ : φ ≫ ψ₀ = (ℓ ^ N) • 𝟙 _) (hψφ : ψ₀ ≫ φ = (ℓ ^ N) • 𝟙 _) {mτ : ℕ}
-    (τ : EtaleFundamentalGroup X.1 x →* GL (Fin mτ) E)
+    (τ : EtaleFundamentalGroup X.obj x →* GL (Fin mτ) E)
     (P : Matrix (Fin r) (Fin (mτ * d)) ℚ_[ℓ]) (Q : Matrix (Fin (mτ * d)) (Fin r) ℚ_[ℓ]),
     P * Q = 1 →
     (∀ e' : E, Q * isogenyCoefficientAlgHom B X x G ρ hρ φ ψ₀ N E hφψ hψφ hOE e' * P =
       restrictScalarsMatrix b (Matrix.scalar (Fin mτ) e')) →
-    (∀ g : EtaleFundamentalGroup X.1 x,
-      haveI := compactSpace_etaleFundamentalGroup X.1 x
+    (∀ g : EtaleFundamentalGroup X.obj x,
+      haveI := compactSpace_etaleFundamentalGroup X.obj x
       Q * (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
         (integralModel ρ hρ g)).val * P = (restrictScalarsRep b τ g).val) →
     Q * P = 1 →
-    ∀ (τO : EtaleFundamentalGroup X.1 x →* GL (Fin mτ) (integralClosure ℤ_[ℓ] E))
+    ∀ (τO : EtaleFundamentalGroup X.obj x →* GL (Fin mτ) (integralClosure ℤ_[ℓ] E))
       (T : GL (Fin mτ) E),
       (∀ g, (τO g).val.map (algebraMap (integralClosure ℤ_[ℓ] E) E) = (T⁻¹ : GL (Fin mτ) E).val *
         (τ g).val * T.val) →
       ∀ (hτO : ∀ k : ℕ, IsOpen (((Matrix.GeneralLinearGroup.map
         (Ideal.Quotient.mk (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ k}))).comp τO).ker : Set
-        (EtaleFundamentalGroup X.1 x))),
+        (EtaleFundamentalGroup X.obj x))),
       ∃ c t : ℕ, ∀ N' : ℕ,
         ∃ (h : (LAdicSheaf.padicTower B X ℓ G.toLAdicSheaf).obj (op N') ⟶
           (etaleModuleRestrictScalars ((Ideal.Quotient.mk
           (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).comp
-          (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) X.1).obj
+          (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) X.obj).obj
           ((lisseEtaleSheaf B X x (integralClosure ℤ_[ℓ] E ⧸ Ideal.span
           {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).obj
           (matrixContinuousModule.{u + 1, u + 1} (integralClosure ℤ_[ℓ] E ⧸ Ideal.span
@@ -248,7 +248,7 @@ def LaumonFourierRepresentationLevelIsogenyInput : Prop :=
           (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)}))).comp τO) (hτO (N' + 1)))))
           (h' : (etaleModuleRestrictScalars ((Ideal.Quotient.mk
             (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).comp
-            (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) X.1).obj
+            (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) X.obj).obj
             ((lisseEtaleSheaf B X x (integralClosure ℤ_[ℓ] E ⧸ Ideal.span
             {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).obj
             (matrixContinuousModule.{u + 1, u + 1}
@@ -262,8 +262,8 @@ def LaumonFourierRepresentationLevelIsogenyInput : Prop :=
             ℓ ^ t • ((LAdicSheaf.padicTowerMap (G.act o).asHom).app (op N') ≫ h) =
               ℓ ^ t • (h ≫ (etaleModuleRestrictScalars
                 ((Ideal.Quotient.mk (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).comp
-                (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) X.1).map
-                ((etaleModuleSMul X.1 (Ideal.Quotient.mk
+                (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) X.obj).map
+                ((etaleModuleSMul X.obj (Ideal.Quotient.mk
                 (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)}) o')).app
                 ((lisseEtaleSheaf B X x (integralClosure ℤ_[ℓ] E ⧸ Ideal.span
                 {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).obj
@@ -274,8 +274,8 @@ def LaumonFourierRepresentationLevelIsogenyInput : Prop :=
                 (hτO (N' + 1)))))) ∧
             ℓ ^ t • ((etaleModuleRestrictScalars ((Ideal.Quotient.mk
               (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).comp
-              (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) X.1).map
-              ((etaleModuleSMul X.1 (Ideal.Quotient.mk
+              (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) X.obj).map
+              ((etaleModuleSMul X.obj (Ideal.Quotient.mk
               (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)}) o')).app
               ((lisseEtaleSheaf B X x (integralClosure ℤ_[ℓ] E ⧸ Ideal.span
               {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).obj
@@ -298,12 +298,12 @@ def LaumonFourierFamilyLevelIsogenyInput : Prop :=
     [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
       ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-        (SmallEtale.topology B S.1 S.property)
-        (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-      HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+        (SmallEtale.topology B S.obj S.property)
+        (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+    [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+      HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
         (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+    [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))] [Fact ℓ.Prime]
     (k' : Type u) [Field k'] [Fintype k'] (p : ℕ) [Fact p.Prime] [CharP k' p], ℓ ≠ p →
     ∀ (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] {d : ℕ}
@@ -338,7 +338,7 @@ def LaumonFourierFamilyLevelIsogenyInput : Prop :=
           (j : CompactificationOf (Over.mk (Stacks.ArtinSchreier.affineLineStructureMap k')))
           (h : (etaleModuleRestrictScalars ((Ideal.Quotient.mk
             (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).comp
-            (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) V'.1).obj
+            (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) V'.obj).obj
             ((etaleModuleInverseImage.{u, 0} (integralClosure ℤ_[ℓ] E ⧸ Ideal.span
             {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)}) (B.inclusion.map jV')).obj
                 ((DerivedCategory.Plus.homologyFunctor _ 1).obj
@@ -367,7 +367,7 @@ def LaumonFourierFamilyLevelIsogenyInput : Prop :=
             etaleModuleInverseImage.{u, 0} ℤ_[ℓ] (B.inclusion.map jV')).obj (op N') ⟶
             (etaleModuleRestrictScalars ((Ideal.Quotient.mk
               (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).comp
-              (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) V'.1).obj
+              (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) V'.obj).obj
               ((etaleModuleInverseImage.{u, 0} (integralClosure ℤ_[ℓ] E ⧸ Ideal.span
               {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)}) (B.inclusion.map jV')).obj
                 ((DerivedCategory.Plus.homologyFunctor _ 1).obj
@@ -390,8 +390,8 @@ def LaumonFourierFamilyLevelIsogenyInput : Prop :=
             (integralClosure ℤ_[ℓ] E) E o' →
             ℓ ^ t • ((etaleModuleRestrictScalars ((Ideal.Quotient.mk
               (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).comp
-              (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) V'.1).map
-              ((etaleModuleSMul V'.1 (Ideal.Quotient.mk
+              (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) V'.obj).map
+              ((etaleModuleSMul V'.obj (Ideal.Quotient.mk
               (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)}) o')).app
               ((etaleModuleInverseImage.{u, 0} (integralClosure ℤ_[ℓ] E ⧸ Ideal.span
               {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)}) (B.inclusion.map jV')).obj
@@ -423,8 +423,8 @@ def LaumonFourierFamilyLevelIsogenyInput : Prop :=
               h') =
               ℓ ^ t • (h' ≫ (etaleModuleRestrictScalars
                 ((Ideal.Quotient.mk (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)})).comp
-                (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) V'.1).map
-                ((etaleModuleSMul V'.1 (Ideal.Quotient.mk
+                (algebraMap ℤ_[ℓ] (integralClosure ℤ_[ℓ] E))) V'.obj).map
+                ((etaleModuleSMul V'.obj (Ideal.Quotient.mk
                 (Ideal.span {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)}) o')).app
                 ((etaleModuleInverseImage.{u, 0} (integralClosure ℤ_[ℓ] E ⧸ Ideal.span
                 {(ℓ : integralClosure ℤ_[ℓ] E) ^ (N' + 1)}) (B.inclusion.map jV')).obj

@@ -53,16 +53,16 @@ def sigmaIso {I : Type u} (K K' : I → AddCommGrpCat.{u}) (m : (∐ K) ⟶ (∐
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsEtale B S hS f.hom)
-  (x : GeometricPoint B S hS Y.1)
+  (x : GeometricPoint B S hS Y.obj)
 
 /-- **The stalk of an extension by zero of a map of abelian sheaves is the direct sum of the
 stalks of that map at the lifts**, hence invertible as soon as all of those are. -/
 @[stacks 08GU "the stalk of an extension by zero of a map"]
 theorem isIso_sheafFiber_extensionByZero_map
-    {G H : Sheaf (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u}} (ψ : G ⟶ H)
+    {G H : Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u}} (ψ : G ⟶ H)
     (hψ : ∀ t : GeometricPointLift B S hS f.hom x,
       IsIso ((liftSitePoint B S hS f t).sheafFiber.map ψ)) :
-    IsIso ((etaleSitePoint B S hS Y.1 x Y.2).sheafFiber.map
+    IsIso ((etaleSitePoint B S hS Y.obj x Y.property).sheafFiber.map
       ((abelianEtaleExtensionByZero B S hS f hf).map ψ)) := by
   have hι : ∀ t : GeometricPointLift B S hS f.hom x,
       Sigma.ι (fun s : GeometricPointLift B S hS f.hom x =>
@@ -80,7 +80,7 @@ theorem isIso_sheafFiber_extensionByZero_map
         ((stalkFamily B S hS f x ⋙
             Sigma.functor (GeometricPointLift B S hS f.hom x)).map ψ ≫
           (stalkExtensionByZeroIso B S hS f hf x H).inv) =
-      (etaleSitePoint B S hS Y.1 x Y.2).sheafFiber.map
+      (etaleSitePoint B S hS Y.obj x Y.property).sheafFiber.map
         ((abelianEtaleExtensionByZero B S hS f hf).map ψ) :=
     calc (stalkExtensionByZeroIso B S hS f hf x G).hom ≫
           ((stalkFamily B S hS f x ⋙
@@ -90,17 +90,17 @@ theorem isIso_sheafFiber_extensionByZero_map
             (stalkFamily B S hS f x ⋙
               Sigma.functor (GeometricPointLift B S hS f.hom x)).map ψ) ≫
           (stalkExtensionByZeroIso B S hS f hf x H).inv := (Category.assoc _ _ _).symm
-      _ = ((etaleSitePoint B S hS Y.1 x Y.2).sheafFiber.map
+      _ = ((etaleSitePoint B S hS Y.obj x Y.property).sheafFiber.map
               ((abelianEtaleExtensionByZero B S hS f hf).map ψ) ≫
             (stalkExtensionByZeroIso B S hS f hf x H).hom) ≫
           (stalkExtensionByZeroIso B S hS f hf x H).inv :=
         ((stalkExtensionByZeroIso_naturality B S hS f hf x ψ) =≫
           (stalkExtensionByZeroIso B S hS f hf x H).inv).symm
-      _ = (etaleSitePoint B S hS Y.1 x Y.2).sheafFiber.map
+      _ = (etaleSitePoint B S hS Y.obj x Y.property).sheafFiber.map
               ((abelianEtaleExtensionByZero B S hS f hf).map ψ) ≫
           ((stalkExtensionByZeroIso B S hS f hf x H).hom ≫
             (stalkExtensionByZeroIso B S hS f hf x H).inv) := Category.assoc _ _ _
-      _ = (etaleSitePoint B S hS Y.1 x Y.2).sheafFiber.map
+      _ = (etaleSitePoint B S hS Y.obj x Y.property).sheafFiber.map
             ((abelianEtaleExtensionByZero B S hS f hf).map ψ) := by
         rw [Iso.hom_inv_id, Category.comp_id]
   rw [← hfac]

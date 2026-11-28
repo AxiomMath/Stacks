@@ -38,12 +38,14 @@ sections of `f_*f^*Hⁿ(L)` over `V` are those of `f^*Hⁿ(L)` over `V ×_X Y`. 
 * [Stacks Project, Tag 0GYY](https://stacks.math.columbia.edu/tag/0GYY)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_toSpacesEtaleModules
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 namespace AlgebraicGeometry.Space
 

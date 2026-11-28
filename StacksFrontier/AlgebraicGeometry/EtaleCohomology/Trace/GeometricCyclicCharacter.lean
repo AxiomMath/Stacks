@@ -57,8 +57,8 @@ local instance (priority := 3000) etaleModules_enoughInjectives_objectUniverse_c
 
 attribute [local instance] isGrothendieckAbelian_sheaf_smallEtale_objectUniverse
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] {k : Type u} [Field k]
-  (f : X.1 ⟶ Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] {k : Type u} [Field k]
+  (f : X.obj ⟶ Spec (.of k)) (K : Type u) [Field K] [Algebra k K]
   (hK : B.Contains (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
   [ConnectedSpace (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)]
   (y : GeometricPoint (Stacks.Frobenius.fieldBaseChange (Over.mk f) K))
@@ -68,7 +68,7 @@ def geometricRepresentationCohomologyOneTrivialAddEquiv (N : ℕ) [NeZero N] :
     ((geometricRepresentationCohomology.{u, 0} B X (y.map (fieldBaseChangeObjProj B X f K hK).hom)
         (ZMod N) f K).functor 1).obj
       ((finiteTypeContinuousModuleTrivial (ZMod N)
-        (EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f K hK).hom))).obj
+        (EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f K hK).hom))).obj
           ⟨ModuleCat.of (ZMod N) (ULift.{u + 1} (ZMod N)), Module.Finite.of_finite⟩) ≃+
       Sheaf.H.{u + 1} (etaleConstantSheaf.{u, 0} (Stacks.Frobenius.fieldBaseChange (Over.mk f) K)
         (ZMod N)) 1 :=
@@ -96,8 +96,8 @@ def geometricRepresentationCohomologyOneTrivialAddEquiv (N : ℕ) [NeZero N] :
 include hK in
 /-- **`π₁(X_K, y)` surjects continuously onto `ℤ/ℓ^j`** when `X_K` is a smooth proper connected
 curve of genus `≥ 1` over an algebraic closure `K` of `k` and `ℓ` is invertible in `K`. -/
-theorem exists_surjective_geometricFundamentalGroup_zmod [IsAlgClosure k K] [CompactSpace X.1]
-    [QuasiSeparatedSpace X.1]
+theorem exists_surjective_geometricFundamentalGroup_zmod [IsAlgClosure k K] [CompactSpace X.obj]
+    [QuasiSeparatedSpace X.obj]
     [IsCurve K (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
     [Smooth (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
     [IsProper (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K))]
@@ -113,7 +113,7 @@ theorem exists_surjective_geometricFundamentalGroup_zmod [IsAlgClosure k K] [Com
   obtain ⟨z₀, hz₀⟩ := exists_sheafH_one_etaleConstantSheaf_dvd_of_nsmul_eq_zero
     (pullback.snd (Over.mk f).hom (Stacks.Frobenius.specAlgebraMap k K)) hg ℓ j hℓ
   let triv := (finiteTypeContinuousModuleTrivial (ZMod (ℓ ^ j))
-    (EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f K hK).hom))).obj
+    (EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f K hK).hom))).obj
       ⟨ModuleCat.of (ZMod (ℓ ^ j)) (ULift.{u + 1} (ZMod (ℓ ^ j))), Module.Finite.of_finite⟩
   let Ψ := geometricRepresentationCohomologyOneTrivialAddEquiv B X f K hK y (ℓ ^ j)
   let γ := ((geometricComparison B X (ZMod (ℓ ^ j)) f K hK y).app 1).app triv

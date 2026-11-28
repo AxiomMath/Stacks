@@ -53,7 +53,7 @@ theorem isMaximalIdealAnnihilated_pushforward {Z X : _root_.AlgebraicGeometry.Sc
     Tag01YEStalkBridge.IsMaximalIdealAnnihilated
       ((Scheme.Modules.pushforward i).obj N) (i.base ξ) :=
   Tag01YEStalkBridge.isMaximalIdealAnnihilated_of_app_killed i ξ hξ _
-    fun V b hb m => smul_pushforward_eq_zero_of_app_eq_zero i N V.1 b hb m
+    fun V b hb m => smul_pushforward_eq_zero_of_app_eq_zero i N V.val b hb m
 
 /-- **The stalk of `i_* N` at the image of the generic point of an integral closed subscheme is
 annihilated by the maximal ideal**, for every `𝒪_Z`-module `N`, stated with

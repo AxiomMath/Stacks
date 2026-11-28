@@ -63,6 +63,10 @@ sections at flat objects only).
 * [Stacks Project, Tag 0GQA](https://stacks.math.columbia.edu/tag/0GQA)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.quasicoherentSheaves_isWeakSerreClass_schemeUniverse
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -70,9 +74,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
 universe u w
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 /-- A sheaf of modules all of whose modules of sections vanish is a zero object. -/
 theorem _root_.SheafOfModules.isZero_of_subsingleton {C : Type*} [Category C]
@@ -162,9 +163,11 @@ theorem isZero_lqcohFbcSpaceRestriction_obj_of_isParasitic
     (SheafOfModules.isZero_of_subsingleton _ hsub)
 
 /-- The functor `d` is additive: on sections it does nothing. -/
-instance additive_qcohSpaceRestriction : (qcohSpaceRestriction B S hS 𝒳 U hU f).Additive where
+theorem additive_qcohSpaceRestriction : (qcohSpaceRestriction B S hS 𝒳 U hU f).Additive where
   map_add {_ _ _ _} := ObjectProperty.hom_ext _ (SheafOfModules.hom_ext
     (PresheafOfModules.hom_ext fun _ => ModuleCat.hom_ext (LinearMap.ext fun _ => rfl)))
+
+attribute [local instance] AlgebraicGeometry.Stack.AlgebraicStacks.additive_qcohSpaceRestriction
 
 /-- **Stacks 0GQS, item (5).** For flat `f`, the functor `d : QCoh(𝒪_𝒳) ⥤ QCoh(U_étale, 𝒪_U)`
 preserves finite limits; with its right exactness, `d` is exact.

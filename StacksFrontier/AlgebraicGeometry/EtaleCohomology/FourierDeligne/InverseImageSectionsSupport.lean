@@ -84,9 +84,9 @@ theorem sheafAb_section_eq_zero_of_forall_exists_mem_range {X : Scheme.{u}}
   refine sheafAb_section_eq_zero_of_mem G t R ?_ fun _ c hc => hc
   let ι := Σ (V' : X.Etale), {c : V' ⟶ V // R c}
   refine (smallEtaleTopology X).superset_covering (S := Sieve.ofArrows (fun x : ι => x.1)
-    (fun x => x.2.1)) ?_ ((ofArrows_mem_smallEtaleTopology_iff _).2 ?_)
+    (fun x => x.2.val)) ?_ ((ofArrows_mem_smallEtaleTopology_iff _).2 ?_)
   · rintro _ _ ⟨_, k, _, ⟨x⟩, rfl⟩
-    exact R.downward_closed x.2.2 k
+    exact R.downward_closed x.2.property k
   · refine Set.eq_univ_of_forall fun v => ?_
     obtain ⟨V', c, hv, hc⟩ := ht v
     exact Set.mem_iUnion.2 ⟨⟨V', c, hc⟩, hv⟩
@@ -172,7 +172,7 @@ theorem exists_map_eq_zero_of_dense (F : Sheaf (smallEtaleTopology Y) Ab.{u + 1}
   let U'' : X.Etale := Scheme.Etale.mk (O'.ι ≫ U'.hom)
   let c : U'' ⟶ U' := MorphismProperty.Over.homMk O'.ι rfl trivial
   obtain ⟨S₂, hS₂, hfac⟩ := exists_covering_of_smallEtalePullbackAb_unitApp_eq_zero f F (c ≫ m) h
-    (hm U'' c (Set.range_subset_iff.2 fun y => y.2.2))
+    (hm U'' c (Set.range_subset_iff.2 fun y => y.property.2))
   obtain ⟨p₀, hp₀⟩ : o ∈ Set.range O'.ι := by
     rw [Scheme.Opens.range_ι]
     exact ⟨hoO, hoS⟩

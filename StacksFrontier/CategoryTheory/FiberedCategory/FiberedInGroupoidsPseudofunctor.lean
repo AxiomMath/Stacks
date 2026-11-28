@@ -77,21 +77,21 @@ occurs in the goals. -/
 /-- The comparison `k^* x ≅ x` for a base morphism `k` equal to an identity: the chosen lift of
 `k` at `x` regarded as an isomorphism of the fibre. -/
 noncomputable def idIso {U : 𝒮} (k : U ⟶ U) (hk : k = 𝟙 U) (x : p.Fiber U) : c.obj k x ≅ x :=
-  have : p.IsCartesian k (𝟙 x.1) := by
+  have : p.IsCartesian k (𝟙 x.val) := by
     subst hk
-    have : p.IsHomLift (𝟙 U) (𝟙 x.1) := IsHomLift.id x.2
+    have : p.IsHomLift (𝟙 U) (𝟙 x.val) := IsHomLift.id x.property
     infer_instance
-  fiberIsoOfCartesian k (c.map k x) (𝟙 x.1) inferInstance this
+  fiberIsoOfCartesian k (c.map k x) (𝟙 x.val) inferInstance this
 
 /-- The comparison `k^* x ≅ x` is, in `𝒳`, the chosen lift of `k` at `x`. -/
 lemma fiberInclusion_map_idIso_hom {U : 𝒮} (k : U ⟶ U) (hk : k = 𝟙 U) (x : p.Fiber U) :
     Fiber.fiberInclusion.map (c.idIso k hk x).hom = c.map k x := by
-  have : p.IsCartesian k (𝟙 x.1) := by
+  have : p.IsCartesian k (𝟙 x.val) := by
     subst hk
-    have : p.IsHomLift (𝟙 U) (𝟙 x.1) := IsHomLift.id x.2
+    have : p.IsHomLift (𝟙 U) (𝟙 x.val) := IsHomLift.id x.property
     infer_instance
   exact (Category.comp_id _).symm.trans
-    (fiberIsoOfCartesian_hom_fac k (c.map k x) (𝟙 x.1) inferInstance this)
+    (fiberIsoOfCartesian_hom_fac k (c.map k x) (𝟙 x.val) inferInstance this)
 
 /-- The composite of the chosen lifts of `g` and `f` is strongly cartesian over any `k` equal to
 `g ≫ f`. -/
@@ -365,7 +365,7 @@ every `f : V ⟶ U` and every `x` over `U`, is a choice of pullbacks: every morp
 is strongly cartesian over `f` (`IsFiberedInGroupoids.isStronglyCartesian_homLift`). -/
 noncomputable def ChoiceOfPullbacks.ofIsFiberedInGroupoids {p : 𝒳 ⥤ 𝒮}
     (hp : p.IsFiberedInGroupoids) (obj : ∀ {V U : 𝒮} (_f : V ⟶ U), p.Fiber U → p.Fiber V)
-    (map : ∀ {V U : 𝒮} (f : V ⟶ U) (x : p.Fiber U), (obj f x).1 ⟶ x.1)
+    (map : ∀ {V U : 𝒮} (f : V ⟶ U) (x : p.Fiber U), (obj f x).val ⟶ x.val)
     (isHomLift : ∀ {V U : 𝒮} (f : V ⟶ U) (x : p.Fiber U), p.IsHomLift f (map f x)) :
     p.ChoiceOfPullbacks where
   obj f x := obj f x
@@ -396,7 +396,7 @@ theorem isFiberedInGroupoids_iff_and_isStronglyCartesian_and_isGroupoid (p : �
       ∀ hp : p.IsFiberedInGroupoids,
         (∀ {x y : 𝒳} (φ : y ⟶ x), p.IsStronglyCartesian (p.map φ) φ) ∧
         ∀ (obj : ∀ {V U : 𝒮} (_f : V ⟶ U), p.Fiber U → p.Fiber V)
-          (map : ∀ {V U : 𝒮} (f : V ⟶ U) (x : p.Fiber U), (obj f x).1 ⟶ x.1)
+          (map : ∀ {V U : 𝒮} (f : V ⟶ U) (x : p.Fiber U), (obj f x).val ⟶ x.val)
           (isHomLift : ∀ {V U : 𝒮} (f : V ⟶ U) (x : p.Fiber U), p.IsHomLift f (map f x))
           (U : LocallyDiscrete 𝒮ᵒᵖ),
           IsGroupoid

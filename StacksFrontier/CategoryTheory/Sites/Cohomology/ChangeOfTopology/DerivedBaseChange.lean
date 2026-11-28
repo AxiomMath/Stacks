@@ -3,6 +3,7 @@ module
 public import StacksFrontier.Algebra.Homology.DerivedCategory.ExactFunctorBoundedBelow
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.ChangeOfTopology.HigherDirectImages
 import StacksCore.Tactic.StacksAttribute
+import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # The derived base change map for a change of topology

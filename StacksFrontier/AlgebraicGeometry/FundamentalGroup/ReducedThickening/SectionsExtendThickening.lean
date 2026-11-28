@@ -66,7 +66,7 @@ and a section is a morphism out of the cover of the base by itself. -/
 theorem bijective_restrictSection_of_isThickening {Z T T' : Scheme.{u}} (g : T ⟶ Z)
     {j : T' ⟶ T} (hj : IsThickening j) (U : FiniteEtaleOver Z) :
     Function.Bijective (fun s : {s : T ⟶ U.left // s ≫ U.hom = g} =>
-      (⟨j ≫ s.1, by rw [Category.assoc, s.2]⟩ :
+      (⟨j ≫ s.val, by rw [Category.assoc, s.property]⟩ :
         {t : T' ⟶ U.left // t ≫ U.hom = j ≫ g})) :=
   have := finiteEtaleBaseChange_isEquivalence_of_isThickening j hj
   bijective_restrictSection_of_fullyFaithful g j (j ≫ g) rfl (.ofFullyFaithful _) U

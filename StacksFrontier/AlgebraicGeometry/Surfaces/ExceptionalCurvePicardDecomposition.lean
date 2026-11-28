@@ -247,7 +247,6 @@ public theorem picardDecomposition_map_add
       D.exceptionalTwist (D.exceptionalDegreeHom k e φ L₁) L₁ +
         D.exceptionalTwist (D.exceptionalDegreeHom k e φ L₂) L₂ := by
     simp only [exceptionalTwist_eq_sub_negativeExceptionalMultipleHom, map_add]
-    rw [AddMonoidHom.map_add (negativeExceptionalMultipleHom D)]
     exact add_sub_add_comm _ _ _ _
   rw [Prod.mk_add_mk, Prod.mk.injEq]
   exact ⟨by rw [ht, map_add], map_add _ L₁ L₂⟩

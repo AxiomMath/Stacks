@@ -33,6 +33,27 @@ All in the namespace `AlgebraicGeometry.Space.SimplicialSpacesEtaleSite`:
 * `exists_strictGluing`: the resulting gluing statement on the strict components.
 -/
 
+open AlgebraicGeometry.Space.SimplicialSpacesEtaleSite
+  (hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
+    strictComponentRingedToposHom_pushforward_isEquivalence)
+
+attribute [local instance]
+  hasLeftDerivedFunctor_pullbackOnHomotopy_strictComponentRingedToposHom
+attribute [local instance]
+  AlgebraicGeometry.Space.SimplicialSpacesEtaleSite.strictComponentRingedToposHom_isIso_fSharp
+attribute [local instance]
+  strictComponentRingedToposHom_pushforward_isEquivalence
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.hasLeftDerivedFunctor_transitionPullbackOnHomotopy
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

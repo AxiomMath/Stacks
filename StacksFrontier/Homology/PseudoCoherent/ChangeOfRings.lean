@@ -64,9 +64,6 @@ instances needed are re-established here at the general signature.
 
 @[expose] public section
 
--- Needed so that the single-complex normalisations below close by `rfl`.
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 attribute [local instance] HasDerivedCategory.standard

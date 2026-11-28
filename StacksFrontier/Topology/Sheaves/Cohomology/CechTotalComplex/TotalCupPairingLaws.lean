@@ -65,8 +65,6 @@ open Stacks.Cohomology.DerivedSectionsLeray (sectionsUnitQ)
 open RingTheory.TorProducts (cycleClass)
 open scoped Stacks.Topology.SheafTensorAdditiveOnOpens TensorProduct
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 attribute [local implicit_reducible] structureSheafRing Stacks.SheafOfModules.Tensor.ringSheaf
 
 universe u

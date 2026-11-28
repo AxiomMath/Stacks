@@ -297,7 +297,7 @@ theorem kerElement_lTensor_mulRightPiece
   induction ζ using TensorProduct.inductionOn with
   | tmul a y =>
       obtain ⟨m, rfl⟩ := SquareZeroRetraction.surjective_of_isBaseChange hret (hbc d) y
-      have hmy : (m : Q) * q ∈ 𝒬 n := hmulQ (m : Q) m.2
+      have hmy : (m : Q) * q ∈ 𝒬 n := hmulQ (m : Q) m.property
       have hval : mulRightPiece p hmulP (gradedPiece red hsmul hmem d m) =
           gradedPiece red hsmul hmem n ⟨(m : Q) * q, hmy⟩ := by
         apply Subtype.ext

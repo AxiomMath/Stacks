@@ -189,7 +189,7 @@ theorem support_ofIdealTop_map_maximalIdeal (A : Type u) [CommRing A] [IsLocalRi
   · intro hx
     apply PrimeSpectrum.ext_iff.mpr
     simpa [IsLocalRing.closedPoint] using
-      ((IsLocalRing.maximalIdeal.isMaximal A).eq_of_le x.2.ne_top hx).symm
+      ((IsLocalRing.maximalIdeal.isMaximal A).eq_of_le x.isPrime.ne_top hx).symm
   · rintro rfl
     exact le_rfl
 

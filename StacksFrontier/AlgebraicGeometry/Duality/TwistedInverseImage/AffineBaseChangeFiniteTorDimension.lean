@@ -118,7 +118,7 @@ theorem hasFiniteTorDimension_single_pushforward_structureSheaf_standard
   have hO : Stacks.Cohomology.TorAmplitude.HasFiniteTorDimension Y'.toRingedSpace
       ((DerivedCategory.singleFunctor (SheafOfModules.{u} Y'.ringCatSheaf) 0).obj
         (SheafOfModules.unit Y'.ringCatSheaf)) := by
-    refine ⟨0, 0, (hasTorAmplitude_iff_exists_flat_representative
+    refine ⟨0, 0, (hasTorAmplitude_iff_exists_flat_representative (X := Y'.toRingedSpace)
       _ 0 0 le_rfl).2 ⟨(CochainComplex.singleFunctor _ 0).obj
         (structureSheafModule
           Y'.toRingedSpace), fun i => ?_, fun i hi => ?_, ⟨?_⟩⟩⟩

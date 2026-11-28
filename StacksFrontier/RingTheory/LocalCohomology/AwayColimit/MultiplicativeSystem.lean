@@ -365,9 +365,9 @@ def derivedLocalCohomologyMultiplicativeSystem
 theorem derivedLocalCohomologyMultiplicativeSystem_counit
     (A : Type u) [CommRing A] (S : Submonoid A) (M : ModuleCat.{v} A)
     (f : MultiplicativeIndex S) :
-    (derivedLocalCohomologyMultiplicativeSystem A S M).2.choose.app f =
+    (derivedLocalCohomologyMultiplicativeSystem A S M).property.choose.app f =
       principalLocalCohomologyCounit A f M := by
-  have h := (derivedLocalCohomologyMultiplicativeSystem A S M).2.choose_spec.choose_spec.1 f
+  have h := (derivedLocalCohomologyMultiplicativeSystem A S M).property.choose_spec.choose_spec.1 f
   rw [h]
   exact Category.id_comp _
 
@@ -375,7 +375,7 @@ theorem derivedLocalCohomologyMultiplicativeSystem_counit
 def localCohomologyMultiplicativeSystem
     (A : Type u) [CommRing A] (S : Submonoid A) (M : ModuleCat.{v} A) (i : ℤ) :
     MultiplicativeIndex S ⥤ ModuleCat.{v} A :=
-  (derivedLocalCohomologyMultiplicativeSystem A S M).1 ⋙
+  (derivedLocalCohomologyMultiplicativeSystem A S M).val ⋙
     DerivedCategory.homologyFunctor (ModuleCat.{v} A) i
 
 /-- Universe lifting of the local-cohomology system, in a module category large enough to
@@ -394,12 +394,12 @@ def colimitLocalCohomologyDegreeZeroToModule
       ∀ f, colimit.ι (liftedLocalCohomologyMultiplicativeSystem A S M 0) f ≫ φ =
         (ModuleCat.uliftFunctor.{u} A).map
           ((DerivedCategory.homologyFunctor (ModuleCat.{v} A) 0).map
-            ((derivedLocalCohomologyMultiplicativeSystem A S M).2.choose.app f) ≫
+            ((derivedLocalCohomologyMultiplicativeSystem A S M).property.choose.app f) ≫
           (DerivedCategory.singleFunctorCompHomologyFunctorIso
             (ModuleCat.{v} A) 0).hom.app M) } := by
   classical
-  let F := (derivedLocalCohomologyMultiplicativeSystem A S M).1
-  let η := (derivedLocalCohomologyMultiplicativeSystem A S M).2.choose
+  let F := (derivedLocalCohomologyMultiplicativeSystem A S M).val
+  let η := (derivedLocalCohomologyMultiplicativeSystem A S M).property.choose
   let H := DerivedCategory.homologyFunctor (ModuleCat.{v} A) 0
   let U := ModuleCat.uliftFunctor.{u} A
   let D := liftedLocalCohomologyMultiplicativeSystem A S M 0
@@ -424,10 +424,10 @@ private theorem colimitLocalCohomologyDegreeZeroToModule_fac
     (A : Type u) [CommRing A] (S : Submonoid A) (M : ModuleCat.{v} A)
     (f : MultiplicativeIndex S) :
     colimit.ι (liftedLocalCohomologyMultiplicativeSystem A S M 0) f ≫
-        (colimitLocalCohomologyDegreeZeroToModule A S M).1 =
+        (colimitLocalCohomologyDegreeZeroToModule A S M).val =
       (ModuleCat.uliftFunctor.{u} A).map (localCohomologyZeroToModule A (Ideal.span {(f : A)})
         (Submodule.fg_span (Set.finite_singleton (f : A))) M) := by
-  rw [(colimitLocalCohomologyDegreeZeroToModule A S M).2 f,
+  rw [(colimitLocalCohomologyDegreeZeroToModule A S M).property f,
     derivedLocalCohomologyMultiplicativeSystem_counit]
   rfl
 
@@ -514,10 +514,10 @@ from `colim_{f ∈ S} H⁰_{V(f)}(M)` to the universe lift of `M` is an isomorph
 theorem isIso_colimitLocalCohomology_degreeZero_toModule
     (A : Type u) [CommRing A] (S : Submonoid A) (M : ModuleCat.{v} A)
     [Subsingleton (LocalizedModule S M)] :
-    IsIso (colimitLocalCohomologyDegreeZeroToModule A S M).1 := by
+    IsIso (colimitLocalCohomologyDegreeZeroToModule A S M).val := by
   classical
   refine isIso_of_colimit_ι_comp A (liftedLocalCohomologyMultiplicativeSystem A S M 0)
-    (colimitLocalCohomologyDegreeZeroToModule A S M).1 ?_ ?_ ?_
+    (colimitLocalCohomologyDegreeZeroToModule A S M).val ?_ ?_ ?_
   · intro f g
     exact ⟨⟨(f : A) * (g : A), S.mul_mem f.property g.property⟩,
       ⟨homOfLE ⟨(g : A), rfl⟩⟩, ⟨homOfLE ⟨(f : A), mul_comm _ _⟩⟩⟩

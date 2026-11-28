@@ -322,10 +322,10 @@ theorem exists_isGysinOverBase :
       IsGysinOverBase C (gysinSystemOfInvertible C) L σ b :=
   ⟨bivariantClassCongrBase C (gysinSystemOfInvertible C) (gysinTripleInclusion L σ)
       (Category.comp_id _) rfl (hv := rfl) (hv' := Category.comp_id _) 1
-      (gysinBivariantClass C (𝟙 C.S) L σ).1,
+      (gysinBivariantClass C (𝟙 C.S) L σ).val,
     fun u _ k α ↦ (bivariantClassCongrBase_cap C (gysinSystemOfInvertible C)
       (gysinTripleInclusion L σ) (Category.comp_id _) rfl 1 _ u k α α HEq.rfl).trans
-        (heq_of_eq ((gysinBivariantClass C (𝟙 C.S) L σ).2 u k α))⟩
+        (heq_of_eq ((gysinBivariantClass C (𝟙 C.S) L σ).property u k α))⟩
 
 /-- **The Gysin step of the proof of Stacks 0FC6.** The Gysin class `b ∈ A^1(D ⟶ S)` of a
 divisor `D = Z(σ)` on the base commutes with every bivariant class `c' ∈ A^q(Y ⟶ Z)` over the

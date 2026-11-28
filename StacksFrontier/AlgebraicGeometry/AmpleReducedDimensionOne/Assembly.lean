@@ -77,14 +77,14 @@ theorem exists_isAffineOpen_nonvanishingOpen_componentOverlap_subset
     [AlgebraicGeometry.IsReduced X] [X.IsSeparated]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (M : X.Modules)
-      (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 M)
+      (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M)
       (t : M.sections),
       IsAffineOpen (nonvanishingOpen (X := X.toRingedSpace) M t) ∧
         componentOverlap X ⊆ (nonvanishingOpen (X := X.toRingedSpace) M t : Set X) ∧
         ∀ C : irreducibleComponents (X : Type u),
           ∃ (L : (componentScheme X C).Modules)
             (_ : AlgebraicGeometry.SheafOfModules.IsInvertible
-                  (componentScheme X C).presheaf (componentScheme X C).ringCatSheaf.2 L)
+                  (componentScheme X C).presheaf (componentScheme X C).ringCatSheaf.property L)
             (s : L.sections)
             (_ : (modulePullback (componentι X C).toLRSHom.toShHom).obj M ≅ L),
             AlgebraicGeometry.Scheme.Modules.IsAmple (componentScheme X C) L ∧

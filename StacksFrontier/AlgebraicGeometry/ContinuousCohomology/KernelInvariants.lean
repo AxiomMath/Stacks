@@ -111,7 +111,7 @@ def kernelInvariantsQuotientRepresentation
     Representation R Q (kernelInvariants R π M) :=
   (QuotientGroup.lift (π : Γ →* Q).ker (kernelInvariantsRepresentation R π M) fun g hg ↦ by
       ext x
-      exact x.2 g hg).comp
+      exact x.property g hg).comp
     (QuotientGroup.quotientKerEquivOfSurjective (π : Γ →* Q) hπ).symm.toMonoidHom
 
 /-- The image `π(γ)` acts on the invariants as `γ` does. -/
@@ -216,8 +216,8 @@ def kernelInvariantsFunctor :
     {M M' : Stacks.Injectives.ContinuousModule.{u, v, w} R Γ} (f : M ⟶ M')
     (x : kernelInvariants R π M) :
     (show kernelInvariants R π M' from
-        ((kernelInvariantsFunctor R π hπ).map f).hom.hom.hom.hom x).1 =
-      f.hom.hom.hom.hom x.1 := rfl
+        ((kernelInvariantsFunctor R π hπ).map f).hom.hom.hom.hom x).val =
+      f.hom.hom.hom.hom x.val := rfl
 
 /-- The functor `M ↦ M^G` is additive. -/
 instance kernelInvariantsFunctor_additive : (kernelInvariantsFunctor R π hπ).Additive where

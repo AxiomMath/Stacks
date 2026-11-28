@@ -144,35 +144,35 @@ theorem exists_greatest_weaklyEtale_subalgebra
   let : Nonempty ι := ⟨⟨⊥, hbot⟩⟩
   let : IsDirected ι (· ≤ ·) := by
     refine ⟨fun B₁ B₂ ↦ ?_⟩
-    let f : TensorProduct K (B₁.1) (B₂.1) →ₐ[K] A :=
-      Algebra.TensorProduct.productMap B₁.1.val B₂.1.val
-    have ht : Algebra.WeaklyEtale K (TensorProduct K (B₁.1) (B₂.1)) := by
-      rcases structure_of_weaklyEtale_over_field K B₁.1 B₁.2 with
+    let f : TensorProduct K (B₁.val) (B₂.val) →ₐ[K] A :=
+      Algebra.TensorProduct.productMap B₁.val.val B₂.val.val
+    have ht : Algebra.WeaklyEtale K (TensorProduct K (B₁.val) (B₂.val)) := by
+      rcases structure_of_weaklyEtale_over_field K B₁.val B₁.property with
         ⟨_, _, _, _, _, ht⟩
-      exact ht B₂.1 B₂.2
+      exact ht B₂.val B₂.property
     refine ⟨⟨f.range, weaklyEtale_range ht f⟩, ?_, ?_⟩
     · intro x hx
       change x ∈ f.range
-      rw [← B₁.1.range_val] at hx
+      rw [← B₁.val.range_val] at hx
       rw [Algebra.TensorProduct.productMap_range]
-      exact (le_sup_left : B₁.1.val.range ≤ B₁.1.val.range ⊔ B₂.1.val.range) hx
+      exact (le_sup_left : B₁.val.val.range ≤ B₁.val.val.range ⊔ B₂.val.val.range) hx
     · intro x hx
       change x ∈ f.range
-      rw [← B₂.1.range_val] at hx
+      rw [← B₂.val.range_val] at hx
       rw [Algebra.TensorProduct.productMap_range]
-      exact (le_sup_right : B₂.1.val.range ≤ B₁.1.val.range ⊔ B₂.1.val.range) hx
-  have hdir : Directed (· ≤ ·) (fun i : ι ↦ i.1) := fun i j ↦ directed_of (· ≤ ·) i j
+      exact (le_sup_right : B₂.val.val.range ≤ B₁.val.val.range ⊔ B₂.val.val.range) hx
+  have hdir : Directed (· ≤ ·) (fun i : ι ↦ i.val) := fun i j ↦ directed_of (· ≤ ·) i j
   let F : ι ⥤ CommAlgCat.{v} K :=
-    { obj := fun B ↦ CommAlgCat.of K B.1
+    { obj := fun B ↦ CommAlgCat.of K B.val
       map := fun f ↦ CommAlgCat.ofHom (Subalgebra.inclusion f.le)
       map_id := by intros; ext; rfl
       map_comp := by intros; ext; rfl }
-  let S : Subalgebra K A := ⨆ i : ι, i.1
+  let S : Subalgebra K A := ⨆ i : ι, i.val
   let c : Cocone F :=
     Cocone.mk (CommAlgCat.of K S)
-      { app := fun B ↦ CommAlgCat.ofHom (Subalgebra.inclusion (le_iSup (fun i : ι ↦ i.1) B))
+      { app := fun B ↦ CommAlgCat.ofHom (Subalgebra.inclusion (le_iSup (fun i : ι ↦ i.val) B))
         naturality := by intros; ext; rfl }
-  have hcompat (s : Cocone F) (i j : ι) (h : i.1 ≤ j.1) :
+  have hcompat (s : Cocone F) (i j : ι) (h : i.val ≤ j.val) :
       (s.ι.app i).hom = (s.ι.app j).hom.comp (Subalgebra.inclusion h) := by
     ext x
     have hn := s.ι.naturality (homOfLE h)
@@ -180,44 +180,43 @@ theorem exists_greatest_weaklyEtale_subalgebra
   have hc : IsColimit c := by
     refine IsColimit.mk
       (fun s ↦ CommAlgCat.ofHom <|
-        Subalgebra.iSupLift (fun i : ι ↦ i.1) hdir
+        Subalgebra.iSupLift (fun i : ι ↦ i.val) hdir
           (fun i ↦ (s.ι.app i).hom) (hcompat s) S le_rfl) ?_ ?_
     · intro s i
       exact CommAlgCat.hom_ext <| Subalgebra.iSupLift_comp_inclusion
-        (K := fun i : ι ↦ i.1) (dir := hdir)
+        (K := fun i : ι ↦ i.val) (dir := hdir)
         (hf := hcompat s)
-        (i := i) (h := le_iSup (fun i : ι ↦ i.1) i)
+        (i := i) (h := le_iSup (fun i : ι ↦ i.val) i)
     · intro s m hm
       apply CommAlgCat.hom_ext
       apply AlgHom.ext
       intro x
-      have hx : (x : A) ∈ ⨆ i : ι, i.1 := x.2
+      have hx : (x : A) ∈ ⨆ i : ι, i.val := x.property
       rw [← SetLike.mem_coe,
-        Subalgebra.coe_iSup_of_directed (K := fun i : ι ↦ i.1) hdir] at hx
+        Subalgebra.coe_iSup_of_directed (K := fun i : ι ↦ i.val) hdir] at hx
       obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hx
-      let y : i.1 := ⟨x, hi⟩
+      let y : i.val := ⟨x, hi⟩
       have he := congrArg CommAlgCat.Hom.hom (hm i)
       have hev := DFunLike.congr_fun he y
       change (m.hom x) =
-        Subalgebra.iSupLift (fun i : ι ↦ i.1) hdir (fun i ↦ (s.ι.app i).hom)
+        Subalgebra.iSupLift (fun i : ι ↦ i.val) hdir (fun i ↦ (s.ι.app i).hom)
           (hcompat s) S le_rfl x
-      rw [Subalgebra.iSupLift_of_mem (K := fun i : ι ↦ i.1) (i := i) (hx := hi)]
+      rw [Subalgebra.iSupLift_of_mem (K := fun i : ι ↦ i.val) (i := i) (hx := hi)]
       calc
         m.hom x = m.hom ((c.ι.app i).hom y) := rfl
         _ = (s.ι.app i).hom y := by simpa using hev
   have hS : Algebra.WeaklyEtale K S :=
     (weaklyEtale_of_isLocalization_etale_filteredColimit.{u, v, v} K).2.2
-      ι F c hc (fun B ↦ B.2)
+      ι F c hc (fun B ↦ B.property)
   refine ⟨S, hS, ?_⟩
   intro B hB x hx
   let i : ι := ⟨B, hB⟩
-  exact le_iSup (fun i : ι ↦ i.1) i hx
+  exact le_iSup (fun i : ι ↦ i.val) i hx
 
 end GreatestSubalgebra
 
 section MaximalSubalgebraFunctor
 
-set_option backward.defeqAttrib.useBackward true
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
@@ -337,9 +336,9 @@ private lemma weaklyEtale_of_localizations
     [∀ i, Algebra.WeaklyEtale R (T i)] :
     Algebra.WeaklyEtale R S := by
   classical
-  let idx : Set.range s → ι := fun r ↦ r.2.choose
-  have hidx (r : Set.range s) : s (idx r) = r.1 := r.2.choose_spec
-  have hloc : ∀ r : Set.range s, IsLocalization.Away r.1 (T (idx r)) := fun r =>
+  let idx : Set.range s → ι := fun r ↦ r.property.choose
+  have hidx (r : Set.range s) : s (idx r) = r.val := r.property.choose_spec
+  have hloc : ∀ r : Set.range s, IsLocalization.Away r.val (T (idx r)) := fun r =>
     hidx r ▸ (inferInstance : IsLocalization.Away (s (idx r)) (T (idx r)))
   refine ⟨?_, ?_⟩
   · exact Module.flat_of_isLocalized_span S S (Set.range s) hs
@@ -747,7 +746,7 @@ theorem exists_maximalWeaklyEtaleSubalgebraFunctor
     fun A ↦ reduction_iso K A, fun J _ ↦ preserves_finite_products K J, max_connected K⟩
   · intro A S hS
     let f : S →ₐ[K] maxSubalgebra K A :=
-      S.val.codRestrict _ (fun x ↦ le_maxSubalgebra K A S hS x.2)
+      S.val.codRestrict _ (fun x ↦ le_maxSubalgebra K A S hS x.property)
     refine ⟨CommAlgCat.ofHom f, ?_⟩
     apply CommAlgCat.hom_ext
     apply AlgHom.ext
@@ -760,7 +759,7 @@ theorem exists_maximalWeaklyEtaleSubalgebraFunctor
     · rintro ⟨b, rfl⟩
       exact ⟨⟨_, map_mem_maxSubalgebra K A' A f b⟩, rfl⟩
     · rintro ⟨b, hb⟩
-      exact ⟨⟨x, (mem_maxSubalgebra_iff_of_injective K A' A f hf x).mpr (hb ▸ b.2)⟩, rfl⟩
+      exact ⟨⟨x, (mem_maxSubalgebra_iff_of_injective K A' A f hf x).mpr (hb ▸ b.property)⟩, rfl⟩
 
 end MaximalSubalgebraFunctor
 
@@ -942,8 +941,6 @@ private lemma isIdempotentElem_mem_range_tensorProduct_of_isGalois_infinite
   rw [tensorProduct_map_val_comm, hy]
   exact hz
 
-set_option backward.isDefEq.respectTransparency false in
--- Nested tensor products with restricted scalars require additional instance-search reduction.
 private lemma isIdempotentElem_mem_range_tensorProduct_of_isAlgClosed
     {K L A : Type*} [Field K] [Field L] [CommRing A] [Algebra K L] [Algebra K A]
     [IsAlgClosed L] (B : Subalgebra K A)

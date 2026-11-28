@@ -153,9 +153,9 @@ theorem maximalFlatOpen_eq_preimage_of_isPullback {X' X Y' Y : (BigFppfOver B S 
 which the morphism is flat. -/
 theorem isGreatest_maximalFlatOpen {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y) :
-    IsGreatest {V : {V : Subfunctor X // IsOpenSubspace B S hS V} | IsFlat B S hS (V.1.ι ≫ f)}
+    IsGreatest {V : {V : Subfunctor X // IsOpenSubspace B S hS V} | IsFlat B S hS (V.val.ι ≫ f)}
       ⟨maximalFlatOpen B S hS f, isOpenSubspace_maximalFlatOpen B S hS hX hY f⟩ :=
-  ⟨isFlat_maximalFlatOpen B S hS hX hY f, fun V hV => le_maximalFlatOpen B S hS f V.2 hV⟩
+  ⟨isFlat_maximalFlatOpen B S hS hX hY f, fun V hV => le_maximalFlatOpen B S hS f V.property hV⟩
 
 end AlgebraicGeometry.Space
 

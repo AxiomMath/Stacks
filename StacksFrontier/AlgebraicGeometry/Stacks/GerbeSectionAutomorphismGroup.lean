@@ -4,6 +4,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.Stabilizer.Trivi
 public import StacksFrontier.AlgebraicGeometry.Stacks.GerbeSectionIsomProjection
 public import StacksFrontier.AlgebraicGeometry.Stacks.GerbeSectionQuotientPresentation
 public import StacksFrontier.AlgebraicGeometry.Stacks.RelativeAutomorphismGroupAlgebraicSpace
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The automorphism group of a section is the stabilizer of its self-intersection groupoid
@@ -102,7 +103,7 @@ automorphism of `x(z)` in the fibre of `𝒳`. -/
 def relativeAutomorphismToIsomSection (W : (BigFppfOver B S hS)ᵒᵖ)
     (s : (relativeAutomorphismTotalPresheaf B S hS Z hZ π x).obj W) :
     isomSection B S hS Z hZ x x W :=
-  ⟨s.1, ⟨⟨s.2.1.1, s.2.1.2⟩, isIso_fiberHom B S hS 𝒳 _⟩⟩
+  ⟨s.1, ⟨⟨s.2.val.val, s.2.val.property⟩, isIso_fiberHom B S hS 𝒳 _⟩⟩
 
 /-- **The comparison `Isom_{𝒳/𝒰}(x, x) ⟶ Isom_𝒳(x, x)`**, the identity on sections. It is
 natural because the restriction of a relative automorphism and the restriction of an
@@ -115,8 +116,8 @@ noncomputable def relativeAutomorphismToIsomSpace :
     obtain ⟨z, φ⟩ := s
     refine congrArg (fun ψ => (⟨Z.map g z, ⟨ψ, isIso_fiberHom B S hS 𝒳 ψ⟩⟩ :
       isomSection B S hS Z hZ x x W')) ?_
-    exact pointRestrict_uniq B S hS Z hZ x x g z (Z.map g z) rfl ⟨φ.1.1, φ.1.2⟩ _
-      (VertHom.restrict_fac 𝒳.val.isFiberedInGroupoids x.hom.hom.w x.hom.hom.w _ φ.1)
+    exact pointRestrict_uniq B S hS Z hZ x x g z (Z.map g z) rfl ⟨φ.val.val, φ.val.property⟩ _
+      (VertHom.restrict_fac 𝒳.val.isFiberedInGroupoids x.hom.hom.w x.hom.hom.w _ φ.val)
 
 /-- The comparison is over `Z`. -/
 theorem relativeAutomorphismToIsomSpace_comp_proj :
@@ -132,8 +133,9 @@ theorem isIso_relativeAutomorphismToIsomSpace :
   have (V : (BigFppfOver B S hS)ᵒᵖ) :
       IsIso ((relativeAutomorphismToIsomSpace B S hS Z hZ π x).app V) := by
     refine (isIso_iff_bijective _).2 (Function.bijective_iff_has_inverse.2
-      ⟨fun t => ⟨t.1, ⟨⟨t.2.1.1, t.2.1.2⟩,
-        map_eq_id_of_isHomLift_id_algebraicSpaceStack B S hS Z hZ π x t.2.1.1 t.2.1.2⟩⟩,
+      ⟨fun t => ⟨t.1, ⟨⟨t.2.val.val, t.2.val.property⟩,
+        map_eq_id_of_isHomLift_id_algebraicSpaceStack B S hS Z hZ π x t.2.val.val
+          t.2.val.property⟩⟩,
         fun _ => rfl, fun _ => rfl⟩)
   exact NatIso.isIso_of_isIso_app _
 
@@ -280,7 +282,7 @@ theorem isAlgebraicSpace_sectionStabilizer :
 groupoid composition (`AlgebraicGeometry.GroupoidInAlgebraicSpaces.stabilizer_mul_comp_arrow`). -/
 noncomputable instance instGrpObjSectionStabilizer :
     GrpObj (sectionStabilizer B S hS Z hZ x eR) :=
-  (GroupoidInAlgebraicSpaces.stabilizerGroupStructure _).1
+  (GroupoidInAlgebraicSpaces.stabilizerGroupStructure _).val
 
 /-- **`Isom_𝒳(x, x)` is the stabilizer of the self-intersection groupoid, as an object over `Z`**:
 the comparison `φ ↦ (z, z, φ)` is an isomorphism onto the arrow space, which for a section is the
@@ -426,7 +428,7 @@ theorem relativeAutomorphismStabilizerIso_mul
           (algebraicSpaceStackTautologicalPresentation.{u, w} B S hS Z hZ)))
       (op V) _ _ h).trans ?_)
     exact compositionLaw_isomSpaceToRelationSpace B S hS Z hZ x eR V z
-      ⟨p₂.1.1, p₂.1.2⟩ ⟨p₁.1.1, p₁.1.2⟩ _
+      ⟨p₂.val.val, p₂.val.property⟩ ⟨p₁.val.val, p₁.val.property⟩ _
   apply Over.OverMorphism.ext
   refine (Iso.cancel_iso_hom_right _ _ (GroupoidInAlgebraicSpaces.stabilizerArrowIso 𝒢 hst)).1 ?_
   change ((a * b) ≫ Φ.hom).left ≫ GroupoidInAlgebraicSpaces.stabilizerArrow 𝒢 =

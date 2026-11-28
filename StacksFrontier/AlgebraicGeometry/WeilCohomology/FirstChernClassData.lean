@@ -184,7 +184,7 @@ def twistPow (X : (SmoothProjectiveScheme k).FullSubcategory) (x : tateTwist F �
 def cupConv (X : (SmoothProjectiveScheme k).FullSubcategory)
     (a b : ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n) : ∀ n : ℕ, tateTwist F 𝔇.tate (𝔇.H X) n :=
   fun n => ∑ i : Fin (n + 1), tateCup 𝔇.finrank_tate (𝔇.cup X) (i : ℕ) (n - i : ℕ) n
-    (by have := i.2; omega) (a i) (b (n - i))
+    (by have := i.isLt; omega) (a i) (b (n - i))
 
 /-- **The unit of `∏_{i ≥ 0} H^*(X)(i)`**, `1 ∈ H^0(X)(0)`. -/
 def oneConv (X : (SmoothProjectiveScheme k).FullSubcategory) :
@@ -210,7 +210,7 @@ def PullbackAxiom : Prop :=
   ∀ {X Y : (SmoothProjectiveScheme k).FullSubcategory} (f : X ⟶ Y)
     (L : ((toScheme k).obj Y).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj Y).presheaf
-      ((toScheme k).obj Y).ringCatSheaf.2 L),
+      ((toScheme k).obj Y).ringCatSheaf.property L),
     𝔇.pullTw f 1 (𝔇.c₁ Y (picardClassOf _ L hL)) =
       𝔇.c₁ X (picardClassOf _ ((Scheme.Modules.pullback ((toScheme k).map f)).obj L)
         (isInvertible_pullback_obj _ L hL))

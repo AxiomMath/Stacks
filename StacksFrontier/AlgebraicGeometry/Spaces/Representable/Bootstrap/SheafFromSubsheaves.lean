@@ -104,7 +104,7 @@ site's size cutoff. -/
 private noncomputable def openSubscheme
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppfOver B S hS)
     (V : ((BigFppfOver.toScheme B S hS).obj U).Opens) : B.Schemes :=
-  ⟨V.toScheme, (Scheme.size_coe_opens_le _ V).trans_lt U.left.2⟩
+  ⟨V.toScheme, (Scheme.size_coe_opens_le _ V).trans_lt U.left.property⟩
 
 /-- The object of the big fppf site over `S` given by an open subscheme of an object `U`, with
 the structure morphism obtained by composing with that of `U`. -/
@@ -137,15 +137,15 @@ private theorem surjective_lift_of_range_eq
     (hRange : Set.range f = Set.range (Scheme.Opens.ι W)) :
     Surjective (IsOpenImmersion.lift (Scheme.Opens.ι W) f hRange.le) := by
   refine ⟨fun y ↦ ?_⟩
-  have hy : y.1 ∈ Set.range f := by
+  have hy : y.val ∈ Set.range f := by
     rw [hRange]
-    simpa using y.2
+    simpa using y.property
   obtain ⟨z, hz⟩ := Set.mem_range.mp hy
   refine ⟨z, Subtype.ext ?_⟩
-  calc (IsOpenImmersion.lift (Scheme.Opens.ι W) f hRange.le z).1 =
+  calc (IsOpenImmersion.lift (Scheme.Opens.ι W) f hRange.le z).val =
       (Scheme.Opens.ι W) (IsOpenImmersion.lift (Scheme.Opens.ι W) f hRange.le z) := rfl
     _ = f z := by rw [← Scheme.Hom.comp_apply, IsOpenImmersion.lift_fac]
-    _ = y.1 := hz
+    _ = y.val := hz
 
 /-- The factorization of a morphism of the big fppf site over `S` through an open subobject of
 its target containing its image. -/
@@ -223,7 +223,7 @@ private noncomputable def boundedOpenCover
     (B : BigFppfSite.{u}) (T : B.Schemes) (O : (B.inclusion.obj T).OpenCover.{u + 1}) :
     PreZeroHypercover.{u + 1} T where
   I₀ := O.I₀
-  X i := ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T.2⟩
+  X i := ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T.property⟩
   f i := ObjectProperty.homMk (O.f i)
 
 /-- An open cover of the underlying scheme of an object `U` of the big fppf site over `S`
@@ -466,7 +466,7 @@ private theorem exists_local_iSup_section
   intro V f hf
   simp only [Presheaf.imageSieve_apply] at hf
   obtain ⟨y, hy⟩ := hf
-  have hmem : (iSup G).ι.app (op V) y ∈ (iSup G).obj (op V) := by simpa using y.2
+  have hmem : (iSup G).ι.app (op V) y ∈ (iSup G).obj (op V) := by simpa using y.property
   rw [Subfunctor.iSup_obj] at hmem
   obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hmem
   exact ⟨i, ⟨(iSup G).ι.app (op V) y, hi⟩, hy⟩

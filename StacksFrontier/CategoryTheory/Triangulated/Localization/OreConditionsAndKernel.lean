@@ -204,8 +204,6 @@ section
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 
 /-!

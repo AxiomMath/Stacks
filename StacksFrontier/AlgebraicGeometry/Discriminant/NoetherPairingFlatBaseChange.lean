@@ -97,9 +97,9 @@ def diagonalAnnihilatorFlatBaseChange
     [Algebra A B] [Algebra A A₁]
     [Algebra.FiniteType A B] [Module.Flat A A₁] :
     (diagonalAnnihilator A B) → (diagonalAnnihilator A₁ (A₁ ⊗[A] B)) :=
-  fun j ↦ ⟨envelopingBaseChange A B A₁ j.1, by
+  fun j ↦ ⟨envelopingBaseChange A B A₁ j.val, by
     rw [← map_diagonalAnnihilator_eq A B A₁]
-    exact Ideal.mem_map_of_mem _ j.2⟩
+    exact Ideal.mem_map_of_mem _ j.property⟩
 
 /-- **Stacks Project, Tag 0BVR (flat base change).** The canonical pairing
 between the relative dualizing module and the diagonal annihilator commutes
@@ -138,7 +138,7 @@ theorem noetherPairing_baseChange
       exact ⟨z, rfl⟩)
   have hφJ : Function.Surjective φJ := by
     intro j₀
-    obtain ⟨z, hz⟩ := (show j₀.1 ∈ LinearMap.range φ from hRange ▸ j₀.2)
+    obtain ⟨z, hz⟩ := (show j₀.val ∈ LinearMap.range φ from hRange ▸ j₀.property)
     exact ⟨z, Subtype.ext hz⟩
   have hcompat (c : F.middle) :
       algebraMap (A₁ ⊗[A] F.middle) (A₁ ⊗[A] B) ((1 : A₁) ⊗ₜ[A] c) =
@@ -166,7 +166,7 @@ theorem noetherPairing_baseChange
             let jc₁ := diagonalAnnihilatorFlatBaseChange A F.middle A₁ jc
             let jb := φJ (y ⊗ₜ[F.middle] jc)
             let jb₁ := diagonalAnnihilatorFlatBaseChange A B A₁ jb
-            have hjb₁ : jb₁.1 =
+            have hjb₁ : jb₁.val =
                 diagonalAnnihilatorBaseChange A₁ (A₁ ⊗[A] F.middle) (A₁ ⊗[A] B)
                   (((1 : A₁) ⊗ₜ[A] y) ⊗ₜ[A₁ ⊗[A] F.middle] jc₁) := by
               change envelopingBaseChange A B A₁
@@ -177,14 +177,14 @@ theorem noetherPairing_baseChange
               simp [jc₁, diagonalAnnihilatorFlatBaseChange,
                 ← Algebra.TensorProduct.one_def]
             have hsrc : noetherPairing F (dualizingModule.tmul F f b) jb =
-                b * y * algebraMap F.middle B (tensorContract A F.middle f jc.1) := by
+                b * y * algebraMap F.middle B (tensorContract A F.middle f jc.val) := by
               apply noetherPairing_apply_of_eq_baseChange F f b y jc jb
               rfl
             have hcontract' :
-                tensorContract A₁ (A₁ ⊗[A] F.middle) (f.baseChange A₁) jc₁.1 =
+                tensorContract A₁ (A₁ ⊗[A] F.middle) (f.baseChange A₁) jc₁.val =
                   Algebra.TensorProduct.includeRight
-                    (tensorContract A F.middle f jc.1) :=
-              tensorContract_envelopingBaseChange A F.middle A₁ f jc.1
+                    (tensorContract A F.middle f jc.val) :=
+              tensorContract_envelopingBaseChange A F.middle A₁ f jc.val
             have htarget := noetherPairing_apply_of_eq_baseChange F₁
               (f.baseChange A₁) ((1 : A₁) ⊗ₜ[A] b) ((1 : A₁) ⊗ₜ[A] y) jc₁ jb₁ hjb₁
             calc
@@ -195,12 +195,12 @@ theorem noetherPairing_baseChange
                       rw [dualizingModule.baseChange_tmul]
               _ = ((1 : A₁) ⊗ₜ[A] b) * ((1 : A₁) ⊗ₜ[A] y) *
                     algebraMap (A₁ ⊗[A] F.middle) (A₁ ⊗[A] B)
-                      (tensorContract A₁ (A₁ ⊗[A] F.middle) (f.baseChange A₁) jc₁.1) := htarget
+                      (tensorContract A₁ (A₁ ⊗[A] F.middle) (f.baseChange A₁) jc₁.val) := htarget
               _ = algebraMap B (A₁ ⊗[A] B)
                     (noetherPairing F (dualizingModule.tmul F f b) jb) := by
                       rw [hcontract', hsrc, Algebra.TensorProduct.includeRight_apply, hcompat,
                         hinc b, hinc y,
-                        hinc (algebraMap F.middle B (tensorContract A F.middle f jc.1))]
+                        hinc (algebraMap F.middle B (tensorContract A F.middle f jc.val))]
                       simp only [map_mul]
         | add z₁ z₂ h₁ h₂ =>
             simp only [map_add, hdiag, h₁, h₂]

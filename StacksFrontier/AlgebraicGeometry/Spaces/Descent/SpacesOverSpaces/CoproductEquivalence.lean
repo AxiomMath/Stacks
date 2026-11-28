@@ -9,6 +9,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.CoproductPullback
 public import StacksFrontier.AlgebraicGeometry.Spaces.Descent.SpacesOverSpaces.DescentTransport
 public import StacksFrontier.AlgebraicGeometry.Spaces.Descent.SpacesOverSpaces.Products
 public import StacksFrontier.AlgebraicGeometry.Spaces.Glueing.SheafCoproduct
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Descent data for a family as descent data for its coproduct
@@ -418,10 +419,11 @@ public def pullbackCofanIsColimit
       simpa only [yonedaEquiv_comp, α, β, Equiv.apply_symm_apply] using heq
   let desc (W : Sheaf J (Type u)) (k : ∀ i, H i ⟶ W) :=
     sheafFamilyDesc p k hl (compat W k)
-  refine Cofan.IsColimit.mk _ (fun s => (desc s.pt s.inj).1) (fun s => (desc s.pt s.inj).2) ?_
+  refine Cofan.IsColimit.mk _ (fun s => (desc s.pt s.inj).val)
+    (fun s => (desc s.pt s.inj).property) ?_
   intro s m hm
   refine hom_ext_of_locally_surjective p hl fun i => ?_
-  rw [(desc s.pt s.inj).2 i]
+  rw [(desc s.pt s.inj).property i]
   exact hm i)
 
 private lemma sheafCofan_universal

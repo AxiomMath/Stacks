@@ -182,7 +182,7 @@ noncomputable def presentationStabilizerProjectionAlgebraicStacks :
     presentationStabilizerAlgebraicStack B S hS P ⟶ presentationObjectAlgebraicStack B S hS P :=
   Bicategory.InducedBicategory.mkHom
     (associatedMap B S hS
-      (GroupoidInAlgebraicSpaces.inertiaForgetful P.groupoid).objectsMap.hom).1
+      (GroupoidInAlgebraicSpaces.inertiaForgetful P.groupoid).objectsMap.hom).val
 
 /-- The 1-morphism `𝒮_G ⟶ ℐ_𝒳`: the universe lift
 `𝒮_G ⟶ 𝒮_G'`, followed by the left arrow `𝒮_G' ⟶ ℐ_{[U/R]}` of the diagram of Stacks 06PC — the

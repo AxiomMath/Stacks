@@ -108,7 +108,7 @@ the same object, but a composite written with the second spelling is not type-co
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.SheafOfModules.Tensor (sheafTensor)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap multiplicationMap)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
@@ -117,8 +117,8 @@ universe v u v' u' w vS uS wS vS' uS' wS' vA uA
 
 namespace Deformation.ToposThickening
 
-variable {X : RingedTopos.{v, u, w}} {X' : RingedTopos.{v', u', w}}
-  {S : RingedTopos.{vS, uS, wS}} {S' : RingedTopos.{vS', uS', wS'}}
+variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
+  {S : RingedSite.{uS, vS, wS}} {S' : RingedSite.{uS', vS', wS'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [X'.J.HasSheafCompose (forget RingCat.{w})]
   [S.J.HasSheafCompose (forget RingCat.{wS})] [S'.J.HasSheafCompose (forget RingCat.{wS'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -577,7 +577,7 @@ noncomputable def multiplicationToIdealProduct :
         ((SheafOfModules.restrictScalars (ringMap i.fSharp)).obj hi.I) ⟶
       (idealProductSubmodule hi F').toSheafOfModules :=
   (KernelFork.IsLimit.lift' hqex.fIsKernel (multiplicationMap i.fSharp hi.I F' hi.incl)
-    (multiplicationMap_comp_eq_zero_of_idealProduct i hi F F' q hq)).1
+    (multiplicationMap_comp_eq_zero_of_idealProduct i hi F F' q hq)).val
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})]
   [X'.J.HasSheafCompose (forget AddCommGrpCat.{w})] in
@@ -586,7 +586,7 @@ theorem multiplicationToIdealProduct_comp_ι :
     multiplicationToIdealProduct i hi F F' q hq hqex ≫ (idealProductSubmodule hi F').ι =
       multiplicationMap i.fSharp hi.I F' hi.incl :=
   (KernelFork.IsLimit.lift' hqex.fIsKernel (multiplicationMap i.fSharp hi.I F' hi.incl)
-    (multiplicationMap_comp_eq_zero_of_idealProduct i hi F F' q hq)).2
+    (multiplicationMap_comp_eq_zero_of_idealProduct i hi F F' q hq)).property
 
 omit [X.J.HasSheafCompose (forget AddCommGrpCat.{w})] in
 /-- **The multiplication map is surjective onto the ideal product `I·ℱ'`.**
@@ -890,12 +890,12 @@ theorem restrictScalars_idealProductSubmodule_comp_eq_zero
         (idealProductSubmodule hi F').ι ≫ k = 0 := by
   refine SheafOfModules.hom_ext (PresheafOfModules.hom_ext fun U ↦
     ModuleCat.hom_ext (LinearMap.ext fun m ↦ ?_))
-  have hm : (m.1 : F'.val.obj U) ∈
+  have hm : (m.val : F'.val.obj U) ∈
       (Stacks.SheafOfModules.sectionsProductSubmodule
         (Stacks.SheafOfModules.unitImageSections (pullbackBaseIdealUnit t f' ht)
           (pullbackBaseIdealToStructure t f' ht)) F').obj U := by
     rw [← idealProductSubmodule_eq_sectionsProductSubmodule i t f f' hi ht comm F' hstrict]
-    exact m.2
+    exact m.property
   refine Stacks.SheafOfModules.apply_eq_zero_of_mem_sectionsProductSubmodule
     (fun U a b ↦ ?_) _
     (fun {U V} h {a} ha ↦ unitImageSections_restrict t f' ht h ha) k
@@ -1688,7 +1688,7 @@ theorem epi_canonicalFirstFactor :
         ((inv (tensorAnnihilatorSubmodule i t f f' hi comm F g).ι).val.app U z) = z :=
       congrArg (fun φ ↦ φ.val.app U z)
         (IsIso.inv_hom_id (tensorAnnihilatorSubmodule i t f f' hi comm F g).ι)
-    exact hz ▸ ((inv (tensorAnnihilatorSubmodule i t f f' hi comm F g).ι).val.app U z).2
+    exact hz ▸ ((inv (tensorAnnihilatorSubmodule i t f f' hi comm F g).ι).val.app U z).property
   -- therefore the reduction comparison composed with `g` is zero, and it is an epimorphism
   have hcomp : reductionTensorMap (inverseImageReducedStructureMap i t f f' comm) hi.I
       (reducedBaseModule i t f f' comm F) F (𝟙 _) ≫ g = 0 := by

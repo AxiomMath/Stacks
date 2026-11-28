@@ -265,12 +265,12 @@ theorem isIntegralSpace (D : NormalizationData B S hS F) (hF : IsAlgebraicSpace 
   have hdec := hint.isDecentSpace B S hS F
   have hNdec : IsDecentSpace B S hS D.space := D.isDecentSpace hF hdec
   refine ⟨hasEtaleLocalProperty_isReduced_of_isNormal B S hS D.space (D.isNormal hF), hNdec, ?_⟩
-  have hsoberF := stacksSober_points_of_isDecentSpace B S hS hF hdec
-  have : QuasiSober (points B S hS F) := (stacksSober_iff_t0_and_quasiSober.mp hsoberF).2
-  have : T0Space (points B S hS F) := (stacksSober_iff_t0_and_quasiSober.mp hsoberF).1
-  have hsoberN := stacksSober_points_of_isDecentSpace B S hS D.isAlgebraicSpace hNdec
-  have : QuasiSober (points B S hS D.space) := (stacksSober_iff_t0_and_quasiSober.mp hsoberN).2
-  have : T0Space (points B S hS D.space) := (stacksSober_iff_t0_and_quasiSober.mp hsoberN).1
+  have hsoberF := t0Space_and_quasiSober_points_of_isDecentSpace B S hS hF hdec
+  have : QuasiSober (points B S hS F) := hsoberF.2
+  have : T0Space (points B S hS F) := hsoberF.1
+  have hsoberN := t0Space_and_quasiSober_points_of_isDecentSpace B S hS D.isAlgebraicSpace hNdec
+  have : QuasiSober (points B S hS D.space) := hsoberN.2
+  have : T0Space (points B S hS D.space) := hsoberN.1
   have : IrreducibleSpace (points B S hS F) := hint.2.2
   have hbij := D.bijOn_genericPoints_hom hF hdec
   have hFeq : genericPoints (points B S hS F) = {genericPoint (points B S hS F)} :=

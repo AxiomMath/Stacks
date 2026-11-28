@@ -148,7 +148,7 @@ private theorem isSeparated_and_universallyClosed_normalizedBlowUp {X : Scheme.{
   have hfg : ∀ U : X.affineOpens,
       ((Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)).ideal U).FG := by
     intro U
-    have : IsNoetherianRing Γ(X, U.1) := IsLocallyNoetherian.component_noetherian U
+    have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
     exact IsNoetherian.noetherian _
   let I := Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X)
   let hfin := Stacks.Blowup.finite_irreducibleComponents_blowUp I hX

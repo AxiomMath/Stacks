@@ -67,11 +67,11 @@ theorem Algebra.EssFiniteType.exists_finiteType_isLocalization_atPrime (A : Type
     exact hc (Ideal.mem_comap.mpr ((mem_maximalIdeal _).mpr h))
   · obtain ⟨⟨y, t⟩, h⟩ := IsLocalization.surj (Algebra.EssFiniteType.submonoid A B) b
     obtain ⟨y', hy'⟩ := hf y
-    obtain ⟨t', ht'⟩ := hf t.1
+    obtain ⟨t', ht'⟩ := hf t.val
     refine ⟨⟨Ideal.Quotient.mk _ y', ⟨Ideal.Quotient.mk _ t', fun hm => ?_⟩⟩, ?_⟩
     · have hm' : algebraMap _ B (Ideal.Quotient.mk (RingHom.ker ψ) t') ∈ maximalIdeal B := hm
       rw [hψ', hmk, ht'] at hm'
-      exact (mem_maximalIdeal _).mp hm' t.2
+      exact (mem_maximalIdeal _).mp hm' t.property
     · change b * ψ' (Ideal.Quotient.mk _ t') = ψ' (Ideal.Quotient.mk _ y')
       rwa [hmk, hmk, ht', hy']
   · exact ⟨1, by rw [Ideal.kerLiftAlg_injective ψ h]⟩

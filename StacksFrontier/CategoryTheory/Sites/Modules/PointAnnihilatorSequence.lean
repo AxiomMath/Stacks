@@ -27,6 +27,8 @@ presenting the annihilator of `xⁿ`, and the maps between two consecutive such 
 * `Stacks.PointRingedSite.annihilatorShortComplex_shortExact`: the sequence is short exact.
 -/
 
+attribute [local instance] Stacks.PointRingedSite.ev_faithful
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
@@ -117,7 +119,7 @@ theorem annihilatorβ_comp_ι :
 
 /-- On the sections over the point, `annihilatorβ` sends `s` to `xⁿ s`. -/
 theorem annihilatorβ_app_val (s : A) :
-    unitToA ((annihilatorβ x n).val.app (op (pt A)) s).1 = x ^ n * unitToA s :=
+    unitToA ((annihilatorβ x n).val.app (op (pt A)) s).val = x ^ n * unitToA s :=
   app_pt_congr (annihilatorβ_comp_ι x n) s
 
 /-- The projection `𝒪 ⟶ 𝒪/ℐⁿ` is surjective on the sections over the point. -/
@@ -197,7 +199,7 @@ def annihilatorShortComplexMap (e' : A) (h1' : e' * x ^ (n + 1) = 0) (he : x * e
     symm
     rw [← cancel_epi (Stacks.Sites.adicQuotientModuleπ (X := site A) (idealX A x) (n + 1)),
       ← Category.assoc, adicQuotientModuleπ_comp_annihilatorα, ← Category.assoc,
-      Stacks.Sites.adicQuotientModuleπ_comp_adicQuotientModuleMap,
+      Stacks.Sites.adicQuotientModuleπ_comp_adicQuotientModuleMap (X := site A),
       adicQuotientModuleπ_comp_annihilatorα]
     refine hom_ext_pt fun s => ?_
     change x * (e' * unitToA s) = e * unitToA s
@@ -223,7 +225,7 @@ theorem not_isZero_adicQuotientModule_one (hx : (1 : A) ∉ Ideal.span {x}) :
   have : Epi ((ev A).map (Stacks.Sites.idealPow (idealX A x) 1).ι) := inferInstance
   obtain ⟨b', hb1⟩ := (ModuleCat.epi_iff_surjective _).1 this (1 : A)
   have hmem : (1 : (site A).O.obj.obj (op (pt A))) ∈
-      (Stacks.Sites.idealPow (idealX A x) 1).obj (op (pt A)) := hb1 ▸ b'.2
+      (Stacks.Sites.idealPow (idealX A x) 1).obj (op (pt A)) := hb1 ▸ b'.property
   have hb' := (mem_idealPow_iff A x 1 1).1 hmem
   rw [pow_one] at hb'
   exact hx hb'

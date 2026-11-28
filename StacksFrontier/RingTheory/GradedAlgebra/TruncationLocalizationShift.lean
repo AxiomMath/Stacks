@@ -161,7 +161,7 @@ theorem map_locPiece_eq_iSup_awayPieceInt (hf : f ∈ 𝒜 d) (hd : 0 < d) (m' :
       exact zero_mem _
     · refine AddSubgroup.mem_iSup_of_mem ((j : ℤ) - k * d) ?_
       refine AddSubgroup.mem_iSup_of_mem (by omega) ?_
-      exact ⟨k, j, _, by ring, (DirectSum.decompose 𝒜 c j).2, rfl⟩
+      exact ⟨k, j, _, by ring, (DirectSum.decompose 𝒜 c j).property, rfl⟩
   · rintro _ ⟨k, n, a, hn, ha, rfl⟩
     obtain ⟨K, N, hN⟩ := exists_natCast_eq_add_mul hd m'
     -- the numerator `f ^ (K + k) * a` has degree `(K + k) d + n ≥ m' + (K + k) d`

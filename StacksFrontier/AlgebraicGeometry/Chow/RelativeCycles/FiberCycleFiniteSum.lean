@@ -223,7 +223,7 @@ theorem exists_finset_fiberCycle_eq_sum_fiberCycleSingle [QuasiCompact f]
     ∃ (A : Finset (f.fiber s))
       (hA : ∀ x ∈ A, relativeDimension (fieldChowSituation (S.residueField s)).dimensionFunction
         (f.fiberToSpecResidueField s) x = (r : ℤ)) (n : f.fiber s → ℤ),
-      c = ∑ x ∈ A.attach, n x.1 • fiberCycleSingle f s r x.1 (hA x.1 x.2) := by
+      c = ∑ x ∈ A.attach, n x.val • fiberCycleSingle f s r x.val (hA x.val x.property) := by
   classical
   have hmem {x} := apply_ne_zero_of_mem_toFinset_support f s r c (x := x)
   refine ⟨(finite_support_fiberCycle f s r c).toFinset,
@@ -232,7 +232,7 @@ theorem exists_finset_fiberCycle_eq_sum_fiberCycleSingle [QuasiCompact f]
   refine (fiberCycle_eq_sum_fiberCycleComponent f s r c).trans ?_
   rw [← Finset.sum_attach]
   refine Finset.sum_congr rfl fun x _ ↦ ?_
-  rw [fiberCycleComponent_of_apply_ne_zero f s r c (hmem x.2)]
+  rw [fiberCycleComponent_of_apply_ne_zero f s r c (hmem x.property)]
 
 end Stacks.Chow
 

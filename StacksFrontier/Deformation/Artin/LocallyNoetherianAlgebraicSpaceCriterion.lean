@@ -234,12 +234,12 @@ private theorem openVersality_of_comp [IsLocallyNoetherian S] (q' : X' ⥤ Over 
     (h : ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : X) (hx : (Φ ⋙ q').obj x = U) (u₀ : U.left), IsFiniteTypePoint u₀ →
         IsVersalAt U (Φ ⋙ q') u₀ x hx →
-        ∃ V : U.left.Opens, u₀ ∈ V.1 ∧ ∀ (u : U.left), u ∈ V.1 → IsFiniteTypePoint u →
+        ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧ ∀ (u : U.left), u ∈ V.carrier → IsFiniteTypePoint u →
           IsVersalAt U (Φ ⋙ q') u x hx) :
     ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : X') (hx : q'.obj x = U) (u₀ : U.left), IsFiniteTypePoint u₀ →
         IsVersalAt U q' u₀ x hx →
-        ∃ V : U.left.Opens, u₀ ∈ V.1 ∧ ∀ (u : U.left), u ∈ V.1 → IsFiniteTypePoint u →
+        ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧ ∀ (u : U.left), u ∈ V.carrier → IsFiniteTypePoint u →
           IsVersalAt U q' u x hx := by
   intro U hU x hx u₀ hu₀ hv
   obtain ⟨y, rfl⟩ := hsurj x (by
@@ -291,11 +291,11 @@ theorem nonempty_fiber_equivalence_of_surjective (r : 𝓓' ⥤ C) (A : C) :
     Nonempty ((Ψ ⋙ r).Fiber A ≌ r.Fiber A) := by
   let G := fiberFunctorOfComp Ψ (q := r) A
   have : G.EssSurj := ⟨fun z => by
-    obtain ⟨d, hd⟩ := hsurj z.1
+    obtain ⟨d, hd⟩ := hsurj z.val
     have hA : (Ψ ⋙ r).obj d = A := by
       change r.obj (Ψ.obj d) = A
       rw [hd]
-      exact z.2
+      exact z.property
     exact ⟨⟨d, hA⟩, ⟨eqToIso (Subtype.ext hd)⟩⟩⟩
   have : G.IsEquivalence := { }
   exact ⟨G.asEquivalence⟩
@@ -566,12 +566,14 @@ abbrev bigElementsToOver (F' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type w) : F'.Eleme
 Noetherian site and of a functor `F'` on the big fppf site restricting to it along `e`. -/
 def elementsComparison : F.Elementsᵒᵖ ⥤ F'.Elementsᵒᵖ :=
   (show F.Elements ⥤ F'.Elements from
-    { obj := fun x => F'.elementsMk (op ((LocallyNoetherianOver.toBigFppfOver B S hS).obj x.1.unop))
-        (e.inv.app x.1 x.2)
-      map := fun {x y} f => ⟨(LocallyNoetherianOver.toBigFppfOver B S hS).op.map f.1, by
-        change ((LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ F').map f.1 (e.inv.app x.1 x.2) =
-          e.inv.app y.1 y.2
-        rw [← NatTrans.naturality_apply, f.2]⟩
+    { obj := fun x =>
+        F'.elementsMk (op ((LocallyNoetherianOver.toBigFppfOver B S hS).obj x.obj.unop))
+          (e.inv.app x.obj x.val)
+      map := fun {x y} f => ⟨(LocallyNoetherianOver.toBigFppfOver B S hS).op.map f.hom, by
+        change ((LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ F').map f.hom
+            (e.inv.app x.obj x.val) =
+          e.inv.app y.obj y.val
+        rw [← NatTrans.naturality_apply, f.map_val]⟩
       map_id := fun x => rfl
       map_comp := fun f g => rfl }).op
 
@@ -587,7 +589,7 @@ instance : (elementsComparison e).Faithful :=
     apply Functor.Elements.hom_ext
     apply Quiver.Hom.unop_inj
     apply (LocallyNoetherianOver.toBigFppfOver B S hS).map_injective
-    exact congrArg (fun k => k.unop.1.unop) h⟩
+    exact congrArg (fun k => k.unop.hom.unop) h⟩
 
 /-- The comparison `elementsComparison e` is full. -/
 instance : (elementsComparison e).Full :=
@@ -596,17 +598,17 @@ instance : (elementsComparison e).Full :=
     obtain ⟨@⟨⟨Y₀⟩, y₀⟩⟩ := y
     have hinj : ∀ Z, Function.Injective (e.inv.app Z) := fun Z =>
       ((isIso_iff_bijective (e.inv.app Z)).1 inferInstance).1
-    obtain ⟨g₀, hg₀⟩ := (LocallyNoetherianOver.toBigFppfOver B S hS).map_surjective g.unop.1.unop
+    obtain ⟨g₀, hg₀⟩ := (LocallyNoetherianOver.toBigFppfOver B S hS).map_surjective g.unop.hom.unop
     have hg : F.map g₀.op y₀ = x₀ := hinj _ (by
       rw [NatTrans.naturality_apply]
       change F'.map ((LocallyNoetherianOver.toBigFppfOver B S hS).map g₀).op (e.inv.app _ y₀) =
         e.inv.app _ x₀
       rw [hg₀]
-      exact g.unop.2)
+      exact g.unop.map_val)
     refine ⟨Quiver.Hom.op ⟨g₀.op, hg⟩, ?_⟩
     apply Quiver.Hom.unop_inj
     apply Functor.Elements.hom_ext
-    change ((LocallyNoetherianOver.toBigFppfOver B S hS).map g₀).op = g.unop.1
+    change ((LocallyNoetherianOver.toBigFppfOver B S hS).map g₀).op = g.unop.hom
     rw [hg₀]
     rfl⟩
 
@@ -627,7 +629,7 @@ theorem openVersality_of_hasOpenVersality [IsLocallyNoetherian S] (h : HasOpenVe
     ∀ (U : Over S), LocallyOfFiniteType U.hom →
       ∀ (x : F'.Elementsᵒᵖ) (hx : (bigElementsToOver F').obj x = U) (u₀ : U.left),
         IsFiniteTypePoint u₀ → IsVersalAt U (bigElementsToOver F') u₀ x hx →
-        ∃ V : U.left.Opens, u₀ ∈ V.1 ∧ ∀ (u : U.left), u ∈ V.1 → IsFiniteTypePoint u →
+        ∃ V : U.left.Opens, u₀ ∈ V.carrier ∧ ∀ (u : U.left), u ∈ V.carrier → IsFiniteTypePoint u →
           IsVersalAt U (bigElementsToOver F') u x hx := by
   exact openVersality_of_comp (bigElementsToOver F') (elementsComparison e)
     (elementsComparison_surjective e) h
@@ -729,18 +731,19 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 site with the category fibred in groupoids `𝒮_G` of a functor `G` on the big fppf site
 restricting to it along `e`.** -/
 def elementsToFibredCategory : F.Elementsᵒᵖ ⥤ (Stack.fibredCategory B S hS G).val.obj where
-  obj x := ⟨(LocallyNoetherianOver.toBigFppfOver B S hS).obj x.unop.1.unop,
-    Discrete.mk (e.inv.app x.unop.1 x.unop.2)⟩
-  map {x y} f := ⟨(LocallyNoetherianOver.toBigFppfOver B S hS).map f.unop.1.unop,
+  obj x := ⟨(LocallyNoetherianOver.toBigFppfOver B S hS).obj x.unop.obj.unop,
+    Discrete.mk (e.inv.app x.unop.obj x.unop.val)⟩
+  map {x y} f := ⟨(LocallyNoetherianOver.toBigFppfOver B S hS).map f.unop.hom.unop,
     Discrete.eqToHom (by
-      change e.inv.app x.unop.1 x.unop.2 =
-        ((LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ G).map f.unop.1 (e.inv.app _ y.unop.2)
-      rw [← NatTrans.naturality_apply, f.unop.2])⟩
+      change e.inv.app x.unop.obj x.unop.val =
+        ((LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ G).map f.unop.hom
+          (e.inv.app _ y.unop.val)
+      rw [← NatTrans.naturality_apply, f.unop.map_val])⟩
   map_id x := fibredCategory_hom_ext _ _
     (CategoryTheory.Functor.map_id (LocallyNoetherianOver.toBigFppfOver B S hS) _)
   map_comp f g := fibredCategory_hom_ext _ _
     (CategoryTheory.Functor.map_comp (LocallyNoetherianOver.toBigFppfOver B S hS)
-      f.unop.1.unop g.unop.1.unop)
+      f.unop.hom.unop g.unop.hom.unop)
 
 /-- The comparison lies over the identity of `Sch/S`. -/
 theorem elementsToFibredCategory_comp :
@@ -859,19 +862,19 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 functor `G` of `Type u` on the big fppf site whose restriction, lifted to `Type (max u w)`, is `F`
 along `e`.** -/
 def elementsToFibredCategoryULift : F.Elementsᵒᵖ ⥤ (Stack.fibredCategory B S hS G).val.obj where
-  obj x := ⟨(LocallyNoetherianOver.toBigFppfOver B S hS).obj x.unop.1.unop,
-    Discrete.mk (e.inv.app x.unop.1 x.unop.2).down⟩
-  map {x y} f := ⟨(LocallyNoetherianOver.toBigFppfOver B S hS).map f.unop.1.unop,
+  obj x := ⟨(LocallyNoetherianOver.toBigFppfOver B S hS).obj x.unop.obj.unop,
+    Discrete.mk (e.inv.app x.unop.obj x.unop.val).down⟩
+  map {x y} f := ⟨(LocallyNoetherianOver.toBigFppfOver B S hS).map f.unop.hom.unop,
     Discrete.eqToHom (by
-      change (e.inv.app x.unop.1 x.unop.2).down =
+      change (e.inv.app x.unop.obj x.unop.val).down =
         (((LocallyNoetherianOver.toBigFppfOver B S hS).op ⋙ G ⋙ uliftFunctor.{w}).map
-          f.unop.1 (e.inv.app _ y.unop.2)).down
-      rw [← NatTrans.naturality_apply, f.unop.2])⟩
+          f.unop.hom (e.inv.app _ y.unop.val)).down
+      rw [← NatTrans.naturality_apply, f.unop.map_val])⟩
   map_id x := fibredCategory_hom_ext _ _
     (CategoryTheory.Functor.map_id (LocallyNoetherianOver.toBigFppfOver B S hS) _)
   map_comp f g := fibredCategory_hom_ext _ _
     (CategoryTheory.Functor.map_comp (LocallyNoetherianOver.toBigFppfOver B S hS)
-      f.unop.1.unop g.unop.1.unop)
+      f.unop.hom.unop g.unop.hom.unop)
 
 /-- The comparison lies over the identity of `Sch/S`. -/
 theorem elementsToFibredCategoryULift_comp :
@@ -956,7 +959,7 @@ theorem openVersality_fibredCategory_of_hasOpenVersality [IsLocallyNoetherian S]
         (hx : ((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion).obj x = U)
         (u₀ : U.left), IsFiniteTypePoint u₀ →
         IsVersalAt U ((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion) u₀ x hx →
-        ∃ W : U.left.Opens, u₀ ∈ W.1 ∧ ∀ u : U.left, u ∈ W.1 → IsFiniteTypePoint u →
+        ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧ ∀ u : U.left, u ∈ W.carrier → IsFiniteTypePoint u →
           IsVersalAt U ((Stack.fibredCategory B S hS G).val.p ⋙ Over.post B.inclusion) u x hx := by
   exact openVersality_of_comp _ (elementsToFibredCategoryULift e)
     (elementsToFibredCategoryULift_surjective e) h

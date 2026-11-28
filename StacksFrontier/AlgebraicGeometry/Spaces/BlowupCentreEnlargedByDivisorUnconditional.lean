@@ -114,12 +114,12 @@ theorem isBlowupAlong_sumClosedSubspaces_and_strictTransformSheaf_eq
     (hD : IsEffectiveCartierDivisor B S hS 𝔅 D)
     {b : B' ⟶ 𝔅} (hb : IsBlowupAlong B S hS Z b) :
     IsBlowupAlong B S hS (sumClosedSubspaces B S hS 𝔅 Z D) b ∧
-      ∀ (X : AlgebraicSpaces B S hS) (f : X ⟶ 𝔅) (F : Modules.{u, u} B S hS X.1 X.2),
+      ∀ (X : AlgebraicSpaces B S hS) (f : X ⟶ 𝔅) (F : Modules.{u, u} B S hS X.obj X.property),
         HasNoSectionsSupportedIn B S hS X
-            (pointsMap B S hS X.1 f.hom ⁻¹' subspacePointSet B S hS 𝔅.1 D.1) F →
+            (pointsMap B S hS X.obj f.hom ⁻¹' subspacePointSet B S hS 𝔅.obj D.val) F →
           strictTransformSheaf B S hS f b
-              (preimageClosedSubspace b (sumClosedSubspaces B S hS 𝔅 Z D)).1 F =
-            strictTransformSheaf B S hS f b (preimageClosedSubspace b Z).1 F :=
+              (preimageClosedSubspace b (sumClosedSubspaces B S hS 𝔅 Z D)).val F =
+            strictTransformSheaf B S hS f b (preimageClosedSubspace b Z).val F :=
   ⟨isBlowupAlong_sumClosedSubspaces_of_isEffectiveCartierDivisor B S hS Z D hD hb,
     fun _ f F hF => strictTransformSheaf_preimage_sumClosedSubspaces B S hS Z D hD hb f F hF⟩
 

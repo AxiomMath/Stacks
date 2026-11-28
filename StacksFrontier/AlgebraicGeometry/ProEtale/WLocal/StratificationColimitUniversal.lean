@@ -96,12 +96,12 @@ private theorem fieldPatternLocalizationMap_units
   have : CommRing K := Field.toCommRing
   let q : PrimeSpectrum K := ⟨⊥, Ideal.isPrime_bot⟩
   intro t
-  have hnot := localizationSubmonoid_notMem_of_mem_locallyClosedPoints I s t.1 t.2
+  have hnot := localizationSubmonoid_notMem_of_mem_locallyClosedPoints I s t.val t.property
     (PrimeSpectrum.comap f q) (fieldPatternIndex_locallyClosed f E)
-  have hne : f t.1 ≠ 0 := by
+  have hne : f t.val ≠ 0 := by
     intro hz
     apply hnot
-    change f t.1 ∈ (⊥ : Ideal K)
+    change f t.val ∈ (⊥ : Ideal K)
     rw [Ideal.mem_bot]
     exact hz
   exact isUnit_iff_ne_zero.mpr hne
@@ -460,7 +460,7 @@ private theorem idempotent_mem_iff_of_specializes
       have hprod : e * (1 - e) ∈ p.asIdeal := by
         rw [hprod']
         exact p.asIdeal.zero_mem
-      rcases p.2.mul_mem_iff_mem_or_mem.mp hprod with he' | hsub
+      rcases p.isPrime.mul_mem_iff_mem_or_mem.mp hprod with he' | hsub
       · exact (hp he').elim
       · exact hsub
     have hsubq : 1 - e ∈ q.asIdeal :=
@@ -468,7 +468,7 @@ private theorem idempotent_mem_iff_of_specializes
     have hone : (1 : B) ∈ q.asIdeal := by
       have := q.asIdeal.add_mem h hsubq
       simpa using this
-    exact q.2.ne_top ((Ideal.eq_top_iff_one q.asIdeal).mpr hone)
+    exact q.isPrime.ne_top ((Ideal.eq_top_iff_one q.asIdeal).mpr hone)
 
 private theorem stratumIdempotent_quotient_eq_pattern
     {A B : Type*} [CommRing A] [CommRing B]
@@ -481,7 +481,7 @@ private theorem stratumIdempotent_quotient_eq_pattern
       if j = fieldPatternIndex ((algebraMap B q.asIdeal.ResidueField).comp f) E then 1 else 0 := by
   classical
   let ρ : B →+* q.asIdeal.ResidueField := algebraMap B q.asIdeal.ResidueField
-  have : q.asIdeal.IsPrime := q.2
+  have : q.asIdeal.IsPrime := q.isPrime
   let : Field q.asIdeal.ResidueField := inferInstance
   let fbar : A →+* q.asIdeal.ResidueField := ρ.comp f
   let i₀ := fieldPatternIndex fbar E
@@ -500,7 +500,7 @@ private theorem stratumIdempotent_quotient_eq_pattern
     rw [mem_closedPointsClopenLift_iff]
     constructor
     · rintro ⟨c, hqc, hc⟩
-      have hqeq : c.1 = q := hqc.mem_closed hq (by simp)
+      have hqeq : c.val = q := hqc.mem_closed hq (by simp)
       simpa [stratumClosedPointsClopen, hqeq] using hc
     · intro hk
       refine ⟨⟨q, hq⟩, specializes_refl q, ?_⟩
@@ -617,7 +617,7 @@ theorem existsUnique_wLocal_lift
     intro q hqclosedPoints
     have hqclosed : IsClosed ({q} : Set (PrimeSpectrum B)) :=
       mem_closedPoints_iff.mp hqclosedPoints
-    have : q.asIdeal.IsPrime := q.2
+    have : q.asIdeal.IsPrime := q.isPrime
     let K := q.asIdeal.ResidueField
     let ρ : B →+* K := algebraMap B K
     let fK : A →+* K := ρ.comp f

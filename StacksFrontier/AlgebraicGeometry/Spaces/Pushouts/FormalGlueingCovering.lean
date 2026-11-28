@@ -134,7 +134,7 @@ private theorem localization_closed_point_lifts
     constructor
     · simpa [PrimeSpectrum.mem_zeroLocus] using hq
     · intro hone
-      exact q.2.ne_top (q.asIdeal.eq_top_of_isUnit_mem hone isUnit_one)
+      exact q.isPrime.ne_top (q.asIdeal.eq_top_of_isUnit_mem hone isUnit_one)
   have hq' : q ∈ {p : PrimeSpectrum A |
       ∃ q ∈ _root_.AlgebraicGeometry.ProEtale.locallyClosedPoints I (1 : A), p ⤳ q} :=
     ⟨q, hloc, specializes_refl q⟩

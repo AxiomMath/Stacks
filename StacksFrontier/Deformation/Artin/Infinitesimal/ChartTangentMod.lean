@@ -150,8 +150,9 @@ theorem comp_heq_comp {R R' T T' : 𝒟} (hT : T = T') (k : R' ⟶ R) {f : R ⟶
 def classesCongr {x : 𝒞} {u v : Under (p.obj x)} (h : u = v) :
     Quotient (isIsomorphicSetoid ((Under.post p).Fiber u)) ≃
       Quotient (isIsomorphicSetoid ((Under.post p).Fiber v)) where
-  toFun := Quotient.map (fun t ↦ ⟨t.1, t.2.trans h⟩) (by subst h; exact fun _ _ hst ↦ hst)
-  invFun := Quotient.map (fun t ↦ ⟨t.1, t.2.trans h.symm⟩) (by subst h; exact fun _ _ hst ↦ hst)
+  toFun := Quotient.map (fun t ↦ ⟨t.val, t.property.trans h⟩) (by subst h; exact fun _ _ hst ↦ hst)
+  invFun := Quotient.map (fun t ↦
+      ⟨t.val, t.property.trans h.symm⟩) (by subst h; exact fun _ _ hst ↦ hst)
   left_inv := fun c ↦ by induction c using Quotient.ind; rfl
   right_inv := fun c ↦ by induction c using Quotient.ind; rfl
 

@@ -84,8 +84,8 @@ lemma invariant_character_eq_zero {c : CharacterModule V}
 def invariantsCharacterEquiv (P : Submodule Λᵐᵒᵖ (CharacterModule V))
     (hP : ∀ c, c ∈ P ↔ ∀ g, characterRepresentation σ g c = c) :
     P ≃ₗ[Λᵐᵒᵖ] CharacterModule (Stacks.Trace.coinvariants σ) where
-  toFun c := QuotientAddGroup.lift (Stacks.Trace.coinvariantsKer σ).toAddSubgroup c.1
-    fun _ hx ↦ invariant_character_eq_zero σ ((hP c.1).mp c.2) hx
+  toFun c := QuotientAddGroup.lift (Stacks.Trace.coinvariantsKer σ).toAddSubgroup c.val
+    fun _ hx ↦ invariant_character_eq_zero σ ((hP c.val).mp c.property) hx
   map_add' _ _ := by
     ext x
     induction x using QuotientAddGroup.induction_on with

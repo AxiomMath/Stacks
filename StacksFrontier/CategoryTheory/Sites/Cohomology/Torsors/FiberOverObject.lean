@@ -68,12 +68,12 @@ variable (S : ShortComplex (Sheaf J AddCommGrpCat.{v})) {X : C} (σ : S.X₃.obj
 pairs of a morphism `a : W ⟶ X` and a section of `S.X₂` over `W` mapping to `a^* σ`. -/
 public def fiberOverObject : Cᵒᵖ ⥤ Type v where
   obj W := {x : (W.unop ⟶ X) × S.X₂.obj.obj W // S.g.hom.app W x.2 = S.X₃.obj.map x.1.op σ}
-  map {W W'} f := ↾(fun x => ⟨(f.unop ≫ x.1.1, S.X₂.obj.map f x.1.2), by
+  map {W W'} f := ↾(fun x => ⟨(f.unop ≫ x.val.1, S.X₂.obj.map f x.val.2), by
     calc
-      S.g.hom.app W' (S.X₂.obj.map f x.1.2) = S.X₃.obj.map f (S.g.hom.app W x.1.2) :=
-        NatTrans.naturality_apply S.g.hom f x.1.2
-      _ = S.X₃.obj.map f (S.X₃.obj.map x.1.1.op σ) := congrArg _ x.2
-      _ = S.X₃.obj.map (f.unop ≫ x.1.1).op σ := by
+      S.g.hom.app W' (S.X₂.obj.map f x.val.2) = S.X₃.obj.map f (S.g.hom.app W x.val.2) :=
+        NatTrans.naturality_apply S.g.hom f x.val.2
+      _ = S.X₃.obj.map f (S.X₃.obj.map x.val.1.op σ) := congrArg _ x.property
+      _ = S.X₃.obj.map (f.unop ≫ x.val.1).op σ := by
         rw [op_comp, Quiver.Hom.op_unop, Functor.map_comp, ConcreteCategory.comp_apply]⟩)
   map_id := by
     intro W
@@ -88,7 +88,7 @@ public def fiberOverObject : Cᵒᵖ ⥤ Type v where
 
 /-- The projection of `fiberOverObject S σ` to `yoneda.obj X`. -/
 public def fiberOverObjectToYoneda : fiberOverObject S σ ⟶ yoneda.obj X where
-  app W := ↾fun x => x.1.1
+  app W := ↾fun x => x.val.1
   naturality := by
     intro W W' f
     ext x
@@ -96,7 +96,7 @@ public def fiberOverObjectToYoneda : fiberOverObject S σ ⟶ yoneda.obj X where
 
 @[simp]
 lemma fiberOverObjectToYoneda_app {W : C} (x : (fiberOverObject S σ).obj (op W)) :
-    (fiberOverObjectToYoneda S σ).app (op W) x = x.1.1 := rfl
+    (fiberOverObjectToYoneda S σ).app (op W) x = x.val.1 := rfl
 
 /-- **The fibre over a section on an object is a sheaf**, when the representable presheaf of
 the object is one. -/
@@ -114,14 +114,14 @@ public lemma fiberOverObject_isSheaf (hX : Presheaf.IsSheaf J (yoneda.obj X)) :
       (Presheaf.isSheaf_comp_of_isSheaf J _ (forget AddCommGrpCat) S.X₃.property)
   have hY : Presieve.IsSheaf J (yoneda.obj X) := (isSheaf_iff_isSheaf_of_type J _).1 hX
   let iE : fiberOverObject S σ ⟶ E :=
-    { app := fun W => ↾fun y => y.1.2
+    { app := fun W => ↾fun y => y.val.2
       naturality := by intro W W' f; ext y; rfl }
   obtain ⟨e, he, hue⟩ := (hE R hR) (x.map iE) (hx.map iE)
   obtain ⟨a, ha, hua⟩ := (hY R hR) (x.map (fiberOverObjectToYoneda S σ))
     (hx.map (fiberOverObjectToYoneda S σ))
-  have he' (V : C) (f : V ⟶ U) (hf : R.arrows f) : S.X₂.obj.map f.op e = (x f hf).1.2 :=
+  have he' (V : C) (f : V ⟶ U) (hf : R.arrows f) : S.X₂.obj.map f.op e = (x f hf).val.2 :=
     he f hf
-  have ha' (V : C) (f : V ⟶ U) (hf : R.arrows f) : f ≫ a = (x f hf).1.1 := ha f hf
+  have ha' (V : C) (f : V ⟶ U) (hf : R.arrows f) : f ≫ a = (x f hf).val.1 := ha f hf
   have heq : S.g.hom.app (op U) e = S.X₃.obj.map a.op σ := by
     apply (hQ R hR).isSeparatedFor.ext
     intro V f hf
@@ -129,8 +129,8 @@ public lemma fiberOverObject_isSheaf (hX : Presheaf.IsSheaf J (yoneda.obj X)) :
       S.X₃.obj.map f.op (S.g.hom.app (op U) e) =
           S.g.hom.app (op V) (S.X₂.obj.map f.op e) :=
         (NatTrans.naturality_apply S.g.hom f.op e).symm
-      _ = S.g.hom.app (op V) (x f hf).1.2 := by rw [he' V f hf]
-      _ = S.X₃.obj.map (x f hf).1.1.op σ := (x f hf).2
+      _ = S.g.hom.app (op V) (x f hf).val.2 := by rw [he' V f hf]
+      _ = S.X₃.obj.map (x f hf).val.1.op σ := (x f hf).property
       _ = S.X₃.obj.map f.op (S.X₃.obj.map a.op σ) := by
         rw [← ha' V f hf, op_comp, Functor.map_comp, ConcreteCategory.comp_apply]
   refine ⟨⟨(a, e), heq⟩, ?_, ?_⟩
@@ -138,8 +138,8 @@ public lemma fiberOverObject_isSheaf (hX : Presheaf.IsSheaf J (yoneda.obj X)) :
     exact Subtype.ext (Prod.ext (ha' V f hf) (he' V f hf))
   · intro y hy
     refine Subtype.ext (Prod.ext ?_ ?_)
-    · exact hua y.1.1 (hy.map (fiberOverObjectToYoneda S σ))
-    · exact hue y.1.2 (hy.map iE)
+    · exact hua y.val.1 (hy.map (fiberOverObjectToYoneda S σ))
+    · exact hue y.val.2 (hy.map iE)
 
 /-- **The fibre over a section on an object has sections locally on the object**: over every
 arrow of a covering sieve of `X` there is a section mapping to that arrow. -/
@@ -155,35 +155,35 @@ public lemma exists_cover_fiberOverObject [HasSheafify J AddCommGrpCat.{v}] (hS 
 public def fiberOverObjectTrivialization {W : C} (l : (fiberOverObject S σ).obj (op W)) :
     yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ fiberOverObject S σ where
   app V := ↾fun m =>
-    ⟨(((prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V m) ≫ l.1.1,
+    ⟨(((prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V m) ≫ l.val.1,
       S.X₂.obj.map ((prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V m).op
-          l.1.2 +
+          l.val.2 +
         S.f.hom.app V ((prod.snd : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V m)),
       by
-        rw [map_add, shortComplex_sections_zero, add_zero, NatTrans.naturality_apply, l.2,
+        rw [map_add, shortComplex_sections_zero, add_zero, NatTrans.naturality_apply, l.property,
           ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]⟩
   naturality := by
     intro V V' h
     ext m
     refine Subtype.ext (Prod.ext ?_ ?_)
     · change (prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V'
-          ((yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat)).map h m) ≫ l.1.1 =
+          ((yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat)).map h m) ≫ l.val.1 =
         h.unop ≫ (prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V m ≫
-          l.1.1
+          l.val.1
       rw [NatTrans.naturality_apply]
       exact Category.assoc _ _ _
     · change S.X₂.obj.map ((prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V'
-            ((yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat)).map h m)).op l.1.2 +
+            ((yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat)).map h m)).op l.val.2 +
           S.f.hom.app V' ((prod.snd : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V'
             ((yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat)).map h m)) =
         S.X₂.obj.map h (S.X₂.obj.map
-            ((prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V m).op l.1.2 +
+            ((prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V m).op l.val.2 +
           S.f.hom.app V ((prod.snd : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app V m))
       rw [NatTrans.naturality_apply, NatTrans.naturality_apply, map_add,
         ← NatTrans.naturality_apply S.f.hom]
       congr 1
       change S.X₂.obj.map (h.unop ≫ (prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶
-        _).app V m).op l.1.2 = _
+        _).app V m).op l.val.2 = _
       rw [op_comp, Quiver.Hom.op_unop, Functor.map_comp, ConcreteCategory.comp_apply]
 
 /-- **Over a section on `W`, the fibre is `h_W × X₁`**: the square formed by
@@ -192,7 +192,7 @@ public def fiberOverObjectTrivialization {W : C} (l : (fiberOverObject S σ).obj
 public lemma isPullback_fiberOverObject [HasSheafify J AddCommGrpCat.{v}] (hS : S.ShortExact)
     {W : C} (l : (fiberOverObject S σ).obj (op W)) :
     IsPullback (fiberOverObjectTrivialization S σ l) prod.fst (fiberOverObjectToYoneda S σ)
-      (yoneda.map l.1.1) := by
+      (yoneda.map l.val.1) := by
   apply IsPullback.of_forall_isPullback_app
   rintro ⟨V⟩
   rw [Types.isPullback_iff]
@@ -200,21 +200,21 @@ public lemma isPullback_fiberOverObject [HasSheafify J AddCommGrpCat.{v}] (hS : 
   · ext m
     rfl
   · intro m m' ⟨h₁, h₂⟩
-    have h₂' := congrArg (fun y => y.1.2) h₁
+    have h₂' := congrArg (fun y => y.val.2) h₁
     refine prod_section_ext' h₂ ?_
     apply (shortExact_sections_left_exact S hS (op V)).1
     simp only [fiberOverObjectTrivialization] at h₂'
     change S.X₂.obj.map ((prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app
-        (op V) m).op l.1.2 + _ = S.X₂.obj.map ((prod.fst : yoneda.obj W ⨯
-        (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app (op V) m').op l.1.2 + _ at h₂'
+        (op V) m).op l.val.2 + _ = S.X₂.obj.map ((prod.fst : yoneda.obj W ⨯
+        (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app (op V) m').op l.val.2 + _ at h₂'
     rw [show (prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app (op V) m =
       (prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app (op V) m' from h₂]
       at h₂'
     exact add_left_cancel h₂'
   · intro y b hyb
-    change y.1.1 = b ≫ l.1.1 at hyb
-    have hd : S.g.hom.app (op V) (y.1.2 - S.X₂.obj.map b.op l.1.2) = 0 := by
-      rw [map_sub, y.2, NatTrans.naturality_apply, l.2, ← ConcreteCategory.comp_apply,
+    change y.val.1 = b ≫ l.val.1 at hyb
+    have hd : S.g.hom.app (op V) (y.val.2 - S.X₂.obj.map b.op l.val.2) = 0 := by
+      rw [map_sub, y.property, NatTrans.naturality_apply, l.property, ← ConcreteCategory.comp_apply,
         ← Functor.map_comp, ← op_comp, hyb, sub_self]
     obtain ⟨f, hf⟩ := (shortExact_sections_left_exact S hS (op V)).2 _ hd
     refine ⟨prodSectionMk (A := yoneda.obj W) (B := S.X₁.obj ⋙ forget AddCommGrpCat) b f,
@@ -222,14 +222,14 @@ public lemma isPullback_fiberOverObject [HasSheafify J AddCommGrpCat.{v}] (hS : 
     refine Subtype.ext (Prod.ext ?_ ?_)
     · change (prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app (op V)
         (prodSectionMk (A := yoneda.obj W) (B := S.X₁.obj ⋙ forget AddCommGrpCat) b f) ≫
-          l.1.1 = y.1.1
+          l.val.1 = y.val.1
       rw [fst_app_prodSectionMk, hyb]
     · change S.X₂.obj.map ((prod.fst : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app
           (op V) (prodSectionMk (A := yoneda.obj W) (B := S.X₁.obj ⋙ forget AddCommGrpCat)
-            b f)).op l.1.2 +
+            b f)).op l.val.2 +
         S.f.hom.app (op V) ((prod.snd : yoneda.obj W ⨯ (S.X₁.obj ⋙ forget AddCommGrpCat) ⟶ _).app
           (op V) (prodSectionMk (A := yoneda.obj W) (B := S.X₁.obj ⋙ forget AddCommGrpCat)
-            b f)) = y.1.2
+            b f)) = y.val.2
       rw [fst_app_prodSectionMk, snd_app_prodSectionMk, hf, add_sub_cancel]
 
 end Stacks.Cohomology.Torsors

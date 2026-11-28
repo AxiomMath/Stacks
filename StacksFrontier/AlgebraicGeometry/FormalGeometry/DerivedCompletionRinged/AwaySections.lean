@@ -303,7 +303,7 @@ theorem existsUnique_lift_unitToAwayModule
   have hN' : ∀ (U : X.Cᵒᵖ) (s : (awayMultiplicativeSubpresheaf h).obj U),
       Function.Bijective fun t : N.val.obj U => (s : X.O.obj.obj U) • t := by
     intro U s
-    obtain ⟨n, hn⟩ := s.2
+    obtain ⟨n, hn⟩ := s.property
     rw [← hn]
     exact hN U n
   obtain ⟨ψ', hψ', huniq'⟩ := existsUnique_comp_toModuleSheafification

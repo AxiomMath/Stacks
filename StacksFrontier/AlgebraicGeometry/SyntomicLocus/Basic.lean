@@ -63,8 +63,8 @@ variable {X S : Scheme.{u}}
 there are affine open neighbourhoods `U` of `x` and `V` of `f x`, with `f(U) ⊆ V`, for which the
 induced map `Γ(S, V) → Γ(X, U)` is syntomic. -/
 def IsSyntomicAt (f : X ⟶ S) (x : X) : Prop :=
-  ∃ U : X.affineOpens, x ∈ U.1 ∧ ∃ V : S.affineOpens, ∃ hUV : U.1 ≤ f ⁻¹ᵁ V.1,
-    letI := (f.appLE V.1 U.1 hUV).hom.toAlgebra; Algebra.Syntomic Γ(S, V.1) Γ(X, U.1)
+  ∃ U : X.affineOpens, x ∈ U.val ∧ ∃ V : S.affineOpens, ∃ hUV : U.val ≤ f ⁻¹ᵁ V.val,
+    letI := (f.appLE V.val U.val hUV).hom.toAlgebra; Algebra.Syntomic Γ(S, V.val) Γ(X, U.val)
 
 /-- The closed fibre of `f` at `x` is the fibre `κ(f x) ⊗_{O_{S, f x}} O_{X, x}` of the local
 ring map of `f` at `x`; this predicate says that it is a complete intersection over the residue
@@ -85,7 +85,7 @@ theorem liesOver_primeIdealOf_appLE :
     letI := (f.appLE V U hUV).hom.toAlgebra
     (hU.primeIdealOf ⟨x, hx⟩).asIdeal.LiesOver (hV.primeIdealOf ⟨f x, hUV hx⟩).asIdeal := by
   let := (f.appLE V U hUV).hom.toAlgebra
-  exact ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hx).1).symm⟩
+  exact ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hx).asIdeal).symm⟩
 
 include hV hU hx in
 /-- **The closed fibre, computed in an affine chart.**  For `x ∈ U ⊆ f⁻¹(V)` with `U`, `V` affine
@@ -179,7 +179,7 @@ theorem isSyntomicAt_iff_isCompleteIntersectionFibreAt (f : X ⟶ S)
   · obtain ⟨-, ⟨V, hV, rfl⟩, hfxV, -⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open
       (Set.mem_univ (f x)) isOpen_univ
     obtain ⟨-, ⟨U, hU, rfl⟩, hxU, hUV⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
-      hfxV (V.2.preimage f.continuous)
+      hfxV (V.is_open'.preimage f.continuous)
     rw [isCompleteIntersectionFibreAt_iff_chart f hV hU hUV hxU] at h
     have hfp := f.finitePresentation_appLE hV hU hUV
     have hfl := f.flat_appLE hV hU hUV

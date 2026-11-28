@@ -396,27 +396,27 @@ private lemma associatedPrime_comap_of_witness
   classical
   let p := q.comap φ
   obtain ⟨T, hT⟩ := Ideal.FG.of_isNoetherianRing p
-  have kill (a : T) : ∃ t : R, IsUnit (φ t) ∧ t • (a.1 • m) = 0 := by
+  have kill (a : T) : ∃ t : R, IsUnit (φ t) ∧ t • (a.val • m) = 0 := by
     apply hz
     rw [hg]
     exact Submodule.mem_colon_span_singleton.mp
-      (hm.symm ▸ (show φ a.1 ∈ q from by
-        change a.1 ∈ p
+      (hm.symm ▸ (show φ a.val ∈ q from by
+        change a.val ∈ p
         rw [← hT]
-        exact Ideal.subset_span a.2))
+        exact Ideal.subset_span a.property))
   choose t ht hk using kill
   let v : R := ∏ a : T, t a
   have hv : IsUnit (φ v) := by
     simpa only [v, map_prod] using IsUnit.prod_iff.mpr (fun a _ => ht a)
-  have hkill (a : T) : a.1 • (v • m) = 0 := by
+  have hkill (a : T) : a.val • (v • m) = 0 := by
     obtain ⟨w, hw⟩ := Finset.dvd_prod_of_mem (s := Finset.univ)
       (f := fun a : T => t a) (Finset.mem_univ a)
     change v = t a * w at hw
     calc
-      a.1 • (v • m) = w • (t a • (a.1 • m)) := by
+      a.val • (v • m) = w • (t a • (a.val • m)) := by
         rw [hw]
         simp only [mul_smul]
-        rw [smul_comm a.1 (t a), smul_comm a.1 w, smul_comm (t a) w]
+        rw [smul_comm a.val (t a), smul_comm a.val w, smul_comm (t a) w]
       _ = 0 := by rw [hk a, smul_zero]
   refine ⟨inferInstance, v • m, le_antisymm ?_ ?_⟩
   · intro r hr
@@ -476,7 +476,7 @@ public theorem isAssociatedPoint_fromSpecStalk_of_isAssociatedPrimeStacks
   have he : hU.fromSpec p = X.fromSpecStalk x q :=
     congrArg (fun g : Spec (X.presheaf.stalk x) ⟶ X => g q)
       (hU.fromSpecStalk_eq_fromSpecStalk hxU)
-  have hyU : hU.fromSpec p ∈ U := (hU.isoSpec.inv p).2
+  have hyU : hU.fromSpec p ∈ U := (hU.isoSpec.inv p).property
   have hprime : hU.primeIdealOf ⟨hU.fromSpec p, hyU⟩ = p :=
     hU.fromSpec.isOpenEmbedding.injective (hU.fromSpec_primeIdealOf _)
   rw [← he]

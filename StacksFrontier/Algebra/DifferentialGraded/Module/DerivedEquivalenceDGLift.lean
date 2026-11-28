@@ -221,19 +221,19 @@ def dgLiftShiftIso (M : DifferentialGradedModule.{u, u, u} A) (n : ℤ) :
   inv := dgLiftShiftInv G M n
   hom_inv_id := by
     refine Hom.ext ?_
-    change (G.map (homogeneousMapToShift M n)).1 ∘ₗ LinearMap.id ∘ₗ
+    change (G.map (homogeneousMapToShift M n)).val ∘ₗ LinearMap.id ∘ₗ
         (General.homOfClosed B _ _ _ _).toFun = LinearMap.id
     rw [General.homOfClosed_toFun, LinearMap.id_comp]
     change ((dgCategory.{u, u, u} B).comp (neg_add_cancel n) (G.map (homogeneousMapToShift M n))
-      (G.map (homogeneousMapFromShift M n))).1 = ((dgCategory.{u, u, u} B).id _).1
+      (G.map (homogeneousMapFromShift M n))).val = ((dgCategory.{u, u, u} B).id _).val
     rw [← G.map_comp, homogeneousMapToShift_comp_fromShift, G.map_id]
   inv_hom_id := by
     refine Hom.ext ?_
-    change (General.homOfClosed B _ _ _ _).toFun ∘ₗ (G.map (homogeneousMapToShift M n)).1 ∘ₗ
+    change (General.homOfClosed B _ _ _ _).toFun ∘ₗ (G.map (homogeneousMapToShift M n)).val ∘ₗ
         LinearMap.id = LinearMap.id
     rw [General.homOfClosed_toFun, LinearMap.comp_id]
     change ((dgCategory.{u, u, u} B).comp (add_neg_cancel n) (G.map (homogeneousMapFromShift M n))
-      (G.map (homogeneousMapToShift M n))).1 = ((dgCategory.{u, u, u} B).id _).1
+      (G.map (homogeneousMapToShift M n))).val = ((dgCategory.{u, u, u} B).id _).val
     rw [← G.map_comp, homogeneousMapFromShift_comp_toShift, G.map_id]
 
 /-- The homomorphism of differential graded `B`-modules induced by `G` on a homomorphism of
@@ -289,11 +289,11 @@ theorem cocycleAction_ofDGLift (k : ℤ) (a : A.Cocycle k) :
   refine DifferentialGradedModule.Hom.ext ?_
   rw [cocycleAction_toFun, ofDGLift_leftMultiplication]
   change _ = (General.homOfClosed B _ _ _ _).toFun ∘ₗ (G.map (cocycleOfHom A
-    (regularCocycleHom A k a)).1).1
+    (regularCocycleHom A k a)).val).val
   rw [General.homOfClosed_toFun]
   change _ = ((dgCategory.{u, u, u} B).comp (add_zero k)
     (G.map (homogeneousMapFromShift (regularModule A) k))
-    (G.map (cocycleOfHom A (regularCocycleHom A k a)).1)).1
+    (G.map (cocycleOfHom A (regularCocycleHom A k a)).val)).val
   rw [← G.map_comp]
   congr 2
   refine Subtype.ext ?_

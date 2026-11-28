@@ -152,7 +152,7 @@ theorem ringKrullDim_stalk_eq_localization [Module.Finite Λ k] :
   let := TopCat.Presheaf.algebra_section_stalk (B.inclusion.obj V.left).presheaf x
   have := c.isAffineOpen.isLocalization_stalk x
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height (c.isAffineOpen.primeIdealOf x).asIdeal
-    ((B.inclusion.obj V.left).presheaf.stalk x.1),
+    ((B.inclusion.obj V.left).presheaf.stalk x.val),
     IsLocalization.AtPrime.ringKrullDim_eq_height (RingHom.ker (pointValue c).hom)
     (Localization.AtPrime (RingHom.ker (pointValue c).hom))]
   congr 1

@@ -82,9 +82,6 @@ theorem conjugateEquiv_representedReindexPullbackIso_hom_topos (U : BigFppfOver 
 
 variable {T T' : BigFppfOver B S hS} (h : T' ⟶ T)
 
-set_option maxHeartbeats 400000 in
--- Checking the proof term against the statement, which states the type of the same term, unfolds
--- the categories of modules involved and takes more than the default budget.
 /-- The conjugate of `representedSquareModulePullbackIso` through the equivalences
 `AlgebraicGeometry.Space.representedReindexEquivalenceTopos`, as a term whose type fixes the
 spelling of the categories of modules. -/

@@ -101,7 +101,7 @@ equivalent to the vanishing of `baseIdealMap₃₂ ≫ baseIdealMap₂₁` is no
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 
 universe v u w v₁ u₁ w₁ v₂ u₂ w₂ v₃ u₃ w₃
 
@@ -109,8 +109,8 @@ namespace Deformation.ToposThickening
 
 section Sequence
 
-variable (X : RingedTopos.{v, u, w}) (X₁ : RingedTopos.{v₁, u₁, w₁})
-  (X₂ : RingedTopos.{v₂, u₂, w₂}) (X₃ : RingedTopos.{v₃, u₃, w₃})
+variable (X : RingedSite.{u, v, w}) (X₁ : RingedSite.{u₁, v₁, w₁})
+  (X₂ : RingedSite.{u₂, v₂, w₂}) (X₃ : RingedSite.{u₃, v₃, w₃})
   [X.J.HasSheafCompose (forget RingCat.{w})] [X₁.J.HasSheafCompose (forget RingCat.{w₁})]
   [X₂.J.HasSheafCompose (forget RingCat.{w₂})] [X₃.J.HasSheafCompose (forget RingCat.{w₃})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

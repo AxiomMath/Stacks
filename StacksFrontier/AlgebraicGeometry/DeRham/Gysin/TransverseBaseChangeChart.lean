@@ -39,6 +39,10 @@ The restriction of the right vertical arrow to the preimage chart is
 them, so every chase is done by a lemma at a variable category, applied with `exact`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Category Opposite TopologicalSpace AlgebraicGeometry

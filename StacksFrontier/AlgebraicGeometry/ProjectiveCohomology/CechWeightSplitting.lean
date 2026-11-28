@@ -221,7 +221,7 @@ def chartTransitionWeight {q r : ℕ} (s : Fin (r + 1) → Fin (n + 1))
     (t : Fin (q + 1) → Fin (n + 1)) (hst : Set.range s ⊆ Set.range t) :
     twistWeightSpan R s d →+ twistWeightSpan R t d where
   toFun z := ⟨chartTransition R s t hst (z : chartRing R s),
-    chartTransition_mem_twistWeightSpan R s t hst d z.2⟩
+    chartTransition_mem_twistWeightSpan R s t hst d z.property⟩
   map_zero' := Subtype.ext (map_zero (chartTransition R s t hst))
   map_add' _ _ := Subtype.ext (map_add (chartTransition R s t hst) _ _)
 

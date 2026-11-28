@@ -301,8 +301,8 @@ private lemma geometricallyReducedMapProperty_baseFieldExtension
 private lemma isPRingAt_of_isNagataRing {A : Type u} [CommRing A] [IsLocalRing A]
     (hNagata : IsNagataRing A) :
     IsPRingAt.{u, max u U, max u U} geometricallyReducedMapProperty.{max u U} A := by
-  have : IsNoetherianRing A := hNagata.1
-  refine ⟨hNagata.1, fun p => ?_⟩
+  have : IsNoetherianRing A := hNagata.isNoetherianRing
+  refine ⟨hNagata.isNoetherianRing, fun p => ?_⟩
   let Ap := Localization.AtPrime p.asIdeal
   have hgeo := (isNagataRing_iff_formalFibers_geometricallyReduced Ap).mp
     (isNagata_of_isLocalization A p.asIdeal.primeCompl Ap hNagata)
@@ -381,7 +381,7 @@ public lemma isReduced [IsReduced A] : IsReduced Ah := by
 /-- The henselization of a Nagata local ring is Nagata. -/
 @[stacks 0C3V "henselization_properties", ega "IV 18.7.3" "Forward implication"]
 public lemma isNagataRing (hNagata : IsNagataRing A) : IsNagataRing Ah := by
-  have : IsNoetherianRing A := hNagata.1
+  have : IsNoetherianRing A := hNagata.isNoetherianRing
   obtain ⟨Rsh, _, _, _, _⟩ := exists_strictHenselization_of_isHenselization A Ah
   exact isNagataRing_of_isPRingAt.{u, u}
     (isPRing_henselization_and_strictHenselization geometricallyReducedMapProperty.{u}
@@ -435,7 +435,7 @@ public lemma strictHenselization_isNagataRing
     [IsSepClosure (IsLocalRing.ResidueField A) ksep]
     [IsLocalRing.IsHenselization A ksep Ash]
     (hA : IsNagataRing A) : IsNagataRing Ash := by
-  have : IsNoetherianRing A := hA.1
+  have : IsNoetherianRing A := hA.isNoetherianRing
   obtain ⟨Rh, _, _, _, hlocal, hh, hi, _, hbij⟩ := IsLocalRing.exists_henselization A
   let := hlocal
   let : IsHenselization A (ResidueField A) Rh :=

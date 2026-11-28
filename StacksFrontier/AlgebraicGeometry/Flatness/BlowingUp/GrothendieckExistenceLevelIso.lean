@@ -176,8 +176,8 @@ theorem isIso_of_bijective_app_preimage {X Y : Scheme.{u}} (i : Y ⟶ X) [IsAffi
     (hW : Set.range i ⊆ W)
     (h : ∀ U : X.Opens, IsAffineOpen U → U ≤ W →
       Function.Bijective (c.val.app (op (i ⁻¹ᵁ (U.ι ''ᵁ ⊤))))) : IsIso c := by
-  let I := {U : X.affineOpens // U.1 ≤ W}
-  let V : I → Y.Opens := fun u => i ⁻¹ᵁ (u.1.1.ι ''ᵁ ⊤)
+  let I := {U : X.affineOpens // U.val ≤ W}
+  let V : I → Y.Opens := fun u => i ⁻¹ᵁ (u.val.val.ι ''ᵁ ⊤)
   have hV : IsOpenCover V := by
     refine top_unique fun y _ => Opens.mem_iSup.2 ?_
     obtain ⟨U, hU, hyU, hUW⟩ :=
@@ -187,9 +187,9 @@ theorem isIso_of_bijective_app_preimage {X Y : Scheme.{u}} (i : Y ⟶ X) [IsAffi
     rwa [Scheme.Opens.ι_image_top]
   refine Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_restrict c V hV fun u => ?_
   have hVa : IsAffineOpen (V u) := by
-    change IsAffineOpen (i ⁻¹ᵁ (u.1.1.ι ''ᵁ ⊤))
+    change IsAffineOpen (i ⁻¹ᵁ (u.val.val.ι ''ᵁ ⊤))
     rw [Scheme.Opens.ι_image_top]
-    exact u.1.2.preimage i
+    exact u.val.property.preimage i
   have : IsAffine (V u).toScheme := hVa
   have := isQuasicoherent_restrict M (V u)
   have := isQuasicoherent_restrict N (V u)
@@ -197,7 +197,7 @@ theorem isIso_of_bijective_app_preimage {X Y : Scheme.{u}} (i : Y ⟶ X) [IsAffi
   rw [ConcreteCategory.isIso_iff_bijective]
   change Function.Bijective (c.val.app (op ((V u).ι ''ᵁ ⊤)))
   rw [Scheme.Opens.ι_image_top]
-  exact h u.1.1 u.1.2 u.2
+  exact h u.val.val u.val.property u.property
 
 namespace ExistenceSituation
 
@@ -210,11 +210,11 @@ theorem surjective_limit_π (n : ℕ) : Function.Surjective (limit.π S.system (
     (fun k => (S.system.map (homOfLE (Nat.le_succ k)).op).hom.toAddMonoidHom.toIntLinearMap)
     S.transition_surjective n y
   have hc := isLimitOfPreserves (forget CommRingCat) (limit.isLimit S.system)
-  let s : (S.system ⋙ forget CommRingCat).sections := ⟨fun i => x.1 i.unop, by
+  let s : (S.system ⋙ forget CommRingCat).sections := ⟨fun i => x.val i.unop, by
     rintro ⟨i⟩ ⟨j⟩ g
     have hji : j ≤ i := leOfHom g.unop
     rw [show g = (homOfLE hji).op from Subsingleton.elim _ _]
-    exact map_eq_of_map_succ_eq S.system x.1 x.2 hji⟩
+    exact map_eq_of_map_succ_eq S.system x.val x.property hji⟩
   exact ⟨(Types.isLimitEquivSections hc).symm s,
     (Types.isLimitEquivSections_symm_apply hc s (op n)).trans hx⟩
 

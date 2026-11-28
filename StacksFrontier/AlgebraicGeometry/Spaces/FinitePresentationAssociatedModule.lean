@@ -87,6 +87,9 @@ either tag.
   a scheme and of the algebraic space it represents.
 -/
 
+attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

@@ -65,9 +65,9 @@ variable (h : f ≫ i = g ≫ j)
 /-- The span over `(f, g)` of the two chosen restrictions of an object `x` of the fibre over `Z`,
 identified over `U` by the structure isomorphism of the comparison. -/
 def restrictionSpan (x : q.Fiber Z) : SquareSpan q f g where
-  u := (c.obj f (c.obj i x)).1
-  x := (c.obj i x).1
-  y := (c.obj j x).1
+  u := (c.obj f (c.obj i x)).val
+  x := (c.obj i x).val
+  y := (c.obj j x).val
   α := c.map f (c.obj i x)
   β := Fiber.fiberInclusion.map ((fiberSquareComparison q c f g i j h).obj x).iso.hom ≫
     c.map g (c.obj j x)
@@ -78,7 +78,7 @@ def restrictionSpan (x : q.Fiber Z) : SquareSpan q f g where
 
 /-- An object `x` of the fibre over `Z` is a cocone over the span of its restrictions. -/
 def restrictionCocone (x : q.Fiber Z) : (restrictionSpan c f g i j h x).Cocone i j where
-  z := x.1
+  z := x.val
   ξ := c.map i x
   η := c.map j x
   isHomLift_ξ := (c.isStronglyCartesian i x).toIsHomLift
@@ -96,16 +96,16 @@ def transportedCocone {x y : q.Fiber Z}
     (m : (fiberSquareComparison q c f g i j h).obj x ⟶
       (fiberSquareComparison q c f g i j h).obj y) :
     (restrictionSpan c f g i j h x).Cocone i j where
-  z := y.1
+  z := y.val
   ξ := Fiber.fiberInclusion.map m.fst ≫ c.map i y
   η := Fiber.fiberInclusion.map m.snd ≫ c.map j y
   isHomLift_ξ := by
     have := (c.isStronglyCartesian i y).toIsHomLift
-    have : q.IsHomLift (𝟙 V) (Fiber.fiberInclusion.map m.fst) := m.fst.2
+    have : q.IsHomLift (𝟙 V) (Fiber.fiberInclusion.map m.fst) := m.fst.property
     exact IsHomLift.comp_lift_id_left (p := q) i (c.map i y) (Fiber.fiberInclusion.map m.fst)
   isHomLift_η := by
     have := (c.isStronglyCartesian j y).toIsHomLift
-    have : q.IsHomLift (𝟙 W) (Fiber.fiberInclusion.map m.snd) := m.snd.2
+    have : q.IsHomLift (𝟙 W) (Fiber.fiberInclusion.map m.snd) := m.snd.property
     exact IsHomLift.comp_lift_id_left (p := q) j (c.map j y) (Fiber.fiberInclusion.map m.snd)
   w := by
     have hw : Fiber.fiberInclusion.map (c.homMap f m.fst) ≫
@@ -154,7 +154,7 @@ theorem faithful_fiberSquareComparison_of_hasUniqueSquareCocones
     let key : ∀ γ : x ⟶ y, c.homMap i γ = c.homMap i γ₁ → c.homMap j γ = c.homMap j γ₁ →
         (restrictionCocone c f g i j h x).Hom K := fun γ e₁ e₂ =>
       { θ := Fiber.fiberInclusion.map γ
-        isHomLift_θ := γ.2
+        isHomLift_θ := γ.property
         comm_ξ := by
           change c.map i x ≫ _ = Fiber.fiberInclusion.map (c.homMap i γ₁) ≫ c.map i y
           rw [← e₁]

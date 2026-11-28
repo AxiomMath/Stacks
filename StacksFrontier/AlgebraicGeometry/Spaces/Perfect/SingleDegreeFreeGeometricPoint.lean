@@ -31,6 +31,12 @@ the image of `x̄`.
 * `AlgebraicGeometry.Space.pointsMap_mem_singleDegreeFreePoints`: the main statement above.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -48,26 +54,26 @@ geometric point**: the charts carrying a strictly perfect model cover the final 
 geometric point lifts through a covering family. -/
 theorem exists_smallEtaleNeighborhood_hasStrictlyPerfectModel
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.1 X.2) E)
-    (x : GeometricPoint B S hS X.1) :
+    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E)
+    (x : GeometricPoint B S hS X.obj) :
     ∃ N : SmallEtaleNeighborhood x, HasStrictlyPerfectModel B S hS
       ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X N.chart)).obj E) := by
-  let ι := {V : SmallEtale B S hS X.1 // HasStrictlyPerfectModel B S hS
+  let ι := {V : SmallEtale B S hS X.obj // HasStrictlyPerfectModel B S hS
     ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X V)).obj E)}
-  have hcov : (SmallEtale.topology B S hS X.1).CoversTop (fun V : ι => V.1) := by
+  have hcov : (SmallEtale.topology B S hS X.obj).CoversTop (fun V : ι => V.val) := by
     intro U
     obtain ⟨R, hR, hP⟩ := exists_hasStrictlyPerfectModel_chart_of_isPerfect E hE U
     refine GrothendieckTopology.superset_covering _ ?_ hR
     rintro W g ⟨Z, k, g', hg', rfl⟩
     exact ⟨⟨Z, hP g' hg'⟩, ⟨k⟩⟩
-  obtain ⟨i, t', ht'⟩ := SmallEtale.exists_geometricPoint_lift_of_coversTop B S hS X.2 hcov x
+  obtain ⟨i, t', ht'⟩ := SmallEtale.exists_geometricPoint_lift_of_coversTop B S hS X.property hcov x
   obtain ⟨⟨k, ck, tk, vk⟩, hk⟩ := x
   obtain ⟨⟨k', ck', tk', vk'⟩, hk'⟩ := t'
   simp only [FieldValuedPoint.map, FieldValuedPoint.mk.injEq] at ht'
   obtain ⟨rfl, hf, htb, hv⟩ := ht'
   cases hf
   cases htb
-  exact ⟨⟨i.1, vk', eq_of_heq hv⟩, i.2⟩
+  exact ⟨⟨i.val, vk', eq_of_heq hv⟩, i.property⟩
 
 /-- The global functions on the spectrum of the field of a field-valued point form a field. -/
 theorem isField_structureSheaf_idChart {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -180,46 +186,46 @@ theorem finrank_homology_homModule_of_Q_iso_single {F : (BigFppfOver B S hS)ᵒ�
 
 /-- The morphism of represented algebraic spaces attached to a morphism of étale charts is the
 one represented by the underlying morphism of schemes. -/
-theorem chartMap_eq_representedSpaceMap {V V' : SmallEtale B S hS X.1} (k : V' ⟶ V) :
-    chartMap B S hS X k = representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.1).map k) :=
+theorem chartMap_eq_representedSpaceMap {V V' : SmallEtale B S hS X.obj} (k : V' ⟶ V) :
+    chartMap B S hS X k = representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.obj).map k) :=
   rfl
 
 /-- Along a morphism of étale charts `k : V' ⟶ V` whose underlying morphism of schemes maps into
 the principal open `D(g)`, the function `g` pulls back to a unit; read through the ring map
 induced by the pullback of modules on the endomorphisms of the structure sheaves. -/
-theorem isUnit_baseChangeRingHom_of_preimage_basicOpen {V V' : SmallEtale B S hS X.1}
+theorem isUnit_baseChangeRingHom_of_preimage_basicOpen {V V' : SmallEtale B S hS X.obj}
     (k : V' ⟶ V)
-    (g : (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V))
+    (g : (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V))
       (isAlgebraicSpace_yoneda B S hS _)).obj.obj
-        (op (idChart B S hS ((SmallEtale.toOver B S hS X.1).obj V))))
-    (hk : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.1).map k) ⁻¹ᵁ
+        (op (idChart B S hS ((SmallEtale.toOver B S hS X.obj).obj V))))
+    (hk : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map k) ⁻¹ᵁ
       (chartScheme V).basicOpen (show Γ(chartScheme V, ⊤) from g) = ⊤) :
     IsUnit (baseChangeRingHom.{u}
-      (C := Modules.{u, u} B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V))
+      (C := Modules.{u, u} B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V))
         (isAlgebraicSpace_yoneda B S hS _))
-      (D := Modules.{u, u} B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V'))
+      (D := Modules.{u, u} B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V'))
         (isAlgebraicSpace_yoneda B S hS _))
-      (R := (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V))
+      (R := (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V))
         (isAlgebraicSpace_yoneda B S hS _)).obj.obj
-          (op (idChart B S hS ((SmallEtale.toOver B S hS X.1).obj V))))
-      (R' := (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V'))
+          (op (idChart B S hS ((SmallEtale.toOver B S hS X.obj).obj V))))
+      (R' := (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V'))
         (isAlgebraicSpace_yoneda B S hS _)).obj.obj
-          (op (idChart B S hS ((SmallEtale.toOver B S hS X.1).obj V'))))
+          (op (idChart B S hS ((SmallEtale.toOver B S hS X.obj).obj V'))))
       (ρ := Stacks.SheafOfModules.unitEndRingHom.{u}
-        (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V))
+        (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V))
           (isAlgebraicSpace_yoneda B S hS _)) (isTerminal_idChart B S hS _))
       (Stacks.SheafOfModules.unitEndRingHom.{u}
-        (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V'))
+        (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V'))
           (isAlgebraicSpace_yoneda B S hS _)) (isTerminal_idChart B S hS _))
       (Stacks.SheafOfModules.bijective_unitEndRingHom.{u}
-        (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V'))
+        (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V'))
           (isAlgebraicSpace_yoneda B S hS _)) (isTerminal_idChart B S hS _))
       (modulePullback B S hS
-        (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.1).map k)))
+        (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.obj).map k)))
       (hF := modulePullback_additive
-        (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.1).map k)))
+        (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.obj).map k)))
       (modulePullbackUnitIso B S hS
-        (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.1).map k))) g) := by
+        (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.obj).map k))) g) := by
   rw [baseChangeRingHom_representedSpaceMap]
   have h := (Scheme.preimage_basicOpen_top _ _).symm.trans hk
   exact RingedSpace.isUnit_of_isUnit_germ _ ⊤ _ fun z hz =>
@@ -231,7 +237,7 @@ complex of global sections of `A`, base changed to `V'`, is homotopy equivalent 
 placed in degree `i`, then `E` is free of rank `n` in degree `i` on `V'`. -/
 theorem isFreeOfRankInDegree_of_homotopyEquiv_homModule
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    {V V' : SmallEtale B S hS X.1} (k : V' ⟶ V)
+    {V V' : SmallEtale B S hS X.obj} (k : V' ⟶ V)
     (A : CochainComplex (SheafOfModules.{u}
       (ringedToposStructureRingSheaf B S hS (chartSpace B S hS X V))) ℤ)
     (hA : ∀ j, IsRetractOfFiniteFree (SheafOfModules.unit
@@ -241,47 +247,47 @@ theorem isFreeOfRankInDegree_of_homotopyEquiv_homModule
       (DerivedCategory.Q).obj A) (i : ℤ) (n : ℕ)
     (e : HomotopyEquiv
       (((ModuleCat.extendScalars.{u, u, u + 1} (baseChangeRingHom.{u}
-        (C := Modules.{u, u} B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V))
+        (C := Modules.{u, u} B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V))
           (isAlgebraicSpace_yoneda B S hS _))
-        (D := Modules.{u, u} B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V'))
+        (D := Modules.{u, u} B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V'))
           (isAlgebraicSpace_yoneda B S hS _))
         (ρ := Stacks.SheafOfModules.unitEndRingHom.{u}
-          (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V))
+          (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V))
             (isAlgebraicSpace_yoneda B S hS _)) (isTerminal_idChart B S hS _))
         (Stacks.SheafOfModules.unitEndRingHom.{u}
-          (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V'))
+          (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V'))
             (isAlgebraicSpace_yoneda B S hS _)) (isTerminal_idChart B S hS _))
         (Stacks.SheafOfModules.bijective_unitEndRingHom.{u}
-          (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V'))
+          (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V'))
             (isAlgebraicSpace_yoneda B S hS _)) (isTerminal_idChart B S hS _))
         (modulePullback B S hS
-          (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.1).map k)))
+          (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.obj).map k)))
         (hF := modulePullback_additive
-          (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.1).map k)))
+          (representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.obj).map k)))
         (modulePullbackUnitIso B S hS
           (representedSpaceMap B S hS
-            ((SmallEtale.toOver B S hS X.1).map k))))).mapHomologicalComplex
+            ((SmallEtale.toOver B S hS X.obj).map k))))).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
           (((homModule _ (Stacks.SheafOfModules.unitEndRingHom.{u}
-            (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V))
+            (structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V))
               (isAlgebraicSpace_yoneda B S hS _))
                 (isTerminal_idChart B S hS _))).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj A))
       ((HomologicalComplex.single _ (ComplexShape.up ℤ) i).obj
-        (ModuleCat.of ((structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V'))
+        (ModuleCat.of ((structureSheaf B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V'))
             (isAlgebraicSpace_yoneda B S hS _)).obj.obj
-              (op (idChart B S hS ((SmallEtale.toOver B S hS X.1).obj V'))))
+              (op (idChart B S hS ((SmallEtale.toOver B S hS X.obj).obj V'))))
           (ULift.{u + 1} (Fin n → (structureSheaf B S hS
-            (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj V'))
+            (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj V'))
               (isAlgebraicSpace_yoneda B S hS _)).obj.obj
-                (op (idChart B S hS ((SmallEtale.toOver B S hS X.1).obj V')))))))) :
+                (op (idChart B S hS ((SmallEtale.toOver B S hS X.obj).obj V')))))))) :
     IsFreeOfRankInDegree
       ((smallEtaleDerivedModulePullback B S hS (chartToSpace B S hS X V')).obj E) i n := by
-  let TV := (SmallEtale.toOver B S hS X.1).obj V
-  let TV' := (SmallEtale.toOver B S hS X.1).obj V'
+  let TV := (SmallEtale.toOver B S hS X.obj).obj V
+  let TV' := (SmallEtale.toOver B S hS X.obj).obj V'
   let ιm : (⟨yoneda.obj TV', isAlgebraicSpace_yoneda B S hS TV'⟩ : AlgebraicSpaces B S hS) ⟶
       ⟨yoneda.obj TV, isAlgebraicSpace_yoneda B S hS TV⟩ :=
-    representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.1).map k)
+    representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.obj).map k)
   let OV := structureSheaf B S hS (yoneda.obj TV) (isAlgebraicSpace_yoneda B S hS TV)
   let ρV := Stacks.SheafOfModules.unitEndRingHom.{u} OV (isTerminal_idChart B S hS TV)
   have hρV := Stacks.SheafOfModules.bijective_unitEndRingHom.{u} OV (isTerminal_idChart B S hS TV)
@@ -348,7 +354,7 @@ field of `p` along which `Lc^*E` is free of rank `r` placed in degree `i`. Then 
 in `X` lies in the image of an étale chart on which `E` is free of rank `r` in degree `i`. -/
 theorem pointsMap_mem_singleDegreeFreePoints {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (E : DerivedCategory (SheafOfModules.{u} (ringedToposStructureRingSheaf B S hS X)))
-    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.1 X.2) E) (i r : ℤ)
+    (hE : RingedSite.IsPerfect (smallEtaleRingedSite B S hS X.obj X.property) E) (i r : ℤ)
     (p : GeometricPoint B S hS F)
     (c : (⟨yoneda.obj p.val.siteObject, isAlgebraicSpace_yoneda B S hS p.val.siteObject⟩ :
       AlgebraicSpaces B S hS) ⟶ X)
@@ -359,12 +365,12 @@ theorem pointsMap_mem_singleDegreeFreePoints {F : (BigFppfOver B S hS)ᵒᵖ ⥤
   let K := p.val.siteObject
   obtain ⟨n, hn, ⟨ec⟩⟩ := hc
   -- the image geometric point and a neighbourhood with a strictly perfect model
-  let x : GeometricPoint B S hS X.1 :=
+  let x : GeometricPoint B S hS X.obj :=
     ⟨FieldValuedPoint.map B S hS _ c.hom (GeometricPoint.tautological B S hS p).val, p.property⟩
   obtain ⟨N, A, hAret, ⟨a, b, hAa, hAb⟩, ⟨eA⟩⟩ :=
     exists_smallEtaleNeighborhood_hasStrictlyPerfectModel B S hS E hE x
   let V := N.chart
-  let TV := (SmallEtale.toOver B S hS X.1).obj V
+  let TV := (SmallEtale.toOver B S hS X.obj).obj V
   let bm : (⟨yoneda.obj K, isAlgebraicSpace_yoneda B S hS K⟩ : AlgebraicSpaces B S hS) ⟶
       ⟨yoneda.obj TV, isAlgebraicSpace_yoneda B S hS TV⟩ :=
     representedSpaceMap B S hS N.point
@@ -429,18 +435,18 @@ theorem pointsMap_mem_singleDegreeFreePoints {F : (BigFppfOver B S hS)ᵒᵖ ⥤
   have hpre : (BigFppfOver.toScheme B S hS).map N.point ⁻¹ᵁ W = ⊤ :=
     (Scheme.preimage_basicOpen_top _ g').trans
       ((congrArg _ (hψ g).symm).trans (Scheme.basicOpen_of_isUnit _ hgu))
-  have hw : chartPoint B S hS X.1 N ∈ W := by
+  have hw : chartPoint B S hS X.obj N ∈ W := by
     have : IsLocalRing.closedPoint p.val.carrier ∈
         (BigFppfOver.toScheme B S hS).map N.point ⁻¹ᵁ W :=
       hpre ▸ trivial
     exact this
   let N' := chartOpenNeighborhood B S hS N W hw
   let ι := (chartOpenNeighborhoodHom B S hS N W hw).hom
-  let TV' := (SmallEtale.toOver B S hS X.1).obj N'.chart
+  let TV' := (SmallEtale.toOver B S hS X.obj).obj N'.chart
   let ιm : (⟨yoneda.obj TV', isAlgebraicSpace_yoneda B S hS TV'⟩ : AlgebraicSpaces B S hS) ⟶
       ⟨yoneda.obj TV, isAlgebraicSpace_yoneda B S hS TV⟩ :=
-    representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.1).map ι)
-  have hk : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.1).map ι) ⁻¹ᵁ
+    representedSpaceMap B S hS ((SmallEtale.toOver B S hS X.obj).map ι)
+  have hk : (BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map ι) ⁻¹ᵁ
       (chartScheme V).basicOpen (show Γ(chartScheme V, ⊤) from g) = ⊤ :=
     W.ι_preimage_self
   obtain ⟨eθ⟩ := StacksDraft.Perfect.nonempty_homotopyEquiv_single_of_isUnit.{u, u + 1} L g i n eg

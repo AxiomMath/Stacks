@@ -418,17 +418,17 @@ def projEquiv {Z : BigFppfOver B S hS} (g : yoneda.obj Z ⟶ X)
     (T ⟶ projObj Â g hc) ≃
       {p : (T ⟶ Z) × LimPoint ρ T // p.2.point = yoneda.map p.1 ≫ g} where
   toFun s := ⟨(s ≫ projHom Â g hc, ρ.projPoint g hc s), rfl⟩
-  invFun p := ρ.projHomOf g hc p.1.1 p.1.2 p.2
+  invFun p := ρ.projHomOf g hc p.val.1 p.val.2 p.property
   left_inv s := ρ.projHomOf_projPoint g hc s
-  right_inv p := Subtype.ext (Prod.ext (ρ.projHomOf_comp_projHom g hc p.1.1 p.1.2 p.2)
-    (ρ.projPoint_projHomOf g hc p.1.1 p.1.2 p.2))
+  right_inv p := Subtype.ext (Prod.ext (ρ.projHomOf_comp_projHom g hc p.val.1 p.val.2 p.property)
+    (ρ.projPoint_projHomOf g hc p.val.1 p.val.2 p.property))
 
 /-- `projEquiv g hc T` sends `s` to its composite with the structure morphism together with
 `projPoint g hc s`. -/
 @[simp] theorem projEquiv_apply {Z : BigFppfOver B S hS} (g : yoneda.obj Z ⟶ X)
     (hc : B.Contains (relativeProj (Â Z g)).scheme) {T : BigFppfOver B S hS}
     (s : T ⟶ projObj Â g hc) :
-    (ρ.projEquiv g hc T s).1 = (s ≫ projHom Â g hc, ρ.projPoint g hc s) := rfl
+    (ρ.projEquiv g hc T s).val = (s ≫ projHom Â g hc, ρ.projPoint g hc s) := rfl
 
 /-- **The point of `Z ×_X F` attached to a `T`-point of `Proj_Z(g^*𝒜)` is natural in the test
 object**: restricting the `T`-point along `u : T' ⟶ T` restricts the point of `F(T)`. -/

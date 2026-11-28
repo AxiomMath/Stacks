@@ -760,7 +760,7 @@ variable (X : AlgebraicGeometry.RingedSite.{u, v, max x u v w})
 
 /-- The degree-`n` component of the total ringed site, as a ringed topos: the componentwise
 localization at `K_n`, with the structure sheaf `g_n⁻¹O`. -/
-abbrev componentRingedTopos : AlgebraicGeometry.RingedTopos where
+abbrev componentRingedTopos : AlgebraicGeometry.RingedSite where
   C := ComponentOver (K.obj (op n))
   J := componentwiseTopology X.J (K.obj (op n))
   O := ((componentInclusion K n).sheafPushforwardContinuous CommRingCat.{max x u v w}

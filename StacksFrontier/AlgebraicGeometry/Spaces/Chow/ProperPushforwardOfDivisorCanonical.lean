@@ -205,7 +205,7 @@ theorem canonicalDivisorCycle_apply_of_codimension_eq_one
       W.krullDimLE_genericHenselianLocalRing D.site D.base D.base_mem hZ.1
         (isDecentSpace_of_isGood D sZ hZ) hintZ
         (hasEtaleLocalProperty_isLocallyNoetherian_of_isGood D sZ hZ)
-    (canonicalDivisorCycle D sZ hZ hintZ L hL s hs hn).1 W =
+    (canonicalDivisorCycle D sZ hZ hintZ L hL s hs hn).val W =
       orderOfVanishingSection.{u, u} D.site D.base D.base_mem hZ.1 (isDecentSpace_of_isGood D sZ hZ)
         (W.toPrimeDivisor D.site D.base D.base_mem hZ.1 h) L s
         ((W.toPrimeDivisor D.site D.base D.base_mem hZ.1 h).canonicalLocalRatio D.site D.base
@@ -252,10 +252,10 @@ theorem finsum_canonicalDivisorCycle_pullback_mul_properCycleMult_eq {f : X ⟶ 
             hPull σ)
           (isRegularMeromorphicSection_pullbackMeromorphicSection D.site D.base D.base_mem
             (goodSpacesHom D sX hX sY hY f) hPull L
-            (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hL) σ hσ) hnX).1 Z *
+            (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hL) σ hσ) hnX).val Z *
           properCycleMult D sX hX sY hY f Z (W.toIntegralClosedSubspace D.site D.base D.base_mem) =
       (functionFieldDegreeAtGenericPoint D sX hX sY hY hintX f : ℤ) *
-        (canonicalDivisorCycle D sY hY hintY L hL σ hσ hnY).1
+        (canonicalDivisorCycle D sY hY hintY L hL σ hσ hnY).val
           (W.toIntegralClosedSubspace D.site D.base D.base_mem) := by
   classical
   have hXdec := D.isDecentSpace_of_isGood sX hX
@@ -276,7 +276,7 @@ theorem finsum_canonicalDivisorCycle_pullback_mul_properCycleMult_eq {f : X ⟶ 
     (pullbackMeromorphicSection D.site D.base D.base_mem φ L hPull σ)
     (isRegularMeromorphicSection_pullbackMeromorphicSection D.site D.base D.base_mem φ hPull L
       (Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hL) σ hσ) hnX
-  have hα : ∀ Z, c.1 Z ≠ 0 → deltaDimension D sX Z = n - 1 := fun Z hZ => c.2.2 Z hZ
+  have hα : ∀ Z, c.val Z ≠ 0 → deltaDimension D sX Z = n - 1 := fun Z hZ => c.property.2 Z hZ
   set W' := W.toIntegralClosedSubspace D.site D.base D.base_mem
   have hW'cod := W.codimension_integralClosedSubspaceSupport D.site D.base D.base_mem hY.1
   have hW' : deltaDimension D sY W' = n - 1 :=
@@ -285,13 +285,13 @@ theorem finsum_canonicalDivisorCycle_pullback_mul_properCycleMult_eq {f : X ⟶ 
       W.genericPoint D.site D.base D.base_mem Y :=
     (W'.isGenericPoint_ambientGenericPoint D.site D.base D.base_mem hY.1).eq
       (W.isGenericPoint_genericPoint D.site D.base D.base_mem)
-  rw [finsum_mul_properCycleMult_eq_finsum_fibre D sX hX sY hY f (n - 1) c.1 hα W' hW', hamb]
+  rw [finsum_mul_properCycleMult_eq_finsum_fibre D sX hX sY hY f (n - 1) c.val hα W' hW', hamb]
   set G : points D.site D.base D.base_mem X → ℤ := fun x =>
-    c.1 (integralClosedSubspaceOfPoint D.site D.base D.base_mem hX.1 hXdec x) *
+    c.val (integralClosedSubspaceOfPoint D.site D.base D.base_mem hX.1 hXdec x) *
       (cycleResidueDegree D sX hX sY hY f x : ℤ)
   have hdrop : (∑ᶠ x ∈ {x | pointsMap D.site D.base D.base_mem X f x =
           W.genericPoint D.site D.base D.base_mem Y ∧
-        c.1 (integralClosedSubspaceOfPoint D.site D.base D.base_mem hX.1 hXdec x) ≠ 0}, G x) =
+        c.val (integralClosedSubspaceOfPoint D.site D.base D.base_mem hX.1 hXdec x) ≠ 0}, G x) =
       ∑ᶠ x ∈ {x | pointsMap D.site D.base D.base_mem X f x =
         W.genericPoint D.site D.base D.base_mem Y}, G x := by
     rw [← finsum_mem_inter_support G, ← finsum_mem_inter_support G {x |
@@ -334,7 +334,7 @@ theorem finsum_canonicalDivisorCycle_pullback_mul_properCycleMult_eq {f : X ⟶ 
             Ring.KrullDimLE 1 ↥(W.genericHenselianLocalRing D.site D.base D.base_mem hX.1 hXdec) :=
           fun W => W.krullDimLE_genericHenselianLocalRing D.site D.base D.base_mem hX.1 hXdec hintX
             hXN
-        c.1 (integralClosedSubspaceOfPoint D.site D.base D.base_mem hX.1 hXdec
+        c.val (integralClosedSubspaceOfPoint D.site D.base D.base_mem hX.1 hXdec
             (chartSchemeToPoints D.site D.base D.base_mem X d.U w)) =
           orderOfVanishingSection.{u, u} D.site D.base D.base_mem hX.1 hXdec P
             ((modulePullback D.site D.base D.base_mem φ).obj L)
@@ -362,7 +362,7 @@ theorem finsum_canonicalDivisorCycle_pullback_mul_properCycleMult_eq {f : X ⟶ 
       (functionFieldDegreeAtGenericPoint D sX hX sY hY hintX f)
       (fun P hP _ => length_localizedModule_chartRing_eq_functionFieldDegree_mul D sX hX sY hY
         hintX hintY hfB hf hdom hdim d hd hU hV P hP) hfinw _ hαw)
-  change c.1 (integralClosedSubspaceOfPoint D.site D.base D.base_mem hX.1 hXdec
+  change c.val (integralClosedSubspaceOfPoint D.site D.base D.base_mem hX.1 hXdec
       (chartSchemeToPoints D.site D.base D.base_mem X d.U w)) *
       (cycleResidueDegree D sX hX sY hY f
         (chartSchemeToPoints D.site D.base D.base_mem X d.U w) : ℤ) =
@@ -388,13 +388,13 @@ theorem properCyclePushforward_eq_zsmul_of_forall_primeDivisor {f : X ⟶ Y}
     (α : CycleGroup D sX k) (β : CycleGroup D sY k) (m : ℤ)
     (h : ∀ W : PrimeDivisor D.site D.base D.base_mem Y,
       ∑ᶠ Z : IntegralClosedSubspace D.site D.base D.base_mem X,
-          α.1 Z * properCycleMult D sX hX sY hY f Z
+          α.val Z * properCycleMult D sX hX sY hY f Z
             (W.toIntegralClosedSubspace D.site D.base D.base_mem) =
-        m * β.1 (W.toIntegralClosedSubspace D.site D.base D.base_mem)) :
+        m * β.val (W.toIntegralClosedSubspace D.site D.base D.base_mem)) :
     properCyclePushforward D sX hX sY hY hfB hqc k α = m • β := by
   refine Subtype.ext (funext fun Z' => ?_)
   rw [properPushforward_apply]
-  change _ = m • β.1 Z'
+  change _ = m • β.val Z'
   rw [smul_eq_mul]
   by_cases hcod :
       codimension (integralClosedSubspaceSupport D.site D.base D.base_mem hY.1 Z') = 1
@@ -402,18 +402,18 @@ theorem properCyclePushforward_eq_zsmul_of_forall_primeDivisor {f : X ⟶ Y}
     rwa [IntegralClosedSubspace.toIntegralClosedSubspace_toPrimeDivisor] at hW
   · have hcod' := fun hδ => hcod
       ((codimension_eq_one_iff_deltaDimension_eq_sub_one D sY hY hintY hk Z').mpr hδ)
-    have hβ : β.1 Z' = 0 := by
+    have hβ : β.val Z' = 0 := by
       by_contra hb
-      exact hcod' (by rw [β.2.2 Z' hb]; ring)
+      exact hcod' (by rw [β.property.2 Z' hb]; ring)
     rw [hβ, mul_zero]
     refine finsum_eq_zero_of_forall_eq_zero fun Z => ?_
-    by_cases hα : α.1 Z = 0
+    by_cases hα : α.val Z = 0
     · rw [hα, zero_mul]
     by_cases hm : properCycleMult D sX hX sY hY f Z Z' = 0
     · rw [hm, mul_zero]
     obtain ⟨him, hdeg⟩ := (properCycleMult_ne_zero_iff D sX hX sY hY f Z Z').1 hm
     have hδY := deltaDimension_closureImage_of_properCycleDegree_ne_zero D sX hX sY hY f hdeg
-    rw [him, α.2.2 Z hα] at hδY
+    rw [him, α.property.2 Z hα] at hδY
     exact (hcod' (by rw [hδY]; ring)).elim
 
 variable (L : Modules.{u, u} D.site D.base D.base_mem Y hY.1)

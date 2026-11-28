@@ -117,7 +117,7 @@ lemma homOpEval_smul (n p q : ℤ) (h : p + n = q) (U : Cᵒᵖ) (r : Λ) (a : (
     homOpEval K L M n p q h U (r • a) e = homOpEval K L M n p q h U a (MulOpposite.op r • e) := by
   rw [homOpEval_apply, homOpEval_apply]
   unfold homOpComponent
-  rw [map_smul]
+  conv_rhs => rw [map_smul]
   rfl
 
 /-- Evaluation is compatible with precomposition:

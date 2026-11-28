@@ -161,7 +161,7 @@ theorem isSeparated_baseChange_iff_isProper
         𝒳₀.val 𝒳₀.val f₀.hom.hom f₀.hom.hom).val.p.Fiber U),
       ∃ R ∈ BigFppfOver.topology B S hS U,
         ∀ ⦃V : BigFppfOver B S hS⦄ ⦃k : V ⟶ U⦄, R.arrows k →
-          ∃ z : 𝒱₀.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor g₀).obj z ⟶ t.1,
+          ∃ z : 𝒱₀.val.obj, ∃ φ : (CatFiberedInGroupoids.homFunctor g₀).obj z ⟶ t.val,
             (twoFibreProduct B S hS (algebraicSpaceStack.{u, w} B S hS Y₀ hY₀).val
               𝒳₀.val 𝒳₀.val f₀.hom.hom f₀.hom.hom).val.p.IsHomLift k φ)
     {Y' : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY' : IsAlgebraicSpace B S hS Y') (q : Y' ⟶ Y₀)

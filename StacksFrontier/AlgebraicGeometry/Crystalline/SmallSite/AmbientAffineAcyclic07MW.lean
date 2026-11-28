@@ -70,6 +70,16 @@ these are steps of the proof of [Stacks, Tag 07MW] part (3), not statements of t
 * [Stacks Project, Tag 015E](https://stacks.math.columbia.edu/tag/015E)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
@@ -122,9 +132,11 @@ instance preservesInjectiveObjects_abelianAmbientRestriction :
 theorem isZero_rightDerived_sections_abelianAmbientRestriction_of_injective
     (I : Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) [Injective I]
     (V : A.obj.thickening.target.scheme.Opens) (p : ℕ) (hp : 0 < p) :
+    haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
     IsZero ((((sheafSections (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       AddCommGrpCat.{u + 1}).obj (op V)).rightDerived p).obj
         ((abelianAmbientRestriction A).obj I)) := by
+  have := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   obtain ⟨q, rfl⟩ := Nat.exists_eq_add_of_lt hp
   exact Functor.isZero_rightDerived_obj_injective_succ _ _ _
 
@@ -147,6 +159,7 @@ locally quasi-coherent `F`: Serre vanishing for the quasi-coherent module
 theorem isZero_rightDerived_sections_ambientTensorFormsAbelian (hF : IsLocallyQuasiCoherent F)
     (A : CrystallineThickening S) (a : ℕ) (V : A.obj.thickening.target.scheme.Opens)
     (hV : IsAffineOpen V) (p : ℕ) (hp : 0 < p) :
+    haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
     IsZero ((((sheafSections (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       AddCommGrpCat.{u + 1}).obj (op V)).rightDerived p).obj (ambientTensorFormsAbelian F A a)) :=
   have := isQuasicoherent_ambientTensorForms hF A a
@@ -159,10 +172,12 @@ affine open of `T`, through `(F ⊗ Ω^a_{X/S})_T ≅ F_T ⊗ Ω^a_{T/S,δ}`
 theorem isZero_rightDerived_sections_restrictTensorDifferentialFormsSheaf
     (hF : IsLocallyQuasiCoherent F) (A : CrystallineThickening S) (a : ℕ)
     (V : A.obj.thickening.target.scheme.Opens) (hV : IsAffineOpen V) (p : ℕ) (hp : 0 < p) :
+    haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
     IsZero ((((sheafSections (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       AddCommGrpCat.{u + 1}).obj (op V)).rightDerived p).obj
         ((CrystallineThickening.abelianAmbientRestriction A).obj
           (tensorDifferentialFormsSheaf F a))) :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   (isZero_rightDerived_sections_ambientTensorFormsAbelian hF A a V hV p hp).of_iso
     ((Functor.mapIso _ (restrictTensorDifferentialFormsSheafIso F A a)))
 
@@ -180,12 +195,14 @@ theorem quasiIso_map_sections_abelianAmbientRestriction_of_isZero
     {K J : CochainComplex (Sheaf (smallTopology S) AddCommGrpCat.{u + 1}) ℤ} (φ : K ⟶ J)
     [QuasiIso φ] (hK : CochainComplex.plus _ K) (hJ : CochainComplex.plus _ J)
     [∀ n, Injective (J.X n)] (V : A.obj.thickening.target.scheme.Opens)
-    (hKac : ∀ n p, 0 < p → IsZero ((((sheafSections
+    (hKac : haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme;
+      ∀ n p, 0 < p → IsZero ((((sheafSections
       (Opens.grothendieckTopology A.obj.thickening.target.scheme) AddCommGrpCat.{u + 1}).obj
         (op V)).rightDerived p).obj ((abelianAmbientRestriction A).obj (K.X n)))) :
     QuasiIso ((((sheafSections (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       AddCommGrpCat.{u + 1}).obj (op V)).mapHomologicalComplex (ComplexShape.up ℤ)).map
         (((abelianAmbientRestriction A).mapHomologicalComplex (ComplexShape.up ℤ)).map φ)) :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
   have : (abelianAmbientRestriction A).PreservesHomology := Functor.preservesHomologyOfExact _
   Functor.quasiIso_mapHomologicalComplex_of_isZero_rightDerived _ _
     (CochainComplex.plus_mapHomologicalComplex_obj _ hK)
@@ -204,6 +221,7 @@ of a locally quasi-coherent `F`, and `V` an affine open of `T`. -/
 theorem isZero_rightDerived_sections_abelianAmbientRestriction_complex_X
     (hF : IsLocallyQuasiCoherent F) (V : A.obj.thickening.target.scheme.Opens)
     (hV : IsAffineOpen V) (n : ℤ) (p : ℕ) (hp : 0 < p) :
+    haveI := instHasSheafifyOpensSpaceAddCommGrpCat A.obj.thickening.target.scheme
     IsZero ((((sheafSections (Opens.grothendieckTopology A.obj.thickening.target.scheme)
       AddCommGrpCat.{u + 1}).obj (op V)).rightDerived p).obj
         ((CrystallineThickening.abelianAmbientRestriction A).obj (data.complex.X n))) := by
@@ -228,7 +246,7 @@ theorem quasiIso_map_sections_abelianAmbientRestriction (hF : IsLocallyQuasiCohe
         (((CrystallineThickening.abelianAmbientRestriction A).mapHomologicalComplex
           (ComplexShape.up ℤ)).map φ)) :=
   CrystallineThickening.quasiIso_map_sections_abelianAmbientRestriction_of_isZero A φ
-    data.complexPlus.2 hJ V
+    data.complexPlus.property hJ V
     (data.isZero_rightDerived_sections_abelianAmbientRestriction_complex_X A hF V hV)
 
 end CrystalDeRhamSheafData

@@ -435,13 +435,13 @@ public def infinitesimalRestrictCocone (f : X ⟶ Y) (y : Y) (n : ℕ) :
     Cocone ((OpenNhds.inclusion y).op ⋙ pushforwardStructurePresheaf f) where
   pt := Γ(infinitesimalNeighbourhood f y n, ⊤)
   ι :=
-    { app U := (infinitesimalι f y n).appLE (f ⁻¹ᵁ U.unop.1) ⊤
-        (top_le_preimage_infinitesimalι f y n U.unop.1 U.unop.2)
+    { app U := (infinitesimalι f y n).appLE (f ⁻¹ᵁ U.unop.val) ⊤
+        (top_le_preimage_infinitesimalι f y n U.unop.val U.unop.property)
       naturality := fun U V i => by
         refine (Category.comp_id _).symm.trans ?_ |>.symm
         exact CommRingCat.hom_ext (RingHom.ext fun s =>
-          (infinitesimalRestrict_res f y n (U := U.unop.1) (V := V.unop.1) i.unop.le
-            V.unop.2 s).symm) }
+          (infinitesimalRestrict_res f y n (U := U.unop.val) (V := V.unop.val) i.unop.le
+            V.unop.property s).symm) }
 
 /-- **The canonical restriction map `(f_* 𝒪_X)_y ⟶ Γ(X_n, 𝒪_{X_n})`**, as a ring map: the germ at
 `y` of a function on `f ⁻¹ U` goes to its restriction to the `n`-th infinitesimal neighbourhood
@@ -687,8 +687,8 @@ the term at `n = 0` is its restriction to the (empty) zeroth neighbourhood. -/
 public def infinitesimalIdempotentFamily (f : X ⟶ Y) (y : Y) (e : Γ(f.fiber y, ⊤))
     (he : IsIdempotentElem e) : (n : ℕ) → infinitesimalFunctions f y n
   | 0 => infinitesimalFunctionsMap f y 0 1 (Nat.zero_le 1)
-      (infinitesimalIdempotent f y e he 0).1
-  | n + 1 => (infinitesimalIdempotent f y e he n).1
+      (infinitesimalIdempotent f y e he 0).val
+  | n + 1 => (infinitesimalIdempotent f y e he n).val
 
 /-- The reindexed tower is compatible with the successor transitions. -/
 public theorem infinitesimalIdempotentFamily_restrict (f : X ⟶ Y) (y : Y) (e : Γ(f.fiber y, ⊤))
@@ -759,7 +759,7 @@ public theorem exists_section_appLE_fiber_eq_of_isFormalFunctionsStalk (f : X �
   obtain ⟨α, hα⟩ := exists_apply_eq_proj f y q hq w 1
   obtain ⟨U, hy, s, hs⟩ := exists_pushforwardStalkGerm_eq f y α
   refine ⟨U, hy, s, ?_⟩
-  have h1 : infinitesimalRestrict f y 1 U hy s = (infinitesimalIdempotent f y e he 0).1 := by
+  have h1 : infinitesimalRestrict f y 1 U hy s = (infinitesimalIdempotent f y e he 0).val := by
     rw [← hnorm 1 U hy s, hs, hα, hw, towerLimit.proj_apply, hz]
     rfl
   rw [← appTop_infinitesimalRestrict_one f y U hy s, h1,

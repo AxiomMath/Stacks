@@ -79,8 +79,7 @@ sections. -/
 theorem sectionsComplex_truncLEπ_f (p a : ℤ) (h : a ≤ p) :
     ((secC).map (truncLEπ O K p).hom).f a = (truncLESectionsXIso K p a h).inv :=
   congrArg (sectionsPresheafFunctor (R := ringSheaf O) (⊤ : Opens X)).map
-    (πStupidTrunc_f K.obj (embeddingUpIntLE p) (i := (p - a).toNat)
-      (by change p - ((p - a).toNat : ℤ) = a; omega))
+    (πStupidTruncLE_f_of_le K.obj p a h)
 
 /-- The differentials of `σ^{≤p}K` in retained degrees are those of `K`, on sections. -/
 theorem truncLESectionsXIso_comm (p a : ℤ) (h : a + 1 ≤ p) :

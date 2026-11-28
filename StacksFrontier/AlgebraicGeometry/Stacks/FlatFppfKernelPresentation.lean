@@ -207,8 +207,6 @@ namespace FlatFppf
 attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
   hasSheafify_addCommGrpCat wEqualsLocallyBijective_addCommGrpCat
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 section Local
 
 variable {B S hS} {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
@@ -411,7 +409,7 @@ theorem isCoherent_coherator_kernel
     IsCoherent B S hS 𝒳 ((lowerShriekInverseImageCoherator B S hS 𝒳).obj (kernel φ)) := by
   refine (isCoherent_iff_isCoherentModule B S hS 𝒳 h𝒳 _).2 ⟨fun U ↦ ?_⟩
   refine ⟨Σ w : 𝒳.val.val.obj, {g : w ⟶ U // noetherianFlatSieve 𝒳 U g}, fun i ↦ i.1,
-    fun i ↦ i.2.1, ?_, fun i ↦ ?_⟩
+    fun i ↦ i.2.val, ?_, fun i ↦ ?_⟩
   · refine GrothendieckTopology.superset_covering _ ?_ (noetherianFlatSieve_mem 𝒳 h𝒳 U)
     intro Y h hh
     exact ⟨Y, 𝟙 Y, h, Presieve.ofArrows.mk (⟨Y, h, hh⟩ :

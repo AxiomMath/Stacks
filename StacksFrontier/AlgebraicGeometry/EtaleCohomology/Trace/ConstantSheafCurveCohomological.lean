@@ -62,17 +62,6 @@ universe u
 namespace Stacks.EtaleCohomology
 
 attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
--- the structure projections of `Stacks.Models.RegularModelSituation` are global instances whose
--- conclusions match every goal and send instance search astray; they are irrelevant here
-attribute [-instance] Stacks.Models.RegularModelSituation.commRingR
-  Stacks.Models.RegularModelSituation.isDomainR
-  Stacks.Models.RegularModelSituation.isDiscreteValuationRingR
-  Stacks.Models.RegularModelSituation.fieldK Stacks.Models.RegularModelSituation.algebraRK
-  Stacks.Models.RegularModelSituation.isFractionRingRK Stacks.Models.RegularModelSituation.fieldk
-  Stacks.Models.RegularModelSituation.algebraRk Stacks.Models.RegularModelSituation.isCurve
-  Stacks.Models.RegularModelSituation.smooth Stacks.Models.RegularModelSituation.flat
-  Stacks.Models.RegularModelSituation.locallyOfFiniteType
-  Stacks.Models.RegularModelSituation.quasiCompact
 
 section BaseChange
 
@@ -102,23 +91,23 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1] [Fact ℓ.Prime]
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+  [IsNoetherian X.obj] [Fact ℓ.Prime]
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [IsProjectiveVariety k f] [GeometricallyIrreducible f]
   (kbar : Type u) [Field kbar] [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (p r : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ r)
 
 /-- The underlying space of a Noetherian scheme `X` is quasi-separated. -/
 local instance : QuasiSeparatedSpace X.obj :=
-  @AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace X.1
-    (inferInstance : AlgebraicGeometry.IsNoetherian X.1).toIsLocallyNoetherian
+  @AlgebraicGeometry.IsLocallyNoetherian.quasiSeparatedSpace X.obj
+    (inferInstance : AlgebraicGeometry.IsNoetherian X.obj).toIsLocallyNoetherian
 
 omit [Algebra.IsAlgebraic k kbar] in
 include hcard in
@@ -180,8 +169,8 @@ theorem LAdicSheaf.hpoint_of_smoothProjectiveCurve (hℓp : ℓ ≠ p) {g : ℕ}
       (LAdicSheaf.rationalGeometricCompactlySupportedCohomology B X ℓ f
         (CompactificationOf.ofProper f) kbar (LAdicSheaf.constantSystem B X ℓ) ((1 : ℕ) : ℤ)))
     (n : ℕ) (hn : n ≠ 0) :
-    ((∑ x ∈ (closedPointsDegreeLE f n).filter fun x => residueDegree f x.1 ∣ n,
-        residueDegree f x.1 : ℕ) : ℚ_[ℓ]) =
+    ((∑ x ∈ (closedPointsDegreeLE f n).filter fun x => residueDegree f x.val ∣ n,
+        residueDegree f x.val : ℕ) : ℚ_[ℓ]) =
       ∑ a : Fin 3, (if Even (curveDeg a) then (1 : ℚ_[ℓ]) else -1) *
         ((curveFrobenius (Fintype.card k) (LinearMap.toMatrix bV bV
           (LAdicSheaf.rationalGeometricCompactlySupportedFrobenius B X ℓ f
@@ -304,7 +293,7 @@ theorem LAdicSheaf.norm_curveEigenvalue_eq_sqrt_of_smoothProjectiveCurve (hℓp 
   obtain ⟨J, hJ, hAJ⟩ := LAdicSheaf.exists_isUnit_det_transpose_mul_mul_eq_card_smul B X ℓ f kbar p
     r hcard hℓ bV
   let N : ℕ → ℕ := fun m => ∑ x ∈ (closedPointsDegreeLE f m).filter
-    (fun x => residueDegree f x.1 ∣ m), residueDegree f x.1
+    (fun x => residueDegree f x.val ∣ m), residueDegree f x.val
   have hN : ∀ m : ℕ, m ≠ 0 → ∀ (K : Type u) [Field K] [Algebra k K] [Finite K],
       Module.finrank k K = m → Nat.card (fieldValuedPoints f K) = N m := by
     intro m _ K _ _ _ hK

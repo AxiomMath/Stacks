@@ -307,10 +307,10 @@ theorem pointwiseMilnorBoundary_openChainComap (k : ℤ) (ξ : PointwiseKTwoGrou
 /-- Extension by zero from the closed subscheme carries Milnor K₁-cycles to Milnor K₁-cycles. -/
 theorem closedChainExtend_mem_milnorChowCycleGroup (k : ℤ)
     (b : ↥(milnorChowCycleGroup C (i ≫ p) k)) :
-    closedChainExtend C p i (k + 1) 1 b.1 ∈ milnorChowCycleGroup C p k := by
+    closedChainExtend C p i (k + 1) 1 b.val ∈ milnorChowCycleGroup C p k := by
   rw [milnorChowCycleGroup, AddMonoidHom.mem_ker,
     pointwiseDivisorDifferential_closedChainExtend,
-    AddMonoidHom.mem_ker.mp b.2, map_zero]
+    AddMonoidHom.mem_ker.mp b.property, map_zero]
 
 /-- Extension by zero from the closed subscheme, on Milnor K₁-cycles. -/
 def closedCycleExtend (k : ℤ) :
@@ -323,7 +323,7 @@ def closedCycleExtend (k : ℤ) :
 of its underlying chain. -/
 @[simp]
 theorem closedCycleExtend_coe (k : ℤ) (b : ↥(milnorChowCycleGroup C (i ≫ p) k)) :
-    (closedCycleExtend C p i k b).1 = closedChainExtend C p i (k + 1) 1 b.1 :=
+    (closedCycleExtend C p i k b).val = closedChainExtend C p i (k + 1) 1 b.val :=
   rfl
 
 /-- **Extension by zero from the closed subscheme, on first higher Chow groups.** -/
@@ -349,9 +349,9 @@ theorem milnorChowGroupOneExtend_mk (k : ℤ) (b : ↥(milnorChowCycleGroup C (i
 /-- Restriction to the open subscheme carries Milnor K₁-cycles to Milnor K₁-cycles. -/
 theorem openChainComap_mem_milnorChowCycleGroup (k : ℤ)
     (a : ↥(milnorChowCycleGroup C p k)) :
-    openChainComap C p V (k + 1) 1 a.1 ∈ milnorChowCycleGroup C (V.ι ≫ p) k := by
+    openChainComap C p V (k + 1) 1 a.val ∈ milnorChowCycleGroup C (V.ι ≫ p) k := by
   rw [milnorChowCycleGroup, AddMonoidHom.mem_ker, pointwiseDivisorDifferential_openChainComap,
-    AddMonoidHom.mem_ker.mp a.2, map_zero]
+    AddMonoidHom.mem_ker.mp a.property, map_zero]
 
 /-- Restriction to the open subscheme, on Milnor K₁-cycles. -/
 def openCycleComap (k : ℤ) :
@@ -364,7 +364,7 @@ def openCycleComap (k : ℤ) :
 underlying chain. -/
 @[simp]
 theorem openCycleComap_coe (k : ℤ) (a : ↥(milnorChowCycleGroup C p k)) :
-    (openCycleComap C p V k a).1 = openChainComap C p V (k + 1) 1 a.1 :=
+    (openCycleComap C p V k a).val = openChainComap C p V (k + 1) 1 a.val :=
   rfl
 
 /-- **Restriction to the open subscheme, on first higher Chow groups.** -/
@@ -487,7 +487,7 @@ the chain-level connecting map `milnorChainPreBoundary`. -/
 @[simp]
 theorem milnorChowBoundary_mk (k : ℤ) (a : ↥(milnorChowCycleGroup C (V.ι ≫ p) k)) :
     milnorChowBoundary C p i V hcomp k (milnorChowClassOne C (V.ι ≫ p) k a) =
-      pointwiseChowClass C (i ≫ p) k (milnorChainPreBoundary C p i V k a.1) :=
+      pointwiseChowClass C (i ≫ p) k (milnorChainPreBoundary C p i V k a.val) :=
   rfl
 
 /-! ### The three new exactness assertions -/
@@ -518,7 +518,7 @@ theorem exact_milnorChowGroupOneExtend_milnorChowGroupOneComap (k : ℤ) :
       refine closedChainExtend_injective C p i k 0 ?_
       rw [hw, closedChainExtend_divisor_closedChainComap_sub_boundary C p i V hcomp k _ ξ
           (by rw [hξ, openCycleComap_coe]),
-        AddMonoidHom.mem_ker.mp a.2, map_zero]
+        AddMonoidHom.mem_ker.mp a.property, map_zero]
     refine ⟨milnorChowClassOne C (i ≫ p) k ⟨_, hb⟩, ?_⟩
     rw [milnorChowGroupOneExtend_mk, ← sub_eq_zero, ← map_sub, milnorChowClassOne_eq_zero_iff]
     refine ⟨-openChainExtend C p V (k + 2) 2 ξ, ?_⟩
@@ -531,7 +531,7 @@ theorem exact_milnorChowGroupOneExtend_milnorChowGroupOneComap (k : ℤ) :
     refine ⟨0, ?_⟩
     rw [map_zero, openCycleComap_coe C p V k (closedCycleExtend C p i k b),
       closedCycleExtend_coe C p i k b,
-      openChainComap_closedChainExtend C p i V hcomp (k + 1) 1 b.1]
+      openChainComap_closedChainExtend C p i V hcomp (k + 1) 1 b.val]
 
 /-- **Exactness at the first higher Chow group of the open subscheme.** If the connecting map
 kills a Milnor K₁-cycle on `V`, correct the extension by zero of that cycle by the extension by
@@ -546,15 +546,15 @@ theorem exact_milnorChowGroupOneComap_milnorChowBoundary (k : ℤ) :
     obtain ⟨a, rfl⟩ := milnorChowClassOne_surjective C (V.ι ≫ p) k γ
     rw [milnorChowBoundary_mk, pointwiseChowClass_eq_zero_iff] at h0
     obtain ⟨c, hc⟩ := h0
-    obtain ⟨t, ht⟩ : ∃ t, t = openChainExtend C p V (k + 1) 1 a.1 -
+    obtain ⟨t, ht⟩ : ∃ t, t = openChainExtend C p V (k + 1) 1 a.val -
         closedChainExtend C p i (k + 1) 1 c := ⟨_, rfl⟩
-    have hrt : openChainComap C p V (k + 1) 1 t = a.1 := by
-      rw [ht, map_sub, openChainComap_openChainExtend C p V (k + 1) 1 a.1,
+    have hrt : openChainComap C p V (k + 1) 1 t = a.val := by
+      rw [ht, map_sub, openChainComap_openChainExtend C p V (k + 1) 1 a.val,
         openChainComap_closedChainExtend C p i V hcomp (k + 1) 1 c, sub_zero]
     have hdt : pointwiseDivisorDifferential C p k t = 0 := by
       rw [ht, map_sub, pointwiseDivisorDifferential_closedChainExtend C p i k c, hc,
-        closedChainExtend_milnorChainPreBoundary C p i V hcomp k a.1
-          (AddMonoidHom.mem_ker.mp a.2), sub_self]
+        closedChainExtend_milnorChainPreBoundary C p i V hcomp k a.val
+          (AddMonoidHom.mem_ker.mp a.property), sub_self]
     refine ⟨milnorChowClassOne C p k ⟨t, AddMonoidHom.mem_ker.mpr hdt⟩, ?_⟩
     rw [milnorChowGroupOneComap_mk]
     exact congrArg (milnorChowClassOne C (V.ι ≫ p) k) (Subtype.ext hrt)
@@ -562,10 +562,10 @@ theorem exact_milnorChowGroupOneComap_milnorChowBoundary (k : ℤ) :
     rw [← hβ]
     obtain ⟨w, rfl⟩ := milnorChowClassOne_surjective C p k β
     rw [milnorChowGroupOneComap_mk, milnorChowBoundary_mk, openCycleComap_coe C p V k w]
-    have hval : milnorChainPreBoundary C p i V k (openChainComap C p V (k + 1) 1 w.1) =
-        -pointwiseDivisorDifferential C (i ≫ p) k (closedChainComap C p i (k + 1) 1 w.1) := by
-      rw [milnorChainPreBoundary_openChainComap C p i V hcomp k w.1,
-        AddMonoidHom.mem_ker.mp w.2, map_zero, zero_sub]
+    have hval : milnorChainPreBoundary C p i V k (openChainComap C p V (k + 1) 1 w.val) =
+        -pointwiseDivisorDifferential C (i ≫ p) k (closedChainComap C p i (k + 1) 1 w.val) := by
+      rw [milnorChainPreBoundary_openChainComap C p i V hcomp k w.val,
+        AddMonoidHom.mem_ker.mp w.property, map_zero, zero_sub]
     rw [hval, map_neg, pointwiseChowClass_pointwiseDivisorDifferential, neg_zero]
 
 /-- **Exactness at the Chow group of the closed subscheme.** A cycle class on `Y` dying in the
@@ -596,8 +596,8 @@ theorem exact_milnorChowBoundary_chowPushforward (k : ℤ) :
     rw [← hα]
     obtain ⟨a, rfl⟩ := milnorChowClassOne_surjective C (V.ι ≫ p) k α
     rw [milnorChowBoundary_mk, ← pointwiseChowClass_milnorChainExtend C p i k,
-      closedChainExtend_milnorChainPreBoundary C p i V hcomp k a.1
-        (AddMonoidHom.mem_ker.mp a.2),
+      closedChainExtend_milnorChainPreBoundary C p i V hcomp k a.val
+        (AddMonoidHom.mem_ker.mp a.property),
       pointwiseChowClass_pointwiseDivisorDifferential]
 
 /-! ### The six-term exact sequence -/

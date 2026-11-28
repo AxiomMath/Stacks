@@ -47,9 +47,9 @@ theorem exists_isAffineOpen_zero_lt_topologicalKrullDim {X : Scheme.{u}}
   by_contra h
   simp only [not_exists, not_and, not_lt] at h
   have := topologicalKrullDim_le_of_isOpen_cover (X := X) (fun U : X.affineOpens => (U : Set X))
-    (fun U => U.1.2) (fun x => by
+    (fun U => U.val.is_open') (fun x => by
       obtain ⟨W, hW, hx, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := x) trivial
-      exact ⟨⟨W, hW⟩, hx⟩) (n := 0) (fun U => h U.1 U.2)
+      exact ⟨⟨W, hW⟩, hx⟩) (n := 0) (fun U => h U.val U.property)
   exact absurd hX (not_lt.mpr this)
 
 /-- **A scheme locally of finite type and of positive dimension over an algebraically closed field
@@ -83,7 +83,7 @@ theorem cardinalMk_le_sections {k : Type u} [Field k] [IsAlgClosed k] {X : Schem
         have h := e.symm.isClosedMap _ hy
         rwa [Set.image_singleton] at h
       let s := (pointEquivClosedPoint (U.ι ≫ f)).symm ⟨e.symm y, hx⟩
-      (⟨s.1 ≫ U.ι, by simpa using s.2⟩ : {p : Spec (.of k) ⟶ X // p ≫ f = 𝟙 _})) ?_)
+      (⟨s.val ≫ U.ι, by simpa using s.property⟩ : {p : Spec (.of k) ⟶ X // p ≫ f = 𝟙 _})) ?_)
   intro m m' hmm'
   have h1 := congrArg Subtype.val hmm'
   simp only at h1

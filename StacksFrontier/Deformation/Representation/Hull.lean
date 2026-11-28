@@ -107,7 +107,7 @@ theorem finiteDimensional_tangentSpace_representation (V : Type m) [AddCommGroup
   let : Fact (IsPredeformationCategory 𝓕.p) := ⟨ee.1⟩
   let : Fact (SchlessingerConditionS2
     (Functor.Elements.π (isomorphismClasses 𝓕 ee.1.cofibered))) := ⟨ee.2.1⟩
-  let L := ee.2.2.1
+  let L := ee.2.2.val
   let : Module.Finite k (Abelian.Ext
     ((Rep.equivalenceModuleMonoidAlgebra (k := k) (G := Γ)).functor.obj (Rep.of ρ₀))
     ((Rep.equivalenceModuleMonoidAlgebra (k := k) (G := Γ)).functor.obj (Rep.of ρ₀)) 1) :=

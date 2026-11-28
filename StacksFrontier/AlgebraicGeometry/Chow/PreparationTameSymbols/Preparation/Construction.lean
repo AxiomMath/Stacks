@@ -625,7 +625,7 @@ private theorem exists_pair_preparation_by_order
         Nonempty (TameSymbolPreparation ![a, b] T) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         intro R instR noethR localR a b hdim ha hb hnota hbound
         have lower : ∀ (B : Type u) [CommRing B] [IsNoetherianRing B]
             [IsLocalRing B] (s t : B), ringKrullDim B = 1 →

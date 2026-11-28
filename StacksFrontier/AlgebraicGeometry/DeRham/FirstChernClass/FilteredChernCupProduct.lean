@@ -169,6 +169,10 @@ Section 17.21 and the de Rham differential `D` on it are hypotheses, and by
 * [Stacks Project, Tag 0FKU](https://stacks.math.columbia.edu/tag/0FKU)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
@@ -180,11 +184,9 @@ namespace AlgebraicGeometry.SheafOfModules
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance] Stacks.DerivedIndexing.commShiftRightDerivedFunctorPlus
--- `abelianModules`, `hasSheafifyOpens` and `wEqualsLocallyBijectiveOpens` are `local instance`s
--- of `WedgeFiltration`, and `local` scopes the attribute rather than the name, so the three are
--- re-enabled here instead of being declared again. The last two are what let
--- `SheafOfModules.instAbelian` be found at `Stacks.SheafOfModules.Tensor.ringSheaf A`.
-attribute [local instance] abelianModules hasSheafifyOpens wEqualsLocallyBijectiveOpens
+-- `abelianModules` is a `local instance` of `WedgeFiltration`, and `local` scopes the attribute
+-- rather than the name, so it is re-enabled here instead of being declared again.
+attribute [local instance] abelianModules
 
 /-! ### An abelian sheaf placed in an arbitrary cohomological degree -/
 

@@ -74,10 +74,6 @@ universe u w
 
 namespace AlgebraicGeometry.Stack.FlatFppf
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS) (x₀ : 𝒳.val.val.obj)
 
@@ -684,7 +680,7 @@ theorem exists_lift_openCover_mem_zariski (W : 𝒳.val.val.obj)
   have hp : p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
   let V : PreZeroHypercover.{u + 1} (p.obj W).left :=
     { I₀ := O.I₀
-      X := fun i => ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) (p.obj W).left.2⟩
+      X := fun i => ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) (p.obj W).left.property⟩
       f := fun i => ObjectProperty.homMk (O.f i) }
   let Vobj (j : V.I₀) : BigFppfOver B S hS := Over.mk (V.f j ≫ (p.obj W).hom)
   let vmap (j : V.I₀) : Vobj j ⟶ p.obj W := Over.homMk (V.f j)
@@ -747,7 +743,7 @@ theorem exists_flatAffine_of_factor (x₁ : FlatFppf B S hS 𝒳) {w : 𝒳.val.
         Nonempty (w ⟶ x₀.obj) := by
   let p := 𝒳.val.val.p
   have hp : p.IsFiberedInGroupoids := 𝒳.val.isFiberedInGroupoids
-  let UiB : B.Schemes := ⟨Ui, Scheme.size_lt_of_isOpenImmersion fi (p.obj x₁.obj).left.2⟩
+  let UiB : B.Schemes := ⟨Ui, Scheme.size_lt_of_isOpenImmersion fi (p.obj x₁.obj).left.property⟩
   let fiB : UiB ⟶ (p.obj x₁.obj).left := ObjectProperty.homMk fi
   let Xobj : BigFppfOver B S hS := Over.mk (fiB ≫ (p.obj x₁.obj).hom)
   let xmap : Xobj ⟶ p.obj x₁.obj := Over.homMk fiB

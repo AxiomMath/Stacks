@@ -127,12 +127,12 @@ private noncomputable def liftToFinsetObjCompIso [HasFiniteBiproducts C] [HasFin
       change @Eq (G.obj (K.obj x.val) ⟶ ∐ fun y : T => G.obj (K.obj y.val))
         (G.map (Sigma.ι (fun y : S => K.obj y.val) x) ≫
           G.map (Sigma.desc fun y : S =>
-              Sigma.ι (fun z : T => K.obj z.val) ⟨y.val, h.down.down y.2⟩) ≫
+              Sigma.ι (fun z : T => K.obj z.val) ⟨y.val, h.down.down y.property⟩) ≫
             (PreservesCoproduct.iso G (fun y : T => K.obj y.val)).hom)
         (G.map (Sigma.ι (fun y : S => K.obj y.val) x) ≫
           (PreservesCoproduct.iso G (fun y : S => K.obj y.val)).hom ≫
             Sigma.desc fun y : S =>
-              Sigma.ι (fun z : T => G.obj (K.obj z.val)) ⟨y.val, h.down.down y.2⟩)
+              Sigma.ι (fun z : T => G.obj (K.obj z.val)) ⟨y.val, h.down.down y.property⟩)
       simp only [← Category.assoc, ← G.map_comp, Sigma.ι_comp_desc,
         map_ι_comp_preservesCoproduct_iso_hom])
 
@@ -152,7 +152,7 @@ private lemma preservesColimit_discrete_functor_of_additive
     PreservesFilteredColimitsOfSize.preserves_filtered_colimits (Finset (Discrete J))
   let cG := G.mapCocone csrc
   let cD : Cocone Dg' := (Cocone.precompose α.inv).obj cG
-  have hcD : IsColimit cD := (IsColimit.precomposeHomEquiv α.symm cG).2
+  have hcD : IsColimit cD := (IsColimit.precomposeHomEquiv α.symm cG).invFun
     (isColimitOfPreserves G (CoproductsFromFiniteFiltered.isColimitFiniteSubproductsCocone f))
   have : HasColimit Dg' := ⟨⟨cD, hcD⟩⟩
   let ctgt := Limits.finiteSubsetCoproductCocone K'

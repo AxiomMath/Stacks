@@ -44,6 +44,10 @@ connecting map is automatic.
 * [Stacks Project, Tag 0G8J](https://stacks.math.columbia.edu/tag/0G8J)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -359,8 +363,7 @@ theorem topFormsToDeRham_comp_πStupidTrunc :
   have h₂ : ((D.deRhamCx.extend ComplexShape.embeddingUpNat).πStupidTrunc
       (ComplexShape.embeddingUpIntLE D.n)).f D.n =
       (stupidTruncLEXIso (D.deRhamCx.extend ComplexShape.embeddingUpNat) D.n D.n le_rfl).inv :=
-    πStupidTrunc_f _ _ (i := ((D.n : ℤ) - D.n).toNat)
-      (by change (D.n : ℤ) - (((D.n : ℤ) - D.n).toNat : ℤ) = D.n; omega)
+    πStupidTruncLE_f_of_le _ D.n D.n le_rfl
   refine ((HomologicalComplex.comp_f _ _ _).trans ?_).trans (HomologicalComplex.comp_f _ _ _).symm
   rw [h₁, h₂, stupidTruncLEι_f, HomologicalComplex.single_map_f_self]
   simp only [HomologicalComplex.singleObjXSelf, HomologicalComplex.singleObjXIsoOfEq,

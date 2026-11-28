@@ -107,7 +107,7 @@ theorem exists_fg_subalgebra_isInvertible_pullback_iso
     @quasiSeparatedSpace_of_quasiSeparated _ _ (pullback.snd (G.obj i).hom f) inferInstance hq
   obtain ⟨i, L', hL', ⟨e⟩⟩ :=
     Stacks.AlgebraicGeometry.ModuleLimits.exists_isInvertible_pullback_iso_of_isLimit D c hc L hL
-  refine ⟨(i.unop : Subalgebra k A), i.unop.2, L', hL', c.π.app i, ?_, ?_, ⟨e⟩⟩
+  refine ⟨(i.unop : Subalgebra k A), i.unop.property, L', hL', c.π.app i, ?_, ?_, ⟨e⟩⟩
   all_goals change pullback.lift (pullback.fst _ f ≫ _) (pullback.snd _ f) _ ≫ _ = _
   exacts [(pullback.lift_fst _ _ _).trans rfl, (pullback.lift_snd _ _ _).trans rfl]
 

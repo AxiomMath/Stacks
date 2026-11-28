@@ -150,7 +150,7 @@ noncomputable def conormalTransport [IsAffine T₁'] [IsAffine T₂']
   letI := conormalModuleAlong hi₁ a₁
   letI := conormalModuleAlong hi₂ (a₂ ≫ f)
   { toFun := fun y ↦
-      ⟨h'.appTop.hom (y : Γ(T₁', (⊤ : T₁'.Opens))), mem_ker_appTop_of_comm cT y.2⟩
+      ⟨h'.appTop.hom (y : Γ(T₁', (⊤ : T₁'.Opens))), mem_ker_appTop_of_comm cT y.property⟩
     map_add' := fun y z ↦ Subtype.ext (by
       simp only [AddMemClass.coe_add]
       exact map_add _ _ _)

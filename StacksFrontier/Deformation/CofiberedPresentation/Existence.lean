@@ -203,18 +203,18 @@ theorem exists_isSmooth_isProrepresentable_presentation
   · have h₀ : (fiberFunctor f (residueFieldObject.{u, w, w} Λ k)).EssSurj :=
       ⟨fun z => ⟨⟨y₀, rfl⟩, nonempty_iso_specialFiber p hp.predeformation _ z⟩⟩
     let : (presentationMorphism p U f.toFunctor f.w
-        (presentationGroupoid p U f.toFunctor f.w hp.predeformation.cofibered)).1.Full :=
+        (presentationGroupoid p U f.toFunctor f.w hp.predeformation.cofibered)).val.Full :=
       presentationMorphism_full p U f.toFunctor f.w _ hp.predeformation.cofibered
     let : (presentationMorphism p U f.toFunctor f.w
-        (presentationGroupoid p U f.toFunctor f.w hp.predeformation.cofibered)).1.Faithful :=
+        (presentationGroupoid p U f.toFunctor f.w hp.predeformation.cofibered)).val.Faithful :=
       presentationMorphism_faithful p U f.toFunctor f.w _
     let : (presentationMorphism p U f.toFunctor f.w
-        (presentationGroupoid p U f.toFunctor f.w hp.predeformation.cofibered)).1.EssSurj :=
+        (presentationGroupoid p U f.toFunctor f.w hp.predeformation.cofibered)).val.EssSurj :=
       (presentationMorphism_isEquivalence_of_isSmooth_of_fiber_essSurj
         p U f hp.predeformation.cofibered hf h₀).essSurj
     exact ⟨presentationOfQuotientEquivalence _ p _
       (presentationMorphism p U f.toFunctor f.w
-        (presentationGroupoid p U f.toFunctor f.w hp.predeformation.cofibered)).2.1⟩
+        (presentationGroupoid p U f.toFunctor f.w hp.predeformation.cofibered)).property.1⟩
 
 end
 

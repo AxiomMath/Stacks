@@ -98,12 +98,13 @@ theorem isQuasiAffineHom_of_isOpenImmersion_directImageFactorizationMap (f : Y ‚
   have hpqs : IsQuasiSeparated B S hS (relativeSpecDirectImage B S hS E f hqc).obj.hom.hom :=
     isQuasiSeparated_of_isSeparated B S hS
       (isSeparated_of_isAffineHom B S hS _
-        (relativeSpecDirectImage B S hS E f hqc).obj.left.2 X.2 hpaff)
+        (relativeSpecDirectImage B S hS E f hqc).obj.left.property X.property hpaff)
   have hgqc : IsQuasiCompact B S hS
       (directImageFactorizationMap B S hS E C f hqc).left.hom :=
-    isQuasiCompact_of_comp_of_isQuasiSeparated B S hS _ _ Y.2 X.2 (by rwa [hfac]) hpqs
+    isQuasiCompact_of_comp_of_isQuasiSeparated B S hS _ _ Y.property X.property (by rwa [hfac]) hpqs
   rw [‚Üê hfac]
-  exact IsQuasiAffineHom.comp Y.2 (relativeSpecDirectImage B S hS E f hqc).obj.left.2 X.2
+  exact IsQuasiAffineHom.comp Y.property (relativeSpecDirectImage B S hS E f
+      hqc).obj.left.property X.property
     (isQuasiAffineHom_of_isOpenImmersion B S hS _ hoi hgqc)
     (isQuasiAffineHom_of_isAffineHom hpaff)
 

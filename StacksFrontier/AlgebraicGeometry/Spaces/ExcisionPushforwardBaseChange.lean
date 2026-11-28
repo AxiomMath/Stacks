@@ -163,7 +163,7 @@ theorem excisionUnit_comp_excisionProj :
 pair. -/
 theorem excisionBaseEquiv_excisionUnit {A : (BigFppfOver B S hS)ᵒᵖ} (t : Y.obj A) :
     excisionBaseEquiv B S hS f h hV hW hY A
-        ((excisionUnit B S hS f h hV hW hY T W₀ hT hcompl hf hsep hiso).app A t).1 =
+        ((excisionUnit B S hS f h hV hW hY T W₀ hT hcompl hf hsep hiso).app A t).val =
       RelativeMorphism.restrict (yonedaEquiv.symm t)
         (excisionUnitPair B S hS f h hV hW hY T W₀ hT hcompl hf hsep hiso) :=
   excisionBaseEquiv_excisionDesc B S hS f h hV hW hY _ _ _ t
@@ -177,8 +177,6 @@ theorem restrict_excisionUnitPair_base {A : (BigFppfOver B S hS)ᵒᵖ}
       (φ ≫ h) ≫ f := by
   simp only [RelativeMorphism.restrict_base, excisionPairOf_base, Category.assoc]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the presheaf pullbacks in `pullback.lift`/`pullback.map` below is slow
 /-- **The evaluation of the restriction of the canonical pair at `φ` is `φ`.** -/
 theorem pairEval_restrict_excisionUnitPair {A : (BigFppfOver B S hS)ᵒᵖ}
     (φ : yoneda.obj A.unop ⟶ Y)
@@ -269,9 +267,9 @@ theorem excisionBaseChangeHom_surjective {A : (BigFppfOver B S hS)ᵒᵖ}
       φ ≫ excisionBaseChangeHom B S hS f h hV hW hY T W₀ hT hcompl hf hsep hiso = ψ := by
   set α := ψ ≫ pullback.fst (excisionProj B S hS f h hV hW hY) f with hα
   set β := ψ ≫ pullback.snd (excisionProj B S hS f h hV hW hY) f with hβ
-  set q := excisionBaseEquiv B S hS f h hV hW hY A (yonedaEquiv α).1 with hqdef
+  set q := excisionBaseEquiv B S hS f h hV hW hY A (yonedaEquiv α).val with hqdef
   have hm : q.morphism ≫ h = pullback.snd q.base f :=
-    (mem_excisionSub_iff B S hS f h hV hW hY _).1 (yonedaEquiv α).2
+    (mem_excisionSub_iff B S hS f h hV hW hY _).1 (yonedaEquiv α).property
   have hq : q.base = β ≫ f := by
     refine yonedaEquiv.injective ?_
     rw [← excisionProj_app B S hS f h hV hW hY (yonedaEquiv α), app_eq_yonedaEquiv,

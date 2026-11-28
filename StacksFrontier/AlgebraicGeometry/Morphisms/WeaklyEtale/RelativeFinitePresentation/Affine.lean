@@ -226,16 +226,16 @@ private lemma exists_standard_refinement_of_le_iSup
         ∀ j, X.basicOpen (f j) = X.basicOpen (g j) := by
   classical
   have hlocal : ∀ x : V, ∃ (i : ι) (f : Γ(X, V)) (g : Γ(X, U i)),
-      X.basicOpen f = X.basicOpen g ∧ x.1 ∈ X.basicOpen f := by
+      X.basicOpen f = X.basicOpen g ∧ x.val ∈ X.basicOpen f := by
     intro x
-    obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcover x.2)
+    obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcover x.property)
     obtain ⟨f, g, hfg, hx⟩ :=
-      exists_basicOpen_le_affine_inter hV (hU i) x.1 ⟨x.2, hi⟩
+      exists_basicOpen_le_affine_inter hV (hU i) x.val ⟨x.property, hi⟩
     exact ⟨i, f, g, hfg, hfg ▸ hx⟩
   choose i₀ f₀ g₀ hfg₀ hx₀ using hlocal
   obtain ⟨t, ht⟩ := hV.isCompact.elim_finite_subcover
     (fun x : V => (X.basicOpen (f₀ x) : Set X))
-    (fun x => (X.basicOpen (f₀ x)).2)
+    (fun x => (X.basicOpen (f₀ x)).is_open')
     (fun x hx => Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hx₀ ⟨x, hx⟩⟩)
   let e : t ≃ Fin (Fintype.card t) := Fintype.equivFin t
   let f : Fin (Fintype.card t) → Γ(X, V) := fun j => f₀ (e.symm j)
@@ -369,17 +369,17 @@ private lemma of_affineSections
   refine ⟨S.affineOpens, fun V => (V : S.Opens), ?_, fun V => V.property, fun V => ?_⟩
   · simpa [TopologicalSpace.IsOpenCover] using iSup_affineOpens_eq_top S
   · let I := {U : X.affineOpens // (U : X.Opens) ≤ f ⁻¹ᵁ (V : S.Opens)}
-    let U : I → X.Opens := fun i => (i.1 : X.Opens)
+    let U : I → X.Opens := fun i => (i.val : X.Opens)
     have hU : (⨆ i, U i) = f ⁻¹ᵁ (V : S.Opens) := by
-      refine le_antisymm (iSup_le fun i => i.2) ?_
+      refine le_antisymm (iSup_le fun i => i.property) ?_
       rw [← SetLike.coe_subset_coe]
       intro x hx
       obtain ⟨W, hW, hxW, hWle⟩ :=
         exists_isAffineOpen_mem_and_subset (U := f ⁻¹ᵁ (V : S.Opens)) hx
       change (W : X.Opens) ≤ f ⁻¹ᵁ (V : S.Opens) at hWle
       exact Opens.mem_iSup.mpr ⟨⟨⟨W, hW⟩, hWle⟩, hxW⟩
-    exact ⟨I, U, hU, fun i => i.1.property,
-      fun i => h (U i) i.1.property (V : S.Opens) V.property i.2⟩
+    exact ⟨I, U, hU, fun i => i.val.property,
+      fun i => h (U i) i.val.property (V : S.Opens) V.property i.property⟩
 
 /-- **Stacks Project, Tag 09T7.** A quasi-coherent module on a scheme locally of finite type
 over a base is finitely presented relative to that base if and only if its sections over every

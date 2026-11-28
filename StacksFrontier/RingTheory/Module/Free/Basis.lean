@@ -97,10 +97,8 @@ theorem eq_top_of_sup_smul_top_eq_top
     have h2 := congrArg (Submodule.map P.mkQ) h
     rwa [Submodule.map_sup, Submodule.map_smul'', hmaptop, Submodule.mkQ_map_self,
       bot_sup_eq] at h2
-  have key : (⊤ : Submodule S (M ⧸ P)) = ⊥ := by
-    apply Submodule.eq_bot_of_le_smul_of_le_jacobson_bot J ⊤ Module.Finite.fg_top
-    · rw [hJtop]
-    · rwa [Ideal.jacobson_bot]
+  have key : (⊤ : Submodule S (M ⧸ P)) = ⊥ :=
+    Submodule.eq_bot_of_le_smul_of_le_jacobson J ⊤ Module.Finite.fg_top hJtop.ge hJ
   rw [Submodule.eq_top_iff']
   intro x
   have hx : P.mkQ x ∈ (⊤ : Submodule S (M ⧸ P)) := trivial
@@ -383,9 +381,6 @@ noncomputable def aux_piEquiv {ι : Type*} [Fintype ι] (Sbar : Type*) [CommRing
     left_inv := fun f => by funext a; simp
     right_inv := fun g => by funext i a; simp }
 
--- needed: `exists_gens_mod_jacobson_pi` transports spans across `aux_piEquiv`, and the
--- semilinear coordinate maps only apply with defeq unfolding past the default transparency
-set_option backward.isDefEq.respectTransparency false in
 /-- Let `J` be an ideal of `S` and `e : S ⧸ J ≃+* ∀ i, K i` an isomorphism with a finite
 product of fields, each a `k`-algebra for `k` the residue field of `R`, such that `e` carries the
 image of `r ∈ R` to the image of the residue of `r` in every factor. Then there are

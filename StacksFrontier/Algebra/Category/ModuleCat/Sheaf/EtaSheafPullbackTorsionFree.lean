@@ -65,9 +65,6 @@ equality is crossed by `isSMulRegular_congr_module` at each end.
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 
 open RingedSpaceModuleAdjunction (opensMap)

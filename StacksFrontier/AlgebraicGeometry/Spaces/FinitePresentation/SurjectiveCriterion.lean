@@ -248,16 +248,16 @@ private def liftOverConeToSite
 /-- An open subscheme of an object of the site, as an object of the site. -/
 private def openObjectOverSite
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (Z : BigFppfOver B S hS) (W : Z.left.1.Opens) :
+    (Z : BigFppfOver B S hS) (W : Z.left.obj.Opens) :
     BigFppfOver B S hS :=
   Over.mk (ObjectProperty.homMk
-    (X := B.obj (Scheme.size_lt_of_isOpenImmersion W.ι Z.left.2))
+    (X := B.obj (Scheme.size_lt_of_isOpenImmersion W.ι Z.left.property))
     (Y := B.obj hS) (W.ι ≫ B.inclusion.map Z.hom))
 
 /-- The inclusion of an open subscheme of an object of the site, in the site. -/
 private def openInclusionOverSite
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    (Z : BigFppfOver B S hS) (W : Z.left.1.Opens) :
+    (Z : BigFppfOver B S hS) (W : Z.left.obj.Opens) :
     openObjectOverSite B S hS Z W ⟶ Z :=
   Over.homMk (ObjectProperty.homMk W.ι) (by rfl)
 
@@ -379,7 +379,7 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
       (@Surjective.{u} : MorphismProperty Scheme.{u}) := by
     refine ⟨?_⟩
     intro X Y Z g h hg hh
-    exact ⟨hh.1.comp hg.1⟩
+    exact ⟨hh.surj.comp hg.surj⟩
   have : QEtale.IsStableUnderBaseChange := by
     refine ⟨?_⟩
     intro X Y Y' Z g h g' h' sq hg
@@ -412,9 +412,9 @@ theorem isLocallyOfFinitePresentation_of_affineLimit_surjective
     let cFP := pres.cocone
     have hcFP := pres.isColimit
     have hV₀small : V₀.toScheme.size < B.cutoff :=
-      Scheme.size_lt_of_isOpenImmersion V₀.ι V.left.2
+      Scheme.size_lt_of_isOpenImmersion V₀.ι V.left.property
     have hU₀small : U₀.toScheme.size < B.cutoff :=
-      Scheme.size_lt_of_isOpenImmersion U₀.ι U.left.2
+      Scheme.size_lt_of_isOpenImmersion U₀.ι U.left.property
     have hR : (Spec R).size < B.cutoff := by
       calc
         (Spec R).size = (Spec (CommRingCat.of Γ(T.obj V, V₀))).size := rfl

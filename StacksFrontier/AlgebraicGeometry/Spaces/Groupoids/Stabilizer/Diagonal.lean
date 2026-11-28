@@ -2,6 +2,7 @@ module
 
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.Stabilizer.GroupStructure
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The diagonal of the source-target morphism of a groupoid in algebraic spaces

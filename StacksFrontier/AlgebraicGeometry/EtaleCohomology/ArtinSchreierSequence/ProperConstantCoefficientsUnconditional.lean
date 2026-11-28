@@ -89,9 +89,9 @@ public theorem finite_fixedPoints_of_addEquiv {p : ℕ} [Fact p.Prime] (k : Type
   have := fixedPoints_finiteDimensional_of_frobenius_semilinear p k W F hF
   have : Finite (AddMonoidHom.ker (F - AddMonoidHom.id W)) := Module.finite_of_finite (ZMod p)
   refine Finite.of_injective (fun v : {v : V // Φ v = v} =>
-    (⟨E.symm v.1, ?_⟩ : AddMonoidHom.ker (F - AddMonoidHom.id W)))
+    (⟨E.symm v.val, ?_⟩ : AddMonoidHom.ker (F - AddMonoidHom.id W)))
     fun a b hab => Subtype.ext (E.symm.injective (congrArg Subtype.val hab))
-  simp [F, v.2]
+  simp [F, v.property]
 
 variable {p : ℕ} (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   (hX : (p : Γ(X, ⊤)) = 0)

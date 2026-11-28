@@ -253,7 +253,6 @@ universe u
 open Stacks.DerivedTensor.RingedSite
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance 2000] _root_.SheafOfModules.instAbelian
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 variable {C : Type u} [SmallCategory.{u} C] {J : GrothendieckTopology C}

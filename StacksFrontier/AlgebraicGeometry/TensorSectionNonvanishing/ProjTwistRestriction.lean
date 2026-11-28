@@ -197,9 +197,7 @@ theorem unit_comp_map_homEquiv_symm {C : Type u₁} [Category.{v₁} C] {D : Typ
 variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClass σ S]
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
+attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModules
 

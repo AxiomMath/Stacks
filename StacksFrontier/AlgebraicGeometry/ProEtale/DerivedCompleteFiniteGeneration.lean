@@ -76,6 +76,8 @@ universe, which is where the module-theoretic input
 * [Stacks Project, Tag 09B9](https://stacks.math.columbia.edu/tag/09B9)
 -/
 
+attribute [local instance] AlgebraicGeometry.ProEtale.constantCoefficientRingMap_isLocallyInjective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite ProetaleWContractible
@@ -320,7 +322,6 @@ theorem exists_finite_globalSections_locallyGenerating (X : Scheme.{u}) [IsAffin
 attribute [local instance] HasDerivedCategory.standard
   SheafOfModules.hasSheafify_commRingCat
   Stacks.hasSheafCompose_forget₂_commRingCat
-  AlgebraicGeometry.ProEtale.hasSheafify_proetale_addCommGrpCat_succ
   AlgebraicGeometry.ProEtale.wEqualsLocallyBijective_proetale_addCommGrpCat_succ
 
 variable (X : Scheme.{u}) (Λ : Type (u + 1)) [CommRing Λ] (I : Ideal Λ)

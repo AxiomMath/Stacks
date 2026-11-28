@@ -11,6 +11,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.SmoothLocalOnSourceAndTarg
 public import StacksFrontier.AlgebraicGeometry.Spaces.SmoothMorphismProperty
 public import Mathlib.Data.List.TFAE
 import StacksFrontier.AlgebraicGeometry.Spaces.PointsBaseChange
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Consequences of smooth locality on the source and target (Stacks 06F9, 06FA)

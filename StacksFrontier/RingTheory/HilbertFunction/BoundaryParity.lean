@@ -65,7 +65,7 @@ theorem even_finrank_of_comp_self_eq_neg {K V : Type*} [Field K] [AddCommGroup V
   rw [Nat.not_even_iff_odd] at hodd
   have h1 : J * J = (-1 : K) • (LinearMap.id : V →ₗ[K] V) := by
     ext x
-    rw [Module.End.mul_apply, LinearMap.smul_apply, LinearMap.id_apply, neg_one_smul, hJ]
+    rw [mul_apply_eq_comp, LinearMap.smul_apply, LinearMap.id_apply, neg_one_smul, hJ]
   have h2 : LinearMap.det (J * J) = -1 := by
     rw [h1, LinearMap.det_smul, LinearMap.det_id, mul_one, hodd.neg_one_pow]
   exact hK ⟨LinearMap.det J, by rw [← h2, map_mul]⟩
@@ -485,7 +485,7 @@ theorem even_finrank_sup_varImage_add {Q T : ℕ → Submodule k A.M} (hk : ¬ I
     rintro ⟨a, b⟩ h
     rw [pairMap_apply] at h
     rw [prodRotation_apply, pairMap_apply]
-    exact hrot n a b a.2 b.2 h
+    exact hrot n a b a.property b.property h
   have key := even_finrank_sup_range_add_finrank hk (A.pairMap (Q n) iv iu) (T (n + 1))
     (prodRotation k ↥(Q n)) prodRotation_prodRotation hJT
   rw [range_pairMap] at key
@@ -735,7 +735,7 @@ theorem eventually_even_hilb (hk : ¬ IsSquare (-1 : k)) {r : ℕ} (u v : Fin r 
       ∀ x : A.M, (MvPolynomial.X j : MvPolynomial (Fin d) k) • x = 0) :
     ∀ᶠ n in Filter.atTop, Even (A.hilb n) := by
   filter_upwards [eventually_even_finrank_mgr A hk u v w hw huv hother] with n hn
-  exact (Int.even_coe_nat _).mpr hn
+  exact (Int.even_natCast _).mpr hn
 
 end Main
 

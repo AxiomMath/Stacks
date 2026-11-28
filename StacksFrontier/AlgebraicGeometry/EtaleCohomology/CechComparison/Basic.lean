@@ -273,7 +273,8 @@ theorem nonempty_cechZeroFunctor_sheafToPresheaf_obj_iso_sections
     (hE : E.sieve₀ ∈ J U) (F : Sheaf J AddCommGrpCat.{u}) :
     Nonempty (((sheafIncl J) ⋙ cechZeroFunctor E).obj F ≅ F.obj.obj (op U)) := by
   obtain ⟨e⟩ := Stacks.CechSite.cechCohomology_zero_iso.{u, u, u, u} J E hE F
-  exact ⟨(eqToIso ((Stacks.CechSite.cechCohomologyDeltaFunctor.{u, u, u, u} E).2 0)).app F.obj
+  exact ⟨(eqToIso
+      ((Stacks.CechSite.cechCohomologyDeltaFunctor.{u, u, u, u} E).property 0)).app F.obj
     ≪≫ e⟩
 
 end Stacks.CechComparison

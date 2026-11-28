@@ -78,7 +78,6 @@ namespace AlgebraicGeometry.Grassmannian
 attribute [local instance 10000] CategoryTheory.CategoryStruct.toQuiver
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.Hom
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.pullback
@@ -296,7 +295,7 @@ lemma coordinateChartCondition_map (k n : ℕ)
 /-- The chart subfunctor of `G(k, n)` attached to an embedding `ι`. -/
 def coordinateChartSubfunctor (k n : ℕ) (ι : Fin (n - k) ↪ Fin n) :
     Subfunctor (functor.{u} k n) where
-  obj X := coordinateChartCondition k n ι X.unop
+  obj X := {x | coordinateChartCondition k n ι X.unop x}
   map {_S _T} f x hx := coordinateChartCondition_map k n ι f.unop x hx
 
 
@@ -313,10 +312,10 @@ noncomputable def normalizedQuotientPresentation (X : Scheme.{u}) (k n : ℕ)
     (ι : Fin (n - k) ↪ Fin n) (p : NormalizedQuotient X k n ι) :
     QuotientPresentation X k n where
   target := SheafOfModules.free (R := X.ringCatSheaf) (ULift.{u} (Fin (n - k)))
-  map := p.1
+  map := p.val
   map_epi := by
-    have : Epi (coordinateSubmap X k n ι ≫ p.1) := p.2.symm ▸ inferInstance
-    exact epi_of_epi (coordinateSubmap X k n ι) p.1
+    have : Epi (coordinateSubmap X k n ι ≫ p.val) := p.property.symm ▸ inferInstance
+    exact epi_of_epi (coordinateSubmap X k n ι) p.val
   finiteLocallyFree := free_isFiniteLocallyFreeOfRank X (n - k)
 
 /-- The point of the chart subfunctor determined by a normalised quotient. -/
@@ -326,8 +325,8 @@ noncomputable def normalizedQuotientPoint (X : Scheme.{u}) (k n : ℕ)
   let q := normalizedQuotientPresentation X k n ι p
   let e := (functorData.{u} k n).objEquiv X
   refine ⟨e.symm ⟦q⟧, q, e.apply_symm_apply _, ?_⟩
-  change Epi (coordinateSubmap X k n ι ≫ p.1)
-  rw [p.2]
+  change Epi (coordinateSubmap X k n ι ≫ p.val)
+  rw [p.property]
   infer_instance
 
 /-- Normalised quotients are exactly the points of the chart subfunctor. -/
@@ -337,15 +336,15 @@ lemma normalizedQuotientPoint_bijective (X : Scheme.{u}) (k n : ℕ)
   constructor
   · intro p p' h
     have hclass := congrArg
-      (fun x => (functorData.{u} k n).objEquiv X x.1) h
+      (fun x => (functorData.{u} k n).objEquiv X x.val) h
     simp only [normalizedQuotientPoint, Equiv.apply_symm_apply] at hclass
     obtain ⟨e, he⟩ := quotientPresentation_isomorphic_of_eq hclass
     change SheafOfModules.free (R := X.ringCatSheaf) (ULift.{u} (Fin (n - k))) ≅
       SheafOfModules.free (R := X.ringCatSheaf) (ULift.{u} (Fin (n - k))) at e
-    change p.1 ≫ e.hom = p'.1 at he
+    change p.val ≫ e.hom = p'.val at he
     have heid : e.hom = 𝟙 _ := by
       have h := congrArg (fun f => coordinateSubmap X k n ι ≫ f) he
-      simpa only [← Category.assoc, p.2, p'.2, Category.id_comp] using h
+      simpa only [← Category.assoc, p.property, p'.property, Category.id_comp] using h
     apply Subtype.ext
     simpa only [heid, Category.comp_id] using he
   · rintro ⟨x, q, hq, h⟩
@@ -399,11 +398,11 @@ noncomputable def normalizedQuotientPullback {S T : Scheme.{u}} (f : T ⟶ S)
     (k n : ℕ) (ι : Fin (n - k) ↪ Fin n) (p : NormalizedQuotient S k n ι) :
     NormalizedQuotient T k n ι := by
   refine ⟨(pullbackFreeIso f n).inv ≫
-    (Scheme.Modules.pullback f).map p.1 ≫ (pullbackFreeIso f (n - k)).hom, ?_⟩
+    (Scheme.Modules.pullback f).map p.val ≫ (pullbackFreeIso f (n - k)).hom, ?_⟩
   apply (cancel_epi (pullbackFreeIso f (n - k)).hom).1
   rw [← Category.assoc, ← coordinateSubmap_pullback_naturality f k n ι]
   simp only [Category.assoc, Iso.hom_inv_id_assoc]
-  rw [← Functor.map_comp_assoc, p.2, CategoryTheory.Functor.map_id,
+  rw [← Functor.map_comp_assoc, p.property, CategoryTheory.Functor.map_id,
     Category.id_comp, Category.comp_id]
 
 /-- The presentation underlying the pullback of a normalised quotient is obtained by pullback
@@ -413,8 +412,8 @@ lemma normalizedQuotientPullback_isPullback {S T : Scheme.{u}} (f : T ⟶ S)
     (normalizedQuotientPresentation S k n ι p).IsPullback f
       (normalizedQuotientPresentation T k n ι (normalizedQuotientPullback f k n ι p)) := by
   refine ⟨pullbackFreeIso f (n - k), ?_⟩
-  change (Scheme.Modules.pullback f).map p.1 ≫ _ = _ ≫
-    ((pullbackFreeIso f n).inv ≫ (Scheme.Modules.pullback f).map p.1 ≫ _)
+  change (Scheme.Modules.pullback f).map p.val ≫ _ = _ ≫
+    ((pullbackFreeIso f n).inv ≫ (Scheme.Modules.pullback f).map p.val ≫ _)
   simp only [Iso.hom_inv_id_assoc]
 
 /-- The point of the chart subfunctor attached to a normalised quotient is natural in the base
@@ -440,7 +439,7 @@ noncomputable def extensionEquiv {I J A : Type*} (ι : I ↪ J) (s : I → A) :
     {f : J → A // ∀ i, f (ι i) = s i} ≃ ({j // j ∉ Set.range ι} → A) := by
   classical
   refine
-    { toFun := fun f j => f.1 j.1
+    { toFun := fun f j => f.val j.val
       invFun := fun a => ⟨fun j => if h : j ∈ Set.range ι then
         s ((Equiv.ofInjective _ ι.injective).symm ⟨j, h⟩) else a ⟨j, h⟩, ?_⟩
       left_inv := ?_
@@ -454,12 +453,12 @@ noncomputable def extensionEquiv {I J A : Type*} (ι : I ↪ J) (s : I → A) :
     funext j
     dsimp
     split_ifs with h
-    · exact (f.2 _).symm.trans
-        (congrArg f.1 (Equiv.apply_ofInjective_symm ι.injective ⟨j, h⟩))
+    · exact (f.property _).symm.trans
+        (congrArg f.val (Equiv.apply_ofInjective_symm ι.injective ⟨j, h⟩))
     · rfl
   · intro a
     funext j
-    exact dite_eq_right j.2
+    exact dite_eq_right j.property
 
 /-- A normalised quotient is determined by the images of the basis vectors outside the range
 of `ι`. -/
@@ -495,7 +494,7 @@ noncomputable def normalizedQuotientEquivSections (X : Scheme.{u}) (k n : ℕ)
 structure sheaf. -/
 noncomputable def unitSectionsEquiv (X : Scheme.{u}) :
     (SheafOfModules.unit X.ringCatSheaf).sections ≃ Γ(X, ⊤) where
-  toFun s := s.1 (op ⊤)
+  toFun s := s.val (op ⊤)
   invFun s := PresheafOfModules.sectionsMk
     (fun U => X.presheaf.map (homOfLE (show U.unop ≤ ⊤ from le_top)).op s)
     (by
@@ -506,7 +505,7 @@ noncomputable def unitSectionsEquiv (X : Scheme.{u}) :
   left_inv s := by
     apply PresheafOfModules.sections_ext
     intro U
-    exact s.2 (homOfLE (show U.unop ≤ ⊤ from le_top)).op
+    exact s.property (homOfLE (show U.unop ≤ ⊤ from le_top)).op
   right_inv s := by
     change X.presheaf.map (𝟙 (op ⊤)) s = s
     simp
@@ -670,7 +669,7 @@ lemma unitEnd_pullback_global {S T : Scheme.{u}} (f : T ⟶ S)
       ((Scheme.Modules.pullbackUnitIso f).inv ≫ (Scheme.Modules.pullback f).map s ≫
         (Scheme.Modules.pullbackUnitIso f).hom)) =
       f.appTop (unitSectionsEquiv S ((SheafOfModules.unit S.ringCatSheaf).unitHomEquiv s)) :=
-  congrArg (fun t => t.1 (op ⊤)) (pullback_unitHom_sections f s)
+  congrArg (fun t => t.val (op ⊤)) (pullback_unitHom_sections f s)
 
 /-- The coordinates of a section of the free module pull back coordinatewise. -/
 lemma freeSectionsEquiv_pullback {S T : Scheme.{u}} (f : T ⟶ S) (m : ℕ)
@@ -698,10 +697,10 @@ lemma normalizedQuotient_coefficients_pullback {S T : Scheme.{u}}
       (normalizedQuotientEquivSections S k n ι p j) i) := by
   obtain ⟨_, _⟩ := pullback_instances f
   have h := SheafOfModules.pullback_map_ιFree_comp_pullbackObjFreeIso_hom
-    f.toRingCatSheafHom (ULift.up j.1 : ULift.{u} (Fin n))
-  have hh : SheafOfModules.ιFree (R := T.ringCatSheaf) (ULift.up j.1) ≫
+    f.toRingCatSheafHom (ULift.up j.val : ULift.{u} (Fin n))
+  have hh : SheafOfModules.ιFree (R := T.ringCatSheaf) (ULift.up j.val) ≫
       (pullbackFreeIso f n).inv = (Scheme.Modules.pullbackUnitIso f).inv ≫
-        (Scheme.Modules.pullback f).map (SheafOfModules.ιFree (ULift.up j.1)) := by
+        (Scheme.Modules.pullback f).map (SheafOfModules.ιFree (ULift.up j.val)) := by
     apply (cancel_epi (Scheme.Modules.pullbackUnitIso f).hom).1
     apply (cancel_mono (pullbackFreeIso f n).hom).1
     simpa only [Category.assoc, Iso.hom_inv_id_assoc, Iso.inv_hom_id,
@@ -710,12 +709,12 @@ lemma normalizedQuotient_coefficients_pullback {S T : Scheme.{u}}
       IsIso.hom_inv_id_assoc] using h.symm
   change freeSectionsEquiv T (n - k) ((SheafOfModules.free (R := T.ringCatSheaf)
     (ULift.{u} (Fin (n - k)))).unitHomEquiv
-      (SheafOfModules.ιFree (ULift.up j.1) ≫ (pullbackFreeIso f n).inv ≫
-        (Scheme.Modules.pullback f).map p.1 ≫ (pullbackFreeIso f (n - k)).hom)) i = _
+      (SheafOfModules.ιFree (ULift.up j.val) ≫ (pullbackFreeIso f n).inv ≫
+        (Scheme.Modules.pullback f).map p.val ≫ (pullbackFreeIso f (n - k)).hom)) i = _
   rw [← Category.assoc _ (pullbackFreeIso f n).inv, hh]
   simp only [Category.assoc]
   rw [← CategoryTheory.Functor.map_comp_assoc]
-  exact freeSectionsEquiv_pullback f (n - k) (SheafOfModules.ιFree (ULift.up j.1) ≫ p.1) i
+  exact freeSectionsEquiv_pullback f (n - k) (SheafOfModules.ιFree (ULift.up j.val) ≫ p.val) i
 
 end
 

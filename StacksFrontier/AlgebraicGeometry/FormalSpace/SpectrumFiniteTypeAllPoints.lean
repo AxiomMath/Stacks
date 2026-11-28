@@ -153,7 +153,7 @@ theorem exists_isPullback_affineFiniteType_formalSpectrumMap_of_isAffine
     · change LocallyOfFiniteType (Spec.map (CommRingCat.ofHom
         (Ideal.quotientMap _ f.toRingHom hIK)))
       exact HasRingHomProperty.Spec_iff.mpr
-        (hmod.2 (OrderDual.ofDual j).1 (OrderDual.ofDual j).2)
+        (hmod.2 (OrderDual.ofDual j).val (OrderDual.ofDual j).property)
   have _ := respectsIso_isAffineHom_inf_locallyOfFiniteType
   have _ : MorphismProperty.RespectsIso (MorphismProperty.inverseImage
       ((@IsAffineHom.{u} : MorphismProperty Scheme.{u}) ⊓ @LocallyOfFiniteType.{u})

@@ -71,7 +71,7 @@ theorem fittingIdeal_kaehlerDifferential_le_noetherDifferent :
     change (1 : B) ⊗ₜ[B ⊗[A] B] ((x : B ⊗[A] B) • y) = 0
     rw [← TensorProduct.smul_tmul]
     change (Algebra.TensorProduct.lmul' A (x : B ⊗[A] B) * 1) ⊗ₜ[B ⊗[A] B] y = 0
-    rw [show Algebra.TensorProduct.lmul' A (x : B ⊗[A] B) = 0 from x.2, zero_mul,
+    rw [show Algebra.TensorProduct.lmul' A (x : B ⊗[A] B) = 0 from x.property, zero_mul,
       TensorProduct.zero_tmul]
   have hsurj : Function.Surjective g := by
     intro z

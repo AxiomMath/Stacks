@@ -139,7 +139,7 @@ theorem faceBaseChange_d (p : ℕ)
     refine Eq.trans ?_ (congrArg _ (faceBaseChange_one_tmul φ fZ fZ' gZ hsqZ h F U p m)).symm
     rw [alternatingCechModuleComplex_d]
     exact Subtype.ext
-      (cochainBaseChange_cechD gZ _ _ (Equiv.refl _) _ (fun _ => rfl) p m.1).symm
+      (cochainBaseChange_cechD gZ _ _ (Equiv.refl _) _ (fun _ => rfl) p m.val).symm
   exact congrArg (fun k => k.hom w) key
 
 include hcomm in
@@ -183,7 +183,7 @@ theorem extendScalars_face_square [IsSeparated f] [F.IsQuasicoherent] [Finite I]
   refine Eq.trans (faceBaseChange_one_tmul φ fZ fZ' gZ hsqZ h F U p _) ?_
   exact Subtype.ext (cochainBaseChange_square g h gZ h' hcomm F U (fun s => g ⁻¹ᵁ U s)
     (fun _ => rfl) (fun s => h ⁻¹ᵁ U s) (fun _ => rfl) (fun s => gZ ⁻¹ᵁ (h ⁻¹ᵁ U s))
-    (fun _ => rfl) (preimage_face_eq g gZ h h' hcomm U) p m.1).symm
+    (fun _ => rfl) (preimage_face_eq g gZ h h' hcomm U) p m.val).symm
 
 include hsqZ in
 /-- **A face coboundary after base change is a face coboundary on the base-changed face.** -/

@@ -440,7 +440,7 @@ private theorem exists_sub_map_mem_map_C (N : ℕ)
   refine ⟨p, ?_⟩
   rw [MvPolynomial.mem_map_C_iff]
   intro e
-  rw [MvPolynomial.coeff_sub, MvPolynomial.coeff_map, hcoeffp]
+  rw [AddMonoidAlgebra.coeff_sub_apply, MvPolynomial.coeff_map, hcoeffp]
   by_cases he : e ∈ q.support
   · rw [ite_eq_left he]
     exact hr e

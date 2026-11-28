@@ -132,7 +132,7 @@ private theorem app_mapDifferenceApp_eq_zero (hi : Function.Surjective i.base)
       ((mapDifferenceApp hi comm_a comm_b V x :
         RingHom.ker (i.appLE (a' ⁻¹ᵁ V) (i ⁻¹ᵁ a' ⁻¹ᵁ V) le_rfl).hom) : Γ(X', a' ⁻¹ᵁ V)) = 0 := by
   rw [← Scheme.Hom.appLE_eq_app]
-  exact (mapDifferenceApp hi comm_a comm_b V x).2
+  exact (mapDifferenceApp hi comm_a comm_b V x).property
 
 /-- **The difference of two lifts is a section of the coefficients.** Membership is the vanishing
 of `i.app (a' ⁻¹ᵁ V)`, which is what `Stacks.Thickenings.mapDifferenceApp` carries by

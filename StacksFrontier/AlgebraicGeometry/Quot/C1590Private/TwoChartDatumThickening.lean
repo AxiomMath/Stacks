@@ -466,16 +466,16 @@ theorem twoChartGoodOfThickening : TwoChartGoodOfThickening.{u} := by
     have : IsScalarTower R' R (D.sections σ k) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
     let φ : D'.sections σ' k →ₗ[R'] D.sections σ k :=
-      { toFun := fun q' => ⟨_, hred q'.1 q'.2⟩
+      { toFun := fun q' => ⟨_, hred q'.val q'.property⟩
         map_add' := fun q₁ q₂ => by
           ext <;> simp
         map_smul' := fun r q' => by
           ext
-          · change (i.appLE D'.U D.U hU).hom (algebraMap R' Γ(X', D'.U) r * q'.1.1) =
-              algebraMap R Γ(X, D.U) (g r) * (i.appLE D'.U D.U hU).hom q'.1.1
+          · change (i.appLE D'.U D.U hU).hom (algebraMap R' Γ(X', D'.U) r * q'.val.1) =
+              algebraMap R Γ(X, D.U) (g r) * (i.appLE D'.U D.U hU).hom q'.val.1
             rw [map_mul, hρU]
-          · change (i.appLE D'.V D.V hV).hom (algebraMap R' Γ(X', D'.V) r * q'.1.2) =
-              algebraMap R Γ(X, D.V) (g r) * (i.appLE D'.V D.V hV).hom q'.1.2
+          · change (i.appLE D'.V D.V hV).hom (algebraMap R' Γ(X', D'.V) r * q'.val.2) =
+              algebraMap R Γ(X, D.V) (g r) * (i.appLE D'.V D.V hV).hom q'.val.2
             rw [map_mul, hρV] }
     have hφ : Function.Surjective φ := by
       rintro ⟨⟨xb, yb⟩, hq⟩
@@ -485,9 +485,9 @@ theorem twoChartGoodOfThickening : TwoChartGoodOfThickening.{u} := by
       exact ⟨⟨(x, y), hxy⟩, Subtype.ext (Prod.ext hx hy)⟩
     have hφker : LinearMap.ker φ ≤ RingHom.ker (algebraMap R' R) • ⊤ := by
       intro q' hq'
-      have h0 : (i.appLE D'.U D.U hU q'.1.1, i.appLE D'.V D.V hV q'.1.2) = 0 :=
+      have h0 : (i.appLE D'.U D.U hU q'.val.1, i.appLE D'.V D.V hV q'.val.2) = 0 :=
         congrArg Subtype.val (LinearMap.mem_ker.1 hq')
-      exact (Submodule.mem_smul_top_iff _ _ _).2 (hker q'.1 q'.2 h0)
+      exact (Submodule.mem_smul_top_iff _ _ _).2 (hker q'.val q'.property h0)
     have hgA : Function.Surjective (algebraMap R' R) := hg
     have hIA : RingHom.ker (algebraMap R' R) ^ 2 = ⊥ := hI
     have : Module.Finite R' R := Module.Finite.of_surjective (Algebra.linearMap R' R) hg
@@ -497,7 +497,7 @@ theorem twoChartGoodOfThickening : TwoChartGoodOfThickening.{u} := by
       finite_of_surjective_of_ker_le_smul hIA φ hφ hφker
     refine ⟨⟨this, projective_of_flat_of_ker_le_smul hgA hIA φ hφ hφker⟩, fun q hq => ?_, hker⟩
     obtain ⟨q', hq'⟩ := hφ ⟨q, hq⟩
-    exact ⟨q'.1, q'.2, congrArg Subtype.val hq'⟩
+    exact ⟨q'.val, q'.property, congrArg Subtype.val hq'⟩
   refine ⟨⟨hsurj', fun k hk => (hmain k hk).1⟩, fun k hk => ⟨(hmain k hk).1.2, (hmain k hk).2⟩⟩
 
 /-- **(D), lifting.** A good two-chart datum on `X = X' ×_{R'} R` lifts to a two-chart datum on

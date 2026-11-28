@@ -46,15 +46,15 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.1 S.property)
-    (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+    (SmallEtale.topology B S.obj S.property)
+    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.1 X.property)
+  (SmallEtale.topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.1] [Fact ℓ.Prime]
+variable [IsNoetherian X.obj] [Fact ℓ.Prime]
 
 local notation "model" F => LAdicSheaf.torsionFreeModel F (LAdicSheaf.torsionBound F)
 
@@ -75,7 +75,7 @@ theorem LAdicSheaf.isCtf_levelComplex_torsionFreeModel (F : LAdicSheaf.{u, u + 1
   · exact isConstructibleFlatEtaleModule_of_isZero B _ X
       (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 G i hi)
 
-variable {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [IsAlgClosed kbar]
   [Algebra k kbar] (p q : ℕ) [Fact p.Prime] [CharP k p] [CharP kbar p]
@@ -125,7 +125,7 @@ theorem LAdicSheaf.levelTraceFormula [Algebra.IsAlgebraic k kbar] (hℓp : ℓ �
         (perfectDerivedTrace (ZMod (ℓ ^ (n + 1))) ⟨_,
           LAdicSheaf.isPerfect_rationalPointStalkComplex_torsionFreeModel B X ℓ f kbar F n y⟩
           (DerivedCategory.Q.map (rationalPointStalkFrobenius.{u, 0} (ZMod (ℓ ^ (n + 1))) kbar p
-            q hcard y.1 (LAdicSheaf.levelComplex B X ℓ (model F) n)))) := by
+            q hcard y.val (LAdicSheaf.levelComplex B X ℓ (model F) n)))) := by
   obtain ⟨hKs, hperf, htr⟩ :=
     perfectDerivedTrace_compactSupportFrobenius_eq_sum_of_isCtf_of_properDirectImageCtfInput
       (kbar := kbar) (p := p) (q := q) (hcard := hcard)

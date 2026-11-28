@@ -110,23 +110,23 @@ variable (K : CochainComplex (PresheafModules.{u} C R) ℤ)
 /-- The inclusion of the cochains of `P^b` of Čech degree `p` as a summand of `Tot^n`. -/
 def totSingle (n : ℤ) (p b : ℕ) (h : (p : ℤ) + b = n) :
     Cochain W (P.X b) p →ₗ[R] TotX W P n :=
-  LinearMap.single R (fun i : TotIndex n => Cochain W (P.X i.1.2) i.1.1) ⟨(p, b), h⟩
+  LinearMap.single R (fun i : TotIndex n => Cochain W (P.X i.val.2) i.val.1) ⟨(p, b), h⟩
 
 /-- `totSingle` places its argument in its own summand. -/
 theorem totSingle_apply_self (n : ℤ) (p b : ℕ) (h : (p : ℤ) + b = n) (y : Cochain W (P.X b) p) :
     totSingle W P n p b h y ⟨(p, b), h⟩ = y :=
-  Pi.single_eq_same (M := fun i : TotIndex n => Cochain W (P.X i.1.2) i.1.1) _ _
+  Pi.single_eq_same (M := fun i : TotIndex n => Cochain W (P.X i.val.2) i.val.1) _ _
 
 /-- `totSingle` vanishes on every other summand. -/
 theorem totSingle_apply_ne (n : ℤ) (p b : ℕ) (h : (p : ℤ) + b = n) (y : Cochain W (P.X b) p)
     (i : TotIndex n) (hi : i ≠ ⟨(p, b), h⟩) : totSingle W P n p b h y i = 0 :=
-  Pi.single_eq_of_ne (M := fun i : TotIndex n => Cochain W (P.X i.1.2) i.1.1) hi _
+  Pi.single_eq_of_ne (M := fun i : TotIndex n => Cochain W (P.X i.val.2) i.val.1) hi _
 
 /-- `totSingle` vanishes on a summand of different Čech or coefficient degree. -/
 theorem totSingle_apply_of_ne (n : ℤ) (p b : ℕ) (h : (p : ℤ) + b = n) (y : Cochain W (P.X b) p)
     (p' a' : ℕ) (h' : (p' : ℤ) + a' = n) (hne : ¬ (p' = p ∧ a' = b)) :
     totSingle W P n p b h y ⟨(p', a'), h'⟩ = 0 :=
-  totSingle_apply_ne W P n p b h y _ fun he => hne ⟨congrArg (·.1.1) he, congrArg (·.1.2) he⟩
+  totSingle_apply_ne W P n p b h y _ fun he => hne ⟨congrArg (·.val.1) he, congrArg (·.val.2) he⟩
 
 /-- **The total differential of a single summand**: `δ` lands in Čech degree `p + 1` and
 `(-1)^p d_P` in coefficient degree `b + 1`. -/
@@ -181,9 +181,9 @@ def totalFrom (n : ℤ) :
     ModuleCat.of R (TotX W P n) ⟶ ((totalCechComplexFunctor W R).obj K).X n :=
   ModuleCat.ofHom
     { toFun := fun x => ∑ i : TotIndex n,
-        (ιTotalCechTo W R K i.1.1 (i.1.2 : ℤ) n i.2).hom
-          ((cechCochainsMap W R (e i.1.2).inv i.1.1).hom
-            ((cochainsIso W (P.X i.1.2) i.1.1).inv.hom (x i)))
+        (ιTotalCechTo W R K i.val.1 (i.val.2 : ℤ) n i.property).hom
+          ((cechCochainsMap W R (e i.val.2).inv i.val.1).hom
+            ((cochainsIso W (P.X i.val.2) i.val.1).inv.hom (x i)))
       map_add' := fun x y => by
         simp only [Pi.add_apply, map_add]
         exact Finset.sum_add_distrib
@@ -195,9 +195,9 @@ def totalFrom (n : ℤ) :
 transported along `e` and `cochainsIso`. -/
 theorem totalFrom_apply (n : ℤ) (x : TotX W P n) :
     (totalFrom W K P e n).hom x = ∑ i : TotIndex n,
-      (ιTotalCechTo W R K i.1.1 (i.1.2 : ℤ) n i.2).hom
-        ((cechCochainsMap W R (e i.1.2).inv i.1.1).hom
-          ((cochainsIso W (P.X i.1.2) i.1.1).inv.hom (x i))) :=
+      (ιTotalCechTo W R K i.val.1 (i.val.2 : ℤ) n i.property).hom
+        ((cechCochainsMap W R (e i.val.2).inv i.val.1).hom
+          ((cochainsIso W (P.X i.val.2) i.val.1).inv.hom (x i))) :=
   rfl
 
 /-- The Čech cochain map of `φ.hom` followed by that of `φ.inv` is the identity. -/
@@ -252,14 +252,17 @@ theorem totalFrom_totalTo (n : ℤ) : totalFrom W K P e n ≫ totalTo W K P e n 
   rw [totalFrom_apply, map_sum]
   conv_rhs => rw [← Finset.univ_sum_single x]
   refine Finset.sum_congr rfl fun i _ => ?_
-  have h := ConcreteCategory.congr_hom (ιTotalCechTo_totalTo W K P e n i.1.1 (i.1.2 : ℤ) i.2)
-    ((cechCochainsMap W R (e i.1.2).inv i.1.1).hom ((cochainsIso W (P.X i.1.2) i.1.1).inv.hom
+  have h := ConcreteCategory.congr_hom (ιTotalCechTo_totalTo W K P e n i.val.1 (i.val.2 : ℤ)
+      i.property)
+    ((cechCochainsMap W R (e i.val.2).inv i.val.1).hom
+        ((cochainsIso W (P.X i.val.2) i.val.1).inv.hom
       (x i)))
   rw [ConcreteCategory.comp_apply] at h
   refine h.trans ?_
-  change totSingle W P n i.1.1 i.1.2 i.2 ((cochainsIso W (P.X i.1.2) i.1.1).hom
-    ((cechCochainsMap W R (e i.1.2).hom i.1.1).hom ((cechCochainsMap W R (e i.1.2).inv i.1.1).hom
-      ((cochainsIso W (P.X i.1.2) i.1.1).inv (x i))))) = _
+  change totSingle W P n i.val.1 i.val.2 i.property ((cochainsIso W (P.X i.val.2) i.val.1).hom
+    ((cechCochainsMap W R (e i.val.2).hom i.val.1).hom
+        ((cechCochainsMap W R (e i.val.2).inv i.val.1).hom
+      ((cochainsIso W (P.X i.val.2) i.val.1).inv (x i))))) = _
   rw [cechCochainsMap_inv_hom_apply, Iso.inv_hom_id_apply]
   rfl
 
@@ -284,9 +287,9 @@ theorem totalTo_totalFrom (n : ℤ) : totalTo W K P e n ≫ totalFrom W K P e n 
     rw [Iso.hom_inv_id_apply, cechCochainsMap_hom_inv_apply]
   · intro i _ hi
     rw [summandTo_natCast]
-    change (ιTotalCechTo W R K i.1.1 (i.1.2 : ℤ) n i.2).hom
-      ((cechCochainsMap W R (e i.1.2).inv i.1.1).hom
-        ((cochainsIso W (P.X i.1.2) i.1.1).inv.hom (totSingle W P n p b hpa _ i))) = 0
+    change (ιTotalCechTo W R K i.val.1 (i.val.2 : ℤ) n i.property).hom
+      ((cechCochainsMap W R (e i.val.2).inv i.val.1).hom
+        ((cochainsIso W (P.X i.val.2) i.val.1).inv.hom (totSingle W P n p b hpa _ i))) = 0
     rw [totSingle_apply_ne W P n p b hpa _ i hi]
     simp
   · exact fun h => absurd (Finset.mem_univ _) h

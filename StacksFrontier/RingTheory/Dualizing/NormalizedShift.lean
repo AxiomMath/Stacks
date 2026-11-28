@@ -171,7 +171,7 @@ def endomorphismComplexShiftIso
     liftedEndomorphismComplex I ≅ liftedEndomorphismComplex (I⟦n⟧) :=
   ((AddCommGrpCat.uliftFunctor.{u, v}).mapHomologicalComplex (.up ℤ)).mapIso
     (((forget₂ (ModuleCat.{v} R) AddCommGrpCat).mapHomologicalComplex (.up ℤ)).mapIso
-      (homComplexSelfShiftIso I n).1)
+      (homComplexSelfShiftIso I n).val)
 
 /-- If the homothety of `I⟦-n⟧` is a quasi-isomorphism then so is the homothety of `I`. -/
 theorem isDerivedHomothetyQuasiIso_of_shift
@@ -194,7 +194,7 @@ theorem isDerivedHomothetyQuasiIso_of_shift
         (a.down • CochainComplex.HomComplex.Cochain.ofHom (𝟙 I))) =
         ULift.up (a.down • CochainComplex.HomComplex.Cochain.ofHom (𝟙 (I⟦-n⟧)))
       exact congrArg ULift.up
-        ((homComplexSelfShiftIso I (-n)).2 a.down)
+        ((homComplexSelfShiftIso I (-n)).property a.down)
     · exact (HomologicalComplex.isZero_single_obj_X (.up ℤ) 0
         (AddCommGrpCat.of (ULift.{v} R)) i hi).eq_of_src _ _
   have : QuasiIso (homothety I ≫ e.hom) := by rwa [hcomm]

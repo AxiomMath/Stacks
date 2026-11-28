@@ -138,7 +138,7 @@ private theorem twistSection_smul_eq_zero (F : (blowUp ℐ).Modules)
     (ha : ((exceptionalTwistInclusion ℐ c).val.app (op U)).hom x = a)
     (s : F.val.obj (op U)) : a • s = 0 := by
   have haff : ∀ V : (blowUp ℐ).affineOpens,
-      (exceptionalIdeal ℐ).ideal V ^ c ≤ Module.annihilator Γ(blowUp ℐ, V.1) Γ(F, V.1) := by
+      (exceptionalIdeal ℐ).ideal V ^ c ≤ Module.annihilator Γ(blowUp ℐ, V.val) Γ(F, V.val) := by
     intro V
     have hle := Scheme.IdealSheafData.le_ofIdeals_iff.1 h V
     rwa [Scheme.IdealSheafData.ideal_pow] at hle
@@ -146,7 +146,7 @@ private theorem twistSection_smul_eq_zero (F : (blowUp ℐ).Modules)
     (A := AddCommGrpCat.{u}) (F := F.val.presheaf) (U := op U) (s := a • s) (t := 0) F.isSheaf
   intro z hz
   obtain ⟨V, ⟨V₀, hV₀, rfl⟩, hzV, hVU⟩ :=
-    (blowUp ℐ).isBasis_affineOpens.exists_subset_of_mem_open hz U.2
+    (blowUp ℐ).isBasis_affineOpens.exists_subset_of_mem_open hz U.is_open'
   refine ⟨V₀, hVU, hzV, ?_⟩
   have hamb : reesPieceAmbient (exceptionalIdeal ℐ) (c : ℤ) V₀
         (ConcreteCategory.hom
@@ -203,21 +203,21 @@ private theorem le_annihilatorIdeal_of_exceptionalTwistContraction_eq_zero (F : 
   intro a ha
   rw [Module.mem_annihilator]
   intro s
-  set x : (idealPowerKernel (exceptionalIdeal ℐ) c).val.obj (op U.1) :=
+  set x : (idealPowerKernel (exceptionalIdeal ℐ) c).val.obj (op U.val) :=
     (reesPieceAffineEquiv (exceptionalIdeal ℐ) (c : ℤ) (Int.natCast_nonneg c) U).symm
       ⟨a, ha⟩ with hxdef
-  have hx : ((exceptionalTwistInclusion ℐ c).val.app (op U.1)).hom x = a := by
+  have hx : ((exceptionalTwistInclusion ℐ c).val.app (op U.val)).hom x = a := by
     have hco := reesPieceAffineEquiv_coe (exceptionalIdeal ℐ) (c : ℤ)
       (Int.natCast_nonneg c) U x
     rw [hxdef, AddEquiv.apply_symm_apply] at hco
     exact hco.symm
-  have hval := exceptionalTwistContraction_app_tmul_eq_smul ℐ c F U.1 s x
-  have hzero : ((exceptionalTwistContraction ℐ c F).val.app (op U.1)).hom
+  have hval := exceptionalTwistContraction_app_tmul_eq_smul ℐ c F U.val s x
+  have hzero : ((exceptionalTwistContraction ℐ c F).val.app (op U.val)).hom
       (tensorObjTmul (blowUp ℐ).toRingedSpace F
-        (idealPowerKernel (exceptionalIdeal ℐ) c) (op U.1) s x) = 0 := by
+        (idealPowerKernel (exceptionalIdeal ℐ) c) (op U.val) s x) = 0 := by
     rw [h]
     exact map_zero (ConcreteCategory.hom
-      ((0 : F ⊗ idealPowerKernel (exceptionalIdeal ℐ) c ⟶ F).val.app (op U.1)))
+      ((0 : F ⊗ idealPowerKernel (exceptionalIdeal ℐ) c ⟶ F).val.app (op U.val)))
   rw [← hx]
   exact hval.symm.trans hzero
 

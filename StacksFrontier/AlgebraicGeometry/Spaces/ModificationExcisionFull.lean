@@ -263,7 +263,7 @@ theorem full_baseChangeFunctor_of_diagonalComplement (f : V ⟶ W') (T : Subfunc
     fun A x y hxy =>
     eq_of_app_eq_of_mem B S hS g' W₀ hisoX'
       ((hfalse_app A x).trans ((congrArg (g.app A) hxy).trans (htrue_app A y).symm))
-      (Set.mem_of_eq_of_mem ((hfalse_app A x).trans (congrArg (g.app A) hxy)) y.2)
+      (Set.mem_of_eq_of_mem ((hfalse_app A x).trans (congrArg (g.app A) hxy)) y.property)
   -- Glue the two members into a morphism.
   obtain ⟨αleft, hα, -⟩ := glueHom J (excisionBaseMap B S hS f T g)
     (familyImage_excisionBaseMap_sieveOfSection_mem B S hS f T hT hfT hf g)

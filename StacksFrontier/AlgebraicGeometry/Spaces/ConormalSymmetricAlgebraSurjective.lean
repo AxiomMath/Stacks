@@ -124,18 +124,18 @@ variable (W : AlgebraicSpaces B S hS) (F : SheafOfModules.{u} (structureRingShea
 def symmetricAlgebraPieceZeroIso :
     (symmetricAlgebra B S hS W F).piece 0 ≅ SheafOfModules.unit (structureRingSheaf B S hS W) :=
   @PresheafOfModules.symmetricAlgebraSheafifyPieceZeroIso _ _
-    (SmallEtale.topology B S hS W.1) (structureSheaf B S hS W.1 W.2).obj
+    (SmallEtale.topology B S hS W.obj) (structureSheaf B S hS W.obj W.property).obj
     (structureRingSheaf B S hS W) (𝟙 _) (isLocallyInjective_id_structureRingSheaf B S hS W)
     (isLocallySurjective_id_structureRingSheaf B S hS W)
     (wEqualsLocallyBijective_smallEtale B S hS W) (hasWeakSheafify_smallEtale B S hS W) F.val
 
 /-- The identification of degree zero of `Sym(F)` carries the unit to `1`. -/
-theorem symmetricAlgebraPieceZeroIso_hom_one (V : (SmallEtale B S hS W.1)ᵒᵖ) :
+theorem symmetricAlgebraPieceZeroIso_hom_one (V : (SmallEtale B S hS W.obj)ᵒᵖ) :
     (symmetricAlgebraPieceZeroIso B S hS W F).hom.val.app V
         ((symmetricAlgebra B S hS W F).one.eval V) =
       (1 : (structureRingSheaf B S hS W).obj.obj V) :=
   @PresheafOfModules.symmetricAlgebraSheafifyPieceZeroIso_hom_one _ _
-    (SmallEtale.topology B S hS W.1) (structureSheaf B S hS W.1 W.2).obj
+    (SmallEtale.topology B S hS W.obj) (structureSheaf B S hS W.obj W.property).obj
     (structureRingSheaf B S hS W) (𝟙 _) (isLocallyInjective_id_structureRingSheaf B S hS W)
     (isLocallySurjective_id_structureRingSheaf B S hS W)
     (wEqualsLocallyBijective_smallEtale B S hS W) (hasWeakSheafify_smallEtale B S hS W) F.val V
@@ -144,7 +144,7 @@ theorem symmetricAlgebraPieceZeroIso_hom_one (V : (SmallEtale B S hS W.1)ᵒᵖ)
 an isomorphism.** -/
 theorem isIso_symmetricAlgebraGen : IsIso (symmetricAlgebraGen B S hS W F) := by
   have := @PresheafOfModules.isIso_symmetricAlgebraSheafifyGen _ _
-    (SmallEtale.topology B S hS W.1) (structureSheaf B S hS W.1 W.2).obj
+    (SmallEtale.topology B S hS W.obj) (structureSheaf B S hS W.obj W.property).obj
     (structureRingSheaf B S hS W) (𝟙 _) (isLocallyInjective_id_structureRingSheaf B S hS W)
     (isLocallySurjective_id_structureRingSheaf B S hS W)
     (wEqualsLocallyBijective_smallEtale B S hS W) (hasWeakSheafify_smallEtale B S hS W) F.val
@@ -235,7 +235,7 @@ def conormalSymmetricAlgebraPullbackHom :
     (isSymmetricAlgebra_symmetricAlgebra B S hS Z ((conormalAlgebra B S hS i).piece 1))
 
 /-- The comparison `Sym(𝒞_{Z/X}) ⟶ i^*Sym(𝓘)` is an isomorphism in every degree. -/
-instance isIso_conormalSymmetricAlgebraPullbackHom_app (n : ℤ) :
+theorem isIso_conormalSymmetricAlgebraPullbackHom_app (n : ℤ) :
     IsIso ((conormalSymmetricAlgebraPullbackHom B S hS i).app n) :=
   isIso_symmetricPullbackHom_app (X := smallEtaleRingedTopos B S hS Z)
     (Y := smallEtaleRingedTopos B S hS X)
@@ -246,6 +246,8 @@ instance isIso_conormalSymmetricAlgebraPullbackHom_app (n : ℤ) :
     (symmetricAlgebraGen B S hS Z ((conormalAlgebra B S hS i).piece 1))
     (isSymmetricAlgebra_symmetricAlgebra B S hS Z ((conormalAlgebra B S hS i).piece 1))
     (fun V x y => eq_of_heq (symmetricAlgebra_mul_comm B S hS Z _ 1 1 V x y)) n
+
+attribute [local instance] AlgebraicGeometry.Space.isIso_conormalSymmetricAlgebraPullbackHom_app
 
 /-- **The canonical map `Sym(𝒞_{Z/X}) ⟶ 𝒞_{Z/X,*}`, factored** as the comparison
 `Sym(𝒞_{Z/X}) ⟶ i^*Sym(𝓘)` followed by the inverse image of `Ψ`. -/
@@ -282,6 +284,8 @@ theorem symmetricAlgebraGen_comp_conormalSymmetricAlgebraFactorization_app_one :
 
 end Comparison
 
+attribute [local instance] AlgebraicGeometry.Space.isIso_conormalSymmetricAlgebraPullbackHom_app
+
 /-! ### Stacks 09RQ -/
 
 section Main
@@ -300,11 +304,13 @@ def symmetricAlgebraComparison : UnitalHom A (conormalSymmetricAlgebra B S hS i)
 
 /-- The comparison of `A` with the constructed symmetric algebra is an isomorphism in every
 degree. -/
-instance isIso_symmetricAlgebraComparison_app (n : ℤ) :
+theorem isIso_symmetricAlgebraComparison_app (n : ℤ) :
     IsIso ((symmetricAlgebraComparison B S hS i A ι hA).app n) :=
   (hA.isUniversal.pieceIso
     (isSymmetricAlgebra_symmetricAlgebra B S hS Z
       ((conormalAlgebra B S hS i).piece 1)).isUniversal n).isIso_hom
+
+attribute [local instance] AlgebraicGeometry.Space.isIso_symmetricAlgebraComparison_app
 
 /-- **The canonical map of Equation 76.6.1.2 factors** through the comparison of `A` with the
 constructed symmetric algebra, the comparison of Stacks 0FQX, and the inverse image of `Ψ`. -/
@@ -373,6 +379,8 @@ theorem symmetricAlgebraToConormalAlgebra_surjective_isIso_zero_one :
     isIso_symmetricAlgebraToConormalAlgebra_app_one B S hS i A ι hA⟩
 
 end Main
+
+attribute [local instance] AlgebraicGeometry.Space.isIso_symmetricAlgebraComparison_app
 
 /-! ### The case of an immersion -/
 

@@ -152,9 +152,9 @@ private lemma subsingleton_preimage_of_fiber_isIso {S B : Scheme.{u}} {X Y : Ove
   refine ⟨fun x₁ x₂ => Subtype.ext ?_⟩
   obtain ⟨y₁, hy₁⟩ := Scheme.Pullback.exists_preimage_pullback y b hy
   obtain ⟨x₁', hx₁', hx₁''⟩ := Scheme.Pullback.exists_preimage_pullback
-    x₁.1 y₁ (by rw [x₁.2, hy₁.1])
+    x₁.val y₁ (by rw [x₁.property, hy₁.1])
   obtain ⟨x₂', hx₂', hx₂''⟩ := Scheme.Pullback.exists_preimage_pullback
-    x₂.1 y₁ (by rw [x₂.2, hy₁.1])
+    x₂.val y₁ (by rw [x₂.property, hy₁.1])
   obtain rfl : x₁' = x₂' := hinj (by rw [hx₁'', hx₂''])
   exact hx₁'.symm.trans hx₂'
 
@@ -186,7 +186,7 @@ private lemma exists_base_open_preimage_le {S X : Scheme.{u}} (f : X ⟶ S) [IsP
     (W : X.Opens) (hW : ∀ x : X, f x = s → x ∈ W) :
     ∃ U : S.Opens, s ∈ U ∧ ∀ x : X, f x ∈ U → x ∈ W := by
   let C : Set X := (W : Set X)ᶜ
-  have hC : IsClosed C := W.2.isClosed_compl
+  have hC : IsClosed C := W.is_open'.isClosed_compl
   let U : S.Opens := ⟨(f '' C)ᶜ, (f.isClosedMap C hC).isOpen_compl⟩
   refine ⟨U, ?_, ?_⟩
   · change s ∉ f '' C
@@ -307,7 +307,7 @@ private lemma isFinite_restrict_of_quasiFinite_near_source {X Y S : Scheme.{u}} 
   have hqf : LocallyQuasiFinite (f ∣_ V) := by
     rw [← Scheme.Hom.quasiFiniteLocus_eq_top_iff]
     ext x
-    have hpoint : f.QuasiFiniteAt ((f ⁻¹ᵁ V).ι x) := hnear _ x.2
+    have hpoint : f.QuasiFiniteAt ((f ⁻¹ᵁ V).ι x) := hnear _ x.property
     rw [← Scheme.Hom.quasiFiniteAt_comp_iff_of_isOpenImmersion, ← morphismRestrict_ι,
       Scheme.Hom.quasiFiniteAt_comp_iff] at hpoint
     simpa [V] using hpoint
@@ -351,7 +351,7 @@ private lemma flat_restrict_of_flatAt {X Y : Scheme.{u}} (f : X ⟶ Y) (V : Y.Op
   rw [← f.resLE_eq_morphismRestrict (U := V)]
   apply Flat.of_stalkMap
   intro z
-  have hf : (f.stalkMap ((f ⁻¹ᵁ V).ι z)).hom.Flat := hflat _ z.2
+  have hf : (f.stalkMap ((f ⁻¹ᵁ V).ι z)).hom.Flat := hflat _ z.property
   exact (RingHom.Flat.respectsIso.arrow_mk_iso_iff
     (Scheme.Hom.resLEStalkMap f (U := V) (V := f ⁻¹ᵁ V) le_rfl z)).mpr hf
 
@@ -428,7 +428,7 @@ public theorem exists_isIso_baseChange_of_flatAt_of_isIso_fiber
     funext z
     have hbase : gU (pullback.fst gU W.ι z) ∈ W := by
       rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
-      exact (pullback.snd gU W.ι z).2
+      exact (pullback.snd gU W.ι z).property
     change Scheme.Hom.finrank fW z = 1
     exact (Scheme.Hom.finrank_pullback_snd pU.left (pullback.fst gU W.ι) z).trans
       (hW (pullback.fst gU W.ι z) hbase)

@@ -76,6 +76,8 @@ private theorem exists_addHom_extension_of_W_base {R : Sheaf J CommRingCat.{max 
       (Functor.whiskerRight c (forget₂ CommRingCat RingCat))).obj M.val) b) :
     ∃ D : ∀ U, R.obj.obj U →+ M.val.obj U, (∀ U q, D U (c.app U q) = d.d q) ∧
       ∀ {U V} (g : U ⟶ V) (x : R.obj.obj U), M.val.map g (D U x) = D V (R.obj.map g x) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   let dAb : Q ⋙ (forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat) ⟶
       M.val.presheaf :=
     { app U := AddCommGrpCat.ofHom d.d
@@ -648,9 +650,13 @@ the cotangent complex `L_{B/A}` is the sheafification of the presheaf of `B`-mod
 `U ↦ L^j_{B(U)/R(U)}`, along the canonical maps: the adjunct of the canonical map out of the
 sheafification is an isomorphism. -/
 theorem isIso_sheafify_presheafBaseCotangentTermComparison (ha : J.W a) (j : ℤ) :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     IsIso ((PresheafOfModules.sheafificationHomEquiv.{max u v w}
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} B).obj)).symm
         (presheafBaseCotangentTermComparison.{u, v, w} J f a j)) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   let R' := Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} B
   let P : PresheafOfModules.{max u v w} R'.obj := presheafBaseCotangentTerm.{u, v, w} J f a j
   let L := (cotangentComplex.{u, v, w} J f).X j
@@ -710,6 +716,8 @@ noncomputable def presheafBaseCotangentComplexComparison :
 /-- The degreewise sheafification of `U ↦ L_{B(U)/R(U)}`, a complex of sheaves of `B`-modules. -/
 noncomputable def sheafifiedPresheafBaseCotangentComplex :
     CochainComplex (targetModules J B) ℤ :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   ((PresheafOfModules.sheafification.{max u v w}
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} B).obj)).mapHomologicalComplex
     (ComplexShape.up ℤ)).obj (presheafBaseCotangentModuleComplex.{u, v, w} J f a)
@@ -717,10 +725,14 @@ noncomputable def sheafifiedPresheafBaseCotangentComplex :
 /-- In degree `j`, the sheafification of `U ↦ L^j_{B(U)/R(U)}` is the degree-`j` term of `L_{B/A}`,
 by the adjunct of the canonical map. -/
 noncomputable def sheafifiedPresheafBaseCotangentTermIso (ha : J.W a) (j : ℤ) :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (PresheafOfModules.sheafification.{max u v w}
         (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} B).obj)).obj
         ((presheafBaseCotangentModuleComplex.{u, v, w} J f a).X j) ≅
       (cotangentComplex.{u, v, w} J f).X j :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   @asIso _ _ _ _ ((PresheafOfModules.sheafificationHomEquiv.{max u v w}
       (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} B).obj)).symm
           (presheafBaseCotangentTermComparison.{u, v, w} J f a j))
@@ -733,7 +745,11 @@ is the sheafification of the rule `U ↦ L_{B(U)/R(U)}`: the degreewise sheafifi
 of presheaves of `B`-modules `U ↦ L_{B(U)/R(U)}` is isomorphic to `L_{B/A}` as a complex of sheaves
 of `B`-modules, in each degree by the adjunct of the canonical map. -/
 noncomputable def sheafifiedPresheafBaseCotangentComplexIso (ha : J.W a) :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     sheafifiedPresheafBaseCotangentComplex.{u, v, w} J f a ≅ cotangentComplex.{u, v, w} J f :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   HomologicalComplex.Hom.isoOfComponents
     (sheafifiedPresheafBaseCotangentTermIso.{u, v, w} J f a ha)
     (fun i j _ => by
@@ -778,10 +794,14 @@ noncomputable def sheafifiedPresheafBaseCotangentComplexIso (ha : J.W a) :
 
 /-- In each degree the isomorphism is the adjunct of the canonical map. -/
 theorem sheafifiedPresheafBaseCotangentComplexIso_hom_f (ha : J.W a) (j : ℤ) :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (sheafifiedPresheafBaseCotangentComplexIso.{u, v, w} J f a ha).hom.f j =
       (PresheafOfModules.sheafificationHomEquiv.{max u v w}
           (𝟙 (Stacks.SheafOfModules.Tensor.ringSheaf.{u, v, max u v w} B).obj)).symm
         (presheafBaseCotangentTermComparison.{u, v, w} J f a j) :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   rfl
 
 /-- A map from a presheaf of modules to a sheaf of modules whose adjunct out of the sheafification
@@ -789,8 +809,12 @@ is an isomorphism is, on underlying presheaves of abelian groups, inverted by sh
 theorem W_toPresheaf_of_isIso_sheafificationHomEquiv_symm
     {O : Sheaf J RingCat.{max u v w}} {P : PresheafOfModules.{max u v w} O.obj}
     {L : SheafOfModules.{max u v w} O} (c : P ⟶ L.val)
-    (hc : IsIso ((PresheafOfModules.sheafificationHomEquiv.{max u v w} (𝟙 O.obj)).symm c)) :
+    (hc : haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+      haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+      IsIso ((PresheafOfModules.sheafificationHomEquiv.{max u v w} (𝟙 O.obj)).symm c)) :
     J.W ((PresheafOfModules.toPresheaf _).map c) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have h := PresheafOfModules.toPresheaf_map_sheafificationHomEquiv.{max u v w} (𝟙 O.obj)
     ((PresheafOfModules.sheafificationHomEquiv.{max u v w} (𝟙 O.obj)).symm c)
   have h' := (congrArg (PresheafOfModules.toPresheaf _).map
@@ -830,9 +854,13 @@ theorem W_presheafBaseCotangentPresheafComplexComparison_f (ha : J.W a) (j : ℤ
 /-- The sheafification of the canonical map from `U ↦ L_{B(U)/R(U)}` to `L_{B/A}` is an
 isomorphism of complexes of sheaves of abelian groups. -/
 theorem isIso_sheafify_presheafBaseCotangentPresheafComplexComparison (ha : J.W a) :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     IsIso (((presheafToSheaf J AddCommGrpCat.{max u v w}).mapHomologicalComplex
       (ComplexShape.up ℤ)).map
           (presheafBaseCotangentPresheafComplexComparison.{u, v, w} J f a)) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have : ∀ n, IsIso ((((presheafToSheaf J AddCommGrpCat.{max u v w}).mapHomologicalComplex
       (ComplexShape.up ℤ)).map
           (presheafBaseCotangentPresheafComplexComparison.{u, v, w} J f a)).f n) :=
@@ -845,9 +873,13 @@ sheafification of the presheaf of complexes of abelian groups `U ↦ L_{B(U)/R(U
 `L_{B/A}`, by the canonical maps followed by the counit of sheafification, as soon as `R ⟶ A` is
 inverted by sheafification. -/
 noncomputable def sheafifiedPresheafBaseCotangentPresheafComplexIso (ha : J.W a) :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     ((presheafToSheaf J AddCommGrpCat.{max u v w}).mapHomologicalComplex (ComplexShape.up ℤ)).obj
         (sectionwiseCotangentPresheafComplex.{u, v, w} ⊥ (presheafBaseHom.{u, v, w} J f a)) ≅
       cotangentComplexAb.{u, v, w} J f :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have := isIso_sheafify_presheafBaseCotangentPresheafComplexComparison J f a ha
   asIso (((presheafToSheaf J AddCommGrpCat.{max u v w}).mapHomologicalComplex
       (ComplexShape.up ℤ)).map (presheafBaseCotangentPresheafComplexComparison.{u, v, w} J f a)) ≪≫

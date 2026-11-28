@@ -87,7 +87,7 @@ theorem subsingleton_localized_ker_mkLinearMap (q : Ideal R) [q.IsPrime] :
   refine subsingleton_of_forall_eq 0 fun c ↦ ?_
   induction c using LocalizedModule.induction_on with
   | h x s =>
-      obtain ⟨r, hrS, hr⟩ := LocalizedModule.mem_ker_mkLinearMap_iff.mp x.2
+      obtain ⟨r, hrS, hr⟩ := LocalizedModule.mem_ker_mkLinearMap_iff.mp x.property
       rw [← LocalizedModule.zero_mk s, LocalizedModule.mk_eq]
       refine ⟨⟨r, hrS⟩, ?_⟩
       simp only [smul_zero]
@@ -261,7 +261,7 @@ theorem exact_map_iff_subsingleton_localized_quotient_range (S : Submonoid R)
     intro z
     induction z using LocalizedModule.induction_on with
     | h a s =>
-        rw [LocalizedModule.map_mk, LocalizedModule.map_mk, show φ (ι a) = 0 from a.2]
+        rw [LocalizedModule.map_mk, LocalizedModule.map_mk, show φ (ι a) = 0 from a.property]
         exact LocalizedModule.zero_mk s
   refine ⟨fun hex ↦ subsingleton_of_forall_eq 0 fun C ↦ ?_, fun hsub y ↦ ⟨fun hy ↦ ?_, ?_⟩⟩
   · obtain ⟨z, rfl⟩ := hmkQsurj C

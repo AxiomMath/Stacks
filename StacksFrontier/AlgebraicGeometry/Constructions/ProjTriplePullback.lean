@@ -129,7 +129,8 @@ theorem nonvanishingOpen_psiSection_pullbackSections (ψ : VeroneseSections 𝒜
         (psiSection 𝒜 (pullbackSections 𝒜 ψ h) f)
       = h ⁻¹ᵁ nonvanishingOpen Y L (psiSection 𝒜 ψ f) := by
   rw [nonvanishingOpen_psiSection 𝒜 (pullbackSections 𝒜 ψ h) f, nonvanishingOpen_psiSection 𝒜 ψ f,
-    pullbackSections_pow 𝒜 ψ h f.2 1, nonvanishingOpen_pullSection h L 1 (ψ.pow f.2 1)]
+    pullbackSections_pow 𝒜 ψ h f.property 1,
+        nonvanishingOpen_pullSection h L 1 (ψ.pow f.property 1)]
 
 /-- If the nonvanishing opens of the degree-`d` values of `ψ` cover `Y`, then those of
 `h^* ∘ ψ` cover `Y'`. -/

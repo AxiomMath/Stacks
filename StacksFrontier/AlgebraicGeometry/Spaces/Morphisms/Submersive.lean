@@ -484,7 +484,7 @@ private noncomputable abbrev affineSpaceFiniteDiagram (I : Type u) (X : Scheme.{
     (Finset I)ᵒᵖ ⥤ Scheme.{u} where
   obj J := 𝔸(J.unop; X)
   map {J K} h := AffineSpace.reindex (fun i : K.unop =>
-    (⟨i.1, (leOfHom h.unop) i.2⟩ : J.unop)) X
+    (⟨i.val, (leOfHom h.unop) i.property⟩ : J.unop)) X
   map_id J := by
     apply AffineSpace.hom_ext <;> simp
   map_comp h k := by
@@ -520,9 +520,9 @@ private noncomputable abbrev affineSpaceFiniteConeIsLimit (I : Type u) (X : Sche
       have h' := congrArg (fun f => f ≫ 𝔸((∅ : Finset I); X) ↘ X) h
       simpa [affineSpaceFiniteCone, affineSpaceFiniteDiagram] using h'.symm
     · intro i
-      have h := c.w ((homOfLE (Finset.singleton_subset_iff.mpr i.2)).op)
+      have h := c.w ((homOfLE (Finset.singleton_subset_iff.mpr i.property)).op)
       have h' := congrArg (fun f => f.appTop (AffineSpace.coord X
-        (⟨i.1, by simp⟩ : ({i.1} : Finset I)))) h
+        (⟨i.val, by simp⟩ : ({i.val} : Finset I)))) h
       change
         (AffineSpace.homOfVector
           (c.π.app (op ∅) ≫ 𝔸((∅ : Finset I); X) ↘ X)
@@ -535,10 +535,10 @@ private noncomputable abbrev affineSpaceFiniteConeIsLimit (I : Type u) (X : Sche
       change
         (c.π.app J ≫
             (affineSpaceFiniteDiagram I X).map
-              ((homOfLE (Finset.singleton_subset_iff.mpr i.2)).op)).appTop
-            (AffineSpace.coord X (⟨i.1, by simp⟩ : ({i.1} : Finset I))) =
-          (c.π.app (op {i.1})).appTop
-            (AffineSpace.coord X (⟨i.1, by simp⟩ : ({i.1} : Finset I))) at h'
+              ((homOfLE (Finset.singleton_subset_iff.mpr i.property)).op)).appTop
+            (AffineSpace.coord X (⟨i.val, by simp⟩ : ({i.val} : Finset I))) =
+          (c.π.app (op {i.val})).appTop
+            (AffineSpace.coord X (⟨i.val, by simp⟩ : ({i.val} : Finset I))) at h'
       rw [Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
         AffineSpace.reindex_appTop_coord] at h'
       exact h'.symm
@@ -587,7 +587,7 @@ private lemma exists_preimage_iSup_eq {A : Sort*} {I : Type u} (X : Scheme.{u})
     ∃ V : (𝔸(⋃ a, F a; X)).Opens,
       AffineSpace.reindex (Subtype.val : (⋃ a, F a : Set I) → I) X ⁻¹ᵁ V = ⨆ a, U a := by
   choose V hV using hU
-  let inc (a : A) : F a → (⋃ a, F a : Set I) := fun x => ⟨x.1, Set.mem_iUnion.mpr ⟨a, x.2⟩⟩
+  let inc (a : A) : F a → (⋃ a, F a : Set I) := fun x => ⟨x.val, Set.mem_iUnion.mpr ⟨a, x.property⟩⟩
   refine ⟨⨆ a, AffineSpace.reindex (inc a) X ⁻¹ᵁ V a, ?_⟩
   rw [Scheme.Hom.preimage_iSup]
   refine iSup_congr fun a => ?_
@@ -618,22 +618,23 @@ private lemma exists_small_preimage_open_of_quasiCompact {κ : Cardinal.{u}}
       (∀ z, r z ∈ AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V) ∧
       AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V ≤ W := by
   classical
-  let A := { U : (𝔸(I; X)).affineOpens // U.1 ≤ W }
-  have hcov : ∀ z : Z, ∃ U : A, r z ∈ U.1.1 := by
+  let A := { U : (𝔸(I; X)).affineOpens // U.val ≤ W }
+  have hcov : ∀ z : Z, ∃ U : A, r z ∈ U.val.val := by
     intro z
     obtain ⟨_, ⟨U, hU, rfl⟩, hz, hUW⟩ := (𝔸(I; X)).isBasis_affineOpens.exists_subset_of_mem_open
       (hr z) W.isOpen
     exact ⟨⟨⟨U, hU⟩, hUW⟩, hz⟩
   have hf (U : Z₀.affineOpens) : ∃ F : Finset A,
-      (p ⁻¹' (U.1 : Set Z₀)) ⊆ ⋃ a ∈ F, r ⁻¹' (a.1.1 : Set (𝔸(I; X))) :=
-    (QuasiCompact.isCompact_preimage (f := p) _ U.1.2 U.2.isCompact).elim_finite_subcover
-      _ (fun a => a.1.1.isOpen.preimage r.continuous) fun z _ => Set.mem_iUnion.mpr (hcov z)
+      (p ⁻¹' (U.val : Set Z₀)) ⊆ ⋃ a ∈ F, r ⁻¹' (a.val.val : Set (𝔸(I; X))) :=
+    (QuasiCompact.isCompact_preimage (f := p) _ U.val.is_open'
+        U.property.isCompact).elim_finite_subcover
+      _ (fun a => a.val.val.isOpen.preimage r.continuous) fun z _ => Set.mem_iUnion.mpr (hcov z)
   choose F hF using hf
   let A' : Set A := ⋃ U, (F U : Set A)
   have hA' : Cardinal.mk A' < κ :=
     mk_iUnion_finset_lt hκ ((Scheme.mk_affineOpens_le_size Z₀).trans_lt hZ) F
   obtain ⟨J, hJ, V, hV⟩ := exists_small_preimage_iSup hκ hA' X
-    (fun a : A' => a.1.1.1) (fun a => a.1.1.2.isCompact)
+    (fun a : A' => a.val.val.val) (fun a => a.val.val.property.isCompact)
   refine ⟨J, hJ, V, ?_, ?_⟩
   · intro z
     rw [hV]
@@ -643,7 +644,7 @@ private lemma exists_small_preimage_open_of_quasiCompact {κ : Cardinal.{u}}
     exact TopologicalSpace.Opens.mem_iSup.mpr
       ⟨⟨a, Set.mem_iUnion.mpr ⟨⟨U, hU⟩, haF⟩⟩, hza⟩
   · rw [hV]
-    exact iSup_le fun a => a.1.2
+    exact iSup_le fun a => a.val.property
 
 /-- Affine space on an index type of cardinality less than `κ` over a scheme of size less than
 `κ` has size less than `κ`. -/
@@ -740,10 +741,10 @@ private lemma exists_small_open_relation_step {κ : Cardinal.{u}} (hκ : Cardina
     intro z
     apply hW
     apply (AffineSpace.map I p).preimage_mono hUW
-    change z.1 ∈ AffineSpace.map I p ⁻¹ᵁ
+    change z.val ∈ AffineSpace.map I p ⁻¹ᵁ
       (AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V)
     rw [← hZ]
-    exact z.2
+    exact z.property
   obtain ⟨K, hK, O, hO, hOW⟩ :=
     exists_small_preimage_open_of_quasiCompact hκ I X a hT r W hr
   refine ⟨AffineSpace.reindex (Subtype.val : K → I) X ⁻¹ᵁ O, hOW, ?_,
@@ -770,19 +771,19 @@ private lemma exists_small_open_saturated {κ : Cardinal.{u}} (hκ : Cardinal.al
   let D := { V : (𝔸(I; X)).Opens // V ≤ W ∧
     ∃ (J : Set I), Cardinal.mk J < κ ∧ ∃ V₀ : (𝔸(J; X)).Opens,
       AffineSpace.reindex (Subtype.val : J → I) X ⁻¹ᵁ V₀ = V }
-  have hstep (V : D) := exists_small_open_relation_step hκ I hR p q W V.1
-    hW V.2.1 V.2.2
+  have hstep (V : D) := exists_small_open_relation_step hκ I hR p q W V.val
+    hW V.property.1 V.property.2
   choose next hnext using hstep
   let step : D → D := fun V => ⟨next V, (hnext V).1, (hnext V).2.2⟩
   let seq : ℕ → D := Nat.rec ⟨U, hUW, hU⟩ (fun _ V => step V)
-  let V : (𝔸(I; X)).Opens := ⨆ n, (seq n).1
-  refine ⟨V, le_iSup (fun n => (seq n).1) 0, iSup_le (fun n => (seq n).2.1), ?_, ?_⟩
+  let V : (𝔸(I; X)).Opens := ⨆ n, (seq n).val
+  refine ⟨V, le_iSup (fun n => (seq n).val) 0, iSup_le (fun n => (seq n).property.1), ?_, ?_⟩
   · dsimp [V]
     rw [Scheme.Hom.preimage_iSup, Scheme.Hom.preimage_iSup]
     exact iSup_le fun n => (hnext (seq n)).2.1.trans
-      (le_iSup (fun m => AffineSpace.map I q ⁻¹ᵁ (seq m).1) (n + 1))
-  · exact exists_small_preimage_iSup_nat hκ hcof X (fun n => (seq n).1)
-      (fun n => (seq n).2.2)
+      (le_iSup (fun m => AffineSpace.map I q ⁻¹ᵁ (seq m).val) (n + 1))
+  · exact exists_small_preimage_iSup_nat hκ hcof X (fun n => (seq n).val)
+      (fun n => (seq n).property.2)
 
 /-- The square comparing affine space on `I` with affine space on `J` along a morphism of
 schemes is cartesian. -/

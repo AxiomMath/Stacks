@@ -126,7 +126,7 @@ public theorem LocalizedModule.nontrivial_quotient_span_singleton {A : Type*} [C
   rw [← LocalizedModule.mkLinearMap_apply (Submonoid.powers a)] at hcon
   obtain ⟨s, hs⟩ := (IsLocalizedModule.eq_zero_iff (Submonoid.powers a)
     (LocalizedModule.mkLinearMap (Submonoid.powers a) (A ⧸ Ideal.span {b}))).mp hcon
-  obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff (s : A) a).mp s.2
+  obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff (s : A) a).mp s.property
   rw [Submonoid.smul_def, ← hn, Algebra.smul_def, mul_one, Ideal.Quotient.algebraMap_eq,
     Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at hs
   exact hab n hs

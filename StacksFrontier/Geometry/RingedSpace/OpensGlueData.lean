@@ -127,7 +127,7 @@ theorem φ_self (i : D.ι) : (D.φ i i).hom = 𝟙 _ := by
       intro y
       refine ⟨⟨y, ?_⟩, rfl⟩
       change ((D.X i).ofRestrict (D.U i i).isOpenEmbedding).base y ∈ D.U i i
-      exact y.2
+      exact y.property
     exact LocallyRingedSpace.IsOpenImmersion.to_iso r
   rw [hψ', hρ', Category.assoc] at h
   have h' : (D.φ i i).hom ≫ (D.φ i i).hom = (D.φ i i).hom := by

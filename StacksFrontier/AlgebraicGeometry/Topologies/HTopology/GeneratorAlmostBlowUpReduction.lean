@@ -345,7 +345,7 @@ private theorem isCartesianAt_of_eq_span_singleton (hZsh : IsZariskiSheaf B S hS
   have : LocallyOfFinitePresentation (i₁ ≫ (𝒦).map b) := by rw [hi₁b]; infer_instance
   have : LocallyOfFinitePresentation i₁ := locallyOfFinitePresentation_of_comp i₁ ((𝒦).map b)
   have hsize : B.Contains X'' :=
-    Scheme.size_lt_of_isClosedImmersion i₂ ((BigHOver.forget B S hS).obj X).2
+    Scheme.size_lt_of_isClosedImmersion i₂ ((BigHOver.forget B S hS).obj X).property
   let X''o : BigHOver B S hS := objOver B S hS hsize i₁
   let io : X''o ⟶ X' := objOverHom B S hS hsize i₁
   have hKiob : (𝒦).map (io ≫ b) = b'' := by rw [Functor.map_comp]; exact hi₁b
@@ -479,8 +479,8 @@ private theorem isLocallyGeneratedByAtMost_comap_of_pair_le_one {X Y : Scheme.{u
   classical
   intro y
   obtain ⟨U, hyU, s12, hs12, h12⟩ := hm y
-  have : IsAffine U.1.toScheme := U.2
-  let g : U.1.toScheme ⟶ X := U.1.ι ≫ m
+  have : IsAffine U.val.toScheme := U.property
+  let g : U.val.toScheme ⟶ X := U.val.ι ≫ m
   refine ⟨U, hyU, s12 ∪ ((s.erase f₁).erase f₂).image g.appTop.hom,
     (Finset.card_union_le _ _).trans ?_, ?_⟩
   · have := Finset.card_image_le (s := (s.erase f₁).erase f₂) (f := g.appTop.hom)
@@ -556,7 +556,7 @@ private theorem exists_twoGeneratorSquare (h4 : IsTwoGeneratorAlmostBlowUpSheaf 
       (Scheme.ΓSpecIso Γ((𝒦).obj X, ⊤)).inv.hom)).comap ((𝒦).obj X).isoSpec.hom).ideal _ = _
     rw [Scheme.IdealSheafData.comap_isoSpec_hom_ofIdealTop]
     exact Scheme.IdealSheafData.equivOfIsAffine.apply_symm_apply _
-  have hXsize : ((𝒦).obj X).size < B.cutoff := ((BigHOver.forget B S hS).obj X).2
+  have hXsize : ((𝒦).obj X).size < B.cutoff := ((BigHOver.forget B S hS).obj X).property
   have : LocallyOfFiniteType (pullback.fst iX.hom bm) := by
     have := hb1s.finitePresentation.locallyOfFinitePresentation
     infer_instance

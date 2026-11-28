@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
 public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.SheafOfModules
 public import Mathlib.Geometry.RingedSpace.OpenImmersion
 public import StacksFrontier.Topology.Sheaves.Functors.Module.RingedSpace
@@ -284,7 +285,7 @@ lemma immCounitCondition :
   change (forget₂ CommRingCat.{u} RingCat.{u}).map
       (X.presheaf.map ((immOpensAdjunction i).counit.app V.unop).op) = _
   rw [show ((immOpensAdjunction i).counit.app V.unop).op =
-    (homOfLE (Set.image_preimage_subset i.hom.base V.unop.1)).op from
+    (homOfLE (Set.image_preimage_subset i.hom.base V.unop.carrier)).op from
       congrArg Quiver.Hom.op (Subsingleton.elim _ _),
     ← SheafedSpace.IsOpenImmersion.app_invApp i V.unop, Functor.map_comp]
   rfl

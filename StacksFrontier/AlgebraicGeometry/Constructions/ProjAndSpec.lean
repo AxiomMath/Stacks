@@ -523,7 +523,7 @@ theorem isAffineHom_pi_restrict : IsAffineHom ((openUInL c).ι ≫ pi c) := by
   rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι,
     openUInL_inf_basicOpen c f d hf hd]
   exact Proj.isAffineOpen_basicOpen ℬ _
-    (by simpa using SetLike.mul_mem_graded (c.sigma f).2 (c.psi.map_mem hf)) hd
+    (by simpa using SetLike.mul_mem_graded (c.sigma f).property (c.psi.map_mem hf)) hd
 
 /-! ### The two commuting squares -/
 
@@ -532,7 +532,7 @@ private theorem zeroHom_psi :
     zeroHom 𝒜 ℬ c.psi = c.sigma.toRingHom.comp (algebraMap (𝒜 0) A) := by
   ext a
   rw [coe_zeroHom_apply, RingHom.comp_apply]
-  exact c.psi_apply_of_mem_zero (a : A) a.2
+  exact c.psi_apply_of_mem_zero (a : A) a.property
 
 /-- The degree-zero part of `τ`, precomposed with `σ`, is the projection of `A` onto `A₀`. -/
 private theorem zeroHom_tau_comp_sigma :

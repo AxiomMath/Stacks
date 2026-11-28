@@ -141,7 +141,7 @@ abbrev perfectClosureGaloisModulesTransport :
 
 end Transport
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K] (y : GeometricPoint (fieldBaseChange (Over.mk f) K)) (Λ : Type) [Ring Λ]
   [Finite Λ]
@@ -160,7 +160,7 @@ the inverse image of `ℱ_ρ` (Tag 0DV6). -/
 def perfectClosureCompactSupportDerived :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
-    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom)) ⥤
       DerivedCategory (ModuleCat.{u + 1} (CompletedGroupAlgebra Λ (K ≃ₐ[k] K))) :=
@@ -180,7 +180,7 @@ complex of `Λ[[Aut(k̄/k)]]`-modules. The representation is restricted along `�
 def perfectClosureDerivedHomologyTwist :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
-    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom)) ⥤
       DerivedCategory (ModuleCat.{u + 1} (CompletedGroupAlgebra Λ (K ≃ₐ[k] K))) :=
@@ -238,7 +238,7 @@ The representation is restricted along `π₁(X') ≅ π₁(X)`. -/
 def perfectClosureGaloisDerivedInvariants :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
-    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom)) ⥤
       DerivedCategory.Plus (GaloisModules Λ k K) :=
@@ -248,7 +248,7 @@ def perfectClosureGaloisDerivedInvariants :
   haveI : IsAlgClosed K := IsAlgClosure.isAlgClosed k
   perfectClosureModelRes B X f K y Λ ⋙
     ((finiteTypeContinuousModuleι.{0, u + 1, u + 1} Λ
-        (EtaleFundamentalGroup (perfectClosureModel B X f K).1
+        (EtaleFundamentalGroup (perfectClosureModel B X f K).obj
           ((perfectClosureModelPoint B X f K y).map (fieldBaseChangeObjProj B
             (perfectClosureModel B X f K) (perfectClosureModelHom B X f K) K
             (contains_fieldBaseChange_of_isCurve B _ _ K)).hom))) ⋙
@@ -268,7 +268,7 @@ to `X'` (Tag 0DV6), transported along `Aut(k̄/k) ≅ Aut(k̄/k')`. -/
 def perfectClosureGaloisDerivedSections :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
-    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom)) ⥤
       DerivedCategory.Plus (GaloisModules Λ k K) :=

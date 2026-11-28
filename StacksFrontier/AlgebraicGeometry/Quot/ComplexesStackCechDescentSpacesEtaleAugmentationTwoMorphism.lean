@@ -58,9 +58,9 @@ namespace AlgebraicGeometry.RingedToposHom.TwoIso
 
 universe vE uE wE vE' uE' wE' vC uC wC vC' uC' wC' vT uT wT vR uR wR vW uW wW
 
-variable {E : RingedTopos.{vE, uE, wE}} {E' : RingedTopos.{vE', uE', wE'}}
-  {C : RingedTopos.{vC, uC, wC}} {C' : RingedTopos.{vC', uC', wC'}}
-  {T : RingedTopos.{vT, uT, wT}} {R : RingedTopos.{vR, uR, wR}} {W : RingedTopos.{vW, uW, wW}}
+variable {E : RingedSite.{uE, vE, wE}} {E' : RingedSite.{uE', vE', wE'}}
+  {C : RingedSite.{uC, vC, wC}} {C' : RingedSite.{uC', vC', wC'}}
+  {T : RingedSite.{uT, vT, wT}} {R : RingedSite.{uR, vR, wR}} {W : RingedSite.{uW, vW, wW}}
   [E.J.HasSheafCompose (forget RingCat.{wE})] [E'.J.HasSheafCompose (forget RingCat.{wE'})]
   [C.J.HasSheafCompose (forget RingCat.{wC})] [C'.J.HasSheafCompose (forget RingCat.{wC'})]
   [T.J.HasSheafCompose (forget RingCat.{wT})] [R.J.HasSheafCompose (forget RingCat.{wR})]
@@ -690,7 +690,7 @@ abbrev augmentationTransitionBaseChange {m n : SimplexCategory} (φ : m ⟶ n)
 theorem eqToHom_spacesBaseChange_app_hom_left_fst {Y₁ Y₂ : AlgebraicSpaces B S hS}
     {k₁ k₂ : Y₁ ⟶ Y₂} (h : k₁ = k₂) (W : SpacesEtale B S hS Y₂) :
     ((eqToHom (congrArg (fun g => (spacesBaseChange B S hS g).functor) h)).app W).hom.left ≫
-        pullback.fst W.1.hom k₂ = pullback.fst W.1.hom k₁ := by
+        pullback.fst W.obj.hom k₂ = pullback.fst W.obj.hom k₁ := by
   subst h
   exact Category.id_comp _
 
@@ -698,7 +698,7 @@ theorem eqToHom_spacesBaseChange_app_hom_left_fst {Y₁ Y₂ : AlgebraicSpaces B
 theorem eqToHom_spacesBaseChange_app_hom_left_snd {Y₁ Y₂ : AlgebraicSpaces B S hS}
     {k₁ k₂ : Y₁ ⟶ Y₂} (h : k₁ = k₂) (W : SpacesEtale B S hS Y₂) :
     ((eqToHom (congrArg (fun g => (spacesBaseChange B S hS g).functor) h)).app W).hom.left ≫
-        pullback.snd W.1.hom k₂ = pullback.snd W.1.hom k₁ := by
+        pullback.snd W.obj.hom k₂ = pullback.snd W.obj.hom k₁ := by
   subst h
   exact Category.id_comp _
 
@@ -709,8 +709,8 @@ theorem augmentationTransitionBaseChange_hom_left {m n : SimplexCategory} (φ : 
     ((augmentationTransitionBaseChange a φ hk).app V).hom.left ≫
         ((spacesBaseChange B S hS (X.map φ.op)).functor.map
           ((spacesBaseChangeIso a m).hom.app V)).hom.left ≫
-        pullback.fst ((degreePullback a m).obj V).1.hom (X.map φ.op) =
-      pullback.map V.1.hom (a.app (op n)) V.1.hom (a.app (op m)) (𝟙 _) (X.map φ.op) (𝟙 Z)
+        pullback.fst ((degreePullback a m).obj V).obj.hom (X.map φ.op) =
+      pullback.map V.obj.hom (a.app (op n)) V.obj.hom (a.app (op m)) (𝟙 _) (X.map φ.op) (𝟙 Z)
         ((Category.comp_id _).trans (Category.id_comp _).symm)
         ((Category.comp_id _).trans hk.symm) := by
   have p1 : ((spacesBaseChange B S hS (X.map φ.op)).functor.map
@@ -744,7 +744,7 @@ theorem augmentationTransitionBaseChange_hom_left {m n : SimplexCategory} (φ : 
           ((spacesBaseChangeIso a m).hom.app V)).hom.left ≫
           (spacesBaseChange B S hS (X.map φ.op)).projection.app ((degreePullback a m).obj V) ≫
             (spacesBaseChange B S hS (a.app (op m))).projection.app V =
-      pullback.fst V.1.hom (a.app (op n)) :=
+      pullback.fst V.obj.hom (a.app (op n)) :=
     (congrArg (_ ≫ ·) (congrArg (_ ≫ ·) ((reassoc_of% p1) _))).trans
       ((congrArg (_ ≫ ·) p2').trans p3)
   have Ls : ((eqToHom (congrArg (fun g => (spacesBaseChange B S hS g).functor) hk.symm)).app
@@ -753,8 +753,8 @@ theorem augmentationTransitionBaseChange_hom_left {m n : SimplexCategory} (φ : 
         ((spacesBaseChange B S hS (X.map φ.op)).functor.map
           ((spacesBaseChangeIso a m).hom.app V)).hom.left ≫
           (spacesBaseChange B S hS (X.map φ.op)).projection.app ((degreePullback a m).obj V) ≫
-            ((degreePullback a m).obj V).1.hom =
-      pullback.snd V.1.hom (a.app (op n)) ≫ X.map φ.op :=
+            ((degreePullback a m).obj V).obj.hom =
+      pullback.snd V.obj.hom (a.app (op n)) ≫ X.map φ.op :=
     (congrArg (_ ≫ ·) (congrArg (_ ≫ ·) (congrArg (_ ≫ ·) w3))).trans
       ((congrArg (_ ≫ ·) (congrArg (_ ≫ ·) ((reassoc_of% w2) _))).trans
         ((congrArg (_ ≫ ·) ((reassoc_of% w1) _)).trans ((reassoc_of% p4) _)))

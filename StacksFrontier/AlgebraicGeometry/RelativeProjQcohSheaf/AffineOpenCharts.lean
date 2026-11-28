@@ -232,7 +232,7 @@ def Fd.chartUpEquiv (T : Scheme.{u}) :
 /-- The bijection sends a class to its structure morphism together with the class it carries. -/
 @[simp] theorem Fd.chartUpEquiv_apply (T : Scheme.{u})
     (ξ : Fd (situationAlgebra (A.restrict U.ι)) d T) :
-    (Fd.chartUpEquiv A U d T ξ).1 = (ULift.up ξ.1, Fd.chartUp A U d T ξ) := rfl
+    (Fd.chartUpEquiv A U d T ξ).val = (ULift.up ξ.1, Fd.chartUp A U d T ξ) := rfl
 
 end ChartUp
 
@@ -478,9 +478,9 @@ variable (A : SheafGradedAlgebra S) {k : ℕ} (hk : 0 < k)
 
 /-- **The chart of `F_d` attached to an affine open of the base.** -/
 def Fd.affineOpenChart (V : S.affineOpens) :
-    yoneda.obj (AlgebraicGeometry.Proj.degreeOpen (A.grading V.1) k).toScheme ⟶
+    yoneda.obj (AlgebraicGeometry.Proj.degreeOpen (A.grading V.val) k).toScheme ⟶
       Fd.smallPresheaf (situationAlgebra A) (k : ℤ) :=
-  Fd.chartNat A V.1 V.2 hk
+  Fd.chartNat A V.val V.property hk
 
 /-- Each chart is a relatively representable open immersion. -/
 theorem Fd.isOpenImmersion_affineOpenChart (V : S.affineOpens) :
@@ -488,8 +488,8 @@ theorem Fd.isOpenImmersion_affineOpenChart (V : S.affineOpens) :
   isOpenImmersion_presheaf_of_isPullback
     (π := Fd.smallToBase (situationAlgebra A) (k : ℤ)) (𝒰 := S.directedAffineCover)
     (c := fun W : S.affineOpens => Fd.affineOpenChart A hk W)
-    (q := fun W : S.affineOpens => Fd.chartBaseHom A W.1 W.2 hk)
-    (Fd.isPullback_chartNat A V.1 V.2 hk)
+    (q := fun W : S.affineOpens => Fd.chartBaseHom A W.val W.property hk)
+    (Fd.isPullback_chartNat A V.val V.property hk)
 
 /-- The charts are jointly surjective. -/
 theorem Fd.isLocallySurjective_affineOpenCharts :
@@ -498,8 +498,8 @@ theorem Fd.isLocallySurjective_affineOpenCharts :
   isLocallySurjective_desc_of_isPullback
     (π := Fd.smallToBase (situationAlgebra A) (k : ℤ)) (𝒰 := S.directedAffineCover)
     (c := fun W : S.affineOpens => Fd.affineOpenChart A hk W)
-    (q := fun W : S.affineOpens => Fd.chartBaseHom A W.1 W.2 hk)
-    (fun V => Fd.isPullback_chartNat A V.1 V.2 hk)
+    (q := fun W : S.affineOpens => Fd.chartBaseHom A W.val W.property hk)
+    (fun V => Fd.isPullback_chartNat A V.val V.property hk)
 
 include hk in
 /-- **Stacks Project, Tag 01NV.** Let `S` be a scheme, `𝒜` a quasi-coherent graded

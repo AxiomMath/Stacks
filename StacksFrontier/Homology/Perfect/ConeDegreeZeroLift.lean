@@ -170,9 +170,9 @@ theorem exists_cocycle_lift {C D : CochainComplex (ModuleCat.{u} R) ℤ} (Φ : C
   let inl0 : C.X 0 ⟶ (mappingCone Φ).X (-1) := (mappingCone.inl Φ).v 0 (-1) (by omega)
   let inl1 : C.X 1 ⟶ (mappingCone Φ).X 0 := (mappingCone.inl Φ).v 1 0 (by omega)
   let inr0 : D.X 0 ⟶ (mappingCone Φ).X 0 := (mappingCone.inr Φ).f 0
-  let fst0 : (mappingCone Φ).X 0 ⟶ C.X 1 := (mappingCone.fst Φ).1.v 0 1 (by omega)
-  let fst1 : (mappingCone Φ).X 1 ⟶ C.X 2 := (mappingCone.fst Φ).1.v 1 2 (by omega)
-  let fstm : (mappingCone Φ).X (-1) ⟶ C.X 0 := (mappingCone.fst Φ).1.v (-1) 0 (by omega)
+  let fst0 : (mappingCone Φ).X 0 ⟶ C.X 1 := (mappingCone.fst Φ).val.v 0 1 (by omega)
+  let fst1 : (mappingCone Φ).X 1 ⟶ C.X 2 := (mappingCone.fst Φ).val.v 1 2 (by omega)
+  let fstm : (mappingCone Φ).X (-1) ⟶ C.X 0 := (mappingCone.fst Φ).val.v (-1) 0 (by omega)
   let snd0 : (mappingCone Φ).X 0 ⟶ D.X 0 := (mappingCone.snd Φ).v 0 0 (add_zero _)
   let snd1 : (mappingCone Φ).X 1 ⟶ D.X 1 := (mappingCone.snd Φ).v 1 1 (add_zero _)
   let sndm : (mappingCone Φ).X (-1) ⟶ D.X (-1) := (mappingCone.snd Φ).v (-1) (-1) (add_zero _)

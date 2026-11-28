@@ -311,7 +311,7 @@ public theorem exists_ne_zero_free_localizedModule_away
     · have hyw : y ∈ w := hy
       exact ⟨⟨y, hyw⟩, by simpa only [Function.comp_apply] using hψv ⟨y, hyw⟩⟩
     · obtain ⟨i, rfl⟩ := hx
-      simpa only [Function.comp_apply, hψv i, Finset.mem_coe] using i.2
+      simpa only [Function.comp_apply, hψv i, Finset.mem_coe] using i.property
   have hle : K₀ ≤ LinearMap.ker ((K.mkQ.restrictScalars (MvPolynomial (Fin n) ↥R₀)).comp ψ) := by
     intro x hx
     simp only [LinearMap.mem_ker, LinearMap.coe_comp, LinearMap.coe_restrictScalars,

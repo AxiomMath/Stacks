@@ -187,7 +187,7 @@ theorem injective_unit_app_constantSheaf_smallEtaleIdObject
       s = constModuleSection Λ M TO m := by
     refine eq_constModuleSection_of_lc_eq Λ M TO m _ ?_
     refine (ConcreteCategory.congr_hom (e.hom.naturality g.op) s).trans ?_
-    exact LocallyConstant.ext fun p => p.2
+    exact LocallyConstant.ext fun p => p.property
   have h0 : (((etaleModuleInverseImageAdj.{u, 0} Λ i).unit.app
       ((constantSheaf Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).obj M)).hom.app (op TO)).hom
         (constModuleSection Λ M TO m) = 0 := by

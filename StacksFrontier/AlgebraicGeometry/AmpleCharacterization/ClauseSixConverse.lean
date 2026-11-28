@@ -416,7 +416,7 @@ private theorem mem_and_isAffineOpen_nonvanishingOpen (n : ℕ)
   · by_contra hc
     exact hvalue (mapFun_twistUnitHom_mem_maximalSmul L (n : ℤ) σ hc v)
   · refine Stacks.NonvanishingAffineIntersection.isAffineOpen_of_le_affineOpen
-      (tensorPowModule X L (n : ℤ)) σ U.2 fun y hy => ?_
+      (tensorPowModule X L (n : ℤ)) σ U.property fun y hy => ?_
     by_contra hyU
     obtain ⟨z, hz⟩ := Stacks.SectionProduct.exists_notMem_maximalSmul (unitModule X) y
     obtain ⟨c, hc⟩ := (bijective_mapFun_twistUnitHom L (n : ℤ) σ
@@ -447,7 +447,7 @@ theorem isAmple_of_iSup_range_twistHom_ideal [CompactSpace X]
     IsAmple X L := by
   refine ⟨‹CompactSpace X›, fun x => ?_⟩
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem x
-  set Z : Closeds X := ⟨((U : X.Opens) : Set X)ᶜ, (U : X.Opens).2.isClosed_compl⟩ with hZdef
+  set Z : Closeds X := ⟨((U : X.Opens) : Set X)ᶜ, (U : X.Opens).is_open'.isClosed_compl⟩ with hZdef
   have hxZ : x ∉ Z := fun hc => hc hxU
   obtain ⟨g, hg⟩ := Stacks.ComplementIdeal.exists_mapFun_ι_notMem_maximalSmul X Z hxZ
   set J : X.Modules := Stacks.ComplementIdeal.sheaf X Z with hJdef
@@ -636,13 +636,13 @@ theorem isAmple_of_quasiSeparatedSpace_and_exists_epi_biproduct_ideal [CompactSp
   have := hqs
   refine ⟨‹CompactSpace X›, fun x => ?_⟩
   obtain ⟨U, hxU⟩ := Stacks.Divisors.exists_affineOpens_mem x
-  set Z : Closeds X := ⟨((U : X.Opens) : Set X)ᶜ, (U : X.Opens).2.isClosed_compl⟩ with hZdef
+  set Z : Closeds X := ⟨((U : X.Opens) : Set X)ᶜ, (U : X.Opens).is_open'.isClosed_compl⟩ with hZdef
   have hxZ : x ∉ Z := fun hc => hc hxU
   -- [Stacks, Tag 01PG]: a finite-type subideal of `ℐ_Z` still containing the unit near `x`
   obtain ⟨V, hxV, hV⟩ := Stacks.Divisors.exists_affineOpens_ideal_eq_top
     (Stacks.ComplementIdeal.data X Z) (Stacks.ComplementIdeal.notMem_support_data X Z hxZ)
   obtain ⟨J, hJZ, hJfg, hJ1⟩ := Stacks.IdealSheaf.exists_fg_le_of_mem
-    (Stacks.ComplementIdeal.data X Z) V.2 (a := 1) (hV ▸ Submodule.mem_top)
+    (Stacks.ComplementIdeal.data X Z) V.property (a := 1) (hV ▸ Submodule.mem_top)
   obtain ⟨n, ι, hιfin, hn, b, hb, p, hp⟩ := h9 (Stacks.IdealSheafModules.sheaf J)
     (Stacks.IdealSheafModules.ι J) inferInstance inferInstance
     (Stacks.IdealSheafModules.isFiniteType_sheaf J hJfg)

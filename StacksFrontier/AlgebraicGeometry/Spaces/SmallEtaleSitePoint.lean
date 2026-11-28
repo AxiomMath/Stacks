@@ -108,7 +108,7 @@ theorem geometricFiber_jointly_surjective
     Precoverage.mem_toGrothendieck_iff.2 (.of _ _ hEt')
   have : IsAlgClosed x.val.carrier := x.property
   have : IsSepClosed x.val.carrier := inferInstance
-  let ψ : Spec (.of x.val.carrier) ⟶ T := (BigFppfOver.toScheme B S hS).map p.1
+  let ψ : Spec (.of x.val.carrier) ⟶ T := (BigFppfOver.toScheme B S hS).map p.val
   obtain ⟨Y, g, hg, q, hq⟩ :=
     (Scheme.geometricFiber x.val.carrier).jointly_surjective E'.sieve₀ hTop ψ
   obtain ⟨i, a, hfac⟩ := Sieve.ofArrows.exists hg
@@ -268,7 +268,7 @@ theorem initiallySmall_geometricFiber_elements (hF : IsAlgebraicSpace B S hS F)
     (Functor.Elements.precomp (affineChartsToSmallEtale B S hS F U.chart)
       (geometricFiber B S hS F x)).essImage
   rintro @⟨V, p⟩
-  let V' : SmallEtaleNeighborhood x := ⟨V, p.1, p.2⟩
+  let V' : SmallEtaleNeighborhood x := ⟨V, p.val, p.property⟩
   obtain ⟨W, f, g, -⟩ := IsCofilteredOrEmpty.cone_objs U V'
   obtain ⟨A, a, j, hj⟩ := exists_affine_refinement B S hS F x U W f
   refine ⟨_, ⟨Functor.elementsMk _ A a, ⟨Iso.refl _⟩⟩, ⟨⟨j ≫ g.hom, ?_⟩⟩⟩
@@ -315,7 +315,7 @@ theorem etaleSitePointStalkIsoComponent_toPresheafFiber (x : GeometricPoint B S 
     (etaleSitePointStalkIsoComponent B S hS F x hF P).hom
         ((etaleSitePoint B S hS F x hF).toPresheafFiber U p P a) =
       (SmallEtaleNeighborhood.sections (x := x) P).ιColimitType
-        (Opposite.op ⟨U, p.1, p.2⟩) a := by
+        (Opposite.op ⟨U, p.val, p.property⟩) a := by
   let D := (Functor.Elements.π (geometricFiber B S hS F x)).op ⋙ P
   change fiberColimitEquiv B S hS F x P
     ((Types.colimitEquivColimitType D)

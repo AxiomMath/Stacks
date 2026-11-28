@@ -445,7 +445,7 @@ private theorem isScalarTower_localRingHom
     (IsScalarTower.algebraMap_apply R S (Localization.AtPrime q) r).trans
       (Localization.localRingHom_to_map p q (algebraMap R S) hpq r).symm
 
-private theorem isSeparableExtension_residueField_of_bijective_tensorProduct
+private theorem isTranscendentalSeparable_residueField_of_bijective_tensorProduct
     (R S R' S' : Type*) [CommRing R] [CommRing S] [CommRing R'] [CommRing S']
     [Algebra R S] [Algebra R R'] [Algebra R S'] [Algebra R' S'] [IsScalarTower R R' S']
     (b : S →ₐ[R] S') (hb : Function.Bijective (AlgHom.liftEquiv R R' S S' b))
@@ -458,11 +458,11 @@ private theorem isSeparableExtension_residueField_of_bijective_tensorProduct
     (hsep : letI := (Localization.localRingHom p' q' (algebraMap R' S') hp'q').toAlgebra
       letI : IsLocalHom (algebraMap (Localization.AtPrime p') (Localization.AtPrime q')) :=
         Localization.isLocalHom_localRingHom p' q' (algebraMap R' S') hp'q'
-      Algebra.IsSeparableExtension p'.ResidueField q'.ResidueField) :
+      Algebra.IsTranscendentalSeparable p'.ResidueField q'.ResidueField) :
     letI := (Localization.localRingHom p q (algebraMap R S) hpq).toAlgebra
     letI : IsLocalHom (algebraMap (Localization.AtPrime p) (Localization.AtPrime q)) :=
       Localization.isLocalHom_localRingHom p q (algebraMap R S) hpq
-    Algebra.IsSeparableExtension p.ResidueField q.ResidueField := by
+    Algebra.IsTranscendentalSeparable p.ResidueField q.ResidueField := by
   let f := Localization.localRingHom p q (algebraMap R S) hpq
   let f' := Localization.localRingHom p' q' (algebraMap R' S') hp'q'
   let a := Localization.localRingHom p p' (algebraMap R R') hpp'
@@ -499,8 +499,8 @@ private theorem isSeparableExtension_residueField_of_bijective_tensorProduct
   let e' := tensorProductEquivOfSurjectiveScalars R R' p.ResidueField p'.ResidueField
     q.ResidueField q'.ResidueField p.algebraMap_residueField_surjective
     p'.algebraMap_residueField_surjective e
-  have : Algebra.IsSeparableExtension p'.ResidueField q'.ResidueField := hsep
-  exact isSeparableExtension_of_injective_tensorProduct p.ResidueField p'.ResidueField
+  have : Algebra.IsTranscendentalSeparable p'.ResidueField q'.ResidueField := hsep
+  exact isTranscendentalSeparable_of_injective_tensorProduct p.ResidueField p'.ResidueField
     q.ResidueField q'.ResidueField e'.toAlgHom e'.injective
 
 theorem nilradical_map_eq_of_le_intermediateField
@@ -568,8 +568,9 @@ theorem formallySmoothNAdic_localRingHom_of_bijective_tensorProduct
     (faithfulSMul_iff_algebraMap_injective _ _).mpr hf'inj
   have : IsDiscreteValuationRing.IsExtension (Localization.AtPrime p')
     (Localization.AtPrime q') := {}
-  have htop := (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isSeparableExtension
-    (Localization.AtPrime p') (Localization.AtPrime q')).mp hsmooth
+  have htop :=
+    (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable
+      (Localization.AtPrime p') (Localization.AtPrime q')).mp hsmooth
   have ha' := map_maximalIdeal_localRingHom_of_map_comap_eq (algebraMap R R') p' ha
   have hb' := map_maximalIdeal_localRingHom_of_map_comap_eq b.toRingHom q' hquot
   have hf' := (IsDiscreteValuationRing.weaklyUnramified_iff_map_maximalIdeal
@@ -585,10 +586,10 @@ theorem formallySmoothNAdic_localRingHom_of_bijective_tensorProduct
   have hweak := (IsDiscreteValuationRing.weaklyUnramified_iff_map_maximalIdeal
     (Localization.AtPrime (p'.comap (algebraMap R R')))
     (Localization.AtPrime (q'.comap b.toRingHom))).mpr hmax
-  have hsep := isSeparableExtension_residueField_of_bijective_tensorProduct R S R' S' b hb
+  have hsep := isTranscendentalSeparable_residueField_of_bijective_tensorProduct R S R' S' b hb
     (p'.comap (algebraMap R R')) (q'.comap b.toRingHom) p' q'
     hpq hp'q' rfl rfl hquot htop.2
-  exact (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isSeparableExtension
+  exact (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable
     (Localization.AtPrime (p'.comap (algebraMap R R')))
     (Localization.AtPrime (q'.comap b.toRingHom))).mpr ⟨hweak, hsep⟩
 
@@ -659,12 +660,12 @@ theorem integralClosure_localRingHom_isDiscreteValuationRing_and_injective
   rw [← IsScalarTower.algebraMap_eq R (integralClosure B T) (Localization.AtPrime q)]
   exact FaithfulSMul.algebraMap_injective R _
 
-private theorem isSeparableExtension_of_ringEquiv
+private theorem isTranscendentalSeparable_of_ringEquiv
     (k K k' K' : Type*) [Field k] [Field K] [Field k'] [Field K']
-    [Algebra k K] [Algebra k' K'] [Algebra.IsSeparableExtension k K]
+    [Algebra k K] [Algebra k' K'] [Algebra.IsTranscendentalSeparable k K]
     (e : k' ≃+* k) (e' : K' ≃+* K)
     (he : e'.toRingHom.comp (algebraMap k' K') = (algebraMap k K).comp e.toRingHom) :
-    Algebra.IsSeparableExtension k' K' := by
+    Algebra.IsTranscendentalSeparable k' K' := by
   let : Algebra k' k := e.toRingHom.toAlgebra
   let : Algebra k K' := (e'.symm.toRingHom.comp (algebraMap k K)).toAlgebra
   have : IsScalarTower k' k K' := IsScalarTower.of_algebraMap_eq fun x => by
@@ -677,14 +678,14 @@ private theorem isSeparableExtension_of_ringEquiv
   let g : K' ≃ₐ[k] K := { __ := e', commutes' := fun x => e'.apply_symm_apply _ }
   let t := (Algebra.TensorProduct.equivOfCompatibleSMul k' k k k K').symm.trans
     ((Algebra.TensorProduct.lid k K').trans g)
-  exact isSeparableExtension_of_injective_tensorProduct k' k K' K t.toAlgHom t.injective
+  exact isTranscendentalSeparable_of_injective_tensorProduct k' k K' K t.toAlgHom t.injective
 
-private theorem formallySmoothNAdic_of_weaklyUnramified_and_isSeparableExtension
+private theorem formallySmoothNAdic_of_weaklyUnramified_and_isTranscendentalSeparable
     (A : Type uA) (B : Type uB)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
     [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
     [Algebra A B] [IsDiscreteValuationRing.IsExtension A B]
-    [Algebra.IsSeparableExtension (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
+    [Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)]
     (h : IsDiscreteValuationRing.IsWeaklyUnramified A B) :
     RingHom.FormallySmoothNAdic.{v} (algebraMap A B)
       (IsLocalRing.maximalIdeal B) := by
@@ -713,8 +714,9 @@ private theorem formallySmoothNAdic_of_weaklyUnramified_and_isSeparableExtension
     eA (IsLocalRing.map_maximalIdeal_of_surjective eA.toRingHom eA.surjective).symm
   let eRB := Ideal.quotientEquiv (IsLocalRing.maximalIdeal B') (IsLocalRing.maximalIdeal B)
     eB (IsLocalRing.map_maximalIdeal_of_surjective eB.toRingHom eB.surjective).symm
-  have : Algebra.IsSeparableExtension (IsLocalRing.ResidueField A') (IsLocalRing.ResidueField B') :=
-    isSeparableExtension_of_ringEquiv (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)
+  have : Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField A')
+      (IsLocalRing.ResidueField B') :=
+    isTranscendentalSeparable_of_ringEquiv (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B)
       (IsLocalRing.ResidueField A') (IsLocalRing.ResidueField B') eRA eRB (by
         apply RingHom.ext
         intro x
@@ -731,8 +733,9 @@ private theorem formallySmoothNAdic_of_weaklyUnramified_and_isSeparableExtension
     change (IsLocalRing.maximalIdeal A).map (φ.comp eA.symm.toRingHom) = _
     rw [he, ← Ideal.map_map,
       (IsDiscreteValuationRing.weaklyUnramified_iff_map_maximalIdeal A B).1 h, hB]
-  have hs := (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isSeparableExtension
-    A' B').mpr
+  have hs :=
+    (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable
+      A' B').mpr
     ⟨hφ, inferInstance⟩
   apply formallySmoothNAdic_of_ulift_testRing.{v, max uA uB}
   apply formallySmoothNAdic_of_ringEquiv φ (algebraMap A B) eA eB _ hs
@@ -752,9 +755,10 @@ theorem formallySmoothNAdic_of_formallySmoothNAdic_sameUniverse
   have : FaithfulSMul A B := (faithfulSMul_iff_algebraMap_injective _ _).mpr hf
   have : IsDiscreteValuationRing.IsExtension A B := {}
   obtain ⟨hw, hsep⟩ :=
-    (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isSeparableExtension A B).mp hs
+    (IsDiscreteValuationRing.formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable
+      A B).mp hs
   have := hsep
-  exact formallySmoothNAdic_of_weaklyUnramified_and_isSeparableExtension A B hw
+  exact formallySmoothNAdic_of_weaklyUnramified_and_isTranscendentalSeparable A B hw
 
 theorem localRingHom_injective_of_eq_comap
     {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)

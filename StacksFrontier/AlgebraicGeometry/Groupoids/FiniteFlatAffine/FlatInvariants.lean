@@ -146,14 +146,15 @@ theorem canonicalMapToInvariantFunctions_bijective_of_flat {S : Scheme.{u}}
   let objCoord := objectCoordEquiv G'
   let arrCoord := arrowCoordEquiv G'
   let ec : C →ₐ[C] f.equalizer g :=
-    { toFun := fun c => ⟨c.1, c.2⟩
+    { toFun := fun c => ⟨c.val, c.property⟩
       map_one' := by ext; rfl
       map_mul' _ _ := by ext; rfl
       map_zero' := by ext; rfl
       map_add' _ _ := by ext; rfl
       commutes' := by intro c; ext; rfl }
   have hec : Function.Bijective ec :=
-    ⟨fun x y h ↦ Subtype.ext (congrArg Subtype.val h), fun x ↦ ⟨⟨x.1, x.2⟩, Subtype.ext rfl⟩⟩
+    ⟨fun x y h ↦ Subtype.ext (congrArg Subtype.val h),
+        fun x ↦ ⟨⟨x.val, x.property⟩, Subtype.ext rfl⟩⟩
   have hmain := flat_tensorEqualizer_bijective (R := C) (S := C') (A := A) (B := B) f g
     (AlgEquiv.ofBijective ec hec)
   have hcoord {m : G'.groupoid.arrows.left ⟶ G'.groupoid.objects.left}
@@ -174,15 +175,15 @@ theorem canonicalMapToInvariantFunctions_bijective_of_flat {S : Scheme.{u}}
   let invCoord : G'.invariantFunctions →+* E := RingHom.codRestrict
     (objCoord.toRingHom.comp G'.invariantFunctions.subtype) E (by
       intro x
-      change fbase (objCoord x.1) = gbase (objCoord x.1)
-      exact (hsrc x.1).symm.trans ((congrArg arrCoord x.2).trans (htgt x.1)))
+      change fbase (objCoord x.val) = gbase (objCoord x.val)
+      exact (hsrc x.val).symm.trans ((congrArg arrCoord x.property).trans (htgt x.val)))
   have hinv : Function.Bijective invCoord := by
     refine ⟨fun x y h ↦ Subtype.val_injective (objCoord.injective (congrArg Subtype.val h)),
       fun z ↦ ⟨⟨objCoord.symm z, ?_⟩, Subtype.ext (by simp [invCoord])⟩⟩
     change sourceMap G'.groupoid (objCoord.symm z) = targetMap G'.groupoid (objCoord.symm z)
     apply arrCoord.injective
     rw [hsrc, htgt, RingEquiv.apply_symm_apply]
-    exact z.2
+    exact z.property
   let eInv : G'.invariantFunctions ≃+* E := RingEquiv.ofBijective invCoord hinv
   refine (eInv.bijective.of_comp_iff' G'.canonicalMapToInvariantFunctions).mp ?_
   convert hmain using 1

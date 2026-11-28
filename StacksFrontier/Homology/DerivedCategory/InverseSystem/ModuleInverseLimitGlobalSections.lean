@@ -268,7 +268,8 @@ private lemma isIso_equivalenceDerivedUnit_app (e : C ≌ D) [e.functor.Additive
     (K : HomotopyCategory C (ComplexShape.up ℤ))
     [IsIso (α.app ((e.functor.mapHomotopyCategory (ComplexShape.up ℤ)).obj K))] :
     IsIso ((equivalenceDerivedUnit e F RF α).app K) := by
-  dsimp [equivalenceDerivedUnit]
+  simp only [equivalenceDerivedUnit, NatTrans.comp_app, Functor.whiskerRight_app,
+    Functor.whiskerLeft_app]
   infer_instance
 
 end
@@ -416,7 +417,6 @@ private lemma exists_iso_of_common_localized_resolutions
 
 end Comparison
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma epi_underlying_delta
     (B : Type u) [Ring B] (M : ℕᵒᵖ ⥤ ModuleCat.{v} B)
     (hδ : Epi (𝟙 (∏ᶜ fun n : ℕ ↦ M.obj (Opposite.op n)) -
@@ -495,7 +495,6 @@ private lemma map_quasiIso_of_computations (F : C ⥤ D) [F.Additive]
   exact (Pretriangulated.Triangle.isZero₃_iff_isIso₁ _
     (DerivedCategory.mappingCone_triangle_distinguished _)).mp hz'
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma isIso_unit_of_resolutions (F : C ⥤ D) [F.Additive]
     (P : ObjectProperty C)
     (hres : ∀ K : CochainComplex C ℤ, ∃ (L : CochainComplex C ℤ) (f : K ⟶ L),
@@ -593,7 +592,6 @@ private def inverseLimitForgetIso (A : ℕᵒᵖ ⥤ RingCat.{u}) :
   Functor.isoWhiskerLeft (ModuleInverseLimit.moduleDiagramFunctor A)
     (preservesLimitNatIso (J := ℕᵒᵖ) (forget₂ (ModuleCat.{v} (limit A : RingCat.{u})) Ab.{v}))
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma inverseLimit_map_quasiIso (A : ℕᵒᵖ ⥤ RingCat.{u})
     (hmap : ∀ {K L : CochainComplex (ℕᵒᵖ ⥤ Ab.{v}) ℤ} (f : K ⟶ L), QuasiIso f →
       (∀ i, IsZero (Rlim.firstDerivedLimit (K.X i))) →

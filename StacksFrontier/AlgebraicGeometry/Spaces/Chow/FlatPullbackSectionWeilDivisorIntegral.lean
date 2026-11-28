@@ -128,7 +128,7 @@ theorem componentDivisorSum_eq_sectionWeilDivisor_of_isIntegralSpace
   · rw [divisorCycleCoefficients_of_codimension_ne_one D sX hX hintX.2.1 _ _ _ hcod]
     by_contra hne
     exact hcod ((htfae Z).mpr
-      (((componentDivisorSum D sX hX sY hY f r hflat hintY L hL s hs).2).2 Z hne))
+      (((componentDivisorSum D sX hX sY hY f r hflat hintY L hL s hs).property).2 Z hne))
 
 end AlgebraicGeometry.Space
 

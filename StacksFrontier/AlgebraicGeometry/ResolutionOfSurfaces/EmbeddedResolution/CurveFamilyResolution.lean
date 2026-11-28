@@ -139,9 +139,9 @@ private theorem topologicalKrullDim_eq_of_iso {A B : Scheme.{u}} (e : A ≅ B) :
 private theorem isRegular_of_isIso {A B : Scheme.{u}} (f : A ⟶ B) [IsIso f]
     (hB : IsRegular B) : IsRegular A := fun x => by
   obtain ⟨U, hx, hU⟩ := hB (f x)
-  refine ⟨⟨f ⁻¹ᵁ U.1, U.2.preimage_of_isIso f⟩, hx, ?_⟩
-  let : IsRegularRing Γ(B, U.1) := hU
-  exact IsRegularRing.of_ringEquiv (asIso (f.app U.1)).commRingCatIsoToRingEquiv
+  refine ⟨⟨f ⁻¹ᵁ U.val, U.property.preimage_of_isIso f⟩, hx, ?_⟩
+  let : IsRegularRing Γ(B, U.val) := hU
+  exact IsRegularRing.of_ringEquiv (asIso (f.app U.val)).commRingCatIsoToRingEquiv
 
 /-! ### Lifting a chain of point blowups of one member to the ambient scheme -/
 
@@ -391,13 +391,13 @@ private theorem support_not_le_of_ne {X : Scheme.{u}} (I J : X.IdealSheafData)
   intro hle
   have : IrreducibleSpace I.subscheme := irreducibleSpace_of_isIntegral I.subscheme
   have : IrreducibleSpace J.subscheme := irreducibleSpace_of_isIntegral J.subscheme
-  let k : I.subscheme → J.subscheme := fun x => ⟨x.1, hle x.2⟩
+  let k : I.subscheme → J.subscheme := fun x => ⟨x.val, hle x.property⟩
   have hk : Continuous k := I.subschemeι.continuous.subtype_mk _
   have hS : IsClosed (J.subschemeι ⁻¹' (I.support : Set X)) :=
     I.support.isClosed.preimage J.subschemeι.continuous
   have hrange : Set.range k = J.subschemeι ⁻¹' (I.support : Set X) := by
     ext y
-    exact ⟨fun ⟨x, hx⟩ => hx ▸ x.2, fun hy => ⟨⟨y.1, hy⟩, Subtype.ext rfl⟩⟩
+    exact ⟨fun ⟨x, hx⟩ => hx ▸ x.property, fun hy => ⟨⟨y.val, hy⟩, Subtype.ext rfl⟩⟩
   have hirr : IsIrreducible (J.subschemeι ⁻¹' (I.support : Set X)) := by
     rw [← hrange, ← Set.image_univ]
     exact (IrreducibleSpace.isIrreducible_univ I.subscheme).image k hk.continuousOn
@@ -408,7 +408,7 @@ private theorem support_not_le_of_ne {X : Scheme.{u}} (I J : X.IdealSheafData)
       h ▸ Set.mem_univ _
   have hsub := subsingleton_of_isIrreducible_of_ne_univ hdimJ.le hS hirr hproper
   have : Subsingleton I.subscheme := ⟨fun x y => Subtype.ext (congrArg
-    (fun z : J.subscheme => z.1) (hsub (hrange ▸ Set.mem_range_self x)
+    (fun z : J.subscheme => z.val) (hsub (hrange ▸ Set.mem_range_self x)
       (hrange ▸ Set.mem_range_self y)))⟩
   exact false_of_subsingleton_of_topologicalKrullDim_eq_one I.subscheme hdimI
 
@@ -440,7 +440,7 @@ private theorem finite_inter_support {X : Scheme.{u}} [IsNoetherian X] (I J : X.
   have himage : I.subschemeι '' (I.subschemeι ⁻¹' (J.support : Set X)) =
       (I.support : Set X) ∩ J.support := by
     ext x
-    exact ⟨fun ⟨y, hy, hyx⟩ => hyx ▸ ⟨y.2, hy⟩, fun ⟨hxI, hxJ⟩ => ⟨⟨x, hxI⟩, hxJ, rfl⟩⟩
+    exact ⟨fun ⟨y, hy, hyx⟩ => hyx ▸ ⟨y.property, hy⟩, fun ⟨hxI, hxJ⟩ => ⟨⟨x, hxI⟩, hxJ, rfl⟩⟩
   exact himage ▸ hfinite.image I.subschemeι
 
 /-- **A point on two distinct one-dimensional integral closed subschemes is closed.** -/
@@ -620,7 +620,7 @@ private theorem surjective_blowUpToBase_of_support_ne_univ {Y : Scheme.{u}} [IsN
     by_contra hx
     exact h ⟨x, hx⟩
   have hdense : Dense ((ℐ.support.compl : Y.Opens) : Set Y) :=
-    (ℐ.support.compl : Y.Opens).2.dense hUne
+    (ℐ.support.compl : Y.Opens).is_open'.dense hUne
   have hrange : ((ℐ.support.compl : Y.Opens) : Set Y) ⊆ Set.range (blowUpToBase ℐ).base := by
     intro x hx
     have : IsIso (blowUpToBase ℐ ∣_ (ℐ.support.compl : Y.Opens)) :=
@@ -859,7 +859,7 @@ private theorem canSeparate_of_ncard_le_of_intersectionLength_eq (k : ℕ)
         intersectionLength (Y i) (Y j) p hp = m → CanSeparate Y i j := by
   classical
   induction m using Nat.strong_induction_on with
-  | h m hm =>
+  | ind m hm =>
     intro X hX n Y i j hIi hIj hdi hdj hri hrj hne hc p hp heq
     have := hX
     have := hIi
@@ -904,7 +904,7 @@ private theorem canSeparate_of_ncard_le (k : ℕ) :
       (((Y i).support : Set X) ∩ (Y j).support).ncard ≤ k → CanSeparate Y i j := by
   classical
   induction k using Nat.strong_induction_on with
-  | h k hk =>
+  | ind k hk =>
     intro X hX n Y i j hIi hIj hdi hdj hri hrj hne hc
     by_cases hd : Disjoint (Y i).support (Y j).support
     · exact canSeparate_of_disjoint Y i j hd
@@ -999,13 +999,13 @@ private theorem injOn_of_isIso_morphismRestrict {A B : Scheme.{u}} (f : A ⟶ B)
     (hU : IsIso (f ∣_ U)) : Set.InjOn f.base ((f ⁻¹ᵁ U : A.Opens) : Set A) := by
   have := hU
   intro z hz w hw hzw
-  have hz' : (((f ∣_ U) (⟨z, hz⟩ : (f ⁻¹ᵁ U).toScheme)).1 : B) = f z :=
+  have hz' : (((f ∣_ U) (⟨z, hz⟩ : (f ⁻¹ᵁ U).toScheme)).val : B) = f z :=
     morphismRestrict_base_coe f U _
-  have hw' : (((f ∣_ U) (⟨w, hw⟩ : (f ⁻¹ᵁ U).toScheme)).1 : B) = f w :=
+  have hw' : (((f ∣_ U) (⟨w, hw⟩ : (f ⁻¹ᵁ U).toScheme)).val : B) = f w :=
     morphismRestrict_base_coe f U _
   have heq : (f ∣_ U) (⟨z, hz⟩ : (f ⁻¹ᵁ U).toScheme) = (f ∣_ U) (⟨w, hw⟩ : (f ⁻¹ᵁ U).toScheme) :=
     Subtype.ext (hz'.trans (hzw.trans hw'.symm))
-  exact congrArg (fun t : (f ⁻¹ᵁ U).toScheme => t.1) ((f ∣_ U).homeomorph.injective heq)
+  exact congrArg (fun t : (f ⁻¹ᵁ U).toScheme => t.val) ((f ∣_ U).homeomorph.injective heq)
 
 /-- A proper morphism `l` to an irreducible scheme is surjective when its composite with a
 dominant morphism `b`, an isomorphism over a nonempty open, is surjective. -/
@@ -1028,7 +1028,7 @@ private theorem surjective_of_comp_eq_of_isIso_morphismRestrict {Z B Y : Scheme.
       exact hw
     exact injOn_of_isIso_morphismRestrict b V hVi hlz hw hbz
   have hVne : ((b ⁻¹ᵁ V : B.Opens) : Set B).Nonempty := by
-    obtain ⟨x, hxV, w, hw⟩ := hb.denseRange.inter_open_nonempty (V : Set Y) V.2 hV
+    obtain ⟨x, hxV, w, hw⟩ := hb.denseRange.inter_open_nonempty (V : Set Y) V.is_open' hV
     refine ⟨w, ?_⟩
     change b w ∈ (V : Set Y)
     rw [hw]
@@ -1036,7 +1036,7 @@ private theorem surjective_of_comp_eq_of_isIso_morphismRestrict {Z B Y : Scheme.
   refine ⟨Set.range_eq_univ.mp (Set.eq_univ_of_univ_subset ?_)⟩
   calc
     (Set.univ : Set B) = closure ((b ⁻¹ᵁ V : B.Opens) : Set B) :=
-      ((b ⁻¹ᵁ V : B.Opens).2.dense hVne).closure_eq.symm
+      ((b ⁻¹ᵁ V : B.Opens).is_open'.dense hVne).closure_eq.symm
     _ ⊆ closure (Set.range l.base) := closure_mono hVsub
     _ = Set.range l.base := l.isClosedMap.isClosed_range.closure_eq
 

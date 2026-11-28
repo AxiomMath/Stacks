@@ -227,7 +227,7 @@ theorem exists_isAdmissibleBlowup_isFiniteLocallyFree_strictTransform {X S : Sch
     have hrange : Set.range U₂.ι.base = (U₂ : Set (blowUp Z)) := by
       refine Set.Subset.antisymm ?_ fun x hx ↦ ⟨⟨x, hx⟩, rfl⟩
       rintro _ ⟨y, rfl⟩
-      exact y.2
+      exact y.property
     rw [← hrange]
     exact U₂.ι.denseRange
   -- the strict transform of a flat scheme is the whole base change

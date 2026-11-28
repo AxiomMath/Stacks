@@ -43,6 +43,10 @@ The constant sheaf is taken with value any abelian group `E` cyclic of order `â„
 * [Stacks Project, Tag 0A3Q](https://stacks.math.columbia.edu/tag/0A3Q)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

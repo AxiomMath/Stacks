@@ -44,7 +44,7 @@ variable (P : Presentation B S hS X.obj X.property) (Q : Presentation B S hS Y.o
   (gR : P.R ⟶ Q.R) (hgt : gR ≫ Q.target = P.target ≫ gU) (hgs : gR ≫ Q.source = P.source ≫ gU)
 
 /-- The chart diagram `U ⟶ V` of the presenting schemes over `f`. -/
-def thickeningChartDiagram : ChartDiagram B S hS X.1 Y.1 f.hom where
+def thickeningChartDiagram : ChartDiagram B S hS X.obj Y.obj f.hom where
   U := presentationChart P
   V := presentationChart Q
   g := gU
@@ -52,7 +52,7 @@ def thickeningChartDiagram : ChartDiagram B S hS X.1 Y.1 f.hom where
 
 include hgs in
 /-- The chart diagram `R ⟶ R_Y` of the relation schemes over `f`. -/
-def thickeningRelationChartDiagram : ChartDiagram B S hS X.1 Y.1 f.hom where
+def thickeningRelationChartDiagram : ChartDiagram B S hS X.obj Y.obj f.hom where
   U := presentationRelationChart P
   V := presentationRelationChart Q
   g := gR
@@ -95,9 +95,9 @@ private theorem thickeningRelationChartToBase_comp_eq
     (i : presentationRelationChart P ⟶ presentationChart P)
     (j : presentationRelationChart Q ⟶ presentationChart Q) (s : Q.R ⟶ Q.U)
     (hs : (BigFppfOver.toScheme B S hS).map s = chartSchemeMap j)
-    (h : (SmallEtale.toOver B S hS X.1).map i ≫ (thickeningChartDiagram P Q gU hgU).g =
+    (h : (SmallEtale.toOver B S hS X.obj).map i ≫ (thickeningChartDiagram P Q gU hgU).g =
       (thickeningRelationChartDiagram P Q gU hgU gR hgs).g ≫
-        (SmallEtale.toOver B S hS Y.1).map j) :
+        (SmallEtale.toOver B S hS Y.obj).map j) :
     E.thickeningRelationChartToBase P Q gU hgU gR hgs hR ≫ s =
       E.chartRealizedSchemeOverMap hS i hU hR ≫ E.thickeningChartToBase P Q gU hgU hU :=
   BigFppfOver.map_toScheme_injective B S hS (by

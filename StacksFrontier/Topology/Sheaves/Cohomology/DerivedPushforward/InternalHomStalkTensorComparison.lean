@@ -51,31 +51,6 @@ universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
-
--- The two `Ring` structures on the stalk ring `𝒪_{X,x}` — the one the `RingCat`-valued stalk
--- carries and `CommRing.toRing` of `stalkCommRing` — differ by nothing but the unfolding of
--- `Stacks.SheafOfModules.Tensor.ringSheaf`: `StacksDraft.StalkTensor.commRing_stalk_ringSheaf` is
--- `StacksDraft.StalkTensor.commRing_stalk` at `X.sheaf.obj ⋙ forget₂ CommRingCat RingCat`, which
--- is the explicit constructor argument of `Tensor.ringSheaf X.sheaf`, and both of those are
--- instances and so already unfold at `TransparencyMode.instances`.  `Tensor.ringSheaf` itself is
--- an ordinary `def`, so without this the two meet only at `implicit` transparency — strictly
--- above `.instances` — and instance *search* cannot cross between them.  That is what made
--- `(ringTensor X x).Additive` unsynthesizable in `pointStalkTensorComplexIso`, whose `B` is fixed
--- at the `RingCat` spelling by `pointStalk`.
---
--- Restored.  The seat was removed on the strength of a declaration-site `@[reducible]` on
--- `Tensor.ringSheaf`, since reverted (`a8c969ee9f820`, "revert the declaration-site
--- `@[reducible]` and restore the 59 file-local attribute entries"), so the paragraph above
--- applies again verbatim.  Naming the module category at the matching `Ring` instance instead
--- (`letI : Ring (stalkRing X x) := @CommRing.toRing _ (stalkCommRing X x)` in an abbreviation
--- for `ModuleCat.{u} (stalkRing X x)`) does remove `(ringTensor X x).Additive` outright, but it
--- migrates the burden along the equivalence's instance set rather than discharging it: the
--- `PreservesColimitsOfShape` and `PreservesFiniteLimits` instances for the stalk functor are
--- themselves declared at the `RingCat`-stalk naming, and come back unsynthesizable in turn.
-attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
-
 section Generic
 
 open Stacks.SheafOfModules.KFlatStalkCriterion
@@ -207,18 +182,12 @@ of `pointStalkTensorComplexIso` elaborate.
 instance in the `ModuleCat` of `ringTensor X x` is `CommRing.toRing` applied to `stalkCommRing`,
 whereas `ModuleCat.{u} (stalkRing X x)` written by hand — which is how the target of
 `pointStalk` is spelled, through `restrictedStalkEquivalence` — carries the `Ring` instance of
-the `RingCat`-valued stalk.  The two are definitionally equal; what they are not is
-interchangeable under instance synthesis, and that crossing is the one recorded in the
-implementation notes of
-`StacksFrontier.Topology.Sheaves.Cohomology.DerivedPushforward.AdjunctionUnconditional`.  The
-instance arguments of `Stacks.Cohomology.DerivedPullbackTensor.totalComplexPair` are stated over
-an abelian category, so applying it in a position where the hand-written spelling is already
-fixed asks instance search to match `(ringTensor X x).Additive` across the crossing rather than
-to choose it; the `instance_reducible` seat on `Stacks.SheafOfModules.Tensor.ringSheaf` at the
-top of this file is what opens the one definition the two spellings differ by at the
-transparency instance search runs at, and so what lets that match succeed.  Here the
-bifunctor's own spelling settles the instances, and the statement below crosses the two
-spellings once, by unification. -/
+the `RingCat`-valued stalk.  The two agree at the transparency instance search runs at, because
+`StacksDraft.StalkTensor.commRing_stalk_ringSheaf`, which `stalkCommRing` is, takes its ring
+structure from the `RingCat`-valued stalk; so `(ringTensor X x).Additive` is found where the
+instance arguments of `Stacks.Cohomology.DerivedPullbackTensor.totalComplexPair` meet the
+hand-written spelling.  Here the bifunctor's own spelling settles the instances, and the
+statement below crosses the two spellings once, by unification. -/
 @[sga "4½ Etat_0 1.3.3" "special case"]
 abbrev ringTotalComplexPair :=
   Stacks.Cohomology.DerivedPullbackTensor.totalComplexPair (ringTensor X x)

@@ -637,7 +637,7 @@ theorem isRightKanExtension_precomp
     dsimp only [RightExtension.precomp]
     infer_instance
   let h := (IsTerminal.isTerminalIffObj (RightExtension.precomp L F E)
-    (RightExtension.mk G α)).1 (G.isUniversalOfIsRightKanExtension α)
+    (RightExtension.mk G α)).toFun (G.isUniversalOfIsRightKanExtension α)
   exact ⟨⟨IsTerminal.ofIso h (CostructuredArrow.isoMk (Iso.refl G))⟩⟩
 
 open Functor in

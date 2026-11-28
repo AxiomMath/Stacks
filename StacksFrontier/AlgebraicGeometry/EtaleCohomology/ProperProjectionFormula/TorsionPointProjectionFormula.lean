@@ -56,6 +56,13 @@ The proof is the source's dévissage (More on Algebra, Remark 15.60.11, [Stacks,
 * [Stacks Project, Tag 095U](https://stacks.math.columbia.edu/tag/095U)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] Stacks.EtaleCohomology.additive_etalePointModuleEquivalence
+attribute [local instance] Stacks.EtaleCohomology.isEquivalence_etalePointDerived
+
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.

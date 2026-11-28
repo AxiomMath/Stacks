@@ -419,18 +419,18 @@ theorem map_symbolValue_pow_eq_prod_maximalSpectrum
       P.parameter q.asIdeal ∉ maximalIdeal (Localization.AtPrime q.asIdeal) →
         IsEmpty (Stacks.Length.tensorSupport A A' (P.parameter q.asIdeal)) := by
     intro q hq
-    refine ⟨fun p => p.1.isMaximal.ne_top (Ideal.eq_top_of_isUnit_mem _ p.2 ?_)⟩
+    refine ⟨fun p => p.val.isMaximal.ne_top (Ideal.eq_top_of_isUnit_mem _ p.property ?_)⟩
     exact (IsLocalRing.notMem_maximalIdeal.mp hq).map
       (Algebra.TensorProduct.includeRight (R := A) (A := A')
         (B := Localization.AtPrime q.asIdeal))
   have hlocres : ∀ (q : MaximalSpectrum B)
       (p : Stacks.Length.tensorSupport A A' (P.parameter q.asIdeal)),
-      ∃ _ : IsLocalHom (algebraMap A' (Localization.AtPrime p.1.asIdeal)),
-        Module.Finite (ResidueField A') (ResidueField (Localization.AtPrime p.1.asIdeal)) := by
+      ∃ _ : IsLocalHom (algebraMap A' (Localization.AtPrime p.val.asIdeal)),
+        Module.Finite (ResidueField A') (ResidueField (Localization.AtPrime p.val.asIdeal)) := by
     intro q p
     by_cases hmem : P.parameter q.asIdeal ∈ maximalIdeal (Localization.AtPrime q.asIdeal)
     · obtain ⟨e, -⟩ := exists_baseChangeFibreLocalizationAlgEquiv A A' q
-        (baseChangeFibreEquiv A A' q hfin (hart q) hmem p).1 p.1 rfl
+        (baseChangeFibreEquiv A A' q hfin (hart q) hmem p).val p.val rfl
       have := isLocalHom_algebraMap_of_algEquiv e
       exact ⟨this, moduleFinite_residueField_of_algEquiv e⟩
     · exact ((hempty q hmem).false p).elim
@@ -442,17 +442,18 @@ theorem map_symbolValue_pow_eq_prod_maximalSpectrum
   by_cases hmem : P.parameter q.asIdeal ∈ maximalIdeal (Localization.AtPrime q.asIdeal)
   · refine Fintype.prod_equiv (baseChangeFibreEquiv A A' q hfin (hart q) hmem) _ _ fun p => ?_
     exact (units_map_norm_factorizationValue_baseChange A A' q
-        (baseChangeFibreEquiv A A' q hfin (hart q) hmem p).1
-        (congrArg MaximalSpectrum.asIdeal (baseChangeFibreEquiv A A' q hfin (hart q) hmem p).2)
-        p.1 rfl _ _ _ _ _).trans
+        (baseChangeFibreEquiv A A' q hfin (hart q) hmem p).val
+        (congrArg MaximalSpectrum.asIdeal
+            (baseChangeFibreEquiv A A' q hfin (hart q) hmem p).property)
+        p.val rfl _ _ _ _ _).trans
       (units_map_norm_factorizationValue_baseChangeFibreHom _ q
-        (baseChangeFibreEquiv A A' q hfin (hart q) hmem p).2 P i j).symm
+        (baseChangeFibreEquiv A A' q hfin (hart q) hmem p).property P i j).symm
   · have := hempty q hmem
     rw [Finset.univ_eq_empty, Finset.prod_empty]
     refine (Finset.prod_eq_one fun 𝔭 _ => ?_).symm
     rw [factorizationValue_eq_one_of_isUnit
-      ((isUnit_parameter_baseChangeUnder 𝔭.1 q 𝔭.2 P
-        (IsLocalRing.notMem_maximalIdeal.mp hmem)).map (baseChangeFibreHom 𝔭.1)), map_one]
+      ((isUnit_parameter_baseChangeUnder 𝔭.val q 𝔭.property P
+        (IsLocalRing.notMem_maximalIdeal.mp hmem)).map (baseChangeFibreHom 𝔭.val)), map_one]
 
 end General
 

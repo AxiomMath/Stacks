@@ -92,10 +92,11 @@ theorem twistScalar_eq_smul' (d : ℤ) (r : k) :
 `k[T₀, …, Tₙ]` to `Hom(𝒪(d), 𝒪(e))`, `c + d = e`. -/
 def twistMulHom' (c : ℕ) (d e : ℤ) (he : (c : ℤ) + d = e) :
     MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k c →+ (twistM k n d ⟶ twistM k n e) where
-  toFun p := Stacks.AlgebraicGeometry.ProjectiveGenerator.twistMul (polyGrading k n) p.1 c d e
-    (Stacks.AlgebraicGeometry.ProjectiveGenerator.mem_integerGrading_of_mem _ p.2) he
+  toFun p := Stacks.AlgebraicGeometry.ProjectiveGenerator.twistMul (polyGrading k n) p.val c d e
+    (Stacks.AlgebraicGeometry.ProjectiveGenerator.mem_integerGrading_of_mem _ p.property) he
   map_zero' := Stacks.AlgebraicGeometry.ProjectiveGenerator.twistMul_zero _ _ _ _ he
-  map_add' p q := Stacks.AlgebraicGeometry.ProjectiveGenerator.twistMul_add _ p.1 q.1 _ _ _ _ _ he
+  map_add' p q :=
+    Stacks.AlgebraicGeometry.ProjectiveGenerator.twistMul_add _ p.val q.val _ _ _ _ _ he
 
 open Stacks.AlgebraicGeometry.ProjectiveGenerator in
 /-- Multiplication by `r • p` is `r` times multiplication by `p`. -/
@@ -106,11 +107,11 @@ theorem twistMulHom'_smul (c : ℕ) (d e : ℤ) (he : (c : ℤ) + d = e) (r : k)
     (Stacks.ProjectiveSpace.Cohomology.C_mem_polyGrading_zero k n r)
   have h1 : twistMulHom' k n c d e he (r • p) =
       twistMulHom' k n c d e he p ≫ (twistScalar k n r e : twistM k n e ⟶ twistM k n e) :=
-    (twistMul_congr (polyGrading k n) (mem_integerGrading_of_mem _ (r • p).2)
-        (mul_mem_integerGrading' _ hC (mem_integerGrading_of_mem _ p.2)) he (by omega)
+    (twistMul_congr (polyGrading k n) (mem_integerGrading_of_mem _ (r • p).property)
+        (mul_mem_integerGrading' _ hC (mem_integerGrading_of_mem _ p.property)) he (by omega)
         (by simp [MvPolynomial.smul_eq_C_mul])).trans
-      (twistMul_comp (polyGrading k n) p.1 (MvPolynomial.C r) c 0 d e e
-        (mem_integerGrading_of_mem _ p.2) hC he (zero_add e)).symm
+      (twistMul_comp (polyGrading k n) p.val (MvPolynomial.C r) c 0 d e e
+        (mem_integerGrading_of_mem _ p.property) hC he (zero_add e)).symm
   have h3 : twistMulHom' k n c d e he p ≫ (r • 𝟙 (twistM k n e)) =
       r • twistMulHom' k n c d e he p := by
     rw [Linear.comp_smul, Category.comp_id]

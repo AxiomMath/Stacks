@@ -271,7 +271,7 @@ private theorem exists_isUnit_natCast_of_isUnit {A L ι : Type*} [CommRing A] [C
     (hsurj : ∀ b : L, ∃ i, ∃ x : G i, g i x = b)
     (hinj : ∀ i (x y : G i), g i x = g i y → ∃ j, ∃ h : i ≤ j, f i j h x = f i j h y)
     {m : ℕ} (hm : IsUnit (m : L)) : ∃ j, IsUnit (m : G j) := by
-  obtain ⟨j, y, hy⟩ := hsurj hm.unit⁻¹.1
+  obtain ⟨j, y, hy⟩ := hsurj hm.unit⁻¹.val
   have h₁ : g j ((m : G j) * y) = g j 1 := by
     rw [map_mul, map_natCast, hy, map_one]
     exact hm.mul_val_inv

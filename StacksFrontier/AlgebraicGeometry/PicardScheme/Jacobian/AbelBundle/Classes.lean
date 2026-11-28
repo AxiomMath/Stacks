@@ -65,7 +65,7 @@ theorem schemePullbackClass_bcSection_abelUniversalClass :
       (abelUniversalClass f hdim σ hσ A e) = 0 :=
   (mem_group_iff f σ hσ A.X _).1
     ((Multiplicative.toAdd (abelUniversalElement f hdim σ hσ A e) :
-      groupZero f hdim σ hσ A.X) : group f σ hσ A.X).2
+      groupZero f hdim σ hσ A.X) : group f σ hσ A.X).property
 
 omit [Flat f] [LocallyOfFinitePresentation f] [SmoothOfRelativeDimension 1 f] in
 /-- **The class corresponding to `v : T ⟶ A`** is the pullback of the universal class along
@@ -98,7 +98,7 @@ theorem schemePullbackClass_bcSection_bcMap_abelUniversalClass {T : Over S} (v :
   rw [← smallEquiv_e_hom_app f hdim σ hσ A e v]
   exact (mem_group_iff f σ hσ T _).1
     ((Multiplicative.toAdd ((e.hom.app (op T)).hom v) : groupZero f hdim σ hσ T) :
-      group f σ hσ T).2
+      group f σ hσ T).property
 
 variable (θ : Stacks.Picard.ofScheme X) {d : ℕ}
   (hθ : ∀ s : S, relativeInvertibleDegreeHomAt f hdim s θ = d)

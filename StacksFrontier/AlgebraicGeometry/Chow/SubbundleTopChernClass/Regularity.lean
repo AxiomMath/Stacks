@@ -251,7 +251,7 @@ noncomputable def basisOfExact {A K M P : Type*} [CommRing A] [AddCommGroup K] [
   let l := (Module.projective_lifting_property g LinearMap.id hg).choose
   have hl : g ∘ₗ l = LinearMap.id :=
     (Module.projective_lifting_property g LinearMap.id hg).choose_spec
-  (bK.prod bP).map (hfg.splitSurjectiveEquiv hf ⟨l, hl⟩).1.symm
+  (bK.prod bP).map (hfg.splitSurjectiveEquiv hf ⟨l, hl⟩).val.symm
 
 /-- The basis `basisOfExact` sends `Sum.inl j` to the image `f (bK j)` of the `j`-th basis
 vector of the kernel. -/
@@ -264,7 +264,7 @@ theorem basisOfExact_inl {A K M P : Type*} [CommRing A] [AddCommGroup K] [Module
   let l := (Module.projective_lifting_property g LinearMap.id hg).choose
   have hl : g ∘ₗ l = LinearMap.id :=
     (Module.projective_lifting_property g LinearMap.id hg).choose_spec
-  have h := ((hfg.splitSurjectiveEquiv hf ⟨l, hl⟩).2).1
+  have h := ((hfg.splitSurjectiveEquiv hf ⟨l, hl⟩).property).1
   have h2 := LinearMap.congr_fun h (bK j)
   simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
     LinearMap.inl_apply] at h2
@@ -460,7 +460,7 @@ theorem exists_isRegular_stalk_comap_subbundle (e r' : ℕ)
   obtain ⟨bP⟩ := hb₂ V hV fun y hy => (hVU hy).2
   obtain ⟨χ, hχX, hχC⟩ := exists_polyEquiv hV N' N E inc pr w hS bK bP
   have hxV' : x ∈ p ⁻¹ᵁ V := hxV
-  have hVaff : IsAffineOpen (p ⁻¹ᵁ V) := (bundlePreimage hV N).2
+  have hVaff : IsAffineOpen (p ⁻¹ᵁ V) := (bundlePreimage hV N).property
   let : Algebra Γ(dualVectorBundle N, p ⁻¹ᵁ V) ((dualVectorBundle N).presheaf.stalk x) :=
     ((dualVectorBundle N).presheaf.germ (p ⁻¹ᵁ V) x hxV').hom.toAlgebra
   have hloc := hVaff.isLocalization_stalk ⟨x, hxV'⟩

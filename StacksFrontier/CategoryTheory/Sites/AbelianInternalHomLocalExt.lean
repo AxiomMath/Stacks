@@ -22,6 +22,10 @@ because the terms of `J` are injective (Tag 01DR), reduces it to `M = ℤ`, wher
 multiplication by `m` on `ω`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -559,8 +563,9 @@ theorem extVanishes_of_isFiniteLocallyConstant (G : Sheaf K AddCommGrpCat.{max u
     have h1 : (K.overPullback AddCommGrpCat.{max u v} (V i)).map ((m : ℤ) • 𝟙 ω) =
         (m : ℤ) • 𝟙 ((K.overPullback AddCommGrpCat.{max u v} (V i)).obj ω) := by
       rw [map_zsmul_id]
+    have hpe : (K.overPullback AddCommGrpCat.{max u v} (V i)).PreservesEpimorphisms := inferInstance
     rw [← h1]
-    infer_instance
+    exact Functor.map_epi _ _
   have : Finite (E : Type (max u v)) := hE
   have key := extVanishes_constantSheaf_of_finite (K.over (V i))
     (((K.overPullback AddCommGrpCat.{max u v} (V i)).mapHomologicalComplex

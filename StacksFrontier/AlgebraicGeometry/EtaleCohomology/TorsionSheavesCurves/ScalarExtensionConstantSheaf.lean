@@ -29,6 +29,10 @@ the constant sheaf `E` to `X_{k'}` is bijective in a degree as soon as restricti
   constant sheaf `𝐙/ℓ` on smooth curves over an algebraically closed field, `ℓ ∈ k^*`.
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

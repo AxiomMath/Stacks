@@ -195,7 +195,7 @@ public def kernelProjFun (n : ℕ) (z : (sameBaseSituation f hf hsq Λ β hβ h�
   show RingHom.ker (toBase f n) from
     ⟨proj f n (show sameBase f from (sameBaseSituation f hf hsq Λ β hβ hβ0 hR).kernelVal z), by
       rw [RingHom.mem_ker, ← RingHom.comp_apply, toBase_comp_proj]
-      exact (show RingHom.ker (base f) from z).2⟩
+      exact (show RingHom.ker (base f) from z).property⟩
 
 /-- The underlying element of `kernelProjFun n z` in `Rₙ` is the `n`-th projection of the
 underlying element of `z` in `R̃`. -/
@@ -246,7 +246,7 @@ public theorem bijective_kernelPi :
   · intro m
     let v : ∀ n, R n := fun n => (levelSituation f hf hsq Λ β hβ hβ0 hR n).kernelVal (m n)
     have hm : ∀ n, toBase f n (v n) = 0 := fun n =>
-      (show RingHom.ker (toBase f n) from m n).2
+      (show RingHom.ker (toBase f n) from m n).property
     let r : sameBase f := ⟨v, fun n => by
       rw [hm n]
       exact (hm 0).symm⟩

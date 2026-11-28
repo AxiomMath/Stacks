@@ -164,11 +164,11 @@ open Stacks.DerivedTensor.RingedSite
 universe v₁ v₂ u₁ u₂ u
 
 attribute [local instance 2000] HasDerivedCategory.standard
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
+attribute [local implicit_reducible] structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
-attribute [local instance_reducible] AlgebraicGeometry.SheafedSpace.sheaf
-attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
-  Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 namespace Stacks.RelativeComplexPushforward
 
@@ -830,7 +830,7 @@ theorem isIso_projectionFormulaMap_relativeComplex_of_isLocallyBounded [QuasiCom
       (DerivedCategory.Q.obj F) K) := by
   refine isIso_projectionFormulaMap_of_isLocallyBounded (inverseImageBaseProjection f) K F hF
     (fun V : S.affineOpens => (V : S.Opens)) (AlgebraicGeometry.iSup_affineOpens_eq_top S)
-    (fun V => f.isCompact_preimage V.2.isCompact)
+    (fun V => f.isCompact_preimage V.property.isCompact)
     (isIso_projectionFormulaMap_single_of_iso f K F M hM hFM hprojformula)
 
 /-- **Stacks Project, Tag 0FML, conclusion (5)** for a *locally bounded* `F`, read as an

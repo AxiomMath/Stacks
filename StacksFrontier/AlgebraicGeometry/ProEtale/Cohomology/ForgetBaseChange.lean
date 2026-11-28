@@ -41,7 +41,7 @@ namespace AlgebraicGeometry.ProEtale
 attribute [local instance] HasDerivedCategory.standard
 
 attribute [local instance] hasSheafify_proEt_moduleCat_succ
-  isGrothendieckAbelian_proetaleModuleSheaf_succ hasSheafify_proetale_addCommGrpCat_succ
+  isGrothendieckAbelian_proetaleModuleSheaf_succ
   isGrothendieckAbelian_proetale_ab_succ preservesSheafification_forget₂_proetale_succ
   enoughInjectives_proetale_ab_succ enoughInjectives_proetaleModuleSheaf_succ
 

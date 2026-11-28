@@ -58,7 +58,7 @@ theorem exists_isSeparable_solution_of_isPurelyInseparable_finrank_eq_prime
     [IsFractionRing A K] [IsFractionRing B L]
     [Module.Finite K K₁] [Module.Finite K₁ K₂]
     (p : ℕ) (hp : p.Prime) [CharP K p]
-    (hsep : Algebra.IsSeparableExtension K L)
+    (hsep : Algebra.IsTranscendentalSeparable K L)
     (hB : IsNagataRing B)
     (hsolution :
       letI : Module.Finite K K₂ := Module.Finite.trans K₁ K₂
@@ -181,7 +181,7 @@ theorem exists_isSeparable_solution_of_isPurelyInseparable_finrank_eq_prime
     exact hlocB (algebraMap A B (π ^ 2)) hlocL
   have hP : P.Monic := monic_X_pow_sub_C c hp.ne_zero
   have hPdeg : 1 < P.natDegree := by
-    rw [show P.natDegree = p from natDegree_X_pow_sub_C]
+    rw [show P.natDegree = p from natDegree_X_pow_sub_C _]
     exact hp.one_lt
   obtain ⟨n, hn, A₃, hA₃, aA₃, B₃, hB₃, aB₃, hiA₃, hfinA₃, hiB₃, hfinB₃,
     hlocA₃, hlocB₃, hregA₃, hregB₃, b₃, hcomm₃, eA₃, eB₃, hsquare, hredA₃, hredB₃⟩ :=
@@ -259,9 +259,9 @@ theorem exists_isSeparable_solution_of_isPurelyInseparable_finrank_eq_prime
   have : IsReduced Kalg := isReduced_adjoinRoot_of_separable hQsep
   have : IsArtinianRing Kalg := IsArtinianRing.of_finite K₁ Kalg
   have : IsReduced (L ⊗[K] Kalg) :=
-    Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated (.inl hsep)
+    Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated (.inl hsep)
   have hred₁ : IsReduced (L ⊗[K] K₁) :=
-    Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated (.inl hsep)
+    Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated (.inl hsep)
   let e₁ := integralClosureBaseChangeRightEquiv A B K L K₁ D₁ hred₁
   let i : D₁.B₁ →+* L ⊗[K] K₁ := (integralClosure B (L ⊗[K] K₁)).val.toRingHom.comp e₁.toRingHom
   have hic (y : D₁.A₁) : i (φ y) = 1 ⊗ₜ[K] algebraMap D₁.A₁ K₁ y := by
@@ -521,7 +521,7 @@ theorem exists_isSeparable_solution_of_isPurelyInseparable_finrank_eq_prime
   let eBr := IsIntegralClosure.equiv B B₃ (L ⊗[K] Kalg) (integralClosure B (L ⊗[K] Kalg))
   let eAt := IsIntegralClosure.equiv A D₃.A₁ K₃ (integralClosure A K₃)
   have hred₃ : IsReduced (L ⊗[K] K₃) :=
-    Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated (.inl hsep)
+    Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated (.inl hsep)
   let eBt := integralClosureBaseChangeRightEquiv A B K L K₃ D₃ hred₃
   let aC : A₃ →ₐ[A] D₃.A₁ := eAt.symm.toAlgHom.comp (qA.mapIntegralClosure.comp eAr.toAlgHom)
   let bC : B₃ →ₐ[B] D₃.B₁ := eBt.symm.toAlgHom.comp (qL.mapIntegralClosure.comp eBr.toAlgHom)
@@ -674,7 +674,7 @@ private theorem exists_isSeparableSolution_aux
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsExtension A B]
     [IsFractionRing A K] [IsFractionRing B L]
-    (hsep : Algebra.IsSeparableExtension K L)
+    (hsep : Algebra.IsTranscendentalSeparable K L)
     (hB : IsNagataRing B) :
     ∀ (d : ℕ) (K₂ : Type uE) [Field K₂] [Algebra K K₂] [Algebra A K₂]
       [IsScalarTower A K K₂] [Module.Finite K K₂],
@@ -790,7 +790,7 @@ theorem exists_isSeparableSolution_of_exists_isSolution
     [IsScalarTower A B L] [IsScalarTower A K L]
     [IsExtension A B]
     [IsFractionRing A K] [IsFractionRing B L]
-    (hsep : Algebra.IsSeparableExtension K L)
+    (hsep : Algebra.IsTranscendentalSeparable K L)
     (hB : IsNagataRing B)
     (hsolution :
       ∃ (K₂ : Type uE) (_ : Field K₂) (_ : Algebra K K₂) (_ : Algebra A K₂)

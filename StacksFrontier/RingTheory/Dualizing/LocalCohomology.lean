@@ -223,7 +223,7 @@ private lemma extendRestrictScalars_unit_isIso_of_powerTorsion
   have hunit : Function.Bijective (fun m : M => E ((1 : S) ⊗ₜ[R] m)) :=
     E.bijective.comp hunit0
   apply (ConcreteCategory.isIso_iff_bijective _).2
-  convert hunit using 1 <;> try rfl
+  convert hunit using 1 <;> rfl
 
 private theorem preservesFiniteLimits_extendScalars_flat
     (R : Type u) (S : Type v) [CommRing R] [CommRing S]

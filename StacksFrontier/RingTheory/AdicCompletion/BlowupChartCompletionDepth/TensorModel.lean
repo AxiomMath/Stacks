@@ -206,7 +206,7 @@ theorem maximalIdeal_baseCompletion :
 private theorem comap_maximalIdeal_eq_of_le_comap {R S : Type*} [CommRing R] [IsLocalRing R]
     [CommRing S] [IsLocalRing S] (g : R →+* S) (h : maximalIdeal R ≤ (maximalIdeal S).comap g) :
     (maximalIdeal S).comap g = maximalIdeal R :=
-  ((IsLocalRing.local_hom_TFAE g).out 4 5).mp h
+  ((IsLocalRing.local_hom_tfae g).out 4 5).mp h
 
 /-- The maximal ideal of `(A[I/f]_Q)^∧` contracts to the maximal ideal of `A[I/f]_Q`. -/
 theorem comap_maximalIdeal_chartCompletion :
@@ -338,7 +338,7 @@ theorem algebraMap_comp_algebraMap_eq :
 /-- The map `T → (A[I/f]_Q)^∧` induced by `(A_𝔮)^∧ ⊗_A A[I/f] → (A[I/f]_Q)^∧`. -/
 noncomputable def ψ : Loc I f Q →+* affineBlowupChartCompletion I f Q :=
   IsLocalization.lift (M := (prime I f Q).primeCompl) (g := toChart I f Q) fun y =>
-    IsLocalRing.notMem_maximalIdeal.mp fun h => y.2 ((mem_prime_iff I f Q y.1).mpr h)
+    IsLocalRing.notMem_maximalIdeal.mp fun h => y.property ((mem_prime_iff I f Q y.val).mpr h)
 
 /-- On `(A_𝔮)^∧ ⊗_A A[I/f]`, the map `T → (A[I/f]_Q)^∧` is `toChart`. -/
 theorem ψ_algebraMap (x : Tensor I f Q) :

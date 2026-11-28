@@ -348,9 +348,9 @@ algebra structure used for `Module.Finite` with
 theorem eq_specMap_residueFieldHom (hY : IsAlgebraicSpace B S hS Y)
     (hdecX : IsDecentSpace B S hS X) (hdecY : IsDecentSpace B S hS Y) (f : X ⟶ Y)
     (x : points B S hS X)
-    {g : (residueFieldRepresentative B S hS X hdecX x).1.siteObject B S hS X ⟶
+    {g : (residueFieldRepresentative B S hS X hdecX x).val.siteObject B S hS X ⟶
       (residueFieldRepresentative B S hS Y hdecY
-        (pointsMap B S hS X f x)).1.siteObject B S hS Y}
+        (pointsMap B S hS X f x)).val.siteObject B S hS Y}
     (hg : yoneda.map g ≫ residueFieldMorphism B S hS Y hdecY (pointsMap B S hS X f x) =
       residueFieldMorphism B S hS X hdecX x ≫ f) :
     B.inclusion.map g.left =
@@ -439,20 +439,20 @@ The first cartesian square is returned as well, since the localization statement
 theorem exists_isPushout_appTop_fibre_baseChange
     (hrep : yoneda.relativelyRepresentable p) (hY : IsAlgebraicSpace B S hS Y)
     (hdecX : IsDecentSpace B S hS X) (hdecY : IsDecentSpace B S hS Y) (x : points B S hS X)
-    {g : (residueFieldRepresentative B S hS X hdecX x).1.siteObject B S hS X ⟶
+    {g : (residueFieldRepresentative B S hS X hdecX x).val.siteObject B S hS X ⟶
       (residueFieldRepresentative B S hS Y hdecY
-        (pointsMap B S hS X p x)).1.siteObject B S hS Y}
+        (pointsMap B S hS X p x)).val.siteObject B S hS Y}
     (hfib : IsPullback (residueFieldMorphism B S hS X hdecX x) (yoneda.map g) p
       (residueFieldMorphism B S hS Y hdecY (pointsMap B S hS X p x)))
     (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ Y) (w : points B S hS (yoneda.obj V))
     (hw : pointsMap B S hS (yoneda.obj V) b w = pointsMap B S hS X p x) :
     ∃ (G : BigFppfOver B S hS)
       (iV : (residueFieldRepresentative B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V)
-          w).1.siteObject B S hS (yoneda.obj V) ⟶ V)
+          w).val.siteObject B S hS (yoneda.obj V) ⟶ V)
       (u : G ⟶ hrep.pullback b)
       (q : G ⟶ (residueFieldRepresentative B S hS (yoneda.obj V)
-          (isDecentSpace_yoneda B S hS V) w).1.siteObject B S hS (yoneda.obj V))
-      (r : G ⟶ (residueFieldRepresentative B S hS X hdecX x).1.siteObject B S hS X)
+          (isDecentSpace_yoneda B S hS V) w).val.siteObject B S hS (yoneda.obj V))
+      (r : G ⟶ (residueFieldRepresentative B S hS X hdecX x).val.siteObject B S hS X)
       (ψ : residueField B S hS Y hdecY (pointsMap B S hS X p x) →+*
         residueField B S hS X hdecX x)
       (φ : residueField B S hS Y hdecY (pointsMap B S hS X p x) →+*
@@ -511,11 +511,11 @@ theorem norm_eq_finprod_norm_quotient_of_isPushout_fibre
     (V : BigFppfOver B S hS) (b : yoneda.obj V ⟶ Y) (w : points B S hS (yoneda.obj V))
     {G : BigFppfOver B S hS}
     {iV : (residueFieldRepresentative B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V)
-        w).1.siteObject B S hS (yoneda.obj V) ⟶ V}
+        w).val.siteObject B S hS (yoneda.obj V) ⟶ V}
     {u : G ⟶ hrep.pullback b}
     {q : G ⟶ (residueFieldRepresentative B S hS (yoneda.obj V)
-        (isDecentSpace_yoneda B S hS V) w).1.siteObject B S hS (yoneda.obj V)}
-    {r : G ⟶ (residueFieldRepresentative B S hS X hdecX x).1.siteObject B S hS X}
+        (isDecentSpace_yoneda B S hS V) w).val.siteObject B S hS (yoneda.obj V)}
+    {r : G ⟶ (residueFieldRepresentative B S hS X hdecX x).val.siteObject B S hS X}
     {ψ : residueField B S hS Y hdecY (pointsMap B S hS X p x) →+* residueField B S hS X hdecX x}
     {φ : residueField B S hS Y hdecY (pointsMap B S hS X p x) →+*
       residueField B S hS (yoneda.obj V) (isDecentSpace_yoneda B S hS V) w}

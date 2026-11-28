@@ -91,7 +91,7 @@ theorem inverseImageStructureSheafMapOfEq_comp_structureSharpInverseImage {u' : 
 
 /-- Associativity of the composition law of 03G8, followed by an arbitrary morphism `k`. -/
 private theorem compInverseImageRingIso_inv_app_assoc_comp (u : W ⟶ X) (h : X ⟶ Y)
-    (g : Y ⟶ Z) (A : Sheaf (SmallEtale.topology B S hS Z.1) CommRingCat.{u}) {T}
+    (g : Y ⟶ Z) (A : Sheaf (SmallEtale.topology B S hS Z.obj) CommRingCat.{u}) {T}
     (k : (smallEtaleInverseImageRing B S hS u).obj ((smallEtaleInverseImageRing B S hS h).obj
       ((smallEtaleInverseImageRing B S hS g).obj A)) ⟶ T) :
     (smallEtaleRingedToposHom_compInverseImageRingIso B S hS (u ≫ h) g).inv.app A ≫

@@ -69,9 +69,6 @@ is read as an object of `QCoh(𝒪_𝒳)` with the same underlying presheaf of m
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry.Stack.LisseEtale

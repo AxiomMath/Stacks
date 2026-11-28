@@ -165,7 +165,7 @@ private noncomputable def secondOrderExtensionData (B : DividedPowerRing.{u})
 private noncomputable abbrev secondOrderDividedPowers (B : DividedPowerRing.{u})
     (M : Type u) [AddCommGroup M] [Module B M] [Module Bᵐᵒᵖ M]
     [IsCentralScalar B M] : DividedPowers (firstOrderExtensionIdeal B M) :=
-  (secondOrderExtensionData B M).1
+  (secondOrderExtensionData B M).val
 
 private noncomputable def secondOrderRing (B : DividedPowerRing.{u})
     (M : Type u) [AddCommGroup M] [Module B M] [Module Bᵐᵒᵖ M]
@@ -866,10 +866,10 @@ private lemma nonempty_dividedPowerDifferentialsEquivDiagonalConormal
         diagonalDifference h b := (Classical.choose_spec hex).1
   let invData := diagonalConormalInverseData h
   let R : diagonalConormal h →ₗ[B]
-      dividedPowerDifferentials (A := A) B.dividedPowers := invData.1
+      dividedPowerDifferentials (A := A) B.dividedPowers := invData.val
   have hR : ∀ b : B,
       R (diagonalDifference h b) =
-        dividedPowerDifferential (A := A) B.dividedPowers b := invData.2
+        dividedPowerDifferential (A := A) B.dividedPowers b := invData.property
   have hgen : Submodule.span B
       (Set.range (dividedPowerDifferential (A := A) B.dividedPowers)) = ⊤ := by
     change Submodule.span B (Set.range fun b : B ↦

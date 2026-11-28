@@ -276,7 +276,7 @@ private lemma exists_empty_preimage_of_isConstructible
     exact ⟨j, g, by rwa [Set.preimage_sdiff, Set.sdiff_eq_empty]⟩
   | sup U hU V hV hU' hV' =>
     have hUV : c.π.app i ⁻¹' U ∪ c.π.app i ⁻¹' V = ∅ := by
-      simpa only [Set.sup_eq_union, Set.preimage_union] using hempty
+      simpa only [Set.preimage_union] using hempty
     obtain ⟨j, gj, hj⟩ := hU' (Set.eq_empty_of_subset_empty
       (hUV ▸ Set.subset_union_left))
     obtain ⟨k, gk, hk⟩ := hV' (Set.eq_empty_of_subset_empty

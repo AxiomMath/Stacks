@@ -86,7 +86,7 @@ theorem coversTop_comp_of_isCoverDense {C' C D : Type*} [Category* C'] [Category
     (CoverPreserving.of_isContinuous G J K).cover_preserve (Functor.IsCoverDense.is_cover Y)
   refine K.superset_covering ?_ (K.pullback_stable h ↑h₁)
   rintro W g ⟨V, b, a, ⟨hb⟩, hfac⟩
-  exact ⟨hb.1, ⟨a ≫ G.map hb.lift⟩⟩
+  exact ⟨hb.obj, ⟨a ≫ G.map hb.lift⟩⟩
 
 end CategoryTheory.GrothendieckTopology
 

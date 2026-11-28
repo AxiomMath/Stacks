@@ -252,7 +252,7 @@ theorem structureConormalPushMap_comp :
     (inverseImageProj g).hom.base X.sheaf (inverseImageRingedSpace g).sheaf
     (structureComorphism (inverseImageProj g)) (sourceCanonicalPresentation f)
     (targetCanonicalPresentation f g) (canonicalPushMap f g)
-    (canonicalPushMap_comp_presentation f g) U x.2
+    (canonicalPushMap_comp_presentation f g) U x.property
   have h3 := Stacks.Sites.Conormal.conormalSheafMapPush_toAssociatedModule
     (inverseImageLift g).hom.base (inverseImageRingedSpace g).sheaf Y.sheaf
     (inverseImageComorphismPush g) (midCanonicalPresentation f g) (yCanonicalPresentation f g)
@@ -261,7 +261,7 @@ theorem structureConormalPushMap_comp :
     ((Stacks.Sites.Conormal.kernelIdeal _ _).toCotangent ⟨_, hx⟩)
   refine h1.trans (Eq.trans ?_ ((congrArg ((liftConormalPushMap f g).val.app _).hom h2).trans
     h3).symm)
-  have h4 := congrArg (fun t => (t.hom.app U).hom x.1) (structurePushMap_eq f g)
+  have h4 := congrArg (fun t => (t.hom.app U).hom x.val) (structurePushMap_eq f g)
   exact congrArg _ (congrArg _ (Subtype.ext h4))
 
 /-- The map `𝒪_X ⊗ Ω ⟶ g_*(𝒪_Y ⊗ Ω)` of the canonical presentations. -/

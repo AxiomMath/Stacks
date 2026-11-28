@@ -40,6 +40,10 @@ In the namespace `Stacks.EtaleCohomology`:
 * `isPerfect_etaleDerivedEquivalence_functor_obj`: the perfectness.
 -/
 
+attribute [local instance] Stacks.ConstantRingModules.isLocallyInjective_constantRingedSiteRingMap
+attribute [local instance] Stacks.ConstantRingModules.isLocallySurjective_constantRingedSiteRingMap
+attribute [local instance] Stacks.EtaleCohomology.additive_etaleModulesEquivalence
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

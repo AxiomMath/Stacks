@@ -105,14 +105,14 @@ variable (B : BigEtaleSite.{u}) (ℓ : ℕ) [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.1 T.property)
+  [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {U W : B.Scheme} [IsNoetherian U.1] [IsNoetherian W.1] (g : U ⟶ W)
+  {U W : B.Scheme} [IsNoetherian U.obj] [IsNoetherian W.obj] (g : U ⟶ W)
   (jg : CompactificationOf (Over.mk (B.inclusion.map g)))
 
 /-- The torsion-free model `ℓᴺ G` of `G`, `N` its torsion bound: isogenous to `G`, with flat
@@ -127,7 +127,7 @@ theorem LAdicSheaf.powExact_etaleLevel_flatModel (G : LAdicSheaf B U ℓ) (n : �
 
 /-- **The tower `n ↦ R^r g_! G'ₙ`** of the flat model `G'` of `G`, with `ℤ_ℓ`-coefficients. -/
 abbrev LAdicSheaf.lowerShriekTower (G : LAdicSheaf B U ℓ) (r : ℤ) :
-    ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] W.1 :=
+    ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] W.obj :=
   LAdicSheaf.padicTower B U ℓ (LAdicSheaf.flatModel B ℓ G) ⋙
     lowerShriekHomology ℤ_[ℓ] (B.inclusion.map g) jg r
 
@@ -138,13 +138,13 @@ abbrev LAdicSheaf.lowerShriekTowerLES (G : LAdicSheaf B U ℓ) (r : ℤ) :
   LAdicSheaf.lowerShriekLESData B U ℓ (B.inclusion.map g) jg (LAdicSheaf.flatModel B ℓ G)
     (LAdicSheaf.powExact_etaleLevel_flatModel B ℓ G) r
 
-omit [AlgebraicGeometry.IsNoetherian W.1] in
+omit [AlgebraicGeometry.IsNoetherian W.obj] in
 /-- The level `R^r g_! G'ₙ` of the tower is killed by `ℓ ^ (n + 1)`. -/
 theorem LAdicSheaf.lowerShriekTower_annihilated (G : LAdicSheaf B U ℓ) (r : ℤ) (n : ℕ) :
     ℓ ^ (n + 1) • 𝟙 (towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G r) n) = 0 :=
   towerObj_comp_annihilated _ _ (LAdicSheaf.padicTower_annihilated B U ℓ _) n
 
-omit [AlgebraicGeometry.IsNoetherian W.1] in
+omit [AlgebraicGeometry.IsNoetherian W.obj] in
 /-- The stable images of `n ↦ R^r g_! G'ₙ` form a strict ℓ-adic tower. -/
 theorem LAdicSheaf.isStrict_lowerShriekStableImage (G : LAdicSheaf B U ℓ) (r : ℤ)
     [IsNoetherianObject (towerObj (LAdicSheaf.lowerShriekTower B ℓ g jg G (r + 1)) 0)] :
@@ -187,7 +187,7 @@ def LAdicSheaf.padicTowerHigherDirectImageShriekIso (G : LAdicSheaf B U ℓ) (r 
 
 section Cohomology
 
-variable {k : Type u} [Field k] [Fintype k] (fW : W.1 ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
+variable {k : Type u} [Field k] [Fintype k] (fW : W.obj ⟶ Spec (.of k)) [LocallyOfFiniteType fW]
   [QuasiCompact fW] [IsSeparated fW] (jW : CompactificationOf (Over.mk fW))
   (kbar : Type u) [Field kbar] [Algebra k kbar]
 
@@ -230,7 +230,7 @@ theorem LAdicSheaf.higherDirectImageShriekCohomologyIso_hom_frobenius (G : LAdic
     ((rationalLim.{u + 1} (ℓ := ℓ)).map _ ≫ (rationalLim.{u + 1} (ℓ := ℓ)).map _) ≫ _
   simp only [← Functor.map_comp, Category.assoc]
   congr 1
-  have key : ∀ {P P' : ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] W.1} (α : P ⟶ P'),
+  have key : ∀ {P P' : ℕᵒᵖ ⥤ EtaleModules.{u, 0} ℤ_[ℓ] W.obj} (α : P ⟶ P'),
       Functor.whiskerLeft P (compactSupportSheafFrobenius ℤ_[ℓ] fW jW kbar p q hcard i) ≫
         Functor.whiskerRight α (compactSupportSheafCohomology ℤ_[ℓ] fW jW kbar i) =
       Functor.whiskerRight α (compactSupportSheafCohomology ℤ_[ℓ] fW jW kbar i) ≫

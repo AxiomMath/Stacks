@@ -73,7 +73,7 @@ unfolding `TopCat.Sheaf`. -/
 public theorem ringSheafCond (S : Scheme.{u}) :
     Presheaf.IsSheaf (Opens.grothendieckTopology ↥S)
       (Stacks.SheafOfModules.TensorSheafification.structureRingPresheaf S.presheaf) :=
-  S.ringCatSheaf.2
+  S.ringCatSheaf.property
 
 /-- The structure sheaf of rings of a scheme, at the spelling the sheaf-of-modules and
 tensor-power API is stated over. It is `S.ringCatSheaf`, but presented as
@@ -134,7 +134,7 @@ public def IsScalarTranslate {S : Scheme.{u}} {n : ℕ}
     (φ ψ : PairIso P Q) : Prop :=
   ψ.sheafIso.hom =
     (terminalSectionToEnd (ringSheaf S) ⊤
-      Limits.isTerminalTop a.1.val).asHom.app P.sheaf ≫ φ.sheafIso.hom
+      Limits.isTerminalTop a.val.val).asHom.app P.sheaf ≫ φ.sheafIso.hom
 
 /-- Multiplication by a global section of the structure sheaf, as an endomorphism of a sheaf of
 modules. -/
@@ -719,9 +719,9 @@ public theorem scalarTranslate_pairIso (S : Scheme.{u}) (n : ℕ)
   let := Q.invertible
   intro a
   let ψ : PairIso P Q :=
-    { sheafIso := scalarIso S a.1 P.sheaf ≪≫ φ.sheafIso
+    { sheafIso := scalarIso S a.val P.sheaf ≪≫ φ.sheafIso
       compatible := by
-        rw [tensorPowerMap_trans, tensorPowerMap_scalar, a.2, scalarIso_one S]
+        rw [tensorPowerMap_trans, tensorPowerMap_scalar, a.property, scalarIso_one S]
         simpa using φ.compatible }
   exact ⟨ψ, rfl, fun _ hχ => pairIso_ext hχ⟩
 

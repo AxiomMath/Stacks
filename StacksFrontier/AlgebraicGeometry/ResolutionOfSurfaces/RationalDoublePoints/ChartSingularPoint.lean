@@ -96,8 +96,8 @@ theorem spanFinrank_maximalIdeal_localization_le_two_of_le_span_pair_sup_sq {B :
     refine (Ideal.map_mono h).trans ?_
     rw [Ideal.map_sup, Ideal.map_span, Set.image_pair]
   have heq : maximalIdeal L = Ideal.span {algebraMap B L a, algebraMap B L b} := by
-    refine le_antisymm (Submodule.le_of_le_smul_of_le_jacobson_bot hfgL
-      (maximalIdeal_le_jacobson ⊥) hle2) ?_
+    refine le_antisymm (Submodule.le_of_le_smul_of_le_jacobson hfgL
+      (ringJacobson_eq_maximalIdeal L).ge hle2) ?_
     rw [Ideal.span_le, hmL]
     rintro _ (rfl | rfl)
     · exact Ideal.mem_map_of_mem _ ha

@@ -58,7 +58,7 @@ with `d`: the cokernel of `α` with the differential induced by `d`. -/
 @[simps]
 noncomputable def quotientByEndo : StacksDifferentialObject 𝒜 where
   X := cokernel α.f
-  d := cokernel.map α.f α.f A.d A.d α.comm
+  d := cokernel.map α.f α.f A.d A.d α.comm.symm
   d_sq := by
     ext
     simp [cokernel.map, reassoc_of% A.d_sq]

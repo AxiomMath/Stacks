@@ -260,7 +260,7 @@ variable (K L) in
 /-- **Stacks 0EAY's norm maps: `N_{L/K} : K^M_i(L) ⟶ K^M_i(K)` for a finite extension `L / K`, in
 every degree.** -/
 def milnorKNorm (i : ℕ) : MilnorKTheory L i →+ MilnorKTheory K i where
-  toFun x := ⟨milnorKNormRing K L x, milnorKNormRing_mem_milnorKGrading x.2⟩
+  toFun x := ⟨milnorKNormRing K L x, milnorKNormRing_mem_milnorKGrading x.property⟩
   map_zero' := Subtype.ext (map_zero _)
   map_add' _ _ := Subtype.ext (map_add _ _ _)
 

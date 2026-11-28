@@ -54,7 +54,6 @@ private lemma complexHomologyProductIso_difference
   simp [complexDifference, Functor.comp_obj, Functor.comp_map,
     complexHomologyProductIso_π, complexHomologyProductIso_π_assoc]
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma milnorTriangle_homology_shortExact
     (A : Type u) [CommRing A] (E : ℕᵒᵖ ⥤ CochainComplex (ModuleCat.{v} A) ℤ) (r : ℤ) :
     let T := milnorTriangle A E
@@ -184,7 +183,6 @@ private lemma moduleCone_homology_mor₁ (A : Type u) [CommRing A]
   rw [h] at hn
   exact hn
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma moduleTorsionStage_kernel (A : Type u) [CommRing A]
     (f : A) (M : ModuleCat.{v} A) (n : ℕ) :
     let T := moduleConeTriangle A f M n
@@ -224,7 +222,6 @@ private lemma moduleTorsionStageIso_ι (A : Type u) [CommRing A]
         (singleHomology A 0 M).hom :=
   IsLimit.conePointUniqueUpToIso_hom_comp _ _ WalkingParallelPair.zero
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma moduleQuotientStage_cokernel (A : Type u) [CommRing A]
     (f : A) (M : ModuleCat.{v} A) (n : ℕ) :
     let T := moduleConeTriangle A f M n
@@ -436,7 +433,6 @@ private lemma productIso_cokernel_firstDerivedLimitIso (A : Type u) [CommRing A]
   simp only [Iso.trans_hom, Category.assoc]
   rw [← firstDerivedLimitIso_π_assoc, Iso.hom_inv_id_assoc]
 
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def principalModuleSequence (A : Type u) [CommRing A]
     (f : A) (F : DerivedCategory (ModuleCat.{v} A) ⥤ DerivedCategory (ModuleCat.{v} A))
     (η : 𝟭 _ ⟶ F) (c : CompletionComparison A f F η) (M : ModuleCat.{v} A) :

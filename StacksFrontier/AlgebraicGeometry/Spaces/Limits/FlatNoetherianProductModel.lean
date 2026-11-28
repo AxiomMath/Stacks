@@ -32,6 +32,9 @@ and the module is descended by Stacks 07V7 and 08K2 alone.
 * [Stacks Project, Tag 03MO](https://stacks.math.columbia.edu/tag/03MO)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public section
 
 noncomputable section
@@ -59,15 +62,16 @@ presentation over `S` and `G` a module of finite presentation on `X_{c.pt}` with
 over `c.pt`. Then `G` is the inverse image of a module `N` on some `X_{T j}` which is of finite
 presentation with support proper over `T j`. -/
 theorem exists_modulePullback_productSpaceConeMap_iso_of_hasProperSupport
-    (G : Modules.{u, u} B S hS (productSpace X₀ c.pt).1 (productSpace X₀ c.pt).2)
+    (G : Modules.{u, u} B S hS (productSpace X₀ c.pt).obj (productSpace X₀ c.pt).property)
     (hG : G.IsFinitePresentation)
-    (hsupp : HasProperSupport B S hS (productSpace X₀ c.pt).2 (schemeSpace c.pt).2
+    (hsupp : HasProperSupport B S hS (productSpace X₀ c.pt).property (schemeSpace c.pt).property
       (productSpaceFst X₀ c.pt).hom (isFiniteType_of_isFinitePresentation B S hS
         (isFinitePresentation_productSpaceFst hf₀ c.pt)).1 ((SheafOfModules.toSheaf _).obj G)) :
-    ∃ (j : J) (N : Modules.{u, u} B S hS (productSpace X₀ (T.obj (op j))).1
-        (productSpace X₀ (T.obj (op j))).2),
+    ∃ (j : J) (N : Modules.{u, u} B S hS (productSpace X₀ (T.obj (op j))).obj
+        (productSpace X₀ (T.obj (op j))).property),
       N.IsFinitePresentation ∧ N.IsQuasicoherentOnSite ∧ N.IsFinitePresentationOnSite ∧
-      HasProperSupport B S hS (productSpace X₀ (T.obj (op j))).2 (schemeSpace (T.obj (op j))).2
+      HasProperSupport B S hS (productSpace X₀ (T.obj (op j))).property (schemeSpace
+          (T.obj (op j))).property
         (productSpaceFst X₀ (T.obj (op j))).hom (isFiniteType_of_isFinitePresentation B S hS
           (isFinitePresentation_productSpaceFst hf₀ (T.obj (op j)))).1
         ((SheafOfModules.toSheaf _).obj N) ∧
@@ -86,7 +90,7 @@ theorem exists_modulePullback_productSpaceConeMap_iso_of_hasProperSupport
   -- Stacks 08K2: proper support over a later stage
   obtain ⟨j₂, h₁₂, hlft₂, hP₂⟩ := exists_hasProperSupport_productSpaceMap hZ T hc hcS X₀ j₁.unop
     (hqc _) (hqs _) (hlft _) N hNq (isFiniteTypeOnSite_of_isFinitePresentation' N hNfp')
-    (hlft c.pt) (hasProperSupport_of_iso (schemeSpace c.pt).2 _ (hlft c.pt) ι.symm hsupp)
+    (hlft c.pt) (hasProperSupport_of_iso (schemeSpace c.pt).property _ (hlft c.pt) ι.symm hsupp)
   let N₂ := (modulePullback B S hS (productSpaceMap X₀ (T.map (homOfLE h₁₂).op))).obj N
   have hN₂fp : N₂.IsFinitePresentation := isFinitePresentation_modulePullback _ N hNfp'
   have hcw : productSpaceMap X₀ (V := c.pt) (c.π.app (op j₂)) ≫
@@ -109,11 +113,12 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-- In a cartesian square, the pullback of a module of finite presentation with support proper
 over `Y` is of finite presentation with support proper over `Y'`. -/
 theorem modulePullback_finitePresentation_hasProperSupport (sq : IsPullback g' f' f g)
-    (hft : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.1 X.2)
+    (hft : IsLocallyOfFiniteType B S hS f.hom) (F : Modules.{u, u} B S hS X.obj X.property)
     (hFfp : F.IsFinitePresentation)
-    (hFsupp : HasProperSupport B S hS X.2 Y.2 f.hom hft ((SheafOfModules.toSheaf _).obj F)) :
+    (hFsupp : HasProperSupport B S hS X.property Y.property f.hom hft
+        ((SheafOfModules.toSheaf _).obj F)) :
     ((modulePullback B S hS g').obj F).IsFinitePresentation ∧
-      HasProperSupport B S hS X'.2 Y'.2 f'.hom
+      HasProperSupport B S hS X'.property Y'.property f'.hom
         ((isLocallyOfFiniteType_isStableUnderBaseChange B S hS).of_isPullback sq hft)
         ((SheafOfModules.toSheaf _).obj ((modulePullback B S hS g').obj F)) := by
   have hqc := isQuasicoherentOnSite_of_isFinitePresentation F hFfp
@@ -152,13 +157,13 @@ theorem exists_flatNoetherianProductModel (hX : IsAlgebraicSpace B (Spec (.of A)
       (Y₀ : BigFppfOver B (Spec (.of A₀)) hA₀) (y : Over.mk g ⟶ Y₀)
       (X₀ : AlgebraicSpaces B (Spec (.of A₀)) hA₀) (f₀ : X₀ ⟶ schemeSpace Y₀)
       (hf₀ : IsFinitePresentation B (Spec (.of A₀)) hA₀ f₀.hom)
-      (F₀ : Modules.{u, u} B (Spec (.of A₀)) hA₀ X₀.1 X₀.2)
+      (F₀ : Modules.{u, u} B (Spec (.of A₀)) hA₀ X₀.obj X₀.property)
       (a : relocalizeSpace B hA hA₀ g ⟨X, hX⟩ ⟶ X₀),
       IsAffine ((BigFppfOver.toScheme B _ hA₀).obj Y₀) ∧
-      IsNoetherian B (Spec (.of A₀)) hA₀ (BigFppfSite.contains_terminal B) (schemeSpace Y₀).1 ∧
+      IsNoetherian B (Spec (.of A₀)) hA₀ (BigFppfSite.contains_terminal B) (schemeSpace Y₀).obj ∧
       IsFlat B (Spec (.of A₀)) hA₀ f₀.hom ∧
       F₀.IsFinitePresentation ∧ F₀.IsQuasicoherentOnSite ∧ F₀.IsFinitePresentationOnSite ∧
-      HasProperSupport B (Spec (.of A₀)) hA₀ X₀.2 (schemeSpace Y₀).2 f₀.hom
+      HasProperSupport B (Spec (.of A₀)) hA₀ X₀.property (schemeSpace Y₀).property f₀.hom
         (isFiniteType_of_isFinitePresentation B _ hA₀ hf₀).1 ((SheafOfModules.toSheaf _).obj F₀) ∧
       IsPullback a (ObjectProperty.homMk (OverShriek.viewStructureMap g X) :
           relocalizeSpace B hA hA₀ g ⟨X, hX⟩ ⟶ schemeSpace (Over.mk g)) f₀ (schemeSpaceMap y) ∧
@@ -200,7 +205,8 @@ theorem exists_flatNoetherianProductModel (hX : IsAlgebraicSpace B (Spec (.of A)
     ((isLocallyOfFiniteType_relocalize_iff B _ hA _ h₀ g f).2 hlft)
     ((relocalizeModulesEquivalence B hA h₀ g X hX).functor.obj F)
     (isFinitePresentation_relocalizeModulesEquivalence_functor B hA h₀ g X hX F hF)
-    ((hasProperSupport_relocalizeModulesEquivalence_functor_iff B hA h₀ g hX Ys.2 f hlft F).2 hsupp)
+    ((hasProperSupport_relocalizeModulesEquivalence_functor_iff B hA h₀ g hX Ys.property f hlft
+        F).2 hsupp)
   -- Stacks 07V7 and 08K2 along the system
   obtain ⟨j, N, hNfp, hNq, hNos, hNsupp, ⟨ι⟩⟩ :=
     exists_modulePullback_productSpaceConeMap_iso_of_hasProperSupport B.contains_terminal T

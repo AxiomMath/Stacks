@@ -183,7 +183,7 @@ theorem surjective_unit_app_top_of_isProper (m : Ideal R) (F : X.Modules) [F.IsQ
     rw [baseIdeal, ← hgens, Ideal.map_span, ← Set.range_comp]
     rfl
   have hgen : ∀ U : X.affineOpens,
-      𝓘.ideal U ≤ Ideal.span (Set.range fun l => restrictTop (a l) U.1) := by
+      𝓘.ideal U ≤ Ideal.span (Set.range fun l => restrictTop (a l) U.val) := by
     intro U
     rw [h𝓘, baseIdealSheaf_ideal, ← hJ, Ideal.map_span, ← Set.range_comp]
     rfl

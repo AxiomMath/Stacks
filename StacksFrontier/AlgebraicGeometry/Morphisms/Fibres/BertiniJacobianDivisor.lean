@@ -377,7 +377,7 @@ theorem isRegularLocalRing_stalk_of_smooth [IsAlgClosed D.k] [Smooth D.toBase] (
   let : Algebra D.k ↑(D.X.residueField y) :=
     ((Scheme.ΓSpecIso (.of D.k)).inv ≫ D.toBase.appTop ≫ D.X.Γevaluation y).hom.toAlgebra
   refine (smoothAt_iff_isRegularLocalRing_stalk D.toBase y
-    (Algebra.isSeparableExtension_of_perfectField D.k _)).mp ?_
+    (Algebra.isTranscendentalSeparable_of_perfectField D.k _)).mp ?_
   refine (Stacks.SmoothAtJacobian.condition1_iff_mem_smoothLocus D.toBase y).mpr ?_
   rw [Scheme.Hom.smoothLocus_eq_top]
   trivial
@@ -469,7 +469,7 @@ theorem jacobianAtDivisor [IsAlgClosed D.k] [Smooth D.toBase] {n m : ℕ}
           ((D.universalFamilyMapOver W).base w)).Γevaluation z).hom.toAlgebra
   refine (smoothAt_iff_isRegularLocalRing_stalk
     (D.residueCoordDivisorToBase ((D.universalFamilyMapOver W).base w)) z
-    (Algebra.isSeparableExtension_of_perfectField _ _)).mpr ?_
+    (Algebra.isTranscendentalSeparable_of_perfectField _ _)).mpr ?_
   refine D.isRegularLocalRing_stalk_residueCoordDivisor _ hsurj c hc z ?_ hgerm
   have h1 : (D.universalDivisor.comap (D.fibreParameterMap
           ↥(D.parameterBase.residueField ((D.universalFamilyMapOver W).base w))

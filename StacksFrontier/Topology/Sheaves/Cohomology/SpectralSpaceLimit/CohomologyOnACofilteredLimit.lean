@@ -18,6 +18,8 @@ public import Mathlib.Topology.Spectral.Basic
 public import Mathlib.Topology.Spectral.Hom
 public import StacksFrontier.Topology.Sheaves.Cohomology.HigherDirectImage.AbelianBaseChangeMap
 public import StacksFrontier.Topology.Sheaves.Functors.Pushforward.Injective
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
+public import StacksFrontier.CategoryTheory.Sites.AbelianSheafificationExistence
 
 /-!
 # Cohomology on a cofiltered limit of spectral spaces: the encoding
@@ -92,6 +94,18 @@ injective resolution into a complex of injective objects.
 
 * [Stacks Project, Tag 0A37](https://stacks.math.columbia.edu/tag/0A37)
 -/
+
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+/- Mathlib's `Sheaf.H'` is elaborated with `sheafIsAbelian`. Since `TopCat.Sheaf` became an abbrev
+(Mathlib #34094), the wrappers `TopCat.Sheaf.instAbelian` and
+`TopCat.Sheaf.instIsGrothendieckAbelian` of `Mathlib.Topology.Sheaves.Abelian` also answer
+`Abelian (Sheaf (Opens.grothendieckTopology X) _)`, and the kernel then compares both abelian
+structures at every `Sheaf.H'` in this file. Mathlib removes the wrappers in mathlib4#46591
+(merged 2026-11-27): delete this line at the bump that brings it. -/
+attribute [-instance] TopCat.Sheaf.instAbelian TopCat.Sheaf.instIsGrothendieckAbelian
 
 @[expose] public noncomputable section
 
@@ -204,8 +218,14 @@ abbrev liftSheaf (X : TopCat.{u}) :
     X.Sheaf AddCommGrpCat.{w} ⥤ X.Sheaf AddCommGrpCat.{max u w} :=
   sheafCompose (Opens.grothendieckTopology X) AddCommGrpCat.uliftFunctor.{u, w}
 
-/-- Sheafification is available after the coefficient universe has been enlarged. -/
-instance hasSheafifyOpensMax (X : TopCat.{u}) :
+/-- Sheafification is available after the coefficient universe has been enlarged.
+
+Not an instance: instance search takes sheafification from Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover`)
+where it applies, and it does not reach this coefficient universe here: above the universe of the
+site it needs the forgetful functor of `AddCommGrpCat` to preserve filtered colimits of a smaller
+size, which Mathlib does not provide. Use this theorem explicitly, with its universes written. -/
+theorem hasSheafifyOpensMax (X : TopCat.{u}) :
     HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max u w} :=
   hasSheafifyEssentiallySmallSite.{_, _, _, _, max u w} _ _
 

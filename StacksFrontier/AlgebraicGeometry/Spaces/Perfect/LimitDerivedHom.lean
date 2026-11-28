@@ -139,6 +139,10 @@ ambient index is.
 * [Stacks Project, Tag 03LU](https://stacks.math.columbia.edu/tag/03LU)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -209,8 +213,8 @@ abbrev Stages := {i : I // D.base ≤ i}
 /-- The stages at or beyond the chosen index are directed, the ambient index being directed. -/
 instance isDirectedStages : IsDirected D.Stages (· ≤ ·) where
   directed i j := by
-    obtain ⟨k, hik, hjk⟩ := directed_of (· ≤ ·) i.1 j.1
-    exact ⟨⟨k, i.2.trans hik⟩, hik, hjk⟩
+    obtain ⟨k, hik, hjk⟩ := directed_of (· ≤ ·) i.val j.val
+    exact ⟨⟨k, i.property.trans hik⟩, hik, hjk⟩
 
 /-- The stage `X_i` of Situation 09RH, as an object of the category of algebraic spaces over the
 base. -/
@@ -264,12 +268,12 @@ notes of this file: both the existence of `Lf^*` on the small étale site and it
 pseudofunctoriality are open in this library. -/
 structure DerivedPullbackSystem where
   /-- `Lf_{i0}^* : D(𝒪_{X₀}) ⥤ D(𝒪_{X_i})`. -/
-  stagePullback : ∀ i : D.Stages, DerivedModulePullback B S hS (D.transition i.2)
+  stagePullback : ∀ i : D.Stages, DerivedModulePullback B S hS (D.transition i.property)
   /-- `Lf_{ji}^* : D(𝒪_{X_i}) ⥤ D(𝒪_{X_j})`. -/
   transPullback : ∀ (i j : D.Stages) (h : i ≤ j),
-    DerivedModulePullback B S hS (D.transition (show i.1 ≤ j.1 from h))
+    DerivedModulePullback B S hS (D.transition (show i.val ≤ j.val from h))
   /-- `Lf_i^* : D(𝒪_{X_i}) ⥤ D(𝒪_X)`. -/
-  projPullback : ∀ i : D.Stages, DerivedModulePullback B S hS (D.projection i.1)
+  projPullback : ∀ i : D.Stages, DerivedModulePullback B S hS (D.projection i.val)
   /-- `Lf_0^* : D(𝒪_{X₀}) ⥤ D(𝒪_X)`. -/
   limitPullback : DerivedModulePullback B S hS (D.projection D.base)
   /-- The comparison `Lf_{i0}^* ⋙ Lf_{ji}^* ≅ Lf_{j0}^*` of the factorisation
@@ -285,7 +289,7 @@ variable {D} (sys : D.DerivedPullbackSystem)
 
 /-- **The object `E_i = Lf_{i0}^*E₀` of Stacks 09RI.** -/
 def stageObj (i : D.Stages) :
-    DerivedCategory (Modules.{u, u} B S hS (D.stage i.1).obj (D.stage i.1).property) :=
+    DerivedCategory (Modules.{u, u} B S hS (D.stage i.val).obj (D.stage i.val).property) :=
   (sys.stagePullback i).functor.obj E₀
 
 /-- **The object `E = Lf_0^*E₀` of Stacks 09RI.** -/

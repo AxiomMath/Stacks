@@ -221,7 +221,7 @@ theorem nonempty_fullyFaithful_finiteEtaleBaseChange_opensι
     intro V _
     rcases isEmpty_or_nonempty V with _ | _
     · rw [Set.finite_def]
-      exact ⟨⟨∅, fun C ↦ isEmptyElim C.2.1.nonempty.some⟩⟩
+      exact ⟨⟨∅, fun C ↦ isEmptyElim C.property.1.nonempty.some⟩⟩
     · have : IrreducibleSpace V.toScheme := irreducibleSpace_opens_of_irreducibleSpace X V
       rw [irreducibleComponents_eq_singleton]
       exact Set.finite_singleton _

@@ -41,6 +41,10 @@ an additive functor between categories of abelian étale sheaves, whose double c
 images of total complexes of the tensor product.
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
@@ -77,6 +81,7 @@ variable (X : Scheme.{u})
 variable.** -/
 instance etaleAbelianMonoidalPreadditive :
     MonoidalPreadditive (Sheaf X.smallEtaleTopology AddCommGrpCat.{max (u + 1) v}) :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} X
   letI := isMonoidal_W_smallEtale.{u, v} X
   Sheaf.monoidalPreadditive X.smallEtaleTopology
 

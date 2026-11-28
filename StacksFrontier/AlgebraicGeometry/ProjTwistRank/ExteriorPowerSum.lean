@@ -329,7 +329,7 @@ theorem isZero_tensorSheaf_of_isZero_left {Y : Scheme.{u}}
 lifted into the universe of the space, so once the exterior powers of the zeroth summand above
 degree one vanish only these two summands remain. -/
 theorem antidiagonalCases (q : ℕ) (i : ULift.{u} {pq : ℕ × ℕ // pq.1 + pq.2 = q + 1})
-    (h : i.down.1.1 ≤ 1) :
+    (h : i.down.val.1 ≤ 1) :
     i = ULift.up ⟨(0, q + 1), Nat.zero_add _⟩ ∨
       i = ULift.up ⟨(1, q), Nat.add_comm 1 q⟩ := by
   obtain ⟨⟨⟨a, b⟩, hab⟩⟩ := i
@@ -403,9 +403,9 @@ def exteriorPowerSplitIso
         (SheafOfModules.algebras _ (tailSum g)) (q + 1))
       (ULift.up ⟨(0, q + 1), Nat.zero_add _⟩) (ULift.up ⟨(1, q), Nat.add_comm 1 q⟩)
       (fun h => Nat.zero_ne_one
-        (congrArg (fun i : ULift.{u} {pq : ℕ × ℕ // pq.1 + pq.2 = q + 1} => i.down.1.1) h))
+        (congrArg (fun i : ULift.{u} {pq : ℕ × ℕ // pq.1 + pq.2 = q + 1} => i.down.val.1) h))
       (fun i h0 h1 => by
-        rcases Nat.lt_or_ge 1 i.down.1.1 with hlt | hle
+        rcases Nat.lt_or_ge 1 i.down.val.1 with hlt | hle
         · exact isZero_tensorSheaf_of_isZero_left (hg _ hlt)
         · rcases antidiagonalCases q i hle with rfl | rfl
           · exact absurd rfl h0

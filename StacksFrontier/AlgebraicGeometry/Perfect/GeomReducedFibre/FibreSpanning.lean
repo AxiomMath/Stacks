@@ -96,7 +96,7 @@ theorem eq_top_of_closedPoint_mem {B : Type u} [CommRing B] [IsLocalRing B]
     (U : (Spec (.of B)).Opens) (hU : (IsLocalRing.closedPoint B : Spec (.of B)) ∈ U) : U = ⊤ := by
   refine eq_top_iff.2 fun x _ => ?_
   exact ((PrimeSpectrum.le_iff_specializes _ _).1
-    (IsLocalRing.le_maximalIdeal x.2.ne_top)).mem_open U.isOpen hU
+    (IsLocalRing.le_maximalIdeal x.isPrime.ne_top)).mem_open U.isOpen hU
 
 /-- The fibre of a morphism to `Spec B` over a point, as a scheme over the spectrum of the residue
 field `κ(x)` of `B` at `x` in the sense of `Ideal.ResidueField`. -/

@@ -170,7 +170,7 @@ private theorem isLocalHom_of_isIntegral_source
   have hm : P.IsMaximal :=
     Ideal.isMaximal_of_isIntegral_of_isMaximal_under (R := R) P
       (by rw [Ideal.under_def, hc]; infer_instance)
-  exact ⟨(((local_hom_TFAE f.toRingHom).out 5 1).mp (eq_maximalIdeal hm) :
+  exact ⟨(((local_hom_tfae f.toRingHom).out 5 1).mp (eq_maximalIdeal hm) :
     IsLocalHom f.toRingHom).map_nonunit⟩
 
 omit [HenselianLocalRing R] [IsLocalRing T] [IsDomain T] [IsLocalHom (algebraMap R T)] in
@@ -253,10 +253,10 @@ end Generic
 `B_q`, by `IsIntegralClosure.smul_mem_localizedSubring`. -/
 def localizedSubringEquivOfStabilizes (q : Ideal (integralClosure A L)) [q.IsPrime]
     {σ : Gal(L/K)} (hσ : σ • q = q) : localizedSubring q ≃ₐ[A] localizedSubring q where
-  toFun x := ⟨σ (x : L), smul_mem_localizedSubring A K L q hσ x.2⟩
+  toFun x := ⟨σ (x : L), smul_mem_localizedSubring A K L q hσ x.property⟩
   invFun x := ⟨σ⁻¹ (x : L), smul_mem_localizedSubring A K L q
     (by conv_lhs => rw [← hσ]
-        exact inv_smul_smul σ q) x.2⟩
+        exact inv_smul_smul σ q) x.property⟩
   left_inv x := Subtype.ext (σ.symm_apply_apply (x : L))
   right_inv x := Subtype.ext (σ.apply_symm_apply (x : L))
   map_mul' _ _ := Subtype.ext (map_mul σ _ _)
@@ -381,7 +381,7 @@ theorem stabilizes_of_apply_henselizationToField {σ : Gal(L/K)}
     have hb : IsIntegral Ah (algebraMap (localizedSubring q) L
         (algebraMap (integralClosure A L) (localizedSubring q) b)) := by
       rw [hcoe b]
-      exact b.2.tower_top (A := Ah)
+      exact b.property.tower_top (A := Ah)
     have hσ' : σ' (algebraMap (localizedSubring q) L
           (algebraMap (integralClosure A L) (localizedSubring q) b)) =
         algebraMap (localizedSubring q) L

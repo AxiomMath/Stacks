@@ -62,8 +62,6 @@ namespace AlgebraicGeometry.Space.FormalGlueingSituation
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is deep
 /-- Discrete limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_HomSheafSizeBound
@@ -208,7 +206,7 @@ theorem exists_legBound (D : FormalGlueingSituation B S hS)
   obtain ⟨A, c, hcs, hce⟩ := hQ.exists_atlas
   let r : yoneda.obj A ⟶ P := c ≫ pullback.fst π j
   obtain ⟨M, m₁, m₂, hM⟩ := exists_isPullback_yoneda D.algebraicSpace_X x (r ≫ π)
-  refine ⟨((BigFppfOver.toScheme B S hS).obj M).size, M.left.2, ?_⟩
+  refine ⟨((BigFppfOver.toScheme B S hS).obj M).size, M.left.property, ?_⟩
   intro V v hv W p q hpb
   obtain ⟨E, f₁, s, hE⟩ := exists_isPullback_yoneda D.algebraicSpace_X (yoneda.map v ≫ x) (r ≫ π)
   -- the object `E` maps to `W`, and is `W ×_P A`

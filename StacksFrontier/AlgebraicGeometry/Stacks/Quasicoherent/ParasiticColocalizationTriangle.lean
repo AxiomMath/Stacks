@@ -113,6 +113,8 @@ recorded as `CategoryTheory.ObjectProperty.leftOrthogonal`, and the existential 
 * [Stacks Project, Tag 0H0P](https://stacks.math.columbia.edu/tag/0H0P)
 -/
 
+attribute [local instance] AlgebraicGeometry.Stack.FlatFppf.hasDerivedCategory_ambientModules
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

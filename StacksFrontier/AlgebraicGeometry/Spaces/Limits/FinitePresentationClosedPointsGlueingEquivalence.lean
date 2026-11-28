@@ -212,7 +212,7 @@ theorem quasiCompact_ι_of_finite_diff {V W : S.Opens} (hV : QuasiCompact V.ι) 
   change IsCompact (W.ι '' (W.ι ⁻¹' (A : Set S)))
   rw [Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι]
   have h₁ : IsCompact ((A : Set S) ∩ V) := by
-    have := (hV.isCompact_preimage _ A.2 hA.isCompact).image V.ι.continuous
+    have := (hV.isCompact_preimage _ A.is_open' hA.isCompact).image V.ι.continuous
     rwa [Set.image_preimage_eq_inter_range, Scheme.Opens.range_ι] at this
   rw [← Set.union_sdiff_cancel (show (V : Set S) ⊆ W from hVW), Set.inter_union_distrib_left]
   exact h₁.union (hfin.subset Set.inter_subset_right).isCompact

@@ -39,6 +39,10 @@ the de Rham differential is not `𝒪_X`-linear.
 * [Stacks Project, Tag 089W](https://stacks.math.columbia.edu/tag/089W)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite

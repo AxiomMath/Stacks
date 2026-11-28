@@ -140,7 +140,8 @@ public theorem hasInvertibleModuleDecomposition_of_idempotents
     Stacks.SmallDerivedCategory.derivedCategoryQ_preservesCoproducts _ _
   let _i3 : PreservesColimitsOfShape (Discrete ℤ) (DerivedCategory.Q (C := Mod X.sheaf)) :=
     preservesColimitsOfShape_discrete_shrink.{u} _ _
-  let _i4 : HasExactColimitsOfShape (Discrete (ULift.{u} ℤ)) (Mod X.sheaf) := inferInstance
+  let _i4 : HasExactColimitsOfShape (Discrete (ULift.{u} ℤ)) (Mod X.sheaf) :=
+    (IsGrothendieckAbelian.ab4OfSize (Mod X.sheaf)).ofShape _
   let _i5 : HasExactColimitsOfShape (Discrete ℤ) (Mod X.sheaf) :=
     HasExactColimitsOfShape.of_domain_equivalence _ (Discrete.equivalence Equiv.ulift)
   obtain ⟨e⟩ := nonempty_Q_obj_iso_sigma_single (smulNatTrans_idem L) hK

@@ -31,15 +31,15 @@ linear isomorphism `e : (⨂[R] i, s i) ≃ₗ[R] T` with `e ∘ tprod R = g`. -
 of `(T, g)` with the universal property is `PiTensorProduct.lift` with
 `PiTensorProduct.lift.unique`."]
 theorem existsUnique_linearEquiv_of_universal (T : Type t) [AddCommMonoid T] [Module R T]
-    (g : MultilinearMap R s T)
-    (hg : ∀ (P : Type (max u v w t)) [AddCommMonoid P] [Module R P] (f : MultilinearMap R s P),
+    (g : (Π i, s i) →ₘₗ[R] T)
+    (hg : ∀ (P : Type (max u v w t)) [AddCommMonoid P] [Module R P] (f : (Π i, s i) →ₘₗ[R] P),
       ∃! f' : T →ₗ[R] P, f'.compMultilinearMap g = f) :
     ∃! e : (⨂[R] i, s i) ≃ₗ[R] T, e.toLinearMap.compMultilinearMap (tprod R) = g := by
   obtain ⟨ψ', hψ', -⟩ := hg (ULift.{t} (⨂[R] i, s i))
     ((ULift.moduleEquiv (R := R)).symm.toLinearMap.compMultilinearMap (tprod R))
   let ψ : T →ₗ[R] ⨂[R] i, s i := (ULift.moduleEquiv (R := R)).toLinearMap ∘ₗ ψ'
   have hψx (x : Π i, s i) : ψ (g x) = tprod R x := by
-    have := congrArg (fun F : MultilinearMap R s (ULift.{t} (⨂[R] i, s i)) => F x) hψ'
+    have := congrArg (fun F : (Π i, s i) →ₘₗ[R] ULift.{t} (⨂[R] i, s i) => F x) hψ'
     simp only [LinearMap.compMultilinearMap_apply, LinearEquiv.coe_coe] at this
     simp only [ψ, LinearMap.comp_apply, this, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
   have hφ : (lift g).compMultilinearMap (tprod R) = g := by

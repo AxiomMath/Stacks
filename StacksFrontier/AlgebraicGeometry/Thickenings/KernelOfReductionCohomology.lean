@@ -60,6 +60,8 @@ are expensive to elaborate in these sheaf categories.
 * [Stacks Project, Tag 06VM](https://stacks.math.columbia.edu/tag/06VM)
 -/
 
+attribute [local instance] Stacks.Adequate.BigSite.hasSheafify_addCommGrpCat_self
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
@@ -120,14 +122,14 @@ theorem epi_toBaseChangePushforward_overMap (U : BigFppfOver B S hS)
         ((BigFppfOver.additiveGroupSheaf S B hS).toBaseChangePushforward z)) := by
     constructor
     intro V s
-    have : (BigAffineFppf.inclusion B (B.inclusion.obj U.left) U.left.2).IsCoverDense
-        (BigFppfOver.topology B (B.inclusion.obj U.left) U.left.2) :=
+    have : (BigAffineFppf.inclusion B (B.inclusion.obj U.left) U.left.property).IsCoverDense
+        (BigFppfOver.topology B (B.inclusion.obj U.left) U.left.property) :=
       Functor.IsDenseSubsite.isCoverDense
-        (BigAffineFppf.topology B (B.inclusion.obj U.left) U.left.2) _ _
+        (BigAffineFppf.topology B (B.inclusion.obj U.left) U.left.property) _ _
     refine (B.topology.over U.left).superset_covering ?_
       (Functor.IsCoverDense.is_cover
-        (G := BigAffineFppf.inclusion B (B.inclusion.obj U.left) U.left.2)
-        (K := BigFppfOver.topology B (B.inclusion.obj U.left) U.left.2) V)
+        (G := BigAffineFppf.inclusion B (B.inclusion.obj U.left) U.left.property)
+        (K := BigFppfOver.topology B (B.inclusion.obj U.left) U.left.property) V)
     rintro W g ⟨c⟩
     rw [← c.fac]
     apply Sieve.downward_closed

@@ -369,8 +369,6 @@ section
 
 open CategoryTheory.MonoidalCategory HomologicalComplex
 
-set_option backward.isDefEq.respectTransparency false
-
 /-- **Mittag--Leffler and an abstract completion isomorphism for a pseudo-coherent object.** If
 `K` is a pseudo-coherent object of `D(A)` for a Noetherian ring `A`, then in every degree the
 cohomology of its reductions modulo the positive powers of `I` is Mittag--Leffler, and its inverse

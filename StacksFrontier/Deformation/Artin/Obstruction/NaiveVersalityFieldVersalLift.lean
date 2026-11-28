@@ -267,33 +267,34 @@ public theorem exists_extends_of_liftsAtResiduePoint
     ∀ (w : (Under.post p).Fiber (Under.mk (eqToHom
           (((Functor.chosenPullbacks p).pullbackFunctor
             (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
-              (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).2 ≫
+              (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj
+                  ⟨x, hx⟩).property ≫
         squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
           (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)))),
-      ∃ b : w.1.right ⟶ x,
-        w.1.hom ≫ b = (Functor.chosenPullbacks p).map
+      ∃ b : w.val.right ⟶ x,
+        w.val.hom ≫ b = (Functor.chosenPullbacks p).map
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl) ⟨x, hx⟩ := by
   let : p.IsFibered := hp.isFibered
   intro w
   have hx₀ := (((Functor.chosenPullbacks p).pullbackFunctor
     (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
-      (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).2
-  have hright : p.obj w.1.right =
+      (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).property
+  have hright : p.obj w.val.right =
       squareZeroOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS)
         (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B) :=
-    congrArg Comma.right w.2
-  have hhom : p.map w.1.hom ≫ eqToHom hright =
+    congrArg Comma.right w.property
+  have hhom : p.map w.val.hom ≫ eqToHom hright =
       eqToHom hx₀ ≫ squareZeroArrow k B S hS
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
         (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B) :=
-    under_hom_comp_eqToHom w.2
+    under_hom_comp_eqToHom w.property
   -- The lift lies over the square-zero immersion.
   have hwlift : p.IsHomLift
       (squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
-        (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)) w.1.hom := by
-    refine IsHomLift.of_fac' p _ w.1.hom hx₀ hright ?_
-    calc p.map w.1.hom = (p.map w.1.hom ≫ eqToHom hright) ≫ eqToHom hright.symm := by simp
+        (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)) w.val.hom := by
+    refine IsHomLift.of_fac' p _ w.val.hom hx₀ hright ?_
+    calc p.map w.val.hom = (p.map w.val.hom ≫ eqToHom hright) ≫ eqToHom hright.symm := by simp
       _ = (eqToHom hx₀ ≫ squareZeroArrow k B S hS
             (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
             (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)) ≫ eqToHom hright.symm :=
@@ -317,11 +318,11 @@ public theorem exists_extends_of_liftsAtResiduePoint
   have hy : (p ⋙ Over.post B.inclusion).obj
         (((Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
-            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).1 =
+            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).val =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R (fieldArtinianObj R k))) ≫ iR) :=
     (congrArg (Over.post B.inclusion).obj hx₀).trans
       (algebraOver_post_eq A k B S hS toS hAk R iR hiR)
-  have hz : (p ⋙ Over.post B.inclusion).obj w.1.right =
+  have hz : (p ⋙ Over.post B.inclusion).obj w.val.right =
       Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R
         (squareZeroArtinianObj R k (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B).obj))) ≫ iR) :=
     (congrArg (Over.post B.inclusion).obj hright).trans
@@ -330,10 +331,10 @@ public theorem exists_extends_of_liftsAtResiduePoint
     (squareZeroArtinianObj R k (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B).obj)
     (squareZeroArtinianProjection R k (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B).obj)
     (surjective_squareZeroArtinianProjection R k
-      (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B).obj) _ _ hy hz w.1.hom ?_ _ ?_
+      (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B).obj) _ _ hy hz w.val.hom ?_ _ ?_
   · rw [schemeMap_eq_of_isHomLift B S hS p
       (squareZeroArrow k B S hS (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk
-        (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)) w.1.hom hy hz rfl rfl]
+        (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B)) w.val.hom hy hz rfl rfl]
     exact (Category.id_comp _).trans (Category.comp_id _)
   · refine (congrArg (fun t => Spec.map (CommRingCat.ofHom
         (residueMap (fieldArtinianObj R k))) ≫ t)

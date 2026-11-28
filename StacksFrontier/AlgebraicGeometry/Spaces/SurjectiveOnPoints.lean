@@ -11,6 +11,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.FlatFieldCover
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.RelativeProperties
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsPullback
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsTopology
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Surjectivity of a morphism of algebraic spaces, tested on points
@@ -205,7 +206,7 @@ theorem isSurjective_of_presheafSurjective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
     inferInstanceAs (Nonempty (Spec (CommRingCat.of q.carrier)))
   obtain ⟨z, -⟩ := hsurj.surj (Classical.arbitrary _)
   obtain ⟨Ω, instΩ, hΩ, ρ, -⟩ :=
-    exists_fieldSpec_at_point B (hf.rep.pullback g).left.2 z
+    exists_fieldSpec_at_point B (hf.rep.pullback g).left.property z
   set W : BigFppfOver B S hS :=
     Over.mk (⟨ρ ≫ (hf.rep.pullback g).hom.hom⟩ : B.obj hΩ ⟶ B.obj hS)
   set σ : W ⟶ hf.rep.pullback g :=
@@ -235,7 +236,7 @@ theorem presheafSurjective_of_isSurjective {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
     MorphismProperty.RespectsIso.inverseImage _ _
   refine MorphismProperty.relative_of_snd hrep fun a g => ?_
   refine ⟨fun x => ?_⟩
-  obtain ⟨K, instK, hK, ρ, hρ⟩ := exists_fieldSpec_at_point B a.left.2 x
+  obtain ⟨K, instK, hK, ρ, hρ⟩ := exists_fieldSpec_at_point B a.left.property x
   set W : BigFppfOver B S hS := Over.mk (⟨ρ ≫ a.hom.hom⟩ : B.obj hK ⟶ B.obj hS)
   set σ : W ⟶ a := Over.homMk (⟨ρ⟩ : B.obj hK ⟶ a.left) (by ext; rfl)
   obtain ⟨w, hw⟩ := hf (FieldValuedPoint.class B S hS G
@@ -375,7 +376,7 @@ theorem isSurjective_of_isPullback {W Z X Y : AlgebraicSpaces B S hS}
     (sq : IsPullback p q g f) (hg : IsSurjective B S hS g.hom) :
     IsSurjective B S hS q.hom := by
   intro x
-  obtain ⟨z, hz⟩ := hg (pointsMap B S hS X.1 f.hom x)
+  obtain ⟨z, hz⟩ := hg (pointsMap B S hS X.obj f.hom x)
   obtain ⟨w, -, hwq⟩ := exists_point_of_isPullback B S hS sq z x hz
   exact ⟨w, hwq⟩
 

@@ -304,7 +304,7 @@ lemma boundedDenominatorProjection_apply
     {ι : Type*} (Bᵢ : ι → Type*) [∀ i, CommRing (Bᵢ i)] [∀ i, Algebra A (Bᵢ i)]
     (i : ι)
     (x : boundedDenominatorAlgebra A (Localization.Away t × (∀ j, Bᵢ j)) t) :
-    boundedDenominatorProjection A t Bᵢ i x = x.1.2 i := rfl
+    boundedDenominatorProjection A t Bᵢ i x = x.val.2 i := rfl
 
 /-- If only finitely many primes contain an element, the quotient by that element has finite
 prime spectrum. -/

@@ -56,7 +56,7 @@ theorem exists_mul_mem_comap_of_isUnit {C D B : Type u} [CommRing C] [CommRing D
   refine ⟨m, ?_⟩
   change σ (m * x) ∈ S
   rw [map_mul, hm, mul_assoc, mul_comm c, hs']
-  exact S.mul_mem s'.2 s.2
+  exact S.mul_mem s'.property s.property
 
 /-- Localization at the preimage of `S` under a surjection `σ` is localization at the elements
 becoming units in the localization of the target at `S`. -/
@@ -272,7 +272,7 @@ theorem isIso_local_iff_isLocalizedModule_modelKappa (U : Submonoid R) [IsLocali
   let : Algebra R₁ R₀₁ := (IsLocalization.lift (M := U) hU).toAlgebra
   have : IsScalarTower R R₁ R₀₁ := IsScalarTower.of_algebraMap_eq fun r =>
     (IsLocalization.lift_eq (M := U) hU r).symm
-  have hZsU : ∀ z : Zs, IsUnit (σ z) := fun z => z.2
+  have hZsU : ∀ z : Zs, IsUnit (σ z) := fun z => z.property
   let : Algebra R₀₁ R'₁ := (IsLocalization.lift (M := Zs) (g := σ) hZsU).toAlgebra
   have hσ : ∀ x : R₀, algebraMap R₀₁ R'₁ (algebraMap R₀ R₀₁ x) =
       algebraMap R' R'₁ (algebraMap R₀ R' x) := fun x =>

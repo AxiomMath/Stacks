@@ -71,7 +71,7 @@ theorem preimage_eq_top_specMap_fromSpecStalk {T₀ : T.Opens} (ht : t ∈ T₀)
   have hz : (T.fromSpecStalk t) ((Spec.map φ) z) ∈ {y | y ⤳ t} := by
     rw [← Scheme.range_fromSpecStalk]
     exact ⟨(Spec.map φ) z, rfl⟩
-  exact hz.mem_open T₀.2 ht
+  exact hz.mem_open T₀.is_open' ht
 
 /-- **The structure map of the chart `⊤` of `Spec A` is the germ at `t` followed by `φ`.** The map
 `Γ(T, T₀) ⟶ Γ(Spec A, ⊤)` that `b = Spec φ ≫ T.fromSpecStalk t` induces is, read in `A` along

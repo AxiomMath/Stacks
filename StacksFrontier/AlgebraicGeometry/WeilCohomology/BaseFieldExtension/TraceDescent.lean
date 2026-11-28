@@ -53,7 +53,7 @@ theorem untwistTrace_eq (X : (SmoothProjectiveScheme k).FullSubcategory) (d : �
 /-- The projection onto `H^n(X)` is the identity on `H^n(X)`. -/
 theorem projGrade_coe (X : (SmoothProjectiveScheme k).FullSubcategory) (n : ℤ) (x : 𝔇.grade X n) :
     𝔇.projGrade X n (x : 𝔇.H X) = x :=
-  Subtype.ext (by rw [coe_projGrade]; exact decompose_of_mem_same _ x.2)
+  Subtype.ext (by rw [coe_projGrade]; exact decompose_of_mem_same _ x.property)
 
 end FirstChernClassData
 
@@ -184,7 +184,7 @@ theorem contractAux_of_eq (X : (SmoothProjectiveScheme k).FullSubcategory)
 /-- The image of a class of `H^n(X)` lies in `(H')^n(X_{k'})`. -/
 def ρGrade (X : (SmoothProjectiveScheme k).FullSubcategory) (n : ℤ) (x : 𝔇.grade X n) :
     𝔇'.grade ((baseChange k k').obj X) n :=
-  ⟨Φ.ρ X x, Φ.iso_grade X n x x.2⟩
+  ⟨Φ.ρ X x, Φ.iso_grade X n x x.property⟩
 
 /-- `ρGrade X n x` is the image of `1 ⊗ x` under `gradeEquiv X n`. -/
 theorem ρGrade_eq_gradeEquiv (X : (SmoothProjectiveScheme k).FullSubcategory) (n : ℤ)

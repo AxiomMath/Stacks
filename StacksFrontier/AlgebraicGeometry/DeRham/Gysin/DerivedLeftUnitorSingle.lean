@@ -25,21 +25,19 @@ open Stacks.DerivedTensor.RingedSite (derivedTensorProductFunctor canonicalDeriv
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose structureSheafRing
-  AlgebraicGeometry.SheafedSpace.sheaf AlgebraicGeometry.SheafOfModules.baseRingedSpace
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing
+  AlgebraicGeometry.SheafOfModules.baseRingedSpace Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.DeRham.GysinCupHodge
 
 section StandardModel
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
-  Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 attribute [local instance] Stacks.DeRham.CohomologicalGysin.moduleSheavesHasDerivedCategory
 attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
-  AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
-  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
 
 variable {X : RingedSpace.{u, u}}
 
@@ -196,12 +194,11 @@ private lemma unit_chase {C : Type*} [Category* C] (T : C ⥤ C ⥤ C) {E O₀ U
 section StandardModel
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
-  Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 attribute [local instance] Stacks.DeRham.CohomologicalGysin.moduleSheavesHasDerivedCategory
 attribute [local instance] AlgebraicGeometry.SheafOfModules.abelianModules
-  AlgebraicGeometry.SheafOfModules.hasSheafifyOpens
-  AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijectiveOpens
 
 variable {X : RingedSpace.{u, u}}
 

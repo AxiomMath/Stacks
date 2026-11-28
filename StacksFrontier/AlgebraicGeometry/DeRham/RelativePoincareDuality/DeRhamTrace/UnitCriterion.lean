@@ -39,6 +39,10 @@ action on the trace of [Stacks, Tag 0G8I].
 * [Stacks Project, Tag 0G8H](https://stacks.math.columbia.edu/tag/0G8H)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -124,8 +128,9 @@ direct image of a morphism. -/
 theorem derivedPushforward_map_comp_eqToHom {X Y : AlgebraicGeometry.RingedSpace.{u, u}}
     {F G : X ⟶ Y} (h : F = G)
     {K L : DerivedCategory (SheafOfModules.{u} (structureSheafRing X))} (φ : K ⟶ L) :
-    (derivedPushforward F).map φ ≫ eqToHom (congrArg (fun F => (derivedPushforward F).obj L) h) =
-      eqToHom (congrArg (fun F => (derivedPushforward F).obj K) h) ≫
+    (derivedPushforward F).map φ ≫
+        eqToHom (congrArg (fun F : X ⟶ Y => (derivedPushforward F).obj L) h) =
+      eqToHom (congrArg (fun F : X ⟶ Y => (derivedPushforward F).obj K) h) ≫
         (derivedPushforward G).map φ := by
   subst h
   simp
@@ -205,17 +210,29 @@ theorem formsShiftSMul_comp_topPieceIso_hom (g : Γ(D.X, ⊤)) :
     (D.f.formsDirectImageIso_hom_naturality (Stacks.Cohomology.InvertibleDerived.smulHom
       (X := D.X.toRingedSpace) g (Scheme.Hom.relativeDifferentialForms D.f (D.n : ℤ))))).trans
     (Functor.map_comp _ _ _))
+  -- `hC`, `hE1` and `hE2` are stated at the value of `D.formsSMul g D.n`, the spelling of the
+  -- right-hand side of `hB`, so that they meet `hB` and each other without unfolding the de Rham
+  -- complex `D.deRhamCx` that `D.formsSMul g D.n` is typed with.
   have hC := (derivedPushforward (inverseImageBaseProjection D.f)).commShiftIso_inv_naturality
     ((DerivedCategory.singleFunctor
       (SheafOfModules (structureSheafRing (inverseImageBase D.f))) 0).map
-      (D.formsSMul g D.n)) (D.n : ℤ)
+      ((RingedSpaceModuleAdjunction.modulePushforward
+        (Stacks.DeRhamDirectImage.toInverseImageBase D.f)).map
+      (Stacks.Cohomology.InvertibleDerived.smulHom (X := D.X.toRingedSpace) g
+        (Scheme.Hom.relativeDifferentialForms D.f (D.n : ℤ))))) (D.n : ℤ)
   have hE1 := ((DerivedCategory.singleFunctors
     (SheafOfModules (structureSheafRing (inverseImageBase D.f)))).shiftIso (D.n : ℤ) (-(D.n : ℤ)) 0
-    (by omega)).hom.naturality (D.formsSMul g D.n)
+    (by omega)).hom.naturality ((RingedSpaceModuleAdjunction.modulePushforward
+        (Stacks.DeRhamDirectImage.toInverseImageBase D.f)).map
+      (Stacks.Cohomology.InvertibleDerived.smulHom (X := D.X.toRingedSpace) g
+        (Scheme.Hom.relativeDifferentialForms D.f (D.n : ℤ))))
   have hE2 := ((DerivedCategory.singleFunctors
     (SheafOfModules (structureSheafRing (inverseImageBase D.f)))).shiftIso (2 * D.n : ℤ)
     (-(D.n : ℤ)) (D.n : ℤ)
-    (by omega)).inv.naturality (D.formsSMul g D.n)
+    (by omega)).inv.naturality ((RingedSpaceModuleAdjunction.modulePushforward
+        (Stacks.DeRhamDirectImage.toInverseImageBase D.f)).map
+      (Stacks.Cohomology.InvertibleDerived.smulHom (X := D.X.toRingedSpace) g
+        (Scheme.Hom.relativeDifferentialForms D.f (D.n : ℤ))))
   refine CategoryTheory.Iso.comp_trans_hom_of_comp_hom _ _ hA ?_
   refine CategoryTheory.Iso.comp_trans_hom_of_comp_hom _ _ hB ?_
   refine CategoryTheory.Iso.comp_trans_hom_of_comp_hom _ _ hC ?_

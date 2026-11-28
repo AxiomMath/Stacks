@@ -36,6 +36,13 @@ which is the input of the proof of Stacks 08IR.
 * [Stacks Project, Tag 08IR](https://stacks.math.columbia.edu/tag/08IR)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.additive_smallEtaleRingedToposHom_pushforwardModules
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.pullbackModules_smallEtale_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -69,9 +76,6 @@ end Stacks.CategoryTheory.BaseChange
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry.Space
 
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -100,10 +104,10 @@ theorem isIso_app_of_isIso_eqToHom_comp_app {C D : Type*} [Category C] [Category
 /-- The unit of a right derived functor of the direct image at `M[0]` is invertible as soon as
 the canonical map `(g_*M)[0] ⟶ RF(M[0])` built from it is. -/
 theorem isIso_app_single_of_isIso_modulePushforwardSingleToRightDerived
-    (RF : DerivedCategory (Modules.{u, u} B S hS Y'.1 Y'.2) ⥤
-      DerivedCategory (Modules.{u, u} B S hS Y.1 Y.2))
+    (RF : DerivedCategory (Modules.{u, u} B S hS Y'.obj Y'.property) ⥤
+      DerivedCategory (Modules.{u, u} B S hS Y.obj Y.property))
     (α : (modulePushforward B S hS g).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
-      DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RF) (M : Modules.{u, u} B S hS Y'.1 Y'.2)
+      DerivedCategory.Qh ⟶ DerivedCategory.Qh ⋙ RF) (M : Modules.{u, u} B S hS Y'.obj Y'.property)
     (h : IsIso ((modulePushforwardSingleToRightDerived B S hS g RF α).app M)) :
     IsIso (α.app ((HomotopyCategory.singleFunctor _ 0).obj M)) := by
   rw [modulePushforwardSingleToRightDerived] at h
@@ -112,7 +116,7 @@ theorem isIso_app_single_of_isIso_modulePushforwardSingleToRightDerived
 /-- The unit `(g_*M)[0] ⟶ Rg_*(M[0])` of the derived direct image is invertible for an affine
 morphism `g` and a quasi-coherent module `M`, read on the homotopy category. -/
 theorem isIso_derivedModulePushforwardUnit_app_single_of_isAffineHom
-    (hg : IsAffineHom B S hS g.hom) (M : Modules.{u, u} B S hS Y'.1 Y'.2)
+    (hg : IsAffineHom B S hS g.hom) (M : Modules.{u, u} B S hS Y'.obj Y'.property)
     (hM : M.IsQuasicoherentOnSite) :
     IsIso ((derivedModulePushforwardUnit B S hS g).app
       ((HomotopyCategory.singleFunctor _ 0).obj M)) :=
@@ -139,7 +143,7 @@ theorem smallEtaleModuleKFlat_structureHomotopy (Y' : AlgebraicSpaces B S hS) :
     exact Stacks.SheafOfModules.FlatRetract.isFlat_of_iso _
       (HomologicalComplex.singleObjXSelf _ _ _).symm
       (Stacks.SheafOfModules.DerivedTensorProduct.isFlat_unit
-        (Y := smallEtaleRingedSite B S hS Y'.1 Y'.2))
+        (Y := smallEtaleRingedSite B S hS Y'.obj Y'.property))
   · exact isFlat_of_isZero B S hS (HomologicalComplex.isZero_single_obj_X _ _ _ _ h)
 
 /-- The unit of `AlgebraicGeometry.Space.derivedModulePushforward` is the unit of the total right
@@ -155,12 +159,13 @@ theorem derivedModulePushforwardUnit_eq_totalRightDerivedUnit :
 /-- The unit of the total right derived direct image along an affine morphism is invertible at
 the degree-`0` complex of a quasi-coherent module. -/
 private theorem isIso_totalRightDerivedUnit_app_single (hg : IsAffineHom B S hS g.hom)
-    (M : Modules.{u, u} B S hS Y'.1 Y'.2) (hM : M.IsQuasicoherentOnSite) :
+    (M : Modules.{u, u} B S hS Y'.obj Y'.property) (hM : M.IsQuasicoherentOnSite) :
     IsIso (((pushforwardOnHomotopy (X := smallEtaleRingedTopos B S hS Y')
       (Y := smallEtaleRingedTopos B S hS Y)
       (smallEtaleRingedToposHom B S hS g)).totalRightDerivedUnit
         DerivedCategory.Qh (sourceQuasiIso (smallEtaleRingedTopos B S hS Y'))).app
-          ((HomotopyCategory.singleFunctor (Modules.{u, u} B S hS Y'.1 Y'.2) 0).obj M)) := by
+          ((HomotopyCategory.singleFunctor (Modules.{u, u} B S hS Y'.obj Y'.property) 0).obj
+              M)) := by
   have h := isIso_derivedModulePushforwardUnit_app_single_of_isAffineHom B S hS g hg M hM
   rw [derivedModulePushforwardUnit_eq_totalRightDerivedUnit] at h
   have h' := isIso_app_of_isIso_eqToHom_comp_app _ _ _ h
@@ -202,7 +207,7 @@ theorem isIso_transposeBaseChangeMap_structureHomotopy_of_isIso (w : g' ≫ f = 
     (Y := smallEtaleRingedTopos B S hS X)
     (smallEtaleRingedToposHom B S hS g')).totalRightDerivedUnit
       DerivedCategory.Qh (sourceQuasiIso (smallEtaleRingedTopos B S hS X'))
-  let O' : Modules.{u, u} B S hS Y'.1 Y'.2 :=
+  let O' : Modules.{u, u} B S hS Y'.obj Y'.property :=
     SheafOfModules.unit (ringedToposStructureRingSheaf B S hS Y')
   have hO' : O'.IsQuasicoherentOnSite := SheafOfModules.isQuasicoherentOnSite_unit _
   have h₁ : IsIso (uf.app (structureHomotopy B S hS Y')) :=
@@ -212,7 +217,7 @@ theorem isIso_transposeBaseChangeMap_structureHomotopy_of_isIso (w : g' ≫ f = 
   let F' := Stacks.Sheaves.RingedToposModules.RingedToposHom.pullbackModules
     (X := smallEtaleRingedTopos B S hS X')
     (Y := smallEtaleRingedTopos B S hS Y') (smallEtaleRingedToposHom B S hS f').toModulesHom
-  let P : Modules.{u, u} B S hS X'.1 X'.2 := F'.obj O'
+  let P : Modules.{u, u} B S hS X'.obj X'.property := F'.obj O'
   have hP : P.IsQuasicoherentOnSite :=
     SheafOfModules.IsQuasicoherentOnSite.of_iso
       ((pullbackModulesIsoModulePullback B S hS f').app O').symm
@@ -221,7 +226,7 @@ theorem isIso_transposeBaseChangeMap_structureHomotopy_of_isIso (w : g' ≫ f = 
       (structureHomotopy B S hS Y'))) := by
     have h' := isIso_totalRightDerivedUnit_app_single B S hS g' hg' P hP
     let e : (smallEtalePullbackMapHomotopy B S hS f').obj (structureHomotopy B S hS Y') ≅
-        (HomotopyCategory.singleFunctor (Modules.{u, u} B S hS X'.1 X'.2) 0).obj P :=
+        (HomotopyCategory.singleFunctor (Modules.{u, u} B S hS X'.obj X'.property) 0).obj P :=
       (HomotopyCategory.quotient _ _).mapIso
         ((HomologicalComplex.singleMapHomologicalComplex F' (ComplexShape.up ℤ) 0).app O')
     exact @isIso_app_of_iso_of_isIso_app _ _ _ _ _ _ uf' _ _ e h'

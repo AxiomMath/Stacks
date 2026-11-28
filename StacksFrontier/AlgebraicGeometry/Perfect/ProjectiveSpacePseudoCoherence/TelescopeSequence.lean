@@ -243,7 +243,7 @@ theorem map_telescopeDiff :
       telescopeDiff (X ⋙ F) ≫ (PreservesCoproduct.iso F X.obj).inv := by
   rw [← cancel_epi (PreservesCoproduct.iso F X.obj).inv, Iso.inv_hom_id_assoc]
   refine Sigma.hom_ext _ _ fun k => ?_
-  rw [PreservesCoproduct.inv_hom, ι_comp_sigmaComparison_assoc, ← F.map_comp, ι_telescopeDiff,
+  rw [PreservesCoproduct.iso_inv, ι_comp_sigmaComparison_assoc, ← F.map_comp, ι_telescopeDiff,
     show Sigma.ι (fun j ↦ F.obj (X.obj j)) k ≫ telescopeDiff (X ⋙ F) ≫ sigmaComparison F X.obj =
       (Sigma.ι (X ⋙ F).obj k ≫ telescopeDiff (X ⋙ F)) ≫ sigmaComparison F X.obj from
       (Category.assoc _ _ _).symm, ι_telescopeDiff, F.map_sub, Preadditive.sub_comp, F.map_comp,

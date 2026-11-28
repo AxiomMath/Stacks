@@ -591,8 +591,8 @@ private theorem etale_quotientMap_of_eq_canonicalMap {A : Type u} [CommRing A] {
     (hf : f.Etale) {φ : R →+* TopologicalRing.CompletionOver f}
     (hφ : φ = TopologicalRing.CompletionOver.canonicalMap f)
     (J : TopologicalRing.WeakIdealOfDefinitionIndex R)
-    (h : J.1 ≤ Ideal.comap φ (kerProjectionIdeal f J).1) :
-    (Ideal.quotientMap (kerProjectionIdeal f J).1 φ h).Etale := by
+    (h : J.val ≤ Ideal.comap φ (kerProjectionIdeal f J).val) :
+    (Ideal.quotientMap (kerProjectionIdeal f J).val φ h).Etale := by
   subst hφ
   exact TopologicalRing.CompletionOver.etale_quotientMap_canonicalMap hf J
 
@@ -629,10 +629,10 @@ theorem exists_etale_formalSpectrum_iso_of_isRepresentableEtale
       Stacks.Thickenings.IsThickening (T.map ((D.diagram ⋙ ι).map f)) :=
     fun _ _ f ↦ D.isThickening_map_diagram f
   have hlow : ∀ i j : WeakIdeals R, ∃ k, k ≤ i ∧ k ≤ j := fun i j ↦
-    ⟨OrderDual.toDual ⟨(OrderDual.ofDual i).1 ⊔ (OrderDual.ofDual j).1,
-      TopologicalRing.isWeakIdealOfDefinition_sup (OrderDual.ofDual i).2
-        (OrderDual.ofDual j).2⟩,
-      (le_sup_left : (OrderDual.ofDual i).1 ≤ _), (le_sup_right : (OrderDual.ofDual j).1 ≤ _)⟩
+    ⟨OrderDual.toDual ⟨(OrderDual.ofDual i).val ⊔ (OrderDual.ofDual j).val,
+      TopologicalRing.isWeakIdealOfDefinition_sup (OrderDual.ofDual i).property
+        (OrderDual.ofDual j).property⟩,
+      (le_sup_left : (OrderDual.ofDual i).val ≤ _), (le_sup_right : (OrderDual.ofDual j).val ≤ _)⟩
   let chart : AffineEtaleFormalCharts 𝔅 S hS (formalSpectrum D) := ⟨Over.mk p, hX, hp⟩
   have hxp : HasAffineEtaleStageBaseChanges c p := fun i ↦ by
     obtain ⟨d⟩ := nonempty_affineEtaleBaseChange 𝔅 S hS hY (ι.obj (D.diagram.obj i))
@@ -668,7 +668,7 @@ theorem exists_etale_formalSpectrum_iso_of_isRepresentableEtale
   let K : WeakIdeals R → WeakIdeals (TopologicalRing.CompletionOver f) :=
     fun i ↦ OrderDual.toDual (kerProjectionIdeal f (OrderDual.ofDual i))
   have hle : ∀ i : WeakIdeals R,
-      (OrderDual.ofDual i).1 ≤ Ideal.comap g.toRingHom (OrderDual.ofDual (K i)).1 :=
+      (OrderDual.ofDual i).val ≤ Ideal.comap g.toRingHom (OrderDual.ofDual (K i)).val :=
     fun i ↦ le_comap_kerProjectionIdeal f g hg _
   have hxg : HasAffineEtaleStageBaseChanges c (formalSpectrumMap hR g) := fun i ↦
     ⟨ι.obj (E.diagram.obj (K i)), ι.map (g.stageMap _ _ (hle i)),
@@ -679,7 +679,7 @@ theorem exists_etale_formalSpectrum_iso_of_isRepresentableEtale
         (etale_quotientMap_of_eq_canonicalMap hf hg _ (hle i))⟩
   -- the identification of the two base changes to `Spec (R ⧸ I₀)`
   let C := TopologicalRing.CompletionOver f
-  let K₀ : Ideal C := (OrderDual.ofDual (K i₀)).1
+  let K₀ : Ideal C := (OrderDual.ofDual (K i₀)).val
   have hker' : RingHom.ker (ψ : A →+* Γ(Z₀, ⊤)) = TopologicalRing.extendedIdeal f J₀ := by
     rw [hker, Ideal.Quotient.algebraMap_eq, Ideal.mk_ker]
   let e₁ : A ⧸ TopologicalRing.extendedIdeal f J₀ ≃+* Γ(Z₀, ⊤) :=
@@ -688,7 +688,7 @@ theorem exists_etale_formalSpectrum_iso_of_isRepresentableEtale
   have hθ : θ.toRingHom.comp f₀ = Ideal.quotientMap K₀ g.toRingHom (hle i₀) := by
     refine Ideal.Quotient.ringHom_ext (RingHom.ext fun r ↦ ?_)
     change (quotientKerProjectionRingEquiv f J₀).symm (e₁.symm (algebraMap R Γ(Z₀, ⊤) r)) =
-      Ideal.Quotient.mk (kerProjectionIdeal f J₀).1 (g.toRingHom r)
+      Ideal.Quotient.mk (kerProjectionIdeal f J₀).val (g.toRingHom r)
     rw [RingEquiv.symm_apply_eq, quotientKerProjectionRingEquiv_mk, hg,
       TopologicalRing.CompletionOver.projection_canonicalMap, RingEquiv.symm_apply_eq,
       ← ψ.commutes r]

@@ -109,7 +109,7 @@ omit [IsProper f] [Smooth f] [GeometricallyIrreducible f] [SmoothOfRelativeDimen
 theorem rigid_classOfElt {T : Over (Spec (.of k))}
     (x : (functor f σ hσ ⋙ forget GrpCat).obj (op T)) :
     Stacks.Picard.schemePullbackClass (bcSection f σ hσ T) (classOfElt f σ hσ x) = 0 :=
-  (mem_group_iff f σ hσ T _).1 (Multiplicative.toAdd x : group f σ hσ T).2
+  (mem_group_iff f σ hσ T _).1 (Multiplicative.toAdd x : group f σ hσ T).property
 
 omit [GeometricallyIrreducible f] [SmoothOfRelativeDimension 1 f] in
 /-- Translation by `θ^{-1}` is a bijection from the `T`-points of `P^d` to
@@ -132,10 +132,10 @@ theorem translateElt_bijective {T : Over (Spec (.of k))} :
       groupZero f hdim σ hσ T) : group f σ hσ T)) : Stacks.Picard.smallOfScheme (bc f T))
     have hb : Stacks.Picard.schemePullbackClass (bcSection f σ hσ T) b = 0 :=
       (mem_group_iff f σ hσ T _).1 ((Multiplicative.toAdd z : groupZero f hdim σ hσ T) :
-        group f σ hσ T).2
+        group f σ hσ T).property
     have hb0 : ∀ t, relativeInvertibleDegreeHomAt (bcProj f T)
         (topologicalKrullDim_fiber_bcProj_le f hdim T) t b = 0 := fun t => by
-      have h := (mem_groupZero_iff f hdim σ hσ T _).1 (Multiplicative.toAdd z).2 t
+      have h := (mem_groupZero_iff f hdim σ hσ T _).1 (Multiplicative.toAdd z).property t
       rwa [degree_apply] at h
     obtain ⟨c, hcdef⟩ : ∃ c, c = normalize f σ hσ T
         (b + Stacks.Picard.schemePullbackClass (pullback.fst f T.hom) θ) := ⟨_, rfl⟩

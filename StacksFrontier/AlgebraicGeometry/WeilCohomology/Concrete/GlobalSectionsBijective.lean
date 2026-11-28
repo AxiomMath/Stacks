@@ -251,7 +251,7 @@ theorem eq_zero_of_pull_pointsBaseChange_eq_zero [CharZero F] (hA : W.PoincareDu
     p0 (TensorProduct.rid F _ (LinearMap.lTensor _ (bas.coord β) t))
   have ha0 : ∀ β, a β ∈ W.grade X 0 := fun β ↦ by
     simp only [a, p0, _root_.GradedAlgebra.proj_apply]
-    exact (DirectSum.decompose (W.grade X) _ 0).2
+    exact (DirectSum.decompose (W.grade X) _ 0).property
   have ht : LinearMap.rTensor _ p0 t = ∑ β, a β ⊗ₜ bas β := by
     conv_lhs => rw [eq_sum_tmul_basis bas t]
     simp only [map_sum, LinearMap.rTensor_tmul, a]
@@ -290,7 +290,7 @@ theorem injective_pullDeg_closedPointSpec {X : (SmoothProjectiveScheme k).FullSu
     rw [← AlgHom.comp_apply, ← W.pull_comp, ← Category.assoc, closedPointSpecInv_comp,
       Category.id_comp]
   apply Subtype.ext
-  change W.pull _ a.1 = W.pull _ a'.1
+  change W.pull _ a.val = W.pull _ a'.val
   rw [← key, ← key]
   exact congrArg _ (congrArg Subtype.val (congrFun haa i))
 
@@ -337,7 +337,7 @@ theorem pull_eq_of_baseChangeMap_eq [CharZero F] (hA : W.PoincareDuality) (hB : 
     {b : W.H (prod X (spec k E))} (hb : b ∈ W.grade _ 0) : W.pull P b = W.pull P' b := by
   obtain ⟨y, hy, rfl⟩ := exists_pieceSection X E hsplit σ P hP
   obtain ⟨y', hy', rfl⟩ := exists_pieceSection X E hsplit σ P' hP'
-  have := congrArg (fun f ↦ (f ⟨W.pull (pieceHom X E hsplit σ) b, W.pull_grade _ 0 _ hb⟩).1)
+  have := congrArg (fun f ↦ (f ⟨W.pull (pieceHom X E hsplit σ) b, W.pull_grade _ 0 _ hb⟩).val)
     (W.pullHom_pieceSection_eq X hsplit hA hB hC σ y y' hy hy')
   simpa only [W.pull_comp, AlgHom.comp_apply, H0.coe_pullHom] using this
 
@@ -451,7 +451,7 @@ theorem bijective_of_separablePointsDetectH0 [CharZero F] (hA : W.PoincareDualit
     (fun i ↦ closedPointSpecHom (hx i) (hs i) ≫ closedPointHom (hx i) (hs i))
     (injective_pullDeg_closedPointSpec hx hs hinj)
     (fun i ↦ splits_minpoly_globalSections_closedPointSpec (hx i) (hs i) (ψ ⟨Sum.inl i⟩))
-    (b := W.pull (fst X (spec k E)) a.1) (W.pull_grade _ 0 _ a.2)
+    (b := W.pull (fst X (spec k E)) a.val) (W.pull_grade _ 0 _ a.property)
   obtain ⟨a', ha'⟩ := exists_pull_toSpecGlobalSections_eq X hA hB hC hc
   exact ⟨⟨a', mem_grade_zero_of_dimension_zero hA hB hC
     (topologicalKrullDim_specGlobalSections X) a'⟩, Subtype.ext ha'⟩

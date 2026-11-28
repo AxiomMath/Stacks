@@ -86,14 +86,14 @@ universe u
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.1)
+  {X : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
 
 /-! ### The bundling -/
 
 section Bundle
 
-variable {Rc₀ Rc : Sheaf (SmallEtale.topology B S hS X.1) CommRingCat.{u}} (φc : Rc₀ ⟶ Rc)
-  (f g : (sheafCompose (SmallEtale.topology B S hS X.1)
+variable {Rc₀ Rc : Sheaf (SmallEtale.topology B S hS X.obj) CommRingCat.{u}} (φc : Rc₀ ⟶ Rc)
+  (f g : (sheafCompose (SmallEtale.topology B S hS X.obj)
       (forget₂ CommRingCat.{u} RingCat.{u})).obj Rc ⟶ structureRingSheaf B S hS X)
 
 /-- **The defining ideal of a closed subspace, read as a module over the differentiated sheaf of
@@ -108,7 +108,7 @@ noncomputable def liftDifferenceCoefficients :
 
 /-- The sections of `AlgebraicGeometry.Space.liftDifferenceCoefficients` over an étale chart are
 the defining ideal there, with scalars restricted along `f`. -/
-theorem liftDifferenceCoefficients_obj (U : (SmallEtale B S hS X.1)ᵒᵖ) :
+theorem liftDifferenceCoefficients_obj (U : (SmallEtale B S hS X.obj)ᵒᵖ) :
     (liftDifferenceCoefficients B S hS Z f).obj U =
       (ModuleCat.restrictScalars (f.hom.app U).hom).obj
         (ModuleCat.of ((structureRingSheaf B S hS X).obj.obj U)
@@ -124,12 +124,12 @@ Its four fields are `AlgebraicGeometry.Space.liftDifference_add`,
 `AlgebraicGeometry.Space.liftDifference_smul_add_smul`,
 `AlgebraicGeometry.Space.liftDifference_naturality` and
 `AlgebraicGeometry.Space.liftDifference_app_eq_zero`. -/
-noncomputable def liftDifferenceDerivation (hZ : IsFirstOrderThickening B S hS X Z.1)
+noncomputable def liftDifferenceDerivation (hZ : IsFirstOrderThickening B S hS X Z.val)
     (hfg : f ≫ structureSharp B S hS (subspaceInclusion B S hS X Z) =
       g ≫ structureSharp B S hS (subspaceInclusion B S hS X Z))
-    (hφ : (sheafCompose (SmallEtale.topology B S hS X.1)
+    (hφ : (sheafCompose (SmallEtale.topology B S hS X.obj)
           (forget₂ CommRingCat.{u} RingCat.{u})).map φc ≫ f =
-      (sheafCompose (SmallEtale.topology B S hS X.1)
+      (sheafCompose (SmallEtale.topology B S hS X.obj)
           (forget₂ CommRingCat.{u} RingCat.{u})).map φc ≫ g) :
     PresheafOfModulesOfCommRing.Derivation' (liftDifferenceCoefficients B S hS Z f) φc.hom where
   d {U} := AddMonoidHom.mk' (fun r ↦ liftDifference B S hS Z f g hfg U r)
@@ -137,18 +137,18 @@ noncomputable def liftDifferenceDerivation (hZ : IsFirstOrderThickening B S hS X
   d_mul {_} a b := liftDifference_smul_add_smul B S hS Z f g hZ hfg _ a b
   d_map {_ _} m x := Subtype.ext (liftDifference_naturality B S hS Z f g hfg m x).symm
   d_app {_} a := liftDifference_app_eq_zero B S hS Z
-    ((sheafCompose (SmallEtale.topology B S hS X.1)
+    ((sheafCompose (SmallEtale.topology B S hS X.obj)
       (forget₂ CommRingCat.{u} RingCat.{u})).map φc) f g hfg hφ _ a
 
 /-- The bundled derivation differentiates a section to the difference of the two maps on it. -/
-theorem liftDifferenceDerivation_d (hZ : IsFirstOrderThickening B S hS X Z.1)
+theorem liftDifferenceDerivation_d (hZ : IsFirstOrderThickening B S hS X Z.val)
     (hfg : f ≫ structureSharp B S hS (subspaceInclusion B S hS X Z) =
       g ≫ structureSharp B S hS (subspaceInclusion B S hS X Z))
-    (hφ : (sheafCompose (SmallEtale.topology B S hS X.1)
+    (hφ : (sheafCompose (SmallEtale.topology B S hS X.obj)
           (forget₂ CommRingCat.{u} RingCat.{u})).map φc ≫ f =
-      (sheafCompose (SmallEtale.topology B S hS X.1)
+      (sheafCompose (SmallEtale.topology B S hS X.obj)
           (forget₂ CommRingCat.{u} RingCat.{u})).map φc ≫ g)
-    (U : (SmallEtale B S hS X.1)ᵒᵖ) (r : (Rc.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj U) :
+    (U : (SmallEtale B S hS X.obj)ᵒᵖ) (r : (Rc.obj ⋙ forget₂ CommRingCat.{u} RingCat.{u}).obj U) :
     (liftDifferenceDerivation B S hS Z φc f g hZ hfg hφ).d r =
       liftDifference B S hS Z f g hfg U r :=
   rfl
@@ -159,11 +159,11 @@ end Bundle
 
 section Restrict
 
-variable {X' Y' : AlgebraicSpaces B S hS} {G : Subfunctor X'.1}
+variable {X' Y' : AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
   (hG : IsThickening B S hS X' G) (a' b' : X' ⟶ Y')
   (h : IsThickening.inclusion B S hS hG ≫ a' = IsThickening.inclusion B S hS hG ≫ b')
 
-variable {Rc₀ : Sheaf (SmallEtale.topology B S hS X'.1) CommRingCat.{u}}
+variable {Rc₀ : Sheaf (SmallEtale.topology B S hS X'.obj) CommRingCat.{u}}
   (φc : Rc₀ ⟶ inverseImageStructureSheaf B S hS b')
 
 /-- **The difference of the two structure maps of two morphisms of a thickening, as a
@@ -182,18 +182,18 @@ the derivation of the proof of [Stacks Project, Tag 0618] before the descent to 
 statement of that tag, with `D` a derivation of `𝒪_Y` into `a_*𝒞_{X/X'}`, is
 `AlgebraicGeometry.Space.exists_derivation_restrictedSharpThroughThickening_sub`. -/
 noncomputable def liftPairDerivation (hZ : IsFirstOrderThickening B S hS X' G)
-    (hφ : (sheafCompose (SmallEtale.topology B S hS X'.1)
+    (hφ : (sheafCompose (SmallEtale.topology B S hS X'.obj)
             (forget₂ CommRingCat.{u} RingCat.{u})).map φc ≫
-          (sheafCompose (SmallEtale.topology B S hS X'.1)
+          (sheafCompose (SmallEtale.topology B S hS X'.obj)
             (forget₂ CommRingCat.{u} RingCat.{u})).map
             (inverseImageStructureSharpOfRestrictEq B S hS hG a' b' h) =
-      (sheafCompose (SmallEtale.topology B S hS X'.1)
+      (sheafCompose (SmallEtale.topology B S hS X'.obj)
             (forget₂ CommRingCat.{u} RingCat.{u})).map φc ≫
-          (sheafCompose (SmallEtale.topology B S hS X'.1)
+          (sheafCompose (SmallEtale.topology B S hS X'.obj)
             (forget₂ CommRingCat.{u} RingCat.{u})).map
             (structureSharpInverseImage B S hS b')) :
     PresheafOfModulesOfCommRing.Derivation' (liftDifferenceCoefficients B S hS ⟨G, hG.1⟩
-        ((sheafCompose (SmallEtale.topology B S hS X'.1)
+        ((sheafCompose (SmallEtale.topology B S hS X'.obj)
           (forget₂ CommRingCat.{u} RingCat.{u})).map
           (inverseImageStructureSharpOfRestrictEq B S hS hG a' b' h))) φc.hom :=
   liftDifferenceDerivation B S hS ⟨G, hG.1⟩ φc _ _ hZ
@@ -203,17 +203,17 @@ noncomputable def liftPairDerivation (hZ : IsFirstOrderThickening B S hS X' G)
 `(b')^{-1}𝒪_{Y'}` to the difference of the two structure maps on it, which is
 `AlgebraicGeometry.Space.liftPairDifference`. -/
 theorem liftPairDerivation_d (hZ : IsFirstOrderThickening B S hS X' G)
-    (hφ : (sheafCompose (SmallEtale.topology B S hS X'.1)
+    (hφ : (sheafCompose (SmallEtale.topology B S hS X'.obj)
             (forget₂ CommRingCat.{u} RingCat.{u})).map φc ≫
-          (sheafCompose (SmallEtale.topology B S hS X'.1)
+          (sheafCompose (SmallEtale.topology B S hS X'.obj)
             (forget₂ CommRingCat.{u} RingCat.{u})).map
             (inverseImageStructureSharpOfRestrictEq B S hS hG a' b' h) =
-      (sheafCompose (SmallEtale.topology B S hS X'.1)
+      (sheafCompose (SmallEtale.topology B S hS X'.obj)
             (forget₂ CommRingCat.{u} RingCat.{u})).map φc ≫
-          (sheafCompose (SmallEtale.topology B S hS X'.1)
+          (sheafCompose (SmallEtale.topology B S hS X'.obj)
             (forget₂ CommRingCat.{u} RingCat.{u})).map
             (structureSharpInverseImage B S hS b'))
-    (U : (SmallEtale B S hS X'.1)ᵒᵖ)
+    (U : (SmallEtale B S hS X'.obj)ᵒᵖ)
     (r : ((inverseImageStructureSheaf B S hS b').obj ⋙
       forget₂ CommRingCat.{u} RingCat.{u}).obj U) :
     (liftPairDerivation B S hS hG a' b' h φc hZ hφ).d r =

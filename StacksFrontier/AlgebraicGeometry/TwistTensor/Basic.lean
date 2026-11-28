@@ -54,10 +54,6 @@ universe u w
 variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S]
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
-
 /-! ### Rank-one freeness recognizes isomorphisms out of a tensor product -/
 
 section Abstract
@@ -138,8 +134,8 @@ lemma twistMultiplicationMap_tmul (a b : ℤ) (W : Opens (ProjectiveSpectrum.top
     ((((twistMultiplicationMap 𝒮 a b).val.app (op W)).hom
       (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection (AlgebraicGeometry.Proj
         𝒮).toRingedSpace
-        (twistingSheaf 𝒮 a) (twistingSheaf 𝒮 b) (op W) (ς ⊗ₜ[_] τ))).1 x)
-      = ς.1 x * τ.1 x := by
+        (twistingSheaf 𝒮 a) (twistingSheaf 𝒮 b) (op W) (ς ⊗ₜ[_] τ))).val x)
+      = ς.val x * τ.val x := by
   let _ := tensorGrading_decomposition (S := S) 𝒮 (twistGrading (S := S) 𝒮 a)
     (twistGrading (S := S) 𝒮 b)
   let _ := tensorGrading_gradedSMul (S := S) 𝒮 (twistGrading (S := S) 𝒮 a)
@@ -200,9 +196,9 @@ lemma bijective_twistMultiplicationMap_toTensorSheafSection
   refine bijective_of_tmul_generators (ratioEquiv 𝒮 hp hq ha hW) (ratioEquiv 𝒮 hp hq hb hW)
     (ratioEquiv 𝒮 hp hq hab hW) _ (fun r x y => ?_) ?_
   · refine Subtype.ext (funext fun z => ?_)
-    calc _ = (r • x).1 z * y.1 z := twistMultiplicationMap_tmul 𝒮 a b W (r • x) y z
-      _ = HomogeneousLocalization.val (r.1 z) * (x.1 z * y.1 z) := mul_assoc _ _ _
-      _ = _ := congrArg (fun t => HomogeneousLocalization.val (r.1 z) * t)
+    calc _ = (r • x).val z * y.val z := twistMultiplicationMap_tmul 𝒮 a b W (r • x) y z
+      _ = HomogeneousLocalization.val (r.val z) * (x.val z * y.val z) := mul_assoc _ _ _
+      _ = _ := congrArg (fun t => HomogeneousLocalization.val (r.val z) * t)
         (twistMultiplicationMap_tmul 𝒮 a b W x y z).symm
   · rw [ratioEquiv_one, ratioEquiv_one, ratioEquiv_one]
     refine Subtype.ext (funext fun x => ?_)
@@ -214,7 +210,7 @@ lemma bijective_twistMultiplicationMap_toTensorSheafSection
 lemma imF_obj_le {Y : TopCat} (U : Opens Y)
     (V : Opens ((Opens.toTopCat Y).obj U)) : (TopCat.Presheaf.imF U).obj V ≤ U := by
   rintro y ⟨v, -, rfl⟩
-  exact v.2
+  exact v.property
 
 
 /-- On a topological space, the unit of the sheafification adjunction behind `sheafTensor` is an
@@ -307,8 +303,8 @@ abelian groups. -/
 private lemma isIso_of_isIso_toSheaf_map {C : Type u} [SmallCategory C]
     {J : GrothendieckTopology C} {R : Sheaf J RingCat.{u}} {M N : SheafOfModules.{u} R}
     (f : M ⟶ N) (h : IsIso ((SheafOfModules.toSheaf.{u} R).map f)) : IsIso f :=
-  @isIso_of_reflects_iso _ _ _ _ _ _ f (SheafOfModules.toSheaf.{u} R) h
-    PresheafOfModules.instReflectsIsomorphismsSheafOfModulesSheafAddCommGrpCatToSheaf_1
+  haveI := h
+  isIso_of_reflects_iso f (SheafOfModules.toSheaf.{u} R)
 
 /-- For `p` homogeneous of degree `e + d` and `q` homogeneous of degree `e`,
 the multiplication map `𝒪(a) ⊗ 𝒪(b) → 𝒪(a+b)` between two `d`-divisible twists becomes an
@@ -349,7 +345,8 @@ theorem isGoodOpen_basicOpen_mul (hp : p ∈ 𝒮 (e + d)) (hq : q ∈ 𝒮 e) :
 theorem ratioLocus_le_whereInvertible (k : ℕ) :
     Stacks.AlgebraicGeometry.ProjShared.ratioLocus 𝒮 k ≤ whereInvertible 𝒮 k :=
   ratioLocus_le_whereInvertible_of_isIso_mul 𝒮 k fun _ f g n m =>
-    isIso_twistMultiplicationMap_over_basicOpen_mul 𝒮 f.2 g.2 (mul_comm (n : ℤ) (k : ℤ))
+    isIso_twistMultiplicationMap_over_basicOpen_mul 𝒮 f.property g.property (mul_comm
+        (n : ℤ) (k : ℤ))
       (mul_comm (m : ℤ) (k : ℤ))
 
 /-! ### A conditional global form -/
@@ -373,7 +370,8 @@ theorem isIso_twistMultiplicationMap_of_ratioLocus_eq_top {k : ℕ}
     obtain ⟨j, hj⟩ := Opens.mem_iSup.mp hx
     obtain ⟨f, hf⟩ := Opens.mem_iSup.mp hj
     obtain ⟨g, hg⟩ := Opens.mem_iSup.mp hf
-    exact isIso_stalkFunctor_map_twistMultiplication 𝒮 f.2 g.2 (mul_comm (n : ℤ) (k : ℤ))
+    exact isIso_stalkFunctor_map_twistMultiplication 𝒮 f.property g.property (mul_comm
+        (n : ℤ) (k : ℤ))
       (mul_comm (m : ℤ) (k : ℤ)) hg
   have h := TopCat.Presheaf.isIso_of_stalkFunctor_map_iso
     ((SheafOfModules.toSheaf.{u} (structureSheafRing

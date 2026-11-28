@@ -79,7 +79,8 @@ public theorem fShriekSubsheaf_arrow_isIso [IsProper (B.inclusion.map f)] :
   have hlocsurj : Sheaf.IsLocallySurjective g := by
     rw [← Sheaf.isLocallySurjective_sheafToPresheaf_map_iff]
     exact Presheaf.isLocallySurjective_of_surjective _ _ fun U s =>
-      ((fShriekSubsheaf B f F).2 U.unop s).mpr (properSupportSections_of_isProper B f F U.unop s)
+      ((fShriekSubsheaf B f F).property U.unop s).mpr (properSupportSections_of_isProper B f F
+          U.unop s)
   have hlocinj : Sheaf.IsLocallyInjective g :=
     (Sheaf.isLocallyInjective_iff_injective g).2 fun U =>
       (AddCommGrpCat.mono_iff_injective _).mp

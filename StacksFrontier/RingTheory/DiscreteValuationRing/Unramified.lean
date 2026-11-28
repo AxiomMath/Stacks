@@ -363,8 +363,8 @@ theorem integralClosure_finite_dedekind_and_degree_eq_sum_ramification_inertia
   have : p.IsMaximal := IsLocalRing.maximalIdeal.isMaximal A
   let e := Fintype.equivFin (p.primesOver B)
   let n := Fintype.card (p.primesOver B)
-  let m : Fin n → Ideal B := fun i => (e.symm i).1
-  have hlies : ∀ i, (m i).LiesOver p := fun i => (e.symm i).2.2
+  let m : Fin n → Ideal B := fun i => (e.symm i).val
+  have hlies : ∀ i, (m i).LiesOver p := fun i => (e.symm i).property.2
   have hmax : ∀ i, (m i).IsMaximal := fun i =>
     Ideal.IsMaximal.of_liesOver_isMaximal (P := m i) (p := p)
   have hBnotfield : ¬ IsField B := fun hfield => IsDiscreteValuationRing.not_isField A <|
@@ -376,7 +376,7 @@ theorem integralClosure_finite_dedekind_and_degree_eq_sum_ramification_inertia
     obtain ⟨q, hqmax, hq⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := B) p
     refine ⟨⟨q, hqmax.isPrime, hq⟩, fun r => Subtype.ext ?_⟩
     exact (IsLocalRing.maximal_ideal_unique B).unique
-      (Ideal.IsMaximal.of_liesOver_isMaximal (P := r.1) (p := p))
+      (Ideal.IsMaximal.of_liesOver_isMaximal (P := r.val) (p := p))
       (Ideal.IsMaximal.of_liesOver_isMaximal (P := q) (p := p))
   refine ⟨hfinite, hnoeth, ?_, hded, n, m, hmax, ?_, hlies, ?_, ?_, hhens, fun _ =>
     hhens ⟨fun f hf a ha hu => HenselianRing.is_henselian f hf a ha (hu.map _)⟩⟩
@@ -409,7 +409,7 @@ theorem integralClosure_finite_dedekind_and_degree_eq_sum_ramification_inertia
   · rw [← IsIntegralClosure.rank A K L B,
       ← Ideal.sum_ramification_inertia_eq_finrank p B]
     exact (Equiv.sum_comp e.symm
-      (fun q : p.primesOver B => q.1.ramificationIdx A * q.1.inertiaDeg A)).symm
+      (fun q : p.primesOver B => q.val.ramificationIdx A * q.val.inertiaDeg A)).symm
 
 /-! ### Unramified, tamely ramified and totally ramified extensions -/
 
@@ -471,13 +471,10 @@ theorem ramificationIdx_eq_finrank_of_totallyRamified
     Module.isTorsionFree_iff_algebraMap_injective.mpr (algebraMap_integralClosure_injective A K L)
   have : p.IsMaximal := IsLocalRing.maximalIdeal.isMaximal A
   have hpne : p ≠ ⊥ := IsDiscreteValuationRing.not_a_field A
-  obtain ⟨m₀, hm₀max, hm₀lies, huniq, hf⟩ := htot
+  obtain ⟨m₀, hm₀max, hm₀lies, huniq, hinert⟩ := htot
   have hm : m = m₀ := huniq m hmmax hmlies
   subst hm
   have : m.IsPrime := hmmax.isPrime
-  have hinert : m.inertiaDeg A = 1 := by
-    rw [Ideal.inertiaDeg_eq_of_isMaximal p m]
-    simpa using hf
   obtain ⟨-, -, -, -, n, ms, hmsmax, hmsiff, hmslies, -, hsum, -, -⟩ :=
     integralClosure_finite_dedekind_and_degree_eq_sum_ramification_inertia A K L
   obtain ⟨i₀, hi₀, hi₀uniq⟩ := (hmsiff m).mp hmmax
@@ -919,7 +916,7 @@ noncomputable abbrev localizationAtPrimeAlgebra
     Algebra (Localization.AtPrime m) L :=
   (IsLocalization.lift (M := m.primeCompl) (S := Localization.AtPrime m)
     (g := algebraMap (integralClosure A L) L) fun s =>
-      IsUnit.mk0 _ fun h => s.2 (by
+      IsUnit.mk0 _ fun h => s.property (by
         rw [show (s : integralClosure A L) = 0 from Subtype.ext h]
         exact m.zero_mem)).toAlgebra
 
@@ -946,7 +943,7 @@ private theorem isUnramifiedAt_of_formallyUnramified_integralClosure_localizatio
     exact q.zero_mem
   have hu : ∀ y : T, IsUnit (algebraMap S M y) := fun y =>
     IsUnit.mk0 _ ((map_ne_zero_iff _ (IsFractionRing.injective S M)).mpr
-      (nonZeroDivisors.ne_zero (hT y.2)))
+      (nonZeroDivisors.ne_zero (hT y.property)))
   let : Algebra (Localization T) M := (IsLocalization.lift hu).toAlgebra
   have : IsScalarTower S (Localization T) M :=
     IsScalarTower.of_algebraMap_eq fun x => (IsLocalization.lift_eq hu x).symm
@@ -982,7 +979,7 @@ private theorem isUnramifiedAt_of_formallyUnramified_integralClosure_localizatio
     rintro _ ⟨s, hs, rfl⟩ h
     exact hs (by rw [← hPq]; exact h)
   have hv : ∀ y : T, IsUnit (algebraMap S (Localization.AtPrime P) y) :=
-    fun y => IsLocalization.map_units (M := P.primeCompl) _ ⟨y, hTP y.2⟩
+    fun y => IsLocalization.map_units (M := P.primeCompl) _ ⟨y, hTP y.property⟩
   let : Algebra (Localization T) (Localization.AtPrime P) := (IsLocalization.lift hv).toAlgebra
   have : IsScalarTower S (Localization T) (Localization.AtPrime P) :=
     IsScalarTower.of_algebraMap_eq fun x => (IsLocalization.lift_eq hv x).symm
@@ -1043,7 +1040,7 @@ theorem isUnramifiedWithRespectTo_trans
     ((IsScalarTower.toAlgHom A L M).comp (integralClosure A L).val).codRestrict
       (integralClosure A M) fun b =>
         (mem_integralClosure_iff A M).mpr
-          (((mem_integralClosure_iff A L).mp b.2).map (IsScalarTower.toAlgHom A L M))
+          (((mem_integralClosure_iff A L).mp b.property).map (IsScalarTower.toAlgHom A L M))
   let : Algebra (integralClosure A L) (integralClosure A M) := φ.toRingHom.toAlgebra
   have : IsScalarTower A (integralClosure A L) (integralClosure A M) :=
     IsScalarTower.of_algebraMap_eq' φ.comp_algebraMap.symm

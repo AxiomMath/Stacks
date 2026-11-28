@@ -162,7 +162,7 @@ theorem cycleAssociatedToClosedSubscheme_eq_zero_of_isEmpty (C : ChowSituation.{
   ext x
   apply cycleAssociatedToClosedSubscheme_apply_eq_zero
   rintro ⟨ξ, _⟩
-  exact isEmptyElim ξ.1
+  exact isEmptyElim ξ.val
 
 /-- Let `q : X ⟶ Y` be constant, in the sense that it sends every point of the integral scheme
 `X` to the image of the generic point, and let `D` be an ideal sheaf on `Y` whose pullback
@@ -212,7 +212,7 @@ theorem principalDivisorCycle_eq_zero_of_not_isDominant (C : ChowSituation.{u})
     (hp : IsProper (graphProjection sX U ↑g))
     (hYdim : schemeDeltaDimension C (graphBaseMorphism sX U ↑g) = (n : EInt))
     (hdom : ¬ IsDominant (graphLineProjection sX U ↑g)) :
-    principalDivisorCycle C sX hn ((rationalFunctionsEquivFunctionField X).1 ↑f) = 0 := by
+    principalDivisorCycle C sX hn ((rationalFunctionsEquivFunctionField X).val ↑f) = 0 := by
   have hUne : Nonempty U.toScheme := by
     obtain ⟨y, hy⟩ := hd.nonempty
     exact ⟨⟨graphProjection sX U ↑g y, hy⟩⟩

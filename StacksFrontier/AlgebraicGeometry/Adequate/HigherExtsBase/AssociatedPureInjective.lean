@@ -60,6 +60,9 @@ so the extension over *all* algebras is a monomorphism, which is the criterion
 * [Stacks Project, Tag 06ZJ](https://stacks.math.columbia.edu/tag/06ZJ)
 -/
 
+attribute [local instance] Stacks.Adequate.BigSite.hasSheafify_addCommGrpCat
+attribute [local instance] Stacks.Adequate.BigSite.wEqualsLocallyBijective_addCommGrpCat
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
@@ -86,7 +89,7 @@ public theorem universallyInjective_of_mono_moduleExtensionOn_map {M N : ModuleC
   apply PresheafOfModules.mono_of_injective
   intro R x y hxy
   obtain ⟨z, hz⟩ := BigSite.exists_preimage_of_siteAlgebras B
-    (F := (0 : AdequateFunctor.ModuleValuedFunctor.{u, u} ↑A))
+    (F := (0 : PresheafOfModules.{u} (AdequateFunctor.algebraRingDiagram.{u} ↑A)))
     (AdequateFunctor.isAdequate_moduleExtension M)
     (AdequateFunctor.isAdequate_moduleExtension N) 0
     ((AdequateFunctor.moduleExtensionFunctor.{u, u} (↑A)).map φ)

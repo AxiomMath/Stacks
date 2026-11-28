@@ -39,6 +39,11 @@ All in the namespace `Stacks.Topology`.
 * [Stacks Project, Tag 0DCU](https://stacks.math.columbia.edu/tag/0DCU)
 -/
 
+/- The coefficients of this file sit at `max s t`, above the universe of the space, where
+Mathlib's plus construction does not reach: sheafification there is
+`Stacks.SheafOfModules.coefficientSheafification`, installed as a local instance. -/
+attribute [local instance high] Stacks.SheafOfModules.coefficientSheafification
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace TopCat

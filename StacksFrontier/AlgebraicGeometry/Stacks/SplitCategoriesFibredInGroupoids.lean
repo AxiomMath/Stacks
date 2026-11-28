@@ -102,9 +102,9 @@ def elementsMapEquiv (F G : Cᵒᵖ ⥤ Type v) :
         (presheafOfCategories (G ⋙ typeToCat)).obj //
       θ ⋙ discreteProjection G = discreteProjection F} where
   toFun m := ⟨elementsMap m, elementsMap_comp_eq m⟩
-  invFun θ := natTransOfBasedFunctor θ.1 θ.2
+  invFun θ := natTransOfBasedFunctor θ.val θ.property
   left_inv m := natTransOfBasedFunctor_elementsMap m
-  right_inv θ := Subtype.ext (eq_of_sections_eq _ _ (elementsMap_comp_eq _) θ.2 fun t => by
+  right_inv θ := Subtype.ext (eq_of_sections_eq _ _ (elementsMap_comp_eq _) θ.property fun t => by
     obtain ⟨V, ⟨g⟩⟩ := t
     rfl)
 

@@ -147,25 +147,25 @@ variable {Λ : Type u} {k : Type w} [CommRing Λ] [Field k] [Algebra Λ k]
 public theorem truncationMap_eq
     {R : CompleteLocalAlgCat.{u, v, w} Λ k}
     (α : (restrictedCoyoneda R).Elements) (n : ℕ)
-    (a b : AdicTruncation.obj R n ⟶ α.1)
-    (ha : IsTruncationFactorization α.2 n a)
-    (hb : IsTruncationFactorization α.2 n b) : a = b := by
+    (a b : AdicTruncation.obj R n ⟶ α.obj)
+    (ha : IsTruncationFactorization α.val n a)
+    (hb : IsTruncationFactorization α.val n b) : a = b := by
   refine ArtinianLocalAlgCat.hom_ext (AlgHom.ext fun x => ?_)
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mkₐ_surjective Λ (AdicTruncation.ideal R n) x
   have h₁ := congrArg (fun f => f r) ha.2.2
   have h₂ := congrArg (fun f => f r) hb.2.2
-  change a.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal R n) r) = α.2.hom r at h₁
-  change b.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal R n) r) = α.2.hom r at h₂
+  change a.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal R n) r) = α.val.hom r at h₁
+  change b.hom (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal R n) r) = α.val.hom r at h₂
   exact h₁.trans h₂.symm
 
 /-- A truncation factorization of an Artinian point is unique, level and map together. -/
 public theorem truncationFactorization_eq
     {R : CompleteLocalAlgCat.{u, v, w} Λ k}
     (α : (restrictedCoyoneda R).Elements) (n m : ℕ)
-    (a : AdicTruncation.obj R n ⟶ α.1) (b : AdicTruncation.obj R m ⟶ α.1)
-    (ha : IsTruncationFactorization α.2 n a)
-    (hb : IsTruncationFactorization α.2 m b) :
-    (⟨n, a⟩ : Σ l, AdicTruncation.obj R l ⟶ α.1) = ⟨m, b⟩ := by
+    (a : AdicTruncation.obj R n ⟶ α.obj) (b : AdicTruncation.obj R m ⟶ α.obj)
+    (ha : IsTruncationFactorization α.val n a)
+    (hb : IsTruncationFactorization α.val m b) :
+    (⟨n, a⟩ : Σ l, AdicTruncation.obj R l ⟶ α.obj) = ⟨m, b⟩ := by
   obtain rfl : n = m := Nat.le_antisymm (ha.2.1 m hb.1) (hb.2.1 n ha.1)
   exact congrArg (Sigma.mk n) (truncationMap_eq α n a b ha hb)
 
@@ -248,12 +248,12 @@ private theorem associatedImage_obj_eq (ξ : FormalObject 𝓕.p)
   have hfactor := truncationFactorization_eq α (a.level α) (b.level α')
     (a.factor α) (b.factor α') (a.factor_spec α) (b.factor_spec α')
   have hpushforward := congrArg
-    (fun t : Σ n, AdicTruncation.obj ξ.base n ⟶ α.1 =>
-      ((Q t.2).obj ⟨ξ'.level t.1, ξ'.level_eq t.1⟩).1) hfactor
+    (fun t : Σ n, AdicTruncation.obj ξ.base n ⟶ α.obj =>
+      ((Q t.2).obj ⟨ξ'.level t.1, ξ'.level_eq t.1⟩).val) hfactor
   let x : Fiber 𝓕.p (AdicTruncation.obj ξ.base (a.level α)) :=
     ⟨ξ.level (a.level α), ξ.level_eq (a.level α)⟩
   let φB := fiberFunctor φ (AdicTruncation.obj ξ.base (a.level α))
-  let φA := fiberFunctor φ α.1
+  let φA := fiberFunctor φ α.obj
   let Pα := P (a.factor α)
   let Qα := Q (a.factor α)
   obtain ⟨sq⟩ := pushforwardFunctorsFormTwoCommutativeSquare
@@ -264,13 +264,13 @@ private theorem associatedImage_obj_eq (ξ : FormalObject 𝓕.p)
         (Elements.π (isomorphismClasses 𝓕 hpre.cofibered)).Fiber
           (AdicTruncation.obj ξ.base (a.level α))) := Subtype.ext rfl
   have hEq : φA.obj (Pα.obj x) = Qα.obj (φB.obj x) :=
-    (isomorphismClassesData 𝓕 hpre.cofibered).quotient.fiber_skeletal α.1 ⟨sq.comm.app x⟩
+    (isomorphismClassesData 𝓕 hpre.cofibered).quotient.fiber_skeletal α.obj ⟨sq.comm.app x⟩
   change b.toBasedFunctor.obj α' = φ.toFunctor.obj (a.toBasedFunctor.obj α)
   rw [a.obj_eq α, b.obj_eq α', ← hpushforward]
   change (Qα.obj
       (⟨ξ'.level (a.level α), ξ'.level_eq (a.level α)⟩ :
         (Elements.π (isomorphismClasses 𝓕 hpre.cofibered)).Fiber
-          (AdicTruncation.obj ξ.base (a.level α)))).1 = (φA.obj (Pα.obj x)).1
+          (AdicTruncation.obj ξ.base (a.level α)))).val = (φA.obj (Pα.obj x)).val
   rw [hinput] at hEq
   exact (congrArg Subtype.val hEq).symm
 

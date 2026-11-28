@@ -64,7 +64,7 @@ namespace Stacks.Algebraization
 theorem nonempty_linearEquiv_closedFibreSectionsModule (A : Type u) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] (f : A) (hf : f ∈ maximalIdeal A) (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 T.F₀] :
+      (closedFibre A f).ringCatSheaf.property T.F₀] :
     Nonempty ((closedFibreSectionsModule A f T : Type u) ≃ₗ[A] (A ⧸ Ideal.span {f})) := by
   have := isLocalRing_quotient_span (A := A) (f := f) hf
   have : Stacks.Ample.IsInvertibleModule (closedFibre A f) T.F₀ :=
@@ -85,7 +85,7 @@ theorem nonempty_linearEquiv_closedFibreSectionsModule (A : Type u) [CommRing A]
 theorem finite_closedFibreSectionsModule (A : Type u) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] (f : A) (hf : f ∈ maximalIdeal A) (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 T.F₀] :
+      (closedFibre A f).ringCatSheaf.property T.F₀] :
     Module.Finite A (closedFibreSectionsModule A f T : Type u) :=
   let e := (nonempty_linearEquiv_closedFibreSectionsModule A f hf T).some
   Module.Finite.of_surjective e.symm.toLinearMap e.symm.surjective
@@ -95,7 +95,7 @@ coherent triple have depth at least three over `A`. -/
 theorem three_le_depth_closedFibreSectionsModule (A : Type u) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] (f : A) (hf : f ∈ maximalIdeal A) (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 T.F₀]
+      (closedFibre A f).ringCatSheaf.property T.F₀]
     (hb : 3 ≤ Module.depth A (maximalIdeal A) (A ⧸ Ideal.span {f})) :
     3 ≤ Module.depth A (maximalIdeal A) (closedFibreSectionsModule A f T : Type u) := by
   rwa [Module.depth_eq_depth_of_linearEquiv (maximalIdeal A)
@@ -141,7 +141,7 @@ theorem eq_zero_of_schemePullbackClass_eq_zero_of_three_le_depth_quotient (A : T
       (puncturedClosedFibreRestriction A f).toLRSHom.toShHom L hLs, hclass]
   have htriv : Stacks.SheafOfModules.IsTrivial
       (puncturedClosedFibre A f).toScheme.presheaf
-      (puncturedClosedFibre A f).toScheme.ringCatSheaf.2
+      (puncturedClosedFibre A f).toScheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (puncturedClosedFibreRestriction A f)).obj L) :=
     (Stacks.AlgebraicGeometry.PicardBaseChange.classOf_eq_zero_iff_nonempty_iso_unit _ _).1 hpull
   obtain ⟨e⟩ := htriv

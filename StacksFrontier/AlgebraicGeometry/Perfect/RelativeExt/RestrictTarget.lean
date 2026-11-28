@@ -32,8 +32,8 @@ universe u
 
 namespace Stacks.Cohomology.RelativeExt
 
-attribute [local implicit_reducible] structureSheafRing TopCat.Sheaf TopCat.Presheaf.IsSheaf
-  Stacks.SheafOfModules.Tensor.ringSheaf AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 attribute [local instance] sheafTensorAdditiveSpace sheafTensorObjAdditiveSpace
 

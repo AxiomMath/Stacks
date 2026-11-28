@@ -86,7 +86,7 @@ private theorem exists_opens_isRegularImmersion_of_mem_regularStalkLocus (f : Z 
   set W : Z.Opens := ⟨regularStalkLocus f, isOpen_regularStalkLocus f⟩
   refine isRegularImmersion_of_exists_isRegular_ker_stalkMap (W.ι ≫ f) fun w => ?_
   rw [ker_stalkMap_comp_isOpenImmersion W.ι f w]
-  exact w.2
+  exact w.property
 
 /-- **A regular immersion near a point generates the kernel of its map of local rings there.**
 The converse direction of `exists_opens_isRegularImmersion_of_mem_regularStalkLocus`, which needs
@@ -164,7 +164,8 @@ private theorem injective_mapQ_ker_stalkMap_of_isSplitExactConormalSequence (i :
   obtain ⟨b, rfl⟩ := Submodule.Quotient.mk_surjective _ v
   rw [Submodule.mapQ_apply, Submodule.mapQ_apply] at huv
   refine injective_idealCotangentFiberMap i j hS z ?_
-  rw [idealCotangentFiberMap_mk i j z a (hle a.2), idealCotangentFiberMap_mk i j z b (hle b.2)]
+  rw [idealCotangentFiberMap_mk i j z a (hle a.property),
+      idealCotangentFiberMap_mk i j z b (hle b.property)]
   exact huv
 
 /-! ### The implications of Stacks tag 0690 -/

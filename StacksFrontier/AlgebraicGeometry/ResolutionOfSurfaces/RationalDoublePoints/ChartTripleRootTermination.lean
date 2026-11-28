@@ -973,8 +973,8 @@ theorem isUnitSpecialCoordinate_of_isSpecialCoordinate (S : RationalDoublePointS
       (n := 1) _ (by rw [hfrac]; exact hy2)
   apply S.not_isRegularLocalRing
   have hle : IsLocalRing.maximalIdeal S.A ≤ Ideal.span {x 0, x 1} := by
-    refine Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-      (IsLocalRing.maximalIdeal_le_jacobson ⊥) ?_
+    refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+      (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge ?_
     rw [← hspan, range_fin_three, Ideal.span_le]
     intro y hy
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hy

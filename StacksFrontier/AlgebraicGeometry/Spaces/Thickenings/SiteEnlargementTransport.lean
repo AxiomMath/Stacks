@@ -69,18 +69,18 @@ structure SiteTransport {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   /-- The transported morphism. -/
   f' : X' ⟶ Y'
   /-- The source is the restriction of the transported source. -/
-  XIso : X.1 ≅ (inclusionOver hB S hS).op ⋙ X'.1
+  XIso : X.obj ≅ (inclusionOver hB S hS).op ⋙ X'.obj
   /-- The target is the restriction of the transported target. -/
-  YIso : Y.1 ≅ (inclusionOver hB S hS).op ⋙ Y'.1
+  YIso : Y.obj ≅ (inclusionOver hB S hS).op ⋙ Y'.obj
   /-- The morphism is the restriction of the transported morphism. -/
   map_compatibility :
     XIso.hom ≫ ((inclusionOver hB S hS).op.whiskerLeft f'.hom) = f.hom ≫ YIso.hom
   /-- The transport of étale charts. -/
-  chartTransport : SmallEtale B S hS X.1 ⥤ SmallEtale B' S hS' X'.1
+  chartTransport : SmallEtale B S hS X.obj ⥤ SmallEtale B' S hS' X'.obj
   /-- The transport of étale charts lies over the inclusion of big fppf sites. -/
   chartCompatibility :
-    SmallEtale.toOver B S hS X.1 ⋙ inclusionOver hB S hS ≅
-      chartTransport ⋙ SmallEtale.toOver B' S hS' X'.1
+    SmallEtale.toOver B S hS X.obj ⋙ inclusionOver hB S hS ≅
+      chartTransport ⋙ SmallEtale.toOver B' S hS' X'.obj
   /-- The transported square-zero extension. -/
   extension : SquareZeroExtension B' S hS' f'
   /-- The extension sheaf is the restriction of the transported extension sheaf. -/
@@ -88,7 +88,7 @@ structure SiteTransport {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
   /-- The kernel is the restriction of the transported kernel. -/
   kernelIso : E.I.val.presheaf ≅ chartTransport.op ⋙ extension.I.val.presheaf
   /-- The two comparisons are compatible with the inclusions of the kernels. -/
-  kernel_compatibility (U : (SmallEtale B S hS X.1)ᵒᵖ) (x : E.I.val.obj U) :
+  kernel_compatibility (U : (SmallEtale B S hS X.obj)ᵒᵖ) (x : E.I.val.obj U) :
     extensionIso.hom.app U (E.ι U x) =
       extension.ι (chartTransport.op.obj U) (kernelIso.hom.app U x)
   /-- The structure sheaf of `X` is the restriction of the structure sheaf of `X'`. -/

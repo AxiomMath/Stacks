@@ -193,8 +193,6 @@ universe u
 variable {S : Scheme.{u}} {T : BigFppfSpaceSite S} {X : T.Spaces}
   {W : Space.SpacesEtale T.schemeSite S T.scheme_mem X}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is deep
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_bigFppfModuleUnit

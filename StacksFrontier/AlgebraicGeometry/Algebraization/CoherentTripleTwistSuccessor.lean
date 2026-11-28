@@ -289,11 +289,6 @@ public theorem whiskerRight_inv_hom_comp {M : Type*} [Category M] [MonoidalCateg
     (e.inv ▷ Z) ≫ (e.hom ▷ Z) ≫ g = g := by
   simp
 
-/-- Left whiskering an isomorphism and then its inverse is the identity. -/
-public theorem whiskerLeft_hom_inv_id {M : Type*} [Category M] [MonoidalCategory M] (X : M)
-    {Y Z : M} (e : Y ≅ Z) : (X ◁ e.hom) ≫ (X ◁ e.inv) = 𝟙 (X ⊗ Y) := by
-  simp
-
 /-- Right whiskering an isomorphism's inverse and then the isomorphism cancels. -/
 public theorem whiskerRight_hom_inv_comp {M : Type*} [Category M] [MonoidalCategory M]
     {X Y : M} (e : X ≅ Y) (Z : M) {W : M} (g : X ⊗ Z ⟶ W) :
@@ -554,7 +549,7 @@ public theorem pullbackTensorModulesIso_assoc_whiskerLeft {X S : Scheme.{u}} (g 
     (MonoidalCategory.whiskerLeft_comp _ _ _)
     (pullbackTensorModulesIso_whiskerLeft g F e)
     (pullbackTensorModulesIso_associator g F M N)
-    (whiskerLeft_hom_inv_id _ _)
+    (MonoidalCategory.whiskerLeft_hom_inv _ _)
 
 /-! ### The identifications of a twist and of a tensor product, in `⊗ₘ` form -/
 

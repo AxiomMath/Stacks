@@ -262,10 +262,8 @@ private lemma four_smul_ne_two_smul_id
         (ModuleCat.of ℤ ℤ)) ≪≫
     (HomologicalComplex.homologyFunctorSingleIso (ModuleCat.{0} ℤ) (ComplexShape.up ℤ) 0).app
       (ModuleCat.of ℤ ℤ)
-  have h' := congrArg (fun u => E.inv ≫ H.map u ≫ E.hom) h
-  simp only [Functor.map_zsmul, Functor.map_id, Preadditive.zsmul_comp,
-    Preadditive.comp_zsmul] at h'
-  have h1 := congrArg (fun u : ModuleCat.of ℤ ℤ ⟶ ModuleCat.of ℤ ℤ => u.hom (1 : ℤ)) h'
+  have hH : (4 : ℤ) • H.map t = (2 : ℤ) • 𝟙 _ := by simpa using congrArg H.map h
+  have h1 := congrArg (fun u : H.obj _ ⟶ H.obj _ => E.hom.hom (u.hom (E.inv.hom (1 : ℤ)))) hH
   simp at h1
   omega
 

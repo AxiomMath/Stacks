@@ -6,6 +6,7 @@ public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import StacksFrontier.AlgebraicGeometry.Discriminant.FactorizationIndependence
+public import Mathlib.CategoryTheory.Limits.Shapes.Countable
 
 /-!
 # Arbitrary base change for the dualizing module: localizing the target
@@ -448,7 +449,7 @@ noncomputable def targetAwayDualizingEquiv
   let eCancel := @TensorProduct.AlgebraTensorModule.cancelBaseChange
     C S D D M inferInstance inferInstance inferInstance inferInstance inferInstance
     inferInstance inferInstance inferInstance inferInstance inferInstance hCD inferInstance
-    inferInstance inferInstance inferInstance inferInstance
+    inferInstance inferInstance inferInstance
   let eComm := TensorProduct.comm C D M
   let eComm' : D ⊗[C] M ≃ₗ[D] dualizingModule H :=
     eComm.toAddEquiv.toLinearEquiv (by
@@ -520,7 +521,7 @@ theorem targetAwayDualizingEquiv_tmul
   let eCancel := @TensorProduct.AlgebraTensorModule.cancelBaseChange
     C S D D M inferInstance inferInstance inferInstance inferInstance inferInstance
     inferInstance inferInstance inferInstance inferInstance inferInstance hCD inferInstance
-    inferInstance inferInstance inferInstance inferInstance
+    inferInstance inferInstance inferInstance
   let eComm := TensorProduct.comm C D M
   let eComm' : D ⊗[C] M ≃ₗ[D] dualizingModule H :=
     eComm.toAddEquiv.toLinearEquiv (by
@@ -539,7 +540,7 @@ theorem targetAwayDualizingEquiv_tmul
       (@TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul
         C S D D M inferInstance inferInstance inferInstance inferInstance inferInstance
         inferInstance inferInstance inferInstance inferInstance inferInstance hCD
-        inferInstance inferInstance inferInstance inferInstance inferInstance
+        inferInstance inferInstance inferInstance inferInstance
         (1 : D) φ b)
   change eComm' (eCancel (eBase
     (1 ⊗ₜ[S] dualizingModule.tmul F φ b))) = _

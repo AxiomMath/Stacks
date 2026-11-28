@@ -647,10 +647,10 @@ theorem conormalDifferentialTranspose_comp_differenceDerivationMap_eq (hi : i.ke
           (op W)).hom x) := rfl
   have e2 : (((Stacks.ConormalSequenceRight.conormalDifferentialTranspose j q).val.app
         (op W)).hom x) =
-      (Stacks.ConormalSequenceRight.conormalDerivation j q).d (X := op W) x.1 :=
+      (Stacks.ConormalSequenceRight.conormalDerivation j q).d (X := op W) x.val :=
     Stacks.ConormalSequenceRight.idealDerivationHom_val_app _ _ _ _ (op W) x
   rw [e1, e2]
-  exact differenceDerivationMap_conormalDerivation_d_eq_zero q hi hq ca cb hC W x.1 x.2
+  exact differenceDerivationMap_conormalDerivation_d_eq_zero q hi hq ca cb hC W x.val x.property
 
 /-- **The difference map kills the first arrow of the conormal sequence of `j`**, which is
 hypothesis (2) of [Stacks Project, Tag 04FG] in the form the descent consumes.

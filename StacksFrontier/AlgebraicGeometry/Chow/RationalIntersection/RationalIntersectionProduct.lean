@@ -787,7 +787,7 @@ theorem sum_single_codimensionChowGroup [CompactSpace X] (i : ℤ)
   split_ifs with hd'
   · rfl
   · refine (chowGroup_eq_zero _ _ (fun x _ => hd' ?_) (a d')).symm
-    exact (mem_nonemptyDimParts k sX).2 ⟨_, x.2⟩
+    exact (mem_nonemptyDimParts k sX).2 ⟨_, x.property⟩
 
 /-- A component placed in codimension `i'` after transport along `d - i = d - i'` is the same
 component placed in codimension `i`. -/

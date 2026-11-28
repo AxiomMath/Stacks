@@ -62,7 +62,7 @@ composite of the banding `𝒢(U) ≃ Aut(ζ)` with `Aut(ζ) ≃ Hom(Δ^*Ω_{I/U
 isomorphism of groups. -/
 def bandParam (U : Space.SpacesEtale B S hS W)
     (ζ : (proj : EtaleSmoothLift B S hS ι hι W x hx ⥤ _).Fiber U) :
-    Additive (𝒢.obj.obj (op U)) ≃+ LiftsActingGroup hι₁ ζ.1 where
+    Additive (𝒢.obj.obj (op U)) ≃+ LiftsActingGroup hι₁ ζ.val where
   toFun a := paramOf hι₁ (Functor.bandFrame θ U ζ a.toMul)
   invFun t := Additive.ofMul ((Functor.bandFrame θ U ζ).symm (ofParam hι₁ ζ t))
   left_inv a := by

@@ -51,7 +51,7 @@ theorem finrank_eq_mul_of_finite_flat_constant_fiber_rank
     {K B C : Type u} [Field K] [CommRing B] [CommRing C]
     [Algebra K B] [Algebra B C] [Algebra K C] [IsScalarTower K B C]
     [Module.Finite K B] [Module.Finite B C] [Module.Flat B C] (n : ℕ)
-    (h : ∀ p : MaximalSpectrum B, Module.finrank (B ⧸ p.1) ((B ⧸ p.1) ⊗[B] C) = n) :
+    (h : ∀ p : MaximalSpectrum B, Module.finrank (B ⧸ p.asIdeal) ((B ⧸ p.asIdeal) ⊗[B] C) = n) :
     Module.finrank K C = n * Module.finrank K B := by
   have : IsArtinianRing B := IsArtinianRing.of_finite K B
   obtain ⟨b⟩ := Module.nonempty_basis_of_flat_of_finrank_eq B C n h

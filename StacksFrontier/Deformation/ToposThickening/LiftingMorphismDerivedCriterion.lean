@@ -39,7 +39,7 @@ element of `Ext¹_{𝒪_𝒟}(Lg^*NL_{𝒪_𝒞/𝒪_ℬ}, 𝒢)`.
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
@@ -49,13 +49,11 @@ open AlgebraicGeometry.SheafOfModules (underlyingRingHomOfSite)
 
 universe u v' u' w'
 
-attribute [local instance 5000] _root_.SheafOfModules.instAbelian
-
 attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace Deformation.ToposThickening.LiftingMorphismDerived
 
-variable {X Y : RingedTopos.{u, u, u}} {B : RingedTopos.{v', u', w'}}
+variable {X Y : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [B.J.HasSheafCompose (forget RingCat.{w'})]
@@ -515,7 +513,7 @@ theorem inv_comp_map_kernelConormalToModule_comp_prescribedAdjoint
                 (Stacks.Sites.Conormal.conormalPresheaf ((invImage g).map QC.reduction).hom) U
                 ((Stacks.Sites.Conormal.kernelIdeal
                     ((invImage g).map QC.reduction).hom U).toCotangent
-                  x))))) = x.1) :
+                  x))))) = x.val) :
     e.inv ≫ (inverseImageModules g.toToposHom
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).map QC.kernelConormalToModule ≫
         prescribedAdjoint g c = pushoutConormalToModule g QC c := by

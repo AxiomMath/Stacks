@@ -49,6 +49,9 @@ local rings, and `Tor_1^R(A, B)` carries its canonical `A ⊗_R B`-module struct
 * [Stacks Project, Tag 09DB](https://stacks.math.columbia.edu/tag/09DB)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
+attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -143,9 +146,6 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [-instance] CategoryTheory.Sheaf.hasSheafifyAddCommGrpCat
-  CategoryTheory.Sheaf.wEqualsLocallyBijectiveAddCommGrpCat
-
 attribute [local instance high] hasSheafify_smallEtaleRingedToposULift
   wEqualsLocallyBijective_smallEtaleRingedToposULift
 
@@ -162,22 +162,25 @@ local instance (priority := high) hasPullback_presheaf_fibreProductCornerCohomol
 theorem upperRightCorner_derivedStalk (hpb : IsPullback p q f g)
     (E : Triangulated.UpperRightCorner (transitivityUnit p f) (transitivityCounit p f)
       (fibreProductColumnUnit hpb.w) (fibreProductColumnCounit hpb.w))
-    (w : GeometricPoint B S hS W.1) :
+    (w : GeometricPoint B S hS W.obj) :
     (∀ i : ℤ, -1 ≤ i → IsZero ((DerivedCategory.homologyFunctor _ i).obj
       ((derivedStalk B S hS W w).obj E.obj))) ∧
-    letI : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap f.hom (geometricPointMap p.hom w)))
-        (etaleLocalRing B S hS X.1 (geometricPointMap p.hom w)) :=
-      (etaleLocalRingMap X.2 f.hom (geometricPointMap p.hom w)).toAlgebra
-    letI : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap f.hom (geometricPointMap p.hom w)))
-        (etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w)) :=
-      ((eqToHom (congrArg (etaleLocalRing B S hS Z.1)
+    letI : Algebra (etaleLocalRing B S hS Z.obj
+        (geometricPointMap f.hom (geometricPointMap p.hom w)))
+        (etaleLocalRing B S hS X.obj (geometricPointMap p.hom w)) :=
+      (etaleLocalRingMap X.property f.hom (geometricPointMap p.hom w)).toAlgebra
+    letI : Algebra (etaleLocalRing B S hS Z.obj
+        (geometricPointMap f.hom (geometricPointMap p.hom w)))
+        (etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w)) :=
+      ((eqToHom (congrArg (etaleLocalRing B S hS Z.obj)
           (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) hpb.w)) ≫
-        CommRingCat.ofHom (etaleLocalRingMap Y.2 g.hom (geometricPointMap q.hom w))).hom).toAlgebra
-    ∃ χ : etaleLocalRing B S hS X.1 (geometricPointMap p.hom w) ⊗[etaleLocalRing B S hS Z.1
+        CommRingCat.ofHom
+            (etaleLocalRingMap Y.property g.hom (geometricPointMap q.hom w))).hom).toAlgebra
+    ∃ χ : etaleLocalRing B S hS X.obj (geometricPointMap p.hom w) ⊗[etaleLocalRing B S hS Z.obj
         (geometricPointMap f.hom (geometricPointMap p.hom w))]
-        etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w) →+* etaleLocalRing B S hS W.1 w,
-      χ.comp Algebra.TensorProduct.includeLeftRingHom = etaleLocalRingMap W.2 p.hom w ∧
-      χ.comp Algebra.TensorProduct.includeRight.toRingHom = etaleLocalRingMap W.2 q.hom w ∧
+        etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w) →+* etaleLocalRing B S hS W.obj w,
+      χ.comp Algebra.TensorProduct.includeLeftRingHom = etaleLocalRingMap W.property p.hom w ∧
+      χ.comp Algebra.TensorProduct.includeRight.toRingHom = etaleLocalRingMap W.property q.hom w ∧
       Nonempty ((ModuleCat.extendScalars.{u + 1, u + 1, u + 1}
           (smallEtaleStructureSheafULiftStalkEquiv B S hS W w).toRingHom).obj
           ((Stacks.sheafModuleFiberOfCommRing (geometricSitePoint B S hS W w)
@@ -188,7 +191,7 @@ theorem upperRightCorner_derivedStalk (hpb : IsPullback p q f g)
   have hT := E.right_distinguished
   rw [fibreProductColumnUnit_comp_transitivityCounit_eq hpb.w] at hT
   obtain ⟨b', e', hC⟩ := Sheaf.exists_distTriang_derivedModuleFiber_fundamental
-    (SmallEtale.topology B S hS W.1) (geometricSitePoint B S hS W w)
+    (SmallEtale.topology B S hS W.obj) (geometricSitePoint B S hS W w)
     (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u + 1, u + 1}
       (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
           (smallEtaleRingedToposHomULift q).fSharpInverseImage (columnBaseMap hpb.w)
@@ -233,7 +236,7 @@ theorem upperRightCorner_derivedStalk (hpb : IsPullback p q f g)
         (smallToposMorphism B S hS q)).obj (smallEtaleStructureSheafULift B S hS Y)).obj)
             (((geometricSitePoint B S hS W w).presheafFiber (A := CommRingCat.{u + 1})).obj
                 (smallEtaleStructureSheafULift B S hS W).obj) :=
-    Sheaf.isScalarTower_pointStalk.{u + 1, u, u} (SmallEtale.topology B S hS W.1)
+    Sheaf.isScalarTower_pointStalk.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
       (geometricSitePoint B S hS W w) (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u
           + 1, u + 1}
       (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
@@ -261,21 +264,22 @@ theorem upperRightCorner_derivedStalk (hpb : IsPullback p q f g)
                   (liftedBaseRing (B := B) (S := S) (hS := hS) p).obj) (((geometricSitePoint B S hS
                       W w).presheafFiber (A := CommRingCat.{u + 1})).obj
                           (smallEtaleStructureSheafULift B S hS W).obj) :=
-    Sheaf.isScalarTower_pointStalk_base.{u + 1, u, u} (SmallEtale.topology B S hS W.1)
+    Sheaf.isScalarTower_pointStalk_base.{u + 1, u, u} (SmallEtale.topology B S hS W.obj)
       (geometricSitePoint B S hS W w) (RingedToposHom.towerBaseMap.{u, u + 1, u, u, u + 1, u, u, u
           + 1, u + 1}
       (smallEtaleRingedToposHomULift g) (smallEtaleRingedToposHomULift q))
           (smallEtaleRingedToposHomULift q).fSharpInverseImage (columnBaseMap hpb.w)
               (sq_columnBaseMap hpb.w)
   obtain ⟨φ, hφA, hφB, hW⟩ := cartesian_etaleStalk_tensor_weaklyEtale B S hS p q f g hpb w
-  let : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap f.hom (geometricPointMap p.hom w)))
-      (etaleLocalRing B S hS X.1 (geometricPointMap p.hom w)) :=
-    (etaleLocalRingMap X.2 f.hom (geometricPointMap p.hom w)).toAlgebra
-  let : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap f.hom (geometricPointMap p.hom w)))
-      (etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w)) :=
-    ((eqToHom (congrArg (etaleLocalRing B S hS Z.1)
+  let : Algebra (etaleLocalRing B S hS Z.obj (geometricPointMap f.hom (geometricPointMap p.hom w)))
+      (etaleLocalRing B S hS X.obj (geometricPointMap p.hom w)) :=
+    (etaleLocalRingMap X.property f.hom (geometricPointMap p.hom w)).toAlgebra
+  let : Algebra (etaleLocalRing B S hS Z.obj (geometricPointMap f.hom (geometricPointMap p.hom w)))
+      (etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w)) :=
+    ((eqToHom (congrArg (etaleLocalRing B S hS Z.obj)
         (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) hpb.w)) ≫
-      CommRingCat.ofHom (etaleLocalRingMap Y.2 g.hom (geometricPointMap q.hom w))).hom).toAlgebra
+      CommRingCat.ofHom
+          (etaleLocalRingMap Y.property g.hom (geometricPointMap q.hom w))).hom).toAlgebra
   obtain ⟨hz, ⟨e⟩⟩ := CommAlgCat.homology_cone_fundamentalMor_of_ringEquiv φ hW
     (towerBaseStalkEquiv B S hS hpb.w w) (liftedBaseRingStalkEquiv B S hS p w)
     (inverseImageStalkEquiv B S hS q w) (smallEtaleStructureSheafULiftStalkEquiv B S hS W w)
@@ -305,20 +309,23 @@ theorem upperRightCorner_homology (hpb : IsPullback p q f g)
       (fibreProductColumnUnit hpb.w) (fibreProductColumnCounit hpb.w)) :
     IsZero ((DerivedCategory.homologyFunctor (smallEtaleModulesULift B S hS W) 0).obj E.obj) ∧
     IsZero ((DerivedCategory.homologyFunctor (smallEtaleModulesULift B S hS W) (-1)).obj E.obj) ∧
-    ∀ w : GeometricPoint B S hS W.1,
-    letI : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap f.hom (geometricPointMap p.hom w)))
-        (etaleLocalRing B S hS X.1 (geometricPointMap p.hom w)) :=
-      (etaleLocalRingMap X.2 f.hom (geometricPointMap p.hom w)).toAlgebra
-    letI : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap f.hom (geometricPointMap p.hom w)))
-        (etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w)) :=
-      ((eqToHom (congrArg (etaleLocalRing B S hS Z.1)
+    ∀ w : GeometricPoint B S hS W.obj,
+    letI : Algebra (etaleLocalRing B S hS Z.obj
+        (geometricPointMap f.hom (geometricPointMap p.hom w)))
+        (etaleLocalRing B S hS X.obj (geometricPointMap p.hom w)) :=
+      (etaleLocalRingMap X.property f.hom (geometricPointMap p.hom w)).toAlgebra
+    letI : Algebra (etaleLocalRing B S hS Z.obj
+        (geometricPointMap f.hom (geometricPointMap p.hom w)))
+        (etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w)) :=
+      ((eqToHom (congrArg (etaleLocalRing B S hS Z.obj)
           (congrArg (fun k : W ⟶ Z => geometricPointMap k.hom w) hpb.w)) ≫
-        CommRingCat.ofHom (etaleLocalRingMap Y.2 g.hom (geometricPointMap q.hom w))).hom).toAlgebra
-    ∃ χ : etaleLocalRing B S hS X.1 (geometricPointMap p.hom w) ⊗[etaleLocalRing B S hS Z.1
+        CommRingCat.ofHom
+            (etaleLocalRingMap Y.property g.hom (geometricPointMap q.hom w))).hom).toAlgebra
+    ∃ χ : etaleLocalRing B S hS X.obj (geometricPointMap p.hom w) ⊗[etaleLocalRing B S hS Z.obj
         (geometricPointMap f.hom (geometricPointMap p.hom w))]
-        etaleLocalRing B S hS Y.1 (geometricPointMap q.hom w) →+* etaleLocalRing B S hS W.1 w,
-      χ.comp Algebra.TensorProduct.includeLeftRingHom = etaleLocalRingMap W.2 p.hom w ∧
-      χ.comp Algebra.TensorProduct.includeRight.toRingHom = etaleLocalRingMap W.2 q.hom w ∧
+        etaleLocalRing B S hS Y.obj (geometricPointMap q.hom w) →+* etaleLocalRing B S hS W.obj w,
+      χ.comp Algebra.TensorProduct.includeLeftRingHom = etaleLocalRingMap W.property p.hom w ∧
+      χ.comp Algebra.TensorProduct.includeRight.toRingHom = etaleLocalRingMap W.property q.hom w ∧
       Nonempty ((ModuleCat.extendScalars.{u + 1, u + 1, u + 1}
           (smallEtaleStructureSheafULiftStalkEquiv B S hS W w).toRingHom).obj
           ((Stacks.sheafModuleFiberOfCommRing (geometricSitePoint B S hS W w)
@@ -354,37 +361,42 @@ theorem fiberProduct_upperRightCorner_homology (f : X ⟶ Z) (g : Y ⟶ Z) :
           (AlgebraicSpaces.fiberProduct B S hS f g)) 0).obj E.obj) ∧
       IsZero ((DerivedCategory.homologyFunctor (smallEtaleModulesULift B S hS
           (AlgebraicSpaces.fiberProduct B S hS f g)) (-1)).obj E.obj) ∧
-      ∀ w : GeometricPoint B S hS (AlgebraicSpaces.fiberProduct B S hS f g).1,
-      letI : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap f.hom (geometricPointMap
+      ∀ w : GeometricPoint B S hS (AlgebraicSpaces.fiberProduct B S hS f g).obj,
+      letI : Algebra (etaleLocalRing B S hS Z.obj (geometricPointMap f.hom (geometricPointMap
           (ObjectProperty.homMk (pullback.fst f.hom g.hom) : (AlgebraicSpaces.fiberProduct B S hS f
               g) ⟶ X).hom w)))
-          (etaleLocalRing B S hS X.1 (geometricPointMap (ObjectProperty.homMk (pullback.fst f.hom
+          (etaleLocalRing B S hS X.obj (geometricPointMap (ObjectProperty.homMk (pullback.fst f.hom
               g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ X).hom w)) :=
-        (etaleLocalRingMap X.2 f.hom (geometricPointMap (ObjectProperty.homMk (pullback.fst f.hom
+        (etaleLocalRingMap X.property f.hom
+            (geometricPointMap (ObjectProperty.homMk (pullback.fst f.hom
             g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ X).hom w)).toAlgebra
-      letI : Algebra (etaleLocalRing B S hS Z.1 (geometricPointMap f.hom (geometricPointMap
+      letI : Algebra (etaleLocalRing B S hS Z.obj (geometricPointMap f.hom (geometricPointMap
           (ObjectProperty.homMk (pullback.fst f.hom g.hom) : (AlgebraicSpaces.fiberProduct B S hS f
               g) ⟶ X).hom w)))
-          (etaleLocalRing B S hS Y.1 (geometricPointMap (ObjectProperty.homMk (pullback.snd f.hom
+          (etaleLocalRing B S hS Y.obj (geometricPointMap (ObjectProperty.homMk (pullback.snd f.hom
               g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ Y).hom w)) :=
-        ((eqToHom (congrArg (etaleLocalRing B S hS Z.1)
+        ((eqToHom (congrArg (etaleLocalRing B S hS Z.obj)
             (congrArg (fun k : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ Z => geometricPointMap
                 k.hom w) (AlgebraicSpaces.isPullback_fiberProduct B S hS f g).w)) ≫
-          CommRingCat.ofHom (etaleLocalRingMap Y.2 g.hom (geometricPointMap (ObjectProperty.homMk
+          CommRingCat.ofHom
+              (etaleLocalRingMap Y.property g.hom (geometricPointMap (ObjectProperty.homMk
               (pullback.snd f.hom g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ Y).hom
                   w))).hom).toAlgebra
-      ∃ χ : etaleLocalRing B S hS X.1 (geometricPointMap (ObjectProperty.homMk (pullback.fst f.hom
-          g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ X).hom w) ⊗[etaleLocalRing B S hS Z.1
+      ∃ χ : etaleLocalRing B S hS X.obj (geometricPointMap (ObjectProperty.homMk (pullback.fst f.hom
+          g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ X).hom w) ⊗[etaleLocalRing B
+              S hS Z.obj
           (geometricPointMap f.hom (geometricPointMap (ObjectProperty.homMk (pullback.fst f.hom
               g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ X).hom w))]
-          etaleLocalRing B S hS Y.1 (geometricPointMap (ObjectProperty.homMk (pullback.snd f.hom
+          etaleLocalRing B S hS Y.obj (geometricPointMap (ObjectProperty.homMk (pullback.snd f.hom
               g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ Y).hom w) →+* etaleLocalRing B S
-                  hS (AlgebraicSpaces.fiberProduct B S hS f g).1 w,
+                  hS (AlgebraicSpaces.fiberProduct B S hS f g).obj w,
         χ.comp Algebra.TensorProduct.includeLeftRingHom = etaleLocalRingMap
-            (AlgebraicSpaces.fiberProduct B S hS f g).2 (ObjectProperty.homMk (pullback.fst f.hom
+            (AlgebraicSpaces.fiberProduct B S hS f g).property (ObjectProperty.homMk
+                (pullback.fst f.hom
                 g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ X).hom w ∧
         χ.comp Algebra.TensorProduct.includeRight.toRingHom = etaleLocalRingMap
-            (AlgebraicSpaces.fiberProduct B S hS f g).2 (ObjectProperty.homMk (pullback.snd f.hom
+            (AlgebraicSpaces.fiberProduct B S hS f g).property (ObjectProperty.homMk
+                (pullback.snd f.hom
                 g.hom) : (AlgebraicSpaces.fiberProduct B S hS f g) ⟶ Y).hom w ∧
         Nonempty ((ModuleCat.extendScalars.{u + 1, u + 1, u + 1}
             (smallEtaleStructureSheafULiftStalkEquiv B S hS (AlgebraicSpaces.fiberProduct B S hS f

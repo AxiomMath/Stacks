@@ -52,12 +52,6 @@ open CategoryTheory CategoryTheory.Limits
 
 universe u w
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 namespace AlgebraicGeometry.Space
 
 attribute [local instance] enoughInjectives_sheaf_smallEtale hasExt_sheaf_smallEtale
@@ -99,7 +93,7 @@ theorem picardPreimageH2Vanishes_of_hasRelativeDimensionLE_one (D : CoherentSitu
     (squareZeroSubspace B S hS g.left hg))).obj (conormalModule B S hS
       ((schemeSpaceFunctor B S hS).obj T'.left) (squareZeroSubspace B S hS g.left hg))
   have : HasInjectiveResolutions (SheafOfModules.{u} (structureRingSheaf B S hS Z)) :=
-    hasInjectiveResolutions_modules B S hS Z.1 Z.2
+    hasInjectiveResolutions_modules B S hS Z.obj Z.property
   have hvanG : IsZero (((Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}
       (structureRingSheaf B S hS Z)).rightDerived 2).obj G) :=
     IsZero.of_iso hvan (((Stacks.Cohomology.SiteModules.globalSectionsFunctor.{u + 1, u, u, u}

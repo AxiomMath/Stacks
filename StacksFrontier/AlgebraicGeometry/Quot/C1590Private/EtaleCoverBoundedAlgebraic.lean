@@ -60,8 +60,6 @@ namespace AlgebraicGeometry.C1590Private
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of fppf sheaves times out at the default
 /-- Pullbacks of fppf sheaves on `BigFppfOver B S hS`: instance search for them times out under
 Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_sheaf_EtaleCoverBoundedAlgebraic :

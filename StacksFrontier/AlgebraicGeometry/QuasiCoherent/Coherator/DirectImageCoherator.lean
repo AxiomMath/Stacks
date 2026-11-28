@@ -316,7 +316,7 @@ theorem isIso_derivedPushforwardComparison_app_quasicoherentPushforward
     exact AnyModel.isIso_derivedPushforwardUnit_app_pushforward_of_isAffineHom U.ι f
       (isFlat_toShHom_opensι X U)
       (((SheafOfModules.isQuasicoherent U.toScheme.ringCatSheaf).ι.mapHomologicalComplex
-        (ComplexShape.up ℤ)).obj I) (fun n => (I.X n).2)
+        (ComplexShape.up ℤ)).obj I) (fun n => (I.X n).property)
   have hβ : IsIso ((quasicoherentPushforwardComparison f).app Kh) := by
     simp only [quasicoherentPushforwardComparison, NatTrans.comp_app, Functor.whiskerLeft_app,
       Functor.whiskerRight_app, Functor.associator_hom_app, Functor.associator_inv_app]

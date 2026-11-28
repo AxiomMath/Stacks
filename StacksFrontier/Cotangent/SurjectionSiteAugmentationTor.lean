@@ -263,8 +263,8 @@ augmentation. -/
 theorem smallPolynomialAugmentationIdealPowι_comp_aug :
     smallPolynomialAugmentationIdealPowι A B κ 1 ≫ smallPolynomialQuotientModuleAug A B κ = 0 := by
   refine NatTrans.ext (funext fun X => ModuleCat.hom_ext (LinearMap.ext fun x => ?_))
-  change smallPolynomialQuotientAug A B κ X x.1 = 0
-  exact (mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ _).1 x.2
+  change smallPolynomialQuotientAug A B κ X x.val = 0
+  exact (mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ _).1 x.property
 
 /-- **The augmentation sequence `0 → 𝒦 → Ō → B̲ → 0`** of presheaves of `B`-modules on the small
 model of the polynomial site, as a short complex. It is short exact by
@@ -288,7 +288,7 @@ theorem shortExact_smallPolynomialAugmentationShortComplex_map_evaluation
   refine ⟨fun hy => ⟨⟨y, ?_⟩, rfl⟩, ?_⟩
   · exact (mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ y).2 hy
   · rintro ⟨x, rfl⟩
-    exact (mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ _).1 x.2
+    exact (mem_smallPolynomialAugmentationIdealPowSubmodule_one A B κ _).1 x.property
 
 /-- **The augmentation sequence `0 → 𝒦 → Ō → B̲ → 0` is short exact** as a sequence of
 presheaves of `B`-modules: exactness of a sequence of presheaves of modules is objectwise, and

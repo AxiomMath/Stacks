@@ -203,8 +203,8 @@ attribute [local instance] abelianModulesSheafTensor
 -- additivity of each factor is carried at one spelling and never retrieved at the other.  Naming
 -- a factor with its type ascribed at the other spelling does not help; the
 -- transparency is the lever.
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 -- NO BINDER CARRIES THE ADDITIVITY OF `Lh^*`, and getting that right took the detour recorded in
 -- the implementation notes of `…DerivedPushforward.DerivedPullbackAdditive`: in this file's

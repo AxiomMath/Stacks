@@ -134,13 +134,13 @@ Both steps are objectwise on sections, which is what lets the multiplication be 
 without any sheafification. -/
 def chartAlgebraPiece
     (A : SheafOfModules.GradedAlgebra.{u, u, u, u + 1} (structureRingSheaf B S hS X))
-    (V : SmallEtale B S hS X.1) (n : ℤ) :
+    (V : SmallEtale B S hS X.obj) (n : ℤ) :
     PresheafOfModules.{u} ((chartScheme V).ringCatSheaf.obj) :=
-  (PresheafOfModules.pushforward (chartSchemeRestrictionRingHom B S hS X.1 V)).obj
+  (PresheafOfModules.pushforward (chartSchemeRestrictionRingHom B S hS X.obj V)).obj
     ((SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} (A.piece n)).val)
 
 variable (A : SheafOfModules.GradedAlgebra.{u, u, u, u + 1} (structureRingSheaf B S hS X))
-    (V : SmallEtale B S hS X.1)
+    (V : SmallEtale B S hS X.obj)
 
 /-- The multiplication of a graded algebra on an algebraic space, read on the opens of an étale
 chart: the bilinear multiplication of `𝒜` evaluated at the open regarded as an étale chart, with
@@ -164,7 +164,7 @@ def chartAlgebraMul (i j : ℤ) :
   map_smul_right _ _ x y :=
     congrArg ULift.up ((A.mul i j).map_smul_right _ _ x.down y.down)
   naturality f x y :=
-    congrArg ULift.up ((A.mul i j).naturality ((openChartFunctor B S hS X.1 V).op.map f)
+    congrArg ULift.up ((A.mul i j).naturality ((openChartFunctor B S hS X.obj V).op.map f)
       x.down y.down)
 
 /-- The unit of a graded algebra on an algebraic space, read on the opens of an étale chart: the
@@ -172,9 +172,9 @@ global unit of `𝒜` evaluated at each open regarded as an étale chart.  It is
 restriction because the unit of `𝒜` is. -/
 def chartAlgebraOne : (chartAlgebraPiece A V 0).sections :=
   PresheafOfModules.sectionsMk
-    (fun Y => ULift.up (A.one.eval ((openChartFunctor B S hS X.1 V).op.obj Y)))
+    (fun Y => ULift.up (A.one.eval ((openChartFunctor B S hS X.obj V).op.obj Y)))
     (fun {_ _} f => congrArg ULift.up
-      (PresheafOfModules.sections_property A.one ((openChartFunctor B S hS X.1 V).op.map f)))
+      (PresheafOfModules.sections_property A.one ((openChartFunctor B S hS X.obj V).op.map f)))
 
 /-- **The restriction of a graded algebra to an étale chart, before sheafification.**  The
 restricted pieces, with the restricted multiplication and unit, form a graded algebra of
@@ -208,7 +208,7 @@ same reindexed, universe-lifted presheaf.  It is what lets a hypothesis about
 `AlgebraicGeometry.Space.restrictToChartScheme` be used for the graded restriction. -/
 theorem chartSheafAlgebra_piece (n : ℤ) :
     (chartSheafAlgebra A V).piece n =
-      restrictToChartScheme B S hS X.1 X.2 (A.piece n) V :=
+      restrictToChartScheme B S hS X.obj X.property (A.piece n) V :=
   rfl
 
 /-! ### The properties of Situation 01NN, transported -/
@@ -218,15 +218,15 @@ vanish.**  The restriction is a sheafification, which is not injective on sectio
 proved by descending along the sheafification unit: that unit is locally surjective, so every
 section of the restriction locally comes from a section of the restricted presheaf, and those all
 vanish. -/
-theorem restrictToChartScheme_section_eq_zero (M : Modules.{u, u} B S hS X.1 X.2)
-    (hM : ∀ (W : (SmallEtale B S hS X.1)ᵒᵖ) (y : M.val.obj W), y = 0)
+theorem restrictToChartScheme_section_eq_zero (M : Modules.{u, u} B S hS X.obj X.property)
+    (hM : ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ) (y : M.val.obj W), y = 0)
     (Y : ((chartScheme V).Opens)ᵒᵖ)
-    (x : (restrictToChartScheme B S hS X.1 X.2 M V).val.obj Y) : x = 0 := by
+    (x : (restrictToChartScheme B S hS X.obj X.property M V).val.obj Y) : x = 0 := by
   refine Stacks.eq_of_forall_lift
-    ((restrictToChartScheme B S hS X.1 X.2 M V).isSheaf.isSeparated)
+    ((restrictToChartScheme B S hS X.obj X.property M V).isSheaf.isSeparated)
     (PresheafOfModules.sheafifyUnit (𝟙 (chartScheme V).ringCatSheaf.obj)
       ((PresheafOfModules.pushforward
-        (chartSchemeRestrictionRingHom B S hS X.1 V)).obj
+        (chartSchemeRestrictionRingHom B S hS X.obj V)).obj
         (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, u} M).val)) x x 0 ?_
   intro Z f m hm
   have hm0 : m = 0 := by
@@ -239,7 +239,7 @@ theorem restrictToChartScheme_section_eq_zero (M : Modules.{u, u} B S hS X.1 X.2
 commutative because that of `𝒜` is, and commutativity transfers along the sheafification units by
 `Stacks.GradedAlgebra.heq_sheafify_mul_comm`. -/
 theorem chartSheafAlgebra_isCommutative
-    (hcomm : ∀ (i j : ℤ) (W : (SmallEtale B S hS X.1)ᵒᵖ) (a : (A.piece i).val.obj W)
+    (hcomm : ∀ (i j : ℤ) (W : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (A.piece i).val.obj W)
       (b : (A.piece j).val.obj W), HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a)) :
     IsCommutative (chartSheafAlgebra A V) := by
   intro i j U a b
@@ -251,7 +251,7 @@ theorem chartSheafAlgebra_isCommutative
 `AlgebraicGeometry.Space.restrictToChartScheme_section_eq_zero` applied to each piece of negative
 degree. -/
 theorem chartSheafAlgebra_vanishesInNegativeDegrees
-    (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.1)ᵒᵖ)
+    (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ)
       (y : (A.piece n).val.obj W), y = 0) :
     VanishesInNegativeDegrees (chartSheafAlgebra A V) :=
   fun n hn U x =>
@@ -280,9 +280,9 @@ of the chart's scheme by `AlgebraicGeometry.Space.chartSheafAlgebra_isQuasicoher
 an algebraic space to an étale scheme chart, as a quasi-coherent graded algebra on the chart's \
 scheme"]
 def relativeProjChartAlgebra
-    (hcomm : ∀ (i j : ℤ) (W : (SmallEtale B S hS X.1)ᵒᵖ) (a : (A.piece i).val.obj W)
+    (hcomm : ∀ (i j : ℤ) (W : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (A.piece i).val.obj W)
       (b : (A.piece j).val.obj W), HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
-    (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.1)ᵒᵖ)
+    (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ)
       (y : (A.piece n).val.obj W), y = 0)
     (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) :
     SheafGradedAlgebra (chartScheme V) :=
@@ -294,13 +294,13 @@ def relativeProjChartAlgebra
 /-- The homogeneous pieces of the restriction of Situation 01NN are the module restrictions of
 the pieces of `𝒜`. -/
 theorem relativeProjChartAlgebra_piece
-    (hcomm : ∀ (i j : ℤ) (W : (SmallEtale B S hS X.1)ᵒᵖ) (a : (A.piece i).val.obj W)
+    (hcomm : ∀ (i j : ℤ) (W : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (A.piece i).val.obj W)
       (b : (A.piece j).val.obj W), HEq ((A.mul i j).app W a b) ((A.mul j i).app W b a))
-    (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.1)ᵒᵖ)
+    (hneg : ∀ (n : ℤ), n < 0 → ∀ (W : (SmallEtale B S hS X.obj)ᵒᵖ)
       (y : (A.piece n).val.obj W), y = 0)
     (hA : ∀ n : ℤ, (A.piece n).IsQuasicoherentOnSite) (n : ℤ) :
     (relativeProjChartAlgebra A V hcomm hneg hA).piece n =
-      restrictToChartScheme B S hS X.1 X.2 (A.piece n) V :=
+      restrictToChartScheme B S hS X.obj X.property (A.piece n) V :=
   rfl
 
 end ChartRestriction

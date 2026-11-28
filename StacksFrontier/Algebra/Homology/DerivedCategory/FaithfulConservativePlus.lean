@@ -37,14 +37,6 @@ universe v u
 
 namespace Stacks.Cohomology
 
-/-- The forgetful functor from modules to abelian groups preserves finite colimits, at any module
-universe.  Mathlib's instances give this, but one of them is stated at the universe `max w w'` and
-leaves instance search stuck on a universe constraint at `ModuleCat.{v} A` for `A : Type u`; this
-one is tried first. -/
-instance (priority := 1100) forget₂_moduleCat_preservesFiniteColimits {A : Type u} [Ring A] :
-    PreservesFiniteColimits (forget₂ (ModuleCat.{v} A) AddCommGrpCat.{v}) :=
-  ⟨fun J _ _ => ModuleCat.forget₂PreservesColimitsOfShape.{v} A J⟩
-
 variable {C D : Type*} [Category* C] [Abelian C] [HasDerivedCategory C] [Category* D] [Abelian D]
   [HasDerivedCategory D]
   (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] [F.Faithful]

@@ -309,12 +309,12 @@ private theorem topologicalKrullDim_supp_pushforward_of_isIso {X Y : Scheme.{u}}
     exact (Equiv.ofBijective _ ht).nontrivial_congr
   have ehomeo : SheafOfModules.supp M ≃ₜ SheafOfModules.supp N :=
     { toEquiv :=
-        { toFun := fun x => ⟨e.hom x.1, (hs x.1).mpr x.2⟩
-          invFun := fun y => ⟨e.inv y.1, (hs (e.inv y.1)).mp (by simp)⟩
+        { toFun := fun x => ⟨e.hom x.val, (hs x.val).mpr x.property⟩
+          invFun := fun y => ⟨e.inv y.val, (hs (e.inv y.val)).mp (by simp)⟩
           left_inv := fun x => Subtype.ext (by simp)
           right_inv := fun y => Subtype.ext (by simp) }
-      continuous_toFun := (e.hom.continuous.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (e.inv.continuous.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun := (e.hom.continuous.comp continuous_subtypeVal).subtype_mk _
+      continuous_invFun := (e.inv.continuous.comp continuous_subtypeVal).subtype_mk _ }
   exact ehomeo.isHomeomorph.topologicalKrullDim_eq.symm
 
 /-- The support dimension is unchanged by direct image along a finite morphism of spectra: on

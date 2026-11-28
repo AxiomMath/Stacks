@@ -172,7 +172,6 @@ public def tensorComparisonIso (T : CochainComplex.DerivedTensor.DerivedTensorPr
     (T.comparison P E hP hE).symm ≪≫
     (T.tensor.flip.obj (DerivedCategory.Q.obj E)).mapIso (asIso (DerivedCategory.Q.map q))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- On two K-flat complexes the resolution comparison is the specified comparison of `T`. -/
 public theorem tensorComparisonIso_of_kFlat (T : CochainComplex.DerivedTensor.DerivedTensorProduct
   A)

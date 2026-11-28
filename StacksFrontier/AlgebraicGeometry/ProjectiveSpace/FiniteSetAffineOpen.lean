@@ -88,7 +88,7 @@ theorem exists_isAffineOpen_finite_subset (U : (Proj 𝒜).Opens) (E : Set U.toS
     (hE : E.Finite) : ∃ O : U.toScheme.Opens, IsAffineOpen O ∧ E ⊆ O := by
   obtain ⟨f, m, hm, hf, hfU, hEf⟩ :=
     exists_basicOpen_le_and_subset 𝒜 U (U.ι '' E) (hE.image _)
-      (by rintro _ ⟨x, -, rfl⟩; exact x.2)
+      (by rintro _ ⟨x, -, rfl⟩; exact x.property)
   refine ⟨U.ι ⁻¹ᵁ basicOpen 𝒜 f,
     (isAffineOpen_basicOpen 𝒜 f hf hm).preimage_of_isOpenImmersion U.ι
       (by rw [Scheme.Opens.opensRange_ι]; exact hfU), fun x hx => ?_⟩

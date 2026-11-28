@@ -558,7 +558,7 @@ theorem isVersalAt_of_formalObject_isVersal
           (AlgebraicGeometry.Scheme.completedLocalRing U.left u₀))) ≫
       U.left.fromSpecStalk u₀)
     (hbase : ξ.base.toS = g ≫ U.hom)
-    (r : xR.obj.1 ⟶ x)
+    (r : xR.obj.obj ⟶ x)
     (hr : p.IsCartesian (p.map r) r)
     (hrbase : HEq
       ((eqToHom (Deformation.Artin.chosenBase_eq B S hS p xR.obj).symm ≫
@@ -613,7 +613,7 @@ public theorem exists_completeLocalObject_of_isFiniteTypePoint
     (hC : B.Contains
       (Spec (.of (AlgebraicGeometry.Scheme.completedLocalRing U.left u₀)))) :
     ∃ (xR : Deformation.Artin.CompleteLocalObjects B S hS p)
-      (r : xR.obj.1 ⟶ x)
+      (r : xR.obj.obj ⟶ x)
       (e : AlgebraicGeometry.Scheme.completedLocalRing U.left u₀ ≃+*
         (Deformation.Artin.chosenBase B S hS p xR.obj).R),
       p.IsCartesian (p.map r) r ∧

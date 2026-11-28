@@ -141,7 +141,7 @@ lemma homology_map_mapDerivedCategorySingleFunctor_hom_app (P : A) :
   rw [(DerivedCategory.homologyFunctor B 0).map_comp]
   exact single_chase _ _ _ _ _ _ _ _ _ hc (((reassoc_of% h6)
     (HomologicalComplex.singleObjHomologySelfIso (ComplexShape.up ℤ) 0 (F.obj P)).hom).trans
-      ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) h5)))
+      (congrArg (_ ≫ ·) h5))
 
 end Single
 

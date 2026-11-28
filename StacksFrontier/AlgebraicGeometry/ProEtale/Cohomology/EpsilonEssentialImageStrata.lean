@@ -142,7 +142,7 @@ theorem epsilonInverseImage_essImage_of_determinedBy (n : ℕ) :
       IsClosedImmersion.of_isPreimmersion _ (hrange ▸ isClosed_univ)
     have hij : Set.range (⊥ : Y.Opens).ι = (Set.range (t k))ᶜ := by
       simp [hrange]
-    have : IsEmpty (⊥ : Y.Opens).toScheme := ⟨fun x ↦ by simpa using x.2⟩
+    have : IsEmpty (⊥ : Y.Opens).toScheme := ⟨fun x ↦ by simpa using x.property⟩
     exact epsilonInverseImage_essImage_of_restrictions (t k) (⊥ : Y.Opens).ι hij F
       (epsilonInverseImage_essImage_of_isEmpty _) (hF k)
   | succ n ih =>

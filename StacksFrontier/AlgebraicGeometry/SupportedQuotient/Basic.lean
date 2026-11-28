@@ -218,7 +218,7 @@ public lemma supportedSectionsι_compl_comp_unit (V : X.Opens) (F : X.Modules) :
     supportedSectionsι (V : Set X)ᶜ F ≫ (restrictAdjunction V.ι).unit.app F = 0 :=
   Scheme.Modules.hom_ext _ _ fun U ↦ by
     ext s
-    exact (mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero V F U s.1).mp s.2
+    exact (mem_supportedSectionsSubmodule_compl_iff_unit_app_eq_zero V F U s.val).mp s.property
 
 /-- The sections supported in the complement of `V` are precisely the kernel of the unit of the
 restriction adjunction along `V`. -/

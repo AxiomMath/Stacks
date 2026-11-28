@@ -145,7 +145,7 @@ theorem supp_sigma_subset {J : Type u} (G : J → X.Modules) [HasCoproduct G] (S
   let F := AlgebraicGeometry.SheafOfModules.stalkFunctor X.ringCatSheaf x
   have hz' : IsZero (F.obj (∐ fun j : S => G j)) :=
     IsZero.of_iso (isZero_sigma _ fun j : S =>
-      (notMem_supp_iff_isZero_stalkFunctor_obj _ x).1 (hn j j.2))
+      (notMem_supp_iff_isZero_stalkFunctor_obj _ x).1 (hn j j.property))
       (PreservesCoproduct.iso F fun j : S => G j)
   exact (notMem_supp_iff_isZero_stalkFunctor_obj _ x).2 hz' hx'
 
@@ -207,7 +207,7 @@ theorem isLocallyBoundedCoherent_sigma {J : Type u} (K : J → DerivedCategory X
       ((sigmaSubtypeIsoOfIsZero _ _ (hz n)).trans (homologyFunctorSigmaIso K n).symm) ?_
     exact CoherentAbelian.isCoherent_of_stacksIsCoherent
       (Stacks.SheafOfModules.isCoherent_sigma _ fun j =>
-        CoherentAbelian.stacksIsCoherent_of_isCoherent (hK j.1 n))
+        CoherentAbelian.stacksIsCoherent_of_isCoherent (hK j.val n))
   · have : Finite {j | ¬ IsZero ((DerivedCategory.homologyFunctor X.Modules n).obj (K j))} :=
       (hfin n).to_subtype
     refine (SheafOfModules.supp_eq_of_iso (homologyFunctorSigmaIso K n)).le.trans

@@ -111,6 +111,7 @@ instance sheafForget_additive : (sheafForget Λ Y).Additive where
 /-- **Forgetting to the underlying abelian sheaf is exact.** It is both a left and a right
 adjoint. -/
 instance preservesHomology_sheafForget : (sheafForget Λ Y).PreservesHomology :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
   Functor.preservesHomology_of_preservesEpis_and_kernels _
 
 end Forget
@@ -147,7 +148,8 @@ def globalSectionsForgetIso :
   Functor.isoWhiskerRight (Sheaf.ΓNatIsoSheafSections Y.smallEtaleTopology _
     (Stacks.EtaleCohomology.etaleMkIdIsTerminal Y)) (forgetAb.{u + 1} Λ)
 
-variable [HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) r})]
+variable [haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y;
+  HasExt.{w} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{max (u + 1) r})]
 
 set_option maxHeartbeats 1600000 in
 -- the dimension-shifting argument over an injective resolution of étale sheaves is heavy
@@ -159,11 +161,14 @@ lemma exists_injective_homology_sections (G : Stacks.EtaleCohomology.EtaleModule
     (I : CochainComplex (Stacks.EtaleCohomology.EtaleModules.{u, r} Λ Y) ℤ) [I.IsStrictlyGE 0]
     [∀ n, Injective (I.X n)]
     (ι : (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G ⟶ I) [QuasiIso ι] (n : ℕ) :
+    haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
     ∃ f : AddMonoidHom ((((Stacks.EtaleCohomology.etaleModuleGlobalSections.{u, r} Λ Y ⋙
         forgetAb.{u + 1} Λ).mapHomologicalComplex (ComplexShape.up ℤ)).obj I).homology
           ((n : ℤ) + 1))
         (Ext.{w} (Stacks.EtaleSections.zSheaf.{r} Y) ((sheafForget Λ Y).obj G) (n + 1)),
-        Function.Injective f := by
+        Function.Injective f :=
+  haveI := Scheme.hasSheafify_smallEtaleTopology.{u, max (u + 1) r} Y
+  by
   let T := ((sheafForget Λ Y).mapHomologicalComplex (ComplexShape.up ℤ)).obj I
   have hIex (j : ℤ) (hj : j ≠ 0) : I.ExactAt j :=
     (exactAt_iff_of_quasiIsoAt ι j).1 (exactAt_single_obj _ _ _ _ hj)

@@ -56,7 +56,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : Algebra
 
 section Chart
 
-variable (V : SmallEtale B S hS W.1) [IsAffine (chartScheme V)]
+variable (V : SmallEtale B S hS W.obj) [IsAffine (chartScheme V)]
 
 /-- The chart `E ×_W V = Spec Γ(V, Sym(ℰ))` of the vector bundle over an affine chart `V` of `W`
 is affine. -/
@@ -192,7 +192,7 @@ theorem isEffectiveCartierDivisor_vectorBundleZeroLocus
 /-- **The zero locus is isomorphic to `W`**, through the zero section corestricted to its image,
 with inverse the restriction of the projection. -/
 def vectorBundleZeroLocusIso :
-    W.1 ≅ (Subfunctor.range (vectorBundleZeroSection B S hS W F).hom).toFunctor where
+    W.obj ≅ (Subfunctor.range (vectorBundleZeroSection B S hS W F).hom).toFunctor where
   hom := Subfunctor.toRange (vectorBundleZeroSection B S hS W F).hom
   inv := (Subfunctor.range (vectorBundleZeroSection B S hS W F).hom).ι ≫
     (vectorBundleProjection B S hS W F).hom
@@ -212,13 +212,13 @@ def vectorBundleZeroLocusIso :
 
 /-- **The zero locus is flat over `W`**: its structure morphism `o(W) ⟶ W` is an isomorphism. -/
 theorem isFlat_vectorBundleZeroLocus_ι_comp :
-    IsFlat B S hS ((vectorBundleZeroLocus B S hS W F).1.ι ≫
+    IsFlat B S hS ((vectorBundleZeroLocus B S hS W F).val.ι ≫
       (vectorBundleProjection B S hS W F).hom) := by
   have _ := holdsOnEveryEtaleChart_respectsIso_presheaf B S hS (@Flat)
   have h := MorphismProperty.RespectsIso.precomp
     (fun ⦃F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u⦄ (f : F ⟶ G) =>
-      HoldsOnEveryEtaleChart B S hS (@Flat) f) (vectorBundleZeroLocusIso B S hS W F).inv (𝟙 W.1)
-    (holdsOnEveryEtaleChart_id_presheaf B S hS (@Flat) (fun _ _ _ _ => inferInstance) W.1)
+      HoldsOnEveryEtaleChart B S hS (@Flat) f) (vectorBundleZeroLocusIso B S hS W F).inv (𝟙 W.obj)
+    (holdsOnEveryEtaleChart_id_presheaf B S hS (@Flat) (fun _ _ _ _ => inferInstance) W.obj)
   rw [Category.comp_id] at h
   exact h
 

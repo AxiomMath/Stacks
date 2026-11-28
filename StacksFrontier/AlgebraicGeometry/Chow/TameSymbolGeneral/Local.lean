@@ -144,7 +144,7 @@ theorem tameShift_mem (hN : N.PreservesGrading) (i : ℕ) {x : MilnorKRing F}
 def tameSymbol (hN : N.PreservesGrading) (i : ℕ) :
     MilnorKTheory F (i + 1) →+ MilnorKTheory (ResidueField A) i :=
   ((𝓕.tameShift N).comp (milnorKGrading F (i + 1)).subtype).codRestrict _
-    fun y ↦ 𝓕.tameShift_mem hN i y.2
+    fun y ↦ 𝓕.tameShift_mem hN i y.property
 
 /-- The degree-`i` tame symbol of the family agrees with `tameShift` on the underlying Milnor
 K-ring. -/

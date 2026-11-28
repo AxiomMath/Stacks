@@ -144,7 +144,8 @@ lemma isRegular_C_mul_X_sub_one {R : Type u} [CommRing R] (r : R) :
   have hinj : Function.Injective (fun p : Polynomial R =>
       (Polynomial.C r * Polynomial.X - 1) * p) := by
     refine (injective_iff_map_eq_zero (LinearMap.mulLeft (Polynomial R)
-      (Polynomial.C r * Polynomial.X - 1))).mpr fun p hp => Polynomial.ext fun n => ?_
+      (Polynomial.C r * Polynomial.X - 1))).mpr fun p hp =>
+        AddMonoidAlgebra.ext <| Finsupp.ext fun n => ?_
     have hc (i : ℕ) := congrArg (fun q : Polynomial R => q.coeff i) hp
     induction n with
     | zero => simpa using hc 0

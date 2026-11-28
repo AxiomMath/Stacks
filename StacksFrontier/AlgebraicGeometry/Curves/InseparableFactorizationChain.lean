@@ -98,7 +98,7 @@ private lemma not_isSeparable_adjoin_simple {F E : Type u} [Field F] [Field E] [
   have hbot : B⟮y⟯ = ⊥ := eq_bot_of_isPurelyInseparable_of_isSeparable _
   obtain ⟨b, hb⟩ := IntermediateField.mem_bot.mp
     (hbot ▸ mem_adjoin_simple_self ↥B y : y ∈ (⊥ : IntermediateField ↥B E))
-  exact hy (hb ▸ b.2)
+  exact hy (hb ▸ b.property)
 
 /-- One step of a tower: if `D` is `B⟮y⟯` viewed over the base field, with `y ∉ B`, `y ^ p ∈ B`
 and `[B⟮y⟯ : B] = p`, then `[D : B] = p` and `D / B` is inseparable. -/
@@ -188,8 +188,9 @@ theorem functionFieldMap_algebraMap (V W : Variety k)
     (g : Over.mk V.structureMap ⟶ Over.mk W.structureMap) [IsDominant g.left] (a : k) :
     functionFieldMap g.left (algebraMap k W.toScheme.functionField a) =
       algebraMap k V.toScheme.functionField a := by
-  let _ : g.left.IsOver (Spec (.of k)) := ⟨g.w⟩
-  let f : V.Hom W := ⟨g.left.toRationalMap⟩
+  let f : V.Hom W :=
+    { toRationalMap := g.left.toRationalMap
+      isOver := ⟨_, Scheme.Hom.isOver_toPartialMap g.w, rfl⟩ }
   rw [← fieldHomOfRationalMap_eq_functionFieldMap V W g.left f rfl]
   exact (fieldHomOfRationalMap V W f).commutes a
 
@@ -335,10 +336,12 @@ theorem over_hom_ext_of_functionFieldMap (V W : Variety k)
     (g₁ g₂ : Over.mk V.structureMap ⟶ Over.mk W.structureMap)
     [IsDominant g₁.left] [IsDominant g₂.left]
     (h : functionFieldMap g₁.left = functionFieldMap g₂.left) : g₁ = g₂ := by
-  let _ : g₁.left.IsOver (Spec (.of k)) := ⟨g₁.w⟩
-  let _ : g₂.left.IsOver (Spec (.of k)) := ⟨g₂.w⟩
-  let f₁ : V.Hom W := ⟨g₁.left.toRationalMap⟩
-  let f₂ : V.Hom W := ⟨g₂.left.toRationalMap⟩
+  let f₁ : V.Hom W :=
+    { toRationalMap := g₁.left.toRationalMap
+      isOver := ⟨_, Scheme.Hom.isOver_toPartialMap g₁.w, rfl⟩ }
+  let f₂ : V.Hom W :=
+    { toRationalMap := g₂.left.toRationalMap
+      isOver := ⟨_, Scheme.Hom.isOver_toPartialMap g₂.w, rfl⟩ }
   refine hom_ext_of_fieldHomOfRationalMap_eq V W g₁ g₂ f₁ f₂ rfl rfl
     (AlgHom.toRingHom_injective ?_)
   rwa [show ((fieldHomOfRationalMap V W f₁ : _ →+* _)) =
@@ -544,7 +547,7 @@ private theorem exists_chain_models (p : ℕ) (KY KX : Type u) [Field KY] [Field
     rfl
   have hofIdBij : Function.Bijective (Algebra.ofId KY ↥(A (Fin.last n))) := by
     refine ⟨(algebraMap KY ↥(A (Fin.last n))).injective, fun y => ?_⟩
-    have hy : (y : KX) ∈ (⊥ : IntermediateField KY KX) := hAn ▸ y.2
+    have hy : (y : KX) ∈ (⊥ : IntermediateField KY KX) := hAn ▸ y.property
     rw [IntermediateField.mem_bot] at hy
     obtain ⟨a, ha⟩ := hy
     exact ⟨a, Subtype.ext ha⟩

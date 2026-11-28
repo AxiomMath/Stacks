@@ -147,6 +147,10 @@ Nothing here raises a compiler limit, sets an option or disables a linter.
 * [Stacks Project, Tag 03G2](https://stacks.math.columbia.edu/tag/03G2)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePushforward_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.TwoSquare
@@ -169,7 +173,7 @@ that an elaborated application records is still the unascribed one.  A declarati
 pinned type does fix it.  The spelling is recorded in this constant's type, the kernel reads it
 off instead of deriving it, and the identification of the two spellings is paid once, here. -/
 noncomputable abbrev moduleSetSheafFunctor (Z : AlgebraicSpaces B S hS) :
-    Modules.{u, u} B S hS Z.1 Z.2 ⥤ Sheaf (SmallEtale.topology B S hS Z.1) (Type u) :=
+    Modules.{u, u} B S hS Z.obj Z.property ⥤ Sheaf (SmallEtale.topology B S hS Z.obj) (Type u) :=
   Sheaf.moduleSheafFunctor.{u, u, u + 1} (structureRingSheaf B S hS Z)
 
 section Factors
@@ -179,7 +183,7 @@ variable {A M Z : AlgebraicSpaces B S hS}
 /-- The comparison of direct images of modules, after its inverse, is the identity: on local
 sections, as an equation between the two composites. -/
 private theorem modulePushforwardCompIso_inv_hom_comp_val_app (a : A ⟶ M) (b : M ⟶ Z)
-    (N : Modules.{u, u} B S hS A.1 A.2) (W : (SmallEtale B S hS Z.1)ᵒᵖ)
+    (N : Modules.{u, u} B S hS A.obj A.property) (W : (SmallEtale B S hS Z.obj)ᵒᵖ)
     (x : ((modulePushforward B S hS (a ≫ b)).obj N).val.obj W) :
     (((modulePushforwardCompIso B S hS a b).inv.app N ≫
           (modulePushforwardCompIso B S hS a b).hom.app N)).val.app W x =
@@ -188,7 +192,7 @@ private theorem modulePushforwardCompIso_inv_hom_comp_val_app (a : A ⟶ M) (b :
 
 /-- The comparison of direct images of modules undoes its own inverse on local sections. -/
 private theorem modulePushforwardCompIso_hom_inv_val_app (a : A ⟶ M) (b : M ⟶ Z)
-    (N : Modules.{u, u} B S hS A.1 A.2) (W : (SmallEtale B S hS Z.1)ᵒᵖ)
+    (N : Modules.{u, u} B S hS A.obj A.property) (W : (SmallEtale B S hS Z.obj)ᵒᵖ)
     (x : ((modulePushforward B S hS (a ≫ b)).obj N).val.obj W) :
     ((modulePushforwardCompIso B S hS a b).hom.app N).val.app W
         (((modulePushforwardCompIso B S hS a b).inv.app N).val.app W x) = x :=
@@ -201,7 +205,7 @@ private theorem modulePushforwardCompIso_hom_inv_val_app (a : A ⟶ M) (b : M �
 cancelling the two isomorphisms on sections: the inverse is determined by the forward map, and
 the forward maps agree. -/
 theorem modulePushforwardCompIso_inv_app_val_app (a : A ⟶ M) (b : M ⟶ Z)
-    (N : Modules.{u, u} B S hS A.1 A.2) (W : (SmallEtale B S hS Z.1)ᵒᵖ)
+    (N : Modules.{u, u} B S hS A.obj A.property) (W : (SmallEtale B S hS Z.obj)ᵒᵖ)
     (x : ((modulePushforward B S hS (a ≫ b)).obj N).val.obj W) :
     ((modulePushforwardCompIso B S hS a b).inv.app N).val.app W x =
       ((smallEtaleDirectImageCompIso B S hS a b).inv.app
@@ -220,7 +224,7 @@ theorem modulePushforwardCompIso_inv_app_val_app (a : A ⟶ M) (b : M ⟶ Z)
 /-- **The forgetful functor carries the transport of the direct image of modules along an
 equality of morphisms to the transport for sheaves of sets**, on local sections. -/
 theorem eqToHom_modulePushforward_app_val_app {k k' : A ⟶ Z} (w : k = k')
-    (N : Modules.{u, u} B S hS A.1 A.2) (W : (SmallEtale B S hS Z.1)ᵒᵖ)
+    (N : Modules.{u, u} B S hS A.obj A.property) (W : (SmallEtale B S hS Z.obj)ᵒᵖ)
     (x : ((modulePushforward B S hS k).obj N).val.obj W) :
     ((eqToHom (congrArg (fun m : A ⟶ Z ↦ modulePushforward B S hS m) w)).app N).val.app W x =
       ((eqToHom (congrArg (fun m : A ⟶ Z ↦ smallEtaleDirectImage B S hS m) w)).app
@@ -244,7 +248,7 @@ private theorem natTrans_comp_comp_app {C D : Type*} [Category C] [Category D] {
 
 /-- The first two factors of the square comparison, on a local section. -/
 private theorem squareComparison_val_app_head (w : i ≫ f = f' ≫ g)
-    (N : Modules.{u, u} B S hS X'.1 X'.2) (W : (SmallEtale B S hS Y.1)ᵒᵖ)
+    (N : Modules.{u, u} B S hS X'.obj X'.property) (W : (SmallEtale B S hS Y.obj)ᵒᵖ)
     (x : ((modulePushforward B S hS i ⋙ modulePushforward B S hS f).obj N).val.obj W) :
     ((eqToHom (congrArg (fun k : X' ⟶ Y ↦ modulePushforward B S hS k) w)).app N).val.app W
         (((modulePushforwardCompIso B S hS i f).hom.app N).val.app W x) =
@@ -273,7 +277,7 @@ private theorem modulePushforwardSquareComparison_eq (w : i ≫ f = f' ≫ g) :
 /-- The square comparison of direct images of modules on a local section, as the three factors
 applied in turn. -/
 private theorem modulePushforwardSquareComparison_val_app_split (w : i ≫ f = f' ≫ g)
-    (N : Modules.{u, u} B S hS X'.1 X'.2) (W : (SmallEtale B S hS Y.1)ᵒᵖ)
+    (N : Modules.{u, u} B S hS X'.obj X'.property) (W : (SmallEtale B S hS Y.obj)ᵒᵖ)
     (x : ((modulePushforward B S hS i ⋙ modulePushforward B S hS f).obj N).val.obj W) :
     ((modulePushforwardSquareComparison B S hS i f' f g w).app N).val.app W x =
       ((modulePushforwardCompIso B S hS f' g).inv.app N).val.app W
@@ -289,8 +293,8 @@ private theorem modulePushforwardSquareComparison_val_app_split (w : i ≫ f = f
 /-- The square comparison of direct images of sheaves of sets on a local section, as the three
 factors applied in turn. -/
 private theorem smallSetSquareComparison_hom_app_apply (w : i ≫ f = f' ≫ g)
-    (P : Sheaf (SmallEtale.topology B S hS X'.1) (Type u))
-    (W : (SmallEtale B S hS Y.1)ᵒᵖ)
+    (P : Sheaf (SmallEtale.topology B S hS X'.obj) (Type u))
+    (W : (SmallEtale B S hS Y.obj)ᵒᵖ)
     (x : ((smallEtaleDirectImage B S hS i ⋙ smallEtaleDirectImage B S hS f).obj P).obj.obj W) :
     (((smallEtaleDirectImageCompIso B S hS i f).hom ≫
             eqToHom (congrArg (fun k : X' ⟶ Y ↦ smallEtaleDirectImage B S hS k) w) ≫
@@ -306,7 +310,7 @@ private theorem smallSetSquareComparison_hom_app_apply (w : i ≫ f = f' ≫ g)
 /-- **The comparison of the two composite direct images around a commutative square is the
 corresponding comparison for sheaves of sets, on local sections.** -/
 theorem modulePushforwardSquareComparison_val_app (w : i ≫ f = f' ≫ g)
-    (N : Modules.{u, u} B S hS X'.1 X'.2) (W : (SmallEtale B S hS Y.1)ᵒᵖ)
+    (N : Modules.{u, u} B S hS X'.obj X'.property) (W : (SmallEtale B S hS Y.obj)ᵒᵖ)
     (x : ((modulePushforward B S hS i ⋙ modulePushforward B S hS f).obj N).val.obj W) :
     ((modulePushforwardSquareComparison B S hS i f' f g w).app N).val.app W x =
       (((smallEtaleDirectImageCompIso B S hS i f).hom ≫
@@ -329,7 +333,7 @@ to sheaves of sets carries the comparison of the two composite direct images of 
 commutative square to the corresponding comparison for sheaves of sets on the small étale
 sites. -/
 theorem moduleSheafFunctor_map_modulePushforwardSquareComparison (w : i ≫ f = f' ≫ g)
-    (N : Modules.{u, u} B S hS X'.1 X'.2) :
+    (N : Modules.{u, u} B S hS X'.obj X'.property) :
     (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Y)).map
         ((modulePushforwardSquareComparison B S hS i f' f g w).app N) =
       ((smallEtaleDirectImageCompIso B S hS i f).hom ≫
@@ -345,7 +349,7 @@ the identification of the two spellings of the module category is then between s
 applying it costs nothing, whereas carrying it out under the concrete composite of the h-face
 below is a kernel timeout. -/
 theorem moduleSetSheafFunctor_map (Z : AlgebraicSpaces B S hS)
-    {M N : Modules.{u, u} B S hS Z.1 Z.2} (φ : M ⟶ N) :
+    {M N : Modules.{u, u} B S hS Z.obj Z.property} (φ : M ⟶ N) :
     (moduleSetSheafFunctor B S hS Z).map φ =
       (Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).map φ :=
   rfl
@@ -353,9 +357,9 @@ theorem moduleSetSheafFunctor_map (Z : AlgebraicSpaces B S hS)
 /-- **The same identification under the component of a natural transformation of functors of
 sheaves of sets.**  Stated at a *variable* natural transformation, for the same reason. -/
 theorem natTrans_app_moduleSetSheafFunctor_obj {Z W : AlgebraicSpaces B S hS}
-    {P Q : Sheaf (SmallEtale.topology B S hS Z.1) (Type u) ⥤
-      Sheaf (SmallEtale.topology B S hS W.1) (Type u)} (θ : P ⟶ Q)
-    (N : Modules.{u, u} B S hS Z.1 Z.2) :
+    {P Q : Sheaf (SmallEtale.topology B S hS Z.obj) (Type u) ⥤
+      Sheaf (SmallEtale.topology B S hS W.obj) (Type u)} (θ : P ⟶ Q)
+    (N : Modules.{u, u} B S hS Z.obj Z.property) :
     θ.app ((moduleSetSheafFunctor B S hS Z).obj N) =
       θ.app ((Sheaf.moduleSheafFunctor (structureRingSheaf B S hS Z)).obj N) :=
   rfl
@@ -365,7 +369,7 @@ of the spellings are taken from the two variable-level bridges above, so that th
 this chain meet at syntactically identical terms and the kernel never has to carry a spelling
 identification underneath a composite in a sheaf category. -/
 theorem moduleSetSheafFunctor_map_modulePushforwardSquareComparison (w : i ≫ f = f' ≫ g)
-    (N : Modules.{u, u} B S hS X'.1 X'.2) :
+    (N : Modules.{u, u} B S hS X'.obj X'.property) :
     (moduleSetSheafFunctor B S hS Y).map
         ((modulePushforwardSquareComparison B S hS i f' f g w).app N) =
       ((smallEtaleDirectImageCompIso B S hS i f).hom ≫
@@ -419,7 +423,7 @@ theorem isIso_moduleSheafTauFace (h : U ⟶ V) (hh : IsEtale B S hS h.hom) :
 /-- **The mate of the τ-face is the identity 2-square**, at a module.  This is
 `AlgebraicGeometry.Space.mateEquiv_moduleSheafFunctor_modulePullbackIso` read on components. -/
 theorem mateEquiv_moduleSheafTauFace_app (h : U ⟶ V) (hh : IsEtale B S hS h.hom)
-    (M : Modules.{u, u} B S hS U.1 U.2) :
+    (M : Modules.{u, u} B S hS U.obj U.property) :
     (mateEquiv (modulePullbackAdjunction B S hS h)
         (smallEtaleSetRestrictionAdjunction B S hS h hh)
         (moduleSheafTauFace B S hS h hh)).app M =
@@ -468,14 +472,14 @@ theorem isIso_moduleSheafVerticalFace' (h : U ⟶ V) :
     ((moduleSetSheafFunctor B S hS U) ⋙ smallEtaleDirectImage B S hS h)))
 
 /-- The components of the vertical face. -/
-theorem moduleSheafVerticalFace_app (h : U ⟶ V) (M : Modules.{u, u} B S hS U.1 U.2) :
+theorem moduleSheafVerticalFace_app (h : U ⟶ V) (M : Modules.{u, u} B S hS U.obj U.property) :
     (moduleSheafVerticalFace B S hS h).app M =
       CategoryStruct.id ((modulePushforward B S hS h ⋙
         (moduleSetSheafFunctor B S hS V)).obj M) :=
   rfl
 
 /-- The components of the vertical face, in the other direction. -/
-theorem moduleSheafVerticalFace'_app (h : U ⟶ V) (M : Modules.{u, u} B S hS U.1 U.2) :
+theorem moduleSheafVerticalFace'_app (h : U ⟶ V) (M : Modules.{u, u} B S hS U.obj U.property) :
     (moduleSheafVerticalFace' B S hS h).app M =
       CategoryStruct.id (((moduleSetSheafFunctor B S hS U) ⋙
         smallEtaleDirectImage B S hS h).obj M) :=
@@ -501,7 +505,7 @@ theorem reflectsIsomorphisms_moduleSheafFunctor (Z : AlgebraicSpaces B S hS) :
 identities, the two mates of the τ-faces are identities by
 `AlgebraicGeometry.Space.mateEquiv_moduleSheafTauFace_app`, and what is left is the h-face. -/
 theorem cubeComponents_moduleSheafFunctor (w : i ≫ f = f' ≫ g) (hg : IsEtale B S hS g.hom)
-    (hi : IsEtale B S hS i.hom) (N : Modules.{u, u} B S hS X'.1 X'.2) :
+    (hi : IsEtale B S hS i.hom) (N : Modules.{u, u} B S hS X'.obj X'.property) :
     (moduleSheafVerticalFace B S hS f).app ((modulePushforward B S hS i).obj N) ≫
         (smallEtaleDirectImage B S hS f).map
           ((mateEquiv (modulePullbackAdjunction B S hS i)
@@ -584,8 +588,10 @@ what the kernel does not finish. -/
 private theorem cubeStage1 (hi : IsEtale B S hS i.hom)
     (hg : IsEtale B S hS g.hom) :
     type_of% (Stacks.CategoryTheory.isIso_mateEquiv_symm_of_app
-        (C := Modules.{u, u} B S hS X.1 X.2) (D := Modules.{u, u} B S hS X'.1 X'.2)
-        (E := Modules.{u, u} B S hS Y.1 Y.2) (F := Modules.{u, u} B S hS Y'.1 Y'.2)
+        (C := Modules.{u, u} B S hS X.obj X.property)
+            (D := Modules.{u, u} B S hS X'.obj X'.property)
+        (E := Modules.{u, u} B S hS Y.obj Y.property)
+            (F := Modules.{u, u} B S hS Y'.obj Y'.property)
         (ΦC := moduleSetSheafFunctor B S hS X) (ΦD := moduleSetSheafFunctor B S hS X')
         (ΦE := moduleSetSheafFunctor B S hS Y) (ΦF := moduleSetSheafFunctor B S hS Y')
         (G := modulePushforward B S hS f) (H := modulePushforward B S hS f')
@@ -594,8 +600,8 @@ private theorem cubeStage1 (hi : IsEtale B S hS i.hom)
         (smallEtaleSetRestrictionAdjunction B S hS i hi)
         (smallEtaleSetRestrictionAdjunction B S hS g hg)) :=
   Stacks.CategoryTheory.isIso_mateEquiv_symm_of_app
-    (C := Modules.{u, u} B S hS X.1 X.2) (D := Modules.{u, u} B S hS X'.1 X'.2)
-    (E := Modules.{u, u} B S hS Y.1 Y.2) (F := Modules.{u, u} B S hS Y'.1 Y'.2)
+    (C := Modules.{u, u} B S hS X.obj X.property) (D := Modules.{u, u} B S hS X'.obj X'.property)
+    (E := Modules.{u, u} B S hS Y.obj Y.property) (F := Modules.{u, u} B S hS Y'.obj Y'.property)
     (ΦC := moduleSetSheafFunctor B S hS X) (ΦD := moduleSetSheafFunctor B S hS X')
     (ΦE := moduleSetSheafFunctor B S hS Y) (ΦF := moduleSetSheafFunctor B S hS Y')
     (G := modulePushforward B S hS f) (H := modulePushforward B S hS f')
@@ -751,8 +757,6 @@ two global instances stated at module universe `max u v r w` capture instance se
 constraint. -/
 
 section HigherDegree
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 5000] CategoryTheory.IsGrothendieckAbelian.enoughInjectives
 

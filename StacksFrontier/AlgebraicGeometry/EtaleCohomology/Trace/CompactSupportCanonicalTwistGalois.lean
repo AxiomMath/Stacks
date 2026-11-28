@@ -58,7 +58,7 @@ namespace AlgebraicGeometry
 
 section Canonical
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
@@ -68,7 +68,7 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 �
 /-- **`ρ_N = M_N`**: the module of `ρ_N` is the coinvariants `M_N` of the restriction of `ρ` to
 the image `N` of `π₁(X_k̄, η̄)`, on the nose. -/
 def geometricNormalCoinvariantsEquiv (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
     letI := connectedSpace_of_isCurve B X f
@@ -82,11 +82,11 @@ def geometricNormalCoinvariantsEquiv (ρ : letI := connectedSpace_of_isCurve B X
 omit [Fintype Λ] [Smooth f] in
 /-- Under `ρ_N = M_N`, the action of `γ` on `ρ_N` is the residual Galois action of its image. -/
 theorem geometricNormalCoinvariantsEquiv_galois (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
     (w : letI := connectedSpace_of_isCurve B X f
       (geometricNormalCoinvariants B X f kbar Λ y ρ).obj.obj.obj.V) :
@@ -106,7 +106,7 @@ theorem geometricNormalCoinvariantsEquiv_galois (ρ : letI := connectedSpace_of_
 `AlgebraicGeometry.geometricCoinvariantsGaloisRepresentation`
 (`AlgebraicGeometry.geometricNormalCoinvariantsEquiv_galoisRepresentation`). -/
 def geometricNormalCoinvariantsGaloisRepresentation (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
     letI := connectedSpace_of_isCurve B X f
@@ -131,11 +131,11 @@ omit [Fintype Λ] [Smooth f] in
 /-- The residual action of the image of `γ` is the action of `γ`. -/
 theorem geometricNormalCoinvariantsGaloisRepresentation_mk
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (γ : letI := connectedSpace_of_isCurve B X f
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))
     (w : letI := connectedSpace_of_isCurve B X f
       (geometricNormalCoinvariants B X f kbar Λ y ρ).obj.obj.obj.V) :
@@ -154,7 +154,7 @@ omit [Smooth f] in
 theorem exists_geometricQuotientGaloisEquiv_mk_eq (σ : kbar ≃ₐ[k] kbar) :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f kbar
-    ∃ γ : EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+    ∃ γ : EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom),
       geometricQuotientGaloisEquiv B X f kbar y (QuotientGroup.mk γ) = σ := by
   obtain ⟨γ, hγ⟩ :=
@@ -166,12 +166,12 @@ omit [Fintype Λ] [Smooth f] in
 for an element of `π₁(X, η̄)/N`. -/
 theorem geometricNormalCoinvariantsEquiv_galoisRepresentation_quot
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (q : letI := connectedSpace_of_isCurve B X f
       letI := connectedSpace_fieldBaseChange f kbar
-      EtaleFundamentalGroup X.1 (y.map (fieldBaseChangeObjProj B X f kbar
+      EtaleFundamentalGroup X.obj (y.map (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom) ⧸
       (etaleFundamentalGroupMap (fieldBaseChangeObjProj B X f kbar
         (contains_fieldBaseChange_of_isCurve B X f kbar)).hom y).toMonoidHom.range)
@@ -193,7 +193,7 @@ omit [Fintype Λ] [Smooth f] in
 `AlgebraicGeometry.geometricCoinvariantsGaloisRepresentation` on `M_{π₁(X_k̄, η̄)}`.** -/
 theorem geometricNormalCoinvariantsEquiv_galoisRepresentation (σ : kbar ≃ₐ[k] kbar)
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (w : letI := connectedSpace_of_isCurve B X f
@@ -218,7 +218,7 @@ of `ρ` to the image `N` of `π₁(X_k̄, η̄)` on the nose
 (`AlgebraicGeometry.geometricNormalCoinvariantsEquiv`), and `M_N = M_{π₁(X_k̄, η̄)}`
 (`AlgebraicGeometry.geometricCoinvariantsRangeEquiv`). -/
 def compactSupportCanonicalTwistEquiv (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))) :
     letI := connectedSpace_of_isCurve B X f
@@ -236,7 +236,7 @@ def compactSupportCanonicalTwistEquiv (ρ : letI := connectedSpace_of_isCurve B 
 /-- `Ψ x` is the image under `AlgebraicGeometry.compactSupportTrivialTwistEquiv` of the image of
 `x` under `AlgebraicGeometry.compactSupportNormalCoinvariantsEquiv`. -/
 theorem compactSupportCanonicalTwistEquiv_apply (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (x : letI := connectedSpace_of_isCurve B X f
@@ -255,7 +255,7 @@ theorem compactSupportCanonicalTwistEquiv_apply (ρ : letI := connectedSpace_of_
 `Ξ_ζ` (`AlgebraicGeometry.compactSupportTrivialTrace`) of the image of `x` in
 `H²_c(X_k̄, ℱ_{ρ_N})`. -/
 theorem compactSupportCanonicalTwistEquiv_apply_ofMul (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     {ζ : kbar} (hζ : IsPrimitiveRoot ζ (Fintype.card Λ))
@@ -315,7 +315,7 @@ of `π₁(X_k̄)`, which changes `θ` by the action of `c` on `M_π`; so Galois 
 @[stacks 03VK]
 theorem compactSupportCanonicalTwistEquiv_galois (σ : kbar ≃ₐ[k] kbar)
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (x : letI := connectedSpace_of_isCurve B X f

@@ -149,7 +149,7 @@ private theorem relativeDimension_of_forall_topologicalKrullDimAt_eq
   apply equidimensional_and_topologicalKrullDim_of_localDim_eq k q (d := d)
   intro z
   let x := f.fiberι s z
-  have hfx : f x = s := by simpa [x] using (f.fiberHomeo s z).2
+  have hfx : f x = s := by simpa [x] using (f.fiberHomeo s z).property
   have hpre : f ⁻¹' {f x} = f ⁻¹' {s} := by rw [hfx]
   let e : f.fiber (f x) ≃ₜ f.fiber s :=
     (f.fiberHomeo (f x)).trans ((Homeomorph.setCongr hpre).trans (f.fiberHomeo s).symm)

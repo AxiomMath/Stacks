@@ -215,17 +215,17 @@ theorem isPullback_normalizationSchemeMap_of_flat
   -- The morphism back, from the universal property of the normalization of `X`.
   obtain ⟨u, hu, -⟩ := Scheme.existsUnique_lift_normalization hX
     (pullback.snd (Y.normalization hY) φ)
-    (fun η ↦ mem_genericPoints_pullbackSnd_normalization φ hY η.2)
+    (fun η ↦ mem_genericPoints_pullbackSnd_normalization φ hY η.property)
   -- One composite is the identity because only one morphism lifts `ν_X` through itself.
   have hunique := Scheme.existsUnique_lift_normalization hX (X.normalization hX)
-    (fun η ↦ Scheme.normalization_mem_genericPoints X hX η.2)
+    (fun η ↦ Scheme.normalization_mem_genericPoints X hX η.property)
   have hliftu : lift ≫ u = 𝟙 (X.normalizationScheme hX) :=
     hunique.unique (by rw [Category.assoc, hu, hliftdef, pullback.lift_snd])
       (Category.id_comp _)
   -- The other composite is the identity because only one morphism lifts the first projection.
   have huniqueY := Scheme.existsUnique_lift_normalization hY
     (pullback.fst (Y.normalization hY) φ ≫ Y.normalization hY)
-    (fun η ↦ mem_genericPoints_pullbackFst_normalization φ hY η.2)
+    (fun η ↦ mem_genericPoints_pullbackFst_normalization φ hY η.property)
   have hfst : u ≫ normalizationSchemeMap φ hX hY = pullback.fst (Y.normalization hY) φ :=
     huniqueY.unique
       (by rw [Category.assoc, hsq, ← Category.assoc, hu, pullback.condition]) rfl
@@ -287,7 +287,7 @@ theorem existsUnique_normalizationScheme_iso_pullback_of_smooth {X Y : Scheme.{u
   refine ⟨e, he, fun e' he' ↦ ?_⟩
   have : IsNormal (X.normalizationScheme hX) := Scheme.isNormal_normalizationScheme X hX
   have hunique := Scheme.existsUnique_lift_normalization hX (X.normalization hX)
-    (fun η ↦ Scheme.normalization_mem_genericPoints X hX η.2)
+    (fun η ↦ Scheme.normalization_mem_genericPoints X hX η.property)
   have heinv : e.inv ≫ X.normalization hX = pullback.fst φ (Y.normalization hY) := by
     rw [← he, Iso.inv_hom_id_assoc]
   have hid : e'.hom ≫ e.inv = 𝟙 _ :=

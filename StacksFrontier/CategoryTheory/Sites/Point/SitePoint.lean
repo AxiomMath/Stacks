@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Adjunction.Restrict
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers
@@ -153,9 +154,9 @@ lemma exists_pullback_of_mem {U : C} {S : Sieve U} (hS : S ∈ J U)
       p.fiber.map (Limits.pullback.fst _ _) z = y₁ ∧
         p.fiber.map (Limits.pullback.snd _ _) z = y₂ := by
   let I : Type w := Σ Y : C, {f : Y ⟶ U // S f}
-  have hI : Sieve.ofArrows (fun i : I => i.1) (fun i => i.2.1) ∈ J U :=
+  have hI : Sieve.ofArrows (fun i : I => i.1) (fun i => i.2.val) ∈ J U :=
     J.superset_covering (fun Y f hf => Sieve.ofArrows_mk _ _ (⟨Y, f, hf⟩ : I)) hS
-  exact p.exists_pullback (fun i : I => i.2.1) hI f₂ ⟨Y₁, f₁, hf₁⟩ y₁ y₂ h
+  exact p.exists_pullback (fun i : I => i.2.val) hI f₂ ⟨Y₁, f₁, hf₁⟩ y₁ y₂ h
 
 /-- **Stacks 00Y7**, the sheaf property: for a point `p = u` and a set `E`, the presheaf
 `u^p E : U ↦ Map(u(U), E)` is a sheaf. -/
@@ -210,9 +211,9 @@ instance preservesFiniteLimits_presheafStalk :
   exact preservesFiniteLimits_of_natIso p.presheafStalkIso
 
 /-- The value of `thetaInv` on the class of `a : V ⟶ U` at the neighbourhood `(V, y)`. -/
-lemma thetaInv_ι (U : C) (j : p.fiber.Elementsᵒᵖ) (a : j.unop.1 ⟶ U) :
+lemma thetaInv_ι (U : C) (j : p.fiber.Elementsᵒᵖ) (a : j.unop.obj ⟶ U) :
     thetaInv p.fiber U (colimit.ι ((Functor.Elements.π p.fiber).op ⋙ yoneda.obj U) j a) =
-      p.fiber.map a j.unop.2 := by
+      p.fiber.map a j.unop.val := by
   unfold thetaInv
   rw [colimit.ι_desc_apply, thetaInvCocone_ι_app_apply]
 
@@ -226,50 +227,50 @@ theorem isCofiltered_elements : IsCofiltered p.fiber.Elements := by
       nonempty := ?_ }
   · -- The stalk of `h_U × h_V` is `u(U) × u(V)`.
     have hl := isLimitOfHasBinaryProductOfPreservesLimit (presheafStalk p.fiber)
-      (yoneda.obj a.1) (yoneda.obj b.1)
+      (yoneda.obj a.obj) (yoneda.obj b.obj)
     obtain ⟨l, hl₁, hl₂⟩ := BinaryFan.IsLimit.lift' hl
-      (↾fun _ : PUnit.{w + 1} => theta p.fiber a.1 a.2)
-      (↾fun _ : PUnit.{w + 1} => theta p.fiber b.1 b.2)
+      (↾fun _ : PUnit.{w + 1} => theta p.fiber a.obj a.val)
+      (↾fun _ : PUnit.{w + 1} => theta p.fiber b.obj b.val)
     obtain ⟨j, z, hz⟩ := Types.jointly_surjective'
-      (F := (Functor.Elements.π p.fiber).op ⋙ (yoneda.obj a.1 ⨯ yoneda.obj b.1)) (l PUnit.unit)
-    have e₁ : (presheafStalk p.fiber).map prod.fst (l PUnit.unit) = theta p.fiber a.1 a.2 :=
+      (F := (Functor.Elements.π p.fiber).op ⋙ (yoneda.obj a.obj ⨯ yoneda.obj b.obj)) (l PUnit.unit)
+    have e₁ : (presheafStalk p.fiber).map prod.fst (l PUnit.unit) = theta p.fiber a.obj a.val :=
       ConcreteCategory.congr_hom hl₁ PUnit.unit
-    have e₂ : (presheafStalk p.fiber).map prod.snd (l PUnit.unit) = theta p.fiber b.1 b.2 :=
+    have e₂ : (presheafStalk p.fiber).map prod.snd (l PUnit.unit) = theta p.fiber b.obj b.val :=
       ConcreteCategory.congr_hom hl₂ PUnit.unit
     rw [← hz, presheafStalk_map_ι_apply] at e₁ e₂
-    have h₁ := congrArg (thetaInv p.fiber a.1) e₁
-    have h₂ := congrArg (thetaInv p.fiber b.1) e₂
+    have h₁ := congrArg (thetaInv p.fiber a.obj) e₁
+    have h₂ := congrArg (thetaInv p.fiber b.obj) e₂
     rw [thetaInv_ι, thetaInv_theta] at h₁ h₂
     exact ⟨j.unop, ⟨_, h₁⟩, ⟨_, h₂⟩, True.intro⟩
   · -- The stalk of the equalizer of `h_α, h_β : h_V ⇉ h_U`.
     have hl := isLimitOfHasEqualizerOfPreservesLimit (presheafStalk p.fiber)
-      (yoneda.map α.1) (yoneda.map β.1)
-    have hk : ∀ γ : b ⟶ a, (presheafStalk p.fiber).map (yoneda.map γ.1)
-        (theta p.fiber b.1 b.2) = theta p.fiber a.1 a.2 := by
+      (yoneda.map α.hom) (yoneda.map β.hom)
+    have hk : ∀ γ : b ⟶ a, (presheafStalk p.fiber).map (yoneda.map γ.hom)
+        (theta p.fiber b.obj b.val) = theta p.fiber a.obj a.val := by
       intro γ
-      rw [← theta_thetaInv p.fiber a.1 ((presheafStalk p.fiber).map _ _)]
+      rw [← theta_thetaInv p.fiber a.obj ((presheafStalk p.fiber).map _ _)]
       congr 1
       unfold theta stalkMk
       rw [presheafStalk_map_ι_apply, thetaInv_ι]
       simp
     obtain ⟨l, hl'⟩ := Fork.IsLimit.lift' hl
-      (↾fun _ : PUnit.{w + 1} => theta p.fiber b.1 b.2) (by
+      (↾fun _ : PUnit.{w + 1} => theta p.fiber b.obj b.val) (by
         ext ⟨⟩
         exact (hk α).trans (hk β).symm)
     obtain ⟨j, z, hz⟩ := Types.jointly_surjective'
-      (F := (Functor.Elements.π p.fiber).op ⋙ equalizer (yoneda.map α.1) (yoneda.map β.1))
+      (F := (Functor.Elements.π p.fiber).op ⋙ equalizer (yoneda.map α.hom) (yoneda.map β.hom))
       (l PUnit.unit)
-    have e : (presheafStalk p.fiber).map (equalizer.ι (yoneda.map α.1) (yoneda.map β.1))
-        (l PUnit.unit) = theta p.fiber b.1 b.2 :=
+    have e : (presheafStalk p.fiber).map (equalizer.ι (yoneda.map α.hom) (yoneda.map β.hom))
+        (l PUnit.unit) = theta p.fiber b.obj b.val :=
       ConcreteCategory.congr_hom hl' PUnit.unit
     rw [← hz, presheafStalk_map_ι_apply] at e
-    have h := congrArg (thetaInv p.fiber b.1) e
+    have h := congrArg (thetaInv p.fiber b.obj) e
     rw [thetaInv_ι, thetaInv_theta] at h
     refine ⟨j.unop, ⟨_, h⟩, ?_⟩
     apply Functor.Elements.hom_ext
     have := ConcreteCategory.congr_hom
-      (NatTrans.congr_app (equalizer.condition (yoneda.map α.1) (yoneda.map β.1))
-        (op j.unop.1)) z
+      (NatTrans.congr_app (equalizer.condition (yoneda.map α.hom) (yoneda.map β.hom))
+        (op j.unop.obj)) z
     simpa using this
   · -- The stalk of the terminal presheaf is a point.
     have ht : IsTerminal ((presheafStalk p.fiber).obj (⊤_ (Cᵒᵖ ⥤ Type w))) :=

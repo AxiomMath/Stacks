@@ -140,9 +140,9 @@ theorem isLimitPreserving_comp
     IsLimitPreserving.{u, v, w, uX, vX} B S hS (p ≫ q) := by
   dsimp [IsLimitPreserving] at hp hq ⊢
   intro I hI hIc D c hc
-  let : 𝒳.val.p.IsFibered := 𝒳.2.isFibered
-  let : 𝒴.val.p.IsFibered := 𝒴.2.isFibered
-  let : 𝒵.val.p.IsFibered := 𝒵.2.isFibered
+  let : 𝒳.val.p.IsFibered := 𝒳.property.isFibered
+  let : 𝒴.val.p.IsFibered := 𝒴.property.isFibered
+  let : 𝒵.val.p.IsFibered := 𝒵.property.isFibered
   rcases hp I D c hc with ⟨Tp, Hp, ηp, hTp, hHp, hηp, hFp⟩
   rcases hq I D c hc with ⟨Tq, Hq, ηq, hTq, hHq, hηq, hFq⟩
   let E := D ⋙ BigAffineFppf.inclusion B S hS

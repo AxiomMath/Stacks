@@ -99,7 +99,7 @@ universe u
 namespace Stacks.AlgebraicGeometry.IrreducibleSupportDevissage
 
 attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalkFunctor
-attribute [local implicit_reducible] TopCat.Sheaf AlgebraicGeometry.Scheme.Modules
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.instCategory
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.pushforward
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.presheaf

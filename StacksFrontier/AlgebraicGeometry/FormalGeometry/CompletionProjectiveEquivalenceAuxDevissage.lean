@@ -251,7 +251,7 @@ public theorem exists_isZero_Hgroup_piece_tensorPowModule_of_devissage
     (A : Type u) [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of A)) [IsProper f] (L : X.Modules) [IsInvertibleModule X L]
     {P : SheafOfModules.GradedAlgebra.{u, u} X.ringCatSheaf}
-    (hP : ∀ (U : X.affineOpens) (m : ℤ), Module.Finite Γ(X, U.1) Γ(algPiece P m, U.1))
+    (hP : ∀ (U : X.affineOpens) (m : ℤ), Module.Finite Γ(X, U.val) Γ(algPiece P m, U.val))
     (hdev : ∀ M : SheafOfModules.GradedModule P,
       (∀ n : ℤ, (M.piece n).IsQuasicoherent) → IsFiniteTypeOnAffine M → ∀ p : ℕ, 0 < p →
       ∃ (R : SheafOfModules.GradedModule P) (S : ℤ → ShortComplex X.Modules),

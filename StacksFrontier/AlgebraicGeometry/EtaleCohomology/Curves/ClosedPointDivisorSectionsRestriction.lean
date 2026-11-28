@@ -31,6 +31,10 @@ restriction `D(T) → D(W)` is surjective.
   `D` along such a morphism with qcqs source is surjective.
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -161,7 +165,7 @@ theorem surjective_closedPointDivisorSheaf_map (X : Scheme.{u}) {W T : X.Etale} 
       ((closedPointDivisorSheaf.{u, v} X).obj.map f.op).hom.range := by
     rw [AddSubgroup.closure_le]
     rintro _ ⟨_, ⟨x, rfl⟩, t, rfl⟩
-    obtain ⟨t', rfl⟩ := surjective_integerSkyscraper_map.{v} X x.1 f hW t
+    obtain ⟨t', rfl⟩ := surjective_integerSkyscraper_map.{v} X x.val f hW t
     exact ⟨(closedPointDivisorSheaf.ι.{u, v} X x).hom.app (op T) t',
       (NatTrans.naturality_apply (closedPointDivisorSheaf.ι.{u, v} X x).hom f.op t').symm⟩
   exact hle (mem_closure_closedPointDivisorSheaf_sections.{v} X W s)

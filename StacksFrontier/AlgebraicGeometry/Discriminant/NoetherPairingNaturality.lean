@@ -285,7 +285,7 @@ lemma diagonalAnnihilatorBaseChange_tmul_eq (A : Type u) (B' : Type v) (B : Type
     diagonalAnnihilatorBaseChange A B' B (b ⊗ₜ[B'] j) =
       (b ⊗ₜ[A] (1 : B)) *
         Algebra.TensorProduct.map (IsScalarTower.toAlgHom A B' B)
-          (IsScalarTower.toAlgHom A B' B) j.1 := by
+          (IsScalarTower.toAlgHom A B' B) j.val := by
   simp [diagonalAnnihilatorBaseChange, LinearMap.toSpanSingleton_apply, Algebra.smul_def]
 
 /-- The action of the target on its enveloping algebra is multiplication by a pure tensor. -/
@@ -363,26 +363,26 @@ private theorem noetherPairing_conductor_smul
       exact ⟨z, rfl⟩)
   have hsurj : Function.Surjective ψJ := by
     intro j₀
-    obtain ⟨z, hz⟩ : j₀.1 ∈ LinearMap.range ψ := by
+    obtain ⟨z, hz⟩ : j₀.val ∈ LinearMap.range ψ := by
       rw [hRange]
-      exact j₀.2
+      exact j₀.property
     exact ⟨z, Subtype.ext hz⟩
   obtain ⟨w, rfl⟩ := hsurj j
   induction w using TensorProduct.inductionOn with
   | add w₁ w₂ h₁ h₂ => rw [map_add, smul_add, map_add, map_add, h₁, h₂]
   | tmul y j' =>
-      have hζ : (r g ⊗ₜ[A] (1 : H.middle)) * Algebra.TensorProduct.map r r j'.1 ∈
+      have hζ : (r g ⊗ₜ[A] (1 : H.middle)) * Algebra.TensorProduct.map r r j'.val ∈
           diagonalAnnihilator A H.middle :=
-        mul_map_mem_diagonalAnnihilator r g hg j'.2
-      have hbase : (algebraMap F.middle B g • ψJ (y ⊗ₜ[F.middle] j')).1 =
+        mul_map_mem_diagonalAnnihilator r g hg j'.property
+      have hbase : (algebraMap F.middle B g • ψJ (y ⊗ₜ[F.middle] j')).val =
           (algebraMap F.middle B g ⊗ₜ[A] (1 : B)) * ((y ⊗ₜ[A] (1 : B)) *
             Algebra.TensorProduct.map (IsScalarTower.toAlgHom A F.middle B)
-              (IsScalarTower.toAlgHom A F.middle B) j'.1) := by
+              (IsScalarTower.toAlgHom A F.middle B) j'.val) := by
         change algebraMap F.middle B g • (ψ (y ⊗ₜ[F.middle] j')) = _
         rw [show ψ (y ⊗ₜ[F.middle] j') = diagonalAnnihilatorBaseChange A F.middle B
           (y ⊗ₜ[F.middle] j') from rfl, diagonalAnnihilatorBaseChange_tmul_eq,
           smul_eq_tmul_one_mul]
-      have hjF : (algebraMap F.middle B g • ψJ (y ⊗ₜ[F.middle] j')).1 =
+      have hjF : (algebraMap F.middle B g • ψJ (y ⊗ₜ[F.middle] j')).val =
           diagonalAnnihilatorBaseChange A F.middle B
             ((algebraMap F.middle B g * y) ⊗ₜ[F.middle] j') := by
         rw [hbase, diagonalAnnihilatorBaseChange_tmul_eq,
@@ -390,14 +390,14 @@ private theorem noetherPairing_conductor_smul
             (algebraMap F.middle B g ⊗ₜ[A] (1 : B)) * (y ⊗ₜ[A] (1 : B)) by
               rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]]
         ring
-      have hjH : (algebraMap F.middle B g • ψJ (y ⊗ₜ[F.middle] j')).1 =
+      have hjH : (algebraMap F.middle B g • ψJ (y ⊗ₜ[F.middle] j')).val =
           diagonalAnnihilatorBaseChange A H.middle B
             (y ⊗ₜ[H.middle] (⟨_, hζ⟩ : ↑(diagonalAnnihilator A H.middle))) := by
         rw [hbase, diagonalAnnihilatorBaseChange_tmul_eq]
         change _ = (y ⊗ₜ[A] (1 : B)) *
           Algebra.TensorProduct.map (IsScalarTower.toAlgHom A H.middle B)
             (IsScalarTower.toAlgHom A H.middle B)
-            ((r g ⊗ₜ[A] (1 : H.middle)) * Algebra.TensorProduct.map r r j'.1)
+            ((r g ⊗ₜ[A] (1 : H.middle)) * Algebra.TensorProduct.map r r j'.val)
         rw [map_mul, Algebra.TensorProduct.map_tmul, map_one, hmapcomp,
           show (IsScalarTower.toAlgHom A H.middle B) (r g) =
             algebraMap F.middle B g from hr g]
@@ -405,9 +405,9 @@ private theorem noetherPairing_conductor_smul
       rw [noetherPairing_apply_of_eq_baseChange H φ b y ⟨_, hζ⟩ _ hjH,
         noetherPairing_apply_of_eq_baseChange F (φ.comp r.toLinearMap) b
           (algebraMap F.middle B g * y) j' _ hjF,
-        show (⟨_, hζ⟩ : ↑(diagonalAnnihilator A H.middle)).1 =
-          (r g ⊗ₜ[A] (1 : H.middle)) * Algebra.TensorProduct.map r r j'.1 from rfl,
-        algebraMap_tensorContract_mul_map r hr φ g j'.2]
+        show (⟨_, hζ⟩ : ↑(diagonalAnnihilator A H.middle)).val =
+          (r g ⊗ₜ[A] (1 : H.middle)) * Algebra.TensorProduct.map r r j'.val from rfl,
+        algebraMap_tensorContract_mul_map r hr φ g j'.property]
       ring
 
 /-- The pairing of a refinement of the intermediate algebra agrees with the pairing of the

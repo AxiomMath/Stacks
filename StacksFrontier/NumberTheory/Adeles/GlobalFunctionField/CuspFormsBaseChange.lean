@@ -76,7 +76,7 @@ public theorem sum_transversal_eq {G : Type*} [AddCommGroup G] {M : Type*} [AddC
   let e : (s'.filter fun a => π a = z) → N' ⧸ N.addSubgroupOf N' := fun a =>
     QuotientAddGroup.mk ⟨(a : G) - z, by
       have h1 := hπ a
-      rw [(Finset.mem_filter.1 a.2).2] at h1
+      rw [(Finset.mem_filter.1 a.property).2] at h1
       exact h1⟩
   have he : Function.Bijective e := by
     refine ⟨fun a b hab => ?_, fun q => ?_⟩
@@ -88,14 +88,14 @@ public theorem sum_transversal_eq {G : Type*} [AddCommGroup G] {M : Type*} [AddC
         convert this using 1; abel
       obtain ⟨z', -, huniq⟩ := hs' a
       apply Subtype.ext
-      rw [huniq a ⟨(Finset.mem_filter.1 a.2).1, by simp⟩,
-        huniq b ⟨(Finset.mem_filter.1 b.2).1, hab'⟩]
+      rw [huniq a ⟨(Finset.mem_filter.1 a.property).1, by simp⟩,
+        huniq b ⟨(Finset.mem_filter.1 b.property).1, hab'⟩]
     · obtain ⟨n, rfl⟩ := QuotientAddGroup.mk_surjective q
       obtain ⟨z', ⟨hzs', hz'⟩, -⟩ := hs' (z + n)
       have hz'N' : z' - z ∈ N' := by
         have : z' - z = (n : G) - (z + n - z') := by abel
         rw [this]
-        exact N'.sub_mem n.2 (hNN' hz')
+        exact N'.sub_mem n.property (hNN' hz')
       refine ⟨⟨z', Finset.mem_filter.2 ⟨hzs', hπeq z' z hz hz'N'⟩⟩, ?_⟩
       apply QuotientAddGroup.eq.2
       rw [AddSubgroup.mem_addSubgroupOf]
@@ -382,7 +382,7 @@ variable (K F Λ) in
 `φ` and `ψ`, when `ψ_v` is the image of `φ_v`. -/
 public def cuspFormsMapWithChar (hψ : ∀ v, algebraMap F Λ (φ v) = ψ v) :
     cuspFormsWithChar K F φ →ₗ[F] cuspFormsWithChar K Λ ψ where
-  toFun f := ⟨mapCoeffs (algebraMap F Λ) f, mapCoeffs_mem_cuspFormsWithChar hψ f.2⟩
+  toFun f := ⟨mapCoeffs (algebraMap F Λ) f, mapCoeffs_mem_cuspFormsWithChar hψ f.property⟩
   map_add' f g := Subtype.ext (funext fun x => by simp [Stacks.Adeles.mapCoeffs])
   map_smul' c f := Subtype.ext (funext fun x => by
     simp [Stacks.Adeles.mapCoeffs, Algebra.smul_def])
@@ -469,7 +469,7 @@ variable (K) in
 /-- The `F`-linear map `C(F) → C(Λ)`, `f ↦ ι ∘ f`. -/
 public def cuspFormsMap : cuspFormsCentralChar K F →ₗ[F] cuspFormsCentralChar K Λ where
   toFun f :=
-    ⟨mapCoeffs (algebraMap F Λ) f, mapCoeffs_mem_cuspFormsCentralChar (F := F) (Λ := Λ) f.2⟩
+    ⟨mapCoeffs (algebraMap F Λ) f, mapCoeffs_mem_cuspFormsCentralChar (F := F) (Λ := Λ) f.property⟩
   map_add' f g := Subtype.ext (funext fun x => by simp [Stacks.Adeles.mapCoeffs])
   map_smul' c f := Subtype.ext (funext fun x => by
     simp [Stacks.Adeles.mapCoeffs, Algebra.smul_def])

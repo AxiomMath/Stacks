@@ -87,15 +87,16 @@ The second vertex `L_{C/A}` of the displayed triangle, as an object of `D(C)`. -
 noncomputable abbrev fundamentalVertex₂ : DerivedCategory (ModuleCat.{max u v} C) :=
   cotangentComplexDerived.{u, v, wC} A (CommAlgCat.of A C)
 
-set_option linter.checkUnivs false in
 /-- **Stacks Project, Tag 08QS.**
 
 The third vertex `L_{C/B}` of the displayed triangle, as an object of `D(C)`. -/
 @[stacks 08QS "the third vertex of the displayed triangle, `L_{C/B}`, the target of the second \
   displayed morphism `CommAlgCat.fundamentalMor₂` and the source of the third, \
   `CommAlgCat.productFundamentalMor₃`, which lands in `(L_{B/A} ⊗^𝐋_B C)[1]`"]
-noncomputable abbrev fundamentalVertex₃ : DerivedCategory (ModuleCat.{max u v} C) :=
-  cotangentComplexDerived.{max u v, max u v, wC} B (CommAlgCat.of B C)
+noncomputable abbrev fundamentalVertex₃ (B : Type u) [CommRing B] (C : Type u) [CommRing C]
+    [Algebra B C] [HasDerivedCategory.{wC} (ModuleCat.{u} C)] :
+    DerivedCategory (ModuleCat.{u} C) :=
+  cotangentComplexDerived.{u, u, wC} B (CommAlgCat.of B C)
 
 end Display
 

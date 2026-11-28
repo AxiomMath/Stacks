@@ -167,7 +167,7 @@ theorem exists_smoothLocus_point_of_nodal {R' : Type u} [CommRing R'] [IsLocalRi
       (IsPullback.of_hasPullback q ((Spec (.of R')).fromSpecResidueField s)) (Or.inl ‹Flat q›)
   have hrange : Set.range τ ⊆ (q.smoothLocus : Set Y) := by
     rintro _ ⟨z, rfl⟩
-    have h1 : V.ι (σ₁ z) ∈ f'.smoothLocus := hV (σ₁ z).2
+    have h1 : V.ι (σ₁ z) ∈ f'.smoothLocus := hV (σ₁ z).property
     rwa [hloc] at h1
   refine ⟨q.smoothLocus, smooth_smoothLocus_ι_comp q,
     IsOpenImmersion.lift q.smoothLocus.ι τ (by rwa [Scheme.Opens.range_ι]), ?_⟩

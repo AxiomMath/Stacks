@@ -135,7 +135,7 @@ theorem C1573.exists_centreGens_of_map_eq_span {A : Type u} [CommRing A] (θ : R
   have htmem : t ∈ (centre ρ I g).map θ := h ▸ Ideal.mem_span_singleton_self t
   rw [centre, Ideal.map_span] at htmem
   obtain ⟨k, f, y', hsum⟩ := Submodule.mem_span_set'.1 htmem
-  choose y hyG hy using fun i => (y' i).2
+  choose y hyG hy using fun i => (y' i).property
   have hdiv : ∀ i, ∃ d, θ (y i) = t * d := by
     intro i
     have hmem : θ (y i) ∈ (centre ρ I g).map θ :=
@@ -146,7 +146,7 @@ theorem C1573.exists_centreGens_of_map_eq_span {A : Type u} [CommRing A] (θ : R
   choose d hd using hdiv
   refine ⟨k, y, d, hyG, hd, ?_⟩
   have hone : ∑ i, f i * d i = 1 := by
-    apply ht.1
+    apply ht.left
     change t * _ = t * 1
     rw [mul_one, Finset.mul_sum]
     conv_rhs => rw [← hsum]
@@ -289,7 +289,7 @@ theorem C1573.map_centre :
     intro l r' ⟨a', ha', hr'⟩
     rw [← map_denom hbc, Ideal.map, Submodule.mem_span_set'] at ha'
     obtain ⟨k, c, a, ha⟩ := ha'
-    choose a₀ ha₀ hcoe using fun i => (a i).2
+    choose a₀ ha₀ hcoe using fun i => (a i).property
     choose b hb using fun i => (denom_le (algebraMap R K) I g (ha₀ i)).2 l
     have hbmem : ∀ i, b i ∈ coordIdeal (algebraMap R K) I g l := fun i => ⟨a₀ i, ha₀ i, hb i⟩
     have hker : r' - ∑ i, c i * algebraMap R R' (b i) ∈ RingHom.ker (algebraMap R' K') := by

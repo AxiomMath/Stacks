@@ -558,7 +558,7 @@ theorem sigma_ι_comp_abelianComponentBarIsoCoproduct_inv {n m : SimplexCategory
     rfl
   rw [h]
   simp only [Iso.symm_inv, Category.assoc, Sigma.ι_mapIso_inv_assoc,
-    PreservesCoproduct.inv_hom, ι_comp_sigmaComparison_assoc, ← Functor.map_comp_assoc]
+    PreservesCoproduct.iso_inv, ι_comp_sigmaComparison_assoc, ← Functor.map_comp_assoc]
   rw [← componentPresheafSummand_eq, map_componentPresheafSummand_comp_compatibility]
 
 /-- The `φ`-labelled summand inclusion of the degree-`m` decomposition is the sheafified

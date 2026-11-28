@@ -171,7 +171,7 @@ def isLimitPreimageCone [Nonempty J] (hσ : ∀ j, cg.π.app j ≫ τ.app j = σ
     intro A x hx
     obtain ⟨y, rfl⟩ := hx
     have h1 := ConcreteCategory.congr_hom (congr_app hα A) y
-    have h2 := ((s.π.app j₀).app A y).2
+    have h2 := ((s.π.app j₀).app A y).property
     simp only [preimage_obj, Set.mem_preimage] at h2 ⊢
     simp only [NatTrans.comp_app, types_comp_apply] at h1
     rw [← hσ j₀]
@@ -236,19 +236,19 @@ private theorem exists_isQuasiCompactSpace_lift_of_range_subset
     (fun x ↦ Set.range (pointsMap B S hS (V x).toFunctor (V x).ι))
     fun x hx ↦ (isOpen_range_pointsMap_of_isOpenImmersion B S hS (V x).ι
       (hV x hx).1.2).mem_nhds (hV x hx).2.2
-  let P := ⋃ x : {z // z ∈ σ}, Set.range (pointsMap B S hS (V x.1).toFunctor (V x.1).ι)
+  let P := ⋃ x : {z // z ∈ σ}, Set.range (pointsMap B S hS (V x.val).toFunctor (V x.val).ι)
   have hPopen : IsOpen P := isOpen_iUnion fun x ↦ isOpen_range_pointsMap_of_isOpenImmersion
-    B S hS _ (hV x.1 (hσR x.1 x.2)).1.2
+    B S hS _ (hV x.val (hσR x.val x.property)).1.2
   have hPcpt : IsCompact P := by
     refine isCompact_iUnion fun x ↦ ?_
-    have hc : CompactSpace (points B S hS (V x.1).toFunctor) :=
+    have hc : CompactSpace (points B S hS (V x.val).toFunctor) :=
       (isQuasiCompactSpace_iff_compactSpace_points B S hS _
-        (hV x.1 (hσR x.1 x.2)).1.1).mp (hV x.1 (hσR x.1 x.2)).2.1
+        (hV x.val (hσR x.val x.property)).1.1).mp (hV x.val (hσR x.val x.property)).2.1
     exact isCompact_range (continuous_pointsMap B S hS _)
   have hRP : Set.range (pointsMap B S hS Y g) ⊆ P := by
     refine le_trans hσcover (Set.iUnion₂_subset fun x hx ↦ ?_)
     exact Set.subset_iUnion
-      (fun z : {w // w ∈ σ} ↦ Set.range (pointsMap B S hS (V z.1).toFunctor (V z.1).ι)) ⟨x, hx⟩
+      (fun z : {w // w ∈ σ} ↦ Set.range (pointsMap B S hS (V z.val).toFunctor (V z.val).ι)) ⟨x, hx⟩
   have hU : IsOpenSubspace B S hS (openSubspaceOfPoints B S hS X P) :=
     isOpenSubspace_openSubspaceOfPoints B S hS hX _ hPopen
   have hUrange := range_pointsMap_ι_openSubspaceOfPoints B S hS (F := X) P
@@ -256,7 +256,8 @@ private theorem exists_isQuasiCompactSpace_lift_of_range_subset
     isQuasiCompactSpace_of_isCompact_range B S hS hX hU (by rw [hUrange]; exact hPcpt)
   obtain ⟨h, hhι⟩ := (factorsThrough_openSubspace_iff_points B S hS hX hY _ hU g).2
     (by rw [hUrange]; exact hRP)
-  exact ⟨_, h, hU, hUqc, by rw [hUrange]; exact Set.iUnion_subset fun x ↦ hVsub x.1 (hσR x.1 x.2),
+  exact ⟨_, h, hU, hUqc,
+      by rw [hUrange]; exact Set.iUnion_subset fun x ↦ hVsub x.val (hσR x.val x.property),
     hhι⟩
 
 /-- A closed immersion into an open subspace is a closed immersion into a quasi-compact open
@@ -347,8 +348,8 @@ lemma restrictedPointsIso_naturality
 private lemma mk_globalSections_lt
     (B : BigFppfSite.{u}) {T : Scheme.{u}} (hT : B.Contains T) :
     Cardinal.mk Γ(T, ⊤) < B.cutoff := by
-  let r : Γ(T, ⊤) → ∀ U : T.affineOpens, Γ(T, U.1) :=
-    fun x U => T.presheaf.map (homOfLE (show U.1 ≤ ⊤ from le_top)).op x
+  let r : Γ(T, ⊤) → ∀ U : T.affineOpens, Γ(T, U.val) :=
+    fun x U => T.presheaf.map (homOfLE (show U.val ≤ ⊤ from le_top)).op x
   have hr : Function.Injective r := by
     intro x y h
     apply T.IsSheaf.section_ext
@@ -359,7 +360,7 @@ private lemma mk_globalSections_lt
   have hcard : Cardinal.mk Γ(T, ⊤) ≤ T.size ^ T.size := by
     apply (Cardinal.mk_le_of_injective hr).trans
     calc
-      Cardinal.mk (∀ U : T.affineOpens, Γ(T, U.1)) ≤
+      Cardinal.mk (∀ U : T.affineOpens, Γ(T, U.val)) ≤
           T.size ^ Cardinal.mk T.affineOpens := by
         rw [Cardinal.mk_pi, ← Cardinal.prod_const' T.affineOpens]
         exact Cardinal.prod_le_prod _ _ (fun U => T.mk_sections_le_size U)

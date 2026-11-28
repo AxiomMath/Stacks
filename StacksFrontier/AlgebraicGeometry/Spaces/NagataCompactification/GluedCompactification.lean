@@ -112,8 +112,8 @@ quasi-compact and quasi-separated, `p : U ⟶ Y` separated and of finite type, a
 fraction field `K`, extends after a dominating extension to `Spec A ⟶ W₁` or to `Spec A ⟶ W₂` over
 `σ`, then `U` has a compactification over `Y`. -/
 theorem hasCompactification_of_forall_exists_lift (hZ : B.Contains (⊤_ Scheme.{u}))
-    {Y U W₁ W₂ : AlgebraicSpaces B S hS} (hYqc : IsQuasiCompactSpace B S hS Y.1)
-    (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1) {p : U.1 ⟶ Y.1}
+    {Y U W₁ W₂ : AlgebraicSpaces B S hS} (hYqc : IsQuasiCompactSpace B S hS Y.obj)
+    (hYqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) {p : U.obj ⟶ Y.obj}
     (hpft : IsFiniteType B S hS p) (a₁ : U ⟶ W₁) (a₂ : U ⟶ W₂)
     (ha₁ : IsOpenImmersion B S hS a₁.hom) (ha₂ : IsOpenImmersion B S hS a₂.hom)
     (g₁ : W₁ ⟶ Y) (g₂ : W₂ ⟶ Y) (hg₁sep : IsSeparated B S hS g₁.hom)
@@ -121,14 +121,14 @@ theorem hasCompactification_of_forall_exists_lift (hZ : B.Contains (⊤_ Scheme.
     (hg₂ft : IsFiniteType B S hS g₂.hom) (hp₁ : a₁.hom ≫ g₁.hom = p) (hp₂ : a₂.hom ≫ g₂.hom = p)
     (hval : ∀ {X₀ Y₀ : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {f₀ : X₀ ⟶ Y₀} (q : ValuativeSquare f₀)
       (γ : yoneda.obj (siteObject B S hS q.field_mem
-        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U.1)
-      (σ : yoneda.obj (siteObject B S hS q.ring_mem q.base) ⟶ Y.1),
+        (Spec.map (CommRingCat.ofHom (algebraMap q.R q.K)) ≫ q.base)) ⟶ U.obj)
+      (σ : yoneda.obj (siteObject B S hS q.ring_mem q.base) ⟶ Y.obj),
       γ ≫ p = yoneda.map q.fracHom ≫ σ →
       ∃ e : q.DominatingExtension,
-        (∃ h : yoneda.obj (siteObject B S hS e.square.ring_mem e.square.base) ⟶ W₁.1,
+        (∃ h : yoneda.obj (siteObject B S hS e.square.ring_mem e.square.base) ⟶ W₁.obj,
           yoneda.map e.square.fracHom ≫ h = yoneda.map e.genericOver ≫ γ ≫ a₁.hom ∧
             h ≫ g₁.hom = yoneda.map e.specialOver ≫ σ) ∨
-        (∃ h : yoneda.obj (siteObject B S hS e.square.ring_mem e.square.base) ⟶ W₂.1,
+        (∃ h : yoneda.obj (siteObject B S hS e.square.ring_mem e.square.base) ⟶ W₂.obj,
           yoneda.map e.square.fracHom ≫ h = yoneda.map e.genericOver ≫ γ ≫ a₂.hom ∧
             h ≫ g₂.hom = yoneda.map e.specialOver ≫ σ)) :
     HasCompactification B S hS p := by
@@ -155,26 +155,27 @@ theorem hasCompactification_of_forall_exists_lift (hZ : B.Contains (⊤_ Scheme.
   have hug : u ≫ g.hom = p := by rw [hudef, Category.assoc, hig₁', reassoc_of% hub₁', hp₁]
   have huo : IsOpenImmersion B S hS u := isOpenImmersion_comp B S hS _ _ hu₁o hi₁
   have huqc : IsQuasiCompact B S hS u :=
-    isQuasiCompact_of_comp_of_isQuasiSeparated B S hS u g.hom U.2 Y.2 (by rw [hug]; exact hpft.2)
-      (isQuasiSeparated_of_isSeparated B S hS hgsep)
+    isQuasiCompact_of_comp_of_isQuasiSeparated B S hS u g.hom U.property Y.property
+      (by rw [hug]; exact hpft.2) (isQuasiSeparated_of_isSeparated B S hS hgsep)
   obtain ⟨hopen, -, -, -, hdense⟩ :=
-    isOpenImmersion_and_dense_toSchemeTheoreticImage_of_qc_or_reduced B S hS U.2 W.2 u
+    isOpenImmersion_and_dense_toSchemeTheoreticImage_of_qc_or_reduced B S hS U.property W.property u
       (isImmersion_of_isOpenImmersion B S hS huo) (Or.inl huqc)
   set I := schemeTheoreticImageSubfunctor B S hS u with hI
   have hIc : IsClosedSubspace B S hS I :=
-    isClosedSubspace_schemeTheoreticImageSubfunctor B S hS u W.2
+    isClosedSubspace_schemeTheoreticImageSubfunctor B S hS u W.property
   have : Mono I.ι := mono_of_isClosedImmersion B S hS _ hIc.2
   set ū := toSchemeTheoreticImage B S hS u with hūdef
   have hūι : ū ≫ I.ι = u := toSchemeTheoreticImage_ι B S hS u
   have hūqc : IsQuasiCompact B S hS ū :=
     isQuasiCompact_of_comp_mono B S hS ū I.ι (by rwa [hūι])
-  have hIP : IsProper B S hS I.ι := isProper_of_isClosedImmersion B S hS hIc.1 W.2 _ hIc.2
+  have hIP : IsProper B S hS I.ι := isProper_of_isClosedImmersion B S hS hIc.1 W.property _ hIc.2
   have hgIsep : IsSeparated B S hS (I.ι ≫ g.hom) := isSeparated_comp B S hS _ _ hIP.1 hgsep
   have hgIft : IsFiniteType B S hS (I.ι ≫ g.hom) :=
-    isFiniteType_comp' B S hS _ _ W.2 Y.2 hIP.2.1 hgft
+    isFiniteType_comp' B S hS _ _ W.property Y.property hIP.2.1 hgft
   have huc : UniversallyClosed B S hS (I.ι ≫ g.hom) := by
-    refine universallyClosed_of_refinedValuativeCriterion B S hS U.2 hIc.1 Y.2 ū (I.ι ≫ g.hom)
-      hgIft.2 hūqc hdense (fun q _ _ => valuativeCriterion_uniqueness_of_isSeparated _ hgIsep q) ?_
+    refine universallyClosed_of_refinedValuativeCriterion B S hS U.property hIc.1 Y.property ū
+      (I.ι ≫ g.hom) hgIft.2 hūqc hdense
+      (fun q _ _ => valuativeCriterion_uniqueness_of_isSeparated _ hgIsep q) ?_
     intro q γ hγ
     have hγσ : γ ≫ p = yoneda.map q.fracHom ≫ q.special := by
       rw [← hug, ← hūι, ← Category.assoc, ← Category.assoc, hγ, Category.assoc]
@@ -186,10 +187,11 @@ theorem hasCompactification_of_forall_exists_lift (hZ : B.Contains (⊤_ Scheme.
             yoneda.map e'.genericOver ≫ (yoneda.map e.genericOver ≫ γ) ≫ ū ∧
           φ ≫ I.ι ≫ g.hom = yoneda.map e'.specialOver ≫ yoneda.map e.specialOver ≫ q.special := by
       rcases hcase with ⟨h, hh₁, hh₂⟩ | ⟨h, hh₁, hh₂⟩
-      · exact e.square.exists_lift_of_isProper W₁.2 W₁'.2 W.2 hb₁.isProper hig₁' I hIc hūι
-          (yoneda.map e.genericOver ≫ γ) _ h (by rw [hh₁, hub₁']; simp only [Category.assoc]) hh₂
-      · exact e.square.exists_lift_of_isProper W₂.2 W₂'.2 W.2 hb₂.isProper hig₂' I hIc
-          (hūι.trans hu') (yoneda.map e.genericOver ≫ γ) _ h
+      · exact e.square.exists_lift_of_isProper W₁.property W₁'.property W.property hb₁.isProper
+          hig₁' I hIc hūι (yoneda.map e.genericOver ≫ γ) _ h
+          (by rw [hh₁, hub₁']; simp only [Category.assoc]) hh₂
+      · exact e.square.exists_lift_of_isProper W₂.property W₂'.property W.property hb₂.isProper
+          hig₂' I hIc (hūι.trans hu') (yoneda.map e.genericOver ≫ γ) _ h
           (by rw [hh₁, hub₂']; simp only [Category.assoc]) hh₂
     refine ⟨e.trans e', ⟨⟨φ, ?_, ?_⟩⟩⟩
     · change yoneda.map e'.square.fracHom ≫ φ = e'.square.generic

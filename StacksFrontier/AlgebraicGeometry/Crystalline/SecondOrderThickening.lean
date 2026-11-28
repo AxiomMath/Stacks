@@ -1088,7 +1088,7 @@ public abbrev dpFormAmbient (W : (Opens ↑T.scheme)ᵒᵖ) : Type u :=
 exterior algebra of the sections of `Ω_{T/Y,δ}`. -/
 public def dpFormVal {W : (Opens ↑T.scheme)ᵒᵖ}
     (z : ↑((dpSecondExteriorPresheaf T Y f).obj W)) : dpFormAmbient T Y f W :=
-  (PresheafOfModules.extPowSections 2 (dpDifferentialsModules T Y f) W z).1
+  (PresheafOfModules.extPowSections 2 (dpDifferentialsModules T Y f) W z).val
 
 /-- A section of the presheaf of sectionwise second exterior powers is determined by the element
 of the exterior algebra it reads as. -/

@@ -48,6 +48,16 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MF](https://stacks.math.columbia.edu/tag/07MF)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry Opposite
@@ -374,8 +384,8 @@ theorem smallExtendFormsMap_leftWedge (i : ℕ)
     smallExtendFormsMap W V hVW B (i + 1) (leftWedge i η ω) =
       leftWedge i (smallExtendOmegaMap W V hVW B η) (smallExtendFormsMap W V hVW B i ω) := by
   refine Subtype.ext ?_
-  change ExteriorAlgebra.mapₛₗ _ _ (ExteriorAlgebra.ι _ η * ω.1) =
-    ExteriorAlgebra.ι _ (smallExtendOmegaMap W V hVW B η) * ExteriorAlgebra.mapₛₗ _ _ ω.1
+  change ExteriorAlgebra.mapₛₗ _ _ (ExteriorAlgebra.ι _ η * ω.val) =
+    ExteriorAlgebra.ι _ (smallExtendOmegaMap W V hVW B η) * ExteriorAlgebra.mapₛₗ _ _ ω.val
   rw [map_mul, ExteriorAlgebra.mapₛₗ_ι]
 
 /-- A section of `S` read over `Bₓ` is its restriction to `W` read over `B`. -/

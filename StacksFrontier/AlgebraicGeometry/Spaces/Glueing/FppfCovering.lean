@@ -92,7 +92,7 @@ theorem generate_ofArrows_mem_topology_of_openCover {A : BigFppfOver B S hS}
     Sieve.generate (Presieve.ofArrows W j) ∈ BigFppfOver.topology B S hS A := by
   rw [BigFppfOver.topology, GrothendieckTopology.mem_over_iff, Sieve.overEquiv_generate,
     ← Sieve.overEquiv_generate, Sieve.overEquiv_ofArrows]
-  exact open_cover_mem_bigFppf_topology B A.left.2 (fun i ↦ (W i).left) (fun i ↦ (j i).left)
+  exact open_cover_mem_bigFppf_topology B A.left.property (fun i ↦ (W i).left) (fun i ↦ (j i).left)
     hopen hsurj
 
 /-- Every point of an object of the big fppf category over `S` is in the image of some arrow

@@ -416,8 +416,8 @@ noncomputable def freeModel_tensorIso
         (O.obj ⋙ forget₂ CommRingCat.{w} RingCat.{w}) from P)) := inferInstance
   have hT : PreservesColimitsOfShape (Discrete K) (tensorLeft P) :=
     hT0.preservesColimitsOfShape
-  haveI : HasCoproducts.{w} (PresheafOfModules.{w} R.obj) := fun _ =>
-    PresheafOfModules.hasColimitsOfShape _ _
+  haveI : HasCoproducts.{w} (PresheafOfModules.{w} R.obj) := ⟨fun _ =>
+    PresheafOfModules.hasColimitsOfShape _ _⟩
   exact (_root_.PresheafOfModules.sheafificationTensorIso J (𝟙 O.obj)).app (P, Q) ≪≫
     (PresheafOfModules.sheafification (𝟙 R.obj)).mapIso (tensor_coproduct_units (hT := hT) I K)
 
@@ -621,8 +621,8 @@ theorem isLocallyFreeOnSiteWith_tensor (X : AlgebraicGeometry.RingedSite.{u, v, 
   let SF : Sieve U := Sieve.ofArrows VF fF
   let SG : Sieve U := Sieve.ofArrows VG fG
   let K : Type (max u v) := {p : Σ V : X.C, V ⟶ U // SF p.2 ∧ SG p.2}
-  let W : K → X.C := fun p => p.1.1
-  let fW : ∀ p, W p ⟶ U := fun p => p.1.2
+  let W : K → X.C := fun p => p.val.1
+  let fW : ∀ p, W p ⟶ U := fun p => p.val.2
   have hle : SF ⊓ SG ≤ Sieve.ofArrows W fW := by
     intro V g hg
     exact Sieve.ofArrows_mk W fW ⟨⟨V, g⟩, hg⟩
@@ -630,8 +630,8 @@ theorem isLocallyFreeOnSiteWith_tensor (X : AlgebraicGeometry.RingedSite.{u, v, 
     X.J.superset_covering hle (X.J.intersection_covering hFcov hGcov)
   refine ⟨K, W, fW, hWcov, ?_⟩
   intro p
-  obtain ⟨iF, gF, hgF⟩ := (Sieve.mem_ofArrows_iff VF fF (fW p)).1 p.2.1
-  obtain ⟨iG, gG, hgG⟩ := (Sieve.mem_ofArrows_iff VG fG (fW p)).1 p.2.2
+  obtain ⟨iF, gF, hgF⟩ := (Sieve.mem_ofArrows_iff VF fF (fW p)).1 p.property.1
+  obtain ⟨iG, gG, hgG⟩ := (Sieve.mem_ofArrows_iff VG fG (fW p)).1 p.property.2
   obtain ⟨BF, hBF, ιF, hιF⟩ := hFfree iF
   obtain ⟨BG, hBG, ιG, hιG⟩ := hGfree iG
   obtain ⟨hιF⟩ := hιF

@@ -107,7 +107,7 @@ end Morphism
 
 section Subspace
 
-variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.1}
+variable {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
 
 /-- The inclusion of a thickening subspace `G ⊂ X` is a thickening of algebraic spaces: it is a
 monomorphism whose range is `G`. -/

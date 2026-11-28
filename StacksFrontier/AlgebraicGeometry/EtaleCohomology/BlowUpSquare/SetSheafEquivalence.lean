@@ -215,8 +215,6 @@ private theorem isIso_smallEtaleInverseImageAdjunction_counit {Z X : Scheme.{u}}
 
 section Gluing
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of sheaves of sets on a small étale site is slow
 /-- Fibre products of sheaves of sets on a small étale site, supplied directly: instance search
 for them times out. -/
 instance hasPullbacks_smallEtaleSheaf_setSheafEquivalence (X : Scheme.{u}) :

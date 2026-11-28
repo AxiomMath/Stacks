@@ -70,13 +70,13 @@ public theorem geometricPointFiber_exists_lift_of_mem_precoverage
           ((schemeBelowInclusion B.cutoff).obj (u.obj X)) :=
     BigEtaleSite.IsCovering.etale hB
   have hcov := (Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mp hEt
-  obtain ⟨i, y, hy⟩ := hcov.1 (x.1 default)
+  obtain ⟨i, y, hy⟩ := hcov.1 (x.val default)
   change E.I₀ at i
   change (SmallEtale.toScheme B S hS).obj (E.X i) at y
-  change ((SmallEtale.toScheme B S hS).map (E.f i)) y = x.1 default at hy
+  change ((SmallEtale.toScheme B S hS).map (E.f i)) y = x.val default at hy
   have hfi : Etale ((SmallEtale.toScheme B S hS).map (E.f i)) := hcov.2 i
   obtain ⟨l, hl, _⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
-    ((SmallEtale.toScheme B S hS).map (E.f i)) x.1 y hy
+    ((SmallEtale.toScheme B S hS).map (E.f i)) x.val y hy
   refine ⟨E.X i, E.f i, ?_,
     (⟨l, ?_⟩ : (geometricPointFiber B S hS s).obj (E.X i)), ?_⟩
   · rw [hEP]
@@ -91,7 +91,7 @@ public theorem geometricPointFiber_exists_lift_of_mem_precoverage
       exact congrArg B.inclusion.map hOver
     change l ≫ B.inclusion.map (E.X i).obj.hom = s.hom
     rw [← hw, ← Category.assoc, hl]
-    exact x.2
+    exact x.property
   · exact Subtype.ext hl
 
 /-- Every lift of a geometric point to an object `X` of the small étale site is the image of

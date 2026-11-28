@@ -423,7 +423,7 @@ theorem exteriorProductDedekindChowTensor_gysinChowOfInvertible {T : Scheme.{u}}
         (AlgebraicGeometry.pullbackGlobalSections (pullback.snd sX g) L s)
         (chowGroupDegreeEquiv C _ (by ring : n + (k + 1) - 1 = n + k - 1 + 1)
           (exteriorProductDedekindChowTensor C sX g n (k + 1) hC (α ⊗ₜ[ℤ] β))) := by
-  let c' := (gysinBivariantClass C g L s).1
+  let c' := (gysinBivariantClass C g L s).val
   let t' := pullback.snd sX g
   let β₀ : chowGroup C (𝟙 T ≫ g) (k + 1) := chowGroupCongr C (Category.id_comp g).symm (k + 1) β
   let ε := pullback.fst (Stacks.Divisors.zeroScheme T L s).subschemeι (𝟙 T)

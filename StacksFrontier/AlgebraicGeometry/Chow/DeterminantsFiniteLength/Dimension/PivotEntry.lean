@@ -25,7 +25,7 @@ lemma finite_determinant_of_spanning
     {R : Type u} {M : Type v} [CommRing R] [IsLocalRing R]
     [AddCommGroup M] [Module R M]
     (hM : IsFiniteLength R M) (e : AdmissibleSequence R M)
-    (he : Submodule.span R (Set.range e.1) = ⊤) :
+    (he : Submodule.span R (Set.range e.val) = ⊤) :
     Module.Finite (IsLocalRing.ResidueField R) (determinant R M) :=
   Module.Finite.of_fg_top
     (span_symbol_eq_top hM e he ▸ Submodule.fg_span (Set.finite_singleton (symbol e)))

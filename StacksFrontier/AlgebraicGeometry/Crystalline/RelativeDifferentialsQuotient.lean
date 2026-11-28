@@ -155,7 +155,7 @@ theorem map_dpRelationSection {W W' : T.scheme.Opens} (i : op W ⟶ op W')
   have hdp (m : ℕ) :
       T.scheme.sheaf.obj.map i ((T.dividedPowers.dividedPowers (op W)).dpow m x) =
         (T.dividedPowers.dividedPowers (op W')).dpow m (T.scheme.sheaf.obj.map i x) :=
-    (T.dividedPowers.naturality i).map_dpow x.2
+    (T.dividedPowers.naturality i).map_dpow x.property
   have hdpR (m : ℕ) :
       T.scheme.ringCatSheaf.obj.map i ((T.dividedPowers.dividedPowers (op W)).dpow m
           (x : ↑(T.scheme.sheaf.obj.obj (op W)))) =
@@ -184,7 +184,7 @@ theorem toDpDifferentials_dpRelationSection (W : T.scheme.Opens)
   rw [dpRelationSection_eq, dpRelation_eq, map_sub, smul_eq_ringCatSheaf_smul T Y f W, hsmul,
     hd, hd]
   exact sub_eq_zero_of_eq
-    (sheafApp_dpow T Y f W n (x : ↑(T.scheme.sheaf.obj.obj (op W))) x.2)
+    (sheafApp_dpow T Y f W n (x : ↑(T.scheme.sheaf.obj.obj (op W))) x.property)
 
 end Crystalline
 

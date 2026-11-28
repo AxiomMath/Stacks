@@ -146,9 +146,9 @@ kernel by `AlgebraicGeometry.Space.SquareZeroExtension.ker_pow_two_eq_bot`, and 
 related by base change by hypothesis. -/
 theorem SquareZeroExtension.algebraEtale_app_of_isBaseChange
     {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y} (E : SquareZeroExtension B S hS f)
-    {U V : SmallEtale B S hS X.1} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj V)))
+    {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
+    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
     [Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U))]
     (halg : algebraMap (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) = (E.A.obj.map h.op).hom)
     (g : RingHom.ker (E.π.hom.app (op V)).hom →ₗ[E.A.obj.obj (op V)]
@@ -185,10 +185,10 @@ theorem SquareZeroExtension.algebraEtale_app_of_isBaseChange
   -- The bottom row of the square is étale.
   have hetO : Algebra.Etale ((smallEtaleRingedTopos B S hS X).O.obj.obj (op V))
       ((smallEtaleRingedTopos B S hS X).O.obj.obj (op U)) :=
-    @SmallEtale.algebraEtale_gamma_of_isAffine B S hS X.1 U V h hU hV
+    @SmallEtale.algebraEtale_gamma_of_isAffine B S hS X.obj U V h hU hV
       ((smallEtaleRingedTopos B S hS X).O.obj.map h.op).hom.toAlgebra
       (congrArg CommRingCat.Hom.hom (Scheme.Γ_map_op
-        ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.1).map h))))
+        ((BigFppfOver.toScheme B S hS).map ((SmallEtale.toOver B S hS X.obj).map h))))
   exact Algebra.Etale.of_ker_sq_eq_bot_of_isBaseChange
     (SquareZeroExtension.surjective_π_app_of_isAffine B S hS E V hV)
     (SquareZeroExtension.surjective_π_app_of_isAffine B S hS E U hU)

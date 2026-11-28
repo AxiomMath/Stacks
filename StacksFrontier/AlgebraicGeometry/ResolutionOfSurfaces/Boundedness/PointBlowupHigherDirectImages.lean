@@ -141,7 +141,7 @@ theorem topologicalKrullDim_fiber_blowUpToBase_vanishingIdeal_singleton_le_one
       topologicalKrullDimAt (g.fiber y) t ≤ ((1 : ℕ) : WithBot ℕ∞) := by
     intro t
     have hy : g (g.fiberι y t) = y := by
-      have ht := (g.fiberHomeo y t).2
+      have ht := (g.fiberHomeo y t).property
       exact Set.mem_singleton_iff.mp (Set.mem_preimage.mp ht)
     have hpoint : fiberHomeomorphOfEq g hy (g.asFiber (g.fiberι y t)) = t := by
       refine (g.fiberι y).isEmbedding.injective ?_

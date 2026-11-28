@@ -221,7 +221,7 @@ public noncomputable def moduleRestrictionMaps (f g : S)
       (g := LocalizedModule.mkLinearMap (Submonoid.powers g) M) (by
         intro s
         change IsUnit (algebraMap S (Module.End S (LocalizedModule.Away (R := S) g M)) (s : S))
-        rcases s.2 with ⟨n, hn⟩
+        rcases s.property with ⟨n, hn⟩
         rw [← hn]
         have hscalar : algebraMap S (Module.End S (LocalizedModule.Away (R := S) g M)) f =
             (Algebra.lsmul S S (LocalizedModule.Away (R := S) g M))
@@ -479,7 +479,7 @@ public theorem isLocalizedModule_degreeZeroMap (f g : S) (d e : ℕ) (hd : 0 < d
     exact (IsLocalization.map_units (HomogeneousLocalization.Away 𝒜 g) s).smul_bijective
   · intro y
     obtain ⟨n, x, hx, hy⟩ :=
-      (mem_degreeZero_iff 𝒜 𝒨 g e hg (y : LocalizedModule.Away g M)).mp y.2
+      (mem_degreeZero_iff 𝒜 𝒨 g e hg (y : LocalizedModule.Away g M)).mp y.property
     let q := d * n - n
     have hq : q + n = d * n := Nat.sub_add_cancel (Nat.le_mul_of_pos_left n hd)
     have hnum : (g ^ q) • x ∈ 𝒨 ((e * n) • (d : ℤ)) := by
@@ -531,7 +531,7 @@ public theorem isLocalizedModule_degreeZeroMap (f g : S) (d e : ℕ) (hd : 0 < d
       rfl
     obtain ⟨n, x, hx, hz⟩ := (mem_degreeZero_iff 𝒜 𝒨 f d hf
       ((a - b : GradedModuleDegreeZeroLocalization 𝒜 𝒨 f) :
-        LocalizedModule.Away f M)).mp (a - b).2
+        LocalizedModule.Away f M)).mp (a - b).property
     have hxzero : LocalizedModule.mkLinearMap (Submonoid.powers g) M x = 0 := by
       rw [← hmap_cancel n x, ← hz, hL, smul_zero]
     have hxzero' : LocalizedModule.mk x (1 : Submonoid.powers g) =

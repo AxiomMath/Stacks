@@ -257,17 +257,21 @@ def coefficientRestrictionAdjunction :
     simp only [NatTrans.comp_app, NatTrans.id_app, Functor.map_comp] at h
     exact h
 
-instance coefficientRestriction_preservesFiniteLimits :
+theorem coefficientRestriction_preservesFiniteLimits :
     PreservesFiniteLimits (coefficientRestriction.{u, r, w} j Λ) :=
   SheafOfModules.preservesFiniteLimits_pushforward _
+
+attribute [local instance] AlgebraicGeometry.ProEtale.coefficientRestriction_preservesFiniteLimits
 
 instance coefficientRestriction_preservesColimits :
     PreservesColimitsOfSize (coefficientRestriction.{u, r, w} j Λ) :=
   (coefficientRestrictionAdjunction.{u, r, w} j Λ).leftAdjoint_preservesColimits
 
-instance coefficientRestriction_additive :
+theorem coefficientRestriction_additive :
     (coefficientRestriction.{u, r, w} j Λ).Additive :=
   Functor.additive_of_preserves_binary_products _
+
+attribute [local instance] AlgebraicGeometry.ProEtale.coefficientRestriction_additive
 
 /-- **The restriction datum of a weakly étale morphism** `j : U ⟶ X`: restriction of
 coefficient modules along composition with `j`, which is exact and left adjoint to `j_*`. -/

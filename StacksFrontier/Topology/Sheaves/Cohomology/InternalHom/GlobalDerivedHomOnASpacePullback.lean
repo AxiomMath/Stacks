@@ -109,9 +109,9 @@ prescribed arbitrarily as, its value on the whole space. -/
 theorem bijective_globalSectionEvalTop : Function.Bijective (globalSectionEvalTop Z) := by
   let O := Tensor.ringSheaf (ringedSite Z.sheaf).O
   have key : ∀ (s : GlobalSectionRing O) (W : (Opens Z.carrier)ᵒᵖ),
-      (O.obj ⋙ forget RingCat).map ((isTerminalTopOpens Z).from W.unop).op (s.1 (op ⊤)) =
-        s.1 W :=
-    fun s W ↦ s.2 ((isTerminalTopOpens Z).from W.unop).op
+      (O.obj ⋙ forget RingCat).map ((isTerminalTopOpens Z).from W.unop).op (s.val (op ⊤)) =
+        s.val W :=
+    fun s W ↦ s.property ((isTerminalTopOpens Z).from W.unop).op
   refine ⟨fun s t hst ↦ Subtype.ext (funext fun W ↦ ?_), fun x ↦ ?_⟩
   · rw [← key s W, ← key t W]
     exact congrArg _ hst

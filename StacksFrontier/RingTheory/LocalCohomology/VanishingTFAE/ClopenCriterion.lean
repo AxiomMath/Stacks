@@ -96,7 +96,7 @@ theorem exists_smul_eq_zero_of_mk_eq_zero {S : Submonoid A} {M : Type u} [AddCom
   rw [show (0 : LocalizedModule S M) = LocalizedModule.mk 0 1 from
     (LocalizedModule.zero_mk 1).symm, LocalizedModule.mk_eq] at h
   obtain ⟨u, hu⟩ := h
-  exact ⟨u, u.2, by simpa [Submonoid.smul_def] using hu⟩
+  exact ⟨u, u.property, by simpa [Submonoid.smul_def] using hu⟩
 
 /-- **Vanishing of `Ȟ¹` of the Čech complex, in elements.** A degree-one Čech cocycle is a
 coboundary. -/
@@ -230,7 +230,7 @@ theorem exists_sub_one_mem_and_pow_mul_eq_zero {r : ℕ} (f : Fin r → A) (I : 
   choose k hk using hvan
   refine ⟨1 - S.f wA, Finset.univ.sup k, ?_, ?_⟩
   · have hmem : ((wA : A)) ∈ I := by
-      have h₂ := wA.2
+      have h₂ := wA.property
       simpa [Submodule.ker_mkQ] using h₂
     rw [sub_sub_cancel]
     exact hmem

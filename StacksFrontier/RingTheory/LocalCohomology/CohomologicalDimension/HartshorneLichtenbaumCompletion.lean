@@ -409,7 +409,7 @@ private theorem isAdicComplete_quotient
   have hcomp : IsAdicComplete (IsLocalRing.maximalIdeal A) (A ⧸ p) :=
     isAdicComplete_of_iInf_smul_eq_bot _
       (Ideal.iInf_pow_smul_eq_bot_of_le_jacobson _
-        (IsAdicComplete.le_jacobson_bot (IsLocalRing.maximalIdeal A)))
+        (IsAdicComplete.le_jacobson (IsLocalRing.maximalIdeal A)))
   have hmap : (IsLocalRing.maximalIdeal A).map (Ideal.Quotient.mk p) =
       IsLocalRing.maximalIdeal (A ⧸ p) :=
     IsLocalRing.map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective

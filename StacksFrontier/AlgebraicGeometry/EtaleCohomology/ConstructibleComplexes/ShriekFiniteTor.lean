@@ -267,7 +267,7 @@ public theorem extensionByZeroPreservesLocallyFiniteTorDimension
         (geometricSitePoint B X (.ofPoint X.obj z)).ulift.{max (u + 1) r})).FullSubcategory,
       Φ.obj.fiber.obj V)
     (fun V ψ => ψ.1.obj.over ψ.2)
-    (fun V => isConservativeFamilyOfPoints_uliftGeometricSitePoint_over.{u, max (u + 1) r, r}
+    (fun V => isConservativeFamilyOfPoints_uliftGeometricSitePoint_over.{u, r}
       B X V) ?_
   intro U'
   obtain ⟨I, Yc, fc, hcov, haff⟩ := SmallEtale.hasEnoughObjects_isAffine B X.obj X.property U'
@@ -285,7 +285,7 @@ public theorem extensionByZeroPreservesLocallyFiniteTorDimension
   let 𝒰 : PreZeroHypercover.{u + 1} W :=
     { I₀ := Σ Z : SmallEtale B U.obj.left.obj U.obj.left.property, {g : Z ⟶ W // S g}
       X := fun k => k.1
-      f := fun k => k.2.1 }
+      f := fun k => k.2.val }
   have h𝒰 : 𝒰.sieve₀ ∈ SmallEtale.topology B U.obj.left.obj U.obj.left.property W := by
     refine GrothendieckTopology.superset_covering _ ?_ hS
     rw [Sieve.generate_le_iff]
@@ -293,7 +293,7 @@ public theorem extensionByZeroPreservesLocallyFiniteTorDimension
     exact Sieve.ofArrows_mk 𝒰.X 𝒰.f (⟨Z, g, hg⟩ : 𝒰.I₀)
   obtain ⟨𝒱, φ, h𝒱, hfin⟩ := SmallEtale.isQuasiCompactObject_of_compactSpace B
     U.obj.left.obj U.obj.left.property W hWc 𝒰 h𝒰
-  choose aI bI hI using fun k : 𝒰.I₀ => hbound k.2.1 k.2.2
+  choose aI bI hI using fun k : 𝒰.I₀ => hbound k.2.val k.2.property
   obtain ⟨a, ha⟩ := (hfin.image aI).bddBelow
   obtain ⟨b, hb⟩ := (hfin.image bI).bddAbove
   refine ⟨a, b, ?_⟩
@@ -366,7 +366,7 @@ public theorem extensionByZeroPreservesLocallyFiniteTorDimension
   -- a lift of the geometric point to the base change `W`, from the lifts to `Yc i` and to `U`
   let q : (geometricPointFiber B U.obj.left.obj U.obj.left.property
       (geometricPointOfLift B X.obj X.property U (GeometricPoint.ofPoint X.obj z) p.down)).obj W :=
-    ⟨hP.lift x.down.1 p.down.1 (x.down.2.trans p.down.2.symm), hP.lift_snd _ _ _⟩
+    ⟨hP.lift x.down.val p.down.val (x.down.property.trans p.down.property.symm), hP.lift_snd _ _ _⟩
   obtain ⟨Z, g, hg, y₁, -⟩ :=
     (uliftLiftedSitePoint.{u, r} B X U (GeometricPoint.ofPoint X.obj z) p.down).jointly_surjective
       _ h𝒱 (ULift.up q)

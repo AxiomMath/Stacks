@@ -412,9 +412,9 @@ def totalChernClassCompleted :
 theorem completedBivariantSequenceOfInvertible_totalChernClassCompleted (n : ℕ) :
     letI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian sX
     completedBivariantSequenceOfInvertible C sX sX (𝟙 X) (Category.id_comp sX)
-        (totalChernClassCompleted C sX E).1 (n : ℤ) =
+        (totalChernClassCompleted C sX E).val (n : ℤ) =
       chernClassOfLocallyFree E C sX n :=
-  congrFun (totalChernClassCompleted C sX E).2 (n : ℤ)
+  congrFun (totalChernClassCompleted C sX E).property (n : ℤ)
 
 /-! ### The rank -/
 

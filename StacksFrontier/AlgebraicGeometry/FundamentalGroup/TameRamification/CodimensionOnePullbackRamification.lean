@@ -458,7 +458,7 @@ private lemma key [IsFinite f] [Etale f]
   have hqsurj : Function.Surjective q := by
     intro z
     obtain ⟨t, ht⟩ := hSsurj z
-    obtain ⟨x, hx⟩ := t.2
+    obtain ⟨x, hx⟩ := t.property
     exact ⟨x, hx.trans ht⟩
   -- Abhyankar's lemma
   obtain ⟨n, E, hEfield, hEalg, hEalgB, hEtower, hEfin, hEsep, hn, hEeq, hEunr, hEtame⟩ :=

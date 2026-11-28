@@ -256,7 +256,7 @@ theorem universallyClosed_pullback_fst_of_chowCover
     rw [hpψ]
     exact universallyClosed_yoneda_map B S hS ψ
       (_root_.AlgebraicGeometry.universallyClosed_of_contained_discreteValuativeCriterion
-        B _ X'.left.2 fun D hDVR hR hK ↦
+        B _ X'.left.property fun D hDVR hR hK ↦
           hasLift_toScheme_map_of_chowCover B S hS A hA a hlift hXT hp hpψ D hDVR hR hK)
   exact universallyClosed_of_isSurjective_comp B S hS hX' hXT hT p (pullback.fst φ f)
     hucSpace hpsurj

@@ -122,8 +122,8 @@ private lemma isClosed_singleton_of_isIntegralHom_over_field
   let := ((Scheme.ΓSpecIso (.of K)).commRingCatIsoToRingEquiv.toMulEquiv.isField
     (Field.toIsField K)).toField
   apply @Ideal.isMaximal_of_isIntegral_of_isMaximal_comap _ _ _ _
-    f.appTop.hom (isIntegral_appTop_of_universallyClosed f) p.asIdeal p.2
-  rw [(Ideal.eq_bot_or_top _).resolve_right (p.2.comap f.appTop.hom).ne_top]
+    f.appTop.hom (isIntegral_appTop_of_universallyClosed f) p.asIdeal p.isPrime
+  rw [(Ideal.eq_bot_or_top _).resolve_right (p.isPrime.comap f.appTop.hom).ne_top]
   exact Ideal.bot_isMaximal
 
 /-- A scheme integral over a field is totally disconnected:  it is affine with all points closed,

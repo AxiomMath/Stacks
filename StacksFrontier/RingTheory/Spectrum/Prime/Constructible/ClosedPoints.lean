@@ -110,10 +110,10 @@ theorem exists_commSq_constructible_restrictToClosedPoints [IsNoetherianRing R]
           {F : Set (closedPoints (PrimeSpectrum S)) // IsConstructible F})
       (bot : {E : Set (PrimeSpectrum R) // IsConstructible E} →
           {F : Set (closedPoints (PrimeSpectrum R)) // IsConstructible F}),
-      (∀ E, (left E).1 = comap φ '' E.1) ∧
-      (∀ F, (right F).1 = (mapsTo_comap_closedPoints hφ).restrict (comap φ) _ _ '' F.1) ∧
-      (∀ E, (top E).1 = JacobsonSpace.restrictToClosedPoints E.1) ∧
-      (∀ E, (bot E).1 = JacobsonSpace.restrictToClosedPoints E.1) ∧
+      (∀ E, (left E).val = comap φ '' E.val) ∧
+      (∀ F, (right F).val = (mapsTo_comap_closedPoints hφ).restrict (comap φ) _ _ '' F.val) ∧
+      (∀ E, (top E).val = JacobsonSpace.restrictToClosedPoints E.val) ∧
+      (∀ E, (bot E).val = JacobsonSpace.restrictToClosedPoints E.val) ∧
       Function.Bijective top ∧ Function.Bijective bot ∧
       right ∘ top = bot ∘ left := by
   have : IsJacobsonRing S := hφ.isJacobsonRing
@@ -127,15 +127,16 @@ theorem exists_commSq_constructible_restrictToClosedPoints [IsNoetherianRing R]
     have hEF' : JacobsonSpace.restrictToClosedPoints E = F := congrArg Subtype.val hEF
     rw [← hEF', ← restrictToClosedPoints_comap_image hφ hE]
     exact JacobsonSpace.isConstructible_restrictToClosedPoints (hleft E hE)
-  refine ⟨fun E => ⟨comap φ '' E.1, hleft E.1 E.2⟩, fun F => ⟨_, hright F.1 F.2⟩,
-    fun E => ⟨JacobsonSpace.restrictToClosedPoints E.1,
-      JacobsonSpace.isConstructible_restrictToClosedPoints E.2⟩,
-    fun E => ⟨JacobsonSpace.restrictToClosedPoints E.1,
-      JacobsonSpace.isConstructible_restrictToClosedPoints E.2⟩,
+  refine ⟨fun E => ⟨comap φ '' E.val, hleft E.val E.property⟩,
+    fun F => ⟨_, hright F.val F.property⟩,
+    fun E => ⟨JacobsonSpace.restrictToClosedPoints E.val,
+      JacobsonSpace.isConstructible_restrictToClosedPoints E.property⟩,
+    fun E => ⟨JacobsonSpace.restrictToClosedPoints E.val,
+      JacobsonSpace.isConstructible_restrictToClosedPoints E.property⟩,
     fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl,
     JacobsonSpace.restrictToClosedPoints_bijective,
     JacobsonSpace.restrictToClosedPoints_bijective, ?_⟩
   funext E
-  exact Subtype.ext (restrictToClosedPoints_comap_image hφ E.2).symm
+  exact Subtype.ext (restrictToClosedPoints_comap_image hφ E.property).symm
 
 end PrimeSpectrum

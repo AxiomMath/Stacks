@@ -126,7 +126,7 @@ theorem stalk_kaehlerDifferent_eq_fittingIdeal :
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
     Y.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f x)) isOpen_univ
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hxV (V.2.preimage f.continuous)
+    X.isBasis_affineOpens.exists_subset_of_mem_open hxV (V.is_open'.preimage f.continuous)
   replace hUV : U ≤ f ⁻¹ᵁ V := hUV
   let := Stacks.Smooth.algebraAppLE f hUV
   let : Algebra Γ(X, U) (X.presheaf.stalk x) := (X.presheaf.germ U x hxU).hom.toAlgebra

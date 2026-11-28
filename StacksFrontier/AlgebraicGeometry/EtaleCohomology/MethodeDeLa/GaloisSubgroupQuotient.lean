@@ -248,9 +248,9 @@ theorem surjective_galoisSubgroupQuotientπ :
   let tb : (finiteEtaleFiberFintypeFunctor X x').obj T :=
     (⟨(T.left.algClosedPoint t).hom, rfl⟩ : finiteEtaleFiber x' T)
   obtain ⟨a, ha⟩ := exists_map_galoisSubgroupQuotientπ_eq A P x' tb
-  have ha' : a.1 ≫ (galoisSubgroupQuotientπ A P).left = (T.left.algClosedPoint t).hom :=
+  have ha' : a.val ≫ (galoisSubgroupQuotientπ A P).left = (T.left.algClosedPoint t).hom :=
     congrArg Subtype.val ha
-  refine ⟨a.1.base default, ?_⟩
+  refine ⟨a.val.base default, ?_⟩
   rw [← Scheme.Hom.comp_apply, ha']
   exact Scheme.algClosedPointHom_apply T.left t default
 

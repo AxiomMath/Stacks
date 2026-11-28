@@ -150,7 +150,7 @@ private lemma isSite_zariskiCutoff (κ : Cardinal.{u}) :
   have h := isSite_of_cutoff_precoverage (Q := Q) κ
   change IsSite (fun E =>
     (E.2.map (AlgebraicGeometry.schemeBelowInclusion κ)).presieve₀ ∈
-      Scheme.zariskiPretopology E.1.1)
+      Scheme.zariskiPretopology E.1.obj)
   simpa [Q, Scheme.zariskiPretopology] using h
 
 /-- The étale covering families of the schemes of size below `κ` satisfy the site axioms. -/

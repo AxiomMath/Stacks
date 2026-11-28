@@ -75,7 +75,6 @@ theorem exists_comp_eq_smul_of_smul_id_eq_zero (T : Triangle (DerivedCategory (M
       Linear.comp_smul _ _ _ _ _ _
     have e₂ : c • (T.invRotate.mor₁ ≫ y) = (c • 𝟙 (T.obj₃⟦(-1 : ℤ)⟧)) ≫ T.invRotate.mor₁ ≫ y := by
       rw [Linear.smul_comp, Category.id_comp]
-      rfl
     rw [e₁, e₂, hc']
     exact zero_comp
   obtain ⟨φ, hφ⟩ := Triangle.yoneda_exact₂ T.invRotate (inv_rot_of_distTriang T hT) _ h

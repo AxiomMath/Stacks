@@ -133,8 +133,8 @@ theorem presentationIso_hom_relativeProjBaseChange :
   refine (Stacks.RelativeProj.Situation.baseChangeCover (s := situation A) (s' := situation A')
     g).hom_ext _ _ fun p => ?_
   obtain ⟨⟨W', W⟩, h⟩ := p
-  let U : S.AffineZariskiSite := ⟨W.1, W.2⟩
-  let U' : S'.AffineZariskiSite := ⟨W'.1, W'.2⟩
+  let U : S.AffineZariskiSite := ⟨W.val, W.property⟩
+  let U' : S'.AffineZariskiSite := ⟨W'.val, W'.property⟩
   have c0 := Stacks.RelativeProj.Situation.relativeProjChart_comp_relativeProjBaseChange
     (s := situation A) (s' := situation A') g Ξ (fun m => hΞ m) ⟨(W', W), h⟩
   have c1 := relativeProjChart_presentationIso_inv A' U'

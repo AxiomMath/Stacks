@@ -130,7 +130,7 @@ theorem exists_mem_forall_schemePullbackClass_eq_zero {Y : Scheme.{u}} :
 /-- A module whose Picard class pulls back to zero along `g` has trivial pullback along `g`. -/
 theorem nonempty_pullback_iso_unit_of_schemePullbackClass_eq_zero {Y Y' : Scheme.{u}}
     (g : Y' ⟶ Y) (M : Y.Modules)
-    (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 M)
+    (hM : Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M)
     (h : Stacks.Picard.schemePullbackClass g
       (Stacks.SheafOfModules.picardClass Y.presheaf
         (Stacks.RingedSpace.structureIsSheaf Y.toRingedSpace) M hM) = 0) :
@@ -143,9 +143,9 @@ theorem kernelMap_comp {T T' T'' : Over (Spec (.of k))} (g : T'' ⟶ T') (g' : T
     (c : kernelAt f σ hσ T) :
     kernelMap f σ hσ (g ≫ g') c = kernelMap f σ hσ g (kernelMap f σ hσ g' c) := by
   apply Subtype.ext
-  change Stacks.Picard.schemePullbackClass (baseChangeMap f (g ≫ g')) c.1 =
+  change Stacks.Picard.schemePullbackClass (baseChangeMap f (g ≫ g')) c.val =
     Stacks.Picard.schemePullbackClass (baseChangeMap f g)
-      (Stacks.Picard.schemePullbackClass (baseChangeMap f g') c.1)
+      (Stacks.Picard.schemePullbackClass (baseChangeMap f g') c.val)
   rw [baseChangeMap_comp, Stacks.Picard.schemePullbackClass_comp]
 
 /-- The `k`-scheme `U` attached to an open `U` of a `k`-scheme `T`. -/
@@ -175,10 +175,10 @@ theorem schemePullbackClass_baseChangeMap_eq {T T' : Over (Spec (.of k))} (g : T
 theorem eq_add_of_normalize_eq (T : Over (Spec (.of k)))
     (x : Stacks.Picard.ofScheme (pullback f T.hom)) (c : kernelAt f σ hσ T)
     (h : normalize f σ hσ T x = c) :
-    x = c.1 + Stacks.Picard.schemePullbackClass (pullback.snd f T.hom)
+    x = c.val + Stacks.Picard.schemePullbackClass (pullback.snd f T.hom)
       (Stacks.Picard.schemePullbackClass (sectionAt f σ hσ T) x) := by
   have h' := congrArg Subtype.val h
-  change x - _ = c.1 at h'
+  change x - _ = c.val at h'
   rw [← h', sub_add_cancel]
 
 include σ hσ in
@@ -262,7 +262,7 @@ theorem familyIdeal_eq_zeroScheme_of_isGenerator
 finite locally free of rank one. -/
 private theorem isInvertible_of_isFiniteLocallyFreeOfRank_one {Y : Scheme.{u}} (M : Y.Modules)
     (hM : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M 1) :
-    Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 M ∧
+    Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M ∧
       SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M := by
   have hMs := (Stacks.InvertibleRankOneScheme.stacksIsInvertible_iff_isFiniteLocallyFreeOfRank_one
     _ _).2 hM
@@ -290,7 +290,7 @@ theorem familyClass_comp_eq [IsCurve k f] [Smooth f] {d : ℕ} {H : Over (Spec (
     (hP : Stacks.Picard.schemePullbackClass g.left
       (Stacks.Picard.schemePullbackClass (sectionAt f σ hσ T) (familyClass f (hH.family m))) = 0) :
     familyClass f (hH.family (g ≫ m)) = Stacks.Picard.schemePullbackClass (baseChangeMap f g)
-      ((picardFunctor f σ hσ).map m.op (universalClass f σ hσ hH)).1 := by
+      ((picardFunctor f σ hσ).map m.op (universalClass f σ hσ hH)).val := by
   rw [familyClass_family_comp f hH m g]
   exact schemePullbackClass_baseChangeMap_eq f g _ _ _
     (eq_add_of_normalize_eq f σ hσ T _ _ (map_universalClass f σ hσ hH m).symm) hP
@@ -457,7 +457,7 @@ theorem exists_map_universalClass_eq
       ((congrArg (Stacks.Picard.schemePullbackClass p.left) (hzero i)).trans
         (map_zero (Stacks.Picard.schemePullbackClassHom p.left))))
   set Rr := Stacks.Picard.picardRepresentative (pullback f T.hom).toRingedSpace
-    (c : kernelAt f σ hσ T).1
+    (c : kernelAt f σ hσ T).val
   have hgen : ∀ i : 𝒰.I₀, ∃ s, PushforwardGenerator.IsGenerator
       (pullback.snd f (coverObj T 𝒰 i).hom).toLRSHom.toShHom
       ((modulePullback (baseChangeMap f (coverHom T 𝒰 i)).toLRSHom.toShHom).obj Rr.obj) s := by
@@ -478,13 +478,13 @@ theorem exists_map_universalClass_eq
         isFiniteLocallyFreeOfRank_zeroScheme_of_isGenerator f σ hσ _ _ (s i) (hs i)⟩ :=
     ⟨fun i => hH.family.symm _, fun i => Equiv.apply_symm_apply _ _⟩
   have hmcls : ∀ i, familyClass f (hH.family (m i)) =
-      Stacks.Picard.schemePullbackClass (baseChangeMap f (coverHom T 𝒰 i)) c.1 := by
+      Stacks.Picard.schemePullbackClass (baseChangeMap f (coverHom T 𝒰 i)) c.val := by
     intro i
     rw [hmdef i]
-    exact familyClass_zeroScheme_eq f σ hσ (coverHom T 𝒰 i) c.1 (s i) (hs i)
+    exact familyClass_zeroScheme_eq f σ hσ (coverHom T 𝒰 i) c.val (s i) (hs i)
   have hcomp : ∀ (i : 𝒰.I₀) {W : Over (Spec (.of k))} (p : W ⟶ coverObj T 𝒰 i),
       familyClass f (hH.family (p ≫ m i)) =
-        Stacks.Picard.schemePullbackClass (baseChangeMap f (p ≫ coverHom T 𝒰 i)) c.1 := by
+        Stacks.Picard.schemePullbackClass (baseChangeMap f (p ≫ coverHom T 𝒰 i)) c.val := by
     intro i W p
     rw [baseChangeMap_comp, ← Stacks.Picard.schemePullbackClass_comp, ← hmcls i]
     exact familyClass_family_comp f hH (m i) p
@@ -495,7 +495,7 @@ theorem exists_map_universalClass_eq
     have h₂ := hcomp j (coverOverlapSnd T 𝒰 i j)
     rw [← coverOverlap_condition] at h₂
     exact congrArg CommaMorphism.left (eq_of_familyClass_eq f σ hσ hPerfBC hH
-      (coverOverlapFst T 𝒰 i j ≫ coverHom T 𝒰 i) c.1 M eM eu _ _
+      (coverOverlapFst T 𝒰 i j ≫ coverHom T 𝒰 i) c.val M eM eu _ _
       (hcomp i (coverOverlapFst T 𝒰 i j)) h₂)
   obtain ⟨mm, hmi⟩ : ∃ mm : T ⟶ H, ∀ i, coverHom T 𝒰 i ≫ mm = m i := by
     let mleft := 𝒰.glueMorphisms (fun i => (m i).left) hglue
@@ -560,7 +560,7 @@ theorem rankOneLocus_representable_by_open_of_hilbert
     ∃ W : H.left.Opens, ∀ T : Over (Spec (.of k)),
       ∃ e : {m : T ⟶ H // ∃ h : T.left ⟶ W.toScheme, h ≫ W.ι = m.left} ≃ rankOneLocus f σ hσ T,
         ∀ m, (e m : (picardFunctor f σ hσ).obj (op T)) =
-          (picardFunctor f σ hσ).map m.1.op (universalClass f σ hσ hH) := by
+          (picardFunctor f σ hσ).map m.val.op (universalClass f σ hσ hH) := by
   have : IsProper f := inferInstance
   have : Flat f := inferInstance
   have : LocallyOfFinitePresentation f := inferInstance
@@ -568,15 +568,16 @@ theorem rankOneLocus_representable_by_open_of_hilbert
   let Φ : {m : T ⟶ H // ∃ h : T.left ⟶ (rankOneOpen f σ hσ H (universalClass f σ hσ hH)).toScheme,
       h ≫ (rankOneOpen f σ hσ H (universalClass f σ hσ hH)).ι = m.left} →
       rankOneLocus f σ hσ T := fun m =>
-    ⟨_, (map_mem_rankOneLocus_iff f σ hσ hPerfBC hRankOpen H (universalClass f σ hσ hH) m.1).2 m.2⟩
+    ⟨_, (map_mem_rankOneLocus_iff f σ hσ hPerfBC hRankOpen H (universalClass f σ hσ hH) m.val).2
+        m.property⟩
   have hinj : Function.Injective Φ := fun m₁ m₂ h =>
-    Subtype.ext (eq_of_map_universalClass_eq f σ hσ hPerfBC hH m₁.1 m₂.1 (Φ m₁).2
+    Subtype.ext (eq_of_map_universalClass_eq f σ hσ hPerfBC hH m₁.val m₂.val (Φ m₁).property
       (congrArg Subtype.val h))
   have hsurj : Function.Surjective Φ := by
     intro c
-    obtain ⟨m, hm⟩ := exists_map_universalClass_eq f σ hσ hPerfBC hH c.1 c.2
+    obtain ⟨m, hm⟩ := exists_map_universalClass_eq f σ hσ hPerfBC hH c.val c.property
     refine ⟨⟨m, (map_mem_rankOneLocus_iff f σ hσ hPerfBC hRankOpen H (universalClass f σ hσ hH) m).1
-      (hm ▸ c.2)⟩, Subtype.ext hm⟩
+      (hm ▸ c.property)⟩, Subtype.ext hm⟩
   exact ⟨Equiv.ofBijective Φ ⟨hinj, hsurj⟩, fun m => rfl⟩
 
 end AlgebraicGeometry.RigidifiedPicard

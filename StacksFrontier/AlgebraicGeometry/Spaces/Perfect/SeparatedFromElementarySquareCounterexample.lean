@@ -135,7 +135,7 @@ private theorem le_of_comp_ι_eq {C : Type*} [Category C] {F : C ⥤ Type*} {G H
   have h' : ((φ.app T ⟨x, hx⟩ : H.toFunctor.obj T) : F.obj T) = x :=
     congrArg (fun a => a ⟨x, hx⟩) (congr_app h T)
   rw [← h']
-  exact (φ.app T ⟨x, hx⟩).2
+  exact (φ.app T ⟨x, hx⟩).property
 
 /-- Two subfunctors of the same functor are equal as soon as an isomorphism between them is
 compatible with the two inclusions. -/

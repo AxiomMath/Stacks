@@ -82,7 +82,7 @@ noncomputable def tprodThree : M 0 →ₗ[R] M 1 →ₗ[R] M 2 →ₗ[R] ⨂[R] 
 
 variable (R M) in
 /-- The multilinear map `m ↦ (m 0 ⊗ m 1) ⊗ m 2` out of `Π i : Fin 3, M i`. -/
-noncomputable def tmulTmulMultilinear : MultilinearMap R M ((M 0 ⊗[R] M 1) ⊗[R] M 2) where
+noncomputable def tmulTmulMultilinear : (Π i, M i) →ₘₗ[R] (M 0 ⊗[R] M 1) ⊗[R] M 2 where
   toFun m := (m 0 ⊗ₜ m 1) ⊗ₜ m 2
   map_update_add' := by
     intro inst m i x y

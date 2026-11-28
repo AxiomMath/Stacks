@@ -57,8 +57,6 @@ noncomputable section
 
 variable {X Y S : Scheme.{u}}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- The `Epi` instance search on the composite times out at the default limit.
 /-- **Surjectivity of `𝒪_Y ⟶ f_* 𝒪_X` passes to a flat base change.** The degree-zero
 base-change comparison is invertible along a flat morphism ([Stacks, Tag 02KH]) and is
 compatible with the two canonical maps, and pullback preserves epimorphisms. -/
@@ -115,7 +113,7 @@ private theorem isZero_restrict_of_le (M : Y.Modules) {U V : Y.Opens} (h : U ≤
     (hV : IsZero ((Scheme.Modules.restrictFunctor V.ι).obj M)) :
     IsZero ((Scheme.Modules.restrictFunctor U.ι).obj M) :=
   isZero_of_forall_isZero_stalk _ fun w => IsZero.of_iso
-    (SchemeHigherDirectImage.isZero_stalk_of_isZero_restrict V _ _ (h w.2) hV)
+    (SchemeHigherDirectImage.isZero_stalk_of_isZero_restrict V _ _ (h w.property) hV)
     ((Scheme.Modules.restrictStalkNatIso U.ι w).app _)
 
 /-- A morphism `a` to an open `S₁` of `S` is flat when `a ≫ S₁.ι` is. -/
@@ -266,8 +264,6 @@ theorem exists_isOpen_notMem_supp_cokernel_unit (f : X ⟶ Y) (q : Y ⟶ S) (s :
   rintro _ ⟨w, hw, rfl⟩
   exact notMem_supp_cokernel_unit_of_restrict f U w hw
 
-set_option synthInstance.maxHeartbeats 400000 in
--- The `Epi` instance search on the composite times out at the default limit.
 /-- **`𝒪_V ⟶ f_* 𝒪_X|_V` surjective gives `𝒪_V ⟶ (f ∣_ V)_* 𝒪` surjective**: the two maps
 differ by the isomorphisms of
 `ProjectiveSpaceHigherDirectImage.restrictUnitToPushforwardUnitSquare`. -/
@@ -367,7 +363,8 @@ theorem exists_isOpen_flat_fibreDimension_vanishing_epi_near_specialFibre (f : X
   have hdim₂ : ∀ y : Y, y ∈ V₂ → topologicalKrullDim (f.fiber y) ≤ ((1 : ℕ) : WithBot ℕ∞) :=
     fun y hy => hdim₁ y (hV₂₁ hy)
   choose N hyN hNs using fun y : {y : Y // q y = s} =>
-    exists_isOpen_notMem_supp_cokernel_unit f q s V₂ hflat₂ hdim₂ hres₂ hsurj y.1 y.2 (hV₂ y.1 y.2)
+    exists_isOpen_notMem_supp_cokernel_unit f q s V₂ hflat₂ hdim₂ hres₂ hsurj y.val y.property (hV₂
+        y.val y.property)
   let V : Y.Opens := ⨆ y : {y : Y // q y = s}, N y ⊓ V₂
   have hVV₂ : V ≤ V₂ := iSup_le fun _ => inf_le_right
   have hVs : ∀ y : Y, q y = s → y ∈ V := fun y hy =>

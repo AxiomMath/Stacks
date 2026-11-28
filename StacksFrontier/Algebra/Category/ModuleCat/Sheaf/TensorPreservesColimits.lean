@@ -311,7 +311,7 @@ theorem sum_tmul_restrict_ker_decomp
     simp only [Finset.mem_map, emb] at hp
     obtain ⟨q, hq, rfl⟩ := hp
     have hk : (q.1 : AV) ∈ LinearMap.ker fV := by
-      rw [← LinearMap.ker_rangeRestrict fV]; exact q.1.2
+      rw [← LinearMap.ker_rangeRestrict fV]; exact q.1.property
     exact hk
   · rw [← hw, hS, map_sum, Finset.sum_map]
     apply Finset.sum_congr rfl

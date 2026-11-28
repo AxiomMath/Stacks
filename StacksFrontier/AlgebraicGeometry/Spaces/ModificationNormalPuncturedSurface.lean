@@ -233,7 +233,7 @@ theorem isProperModification_of_isIntegralModification [IsDomain A] [IsNoetheria
       rw [← NatTrans.comp_app_apply, hk]
       exact Category.id_comp x
     rw [← hx]
-    exact (k.app T (𝟙 T.unop)).2
+    exact (k.app T (𝟙 T.unop)).property
   exact isIso_pullback_snd_of_factor f (Subfunctor.homOfLe hle) (Subfunctor.homOfLe_ι hle)
     hW.1.2
 

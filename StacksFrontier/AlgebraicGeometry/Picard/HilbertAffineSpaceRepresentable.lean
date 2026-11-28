@@ -315,12 +315,12 @@ def liftZ {A : CommRingCat.{u}} (ψ : chartRing (S := S) f ⟶ A) : chartRing (S
 
 /-- The universal ideal over the chart. -/
 def univIdeal : Ideal (MvPolynomial n (chartRing (S := S) f)) :=
-  (BasisQuotient.equiv f (incR (S := S) f)).1
+  (BasisQuotient.equiv f (incR (S := S) f)).val
 
 omit [IsAffine S] in
 /-- The images of `f` form a basis modulo the universal ideal. -/
 theorem univIdeal_isBasisIdeal : IsBasisIdeal f (univIdeal (S := S) f) :=
-  (BasisQuotient.equiv f _).2
+  (BasisQuotient.equiv f _).property
 
 /-- There is a family over the chart whose ideal is the universal ideal. -/
 theorem exists_univFamily : ∃ Z : HilbertFamily (ambient (S := S) n) (chart f) d,
@@ -345,7 +345,7 @@ ring map from the universal ring induced by `k`. -/
 theorem probeIdeal_baseChange_univFamily {A : CommRingCat.{u}} {s : Spec A ⟶ S}
     (k : Over.mk s ⟶ chart (S := S) f) :
     probeIdeal n s (baseChange (ambient n) k (univFamily f)).ideal =
-      (BasisQuotient.equiv f ((liftZ f (Spec.preimage k.left)).comp (incR f))).1 := by
+      (BasisQuotient.equiv f ((liftZ f (Spec.preimage k.left)).comp (incR f))).val := by
   have hk : k = Over.homMk k.left (Over.w k) := by ext; rfl
   rw [BasisQuotient.equiv_comp]
   conv_lhs => rw [hk]
@@ -358,7 +358,7 @@ theorem univFamily_mem : ∀ t, t ∈ goodLocus f (univFamily (S := S) f) := by
   refine ⟨chart f, 𝟙 _, inferInstanceAs (IsAffine (Spec _)), inferInstanceAs
     (IsOpenImmersion (𝟙 _)), ⟨t, rfl⟩, ⟨chartRing f, 𝟙 _, inferInstance, ?_⟩⟩
   rw [← baseChange_comp, probeIdeal_baseChange_univFamily]
-  exact (BasisQuotient.equiv f _).2
+  exact (BasisQuotient.equiv f _).property
 
 /-- The morphism from the chart to `F_f`, pulling back the universal family. -/
 def chartToSubfunctor : yoneda.obj (chart (S := S) f) ⟶ (basisSubfunctor (S := S) f).toFunctor where
@@ -392,7 +392,7 @@ theorem chartToSubfunctor_injective (A : CommRingCat.{u}) (s : Spec A ⟶ S) :
     Function.Injective ((chartToSubfunctor (S := S) f).app (op (Over.mk s))) := by
   intro k k' hkk
   have h := congrArg (fun ζ : (basisSubfunctor (S := S) f).toFunctor.obj (op (Over.mk s)) ↦
-    probeIdeal n s (ζ.1 : HilbertFamily (ambient n) (Over.mk s) d).ideal) hkk
+    probeIdeal n s (ζ.val : HilbertFamily (ambient n) (Over.mk s) d).ideal) hkk
   change probeIdeal n s (baseChange (ambient n) k (univFamily f)).ideal =
     probeIdeal n s (baseChange (ambient n) k' (univFamily f)).ideal at h
   rw [probeIdeal_baseChange_univFamily, probeIdeal_baseChange_univFamily] at h
@@ -441,7 +441,7 @@ theorem exists_chart_lift {C : CommRingCat.{u}} (s : Spec C ⟶ S)
     change ψ ((1 : Γ(S, ⊤)) ⊗ₜ[ℤ] b) = φ b
     simp [ψ]
   rw [hcomp]
-  change ((BasisQuotient.equiv f) ((BasisQuotient.equiv f).symm ⟨_, hζ⟩)).1 = _
+  change ((BasisQuotient.equiv f) ((BasisQuotient.equiv f).symm ⟨_, hζ⟩)).val = _
   rw [Equiv.apply_symm_apply]
 
 /-- **`F_f` is represented by the chart.** -/
@@ -451,14 +451,14 @@ theorem basisSubfunctor_isRepresentable :
       (basisSubfunctor (S := S) f).toFunctor := by
     intro Y R hR x y₁ y₂ h₁ h₂
     exact Subtype.ext ((isSheaf_zariskiTopology_hilbertFunctorOfRank (d := d)
-      (ambient (S := S) n)).isSeparated R hR (fun Z g hg ↦ (x g hg).1) y₁.1 y₂.1
+      (ambient (S := S) n)).isSeparated R hR (fun Z g hg ↦ (x g hg).val) y₁.val y₂.val
       (fun Z g hg ↦ congrArg Subtype.val (h₁ g hg)) (fun Z g hg ↦ congrArg Subtype.val (h₂ g hg)))
   have hF : Presieve.IsSheaf (Scheme.zariskiTopology.over S) (yoneda.obj (chart (S := S) f)) :=
     GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _
   have hbij := Stacks.OverGluing.bijective_app_of_probes (chartToSubfunctor (S := S) f) hF hsep
     (chartToSubfunctor_injective f) (by
       intro Y ξ y
-      obtain ⟨Z, α, hZ, hα, hy, C, u, hu, hb⟩ := ξ.2 y
+      obtain ⟨Z, α, hZ, hα, hy, C, u, hu, hb⟩ := ξ.property y
       let P : Over S := Over.mk (u ≫ Z.hom)
       let β : P ⟶ Y := Over.homMk u rfl ≫ α
       refine ⟨P, β, inferInstanceAs (IsOpenImmersion (u ≫ α.left)), ?_, ?_⟩
@@ -468,9 +468,9 @@ theorem basisSubfunctor_isRepresentable :
       · obtain ⟨k, hk⟩ := exists_chart_lift f (u ≫ Z.hom) _ hb
         refine ⟨k, Subtype.ext ?_⟩
         change baseChange (ambient n) k (univFamily f) =
-          baseChange (ambient n) (Over.homMk u rfl ≫ α) ξ.1
+          baseChange (ambient n) (Over.homMk u rfl ≫ α) ξ.val
         rw [hk]
-        exact (baseChange_comp (ambient n) _ α ξ.1).symm)
+        exact (baseChange_comp (ambient n) _ α ξ.val).symm)
   have : IsIso (chartToSubfunctor (S := S) f) := by
     rw [NatTrans.isIso_iff_isIso_app]
     intro Y

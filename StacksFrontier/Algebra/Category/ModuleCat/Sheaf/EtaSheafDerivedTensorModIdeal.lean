@@ -42,9 +42,6 @@ of `D(O_X)` represented by a complex `F` of `I`-torsion-free modules,
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 open Stacks.IdealTorsion.Eta (idealPowerTerm idealPowerIncl idealPowerMap)
@@ -122,13 +119,13 @@ public theorem isIso_toTensor_powerQuotient (I : SheafOfModules.{u} Oₓ) (ι : 
   have haug : IsIso (DerivedCategory.Q.map (powerQuotientResolutionAug X I ι n)) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2
       (quasiIso_powerQuotientResolutionAug X I ι n)
-  have htot : IsIso (DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMapReg (𝟙 G)
+  have htot : IsIso (DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (𝟙 G)
       (powerQuotientResolutionAug X I ι n)
       (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf) (ComplexShape.up ℤ))) :=
     (DerivedCategory.isIso_Q_map_iff_quasiIso _ _).2
       (quasiIso_total_powerQuotientResolutionAug X I ι G n hG)
   have hRHS : IsIso (T.toTensor G (powerQuotientResolution X I ι n) ≫
-      DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMapReg (𝟙 G)
+      DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (𝟙 G)
         (powerQuotientResolutionAug X I ι n)
         (Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u} X.sheaf) (ComplexShape.up ℤ))) :=
     @IsIso.comp_isIso _ _ _ _ _ _ _ hR htot

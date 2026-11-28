@@ -68,9 +68,9 @@ public theorem Scheme.exists_preimage_lift_of_locallyOfFinitePresentation
   let t' : A ⟶ (Functor.const (Over i₀)).obj T :=
     opensDiagramι D i₀ V₀ ≫ (Over.forget i₀).whiskerLeft t
   have (q : Over i₀) : CompactSpace (A.obj q) := isCompact_iff_compactSpace.mp
-    (QuasiCompact.isCompact_preimage (f := D.map q.hom) _ V₀.2 hV₀.isCompact)
+    (QuasiCompact.isCompact_preimage (f := D.map q.hom) _ V₀.is_open' hV₀.isCompact)
   have (q : Over i₀) : QuasiSeparatedSpace (A.obj q) :=
-    (isQuasiSeparated_iff_quasiSeparatedSpace _ (D.map q.hom ⁻¹ᵁ V₀).2).mp
+    (isQuasiSeparated_iff_quasiSeparatedSpace _ (D.map q.hom ⁻¹ᵁ V₀).is_open').mp
       (.of_quasiSeparatedSpace _)
   have hA : C.π ≫ t' = (Functor.const (Over i₀)).map (a ≫ f) := by
     ext q

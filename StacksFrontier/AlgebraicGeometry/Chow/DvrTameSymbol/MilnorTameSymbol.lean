@@ -338,7 +338,7 @@ fraction field F and residue field κ, constructed as in Section 42.5"]
 def dvrMilnorTameSymbol (hϖ : Irreducible ϖ) (i : ℕ) :
     MilnorKTheory F (i + 1) →+ MilnorKTheory (ResidueField A) i where
   toFun y := ⟨MilnorKShift.shift (dvrMilnorShiftMap (F := F) hϖ (y : MilnorKRing F)),
-    dvrMilnorShiftMap_shift_mem hϖ i y.2⟩
+    dvrMilnorShiftMap_shift_mem hϖ i y.property⟩
   map_zero' := Subtype.ext (by
     change MilnorKShift.shift (dvrMilnorShiftMap (F := F) hϖ 0) = 0
     rw [map_zero, MilnorKShift.shift_zero])

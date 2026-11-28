@@ -409,9 +409,8 @@ private theorem unit_comp_matchIso (k : ℕ) {D : Type u} [Category.{v} D] (Y : 
     have hcoordIndex :
         (U.map j.hom.unop) (default : U.obj (L0.obj j.right).unop) =
           coord j := by
-      dsimp [coord, vertexCoord]
-      rw [Functor.map_comp]
-      exact congrArg (U.map j.hom.unop) hindex.symm
+      rw [← hindex]
+      exact (Functor.map_comp_apply U _ _ e0).symm
     have hcore : PY.map j.hom ≫ (compY j).hom =
           eqToHom (SimplicialObject.power_obj
             ((SimplicialObject.const D).obj (Y)) U d1) ≫
@@ -451,7 +450,7 @@ private theorem unit_comp_matchIso (k : ℕ) {D : Type u} [Category.{v} D] (Y : 
           simpa using hcoordY ((vertexEquivCovered.{w} k).symm q)
     _ = eqToHom (SimplicialObject.power_obj
           ((SimplicialObject.const D).obj (Y)) U d1) ≫
-          Pi.π (fun _ : U.obj (SimplexCategory.mk 1) => Y) q.1 :=
+          Pi.π (fun _ : U.obj (SimplexCategory.mk 1) => Y) q.val :=
           congrArg (fun a => eqToHom (SimplicialObject.power_obj
             ((SimplicialObject.const D).obj (Y)) U d1) ≫
               Pi.π (fun _ : U.obj (SimplexCategory.mk 1) => Y) a)
@@ -463,11 +462,11 @@ private theorem unit_comp_matchIso (k : ℕ) {D : Type u} [Category.{v} D] (Y : 
             (fun _ : U.obj (SimplexCategory.mk 1) => Y) q
           have hp' : splitY.hom ≫ prod.fst ≫ Pi.π
               (fun _ : β => Y) q =
-              Pi.π (fun _ : U.obj (SimplexCategory.mk 1) => Y) q.1 := by
-            have he : eSum (Sum.inl q) = q.1 := coveredSumEquiv_inl k q
+              Pi.π (fun _ : U.obj (SimplexCategory.mk 1) => Y) q.val := by
+            have he : eSum (Sum.inl q) = q.val := coveredSumEquiv_inl k q
             rw [he] at hp
             calc
-              _ = Pi.π (fun _ : U.obj (SimplexCategory.mk 1) => Y) q.1 := by
+              _ = Pi.π (fun _ : U.obj (SimplexCategory.mk 1) => Y) q.val := by
                 simpa [splitY] using hp
               _ = _ := rfl
           simpa [Category.assoc] using (congrArg (fun f => eqToHom (SimplicialObject.power_obj

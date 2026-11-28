@@ -411,11 +411,11 @@ theorem exists_integral_closedSubscheme_model
   have hdim := @deltaDimension_component_baseChange (s.stageToLimitBaseChange i) Zᵢ.left f hft
     hintegral k hk W
   have hdim₀ : deltaDimension s.limitBaseChange.baseChange (pullback.snd f p)
-      ⟨W, W.2.1, isClosed_of_mem_irreducibleComponents
-        (W : Set (pullback f p : Scheme.{u})) W.2⟩ = k := by
+      ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents
+        (W : Set (pullback f p : Scheme.{u})) W.property⟩ = k := by
     change deltaDimension s.limitBaseChange.baseChange (pullback.snd f p)
-      ⟨W, W.2.1, isClosed_of_mem_irreducibleComponents
-        (W : Set (pullback f p : Scheme.{u})) W.2⟩ = k + 0 at hdim
+      ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents
+        (W : Set (pullback f p : Scheme.{u})) W.property⟩ = k + 0 at hdim
     simpa only [add_zero] using hdim
   have hdim' : schemeDeltaDimension s.limitBaseChange.baseChange (pullback.snd f p) =
       (k : EInt) := by

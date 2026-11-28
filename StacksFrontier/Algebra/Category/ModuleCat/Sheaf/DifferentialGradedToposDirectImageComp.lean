@@ -194,8 +194,8 @@ end Unital
 
 section Composition
 
-variable {X : RingedTopos.{v₁, u₁, w}} {Y : RingedTopos.{v₂, u₂, w}}
-  {Z : RingedTopos.{v₃, u₃, w}}
+variable {X : RingedSite.{u₁, v₁, w}} {Y : RingedSite.{u₂, v₂, w}}
+  {Z : RingedSite.{u₃, v₃, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
@@ -526,8 +526,8 @@ end Composition
 
 section LiteralComposite
 
-variable {X : RingedTopos.{v₁, u₁, w}} {Y : RingedTopos.{v₂, u₂, w}}
-  {Z : RingedTopos.{v₃, u₃, w}}
+variable {X : RingedSite.{u₁, v₁, w}} {Y : RingedSite.{u₂, v₂, w}}
+  {Z : RingedSite.{u₃, v₃, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]

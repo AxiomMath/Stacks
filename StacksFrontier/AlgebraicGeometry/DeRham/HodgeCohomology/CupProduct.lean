@@ -120,9 +120,6 @@ ring `A(X)` of global sections of the base ring sheaf. The source states the cup
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
-
 open CategoryTheory Opposite TopologicalSpace
 open scoped TensorProduct DirectSum
 
@@ -149,7 +146,7 @@ noncomputable abbrev hodgeCohomologyComponent (p : ℕ) (q : ℤ) :
 direct sum over the bidegrees of total degree `n`. -/
 noncomputable abbrev hodgeCohomology (n : ℕ) :=
   DirectSum {i : ℕ × ℕ // i.1 + i.2 = n} fun i =>
-    (hodgeCohomologyComponent B i.1.1 (i.1.2 : ℤ) : Type u)
+    (hodgeCohomologyComponent B i.val.1 (i.val.2 : ℤ) : Type u)
 
 /-- A Hodge cohomology class read in another, equal, exterior degree. -/
 noncomputable def reindexHodgeForm {p p' : ℕ} {q : ℤ} (h : p = p')

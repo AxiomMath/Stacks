@@ -92,7 +92,7 @@ open RingedSpaceModuleAdjunction
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
-  TopCat.Presheaf.IsSheaf PresheafOfModules.tensorObj
+  PresheafOfModules.tensorObj
 
 /- Every tensor product here is matched against the composite of bifunctors that
 `Stacks.RingedSpace.comparisonBifunctorIso` produces, and that reconciliation is one `isDefEq`
@@ -285,8 +285,8 @@ factorization of the action through its image followed by an isomorphism. -/
 theorem epi_idealMultipleFactor (hi : IsThickening i)
     (M : SheafOfModules.{u} (structureSheafRing X')) : Epi (idealMultipleFactor i hi M) :=
   epi_comp_of_epi (Abelian.factorThruImage (idealAction i M))
-    (idealMultipleIso i hi M).1.hom inferInstance
-    (epi_of_isIso _ (idealMultipleIso i hi M).1.isIso_hom)
+    (idealMultipleIso i hi M).val.hom inferInstance
+    (epi_of_isIso _ (idealMultipleIso i hi M).val.isIso_hom)
 
 variable (hi : IsFirstOrderThickening i) (F K : SheafOfModules.{u} (structureSheafRing X))
   (E : CategoryTheory.Abelian.YonedaExtension

@@ -377,7 +377,7 @@ theorem actionRelation_coequalizes_of_invariant
     intro g
     change Sigma.ι (fun _ : G => U.left) g ≫
       (PreservesCoproduct.iso (Over.forget S) (fun _ : G => U)).inv = (F.map (ι g)).left
-    rw [hι, PreservesCoproduct.inv_hom]
+    rw [hι, PreservesCoproduct.iso_inv]
     exact ι_comp_sigmaComparison (Over.forget S) (fun _ : G => U) g
   let j := Space.actionRelation U G a
   let s := Stacks.Groupoids.sourceMap F j ≫ f

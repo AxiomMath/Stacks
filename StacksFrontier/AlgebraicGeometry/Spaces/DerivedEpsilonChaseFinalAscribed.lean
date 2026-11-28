@@ -78,6 +78,9 @@ is syntactically the same on both sides and does not terminate when it is not.
 * [Stacks Project, Tag 03D6](https://stacks.math.columbia.edu/tag/03D6)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.pullbackModules_representedSpaceMap_preservesZeroMorphisms
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -85,8 +88,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry.Space
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 10000] HasDerivedCategory.standard
 

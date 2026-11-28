@@ -204,7 +204,7 @@ theorem globalSectionsMap_apply (A : Type u) [CommRing A] [IsLocalRing A] (f : A
 of rank one, hence coherent with free stalks. -/
 private theorem isReflexive_of_isInvertible (X : Scheme.{u}) [IsLocallyNoetherian X]
     (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     Stacks.AlgebraicGeometry.ReflexiveModules.IsReflexive L := by
   have hc : L.IsCoherent :=
     Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L
@@ -252,7 +252,7 @@ direct image of its restriction to the punctured spectrum. -/
 theorem isIso_unit_puncturedSpectrum_of_isInvertible (A : Type u) [CommRing A]
     [IsLocalRing A] [IsNoetherianRing A] (F : (Spec (CommRingCat.of A)).Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible (Spec (CommRingCat.of A)).presheaf
-      (Spec (CommRingCat.of A)).ringCatSheaf.2 F]
+      (Spec (CommRingCat.of A)).ringCatSheaf.property F]
     (hdepth : 2 ≤ Module.depth A (maximalIdeal A) A) :
     IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
       (Stacks.Divisors.puncturedSpectrum A).ι).unit.app F) :=
@@ -299,7 +299,7 @@ theorem isIso_unit_puncturedClosedFibre (A : Type u) [CommRing A] [IsLocalRing A
     [IsNoetherianRing A] (f : A) (hf : f ∈ maximalIdeal A) (hreg : IsRegular f)
     [IsLocalRing (A ⧸ Ideal.span {f})] (F₀ : (closedFibre A f).Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 F₀]
+      (closedFibre A f).ringCatSheaf.property F₀]
     (hdepth : 3 ≤ Module.depth A (maximalIdeal A) A) :
     IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
       (puncturedClosedFibre A f).ι).unit.app F₀) := by
@@ -318,7 +318,7 @@ private theorem isCoherent_isReflexive_pushforward_puncturedSpectrum (A : Type u
     (L : (Stacks.Divisors.puncturedSpectrum A).toScheme.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 L]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property L]
     (hdepth : 2 ≤ Module.depth A (maximalIdeal A) A) :
     _root_.SheafOfModules.IsCoherent
         ((Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj L) ∧
@@ -344,7 +344,7 @@ theorem isIso_unit_pushforward_puncturedSpectrum (A : Type u) [CommRing A]
     (L : (Stacks.Divisors.puncturedSpectrum A).toScheme.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 L]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property L]
     (hdepth : 2 ≤ Module.depth A (maximalIdeal A) A) :
     IsIso ((Scheme.Modules.pullbackPushforwardAdjunction
       (Stacks.Divisors.puncturedSpectrum A).ι).unit.app
@@ -373,9 +373,9 @@ private theorem exists_preparedExtension_pushforward (A : Type u) [CommRing A] [
     [IsLocalRing (A ⧸ Ideal.span {f})] (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 T.F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property T.F]
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 T.F₀]
+      (closedFibre A f).ringCatSheaf.property T.F₀]
     (hdepth : 3 ≤ Module.depth A (maximalIdeal A) A) :
     ∃ P : PreparedExtension A f T,
       P.F' = (Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj T.F := by
@@ -565,7 +565,7 @@ private theorem exists_regular_of_depth_ne_zero (R : Type*) [CommRing R] (I : Id
     (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
     (h : Module.depth R I M ≠ 0) : ∃ r ∈ I, IsSMulRegular M r := by
   by_contra hc
-  refine h (le_zero_iff.mp ?_)
+  refine h (nonpos_iff_eq_zero.mp ?_)
   rw [Module.depth_eq_iSup_isWeaklyRegular_length]
   refine iSup₂_le fun rs hrs => ?_
   rcases rs with _ | ⟨r, rs⟩
@@ -644,7 +644,7 @@ private theorem range_closedFibreMap_map_eq (A : Type u) [CommRing A] [IsLocalRi
     [IsNoetherianRing A] (f : A) (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 T.F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property T.F]
     (hdepth : 2 ≤ Module.depth A (maximalIdeal A) A) (P : PreparedExtension A f T)
     (hP : P.F' = (Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj T.F)
     (hρ : Function.Bijective (closedFibreRestriction A f T.F₀)) :
@@ -693,7 +693,7 @@ private theorem cokernel_length_eq_of_pushforward (A : Type u) [CommRing A] [IsL
     [IsNoetherianRing A] (f : A) (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 T.F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property T.F]
     (hdepth : 2 ≤ Module.depth A (maximalIdeal A) A) (P : PreparedExtension A f T)
     (hP : P.F' = (Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj T.F)
     (hρ : Function.Bijective (closedFibreRestriction A f T.F₀)) :
@@ -717,7 +717,7 @@ private theorem surjective_globalSectionsMap_iff_closedFibreMap (A : Type u) [Co
     [IsLocalRing A] [IsNoetherianRing A] (f : A) (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 T.F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property T.F]
     (hdepth : 2 ≤ Module.depth A (maximalIdeal A) A) (P : PreparedExtension A f T)
     (hP : P.F' = (Scheme.Modules.pushforward (Stacks.Divisors.puncturedSpectrum A).ι).obj T.F)
     (hρ : Function.Bijective (closedFibreRestriction A f T.F₀)) :
@@ -751,7 +751,7 @@ theorem finiteLength_cokernel_globalSectionsMap (A : Type u) [CommRing A] [IsLoc
     [IsNoetherianRing A] (f : A) (hf : f ∈ maximalIdeal A) (hreg : IsRegular f)
     (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 T.F₀]
+      (closedFibre A f).ringCatSheaf.property T.F₀]
     (hdepth : 3 ≤ Module.depth A (maximalIdeal A) A) :
     letI := puncturedSectionsModule A T.F
     letI := puncturedClosedFibreSectionsModule A f
@@ -806,9 +806,9 @@ theorem exists_preparedExtension_length_cokernel_eq (A : Type u) [CommRing A] [I
     (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 T.F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property T.F]
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 T.F₀]
+      (closedFibre A f).ringCatSheaf.property T.F₀]
     (hdepth : 3 ≤ Module.depth A (maximalIdeal A) A) :
     letI := puncturedSectionsModule A T.F
     letI := puncturedClosedFibreSectionsModule A f

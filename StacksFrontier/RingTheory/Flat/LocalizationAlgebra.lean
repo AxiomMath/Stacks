@@ -61,8 +61,8 @@ theorem flat_iff_forall_flat_localizedModule_away
   refine ⟨fun _ i ↦ flat_of_isLocalizedModule_of_flat_tower (Submonoid.powers (g i))
     (LocalizedModule.mkLinearMap (Submonoid.powers (g i)) M), fun h ↦ ?_⟩
   refine Module.flat_of_isLocalized_span A M (Set.range g) hg
-    (fun r ↦ LocalizedModule.Away r.1 M)
-    (fun r ↦ LocalizedModule.mkLinearMap (Submonoid.powers r.1) M) fun r ↦ ?_
+    (fun r ↦ LocalizedModule.Away r.val M)
+    (fun r ↦ LocalizedModule.mkLinearMap (Submonoid.powers r.val) M) fun r ↦ ?_
   obtain ⟨_, i, rfl⟩ := r
   exact h i
 

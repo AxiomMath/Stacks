@@ -51,17 +51,17 @@ end Character
 
 attribute [local instance] Sheaf.monoidalCategory isMonoidal_W_etaleModules
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   (Λ : Type) [CommRing Λ] [Finite Λ]
-  {χ₁ χ₂ χ : EtaleFundamentalGroup X.1 x →* Λˣ}
-  (h₁ : IsOpen (χ₁.ker : Set (EtaleFundamentalGroup X.1 x)))
-  (h₂ : IsOpen (χ₂.ker : Set (EtaleFundamentalGroup X.1 x)))
-  (h : IsOpen (χ.ker : Set (EtaleFundamentalGroup X.1 x)))
+  {χ₁ χ₂ χ : EtaleFundamentalGroup X.obj x →* Λˣ}
+  (h₁ : IsOpen (χ₁.ker : Set (EtaleFundamentalGroup X.obj x)))
+  (h₂ : IsOpen (χ₂.ker : Set (EtaleFundamentalGroup X.obj x)))
+  (h : IsOpen (χ.ker : Set (EtaleFundamentalGroup X.obj x)))
 
 omit [Finite Λ] in
 include h₁ h₂ h in
 /-- The multiplication is equivariant from `Λ_{χ₁} × Λ_{χ₂}` to `Λ_{χ₁χ₂}`. -/
-theorem characterMulBilinear_equivariant (hχ : χ = χ₁ * χ₂) (g : EtaleFundamentalGroup X.1 x)
+theorem characterMulBilinear_equivariant (hχ : χ = χ₁ * χ₂) (g : EtaleFundamentalGroup X.obj x)
     (a : (characterContinuousModule Λ χ₁ h₁).obj.obj.obj.V)
     (b : (characterContinuousModule Λ χ₂ h₂).obj.obj.obj.V) :
     characterMulBilinear Λ (((characterContinuousModule Λ χ₁ h₁).obj.obj.obj.ρ g).asHom.hom a)

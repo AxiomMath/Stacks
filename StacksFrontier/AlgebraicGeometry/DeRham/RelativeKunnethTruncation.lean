@@ -44,6 +44,10 @@ stupid truncations `σ^{≤N}` of both complexes, which have finitely many nonze
 * [Stacks Project, Tag 0118](https://stacks.math.columbia.edu/tag/0118)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
@@ -124,11 +128,8 @@ section Amplitude
 open Stacks.RelativeComplexPushforward
   (relativeComplexProjectionFormulaIsoOfIsLocallyBoundedOfIsQuasicoherent)
 
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
+attribute [local implicit_reducible] structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
-attribute [local instance_reducible] AlgebraicGeometry.SheafedSpace.sheaf
-attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
-  Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat
 attribute [local instance] Stacks.DeRhamDirectImage.abelian_modules
   Stacks.DeRhamDirectImage.isGrothendieckAbelian_modules
 
@@ -275,9 +276,8 @@ section Core
 
 open HomologicalComplex ComplexShape
 
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
+attribute [local implicit_reducible] structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
-attribute [local instance_reducible] AlgebraicGeometry.SheafedSpace.sheaf
 
 variable {X Y S : Scheme.{u}} (a : X ⟶ S) (b : Y ⟶ S)
 
@@ -324,9 +324,7 @@ theorem isIso_mapBifunctorMap_f
   · rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f,
       Functor.mapBifunctorHomologicalComplex_map_app_f_f,
       Functor.mapBifunctorHomologicalComplex_obj_map_f_f]
-    exact IsIso.comp_isIso'
-      (((boxProductRelativeCurried a b).mapIso (asIso (φ.f p))).app (L.X q)).isIso_hom
-      (((boxProductRelativeCurried a b).obj (K'.X p)).mapIso (asIso (χ.f q))).isIso_hom
+    infer_instance
   · refine IsZero.isIso ?_ ?_ _
     · exact ((boxProductRelativeCurried a b).map_isZero h₁).obj _
     · exact ((boxProductRelativeCurried a b).map_isZero h₂).obj _

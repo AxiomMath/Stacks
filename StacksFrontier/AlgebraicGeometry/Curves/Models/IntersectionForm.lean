@@ -368,17 +368,17 @@ theorem nonempty_inter_supportSet_specialFiberComponentIdeal_iff
     (Z W : irreducibleComponents S.specialFiber) :
     ((S.specialFiberComponentIdeal Z).supportSet ∩
         (S.specialFiberComponentIdeal W).supportSet).Nonempty ↔
-      ((Z.1 : Set S.specialFiber) ∩ W.1).Nonempty := by
+      ((Z.val : Set S.specialFiber) ∩ W.val).Nonempty := by
   have hc : ∀ Y : irreducibleComponents S.specialFiber,
       (S.specialFiberComponentIdeal Y).supportSet =
-        S.specialFiberι.base '' (Y.1 : Set S.specialFiber) := fun Y => by
+        S.specialFiberι.base '' (Y.val : Set S.specialFiber) := fun Y => by
     rw [← S.toRegularModelSituation.coe_support_specialFiberComponentIdeal Y]
     rfl
   rw [hc, hc, ← Set.image_inter S.specialFiberι.isClosedEmbedding.injective, Set.image_nonempty]
 
 /-- Every point of the special fibre lies on one of its irreducible components. -/
 theorem exists_mem_specialFiberComponent (y : S.specialFiber) :
-    ∃ Z : irreducibleComponents S.specialFiber, y ∈ (Z.1 : Set S.specialFiber) := by
+    ∃ Z : irreducibleComponents S.specialFiber, y ∈ (Z.val : Set S.specialFiber) := by
   obtain ⟨Z, hZ, hyZ⟩ := exists_mem_irreducibleComponents_subset_of_isIrreducible
     ({y} : Set S.specialFiber) isIrreducible_singleton
   exact ⟨⟨Z, hZ⟩, hyZ rfl⟩

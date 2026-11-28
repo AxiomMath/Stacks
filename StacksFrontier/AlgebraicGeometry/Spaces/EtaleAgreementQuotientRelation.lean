@@ -127,14 +127,15 @@ through `K`. -/
 theorem etaleAgreementPreRelation_rel_iff (π : E ⟶ X) (ψ : E ⟶ Y) {T : BigFppfOver B S hS}
     {b : yoneda.obj T ⟶ X} (x y : TestPoint T b (Over.mk π)) :
     (etaleAgreementPreRelation π ψ).Rel b x y ↔
-      Subfunctor.range (pullback.lift (f := π) (g := π) x.1 y.1 (x.2.trans y.2.symm)) ≤
+      Subfunctor.range (pullback.lift (f := π) (g := π) x.val y.val
+          (x.property.trans y.property.symm)) ≤
         etaleAgreementLocus π ψ := by
   constructor
   · rintro ⟨r, h₁, h₂⟩
     simp only [etaleAgreementPreRelation_target_left,
       etaleAgreementPreRelation_source_left] at h₁ h₂
-    have : pullback.lift (f := π) (g := π) x.1 y.1 (x.2.trans y.2.symm) =
-        r.1 ≫ (etaleAgreementLocus π ψ).ι := by
+    have : pullback.lift (f := π) (g := π) x.val y.val (x.property.trans y.property.symm) =
+        r.val ≫ (etaleAgreementLocus π ψ).ι := by
       apply pullback.hom_ext
       · rw [pullback.lift_fst, Category.assoc, h₁]
       · rw [pullback.lift_snd, Category.assoc, h₂]
@@ -144,7 +145,7 @@ theorem etaleAgreementPreRelation_rel_iff (π : E ⟶ X) (ψ : E ⟶ Y) {T : Big
     refine ⟨⟨Subfunctor.lift _ h, ?_⟩, ?_, ?_⟩
     · change Subfunctor.lift _ h ≫ (etaleAgreementLocus π ψ).ι ≫ pullback.fst π π ≫ π = b
       rw [Subfunctor.lift_ι_assoc, pullback.lift_fst_assoc]
-      exact x.2
+      exact x.property
     · rw [etaleAgreementPreRelation_target_left]
       exact (Subfunctor.lift_ι_assoc _ h _).trans (pullback.lift_fst _ _ _)
     · rw [etaleAgreementPreRelation_source_left]
@@ -324,8 +325,8 @@ theorem isEquivalenceRelation_etaleAgreementPreRelation (hE : IsAlgebraicSpace B
     · simpa only [Category.assoc] using h₁
     · simpa only [Category.assoc] using h₂
   · rw [etaleAgreementPreRelation_rel_iff]
-    have : pullback.lift (f := π) (g := π) x.1 x.1 (x.2.trans x.2.symm) =
-        x.1 ≫ pullback.diagonal π := by
+    have : pullback.lift (f := π) (g := π) x.val x.val (x.property.trans x.property.symm) =
+        x.val ≫ pullback.diagonal π := by
       apply pullback.hom_ext
       · exact (pullback.lift_fst _ _ _).trans (by simp)
       · exact (pullback.lift_snd _ _ _).trans (by simp)

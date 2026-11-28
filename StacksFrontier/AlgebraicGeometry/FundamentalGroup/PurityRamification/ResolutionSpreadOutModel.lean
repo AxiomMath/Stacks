@@ -50,7 +50,7 @@ theorem exists_regular_projective_model_specStalk (X : Scheme.{u}) [IsLocallyNoe
     ∃ (j : AffineOpenNhds X x) (Z : Over ((affineOpenNhdsDiagram X x).obj j)),
       FinitePresentation Z.hom ∧ IsProper Z.hom ∧ IsProjectiveMorphism Z.hom ∧
         IsRegular Z.left ∧
-        IsIso (pullback.snd Z.hom (Scheme.Opens.ι (X := X) j.obj.1 ⁻¹ᵁ V).ι) ∧
+        IsIso (pullback.snd Z.hom (Scheme.Opens.ι (X := X) j.obj.val ⁻¹ᵁ V).ι) ∧
         Nonempty (Over.mk g ≅ (Over.pullback ((specStalkCone X x).π.app j)).obj Z) := by
   let D := affineOpenNhdsDiagram X x
   obtain ⟨j₀, Z₀, hfp₀, hprop₀, ⟨e₀⟩⟩ := exists_isProper_model_specStalk X x g hg
@@ -64,7 +64,7 @@ theorem exists_regular_projective_model_specStalk (X : Scheme.{u}) [IsLocallyNoe
   let Z₂ := (Over.pullback (D.map h₂)).obj Z₁
   let e₂ := specStalkModelShrinkIso X x h₂ e₁
   have hfp₂ : FinitePresentation Z₂.hom := finitePresentation_overPullback_obj _ Z₁ hfp₁
-  have hiso₂ : IsIso (pullback.snd Z₂.hom (Scheme.Opens.ι (X := X) j₂.obj.1 ⁻¹ᵁ V).ι) :=
+  have hiso₂ : IsIso (pullback.snd Z₂.hom (Scheme.Opens.ι (X := X) j₂.obj.val ⁻¹ᵁ V).ι) :=
     isIso_pullback_snd_model_shrink X x V h₂ Z₁.hom hiso₁
   have : IsProper Z₂.hom := isProper_of_isProjectiveMorphism _ hproj₂
   -- regular
@@ -124,7 +124,7 @@ theorem exists_spreadOut_resolution_stalk {A : Type u} [CommRing A] (hA : IsExce
       ∃ (j : AffineOpenNhds X x) (Z : Over ((affineOpenNhdsDiagram X x).obj j)),
         FinitePresentation Z.hom ∧ IsProper Z.hom ∧ IsProjectiveMorphism Z.hom ∧
           IsRegular Z.left ∧
-          IsIso (pullback.snd Z.hom (Scheme.Opens.ι (X := X) j.obj.1 ⁻¹ᵁ
+          IsIso (pullback.snd Z.hom (Scheme.Opens.ι (X := X) j.obj.val ⁻¹ᵁ
             ⟨(closure {x})ᶜ, isClosed_closure.isOpen_compl⟩).ι) ∧
           Nonempty (Over.mk g ≅ (Over.pullback ((specStalkCone X x).π.app j)).obj Z) := by
   have : IsNoetherianRing A := hA.1.1

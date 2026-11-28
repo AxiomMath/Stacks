@@ -300,7 +300,7 @@ public theorem isLocalizationAway_degreeZeroRingMap (f g : S) (d e : ℕ) (hd : 
         (M := Submonoid.powers f) (S := Localization.Away f)
         (g := algebraMap S (Localization.Away g))
         (fun y => by
-          obtain ⟨k, hk⟩ := y.2
+          obtain ⟨k, hk⟩ := y.property
           rw [← hk]
           simpa only [map_pow] using
             (isUnit_algebraMap_away_of_basicOpen_le 𝒜 hf hd hg he hfg).pow k)
@@ -391,7 +391,7 @@ public theorem isLocalizationAway_degreeZeroRingMap (f g : S) (d e : ℕ) (hd : 
     · rw [← Localization.mk_eq_mk'_apply]
       congr
     · intro y
-      obtain ⟨j, hj⟩ := y.2
+      obtain ⟨j, hj⟩ := y.property
       rw [← hj]
       simpa only [map_pow] using
         (isUnit_algebraMap_away_of_basicOpen_le 𝒜 hf hd hg he hfg).pow j
@@ -413,7 +413,7 @@ public theorem isLocalizationAway_degreeZeroRingMap (f g : S) (d e : ℕ) (hd : 
     rw [← hxa, ← hyb] at hxy'
     let hfUnits : ∀ z : Submonoid.powers f,
         IsUnit ((algebraMap S (Localization.Away g)) z) := fun z => by
-      obtain ⟨j, hj⟩ := z.2
+      obtain ⟨j, hj⟩ := z.property
       rw [← hj]
       simpa only [map_pow] using
         (isUnit_algebraMap_away_of_basicOpen_le 𝒜 hf hd hg he hfg).pow j

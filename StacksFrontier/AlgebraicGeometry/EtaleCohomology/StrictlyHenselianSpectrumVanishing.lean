@@ -170,7 +170,7 @@ private lemma opensCohomology_map_apply
 private lemma bot_mem_topology_obj_bot (X : Scheme.{u}) :
     (⊥ : Sieve ((MayerVietoris.opensToSite X).obj ⊥)) ∈
       MayerVietoris.topology X ((MayerVietoris.opensToSite X).obj ⊥) := by
-  have hemp : IsEmpty ↥(⊥ : X.Opens).toScheme := ⟨fun x => x.2⟩
+  have hemp : IsEmpty ↥(⊥ : X.Opens).toScheme := ⟨fun x => x.property⟩
   have hc : Sieve.ofArrows (fun _ : Empty => (opensToEtale X).obj (⊥ : X.Opens))
       (fun i => i.elim) ∈
         X.smallEtaleTopology ((opensToEtale X).obj (⊥ : X.Opens)) := by
@@ -387,7 +387,7 @@ public theorem eq_zero_of_basicOpen
       ∀ x : (opensCohomology F q).obj (op (PrimeSpectrum.basicOpen b)), x = 0 := by
   intro q
   induction q using Nat.strong_induction_on with
-  | h q ih =>
+  | ind q ih =>
     intro hq b x
     refine eq_zero_of_basicOpen_add (opensCohomology F q)
       (subsingleton_opensCohomology_bot F q) ?_ ?_ b x

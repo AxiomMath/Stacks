@@ -102,7 +102,7 @@ theorem bijective_h1BaseChangeMap_of_tor {T : Type u} [CommRing T] [Algebra S T]
   · have hy : (y : T ⊗[S] P.toExtension.Cotangent) ∈
         LinearMap.ker (P.toExtension.cotangentComplex.lTensor T) := by
       rw [LinearMap.mem_ker, ← LinearMap.baseChange_eq_lTensor]
-      exact y.2
+      exact y.property
     rw [← hrange] at hy
     obtain ⟨x, hx⟩ := hy
     refine ⟨x, Subtype.ext ?_⟩

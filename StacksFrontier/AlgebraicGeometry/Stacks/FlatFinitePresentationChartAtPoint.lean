@@ -230,7 +230,7 @@ theorem exists_mono_flat_surjective_slice_of_smooth {R U : Scheme.{u}}
     exists_isOpenImmersion_flat_zeroScheme_pullback_of_smooth a b r₀ hiso
   have := hjW
   have : IsAffine V.toScheme := hVaff
-  have hVtop : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ V := fun x _ => x.2
+  have hVtop : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ V := fun x _ => x.property
   -- factor `jW ≫ a` through the affine open `V`
   set gV : W ⟶ V.toScheme := W.topIso.inv ≫ (jW ≫ a).resLE V ⊤ hWV with hgVdef
   have hgV : gV ≫ V.ι = jW ≫ a := topIso_inv_resLE_comp_ι _ _ _
@@ -317,7 +317,7 @@ theorem exists_mono_flat_surjective_slice_of_smooth {R U : Scheme.{u}}
   · intro ζ
     obtain ⟨t, ht⟩ : Oz.ι ζ ∈ Set.range kkfull.base := by
       rw [hrangekk]
-      exact ζ.2
+      exact ζ.property
     exact ⟨t, Subtype.ext ((hkkfacpt t).trans ht)⟩
   · rwa [Category.assoc]
   · rwa [Category.assoc]
@@ -459,8 +459,8 @@ theorem exists_flat_isLocallyOfFinitePresentation_chart_at_point
   have := hιmono
   have := hjmono
   -- the two slices as objects of the site
-  have hZc : B.Contains Zs := BigFppfSite.contains_of_mono B ιZ U.left.2
-  have hTc : B.Contains Ts := BigFppfSite.contains_of_mono B jj R.left.2
+  have hZc : B.Contains Zs := BigFppfSite.contains_of_mono B ιZ U.left.property
+  have hTc : B.Contains Ts := BigFppfSite.contains_of_mono B jj R.left.property
   set Zsite : BigFppfOver B S hS :=
     siteObject B S hS hZc (ιZ ≫ B.inclusion.map U.hom) with hZsite
   set Tsite : BigFppfOver B S hS :=
@@ -480,7 +480,7 @@ theorem exists_flat_isLocallyOfFinitePresentation_chart_at_point
   set ksite : Tsite ⟶ Zsite := Over.homMk (ObjectProperty.homMk kk) hwk with hksite
   -- the open of the relation through which the slice of the relation factors, in the site
   have := hjWs
-  have hWc : B.Contains Ws := BigFppfSite.contains_of_mono B jWs R.left.2
+  have hWc : B.Contains Ws := BigFppfSite.contains_of_mono B jWs R.left.property
   set Wsite : BigFppfOver B S hS :=
     siteObject B S hS hWc (jWs ≫ B.inclusion.map R.hom) with hWsite
   set jWsite : Wsite ⟶ R := Over.homMk (ObjectProperty.homMk jWs) rfl with hjWsite

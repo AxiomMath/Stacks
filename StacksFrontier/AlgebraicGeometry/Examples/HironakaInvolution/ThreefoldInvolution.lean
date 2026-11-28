@@ -314,12 +314,12 @@ theorem threefoldInvolution_hironakaMorphism :
     simp only [ιAwayQ_threefoldInvolution_assoc, ιAwayP_hironakaMorphism,
       ιAwayQ_hironakaMorphism_assoc]
     rw [chartIso_hom_towerAwayP]
-    try simp only [Category.assoc]
+    simp only [Category.assoc]
   · change ιAwayP k ≫ _ = ιAwayP k ≫ _
     simp only [ιAwayP_threefoldInvolution_assoc, ιAwayQ_hironakaMorphism,
       ιAwayP_hironakaMorphism_assoc]
     rw [chartIso_inv_towerAwayQ k σ hσσ]
-    try simp only [Category.assoc]
+    simp only [Category.assoc]
 
 /-- **The lift of `σ` is an involution.** -/
 @[reassoc]

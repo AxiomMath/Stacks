@@ -65,15 +65,15 @@ variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS) (
   (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B)).obj)
   {x z z' : 𝒳} (ψ : z' ⟶ z) (φ : z ⟶ x)
-  (hMx : Presheaf.IsSheaf (SmallEtale.topology E (p.obj x).left.1
+  (hMx : Presheaf.IsSheaf (SmallEtale.topology E (p.obj x).left.obj
       (contains_base B E h S hS p x))
     (restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
       (etaleTopology_le_topology B) F).presheaf)
-  (hMz : Presheaf.IsSheaf (SmallEtale.topology E (p.obj z).left.1
+  (hMz : Presheaf.IsSheaf (SmallEtale.topology E (p.obj z).left.obj
       (contains_base B E h S hS p z))
     (restrictModuleToSmallEtale B E h S hS p hp z (etaleTopology B)
       (etaleTopology_le_topology B) F).presheaf)
-  (hMz' : Presheaf.IsSheaf (SmallEtale.topology E (p.obj z').left.1
+  (hMz' : Presheaf.IsSheaf (SmallEtale.topology E (p.obj z').left.obj
       (contains_base B E h S hS p z'))
     (restrictModuleToSmallEtale B E h S hS p hp z' (etaleTopology B)
       (etaleTopology_le_topology B) F).presheaf)
@@ -150,7 +150,7 @@ theorem isIso_of_isIso_sheafifiedPullbackComparison_map (p : 𝒳 ⥤ BigFppfOve
     (hetale : ∀ i, Etale (B.inclusion.map (p.map (φ i)).left))
     (hcov : ∀ t : B.inclusion.obj (p.obj x).left,
       ∃ i, t ∈ Set.range (B.inclusion.map (p.map (φ i)).left))
-    {M N : SheafOfModules.{u} (SmallEtale.structureSheaf E (p.obj x).left.1
+    {M N : SheafOfModules.{u} (SmallEtale.structureSheaf E (p.obj x).left.obj
       (contains_base B E h S hS p x))} (α : M ⟶ N)
     (hα : ∀ i, IsIso ((sheafifiedPullbackComparison B E h S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B) (φ i)).map α)) :
@@ -195,25 +195,25 @@ theorem isIso_of_isIso_sheafifiedPullbackComparison_map (p : 𝒳 ⥤ BigFppfOve
     rw [← hcomp]
     exact (Sieve.generate D.presieve₀).downward_closed
       (Sieve.le_generate _ _ _ (Presieve.ofArrows.mk _)) g
-  have hcovTop : (SmallEtale.topology E (p.obj x).left.1 (contains_base B E h S hS p x)).CoversTop
+  have hcovTop : (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x)).CoversTop
       (fun i => etaleChart B E h S hS p (φ i) (hetale i)) := by
     let hx := contains_base B E h S hS p x
-    let V : I → SmallEtale E (p.obj x).left.1 hx :=
+    let V : I → SmallEtale E (p.obj x).left.obj hx :=
       fun i => etaleChart B E h S hS p (φ i) (hetale i)
-    let W := SmallEtale.final E (p.obj x).left.1 hx
+    let W := SmallEtale.final E (p.obj x).left.obj hx
     let D : PreZeroHypercover.{u + 1} W :=
       { I₀ := I
         X := V
         f := fun i => ObjectProperty.homMk
           (Over.homMk (V i).obj.hom (by simp [W, SmallEtale.final])) }
-    have hD : Sieve.generate D.presieve₀ ∈ SmallEtale.topology E (p.obj x).left.1 hx W :=
-      etaleFamily (p.obj x).left.1 hx D
+    have hD : Sieve.generate D.presieve₀ ∈ SmallEtale.topology E (p.obj x).left.obj hx W :=
+      etaleFamily (p.obj x).left.obj hx D
         ((Scheme.ofArrows_mem_precoverage_iff (P := @Etale)).mpr ⟨hcov, fun i => (V i).property⟩)
     exact (GrothendieckTopology.coversTop_iff_of_isTerminal _ W
-      (SmallEtale.finalIsTerminal E (p.obj x).left.1 hx) V).2
-      ((SmallEtale.topology E (p.obj x).left.1 hx).superset_covering
+      (SmallEtale.finalIsTerminal E (p.obj x).left.obj hx) V).2
+      ((SmallEtale.topology E (p.obj x).left.obj hx).superset_covering
         (Sieve.ofArrows_le_ofObjects D.X D.f) hD)
-  exact SmallEtale.isIso_of_isIso_pullback_map_of_coversTop E (p.obj x).left.1
+  exact SmallEtale.isIso_of_isIso_pullback_map_of_coversTop E (p.obj x).left.obj
     (contains_base B E h S hS p x) (fun i => etaleChart B E h S hS p (φ i) (hetale i))
     hcovTop α fun i =>
       (NatIso.isIso_map_iff (sheafifiedPullbackComparisonIso B E h S hS p hp (etaleTopology B)
@@ -239,7 +239,7 @@ theorem isIso_sheafifiedRestrictComparison_of_flatObject
       𝒳.val.isFiberedInGroupoids F)
     {y x : 𝒳.val.val.obj} (hy : flatObject B S hS 𝒳.val y) (hx : flatObject B S hS 𝒳.val x)
     (φ : y ⟶ x)
-    (hMy : Presheaf.IsSheaf (SmallEtale.topology E (𝒳.val.val.p.obj y).left.1
+    (hMy : Presheaf.IsSheaf (SmallEtale.topology E (𝒳.val.val.p.obj y).left.obj
         (contains_base B E h S hS 𝒳.val.val.p y))
       (restrictModuleToSmallEtale B E h S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids y
         (etaleTopology B) (etaleTopology_le_topology B) F).presheaf) :
@@ -248,7 +248,7 @@ theorem isIso_sheafifiedRestrictComparison_of_flatObject
   set p := 𝒳.val.val.p
   have hfib := 𝒳.val.isFiberedInGroupoids
   -- the restriction at every object is a sheaf
-  have hM : ∀ z : 𝒳.val.val.obj, Presheaf.IsSheaf (SmallEtale.topology E (p.obj z).left.1
+  have hM : ∀ z : 𝒳.val.val.obj, Presheaf.IsSheaf (SmallEtale.topology E (p.obj z).left.obj
       (contains_base B E h S hS p z))
       (restrictModuleToSmallEtale B E h S hS p hfib z (etaleTopology B)
         (etaleTopology_le_topology B) F).presheaf := fun z => (hF.1.2 z).choose

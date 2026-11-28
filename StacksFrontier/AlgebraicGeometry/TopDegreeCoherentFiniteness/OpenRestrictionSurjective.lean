@@ -47,11 +47,6 @@ open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
 
 universe u
 
--- The universe-polymorphic sheafification instance of the spectral-limit files would otherwise be
--- found for `Hgroup` here, with an unassigned universe, instead of the one the comparison
--- isomorphisms of [Stacks, Tag 01E1] and [Stacks, Tag 01F1] are stated with.
-attribute [-instance] Stacks.Cohomology.SpectralLimit.hasSheafifyOpensMax
-
 namespace AlgebraicGeometry.TopDegreeFiniteness
 
 /-- A map `A` of abelian groups with `e₁ ≫ A = B ≫ e₂` is surjective as soon as `B` and `e₂` are:

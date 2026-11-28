@@ -230,7 +230,7 @@ theorem isSurjectiveOnObjects_polarizedCurvesSquare_snd
   intro U ⟨k, hk, ⟨i⟩⟩ y hy
   let : Field k := hk
   have hK : B.Contains (Spec (.of k)) := by
-    have hb : ((BigFppfOver.toScheme B integerBase hZ).obj U).size < B.cutoff := U.left.2
+    have hb : ((BigFppfOver.toScheme B integerBase hZ).obj U).size < B.cutoff := U.left.property
     rwa [Scheme.size_congr i] at hb
   let V : BigFppfOver B integerBase hZ := (schemeOverIntegers B).obj (B.obj hK)
   let f : V ⟶ U := Over.homMk (B.inclusion.preimage i.inv)

@@ -277,7 +277,7 @@ theorem hasPerfectApproximation_of_open
     (X : Scheme.{u}) (U : X.Opens) (T : Set X) (hT : IsClosed T) (hTU : T ⊆ (U : Set X))
     (E : DerivedCategory.{u + 1} X.Modules) (m : ℤ)
     (hApprox : HasPerfectApproximation (U : Scheme.{u})
-      ((fun x : U ↦ (x.1 : X)) ⁻¹' T)
+      ((fun x : U ↦ (x.val : X)) ⁻¹' T)
       ((RingedSpace.restrictModules X.toRingedSpace U).mapDerivedCategory.obj E) m)
     (hSupport : ∀ i : ℤ, m ≤ i → ∀ x : X, x ∉ T →
       IsZero (TopCat.Presheaf.stalk (X := X)
@@ -308,7 +308,7 @@ theorem hasPerfectApproximation_of_open
   have hRj : Rj.IsRightDerivedFunctor αj W := inferInstance
   -- The image of the preimage of `T` in the open subscheme is `T` itself, so it is closed.
   have hTimage : IsClosed ((X.toRingedSpace.ofRestrict U.isOpenEmbedding).hom.base ''
-      ((fun x : U ↦ (x.1 : X)) ⁻¹' T)) := by
+      ((fun x : U ↦ (x.val : X)) ⁻¹' T)) := by
     convert hT using 1
     ext x
     refine ⟨?_, fun hx => ⟨⟨x, hTU hx⟩, hx, rfl⟩⟩
@@ -317,7 +317,7 @@ theorem hasPerfectApproximation_of_open
   -- Stacks 08DP: the derived pushforward of `P` is perfect.
   have hPperfect : RingedSpace.IsPerfect (X := X.toRingedSpace) (Rj.obj P) :=
     isPerfect_derivedPushforward_of_closedSupport
-      X.toRingedSpace U ((fun x : U ↦ (x.1 : X)) ⁻¹' T) hTimage Rj αj P hP hPT (hRj := hRj)
+      X.toRingedSpace U ((fun x : U ↦ (x.val : X)) ⁻¹' T) hTimage Rj αj P hP hPT (hRj := hRj)
   -- Stacks 08DF, part (2): on `P` the derived pushforward is extension by zero.
   have hFtoRj : IsIso ((extensionByZeroToDerivedPushforward O U Rj αj).app P) :=
     isIso_extensionByZeroToDerivedPushforward_app_of_supported' O U T hT hTU Rj αj hRj P hPT

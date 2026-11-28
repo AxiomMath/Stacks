@@ -68,8 +68,8 @@ spaces, and the base change of the terminal object `X` is a terminal object of t
 spaces-étale site of `Z`. -/
 def closedImmersionPushforwardGlobalSectionsIso :
     smallEtaleAbelianPushforward.{u + 1} B S hS i hi.rep ⋙
-        Sheaf.Γ (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u + 1} ≅
-      Sheaf.Γ (SmallEtale.topology B S hS Z.1) AddCommGrpCat.{u + 1} :=
+        Sheaf.Γ (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1} ≅
+      Sheaf.Γ (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1} :=
   letI := isContinuous_smallBaseChange B S hS i hi.rep
   (Functor.leftUnitor _).symm ≪≫
     Functor.isoWhiskerRight
@@ -98,9 +98,9 @@ the abelian sheaf `F` on `X_étale`. -/
 def closedGlobalSectionsWithSupportIsoComp :
     closedGlobalSectionsWithSupport B S hS i ≅
       sectionsWithSupportInClosedSubspace B S hS i hi ⋙
-        Sheaf.Γ (SmallEtale.topology B S hS Z.1) AddCommGrpCat.{u + 1} :=
+        Sheaf.Γ (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1} :=
   Functor.isoWhiskerRight (closedSectionsWithSupportIsoPushforward B S hS i hi)
-      (Sheaf.Γ (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u + 1}) ≪≫
+      (Sheaf.Γ (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1}) ≪≫
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (closedImmersionPushforwardGlobalSectionsIso B S hS i hi)
 
@@ -131,31 +131,31 @@ is Stacks 0A4M: `𝓗_Z` sends injective abelian sheaves on `X_étale` to inject
 on `Z_étale`, which are acyclic for `Γ(Z, -)`. -/
 @[stacks 0A4L "the spectral sequence E_2^{p,q} = H^p(Z, 𝓗^q_Z(F)) ⇒ H^{p+q}_Z(X, F)"]
 theorem exists_abutsTo_sectionsWithSupportSpectralSequence
-    [HasDerivedCategory (Sheaf (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u + 1})]
-    [HasDerivedCategory (Sheaf (SmallEtale.topology B S hS Z.1) AddCommGrpCat.{u + 1})]
+    [HasDerivedCategory (Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1})]
+    [HasDerivedCategory (Sheaf (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1})]
     [HasDerivedCategory AddCommGrpCat.{u + 1}]
-    (F : Sheaf (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u + 1}) :
+    (F : Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1}) :
     ∃ E : CohomologicalSpectralSequence AddCommGrpCat.{u + 1} 0,
       (∀ p q : ℤ, Nonempty ((E.page 2 zero_le_two).X (p, q) ≅
-        ((Sheaf.Γ (SmallEtale.topology B S hS Z.1) AddCommGrpCat.{u + 1}).rightDerivedPlus p).obj
+        ((Sheaf.Γ (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1}).rightDerivedPlus p).obj
           ((higherSectionsWithSupportInClosedSubspace B S hS i hi q).obj F))) ∧
       SpectralSequence.AbutsTo E (fun n =>
         ((closedGlobalSectionsWithSupport B S hS i).rightDerivedPlus n).obj F) := by
   obtain ⟨K, hrest⟩ := Functor.exists_abutsTo_homology_rightDerivedFunctorPlus_comp
     (sectionsWithSupportInClosedSubspace B S hS i hi)
-    (Sheaf.Γ (SmallEtale.topology B S hS Z.1) AddCommGrpCat.{u + 1})
+    (Sheaf.Γ (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1})
     (fun I hI => by
       have := hI
       have := injective_sectionsWithSupportInClosedSubspace_of_isClosedImmersion B S hS i hi I
       exact Functor.rightAcyclic_of_injective _ _)
     ((DerivedCategory.Plus.singleFunctor
-      (Sheaf (SmallEtale.topology B S hS X.1) AddCommGrpCat.{u + 1}) 0).obj F)
+      (Sheaf (SmallEtale.topology B S hS X.obj) AddCommGrpCat.{u + 1}) 0).obj F)
   obtain ⟨E, -, hE₂, habuts⟩ :=
     hrest _ (fun _ _ => rfl) _ (fun _ _ _ => rfl) _ (fun _ _ _ => rfl)
   refine ⟨E, fun p q => ?_, habuts.of_iso fun n => ?_⟩
   · obtain ⟨e⟩ := hE₂ p q
     exact ⟨e ≪≫
-      ((Sheaf.Γ (SmallEtale.topology B S hS Z.1) AddCommGrpCat.{u + 1}).rightDerivedPlus p).mapIso
+      ((Sheaf.Γ (SmallEtale.topology B S hS Z.obj) AddCommGrpCat.{u + 1}).rightDerivedPlus p).mapIso
         (StacksDraft.DerivedModel.PlusTransport.rightDerivedPlusModelIso inferInstance
           (HasDerivedCategory.standard _) inferInstance (HasDerivedCategory.standard _)
           (sectionsWithSupportInClosedSubspace B S hS i hi) q F)⟩

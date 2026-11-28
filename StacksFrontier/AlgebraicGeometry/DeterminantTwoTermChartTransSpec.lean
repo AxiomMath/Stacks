@@ -328,7 +328,7 @@ theorem chartDetModuleIso_trans_hom (L : PerfectTwoTermAmplitude X) {V V' W : X.
         (chartDetModuleIso L h).toModuleIso.hom =
       (extendScalarsCompOf (affineRestriction X h').hom (affineRestriction X h).hom
             (affineRestriction X (h.trans h')).hom (affineRestriction_hom_comp h h')).inv.app
-          ((det Γ(X, (W.1 : X.Opens))).obj ⟨chartComplex L W⟩).of.obj ≫
+          ((det Γ(X, (W.val : X.Opens))).obj ⟨chartComplex L W⟩).of.obj ≫
         (chartDetModuleIso L (h.trans h')).toModuleIso.hom := by
   refine eq_inv_comp_of_hom_comp
     (extendScalarsCompOf (affineRestriction X h').hom (affineRestriction X h).hom
@@ -350,7 +350,7 @@ of their `hom`s: expanding the `hom` of either side forces the kernel to reconci
 spellings of the component of `AlgebraicGeometry.Scheme.Modules.pullbackCongr`, and it does not
 terminate. -/
 private theorem chartSpecPullbackCompIso_eq_app {V V' W : X.affineOpens} (h : V ≤ V')
-    (h' : V' ≤ W) (M : (Spec Γ(X, (W.1 : X.Opens))).Modules) :
+    (h' : V' ≤ W) (M : (Spec Γ(X, (W.val : X.Opens))).Modules) :
     chartSpecPullbackCompIso h h' M =
       (specCompFunIso (affineRestriction X h') (affineRestriction X h)
         (affineRestriction X (h.trans h'))
@@ -409,37 +409,37 @@ theorem chartDetSpecPullbackIso_trans (L : PerfectTwoTermAmplitude X)
       (chartSpecPullbackCompIso h h' (chartDetSpec L W)).hom ≫
         (chartDetSpecPullbackIso L (h.trans h')).hom := by
   refine specChaseIso (Scheme.Modules.pullback (Spec.map (affineRestriction X h)))
-    (tilde.functor Γ(X, (V'.1 : X.Opens))) (tilde.functor Γ(X, (V.1 : X.Opens)))
+    (tilde.functor Γ(X, (V'.val : X.Opens))) (tilde.functor Γ(X, (V.val : X.Opens)))
     (ModuleCat.extendScalars (affineRestriction X h).hom)
-    ((pullbackTildeIso Γ(X, (W.1 : X.Opens)) Γ(X, (V'.1 : X.Opens))
+    ((pullbackTildeIso Γ(X, (W.val : X.Opens)) Γ(X, (V'.val : X.Opens))
       (affineRestriction X h')).app
-        ((det Γ(X, (W.1 : X.Opens))).obj ⟨chartComplex L W⟩).of.obj)
+        ((det Γ(X, (W.val : X.Opens))).obj ⟨chartComplex L W⟩).of.obj)
     (chartDetModuleIso L h').toModuleIso
-    ((pullbackTildeIso Γ(X, (V'.1 : X.Opens)) Γ(X, (V.1 : X.Opens))
+    ((pullbackTildeIso Γ(X, (V'.val : X.Opens)) Γ(X, (V.val : X.Opens))
       (affineRestriction X h)).app
         ((ModuleCat.extendScalars (affineRestriction X h').hom).obj
-          ((det Γ(X, (W.1 : X.Opens))).obj ⟨chartComplex L W⟩).of.obj))
-    ((pullbackTildeIso Γ(X, (V'.1 : X.Opens)) Γ(X, (V.1 : X.Opens))
+          ((det Γ(X, (W.val : X.Opens))).obj ⟨chartComplex L W⟩).of.obj))
+    ((pullbackTildeIso Γ(X, (V'.val : X.Opens)) Γ(X, (V.val : X.Opens))
       (affineRestriction X h)).app
-        ((det Γ(X, (V'.1 : X.Opens))).obj ⟨chartComplex L V'⟩).of.obj)
+        ((det Γ(X, (V'.val : X.Opens))).obj ⟨chartComplex L V'⟩).of.obj)
     (chartDetModuleIso L h).toModuleIso
     ((extendScalarsCompOf (affineRestriction X h').hom (affineRestriction X h).hom
       (affineRestriction X (h.trans h')).hom (affineRestriction_hom_comp h h')).app
-        ((det Γ(X, (W.1 : X.Opens))).obj ⟨chartComplex L W⟩).of.obj).symm
+        ((det Γ(X, (W.val : X.Opens))).obj ⟨chartComplex L W⟩).of.obj).symm
     (chartDetModuleIso L (h.trans h')).toModuleIso
     (chartSpecPullbackCompIso h h' (chartDetSpec L W))
-    ((pullbackTildeIso Γ(X, (W.1 : X.Opens)) Γ(X, (V.1 : X.Opens))
+    ((pullbackTildeIso Γ(X, (W.val : X.Opens)) Γ(X, (V.val : X.Opens))
       (affineRestriction X (h.trans h'))).app
-        ((det Γ(X, (W.1 : X.Opens))).obj ⟨chartComplex L W⟩).of.obj)
+        ((det Γ(X, (W.val : X.Opens))).obj ⟨chartComplex L W⟩).of.obj)
     ?_ ?_ ?_
   · exact natComp (Scheme.Modules.pullback (Spec.map (affineRestriction X h)))
-      (tilde.functor Γ(X, (V'.1 : X.Opens))) (tilde.functor Γ(X, (V.1 : X.Opens)))
+      (tilde.functor Γ(X, (V'.val : X.Opens))) (tilde.functor Γ(X, (V.val : X.Opens)))
       (ModuleCat.extendScalars (affineRestriction X h).hom)
-      (pullbackTildeIso Γ(X, (V'.1 : X.Opens)) Γ(X, (V.1 : X.Opens))
+      (pullbackTildeIso Γ(X, (V'.val : X.Opens)) Γ(X, (V.val : X.Opens))
         (affineRestriction X h)).hom
       ((ModuleCat.extendScalars (affineRestriction X h').hom).obj
-        ((det Γ(X, (W.1 : X.Opens))).obj ⟨chartComplex L W⟩).of.obj)
-      ((det Γ(X, (V'.1 : X.Opens))).obj ⟨chartComplex L V'⟩).of.obj
+        ((det Γ(X, (W.val : X.Opens))).obj ⟨chartComplex L W⟩).of.obj)
+      ((det Γ(X, (V'.val : X.Opens))).obj ⟨chartComplex L V'⟩).of.obj
       (chartDetModuleIso L h').toModuleIso.hom
   · exact (transCongrLeft _ (chartSpecPullbackCompIso_eq_app h h' (chartDetSpec L W))).trans
       (pullbackTildeIso_app_comp_of_eq (affineRestriction X h') (affineRestriction X h)
@@ -447,7 +447,7 @@ theorem chartDetSpecPullbackIso_trans (L : PerfectTwoTermAmplitude X)
         (chartRestriction_comp (AffineOpensGlue.coe_le_coe h) (AffineOpensGlue.coe_le_coe h'))
         (specMap_chartRestriction_comp (AffineOpensGlue.coe_le_coe h)
           (AffineOpensGlue.coe_le_coe h'))
-        ((det Γ(X, (W.1 : X.Opens))).obj ⟨chartComplex L W⟩).of.obj)
+        ((det Γ(X, (W.val : X.Opens))).obj ⟨chartComplex L W⟩).of.obj)
   · exact chartDetModuleIso_trans_hom L h h'
 
 end AlgebraicGeometry.DeterminantTwoTerm

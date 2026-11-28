@@ -62,10 +62,10 @@ every factorisation of a cone through it in the base is compatible with the elem
 private theorem isLimit_of_map_isLimit_elements {C : Type*} [Category C] {F : C ⥤ Type*}
     {x₁ x₂ x : F.Elements} {f₁ : x₁ ⟶ x} {f₂ : x₂ ⟶ x} (c : PullbackCone f₁ f₂)
     (hc : IsLimit (c.map (Functor.Elements.π F)))
-    (hlift : ∀ (s : PullbackCone f₁ f₂) (l : s.pt.1 ⟶ c.pt.1), l ≫ c.fst.hom = s.fst.hom →
-      l ≫ c.snd.hom = s.snd.hom → F.map l s.pt.2 = c.pt.2) :
+    (hlift : ∀ (s : PullbackCone f₁ f₂) (l : s.pt.obj ⟶ c.pt.obj), l ≫ c.fst.hom = s.fst.hom →
+      l ≫ c.snd.hom = s.snd.hom → F.map l s.pt.val = c.pt.val) :
     Nonempty (IsLimit c) := by
-  let l (s : PullbackCone f₁ f₂) : s.pt.1 ⟶ c.pt.1 :=
+  let l (s : PullbackCone f₁ f₂) : s.pt.obj ⟶ c.pt.obj :=
     PullbackCone.IsLimit.lift hc s.fst.hom s.snd.hom (congrArg (fun q => q.hom) s.condition)
   have l_fst (s : PullbackCone f₁ f₂) : l s ≫ c.fst.hom = s.fst.hom :=
     PullbackCone.IsLimit.lift_fst hc _ _ _
@@ -91,21 +91,21 @@ theorem restrictedCoyoneda_satisfiesRS
   let f₂' := f₂.hom
   let h : ArtinianLocalAlgCat.IsConcretePullback f₁' f₂' :=
     (ArtinianLocalAlgCat.hasPullback_of_surjective f₁' f₂' (Or.inr hf₂)).1
-  have h₁ : (artinianToComplete.map f₁').hom.comp x₁.2.hom = x.2.hom := by
+  have h₁ : (artinianToComplete.map f₁').hom.comp x₁.val.hom = x.val.hom := by
     simpa [f₁', restrictedCoyoneda_map_hom] using congrArg CompleteLocalAlgCat.Hom.hom f₁.map_val
-  have h₂ : (artinianToComplete.map f₂').hom.comp x₂.2.hom = x.2.hom := by
+  have h₂ : (artinianToComplete.map f₂').hom.comp x₂.val.hom = x.val.hom := by
     simpa [f₂', restrictedCoyoneda_map_hom] using congrArg CompleteLocalAlgCat.Hom.hom f₂.map_val
-  have hcompat : f₁'.hom.comp x₁.2.hom = f₂'.hom.comp x₂.2.hom := h₁.trans h₂.symm
-  let pair : R.carrier →ₐ[Λ] x₁.1.carrier × x₂.1.carrier :=
-    AlgHom.prod x₁.2.hom x₂.2.hom
+  have hcompat : f₁'.hom.comp x₁.val.hom = f₂'.hom.comp x₂.val.hom := h₁.trans h₂.symm
+  let pair : R.carrier →ₐ[Λ] x₁.obj.carrier × x₂.obj.carrier :=
+    AlgHom.prod x₁.val.hom x₂.val.hom
   have hmem (z : R.carrier) : pair z ∈ AlgHom.pullback f₁'.hom f₂'.hom :=
     DFunLike.congr_fun hcompat z
   let gAlg : R.carrier →ₐ[Λ] AlgHom.pullback f₁'.hom f₂'.hom :=
     pair.codRestrict (AlgHom.pullback f₁'.hom f₂'.hom) hmem
-  have hfst : h.fst.hom.comp gAlg = x₁.2.hom := by
+  have hfst : h.fst.hom.comp gAlg = x₁.val.hom := by
     rw [ArtinianLocalAlgCat.IsConcretePullback.fst_hom]
     exact AlgHom.ext fun _ => rfl
-  have hsnd : h.snd.hom.comp gAlg = x₂.2.hom := by
+  have hsnd : h.snd.hom.comp gAlg = x₂.val.hom := by
     rw [ArtinianLocalAlgCat.IsConcretePullback.snd_hom]
     exact AlgHom.ext fun _ => rfl
   let g : R ⟶ artinianToComplete.obj h.obj :=
@@ -113,12 +113,12 @@ theorem restrictedCoyoneda_satisfiesRS
       isLocal := by
         constructor
         intro z hz
-        have hz₁ : IsUnit (x₁.2.hom z) := by
+        have hz₁ : IsUnit (x₁.val.hom z) := by
           have hu := hz.map h.fst.hom.toRingHom
           change IsUnit ((h.fst.hom.comp gAlg) z) at hu
           rw [hfst] at hu
           exact hu
-        let : IsLocalHom x₁.2.hom.toRingHom := x₁.2.isLocal
+        let : IsLocalHom x₁.val.hom.toRingHom := x₁.val.isLocal
         exact IsLocalHom.map_nonunit z hz₁
       residue_comm := by
         intro z
@@ -127,16 +127,16 @@ theorem restrictedCoyoneda_satisfiesRS
               (IsLocalRing.residue (artinianToComplete.obj h.obj) (gAlg z)) =
             ArtinianLocalAlgCat.pullbackToResidueField f₁' f₂' (gAlg z) :=
               h.residueEquiv_residue (gAlg z)
-          _ = x₁.1.residueEquiv (IsLocalRing.residue x₁.1 (x₁.2.hom z)) := by
+          _ = x₁.obj.residueEquiv (IsLocalRing.residue x₁.obj (x₁.val.hom z)) := by
             change x.obj.residueEquiv
                 (IsLocalRing.residue x.obj (f₁'.hom ((gAlg z).val.1))) = _
-            have hcoord : (gAlg z).val.1 = x₁.2.hom z := rfl
+            have hcoord : (gAlg z).val.1 = x₁.val.hom z := rfl
             rw [hcoord]
-            exact f₁'.residue_comm (x₁.2.hom z)
-          _ = R.residueEquiv (IsLocalRing.residue R z) := x₁.2.residue_comm z }
+            exact f₁'.residue_comm (x₁.val.hom z)
+          _ = R.residueEquiv (IsLocalRing.residue R z) := x₁.val.residue_comm z }
   let y : (restrictedCoyoneda R).Elements := (restrictedCoyoneda R).elementsMk h.obj g
-  have hg₁ : (restrictedCoyoneda R).map h.fst g = x₁.2 := CompleteLocalAlgCat.Hom.ext hfst
-  have hg₂ : (restrictedCoyoneda R).map h.snd g = x₂.2 := CompleteLocalAlgCat.Hom.ext hsnd
+  have hg₁ : (restrictedCoyoneda R).map h.fst g = x₁.val := CompleteLocalAlgCat.Hom.ext hfst
+  have hg₂ : (restrictedCoyoneda R).map h.snd g = x₂.val := CompleteLocalAlgCat.Hom.ext hsnd
   let m₁ : y ⟶ x₁ := Functor.Elements.homMk h.fst hg₁
   let m₂ : y ⟶ x₂ := Functor.Elements.homMk h.snd hg₂
   have hbase : h.fst ≫ f₁' = h.snd ≫ f₂' := h.isPullback.w
@@ -158,11 +158,11 @@ theorem restrictedCoyoneda_satisfiesRS
   refine ⟨c, isLimit_of_map_isLimit_elements c hlim fun s l hl₁ hl₂ => hext _ _ ?_ ?_, ⟨hlim⟩⟩
   · change _ = (restrictedCoyoneda R).map h.fst g
     rw [hg₁]
-    exact (congrArg (fun q => (restrictedCoyoneda R).map q s.pt.2)
+    exact (congrArg (fun q => (restrictedCoyoneda R).map q s.pt.val)
       (show l ≫ h.fst = s.fst.hom from hl₁)).trans s.fst.map_val
   · change _ = (restrictedCoyoneda R).map h.snd g
     rw [hg₂]
-    exact (congrArg (fun q => (restrictedCoyoneda R).map q s.pt.2)
+    exact (congrArg (fun q => (restrictedCoyoneda R).map q s.pt.val)
       (show l ≫ h.snd = s.snd.hom from hl₂)).trans s.snd.map_val
 
 /-- Condition (RS) for a set-valued functor is invariant under natural isomorphism. -/
@@ -174,14 +174,14 @@ theorem satisfiesRS_of_natIso
   intro x₁ x₂ x f₁ f₂ hf₂
   let E := NatTrans.mapElements e.hom
   obtain ⟨cG, ⟨hcG⟩, ⟨hcpG⟩⟩ := hG.2 (E.map f₁) (E.map f₂) hf₂
-  let y : F.Elements := F.elementsMk cG.pt.1 (e.inv.app cG.pt.1 cG.pt.2)
-  have hy {z : F.Elements} (q : cG.pt ⟶ E.obj z) : F.map q.hom y.2 = z.2 := by
-    apply natIso_app_injective e z.1
+  let y : F.Elements := F.elementsMk cG.pt.obj (e.inv.app cG.pt.obj cG.pt.val)
+  have hy {z : F.Elements} (q : cG.pt ⟶ E.obj z) : F.map q.hom y.val = z.val := by
+    apply natIso_app_injective e z.obj
     calc
-      e.hom.app z.1 (F.map q.hom y.2) = G.map q.hom (e.hom.app cG.pt.1 y.2) :=
-        e.hom.naturality_apply q.hom y.2
-      _ = G.map q.hom cG.pt.2 := by simp [y]
-      _ = e.hom.app z.1 z.2 := q.map_val
+      e.hom.app z.obj (F.map q.hom y.val) = G.map q.hom (e.hom.app cG.pt.obj y.val) :=
+        e.hom.naturality_apply q.hom y.val
+      _ = G.map q.hom cG.pt.val := by simp [y]
+      _ = e.hom.app z.obj z.val := q.map_val
   let m₁ : y ⟶ x₁ := Functor.Elements.homMk cG.fst.hom (hy cG.fst)
   let m₂ : y ⟶ x₂ := Functor.Elements.homMk cG.snd.hom (hy cG.snd)
   let c : PullbackCone f₁ f₂ := PullbackCone.mk m₁ m₂
@@ -200,13 +200,13 @@ theorem satisfiesRS_of_natIso
       (hl₂.trans (congrArg (fun q : (sG s).pt ⟶ E.obj x₂ => q.hom)
         (hcG.fac (sG s) WalkingCospan.right)).symm)
   subst hl
-  apply natIso_app_injective e y.1
+  apply natIso_app_injective e y.obj
   calc
-    e.hom.app y.1 (F.map (hcG.lift (sG s)).hom s.pt.2) =
-        G.map (hcG.lift (sG s)).hom (e.hom.app s.pt.1 s.pt.2) :=
-          e.hom.naturality_apply _ s.pt.2
-    _ = cG.pt.2 := (hcG.lift (sG s)).map_val
-    _ = e.hom.app y.1 y.2 := by simp [y]
+    e.hom.app y.obj (F.map (hcG.lift (sG s)).hom s.pt.val) =
+        G.map (hcG.lift (sG s)).hom (e.hom.app s.pt.obj s.pt.val) :=
+          e.hom.naturality_apply _ s.pt.val
+    _ = cG.pt.val := (hcG.lift (sG s)).map_val
+    _ = e.hom.app y.obj y.val := by simp [y]
 
 /-- **Stacks Project, Tag 06JB.** Every prorepresentable functor on Artinian local algebras is
 a deformation functor. -/

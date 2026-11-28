@@ -62,26 +62,27 @@ public def properSupportStalkCocone :
       ((properSupportFunctor.{u, max (u + 1) v} B g).obj G).obj) where
   pt := etaleStalk B Y.obj Y.property (y.toGeometricPoint B g s) G.obj
   ι :=
-    { app U := (fShriekSubsheaf B g G).val.arrow.hom.app (op U.unop.1) ≫
+    { app U := (fShriekSubsheaf B g G).val.arrow.hom.app (op U.unop.obj) ≫
         colimit.ι (etaleStalkDiagram B Y.obj Y.property (y.toGeometricPoint B g s) G.obj)
-          (op (Functor.elementsMk _ (baseChange B g U.unop.1)
-            (fiberPointElement B g s U.unop.1 U.unop.2 y)))
+          (op (Functor.elementsMk _ (baseChange B g U.unop.obj)
+            (fiberPointElement B g s U.unop.obj U.unop.val y)))
       naturality U U' m := by
         refine ConcreteCategory.hom_ext _ _ fun τ => ?_
         have hn := ConcreteCategory.congr_hom
-          ((fShriekSubsheaf B g G).val.arrow.hom.naturality m.unop.1.op) τ
+          ((fShriekSubsheaf B g G).val.arrow.hom.naturality m.unop.hom.op) τ
         have hg := etaleGerm_map B Y.obj Y.property (y.toGeometricPoint B g s) G.obj
-          ((smallEtaleBaseChange B g).map m.unop.1) (fiberPointElement B g s U.unop.1 U.unop.2 y)
-          (fiberPointElement B g s U'.unop.1 U'.unop.2 y)
-          (Subtype.ext (fiberPointLift_comp_baseChange B g s U.unop.1 U'.unop.1 m.unop.1
-            U.unop.2 U'.unop.2 m.unop.2 y))
-          ((fShriekSubsheaf B g G).val.arrow.hom.app (op U.unop.1) τ)
+          ((smallEtaleBaseChange B g).map m.unop.hom)
+          (fiberPointElement B g s U.unop.obj U.unop.val y)
+          (fiberPointElement B g s U'.unop.obj U'.unop.val y)
+          (Subtype.ext (fiberPointLift_comp_baseChange B g s U.unop.obj U'.unop.obj m.unop.hom
+            U.unop.val U'.unop.val m.unop.map_val y))
+          ((fShriekSubsheaf B g G).val.arrow.hom.app (op U.unop.obj) τ)
         simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id,
           ConcreteCategory.comp_apply] at hn ⊢
         refine Eq.trans (congrArg (ConcreteCategory.hom (colimit.ι (etaleStalkDiagram B Y.obj
           Y.property (y.toGeometricPoint B g s) G.obj)
-            (op (Functor.elementsMk _ (baseChange B g U'.unop.1)
-              (fiberPointElement B g s U'.unop.1 U'.unop.2 y))))) hn) ?_
+            (op (Functor.elementsMk _ (baseChange B g U'.unop.obj)
+              (fiberPointElement B g s U'.unop.obj U'.unop.val y))))) hn) ?_
         exact hg }
 
 /-- **The germ at a point of the geometric fibre** of a germ of a section of the proper-support
@@ -196,6 +197,7 @@ public theorem sepCompShriekMap_stalk (s : GeometricPoint Z.obj) (y : GeometricF
         fiberStalks.{u, max (u + 1) v} B f _ F) x =
       ((fShriekStalkIso.{u, v} B (f ≫ g) s F).hom t :
         fiberStalks.{u, max (u + 1) v} B (f ≫ g) s F) (compFiberPointOf B f g s y x) := by
+  have := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Z.obj Z.property
   let P := (finiteSupportPushforward.{u, max (u + 1) v} B (f ≫ g) (fun _ => inferInstance)).val.obj
     F
   let L : ↑(etaleStalk B Z.obj Z.property s ((fShriekFunctor.{u, v} B (f ≫ g)).obj F).obj) →+
@@ -326,7 +328,7 @@ public theorem sepCompShriekMap_naturality
   refine Eq.trans ?_ (congrArg (fun m => (m : fiberStalks.{u, max (u + 1) v} B (f ≫ g) s F')
     (compFiberPointOf B f g s y x)) n2).symm
   change (colim.map (Functor.whiskerLeft (Functor.Elements.π (geometricPointFiber B X.obj
-      X.property (x.toGeometricPoint B f (y.toGeometricPoint B g s)))).op φ.1)).hom
+      X.property (x.toGeometricPoint B f (y.toGeometricPoint B g s)))).op φ.hom)).hom
       (((fShriekStalkIso.{u, v} B f (y.toGeometricPoint B g s) F).hom
         (etaleGerm B Y.obj Y.property (y.toGeometricPoint B g s)
           ((fShriekFunctor.{u, v} B f).obj F).obj (baseChange B g W)
@@ -335,7 +337,7 @@ public theorem sepCompShriekMap_naturality
             ((sepCompShriekMap B f g F).hom.app (op W) σ))) :
         fiberStalks.{u, max (u + 1) v} B f _ F) x) =
     (colim.map (Functor.whiskerLeft (Functor.Elements.π (geometricPointFiber B X.obj
-      X.property ((compFiberPointOf B f g s y x).toGeometricPoint B (f ≫ g) s))).op φ.1)).hom
+      X.property ((compFiberPointOf B f g s y x).toGeometricPoint B (f ≫ g) s))).op φ.hom)).hom
       (((fShriekStalkIso.{u, v} B (f ≫ g) s F).hom
         (etaleGerm B Z.obj Z.property s ((fShriekFunctor.{u, v} B (f ≫ g)).obj F).obj W w σ) :
           fiberStalks.{u, max (u + 1) v} B (f ≫ g) s F) (compFiberPointOf B f g s y x))

@@ -374,7 +374,7 @@ theorem exists_nonreduced_adicCompletion_localization_away :
   have hmono : (Polynomial.X ^ 2 - Polynomial.C a : Polynomial D).Monic :=
     Polynomial.monic_X_pow_sub_C a (by decide)
   have : IsDomain R := Stacks.Nagata.PthRootDescent.isDomain_adjoinRoot_of_monic (K := K) hmono (by
-    simpa using X_pow_sub_C_irreducible_of_prime Nat.prime_two hnotroot)
+    simpa using irreducible_X_pow_sub_C_of_prime Nat.prime_two hnotroot)
   have : IsLocalRing R := Stacks.Nagata.PthRootDescent.isLocalRing_adjoinRoot (p := 2) a
   have : Module.Finite D R := hmono.finite_adjoinRoot
   have hDR : Function.Injective (algebraMap D R) :=

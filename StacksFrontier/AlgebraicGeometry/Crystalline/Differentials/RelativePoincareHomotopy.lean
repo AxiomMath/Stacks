@@ -155,27 +155,27 @@ theorem dividedPowerPolynomialForms_linearMap_ext {N : Type*} [AddCommGroup N] [
         g (decompositionGenerator A B W i j n hij L J omega)) :
     f = g := by
   refine linearMap_ext_directSum_finsupp
-    (alpha := fun ij : {ij : ℕ × ℕ // ij.1 + ij.2 = n} ↦ Set.powersetCard W ij.1.2)
+    (alpha := fun ij : {ij : ℕ × ℕ // ij.1 + ij.2 = n} ↦ Set.powersetCard W ij.val.2)
     (beta := fun _ ↦ (W →₀ ℕ))
     (C := fun ij : {ij : ℕ × ℕ // ij.1 + ij.2 = n} ↦
-      dividedPowerDifferentialForms (A := A) B.dividedPowers ij.1.1)
+      dividedPowerDifferentialForms (A := A) B.dividedPowers ij.val.1)
     (((dividedPowerPolynomialFormsEquiv A B W n).symm.toLinearMap).restrictScalars A)
     (dividedPowerPolynomialFormsEquiv A B W n).symm.surjective
-    (fun ij ↦ (((polynomialBidegreeFormsMonomialEquiv A B W ij.1.1
-      ij.1.2).symm.toLinearMap).restrictScalars A))
-    (fun ij ↦ (polynomialBidegreeFormsMonomialEquiv A B W ij.1.1 ij.1.2).symm.surjective)
+    (fun ij ↦ (((polynomialBidegreeFormsMonomialEquiv A B W ij.val.1
+      ij.val.2).symm.toLinearMap).restrictScalars A))
+    (fun ij ↦ (polynomialBidegreeFormsMonomialEquiv A B W ij.val.1 ij.val.2).symm.surjective)
     ?_
   rintro ⟨⟨i, j⟩, hij⟩ J L omega
   obtain rfl : i + j = n := hij
   simp only [LinearMap.coe_restrictScalars, LinearEquiv.coe_coe]
   have hgen : (dividedPowerPolynomialFormsEquiv A B W (i + j)).symm
       (DirectSum.lof A {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
-        (fun ij ↦ polynomialBidegreeForms A B W ij.1.1 ij.1.2) ⟨(i, j), rfl⟩
+        (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), rfl⟩
         ((polynomialBidegreeFormsMonomialEquiv A B W i j).symm
           (Finsupp.single J (Finsupp.single L omega)))) =
       decompositionGenerator A B W i j (i + j) rfl L J omega := by
     refine Eq.trans (congrArg (fun z : DirectSum {ij : ℕ × ℕ // ij.1 + ij.2 = i + j}
-        (fun ij ↦ polynomialBidegreeForms A B W ij.1.1 ij.1.2) ↦
+        (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ↦
       (dividedPowerPolynomialFormsEquiv A B W (i + j)).symm z)
       (lof_eq_lof A B W (i + j) ⟨(i, j), rfl⟩ _).symm) ?_
     exact dividedPowerPolynomialFormsEquiv_symm_lof_single A B W i j L J omega
@@ -193,7 +193,7 @@ theorem dividedPowerPolynomialFormsEquiv_decompositionGenerator (i j n : ℕ) (h
         (decompositionGenerator A B W i j n hij L J omega) =
       DirectSum.lof (setIndexedDividedPowerPolynomialAlgebra B W)
         {ij : ℕ × ℕ // ij.1 + ij.2 = n}
-        (fun ij ↦ polynomialBidegreeForms A B W ij.1.1 ij.1.2) ⟨(i, j), hij⟩
+        (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(i, j), hij⟩
         ((polynomialBidegreeFormsMonomialEquiv A B W i j).symm
           (Finsupp.single J (Finsupp.single L omega))) := by
   subst hij
@@ -216,7 +216,7 @@ theorem relativeFormsRetraction_decompositionGenerator_succ (i j n : ℕ)
   have hne : (⟨(i, j + 1), hij⟩ : {ij : ℕ × ℕ // ij.1 + ij.2 = n}) ≠ ⟨(n, 0), rfl⟩ := fun hc ↦
     Nat.succ_ne_zero j (congrArg Prod.snd (Subtype.ext_iff.mp hc))
   have hcomp : DirectSum.component A {ij : ℕ × ℕ // ij.1 + ij.2 = n}
-        (fun ij ↦ polynomialBidegreeForms A B W ij.1.1 ij.1.2) ⟨(n, 0), rfl⟩
+        (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(n, 0), rfl⟩
         (dividedPowerPolynomialFormsEquiv A B W n
           (decompositionGenerator A B W i (j + 1) n hij L J omega)) = 0 := by
     rw [dividedPowerPolynomialFormsEquiv_decompositionGenerator, lof_eq_lof,
@@ -236,7 +236,7 @@ private theorem relativeFormsRetraction_decompositionGenerator_zero_apply (n : �
   classical
   have hJ : J = emptyPowersetCard W := Subtype.ext (Finset.card_eq_zero.mp J.property)
   have hcomp : DirectSum.component A {ij : ℕ × ℕ // ij.1 + ij.2 = n}
-        (fun ij ↦ polynomialBidegreeForms A B W ij.1.1 ij.1.2) ⟨(n, 0), rfl⟩
+        (fun ij ↦ polynomialBidegreeForms A B W ij.val.1 ij.val.2) ⟨(n, 0), rfl⟩
         (dividedPowerPolynomialFormsEquiv A B W n
           (decompositionGenerator A B W n 0 n hn L J omega)) =
       (polynomialBidegreeFormsMonomialEquiv A B W n 0).symm

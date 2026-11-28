@@ -82,7 +82,7 @@ theorem isThickening_of_isFirstOrderThickening {𝒳 𝒳' : AlgebraicStacks.{u,
   intro U y hy F hF hrep
   have hthick := Space.IsNthOrderThickening.isThickening B S hS (hι₁.2 U y hy F hF hrep)
   set f := algebraicSpaceMap B S hS U
-    ((spacesOverSmallerBaseFunctor B U.left.1 S U.left.2 hS U.hom).obj ⟨F, hF⟩)
+    ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)
   change Function.Surjective (Space.pointsMap B S hS _ f.hom)
   rw [← Subfunctor.toRange_ι f.hom, Space.pointsMap_comp]
   refine hthick.2.comp (Space.surjective_pointsMap_of_surjective_app B S hS _ fun T => ?_)

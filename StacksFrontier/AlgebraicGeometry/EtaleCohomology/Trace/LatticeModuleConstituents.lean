@@ -278,7 +278,7 @@ theorem simpleSubquotient_nsmul_eq_zero {A : Type*} [Ring A] {M : Type v} [AddCo
 instance instFiniteSimpleSubquotient {A : Type*} [Ring A] {M : Type v} [AddCommGroup M]
     [Module A M] [Finite M] (j : SimpleSubquotientIndex A M) :
     Finite (simpleSubquotient A M j) :=
-  Finite.of_surjective _ (Submodule.Quotient.mk_surjective j.2.1)
+  Finite.of_surjective _ (Submodule.Quotient.mk_surjective j.2.val)
 
 /-- **The simple subquotients of the reduction modulo `ℓ` of `ρₘ` stay semisimple along `φ`.** -/
 theorem isSemisimpleModule_groupRingRestrict_latticeReduction (ρₘ : Γ →* GL (Fin r) ℤ_[ℓ])

@@ -70,7 +70,7 @@ theorem countable_homology_of_isPerfect_ring {R : Type u} [Ring R] [Countable R]
     Countable ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj K) := by
   obtain ⟨P, a, b, -, -, hfin, -, ⟨e⟩⟩ := hK
   have : Module.Finite R (P.X i) := hfin i
-  have hX : Countable (P.X i) := Finsupp.Countable.of_moduleFinite (R := R) (M := P.X i)
+  have hX : Countable (P.X i) := Countable.of_moduleFinite (R := R) (M := P.X i)
   have hcyc : Countable (P.cycles i) := countable_of_mono (P.iCycles i)
   have hhom : Countable (P.homology i) :=
     Function.Surjective.countable ((ModuleCat.epi_iff_surjective (P.homologyπ i)).1 inferInstance)

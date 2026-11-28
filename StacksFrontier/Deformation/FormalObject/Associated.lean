@@ -74,7 +74,7 @@ public noncomputable def chosenPushforwardsOfCofibered
     ChosenPushforwards p := by
   classical
   intro B A f
-  choose y i hi using fun x : p.Fiber B ↦ exists_pushforward hp f x.1 x.2
+  choose y i hi using fun x : p.Fiber B ↦ exists_pushforward hp f x.val x.property
   exact
     { obj := fun x ↦ ⟨y x, by
         have := hi x
@@ -120,13 +120,13 @@ public structure AssociatedMorphism
   level : (α : (restrictedCoyoneda ξ.base).Elements) → ℕ
   /-- The map from the selected adic truncation induced by the Artinian point. -/
   factor : (α : (restrictedCoyoneda ξ.base).Elements) →
-    AdicTruncation.obj ξ.base (level α) ⟶ α.1
+    AdicTruncation.obj ξ.base (level α) ⟶ α.obj
   /-- The selected level is least and `factor α` is induced by `α`. -/
-  factor_spec : ∀ α, IsTruncationFactorization α.2 (level α) (factor α)
+  factor_spec : ∀ α, IsTruncationFactorization α.val (level α) (factor α)
   /-- At `α : R → A`, the associated morphism is the chosen pushforward of `ξ_n` along
   the induced map `R/𝔪_R^(n+1) → A`, for the least such `n`. -/
   obj_eq : ∀ α, toBasedFunctor.obj α =
-    ((pushforwards (factor α)).obj ⟨ξ.level (level α), ξ.level_eq (level α)⟩).1
+    ((pushforwards (factor α)).obj ⟨ξ.level (level α), ξ.level_eq (level α)⟩).val
   /-- The canonical arrow from the selected level of `ξ` to the value at `α`. -/
   pointInclusion : ∀ α, ξ.level (level α) ⟶ toBasedFunctor.obj α
   /-- `pointInclusion` is the chosen cocartesian arrow, after identifying its codomain by
@@ -235,38 +235,38 @@ public lemma transitionTo_lift (ξ : FormalObject p) {n m : ℕ} (h : n ≤ m) :
 transition map of `ξ`. -/
 public lemma point_lift (ξ : FormalObject p)
     {α : (restrictedCoyoneda ξ.base).Elements} {n m : ℕ}
-    {a : AdicTruncation.obj ξ.base n ⟶ α.1}
-    (ha : a.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n)) = α.2.hom)
+    {a : AdicTruncation.obj ξ.base n ⟶ α.obj}
+    (ha : a.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n)) = α.val.hom)
     {x : F} (i : ξ.level n ⟶ x) (hi : p.IsHomLift a i) (h : n ≤ m) :
-    ∃ b : AdicTruncation.obj ξ.base m ⟶ α.1,
-      b.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base m)) = α.2.hom ∧
+    ∃ b : AdicTruncation.obj ξ.base m ⟶ α.obj,
+      b.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base m)) = α.val.hom ∧
       p.IsHomLift b (transitionTo ξ h ≫ i) := by
   obtain ⟨t, ht, htl⟩ := transitionTo_lift ξ h
   refine ⟨t ≫ a, ?_, IsHomLift.comp p _ _ _ _⟩
   refine AlgHom.ext fun r => ?_
-  change a.hom (t.hom (Ideal.Quotient.mk _ r)) = α.2.hom r
+  change a.hom (t.hom (Ideal.Quotient.mk _ r)) = α.val.hom r
   exact (congrArg a.hom (DFunLike.congr_fun ht r)).trans (DFunLike.congr_fun ha r)
 
 private lemma point_base_comp {R : CompleteLocalAlgCat.{u, v, w} Λ k}
     {α β : (restrictedCoyoneda R).Elements} (g : α ⟶ β) {n : ℕ}
-    {a : AdicTruncation.obj R n ⟶ α.1} {b : AdicTruncation.obj R n ⟶ β.1}
-    (ha : a.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal R n)) = α.2.hom)
-    (hb : b.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal R n)) = β.2.hom) :
+    {a : AdicTruncation.obj R n ⟶ α.obj} {b : AdicTruncation.obj R n ⟶ β.obj}
+    (ha : a.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal R n)) = α.val.hom)
+    (hb : b.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal R n)) = β.val.hom) :
     a ≫ g.hom = b := by
   apply ArtinianLocalAlgCat.hom_ext; apply AlgHom.ext; intro x
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective x
   change g.hom.hom (a.hom (Ideal.Quotient.mk _ r)) = b.hom (Ideal.Quotient.mk _ r)
-  have hg := congrArg (fun f : (restrictedCoyoneda R).obj β.1 ↦ f.hom r) g.map_val
-  change g.hom.hom (α.2.hom r) = β.2.hom r at hg
+  have hg := congrArg (fun f : (restrictedCoyoneda R).obj β.obj ↦ f.hom r) g.map_val
+  change g.hom.hom (α.val.hom r) = β.val.hom r at hg
   exact (congrArg g.hom.hom (DFunLike.congr_fun ha r)).trans
     (hg.trans (DFunLike.congr_fun hb r).symm)
 
 private lemma exists_point_map (hp : IsCofiberedInGroupoids p)
     (ξ : FormalObject p) {α β : (restrictedCoyoneda ξ.base).Elements} (g : α ⟶ β)
-    {nα nβ : ℕ} {a : AdicTruncation.obj ξ.base nα ⟶ α.1}
-    {b : AdicTruncation.obj ξ.base nβ ⟶ β.1}
-    (ha : a.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base nα)) = α.2.hom)
-    (hb : b.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base nβ)) = β.2.hom)
+    {nα nβ : ℕ} {a : AdicTruncation.obj ξ.base nα ⟶ α.obj}
+    {b : AdicTruncation.obj ξ.base nβ ⟶ β.obj}
+    (ha : a.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base nα)) = α.val.hom)
+    (hb : b.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base nβ)) = β.val.hom)
     {x y : F} (i : ξ.level nα ⟶ x) (j : ξ.level nβ ⟶ y)
     (hi : p.IsHomLift a i) (hj : p.IsHomLift b j) :
     ∃ φ : x ⟶ y, p.IsHomLift g.hom φ ∧
@@ -286,10 +286,10 @@ private lemma exists_point_map (hp : IsCofiberedInGroupoids p)
 
 private lemma point_map_ext (hp : IsCofiberedInGroupoids p)
     (ξ : FormalObject p) {α : (restrictedCoyoneda ξ.base).Elements} {n m : ℕ}
-    {a : AdicTruncation.obj ξ.base n ⟶ α.1}
-    (ha : a.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n)) = α.2.hom)
+    {a : AdicTruncation.obj ξ.base n ⟶ α.obj}
+    (ha : a.hom.comp (Ideal.Quotient.mkₐ Λ (AdicTruncation.ideal ξ.base n)) = α.val.hom)
     {x y : F} (i : ξ.level n ⟶ x) (hi : p.IsHomLift a i) (h : n ≤ m)
-    {B : ArtinianLocalAlgCat.{u, v, w} Λ k} (g : α.1 ⟶ B)
+    {B : ArtinianLocalAlgCat.{u, v, w} Λ k} (g : α.obj ⟶ B)
     {φ ψ : x ⟶ y} (hφ : p.IsHomLift g φ) (hψ : p.IsHomLift g ψ)
     (hw : transitionTo ξ h ≫ i ≫ φ = transitionTo ξ h ≫ i ≫ ψ) : φ = ψ := by
   obtain ⟨b, _, hb⟩ := point_lift ξ ha i hi h
@@ -302,15 +302,15 @@ private lemma exists_associatedMorphism
     (pushforwards : ChosenPushforwards p) : Nonempty (AssociatedMorphism ξ pushforwards) := by
   classical
   choose l a ha using
-    (fun α : (restrictedCoyoneda ξ.base).Elements ↦ exists_truncation α.2)
+    (fun α : (restrictedCoyoneda ξ.base).Elements ↦ exists_truncation α.val)
   let O (α : (restrictedCoyoneda ξ.base).Elements) : F :=
-    ((pushforwards (a α)).obj ⟨ξ.level (l α), ξ.level_eq (l α)⟩).1
+    ((pushforwards (a α)).obj ⟨ξ.level (l α), ξ.level_eq (l α)⟩).val
   let i (α : (restrictedCoyoneda ξ.base).Elements) : ξ.level (l α) ⟶ O α :=
     (pushforwards (a α)).inclusion ⟨ξ.level (l α), ξ.level_eq (l α)⟩
   have hi (α : (restrictedCoyoneda ξ.base).Elements) : p.IsHomLift (a α) (i α) :=
     (pushforwards (a α)).cocartesian ⟨ξ.level (l α), ξ.level_eq (l α)⟩ |>.toIsHomLift
-  have hO (α : (restrictedCoyoneda ξ.base).Elements) : p.obj (O α) = α.1 :=
-    ((pushforwards (a α)).obj ⟨ξ.level (l α), ξ.level_eq (l α)⟩).2
+  have hO (α : (restrictedCoyoneda ξ.base).Elements) : p.obj (O α) = α.obj :=
+    ((pushforwards (a α)).obj ⟨ξ.level (l α), ξ.level_eq (l α)⟩).property
   have hm {α β : (restrictedCoyoneda ξ.base).Elements} (g : α ⟶ β) :=
     exists_point_map hp ξ g (ha α).2.2 (ha β).2.2 (i α) (i β) (hi α) (hi β)
   let φ {α β : (restrictedCoyoneda ξ.base).Elements} (g : α ⟶ β) : O α ⟶ O β :=
@@ -322,7 +322,7 @@ private lemma exists_associatedMorphism
       transitionTo ξ hα ≫ i α ≫ φ g = transitionTo ξ hβ ≫ i β :=
     (Classical.choose_spec (hm g)).2 m hα hβ
   have hid (α : (restrictedCoyoneda ξ.base).Elements) : φ (𝟙 α) = 𝟙 (O α) := by
-    apply point_map_ext hp ξ (ha α).2.2 (i α) (hi α) (le_refl (l α)) (𝟙 α.1)
+    apply point_map_ext hp ξ (ha α).2.2 (i α) (hi α) (le_refl (l α)) (𝟙 α.obj)
       (hφ (𝟙 α)) (IsHomLift.id (hO α))
     simpa only [Category.comp_id] using htriangle (𝟙 α) (l α) le_rfl le_rfl
   have hcomp {α β γ : (restrictedCoyoneda ξ.base).Elements} (g : α ⟶ β) (h : β ⟶ γ) :

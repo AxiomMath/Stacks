@@ -53,6 +53,10 @@ statements for `j_! j^{-1} F`, `j : W ⟶ X`, and the backward direction of Tag 
 **No `@[stacks]` attribute**: Lemma 0A5B enters as a hypothesis.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Topology

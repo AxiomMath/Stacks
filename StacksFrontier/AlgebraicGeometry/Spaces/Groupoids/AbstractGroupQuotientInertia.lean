@@ -222,7 +222,7 @@ def fixedSchemeHomEquiv (Y : Over S) (a : G →* Aut Y) (g : G) (T : Over S) :
     (T ⟶ fixedScheme S G Y a g) ≃ {x : T ⟶ Y // x ≫ (a g).asIso.hom = x} where
   toFun φ := ⟨φ ≫ fixedSchemeIncl S G Y a g, by
     rw [Category.assoc, fixedSchemeIncl_comp_aut]⟩
-  invFun x := fixedSchemeLift x.1 x.2
+  invFun x := fixedSchemeLift x.val x.property
   left_inv φ := fixedScheme_hom_ext (by simp)
   right_inv x := Subtype.ext (by simp)
 

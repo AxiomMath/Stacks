@@ -459,7 +459,9 @@ noncomputable def normalProjectiveCurveToCurve (k : Type u) [Field k] :
     letI : IsCurve k X.obj.obj.hom := X.property.1
     letI : IsCurve k Y.obj.obj.hom := Y.property.1
     letI : IsDominant f.hom.hom.left := f.hom.property
-    ObjectProperty.homMk ⟨f.hom.hom.left.toRationalMap⟩
+    ObjectProperty.homMk
+      { toRationalMap := f.hom.hom.left.toRationalMap
+        isOver := ⟨_, Scheme.Hom.isOver_toPartialMap (Over.w f.hom.hom), rfl⟩ }
   map_id X := by
     apply ObjectProperty.hom_ext
     apply Variety.Hom.ext
@@ -505,7 +507,7 @@ instance normalProjectiveCurveToCurve_full (k : Type u) [Field k] :
     let _ : IsNormal X.obj.obj.left := X.property.2.2
     let _ : IsCurve k Y.obj.obj.hom := Y.property.1
     let _ : IsProjectiveVariety k Y.obj.obj.hom := ⟨Y.property.2.1⟩
-    let _ : f.hom.toRationalMap.IsOver (Spec (.of k)) := f.hom.isOver
+    let _ : f.hom.toRationalMap.IsOver X.obj.obj.hom Y.obj.obj.hom := f.hom.isOver
     let _ : f.hom.toRationalMap.IsDominant := f.hom.isDominant
     obtain ⟨m, hm⟩ := (toRationalMap_bijective k X.obj.obj Y.obj.obj).2
       ⟨f.hom.toRationalMap, f.hom.isOver⟩

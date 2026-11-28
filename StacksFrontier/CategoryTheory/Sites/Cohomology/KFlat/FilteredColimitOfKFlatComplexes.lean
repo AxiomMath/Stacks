@@ -296,8 +296,8 @@ theorem preservesColimit_totalFunctor_eval
   let π : ℤ × ℤ → ℤ := (shapeℤ).π shapeℤ shapeℤ
   -- The family of bidegree-evaluation functors, indexed by the fiber `π ⁻¹' {n}`.
   let ev : (↑(π ⁻¹' {n})) → (HomologicalComplex₂ (ModO R) shapeℤ shapeℤ ⥤ ModO R) :=
-    fun i => HomologicalComplex.eval (HomologicalComplex (ModO R) shapeℤ) shapeℤ i.1.1 ⋙
-      HomologicalComplex.eval (ModO R) shapeℤ i.1.2
+    fun i => HomologicalComplex.eval (HomologicalComplex (ModO R) shapeℤ) shapeℤ i.val.1 ⋙
+      HomologicalComplex.eval (ModO R) shapeℤ i.val.2
   -- Package them as a functor `B_n : HC₂ ⥤ (Discrete fiber ⥤ ModO R)`.
   let B : HomologicalComplex₂ (ModO R) shapeℤ shapeℤ ⥤
       (Discrete (↑(π ⁻¹' {n})) ⥤ ModO R) := (Discrete.functor ev).flip

@@ -36,10 +36,6 @@ the first projection of a terminal object of the fibre of `f` over the chart of 
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 namespace AlgebraicGeometry.Stack
 
 universe u

@@ -70,10 +70,11 @@ omit [IsLinearTopology A A] in
 multiply to zero, kills `I²`. -/
 theorem map_eq_zero_of_mem_sqIdeal {C : Type u} [CommRing C]
     (hC : ∀ a b : C, IsNilpotent a → IsNilpotent b → a * b = 0) (M : WeakIdeals A)
-    (ρ : A ⧸ M.1 →+* C) (x : A) (hx : x ∈ (sqIdeal hI).1) : ρ (Ideal.Quotient.mk M.1 x) = 0 := by
-  have hnil : ∀ a ∈ I, IsNilpotent (ρ (Ideal.Quotient.mk M.1 a)) := by
+    (ρ : A ⧸ M.val →+* C) (x : A) (hx : x ∈
+        (sqIdeal hI).val) : ρ (Ideal.Quotient.mk M.val x) = 0 := by
+  have hnil : ∀ a ∈ I, IsNilpotent (ρ (Ideal.Quotient.mk M.val a)) := by
     intro a ha
-    have hM : (M.1 : Set A) ∈ nhds (0 : A) := M.2.1.mem_nhds M.1.zero_mem
+    have hM : (M.val : Set A) ∈ nhds (0 : A) := M.property.1.mem_nhds M.val.zero_mem
     obtain ⟨n, hn⟩ := (isAdic_iff.mp hI).2 _ hM
     refine ⟨n, ?_⟩
     rw [← map_pow, ← map_pow, Ideal.Quotient.eq_zero_iff_mem.mpr (hn (Ideal.pow_mem_pow ha n)),
@@ -165,9 +166,9 @@ theorem subsingleton_spec_baseChange (l : Type u) [Field l] [Algebra k l]
     intro p
     have hmax : (RingHom.ker (residueHom l V).toRingHom).IsMaximal :=
       RingHom.ker_isMaximal_of_surjective _ (residueHom_surjective l V)
-    refine (hmax.eq_of_le p.2.ne_top fun x hx => ?_).symm
+    refine (hmax.eq_of_le p.isPrime.ne_top fun x hx => ?_).symm
     have hsq : x * x = 0 := mul_eq_zero_of_residueHom l V hx hx
-    exact (p.2.mem_or_mem (hsq ▸ p.asIdeal.zero_mem)).elim id id
+    exact (p.isPrime.mem_or_mem (hsq ▸ p.asIdeal.zero_mem)).elim id id
   exact ⟨fun p q => PrimeSpectrum.ext ((key p).trans (key q).symm)⟩
 
 /-- In a field the nilpotent elements multiply to zero. -/

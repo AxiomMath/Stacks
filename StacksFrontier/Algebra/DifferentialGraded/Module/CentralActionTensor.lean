@@ -130,7 +130,7 @@ variable {R : Type u} [CommRing R] {A B : DifferentialGradedAlgebra.{u, u} R}
 theorem pure_centralSMul_eq (N : Bimodule A B) {c : A.A} (hc : IsCentralCocycle c)
     (M : DifferentialGradedModule.{u, u, u} A) (x : M.M) (y : N.rightModule.M) :
     ((tensorDGFunctor N).pure M).toLinearMap (MulOpposite.op c • x) y =
-      ((tensorDGFunctor N).pure M).toLinearMap x ((N.leftMultiplication 0 ⟨c, hc.mem⟩).1 y) := by
+      ((tensorDGFunctor N).pure M).toLinearMap x ((N.leftMultiplication 0 ⟨c, hc.mem⟩).val y) := by
   induction x using DirectSum.Decomposition.inductionOn M.grading with
   | zero => simp only [smul_zero, map_zero, LinearMap.zero_apply]
   | add x x' hx hx' => simp only [smul_add, map_add, LinearMap.add_apply, hx, hx']
@@ -147,7 +147,7 @@ element `a` is right multiplication by `φ a`, when `φ a` is central. -/
 theorem regular_leftMultiplication_zero {φ : A.Hom B} (a : A.grading 0)
     (hφ : ∀ b : B.A, φ.toAlgebraHom (a : A.A) * b = b * φ.toAlgebraHom (a : A.A))
     (y : (Bimodule.regular φ).rightModule.M) :
-    ((Bimodule.regular φ).leftMultiplication 0 a).1 y =
+    ((Bimodule.regular φ).leftMultiplication 0 a).val y =
       DistribSMul.toLinearMap R (Bimodule.regular φ).rightModule.M
         (MulOpposite.op (φ.toAlgebraHom (a : A.A))) y := by
   induction y using DirectSum.Decomposition.inductionOn
@@ -166,7 +166,7 @@ sides are `(x c) ⊗ y = x ⊗ (c y) = x ⊗ (y e)`. -/
 theorem tensorCompFunctor_map_centralSMul (N : Bimodule A B) {c : A.A} {e : B.A}
     (hc : IsCentralCocycle c) (he : IsCentralCocycle e)
     (hN : ∀ y : N.rightModule.M,
-      (N.leftMultiplication 0 ⟨c, hc.mem⟩).1 y = MulOpposite.op e • y)
+      (N.leftMultiplication 0 ⟨c, hc.mem⟩).val y = MulOpposite.op e • y)
     (M : DifferentialGradedModule.{u, u, u} A) :
     (tensorCompFunctor N).map (centralSMul hc M) =
       centralSMul he ((tensorCompFunctor N).obj M) := by
@@ -188,7 +188,7 @@ that `c` acts on the left of `N` as `e` acts on the right. -/
 theorem carries_derivedTensorFunctor (N : Bimodule A B) {c : A.A} {e : B.A}
     (hc : IsCentralCocycle c) (he : IsCentralCocycle e)
     (hN : ∀ y : N.rightModule.M,
-      (N.leftMultiplication 0 ⟨c, hc.mem⟩).1 y = MulOpposite.op e • y) :
+      (N.leftMultiplication 0 ⟨c, hc.mem⟩).val y = MulOpposite.op e • y) :
     CatCenter.Carries (derivedTensorFunctor N) (derivedCentralSMul hc) (derivedCentralSMul he) := by
   intro Y
   refine CatCenter.map_localization_app_of_isLeftDerivedFunctor (derivedTensorFunctor N)

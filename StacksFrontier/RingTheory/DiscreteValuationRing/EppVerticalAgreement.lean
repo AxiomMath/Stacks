@@ -174,7 +174,7 @@ theorem ramificationIdx_le_finrank_fiber
       Module.finrank (q.under R).ResidueField ((q.under R).Fiber S) := by
     rw [← Ideal.sum_ramification_inertia_eq_finrank_fiber (q.under R) S]
     exact Finset.single_le_sum
-      (f := fun r : (q.under R).primesOver S => r.1.ramificationIdx R * r.1.inertiaDeg R)
+      (f := fun r : (q.under R).primesOver S => r.val.ramificationIdx R * r.val.inertiaDeg R)
       (fun _ _ => Nat.zero_le _) (Finset.mem_univ (Ideal.primesOver.mk (q.under R) q))
   exact (Nat.le_mul_of_pos_right _ (q.inertiaDeg_pos R)).trans hterm
 

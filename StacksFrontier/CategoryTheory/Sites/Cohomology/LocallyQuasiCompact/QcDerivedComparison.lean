@@ -38,6 +38,11 @@ In the namespace `Stacks.Topology.LocallyQuasiCompactZariskiSituation`:
 * [Stacks Project, Tag 0DCU](https://stacks.math.columbia.edu/tag/0DCU)
 -/
 
+/- The coefficients of this file sit at `max (u + 1) v`, above the universes of the sites, where
+Mathlib's plus construction does not reach: sheafification there is
+`Stacks.SheafOfModules.coefficientSheafification`, installed as a local instance. -/
+attribute [local instance high] Stacks.SheafOfModules.coefficientSheafification
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -156,7 +161,7 @@ theorem isIso_mapHomotopyCategoryPlusNatTrans_app {A B : Type*} [Category* A] [C
       ((Functor.mapHomotopyCategoryPlusNatTrans α).app K)) :=
     inferInstanceAs (IsIso ((HomotopyCategory.quotient B (ComplexShape.up ℤ)).map
       ((NatTrans.mapHomologicalComplex α (ComplexShape.up ℤ)).app K.obj.as)))
-  exact isIso_of_reflects_iso _ (HomotopyCategory.Plus.ι B)
+  exact (HomotopyCategory.Plus.fullyFaithfulι B).isIso_of_isIso_map _
 
 /-- **Stacks 0DCY (3).** For `X` in `LC_qc` and `K` in `D⁺(X)`, the canonical map
 `π_X^{-1}K ⟶ Rε_{X,*}(a_X^{-1}K)` is an isomorphism. -/
@@ -245,7 +250,7 @@ theorem rightAcyclic_sliceDirectImage_abelianComparisonInverseImage
   exact ((S.abelianComparisonInverseImage.{u, w, max (u + 1) v} Y).map_isZero
     (Functor.isZero_rightDerived_obj_injective_succ _ j I)).of_iso
       (rightDerivedZariskiBaseChangeIso.{u, w, v} S f
-        (isProperMap_of_properMorphisms S f hf) I (j + 1))
+        (isSeparatedMap_and_isProperMap_of_properMorphisms S f hf) I (j + 1))
 
 /-- `a_X^{-1}` of an injective sheaf is right acyclic for the direct image `f_{qc,*}` of a proper
 `f`. -/

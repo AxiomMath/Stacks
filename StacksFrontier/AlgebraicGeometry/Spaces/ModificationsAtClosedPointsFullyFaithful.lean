@@ -65,8 +65,6 @@ namespace AlgebraicGeometry.Space
 
 attribute [local instance] pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for `HasPullbacks` of presheaves on the big fppf site over `S`
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_ModificationsAtClosedPointsFullyFaithful
@@ -106,7 +104,7 @@ theorem mem_openAwayFromSinglePoint_toSpaceHom_app {i j : Fin n} (hij : i ≠ j)
     (D.toSpaceHom j).hom.app A v ∈ (D.openAwayFromSinglePoint i).obj A := by
   obtain ⟨g, hg⟩ := D.exists_factor_openAwayFromSinglePoint hij
   rw [← hg]
-  exact (g.app A v).2
+  exact (g.app A v).property
 
 /-! ### The covering of a modification -/
 
@@ -185,7 +183,7 @@ theorem app_eq_of_coverPullbackHom_app_eq {M M' : Over D.space.obj}
         D.openAwayFromPoints.obj A' := by
     intro A' e
     rw [← hsnd]
-    exact ((pullback.snd M.hom D.openAwayFromPoints.ι).app A' e).2
+    exact ((pullback.snd M.hom D.openAwayFromPoints.ι).app A' e).property
   have havoid : ∀ (A' : (BigFppfOver B S hS)ᵒᵖ) (i k : Fin n), k ≠ i →
       ∀ e : (pullback M.hom (D.toSpaceHom i).hom).obj A',
       M.hom.app A' ((pullback.fst M.hom (D.toSpaceHom i).hom).app A' e) ∈

@@ -401,7 +401,7 @@ theorem exists_mem_maximalIdeal_mem_nonZeroDivisors
   by_contra hcon
   obtain ⟨P, hP, hle⟩ :=
     ((maximalIdeal A).subset_union_prime_finite (associatedPrimes.finite A A) (f := id) 0 0
-      fun _ h _ _ => h.1).1 (by
+      fun _ h _ _ => h.toIsPrime).1 (by
         simp_rw [id, biUnion_associatedPrimes_eq_compl_nonZeroDivisors A]
         exact fun x hx hmem => hcon ⟨x, hx, hmem⟩)
   refine hass ?_
@@ -514,7 +514,7 @@ theorem exists_pow_smul_le_range_semilocalization {N : ℕ}
     intro a ha z
     obtain ⟨⟨c, s⟩, rfl⟩ := IsLocalization.mk'_surjective
       (Algebra.algebraMapSubmonoid C q.asIdeal.primeCompl) z
-    obtain ⟨b, hb, hbs⟩ := s.2
+    obtain ⟨b, hb, hbs⟩ := s.property
     obtain ⟨c₀, hc₀⟩ := hquot (Submodule.smul_mem_smul ha (Submodule.mem_top (x := c)))
     refine ⟨IsLocalization.mk' (Localization.AtPrime q.asIdeal) (algebraMap A B c₀) ⟨b, hb⟩, ?_⟩
     have hs : (⟨algebraMap B C b, Algebra.mem_algebraMapSubmonoid_of_mem (⟨b, hb⟩ :

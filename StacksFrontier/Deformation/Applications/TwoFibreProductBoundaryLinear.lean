@@ -145,7 +145,7 @@ public theorem inclusion_comp_boundaryCompareSnd_hom
 inclusion satisfy a naturality square along `PF.map ψ`, if they are compatible with the lifts. -/
 private theorem map_comp_eq_of_inclusion_comp {C : Type*} [Category C] {p : F ⥤ C} {x : F}
     (P : ChosenPushforwardsAt p x) {A B : Under (p.obj x)} (ψ : A ⟶ B) {YA YB : F}
-    (cA : (P.obj A).1 ⟶ YA) (cB : (P.obj B).1 ⟶ YB) (u : YA ⟶ YB) (eA : x ⟶ YA) (eB : x ⟶ YB)
+    (cA : (P.obj A).val ⟶ YA) (cB : (P.obj B).val ⟶ YB) (u : YA ⟶ YB) (eA : x ⟶ YA) (eB : x ⟶ YB)
     [p.IsHomLift (𝟙 A.right) cA] [p.IsHomLift (𝟙 B.right) cB] [p.IsHomLift ψ.right u]
     (hA : P.inclusion A ≫ cA = eA) (hB : P.inclusion B ≫ cB = eB) (hu : eA ≫ u = eB) :
     P.map ψ ≫ cB = cA ≫ u := by
@@ -372,7 +372,7 @@ public noncomputable def crossInfinitesimalAut
     (PF : ChosenPushforwardsAt pF (f.obj y₀)) (M : FGModuleCat.{max v w} k)
     (a : infinitesimalAutomorphismKernel PF (squareZeroUnderRed pF (f.obj y₀) M)) :
     Aut (PF.obj (squareZeroCrossUnder.{u, v, w} ((f ⋙ pF).obj y₀) M)) :=
-  PF.transportAut (squareZeroCrossUnderIso.{u, v, w} ((f ⋙ pF).obj y₀) M).hom a.1
+  PF.transportAut (squareZeroCrossUnderIso.{u, v, w} ((f ⋙ pF).obj y₀) M).hom a.val
 
 /-- Transport to the re-based normalization is compatible with a coordinate map, because the
 comparison of the two normalizations is natural in the coordinate module. -/
@@ -385,12 +385,12 @@ public theorem crossInfinitesimalAut_map
       PF.transportAut (squareZeroCrossUnderMap.{u, v, w} ((f ⋙ pF).obj y₀) φ)
         (crossInfinitesimalAut.{u, v, w} f PF M a) :=
   (PF.transportAut_comp (squareZeroUnderMap pF (f.obj y₀) φ)
-      (squareZeroCrossUnderIso.{u, v, w} ((f ⋙ pF).obj y₀) N).hom a.1).symm.trans
-    ((congrArg (fun ξ => PF.transportAut ξ a.1)
+      (squareZeroCrossUnderIso.{u, v, w} ((f ⋙ pF).obj y₀) N).hom a.val).symm.trans
+    ((congrArg (fun ξ => PF.transportAut ξ a.val)
         (squareZeroAlgFunctor_map_comp_squareZeroCrossUnderIso.{u, v, w}
           ((f ⋙ pF).obj y₀) φ)).trans
       (PF.transportAut_comp (squareZeroCrossUnderIso.{u, v, w} ((f ⋙ pF).obj y₀) M).hom
-        (squareZeroCrossUnderMap.{u, v, w} ((f ⋙ pF).obj y₀) φ) a.1))
+        (squareZeroCrossUnderMap.{u, v, w} ((f ⋙ pF).obj y₀) φ) a.val))
 
 /-- The canonical `k`-linear lift of the associated square-zero functor of the `2`-fibre product
 `𝒲 = ℋ ×_ℱ 𝒢`: the functor `M ↦ T𝒲(M)` of the coordinate module. -/

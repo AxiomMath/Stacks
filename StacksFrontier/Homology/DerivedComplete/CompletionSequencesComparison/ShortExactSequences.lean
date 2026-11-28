@@ -114,7 +114,6 @@ private theorem principalComplexUnit_naturality
       using
     principalComplexSystemMap_inr f g n
 
-set_option backward.isDefEq.respectTransparency false in
 private def mappingCoconeTriangleMap
     {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
     {K₁ L₁ K₂ L₂ : CochainComplex C ℤ}
@@ -139,7 +138,6 @@ private theorem rotate_mappingCoconeTriangleMap
           (CochainComplex.mappingCocone.rotateTriangleIso d₂).inv :=
   (rotate _).map_preimage _
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem mappingCoconeTriangleMap_hom₂
     {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
     {K₁ L₁ K₂ L₂ : CochainComplex C ℤ}
@@ -150,7 +148,6 @@ private theorem mappingCoconeTriangleMap_hom₂
     change 𝟙 _ ≫ a ≫ 𝟙 _ = a
     simp)
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem mappingCoconeTriangleMap_hom₃
     {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
     {K₁ L₁ K₂ L₂ : CochainComplex C ℤ}
@@ -161,7 +158,6 @@ private theorem mappingCoconeTriangleMap_hom₃
     change 𝟙 _ ≫ b ≫ 𝟙 _ = b
     simp)
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem mappingCoconeTriangleMap_fst
     {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
     {K₁ L₁ K₂ L₂ : CochainComplex C ℤ}
@@ -174,7 +170,6 @@ private theorem mappingCoconeTriangleMap_fst
   rw [mappingCoconeTriangleMap_hom₂] at hc
   exact hc
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem mappingCoconeTriangleMap_hom₁
     {C : Type*} [Category C] [Preadditive C] [HasBinaryBiproducts C]
     {K₁ L₁ K₂ L₂ : CochainComplex C ℤ}
@@ -233,7 +228,6 @@ private theorem mappingCocone_hom_ext
           congrArg (fun g ↦ g.f p) hfst, hsnd]
     _ = b.f p := Category.comp_id _
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem principalCompletionUnit_naturality
     {A : Type u} [CommRing A] (f : A)
     {C D : CochainComplex (ModuleCat.{v} A) ℤ} (g : C ⟶ D) :
@@ -265,7 +259,6 @@ private def milnorTriangleMap
     (Limits.Pi.map (fun n : ℕ ↦ α.app ⟨n⟩))
     (Limits.Pi.map (fun n : ℕ ↦ α.app ⟨n⟩)) (complexDifference_naturality α))
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem milnorTriangleMap_hom₂
     {A : Type u} [CommRing A]
     {E F : ℕᵒᵖ ⥤ CochainComplex (ModuleCat.{v} A) ℤ} (α : E ⟶ F) :
@@ -273,7 +266,6 @@ private theorem milnorTriangleMap_hom₂
   change Q.map (mappingCoconeTriangleMap (C := ModuleCat.{v} A) _ _ _ _ _).hom₂ = _
   rw [mappingCoconeTriangleMap_hom₂]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem milnorTriangleMap_hom₃
     {A : Type u} [CommRing A]
     {E F : ℕᵒᵖ ⥤ CochainComplex (ModuleCat.{v} A) ℤ} (α : E ⟶ F) :
@@ -281,7 +273,6 @@ private theorem milnorTriangleMap_hom₃
   change Q.map (mappingCoconeTriangleMap (C := ModuleCat.{v} A) _ _ _ _ _).hom₃ = _
   rw [mappingCoconeTriangleMap_hom₃]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem completionComparison_naturality
     {A : Type u} [CommRing A] (f : A)
     {P : ObjectProperty (DerivedCategory (ModuleCat.{v} A))}
@@ -347,7 +338,7 @@ private def powerQuotientSystemMap
   NatTrans.ofOpSequence
     (fun n ↦ cokernel.map (PrincipalTorsionTower.powerMultiplication A M (f ^ (n + 1)))
       (PrincipalTorsionTower.powerMultiplication A N (f ^ (n + 1))) g g
-        (powerMultiplication_naturality _ g)) (by
+        (powerMultiplication_naturality _ g).symm) (by
       intro n
       apply (cancel_epi (cokernel.π
         (PrincipalTorsionTower.powerMultiplication A M (f ^ (n + 1 + 1))))).1
@@ -615,7 +606,6 @@ private theorem principalCone_shortExact
     (ha n.unop) (hab n.unop) (hb n.unop)
     (ha_exact n.unop) (hab_exact n.unop) (hb_exact n.unop)).choose_spec
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem milnorTriangle_homology_shortExact
     (A : Type u) [CommRing A]
     (E : ℕᵒᵖ ⥤ CochainComplex (ModuleCat.{v} A) ℤ) (p : ℤ) :
@@ -734,7 +724,7 @@ private theorem isIso_cokernelMap_of_epi_left
     {C : Type*} [Category C] [Abelian C]
     {S₁ S₂ : ShortComplex C} (φ : S₁ ⟶ S₂)
     (h₂ : S₂.Exact) [Epi S₁.g] [Epi S₂.g] [Epi φ.τ₁] :
-    IsIso (cokernel.map φ.τ₂ φ.τ₃ S₁.g S₂.g φ.comm₂₃) := by
+    IsIso (cokernel.map φ.τ₂ φ.τ₃ S₁.g S₂.g φ.comm₂₃.symm) := by
   have hf : S₂.f ≫ cokernel.π φ.τ₂ = 0 := by
     rw [← cancel_epi φ.τ₁, ← Category.assoc, φ.comm₁₂]
     simp
@@ -744,7 +734,7 @@ private theorem isIso_cokernelMap_of_epi_left
     rw [← cancel_epi S₁.g, ← Category.assoc, ← φ.comm₂₃, Category.assoc, hk,
       cokernel.condition, comp_zero]
   let r := cokernel.desc φ.τ₃ k hk₀
-  let l := cokernel.map φ.τ₂ φ.τ₃ S₁.g S₂.g φ.comm₂₃
+  let l := cokernel.map φ.τ₂ φ.τ₃ S₁.g S₂.g φ.comm₂₃.symm
   refine ⟨⟨r, ?_, ?_⟩⟩
   · apply (cancel_epi (cokernel.π φ.τ₂)).1
     simp only [Category.assoc, cokernel.map, cokernel.π_desc_assoc, r, cokernel.π_desc,
@@ -806,7 +796,7 @@ private theorem firstDerivedLimit_map_isIso
     IsIso (cokernel.map (CompletionSequences.moduleDifference A S.X₂)
       (CompletionSequences.moduleDifference A S.X₃)
       (Limits.Pi.map (fun n : ℕ ↦ S.g.app ⟨n⟩))
-      (Limits.Pi.map (fun n : ℕ ↦ S.g.app ⟨n⟩)) (moduleDifference_naturality S.g)) := by
+      (Limits.Pi.map (fun n : ℕ ↦ S.g.app ⟨n⟩)) (moduleDifference_naturality S.g).symm) := by
   obtain ⟨hz, he⟩ := product_shortExact
     (fun n : ℕ ↦ S.map ((evaluation ℕᵒᵖ (ModuleCat.{v} A)).obj ⟨n⟩)) (fun n ↦ hS ⟨n⟩)
   let P := ShortComplex.mk (Limits.Pi.map (fun n : ℕ ↦ S.f.app ⟨n⟩))

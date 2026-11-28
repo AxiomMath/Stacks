@@ -72,6 +72,14 @@ are available, and the source's sites are sets.
 * [Stacks Project, Tag 0H9L](https://stacks.math.columbia.edu/tag/0H9L)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] AlgebraicGeometry.RingedSite.additive_constantModuleFunctor
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.preservesFiniteColimits_constantModuleFunctor
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
@@ -365,12 +373,15 @@ theorem isFiniteType_constantIdealSheaf {I : Ideal Λ} (hI : I.FG) :
     (constantIdealSheaf J Λ I).toSheafOfModules.IsFiniteType := by
   obtain ⟨n, g, hg⟩ := Submodule.fg_iff_exists_fin_generating_family.1 hI
   rw [constantIdealSheaf_eq_idealOfGlobalSections J Λ I g hg]
-  exact isFiniteType_idealOfGlobalSections _ _
+  exact isFiniteType_idealOfGlobalSections (constant J Λ) _
 
 /-- Over a Noetherian ring `Λ`, the sheaf of ideals `IΛ̲` is of finite type. -/
-instance [IsNoetherianRing Λ] (I : Ideal Λ) :
+theorem isFiniteType_constantIdealSheaf_toSheafOfModules [IsNoetherianRing Λ] (I : Ideal Λ) :
     (constantIdealSheaf J Λ I).toSheafOfModules.IsFiniteType :=
   isFiniteType_constantIdealSheaf J Λ (IsNoetherian.noetherian I)
+
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.isFiniteType_constantIdealSheaf_toSheafOfModules
 
 /-- **The tower `n ↦ K ⊗^𝐋_Λ (Λ/Iⁿ)̲`** in `D(𝒞, Λ)`, with the maps induced by the reductions
 `Λ/I^{n+1} ⟶ Λ/Iⁿ` as transition maps; the derived tensor product is the canonical one of
@@ -418,9 +429,13 @@ variable [IsNoetherianRing Λ] (I : Ideal Λ)
 
 /-- Over a Noetherian ring `Λ`, the inclusion of the objects derived complete along `IΛ̲` has a
 left adjoint. -/
-instance : (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} (constant J Λ)
+theorem isRightAdjoint_objectProperty_isDerivedComplete :
+    (ObjectProperty.ι (IsDerivedComplete.{u, u, u, u} (constant J Λ)
     (constantIdealSheaf J Λ I))).IsRightAdjoint :=
   isRightAdjoint_ι_isDerivedComplete (constant J Λ) (constantIdealSheaf J Λ I)
+
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.isRightAdjoint_objectProperty_isDerivedComplete
 
 /-- **The completion formula of [Stacks, Tag 099M].** -/
 theorem isDerivedLimit_constantAdicTower_derivedCompletion

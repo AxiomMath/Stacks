@@ -144,7 +144,7 @@ private theorem topologicalKrullDim_lt_of_isClosed_notMem {T : Type*} [Topologic
   let q := p.map (IrreducibleCloseds.map (Subtype.val : C → T) hinc.continuous) hmono
   have hsub : (q.last : Set T) ⊆ C := by
     change closure (Subtype.val '' (p.last : Set C)) ⊆ C
-    exact closure_minimal (Set.image_subset_iff.mpr fun z _ ↦ z.2) hC
+    exact closure_minimal (Set.image_subset_iff.mpr fun z _ ↦ z.property) hC
   let whole : IrreducibleCloseds T := ⟨Set.univ, IrreducibleSpace.isIrreducible_univ T,
     isClosed_univ⟩
   have hlast : q.last < whole := by

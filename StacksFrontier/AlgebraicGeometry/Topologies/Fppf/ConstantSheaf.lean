@@ -105,7 +105,7 @@ public theorem bigFppfOver_zariski_openCoverData (B : BigFppfSite.{u}) (S : Sche
   let X := F.obj T
   let O := uliftOpenCover X U hU
   let V : O.I₀ → B.Schemes := fun i =>
-    ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T.left.2⟩
+    ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T.left.property⟩
   let f : ∀ i, V i ⟶ T.left := fun i => ⟨O.f i⟩
   let W : O.I₀ → BigFppfOver B S hS := fun i => Over.mk (f i ≫ T.hom)
   let a : ∀ i, W i ⟶ T := fun i => Over.homMk (f i) (by simp [W])
@@ -117,8 +117,8 @@ public theorem bigFppfOver_zariski_openCoverData (B : BigFppfSite.{u}) (S : Sche
     rw [hpush]
     exact O.mem_grothendieckTopology
   · intro i y
-    change y.1 ∈ U i.down
-    simpa using y.2
+    change y.val ∈ U i.down
+    simpa using y.property
 
 /-- Locally constant `G`-valued maps form a sheaf on the big fppf site of `S`. -/
 public theorem locallyConstantMaps_isSheaf_bigFppf (B : BigFppfSite.{u}) (S : Scheme.{u})

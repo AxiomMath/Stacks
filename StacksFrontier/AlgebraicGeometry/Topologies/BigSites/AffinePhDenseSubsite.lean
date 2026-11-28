@@ -163,26 +163,26 @@ private theorem exists_finite_affine_ph_refinement (B : BigPHSite.{u})
     change (j i ≫ g) ≫ eTop.hom = P.f i ≫ eTop.hom
     rw [hcomp i]
   have : Finite P'.I₀ := hP'std.finite
-  have : IsAffine T.1 := ‹IsAffine (B.inclusion.obj T)›
+  have : IsAffine T.obj := ‹IsAffine (B.inclusion.obj T)›
   obtain ⟨W, hW, ⟨α, hα⟩, β, hβ⟩ := standardPHCovering_tautologicallyEquivalent B T P' hP'std
   let I := Set.range α
-  let Q : PreZeroHypercover T := ⟨I, fun i => W.X i.1, fun i => W.f i.1⟩
+  let Q : PreZeroHypercover T := ⟨I, fun i => W.X i.val, fun i => W.f i.val⟩
   have hQaff (i : I) : IsAffine (B.inclusion.obj (Q.X i)) := by
     obtain ⟨_, k, rfl⟩ := i
     have := hP'std.isAffine k
     exact isAffine_of_iso (hα k).choose.symm
   let aQ (i : P'.I₀) : (Q.map B.inclusion).I₀ := ⟨α i, ⟨i, rfl⟩⟩
   have hQcov : B.IsCovering ⟨T, Q⟩ := ⟨
-    ph_of_surjective_iso_map aQ (fun j => ⟨j.2.choose, Subtype.ext j.2.choose_spec⟩)
+    ph_of_surjective_iso_map aQ (fun j => ⟨j.property.choose, Subtype.ext j.property.choose_spec⟩)
       (fun i => (hα i).choose) (fun i => (hα i).choose_spec)
       (standardPHCovering_isPHCovering hP'std),
-    (Cardinal.mk_le_of_injective (f := fun i : I => (i.1 : W.I₀))
+    (Cardinal.mk_le_of_injective (f := fun i : I => (i.val : W.I₀))
       Subtype.val_injective).trans hW.2⟩
   refine ⟨Q, hQcov, inferInstance, hQaff, ?_⟩
   rw [Presieve.ofArrows_le_iff]
   intro i
-  let k := β i.1
-  obtain ⟨e, he⟩ := hβ i.1
+  let k := β i.val
+  obtain ⟨e, he⟩ := hβ i.val
   replace he : e.hom ≫ P.f k ≫ V.ι = B.inclusion.map (Q.f i) := he
   let g : Q.X i ⟶ E.X (φ.s₀ k) := B.inclusion.preimage
     (e.hom ≫ φ.h₀ k ≫ pullback.fst ((E.map B.inclusion).f (φ.s₀ k)) V.ι)

@@ -107,7 +107,7 @@ private theorem isLocalHom_adicCompletionMap {A B : Type*} [CommRing A] [CommRin
     (f : A →+* B) [IsLocalHom f] :
     IsLocalHom (adicCompletionMap f (maximalIdeal A) (maximalIdeal B)
       (IsLocalRing.map_maximalIdeal_le f)) := by
-  apply ((IsLocalRing.local_hom_TFAE _).out 1 3).mpr
+  apply ((IsLocalRing.local_hom_tfae _).out 1 3).mpr
   rw [AdicCompletion.maximalIdeal_eq_map, Ideal.map_map,
     adicCompletionMap_comp_algebraMap, ← Ideal.map_map,
     AdicCompletion.maximalIdeal_eq_map]

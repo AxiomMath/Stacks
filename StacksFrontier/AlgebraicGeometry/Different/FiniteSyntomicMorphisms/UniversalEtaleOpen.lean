@@ -264,7 +264,7 @@ finite free family of rank `d` over which the family is étale.
 It is the interior of `AlgebraicGeometry.universalEtaleLocus`; that set is already open, by
 `AlgebraicGeometry.universalEtaleLocus_isOpen`. -/
 @[stacks 0FL2 "the étale open subscheme"]
-def universalEtaleOpen : (scheme.{u} d).Opens :=
+noncomputable def universalEtaleOpen : (scheme.{u} d).Opens :=
   ⟨interior (universalEtaleLocus.{u} d), isOpen_interior⟩
 
 /-- The locus of `AlgebraicGeometry.universalEtaleLocus` is open: its complement is the image of

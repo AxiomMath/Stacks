@@ -90,7 +90,7 @@ theorem structureSheafStalkToGeometricField_comp_etaleLocalRingEndomorphism :
       (Scheme.ΓSpecIso (.of s.residueField)).hom ≫ Spec.preimage a.hom := by
     conv_lhs => rw [← Spec.map_preimage a.hom]
     exact Scheme.ΓSpecIso_naturality _
-  change (((a.hom ≫ U.unop.2.1).appTop ≫ (Scheme.ΓSpecIso (.of s.residueField)).hom).hom f) = _
+  change (((a.hom ≫ U.unop.val.val).appTop ≫ (Scheme.ΓSpecIso (.of s.residueField)).hom).hom f) = _
   rw [Scheme.Hom.comp_appTop, Category.assoc, key]
   rfl
 
@@ -105,11 +105,11 @@ theorem germ_eqRec_eq {X : Scheme.{u}} (V : X.Opens) {y z : X} (e : y = z) (hz :
 is a monomorphism. -/
 theorem zariskiNeighborhood_point_eq (x : S) (hx : s.hom (closedPoint s.residueField) = x)
     (V : TopologicalSpace.OpenNhds x) :
-    a.hom ≫ (zariskiNeighborhood B S hS s x hx V).2.1 =
-      (zariskiNeighborhood B S hS s x hx V).2.1 := by
-  refine (cancel_mono (Scheme.Opens.ι (X := S) V.1)).1 ?_
-  have h := (zariskiNeighborhood B S hS s x hx V).2.2
-  change (zariskiNeighborhood B S hS s x hx V).2.1 ≫ Scheme.Opens.ι (X := S) V.1 = s.hom at h
+    a.hom ≫ (zariskiNeighborhood B S hS s x hx V).val.val =
+      (zariskiNeighborhood B S hS s x hx V).val.val := by
+  refine (cancel_mono (Scheme.Opens.ι (X := S) V.val)).1 ?_
+  have h := (zariskiNeighborhood B S hS s x hx V).val.property
+  change (zariskiNeighborhood B S hS s x hx V).val.val ≫ Scheme.Opens.ι (X := S) V.val = s.hom at h
   exact (Category.assoc _ _ _).trans ((congrArg (a.hom ≫ ·) h).trans (a.comm.trans h.symm))
 
 /-- **`θ_a` fixes the image of the ordinary local ring**: a germ of a function on a Zariski
@@ -121,18 +121,18 @@ theorem etaleLocalRingEndomorphism_comp_structureSheafStalkFromLocalRing :
   refine RingHom.ext fun r => ?_
   obtain ⟨V, hV, b, rfl⟩ := S.presheaf.exists_germ_eq r
   let Z := zariskiNeighborhood B S hS s (s.hom (closedPoint s.residueField)) rfl ⟨V, hV⟩
-  let f : (SmallEtale.toScheme B S hS).obj Z.1 ⟶ S := B.inclusion.map Z.1.obj.hom
-  let y := Z.2.1 (closedPoint s.residueField)
+  let f : (SmallEtale.toScheme B S hS).obj Z.obj ⟶ S := B.inclusion.map Z.obj.obj.hom
+  let y := Z.val.val (closedPoint s.residueField)
   have hy : f y = s.hom (closedPoint s.residueField) :=
-    (Scheme.Hom.comp_apply Z.2.1 f _).symm.trans
-      (congrArg (fun q : s.source ⟶ S => q (closedPoint s.residueField)) Z.2.2)
+    (Scheme.Hom.comp_apply Z.val.val f _).symm.trans
+      (congrArg (fun q : s.source ⟶ S => q (closedPoint s.residueField)) Z.val.property)
   have hfy : f y ∈ V := hy.symm ▸ hV
-  have htop : (⊤ : ((SmallEtale.toScheme B S hS).obj Z.1).Opens) ≤ f ⁻¹ᵁ V := by
+  have htop : (⊤ : ((SmallEtale.toScheme B S hS).obj Z.obj).Opens) ≤ f ⁻¹ᵁ V := by
     intro w _
     change (Scheme.Opens.ι (X := S) V).base w ∈ V
-    exact (w : V).2
-  let c : Γ((SmallEtale.toScheme B S hS).obj Z.1, ⊤) :=
-    ((SmallEtale.toScheme B S hS).obj Z.1).presheaf.map (homOfLE htop).op (f.app V b)
+    exact (w : V).property
+  let c : Γ((SmallEtale.toScheme B S hS).obj Z.obj, ⊤) :=
+    ((SmallEtale.toScheme B S hS).obj Z.obj).presheaf.map (homOfLE htop).op (f.app V b)
   have hc : structureSheafStalkFromLocalRing B S hS s
       (S.presheaf.germ V (s.hom (closedPoint s.residueField)) hV b) =
       (colimit.ι ((Functor.Elements.π (geometricPointFiber B S hS s)).op ⋙
@@ -145,9 +145,9 @@ theorem etaleLocalRingEndomorphism_comp_structureSheafStalkFromLocalRing :
     exact (TopCat.Presheaf.germ_res_apply _ (homOfLE htop) y trivial (f.app V b)).symm
   -- the neighbourhood `(Z, a ≫ p)` maps to `(Z, p)` by the identity
   let φ : (neighborhoodFunctor B S hS a).obj Z ⟶ Z :=
-    Functor.Elements.homMk (𝟙 Z.1) (by
+    Functor.Elements.homMk (𝟙 Z.obj) (by
       refine Subtype.ext ?_
-      change 𝟙 _ ≫ (a.hom ≫ Z.2.1) ≫ 𝟙 _ = Z.2.1
+      change 𝟙 _ ≫ (a.hom ≫ Z.val.val) ≫ 𝟙 _ = Z.val.val
       rw [Category.id_comp, Category.comp_id]
       exact zariskiNeighborhood_point_eq B S hS a _ rfl ⟨V, hV⟩)
   rw [RingHom.comp_apply, hc]

@@ -132,7 +132,7 @@ This is the adjunction calculus of a fully faithful right adjoint
 reduces the missing reverse inclusion of the essential-image clause of Stacks 08KS to the single
 implication `ℐ𝒢 = 0 → IsIso (η_𝒢)`. -/
 theorem essImage_modulePushforward_iff_isIso_modulePullbackAdjunction_unit (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom) (G : Modules.{u, u} B S hS X.1 X.2) :
+    (hi : IsClosedImmersion B S hS i.hom) (G : Modules.{u, u} B S hS X.obj X.property) :
     (modulePushforward B S hS i).essImage G ↔
       IsIso ((modulePullbackAdjunction B S hS i).unit.app G) :=
   have := (fullyFaithfulModulePushforward B S hS i hi).full
@@ -148,7 +148,7 @@ carries the Stacks 04CJ tag for the same content, read through
 `AlgebraicGeometry.Space.essImage_modulePushforward_iff_isIso_modulePullbackAdjunction_unit`.
 The converse implication is the missing half and is not proved anywhere. -/
 theorem annihilatedByKerIdeal_of_isIso_modulePullbackAdjunction_unit (i : Z ⟶ X)
-    (hi : IsClosedImmersion B S hS i.hom) (G : Modules.{u, u} B S hS X.1 X.2)
+    (hi : IsClosedImmersion B S hS i.hom) (G : Modules.{u, u} B S hS X.obj X.property)
     (hG : IsIso ((modulePullbackAdjunction B S hS i).unit.app G)) :
     AnnihilatedByKerIdeal B S hS i G :=
   annihilatedByKerIdeal_of_essImage_modulePushforward B S hS i

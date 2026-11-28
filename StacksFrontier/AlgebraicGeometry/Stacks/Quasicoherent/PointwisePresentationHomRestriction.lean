@@ -55,8 +55,8 @@ theorem etaleChartStructureHom_app_surjective {U : AlgebraicSpaces B S hS}
     (p : 𝒰 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
     (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
     (eU : StacksRepresentableCFG.EquivalenceOver p
-      (presheafOfCategories (U.1 ⋙ typeToCat)).p)
-    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) (W : SmallEtale B S hS U.1)
+      (presheafOfCategories (U.obj ⋙ typeToCat)).p)
+    (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f) (W : SmallEtale B S hS U.obj)
     (c : FibredSite.objRing B S hS r ((etaleChartToFibred B S hS p eU f).obj W)) :
     ∃ c₀, (etaleChartStructureHom B S hS p r hp hr eU f hf).hom.app (op W) c₀ = c := by
   have e := Functor.congr_obj (etaleChartToFibred_comp B S hS p r eU f hf) W
@@ -172,7 +172,7 @@ variable (F : PointwiseFibration G ⥤ 𝒳)
 /-- **`ℱ ↦ x^*ℱ|_{U_étale}`** on modules on the fppf site of `𝒳`. -/
 abbrev presentationObjectRestriction
     (M : SheafOfModules.{u} (FibredSite.ringStructureSheafCore C S hS p hp .fppf)) :
-    Space.Modules.{u, u} C S hS G.objects.1 G.objects.2 :=
+    Space.Modules.{u, u} C S hS G.objects.obj G.objects.property :=
   pointwisePresentationRestriction (hp := hp) F hF ((fppfToEtaleSheafOfModules C S hS p hp).obj M)
 
 /-- **`ψ ↦ x^*ψ|_{U_étale}`** on morphisms of modules on the fppf site of `𝒳`. -/
@@ -294,7 +294,7 @@ theorem presentationTarget_comparisonMorphism
         ⟨(Space.SmallEtale.toOver C S hS G.arrows.obj).obj d.U,
           G.target.hom.app _ (yonedaEquiv d.U.obj.hom)⟩,
       g.base = 𝟙 _ ∧
-      (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ g.fiber).1 = yonedaEquiv d.U.obj.hom ∧
+      (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ g.fiber).val = yonedaEquiv d.U.obj.hom ∧
       Space.comparisonMorphism C S hS (spaceProj G.arrows) (spaceProj G.objects)
         (spacePresentation G.arrows) (spacePresentation G.objects) (spaceFunctor G.target)
         (pointwisePresentationSource F) (pointwisePresentationObject F)
@@ -602,9 +602,9 @@ theorem presentationChartedExtension_naturality
       H.val.map (F.map q).op (presentationChartSectionValue F hF φ W' x) := by
   let ρ := pointwiseArrow G q
   have hρs : G.source.hom.app _ ρ = c.pt :=
-    (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ q.fiber).2.1
+    (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ q.fiber).property.1
   have hρt : G.target.hom.app _ ρ = G.objects.obj.map q.base.op (yonedaEquiv W'.obj.hom) :=
-    (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ q.fiber).2.2
+    (G.toGroupoidInFunctors.evaluationArrowEquiv _ _ _ q.fiber).property.2
   refine presentationSections_ext F hF H c.toPoint (Space.generate_twoChartPresieve_mem C S hS
     G.source G.target ρ c.W W' c.g q.base (hρs.trans c.hpt) hρt) (fun T' k hk => ?_)
   obtain ⟨hT', V, hV, kV, ds, dt, hcs, hct, hρk, hg₁, hg₂⟩ := hk

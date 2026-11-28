@@ -58,7 +58,7 @@ universe v u w v' u' w'
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X : RingedTopos.{v, u, max u v w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, max u v w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{max u v w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max u v w} RingCat.{max u v w})]
@@ -104,6 +104,8 @@ theorem existsUnique_descDerivation (F : Sheaf.targetModules.{u, v, w} X.J X.O)
 is its sheaf of relative differentials: `H⁰(L_f) = Ω_f`. -/
 @[stacks 08V0]
 noncomputable def cotangentComplex_homologyZeroIso :
+    haveI := Sheaf.hasSheafifyAddCommGrpCat.{u, v, w} X.J
+    haveI := Sheaf.wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} X.J
     (f.cotangentComplex).homology 0 ≅ f.differentials :=
   Sheaf.cotangentComplex_homologyZeroIso.{u, v, w} X.J f.fSharpInverseImage
 

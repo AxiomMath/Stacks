@@ -314,8 +314,8 @@ private theorem mem_associatedSubset_of_mem_closure_badLocus_at_prime
       (Subtype.val ⁻¹' badLocus (M := M) I J s :
         Set ↑(PrimeSpectrum.zeroLocus (p.asIdeal : Set A))) ⊆ ⋃ c ∈ Set.range δ, C c := by
     rintro b ⟨b', hb', rfl⟩
-    obtain ⟨q, hq, hqdim⟩ := H.dimensionBound b'.1 hb'.1 hb'.2.1
-    exact Set.mem_iUnion₂.mpr ⟨δ q, ⟨q, rfl⟩, b'.2, hb', q, hq, hqdim, rfl⟩
+    obtain ⟨q, hq, hqdim⟩ := H.dimensionBound b'.val hb'.1 hb'.2.1
+    exact Set.mem_iUnion₂.mpr ⟨δ q, ⟨q, rfl⟩, b'.property, hb', q, hq, hqdim, rfl⟩
   have hpcover : p ∈ closure (⋃ c ∈ Set.range δ, C c) := by
     refine closure_mono hcover ?_
     rwa [Topology.IsEmbedding.subtypeVal.closure_eq_preimage_closure_image] at hp

@@ -108,12 +108,12 @@ private lemma size_lt_of_surjective_closedImmersion_of_locallyOfFiniteType
     [_root_.AlgebraicGeometry.IsClosedImmersion j] (hj : Function.Surjective j)
     [LocallyOfFiniteType v] {κ : Cardinal.{u}} (hZ : Z.size < κ) (hP : P.size < κ) :
     W.size < κ := by
-  have hAffinePreimage (V : W.affineOpens) : IsAffine ((j ⁻¹ᵁ V.1 : Z.Opens) : Scheme.{u}) := by
-    let f := j ∣_ V.1
+  have hAffinePreimage (V : W.affineOpens) : IsAffine ((j ⁻¹ᵁ V.val : Z.Opens) : Scheme.{u}) := by
+    let f := j ∣_ V.val
     have hf : _root_.AlgebraicGeometry.IsClosedImmersion f := by infer_instance
     let := hf
     exact isAffine_of_isAffineHom f
-  let φ : W.affineOpens → Z.affineOpens := fun V => ⟨j ⁻¹ᵁ V.1, hAffinePreimage V⟩
+  let φ : W.affineOpens → Z.affineOpens := fun V => ⟨j ⁻¹ᵁ V.val, hAffinePreimage V⟩
   have hφ : Function.Injective φ := by
     intro V₁ V₂ h
     apply Subtype.ext
@@ -123,20 +123,20 @@ private lemma size_lt_of_surjective_closedImmersion_of_locallyOfFiniteType
     obtain ⟨z, rfl⟩ := hj x
     have heq := congrArg Subtype.val h
     have hmem := Iff.of_eq (congrArg (fun U : Z.Opens => z ∈ U) heq)
-    change (j z ∈ V₁.1) ↔ (j z ∈ V₂.1) at hmem
+    change (j z ∈ V₁.val) ↔ (j z ∈ V₂.val) at hmem
     exact hmem
   let c := max Z.size P.size
   have hc₀ : Cardinal.aleph0 ≤ c := (Scheme.aleph0_le_size Z).trans (le_max_left _ _)
   have hc₁ : Cardinal.mk W.affineOpens ≤ c :=
     (Cardinal.mk_le_of_injective hφ).trans
       ((Scheme.mk_affineOpens_le_size Z).trans (le_max_left _ _))
-  have hc₂ : ∀ V : W.affineOpens, Cardinal.mk (Γ(W, V.1)) ≤ c := by
+  have hc₂ : ∀ V : W.affineOpens, Cardinal.mk (Γ(W, V.val)) ≤ c := by
     intro V
-    rw [← Scheme.mk_sections_coe_opens W V.1]
-    let : IsAffine (↑V.1 : Scheme.{u}) := V.2
-    have hV : (↑V.1 : Scheme.{u}).size ≤ P.size :=
-      Scheme.size_le_of_locallyOfFiniteType (V.1.ι ≫ v)
-    exact (Scheme.mk_sections_le_size (↑V.1 : Scheme.{u})
+    rw [← Scheme.mk_sections_coe_opens W V.val]
+    let : IsAffine (↑V.val : Scheme.{u}) := V.property
+    have hV : (↑V.val : Scheme.{u}).size ≤ P.size :=
+      Scheme.size_le_of_locallyOfFiniteType (V.val.ι ≫ v)
+    exact (Scheme.mk_sections_le_size (↑V.val : Scheme.{u})
       ⟨⊤, isAffineOpen_top _⟩).trans (hV.trans (le_max_right _ _))
   have hsize : W.size ≤ c := Scheme.size_le_of_bounds hc₀ hc₁ hc₂
   exact hsize.trans_lt (max_lt hZ hP)
@@ -813,10 +813,10 @@ private lemma etaleDescent_spanCocone
   obtain ⟨Wsch, vSch, u₁, u₂, hWSize, hVEtaleScheme, hOverlap, hPB₁, hPB₂⟩ :=
     exists_etale_descent_of_isPushout H hEtaleGlue hi hPushout hEtale₁ hEtale₂ hpull₁ hpull₂
       (κ := B.cutoff)
-      (E.obj j₂).left.2
+      (E.obj j₂).left.property
       (by
         change (T.obj c.pt).size < B.cutoff
-        exact c.pt.left.2)
+        exact c.pt.left.property)
   let uObject : B.Schemes := ⟨Wsch, hWSize⟩
   let vBase : uObject ⟶ c.pt.left := B.inclusion.preimage vSch
   let U : BigFppfOver B S hS := Over.mk (vBase ≫ c.pt.hom)
@@ -1142,7 +1142,7 @@ public theorem isPushout_algebraicSpaces_of_isThickening_of_isAffineHom
     map_comp := by intro Z W Q g h; ext; simp }
   have hColimitAS : IsColimit (V.mapCocone c) := by
     let maps (s : Cocone (D ⋙ V)) :
-        ∀ j, yoneda.obj (D.obj j) ⟶ s.pt.1 := fun j ↦ (s.ι.app j).hom
+        ∀ j, yoneda.obj (D.obj j) ⟶ s.pt.obj := fun j ↦ (s.ι.app j).hom
     have hcompat (s : Cocone (D ⋙ V)) :
         ∀ {j k} (g : j ⟶ k),
           yoneda.map (D.map g) ≫ maps s k = maps s j := by
@@ -1150,7 +1150,7 @@ public theorem isPushout_algebraicSpaces_of_isThickening_of_isAffineHom
       have hw := congrArg (fun m ↦ m.hom) (s.w g)
       exact hw
     let result (s : Cocone (D ⋙ V)) :=
-      hUniversal s.pt.1 s.pt.2 (maps s) (hcompat s)
+      hUniversal s.pt.obj s.pt.property (maps s) (hcompat s)
     refine IsColimit.mk (fun s ↦ ObjectProperty.homMk (Classical.choose (result s))) ?_ ?_
     · intro s j
       apply ObjectProperty.hom_ext

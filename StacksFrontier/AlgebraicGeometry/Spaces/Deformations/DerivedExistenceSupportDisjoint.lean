@@ -50,6 +50,27 @@ the top cohomology over `R_𝔭`) gives `Hⁱ(M)_𝔭 = Γ(V, Hⁱ(K))_𝔭 = 0`
 * [Stacks Project, Tag 0GFD](https://stacks.math.columbia.edu/tag/0GFD)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.additive_etaleModulePullback_representedChartToSpace
+attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
+attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
+attribute [local instance] AlgebraicGeometry.Space.hasRightDerivedFunctor_representedAffineSections
+attribute [local instance] AlgebraicGeometry.Space.isTriangulated_representedAffineDerivedSections
+attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteColimits_etaleModulePullback_representedChartToSpace
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteLimits_etaleModulePullback_representedChartToSpace
+attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite ZeroObject
@@ -59,9 +80,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 attribute [local instance] pointTopology
 
 /-! ### Transfer of a tensor vanishing along an affine morphism -/
@@ -81,29 +99,29 @@ perfect `P ∈ D(𝒪_W)` supported on `g⁻¹Q`: the objects `P` with this prop
 subcategory containing the `Lg^*E` (Stacks 07A4), and these generate (Stacks 0AEC, 0GFD). -/
 theorem isZero_smallEtaleDerivedTensor_smallEtaleDerivedModulePullback_of_isPerfect
     {X W : AlgebraicSpaces B S hS} (g : W ⟶ X) (hg : IsAffineHom B S hS g.hom)
-    (hWqc : IsQuasiCompactSpace B S hS W.1)
-    (hWqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal W.1)
-    (hXqc : IsQuasiCompactSpace B S hS X.1)
-    (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.1)
-    (Q : Set (points B S hS X.1)) (hQ : IsClosed Q) (hQc : IsCompact Qᶜ)
-    (K : DerivedCategory (Modules.{u, u} B S hS X.1 X.2))
-    (hK : ∀ E : DerivedCategory (Modules.{u, u} B S hS X.1 X.2),
-      (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect E → QcohDerived B S hS X E →
-        CohomologySupportedOn B S hS X.1 X.2 Q E →
+    (hWqc : IsQuasiCompactSpace B S hS W.obj)
+    (hWqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal W.obj)
+    (hXqc : IsQuasiCompactSpace B S hS X.obj)
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
+    (Q : Set (points B S hS X.obj)) (hQ : IsClosed Q) (hQc : IsCompact Qᶜ)
+    (K : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
+    (hK : ∀ E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property),
+      (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect E → QcohDerived B S hS X E →
+        CohomologySupportedOn B S hS X.obj X.property Q E →
           IsZero (((smallEtaleDerivedTensor B S hS X).obj E).obj K))
-    (P : DerivedCategory (Modules.{u, u} B S hS W.1 W.2))
-    (hP : (smallEtaleRingedSite B S hS W.1 W.2).IsPerfect P)
-    (hPs : CohomologySupportedOn B S hS W.1 W.2 (pointsMap B S hS W.1 g.hom ⁻¹' Q) P) :
+    (P : DerivedCategory (Modules.{u, u} B S hS W.obj W.property))
+    (hP : (smallEtaleRingedSite B S hS W.obj W.property).IsPerfect P)
+    (hPs : CohomologySupportedOn B S hS W.obj W.property (pointsMap B S hS W.obj g.hom ⁻¹' Q) P) :
     IsZero (((smallEtaleDerivedTensor B S hS W).obj P).obj
       ((smallEtaleDerivedModulePullback B S hS g).obj K)) := by
-  let L : DerivedCategory (Modules.{u, u} B S hS W.1 W.2) :=
+  let L : DerivedCategory (Modules.{u, u} B S hS W.obj W.property) :=
     (smallEtaleDerivedModulePullback B S hS g).obj K
-  let F : DerivedCategory (Modules.{u, u} B S hS W.1 W.2) ⥤
-      DerivedCategory (Modules.{u, u} B S hS W.1 W.2) :=
+  let F : DerivedCategory (Modules.{u, u} B S hS W.obj W.property) ⥤
+      DerivedCategory (Modules.{u, u} B S hS W.obj W.property) :=
     (smallEtaleDerivedTensorProduct B S hS W).tensor.flip.obj L
   let : F.CommShift ℤ := (smallEtaleDerivedTensorProduct B S hS W).commShift_left L
   have : F.IsTriangulated := (smallEtaleDerivedTensorProduct B S hS W).exact_left L
-  let Φ : ObjectProperty (DerivedCategory (Modules.{u, u} B S hS W.1 W.2)) :=
+  let Φ : ObjectProperty (DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) :=
     fun P => IsZero (F.obj P)
   have : Φ.IsClosedUnderIsomorphisms := ⟨fun e h => h.of_iso (F.mapIso e).symm⟩
   have : Φ.IsStableUnderRetracts := ⟨fun {P P'} r h => by
@@ -136,12 +154,14 @@ annihilator lies in its prime**: on an affine scheme the support of a quasi-cohe
 support of its module of global sections (Stacks 056I), and the global sections of `F|_U` are
 `F(A)`. -/
 theorem exists_forall_smul_eq_zero_mem_of_mem_supp_restrictToChart (X : AlgebraicSpaces B S hS)
-    (M : Modules.{u, u} B S hS X.1 X.2) (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.1)
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S
+        hS X.obj)
     [IsAffine (chartScheme A)] (x : chartScheme A)
-    (hx : x ∈ SheafOfModules.supp (restrictToChart B S hS X.2 M A)) :
+    (hx : x ∈ SheafOfModules.supp (restrictToChart B S hS X.property M A)) :
     ∃ m : M.val.obj (op A), ∀ r : Γ(chartScheme A, ⊤), r • m = 0 →
       r ∈ ((chartScheme A).isoSpec.hom x).asIdeal := by
-  let F : (chartScheme A).Modules := @id (chartScheme A).Modules (restrictToChart B S hS X.2 M A)
+  let F : (chartScheme A).Modules :=
+    @id (chartScheme A).Modules (restrictToChart B S hS X.property M A)
   have : F.IsQuasicoherent := isQuasicoherent_restrictToChart B S hS X M hM A
   have hx' : x ∈ SheafOfModules.supp F := hx
   rw [← mem_support_sections_iff_mem_supp_top] at hx'
@@ -159,16 +179,16 @@ theorem exists_forall_smul_eq_zero_mem_of_mem_supp_restrictToChart (X : Algebrai
 restriction.** For `E ∈ D_QCoh(𝒪_X)` and an affine chart `U` with chart morphism `u`,
 `Hⁱ(RΓ_U(u^*E)) ≅ Γ(U, Hⁱ(E))`, for the étale restriction `u^*`. -/
 def homologyRepresentedAffineDerivedSectionsEtaleIso (X : AlgebraicSpaces B S hS)
-    (U : SmallEtale B S hS X.1) (hU : IsAffineChart B S hS X.1 U)
+    (U : SmallEtale B S hS X.obj) (hU : IsAffineChart B S hS X.obj U)
     (E : spaceDerivedCategory B S hS X) (hE : spaceQuasicoherentProp B S hS X E) (i : ℤ) :
-    haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj U)) :=
+    haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)) :=
       hU
     (DerivedCategory.homologyFunctor _ i).obj
-        ((representedAffineDerivedSections B S hS ((SmallEtale.toOver B S hS X.1).obj U)).obj
+        ((representedAffineDerivedSections B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).obj
           ((etaleModulePullback.{u, u} B S hS (representedChartToSpace X U)
             (isEtale_representedChartToSpace X U)).mapDerivedCategory.obj E)) ≅
       ((spaceDerivedHomology B S hS X i).obj E).val.obj (op U) :=
-  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj U)) :=
+  haveI : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)) :=
     hU
   (DerivedCategory.homologyFunctor _ i).mapIso
       ((asIso (chartDerivedSectionsComparison X U)).app E).symm ≪≫
@@ -179,17 +199,17 @@ finitely many functions.** For an affine chart `U = Spec R` of a quasi-separated
 `Q ⊆ |X|` closed with quasi-compact complement, there are `f₁, …, f_r ∈ R` such that a point `z`
 of `U` lies over `Q` exactly when every `fᵢ` vanishes at `z`. -/
 theorem exists_list_forall_mem_iff_pointsMap_mem (X : AlgebraicSpaces B S hS)
-    (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.1)
-    (U : SmallEtale B S hS X.1) (hU : IsAffineChart B S hS X.1 U)
-    (Q : Set (points B S hS X.1)) (hQ : IsClosed Q) (hQc : IsCompact Qᶜ) :
+    (hXqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal X.obj)
+    (U : SmallEtale B S hS X.obj) (hU : IsAffineChart B S hS X.obj U)
+    (Q : Set (points B S hS X.obj)) (hQ : IsClosed Q) (hQc : IsCompact Qᶜ) :
     haveI : IsAffine (chartScheme U) := hU
     ∃ l : List Γ(chartScheme U, ⊤), ∀ z : chartScheme U,
       (∀ a ∈ l, a ∈ ((chartScheme U).isoSpec.hom z).asIdeal) ↔
-        pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U)) U.obj.hom
-          ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.1).obj U)).symm z) ∈ Q := by
+        pointsMap B S hS (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U)) U.obj.hom
+          ((pointsEquivScheme B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).symm z) ∈ Q := by
   classical
   have : IsAffine (chartScheme U) := hU
-  let T := (SmallEtale.toOver B S hS X.1).obj U
+  let T := (SmallEtale.toOver B S hS X.obj).obj U
   have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hU
   let g := representedChartToSpace X U
   have hYqc : IsQuasiCompactSpace B S hS (yoneda.obj T) :=
@@ -260,7 +280,7 @@ theorem cohomologySupportedOn_representedAffineDerivedAssociated_iteratedSmulCon
   let F := (spaceDerivedHomology B S hS Y i).obj E
   have hF : F.IsQuasicoherentOnSite := hE i
   let z := pointsEquivScheme B S hS T y
-  have hz : z ∈ SheafOfModules.supp (restrictToChart B S hS Y.2 F A) := by
+  have hz : z ∈ SheafOfModules.supp (restrictToChart B S hS Y.property F A) := by
     rw [supp_restrictToChart_eq_preimage_supportOfSheaf_of_isQuasicoherent B S hS Y A F,
       Set.mem_preimage]
     change pointsMap B S hS (yoneda.obj T) (𝟙 _) ((pointsEquivScheme B S hS T).symm z) ∈
@@ -299,18 +319,18 @@ a function not vanishing at a given point `z` of `U` over `Q`: with `Q ∩ U = V
 `M ⊗^L_R N(f) = 0` for `M = RΓ(U, K)` (`Φ(N(f))` is perfect and supported on `Q ∩ U`), and
 `M` is pseudo-coherent. -/
 theorem exists_smul_eq_zero_homology_quasicoherentLimit_of_mem
-    (Q : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.1)) (hQ : IsClosed Q)
+    (Q : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj)) (hQ : IsClosed Q)
     (hQc : IsCompact Qᶜ)
     (hdisj : ∀ n : ℕ, Disjoint (Set.range (pointsMap D.B (limitBase D.system) D.containsLimitBase
       _ (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n).hom)) Q)
-    (U : SmallEtale D.B (limitBase D.system) D.containsLimitBase D.X.left.1)
-    (hU : IsAffineChart D.B (limitBase D.system) D.containsLimitBase D.X.left.1 U) (i : ℤ)
+    (U : SmallEtale D.B (limitBase D.system) D.containsLimitBase D.X.left.obj)
+    (hU : IsAffineChart D.B (limitBase D.system) D.containsLimitBase D.X.left.obj U) (i : ℤ)
     (z : chartScheme U)
     (hz : pointsMap D.B (limitBase D.system) D.containsLimitBase
       (yoneda.obj ((SmallEtale.toOver D.B (limitBase D.system) D.containsLimitBase
-        D.X.left.1).obj U)) U.obj.hom
+        D.X.left.obj).obj U)) U.obj.hom
       ((pointsEquivScheme D.B (limitBase D.system) D.containsLimitBase
-        ((SmallEtale.toOver D.B (limitBase D.system) D.containsLimitBase D.X.left.1).obj U)).symm
+        ((SmallEtale.toOver D.B (limitBase D.system) D.containsLimitBase D.X.left.obj).obj U)).symm
         z) ∈ Q)
     (m : ((spaceDerivedHomology D.B (limitBase D.system) D.containsLimitBase D.X.left i).obj
       ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι.obj
@@ -324,14 +344,14 @@ theorem exists_smul_eq_zero_homology_quasicoherentLimit_of_mem
   let X := D.X.left
   let K := (spaceQuasicoherentProp B S hS X).ι.obj D.quasicoherentLimit
   have : IsAffine (chartScheme U) := hU
-  let T := (SmallEtale.toOver B S hS X.1).obj U
+  let T := (SmallEtale.toOver B S hS X.obj).obj U
   have hT : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hU
   let Y : AlgebraicSpaces B S hS := ⟨yoneda.obj T, isAlgebraicSpace_yoneda B S hS T⟩
   let u := representedChartToSpace X U
-  have hYqc : IsQuasiCompactSpace B S hS Y.1 := isQuasiCompactSpace_yoneda_of_isAffine _ _ _ _ hT
-  have hYqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.1 :=
+  have hYqc : IsQuasiCompactSpace B S hS Y.obj := isQuasiCompactSpace_yoneda_of_isAffine _ _ _ _ hT
+  have hYqs : IsAbsolutelyQuasiSeparated B S hS B.contains_terminal Y.obj :=
     isAbsolutelyQuasiSeparated_of_isAffineSpace _ _ _ _ (isAffineSpace_yoneda _ _ _ _ hT)
-  have hXqc : IsQuasiCompactSpace B S hS X.1 :=
+  have hXqc : IsQuasiCompactSpace B S hS X.obj :=
     isQuasiCompactSpace_of_isQuasiCompact_hom_of_isAffineSpace B S hS D.X.hom
       D.finitePresentation.2.1
       (isAffineSpace_yoneda _ _ _ _ D.isAffine_limitBaseObject)
@@ -346,10 +366,10 @@ theorem exists_smul_eq_zero_homology_quasicoherentLimit_of_mem
   -- the Koszul object and its associated object `P`, perfect and supported on `u⁻¹Q`
   let N := StacksDraft.PseudoCoherence.iteratedSmulCone l
   let P := (representedAffineDerivedAssociated B S hS T).obj N
-  have hP : (smallEtaleRingedSite B S hS Y.1 Y.2).IsPerfect P :=
+  have hP : (smallEtaleRingedSite B S hS Y.obj Y.property).IsPerfect P :=
     isPerfect_representedAffineDerivedAssociated_obj B S hS T N
       (StacksDraft.PseudoCoherence.isPerfect_iteratedSmulCone l)
-  have hPs : CohomologySupportedOn B S hS Y.1 Y.2 (pointsMap B S hS Y.1 u.hom ⁻¹' Q) P :=
+  have hPs : CohomologySupportedOn B S hS Y.obj Y.property (pointsMap B S hS Y.obj u.hom ⁻¹' Q) P :=
     fun j => (cohomologySupportedOn_representedAffineDerivedAssociated_iteratedSmulCone T l j).trans
       fun y hy => by
         have := (hl _).1 hy
@@ -414,18 +434,18 @@ situation of `AlgebraicGeometry.Space.SupportedDerivedExistenceSystem` let
 from the image of every `|Xₙ|`. Then for every `i` the support of `Hⁱ(K)` is disjoint from `Q`.
 This is step (L1)(b) of the errata entry 0DIR(support of K), per-degree clause. -/
 theorem disjoint_supportOfSheaf_homology_quasicoherentLimit
-    (Q : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.1)) (hQ : IsClosed Q)
+    (Q : Set (points D.B (limitBase D.system) D.containsLimitBase D.X.left.obj)) (hQ : IsClosed Q)
     (hQc : IsCompact Qᶜ)
     (hdisj : ∀ n : ℕ, Disjoint (Set.range (pointsMap D.B (limitBase D.system) D.containsLimitBase
       _ (spaceProjection D.system D.B D.containsLimitBase D.containsBaseAt D.X n).hom)) Q)
     (i : ℤ) :
     Disjoint
-      (supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+      (supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
         ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-            D.X.left.2).O)).obj
+          (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+            D.X.left.property).O)).obj
           ((DerivedCategory.homologyFunctor (Modules.{u, u} D.B (limitBase D.system)
-            D.containsLimitBase D.X.left.1 D.X.left.2) i).obj
+            D.containsLimitBase D.X.left.obj D.X.left.property) i).obj
             ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
               D.X.left).ι.obj D.quasicoherentLimit)))) Q := by
   let B := D.B
@@ -435,9 +455,9 @@ theorem disjoint_supportOfSheaf_homology_quasicoherentLimit
   let K := (spaceQuasicoherentProp B S hS X).ι.obj D.quasicoherentLimit
   rw [Set.disjoint_left]
   intro x hx hxQ
-  obtain ⟨W, b, hWaff, hb, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X.1 X.2 x
-  let U : SmallEtale B S hS X.1 := ⟨CostructuredArrow.mk b, hb⟩
-  have hU : IsAffineChart B S hS X.1 U := hWaff
+  obtain ⟨W, b, hWaff, hb, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X.obj X.property x
+  let U : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk b, hb⟩
+  have hU : IsAffineChart B S hS X.obj U := hWaff
   have : IsAffine (chartScheme U) := hWaff
   let F := (spaceDerivedHomology B S hS X i).obj K
   have hF : F.IsQuasicoherentOnSite := D.quasicoherentLimit.property i
@@ -446,7 +466,7 @@ theorem disjoint_supportOfSheaf_homology_quasicoherentLimit
       pointsMap B S hS (yoneda.obj W) U.obj.hom ((pointsEquivScheme B S hS W).symm z) = x := by
     rw [Equiv.symm_apply_apply]
     exact hw
-  have hz : z ∈ SheafOfModules.supp (restrictToChart B S hS X.2 F U) := by
+  have hz : z ∈ SheafOfModules.supp (restrictToChart B S hS X.property F U) := by
     rw [supp_restrictToChart_eq_preimage_supportOfSheaf_of_isQuasicoherent, Set.mem_preimage]
     change pointsMap B S hS (yoneda.obj W) U.obj.hom ((pointsEquivScheme B S hS W).symm z) ∈ _
     rw [hzx]

@@ -67,7 +67,7 @@ def PrimeDivisor.genericChart :
 
 /-- The chart at the generic point of a prime divisor is affine. -/
 instance PrimeDivisor.isAffine_genericChart :
-    IsAffine (Z.genericChart B S hS hX hdec).scheme.left.1 :=
+    IsAffine (Z.genericChart B S hS hX hdec).scheme.left.obj :=
   (exists_affine_elementaryEtaleNeighborhood' B S hS hX hdec
     (Z.genericPoint B S hS X)).choose_spec.1
 
@@ -76,7 +76,7 @@ include hN in
 locally Noetherian. -/
 theorem PrimeDivisor.isLocallyNoetherian_chart
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)) :
-    IsLocallyNoetherian U.scheme.left.1 :=
+    IsLocallyNoetherian U.scheme.left.obj :=
   (exists_atlas_iff_forall_etale B S hS X (fun T : Scheme.{u} => IsLocallyNoetherian T) hX).mp hN
     U.scheme U.toSpace
     ((isEtale_iff_presheaf_of_yoneda B S hS U.toSpace).1 U.etale_toSpace)
@@ -84,7 +84,7 @@ theorem PrimeDivisor.isLocallyNoetherian_chart
 include hN in
 /-- The chart at the generic point of a prime divisor is locally Noetherian. -/
 theorem PrimeDivisor.isLocallyNoetherian_genericChart :
-    IsLocallyNoetherian (Z.genericChart B S hS hX hdec).scheme.left.1 :=
+    IsLocallyNoetherian (Z.genericChart B S hS hX hdec).scheme.left.obj :=
   Z.isLocallyNoetherian_chart B S hS hX hN (Z.genericChart B S hS hX hdec)
 
 include hInt in
@@ -92,7 +92,7 @@ include hInt in
 reduced. -/
 theorem PrimeDivisor.isReduced_chart
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)) :
-    IsReduced U.scheme.left.1 :=
+    IsReduced U.scheme.left.obj :=
   (exists_atlas_iff_forall_etale B S hS X (fun T : Scheme.{u} => IsReduced T) hX).mp
     hInt.hasEtaleLocalProperty_isReduced U.scheme U.toSpace
     ((isEtale_iff_presheaf_of_yoneda B S hS U.toSpace).1 U.etale_toSpace)
@@ -100,7 +100,7 @@ theorem PrimeDivisor.isReduced_chart
 include hInt in
 /-- The chart at the generic point of a prime divisor is reduced. -/
 theorem PrimeDivisor.isReduced_genericChart :
-    IsReduced (Z.genericChart B S hS hX hdec).scheme.left.1 :=
+    IsReduced (Z.genericChart B S hS hX hdec).scheme.left.obj :=
   Z.isReduced_chart B S hS hX hInt (Z.genericChart B S hS hX hdec)
 
 /-! ### From the chart to the henselian local ring -/
@@ -110,14 +110,14 @@ canonical map of Stacks 0EMY into the henselian local ring at the generic point 
 divisor. -/
 def PrimeDivisor.neighborhoodSectionsToGenericHenselianLocalRing
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)) :
-    Γ(U.scheme.left.1, ⊤) →+* ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
+    Γ(U.scheme.left.obj, ⊤) →+* ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
   (stalkToHenselianLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec U).comp
-    (U.scheme.left.1.presheaf.germ ⊤ U.point trivial).hom
+    (U.scheme.left.obj.presheaf.germ ⊤ U.point trivial).hom
 
 /-- The composite of the germ at the marked point of the chart with the canonical map of Stacks
 0EMY into the henselian local ring at the generic point of a prime divisor. -/
 def PrimeDivisor.chartSectionsToGenericHenselianLocalRing :
-    Γ((Z.genericChart B S hS hX hdec).scheme.left.1, ⊤) →+*
+    Γ((Z.genericChart B S hS hX hdec).scheme.left.obj, ⊤) →+*
       ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
   Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec
     (Z.genericChart B S hS hX hdec)
@@ -128,18 +128,18 @@ nonzerodivisors. -/
 theorem PrimeDivisor.nonZeroDivisors_le_comap_neighborhoodSectionsToGenericHenselianLocalRing
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.1] :
-    (Γ(U.scheme.left.1, ⊤))⁰ ≤
+    [IsAffine U.scheme.left.obj] :
+    (Γ(U.scheme.left.obj, ⊤))⁰ ≤
       ((↥(Z.genericHenselianLocalRing B S hS hX hdec))⁰).comap
         (Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U) :=
   fun _ ha => stalkToHenselianLocalRing_mem_nonZeroDivisors B S hS hX hdec Z U
-    (U.scheme.left.1.nonZeroDivisors_le_comap_germ_top U.point ha)
+    (U.scheme.left.obj.nonZeroDivisors_le_comap_germ_top U.point ha)
 
 /-- The composite map from the global sections of the chart into the henselian local ring at
 the generic point of a prime divisor carries nonzerodivisors to nonzerodivisors. -/
 theorem PrimeDivisor.nonZeroDivisors_le_comap_chartSectionsToGenericHenselianLocalRing
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)] :
-    (Γ((Z.genericChart B S hS hX hdec).scheme.left.1, ⊤))⁰ ≤
+    (Γ((Z.genericChart B S hS hX hdec).scheme.left.obj, ⊤))⁰ ≤
       ((↥(Z.genericHenselianLocalRing B S hS hX hdec))⁰).comap
         (Z.chartSectionsToGenericHenselianLocalRing B S hS hX hdec) :=
   Z.nonZeroDivisors_le_comap_neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec
@@ -151,8 +151,8 @@ divisor. -/
 def PrimeDivisor.neighborhoodTotalFractionRingToGeneric
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.1] :
-    FractionRing Γ(U.scheme.left.1, ⊤) →+* Z.genericTotalFractionRing B S hS hX hdec :=
+    [IsAffine U.scheme.left.obj] :
+    FractionRing Γ(U.scheme.left.obj, ⊤) →+* Z.genericTotalFractionRing B S hS hX hdec :=
   IsLocalization.map (T := (↥(Z.genericHenselianLocalRing B S hS hX hdec))⁰) _
     (Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U)
     (Z.nonZeroDivisors_le_comap_neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U)
@@ -161,7 +161,7 @@ def PrimeDivisor.neighborhoodTotalFractionRingToGeneric
 the chart into the henselian local ring at the generic point of a prime divisor. -/
 def PrimeDivisor.chartTotalFractionRingToGeneric
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)] :
-    FractionRing Γ((Z.genericChart B S hS hX hdec).scheme.left.1, ⊤) →+*
+    FractionRing Γ((Z.genericChart B S hS hX hdec).scheme.left.obj, ⊤) →+*
       Z.genericTotalFractionRing B S hS hX hdec :=
   Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec (Z.genericChart B S hS hX hdec)
 

@@ -284,8 +284,8 @@ theorem le_inter_coverB {n : ℕ} (i : Fin n → ι × ι) :
 theorem θC_apply (p : ℕ)
     (c : Stacks.Cech.alternatingSubmodule (chartMap hV) (chartCover U V) (chartModule N V) p)
     (i : Fin (p + 1) → ι × ι) :
-    (θC z hzk hV hzV U N p c).1 i =
-      pbS (jzV z hzk hzV) (chartModule N V) _ _ (le_inter_coverB z hzk hzV U i) (c.1 i) := rfl
+    (θC z hzk hV hzV U N p c).val i =
+      pbS (jzV z hzk hzV) (chartModule N V) _ _ (le_inter_coverB z hzk hzV U i) (c.val i) := rfl
 
 /-- The alternating Čech cochains of `fibreModule z hzk hzV N` for the product cover of `A × A`
 are the base change along `evz` of the alternating cochains of the chart complex. -/

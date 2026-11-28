@@ -88,11 +88,11 @@ theorem kernelTautologicalMapTwisted_tensorSectionsAt (V : (bundle E).scheme.Ope
     (w : (inverseTautologicalTwist E).val.obj (op V)) :
     (kernelTautologicalMapTwisted E Q).val.app (op V)
         (Stacks.SheafOfModules.tensorSectionsAt (bundle E).scheme.presheaf
-          (bundle E).scheme.ringCatSheaf.2 (op V)
+          (bundle E).scheme.ringCatSheaf.property (op V)
           ((Scheme.Modules.pullback (bundle E).toBase).obj (kernel Q.q))
           (inverseTautologicalTwist E) z w) =
       Stacks.SheafOfModules.Invertible.sectionMulNegOne (bundle E).scheme.presheaf
-        (bundle E).scheme.ringCatSheaf.2 (tautologicalTwist E (symPieces E)) (op V)
+        (bundle E).scheme.ringCatSheaf.property (tautologicalTwist E (symPieces E)) (op V)
         ((kernelTautologicalMap E Q).val.app (op V) z) w :=
   (congrArg
       (fun y => (invertibleEvaluation (tautologicalTwist E (symPieces E))).hom.val.app (op V) y)

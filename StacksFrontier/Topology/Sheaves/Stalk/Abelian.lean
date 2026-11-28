@@ -223,12 +223,12 @@ noncomputable def germCocone : Limits.Cocone ((OpenNhds.inclusion x).op ⋙ F) w
   pt := AddCommGrpCat.of (Presheaf.stalk (F ⋙ forget AddCommGrpCat) x)
   ι :=
     { app := fun U => AddCommGrpCat.ofHom
-        (AddMonoidHom.mk' (Presheaf.germ (F ⋙ forget AddCommGrpCat) U.unop.1 x U.unop.2)
-          (forget_germ_add F x U.unop.1 U.unop.2))
+        (AddMonoidHom.mk' (Presheaf.germ (F ⋙ forget AddCommGrpCat) U.unop.val x U.unop.property)
+          (forget_germ_add F x U.unop.val U.unop.property))
       naturality := fun U V i => by
         ext s
-        exact (Presheaf.germ_res_apply' (F ⋙ forget AddCommGrpCat) i.unop.op x V.unop.2 s).trans
-          rfl }
+        exact (Presheaf.germ_res_apply' (F ⋙ forget AddCommGrpCat) i.unop.op x
+          V.unop.property s).trans rfl }
 
 /-- The legs of `germCocone` are the germ maps into the set-valued stalk. -/
 theorem germCocone_ι_app_apply (U : Opens X) (hx : x ∈ U) (s : ToType (F.obj (op U))) :
@@ -252,6 +252,6 @@ noncomputable def isColimitGermCocone : Limits.IsColimit (germCocone F x) :=
         (stalkForgetEquiv F x).symm.addEquiv.symm)
       (fun U => by
         ext s
-        exact stalkForgetEquiv_germ F x U.unop.1 U.unop.2 s))
+        exact stalkForgetEquiv_germ F x U.unop.val U.unop.property s))
 
 end Stacks.AbelianStalk

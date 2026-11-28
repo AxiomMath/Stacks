@@ -171,7 +171,7 @@ abbrev baseStage : D.Stages := ⟨D.base, le_refl D.base⟩
 
 /-- The unique morphism of the opposite of the stages from a stage to the chosen one. -/
 abbrev toBaseStage (j : (D.Stages)ᵒᵖ) : j ⟶ op (baseStage D) :=
-  (homOfLE (show baseStage D ≤ j.unop from j.unop.2)).op
+  (homOfLE (show baseStage D ≤ j.unop from j.unop.property)).op
 
 /-- The transition morphisms to the chosen stage, as a natural transformation from the
 restricted system to the constant system at `X₀`. -/
@@ -201,10 +201,10 @@ theorem stagesCone_π_comp (j : (D.Stages)ᵒᵖ) :
 /-- **Situation 09RH restricted to the stages at or beyond its chosen index.** -/
 abbrev stagesSituation : DescentSituation B S hS hZ D.Stages where
   system := stagesSystem D
-  algebraicSpace i := D.algebraicSpace i.1
+  algebraicSpace i := D.algebraicSpace i.val
   transition_affine _φ := D.transition_affine _
-  quasiCompact i := D.quasiCompact i.1
-  quasiSeparated i := D.quasiSeparated i.1
+  quasiCompact i := D.quasiCompact i.val
+  quasiSeparated i := D.quasiSeparated i.val
   limitCone := stagesCone D
   isLimit := isLimitStagesCone D
   limitAlgebraicSpace := D.limitAlgebraicSpace

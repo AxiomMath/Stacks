@@ -89,7 +89,7 @@ theorem exists_span_pair_eq_maximalIdeal {A : Type u} [CommRing A] [IsRegularLoc
     rw [h3]
     exact h1
   rw [CotangentSpace.span_image_eq_top_iff] at htop
-  refine ⟨s', s'.2, ?_⟩
+  refine ⟨s', s'.property, ?_⟩
   have hmap := congrArg (Submodule.map (maximalIdeal A).subtype) htop
   rw [Submodule.map_span, Submodule.map_top, Submodule.range_subtype, Set.image_pair] at hmap
   exact hmap
@@ -144,7 +144,7 @@ theorem algebraMap_notMem_span_sq {R A : Type u} [CommRing R] [CommRing A]
     rwa [map_mul, map_pow, hφ, IsLocalization.Away.map, IsLocalization.map_eq,
       IsLocalization.map_eq] at h
   have hbB : φ b ∈ affineBlowupAlgebraAway (maximalIdeal A) a' :=
-    map_mem_affineBlowupAlgebraAway J hJ a b.2
+    map_mem_affineBlowupAlgebraAway J hJ a b.property
   have ht'm : t' ∈ maximalIdeal A := hspan ▸ Ideal.subset_span (by simp)
   set u : affineBlowupAlgebraAway (maximalIdeal A) a' :=
     ⟨IsLocalization.Away.invSelf a' * algebraMap A (Localization.Away a') t',
@@ -181,29 +181,29 @@ theorem not_comap_le_exceptionalIdeal_sq [IsRegularLocalRing (Y.presheaf.stalk y
     ¬ Y₀.comap (pointBlowupToBase y hy) ≤ exceptionalIdeal (pointIdeal y hy) ^ 2 := by
   intro hle
   obtain ⟨V, hyV⟩ := Stacks.Divisors.exists_affineOpens_mem y
-  let : Algebra Γ(Y, V.1) (Y.presheaf.stalk y) := Y.presheaf.algebra_section_stalk ⟨y, hyV⟩
+  let : Algebra Γ(Y, V.val) (Y.presheaf.stalk y) := Y.presheaf.algebra_section_stalk ⟨y, hyV⟩
   have hloc : IsLocalization.AtPrime (Y.presheaf.stalk y)
-      (V.2.primeIdealOf ⟨y, hyV⟩).asIdeal := V.2.isLocalization_stalk ⟨y, hyV⟩
-  set P := (V.2.primeIdealOf ⟨y, hyV⟩).asIdeal with hP
+      (V.property.primeIdealOf ⟨y, hyV⟩).asIdeal := V.property.isLocalization_stalk ⟨y, hyV⟩
+  set P := (V.property.primeIdealOf ⟨y, hyV⟩).asIdeal with hP
   have hIV : (pointIdeal y hy).ideal V = P := vanishingIdeal_singleton_ideal y hy V hyV
-  set tV : Γ(Y, V.1) := (Y.presheaf.map (homOfLE le_top).op).hom t with htV
-  have hgerm : algebraMap Γ(Y, V.1) (Y.presheaf.stalk y) tV = Y.presheaf.Γgerm y t := by
-    change (Y.presheaf.germ V.1 y hyV).hom ((Y.presheaf.map (homOfLE le_top).op).hom t) = _
+  set tV : Γ(Y, V.val) := (Y.presheaf.map (homOfLE le_top).op).hom t with htV
+  have hgerm : algebraMap Γ(Y, V.val) (Y.presheaf.stalk y) tV = Y.presheaf.Γgerm y t := by
+    change (Y.presheaf.germ V.val y hyV).hom ((Y.presheaf.map (homOfLE le_top).op).hom t) = _
     exact TopCat.Presheaf.germ_res_apply _ _ _ _ _
   obtain ⟨s, hs, hspan⟩ := exists_span_pair_eq_maximalIdeal hydim hty ht
   obtain ⟨⟨s₁, f⟩, rfl⟩ := IsLocalization.mk'_surjective P.primeCompl s
-  have hf : IsUnit (algebraMap Γ(Y, V.1) (Y.presheaf.stalk y) f) :=
+  have hf : IsUnit (algebraMap Γ(Y, V.val) (Y.presheaf.stalk y) f) :=
     IsLocalization.map_units _ f
-  have hs₁ : algebraMap Γ(Y, V.1) (Y.presheaf.stalk y) s₁ =
+  have hs₁ : algebraMap Γ(Y, V.val) (Y.presheaf.stalk y) s₁ =
       IsLocalization.mk' (Y.presheaf.stalk y) s₁ f *
-        algebraMap Γ(Y, V.1) (Y.presheaf.stalk y) f :=
+        algebraMap Γ(Y, V.val) (Y.presheaf.stalk y) f :=
     (IsLocalization.mk'_spec _ s₁ f).symm
-  have hspan₁ : Ideal.span {algebraMap Γ(Y, V.1) (Y.presheaf.stalk y) s₁,
-      algebraMap Γ(Y, V.1) (Y.presheaf.stalk y) tV} = maximalIdeal (Y.presheaf.stalk y) := by
+  have hspan₁ : Ideal.span {algebraMap Γ(Y, V.val) (Y.presheaf.stalk y) s₁,
+      algebraMap Γ(Y, V.val) (Y.presheaf.stalk y) tV} = maximalIdeal (Y.presheaf.stalk y) := by
     rw [hs₁, hgerm, Ideal.span_insert, Ideal.span_singleton_mul_right_unit hf,
       ← Ideal.span_insert, hspan]
   have hJ : ∀ z ∈ (pointIdeal y hy).ideal V,
-      algebraMap Γ(Y, V.1) (Y.presheaf.stalk y) z ∈ maximalIdeal (Y.presheaf.stalk y) := by
+      algebraMap Γ(Y, V.val) (Y.presheaf.stalk y) z ∈ maximalIdeal (Y.presheaf.stalk y) := by
     intro z hz
     rw [hIV] at hz
     exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (Y.presheaf.stalk y) P z).mpr hz

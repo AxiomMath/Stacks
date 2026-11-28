@@ -397,7 +397,7 @@ private theorem supportSection_restrict_eq (B : BigEtaleSite.{u})
   let Z := SmallEtale.zeroOpen B S hS F U s
   let Z' := SmallEtale.zeroOpen B S hS F U' (F.obj.map φ.op s)
   let Q : (T.obj U').Opens := ⟨φs.base ⁻¹' (Z : Set (T.obj U)),
-    Z.2.preimage φs.continuous⟩
+    Z.is_open'.preimage φs.continuous⟩
   have hzero : Z' = Q := by
     apply le_antisymm
     · apply sSup_le

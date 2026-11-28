@@ -60,7 +60,7 @@ public theorem finite_connectedComponents_of_finite_irreducibleComponents
     {X : Type*} [TopologicalSpace X] (hX : (irreducibleComponents X).Finite) :
     Finite (ConnectedComponents X) := by
   let f : ↥(irreducibleComponents X) → ConnectedComponents X := fun Z =>
-    ConnectedComponents.mk (Classical.choose Z.2.1.nonempty)
+    ConnectedComponents.mk (Classical.choose Z.property.1.nonempty)
   have hf : Function.Surjective f := by
     intro c
     obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe c
@@ -95,7 +95,7 @@ public theorem geometricallyConnected_connectedComponent
     (hgeom : ∀ Z : irreducibleComponents X,
       GeometricallyIrreducible
         ((Scheme.IdealSheafData.vanishingIdeal (X := X)
-            ⟨Z.1, isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩).subschemeι ≫ f))
+            ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩).subschemeι ≫ f))
     (c : ConnectedComponents X) :
     ∃ U : X.Opens,
       (U : Set X) = (ConnectedComponents.mk : X → ConnectedComponents X) ⁻¹' {c} ∧

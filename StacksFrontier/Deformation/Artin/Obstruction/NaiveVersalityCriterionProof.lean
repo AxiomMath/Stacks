@@ -338,8 +338,8 @@ public theorem isVersalAt_of_derivedFibreHomologyMap_conditions
       refine hLHS.trans ?_
       rfl
     let Z := ((Functor.chosenPullbacks p).pullbackFunctor fmap).obj ⟨x, hx⟩
-    have hextZ := key Z.1
-      ((congrArg (Over.post B.inclusion).obj Z.2).trans
+    have hextZ := key Z.val
+      ((congrArg (Over.post B.inclusion).obj Z.property).trans
         (algebraOver_post_eq A (ResidueField ζ.base.R) B S hS q hAk Λ baseMap hiR))
       ((Functor.chosenPullbacks p).map fmap ⟨x, hx⟩)
       ((Functor.chosenPullbacks p).isStronglyCartesian fmap ⟨x, hx⟩).toIsHomLift
@@ -347,7 +347,7 @@ public theorem isVersalAt_of_derivedFibreHomologyMap_conditions
         baseMap hiR
         (⟨ModuleCat.of (ResidueField ζ.base.R) (ResidueField ζ.base.R), hkk⟩ :
           SiteModule (ResidueField ζ.base.R) B)
-        Z.2 ((Functor.chosenPullbacks p).map fmap ⟨x, hx⟩) hA hx hp
+        Z.property ((Functor.chosenPullbacks p).map fmap ⟨x, hx⟩) hA hx hp
         (exists_extends_of_surjective_canonicalTangentMap Λ A (ResidueField ζ.base.R) B S hS q hA
           hAk p x hx hp hRS hΩ hkS hkk baseMap rfl htan))
     -- Rim--Schlessinger for the predeformation category of the closed fibre.

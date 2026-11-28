@@ -184,7 +184,7 @@ private lemma exists_map_rTensor_subtype_eq_zero {a : K}
       (LinearMap.rTensor M (LinearMap.ker (ap a)).subtype u) = 0 := by
   induction u using TensorProduct.inductionOn with
   | tmul y m =>
-      obtain ⟨b, f, hf⟩ := hz a y.1 (LinearMap.mem_ker.mp y.2)
+      obtain ⟨b, f, hf⟩ := hz a y.val (LinearMap.mem_ker.mp y.property)
       exact ⟨b, f, by simp [hf]⟩
   | add u₁ u₂ h₁ h₂ =>
       obtain ⟨b₁, f₁, hf₁⟩ := h₁

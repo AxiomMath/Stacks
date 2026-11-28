@@ -172,7 +172,7 @@ product `E ⊠ 1 : G ⊠ F ⟶ G' ⊠ F` on `Y ×_S X`, read through the identif
 inverse image of `G ⊠ F` along the symmetry of the fibre product. -/
 def boxOpRight :
     DiffOp.GlobalOp (externalTensorProduct a b F G) (externalTensorProduct a b F G') :=
-  (boxOpRightAux a b F G G' l E hE).1
+  (boxOpRightAux a b F G G' l E hE).val
 
 /-- **`1 ⊠ E` is a differential operator of order at most `l` on `X ×_S Y / S`.** -/
 theorem isGlobalDiffOpOfOrder_boxOpRight :
@@ -180,7 +180,7 @@ theorem isGlobalDiffOpOfOrder_boxOpRight :
       (boxOpRight a b F G G' l E hE) :=
   (Iff.of_eq (congrArg (fun m ↦ DiffOp.IsGlobalDiffOpOfOrder
       (Scheme.Hom.relativeStructureSheafMap m) l (boxOpRight a b F G G' l E hE))
-    (pullbackSwapMor_comp a b))).2 (boxOpRightAux a b F G G' l E hE).2
+    (pullbackSwapMor_comp a b))).2 (boxOpRightAux a b F G G' l E hE).property
 
 end
 
@@ -195,9 +195,9 @@ differential operators on `X ×_S Y / S`. -/
 def boxHomRight (F : FiniteOrderDifferentialOperatorCategory a)
     {G G' : FiniteOrderDifferentialOperatorCategory b} (E : G ⟶ G') :
     boxProductObj F G ⟶ boxProductObj F G' :=
-  ⟨boxOpRight a b F.module G.module G'.module E.2.choose E.1 E.2.choose_spec,
-    E.2.choose, isGlobalDiffOpOfOrder_boxOpRight a b F.module G.module G'.module
-      E.2.choose E.1 E.2.choose_spec⟩
+  ⟨boxOpRight a b F.module G.module G'.module E.property.choose E.val E.property.choose_spec,
+    E.property.choose, isGlobalDiffOpOfOrder_boxOpRight a b F.module G.module G'.module
+      E.property.choose E.val E.property.choose_spec⟩
 
 /-- **The box product `D ⊠ E` of two finite-order differential operators.** For morphisms
 `D : F ⟶ F'` of the category of finite-order differential operators on `X/S` and `E : G ⟶ G'` of

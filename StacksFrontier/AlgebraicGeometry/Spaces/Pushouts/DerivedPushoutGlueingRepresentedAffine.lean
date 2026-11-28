@@ -63,12 +63,20 @@ the kernel unfold the derived categories of the small étale sites, beyond its b
 * [Stacks Project, Tag 068R](https://stacks.math.columbia.edu/tag/068R)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteColimits_representedAffineAssociated
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 namespace AlgebraicGeometry.Space
 
@@ -343,9 +351,10 @@ private theorem exists_iso_representedAffineDerivedAssociated_of_isPseudoCoheren
         (ringedToposStructureRingSheaf B S hS (representedAlgebraicSpace B S hS U)))))
     (hM : letI := HasDerivedCategory.standard (SheafOfModules.{u}
           (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-            (representedAlgebraicSpace B S hS U).1 (representedAlgebraicSpace B S hS U).2).O));
-        (smallEtaleRingedSite B S hS (representedAlgebraicSpace B S hS U).1
-          (representedAlgebraicSpace B S hS U).2).IsPseudoCoherent M) :
+            (representedAlgebraicSpace B S hS U).obj
+                (representedAlgebraicSpace B S hS U).property).O));
+        (smallEtaleRingedSite B S hS (representedAlgebraicSpace B S hS U).obj
+          (representedAlgebraicSpace B S hS U).property).IsPseudoCoherent M) :
     ∃ m : @DerivedCategory _ _ _ (HasDerivedCategory.standard
         (ModuleCat.{u} Γ((BigFppfOver.toScheme B S hS).obj U, ⊤))),
       @StacksDraft.PseudoCoherence.IsPseudoCoherentIn _ _ (HasDerivedCategory.standard _) m ∧
@@ -366,8 +375,6 @@ private theorem exists_iso_representedAffineDerivedAssociated_of_isPseudoCoheren
 end PseudoCoherent
 
 section Step
-
-attribute [local instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 /-- An object of a derived category is isomorphic to its image under the comparison of a model
 with itself. -/

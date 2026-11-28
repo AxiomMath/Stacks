@@ -178,7 +178,7 @@ theorem nonempty_ringEquiv_constantCoeffInBase_of_isPullback_data
   have hinj : Function.Injective (algebraMap k K) := (algebraMap k K).injective
   have hpair : ∀ p : ↥(RingHom.pullback (algebraMap k K) g),
       algebraMap k K (p : k × S).1 = g (p : k × S).2 :=
-    fun p => RingHom.mem_eqLocus.mp p.2
+    fun p => RingHom.mem_eqLocus.mp p.property
   have hmem : ∀ p : ↥(RingHom.pullback (algebraMap k K) g),
       Θ (p : k × S).2 ∈ constantCoeffInBase k K := by
     intro p

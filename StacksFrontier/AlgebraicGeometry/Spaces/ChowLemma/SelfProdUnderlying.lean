@@ -111,7 +111,7 @@ local instance (priority := high) hasPullback_presheaf_selfProdUnderlying
 fibre product.** Both squares are cartesian over the same cospan, so Stacks 02X2 in the form
 `AlgebraicGeometry.AlgebraicSpaces.isPullback_fiberProduct` identifies them. -/
 def pullbackFiberProductIso {F G H : AlgebraicSpaces B S hS} (f : F ⟶ H) (g : G ⟶ H) :
-    (pullback f g).1 ≅ pullback f.hom g.hom :=
+    (pullback f g).obj ≅ pullback f.hom g.hom :=
   (ObjectProperty.ι (algebraicSpaceProperty B S hS)).mapIso
     ((IsPullback.of_hasPullback f g).isoIsPullback _ _
       (AlgebraicSpaces.isPullback_fiberProduct B S hS f g))

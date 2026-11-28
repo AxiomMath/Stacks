@@ -312,7 +312,7 @@ theorem isNerveReduction_bot_of_model (p₁ p₂ : B →ₐ[R] C) (δ : C →ₐ
     (e : A₁ ⊗[A] S ≃ₐ[A₁] B₁) :
     IsNerveReduction p₁ p₂ e₁₂ e₁₃ e₂₃ ⊥ := by
   classical
-  have hAeq : ∀ a : A, p₁ a = p₂ a := fun a => (hA a).1 a.2
+  have hAeq : ∀ a : A, p₁ a = p₂ a := fun a => (hA a).1 a.property
   let : Algebra A B₁ := ((algebraMap A₁ B₁).comp (algebraMap A A₁)).toAlgebra
   have : IsScalarTower A A₁ B₁ := IsScalarTower.of_algebraMap_eq fun _ => rfl
   let : Algebra A C := ((p₁ : B →+* C).comp (algebraMap A B)).toAlgebra

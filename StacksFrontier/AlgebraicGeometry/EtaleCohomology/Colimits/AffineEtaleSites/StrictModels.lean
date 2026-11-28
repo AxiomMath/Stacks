@@ -812,7 +812,8 @@ private lemma smallModelRestrict_coverPreserving (hc : IsLimit c)
   intro X R hR
   refine ⟨?_, finite_presieve_map _ hR.2⟩
   rw [GrothendieckTopology.mem_toPrecoverage_iff, Sieve.generate_map_eq_functorPushforward]
-  exact (CoverPreserving.of_isContinuous _ _ _).cover_preserve hR.1
+  exact (CoverPreserving.of_isContinuous _ _ _).cover_preserve
+    ((GrothendieckTopology.mem_toPrecoverage_iff _ _).mp hR.1)
 
 private noncomputable def smallModelSystem (hc : IsLimit c) :
     InverseSystemOfFiniteSites.{v, v, max v (max u v + 1)} where

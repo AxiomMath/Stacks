@@ -69,12 +69,12 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_structureMorphism_cur
         (curvesSmall B hZ).isFiberedInGroupoids.isFibered
       Nonempty (Arrow.mk (OverShriek.relocalizeToYoneda U.hom
             (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
-          yoneda.map (eqToHom y₁.2.symm)) ≅
+          yoneda.map (eqToHom y₁.property.symm)) ≅
         Arrow.mk (CurveFamily.isomFunctorProjection
-          (ShrinkHoms.fromShrinkHoms y₁.1 : CurveFamily B hZ)
-          (ShrinkHoms.fromShrinkHoms y₂.1 : CurveFamily B hZ)
-          ((ShrinkHoms.fromShrinkHoms y₂.1 : CurveFamily B hZ).toBase.hom ≫
-            yoneda.map (eqToHom (y₂.2.trans y₁.2.symm))))))
+          (ShrinkHoms.fromShrinkHoms y₁.val : CurveFamily B hZ)
+          (ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ)
+          ((ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ).toBase.hom ≫
+            yoneda.map (eqToHom (y₂.property.trans y₁.property.symm))))))
     (hN : ∀ (F' G' : CurveFamily B hZ) (hb' : G'.base = F'.base),
       IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
       IsNoetherian ((BigFppfOver.toScheme B integerBase hZ).obj F'.base) →
@@ -111,12 +111,12 @@ theorem isQuasiSeparated_and_isLocallyOfFinitePresentation_structureMorphism_cur
         (curvesSmall B hZ).isFiberedInGroupoids.isFibered
       Nonempty (Arrow.mk (OverShriek.relocalizeToYoneda U.hom
             (Stack.isomSpace B integerBase hZ (curvesSmall B hZ) U y₁ y₂) ≫
-          yoneda.map (eqToHom y₁.2.symm)) ≅
+          yoneda.map (eqToHom y₁.property.symm)) ≅
         Arrow.mk (CurveFamily.isomFunctorProjection
-          (ShrinkHoms.fromShrinkHoms y₁.1 : CurveFamily B hZ)
-          (ShrinkHoms.fromShrinkHoms y₂.1 : CurveFamily B hZ)
-          ((ShrinkHoms.fromShrinkHoms y₂.1 : CurveFamily B hZ).toBase.hom ≫
-            yoneda.map (eqToHom (y₂.2.trans y₁.2.symm))))))
+          (ShrinkHoms.fromShrinkHoms y₁.val : CurveFamily B hZ)
+          (ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ)
+          ((ShrinkHoms.fromShrinkHoms y₂.val : CurveFamily B hZ).toBase.hom ≫
+            yoneda.map (eqToHom (y₂.property.trans y₁.property.symm))))))
     (hpol : ∀ X : CurveFamily B hZ, X.IsSmoothLocallyPolarized)
     (hproj : ∀ (F G : CurveFamily B hZ) (hb : G.base = F.base) (U : BigFppfOver B integerBase hZ)
       (φ : U ⟶ F.base),

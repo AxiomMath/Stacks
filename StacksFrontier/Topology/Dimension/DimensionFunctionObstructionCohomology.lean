@@ -110,13 +110,16 @@ theorem obstruction_eq_obstruction (hX : IsLocallyNoetherianSpace X) {I : Type*}
   refine ⟨t, ?_⟩
   funext i
   refine LocallyConstant.ext fun x => ?_
-  have hx : ∀ k, x.1 ∈ U (i k) := fun k => CechCochains.inter_le U i k x.2
+  have hx : ∀ k, x.val ∈ U (i k) := fun k => CechCochains.inter_le U i k x.property
   have h0 : CechCochains.evalAt U t (i ∘ (0 : Fin 2).succAbove)
-      (CechCochains.inter_le_omit U i 0 x.2) = δ (i 1) ⟨x.1, hx 1⟩ - ε (i 1) ⟨x.1, hx 1⟩ := rfl
+      (CechCochains.inter_le_omit U i 0 x.property) = δ (i 1) ⟨x.val, hx 1⟩ - ε (i 1) ⟨x.val,
+          hx 1⟩ := rfl
   have h1 : CechCochains.evalAt U t (i ∘ (1 : Fin 2).succAbove)
-      (CechCochains.inter_le_omit U i 1 x.2) = δ (i 0) ⟨x.1, hx 0⟩ - ε (i 0) ⟨x.1, hx 0⟩ := rfl
-  change CechCochains.evalAt U (CechCochains.cechD U _ 0 t) i x.2 =
-    -(δ (i 0) ⟨x.1, hx 0⟩ - δ (i 1) ⟨x.1, hx 1⟩) + (ε (i 0) ⟨x.1, hx 0⟩ - ε (i 1) ⟨x.1, hx 1⟩)
+      (CechCochains.inter_le_omit U i 1 x.property) = δ (i 0) ⟨x.val, hx 0⟩ - ε (i 0) ⟨x.val,
+          hx 0⟩ := rfl
+  change CechCochains.evalAt U (CechCochains.cechD U _ 0 t) i x.property =
+    -(δ (i 0) ⟨x.val, hx 0⟩ - δ (i 1) ⟨x.val, hx 1⟩) + (ε (i 0) ⟨x.val, hx 0⟩ -
+        ε (i 1) ⟨x.val, hx 1⟩)
   rw [CechCochains.evalAt_cechD, Fin.sum_univ_two, h0, h1]
   norm_num
   ring

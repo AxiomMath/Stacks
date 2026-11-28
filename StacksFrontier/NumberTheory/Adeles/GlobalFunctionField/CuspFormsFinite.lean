@@ -284,14 +284,14 @@ public theorem isUnit_residueCard (hp : IsUnit (ringChar k : Λ)) (v : Place K) 
   classical
   rw [Place.residueCard_eq_resCard, Place.resCard]
   have := finite_residueField k v
-  let := Fintype.ofFinite (IsLocalRing.ResidueField v.1)
-  let φ : k →+* IsLocalRing.ResidueField v.1 :=
-    (IsLocalRing.residue v.1).comp ((algebraMap k K).codRestrict v.1.toSubring
+  let := Fintype.ofFinite (IsLocalRing.ResidueField v.val)
+  let φ : k →+* IsLocalRing.ResidueField v.val :=
+    (IsLocalRing.residue v.val).comp ((algebraMap k K).codRestrict v.val.toSubring
       (algebraMap_mem_place v))
   have : CharP k (ringChar k) := ringChar.charP k
-  have : CharP (IsLocalRing.ResidueField v.1) (ringChar k) :=
+  have : CharP (IsLocalRing.ResidueField v.val) (ringChar k) :=
     charP_of_injective_ringHom φ.injective (ringChar k)
-  obtain ⟨n, -, hn⟩ := FiniteField.card (IsLocalRing.ResidueField v.1) (ringChar k)
+  obtain ⟨n, -, hn⟩ := FiniteField.card (IsLocalRing.ResidueField v.val) (ringChar k)
   rw [Nat.card_eq_fintype_card, hn, Nat.cast_pow]
   exact hp.pow _
 
@@ -357,10 +357,10 @@ public theorem exists_unit_scalarGL_withChar {φ : Place K → Λ} (hφ : ∀ v,
           intro m
           induction m using Int.induction_on with
           | zero => simp [idelDiv_one]
-          | succ m ih' => rw [zpow_add_one, idelDiv_mul, ih', idelDiv_unifInvIdele,
+          | succ m ih' => rw [_root_.zpow_add_one, idelDiv_mul, ih', idelDiv_unifInvIdele,
               Finsupp.single_add]; abel
-          | pred m ih' => rw [zpow_sub_one, idelDiv_mul, ih', idelDiv_inv, idelDiv_unifInvIdele,
-              Finsupp.single_sub]; abel
+          | pred m ih' => rw [_root_.zpow_sub_one, idelDiv_mul, ih', idelDiv_inv,
+              idelDiv_unifInvIdele, Finsupp.single_sub]; abel
         exact hz (n a)
     rw [idelDiv_mul, hhom, ← Finsupp.sum, Finsupp.sum_single, add_neg_cancel]
   obtain ⟨o, ho⟩ := exists_integralUnit_of_idelDiv_eq_zero k hdiv
@@ -436,7 +436,7 @@ public theorem idelDiv_det_mapO (κ : GL (Fin 2) (integralAdeles K)) :
   have key : ∀ o : (integralAdeles K)ˣ,
       0 ≤ idelDiv k K (Units.map (integralAdeles K).subtype.toMonoidHom o) := fun o =>
     le_idelDiv_of_mem_adeleLattice_neg k _ (by
-      rw [neg_zero, mem_adeleLattice_zero_iff]; exact o.1.2)
+      rw [neg_zero, mem_adeleLattice_zero_iff]; exact o.val.property)
   have h2 := key (GeneralLinearGroup.det κ)⁻¹
   rw [map_inv, idelDiv_inv] at h2
   exact le_antisymm (neg_nonneg.1 h2) (key _)
@@ -589,7 +589,8 @@ public theorem exists_pigeonhole {D₁ D₂ : Place K →₀ ℤ} (c : AdeleRing
   obtain ⟨y, y', hyy', hφ⟩ := Fintype.exists_ne_map_eq_of_card_lt φ (by
     rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]
     exact h)
-  have hz : (y : AdeleRing K) - y' ∈ principal k K ⊓ adeleLattice K D₁ := sub_mem y.2 y'.2
+  have hz : (y : AdeleRing K) - y' ∈ principal k K ⊓ adeleLattice K D₁ :=
+    sub_mem y.property y'.property
   have hz0 : (y : AdeleRing K) - y' ≠ 0 := fun h => hyy' (Subtype.ext (sub_eq_zero.1 h))
   have hcz : c * ((y : AdeleRing K) - y') ∈ principal k K ⊔ adeleLattice K D₂ := by
     have h1 : -(c * (y : AdeleRing K)) + c * (y' : AdeleRing K) ∈
@@ -657,7 +658,7 @@ public theorem le_idelDiv_of_reduction {κ₀ κ₁ : GL (Fin 2) (integralAdeles
     fun i j => by
       rw [hNdef, coe_mapO_apply]
       exact (((κ₁⁻¹ * κ₀ : GL (Fin 2) (integralAdeles K)) :
-        Matrix (Fin 2) (Fin 2) (integralAdeles K)) i j).2
+        Matrix (Fin 2) (Fin 2) (integralAdeles K)) i j).property
   have hfirst : (α₀ : AdeleRing K) * d₁ + β₀ * d₂ ∈ adeleLattice K (-E) := by
     have : (α₀ : AdeleRing K) * d₁ + β₀ * d₂ = (α₀ : AdeleRing K) *
         (d₁ + ((α₀⁻¹ : (AdeleRing K)ˣ) : AdeleRing K) * β₀ * d₂) := by

@@ -95,7 +95,7 @@ theorem vanishesTwo_of_finite (hbase : HasPrimeBase G) :
         have hNvan : VanishesTwo G ↥N :=
           vanishesTwo_of_killed_by_prime hp V hVopen hVp hVbase
             (hasOpenStabilizers_sub N hNstable hA)
-            (fun x ↦ Subtype.ext (by simpa using (hNmem (x : A)).1 x.2))
+            (fun x ↦ Subtype.ext (by simpa using (hNmem (x : A)).1 x.property))
         have hcardN : 1 < Nat.card ↥N :=
           Finite.one_lt_card_iff_nontrivial.mpr (nontrivial_of_ne _ 0 ha₀ne)
         have hmul : Nat.card ↥N * N.index = Nat.card A := AddSubgroup.card_mul_index N

@@ -188,7 +188,7 @@ theorem exists_finiteType_surjective_adjoin {R A : Type u} [CommRing R] [CommRin
     (Subalgebra.fg_iff_finiteType _).mp (Subalgebra.fg_adjoin_finset _), fun y => ?_, fun _ => rfl⟩
   obtain ⟨x, hx⟩ : (y : A ⧸ I) ∈ ψE.range := by
     rw [hrange]
-    exact y.2
+    exact y.property
   exact ⟨x, Subtype.ext hx⟩
 
 /-- **A henselian G-ring between `R[μ] ⊆ A ⧸ I` and `A`.** Let `R` be a Noetherian G-ring, `(A, I)`

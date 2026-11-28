@@ -54,17 +54,17 @@ attribute [local irreducible] CategoryTheory.yoneda
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X : AlgebraicSpaces B S hS}
   {𝒜₁ 𝒜₂ : SheafOfModules.GradedAlgebra.{u, m, u, u + 1} (structureRingSheaf B S hS X)}
-  (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.1)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
+  (h₁c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₁.piece i).val.obj U)
     (b : (𝒜₁.piece j).val.obj U), HEq ((𝒜₁.mul i j).app U a b) ((𝒜₁.mul j i).app U b a))
   (h₁n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₁.piece n))
   (h₁q : ∀ n : ℤ, (𝒜₁.piece n).IsQuasicoherentOnSite)
-  (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.1)ᵒᵖ),
+  (h₁k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₁.piece n).val.obj U) B.cutoff)
-  (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.1)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
+  (h₂c : ∀ (i j : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (a : (𝒜₂.piece i).val.obj U)
     (b : (𝒜₂.piece j).val.obj U), HEq ((𝒜₂.mul i j).app U a b) ((𝒜₂.mul j i).app U b a))
   (h₂n : ∀ n : ℤ, n < 0 → Limits.IsZero (𝒜₂.piece n))
   (h₂q : ∀ n : ℤ, (𝒜₂.piece n).IsQuasicoherentOnSite)
-  (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.1)ᵒᵖ),
+  (h₂k : ∀ (n : ℤ) (U : (SmallEtale B S hS X.obj)ᵒᵖ),
     HasCardinalLT ↥((𝒜₂.piece n).val.obj U) B.cutoff)
   (ψ : SheafOfModules.GradedAlgebra.UnitalHom 𝒜₁ 𝒜₂)
 
@@ -74,7 +74,7 @@ local notation "𝔰₂" => RelativeProjSituation.mk B S hS X 𝒜₂ h₂c h₂
 /-- Bijectivity of `ψ_d` for `d ≫ 0` makes every restriction of `ψ` an isomorphism in all large
 degrees. -/
 theorem eventually_isIso_restrictHom_app (hiso : ∀ᶠ d : ℕ in atTop, IsIso (ψ.app (d : ℤ)))
-    (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X.1) :
+    (T : BigFppfOver B S hS) (f : yoneda.obj T ⟶ X.obj) :
     ∀ᶠ d : ℕ in atTop, IsIso ((restrictHom h₁c h₁n h₁q h₁k h₂c h₂n h₂q h₂k ψ T f).app (d : ℤ)) :=
   hiso.mono fun d hd => isIso_restrictHom_app h₁c h₁n h₁q h₁k h₂c h₂n h₂q h₂k ψ d hd T f
 
@@ -106,7 +106,7 @@ the restriction of `ψ`, an isomorphism by Stacks 07ZJ (3). -/
 twistMap), for ψ_d an isomorphism for d ≫ 0"]
 theorem isIso_twistMap_of_eventually_isIso
     (hiso : ∀ᶠ d : ℕ in atTop, IsIso (ψ.app (d : ℤ)))
-    (Px : Presentation B S hS X.1 X.2) (n : ℤ) :
+    (Px : Presentation B S hS X.obj X.property) (n : ℤ) :
     IsIso (twistMap h₁c h₁n h₁q h₁k h₂c h₂n h₂q h₂k ψ Px n) := by
   have hχ := isDescendedChartHom_twistMap h₁c h₁n h₁q h₁k h₂c h₂n h₂q h₂k ψ Px n
   unfold RelativeProjHomPoints.IsDescendedChartHom RelativeProjHomPoints.IsChartHom at hχ

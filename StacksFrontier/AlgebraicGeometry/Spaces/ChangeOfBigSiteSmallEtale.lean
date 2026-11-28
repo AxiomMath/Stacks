@@ -300,7 +300,7 @@ private theorem etale_inclusion_map_of_etaleCovering {B : BigFppfSite.{u}} {T : 
 
 /-- A point in the image of a morphism lies in the image of an affine open of the source. -/
 private theorem exists_affineOpens_ι_apply_eq {Z Y : Scheme.{u}} (p : Z ⟶ Y) {y : Z} {x : Y}
-    (hy : p y = x) : ∃ A : Z.affineOpens, ∃ z : (A : Z.Opens), p (A.1.ι z) = x := by
+    (hy : p y = x) : ∃ A : Z.affineOpens, ∃ z : (A : Z.Opens), p (A.val.ι z) = x := by
   obtain ⟨A, hA, hyA, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp Z.isBasis_affineOpens)
     (show y ∈ (⊤ : Z.Opens) from trivial)
   exact ⟨⟨A, hA⟩, ⟨y, hyA⟩, by simpa using hy⟩
@@ -373,7 +373,7 @@ theorem exists_isCovering_changeBigSiteSmallEtale_refinement (U : SmallEtale B S
     exact ⟨⟨i, A⟩, z, hz⟩
   have hsize (j : W.I₀) : B.Contains (W.X j) := by
     have := hWet j
-    have : IsAffine (W.X j) := j.2.2
+    have : IsAffine (W.X j) := j.2.property
     exact size_lt_cutoff_of_isAffine_of_locallyOfFiniteType .fppf B (W.f j) T.property
   obtain ⟨Vf, hV, hEq⟩ := exists_etaleCovering_tautologicallyEquivalent B T W hW hsize
   have hVet := etale_inclusion_map_of_etaleCovering hV
@@ -542,7 +542,7 @@ theorem exists_ofArrows_mem_changeBigSiteSmallEtale
   let ι : Type u := Ps.affineOpens
   have hsmall (k : ι) : B.Contains (k : Ps.Opens).toScheme := by
     have := hp₁e
-    have : IsAffine (k : Ps.Opens).toScheme := k.2
+    have : IsAffine (k : Ps.Opens).toScheme := k.property
     exact size_lt_cutoff_of_isAffine_of_locallyOfFiniteType .fppf B
       ((k : Ps.Opens).ι ≫ K'.map p₁) U₀.left.property
   let W₀ (k : ι) : BigFppfOver B S hS :=

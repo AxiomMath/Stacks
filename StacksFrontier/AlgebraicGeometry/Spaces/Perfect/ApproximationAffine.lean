@@ -46,6 +46,13 @@ union of the images of the open subspaces `V₁, …, V_r`.
 * [Stacks Project, Tag 08HJ](https://stacks.math.columbia.edu/tag/08HJ)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -53,8 +60,6 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 namespace AlgebraicGeometry.Space
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 attribute [local instance 10000] HasDerivedCategory.standard smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -87,8 +92,8 @@ theorem approximationHolds_of_affineCover (hXa : IsAffineSpace B S hS X)
               ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X hX).O))).obj
             ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS X hX) i).obj E.obj)) ⊆ T) ∧
       ∃ V : Fin r → {G : Subfunctor X // IsOpenSubspace B S hS G},
-        (∀ k, IsAffineSpace B S hS (V k).1.toFunctor) ∧
-        ⋃ k, Set.range (pointsMap B S hS (V k).1.toFunctor (V k).1.ι) = Tᶜ) :
+        (∀ k, IsAffineSpace B S hS (V k).val.toFunctor) ∧
+        ⋃ k, Set.range (pointsMap B S hS (V k).val.toFunctor (V k).val.ι) = Tᶜ) :
     ApproximationHolds B S hS X hX T E m := by
   obtain ⟨r, hpc, hsupp, V, hV, hcover⟩ := h
   exact approximationHolds_of_isAffineSpace B S hS X hX hXa T E m r hpc hsupp V hV hcover

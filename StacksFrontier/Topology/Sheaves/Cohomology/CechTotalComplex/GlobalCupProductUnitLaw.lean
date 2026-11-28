@@ -56,9 +56,9 @@ namespace Stacks.Cohomology.DerivedGlobalCupProduct
 attribute [local instance] HasDerivedCategory.standard
 
 -- `TopCat.Sheaf` and the ring-sheaf spellings are crossed by the tensor product sheaf and its
--- additivity instances.
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+-- additivity instances.  Mathlib makes `TopCat.Sheaf` an abbreviation and marks `sheafCompose`
+-- `@[implicit_reducible]` itself, so only `Tensor.ringSheaf` is listed.
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable (S : RingedSpace.{u, u})
 

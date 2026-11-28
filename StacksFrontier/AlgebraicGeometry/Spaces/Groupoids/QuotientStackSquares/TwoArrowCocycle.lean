@@ -95,8 +95,6 @@ attribute [local implicit_reducible] Bicategory.InducedBicategory fibredCategory
 variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks in this presheaf category times out at the default limit
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_TwoArrowCocycle :
@@ -130,30 +128,30 @@ private theorem associatedMap_comp_obj
     {F G H : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) (b : G ⟶ H) :
     ∀ x : (fibredCategory C S hS F).val.obj,
-      ((associatedMap C S hS (a ≫ b)).1.hom).obj x =
-        ((associatedMap C S hS b).1.hom).obj
-          (((associatedMap C S hS a).1.hom).obj x) := by
+      ((associatedMap C S hS (a ≫ b)).val.hom).obj x =
+        ((associatedMap C S hS b).val.hom).obj
+          (((associatedMap C S hS a).val.hom).obj x) := by
   intro x
   apply (PresheafOfCategories.objEquiv
     ((H ⋙ typeToGrpd) ⋙ Grpd.forgetToCat)).injective
   apply Sigma.ext
-  · change ((associatedMap C S hS (a ≫ b)).1.hom.obj x).base = _
+  · change ((associatedMap C S hS (a ≫ b)).val.hom.obj x).base = _
     calc
       _ = x.base := BasedFunctor.w_obj
-        (associatedMap C S hS (a ≫ b)).1.hom x
-      _ = ((associatedMap C S hS b).1.hom.obj
-        ((associatedMap C S hS a).1.hom.obj x)).base :=
-          ((BasedFunctor.w_obj (associatedMap C S hS b).1.hom
-            ((associatedMap C S hS a).1.hom.obj x)).trans
-              (BasedFunctor.w_obj (associatedMap C S hS a).1.hom x)).symm
-  · let xa := (associatedMap C S hS a).1.hom.obj x
-    let xc := (associatedMap C S hS (a ≫ b)).1.hom.obj x
-    let xr := (associatedMap C S hS b).1.hom.obj xa
+        (associatedMap C S hS (a ≫ b)).val.hom x
+      _ = ((associatedMap C S hS b).val.hom.obj
+        ((associatedMap C S hS a).val.hom.obj x)).base :=
+          ((BasedFunctor.w_obj (associatedMap C S hS b).val.hom
+            ((associatedMap C S hS a).val.hom.obj x)).trans
+              (BasedFunctor.w_obj (associatedMap C S hS a).val.hom x)).symm
+  · let xa := (associatedMap C S hS a).val.hom.obj x
+    let xc := (associatedMap C S hS (a ≫ b)).val.hom.obj x
+    let xr := (associatedMap C S hS b).val.hom.obj xa
     change xc.fiber ≍ xr.fiber
-    have hxa : xa.base = x.base := BasedFunctor.w_obj (associatedMap C S hS a).1.hom x
-    have hxc : xc.base = x.base := BasedFunctor.w_obj (associatedMap C S hS (a ≫ b)).1.hom x
+    have hxa : xa.base = x.base := BasedFunctor.w_obj (associatedMap C S hS a).val.hom x
+    have hxc : xc.base = x.base := BasedFunctor.w_obj (associatedMap C S hS (a ≫ b)).val.hom x
     have hxr : xr.base = x.base :=
-      (show xr.base = xa.base from BasedFunctor.w_obj (associatedMap C S hS b).1.hom xa).trans hxa
+      (show xr.base = xa.base from BasedFunctor.w_obj (associatedMap C S hS b).val.hom xa).trans hxa
     have h₁ : xa.fiber ≍ Discrete.mk (a.app (Opposite.op x.base) x.fiber.as) :=
       (associatedMap C S hS a).property x
     have h₂ : xr.fiber ≍ Discrete.mk (b.app (Opposite.op xa.base) xa.fiber.as) :=
@@ -250,9 +248,9 @@ of the attached 1-morphisms. -/
 private theorem associatedMap_comp_hom
     {F G H : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G) (b : G ⟶ H) :
-    (associatedMap C S hS (a ≫ b)).1.hom =
-      BasedFunctor.comp (associatedMap C S hS a).1.hom
-        (associatedMap C S hS b).1.hom :=
+    (associatedMap C S hS (a ≫ b)).val.hom =
+      BasedFunctor.comp (associatedMap C S hS a).val.hom
+        (associatedMap C S hS b).val.hom :=
   basedFunctor_eq_of_obj_eq_discrete (fun x => associatedMap_comp_obj a b x)
 
 /-- Two factorisations of a map of presheaves give equal composites of attached 1-morphisms, after
@@ -261,10 +259,10 @@ private theorem comp_associatedMap_eq
     {F G G' H : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u} {𝒴 : BasedCategory (BigFppfOver C S hS)}
     (a : F ⟶ G) (b : G ⟶ H) (a' : F ⟶ G') (b' : G' ⟶ H) (h : a ≫ b = a' ≫ b')
     (P : (fibredCategory C S hS H).val ⥤ᵇ 𝒴) :
-    BasedFunctor.comp (associatedMap C S hS a).1.hom
-      (BasedFunctor.comp (associatedMap C S hS b).1.hom P) =
-    BasedFunctor.comp (associatedMap C S hS a').1.hom
-      (BasedFunctor.comp (associatedMap C S hS b').1.hom P) := by
+    BasedFunctor.comp (associatedMap C S hS a).val.hom
+      (BasedFunctor.comp (associatedMap C S hS b).val.hom P) =
+    BasedFunctor.comp (associatedMap C S hS a').val.hom
+      (BasedFunctor.comp (associatedMap C S hS b').val.hom P) := by
   rw [← BasedFunctor.comp_assoc, ← BasedFunctor.comp_assoc, ← associatedMap_comp_hom,
     ← associatedMap_comp_hom, h]
 
@@ -274,12 +272,12 @@ private theorem associatedMap_fiber_as
     {F H : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ H)
     (x : (fibredCategory C S hS F).val.obj) :
-    HEq (Discrete.as (((associatedMap C S hS a).1.hom.obj x).fiber))
+    HEq (Discrete.as (((associatedMap C S hS a).val.hom.obj x).fiber))
       (a.app (Opposite.op x.base) (Discrete.as x.fiber)) := by
-  let y := ((associatedMap C S hS a).1.hom).obj x
+  let y := ((associatedMap C S hS a).val.hom).obj x
   change HEq (Discrete.as y.fiber)
     (a.app (Opposite.op x.base) (Discrete.as x.fiber))
-  have hybase : y.base = x.base := BasedFunctor.w_obj (associatedMap C S hS a).1.hom x
+  have hybase : y.base = x.base := BasedFunctor.w_obj (associatedMap C S hS a).val.hom x
   have hyprop : y.fiber ≍ Discrete.mk
       (a.app (Opposite.op x.base) (Discrete.as x.fiber)) :=
     (associatedMap C S hS a).property x
@@ -298,11 +296,11 @@ private theorem associatedMap_obj_sigma
     {F H : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ H)
     (x : (fibredCategory C S hS F).val.obj) :
-    (⟨((associatedMap C S hS a).1.hom.obj x).base,
-        ((associatedMap C S hS a).1.hom.obj x).fiber.as⟩ :
+    (⟨((associatedMap C S hS a).val.hom.obj x).base,
+        ((associatedMap C S hS a).val.hom.obj x).fiber.as⟩ :
         Σ T : BigFppfOver C S hS, H.obj (Opposite.op T)) =
       ⟨x.base, a.app (Opposite.op x.base) x.fiber.as⟩ :=
-  Sigma.ext (BasedFunctor.w_obj (associatedMap C S hS a).1.hom x) (associatedMap_fiber_as a x)
+  Sigma.ext (BasedFunctor.w_obj (associatedMap C S hS a).val.hom x) (associatedMap_fiber_as a x)
 
 /-- Following the 1-morphism attached to a map into the object space by the projection to the
 quotient stack gives the point of the quotient stack presented by the value of that map. -/
@@ -311,12 +309,12 @@ private theorem associatedMap_obj_quotient
     {F : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (a : F ⟶ G.objects.obj)
     (x : (fibredCategory C S hS F).val.obj) :
-    (BasedFunctor.comp (associatedMap C S hS a).1.hom
+    (BasedFunctor.comp (associatedMap C S hS a).val.hom
       (quotientStackProjection G)).obj x =
       (pointwiseToQuotientStack G).obj
         ⟨x.base, a.app (Opposite.op x.base) (Discrete.as x.fiber)⟩ := by
-  let y := ((associatedMap C S hS a).1.hom).obj x
-  have hybase : y.base = x.base := BasedFunctor.w_obj (associatedMap C S hS a).1.hom x
+  let y := ((associatedMap C S hS a).val.hom).obj x
+  have hybase : y.base = x.base := BasedFunctor.w_obj (associatedMap C S hS a).val.hom x
   have hv := associatedMap_fiber_as a x
   dsimp [BasedFunctor.comp]
   change (quotientStackProjection G).obj y = _
@@ -429,10 +427,10 @@ source in the quotient stack. -/
 theorem quotientStackTwoArrow_source_comp_eq
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     let a₁ := (associatedMap C S hS
-      (pullback.snd G.source.hom G.target.hom)).1.hom
-    let ac := (associatedMap C S hS G.comp.hom).1.hom
+      (pullback.snd G.source.hom G.target.hom)).val.hom
+    let ac := (associatedMap C S hS G.comp.hom).val.hom
     let Fs := BasedFunctor.comp
-      (associatedMap C S hS G.source.hom).1.hom
+      (associatedMap C S hS G.source.hom).val.hom
       (quotientStackProjection G)
   BasedFunctor.comp ac Fs = BasedFunctor.comp a₁ Fs := by
   exact comp_associatedMap_eq _ _ _ _ (quotientComp_source_eq G) _
@@ -443,14 +441,14 @@ composable pair, as 1-morphisms to the quotient stack. -/
 theorem quotientStackTwoArrow_middle_comp_eq
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     let a₀ := (associatedMap C S hS
-      (pullback.fst G.source.hom G.target.hom)).1.hom
+      (pullback.fst G.source.hom G.target.hom)).val.hom
     let a₁ := (associatedMap C S hS
-      (pullback.snd G.source.hom G.target.hom)).1.hom
+      (pullback.snd G.source.hom G.target.hom)).val.hom
     let Fs := BasedFunctor.comp
-      (associatedMap C S hS G.source.hom).1.hom
+      (associatedMap C S hS G.source.hom).val.hom
       (quotientStackProjection G)
     let Ft := BasedFunctor.comp
-      (associatedMap C S hS G.target.hom).1.hom
+      (associatedMap C S hS G.target.hom).val.hom
       (quotientStackProjection G)
   BasedFunctor.comp a₁ Ft = BasedFunctor.comp a₀ Fs := by
   exact comp_associatedMap_eq _ _ _ _ pullback.condition.symm _
@@ -461,10 +459,10 @@ target in the quotient stack. -/
 theorem quotientStackTwoArrow_target_comp_eq
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     let a₀ := (associatedMap C S hS
-      (pullback.fst G.source.hom G.target.hom)).1.hom
-    let ac := (associatedMap C S hS G.comp.hom).1.hom
+      (pullback.fst G.source.hom G.target.hom)).val.hom
+    let ac := (associatedMap C S hS G.comp.hom).val.hom
     let Ft := BasedFunctor.comp
-      (associatedMap C S hS G.target.hom).1.hom
+      (associatedMap C S hS G.target.hom).val.hom
       (quotientStackProjection G)
   BasedFunctor.comp a₀ Ft = BasedFunctor.comp ac Ft := by
   exact (comp_associatedMap_eq _ _ _ _ (quotientComp_target_eq G) _).symm
@@ -707,10 +705,10 @@ arrows to vertical composition of 2-morphisms. -/
 theorem quotientStackTwoArrow_cocycle
     (G : GroupoidInAlgebraicSpaces C S hS B) :
     let a₀ := (associatedMap C S hS
-      (pullback.fst G.source.hom G.target.hom)).1.hom
+      (pullback.fst G.source.hom G.target.hom)).val.hom
     let a₁ := (associatedMap C S hS
-      (pullback.snd G.source.hom G.target.hom)).1.hom
-    let ac := (associatedMap C S hS G.comp.hom).1.hom
+      (pullback.snd G.source.hom G.target.hom)).val.hom
+    let ac := (associatedMap C S hS G.comp.hom).val.hom
     let α := quotientStackTwoArrow G
     BasedCategory.whiskerLeft ac α =
       eqToHom (quotientStackTwoArrow_source_comp_eq G) ≫
@@ -723,13 +721,13 @@ theorem quotientStackTwoArrow_cocycle
   apply NatTrans.ext
   funext x
   change (quotientStackTwoArrow G).app
-      (((associatedMap C S hS G.comp.hom).1.hom).obj x) = _
+      (((associatedMap C S hS G.comp.hom).val.hom).obj x) = _
   simp only [BasedCategory.whiskerLeft]
-  let ac := (associatedMap C S hS G.comp.hom).1.hom
+  let ac := (associatedMap C S hS G.comp.hom).val.hom
   let a₁ := (associatedMap C S hS
-    (pullback.snd G.source.hom G.target.hom)).1.hom
+    (pullback.snd G.source.hom G.target.hom)).val.hom
   let a₀ := (associatedMap C S hS
-    (pullback.fst G.source.hom G.target.hom)).1.hom
+    (pullback.fst G.source.hom G.target.hom)).val.hom
   let xc := ac.obj x
   let x₁ := a₁.obj x
   let x₀ := a₀.obj x

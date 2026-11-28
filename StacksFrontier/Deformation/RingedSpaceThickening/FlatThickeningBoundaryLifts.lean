@@ -68,7 +68,7 @@ theorem range_idealSMulMap (J : Ideal A) (M : Type*) [AddCommGroup M] [Module A 
   apply le_antisymm
   · rintro _ ⟨t, rfl⟩
     induction t using TensorProduct.inductionOn with
-    | tmul j m => exact Submodule.smul_mem_smul j.2 Submodule.mem_top
+    | tmul j m => exact Submodule.smul_mem_smul j.property Submodule.mem_top
     | add s t hs ht =>
       rw [map_add]
       exact add_mem hs ht
@@ -95,7 +95,7 @@ theorem lTensor_mkQ_bijective_of_sq_eq_bot (J : Ideal A) (hJ : J ^ 2 = ⊥)
         apply Subtype.ext
         have hmem : a * (j : A) ∈ J ^ 2 := by
           rw [pow_two]
-          exact Ideal.mul_mem_mul ha j.2
+          exact Ideal.mul_mem_mul ha j.property
         rwa [hJ] at hmem
       rw [this, TensorProduct.zero_tmul]
     | add x hx y hy hx' hy' =>

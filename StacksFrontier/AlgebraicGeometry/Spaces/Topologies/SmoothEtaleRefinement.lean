@@ -51,7 +51,7 @@ theorem exists_isEtaleCovering_refining_isSmoothCovering
   let XObj : I → AlgebraicSpaces B S hS := fun i => ⟨X i, hf.source_isAlgebraicSpace i⟩
   let fObj : ∀ i, XObj i ⟶ FObj := fun i => ObjectProperty.homMk (f i)
   have hcover : Topology.IsCovering .smooth B S hS
-      (fun i => (XObj i).1) (fun i => (fObj i).hom) :=
+      (fun i => (XObj i).obj) (fun i => (fObj i).hom) :=
     ⟨hf.target_isAlgebraicSpace, hf.source_isAlgebraicSpace, hf⟩
   obtain ⟨T₀, b, hbSurj, hbEtale⟩ := hf.target_isAlgebraicSpace.exists_atlas
   obtain ⟨Y, q, pr, hY, hpb⟩ :=

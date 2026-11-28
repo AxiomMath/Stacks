@@ -176,18 +176,18 @@ private theorem envelope_lift
       (IdealPair.Hom.ofRingHom a ha) =
       IdealPair.Hom.ofDPMorphism bT := rfl
   let g := (E.homEquiv T bT).symm ⟨pair, hover⟩
-  refine ⟨downDP.comp g.1, ?_, ?_⟩
+  refine ⟨downDP.comp g.val, ?_, ?_⟩
   · apply DividedPowers.DPMorphism.ext
-    have hg := congrArg DividedPowers.DPMorphism.toRingHom g.2
-    change g.1.toRingHom.comp E.structureMap.toRingHom = fT.comp a at hg
-    have hh : down.comp (g.1.toRingHom.comp E.structureMap.toRingHom) = b.toRingHom :=
+    have hg := congrArg DividedPowers.DPMorphism.toRingHom g.property
+    change g.val.toRingHom.comp E.structureMap.toRingHom = fT.comp a at hg
+    have hh : down.comp (g.val.toRingHom.comp E.structureMap.toRingHom) = b.toRingHom :=
       hg ▸ hdfA
     exact congrArg DFunLike.coe hh
   · have hg := E.homEquiv_apply T bT g
     have hval := congrArg Subtype.val ((E.homEquiv T bT).apply_symm_apply ⟨pair, hover⟩)
     have hring := congrArg IdealPair.Hom.toRingHom (hval.symm.trans hg)
-    change fT = g.1.toRingHom.comp E.algebraMap.toRingHom at hring
-    change down.comp (g.1.toRingHom.comp E.algebraMap.toRingHom) = f
+    change fT = g.val.toRingHom.comp E.algebraMap.toRingHom at hring
+    change down.comp (g.val.toRingHom.comp E.algebraMap.toRingHom) = f
     rw [← hring, hdf]
 
 private noncomputable def dpMapToBot
@@ -253,9 +253,9 @@ private theorem polynomialEnvelopeQuotient
     ext a
     rfl
   let qData := (env.homEquiv Q base).symm ⟨pair, hOver⟩
-  let q := qData.1
+  let q := qData.val
   have hqAlg : q.toRingHom.comp env.algebraMap.toRingHom = qP := by
-    have hval : (env.homEquiv Q base qData).1 = pair :=
+    have hval : (env.homEquiv Q base qData).val = pair :=
       congrArg Subtype.val (Equiv.apply_symm_apply (env.homEquiv Q base) ⟨pair, hOver⟩)
     have hpair : pair = IdealPair.Hom.comp (IdealPair.Hom.ofDPMorphism q) env.algebraMap :=
       hval.symm.trans (env.homEquiv_apply Q base qData)
@@ -279,7 +279,8 @@ private theorem polynomialEnvelopeQuotient
   let ψDP : DividedPowers.DPMorphism Q.dividedPowers U.dividedPowers :=
     dpMapToBot Q.dividedPowers ψ (by simp [Q, U])
   have hqBase : q.toRingHom.comp env.structureMap.toRingHom =
-      base.toRingHom := congrArg (fun h : DividedPowers.DPMorphism _ _ => h.toRingHom) qData.2
+      base.toRingHom :=
+          congrArg (fun h : DividedPowers.DPMorphism _ _ => h.toRingHom) qData.property
   have hrestrict : ψ.comp (q.toRingHom.comp env.algebraMap.toRingHom) =
       qE.comp env.algebraMap.toRingHom := by
     rw [hqAlg, hψmk]
@@ -342,12 +343,12 @@ private theorem completionToQuotient_algebraMap_eq_zero
 private noncomputable def completionEmbedding
     {R : Type u} [CommRing R] (I : Ideal R) (γ : DividedPowers I) (p : ℕ)
     (hp : IsNilpotent (Ideal.Quotient.mk I (p : R))) :
-    DividedPowers.DPMorphism γ (DividedPowers.completedDividedPowers I γ p hp).1 where
+    DividedPowers.DPMorphism γ (DividedPowers.completedDividedPowers I γ p hp).val where
   toRingHom := algebraMap R (AdicCompletion (DividedPowers.pAdicIdeal p) R)
   ideal_comp := Ideal.map_le_iff_le_comap.mpr fun x hx =>
     completionToQuotient_algebraMap_eq_zero I p hp x hx
   dpow_comp {n} x hx :=
-    (DividedPowers.completedDividedPowers I γ p hp).2 n x hx
+    (DividedPowers.completedDividedPowers I γ p hp).property n x hx
       ⟨algebraMap R _ x, completionToQuotient_algebraMap_eq_zero I p hp x hx⟩ rfl
 
 /-- The completed divided power envelope of a surjective polynomial presentation,
@@ -364,7 +365,7 @@ public noncomputable def completedPolynomialEnvelopeThickening
         (D.ring = DividedPowerRing.of
             (pAdicCompletedDividedPowerEnvelope s f hf)
             (DividedPowers.completionIdeal E.ideal s.p hp)
-            (DividedPowers.completedDividedPowers E.ideal E.dividedPowers s.p hp).1) ∧
+            (DividedPowers.completedDividedPowers E.ideal E.dividedPowers s.p hp).val) ∧
         HEq D.fromBase.toRingHom
           ((algebraMap E (pAdicCompletedDividedPowerEnvelope s f hf)).comp
             env.structureMap.toRingHom) ∧
@@ -381,7 +382,7 @@ public noncomputable def completedPolynomialEnvelopeThickening
     simpa only [map_natCast] using s.prime_nilpotent.map e.toRingHom
   let R := pAdicCompletedDividedPowerEnvelope s f hf
   let K := DividedPowers.completionIdeal E.ideal s.p hp
-  let δ := (DividedPowers.completedDividedPowers E.ideal E.dividedPowers s.p hp).1
+  let δ := (DividedPowers.completedDividedPowers E.ideal E.dividedPowers s.p hp).val
   let ce : (R ⧸ K) ≃+* E ⧸ E.ideal :=
     RingHom.quotientKerEquivOfSurjective
       (DividedPowers.completionToQuotient_surjective E.ideal s.p hp)
@@ -555,7 +556,7 @@ private theorem completion_lift
     (hpS : IsNilpotent (Ideal.Quotient.mk J (p : S)))
     [IsAdicComplete (pAdicIdeal (A := S) p) S]
     (f : DividedPowers.DPMorphism γ δ) :
-    ∃ g : DividedPowers.DPMorphism (completedDividedPowers I γ p hpR).1 δ,
+    ∃ g : DividedPowers.DPMorphism (completedDividedPowers I γ p hpR).val δ,
       g.toRingHom.comp (algebraMap R (AdicCompletion (pAdicIdeal p) R)) = f.toRingHom := by
   classical
   let PR := pAdicIdeal (A := R) p
@@ -581,7 +582,7 @@ private theorem completion_lift
   obtain ⟨N, hN, hlim⟩ := eventually_isDividedPowerCompletionLimit.{u, 0} I γ p hpR
   obtain ⟨M, hM, _⟩ := eventually_isDividedPowerCompletionLimit.{v, 0} J δ p hpS
   have hF (n : ℕ) (hn : N ≤ n) (hm : M ≤ n) :
-      (completedDividedPowers I γ p hpR).1.IsDPMorphism
+      (completedDividedPowers I γ p hpR).val.IsDPMorphism
         (quotientDividedPowers J δ p n (hM n hm).1 (hM n hm).2) (F n) :=
     (quotientDP f p n (hN n hn).1 (hN n hn).2 (hM n hm).1 (hM n hm).2).comp _
       (hlim.1 n hn)
@@ -596,7 +597,7 @@ private theorem completion_lift
         (J.map (Ideal.Quotient.mk (PS ^ n))) := hmem
     rwa [Ideal.comap_map_of_surjective' _ Ideal.Quotient.mk_surjective,
       Ideal.mk_ker, sup_eq_left.mpr (hM n (le_max_right _ _)).1] at hmem'
-  have hdp : (completedDividedPowers I γ p hpR).1.IsDPMorphism δ g := by
+  have hdp : (completedDividedPowers I γ p hpR).val.IsDPMorphism δ g := by
     refine ⟨hgi, fun {k} z hz => ?_⟩
     apply (AdicCompletion.ofAlgEquiv PS).injective
     apply AdicCompletion.ext_evalₐ
@@ -611,7 +612,7 @@ private theorem completion_lift
     rw [← hg e z, hq.dpow_comp (g z) (hgi (Ideal.mem_map_of_mem g hz)), ← hg] at hh
     have hh' := congrArg (Ideal.Quotient.factor (Ideal.pow_le_pow_right hne)) hh
     change Ideal.Quotient.mk (PS ^ n) (δ.dpow k (g z)) =
-      Ideal.Quotient.mk (PS ^ n) (g ((completedDividedPowers I γ p hpR).1.dpow k z)) at hh'
+      Ideal.Quotient.mk (PS ^ n) (g ((completedDividedPowers I γ p hpR).val.dpow k z)) at hh'
     simpa only [AdicCompletion.ofAlgEquiv_apply, AdicCompletion.evalₐ_of] using hh'
   refine ⟨DividedPowers.DPMorphism.mk' hdp, ?_⟩
   ext z
@@ -669,7 +670,7 @@ public theorem exists_hom_from_completedPolynomialEnvelope
     (s : AffineCrystallineSituation.{u, v}) {ι : Type w}
     (f : MvPolynomial ι s.A →ₐ[s.A] s.C) (hf : Function.Surjective f)
     (B : CompletedCrystallineThickening.{u, v, x} s) :
-    let D := (completedPolynomialEnvelopeThickening s f hf).1
+    let D := (completedPolynomialEnvelopeThickening s f hf).val
     ∃ g : DividedPowers.DPMorphism D.ring.dividedPowers B.ring.dividedPowers,
       (g.comp D.fromBase = B.fromBase) ∧
         ((Ideal.quotientMap B.ring.ideal g.toRingHom
@@ -691,8 +692,8 @@ public theorem exists_hom_from_completedPolynomialEnvelope
           (quotientEquivOfCompletedThickening s B (f z))
     rw [RingEquiv.symm_apply_apply]
     exact DFunLike.congr_fun (quotientMapToCompletedThickening_polynomialLift s B hA f) z
-  have hspec := (completedPolynomialEnvelopeThickening s f hf).2
-  generalize hd : (completedPolynomialEnvelopeThickening s f hf).1 = D at hspec ⊢
+  have hspec := (completedPolynomialEnvelopeThickening s f hf).property
+  generalize hd : (completedPolynomialEnvelopeThickening s f hf).val = D at hspec ⊢
   clear hd
   dsimp only at hspec ⊢
   obtain ⟨hp, hr, hb, hq⟩ := hspec

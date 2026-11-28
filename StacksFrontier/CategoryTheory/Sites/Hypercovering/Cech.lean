@@ -246,11 +246,12 @@ private theorem ofArrows_terminal_eq (Z : FormalCoproduct.{w} (Over X))
     (j : (⊤_ FormalCoproduct.{w} (Over X)).I)
     (hT : IsTerminal ((⊤_ FormalCoproduct.{w} (Over X)).obj j)) :
     Presieve.ofArrows (fun i : Z.I ↦ (Z.obj i).left) (fun i ↦ (hT.from (Z.obj i)).left) =
-      Presieve.ofArrows (fun i : {i : Z.I // (terminal.from Z).f i = j} ↦ (Z.obj i.1).left)
-        (fun i ↦ ((terminal.from Z).φ i.1).left ≫
-          eqToHom (congrArg (fun k ↦ ((⊤_ FormalCoproduct.{w} (Over X)).obj k).left) i.2)) := by
+      Presieve.ofArrows (fun i : {i : Z.I // (terminal.from Z).f i = j} ↦ (Z.obj i.val).left)
+        (fun i ↦ ((terminal.from Z).φ i.val).left ≫
+          eqToHom (congrArg (fun k ↦ ((⊤_ FormalCoproduct.{w} (Over X)).obj k).left)
+              i.property)) := by
   have ha : Function.Surjective (fun i : Z.I ↦ (⟨i, Subsingleton.elim _ _⟩ :
-      {i : Z.I // (terminal.from Z).f i = j})) := fun i ↦ ⟨i.1, Subtype.ext rfl⟩
+      {i : Z.I // (terminal.from Z).f i = j})) := fun i ↦ ⟨i.val, Subtype.ext rfl⟩
   rw [← Presieve.ofArrows_comp_eq_of_surjective _ ha]
   refine ofArrows_congr _ _ (fun i ↦ rfl) (fun i ↦ ?_)
   rw [eqToHom_refl, Category.id_comp]

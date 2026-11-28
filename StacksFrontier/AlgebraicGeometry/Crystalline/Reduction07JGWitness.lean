@@ -213,6 +213,13 @@ restricted to one degree by `CategoryTheory.Iso.app`.
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry
@@ -641,7 +648,7 @@ is the failure that the field `...SmallSite.Reduction07JG.levelSystem_isLevel` d
 theorem not_isOverWholeSpace_botObject (x : S.X) : ¬ IsOverWholeSpace S (botObject S) := by
   intro h
   have : IsIso ((botObject S).obj.toX) := h
-  simpa using ((inv ((botObject S).obj.toX)) x).2
+  simpa using ((inv ((botObject S).obj.toX)) x).property
 
 /-- **The empty object is isomorphic to no finite level of the system of [Stacks, Tag 07JN].**
 Every object of `...SmallSite.wholeSpaceSystem` is a thickening of the whole of `X`, by

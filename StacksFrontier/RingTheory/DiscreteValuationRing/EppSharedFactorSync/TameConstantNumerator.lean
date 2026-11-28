@@ -92,7 +92,7 @@ theorem exists_sharedExtension_factorSolutions_of_tame
     (∀ i, (ringChar (IsLocalRing.ResidueField R) = 0 ∨
         Nat.Coprime (ringChar (IsLocalRing.ResidueField R))
             (IsDiscreteValuationRing.ramificationIndex R (integralClosure B (E i))) ∧
-          Algebra.IsSeparableExtension (IsLocalRing.ResidueField R)
+          Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField R)
             (IsLocalRing.ResidueField (integralClosure B (E i)))) ∧
         IsDiscreteValuationRing.ramificationIndex R (integralClosure B (E i)) ∣ e) →
     ∃ (K₂ : Type uK) (_ : Field K₂) (_ : Algebra K₁ K₂) (_ : Algebra R K₂)

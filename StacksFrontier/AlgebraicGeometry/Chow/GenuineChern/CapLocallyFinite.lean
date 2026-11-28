@@ -54,7 +54,7 @@ over the fibre: the residue field maps are bijective, so every residue degree is
 delta-dimension of a point is that of its image. -/
 theorem properPushforward_apply_of_surjectiveOnStalks {A : Scheme.{u}} (f : A ⟶ M) [IsProper f]
     [SurjectiveOnStalks f] (k : ℤ) (c : CycleGroup C (f ≫ q) k) (y : M) :
-    (properPushforward C (f ≫ q) q f rfl k c).1 y = ∑ᶠ x ∈ f.base ⁻¹' {y}, c.1 x := by
+    (properPushforward C (f ≫ q) q f rfl k c).val y = ∑ᶠ x ∈ f.base ⁻¹' {y}, c.val x := by
   rw [properPushforward_apply]
   refine finsum_mem_congr rfl fun x _ ↦ ?_
   have hb := bijective_residueFieldMap_of_surjective_stalkMap f x (f.stalkMap_surjective x)
@@ -69,10 +69,10 @@ pushforwards along `vₜ` of the restrictions of `γ` to the summands. -/
 theorem properPushforward_sigmaDesc_apply {J : Type u} (T : J → Scheme.{u})
     (v : ∀ t, T t ⟶ M) [∀ t, IsClosedImmersion (v t)] [IsProper (Sigma.desc v)] (k : ℤ)
     (γ : CycleGroup C (Sigma.desc v ≫ q) k) (y : M) :
-    (properPushforward C (Sigma.desc v ≫ q) q (Sigma.desc v) rfl k γ).1 y =
+    (properPushforward C (Sigma.desc v ≫ q) q (Sigma.desc v) rfl k γ).val y =
       ∑ᶠ t, (properPushforward C (v t ≫ q) q (v t) rfl k
         (cycleGroupRestrict C (Sigma.desc v ≫ q) (v t ≫ q) (Sigma.ι T t)
-          (Sigma.ι_comp_desc_assoc _ _ _) k γ)).1 y := by
+          (Sigma.ι_comp_desc_assoc _ _ _) k γ)).val y := by
   classical
   have : SurjectiveOnStalks (Sigma.desc v) := surjectiveOnStalks_sigmaDesc T v
   rw [properPushforward_apply_of_surjectiveOnStalks]
@@ -81,24 +81,24 @@ theorem properPushforward_sigmaDesc_apply {J : Type u} (T : J → Scheme.{u})
     fun t z ↦ by rw [← Scheme.Hom.comp_apply, Sigma.ι_comp_desc]
   let e := (sigmaMk T).toEquiv
   have he : ∀ s : (t : J) × T t, e s = Sigma.ι T s.1 s.2 := fun s ↦ sigmaMk_mk T s.1 s.2
-  set F : ((t : J) × T t) → ℤ := fun s ↦ if (v s.1).base s.2 = y then γ.1 (e s) else 0
+  set F : ((t : J) × T t) → ℤ := fun s ↦ if (v s.1).base s.2 = y then γ.val (e s) else 0
   have hfin : (Function.support F).Finite := by
     have hK : IsCompact ((Sigma.desc v).base ⁻¹' {y}) :=
       (Sigma.desc v).isProperMap.isCompact_preimage isCompact_singleton
-    have h1 := γ.1.locallyFiniteSupport.finite_inter_support_of_isCompact hK
+    have h1 := γ.val.locallyFiniteSupport.finite_inter_support_of_isCompact hK
     refine (h1.preimage e.injective.injOn).subset fun s hs ↦ ?_
     simp only [F, Function.mem_support, ne_eq, ite_eq_right_iff, Classical.not_imp] at hs
     refine ⟨?_, hs.2⟩
     change (Sigma.desc v).base (e s) ∈ ({y} : Set M)
     rw [he, hbase]
     exact hs.1
-  calc ∑ᶠ x ∈ (Sigma.desc v).base ⁻¹' {y}, γ.1 x
-      = ∑ᶠ x, if (Sigma.desc v).base x = y then γ.1 x else 0 := by
+  calc ∑ᶠ x ∈ (Sigma.desc v).base ⁻¹' {y}, γ.val x
+      = ∑ᶠ x, if (Sigma.desc v).base x = y then γ.val x else 0 := by
         rw [finsum_mem_def]
         refine finsum_congr fun x ↦ ?_
         simp [Set.indicator_apply]
-    _ = ∑ᶠ s, if (Sigma.desc v).base (e s) = y then γ.1 (e s) else 0 :=
-        (finsum_comp_equiv e (f := fun x ↦ if (Sigma.desc v).base x = y then γ.1 x else 0)).symm
+    _ = ∑ᶠ s, if (Sigma.desc v).base (e s) = y then γ.val (e s) else 0 :=
+        (finsum_comp_equiv e (f := fun x ↦ if (Sigma.desc v).base x = y then γ.val x else 0)).symm
     _ = ∑ᶠ s, F s := by
         refine finsum_congr fun s ↦ ?_
         simp only [F, he, hbase]
@@ -193,10 +193,10 @@ theorem chernCap_mk_eq_mk_of_locallyFinite (F : M.Modules) (r : ℕ)
       QuotientAddGroup.mk' (rationalEquivalences C (v t ≫ q) (k - (j : ℤ)))
         (cycleAssociatedToClosedSubscheme C (v t ≫ q) (w t) (k - (j : ℤ))))
     (a : CycleGroup C q k)
-    (ha : ∀ y, a.1 y = ∑ᶠ t, n t * (cycleAssociatedToClosedSubscheme C q (v t) k).1 y)
+    (ha : ∀ y, a.val y = ∑ᶠ t, n t * (cycleAssociatedToClosedSubscheme C q (v t) k).val y)
     (b : CycleGroup C q (k - (j : ℤ)))
-    (hb : ∀ y, b.1 y =
-      ∑ᶠ t, n t * (cycleAssociatedToClosedSubscheme C q (w t ≫ v t) (k - (j : ℤ))).1 y) :
+    (hb : ∀ y, b.val y =
+      ∑ᶠ t, n t * (cycleAssociatedToClosedSubscheme C q (w t ≫ v t) (k - (j : ℤ))).val y) :
     chernCap C r q F k j (QuotientAddGroup.mk' (rationalEquivalences C q k) a) =
       QuotientAddGroup.mk' (rationalEquivalences C q (k - (j : ℤ))) b := by
   classical

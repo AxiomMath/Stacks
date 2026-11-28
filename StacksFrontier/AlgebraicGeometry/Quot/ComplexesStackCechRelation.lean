@@ -34,11 +34,12 @@ its output.
 * [Stacks Project, Tag 0DLH](https://stacks.math.columbia.edu/tag/0DLH)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleDerivedPullbackData_pull_commShift
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 universe u
 

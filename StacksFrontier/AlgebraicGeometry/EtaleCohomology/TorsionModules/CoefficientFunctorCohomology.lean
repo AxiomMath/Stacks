@@ -37,6 +37,10 @@ above are used there.
 * [Stacks Project, Tag 03Q5](https://stacks.math.columbia.edu/tag/03Q5)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -208,7 +212,7 @@ theorem module_finite_coefficientCohomology_of_prime [CompactSpace X] [QuasiSepa
   obtain ⟨S, y, rfl⟩ := exists_coefficientCohomologyMap_eq_of_isColimit e
     (finsetClosureCocone Mab).ι (finsetClosureCoconeIsColimit Mab) q x
   let W := AddSubgroup.closure (S : Set Mab)
-  have hW : ∀ w : W, ℓ • w = 0 := fun w => Subtype.ext (hM w.1)
+  have hW : ∀ w : W, ℓ • w = 0 := fun w => Subtype.ext (hM w.val)
   have : Module.Finite ℤ W :=
     Module.Finite.iff_addGroup_fg.2 (AddSubgroup.isAddFG_iff.2 ⟨S, rfl⟩)
   obtain ⟨d, e', v, hv⟩ := exists_zmod_coordinates ℓ W hW
@@ -236,7 +240,7 @@ theorem module_finite_coefficientCohomology_of_prime [CompactSpace X] [QuasiSepa
     refine AddCommGrpCat.ext fun w => ?_
     rw [hsum]
     simp_rw [hsum]
-    change (w.1 : M) = ∑ k, ∑ j, c k j • (show M from ιm (s j) (ULift.up (e' k w)))
+    change (w.val : M) = ∑ k, ∑ j, c k j • (show M from ιm (s j) (ULift.up (e' k w)))
     simp_rw [hιm, smul_comm (c _ _) ((e' _ w).val), ← Finset.smul_sum, ← hc]
     conv_lhs => rw [hv w]
     rw [AddSubgroup.val_finsetSum]
@@ -314,7 +318,7 @@ theorem module_finite_coefficientCohomology_of_nsmul_eq_zero [IsNoetherianRing �
         (hfin ℓ hℓ ⟨n', hn'⟩ q) S.X₁ ?_
       intro x
       have hx : (x : M) ∈ K := by
-        have h : g x = 0 := x.2
+        have h : g x = 0 := x.property
         exact (Submodule.Quotient.mk_eq_zero K).1 h
       apply Subtype.ext
       change ℓ • (x : M) = 0

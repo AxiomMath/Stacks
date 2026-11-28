@@ -169,7 +169,7 @@ lemma mapHomologicalComplexIso_hom_map {K₁ L₁ K₂ L₂ : CochainComplex C �
   apply HomologicalComplex.hom_ext
   intro n
   have h1 : (inl φ₁).v (n + 1) n (by lia) ≫ (map φ₁ φ₂ a b comm).f n ≫
-      (fst φ₂).1.v n (n + 1) (by lia) = a.f (n + 1) := by
+      (fst φ₂).val.v n (n + 1) (by lia) = a.f (n + 1) := by
     dsimp only [map]
     rw [inl_v_desc_f_assoc]
     simp
@@ -179,7 +179,7 @@ lemma mapHomologicalComplexIso_hom_map {K₁ L₁ K₂ L₂ : CochainComplex C �
     rw [inl_v_desc_f_assoc]
     simp
   have h3 : (inr φ₁).f n ≫ (map φ₁ φ₂ a b comm).f n ≫
-      (fst φ₂).1.v n (n + 1) (by lia) = 0 := by
+      (fst φ₂).val.v n (n + 1) (by lia) = 0 := by
     dsimp only [map]
     rw [inr_f_desc_f_assoc]
     simp

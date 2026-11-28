@@ -139,10 +139,10 @@ open SheafOfModules.GradedAlgebra (pieceIsoOfIso)
 open Stacks.AlgebraicGeometry.ProjChartGradedTriple (laurentOn)
 
 variable {s : RelativeProjSituation.{u, m}}
-  {X : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.1}
+  {X : (BigFppfOver s.site s.base s.containsBase)ᵒᵖ ⥤ Type u} {f : X ⟶ s.space.obj}
   (R : s.InvertibleTwistingRestriction f)
   {X' Y' T : BigFppfOver s.site s.base s.containsBase} (g' : yoneda.obj X' ⟶ X) (f' : X' ⟶ Y')
-  (g : yoneda.obj Y' ⟶ s.space.1) (hsq : yoneda.map f' ≫ g = g' ≫ f) (t : T ⟶ X')
+  (g : yoneda.obj Y' ⟶ s.space.obj) (hsq : yoneda.map f' ≫ g = g' ≫ f) (t : T ⟶ X')
 
 /-- The restriction `U(ψ') ⟶ U(g'^*ψ)` of the identity of `X'`, for the pullback `ψ'` of `ψ` to
 the square `g ∘ f' = f ∘ g'` (`U(ψ') = U(g'^*ψ)`). -/
@@ -470,8 +470,8 @@ variable (s : RelativeProjSituation.{u, m})
       (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
-  {X' Y' T : BigFppfOver s.site s.base s.containsBase} (g' : yoneda.obj X' ⟶ X.1) (f' : X' ⟶ Y')
-  (g : yoneda.obj Y' ⟶ s.space.1) (hsq : yoneda.map f' ≫ g = g' ≫ f.hom) (t : T ⟶ X')
+  {X' Y' T : BigFppfOver s.site s.base s.containsBase} (g' : yoneda.obj X' ⟶ X.obj) (f' : X' ⟶ Y')
+  (g : yoneda.obj Y' ⟶ s.space.obj) (hsq : yoneda.map f' ≫ g = g' ≫ f.hom) (t : T ⟶ X')
   (hx : (ofUnitalHom s f L ψ).locusOpen T (yoneda.map t ≫ g') = ⊤)
   (k : (BigFppfOver.toScheme s.site s.base s.containsBase).obj T ⟶
     (toGradedPowerMap ((ofUnitalHom s f L ψ).squarePsi g' f' g hsq)).coveringOpen.toScheme)
@@ -519,7 +519,7 @@ theorem chartSchemeTheta_eq_squarePointChartTheta (d : ℤ) :
 
 /-- The source of `…chartSchemeTheta` at equal scheme points. -/
 theorem chartSchemeThetaSource_congr {W : BigFppfOver s.site s.base s.containsBase}
-    {x x' : yoneda.obj W ⟶ X.1} (h : x = x') (hx : (ofUnitalHom s f L ψ).locusOpen W x = ⊤)
+    {x x' : yoneda.obj W ⟶ X.obj} (h : x = x') (hx : (ofUnitalHom s f L ψ).locusOpen W x = ⊤)
     (hx' : (ofUnitalHom s f L ψ).locusOpen W x' = ⊤) (d : ℤ) :
     quasicoherentPullbackObj s.site s.base s.containsBase
         ((ofUnitalHom s f L ψ).chartSection x hx) (s.twistPieceQcoh W (x ≫ f.hom) d) =
@@ -531,7 +531,7 @@ theorem chartSchemeThetaSource_congr {W : BigFppfOver s.site s.base s.containsBa
 /-- **`…chartSchemeTheta` at equal scheme points**, through the equalities of its sources and of
 its targets. -/
 theorem chartSchemeTheta_congr {W : BigFppfOver s.site s.base s.containsBase}
-    {x x' : yoneda.obj W ⟶ X.1} (h : x = x') (hx : (ofUnitalHom s f L ψ).locusOpen W x = ⊤)
+    {x x' : yoneda.obj W ⟶ X.obj} (h : x = x') (hx : (ofUnitalHom s f L ψ).locusOpen W x = ⊤)
     (hx' : (ofUnitalHom s f L ψ).locusOpen W x' = ⊤) (d : ℤ) :
     chartSchemeTheta s f L ψ x' hx' d =
       eqToHom (chartSchemeThetaSource_congr s f L ψ h hx hx' d).symm ≫
@@ -571,8 +571,8 @@ variable {s : RelativeProjSituation.{u, m}}
   (Px : Presentation s.site s.base s.containsBase s.space.obj s.space.property)
   (P : Presentation s.shrink.site s.shrink.base s.shrink.containsBase
     (locusSpaceOfUnitalHom s f L ψ).obj (locusSpaceOfUnitalHom s f L ψ).property)
-  {X' Y' : BigFppfOver s.site s.base s.containsBase} (g' : yoneda.obj X' ⟶ X.1) (f' : X' ⟶ Y')
-  (g : yoneda.obj Y' ⟶ s.space.1) (hsq : yoneda.map f' ≫ g = g' ≫ f.hom)
+  {X' Y' : BigFppfOver s.site s.base s.containsBase} (g' : yoneda.obj X' ⟶ X.obj) (f' : X' ⟶ Y')
+  (g : yoneda.obj Y' ⟶ s.space.obj) (hsq : yoneda.map f' ≫ g = g' ≫ f.hom)
 
 /-- A scheme point `w` of `U(ψ)` lying over `t : T ⟶ X'` (`g' ∘ t = w`) puts `g' ∘ t` in `U(ψ)`. -/
 theorem locusOpen_comp_eq_top_of_eq {T : BigFppfOver s.shrink.site s.shrink.base

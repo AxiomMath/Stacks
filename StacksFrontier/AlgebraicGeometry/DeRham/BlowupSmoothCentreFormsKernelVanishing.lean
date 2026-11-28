@@ -176,6 +176,33 @@ private theorem epi_homology_zero_derivedPushforward_map_of_epi_pushforward_grot
 /-- The source `L` of the cone `b : L ⟶ X`, read off `b` itself. -/
 abbrev coneSource : Scheme.{u} := (Arrow.mk (coneToAmbient R m n)).left
 
+/-- The direct image along `b`, its source read off `b` as `coneSource`. -/
+theorem pushforward_coneToAmbient_eq :
+    Scheme.Modules.pushforward (X := coneSource R m n) (coneToAmbient R m n) =
+      Scheme.Modules.pushforward (coneToAmbient R m n) :=
+  rfl
+
+/-- `Stacks.DeRham.isZero_homology_derivedPushforward_kernel_of_isIso`, with the categories of
+modules spelled `ModuleSheaves _.toRingedSpace` and the source of the direct image given as
+`L.toRingedSpace`, as in the statements below, and with the positive degrees indexed by `ℕ`. -/
+private theorem isZero_homology_derivedPushforward_kernel_of_isIso_moduleSheaves
+    {L X : Scheme.{u}} [HasDerivedCategory (ModuleSheaves X.toRingedSpace)]
+    [HasDerivedCategory (ModuleSheaves L.toRingedSpace)] (b : L ⟶ X) {F N : L.Modules}
+    (r : F ⟶ N) [Epi r]
+    (h : ∀ k : ℕ, 1 ≤ k → IsIso ((DerivedCategory.homologyFunctor (ModuleSheaves X.toRingedSpace)
+      (k : ℤ)).map ((derivedPushforward (X := L.toRingedSpace) b.toLRSHom.toShHom).map
+        ((DerivedCategory.singleFunctor (ModuleSheaves L.toRingedSpace) 0).map r))))
+    (h₀ : Epi ((DerivedCategory.homologyFunctor (ModuleSheaves X.toRingedSpace) 0).map
+      ((derivedPushforward (X := L.toRingedSpace) b.toLRSHom.toShHom).map
+        ((DerivedCategory.singleFunctor (ModuleSheaves L.toRingedSpace) 0).map r))))
+    (q : ℤ) (hq : 1 ≤ q) :
+    IsZero ((DerivedCategory.homologyFunctor (ModuleSheaves X.toRingedSpace) q).obj
+      ((derivedPushforward (X := L.toRingedSpace) b.toLRSHom.toShHom).obj
+        ((DerivedCategory.singleFunctor (ModuleSheaves L.toRingedSpace) 0).obj (kernel r)))) :=
+  isZero_homology_derivedPushforward_kernel_of_isIso b r (fun q hq ↦ by
+    obtain ⟨k, rfl⟩ : ∃ k : ℕ, q = k := ⟨q.toNat, by omega⟩
+    exact h k (by omega)) h₀ q hq
+
 section Derived
 
 variable
@@ -192,21 +219,10 @@ theorem epi_homology_zero_derivedPushforward_coneFormsRestriction (a : ℕ) :
         (coneToAmbient R m n).toLRSHom.toShHom iL iX).map
         ((@DerivedCategory.singleFunctor (ModuleSheaves (coneSource R m n).toRingedSpace) _ _ iL
           0).map (coneFormsRestriction R m n (a : ℤ))))) := by
-  have hg : Epi ((@Scheme.Modules.pushforward (coneSource R m n) _ (coneToAmbient R m n)).map
+  have hg : Epi ((Scheme.Modules.pushforward (X := coneSource R m n) (coneToAmbient R m n)).map
       (coneFormsRestriction R m n (a : ℤ))) := by
-    have := isClosedImmersion_zeroSection (truncationConeData (yGrading R m n))
-    have hN := AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_pushforward
-      (X := coneSource R m n) (coneToAmbient R m n) _
-      (AlgebraicGeometry.ProperCoherentFiniteType.isQuasicoherent_pushforward
-        (zeroSection (truncationConeData (yGrading R m n))) _
-        (Scheme.Hom.isQuasicoherent_relativeDifferentialForms
-          (zeroSection (truncationConeData (yGrading R m n)) ≫ coneToBase R m n) a))
-    have h₁ := Scheme.Hom.epi_pushforward_map_of_surjective_app_top (Y := coneSource R m n)
-      (coneToAmbient R m n) _
-      (Scheme.Hom.surjective_formsDirectImageComparison_app_top _ _ (zeroSection_comp_pi _) _
-        (coneProjection_comp_coneZeroSection_comp_coneToBase R m n) (a : ℤ))
-    rw [coneFormsRestriction, Functor.map_comp]
-    infer_instance
+    rw [pushforward_coneToAmbient_eq]
+    exact epi_pushforward_coneFormsRestriction R m n a
   exact @epi_homology_zero_derivedPushforward_map_of_epi_pushforward_grothendieck (coneSource R m n)
     _ (coneToAmbient R m n) iL iX _ _ (coneFormsRestriction R m n (a : ℤ)) hg
 
@@ -236,11 +252,10 @@ theorem isZero_homology_derivedPushforward_coneFormsKernel (a : ℕ)
         ((@DerivedCategory.singleFunctor (ModuleSheaves (coneSource R m n).toRingedSpace) _ _ iL
           0).obj (kernel (coneFormsRestriction R m n (a : ℤ)))))) := by
   have := epi_coneFormsRestriction R m n a
-  refine @isZero_homology_derivedPushforward_kernel_of_isIso _ _ iX iL (coneToAmbient R m n) _ _
-    (coneFormsRestriction R m n (a : ℤ)) _ (fun k hk => ?_)
+  exact isZero_homology_derivedPushforward_kernel_of_isIso_moduleSheaves (L := coneSource R m n)
+    (coneToAmbient R m n) (coneFormsRestriction R m n (a : ℤ))
+    (fun k hk ↦ isIso_homology_derivedPushforward_coneFormsRestriction R m n a k (h k hk))
     (epi_homology_zero_derivedPushforward_coneFormsRestriction R m n a) q hq
-  obtain ⟨k, rfl⟩ : ∃ k' : ℕ, k = k' := ⟨k.toNat, by omega⟩
-  exact isIso_homology_derivedPushforward_coneFormsRestriction R m n a k (h k (by omega))
 
 /-- **Clause (3) of [Stacks, Tag 0FUR] gives the vanishing of `R^q b_*𝒦^a` for the blowup of the
 coordinate centre**, for `q ≥ 1`. On the cone `H^q(Rb_*𝒦^a_L) = 0`
@@ -254,11 +269,11 @@ theorem isZero_blowupFormsKernelHigherDirectImage_coordinateEmbedding (a : ℕ)
     IsZero (blowupFormsKernelHigherDirectImage (Stacks.DeRham.coordinateAmbientToBase R m n)
       (Stacks.MoreMorphisms.coordinateEmbedding R m n) (a : ℤ) q) := by
   have := CoordinateCone.quasiCompact_blowUpToBase_coordinateEmbedding R m n
-  exact isZero_blowupFormsKernelHigherDirectImage_of_iso_of_homology
+  exact isZero_blowupFormsKernelHigherDirectImage_of_iso_of_homology (L := coneSource R m n)
     (Stacks.DeRham.coordinateAmbientToBase R m n) (Stacks.MoreMorphisms.coordinateEmbedding R m n)
     (coneToAmbient R m n) (coneStacksBlowupIso R m n).hom (coneStacksBlowupIso_hom_comp R m n)
-    (coneZeroSection R m n) (coneExceptionalIso R m n).hom
-    (coneExceptionalIso_hom_comp_ι R m n) a (coneFormsKernelIso R m n (a : ℤ)) iL iX q
+    (coneZeroSection R m n) (coneExceptionalIso R m n).hom (coneExceptionalIso_hom_comp_ι R m n) a
+    (coneFormsKernelIso R m n (a : ℤ)) iL iX q
     (isZero_homology_derivedPushforward_coneFormsKernel R m n a h q hq)
 
 end Derived
@@ -311,28 +326,28 @@ theorem isZero_blowupFormsKernelHigherDirectImage_of_smooth_of_cone
     (a : ℕ) (q : ℤ) (hq : 1 ≤ q) :
     IsZero (blowupFormsKernelHigherDirectImage f i (a : ℤ) q) := by
   have := quasiCompact_blowUpToBase_of_smooth f i
-  have hcov : ∀ V : S.affineOpens, IsZero ((Scheme.Modules.pullback (f ⁻¹ᵁ V.1).ι).obj
+  have hcov : ∀ V : S.affineOpens, IsZero ((Scheme.Modules.pullback (f ⁻¹ᵁ V.val).ι).obj
       (blowupFormsKernelHigherDirectImage f i (a : ℤ) q)) := by
     intro V
-    have : IsAffine V.1.toScheme := V.2
-    have : Smooth (restrictCentre i (f ⁻¹ᵁ V.1) ≫ f ∣_ V.1) := by
+    have : IsAffine V.val.toScheme := V.property
+    have : Smooth (restrictCentre i (f ⁻¹ᵁ V.val) ≫ f ∣_ V.val) := by
       rw [restrictCentre_comp_morphismRestrict]
       exact MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (isPullback_morphismRestrict (i ≫ f) V.1).flip inferInstance
-    have h := isZero_blowupFormsKernelHigherDirectImage_of_coordinate (f ∣_ V.1)
-      (restrictCentre i (f ⁻¹ᵁ V.1)) a q (by omega) fun m n => by
+        (isPullback_morphismRestrict (i ≫ f) V.val).flip inferInstance
+    have h := isZero_blowupFormsKernelHigherDirectImage_of_coordinate (f ∣_ V.val)
+      (restrictCentre i (f ⁻¹ᵁ V.val)) a q (by omega) fun m n => by
         rcases n with _ | n
-        · exact isZero_blowupFormsKernelHigherDirectImage_coordinate_zero V.1.toScheme m (a : ℤ)
+        · exact isZero_blowupFormsKernelHigherDirectImage_coordinate_zero V.val.toScheme m (a : ℤ)
             q (by omega)
         · exact isZero_blowupFormsKernelHigherDirectImage_coordinateSubspaceEmbedding_of_isAffine
-            V.1.toScheme m (n + 1) a q
+            V.val.toScheme m (n + 1) a q
             (@CoordinateCone.isZero_blowupFormsKernelHigherDirectImage_coordinateEmbedding
-              Γ(V.1.toScheme, ⊤) _ m (n + 1) (HasDerivedCategory.standard _)
+              Γ(V.val.toScheme, ⊤) _ m (n + 1) (HasDerivedCategory.standard _)
               (HasDerivedCategory.standard _) (HasDerivedCategory.standard _)
               (HasDerivedCategory.standard _) a (hcone _ m (n + 1) (by omega) a) q hq)
-    exact isZero_pullback_blowupFormsKernelHigherDirectImage_of_isPullback (f ∣_ V.1)
-      (isPullback_restrictCentre i (f ⁻¹ᵁ V.1)) V.1.ι (morphismRestrict_ι f V.1).symm a q h
-  refine isZero_of_isZero_pullback_ι (fun V : S.affineOpens => f ⁻¹ᵁ V.1) ?_ hcov
+    exact isZero_pullback_blowupFormsKernelHigherDirectImage_of_isPullback (f ∣_ V.val)
+      (isPullback_restrictCentre i (f ⁻¹ᵁ V.val)) V.val.ι (morphismRestrict_ι f V.val).symm a q h
+  refine isZero_of_isZero_pullback_ι (fun V : S.affineOpens => f ⁻¹ᵁ V.val) ?_ hcov
   rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top, Scheme.Hom.preimage_top]
 
 section Derived

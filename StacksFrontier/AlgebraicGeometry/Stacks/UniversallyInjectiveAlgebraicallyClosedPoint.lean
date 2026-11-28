@@ -219,7 +219,7 @@ private lemma exists_fiber_lift_of_split_base
     (hX : pX.IsFiberedInGroupoids) (hY : pY.IsFiberedInGroupoids)
     {U V : C} (b : V ⟶ U) (s : U ⟶ V) (hs : s ≫ b = 𝟙 U)
     (x : X) (hx : pX.obj x = V) (y : pY.Fiber U)
-    (e : F.obj x ⟶ y.1) (he : pY.IsHomLift b e) :
+    (e : F.obj x ⟶ y.val) (he : pY.IsHomLift b e) :
     ∃ z : pX.Fiber U, Nonempty ((Functor.fiberMap pX pY F hw U).obj z ≅ y) := by
   obtain ⟨z, l, hl⟩ := hX.exists_lift s x hx
   let z' : pX.Fiber U := ⟨z, IsHomLift.domain_eq pX s l⟩
@@ -487,9 +487,9 @@ private lemma morphismSpaceEquiv_to_scheme_apply
     eF (schemePresheafEquivalenceOver T) ⟨H, hH⟩ W a
   rw [Functor.isoClassMap_app_isoClassMk] at hh
   obtain ⟨α⟩ := Functor.exists_iso_of_isoClassMk_eq hh
-  have ha := α.hom.1.w
-  have hα : (Over.forget T).IsHomLift (𝟙 W) α.hom.1 := α.hom.2
-  have hb := IsHomLift.fac' (Over.forget T) (𝟙 W) α.hom.1
+  have ha := α.hom.val.w
+  have hα : (Over.forget T).IsHomLift (𝟙 W) α.hom.val := α.hom.property
+  have hb := IsHomLift.fac' (Over.forget T) (𝟙 W) α.hom.val
   dsimp at ha hb
   rw [hb] at ha
   exact eqToHom_comp_hom_eq_of_mk rfl ha

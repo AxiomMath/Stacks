@@ -205,7 +205,7 @@ theorem hasProjectiveDimensionLE_restrictScalars_ringEquiv {R S : Type u} [CommR
       rw [← projective_iff_hasProjectiveDimensionLT_one] at hle ⊢
       exact (ModuleCat.restrictScalars.{u} (e : R →+* S)).projective_obj_of_projective hle
   | succ n ih =>
-      rcases ModuleCat.enoughProjectives.1 M with ⟨⟨P, f⟩⟩
+      rcases ModuleCat.enoughProjectives.presentation M with ⟨⟨P, f⟩⟩
       let T := ShortComplex.mk (kernel.ι f) f (kernel.condition f)
       have T_exact : T.ShortExact := { exact := ShortComplex.exact_kernel f }
       let TS := T.map (ModuleCat.restrictScalars.{u} (e : R →+* S))
@@ -486,7 +486,7 @@ theorem exists_hasProjectiveDimensionLE_stalk_of_perfect {Z Y : Scheme.{u}} (i :
   obtain ⟨_, ⟨W, hW, rfl⟩, hzW, -⟩ := Y.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (i.base z)) isOpen_univ
   obtain ⟨_, ⟨U, hU, rfl⟩, hzU, hUW⟩ := Z.isBasis_affineOpens.exists_subset_of_mem_open
-    hzW (i ⁻¹ᵁ W).2
+    hzW (i ⁻¹ᵁ W).is_open'
   let _ : Algebra Γ(Y, W) Γ(Z, U) := (i.appLE W U hUW).hom.toAlgebra
   let _ := Y.presheaf.algebra_section_stalk (⟨i.base z, hzW⟩ : W)
   let _ := Z.presheaf.algebra_section_stalk (⟨z, hzU⟩ : U)

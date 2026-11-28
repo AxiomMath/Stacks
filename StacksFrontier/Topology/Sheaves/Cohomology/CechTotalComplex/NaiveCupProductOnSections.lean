@@ -85,9 +85,6 @@ inside the type of `Stacks.Cech.SheafTensorPairing.sheafTensorPairing` carry the
 
 @[expose] public noncomputable section
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf TopCat.Presheaf.IsSheaf
-
 open AlgebraicGeometry CategoryTheory Opposite TopologicalSpace
 open scoped TensorProduct
 

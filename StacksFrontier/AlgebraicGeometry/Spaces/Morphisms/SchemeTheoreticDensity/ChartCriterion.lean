@@ -213,12 +213,12 @@ theorem isSchemeTheoreticallyDense_iff_exists_surjective_etale_chart
         (isOpenImmersion_siteOpenObject_ι B S hS V P)
     rw [isSchemeTheoreticallyDense_iff_forall_chart]
     intro C
-    obtain ⟨T, q, pfst, hpb⟩ := hφps.rep C.1.hom
+    obtain ⟨T, q, pfst, hpb⟩ := hφps.rep C.obj.hom
     obtain ⟨p, rfl⟩ := yoneda.map_surjective pfst
     have hbase := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
       (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))
-    have hpE₀ := MorphismProperty.of_relative_map (hbase.of_isPullback hpb.flip C.2)
+    have hpE₀ := MorphismProperty.of_relative_map (hbase.of_isPullback hpb.flip C.property)
     have hpE : Etale ((BigFppfOver.toScheme B S hS).map p) := hpE₀
     have hqE := hbase.of_isPullback hpb hφps
     have hqS := (MorphismProperty.relative_isStableUnderBaseChange
@@ -484,8 +484,8 @@ theorem isSchemeTheoreticallyDense_preimage_of_isFlat
               (isOpenImmersion_siteOpenObject_ι B S hS V P)))))
   rw [isSchemeTheoreticallyDense_iff_forall_chart]
   intro C
-  rw [← Subfunctor.preimage_comp U C.1.hom f]
-  obtain ⟨T, q, pfst, hpb⟩ := hφps.rep (C.1.hom ≫ f)
+  rw [← Subfunctor.preimage_comp U C.obj.hom f]
+  obtain ⟨T, q, pfst, hpb⟩ := hφps.rep (C.obj.hom ≫ f)
   obtain ⟨p, rfl⟩ := yoneda.map_surjective pfst
   have hbase := MorphismProperty.relative_isStableUnderBaseChange (F := yoneda)
     (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
@@ -495,7 +495,7 @@ theorem isSchemeTheoreticallyDense_preimage_of_isFlat
     (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS))).of_isPullback hpb hφsurj
   have ha' : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
-      (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ C.1.hom) := by
+      (BigFppfOver.toScheme B S hS)).presheaf (yoneda.map q ≫ C.obj.hom) := by
     have := etale_isStableUnderComposition.{u}
     have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS)).IsStableUnderComposition :=
@@ -503,13 +503,13 @@ theorem isSchemeTheoreticallyDense_preimage_of_isFlat
     have : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS)).presheaf.IsStableUnderComposition :=
       MorphismProperty.relative_isStableUnderComposition _
-    exact MorphismProperty.comp_mem _ (yoneda.map q) C.1.hom hqE C.2
-  have hcomm : yoneda.map p ≫ φ = (yoneda.map q ≫ C.1.hom) ≫ f :=
+    exact MorphismProperty.comp_mem _ (yoneda.map q) C.obj.hom hqE C.property
+  have hcomm : yoneda.map p ≫ φ = (yoneda.map q ≫ C.obj.hom) ≫ f :=
     hpb.w.trans (Category.assoc _ _ _).symm
   have hpFlat : Flat ((BigFppfOver.toScheme B S hS).map p) :=
-    hflat T V (yoneda.map q ≫ C.1.hom) φ p ha' hφps hcomm
+    hflat T V (yoneda.map q ≫ C.obj.hom) φ p ha' hφps hcomm
   have hpLFP : LocallyOfFinitePresentation ((BigFppfOver.toScheme B S hS).map p) :=
-    hlfp T V (yoneda.map q ≫ C.1.hom) φ p ha' hφps hcomm
+    hlfp T V (yoneda.map q ≫ C.obj.hom) φ p ha' hφps hcomm
   have := hpFlat
   have := hpLFP
   have hTdense := scheme_dense_preimage_flat_lfp ((BigFppfOver.toScheme B S hS).map p)

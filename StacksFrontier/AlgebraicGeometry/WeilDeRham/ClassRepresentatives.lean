@@ -66,8 +66,7 @@ open scoped Stacks.StandardDerivedModel
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.WeilDeRham
 
@@ -136,6 +135,7 @@ theorem singleObjXSelf_inv_comp_shiftIso_inv_f {C : Type*} [Category C] [Preaddi
       (HomologicalComplex.singleObjXSelf (ComplexShape.up ℤ) 0 M).inv := by
   simp [CochainComplex.singleFunctors, HomologicalComplex.singleObjXSelf,
     HomologicalComplex.singleObjXIsoOfEq, HomologicalComplex.XIsoOfEq]
+  rfl
 
 /-- The identification `𝒪[-n] ≅ (𝒪[0])[-n]` of `singleNatShiftIso`, without its first
 factor. -/

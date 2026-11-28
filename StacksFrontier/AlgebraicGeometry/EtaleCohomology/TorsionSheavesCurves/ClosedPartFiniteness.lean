@@ -45,6 +45,10 @@ the scheme, a section with vanishing germs vanishing on an étale covering.
   towards the middle term, with the finiteness input discharged.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -64,7 +68,7 @@ theorem finite_etaleStalk_of_isConstructibleSetSheaf (B : BigEtaleSite.{u}) (X :
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B X F) (t : GeometricPoint X.obj) :
     Finite (etaleStalk B X.obj X.property t F.obj) := by
-  obtain ⟨U, hU⟩ : ∃ U : X.obj.affineOpens, t.hom default ∈ (U.1 : Set X.obj) := by
+  obtain ⟨U, hU⟩ : ∃ U : X.obj.affineOpens, t.hom default ∈ (U.val : Set X.obj) := by
     have h : t.hom default ∈ (⊤ : X.obj.Opens) := trivial
     rw [← iSup_affineOpens_eq_top X.obj] at h
     exact TopologicalSpace.Opens.mem_iSup.mp h

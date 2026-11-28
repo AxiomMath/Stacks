@@ -107,8 +107,8 @@ private theorem mk_quotient_le_mul {R M : Type u} [Ring R] [AddCommGroup M] [Mod
   intro q
   let x₀ : M := Classical.choose (Submodule.mkQ_surjective N q)
   have hx₀ : Submodule.mkQ N x₀ = q := Classical.choose_spec (Submodule.mkQ_surjective N q)
-  let f : {x : M // Submodule.mkQ N x = q} → N := fun x => ⟨x.1 - x₀, by
-    have hh : Submodule.mkQ N (x.1 - x₀) = 0 := by simp [map_sub, x.2, hx₀]
+  let f : {x : M // Submodule.mkQ N x = q} → N := fun x => ⟨x.val - x₀, by
+    have hh : Submodule.mkQ N (x.val - x₀) = 0 := by simp [map_sub, x.property, hx₀]
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hh
     exact hh⟩
   have hf : Function.Injective f := by

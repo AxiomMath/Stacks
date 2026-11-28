@@ -266,7 +266,7 @@ private theorem isLocalHom_of_henselizationTower_square {R A : Type u} [CommRing
     (hψ : ψ.comp (algebraMap R T.strictHenselization) =
       (algebraMap A N.strictHenselization).comp s) :
     IsLocalHom ψ := by
-  apply ((IsLocalRing.local_hom_TFAE ψ).out 3 1).mp
+  apply ((IsLocalRing.local_hom_tfae ψ).out 3 1).mp
   calc (maximalIdeal T.strictHenselization).map ψ
       = ((maximalIdeal R).map (algebraMap R T.strictHenselization)).map ψ := by
         rw [IsHenselization.map_maximalIdeal (R := R) (L := K) (Rh := T.strictHenselization)]

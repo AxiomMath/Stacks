@@ -105,7 +105,7 @@ private theorem cycleAssociatedToClosedSubscheme_integralComponentAt_eq_single {
     (e : Y) (k : ℤ)
     (he : relativeDimension (fieldChowSituation F).dimensionFunction sY e = k) :
     (cycleAssociatedToClosedSubscheme (fieldChowSituation F) sY
-      (integralComponentAt e).subschemeι k).1 = Function.locallyFinsuppWithin.single e 1 := by
+      (integralComponentAt e).subschemeι k).val = Function.locallyFinsuppWithin.single e 1 := by
   have := isIntegral_integralComponentAt e
   have hgen := integralComponentAt_subschemeι_genericPoint e
   obtain rfl := Subsingleton.elim ‹DecidableEq Y› (Classical.decEq Y)
@@ -154,30 +154,30 @@ private theorem properPushforward_eq_sum_single {F : Type u} [Field F] {Y Z : Sc
     [DecidableEq Y] [DecidableEq Z] (sY : Y ⟶ Spec (.of F))
     [LocallyOfFiniteType sY] (sZ : Z ⟶ Spec (.of F)) [LocallyOfFiniteType sZ] (f : Y ⟶ Z)
     [IsProper f] (hf : f ≫ sZ = sY) (k : ℤ) (γ : CycleGroup (fieldChowSituation F) sY k)
-    (hfin : (Function.support γ.1).Finite) (g : Y → Z)
+    (hfin : (Function.support γ.val).Finite) (g : Y → Z)
     (hmem : ∀ q ∈ hfin.toFinset, Function.locallyFinsuppWithin.single q (1 : ℤ) ∈
       cyclesOfDimension (fieldChowSituation F) sY k)
     (hg : ∀ q (hq : q ∈ hfin.toFinset),
-      (properPushforward (fieldChowSituation F) sY sZ f hf k ⟨_, hmem q hq⟩).1 =
+      (properPushforward (fieldChowSituation F) sY sZ f hf k ⟨_, hmem q hq⟩).val =
         Function.locallyFinsuppWithin.single (g q) 1) :
-    (properPushforward (fieldChowSituation F) sY sZ f hf k γ).1 =
-      ∑ q ∈ hfin.toFinset, γ.1 q • Function.locallyFinsuppWithin.single (g q) 1 := by
-  have hsum : γ = ∑ q ∈ hfin.toFinset.attach, γ.1 q •
-      (⟨Function.locallyFinsuppWithin.single q 1, hmem q q.2⟩ :
+    (properPushforward (fieldChowSituation F) sY sZ f hf k γ).val =
+      ∑ q ∈ hfin.toFinset, γ.val q • Function.locallyFinsuppWithin.single (g q) 1 := by
+  have hsum : γ = ∑ q ∈ hfin.toFinset.attach, γ.val q •
+      (⟨Function.locallyFinsuppWithin.single q 1, hmem q q.property⟩ :
         CycleGroup (fieldChowSituation F) sY k) := by
     apply Subtype.ext
     rw [AddSubgroup.val_finsetSum]
     simp only [AddSubgroup.coe_zsmul]
     rw [Finset.sum_attach hfin.toFinset
-      (fun q => γ.1 q • Function.locallyFinsuppWithin.single q 1)]
+      (fun q => γ.val q • Function.locallyFinsuppWithin.single q 1)]
     exact AlgebraicCycle.eq_sum_zsmul_single hfin
-  refine (congrArg (fun c => (properPushforward (fieldChowSituation F) sY sZ f hf k c).1)
+  refine (congrArg (fun c => (properPushforward (fieldChowSituation F) sY sZ f hf k c).val)
     hsum).trans ?_
   rw [← properPushforwardHom_apply, map_sum, AddSubgroup.val_finsetSum,
     ← Finset.sum_attach hfin.toFinset
-      (fun q => γ.1 q • Function.locallyFinsuppWithin.single (g q) (1 : ℤ))]
+      (fun q => γ.val q • Function.locallyFinsuppWithin.single (g q) (1 : ℤ))]
   refine Finset.sum_congr rfl fun q _ => ?_
-  rw [map_zsmul, AddSubgroup.coe_zsmul, properPushforwardHom_apply, hg q q.2]
+  rw [map_zsmul, AddSubgroup.coe_zsmul, properPushforwardHom_apply, hg q q.property]
 
 open scoped Classical in
 /-- **The intersection with `X` of a subvariety `Z ⊆ P`, computed on `P × 𝐏¹`.** For a closed
@@ -207,7 +207,7 @@ theorem torFormula_single_eq_properPushforward_zeroSection (hP : IsRegular P)
           (Function.locallyFinsuppWithin.single ((zeroSection sP).base z) 1)
           (Function.locallyFinsuppWithin.single
             ((familyBaseChange sP ι).base (genericPoint (projectiveLineProduct (ι ≫ sP)))) 1),
-          torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩).1 := by
+          torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩).val := by
   let : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
   let : IsLocallyNoetherian (projectiveLineProduct sP) :=
     isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
@@ -291,11 +291,11 @@ theorem torFormula_single_eq_properPushforward_zeroSection (hP : IsRegular P)
   set α := cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP
     (integralComponentAt z).subschemeι (r : ℤ)
   set β := cycleAssociatedToClosedSubscheme (fieldChowSituation K) sP ι (d : ℤ)
-  have hα1 : α.1 = Function.locallyFinsuppWithin.single z 1 :=
+  have hα1 : α.val = Function.locallyFinsuppWithin.single z 1 :=
     cycleAssociatedToClosedSubscheme_integralComponentAt_eq_single sP z r hz
-  have hβ1 : β.1 = Function.locallyFinsuppWithin.single x 1 := by
+  have hβ1 : β.val = Function.locallyFinsuppWithin.single x 1 := by
     rw [cycleAssociatedToClosedSubscheme_eq_single _ _ _ _ hxd]
-  have hαβ : AlgebraicCycle.IntersectProperly α.1 β.1 := by
+  have hαβ : AlgebraicCycle.IntersectProperly α.val β.val := by
     rw [hα1, hβ1]
     have h := AlgebraicCycle.intersectProperly_single_genericPoint hprop
     have e1 : (⟨closure {z}, isIrreducible_singleton.closure, isClosed_closure⟩ :
@@ -304,10 +304,10 @@ theorem torFormula_single_eq_properPushforward_zeroSection (hP : IsRegular P)
         IrreducibleCloseds P).isIrreducible.genericPoint = x := genericPoint_closure_singleton x
     rwa [e1, e2] at h
   have hpα : (flatPullback (fieldChowSituation K) (pullback.fst sP L ≫ sP) sP (pullback.fst sP L)
-      rfl 1 hf (r : ℤ) α).1 = Function.locallyFinsuppWithin.single w 1 :=
+      rfl 1 hf (r : ℤ) α).val = Function.locallyFinsuppWithin.single w 1 :=
     flatPullback_primeCycle_eq_single sP z hf r hz
   have hpβ : (flatPullback (fieldChowSituation K) (pullback.fst sP L ≫ sP) sP (pullback.fst sP L)
-      rfl 1 hf (d : ℤ) β).1 = Function.locallyFinsuppWithin.single y 1 :=
+      rfl 1 hf (d : ℤ) β).val = Function.locallyFinsuppWithin.single y 1 :=
     flatPullback_cycleAssociatedToClosedSubscheme_eq_single sP ι hf d hxd
   have hZ := CycleFlatPullback.flatPullback_torFormulaCycleIntersectionProduct_eq K
     (pullback.fst sP L ≫ sP) sP hQ hP (pullback.fst sP L) rfl 1 p r d n hp he hrn α β hαβ
@@ -339,12 +339,13 @@ theorem torFormula_single_eq_properPushforward_zeroSection (hP : IsRegular P)
   rw [e1, e2, e3] at hswap
   have hi := torFormula_lineGenericPoint_zeroSection sP hQ z r hz hdQ
   have hiv := properPushforward_flatPullback_product_zeroSection sP hQ hf n
-    ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP (n : ℤ) α.1 β.1,
+    ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP (n : ℤ) α.val β.val,
       torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩
   have hprod : torFormulaCycleIntersectionProduct (fieldChowSituation K) (pullback.fst sP L ≫ sP)
       hQ n (flatPullback (fieldChowSituation K) (pullback.fst sP L ≫ sP) sP (pullback.fst sP L)
-        rfl 1 hf n ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP (n : ℤ) α.1 β.1,
-          torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩).1
+        rfl 1 hf n
+            ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP (n : ℤ) α.val β.val,
+          torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩).val
         (Function.locallyFinsuppWithin.single δ 1) =
       torFormulaCycleIntersectionProduct (fieldChowSituation K) (pullback.fst sP L ≫ sP) hQ n
         (Function.locallyFinsuppWithin.single ((zeroSection sP).base z) 1)
@@ -352,11 +353,11 @@ theorem torFormula_single_eq_properPushforward_zeroSection (hP : IsRegular P)
     rw [hZ.2, hpα, hpβ, ← hswap, hi]
   calc torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP n
         (Function.locallyFinsuppWithin.single z 1) (Function.locallyFinsuppWithin.single x 1)
-      = torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP (n : ℤ) α.1 β.1 := by
+      = torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP (n : ℤ) α.val β.val := by
         rw [hα1, hβ1]
     _ = _ := (congrArg Subtype.val hiv).symm
     _ = _ := congrArg (fun c => (properPushforward (fieldChowSituation K)
-        (pullback.fst sP L ≫ sP) sP (pullback.fst sP L) rfl n c).1) (Subtype.ext hprod)
+        (pullback.fst sP L ≫ sP) sP (pullback.fst sP L) rfl n c).val) (Subtype.ext hprod)
 
 
 open scoped Classical in
@@ -368,11 +369,11 @@ theorem torFormula_properPushforward_eq_properPushforward_zeroSection (hP : IsRe
     (hp : topologicalKrullDim P = (p : WithBot ℕ∞)) (hrn : r + d = p + n)
     (γ : CycleGroup (fieldChowSituation K)
       (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) (r : ℤ))
-    (hγ : ∀ q, γ.1 q ≠ 0 → q ∈ Set.range (zeroSection sP).base)
+    (hγ : ∀ q, γ.val q ≠ 0 → q ∈ Set.range (zeroSection sP).base)
     (hγX : AlgebraicCycle.IntersectProperly
       (properPushforward (fieldChowSituation K)
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
-        (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl r γ).1
+        (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl r γ).val
       (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) 1)) :
     letI : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
     letI : IsLocallyNoetherian (projectiveLineProduct sP) :=
@@ -380,24 +381,24 @@ theorem torFormula_properPushforward_eq_properPushforward_zeroSection (hP : IsRe
     torFormulaCycleIntersectionProduct (fieldChowSituation K) sP hP n
         (properPushforward (fieldChowSituation K)
           (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
-          (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl r γ).1
+          (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl r γ).val
         (Function.locallyFinsuppWithin.single (ι.base (genericPoint X)) 1) =
       (properPushforward (fieldChowSituation K)
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
         (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl n
         ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K)
           (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
-          (isRegular_projectiveLineProduct sP hP) n γ.1
+          (isRegular_projectiveLineProduct sP hP) n γ.val
           (Function.locallyFinsuppWithin.single
             ((familyBaseChange sP ι).base (genericPoint (projectiveLineProduct (ι ≫ sP)))) 1),
-          torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩).1 := by
+          torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩).val := by
   let : IsLocallyNoetherian P := isLocallyNoetherian_of_isRegular hP
   let : IsLocallyNoetherian (projectiveLineProduct sP) :=
     isLocallyNoetherian_of_isRegular (isRegular_projectiveLineProduct sP hP)
   have : CompactSpace P := QuasiCompact.compactSpace_of_compactSpace sP
   have : CompactSpace (projectiveLineProduct sP) := QuasiCompact.compactSpace_of_compactSpace
     (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
-  have hfin := finite_support_of_compactSpace γ.1
+  have hfin := finite_support_of_compactSpace γ.val
   have hsec : ∀ q ∈ hfin.toFinset,
       (zeroSection sP).base
         ((pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))).base q) = q := by
@@ -411,7 +412,8 @@ theorem torFormula_properPushforward_eq_properPushforward_zeroSection (hP : IsRe
       relativeDimension (fieldChowSituation K).dimensionFunction sP
         ((pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))).base q) = r := by
     intro q hq
-    have h := (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation K) _ r γ.1).1 γ.2 q
+    have h := (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation K) _ r
+        γ.val).1 γ.property q
       (hfin.mem_toFinset.1 hq)
     have h' := relativeDimension_zeroSection sP
       ((pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))).base q)
@@ -442,9 +444,9 @@ theorem torFormula_properPushforward_eq_properPushforward_zeroSection (hP : IsRe
     rw [← hsec q hq, ← hsec q' hq', h]
   have hcoef : ∀ q ∈ hfin.toFinset, (properPushforward (fieldChowSituation K)
       (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP) sP
-      (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl r γ).1
+      (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))) rfl r γ).val
       ((pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K))).base q) =
-        γ.1 q := by
+        γ.val q := by
     intro q hq
     rw [hpush, Function.locallyFinsuppWithin.coe_sum, Finset.sum_apply,
       Finset.sum_eq_single q]
@@ -523,7 +525,7 @@ theorem properPushforward_single_of_isClosedImmersion {Y Z : Scheme.{u}}
     (e : Y) (he : relativeDimension (fieldChowSituation K).dimensionFunction sY e = k)
     (hmem : Function.locallyFinsuppWithin.single e (1 : ℤ) ∈
       cyclesOfDimension (fieldChowSituation K) sY k) :
-    (properPushforward (fieldChowSituation K) sY sZ i hi k ⟨_, hmem⟩).1 =
+    (properPushforward (fieldChowSituation K) sY sZ i hi k ⟨_, hmem⟩).val =
       Function.locallyFinsuppWithin.single (i.base e) 1 := by
   have := isIntegral_integralComponentAt e
   have hgen := integralComponentAt_subschemeι_genericPoint e
@@ -545,9 +547,9 @@ theorem properPushforward_properPushforward_product_zeroSection (hX : IsRegular 
     (β : CycleGroup (fieldChowSituation K)
       (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ ι ≫ sP)
       (k + 1))
-    (hβ1 : ∀ e, β.1 e ≠ 0 → ¬ Set.range (integralComponentAt e).subschemeι.base ⊆
+    (hβ1 : ∀ e, β.val e ≠ 0 → ¬ Set.range (integralComponentAt e).subschemeι.base ⊆
       Set.range (zeroSection (ι ≫ sP)).base)
-    (hβ2 : ∀ e, β.1 e ≠ 0 → ¬ Set.range
+    (hβ2 : ∀ e, β.val e ≠ 0 → ¬ Set.range
       (integralComponentAt ((familyBaseChange sP ι).base e)).subschemeι.base ⊆
         Set.range (zeroSection sP).base) :
     letI : IsLocallyNoetherian (projectiveLineProduct sP) :=
@@ -562,7 +564,7 @@ theorem properPushforward_properPushforward_product_zeroSection (hX : IsRegular 
           ⟨torFormulaCycleIntersectionProduct (fieldChowSituation K)
               (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫
                 ι ≫ sP)
-              (isRegular_projectiveLineProduct (ι ≫ sP) hX) k β.1
+              (isRegular_projectiveLineProduct (ι ≫ sP) hX) k β.val
               (Function.locallyFinsuppWithin.single
                 ((zeroSection (ι ≫ sP)).base (genericPoint X)) 1),
             torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩) =
@@ -574,7 +576,7 @@ theorem properPushforward_properPushforward_product_zeroSection (hX : IsRegular 
             (isRegular_projectiveLineProduct sP hP) k
             (properPushforward (fieldChowSituation K) _
               (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)
-              (familyBaseChange sP ι) (familyBaseChange_comp_structure K sP ι) _ β).1
+              (familyBaseChange sP ι) (familyBaseChange_comp_structure K sP ι) _ β).val
             (Function.locallyFinsuppWithin.single ((zeroSection sP).base (genericPoint P)) 1),
           torFormulaCycleIntersectionProduct_mem_cyclesOfDimension _ _ _ _ _ _⟩ := by
   let : IsLocallyNoetherian (projectiveLineProduct sP) :=
@@ -586,11 +588,11 @@ theorem properPushforward_properPushforward_product_zeroSection (hX : IsRegular 
   have : CompactSpace (projectiveLineProduct (ι ≫ sP)) :=
     QuasiCompact.compactSpace_of_compactSpace
       (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ ι ≫ sP)
-  have hfin := finite_support_of_compactSpace β.1
+  have hfin := finite_support_of_compactSpace β.val
   have hdim : ∀ e ∈ hfin.toFinset, relativeDimension (fieldChowSituation K).dimensionFunction
       (pullback.fst (ι ≫ sP) (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ ι ≫ sP) e =
         k + 1 := fun e he =>
-    (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation K) _ _ β.1).1 β.2 e
+    (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation K) _ _ β.val).1 β.property e
       (hfin.mem_toFinset.1 he)
   have hdimj : ∀ e ∈ hfin.toFinset, relativeDimension (fieldChowSituation K).dimensionFunction
       (pullback.fst sP (relativeProjectiveLine (Spec (.of K)) ↘ Spec (.of K)) ≫ sP)

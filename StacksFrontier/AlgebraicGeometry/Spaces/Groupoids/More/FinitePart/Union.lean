@@ -117,10 +117,10 @@ theorem isEmpty_of_homOfLe_app_eq_of_disjoint
   refine ⟨fun t => ?_⟩
   obtain ⟨w, -⟩ := surjective_pointsToScheme B S hS A t
   have h1 : pointsMap B S hS (yoneda.obj A) (yonedaEquiv.symm (x : F.obj (op A))) w ∈ D₁ :=
-    x.2 ⟨w, rfl⟩
+    x.property ⟨w, rfl⟩
   have h2 : pointsMap B S hS (yoneda.obj A) (yonedaEquiv.symm (x : F.obj (op A))) w ∈ D₂ := by
     rw [hval]
-    exact z.2 ⟨w, rfl⟩
+    exact z.property ⟨w, rfl⟩
   exact Set.disjoint_left.1 hdisj h1 h2
 
 /-- The restriction of a section to an open subobject on which its points all lie in a given
@@ -207,7 +207,7 @@ theorem isFinite_ι_openSubspaceOfPoints_union_of_disjoint
             (openSubspaceOfPoints B S hS F (D true ∪ D false)).toFunctor.map (p i).op y) := by
     intro A y
     have hyW : Set.range (pointsMap B S hS (yoneda.obj A)
-        (yonedaEquiv.symm (y : F.obj (op A)))) ⊆ D true ∪ D false := y.2
+        (yonedaEquiv.symm (y : F.obj (op A)))) ⊆ D true ∪ D false := y.property
     choose Vs hVsopen hVsmem using fun b =>
       (isOpen_pointTopology_iff B S hS (D b)).mp (hDopen b) A
         (yonedaEquiv.symm (y : F.obj (op A)))

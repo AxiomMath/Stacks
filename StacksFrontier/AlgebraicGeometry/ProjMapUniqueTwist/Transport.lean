@@ -64,9 +64,8 @@ variable {A B : Type u} {σ : Type w} {τ : Type w'}
   [SetLike τ B] [AddSubgroupClass τ B]
   (𝒜 : ℕ → σ) (ℬ : ℕ → τ) [GradedRing 𝒜] [GradedRing ℬ]
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 /-- The type of families of comparison maps `r^*𝒪_{Proj 𝒜}(n) ⟶ 𝒪_{Proj ℬ}(n)|_{U(ψ)}` on all
 twists, for the canonical morphism `r : U(ψ) ⟶ Proj 𝒜`. -/
@@ -243,9 +242,9 @@ public theorem adjointFamily_mul_val (tw : TwistFamily 𝒜 ℬ ψ)
     (s : (twistingSheaf 𝒜 n).val.obj (op U)) (t : (twistingSheaf 𝒜 m).val.obj (op U))
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ (mapHom 𝒜 ℬ ψ ⁻¹ᵁ U))) :
     (Hom.app (adjointFamily 𝒜 ℬ ψ tw (n + m)).val (op U)
-        (absoluteTwistProduct 𝒜 n m U s t)).1 z =
-      (Hom.app (adjointFamily 𝒜 ℬ ψ tw n).val (op U) s).1 z *
-        (Hom.app (adjointFamily 𝒜 ℬ ψ tw m).val (op U) t).1 z :=
+        (absoluteTwistProduct 𝒜 n m U s t)).val z =
+      (Hom.app (adjointFamily 𝒜 ℬ ψ tw n).val (op U) s).val z *
+        (Hom.app (adjointFamily 𝒜 ℬ ψ tw m).val (op U) t).val z :=
   (Stacks.AlgebraicGeometry.TwistRigidity.twist_val_congr ℬ
       (adjointFamily_absoluteTwistProduct tw hmul n m U s t) z).trans
     (Stacks.AlgebraicGeometry.TwistRigidity.absoluteTwistProduct_apply ℬ n m
@@ -264,18 +263,18 @@ public theorem adjointFamily_degreeSection (tw : TwistFamily 𝒜 ℬ ψ)
           (twistingSheaf 𝒜 (k : ℤ))).val.app (op ⊤) (degreeSection 𝒜 k a)) =
       ((Scheme.Modules.pullbackPushforwardAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
         (twistingSheaf ℬ (k : ℤ))).val.app (op ⊤)
-          (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.2⟩))
+          (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩))
     (k : ℕ) (a : 𝒜 k) :
     Hom.app (adjointFamily 𝒜 ℬ ψ tw (k : ℤ)).val (op ⊤) (degreeSection 𝒜 k a) =
       Hom.app ((Scheme.Modules.restrictAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
           (twistingSheaf ℬ (k : ℤ))).val (op ⊤)
-        (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.2⟩) := by
+        (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩) := by
   refine restrictFunctorIsoPullback_hom_app_injective (mapDomain 𝒜 ℬ ψ).ι
     (twistingSheaf ℬ (k : ℤ)) (mapHom 𝒜 ℬ ψ ⁻¹ᵁ ⊤) ?_
   refine Eq.trans (adjointFamily_pullbackUnit tw (k : ℤ) ⊤ (degreeSection 𝒜 k a)).symm ?_
   refine Eq.trans (hdegree k a) ?_
   exact hom_app_congr (restrictUnit_comp_map_restrictFunctorIsoPullback (mapDomain 𝒜 ℬ ψ).ι
-    (twistingSheaf ℬ (k : ℤ))).symm ⊤ (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.2⟩)
+    (twistingSheaf ℬ (k : ℤ))).symm ⊤ (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩)
 
 /-- **Condition (1), pointwise.** Under the hypothesis `hdegree`, the adjoint transpose carries
 the global section attached to a homogeneous `a` of degree `k` to the family whose value at every
@@ -287,15 +286,15 @@ public theorem adjointFamily_degreeSection_val (tw : TwistFamily 𝒜 ℬ ψ)
           (twistingSheaf 𝒜 (k : ℤ))).val.app (op ⊤) (degreeSection 𝒜 k a)) =
       ((Scheme.Modules.pullbackPushforwardAdjunction (mapDomain 𝒜 ℬ ψ).ι).unit.app
         (twistingSheaf ℬ (k : ℤ))).val.app (op ⊤)
-          (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.2⟩))
+          (degreeSection ℬ k ⟨ψ a, ψ.map_mem a.property⟩))
     (k : ℕ) (a : 𝒜 k)
     (z : ↑((mapDomain 𝒜 ℬ ψ).ι ''ᵁ
       (mapHom 𝒜 ℬ ψ ⁻¹ᵁ (⊤ : (AlgebraicGeometry.Proj 𝒜).Opens)))) :
-    (Hom.app (adjointFamily 𝒜 ℬ ψ tw (k : ℤ)).val (op ⊤) (degreeSection 𝒜 k a)).1 z =
+    (Hom.app (adjointFamily 𝒜 ℬ ψ tw (k : ℤ)).val (op ⊤) (degreeSection 𝒜 k a)).val z =
       LocalizedModule.mk ((ψ a : B)) 1 :=
   (Stacks.AlgebraicGeometry.TwistRigidity.twist_val_congr ℬ
       (adjointFamily_degreeSection tw hdegree k a) z).trans
-    (restrictUnit_degreeSection_val 𝒜 ℬ ψ k ⟨ψ a, ψ.map_mem a.2⟩ z)
+    (restrictUnit_degreeSection_val 𝒜 ℬ ψ k ⟨ψ a, ψ.map_mem a.property⟩ z)
 
 end Stacks.AlgebraicGeometry.ProjMapUniqueTwist
 

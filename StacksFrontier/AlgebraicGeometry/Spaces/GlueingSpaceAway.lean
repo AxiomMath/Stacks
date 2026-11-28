@@ -68,8 +68,8 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 section Chart
 
 variable {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (hf : IsIntegralHom B S hS f.hom)
-  {Ky : BigFppfOver B S hS} {y : yoneda.obj Ky ⟶ Y.1} (hy : IsClosedImmersion B S hS y)
-  (c : EtaleChartRelation B S hS Y.1)
+  {Ky : BigFppfOver B S hS} {y : yoneda.obj Ky ⟶ Y.obj} (hy : IsClosedImmersion B S hS y)
+  (c : EtaleChartRelation B S hS Y.obj)
 
 /-! ### The complement of the chart-level fibre -/
 
@@ -396,8 +396,8 @@ theorem etale_glueingAwayChart :
 /-- **The restriction of `X ⟶ X'` to the complement of the fibre.**  This is the morphism of
 clause (2) of [Stacks Project, Tag 0EDM]: `X ∖ X_y ⟶ X' ∖ X'_y`. -/
 abbrev glueingSpaceRestrict :
-    (openSubspaceOfPoints B S hS X.1
-        (pointsMap B S hS X.1 (glueingSpaceFromSource B S hS f hf hy c) ⁻¹'
+    (openSubspaceOfPoints B S hS X.obj
+        (pointsMap B S hS X.obj (glueingSpaceFromSource B S hS f hf hy c) ⁻¹'
           (glueingSpaceFibre B S hS f hf hy c)ᶜ)).toFunctor ⟶
       (glueingSpaceAway B S hS f hf hy c).toFunctor :=
   openComplementRestriction B S hS (glueingSpaceFromSource B S hS f hf hy c)
@@ -420,8 +420,8 @@ theorem glueingAwaySourceHom_comp_fromSource :
 theorem range_le_glueingSpaceSourceAway :
     Subfunctor.range (yoneda.map (glueingAwaySourceHom B S hS f hf hy c) ≫
         glueingSourceChart B S hS f hf c) ≤
-      openSubspaceOfPoints B S hS X.1
-        (pointsMap B S hS X.1 (glueingSpaceFromSource B S hS f hf hy c) ⁻¹'
+      openSubspaceOfPoints B S hS X.obj
+        (pointsMap B S hS X.obj (glueingSpaceFromSource B S hS f hf hy c) ⁻¹'
           (glueingSpaceFibre B S hS f hf hy c)ᶜ) := by
   rw [range_le_openSubspaceOfPoints_iff]
   rintro p ⟨α, rfl⟩
@@ -434,8 +434,8 @@ theorem range_le_glueingSpaceSourceAway :
 `X`. -/
 def glueingAwaySourceLift :
     yoneda.obj (glueingAwaySource B S hS f hf hy c) ⟶
-      (openSubspaceOfPoints B S hS X.1
-        (pointsMap B S hS X.1 (glueingSpaceFromSource B S hS f hf hy c) ⁻¹'
+      (openSubspaceOfPoints B S hS X.obj
+        (pointsMap B S hS X.obj (glueingSpaceFromSource B S hS f hf hy c) ⁻¹'
           (glueingSpaceFibre B S hS f hf hy c)ᶜ)).toFunctor :=
   Subfunctor.lift _ (range_le_glueingSpaceSourceAway B S hS f hf hy c)
 
@@ -457,8 +457,8 @@ theorem isPullback_glueingSpaceRestrict :
 
 /-- The complement of the fibre in `X` is an open subspace. -/
 theorem isOpenSubspace_glueingSpaceSourceAway :
-    IsOpenSubspace B S hS (openSubspaceOfPoints B S hS X.1
-      (pointsMap B S hS X.1 (glueingSpaceFromSource B S hS f hf hy c) ⁻¹'
+    IsOpenSubspace B S hS (openSubspaceOfPoints B S hS X.obj
+      (pointsMap B S hS X.obj (glueingSpaceFromSource B S hS f hf hy c) ⁻¹'
         (glueingSpaceFibre B S hS f hf hy c)ᶜ)) :=
   isOpenSubspace_openSubspaceOfPoints B S hS X.property _
     (((continuous_pointsMap B S hS (glueingSpaceFromSource B S hS f hf hy c)).isOpen_preimage _
@@ -544,20 +544,20 @@ Noetherianity of the chosen chart by Stacks 03E8. -/
 theorem exists_glueingSpace_factorization {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
     (hf : IsIntegralHom B S hS f.hom) {k : Type u} [Field k]
     (hk : B.Contains (Spec (CommRingCat.of k))) (σ : Spec (CommRingCat.of k) ⟶ S)
-    (y : yoneda.obj (BigFppfOver.mk B S hS hk σ) ⟶ Y.1) (hy : IsClosedImmersion B S hS y) :
+    (y : yoneda.obj (BigFppfOver.mk B S hS hk σ) ⟶ Y.obj) (hy : IsClosedImmersion B S hS y) :
     ∃ (X' : AlgebraicSpaces B S hS) (g : X ⟶ X') (h : X' ⟶ Y),
       g ≫ h = f ∧
       IsIntegralHom B S hS h.hom ∧
       IsIso (openComplementRestriction B S hS g.hom
-        (pointsMap B S hS X'.1 h.hom ⁻¹'
+        (pointsMap B S hS X'.obj h.hom ⁻¹'
           Set.range (pointsMap B S hS (yoneda.obj (BigFppfOver.mk B S hS hk σ)) y))) ∧
-      (∃ (x' : yoneda.obj (BigFppfOver.mk B S hS hk σ) ⟶ X'.1) (p : points B S hS X'.1),
+      (∃ (x' : yoneda.obj (BigFppfOver.mk B S hS hk σ) ⟶ X'.obj) (p : points B S hS X'.obj),
         IsClosedImmersion B S hS x' ∧ x' ≫ h.hom = y ∧
-        pointsMap B S hS X'.1 h.hom ⁻¹'
+        pointsMap B S hS X'.obj h.hom ⁻¹'
             Set.range (pointsMap B S hS (yoneda.obj (BigFppfOver.mk B S hS hk σ)) y) = {p} ∧
         Set.range (pointsMap B S hS (yoneda.obj (BigFppfOver.mk B S hS hk σ)) x') = {p}) ∧
       (IsFinite B S hS f.hom →
-        HasEtaleLocalProperty B S hS Y.1
+        HasEtaleLocalProperty B S hS Y.obj
           (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T) →
         IsFinite B S hS h.hom) := by
   let : HasSheafify (BigFppfOver.topology B S hS) (Type u) := BigFppfOver.hasSheafify_type B S hS
@@ -595,7 +595,7 @@ theorem exists_glueingSpace_factorization {X Y : AlgebraicSpaces B S hS} (f : X 
   · intro hfin hnoeth
     have : _root_.AlgebraicGeometry.IsLocallyNoetherian
         ((BigFppfOver.toScheme B S hS).obj c.U) :=
-      (exists_atlas_iff_forall_etale B S hS Y.1
+      (exists_atlas_iff_forall_etale B S hS Y.obj
         (fun T : Scheme.{u} ↦ _root_.AlgebraicGeometry.IsLocallyNoetherian T)
         Y.property).mp hnoeth c.U c.u c.etale_u
     exact isFinite_glueingSpaceToBase B S hS f hf hy c hfin

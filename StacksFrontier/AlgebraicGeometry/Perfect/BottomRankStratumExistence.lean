@@ -93,7 +93,7 @@ def stratumHom : yoneda.obj (c.stratum r).left ⟶ (universallyFreeBottomSheaf E
 
 /-- The morphism `stratumHom` sends `z` to the composite of `z` with the stratum and the chart. -/
 theorem stratumHom_app_val {V : Scheme.{u}ᵒᵖ} (z : V.unop ⟶ (c.stratum r).left) :
-    ((c.stratumHom r).app V z).1 = z ≫ (c.stratum r).hom ≫ c.ι := rfl
+    ((c.stratumHom r).app V z).val = z ≫ (c.stratum r).hom ≫ c.ι := rfl
 
 /-- The structural morphism of the stratum of a chart composed with the chart is a
 monomorphism. -/
@@ -105,7 +105,8 @@ instance : Mono ((c.stratum r).hom ≫ c.ι) := by
 private theorem exists_comp_chart_eq {T : Scheme.{u}} (t : T ⟶ X) :
     ∃ s : (t ⁻¹ᵁ c.ι.opensRange).toScheme ⟶ Spec c.R,
       s ≫ c.ι = (t ⁻¹ᵁ c.ι.opensRange).ι ≫ t :=
-  ⟨IsOpenImmersion.lift c.ι _ (by rintro _ ⟨x, rfl⟩; exact x.2), IsOpenImmersion.lift_fac _ _ _⟩
+  ⟨IsOpenImmersion.lift c.ι _ (by rintro _ ⟨x, rfl⟩; exact x.property),
+      IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- A morphism universally of bottom rank, restricted to the preimage of a chart, factors through
 the stratum of the chart. -/
@@ -123,9 +124,9 @@ morphism into it lands in the chart, and there it factors uniquely through the s
 theorem isOpenImmersion_presheaf_stratumHom :
     IsOpenImmersion.presheaf (c.stratumHom r) := by
   refine MorphismProperty.relative.of_exists fun T g => ?_
-  set t := (yonedaEquiv g).1
-  have ht : IsUniversallyFreeBottom E a r t := (yonedaEquiv g).2
-  have hg (V : Scheme.{u}ᵒᵖ) (w : V.unop ⟶ T) : (g.app V w).1 = w ≫ t := by
+  set t := (yonedaEquiv g).val
+  have ht : IsUniversallyFreeBottom E a r t := (yonedaEquiv g).property
+  have hg (V : Scheme.{u}ᵒᵖ) (w : V.unop ⟶ T) : (g.app V w).val = w ≫ t := by
     have h := NatTrans.naturality_apply g w.op (𝟙 T)
     rw [show (yoneda.obj T).map w.op (𝟙 T) = w from Category.comp_id w] at h
     rw [h]
@@ -138,7 +139,7 @@ theorem isOpenImmersion_presheaf_stratumHom :
   refine ⟨?_, ?_, ?_⟩
   · ext s
     apply Subtype.ext
-    change ((c.stratumHom r).app V (s ≫ u)).1 = (g.app V (s ≫ U.ι)).1
+    change ((c.stratumHom r).app V (s ≫ u)).val = (g.app V (s ≫ U.ι)).val
     rw [stratumHom_app_val, hg, Category.assoc, huj, Category.assoc]
   · rintro s₁ s₂ ⟨-, h₂⟩
     exact (cancel_mono U.ι).1 h₂
@@ -197,8 +198,8 @@ instance isLocallySurjective_sigmaDesc_stratumHom :
     Presheaf.IsLocallySurjective Scheme.zariskiTopology
       (Sigma.desc fun x : X => (chartAt hE b htor x).stratumHom r) where
   imageSieve_mem {T} s := by
-    set t := s.1
-    have ht : IsUniversallyFreeBottom E a r t := s.2
+    set t := s.val
+    have ht : IsUniversallyFreeBottom E a r t := s.property
     let c := fun y : T => chartAt hE b htor (t.base y)
     let 𝒰 : T.OpenCover := Scheme.Cover.mkOfCovers T
       (fun y => (t ⁻¹ᵁ (c y).ι.opensRange).toScheme) (fun y => (t ⁻¹ᵁ (c y).ι.opensRange).ι)
@@ -226,8 +227,8 @@ theorem exists_mono_factorsThrough_iff
     (fun x : X => (chartAt hE b htor x).isOpenImmersion_presheaf_stratumHom r)
   set Z := (Scheme.LocalRepresentability.glueData
     (fun x : X => (chartAt hE b htor x).isOpenImmersion_presheaf_stratumHom r)).glued
-  set j : Z ⟶ X := (rep.homEquiv (𝟙 Z)).1
-  have hrep {Y : Scheme.{u}} (g : Y ⟶ Z) : (rep.homEquiv g).1 = g ≫ j := by
+  set j : Z ⟶ X := (rep.homEquiv (𝟙 Z)).val
+  have hrep {Y : Scheme.{u}} (g : Y ⟶ Z) : (rep.homEquiv g).val = g ≫ j := by
     have := rep.homEquiv_comp g (𝟙 Z)
     rw [Category.comp_id] at this
     rw [this]
@@ -236,7 +237,7 @@ theorem exists_mono_factorsThrough_iff
     fun Y f => ⟨?_, fun hf => ?_⟩⟩
   · rintro ⟨g, rfl⟩
     rw [← hrep]
-    exact (rep.homEquiv g).2
+    exact (rep.homEquiv g).property
   · let σ : (universallyFreeBottomSheaf E a r).obj.obj (op Y) := ⟨f, hf⟩
     refine ⟨rep.homEquiv.symm σ, ?_⟩
     rw [← hrep]

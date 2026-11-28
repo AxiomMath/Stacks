@@ -59,7 +59,7 @@ private lemma eq_of_specializes_genericPoint
     {T : Type*} [TopologicalSpace T] [T0Space T] [QuasiSober T]
     {x x' : T} (hx : x ∈ genericPoints T) (h : Specializes x' x) : x' = x :=
   (h.antisymm (specializes_iff_closure_subset.mpr
-    ((genericPoints.component ⟨x, hx⟩).2.2 isIrreducible_singleton.closure
+    ((genericPoints.component ⟨x, hx⟩).property.2 isIrreducible_singleton.closure
       (specializes_iff_closure_subset.mp h)))).eq
 
 private lemma quasiFiniteAt_of_genericPoint_of_isAlgebraic
@@ -130,7 +130,7 @@ private lemma quasiFiniteAt_of_genericPoint_of_isLocallyNoetherian_dense
   have : IsLocallyNoetherian Y := hY
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   exact (mem_quasiFiniteLocus_iff f η).mp
-    (scheme_genericPoints_mem_dense_open X (quasiFiniteLocus f).2
+    (scheme_genericPoints_mem_dense_open X (quasiFiniteLocus f).is_open'
       (hD.mono fun x hx => (mem_quasiFiniteLocus_iff f x).mpr hx) hη)
 
 /-- The scheme-theoretic fibre of a morphism locally of finite type is locally

@@ -74,9 +74,6 @@ open AlgebraicGeometry CategoryTheory
 open AlgebraicGeometry.ProjectiveSpectrum.Proj
 
 attribute [local instance] MvPolynomial.gradedAlgebra
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 namespace Stacks.ProjectiveLine
 
@@ -292,7 +289,7 @@ theorem dvd_of_complementTwistClass_natCast_eq_zero {d m : ℕ} {f : MvPolynomia
     have hhne : hh ≠ 0 := by
       rintro rfl
       exact mul_ne_zero (pow_ne_zero m
-        (MvPolynomial.X_prime (R := k) (i := (0 : Fin 2))).irreducible.ne_zero)
+        (MvPolynomial.prime_X (R := k) (i := (0 : Fin 2))).irreducible.ne_zero)
         (pow_ne_zero N0 hirr.ne_zero) (zero_dvd_iff.mp hN0)
     have hhhom : hh.IsHomogeneous (n * d + m) := by
       rwa [show (((n * d : ℕ) : ℤ) + (m : ℤ)) = ((n * d + m : ℕ) : ℤ) by push_cast; ring,

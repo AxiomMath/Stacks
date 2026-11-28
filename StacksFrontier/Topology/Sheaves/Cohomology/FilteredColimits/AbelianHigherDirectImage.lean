@@ -126,9 +126,9 @@ theorem preservesColimit_higherDirectImage_of_isBasis
   obtain ⟨Us, hUs, hV⟩ := Opens.isBasis_iff_cover.mp h V
   let E : PreZeroHypercover V :=
     { I₀ := Us
-      X i := i.1
-      f i := homOfLE (by rw [hV]; exact le_sSup i.2) }
-  refine ⟨E, ?_, fun i => hUs i.2⟩
+      X i := i.val
+      f i := homOfLE (by rw [hV]; exact le_sSup i.property) }
+  refine ⟨E, ?_, fun i => hUs i.property⟩
   intro x hx
   rw [hV, sSup_eq_iSup' Us, Opens.mem_iSup] at hx
   obtain ⟨i, hxi⟩ := hx

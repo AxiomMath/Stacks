@@ -256,8 +256,7 @@ theorem derivedUnitSection_naturality (c : derivedObject A ⟶ derivedObject A) 
 
 section
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-- `A ⊗^L 𝒪_X ⟶ A ⊗^L A ⟶ A`, unfolded: the unit in the right factor, the canonical map to the
 ordinary total tensor complex, and the multiplication of complexes. -/

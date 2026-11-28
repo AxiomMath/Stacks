@@ -101,7 +101,7 @@ theorem preimage_ι_eq_puncturedOpen {S : Scheme.{u}} (W : S.Opens) {t : S} (V :
   refine TopologicalSpace.Opens.ext (Set.ext fun x ↦ ?_)
   change W.ι x ∈ (V : Set S) ↔ x ∈ ({p} : Set W.toScheme)ᶜ
   rw [hV]
-  refine ⟨fun hx hxe ↦ hx.2 ?_, fun hx ↦ ⟨x.2, fun hxe ↦ hx ?_⟩⟩
+  refine ⟨fun hx hxe ↦ hx.2 ?_, fun hx ↦ ⟨x.property, fun hxe ↦ hx ?_⟩⟩
   · rw [Set.mem_singleton_iff] at hxe
     rw [hxe]
     exact hp

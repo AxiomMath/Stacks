@@ -70,7 +70,7 @@ theorem isOpen_setOf_syntomicAt {X S : Scheme.{u}} (f : X ⟶ S) :
   rw [isOpen_iff_forall_mem_open]
   intro x hx
   obtain ⟨U, hxU, V, hUV, hsyn⟩ := (syntomicAt_iff f x).mp hx
-  exact ⟨U.1, fun z hz ↦ (syntomicAt_iff f z).mpr ⟨U, hz, V, hUV, hsyn⟩, U.1.isOpen, hxU⟩
+  exact ⟨U.val, fun z hz ↦ (syntomicAt_iff f z).mpr ⟨U, hz, V, hUV, hsyn⟩, U.val.isOpen, hxU⟩
 
 variable (d : ℕ) [NeZero d]
 

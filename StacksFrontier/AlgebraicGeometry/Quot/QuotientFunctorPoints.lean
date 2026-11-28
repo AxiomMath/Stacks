@@ -115,6 +115,10 @@ syntactically — equal structure morphisms.
 * [Stacks Project, Tag 060V](https://stacks.math.columbia.edu/tag/060V)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -125,8 +129,6 @@ universe u
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site over `S` is slow
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_QuotientFunctorPoints :
@@ -151,16 +153,12 @@ situation against `h`. -/
 def spaceBaseChange {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y) : AlgebraicSpaces B S hS :=
   AlgebraicSpaces.fiberProduct B S hS D.f h
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullback D.f.hom h.hom` on presheaves over the big fppf site is slow
 /-- The projection `X_T ⟶ X` of the base change along a morphism out of an algebraic space, along
 which the module of the situation is pulled back. -/
 def spaceBaseToSource {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y) :
     D.spaceBaseChange h ⟶ D.X :=
   ObjectProperty.homMk (pullback.fst D.f.hom h.hom)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullback D.f.hom h.hom` on presheaves over the big fppf site is slow
 /-- The projection `X_T ⟶ T` of the base change along a morphism out of an algebraic space, over
 which the quotients are required to be flat. -/
 def spaceBaseToSpace {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y) : D.spaceBaseChange h ⟶ T :=
@@ -174,7 +172,7 @@ theorem isPullback_spaceBaseChange {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y) 
 /-- The module `F_T` on the base change along a morphism out of an algebraic space: the pullback
 of the module of the situation along the projection `X_T ⟶ X`. -/
 abbrev spaceBaseModule {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y) :
-    Modules.{u, u} B S hS (D.spaceBaseChange h).1 (D.spaceBaseChange h).2 :=
+    Modules.{u, u} B S hS (D.spaceBaseChange h).obj (D.spaceBaseChange h).property :=
   (modulePullback B S hS (D.spaceBaseToSource h)).obj D.F
 
 /-- **Stacks 082M over an algebraic-space base.**  The quotients of `F_T` which are
@@ -184,7 +182,7 @@ inclusion. -/
 def spaceQuotients {T : AlgebraicSpaces B S hS} (h : T ⟶ D.Y) :
     Set (Subobject (D.spaceBaseModule h)) :=
   {K | (cokernel K.arrow).IsQuasicoherentOnSite ∧
-    IsFlatOver B S hS (D.spaceBaseChange h).2 (D.spaceBaseToSpace h).hom (cokernel K.arrow)}
+    IsFlatOver B S hS (D.spaceBaseChange h).property (D.spaceBaseToSpace h).hom (cokernel K.arrow)}
 
 /-- **Stacks 0CZL over an algebraic-space base.**  The subset of
 `AlgebraicGeometry.Space.QuotientSituation.spaceQuotients` of those quotients that are of finite

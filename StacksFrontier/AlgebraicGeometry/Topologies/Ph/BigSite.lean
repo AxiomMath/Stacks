@@ -94,7 +94,7 @@ public structure BigPHSite where
   initialCoverings_small : Small.{u + 1} initialCoverings
   /-- Every scheme appearing in an initial covering belongs to the initial set. -/
   initialCoverings_supported : ∀ 𝒰 ∈ initialCoverings,
-    𝒰.1.1 ∈ initialSchemes ∧ ∀ i, (𝒰.2.X i).1 ∈ initialSchemes
+    𝒰.1.obj ∈ initialSchemes ∧ ∀ i, (𝒰.2.X i).obj ∈ initialSchemes
   /-- The cardinal bounding the index types of chosen coverings. -/
   coveringBound : Cardinal.{u + 1}
   /-- The limit ordinal from the set-sized covering construction. -/

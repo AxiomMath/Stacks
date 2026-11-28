@@ -65,8 +65,7 @@ namespace Stacks.ProjCoherentDegreeOne
 
 attribute [local instance] ProjectiveSpectrum.isPrime
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
   Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
@@ -81,7 +80,7 @@ def coeffScalar : (𝒜 0) →+* SectionRing (projRingSheaf 𝒜) ⊤ :=
 
 /-- **A degree-zero element pulls back to the constant fraction.** -/
 theorem coeffScalar_val (a : 𝒜 0) (y : ProjectiveSpectrum.top 𝒜) :
-    HomogeneousLocalization.val ((coeffScalar 𝒜 a).1 ⟨y, trivial⟩) =
+    HomogeneousLocalization.val ((coeffScalar 𝒜 a).val ⟨y, trivial⟩) =
       algebraMap A (Localization y.asHomogeneousIdeal.toIdeal.primeCompl) (a : A) :=
   Stacks.AlgebraicGeometry.ProjEulerSequence.toSpecZero_appTop_val 𝒜 a y
 

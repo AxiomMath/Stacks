@@ -70,7 +70,7 @@ private lemma sum_edge_A_head {t : ℕ} (ht : 1 < t) (f : Fin t → ℤ) :
         if s.val = 1 then f s else 0 := by
     by_cases h : s.val = 1
     all_goals simp [DynkinShape.Edge, h]
-    all_goals omega
+    omega
   simp_rw [hpoint]
   exact sum_if_fin_val_eq 1 (by omega) f
 
@@ -88,7 +88,7 @@ private lemma sum_edge_A_tail {t : ℕ} (ht : 1 < t) (f : Fin t → ℤ) :
         if s.val + 1 = n then f s else 0 := by
     by_cases h : s.val + 1 = n
     all_goals simp [DynkinShape.Edge, n, h]
-    all_goals omega
+    omega
   simp_rw [hpoint]
   have hsum := sum_if_fin_val_succ_eq n hn (by dsimp [n]; omega) f
   convert hsum using 1

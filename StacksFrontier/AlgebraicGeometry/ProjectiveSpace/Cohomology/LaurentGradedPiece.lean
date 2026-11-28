@@ -243,7 +243,7 @@ theorem natCast_degree_numExp {n : ℕ} {s : Finset (Fin (n + 1))} {e : Fin (n +
   rw [Finsupp.degree_eq_sum, Nat.cast_sum]
   rw [Finset.sum_congr rfl fun i _ => natCast_numExp_apply hout hin i]
   rw [Finset.sum_add_distrib, Finset.sum_ite_mem Finset.univ s fun _ => (N : ℤ)]
-  simp [Finset.univ_inter, Finset.sum_const, mul_comm]
+  simp [Finset.sum_const, mul_comm]
 
 /-- A power of `∏_{i ∈ s} Tᵢ` clearing every negative exponent of `e`. -/
 def clearDen {n : ℕ} (s : Finset (Fin (n + 1))) (e : Fin (n + 1) → ℤ) : ℕ :=
@@ -397,7 +397,7 @@ theorem twistSections_le_span_laurentFrac (R : Type u) [CommRing R] (n : ℕ) (d
     (s : Finset (Fin (n + 1))) :
     twistSections R n d s ≤ Submodule.span R
       (Set.range fun e : laurentMonomials n d (↑s : Set (Fin (n + 1))) =>
-        laurentFrac R n s e.1) := by
+        laurentFrac R n s e.val) := by
   classical
   intro y hy
   obtain ⟨N, x, hx, rfl⟩ := (Stacks.GradedLocalization.mem_gradedPiece_iff _ _
@@ -466,20 +466,20 @@ vanishing in the localization keeps them distinct. -/
 theorem linearIndependent_laurentFrac (R : Type u) [CommRing R] (n : ℕ) (d : ℤ)
     (s : Finset (Fin (n + 1))) :
     LinearIndependent R fun e : laurentMonomials n d (↑s : Set (Fin (n + 1))) =>
-      laurentFrac R n s e.1 := by
+      laurentFrac R n s e.val := by
   classical
   rw [linearIndependent_iff']
   intro t c hsum e₀ he₀
-  set N := t.sup fun e => clearDen s e.1 with hN
+  set N := t.sup fun e => clearDen s e.val with hN
   have hin : ∀ e ∈ t, ∀ i ∈ s, 0 ≤ (e : Fin (n + 1) → ℤ) i + N := by
     intro e he i hi
     have h₁ := le_add_clearDen s (e : Fin (n + 1) → ℤ) i hi
     have h₂ : clearDen s (e : Fin (n + 1) → ℤ) ≤ N :=
       Finset.le_sup (f := fun e : laurentMonomials n d (↑s : Set (Fin (n + 1))) =>
-        clearDen s e.1) he
+        clearDen s e.val) he
     omega
   have hout : ∀ e ∈ t, ∀ i ∉ s, 0 ≤ (e : Fin (n + 1) → ℤ) i :=
-    fun e _ i hi => e.2.2 i (by simpa using hi)
+    fun e _ i hi => e.property.2 i (by simpa using hi)
   -- the combination, over the common denominator `(∏ i ∈ s, Tᵢ) ^ N`
   have hcomb : LocalizedModule.mk
       (∑ e ∈ t, MvPolynomial.monomial (numExp s (e : Fin (n + 1) → ℤ) N) (c e))
@@ -521,26 +521,26 @@ total degree `d` that are nonnegative outside `s`. -/
 def twistSectionsBasis (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (s : Finset (Fin (n + 1))) :
     Module.Basis (laurentMonomials n d (↑s : Set (Fin (n + 1)))) R (twistSections R n d s) :=
   Module.Basis.mk
-    (v := fun e => ⟨laurentFrac R n s e.1, laurentFrac_mem_twistSections e.2⟩)
+    (v := fun e => ⟨laurentFrac R n s e.val, laurentFrac_mem_twistSections e.property⟩)
     ((linearIndependent_laurentFrac R n d s).of_comp (twistSections R n d s).subtype)
     (by
       have hgen : ∀ z ∈ Set.range fun e : laurentMonomials n d (↑s : Set (Fin (n + 1))) =>
-          laurentFrac R n s e.1, z ∈ twistSections R n d s := by
+          laurentFrac R n s e.val, z ∈ twistSections R n d s := by
         rintro z ⟨e, rfl⟩
-        exact laurentFrac_mem_twistSections e.2
+        exact laurentFrac_mem_twistSections e.property
       have key : Submodule.map (twistSections R n d s).subtype
           (Submodule.span R (Set.range
             fun e : laurentMonomials n d (↑s : Set (Fin (n + 1))) =>
-              (⟨laurentFrac R n s e.1,
-                laurentFrac_mem_twistSections e.2⟩ : twistSections R n d s))) =
+              (⟨laurentFrac R n s e.val,
+                laurentFrac_mem_twistSections e.property⟩ : twistSections R n d s))) =
           twistSections R n d s := by
         rw [Submodule.map_span, ← Set.range_comp]
         exact le_antisymm (Submodule.span_le.2 hgen) (twistSections_le_span_laurentFrac R n d s)
       have htop : Submodule.map (twistSections R n d s).subtype
           (Submodule.span R (Set.range
             fun e : laurentMonomials n d (↑s : Set (Fin (n + 1))) =>
-              (⟨laurentFrac R n s e.1,
-                laurentFrac_mem_twistSections e.2⟩ : twistSections R n d s))) =
+              (⟨laurentFrac R n s e.val,
+                laurentFrac_mem_twistSections e.property⟩ : twistSections R n d s))) =
           Submodule.map (twistSections R n d s).subtype ⊤ := by
         rw [key, Submodule.map_subtype_top]
       rw [Submodule.map_injective_of_injective

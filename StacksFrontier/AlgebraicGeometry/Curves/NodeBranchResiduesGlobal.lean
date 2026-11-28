@@ -136,7 +136,7 @@ public theorem apply_ne_apply_of_sup_span_eq_top (τ : ↥(integralClosure A L))
   intro hτ
   refine hne (AlgHom.ext fun z => ?_)
   obtain ⟨a₀, a₁, hz⟩ :=
-    Stacks.DerivationExtension.exists_add_mul_of_sup_span_eq_top τ hspan z.2
+    Stacks.DerivationExtension.exists_add_mul_of_sup_span_eq_top τ hspan z.property
   have hzT : z = algebraMap A ↥(integralClosure A L) a₀ +
       algebraMap A ↥(integralClosure A L) a₁ * τ :=
     Subtype.ext (by

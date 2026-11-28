@@ -143,7 +143,7 @@ theorem quotientLocalizationAlgHom_bijective
     rw [← map_mul, IsLocalization.eq_iff_exists q.asIdeal.primeCompl Bq] at hic
     obtain ⟨d, hd⟩ := hic
     rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
-    refine hdvd (c := (d : B) * c) (Submonoid.mul_mem _ d.2 c.2) ?_
+    refine hdvd (c := (d : B) * c) (Submonoid.mul_mem _ d.property c.property) ?_
     have h' : b * ((d : B) * c) = d * i := by rw [← hd]; ring
     rw [h']
     exact Dvd.dvd.mul_left (Ideal.mem_span_singleton.mp hi) _
@@ -152,7 +152,7 @@ theorem quotientLocalizationAlgHom_bijective
     obtain ⟨⟨b, c⟩, hbc⟩ := IsLocalization.mk'_surjective q.asIdeal.primeCompl z
     simp only at hbc
     subst hbc
-    obtain ⟨x, y, hxy⟩ := isCoprime_of_notMem_of_forall_ne q c.2 ht
+    obtain ⟨x, y, hxy⟩ := isCoprime_of_notMem_of_forall_ne q c.property ht
     refine ⟨Ideal.Quotient.mk _ (b * x), ?_⟩
     change Ideal.Quotient.mk _ (algebraMap B Bq (b * x)) = _
     rw [Ideal.Quotient.eq, Ideal.mem_span_singleton']
@@ -233,10 +233,11 @@ variable (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
 /-- **The symbol `d^A_B(x, y)`** of two nonzerodivisors of a finite `A`-algebra of support
 dimension one: the periodic determinant over `A` of the two-periodic complex `(B/xyB, x, y)`. -/
 def regularAlgebraSymbol (x y : nonZeroDivisors B) : (ResidueField A)ˣ :=
-  finiteAlgebraSymbol (R := A) (x : B) (y : B) (isRegular_iff_mem_nonZeroDivisors.mpr x.2)
-    (isRegular_iff_mem_nonZeroDivisors.mpr y.2)
+  finiteAlgebraSymbol (R := A) (x : B) (y : B) (isRegular_iff_mem_nonZeroDivisors.mpr x.property)
+    (isRegular_iff_mem_nonZeroDivisors.mpr y.property)
     (isFiniteLength_singletonQuotient hdim ((x : B) * y)
-      ((isRegular_iff_mem_nonZeroDivisors.mpr x.2).mul (isRegular_iff_mem_nonZeroDivisors.mpr y.2)))
+      ((isRegular_iff_mem_nonZeroDivisors.mpr x.property).mul
+          (isRegular_iff_mem_nonZeroDivisors.mpr y.property)))
 
 /-- The symbol `d^A_B` is multiplicative in its second argument. -/
 theorem regularAlgebraSymbol_mul_right (x y z : nonZeroDivisors B) :
@@ -264,9 +265,11 @@ theorem regularAlgebraSymbol_eq_of_isCoprime (x y : nonZeroDivisors B)
     (h : IsCoprime (x : B) (y : B)) :
     regularAlgebraSymbol A hdim x y =
       (determinantAutomorphism (singletonQuotientMulEquiv (R := A) (x : B) (y : B) h)
-        (isFiniteLength_singletonQuotient hdim _ (isRegular_iff_mem_nonZeroDivisors.mpr x.2)))⁻¹ *
+        (isFiniteLength_singletonQuotient hdim _
+            (isRegular_iff_mem_nonZeroDivisors.mpr x.property)))⁻¹ *
       determinantAutomorphism (singletonQuotientMulEquiv (R := A) (y : B) (x : B) h.symm)
-        (isFiniteLength_singletonQuotient hdim _ (isRegular_iff_mem_nonZeroDivisors.mpr y.2)) :=
+        (isFiniteLength_singletonQuotient hdim _
+            (isRegular_iff_mem_nonZeroDivisors.mpr y.property)) :=
   finiteAlgebraSymbol_of_isCoprime _ _ _ _ h _ _ _
 
 /-- The symbol `d^A_B(x, x)` is the sign `(-1)^{length_A(B/xB)}`. -/
@@ -294,7 +297,7 @@ variable {A : Type u} [CommRing A] [IsLocalRing A] {B : Type v} [CommRing B] [Al
 def toLocalizationNonZeroDivisors (q : MaximalSpectrum B) :
     nonZeroDivisors B →* nonZeroDivisors (Localization.AtPrime q.asIdeal) where
   toFun x := ⟨algebraMap B _ x,
-    IsLocalization.map_nonZeroDivisors_le q.asIdeal.primeCompl _ ⟨x, x.2, rfl⟩⟩
+    IsLocalization.map_nonZeroDivisors_le q.asIdeal.primeCompl _ ⟨x, x.property, rfl⟩⟩
   map_one' := Subtype.ext (map_one _)
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
 
@@ -449,7 +452,7 @@ theorem regularAlgebraSymbol_eq_localSymbolProduct_self (q : MaximalSpectrum B) 
       Module.finrank (ResidueField A) (ResidueField Bq) *
         (Ring.ord Bq (algebraMap B Bq (t q : B))).toNat := by
     have hL := isFiniteLength_singletonQuotient hdim (t q : B)
-      (isRegular_iff_mem_nonZeroDivisors.mpr (t q).2)
+      (isRegular_iff_mem_nonZeroDivisors.mpr (t q).property)
     let φ := (quotientLocalizationAlgEquiv A q (ht q)).toLinearEquiv
     have hL' : IsFiniteLength A (Bq ⧸ Ideal.span {algebraMap B Bq (t q : B)}) :=
       hL.of_surjective (f := φ.toLinearMap) φ.surjective
@@ -721,8 +724,8 @@ theorem regularModuleSymbol_eq_regularAlgebraSymbol {B : Type v} [CommRing B] [A
     rw [Module.supportDim, support_of_isFiniteLength hL]
     exact Order.krullDim_nonpos_of_subsingleton
   rw [regularModuleSymbol_eq_moduleSymbol hdim x y
-      (isRegular_iff_mem_nonZeroDivisors.mpr x.2).isSMulRegular
-      (isRegular_iff_mem_nonZeroDivisors.mpr y.2).isSMulRegular
+      (isRegular_iff_mem_nonZeroDivisors.mpr x.property).isSMulRegular
+      (isRegular_iff_mem_nonZeroDivisors.mpr y.property).isSMulRegular
       ((Module.supportDim_self_eq_ringKrullDim A).trans hdim),
     moduleSymbol_eq_of_ker_coker_supportDim_le_zero (Algebra.linearMap A B) x y _ _ (hsm hx)
       (hsm hy) _ hdimB hker hcoker,

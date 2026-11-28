@@ -291,8 +291,8 @@ theorem mem_prodClosure_of_adjoin_eq_top
         intro e
         have hc : c • x = x * (c : A.sectionRing U) := by
           rw [Algebra.smul_def, SetLike.GradeZero.algebraMap_apply, _root_.mul_comm]
-        rw [hc, homogeneousPart_mul_grading_zero A U e c.2]
-        exact prodClosure_mul_grading_zero A U (hx e) c.2
+        rw [hc, homogeneousPart_mul_grading_zero A U e c.property]
+        exact prodClosure_mul_grading_zero A U (hx e) c.property
   have := key (DirectSum.of (A.sectionPieces U) d a) d
   rwa [homogeneousPart_of, ite_eq_left rfl] at this
 

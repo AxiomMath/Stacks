@@ -49,6 +49,8 @@ universe in which the derived extension of scalars of sheaves of modules is cons
 * [Stacks Project, Tag 06YS](https://stacks.math.columbia.edu/tag/06YS)
 -/
 
+attribute [local instance] AlgebraicGeometry.ProEtale.toCoefficientModuleSheaf_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -225,23 +227,15 @@ abbrev constantCoefficientExtendScalars :
     (Stacks.SheafOfModules.Tensor.ringSheaf
       (constantCoefficientRingedSite.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞)).O).property
 
-/-- Extension of scalars along reduction modulo `𝔞` is additive, being a left adjoint. -/
-instance constantCoefficientExtendScalars_additive :
-    (constantCoefficientExtendScalars.{u, w} X Λ 𝔞).Additive :=
-  (Stacks.Sheaves.RingedToposModules.extendRestrictScalarsAdjunction (Scheme.ProEt.topology X)
-    (constantCoefficientReduction.{u, max (u + 1) w, w} X Λ 𝔞).hom
-    (Stacks.SheafOfModules.Tensor.ringSheaf
-      (constantCoefficientRingedSite.{u, max (u + 1) w, w} X Λ).O).property
-    (Stacks.SheafOfModules.Tensor.ringSheaf
-      (constantCoefficientRingedSite.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞)).O).property)
-    |>.left_adjoint_additive
-
 /-- The composite of extension of scalars with the reading as sheaves of `Λ/𝔞`-modules is
 additive. -/
-instance constantCoefficientExtendScalars_comp_toCoefficientModuleSheaf_additive :
+theorem constantCoefficientExtendScalars_comp_toCoefficientModuleSheaf_additive :
     (constantCoefficientExtendScalars.{u, w} X Λ 𝔞 ⋙
       toCoefficientModuleSheaf.{u, max (u + 1) w, w} X (Λ ⧸ 𝔞)).Additive :=
   inferInstance
+
+attribute [local instance]
+  AlgebraicGeometry.ProEtale.constantCoefficientExtendScalars_comp_toCoefficientModuleSheaf_additive
 
 /-- **Extension of scalars commutes with the constant coefficients equivalence.** Extension of
 scalars along reduction modulo `𝔞` of sheaves of modules over the constant coefficient ring

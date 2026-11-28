@@ -284,7 +284,8 @@ theorem baseChangeInjective_bundleProj (C : ChowSituation.{u}) {X : Scheme.{u}} 
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u}
       ((Scheme.Modules.pullback f).obj E) := hm'.isFiniteLocallyFree
   have : ((Scheme.Modules.pullback f).obj E).IsQuasicoherent :=
-    Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree _
+    Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree
+      ((Scheme.Modules.pullback f).obj E)
   have : LocallyOfFiniteType (bundleProj ((Scheme.Modules.pullback f).obj E)) :=
     locallyOfFiniteType_bundleProj ((Scheme.Modules.pullback f).obj E) m
   have : Flat (bundleProj ((Scheme.Modules.pullback f).obj E)) :=

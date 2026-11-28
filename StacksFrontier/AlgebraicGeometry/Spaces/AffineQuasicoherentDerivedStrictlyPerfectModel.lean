@@ -21,6 +21,9 @@ perfect objects to objects with a strictly perfect model:
   `D_QCoh`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -33,9 +36,6 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (U : BigFppf
   [IsAffine ((BigFppfOver.toScheme B S hS).obj U)]
 
 section Model
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 -- global `HasDerivedCategory` instances in scope here (`Homology/DerivedCategory/LocallySmall` and
 -- others) compete with the standard model in which the derived functors used here are stated

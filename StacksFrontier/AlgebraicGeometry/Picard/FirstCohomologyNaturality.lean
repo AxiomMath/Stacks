@@ -507,14 +507,14 @@ theorem edge_map_torsorClass_generatorTorsor :
   let z₂ : CechCochains.cocycles1 Ui
       ((abelianPushforward.{u, u} f.base).obj (unitsSheaf X'.toRingedSpace)).obj :=
     ⟨push Ui (unitsPushforwardMap f).hom 1 z.val,
-      cechD_push Ui (unitsPushforwardMap f).hom 1 z.val z.2⟩
+      cechD_push Ui (unitsPushforwardMap f).hom 1 z.val z.property⟩
   let z₃ : CechCochains.cocycles1 (preimageCover f Ui) (unitsSheaf X'.toRingedSpace).presheaf :=
     ⟨cochainPullback f.base Ui (preimageCover f Ui) (preimageCover_le f Ui)
         (unitsSheaf X'.toRingedSpace) 1 z₂.val,
       (cochainPullback_cechD f.base Ui (preimageCover f Ui) (preimageCover_le f Ui)
           (unitsSheaf X'.toRingedSpace) 1 z₂.val).trans
         ((congrArg (fun c => cochainPullback f.base Ui (preimageCover f Ui) (preimageCover_le f Ui)
-          (unitsSheaf X'.toRingedSpace) 2 c) z₂.2).trans (map_zero _))⟩
+          (unitsSheaf X'.toRingedSpace) 2 c) z₂.property).trans (map_zero _))⟩
   refine Eq.trans (congrArg (fun y => (abelianEdgeMap.{u, u} f.base 1).app
       (unitsSheaf X'.toRingedSpace)
       ((abelianCohomology.{u, u} _ ⊤ 1).map (unitsPushforwardMap f) y))

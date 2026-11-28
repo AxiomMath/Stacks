@@ -61,8 +61,8 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
 
 section Levels
 
-variable {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k)) (k' : Type u) [Field k'] [Algebra k k']
-  [Module.Finite k k'] [IsNoetherian X.1] [IsNoetherian (fieldExtensionScheme B X f k').1]
+variable {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (k' : Type u) [Field k'] [Algebra k k']
+  [Module.Finite k k'] [IsNoetherian X.obj] [IsNoetherian (fieldExtensionScheme B X f k').obj]
 
 /-- **The identification of the levels of `g⁻¹F` with the inverse images of the levels of `F` is
 natural in `F`.** -/
@@ -86,11 +86,11 @@ public theorem padicComplexFieldExtensionIso_hom_naturality {F G : LAdicSheaf.{u
 
 end Levels
 
-variable {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   (j : CompactificationOf (Over.mk f))
   (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Module.Finite k k']
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra k' kbar] [IsScalarTower k k' kbar]
-  [IsNoetherian X.1] [IsNoetherian (fieldExtensionScheme B X f k').1] (i : ℤ)
+  [IsNoetherian X.obj] [IsNoetherian (fieldExtensionScheme B X f k').obj] (i : ℤ)
 
 omit [Fintype k] [Fintype k'] in
 /-- The finite-level identification is natural in the sheaf. -/

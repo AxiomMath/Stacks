@@ -34,7 +34,7 @@ records how it interacts with the base changes of **Stacks 08TX**: the rectangle
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules)
 open Stacks.Cohomology.DerivedPullbackOfToposHom
@@ -48,7 +48,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 namespace Deformation.ToposThickening.LiftingMorphismDerived
 
-variable {X Y : RingedTopos.{u, u, u}} {B : RingedTopos.{v', u', w'}}
+variable {X Y : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [B.J.HasSheafCompose (forget RingCat.{w'})]
@@ -170,9 +170,9 @@ theorem liftConormalMap_comp_kernelConormalToModule :
     (compatibleHom_square g QC QD c h).symm U x
   have e₂ := Stacks.Sites.Conormal.conormalDesc_toAssociatedModule QD.reduction
     (ofTrivialBase (f.comp g) G).G QD.kernelIdentification U
-    ⟨h.hom.hom.app U x.1,
+    ⟨h.hom.hom.app U x.val,
       Stacks.Sites.Conormal.kernelIdeal_le_comap_square _ _ _ _
-        (Stacks.Sites.Conormal.hom_of_square (compatibleHom_square g QC QD c h).symm) U x.2⟩
+        (Stacks.Sites.Conormal.hom_of_square (compatibleHom_square g QC QD c h).symm) U x.property⟩
   have e₃ := Stacks.Sites.Conormal.conormalDesc_toAssociatedModule
     ((invImage g).map QC.reduction) (restrictedIdeal g G) (prescribedRestriction QC g c) U x
   refine ((congrArg (fun t ↦ QD.kernelConormalToModule.val.app U t) e₁).trans e₂).trans

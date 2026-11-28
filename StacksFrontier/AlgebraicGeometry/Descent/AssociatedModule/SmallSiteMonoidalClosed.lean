@@ -92,6 +92,10 @@ structure be stated for the same category the adjunction is stated for, with no 
 * [Stacks Project, Tag 0FNY](https://stacks.math.columbia.edu/tag/0FNY)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory MonoidalCategory

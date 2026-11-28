@@ -67,10 +67,6 @@ open CochainComplex.KFlatBifunctor (kFlatComplexes kFlatQuotient kFlatQuotient_c
   kFlatQuotientCompQIso kFlatQuotientCompQIso_commShift)
 open NatTrans.CommShift₂ (restrictBoth restrictBothMap precompPairIso comp_of_eq_data)
 
-attribute [local implicit_reducible] structureSheafRing
-  StacksDraft.KFlat.modulePullback TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
-
 attribute [local instance] modulePullback_preservesAntidiagonalCoproducts
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)

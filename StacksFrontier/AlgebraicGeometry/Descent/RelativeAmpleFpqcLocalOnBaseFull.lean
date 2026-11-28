@@ -326,7 +326,7 @@ theorem isRelativelyAmple_of_forall_of_fpqcCover {S : Scheme.{u}} {I : Type v}
     (t := fun j => (g (aidx j)).resLE V (W j) (hle j)) ?_ hsq2 ?_
   · -- the restricted family is jointly surjective
     intro v
-    have hmem : V.ι.base v ∈ (V : Set S) := v.2
+    have hmem : V.ι.base v ∈ (V : Set S) := v.property
     rw [← hWcov] at hmem
     obtain ⟨j, z, hz, hzv⟩ := Set.mem_iUnion.mp hmem
     refine ⟨j, ⟨⟨z, hz⟩, ?_⟩⟩

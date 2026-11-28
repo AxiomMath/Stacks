@@ -47,9 +47,6 @@ namespace Stacks.Cohomology.DerivedPullbackOfToposHom
 
 universe u c c'
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 attribute [local instance 10000] HasDerivedCategory.standard
 
 attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
@@ -60,7 +57,7 @@ attribute [local instance] SheafOfModules.monoidalCategorySheafTensor
   SheafOfModules.symmetricCategorySheafTensor SheafOfModules.monoidalPreadditiveSheafTensor
   CochainComplex.symmetricCategory
 
-variable {X : RingedTopos.{u, c, u}} {Y : RingedTopos.{u, c', u}}
+variable {X : RingedSite.{c, u, u}} {Y : RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -74,8 +71,8 @@ variable {X : RingedTopos.{u, c, u}} {Y : RingedTopos.{u, c', u}}
 
 section Models
 
-variable (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X.toRingedSite)
-  (TY : Stacks.SheafOfModules.DerivedTensorProduct.{c', u, u} Y.toRingedSite)
+variable (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X)
+  (TY : Stacks.SheafOfModules.DerivedTensorProduct.{c', u, u} Y)
 
 /-! ## Associativity of Stacks 07A4 on K-flat complexes with flat terms -/
 
@@ -215,13 +212,13 @@ theorem derivedPullbackTensorIso_hom_app_model_comp₂
           (kFlat_pullbackComplex' f K hK hflatK)
           (kFlat_pullbackComplex' f L hL hflatL)).hom =
       ((derivedPullback f).map (TY.comparison K L hK hL).hom) ≫
-        (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-          K |>.obj L) (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hK hL)
+        (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+          K |>.obj L) (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hK hL)
           (isFlat_tensorComplex_X_general Y.O K L hflatK hflatL)).hom ≫
           (DerivedCategory.Q.map (Iso.hom
             (X := ((pullbackComplex f).obj
-            ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj K |>.obj L)))
-            (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+            ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj K |>.obj L)))
+            (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
             ((pullbackComplex f).obj K) |>.obj ((pullbackComplex f).obj L)))
             (pullbackTensorTotalComplexIso f K L))) :=
   (derivedPullbackTensorIso_hom_app_model_comp f TX TY K L hK hL hflatK hflatL).trans
@@ -267,14 +264,14 @@ private theorem assoc_model_s2
       ((TX.tensor.obj (DerivedCategory.Q.obj ((pullbackComplex f).obj P))).map
       ((derivedPullback f).map (TY.comparison N M hN hM).hom)) ≫
       ((TX.tensor.obj (DerivedCategory.Q.obj ((pullbackComplex f).obj P))).map
-      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj
-      M) (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM)
+      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj
+      M) (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM)
       (isFlat_tensorComplex_X_general Y.O N M hflatN hflatM)).hom) ≫
       ((TX.tensor.obj (DerivedCategory.Q.obj ((pullbackComplex f).obj P))).map
       (DerivedCategory.Q.map (Iso.hom
       (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M)))
       (pullbackTensorTotalComplexIso f N M)))) :=
   (map_eq_of_eq₃ (TX.tensor.obj (DerivedCategory.Q.obj ((pullbackComplex f).obj P)))
@@ -295,7 +292,7 @@ private theorem assoc_model_s3
       ((derivedPullback f).map (TY.comparison N M hN hM).hom)) ≫
       ((TX.tensor.map (flatPullbackIso f P hP hflatP).hom).app
       ((derivedPullback f).obj
-      (DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
+      (DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
       N |>.obj M)))) :=
   ((TX.tensor.map (flatPullbackIso f P hP hflatP).hom).naturality
     ((derivedPullback f).map (TY.comparison N M hN hM).hom)).symm
@@ -313,7 +310,7 @@ private theorem assoc_model_s4
       ((TY.tensor.obj (DerivedCategory.Q.obj P)).map (TY.comparison N M hN hM).hom)) ≫
       ((derivedPullbackTensorIso f TX TY).hom.app
       ((DerivedCategory.Q.obj P),
-      (DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
+      (DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
       N |>.obj M)))) :=
   (derivedPullbackTensorIso_hom_naturality_snd f TX TY (DerivedCategory.Q.obj P)
     (TY.comparison N M hN hM).hom).symm
@@ -329,42 +326,42 @@ private theorem assoc_model_s5
     ((TX.tensor.obj (DerivedCategory.Q.obj ((pullbackComplex f).obj P))).map
       (DerivedCategory.Q.map (Iso.hom
       (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M)))
       (pullbackTensorTotalComplexIso f N M)))) ≫
       (TX.comparison ((pullbackComplex f).obj P)
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M))
       (kFlat_pullbackComplex' f P hP hflatP)
-      (Stacks.SheafOfModules.kFlat_tensorComplex X.toRingedSite.O
+      (Stacks.SheafOfModules.kFlat_tensorComplex X.O
       (kFlat_pullbackComplex' f N hN hflatN) (kFlat_pullbackComplex' f M hM hflatM))).hom =
       (TX.comparison ((pullbackComplex f).obj P)
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))
       (kFlat_pullbackComplex' f P hP hflatP)
       (kFlat_pullbackComplex' f
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM)
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM)
       (isFlat_tensorComplex_X_general Y.O N M hflatN hflatM))).hom ≫
       (DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (𝟙 ((pullbackComplex f).obj P))
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M)))
       (pullbackTensorTotalComplexIso f N M))
-      (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ))) :=
+      (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) :=
   (TX.comparison_naturality_right ((pullbackComplex f).obj P)
     (Iso.hom (X := ((pullbackComplex f).obj
-    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)))
-    (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)))
+    (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
     ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M)))
     (pullbackTensorTotalComplexIso f N M)) (kFlat_pullbackComplex' f P hP hflatP)
     (kFlat_pullbackComplex' f
-    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)
-    (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM)
+    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)
+    (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM)
     (isFlat_tensorComplex_X_general Y.O N M hflatN hflatM))
-    (Stacks.SheafOfModules.kFlat_tensorComplex X.toRingedSite.O
+    (Stacks.SheafOfModules.kFlat_tensorComplex X.O
     (kFlat_pullbackComplex' f N hN hflatN) (kFlat_pullbackComplex' f M hM hflatM)))
 
 private theorem assoc_model_s6
@@ -377,45 +374,45 @@ private theorem assoc_model_s6
     (hflatM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (M.X i)) :
     ((derivedPullbackTensorIso f TX TY).hom.app
       ((DerivedCategory.Q.obj P),
-      (DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
+      (DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
       N |>.obj M)))) ≫ (((TX.tensor.map (flatPullbackIso f P hP hflatP).hom).app
       ((derivedPullback f).obj
-      (DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
+      (DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
       N |>.obj M)))) ≫ ((TX.tensor.obj (DerivedCategory.Q.obj ((pullbackComplex f).obj P))).map
-      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj
-      M) (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM)
+      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj
+      M) (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM)
       (isFlat_tensorComplex_X_general Y.O N M hflatN hflatM)).hom)) ≫
       (TX.comparison ((pullbackComplex f).obj P)
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))
       (kFlat_pullbackComplex' f P hP hflatP)
       (kFlat_pullbackComplex' f
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM)
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM)
       (isFlat_tensorComplex_X_general Y.O N M hflatN hflatM))).hom =
       ((derivedPullback f).map
-      (TY.comparison P ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj
-      M) hP (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM)).hom) ≫
-      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM))
+      (TY.comparison P ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj
+      M) hP (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM)).hom) ≫
+      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM))
       (isFlat_tensorComplex_X_general Y.O P
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M) hflatP
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M) hflatP
       (isFlat_tensorComplex_X_general Y.O N M hflatN hflatM))).hom ≫
       (DerivedCategory.Q.map (Iso.hom
       (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))))
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))))
       (pullbackTensorTotalComplexIso f P
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)))) :=
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)))) :=
   (derivedPullbackTensorIso_hom_app_model_comp₂ f TX TY P
-    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M) hP
-    (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM) hflatP
+    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M) hP
+    (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM) hflatP
     (isFlat_tensorComplex_X_general Y.O N M hflatN hflatM))
 
 private theorem assoc_model_s7
@@ -429,16 +426,16 @@ private theorem assoc_model_s7
       ((derivedPullback f).map
       ((TY.tensor.obj (DerivedCategory.Q.obj P)).map (TY.comparison N M hN hM).hom)) ≫
       ((derivedPullback f).map
-      (TY.comparison P ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj
-      M) hP (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM)).hom) =
+      (TY.comparison P ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj
+      M) hP (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM)).hom) =
       ((derivedPullback f).map
       ((TY.tensor.map (TY.comparison P N hP hN).hom).app (DerivedCategory.Q.obj M))) ≫
       ((derivedPullback f).map
-      (TY.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)
-      M (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN) hM).hom) ≫
+      (TY.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)
+      M (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN) hM).hom) ≫
       ((derivedPullback f).map
       (DerivedCategory.Q.map (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator
-      (Y := Y.toRingedSite) P N M).hom)) :=
+      (Y := Y) P N M).hom)) :=
   (map_eq_of_eq₃ (derivedPullback f) (TY.comparison_tensorComplexAssociator hP hN hM).symm)
 
 private theorem assoc_model_s8
@@ -451,35 +448,35 @@ private theorem assoc_model_s8
     (hflatM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (M.X i)) :
     ((derivedPullback f).map
       (DerivedCategory.Q.map (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator
-      (Y := Y.toRingedSite) P N M).hom)) ≫
-      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM))
+      (Y := Y) P N M).hom)) ≫
+      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM))
       (isFlat_tensorComplex_X_general Y.O P
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M) hflatP
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M) hflatP
       (isFlat_tensorComplex_X_general Y.O N M hflatN hflatM))).hom =
-      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) |>.obj M)
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN) hM)
+      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) |>.obj M)
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN) hM)
       (isFlat_tensorComplex_X_general Y.O
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M
       (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN) hflatM)).hom ≫
       (DerivedCategory.Q.map ((pullbackComplex f).map
-      (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := Y.toRingedSite)
+      (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := Y)
       P N M).hom)) :=
   (flatPullbackIso_naturality f
-    (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := Y.toRingedSite)
-    P N M).hom (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O
-    (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN) hM)
-    (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP
-    (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hN hM))
+    (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := Y)
+    P N M).hom (Stacks.SheafOfModules.kFlat_tensorComplex Y.O
+    (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN) hM)
+    (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP
+    (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hN hM))
     (isFlat_tensorComplex_X_general Y.O
-    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M
+    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M
     (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN) hflatM)
     (isFlat_tensorComplex_X_general Y.O P
-    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M) hflatP
+    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M) hflatP
     (isFlat_tensorComplex_X_general Y.O N M hflatN hflatM)))
 
 private theorem assoc_model_h1
@@ -531,21 +528,21 @@ private theorem assoc_model_h2
       (TX.comparison ((pullbackComplex f).obj N) ((pullbackComplex f).obj M)
       (kFlat_pullbackComplex' f N hN hflatN) (kFlat_pullbackComplex' f M hM hflatM)).hom) ≫
       (TX.comparison ((pullbackComplex f).obj P)
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M))
       (kFlat_pullbackComplex' f P hP hflatP)
-      (Stacks.SheafOfModules.kFlat_tensorComplex X.toRingedSite.O
+      (Stacks.SheafOfModules.kFlat_tensorComplex X.O
       (kFlat_pullbackComplex' f N hN hflatN) (kFlat_pullbackComplex' f M hM hflatM))).hom =
       ((TX.tensor.map (TX.comparison ((pullbackComplex f).obj P) ((pullbackComplex f).obj N)
       (kFlat_pullbackComplex' f P hP hflatP) (kFlat_pullbackComplex' f N hN hflatN)).hom).app
       (DerivedCategory.Q.obj ((pullbackComplex f).obj M))) ≫
-      (TX.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      (TX.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)) ((pullbackComplex f).obj M)
-      (Stacks.SheafOfModules.kFlat_tensorComplex X.toRingedSite.O
+      (Stacks.SheafOfModules.kFlat_tensorComplex X.O
       (kFlat_pullbackComplex' f P hP hflatP) (kFlat_pullbackComplex' f N hN hflatN))
       (kFlat_pullbackComplex' f M hM hflatM)).hom ≫
       (DerivedCategory.Q.map (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator
-      (Y := X.toRingedSite) ((pullbackComplex f).obj P) ((pullbackComplex f).obj N)
+      (Y := X) ((pullbackComplex f).obj P) ((pullbackComplex f).obj N)
       ((pullbackComplex f).obj M)).hom) :=
   (TX.comparison_tensorComplexAssociator (kFlat_pullbackComplex' f P hP hflatP)
     (kFlat_pullbackComplex' f N hN hflatN) (kFlat_pullbackComplex' f M hM hflatM)).symm
@@ -568,7 +565,7 @@ private theorem assoc_model_h3
       (kFlat_pullbackComplex' f P hP hflatP) (kFlat_pullbackComplex' f N hN hflatN)).hom).app
       ((derivedPullback f).obj (DerivedCategory.Q.obj M))) ≫
       ((TX.tensor.obj (DerivedCategory.Q.obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))).map
       (flatPullbackIso f M hM hflatM).hom) :=
   ((TX.tensor.map (TX.comparison ((pullbackComplex f).obj P) ((pullbackComplex f).obj N)
@@ -595,14 +592,14 @@ private theorem assoc_model_h4
       ((TX.tensor.map ((derivedPullback f).map (TY.comparison P N hP hN).hom)).app
       ((derivedPullback f).obj (DerivedCategory.Q.obj M))) ≫
       ((TX.tensor.map (flatPullbackIso f
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN)
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN)
       (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN)).hom).app
       ((derivedPullback f).obj (DerivedCategory.Q.obj M))) ≫
       ((TX.tensor.map (DerivedCategory.Q.map
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
       (pullbackTensorTotalComplexIso f P N)))).app
       ((derivedPullback f).obj (DerivedCategory.Q.obj M))) :=
@@ -615,30 +612,30 @@ private theorem assoc_model_h5
     (hflatM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (M.X i)) :
     ((TX.tensor.map (DerivedCategory.Q.map
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
       (pullbackTensorTotalComplexIso f P N)))).app
       ((derivedPullback f).obj (DerivedCategory.Q.obj M))) ≫
       ((TX.tensor.obj (DerivedCategory.Q.obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))).map
       (flatPullbackIso f M hM hflatM).hom) =
       ((TX.tensor.obj (DerivedCategory.Q.obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))).map
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))).map
       (flatPullbackIso f M hM hflatM).hom) ≫
       ((TX.tensor.map (DerivedCategory.Q.map
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
       (pullbackTensorTotalComplexIso f P N)))).app
       (DerivedCategory.Q.obj ((pullbackComplex f).obj M))) :=
   ((TX.tensor.map (DerivedCategory.Q.map
     (Iso.hom (X := ((pullbackComplex f).obj
-    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-    (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+    (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
     ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
     (pullbackTensorTotalComplexIso f P N)))).naturality (flatPullbackIso f M hM hflatM).hom).symm
 
@@ -652,42 +649,42 @@ private theorem assoc_model_h6
     (hflatM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (M.X i)) :
     ((TX.tensor.map (DerivedCategory.Q.map
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
       (pullbackTensorTotalComplexIso f P N)))).app
       (DerivedCategory.Q.obj ((pullbackComplex f).obj M))) ≫
-      (TX.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      (TX.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)) ((pullbackComplex f).obj M)
-      (Stacks.SheafOfModules.kFlat_tensorComplex X.toRingedSite.O
+      (Stacks.SheafOfModules.kFlat_tensorComplex X.O
       (kFlat_pullbackComplex' f P hP hflatP) (kFlat_pullbackComplex' f N hN hflatN))
       (kFlat_pullbackComplex' f M hM hflatM)).hom =
       (TX.comparison ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N))
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N))
       ((pullbackComplex f).obj M)
       (kFlat_pullbackComplex' f
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN)
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN)
       (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN))
       (kFlat_pullbackComplex' f M hM hflatM)).hom ≫
       (DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
       (pullbackTensorTotalComplexIso f P N)) (𝟙 ((pullbackComplex f).obj M))
-      (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ))) :=
+      (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) :=
   (TX.comparison_naturality_left
     (Iso.hom (X := ((pullbackComplex f).obj
-    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-    (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+    (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
     ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
     (pullbackTensorTotalComplexIso f P N))
     (kFlat_pullbackComplex' f
-    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)
-    (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN)
+    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)
+    (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN)
     (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN))
-    (Stacks.SheafOfModules.kFlat_tensorComplex X.toRingedSite.O
+    (Stacks.SheafOfModules.kFlat_tensorComplex X.O
     (kFlat_pullbackComplex' f P hP hflatP) (kFlat_pullbackComplex' f N hN hflatN))
     (kFlat_pullbackComplex' f M hM hflatM))
 
@@ -703,7 +700,7 @@ private theorem assoc_model_h7
       ((derivedPullback f).map
       ((TY.tensor.map (TY.comparison P N hP hN).hom).app (DerivedCategory.Q.obj M))) ≫
       ((derivedPullbackTensorIso f TX TY).hom.app
-      ((DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
+      ((DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
       P |>.obj N)), (DerivedCategory.Q.obj M))) :=
   (derivedPullbackTensorIso_hom_naturality_fst f TX TY (TY.comparison P N hP hN).hom
     (DerivedCategory.Q.obj M)).symm
@@ -717,48 +714,48 @@ private theorem assoc_model_h8
     (hflatN : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (N.X i))
     (hflatM : ∀ i : ℤ, AlgebraicGeometry.SheafOfModules.IsFlat.{u, c', u, u} (O := Y.O) (M.X i)) :
     ((derivedPullbackTensorIso f TX TY).hom.app
-      ((DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
+      ((DerivedCategory.Q.obj ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
       P |>.obj N)), (DerivedCategory.Q.obj M))) ≫
       (((TX.tensor.map (flatPullbackIso f
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN)
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN)
       (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN)).hom).app
       ((derivedPullback f).obj (DerivedCategory.Q.obj M))) ≫
       ((TX.tensor.obj (DerivedCategory.Q.obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))).map
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))).map
       (flatPullbackIso f M hM hflatM).hom)) ≫
       (TX.comparison ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N))
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N))
       ((pullbackComplex f).obj M)
       (kFlat_pullbackComplex' f
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN)
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN)
       (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN))
       (kFlat_pullbackComplex' f M hM hflatM)).hom =
       ((derivedPullback f).map
-      (TY.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)
-      M (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN) hM).hom) ≫
-      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) |>.obj M)
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O
-      (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN) hM)
+      (TY.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)
+      M (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN) hM).hom) ≫
+      (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) |>.obj M)
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O
+      (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN) hM)
       (isFlat_tensorComplex_X_general Y.O
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M
       (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN) hflatM)).hom ≫
       (DerivedCategory.Q.map (Iso.hom
       (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) |>.obj M)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) |>.obj M)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)) |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)) |>.obj
       ((pullbackComplex f).obj M)))
       (pullbackTensorTotalComplexIso f
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M))) :=
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M))) :=
   (derivedPullbackTensorIso_hom_app_model_comp₂ f TX TY
-    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M
-    (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN) hM
+    ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M
+    (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN) hM
     (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN) hflatM)
 
 /-- The left-hand side of the associativity of Stacks 07A4 on models, read through the
@@ -792,42 +789,42 @@ theorem derivedPullbackTensorIso_assoc_left_model
       (TX.comparison ((pullbackComplex f).obj N) ((pullbackComplex f).obj M)
       (kFlat_pullbackComplex' f N hN hflatN) (kFlat_pullbackComplex' f M hM hflatM)).hom) ≫
       (TX.comparison ((pullbackComplex f).obj P)
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M))
       (kFlat_pullbackComplex' f P hP hflatP)
-      (Stacks.SheafOfModules.kFlat_tensorComplex X.toRingedSite.O
+      (Stacks.SheafOfModules.kFlat_tensorComplex X.O
       (kFlat_pullbackComplex' f N hN hflatN) (kFlat_pullbackComplex' f M hM hflatM))).hom) =
       ((derivedPullback f).map
         ((TY.tensor.map (TY.comparison P N hP hN).hom).app (DerivedCategory.Q.obj M))) ≫
         ((derivedPullback f).map
-        (TY.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj
-        N) M (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN) hM).hom) ≫
-        (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) |>.obj M)
-        (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O
-        (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN) hM)
+        (TY.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj
+        N) M (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN) hM).hom) ≫
+        (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) |>.obj M)
+        (Stacks.SheafOfModules.kFlat_tensorComplex Y.O
+        (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN) hM)
         (isFlat_tensorComplex_X_general Y.O
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M
         (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN) hflatM)).hom ≫
         (DerivedCategory.Q.map ((pullbackComplex f).map
-        (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := Y.toRingedSite)
+        (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := Y)
         P N M).hom)) ≫ (DerivedCategory.Q.map
         (Iso.hom (X := ((pullbackComplex f).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))))
-        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))))
+        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
         ((pullbackComplex f).obj P) |>.obj
         ((pullbackComplex f).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))))
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))))
         (pullbackTensorTotalComplexIso f P
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)))) ≫
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)))) ≫
         (DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap (𝟙 ((pullbackComplex f).obj P))
         (Iso.hom (X := ((pullbackComplex f).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)))
-        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)))
+        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
         ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M)))
         (pullbackTensorTotalComplexIso f N M))
-        (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ))) :=
+        (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) :=
   assoc_left_assemble _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (assoc_model_s1 f TX TY P N M hP hflatP)
       (assoc_model_s2 f TX TY P N M hN hM hflatN hflatM)
@@ -869,42 +866,42 @@ theorem derivedPullbackTensorIso_assoc_right_model
       (TX.comparison ((pullbackComplex f).obj N) ((pullbackComplex f).obj M)
       (kFlat_pullbackComplex' f N hN hflatN) (kFlat_pullbackComplex' f M hM hflatM)).hom) ≫
       (TX.comparison ((pullbackComplex f).obj P)
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M))
       (kFlat_pullbackComplex' f P hP hflatP)
-      (Stacks.SheafOfModules.kFlat_tensorComplex X.toRingedSite.O
+      (Stacks.SheafOfModules.kFlat_tensorComplex X.O
       (kFlat_pullbackComplex' f N hN hflatN) (kFlat_pullbackComplex' f M hM hflatM))).hom) =
       ((derivedPullback f).map
         ((TY.tensor.map (TY.comparison P N hP hN).hom).app (DerivedCategory.Q.obj M))) ≫
         ((derivedPullback f).map
-        (TY.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj
-        N) M (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN) hM).hom) ≫
-        (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) |>.obj M)
-        (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O
-        (Stacks.SheafOfModules.kFlat_tensorComplex Y.toRingedSite.O hP hN) hM)
+        (TY.comparison ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj
+        N) M (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN) hM).hom) ≫
+        (flatPullbackIso f ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) |>.obj M)
+        (Stacks.SheafOfModules.kFlat_tensorComplex Y.O
+        (Stacks.SheafOfModules.kFlat_tensorComplex Y.O hP hN) hM)
         (isFlat_tensorComplex_X_general Y.O
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M
         (isFlat_tensorComplex_X_general Y.O P N hflatP hflatN) hflatM)).hom ≫
         (DerivedCategory.Q.map (Iso.hom
         (X := ((pullbackComplex f).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) |>.obj M)))
-        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) |>.obj M)))
+        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
         ((pullbackComplex f).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)) |>.obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)) |>.obj
         ((pullbackComplex f).obj M)))
         (pullbackTensorTotalComplexIso f
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M))) ≫
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M))) ≫
         (DerivedCategory.Q.map (HomologicalComplex.mapBifunctorMap
         (Iso.hom (X := ((pullbackComplex f).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
         ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
         (pullbackTensorTotalComplexIso f P N)) (𝟙 ((pullbackComplex f).obj M))
-        (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ))) ≫
+        (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) ≫
         (DerivedCategory.Q.map (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator
-        (Y := X.toRingedSite) ((pullbackComplex f).obj P) ((pullbackComplex f).obj N)
+        (Y := X) ((pullbackComplex f).obj P) ((pullbackComplex f).obj N)
         ((pullbackComplex f).obj M)).hom) :=
   assoc_right_assemble _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     (assoc_model_h1 f TX P N M hP hN hM hflatP hflatN hflatM)
@@ -922,7 +919,7 @@ private theorem assoc_complex_c1
     (P N M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     HEq (((pullbackModulesTensor f).mapHomologicalComplex _).map (α_ P N M).hom)
       ((pullbackComplex f).map
-      (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := Y.toRingedSite)
+      (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := Y)
       P N M).hom) :=
   HEq.rfl
 
@@ -932,14 +929,14 @@ private theorem assoc_complex_c2
     (P N M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     HEq (pullbackTensorComplexμ f P (N ⊗ M)).inv
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))))
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))))
       (pullbackTensorTotalComplexIso f P
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))) :=
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))) :=
   HEq.rfl
 
 omit [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] in
@@ -950,11 +947,11 @@ private theorem assoc_complex_c3
       (pullbackTensorComplexμ f N M).inv)
       (HomologicalComplex.mapBifunctorMap (𝟙 ((pullbackComplex f).obj P))
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M)))
       (pullbackTensorTotalComplexIso f N M))
-      (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ)) :=
+      (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) :=
   HEq.rfl
 
 omit [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] in
@@ -963,14 +960,14 @@ private theorem assoc_complex_c4
     (P N M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     HEq (pullbackTensorComplexμ f (P ⊗ N) M).inv
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) |>.obj M)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) |>.obj M)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)) |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)) |>.obj
       ((pullbackComplex f).obj M)))
       (pullbackTensorTotalComplexIso f
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M)) :=
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M)) :=
   HEq.rfl
 
 omit [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] in
@@ -981,11 +978,11 @@ private theorem assoc_complex_c5
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj M))
       (HomologicalComplex.mapBifunctorMap
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
       (pullbackTensorTotalComplexIso f P N)) (𝟙 ((pullbackComplex f).obj M))
-      (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ)) :=
+      (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) :=
   HEq.rfl
 
 omit [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -996,7 +993,7 @@ private theorem assoc_complex_c6
     HEq (α_ (((pullbackModulesTensor f).mapHomologicalComplex _).obj P)
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj N)
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj M)).hom
-      (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := X.toRingedSite)
+      (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := X)
       ((pullbackComplex f).obj P) ((pullbackComplex f).obj N) ((pullbackComplex f).obj M)).hom :=
   HEq.rfl
 
@@ -1006,8 +1003,8 @@ private theorem assoc_complex_o1
     (P N M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     (((pullbackModulesTensor f).mapHomologicalComplex _).obj ((P ⊗ N) ⊗ M)) =
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) |>.obj M)) :=
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) |>.obj M)) :=
   rfl
 
 omit [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] in
@@ -1016,8 +1013,8 @@ private theorem assoc_complex_o2
     (P N M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     (((pullbackModulesTensor f).mapHomologicalComplex _).obj (P ⊗ (N ⊗ M))) =
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))) :=
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))) :=
   rfl
 
 omit [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] in
@@ -1026,10 +1023,10 @@ private theorem assoc_complex_o3
     (P N M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     ((((pullbackModulesTensor f).mapHomologicalComplex _).obj P) ⊗
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj (N ⊗ M))) =
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))) :=
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))) :=
   rfl
 
 omit [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -1041,9 +1038,9 @@ private theorem assoc_complex_o4
       ((((pullbackModulesTensor f).mapHomologicalComplex _).obj N) ⊗
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj M))) =
       (HomologicalComplex.mapBifunctor ((pullbackComplex f).obj P)
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M))
-      (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ)) :=
+      (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) :=
   rfl
 
 omit [HasSheafify X.J (Type u)] [HasSheafify Y.J (Type u)] in
@@ -1052,9 +1049,9 @@ private theorem assoc_complex_o6
     (P N M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     ((((pullbackModulesTensor f).mapHomologicalComplex _).obj (P ⊗ N)) ⊗
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj M)) =
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)) |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)) |>.obj
       ((pullbackComplex f).obj M)) :=
   rfl
 
@@ -1067,9 +1064,9 @@ private theorem assoc_complex_o7
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj N)) ⊗
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj M)) =
       (HomologicalComplex.mapBifunctor
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)) ((pullbackComplex f).obj M)
-      (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ)) :=
+      (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) :=
   rfl
 
 omit [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -1080,9 +1077,9 @@ private theorem assoc_complex_o8
     ((((pullbackModulesTensor f).mapHomologicalComplex _).obj P) ⊗
       ((((pullbackModulesTensor f).mapHomologicalComplex _).obj N) ⊗
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj M))) =
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M))) :=
   rfl
 
@@ -1095,24 +1092,24 @@ private theorem assoc_complex_left
       ((((pullbackModulesTensor f).mapHomologicalComplex _).obj P) ◁
       (pullbackTensorComplexμ f N M).inv))
       ((pullbackComplex f).map
-      (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := Y.toRingedSite)
+      (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := Y)
       P N M).hom ≫ (Iso.hom (X :=
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))))
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))))
       (pullbackTensorTotalComplexIso f P
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))) ≫
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))) ≫
       (HomologicalComplex.mapBifunctorMap (𝟙 ((pullbackComplex f).obj P))
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M)))
       (pullbackTensorTotalComplexIso f N M))
-      (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ))) :=
+      (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ))) :=
   Stacks.SheafOfModules.comp₃_heq (assoc_complex_o1 f P N M) (assoc_complex_o2 f P N M)
     (assoc_complex_o3 f P N M) (assoc_complex_o4 f P N M) (assoc_complex_c1 f P N M)
     (assoc_complex_c2 f P N M) (assoc_complex_c3 f P N M)
@@ -1128,22 +1125,22 @@ private theorem assoc_complex_right
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj N)
       (((pullbackModulesTensor f).mapHomologicalComplex _).obj M)).hom)
       ((Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) |>.obj M)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) |>.obj M)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)) |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)) |>.obj
       ((pullbackComplex f).obj M)))
       (pullbackTensorTotalComplexIso f
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M)) ≫
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M)) ≫
       (HomologicalComplex.mapBifunctorMap
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
       (pullbackTensorTotalComplexIso f P N)) (𝟙 ((pullbackComplex f).obj M))
-      (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ)) ≫
-      (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := X.toRingedSite)
+      (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) ≫
+      (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := X)
       ((pullbackComplex f).obj P) ((pullbackComplex f).obj N) ((pullbackComplex f).obj M)).hom) :=
   Stacks.SheafOfModules.comp₃_heq (assoc_complex_o1 f P N M) (assoc_complex_o6 f P N M)
     (assoc_complex_o7 f P N M) (assoc_complex_o8 f P N M) (assoc_complex_c4 f P N M)
@@ -1156,40 +1153,40 @@ attribute [local irreducible] Stacks.SheafOfModules.Tensor.sheafTensor in
 theorem pullbackTensorTotalComplexIso_associativity
     (P N M : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ) :
     (pullbackComplex f).map (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator
-      (Y := Y.toRingedSite) P N M).hom ≫
+      (Y := Y) P N M).hom ≫
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj P) |>.obj
       ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))))
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))))
       (pullbackTensorTotalComplexIso f P
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M))) ≫
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M))) ≫
       (HomologicalComplex.mapBifunctorMap (𝟙 ((pullbackComplex f).obj P))
       (Iso.hom (X := ((pullbackComplex f).obj
-      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj N |>.obj M)))
-      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+      ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj N |>.obj M)))
+      (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
       ((pullbackComplex f).obj N) |>.obj ((pullbackComplex f).obj M)))
       (pullbackTensorTotalComplexIso f N M))
-      (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ)) =
+      (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) =
       (Iso.hom (X := ((pullbackComplex f).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) |>.obj M)))
-        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) |>.obj M)))
+        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
         ((pullbackComplex f).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)) |>.obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)) |>.obj
         ((pullbackComplex f).obj M)))
         (pullbackTensorTotalComplexIso f
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N) M)) ≫
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N) M)) ≫
         (HomologicalComplex.mapBifunctorMap
         (Iso.hom (X := ((pullbackComplex f).obj
-        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.toRingedSite.O).obj P |>.obj N)))
-        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.toRingedSite.O).obj
+        ((Stacks.SheafOfModules.Tensor.tensorComplex Y.O).obj P |>.obj N)))
+        (Y := ((Stacks.SheafOfModules.Tensor.tensorComplex X.O).obj
         ((pullbackComplex f).obj P) |>.obj ((pullbackComplex f).obj N)))
         (pullbackTensorTotalComplexIso f P N)) (𝟙 ((pullbackComplex f).obj M))
-        (Stacks.SheafOfModules.Tensor.sheafTensor X.toRingedSite.O) (ComplexShape.up ℤ)) ≫
-        (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := X.toRingedSite)
+        (Stacks.SheafOfModules.Tensor.sheafTensor X.O) (ComplexShape.up ℤ)) ≫
+        (Stacks.SheafOfModules.DerivedTensorProduct.tensorComplexAssociator (Y := X)
         ((pullbackComplex f).obj P) ((pullbackComplex f).obj N) ((pullbackComplex f).obj M)).hom :=
   eq_of_heq ((assoc_complex_left f P N M).symm.trans
     ((heq_of_eq (pullbackTensorComplexμ_inv_associativity f P N M)).trans

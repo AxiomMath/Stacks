@@ -226,12 +226,12 @@ theorem unit_app_surjective {U : X.Opens} (hU : IsAffineOpen U) :
 
 /-- **A section over an affine open dies on the closed subscheme cut out by `Iⁿ` exactly when it
 lies in `I(U)ⁿ Γ(U, ℱ)`.** -/
-theorem mem_ker_unit_app_iff (U : X.affineOpens) (y : Γ(F, U.1)) :
-    ((Scheme.Modules.pullbackPushforwardAdjunction (I ^ n).subschemeι).unit.app F).app U.1 y = 0 ↔
-      y ∈ I.ideal U ^ n • (⊤ : Submodule Γ(X, U.1) Γ(F, U.1)) := by
+theorem mem_ker_unit_app_iff (U : X.affineOpens) (y : Γ(F, U.val)) :
+    ((Scheme.Modules.pullbackPushforwardAdjunction (I ^ n).subschemeι).unit.app F).app U.val y = 0 ↔
+      y ∈ I.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(F, U.val)) := by
   have h := Stacks.Algebraization.kernelSubmodule_unit_app_eq_idealPowerMultiple I n F
     (I ^ n).subschemeι (Scheme.IdealSheafData.ker_subschemeι _)
-  have h2 := congrArg (fun P => P.toSubmodule.obj (op U.1)) h
+  have h2 := congrArg (fun P => P.toSubmodule.obj (op U.val)) h
   simp only [Stacks.Algebraization.kernelSubmodule_toSubmodule_obj] at h2
   rw [← Stacks.Algebraization.idealPowerMultiple_toSubmodule_obj_affine I n F U, ← h2]
   rfl
@@ -272,8 +272,8 @@ theorem chartLift_smul {e : ℕ} (he : 0 < e) (β : powSections L e)
       (Stacks.SectionRingChartMap.chartRingMap L β (le_refl _) a • y) =
       a • (Stacks.SectionRingChartCech.divisionEquiv L hL F he β).symm y :=
     (AddEquiv.symm_apply_eq _).2 h.symm
-  change ((Stacks.SectionRingChartCech.divisionEquiv L hL F he β).symm _).1 =
-    a.val • ((Stacks.SectionRingChartCech.divisionEquiv L hL F he β).symm y).1
+  change ((Stacks.SectionRingChartCech.divisionEquiv L hL F he β).symm _).val =
+    a.val • ((Stacks.SectionRingChartCech.divisionEquiv L hL F he β).symm y).val
   rw [h']
   rfl
 

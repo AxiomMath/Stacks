@@ -173,20 +173,20 @@ and of finite type over `V`, hence lies below the size cutoff by Stacks 04T7, an
 over `S`. -/
 public def coverObj : SmallEtale B S hS :=
   have := hp
-  have : IsAffine (a.1 : Scheme.{u}) := a.2
+  have : IsAffine (a.val : Scheme.{u}) := a.property
   have := etale_hom B hS V
-  mkObj B hS (a.1 : Scheme.{u}) (a.1.ι ≫ p ≫ B.inclusion.map V.obj.hom)
-    ((Scheme.size_le_of_locallyOfFiniteType (a.1.ι ≫ p)).trans_lt
+  mkObj B hS (a.val : Scheme.{u}) (a.val.ι ≫ p ≫ B.inclusion.map V.obj.hom)
+    ((Scheme.size_le_of_locallyOfFiniteType (a.val.ι ≫ p)).trans_lt
       (contains_toScheme_obj B hS V)) inferInstance
 
 /-- The structure morphism of an affine member of a covering of `V`. -/
 public def coverHom : coverObj B hS V p hp a ⟶ V :=
-  mkHom B hS (a.1.ι ≫ p) (Category.assoc _ _ _)
+  mkHom B hS (a.val.ι ≫ p) (Category.assoc _ _ _)
 
 /-- The underlying morphism of schemes of the structure morphism of an affine member. -/
 @[simp]
 public theorem toScheme_map_coverHom :
-    (SmallEtale.toScheme B S hS).map (coverHom B hS V p hp a) = a.1.ι ≫ p :=
+    (SmallEtale.toScheme B S hS).map (coverHom B hS V p hp a) = a.val.ι ≫ p :=
   rfl
 
 /-- A member of a covering of `V` by open subschemes: an open subscheme of a scheme étale over
@@ -235,7 +235,7 @@ public theorem exists_cover_isSplitOver (U V : SmallEtale B S hS)
     obtain ⟨b, hb, hwb, -⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp
       (W x).isBasis_affineOpens (U := ⊤) (x := w x) trivial
     exact ⟨ULift.up ⟨x, ⟨b, hb⟩⟩, ⟨w x, hwb⟩, hw x⟩
-  · exact fun i ↦ (hsplit i.down.1).map fun h ↦ h.comp i.down.2.1.ι
+  · exact fun i ↦ (hsplit i.down.1).map fun h ↦ h.comp i.down.2.val.ι
 
 /-! ### Local constancy on a member of the trivializing covering -/
 
@@ -347,13 +347,13 @@ The equivalence of Tag 03RV, which adds the converse, is
 `Stacks.EtaleCohomology.isFiniteLocallyConstant_iff_finiteEtaleRepresentable`. -/
 public theorem isFiniteLocallyConstant_of_finiteEtaleRepresentable
     (B : AlgebraicGeometry.BigEtaleSite.{u}) (X : B.Scheme)
-    (F : Sheaf (SmallEtale.topology B X.1 X.property) (Type (u + 1)))
-    (hF : ∃ U : SmallEtale B X.1 X.property,
+    (F : Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1)))
+    (hF : ∃ U : SmallEtale B X.obj X.property,
       IsFinite (B.inclusion.map U.obj.hom) ∧
         Nonempty (F ≅
-          (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.1 X.property)).obj U)) :
+          (Sheaf.sheafifiedYoneda (SmallEtale.topology B X.obj X.property)).obj U)) :
     Stacks.ConstantSheaf.IsFiniteLocallyConstant
-      (SmallEtale.topology B X.1 X.property) F := by
+      (SmallEtale.topology B X.obj X.property) F := by
   obtain ⟨U, hU, ⟨e⟩⟩ := hF
   refine ⟨fun V ↦ ?_⟩
   obtain ⟨I, Y, g, hcov, hsplit⟩ := exists_cover_isSplitOver B X.property U V hU
@@ -362,7 +362,7 @@ public theorem isFiniteLocallyConstant_of_finiteEtaleRepresentable
   have hfin : Finite h.I := h.finite_I
   refine ⟨ULift.{u + 1} h.I, inferInstance, ?_⟩
   obtain ⟨c⟩ := isConstant_overPullback_sheafifiedYoneda B X.property U (Y i) h
-  exact ⟨c ≪≫ (((SmallEtale.topology B X.1 X.property).overPullback
+  exact ⟨c ≪≫ (((SmallEtale.topology B X.obj X.property).overPullback
     (Type (u + 1)) (Y i)).mapIso e).symm⟩
 
 end Stacks.EtaleCohomology

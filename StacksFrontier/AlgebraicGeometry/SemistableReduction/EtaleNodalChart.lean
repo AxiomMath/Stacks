@@ -166,10 +166,10 @@ public theorem exists_preimage_eq_singleton (c : NodalChartAt f x n) :
   have hpt₂ : c.pt ∈ O₂ := (hO₂s.symm ▸ Set.mem_singleton c.pt : c.pt ∈ O₂ ∩ _).1
   have key {Z : Type u} {g : c.U → Z} {a : Z} {O W : Set c.U} (hO : O ∩ g ⁻¹' {a} = {c.pt})
       (hW : W ⊆ O) (hpt : c.pt ∈ W) (ha : g c.pt = a) :
-      (fun z : W ↦ g z.1) ⁻¹' {a} = {⟨c.pt, hpt⟩} := by
+      (fun z : W ↦ g z.val) ⁻¹' {a} = {⟨c.pt, hpt⟩} := by
     ext z
     refine ⟨fun hz ↦ Subtype.ext ?_, fun hz ↦ ?_⟩
-    · have : z.1 ∈ O ∩ g ⁻¹' {a} := ⟨hW z.2, hz⟩
+    · have : z.val ∈ O ∩ g ⁻¹' {a} := ⟨hW z.property, hz⟩
       rwa [hO] at this
     · rw [Set.mem_singleton_iff] at hz
       subst hz
@@ -231,7 +231,7 @@ private theorem isIso_blowUpToBase_restrict_complOpen :
 points. -/
 private theorem complOpen_ι_base_morphismRestrict {Y : Scheme.{u}} (b : Y ⟶ X)
     (q : (b ⁻¹ᵁ complOpen hx).toScheme) :
-    (complOpen hx).ι.base ((b ∣_ complOpen hx).base q) = b.base q.1 := by
+    (complOpen hx).ι.base ((b ∣_ complOpen hx).base q) = b.base q.val := by
   rw [← Scheme.Hom.comp_apply, morphismRestrict_ι]
   rfl
 
@@ -259,7 +259,7 @@ public theorem exists_blowUpToBase_eq_of_ne {t : X} (ht : t ≠ x) :
   set b := blowUpToBase (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))
   have := isIso_blowUpToBase_restrict_complOpen hx
   obtain ⟨z, hz⟩ := (b ∣_ complOpen hx).surjective (⟨t, ht⟩ : (complOpen hx).toScheme)
-  refine ⟨z.1, ?_⟩
+  refine ⟨z.val, ?_⟩
   rw [← complOpen_ι_base_morphismRestrict hx b z, hz]
   rfl
 

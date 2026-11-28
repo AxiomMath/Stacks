@@ -260,7 +260,7 @@ lemma comp_eq_comp_sigmaι_of_le {U : Scheme.{u}} {ι : Type u} (i₀ : ι)
     W.ι ≫ t = W.ι ≫ Sigma.ι (fun _ : ι ↦ U) i₀ := by
   have hrange : Set.range (W.ι ≫ t) ⊆ Set.range (Sigma.ι (fun _ : ι ↦ U) i₀) := by
     rintro y ⟨w, rfl⟩
-    have hw := hW w.2
+    have hw := hW w.property
     rw [Scheme.Hom.mem_preimage] at hw
     obtain ⟨z, hz⟩ := hw
     exact ⟨z, by rw [hz]; rfl⟩

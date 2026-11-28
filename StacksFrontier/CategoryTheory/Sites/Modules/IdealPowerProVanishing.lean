@@ -293,7 +293,7 @@ theorem homOfLE_comp_eq_zero_of_smul_eq_zero (I : IdealSubsheaf O)
   ext X x
   obtain ⟨X⟩ := X
   obtain ⟨S, hS, hx⟩ := Stacks.SheafOfModules.exists_sieve_of_mem_sheafifySubmodule
-    (N := presheafIdealPow I k) (M := _root_.SheafOfModules.unit _) x.2
+    (N := presheafIdealPow I k) (M := _root_.SheafOfModules.unit _) x.property
   refine F.isSheaf.isSeparated X _ hS _ 0 fun Y f hf => ?_
   rw [map_zero]
   change F.val.map f.op (PresheafOfModules.Hom.app

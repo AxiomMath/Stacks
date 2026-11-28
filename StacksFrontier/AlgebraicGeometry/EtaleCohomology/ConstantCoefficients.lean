@@ -184,9 +184,9 @@ private def constantSheafFiberIso (p : J.Point.{z})
 an object of the category of elements of `F` equipped with a morphism to `x`. -/
 private def overFunctorElementsEquivalence (F : C ⥤ Type z) {Y : C} (x : F.obj Y) :
     (FunctorToTypes.fromOverFunctor F x).Elements ≌ Over (F.elementsMk Y x) where
-  functor.obj u := Over.mk (Functor.Elements.homMk (x := F.elementsMk u.obj.left u.val.1)
+  functor.obj u := Over.mk (Functor.Elements.homMk (x := F.elementsMk u.obj.left u.val.val)
     (y := F.elementsMk Y x) u.obj.hom
-    ((FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).mp u.val.2))
+    ((FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).mp u.val.property))
   functor.map f := Over.homMk
     (Functor.Elements.homMk f.hom.left (Subtype.ext_iff.1 f.map_val))
     (Functor.Elements.hom_ext (Over.w f.hom))
@@ -482,15 +482,15 @@ def geometricSitePoint (s : GeometricPoint X.obj) :
       obtain ⟨E, rfl, hE⟩ := hR
       intro y
       have hcover := (Scheme.presieve₀_mem_precoverage_iff _).mp hE.1
-      obtain ⟨i, z, hz⟩ := hcover.1 (y.1 default)
+      obtain ⟨i, z, hz⟩ := hcover.1 (y.val default)
       have hi : Etale ((SmallEtale.toScheme B X.obj X.property).map (E.f i)) := hcover.2 i
       obtain ⟨l, hl, _⟩ := Scheme.exists_fac_of_etale_of_isSepClosed
-        ((SmallEtale.toScheme B X.obj X.property).map (E.f i)) y.1 z hz
-      have hl' : l ≫ B.inclusion.map (E.f i).hom.left = y.1 := hl
+        ((SmallEtale.toScheme B X.obj X.property).map (E.f i)) y.val z hz
+      have hl' : l ≫ B.inclusion.map (E.f i).hom.left = y.val := hl
       refine ⟨E.X i, E.f i, Sieve.ofArrows_mk _ _ i, ⟨l, ?_⟩, ?_⟩
       · change l ≫ B.inclusion.map (E.X i).obj.hom = s.hom
         rw [← Over.w (E.f i).hom, Functor.map_comp, ← Category.assoc, hl']
-        exact y.2
+        exact y.property
       · exact Subtype.ext hl
     obtain ⟨V, f, hf, y, hy⟩ := hle _ h x
     exact ⟨V, f, hf, y, hy⟩
@@ -511,8 +511,8 @@ private lemma exists_constructible_stratum_through
     (Q : ModuleCat.{w} Λ → Prop)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{w} Λ))
     (hF : IsStratifiedLocallyConstantWith B X Λ Q F) (x : X.obj) :
-    ∃ U : X.obj.affineOpens, x ∈ U.1 ∧
-      ∃ (σ : ConstructibleStratification B X U.1) (i : Fin σ.n),
+    ∃ U : X.obj.affineOpens, x ∈ U.val ∧
+      ∃ (σ : ConstructibleStratification B X U.val) (i : Fin σ.n),
         x ∈ Set.range (B.inclusion.map (σ.inclusion i)).base ∧
         Stacks.ConstantSheaf.IsLocallyConstantWith Λ
           (SmallEtale.topology B (σ.piece i).obj (σ.piece i).property) Q
@@ -609,24 +609,24 @@ private def baseChangeFiberIso {Y : B.Scheme} (f : Y ⟶ X) (t : GeometricPoint 
   let h (U : SmallEtale B X.obj X.property) :=
     (IsPullback.of_hasPullback U.obj.hom f).map B.inclusion
   refine NatIso.ofComponents (fun U => Equiv.toIso {
-    toFun := fun a => ⟨a.1 ≫ B.inclusion.map (pullback.fst U.obj.hom f), by
+    toFun := fun a => ⟨a.val ≫ B.inclusion.map (pullback.fst U.obj.hom f), by
       rw [Category.assoc, ← B.inclusion.map_comp, pullback.condition,
         B.inclusion.map_comp, ← Category.assoc]
-      exact congrArg (fun k => k ≫ B.inclusion.map f) a.2⟩
-    invFun := fun a => ⟨(h U).lift a.1 t.hom a.2, (h U).lift_snd _ _ _⟩
+      exact congrArg (fun k => k ≫ B.inclusion.map f) a.property⟩
+    invFun := fun a => ⟨(h U).lift a.val t.hom a.property, (h U).lift_snd _ _ _⟩
     left_inv := fun a => by
       apply Subtype.ext
       apply (h U).hom_ext
       · exact (h U).lift_fst _ _ _
-      · exact ((h U).lift_snd _ _ _).trans a.2.symm
+      · exact ((h U).lift_snd _ _ _).trans a.property.symm
     right_inv := fun a => by
       apply Subtype.ext
       exact (h U).lift_fst _ _ _ }) ?_
   intro U V g
   ext a
-  change (a.1 ≫ B.inclusion.map ((Over.pullback f).map g.hom).left) ≫
+  change (a.val ≫ B.inclusion.map ((Over.pullback f).map g.hom).left) ≫
       B.inclusion.map (pullback.fst V.obj.hom f) =
-    (a.1 ≫ B.inclusion.map (pullback.fst U.obj.hom f)) ≫ B.inclusion.map g.hom.left
+    (a.val ≫ B.inclusion.map (pullback.fst U.obj.hom f)) ≫ B.inclusion.map g.hom.left
   simp only [Over.pullback_map_left, Category.assoc, ← B.inclusion.map_comp,
     pullback.lift_fst]
 
@@ -733,7 +733,7 @@ theorem stalk_isPerfect_of_finite_projective
     StacksDraft.Perfect.IsPerfect
       (DerivedCategory.Q.obj (etaleModuleStalkComplex B X Λ s K)) := by
   obtain ⟨a, ha⟩ := (CochainComplex.plus_iff _ K).mp hbounded.1
-  obtain ⟨b, hb⟩ := (CochainComplex.minus_iff K).mp hbounded.2
+  obtain ⟨b, hb⟩ := (CochainComplex.minus_iff _ K).mp hbounded.2
   have hvanish (c : ℤ) (hc : IsZero (K.X c)) :
       IsZero ((etaleModuleStalkFunctor B X Λ s).obj (K.X c)) :=
     (etaleModuleStalkFunctor B X Λ s).map_isZero hc

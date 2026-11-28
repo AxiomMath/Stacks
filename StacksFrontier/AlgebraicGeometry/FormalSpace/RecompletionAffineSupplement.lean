@@ -189,8 +189,8 @@ theorem val_completionSubfunctorColimitComparison_ι {I : Type (u + 1)} [Preorde
     (z : ((completionSubfunctorDiagram B S hS E Y c hc W).obj i).obj (Opposite.op V)) :
     ((completionSubfunctorColimitComparison B S hS E Y c hc W).app (Opposite.op V)
         ((colimit.ι (completionSubfunctorDiagram B S hS E Y c hc W) i).app
-          (Opposite.op V) z)).1 =
-      (c i).hom.app (Opposite.op V) z.1 :=
+          (Opposite.op V) z)).val =
+      (c i).hom.app (Opposite.op V) z.val :=
   congrArg Subtype.val (ConcreteCategory.congr_hom (NatTrans.congr_app
     (ι_comp_completionSubfunctorColimitComparison B S hS E Y c hc W i) (Opposite.op V)) z)
 
@@ -227,20 +227,20 @@ theorem isLocallySurjective_completionSubfunctorColimitComparison {I : Type (u +
   constructor
   intro U s
   obtain ⟨Sv, hSv, hall⟩ := Stacks.Sites.FilteredColimitSections.exists_local_section' E U
-    (e.hom.hom.app (Opposite.op U) s.1)
+    (e.hom.hom.app (Opposite.op U) s.val)
   refine (BigFppfOver.topology B S hS).superset_covering ?_ hSv
   intro V g hg
   obtain ⟨k, y, hy⟩ := hall g hg
-  have hunit : e.inv.hom.app (Opposite.op U) (e.hom.hom.app (Opposite.op U) s.1) = s.1 :=
+  have hunit : e.inv.hom.app (Opposite.op U) (e.hom.hom.app (Opposite.op U) s.val) = s.val :=
     ConcreteCategory.congr_hom
       (congrArg (fun φ : Y ⟶ Y => φ.hom.app (Opposite.op U)) e.hom_inv_id :
-        e.hom.hom.app (Opposite.op U) ≫ e.inv.hom.app (Opposite.op U) = 𝟙 _) s.1
-  have hck : (c k).hom.app (Opposite.op V) y = Y.obj.map g.op s.1 := by
+        e.hom.hom.app (Opposite.op U) ≫ e.inv.hom.app (Opposite.op U) = 𝟙 _) s.val
+  have hck : (c k).hom.app (Opposite.op V) y = Y.obj.map g.op s.val := by
     rw [hom_app_apply_of_eq_colimit_ι B S hS E Y c e hce k V y, hy,
       NatTrans.naturality_apply e.inv.hom g.op, hunit]
   have hyimg : Space.HasImageInULift B S hS Y.obj W V ((c k).hom.app (Opposite.op V) y) := by
     rw [hck]
-    exact (Space.completionSubfunctorULift B S hS Y.obj W).map g.op s.2
+    exact (Space.completionSubfunctorULift B S hS Y.obj W).map g.op s.property
   exact ⟨(colimit.ι (completionSubfunctorDiagram B S hS E Y c hc W) k).app (Opposite.op V)
       ⟨y, hasImageInULift_of_hasImageInULift_image B S hS E Y c W k V y hyimg⟩,
     Subtype.ext ((val_completionSubfunctorColimitComparison_ι B S hS E Y c hc W k V _).trans hck)⟩
@@ -273,22 +273,22 @@ theorem isLocallyInjective_completionSubfunctorColimitComparison {I : Type (u + 
       (Opposite.op U) a = x := ha
   have hb' : (colimit.ι (completionSubfunctorDiagram B S hS E Y c hc W) k).app
       (Opposite.op U) b = y := hb
-  have hstage : (c k).hom.app (Opposite.op U) a.1 = (c k).hom.app (Opposite.op U) b.1 := by
+  have hstage : (c k).hom.app (Opposite.op U) a.val = (c k).hom.app (Opposite.op U) b.val := by
     rw [← val_completionSubfunctorColimitComparison_ι B S hS E Y c hc W k U a,
       ← val_completionSubfunctorColimitComparison_ι B S hS E Y c hc W k U b, ha', hb', hxy]
   have hunit : ∀ z, e.hom.hom.app (Opposite.op U) (e.inv.hom.app (Opposite.op U) z) = z :=
     fun z ↦ ConcreteCategory.congr_hom
       (congrArg (fun φ : colimit E ⟶ colimit E => φ.hom.app (Opposite.op U)) e.inv_hom_id :
         e.inv.hom.app (Opposite.op U) ≫ e.hom.hom.app (Opposite.op U) = 𝟙 _) z
-  have hcolim : (colimit.ι E k).hom.app (Opposite.op U) a.1 =
-      (colimit.ι E k).hom.app (Opposite.op U) b.1 := by
-    rw [← hunit ((colimit.ι E k).hom.app (Opposite.op U) a.1),
-      ← hunit ((colimit.ι E k).hom.app (Opposite.op U) b.1)]
+  have hcolim : (colimit.ι E k).hom.app (Opposite.op U) a.val =
+      (colimit.ι E k).hom.app (Opposite.op U) b.val := by
+    rw [← hunit ((colimit.ι E k).hom.app (Opposite.op U) a.val),
+      ← hunit ((colimit.ι E k).hom.app (Opposite.op U) b.val)]
     refine congrArg (e.hom.hom.app (Opposite.op U)) ?_
-    rwa [← hom_app_apply_of_eq_colimit_ι B S hS E Y c e hce k U a.1,
-      ← hom_app_apply_of_eq_colimit_ι B S hS E Y c e hce k U b.1]
+    rwa [← hom_app_apply_of_eq_colimit_ι B S hS E Y c e hce k U a.val,
+      ← hom_app_apply_of_eq_colimit_ι B S hS E Y c e hce k U b.val]
   obtain ⟨Sv, hSv, hall⟩ := Stacks.Sites.FilteredColimitSections.exists_local_transition' E U k
-    a.1 b.1 hcolim
+    a.val b.val hcolim
   refine (BigFppfOver.topology B S hS).superset_covering ?_ hSv
   intro V g hg
   obtain ⟨l, w, hw⟩ := hall g hg

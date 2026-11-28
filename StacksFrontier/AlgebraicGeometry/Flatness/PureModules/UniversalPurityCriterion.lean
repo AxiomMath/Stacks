@@ -178,7 +178,7 @@ private lemma closedFiber_chart_covers {X S : Scheme.{u}} (f : X ⟶ S) (s : S)
       (p ⁻¹' {IsLocalRing.closedPoint (U.scheme.presheaf.stalk U.point)}) := by
     rw [← hcover]
     change f (f.fiberι (a t) z) = s
-    exact (Set.mem_singleton_iff.mp (f.fiberHomeo (a t) z).2).trans hat
+    exact (Set.mem_singleton_iff.mp (f.fiberHomeo (a t) z).property).trans hat
   have hy₀' : p y₀ = t := hy₀
   let y : p.fiber t := (p.fiberHomeo t).symm ⟨y₀, hy₀'⟩
   have hyι : p.fiberι t y = y₀ := p.fiberι_fiberHomeo_symm t ⟨y₀, hy₀'⟩
@@ -243,7 +243,7 @@ private lemma relativeAssassin_subset_range_of_closedFiber_subset
   obtain ⟨z, hzq, hzf⟩ := Scheme.Pullback.exists_preimage_pullback
     (f := f) (g := a) (f.fiberι s y) t (by
       rw [show a t = s from Scheme.fromSpecStalk_closedPoint]
-      exact (f.fiberHomeo s y).2)
+      exact (f.fiberHomeo s y).property)
   have hxz : x ⤳ z :=
     (inferInstance : IsPreimmersion q).isEmbedding.isInducing.specializes_iff.mp (by rwa [hzq])
   obtain ⟨y, hy⟩ := hcover ((fL.fiberHomeo t).symm ⟨z, hzf⟩)
@@ -499,7 +499,7 @@ public theorem isUniversallyPureAlong_of_isPureAlong
     have hzf : (pullback.snd f (aU ≫ U.toBase)) z = t := by
       change (n ≫ pullback.snd f (aU ≫ U.toBase)) (fT.fiberι t x) = t
       rw [hnf]
-      exact (fT.fiberHomeo t x).2
+      exact (fT.fiberHomeo t x).property
     let zf := ((pullback.snd f (aU ≫ U.toBase)).fiberHomeo t).symm ⟨z, hzf⟩
     obtain ⟨y, hy⟩ := closedFiber_chart_covers f s U X' q g hcomm hfiber zf
     refine ⟨q.fiberι t y, ?_⟩

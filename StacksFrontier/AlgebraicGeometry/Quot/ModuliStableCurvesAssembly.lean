@@ -79,7 +79,8 @@ variable (B : BigFppfSite.{u}) (hZ : B.Contains integerBase)
 abbrev IsStableGenusCurveFamily (g : ℕ) (X : CurveFamily B hZ) : Prop :=
   IsStableCurveFamily B hZ X ∧
     RingedSite.IsFiniteLocallyFreeOfRank
-      (Space.smallEtaleRingedSite B integerBase hZ (schemeSpace X.base).1 (schemeSpace X.base).2)
+      (Space.smallEtaleRingedSite B integerBase hZ (schemeSpace X.base).obj
+          (schemeSpace X.base).property)
       (X.firstDirectImage B hZ) g
 
 /-- **The families of `𝓜_g`** (condition (1)(b) of Stacks 0E83): the family of curves
@@ -88,7 +89,8 @@ locally free `𝒪_S`-module of rank `g`. -/
 abbrev IsSmoothGenusCurveFamily (g : ℕ) (X : CurveFamily B hZ) : Prop :=
   IsSmoothH0CurveFamily B hZ X ∧
     RingedSite.IsFiniteLocallyFreeOfRank
-      (Space.smallEtaleRingedSite B integerBase hZ (schemeSpace X.base).1 (schemeSpace X.base).2)
+      (Space.smallEtaleRingedSite B integerBase hZ (schemeSpace X.base).obj
+          (schemeSpace X.base).property)
       (X.firstDirectImage B hZ) g
 
 variable (h : Stack.IsAlgebraicStack.{u, w} B integerBase hZ (curvesFiberedCategory B hZ).val)

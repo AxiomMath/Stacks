@@ -604,7 +604,8 @@ public theorem ringKrullDim_stalk_eq_of_specializes_of_quasiFiniteAt
   classical
   obtain ⟨x₁, rfl, _, hdimZ, hXZ, hqfZ⟩ :=
     exists_quasiFiniteAt_restrict_quasiFiniteLocus f x hX hqf
-  set x'₁ : (quasiFiniteLocus f).toScheme := ⟨x', hx'.mem_open (quasiFiniteLocus f).2 x₁.2⟩
+  set x'₁ : (quasiFiniteLocus f).toScheme := ⟨x',
+      hx'.mem_open (quasiFiniteLocus f).is_open' x₁.property⟩
   have hspec : x'₁ ⤳ x₁ :=
     ((quasiFiniteLocus f).ι.isEmbedding.isInducing).specializes_iff.mp hx'
   -- Make the morphism finite near the point and run the going-down step there.
@@ -706,7 +707,7 @@ public theorem etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne
   obtain ⟨d, hd⟩ :=
     Stacks.ApproximationProperty.exists_natCast_eq_ringKrullDim (X.presheaf.stalk x)
   induction d using Nat.strong_induction_on generalizing X Y with
-  | h d ih =>
+  | ind d ih =>
     by_cases hle2 : ringKrullDim (X.presheaf.stalk x) ≤ 2
     · exact etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne_of_dim_le_two f x hX hY
         hqf hdim hone hle2 hunr
@@ -722,7 +723,7 @@ public theorem etaleAt_of_quasiFiniteAt_of_unramifiedAt_codimensionOne
         rw [hd, he] at hh
         exact_mod_cast hh
       have hqf' : quasiFiniteAt f x' := (mem_quasiFiniteLocus_iff f x').mp
-        (hx'.mem_open (quasiFiniteLocus f).2 ((mem_quasiFiniteLocus_iff f x).mpr hqf))
+        (hx'.mem_open (quasiFiniteLocus f).is_open' ((mem_quasiFiniteLocus_iff f x).mpr hqf))
       exact ih e hlt f x' (isNormalRing_stalk_of_specializes hx' hX)
         (isRegularLocalRing_stalk_of_specializes (f.base.hom.map_specializes hx') hY) hqf'
         (ringKrullDim_stalk_eq_of_specializes_of_quasiFiniteAt f x hX hY hqf hdim x' hx')

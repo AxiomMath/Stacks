@@ -79,8 +79,6 @@ namespace AlgebraicGeometry.GroupoidInAlgebraicSpaces
 variable {C : BigFppfSite.{u}} {S : Scheme.{u}} {hS : C.Contains S}
   {B : AlgebraicSpaces C S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_InvariantStabilizerLocus :
@@ -727,22 +725,22 @@ theorem isInvariantOpen_of_isGreatest_stabilizer (τ : Space.Topology) (hτ : τ
     (W : {W : Subfunctor G.objects.obj // Space.IsOpenSubspace C S hS W})
     (hW : IsGreatest {V : {V : Subfunctor G.objects.obj // Space.IsOpenSubspace C S hS V} |
       P (stabilizerProjectionOverOpen G V)} W) :
-    IsInvariantOpen G W.1 := by
+    IsInvariantOpen G W.val := by
   -- `W` is the largest open locus of Stacks 06R2 for the stabilizer.
-  have hWeq : W.1 =
-      (Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).1.1 :=
+  have hWeq : W.val =
+      (Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).val.val :=
     le_antisymm
-      ((Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).2.2 W
+      ((Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).property.2 W
         ((hasPropertyOnOpen_iff_stabilizerProjectionOverOpen G P W).mpr hW.1))
       (hW.2 ((hasPropertyOnOpen_iff_stabilizerProjectionOverOpen G P
-        (Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).1).mp
-          (Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).2.1))
+        (Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).val).mp
+          (Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).property.1))
   -- The two base changes of the stabilizer are isomorphic over the arrow space, so the two
   -- inverse images of the locus agree.
   have hpre :
-      (Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).1.1.preimage
+      (Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).val.val.preimage
           G.target.hom =
-        (Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).1.1.preimage
+        (Space.largestOpenSubspace C S hS τ hτ P (stabilizerToObjects G)).val.val.preimage
           G.source.hom := by
     rw [← Space.largestOpenSubspace_covering C S hS τ hτ P (stabilizerToObjects G)
         (fun _ : Unit => G.arrows) (fun _ => G.target) ht (),
@@ -750,9 +748,9 @@ theorem isInvariantOpen_of_isGreatest_stabilizer (τ : Space.Topology) (hτ : τ
         (fun _ : Unit => G.arrows) (fun _ => G.source) hs ()]
     have key : ∀ {Y : AlgebraicSpaces C S hS} (g : Y ⟶ G.objects),
         (Space.largestOpenSubspace C S hS τ hτ P
-          (fiberProductSnd (stabilizerToObjects G) g)).1.1 =
+          (fiberProductSnd (stabilizerToObjects G) g)).val.val =
         (Space.largestOpenSubspace C S hS τ hτ P
-          (pullback.snd (stabilizerToObjects G) g)).1.1 := fun g =>
+          (pullback.snd (stabilizerToObjects G) g)).val.val := fun g =>
       largestOpenSubspace_eq_of_isoOver τ hτ P _ _
         (AlgebraicSpaces.isPullback_fiberProduct C S hS (stabilizerToObjects G) g).isoPullback
         (AlgebraicSpaces.isPullback_fiberProduct C S hS
@@ -760,7 +758,7 @@ theorem isInvariantOpen_of_isGreatest_stabilizer (τ : Space.Topology) (hτ : τ
     exact ((key G.target).symm.trans
       (largestOpenSubspace_eq_of_isoOver τ hτ P _ _ (conjugationIso G).symm
         (conjugationIso_inv_fiberProductSnd G))).trans (key G.source)
-  exact ⟨W.2, by rw [hWeq]; exact le_of_eq hpre.symm⟩
+  exact ⟨W.property, by rw [hWeq]; exact le_of_eq hpre.symm⟩
 
 end Invariance
 

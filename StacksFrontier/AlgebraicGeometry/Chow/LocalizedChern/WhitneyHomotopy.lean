@@ -241,7 +241,7 @@ theorem exists_isFiniteLocallyFreeOfRankLT_iso_obj₂ (T : Triangle (DerivedCate
       ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₂).val.presheaf x)) :=
     fun n hn x => ModuleCat.subsingleton_of_isZero
       (Functor.map_isZero (Stacks.ModuleSkyscraper.modulesStalkFunctor Y x) (hz₂ n hn))
-  have hpt : ∀ x : Y, x ∈ RingedSpace.cohomologyFiniteFreeLocus T.obj₂ ∧
+  have hpt : ∀ x : Y, x ∈ RingedSpace.cohomologyFiniteFreeLocus.{u} T.obj₂ ∧
       (∀ n : ℤ, n ≠ 0 → Scheme.Modules.fiberRank
         ((DerivedCategory.homologyFunctor Y.Modules n).obj T.obj₂) x = 0) ∧
       Scheme.Modules.fiberRank ((DerivedCategory.homologyFunctor Y.Modules 0).obj T.obj₂) x <

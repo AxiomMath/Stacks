@@ -119,8 +119,8 @@ public def cohomologyPresheafStalkDiagramObjIso
     (V : (geometricPointFiber B Y.obj Y.property s).Elementsᵒᵖ) :
     ((Functor.Elements.π (geometricPointFiber B Y.obj Y.property s)).op ⋙
         preimageCohomologyPresheaf.{u, w} B f F p).obj V ≅
-      ((sectionsOnPreimage.{u, w} B f V.unop.1).rightDerived p).obj F :=
-  preimageCohomologyPresheafEvaluationIso B f F V.unop.1 p
+      ((sectionsOnPreimage.{u, w} B f V.unop.obj).rightDerived p).obj F :=
+  preimageCohomologyPresheafEvaluationIso B f F V.unop.obj p
 
 end Stacks.HigherDirectImage
 

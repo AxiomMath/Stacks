@@ -406,9 +406,9 @@ def etaleH0RootsOfUnityAddEquiv :
   toEquiv := etaleH0EquivRootsOfUnitySections B X hX n
   map_add' x y := by
     apply Subtype.ext
-    change (etaleH0EquivRootsOfUnitySections B X hX n (x + y)).1 =
-      (etaleH0EquivRootsOfUnitySections B X hX n x).1 *
-        (etaleH0EquivRootsOfUnitySections B X hX n y).1
+    change (etaleH0EquivRootsOfUnitySections B X hX n (x + y)).val =
+      (etaleH0EquivRootsOfUnitySections B X hX n x).val *
+        (etaleH0EquivRootsOfUnitySections B X hX n y).val
     rw [etaleH0EquivRootsOfUnitySections_val, etaleH0EquivRootsOfUnitySections_val,
       etaleH0EquivRootsOfUnitySections_val, map_add]
     exact (congrArg Additive.toMul (map_add _ _ _)).trans (toMul_add _ _)

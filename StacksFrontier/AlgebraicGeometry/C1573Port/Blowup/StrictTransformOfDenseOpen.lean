@@ -86,7 +86,7 @@ theorem C1573.eq_comp_sectionOver {T : Scheme.{u}} (x : T ⟶ blowUp K) (y : T �
     range_subset_range_ι_of_forall_mem _ x fun t => by
       change (x ≫ blowUpToBase K).base t ∈ D
       rw [hxy]
-      exact (y.base t).2
+      exact (y.base t).property
   set x' := IsOpenImmersion.lift (blowUpToBase K ⁻¹ᵁ D).ι x hr
   have hx' : x' ≫ (blowUpToBase K ⁻¹ᵁ D).ι = x := IsOpenImmersion.lift_fac _ _ _
   have hy : x' ≫ (blowUpToBase K ∣_ D) = y := by
@@ -145,7 +145,7 @@ theorem C1573.ker_liftOver [IsOpenImmersion w₀] :
   have hOr : Set.range (O.ι ≫ pullback.fst g (blowUpToBase K)).base ⊆ Set.range w₀.base := by
     rw [hw₀]
     rintro _ ⟨o, rfl⟩
-    exact (mem_exceptionalComplement_iff D K hK g (O.ι.base o)).1 o.2
+    exact (mem_exceptionalComplement_iff D K hK g (O.ι.base o)).1 o.property
   set r := IsOpenImmersion.lift w₀ (O.ι ≫ pullback.fst g (blowUpToBase K)) hOr
   have hr : r ≫ w₀ = O.ι ≫ pullback.fst g (blowUpToBase K) := IsOpenImmersion.lift_fac _ _ _
   have hrw : r ≫ w = O.ι := by

@@ -284,10 +284,10 @@ theorem isQuasiProjective_coprodDesc {Y Z S : Scheme.{u}} (g : Y ⟶ S) (h : Z �
     IsQuasiProjective (coprod.desc g h) := by
   have key := isQuasiProjective_sigmaDesc
     (fun i : ULift.{u} WalkingPair =>
-      i.1.casesOn (motive := fun j => (j.casesOn Y Z : Scheme.{u}) ⟶ S) g h) hS
+      i.down.casesOn (motive := fun j => (j.casesOn Y Z : Scheme.{u}) ⟶ S) g h) hS
     (fun ⟨i⟩ ↦ by cases i <;> assumption)
   have he : (coprodIsoSigma Y Z).hom ≫ Sigma.desc (fun i : ULift.{u} WalkingPair =>
-      i.1.casesOn (motive := fun j => (j.casesOn Y Z : Scheme.{u}) ⟶ S) g h) =
+      i.down.casesOn (motive := fun j => (j.casesOn Y Z : Scheme.{u}) ⟶ S) g h) =
       coprod.desc g h := by
     refine coprod.hom_ext ?_ ?_
     · rw [coprod.inl_desc, ← ι_left_coprodIsoSigma_inv, Category.assoc,

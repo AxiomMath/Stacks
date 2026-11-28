@@ -87,7 +87,8 @@ theorem FormalObject.isEffective_of_isAlgebraicStack (𝒳 : Stack.AlgebraicStac
   obtain ⟨hfib, ⟨hst1, hstack⟩, hdiag, V, a, hrep, ha⟩ := 𝒳.property
   let g : Stack.schemeFibredCategory B S hS V ⟶ 𝒳.val := Bicategory.InducedBicategory.mkHom a
   have hsm : ∀ {X Y : AlgebraicSpaces B S hS} (m : X ⟶ Y), Space.IsSmooth B S hS m.hom →
-      Space.FormallySmooth m.hom := fun {X Y} m hm => Space.formallySmooth_of_isSmooth' X.2 Y.2 hm
+      Space.FormallySmooth m.hom := fun {X Y} m hm =>
+    Space.formallySmooth_of_isSmooth' X.property Y.property hm
   have hfs : Stack.IsFormallySmoothOnObjects B S hS (Stack.schemeFibredCategory B S hS V) 𝒳.val g :=
     BigFppfOver.isFormallySmoothOnObjects_of_isRelativelyFormallySmooth B S hS g hrep
       (fun U y hy F hF hE => hsm _ (ha U y hy F hF hE).2)

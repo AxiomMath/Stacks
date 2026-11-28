@@ -63,6 +63,10 @@ part (2), rest on the vanishing `R^q f̄_* F = 0` for torsion abelian sheaves `F
 * [Stacks Project, Tag 07K7](https://stacks.math.columbia.edu/tag/07K7)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

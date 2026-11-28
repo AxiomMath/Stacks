@@ -185,7 +185,7 @@ variable {A : Type u} [CommRing A] {C D C' D' : Type u} [CommRing C] [CommRing D
 def kerElt (j : RingHom.ker π) : RingHom.ker π' :=
   ⟨q j, by
     rw [RingHom.mem_ker, ← AlgHom.comp_apply, hqe, AlgHom.comp_apply,
-      show π (j : C) = 0 from j.2, map_zero]⟩
+      show π (j : C) = 0 from j.property, map_zero]⟩
 
 /-- The underlying element of `kerElt j` is `q j`. -/
 @[simp] lemma coe_kerElt (j : RingHom.ker π) : (kerElt π π' q e hqe j : C') = q j := rfl
@@ -335,10 +335,10 @@ lemma t₂_bij : Function.Bijective (t₂ (A' := A') A B') := Function.bijective
 lemma t₃_bij : Function.Bijective (t₃ (A' := A') A B') := Function.bijective_id
 
 /-- The underlying element of `B' ⊗ B'` of an element of `J₂b`. -/
-def v₂ (j : J₂b (A' := A') A B') : B' ⊗[A'] B' := (show RingHom.ker (π₂ A' A B') from j).1
+def v₂ (j : J₂b (A' := A') A B') : B' ⊗[A'] B' := (show RingHom.ker (π₂ A' A B') from j).val
 /-- The underlying element of `B' ⊗ (B' ⊗ B')` of an element of `J₃b`. -/
 def v₃ (j : J₃b (A' := A') A B') : B' ⊗[A'] (B' ⊗[A'] B') :=
-  (show RingHom.ker (π₃ A' A B') from j).1
+  (show RingHom.ker (π₃ A' A B') from j).val
 
 omit hAf hIf in
 /-- The map `v₂` is additive. -/
@@ -574,7 +574,7 @@ theorem exists_lift (x : X.obj (Kc hκ hP A B' hA' hB').O')
     rw [← hc0] at hc
     simp only [k13, k23, k12] at hc
     rw [v₃_kerLin, v₃_kerLin, v₃_kerLin] at hc
-    obtain ⟨s₀, hs₀, hs⟩ := exists_ker_of_cocycle A' A hAf.out B' c c.2 (by rw [hc]; abel)
+    obtain ⟨s₀, hs₀, hs⟩ := exists_ker_of_cocycle A' A hAf.out B' c c.property (by rw [hc]; abel)
     refine ⟨t₁ (A' := A') A B' ⟨s₀, hs₀⟩, ?_⟩
     rw [← hc0]
     apply Subtype.ext

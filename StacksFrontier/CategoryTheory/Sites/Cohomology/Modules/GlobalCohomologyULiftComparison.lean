@@ -67,8 +67,6 @@ right derived functors are those of `Sheaf.Γ` on the lift.
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian Opposite
 open Stacks.Sheaves.UniverseLift
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 universe u' u
 
 namespace Stacks.Cohomology.ModuleULiftComparison
@@ -91,8 +89,8 @@ def homFreeFinalEquivSections (A : Sheaf J AddCommGrpCat.{u}) :
 def sectionsULiftEquiv (G : Cᵒᵖ ⥤ AddCommGrpCat.{u}) :
     ((G ⋙ AddCommGrpCat.uliftFunctor.{u'}) ⋙ forget AddCommGrpCat.{max u u'}).sections ≃
       (G ⋙ forget AddCommGrpCat.{u}).sections where
-  toFun s := ⟨fun V => ULift.down (s.1 V), fun f => congrArg ULift.down (s.2 f)⟩
-  invFun s := ⟨fun V => ULift.up (s.1 V), fun f => congrArg ULift.up (s.2 f)⟩
+  toFun s := ⟨fun V => ULift.down (s.val V), fun f => congrArg ULift.down (s.property f)⟩
+  invFun s := ⟨fun V => ULift.up (s.val V), fun f => congrArg ULift.up (s.property f)⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -100,7 +98,7 @@ omit [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `ℤ_*` is sectionwise torsion free, being the sheafification of a sectionwise free presheaf. -/
 lemma freeFinal_isTorsionFree (U : Cᵒᵖ) : Module.IsTorsionFree ℤ ((freeFinal J).obj.obj U) :=
   ModuleSheafCohomology.isTorsionFree_sheafify J _ (fun V => by
-    change Module.IsTorsionFree ℤ (FreeAbelianGroup PUnit)
+    change Module.IsTorsionFree ℤ (FreeAddCommGroup PUnit)
     exact Module.Flat.isTorsionFree) U
 
 variable [HasSheafify J AddCommGrpCat.{max u' u}]
@@ -123,7 +121,7 @@ omit [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.
 section `x` to `V`. -/
 lemma globalSectionsEquivSections_apply (B : Sheaf J AddCommGrpCat.{max u' u})
     (x : (Sheaf.Γ J AddCommGrpCat.{max u' u}).obj B) (V : Cᵒᵖ) :
-    (globalSectionsEquivSections J B x).1 V = Sheaf.ΓRes B V x :=
+    (globalSectionsEquivSections J B x).val V = Sheaf.ΓRes B V x :=
   rfl
 
 /-- The comparison of the sections of the lift of an abelian sheaf with morphisms out of `ℤ_*`,

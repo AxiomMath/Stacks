@@ -149,7 +149,7 @@ theorem isDiscrete_fiber_ofSetFunctor (F : C ⥤ Type w) (U : C) :
     have h₁ := IsHomLift.fac' (ofSetFunctor F).p (𝟙 U) (Fiber.fiberInclusion.map φ)
     have h₂ := IsHomLift.fac' (ofSetFunctor F).p (𝟙 U) (Fiber.fiberInclusion.map ψ)
     exact h₁.trans h₂.symm))⟩
-  eq_of_hom {x y} φ := Subtype.ext (ofSetFunctor_eq_of_isHomLift_id _ φ.2)
+  eq_of_hom {x y} φ := Subtype.ext (ofSetFunctor_eq_of_isHomLift_id _ φ.property)
 
 /-- The morphism of categories cofibered in sets induced by a morphism of functors `α : F ⟶ G`:
 it sends `(U, x)` to `(U, α_U(x))`. -/

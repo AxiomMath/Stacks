@@ -134,7 +134,7 @@ open Stacks.FormallySmooth.TopologicalRings
 
 private theorem formallySmooth_field_charZero (K : Type*) [Field K] [CharZero K] :
     Algebra.FormallySmooth ℚ K := by
-  have h := Algebra.isSeparableExtension_of_charZero_and_tfae ℚ K
+  have h := Algebra.isTranscendentalSeparable_of_charZero_and_tfae ℚ K
   exact (h.2.out 1 6).mp (h.1 (inferInstance : CharZero ℚ))
 
 

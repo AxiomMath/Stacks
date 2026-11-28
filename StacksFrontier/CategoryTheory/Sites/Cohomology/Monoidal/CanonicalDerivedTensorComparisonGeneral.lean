@@ -170,7 +170,7 @@ def derivedBifunctorLifting :
       (kFlatTensorSource R) (derivedBifunctor (curriedTensor (Mod R))) where
   iso := NatIso.ofComponents
     (fun X ↦ NatIso.ofComponents
-      (fun Y ↦ comparisonRight (curriedTensor (Mod R)) X.1 Y.1 Y.2)
+      (fun Y ↦ comparisonRight (curriedTensor (Mod R)) X.obj Y.obj Y.property)
       (fun g ↦ derivedComparison_naturality_right R _ g.hom _ _))
     (fun f ↦ by ext Y; exact derivedComparison_naturality_left R f.hom _)
 

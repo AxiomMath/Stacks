@@ -96,7 +96,7 @@ theorem isLocalization_primeCompl_under {T : Type*} [CommRing T] {S : Type*} [Co
   have := hM
   refine IsLocalization.isLocalization_of_is_exists_mul_mem S M _ (fun m hm ↦ ?_) (fun x ↦ ?_)
   · exact notMem_maximalIdeal.mpr (IsLocalization.map_units S ⟨m, hm⟩)
-  · have hx : IsUnit (algebraMap T S (x : T)) := notMem_maximalIdeal.mp x.2
+  · have hx : IsUnit (algebraMap T S (x : T)) := notMem_maximalIdeal.mp x.property
     obtain ⟨⟨y, s⟩, e⟩ := IsLocalization.surj M (↑hx.unit⁻¹ : S)
     have key : algebraMap T S ((x : T) * y) = algebraMap T S s := by
       have :
@@ -109,7 +109,7 @@ theorem isLocalization_primeCompl_under {T : Type*} [CommRing T] {S : Type*} [Co
     exact
       ⟨c * y, by
         rw [mul_comm ((c : T) * y) (x : T), ← mul_assoc, mul_comm (x : T) (c : T), mul_assoc, hc];
-        exact mul_mem c.2 s.2⟩
+        exact mul_mem c.property s.property⟩
 
 /-- `IsLocalization` read through an isomorphism of the base ring. -/
 theorem isLocalization_comap_of_ringEquiv {T T₀ : Type*} [CommRing T] [CommRing T₀] {B : Type*}
@@ -119,7 +119,7 @@ theorem isLocalization_comap_of_ringEquiv {T T₀ : Type*} [CommRing T] [CommRin
     where
   map_units y := by
     rw [← he]
-    exact IsLocalization.map_units B ⟨e y, y.2⟩
+    exact IsLocalization.map_units B ⟨e y, y.property⟩
   surj z := by
     obtain ⟨⟨x, s⟩, hx⟩ := IsLocalization.surj M z
     refine ⟨⟨e.symm x, ⟨e.symm s, ?_⟩⟩, ?_⟩
@@ -260,7 +260,7 @@ theorem exists_surjective_algHom_ker_eq_map_ker {k : Type u} [Field k] {R : Type
   set g : R →+* Sq := (algebraMap S Sq).comp (algebraMap R S) with hg
   have hgS : ∀ x : R, g x = algebraMap S Sq (algebraMap R S x) := fun x ↦ rfl
   have hgu : ∀ y : q'.primeCompl, IsUnit (g y) := fun y ↦
-    IsLocalization.map_units (M := q.primeCompl) Sq ⟨algebraMap R S y, y.2⟩
+    IsLocalization.map_units (M := q.primeCompl) Sq ⟨algebraMap R S y, y.property⟩
   set θ₀ : A →+* Sq := IsLocalization.lift (M := q'.primeCompl) hgu with hθ₀
   have hcomp : ∀ x : R, θ₀ (algebraMap R A x) = g x := fun x ↦
     RingHom.congr_fun (IsLocalization.lift_comp hgu) x
@@ -277,7 +277,7 @@ theorem exists_surjective_algHom_ker_eq_map_ker {k : Type u} [Field k] {R : Type
     obtain ⟨u, hu⟩ := hf (t : S)
     have hu' : u ∈ q'.primeCompl := by
       simp only [hq', Ideal.mem_primeCompl_iff, Ideal.mem_comap, hu]
-      exact t.2
+      exact t.property
     refine ⟨IsLocalization.mk' A r ⟨u, hu'⟩, ?_⟩
     have h1 := hmk r ⟨u, hu'⟩
     rw [hgS, hgS, hu, hr] at h1
@@ -294,7 +294,7 @@ theorem exists_surjective_algHom_ker_eq_map_ker {k : Type u} [Field k] {R : Type
       obtain ⟨w, hw⟩ := hf (c : S)
       have hw' : w ∈ q'.primeCompl := by
         simp only [hq', Ideal.mem_primeCompl_iff, Ideal.mem_comap, hw]
-        exact c.2
+        exact c.property
       have hwr : w * r ∈ RingHom.ker (algebraMap R S) := by
         rw [RingHom.mem_ker, map_mul, hw]
         exact hc
@@ -466,7 +466,7 @@ private theorem exists_generators_isLocalization_atPrime_of_surjective {k : Type
     · intro z
       obtain ⟨w, rfl⟩ := hF z
       obtain ⟨⟨x, s⟩, hxs⟩ := IsLocalization.surj 𝔭.primeCompl w
-      refine ⟨⟨algebraMap P₀ T x, ⟨algebraMap P₀ T s, ⟨s, s.2, rfl⟩⟩⟩, ?_⟩
+      refine ⟨⟨algebraMap P₀ T x, ⟨algebraMap P₀ T s, ⟨s, s.property, rfl⟩⟩⟩, ?_⟩
       rw [hcomp, hcomp]
       simp only [RingHom.coe_coe]
       rw [← map_mul, hxs]

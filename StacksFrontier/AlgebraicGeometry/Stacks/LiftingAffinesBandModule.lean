@@ -121,7 +121,7 @@ theorem exists_bandSmul_proj :
   have hsh : Presieve.IsSheaf (Space.SpacesEtale.topology B S hS W)
       (𝒢.obj ⋙ forget CommGrpCat.{u + 1}) :=
     (isSheaf_iff_isSheaf_of_type _ _).1
-      ((Presheaf.isSheaf_iff_isSheaf_forget _ _ (forget CommGrpCat.{u + 1})).1 𝒢.2)
+      ((Presheaf.isSheaf_iff_isSheaf_forget _ _ (forget CommGrpCat.{u + 1})).1 𝒢.property)
   exact Functor.exists_bandSmul (p := proj) (J := Space.SpacesEtale.topology B S hS W) (𝒢 := 𝒢)
     (R := bandRing B S hS W) (Θ := Functor.bandFrame θ)
     (smul := fun U ζ r α => frameSmul hι₁ ζ r α)
@@ -200,7 +200,7 @@ section Chart
 variable (B S hS W) in
 /-- **A function on an étale chart `V` of `W` as a function on the algebraic space `V`**, the
 inverse of the identification `AlgebraicGeometry.Space.comparisonStructureSheafIso`. -/
-def chartScalar (V : Space.SmallEtale B S hS W.1) :
+def chartScalar (V : Space.SmallEtale B S hS W.obj) :
     (Space.structureRingSheaf B S hS W).obj.obj (op V) →+*
       (bandRing B S hS W).obj (op ((Space.comparisonFunctor B S hS W).obj V)) :=
   ((Space.comparisonStructureSheafIso B S hS W).inv.app (op V)).hom.comp
@@ -208,7 +208,7 @@ def chartScalar (V : Space.SmallEtale B S hS W.1) :
 
 /-- `AlgebraicGeometry.Stack.EtaleSmoothLift.chartScalar` commutes with restriction along a
 morphism `f : V₂ ⟶ V₁` of étale charts. -/
-theorem bandRing_map_chartScalar {V₁ V₂ : Space.SmallEtale B S hS W.1} (f : V₂ ⟶ V₁)
+theorem bandRing_map_chartScalar {V₁ V₂ : Space.SmallEtale B S hS W.obj} (f : V₂ ⟶ V₁)
     (r : (Space.structureRingSheaf B S hS W).obj.obj (op V₁)) :
     ((bandRing B S hS W).map ((Space.comparisonFunctor B S hS W).map f).op).hom
         (chartScalar B S hS W V₁ r) =
@@ -219,7 +219,7 @@ theorem bandRing_map_chartScalar {V₁ V₂ : Space.SmallEtale B S hS W.1} (f : 
 
 /-- **The `Γ(V, 𝒪_V)`-module structure on the sections of the band over an étale chart `V`.** -/
 @[instance_reducible]
-def bandModuleStructure (V : Space.SmallEtale B S hS W.1) :
+def bandModuleStructure (V : Space.SmallEtale B S hS W.obj) :
     Module ((Space.structureRingSheaf B S hS W).obj.obj (op V))
       (Additive (𝒢.obj.obj (op ((Space.comparisonFunctor B S hS W).obj V)))) where
   smul r a := Additive.ofMul (bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ _ (chartScalar B S hS W V r)
@@ -251,7 +251,7 @@ def bandModuleStructure (V : Space.SmallEtale B S hS W.1) :
     rw [map_zero, bandSmul_zero]
 
 /-- The restriction of `𝒢` to the small étale site `W_étale`, as a sheaf of abelian groups. -/
-abbrev bandAbelian : Sheaf (Space.SmallEtale.topology B S hS W.1) AddCommGrpCat.{u + 1} :=
+abbrev bandAbelian : Sheaf (Space.SmallEtale.topology B S hS W.obj) AddCommGrpCat.{u + 1} :=
   (Space.spacesEtaleAbelianRestriction B S hS W).obj
     ((sheafCompose _ commGroupAddCommGroupEquivalence.{u + 1}.functor).obj 𝒢)
 
@@ -276,7 +276,7 @@ def bandModuleIso :
   Iso.refl _
 
 /-- The scalars of the band module over an étale chart `V` act through the descended product. -/
-theorem bandModule_smul (V : Space.SmallEtale B S hS W.1)
+theorem bandModule_smul (V : Space.SmallEtale B S hS W.obj)
     (r : (Space.structureRingSheaf B S hS W).obj.obj (op V))
     (a : (bandModule hι₁ hne hlc 𝒢 θ h₁ h₂ h₃).val.obj (op V)) :
     r • a = (Additive.ofMul (bandSmul hι₁ hne hlc 𝒢 θ h₁ h₂ h₃ _ (chartScalar B S hS W V r)

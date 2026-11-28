@@ -137,10 +137,10 @@ theorem isQuasicoherent_restrictScalars_extendScalars [IsAffineHom f] (F : S.Mod
     ((restrictScalarsPushforwardRing f).obj
       ((extendScalarsPushforwardRing f).obj F)).IsQuasicoherent := by
   have h₁ : Presheaf.IsSheaf (Opens.grothendieckTopology S.carrier)
-      (Stacks.PresheafOfModules.ChangeOfRings.ringPresheaf S.presheaf) := S.ringCatSheaf.2
+      (Stacks.PresheafOfModules.ChangeOfRings.ringPresheaf S.presheaf) := S.ringCatSheaf.property
   have h₂ : Presheaf.IsSheaf (Opens.grothendieckTopology S.carrier)
       (Stacks.PresheafOfModules.ChangeOfRings.ringPresheaf ((Opens.map f.base).op ⋙ X.presheaf)) :=
-    (pushforwardRing f.base X.ringCatSheaf).2
+    (pushforwardRing f.base X.ringCatSheaf).property
   have hA : ((restrictScalarsPushforwardRing f).obj
       (SheafOfModules.unit (pushforwardRing f.base X.ringCatSheaf))).IsQuasicoherent :=
     isQuasicoherent_restrictScalars_pushforwardRing f

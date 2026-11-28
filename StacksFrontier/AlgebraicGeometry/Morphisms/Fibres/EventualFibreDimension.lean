@@ -215,7 +215,7 @@ private lemma topologicalKrullDim_fiber_restrict_le_comp
   let A := {x : f ⁻¹' {y} | (x : X) ∈ T}
   let B := {x : (g ∘ f) ⁻¹' {g y} | (x : X) ∈ T}
   let m : A → B := fun x =>
-    ⟨⟨x.1.1, congrArg g x.1.2⟩, x.2⟩
+    ⟨⟨x.val.val, congrArg g x.val.property⟩, x.property⟩
   have hm : Topology.IsEmbedding m := by
     have hp : Topology.IsEmbedding
         ((Subtype.val : (g ∘ f) ⁻¹' {g y} → X) ∘
@@ -245,7 +245,7 @@ private lemma fiber_dimension_le_of_finite_closed_cover
     fun i => {z | (z : X) ∈ Set.range (g i)}
   apply topologicalKrullDim_le_of_finite_closed_cover Z
   · intro i
-    exact (hg i).isClosed_range.preimage continuous_subtype_val
+    exact (hg i).isClosed_range.preimage continuous_subtypeVal
   · ext z
     constructor
     · intro _
@@ -472,17 +472,17 @@ private lemma fiber_dimension_le_of_open_compl
     ext x
     constructor
     · rintro ⟨u, rfl⟩
-      exact u.2
+      exact u.property
     · intro hx
       exact ⟨⟨x, hx⟩, rfl⟩
   have hV : topologicalKrullDim V ≤ d := by
     let e := (f.fiberHomeo q).subtype
       (p := fun z : f.fiber q => f.fiberι q z ∈ U)
-      (q := fun z : f ⁻¹' {q} => z.1 ∈ U)
+      (q := fun z : f ⁻¹' {q} => z.val ∈ U)
       (by intro z; rfl)
     calc
       topologicalKrullDim V =
-          topologicalKrullDim {z : f ⁻¹' {q} | z.1 ∈ (U : Set X)} :=
+          topologicalKrullDim {z : f ⁻¹' {q} | z.val ∈ (U : Set X)} :=
         e.isHomeomorph.topologicalKrullDim_eq
       _ = topologicalKrullDim ((f ∘ U.ι) ⁻¹' {q}) := by
         rw [← hrange]
@@ -887,7 +887,7 @@ private lemma fiber_dimension_evaluation_eq_of_integral_injective
   have : IsIntegralHom (Spec.map (CommRingCat.ofHom φ.toRingHom)) :=
     IsIntegralHom.SpecMap_iff.mpr hint
   have : Surjective (Spec.map (CommRingCat.ofHom φ.toRingHom)) :=
-    ⟨integral_overring_surjective φ.toRingHom hint hinj⟩
+    ⟨RingHom.IsIntegral.comap_surjective (f := φ.toRingHom) hint hinj⟩
   rw [← specMap_comp_specMapAeval φ a]
   exact topologicalKrullDim_comp_fiber_eq_of_integral_surjective _ _ q
 
@@ -1101,8 +1101,11 @@ private noncomputable def powerAddProjectionRingMap {R : Type u} [CommRing R] (n
 /-- The projection `x^n + y` is a polynomial projection followed by a change of coordinates. -/
 private lemma powerAddProjectionRingMap_flat {R : Type u} [CommRing R] (n : ℕ) :
     (powerAddProjectionRingMap (R := R) n).Flat := by
-  let : Algebra (Polynomial R) (Polynomial (Polynomial R)) :=
-    Polynomial.algebraOfAlgebra
+  -- The algebra by `C`, as in `algEquivAevalXAddC`'s type. Instance search would find the one by
+  -- `map C` instead: `polynomialAlgebra`, a global instance in
+  -- `StacksFrontier/RingTheory/IntegralClosure/AlmostIntegral.lean` (Mathlib's `Polynomial.algebra`
+  -- is not an instance because of this diamond).
+  let : Algebra (Polynomial R) (Polynomial (Polynomial R)) := AddMonoidAlgebra.algebra
   let e : Polynomial (Polynomial R) ≃ₐ[R] Polynomial (Polynomial R) :=
     Polynomial.Bivariate.swap.trans
       ((Polynomial.algEquivAevalXAddC ((Polynomial.X : Polynomial R) ^ n)).restrictScalars R)
@@ -1734,7 +1737,7 @@ private lemma eventually_fiber_dimension_le_of_minimalPrimes
     (h : ∀ i : minimalPrimes S, ∃ N : ℕ, ∀ n ≥ N,
       ∀ q : Spec (.of (Polynomial R)),
         topologicalKrullDim
-          ((Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.1)) ≫
+          ((Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.val)) ≫
             specMapAeval (a ^ n + b)).fiber q) ≤ (d : WithBot ℕ∞)) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial R)),
       topologicalKrullDim ((specMapAeval (a ^ n + b)).fiber q) ≤
@@ -1742,9 +1745,9 @@ private lemma eventually_fiber_dimension_le_of_minimalPrimes
   classical
   let ι := minimalPrimes S
   let : Finite ι := (minimalPrimes.finite_of_isNoetherianRing S).to_subtype
-  let W : ι → Scheme.{u} := fun i => Spec (.of (S ⧸ i.1))
+  let W : ι → Scheme.{u} := fun i => Spec (.of (S ⧸ i.val))
   let g : ∀ i : ι, W i ⟶ Spec (.of S) := fun i =>
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.1))
+    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.val))
   obtain ⟨N, hN⟩ := eventually_forall_finite
     (fun i n => ∀ q : Spec (.of (Polynomial R)),
       topologicalKrullDim (((g i) ≫ specMapAeval (a ^ n + b)).fiber q) ≤
@@ -1753,7 +1756,7 @@ private lemma eventually_fiber_dimension_le_of_minimalPrimes
   apply fiber_dimension_le_of_finite_closed_cover W g (specMapAeval (a ^ n + b))
   · intro i
     have : IsClosedImmersion (g i) := by
-      change IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.1)))
+      change IsClosedImmersion (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.val)))
       exact IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
     exact this.isClosedEmbedding
   · ext q
@@ -1784,25 +1787,25 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_field
   let : IsNoetherianRing S := Algebra.FiniteType.isNoetherianRing k S
   let ι := minimalPrimes S
   let : Finite ι := (minimalPrimes.finite_of_isNoetherianRing S).to_subtype
-  let W : ι → Scheme.{u} := fun i => Spec (.of (S ⧸ i.1))
+  let W : ι → Scheme.{u} := fun i => Spec (.of (S ⧸ i.val))
   let g : ∀ i : ι, W i ⟶ Spec (.of S) := fun i =>
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.1))
+    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk i.val))
   have hN : ∀ i : ι, ∃ N : ℕ, ∀ n ≥ N, ∀ q : Spec (.of (Polynomial k)),
       topologicalKrullDim (((g i) ≫ specMapAeval (a ^ n + b)).fiber q) ≤
         (d : WithBot ℕ∞) := by
     intro i
-    have : i.1.IsPrime := i.2.1.1
-    have : IsDomain (S ⧸ i.1) := inferInstance
-    have : Algebra.FiniteType k (S ⧸ i.1) :=
-      Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ k i.1)
-        (Ideal.Quotient.mkₐ_surjective k i.1)
-    let φ : S →ₐ[k] S ⧸ i.1 := Ideal.Quotient.mkₐ k i.1
+    have : i.val.IsPrime := i.property.1.1
+    have : IsDomain (S ⧸ i.val) := inferInstance
+    have : Algebra.FiniteType k (S ⧸ i.val) :=
+      Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ k i.val)
+        (Ideal.Quotient.mkₐ_surjective k i.val)
+    let φ : S →ₐ[k] S ⧸ i.val := Ideal.Quotient.mkₐ k i.val
     have hi : ∀ q : Spec (.of (Polynomial k)),
         topologicalKrullDim ((specMapAeval (φ a)).fiber q) ≤
           (d : WithBot ℕ∞) := by
       intro q
       exact (fiber_dimension_evaluation_le_of_surjective φ
-        (Ideal.Quotient.mkₐ_surjective k i.1) a q).trans (ha q)
+        (Ideal.Quotient.mkₐ_surjective k i.val) a q).trans (ha q)
     obtain ⟨N, hN⟩ :=
       eventually_fiber_dimension_le_of_pow_add_of_field_of_isDomain d (φ a) (φ b) hi
     refine ⟨N, fun n hn q => ?_⟩
@@ -1998,17 +2001,17 @@ private lemma eventually_fiber_dimension_le_of_pow_add_of_noetherian
       have : IsNoetherianRing T := Algebra.FiniteType.isNoetherianRing R T
       apply eventually_fiber_dimension_le_of_minimalPrimes d a b
       intro p
-      have : p.1.IsPrime := p.2.1.1
-      let ψ : T →ₐ[R] T ⧸ p.1 := Ideal.Quotient.mkₐ R p.1
+      have : p.val.IsPrime := p.property.1.1
+      let ψ : T →ₐ[R] T ⧸ p.val := Ideal.Quotient.mkₐ R p.val
       have hψ : Function.Surjective ψ := Ideal.Quotient.mk_surjective
-      have : Algebra.FiniteType R (T ⧸ p.1) := Algebra.FiniteType.of_surjective ψ hψ
+      have : Algebra.FiniteType R (T ⧸ p.val) := Algebra.FiniteType.of_surjective ψ hψ
       have hpa : ∀ q : Spec (.of (Polynomial R)),
           topologicalKrullDim ((specMapAeval (ψ a)).fiber q) ≤
             (d : WithBot ℕ∞) := fun q =>
         (fiber_dimension_evaluation_le_of_surjective ψ hψ a q).trans (ha q)
       obtain ⟨N, hN⟩ := eventually_fiber_dimension_le_of_domain_of_quotients d
         (ψ a) (ψ b) hpa (fun J hJ => by
-          let χ : (T ⧸ p.1) →ₐ[R] (T ⧸ p.1) ⧸ J := Ideal.Quotient.mkₐ R J
+          let χ : (T ⧸ p.val) →ₐ[R] (T ⧸ p.val) ⧸ J := Ideal.Quotient.mkₐ R J
           have hχ : Function.Surjective χ := Ideal.Quotient.mk_surjective
           have hle : RingHom.ker φ.toRingHom ≤ RingHom.ker (ψ.comp φ).toRingHom := by
             intro s hs
@@ -2101,7 +2104,7 @@ noncomputable def coefficientMap {R S : Type*} [CommRing R] [CommRing S]
     rintro x (⟨r, hr, rfl⟩ | hx)
     · exact Algebra.subset_adjoin (Or.inl ⟨r, hr, rfl⟩)
     · exact hx.elim
-  exact (f.toIntAlgHom.comp A.val).codRestrict B (fun x ↦ h x.2)
+  exact (f.toIntAlgHom.comp A.val).codRestrict B (fun x ↦ h x.property)
 
 /-- The natural transformation between the diagrams of coefficient subrings of `R` and of `S`
 whose components are the maps `coefficientMap f s i`. -/
@@ -2138,7 +2141,7 @@ noncomputable def coefficientAlgebra {R S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] (s : Set S) (i : Finset R) :
     Subalgebra (coefficientSubalgebra (RingHom.id R) ∅ i) S where
   __ := (coefficientSubalgebra (algebraMap R S) s i).toSubsemiring
-  algebraMap_mem' a := (coefficientMap (algebraMap R S) s i a).2
+  algebraMap_mem' a := (coefficientMap (algebraMap R S) s i a).property
 
 /-- Membership in a coefficient stage's subalgebra of `S`, read in the algebra structure over
 the stage of the base. -/

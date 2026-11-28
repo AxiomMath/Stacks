@@ -21,6 +21,17 @@ direct image this compares the derived direct images of the two maps.
 * [Stacks Project, Tag 0F1H](https://stacks.math.columbia.edu/tag/0F1H)
 -/
 
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.additive_ringedToposHom_pushforwardTopos
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.enoughInjectives_ringedTopos
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.hasLeftDerivedFunctor_ringedToposHom
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.preservesFiniteColimits_pullbackTopos
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.preservesFiniteLimits_pullbackTopos
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullbackTopos_uliftZMod_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

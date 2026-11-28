@@ -71,7 +71,7 @@ theorem exists_coeff_of_sum_tmul_eq_zero {R R' M : Type*} [CommRing R] [CommRing
     induction w using TensorProduct.inductionOn with
     | tmul b x =>
       rw [LinearMap.lTensor_tmul]
-      exact hbN b x (hker ▸ x.2)
+      exact hbN b x (hker ▸ x.property)
     | add x y hx hy => rw [map_add]; exact N.add_mem hx hy
   have hTN : T ∈ N := hz ▸ key z
   obtain ⟨d, hd⟩ := (Submodule.mem_span_range_iff_exists_fun R').1 hTN

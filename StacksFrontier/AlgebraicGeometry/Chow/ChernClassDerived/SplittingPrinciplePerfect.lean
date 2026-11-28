@@ -520,8 +520,8 @@ theorem nonempty_splitChart (H : EnvelopePresentation E) (y : H.Y) :
   set ρ := complexRank H.locallyBounded y
   have hρ := H.isFiniteLocallyFreeOfRank_componentOpens sX y
   obtain ⟨T, -, -, -, -, hfilt, hinj⟩ := exists_splittingMorphism_isProjective C
-    (V.ι ≫ H.f ≫ sX) {n // n ∈ ρ.support} (fun n ↦ (pullbackComplex V.ι H.P).X n.1)
-    (fun n ↦ ρ n.1) (fun n ↦ hρ n.1)
+    (V.ι ≫ H.f ≫ sX) {n // n ∈ ρ.support} (fun n ↦ (pullbackComplex V.ι H.P).X n.val)
+    (fun n ↦ ρ n.val) (fun n ↦ hρ n.val)
   have hM : ∀ n, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback T.π).obj ((pullbackComplex V.ι H.P).X n)) (ρ n) := fun n ↦
     let := hρ n

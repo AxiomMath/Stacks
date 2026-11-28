@@ -410,7 +410,6 @@ public lemma exists_kFlat_resolution_homotopy
     (HomotopyCategory.quotient _ _).map s,
     (HomotopyCategory.quotient_map_mem_quasiIso_iff s).2 hs⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Right tensoring, read on the homotopy category and followed by localization, inverts a
 quasi-isomorphism between K-flat complexes. -/
 private lemma isIso_tright_map_of_kFlat
@@ -621,8 +620,6 @@ universe uR uA v
 
 variable {R : Type uR} {R' : Type uA} [CommRing R] [CommRing R']
 
-set_option maxHeartbeats 1000000 in
--- The projection formula comparison is assembled degreewise.
 /-- The underlying complex of `R`-modules of the `A`-valued direct tensor construction is the
 ordinary total tensor product over `R`: the comparison combines the two signed tensor
 symmetries with the chain-level projection formula. -/
@@ -674,8 +671,6 @@ private lemma isIso_compositeCounit_app
 
 universe uR uA v wR wA
 
-set_option maxHeartbeats 2000000 in
--- The construction assembles three universal properties at independent ring universes.
 /-- The exact derived tensor construction, normalized by its three counits. -/
 private noncomputable def derivedTensorChangeOfRingsOfKFlatResolution
     {R : Type uR} {A : Type uA} [CommRing R] [CommRing A] (f : R →+* A)

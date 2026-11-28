@@ -91,7 +91,7 @@ that category. Its structure morphism to `S` is the projection to `T` followed b
 morphism of `T`, which is what makes it cartesian over `T`. -/
 noncomputable def BigFppfOver.affineSpace (n : ℕ) (T : BigFppfOver B S hS) :
     BigFppfOver B S hS :=
-  BigFppfOver.mk B S hS (B.contains_affineSpace T.left.2 n)
+  BigFppfOver.mk B S hS (B.contains_affineSpace T.left.property n)
     ((𝔸(ULift.{u} (Fin n); (BigFppfOver.toScheme B S hS).obj T) ↘
       (BigFppfOver.toScheme B S hS).obj T) ≫ B.inclusion.map T.hom)
 

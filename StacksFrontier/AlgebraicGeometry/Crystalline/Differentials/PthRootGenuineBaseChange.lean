@@ -37,6 +37,13 @@ own completion (`Crystalline.CompletedLevels.bijective_of_bijective_mapAddHom`).
 * [Stacks Project, Lemma 60.19.1, Tag 07KD](https://stacks.math.columbia.edu/tag/07KD)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open DividedPowers Stacks.DeRham.DifferentialDescent

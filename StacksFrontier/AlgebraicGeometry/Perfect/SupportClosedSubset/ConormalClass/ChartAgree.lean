@@ -364,8 +364,8 @@ theorem chartSec_agree {Wa Wb : X.Opens} {fa : Fin c → Γ(X, Wa)} {fb : Fin c 
     exact (congrArg (restrictFun U₂ (le_refl U₂)) hd).trans (presheaf_map_map_self _ _ _)
   choose U₂ hx₂ h₂ hU₂ using key
   refine TopCat.Sheaf.eq_of_locally_eq' (F := (⟨H.presheaf, H.isSheaf⟩ : TopCat.Sheaf Ab.{u} X))
-    (fun x : U => U₂ x.1 x.2) U (fun x => homOfLE (h₂ x.1 x.2))
-    (fun y hy => Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hx₂ y hy⟩) _ _ fun x => hU₂ x.1 x.2
+    (fun x : U => U₂ x.val x.property) U (fun x => homOfLE (h₂ x.val x.property))
+    (fun y hy => Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hx₂ y hy⟩) _ _ fun x => hU₂ x.val x.property
 
 end Agree
 

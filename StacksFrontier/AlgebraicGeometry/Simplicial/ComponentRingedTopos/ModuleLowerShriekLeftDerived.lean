@@ -49,6 +49,13 @@ term short exact (Stacks 0G6R), and the restrictions to the degrees detect monom
 * [Stacks Project, Tag 0D9T](https://stacks.math.columbia.edu/tag/0D9T)
 -/
 
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_additive
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteColimits
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesRestriction_preservesFiniteLimits
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -108,11 +115,14 @@ instance componentModulesLowerShriek_additive (n : SimplexCategory) :
   (S.componentModulesLowerShriekAdjunction O n).left_adjoint_additive
 
 /-- Lower shriek `g_{n!}` from the degree-`n` component preserves finite colimits. -/
-instance componentModulesLowerShriek_preservesFiniteColimits (n : SimplexCategory) :
+theorem componentModulesLowerShriek_preservesFiniteColimits (n : SimplexCategory) :
     PreservesFiniteColimits (S.componentModulesLowerShriek O n) :=
   letI : PreservesColimitsOfSize.{0, 0} (S.componentModulesLowerShriek O n) :=
     (S.componentModulesLowerShriekAdjunction O n).leftAdjoint_preservesColimits
   inferInstance
+
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.componentModulesLowerShriek_preservesFiniteColimits
 
 /-- **`g_{n!}` carries a morphism to a monomorphism when every transition pullback out of degree
 `n` does.** The restriction of `g_{n!}` to a degree `m` is the direct sum of the transition
@@ -257,13 +267,16 @@ def componentModuleLowerShriekLeftDerivedComparison (n : SimplexCategory) :
 
 /-- `Lg_{n!}`, with the comparison `Lg_{n!} ⟶ g_{n!}`, is a left derived functor of degreewise
 `g_{n!}` followed by localization with respect to the quasi-isomorphisms. -/
-instance isLeftDerivedFunctor_componentModuleLowerShriekLeftDerived (n : SimplexCategory) :
+theorem isLeftDerivedFunctor_componentModuleLowerShriekLeftDerived (n : SimplexCategory) :
     (S.componentModuleLowerShriekLeftDerived O n).IsLeftDerivedFunctor
       (S.componentModuleLowerShriekLeftDerivedComparison O n)
       (HomotopyCategory.quasiIso (S.componentRingedTopos O n).Modules (ComplexShape.up ℤ)) := by
   let := S.componentModulesLowerShriek_hasPointwiseLeftDerivedFunctor O n
   delta componentModuleLowerShriekLeftDerived componentModuleLowerShriekLeftDerivedComparison
   infer_instance
+
+attribute [local instance]
+  CategoryTheory.SimplicialSiteSituation.isLeftDerivedFunctor_componentModuleLowerShriekLeftDerived
 
 /-- **`Lg_{n!}` is computed degreewise on K-flat complexes with flat terms.** -/
 theorem isIso_componentModuleLowerShriekLeftDerivedComparison_app (n : SimplexCategory)

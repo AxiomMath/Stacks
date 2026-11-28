@@ -172,10 +172,10 @@ theorem exists_extend_of_frobeniusApp_eq [IsNormal Y] (W : X.Opens)
     set g := germY π _ (genericPoint_mem_openIntersection U hW) x₂ with hg
     obtain ⟨x₁, hx₁⟩ := exists_germToFunctionField_eq_of_forall_mem_range Y (π ⁻¹ᵁ W) g
       fun y => by
-        have : IsIntegrallyClosed (Y.presheaf.stalk y.1) := IsNormal.stalk_normal y.1
+        have : IsIntegrallyClosed (Y.presheaf.stalk y.val) := IsNormal.stalk_normal y.val
         refine IsIntegrallyClosed.isIntegral_iff.mp
           (IsIntegral.of_pow (Fact.out : p.Prime).pos ?_)
-        rw [key hW, ← Y.algebraMap_germ_eq_germToFunctionField y.2]
+        rw [key hW, ← Y.algebraMap_germ_eq_germToFunctionField y.property]
         exact isIntegral_algebraMap
     have hx₁' : Y.presheaf.germ (π ⁻¹ᵁ W) (genericPoint Y) (genericPoint_mem_preimage π W hW)
         x₁ = g := hx₁

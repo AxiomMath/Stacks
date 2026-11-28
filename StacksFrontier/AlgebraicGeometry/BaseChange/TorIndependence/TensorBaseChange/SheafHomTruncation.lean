@@ -73,8 +73,6 @@ open Stacks.Cohomology.DerivedInternalHomPullback
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 variable {X' X : AlgebraicGeometry.RingedSpace.{u, u}} (h : X' ⟶ X)
 
@@ -118,8 +116,7 @@ open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces Stacks.Cohomology.Derived
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
 
 /-! ### The derived stalk functor is triangulated -/
 

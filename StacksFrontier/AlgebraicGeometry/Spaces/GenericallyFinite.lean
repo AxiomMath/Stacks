@@ -132,8 +132,6 @@ namespace Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for `HasPullbacks` on presheaves over the big fppf site is a deep instance search
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_genericallyFinite :
@@ -144,8 +142,6 @@ local instance (priority := high) hasPullback_presheaf_genericallyFinite
     CategoryTheory.Limits.HasLimit (CategoryTheory.Limits.cospan f g) :=
   CategoryTheory.Limits.HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasLimitsOfShape (Discrete J)` on presheaves over the big fppf site is a deep instance search
 /-- Discrete limits of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasDiscreteLimits_presheaf_genericallyFinite (J : Type) :
@@ -577,7 +573,7 @@ private theorem exists_affine_open_finite_of_quasiFiniteAt_fiber
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] [QuasiCompact f]
     [QuasiSeparated f] (η : Y) (hη : η ∈ genericPoints Y)
     (hqf : ∀ x : X, f x = η → f.QuasiFiniteAt x) :
-    ∃ V : Y.affineOpens, η ∈ V.1 ∧ _root_.AlgebraicGeometry.IsFinite (f ∣_ V.1) :=
+    ∃ V : Y.affineOpens, η ∈ V.val ∧ _root_.AlgebraicGeometry.IsFinite (f ∣_ V.val) :=
   (AlgebraicGeometry.finite_preimage_singleton_iff_exists_affine_open_isFinite_restrict
     f η hη).mp (finite_preimage_singleton_of_quasiFiniteAt f η hqf)
 
@@ -781,7 +777,7 @@ private theorem exists_finite_open_of_finite_etale_pullback
         Set.univ isOpen_univ
   obtain ⟨⟨V, hV⟩, hVr⟩ :
       ∃ W : {G : Subfunctor Y // IsOpenSubspace B S hS G},
-        Set.range (pointsMap B S hS W.1.toFunctor W.1.ι) =
+        Set.range (pointsMap B S hS W.val.toFunctor W.val.ι) =
           Set.range (pointsMap B S hS (yoneda.obj U) g) := by
     refine ⟨(openSubspacesOrderIso B S hS Y hY).symm ⟨_, hopen⟩, ?_⟩
     have h := openSubspacesOrderIso_apply B S hS Y hY
@@ -1018,14 +1014,14 @@ private theorem exists_affine_open_two_finite_restrictions
     (v : V) (hv : v ∈ genericPoints V)
     (hk : ∀ x, k x = v → k.QuasiFiniteAt x)
     (hl : ∀ x, l x = v → l.QuasiFiniteAt x) :
-    ∃ W : V.affineOpens, v ∈ W.1 ∧ _root_.AlgebraicGeometry.IsFinite (k ∣_ W.1) ∧
-      _root_.AlgebraicGeometry.IsFinite (l ∣_ W.1) := by
+    ∃ W : V.affineOpens, v ∈ W.val ∧ _root_.AlgebraicGeometry.IsFinite (k ∣_ W.val) ∧
+      _root_.AlgebraicGeometry.IsFinite (l ∣_ W.val) := by
   obtain ⟨W, hvW, hkW⟩ := exists_affine_open_finite_of_quasiFiniteAt_fiber k v hv hk
   obtain ⟨Z, hvZ, hlZ⟩ := exists_affine_open_finite_of_quasiFiniteAt_fiber l v hv hl
-  refine ⟨⟨W.1 ⊓ Z.1, ?_⟩, ⟨hvW, hvZ⟩,
+  refine ⟨⟨W.val ⊓ Z.val, ?_⟩, ⟨hvW, hvZ⟩,
     isFinite_restrict_of_le k inf_le_left hkW,
     isFinite_restrict_of_le l inf_le_right hlZ⟩
-  exact W.2.inf Z.2
+  exact W.property.inf Z.property
 
 private theorem kernelPair_of_restriction
     {C : Type*} [Category C]
@@ -1294,24 +1290,24 @@ private theorem exists_finite_etale_chart
     (by simp [l, Functor.map_comp, Category.assoc, hkj]) v hv
   obtain ⟨O, hvO, hkO, hlO⟩ := exists_affine_open_two_finite_restrictions
     (T.map k) (T.map l) v hvgeneric hkqf hlqf
-  let W := opensSiteObject B S hS V O.1
-  let i : W ⟶ V := opensSiteObjectInclusion B S hS V O.1
-  have hi : T.map i = O.1.ι := map_opensSiteObjectInclusion B S hS V O.1
-  have hW : IsAffine (T.obj W) := O.2
+  let W := opensSiteObject B S hS V O.val
+  let i : W ⟶ V := opensSiteObjectInclusion B S hS V O.val
+  have hi : T.map i = O.val.ι := map_opensSiteObjectInclusion B S hS V O.val
+  have hW : IsAffine (T.obj W) := O.property
   have hfinsnd : ∀ {A : BigFppfOver B S hS} (m : A ⟶ V),
-      _root_.AlgebraicGeometry.IsFinite (T.map m ∣_ O.1) →
+      _root_.AlgebraicGeometry.IsFinite (T.map m ∣_ O.val) →
         _root_.AlgebraicGeometry.IsFinite (T.map (pullback.snd m i)) := fun m hm ↦
     property_snd_of_isPullbacks
       (@_root_.AlgebraicGeometry.IsFinite.{u} : MorphismProperty Scheme.{u})
       ((IsPullback.of_hasPullback m i).map T)
-      (by rw [hi]; exact (isPullback_morphismRestrict (T.map m) O.1).flip) hm
+      (by rw [hi]; exact (isPullback_morphismRestrict (T.map m) O.val).flip) hm
   have hkfin := hfinsnd k hkO
   have hlfin := hfinsnd l hlO
   have hfin := finite_pullback_of_finite_atlas_restrictions B S hS hZ U R V W
     g f0 k hk s t hpb hgsurj hge hf0 i hW hkfin hlfin
   let b := yoneda.map i ≫ a
   have hie : Etale (T.map i) := by
-    have ho : Etale O.1.ι := inferInstance
+    have ho : Etale O.val.ι := inferInstance
     rw [hi]
     exact ho
   have hb : (MorphismProperty.inverseImage (@Etale.{u}) T).presheaf b :=

@@ -62,7 +62,7 @@ theorem mem_smul_top_of_one_tmul_eq_zero (hφ : Function.Surjective (algebraMap 
     induction w using TensorProduct.inductionOn with
     | tmul a m =>
       rw [LinearMap.rTensor_tmul, TensorProduct.lid_tmul]
-      exact Submodule.smul_mem_smul a.2 Submodule.mem_top
+      exact Submodule.smul_mem_smul a.property Submodule.mem_top
     | add x y hx hy =>
       rw [map_add, map_add]
       exact Submodule.add_mem _ hx hy
@@ -214,14 +214,14 @@ private theorem isCompatible_of_cechD_eq_zero (x : CechCochains.Cochain U ℱ 0)
 
 /-- **A degree-zero Čech cocycle of a sheaf glues to a section.** -/
 theorem exists_restrCochain_eq (F : TopCat.Sheaf Ab.{u} X) {W : Opens X} (hW : ∀ i, U i ≤ W)
-    (hcov : W ≤ ⨆ i, U i) (x : CechCochains.Cochain U F.1 0)
-    (hx : CechCochains.cechD U F.1 0 x = 0) :
-    ∃ s : ToType (F.1.obj (op W)), restrCochain U F.1 hW s = x := by
+    (hcov : W ≤ ⨆ i, U i) (x : CechCochains.Cochain U F.obj 0)
+    (hx : CechCochains.cechD U F.obj 0 x = 0) :
+    ∃ s : ToType (F.obj.obj (op W)), restrCochain U F.obj hW s = x := by
   let V : (Fin 1 → I) → Opens X := fun a => CechCochains.inter U a
   have hVW : ∀ a, V a ≤ W := fun a => (iInf_le _ 0).trans (hW (a 0))
   have hcov' : W ≤ ⨆ a, V a := hcov.trans (iSup_le_iSup_inter U)
   obtain ⟨s, hs, -⟩ := TopCat.Sheaf.existsUnique_gluing' F V W (fun a => homOfLE (hVW a)) hcov'
-    x (isCompatible_of_cechD_eq_zero U F.1 x hx)
+    x (isCompatible_of_cechD_eq_zero U F.obj x hx)
   exact ⟨s, funext fun a => hs a⟩
 
 end Cocycle
@@ -237,11 +237,11 @@ underlying cochains. -/
 theorem cechD_apply_coe {A : Type u} [CommRing A] {Y : Scheme.{u}} (f : Y ⟶ Spec (.of A))
     (U : Cover.{u} → Y.Opens) (F : Y.Modules)
     (c : (Stacks.Cech.alternatingCechModuleComplex f U F).X 0) :
-    (cechD f U F c).1 = CechCochains.cechD U F.presheaf 0 c.1 := by
+    (cechD f U F c).val = CechCochains.cechD U F.presheaf 0 c.val := by
   have h : (Stacks.Cech.alternatingCechModuleComplex f U F).d 0 1 =
       Stacks.Cech.alternatingCechModuleDiff f U F 0 := by
     simp
-  change ((ModuleCat.Hom.hom ((Stacks.Cech.alternatingCechModuleComplex f U F).d 0 1)) c).1 = _
+  change ((ModuleCat.Hom.hom ((Stacks.Cech.alternatingCechModuleComplex f U F).d 0 1)) c).val = _
   rw [h]
   rfl
 
@@ -279,13 +279,13 @@ theorem exists_pullbackSections_eq (hφ : Function.Surjective φ)
     rwa [LinearEquiv.apply_symm_apply]
   have hφ' : Function.Surjective (algebraMap A A') := hφ
   obtain ⟨x, hx, hxy⟩ := exists_ker_tmul_eq hφ' (cechD f U F) hd _ hy
-  obtain ⟨s, hs⟩ := exists_restrCochain_eq U ⟨F.presheaf, F.isSheaf⟩ (fun _ => le_top) hU.le x.1
+  obtain ⟨s, hs⟩ := exists_restrCochain_eq U ⟨F.presheaf, F.isSheaf⟩ (fun _ => le_top) hU.le x.val
     (by rw [← cechD_apply_coe]; exact congrArg Subtype.val hx)
   refine ⟨s, ?_⟩
   -- the comparison of `e₀ (1 ⊗ x)` with the pulled back cochain
   have hbc : e₀ ((1 : A') ⊗ₜ[A] x) = c₀ := by rw [hxy, LinearEquiv.apply_symm_apply]
-  have hbc' : (e₀ ((1 : A') ⊗ₜ[A] x)).1 = Stacks.Cech.cochainBaseChange g U U' (Equiv.refl _) F
-      (fun _ => rfl) 0 x.1 := by
+  have hbc' : (e₀ ((1 : A') ⊗ₜ[A] x)).val = Stacks.Cech.cochainBaseChange g U U' (Equiv.refl _) F
+      (fun _ => rfl) 0 x.val := by
     let := Stacks.Cech.cochainModule f U F 0
     let := Stacks.Cech.cochainModule f' U' F' 0
     let := Stacks.Cech.baseAlternatingModule g U' F φ f' 0
@@ -299,7 +299,7 @@ theorem exists_pullbackSections_eq (hφ : Function.Surjective φ)
     rfl
   have hcoch : restrCochain U' F'.presheaf hU'le (Stacks.Cech.pullbackSections g F ⊤ s) =
       restrCochain U' F'.presheaf hU'le s₀ := by
-    have h1 : Stacks.Cech.cochainBaseChange g U U' (Equiv.refl _) F (fun _ => rfl) 0 x.1 =
+    have h1 : Stacks.Cech.cochainBaseChange g U U' (Equiv.refl _) F (fun _ => rfl) 0 x.val =
         restrCochain U' F'.presheaf hU'le s₀ :=
       hbc'.symm.trans (congrArg Subtype.val hbc)
     rw [← h1, ← hs]

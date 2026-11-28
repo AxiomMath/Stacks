@@ -218,7 +218,7 @@ private theorem chartProperty_precomp_iso
 
 private theorem mk_scheme_le_two_power_size (Y : Scheme.{u}) :
     #Y ≤ 2 ^ Y.size := by
-  let f : Y → Set Y.affineOpens := fun y => {V | y ∈ V.1}
+  let f : Y → Set Y.affineOpens := fun y => {V | y ∈ V.val}
   have hf : Function.Injective f := by
     intro x y h
     apply Y.isBasis_affineOpens.eq_iff.mpr
@@ -236,19 +236,19 @@ private theorem size_le_two_power_of_injective_locallyOfFiniteType
   rcases isEmpty_or_nonempty X with hX | hX
   · let : CompactSpace X := inferInstance
     exact (Scheme.size_le_of_locallyOfFiniteType f).trans (Cardinal.cantor _).le
-  · have hV : ∀ x : X, ∃ V : X.affineOpens, x ∈ V.1 := by
+  · have hV : ∀ x : X, ∃ V : X.affineOpens, x ∈ V.val := by
       intro x
       obtain ⟨V, hV, hx, _⟩ := Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens
         (show x ∈ (⊤ : X.Opens) from trivial)
       exact ⟨⟨V, hV⟩, hx⟩
     choose V hV using hV
-    have hcov : (⨆ x, (V x).1) = ⊤ := top_unique fun x _ => Opens.mem_iSup.mpr ⟨x, hV x⟩
-    apply (Scheme.size_le_of_iSup_eq_top (fun x => (V x).1) hcov).trans
+    have hcov : (⨆ x, (V x).val) = ⊤ := top_unique fun x _ => Opens.mem_iSup.mpr ⟨x, hV x⟩
+    apply (Scheme.size_le_of_iSup_eq_top (fun x => (V x).val) hcov).trans
     refine max_le ((mk_le_of_injective hf).trans (mk_scheme_le_two_power_size Y)) ?_
     apply ciSup_le'
     intro x
-    let : IsAffine ((V x).1 : Scheme) := (V x).2
-    exact (Scheme.size_le_of_locallyOfFiniteType ((V x).1.ι ≫ f)).trans
+    let : IsAffine ((V x).val : Scheme) := (V x).property
+    exact (Scheme.size_le_of_locallyOfFiniteType ((V x).val.ι ≫ f)).trans
       (Cardinal.cantor _).le
 
 private theorem size_lt_of_injective_locallyOfFiniteType
@@ -2293,7 +2293,7 @@ private theorem isEmpty_of_isInitial (B : AlgebraicGeometry.BigFppfSite.{u})
   let k : Y ⟶ emptyObj B S hS := hY.to _
   have : IsEmpty ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (emptyObj B S hS)) :=
     show IsEmpty (∅ : Scheme.{u}) from inferInstance
-  exact ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k).base.hom.1.isEmpty
+  exact ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map k).base.hom.toFun.isEmpty
 
 private theorem bot_mem_topology_of_isEmpty (B : AlgebraicGeometry.BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) (Y : AlgebraicGeometry.BigFppfOver B S hS)
@@ -2351,8 +2351,6 @@ private theorem relativelyRepresentable_of_isAlgebraicSpace
     yoneda.relativelyRepresentable b :=
   Functor.relativelyRepresentable.of_diag hF.diagonal_representable b
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over presheaves on the big fppf site is deep
 /-- A property that is Zariski-local at the source may be checked on the members of an open
 cover of the source of a representable morphism of presheaves. -/
 private theorem presheaf_property_of_openCover
@@ -2653,8 +2651,6 @@ private theorem exists_atlas_of_openSubfunctorCover
   exact ⟨bS.hom,
     surjective_of_representable_locallySurjective B S hS bS.hom hrep hloc, hEt⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over presheaves on the big fppf site is deep
 /-- A covering family `gᵢ : Uᵢ ⟶ U` of the big fppf site induces a locally surjective map
 from the coproduct of the representable presheaves `yoneda.obj Uᵢ` to `yoneda.obj U`. -/
 private theorem isLocallySurjective_sigmaDesc_yoneda_of_mem
@@ -2702,8 +2698,6 @@ private theorem isLocallySurjective_sigmaDesc_yoneda_of_mem
   rw [← cofan_desc_eq_sigma_desc]
   exact Presheaf.isLocallySurjective_of_isLocallySurjective_fac J he
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over presheaves on the big fppf site is deep
 /-- The cover-and-glue step of condition (2) of Tag 04S6.  If a pre-relation on an object
 scheme `U` of the site restricts, along a covering family of flat, locally finitely
 presented morphisms `gᵢ : Uᵢ ⟶ U`, to pre-relations whose quotient sheaves are algebraic
@@ -3022,7 +3016,7 @@ private theorem exists_atlas_quotient_of_coveringAtlases
   let cSite : Cofan (fun i : I ↦ (Wi i).left) := Cofan.mk (site.obj hVObj) baseι
   have hcSite : IsColimit cSite := by
     apply isColimitOfReflects site.inclusion
-    apply (Cofan.isColimitMapCoconeEquiv site.inclusion _ cSite).2
+    apply (Cofan.isColimitMapCoconeEquiv site.inclusion _ cSite).invFun
     let d : Cofan Y := Cofan.mk (site.inclusion.obj (site.obj hVObj))
       (fun i ↦ site.inclusion.map (baseι i))
     let c : Cofan Y := Cofan.mk (∐ Y) (Sigma.ι Y)
@@ -3358,24 +3352,24 @@ private theorem exists_atlas_quotient_affine
     (fun u => (hopenmap u).isOpen_range) hcovset
   let I : Type u := {x : X // x ∈ t}
   have hsurj : ∀ x : X, ∃ (i : I) (y : _),
-      ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).map (gi i.1)).base y = x := by
+      ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).map (gi i.val)).base y = x := by
     intro x
     obtain ⟨u, hu, hxu⟩ := Set.mem_iUnion₂.mp (ht (Set.mem_univ x))
     obtain ⟨y, hy⟩ := hxu
     exact ⟨⟨u, hu⟩, y, hy⟩
-  have hcov : Sieve.ofArrows (fun i : I => Ui i.1) (fun i : I => gi i.1) ∈
+  have hcov : Sieve.ofArrows (fun i : I => Ui i.val) (fun i : I => gi i.val) ∈
       AlgebraicGeometry.BigFppfOver.topology site S hS U :=
-    flat_cover_mem_bigFppfOver_topology site S hS (fun i : I => Ui i.1)
-      (fun i : I => gi i.1) (fun i => hflat i.1) (fun i => hlfp i.1) hsurj
+    flat_cover_mem_bigFppfOver_topology site S hS (fun i : I => Ui i.val)
+      (fun i : I => gi i.val) (fun i => hflat i.val) (fun i => hlfp i.val) hsurj
   have hI : Cardinal.mk I ≤ X.size :=
     Cardinal.mk_le_aleph0.trans X.aleph0_le_size
   have hsizeW' (i : I) :
-      ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Wi i.1)).size ≤ X.size :=
-    (hsizeW i.1).trans (hgisize i.1)
-  exact exists_atlas_quotient_of_coveringAtlases site S hS j (fun i : I => Ui i.1)
-    (fun i : I => gi i.1) (fun i => hflat i.1) (fun i => hlfp i.1) hcov
-    (fun i => hFi i.1) (fun i => Wi i.1) (fun i => ai i.1) (fun i => hasurj i.1)
-    (fun i => haetale i.1) hI hsizeW'
+      ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Wi i.val)).size ≤ X.size :=
+    (hsizeW i.val).trans (hgisize i.val)
+  exact exists_atlas_quotient_of_coveringAtlases site S hS j (fun i : I => Ui i.val)
+    (fun i : I => gi i.val) (fun i => hflat i.val) (fun i => hlfp i.val) hcov
+    (fun i => hFi i.val) (fun i => Wi i.val) (fun i => ai i.val) (fun i => hasurj i.val)
+    (fun i => haetale i.val) hI hsizeW'
 
 open Cardinal in
 /-- Reduction of condition (2) of Tag 04S6 to the case of an affine object scheme: cover
@@ -3399,11 +3393,11 @@ private theorem isAlgebraicSpace_quotient_locallyQuasiFinite
   let F : C ⥤ Over S := Over.post (X := site.obj hS) site.inclusion
   let X : Scheme.{u} := (AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj U
   let I := X.affineOpens
-  let hUi (i : I) : site.Contains (i.1 : Scheme.{u}) :=
-    Scheme.size_lt_of_isOpenImmersion i.1.ι U.left.property
+  let hUi (i : I) : site.Contains (i.val : Scheme.{u}) :=
+    Scheme.size_lt_of_isOpenImmersion i.val.ι U.left.property
   let fUi (i : I) : site.obj (hUi i) ⟶ U.left :=
     site.inclusion.preimage (show
-      site.inclusion.obj (site.obj (hUi i)) ⟶ site.inclusion.obj U.left from i.1.ι)
+      site.inclusion.obj (site.obj (hUi i)) ⟶ site.inclusion.obj U.left from i.val.ι)
   let Ui (i : I) : C := Over.mk (fUi i ≫ U.hom)
   let gi (i : I) : Ui i ⟶ U := Over.homMk (fUi i) (by simp [Ui])
   have hgiOpen (i : I) : IsOpenImmersion (F.map (gi i)).left := by
@@ -3412,8 +3406,8 @@ private theorem isAlgebraicSpace_quotient_locallyQuasiFinite
     infer_instance
   have hUiAffine (i : I) : IsAffine
       ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Ui i)) := by
-    change IsAffine (i.1 : Scheme.{u})
-    exact i.2
+    change IsAffine (i.val : Scheme.{u})
+    exact i.property
   have hgflat (i : I) : Flat (F.map (gi i)).left := by
     let := hgiOpen i
     infer_instance
@@ -3480,8 +3474,8 @@ private theorem isAlgebraicSpace_quotient_locallyQuasiFinite
   have hsizeW' (i : I) : ((AlgebraicGeometry.BigFppfOver.toScheme site S hS).obj (Wi i)).size ≤
       X.size := by
     refine (hsizeW i).trans ?_
-    change ((i.1 : Scheme.{u})).size ≤ X.size
-    exact Scheme.size_coe_opens_le X i.1
+    change ((i.val : Scheme.{u})).size ≤ X.size
+    exact Scheme.size_coe_opens_le X i.val
   obtain ⟨-, -, hres, -, -, -⟩ := exists_atlas_quotient_of_coveringAtlases site S hS j Ui gi
     hgflat hglfp hCoverI hFi Wi ai hasurj haetale hI hsizeW'
   exact hres
@@ -3721,9 +3715,6 @@ theorem mono_prodLift_pullback_of_jointlyMono {C : Type*} [Category* C] {X U R :
     · simpa only [Category.assoc] using hr'
     · simpa only [Category.assoc] using h₂
 
-set_option maxHeartbeats 1600000 in
--- long proof assembling condition (2) of 04S6 through an étale atlas
-set_option synthInstance.maxHeartbeats 400000 in
 /-- **Stacks 04S6, condition (1).** Let `j : R ⟶ U ×_Z U` be an equivalence relation of
 algebraic spaces over a presheaf `Z` on the big fppf site of `S`, whose target and source
 `t, s : R ⟶ U` are flat and locally of finite presentation. Then the fppf quotient sheaf `U/R`

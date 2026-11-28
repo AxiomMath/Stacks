@@ -112,6 +112,10 @@ quasi-compact object, is already tagged in
 * [Stacks Project, Tag 0935](https://stacks.math.columbia.edu/tag/0935)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite SheafOfModules

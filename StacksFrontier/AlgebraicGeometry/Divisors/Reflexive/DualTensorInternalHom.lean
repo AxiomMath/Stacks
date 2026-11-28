@@ -327,7 +327,7 @@ theorem bijective_stalkMapOfHom_tensorDualToSheafHomModule (E F : X.Modules)
 `tensorDualToSheafHomModule`. -/
 noncomputable abbrev dualTensorToSheafHomModule (E F : X.Modules) :
     tensorModules (dualSheaf E) F ⟶ sheafHomModule E F :=
-  (Stacks.SheafOfModules.Invertible.tensorProductBraiding X.presheaf X.ringCatSheaf.2
+  (Stacks.SheafOfModules.Invertible.tensorProductBraiding X.presheaf X.ringCatSheaf.property
     (dualSheaf E) F).hom ≫ tensorDualToSheafHomModule E F
 
 section Global
@@ -461,18 +461,18 @@ theorem isIso_dualTensorHullToSheafHom (E F : X.Modules) [E.IsCoherent] [F.IsCoh
     obtain ⟨u, rfl⟩ := Scheme.Hom.mem_opensRange.mp hz
     have hfE : Module.Free (X.presheaf.stalk ((U1 ⊓ U2).ι u))
         (E.presheaf.stalk ((U1 ⊓ U2).ι u)) :=
-      free_stalk_of_isFiniteLocallyFree_restrict U1 E hlf1 ⟨u.1, u.2.1⟩
+      free_stalk_of_isFiniteLocallyFree_restrict U1 E hlf1 ⟨u.val, u.property.1⟩
     have hfF : Module.Free (X.presheaf.stalk ((U1 ⊓ U2).ι u))
         (F.presheaf.stalk ((U1 ⊓ U2).ι u)) :=
-      free_stalk_of_isFiniteLocallyFree_restrict U2 F hlf2 ⟨u.1, u.2.2⟩
+      free_stalk_of_isFiniteLocallyFree_restrict U2 F hlf2 ⟨u.val, u.property.2⟩
     have : Module.Finite (X.presheaf.stalk ((U1 ⊓ U2).ι u))
         (E.presheaf.stalk ((U1 ⊓ U2).ι u)) :=
       Scheme.Modules.finite_stalk_of_isCoherent E _
     have hth := bijective_stalkMapOfHom_tensorDualToSheafHomModule E F ((U1 ⊓ U2).ι u)
     have hbr := Stacks.AlgebraicGeometry.ReflexiveModules.bijective_stalkMapOfHom
-      (Stacks.SheafOfModules.Invertible.tensorProductBraiding X.presheaf X.ringCatSheaf.2
+      (Stacks.SheafOfModules.Invertible.tensorProductBraiding X.presheaf X.ringCatSheaf.property
         (dualSheaf E) F).hom
-      (Stacks.SheafOfModules.Invertible.tensorProductBraiding X.presheaf X.ringCatSheaf.2
+      (Stacks.SheafOfModules.Invertible.tensorProductBraiding X.presheaf X.ringCatSheaf.property
         (dualSheaf E) F).isIso_hom ((U1 ⊓ U2).ι u)
     have hdd := bijective_stalkMapOfHom_toDoubleDual
       (tensorModules (dualSheaf E) F) ((U1 ⊓ U2).ι u)
@@ -485,7 +485,7 @@ theorem isIso_dualTensorHullToSheafHom (E F : X.Modules) [E.IsCoherent] [F.IsCoh
             (stalkMapOfHom (toDoubleDual (tensorModules (dualSheaf E) F)) ((U1 ⊓ U2).ι u))
           = (stalkMapOfHom (tensorDualToSheafHomModule E F) ((U1 ⊓ U2).ι u)) ∘
             (stalkMapOfHom (Stacks.SheafOfModules.Invertible.tensorProductBraiding X.presheaf
-              X.ringCatSheaf.2 (dualSheaf E) F).hom ((U1 ⊓ U2).ι u)) := by
+              X.ringCatSheaf.property (dualSheaf E) F).hom ((U1 ⊓ U2).ι u)) := by
         funext m
         rw [Function.comp_apply, Function.comp_apply,
           ← Stacks.AlgebraicGeometry.ReflexiveModules.stalkMapOfHom_comp_apply, hpin]

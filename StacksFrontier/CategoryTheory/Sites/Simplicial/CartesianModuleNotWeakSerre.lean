@@ -83,8 +83,8 @@ private theorem idealIncl_augIdeal_comp_two :
     idealIncl B.{u} augIdeal (fun φ => augIdeal_comap φ) ≫ two = 0 := by
   apply tot_hom_ext
   intro n x
-  change Ideal.Quotient.mk ⊥ x.1 + Ideal.Quotient.mk ⊥ x.1 = 0
-  rw [← map_add, add_self_eq_zero_of_mem x.2, map_zero]
+  change Ideal.Quotient.mk ⊥ x.val + Ideal.Quotient.mk ⊥ x.val = 0
+  rw [← map_add, add_self_eq_zero_of_mem x.property, map_zero]
 
 /-- **The cartesian modules are not closed under kernels in `Mod(O)`.** -/
 theorem not_isWeakSerreClass :
@@ -95,7 +95,8 @@ theorem not_isWeakSerreClass :
     rw [← kernel.lift_ι two _ idealIncl_augIdeal_comp_two.{u}, kernel_ι_two_eq_zero.{u}
       (ObjectProperty.prop_kernel (P := situation.{u}.IsCartesianModule (ringSheaf B)) two hO hO),
       comp_zero]
-  have h3 := congrArg (fun g => g.val.app (op (tot.{u} ⦋3⦌)) ⟨top, top_mem⟩) ht
+  have h3 := congrArg (fun g => g.val.app (op (tot.{u} ⦋3⦌))
+    (⟨top.{u}, top_mem.{u}⟩ : augIdeal.{u} ⦋3⦌)) ht
   change Ideal.Quotient.mk ⊥ top = 0 at h3
   rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_bot] at h3
   exact top_ne_zero h3

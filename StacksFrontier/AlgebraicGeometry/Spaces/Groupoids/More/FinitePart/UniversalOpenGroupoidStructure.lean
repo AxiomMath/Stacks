@@ -146,8 +146,6 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 universe u
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` on presheaves over the big fppf site is expensive
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance AlgebraicGeometry.Space.hasPullbacks_presheaf_universalOpenGroupoidStructure
@@ -182,10 +180,10 @@ followed by the projection of the finite part presheaf to the base. -/
 public theorem finiteOpenSubspaceEquiv_toBase
     {X Y T : AlgebraicGeometry.AlgebraicSpaces C S hS} (f : X ⟶ Y)
     (v : T.obj ⟶ (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).toFunctor) :
-    ((finiteOpenSubspaceEquiv C S hS f T).1 v).toBase.hom =
+    ((finiteOpenSubspaceEquiv C S hS f T).val v).toBase.hom =
       v ≫ (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).baseMap := by
   ext V x
-  have hs := (finiteOpenSubspaceEquiv C S hS f T).2 v V.unop (yonedaEquiv.symm x)
+  have hs := (finiteOpenSubspaceEquiv C S hS f T).property v V.unop (yonedaEquiv.symm x)
   have hb := congrArg yonedaEquiv hs.1
   rw [yonedaEquiv_comp, Equiv.apply_symm_apply] at hb
   have hp := congrArg yonedaEquiv
@@ -202,7 +200,7 @@ public theorem containsSection_restrict
     (hσ : σ.hom ≫ f.hom = 𝟙 Y.obj)
     (v : T.obj ⟶ (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).toFunctor)
     (hv : AlgebraicGeometry.Space.ContainsSection C S hS f σ hσ
-      ((finiteOpenSubspaceEquiv C S hS f T).1 v))
+      ((finiteOpenSubspaceEquiv C S hS f T).val v))
     (V : AlgebraicGeometry.BigFppfOver C S hS) (x : T.obj.obj (Opposite.op V)) :
     AlgebraicGeometry.Space.ContainsSection C S hS f σ hσ
       ((AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS f).sections V
@@ -211,15 +209,15 @@ public theorem containsSection_restrict
   let g : AlgebraicGeometry.schemeSpace V ⟶ T :=
     ObjectProperty.homMk (yonedaEquiv.symm x)
   have hg : yonedaEquiv g.hom = x := Equiv.apply_symm_apply _ _
-  have hspec := (finiteOpenSubspaceEquiv C S hS f T).2 v V g.hom
+  have hspec := (finiteOpenSubspaceEquiv C S hS f T).property v V g.hom
   rw [hg] at hspec
   obtain ⟨hbase, j, hpb, hjsnd⟩ := hspec
-  have hσpfst : σp ≫ ((finiteOpenSubspaceEquiv C S hS f T).1 v).subspace.ι ≫
-      pullback.fst ((finiteOpenSubspaceEquiv C S hS f T).1 v).toBase.hom f.hom = 𝟙 T.obj := by
+  have hσpfst : σp ≫ ((finiteOpenSubspaceEquiv C S hS f T).val v).subspace.ι ≫
+      pullback.fst ((finiteOpenSubspaceEquiv C S hS f T).val v).toBase.hom f.hom = 𝟙 T.obj := by
     rw [← Category.assoc, hσp, pullback.lift_fst]
-  have hσpsnd : σp ≫ ((finiteOpenSubspaceEquiv C S hS f T).1 v).subspace.ι ≫
-      pullback.snd ((finiteOpenSubspaceEquiv C S hS f T).1 v).toBase.hom f.hom =
-      ((finiteOpenSubspaceEquiv C S hS f T).1 v).toBase.hom ≫ σ.hom := by
+  have hσpsnd : σp ≫ ((finiteOpenSubspaceEquiv C S hS f T).val v).subspace.ι ≫
+      pullback.snd ((finiteOpenSubspaceEquiv C S hS f T).val v).toBase.hom f.hom =
+      ((finiteOpenSubspaceEquiv C S hS f T).val v).toBase.hom ≫ σ.hom := by
     rw [← Category.assoc, hσp, pullback.lift_snd]
   refine ⟨hpb.lift (𝟙 (AlgebraicGeometry.schemeSpace V).obj)
     (g.hom ≫ σp) ?_, ?_⟩
@@ -466,7 +464,7 @@ public theorem targetPair_containsUnit (F : FinitePartUniversalOpen G) :
 public def targetClassify (F : FinitePartUniversalOpen G) :
     F.arrows.obj ⟶
       (AlgebraicGeometry.Space.finiteOpenSubspacePresheaf C S hS G.source).toFunctor :=
-  (finiteOpenSubspaceEquiv C S hS G.source F.arrows).1.symm F.targetPair
+  (finiteOpenSubspaceEquiv C S hS G.source F.arrows).val.symm F.targetPair
 
 /-- The classifying morphism of the target pair has range in the section-containing part of
 the finite part presheaf, since the target pair contains the unit. -/
@@ -477,7 +475,7 @@ public theorem targetClassify_range (F : FinitePartUniversalOpen G) :
   obtain ⟨y, rfl⟩ := hy
   refine ((finitePartWithSection C S hS G.source F.unit F.unit_source).mem_iff V.unop _).2 ?_
   refine containsSection_restrict G.source F.unit F.unit_source F.targetClassify ?_ V.unop y
-  rw [show (finiteOpenSubspaceEquiv C S hS G.source F.arrows).1 F.targetClassify =
+  rw [show (finiteOpenSubspaceEquiv C S hS G.source F.arrows).val F.targetClassify =
     F.targetPair from Equiv.apply_symm_apply _ _]
   exact F.targetPair_containsUnit
 
@@ -505,7 +503,7 @@ public theorem arrowMap_comp_target (F : FinitePartUniversalOpen G) :
   rw [Category.assoc, ← Category.assoc F.objectsEquiv.inv, Iso.inv_hom_id, Category.id_comp,
     ← Category.assoc, Subfunctor.lift_ι,
     ← finiteOpenSubspaceEquiv_toBase G.source F.targetClassify,
-    show (finiteOpenSubspaceEquiv C S hS G.source F.arrows).1 F.targetClassify =
+    show (finiteOpenSubspaceEquiv C S hS G.source F.arrows).val F.targetClassify =
       F.targetPair from Equiv.apply_symm_apply _ _]
   rfl
 

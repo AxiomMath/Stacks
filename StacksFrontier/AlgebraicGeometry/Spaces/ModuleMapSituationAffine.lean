@@ -95,10 +95,6 @@ which the four loci can be evaluated on the actual inverse image of modules.
 
 @[expose] public noncomputable section
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 open CategoryTheory CategoryTheory.Limits
 
 universe u
@@ -479,9 +475,9 @@ structure AffineAdjointData where
   /-- The affine morphism presenting the target module as a direct image. -/
   i : Z ⟶ X
   /-- The source module of the map of Stacks 083F. -/
-  F : Modules.{u, u} B S hS X.1 X.2
+  F : Modules.{u, u} B S hS X.obj X.property
   /-- The module on the affine source whose direct image is the target module. -/
-  H : Modules.{u, u} B S hS Z.1 Z.2
+  H : Modules.{u, u} B S hS Z.obj Z.property
   /-- The source module is quasi-coherent. -/
   quasicoherent_F : F.IsQuasicoherentOnSite
   /-- The presenting module is quasi-coherent. -/

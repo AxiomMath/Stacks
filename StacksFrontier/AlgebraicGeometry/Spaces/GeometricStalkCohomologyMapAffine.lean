@@ -41,15 +41,12 @@ maps are compatible with the stalk maps of morphisms of affine representables.
 * `AlgebraicGeometry.Space.stalkStructureMap_comp_representedStalkGerm`: the same for germs.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAffineAssociated
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open scoped ChangeOfRings TensorProduct
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 universe u
 

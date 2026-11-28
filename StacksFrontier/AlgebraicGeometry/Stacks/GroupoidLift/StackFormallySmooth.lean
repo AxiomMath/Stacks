@@ -76,7 +76,7 @@ theorem isFormallySmoothOnObjects_of_isSmooth_unconditional
       (Space.isSmoothLocalOnSourceAndTarget_smooth B S hS) h𝒜 hℬ g hrep).mp hg
   refine (BigFppfOver.isFormallySmoothOnObjects_iff_isRelativelyFormallySmooth
     B S hS g hrep).mpr fun V y hy F hF hEquiv => ?_
-  let Fy := (spacesOverSmallerBaseFunctor B V.left.1 S V.left.2 hS V.hom).obj ⟨F, hF⟩
+  let Fy := (spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨F, hF⟩
   have hqsm : Space.IsSmooth B S hS (algebraicSpaceMap B S hS V Fy).hom := by
     simpa [Fy, spaceProperty, Psm] using hRelSmooth V y hy F hF hEquiv
   exact Space.formallySmooth_of_isSmooth_unconditional Fy.property

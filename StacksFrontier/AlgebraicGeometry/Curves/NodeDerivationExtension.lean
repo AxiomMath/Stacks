@@ -258,7 +258,7 @@ private theorem extend_core
     rw [hval]
     exact (algebraMap A ↥(integralClosure A L) (D a) +
       algebraMap A ↥(integralClosure A L) (algebraMap k A c) *
-        (w * algebraMap A ↥(integralClosure A L) (D a₂))).2
+        (w * algebraMap A ↥(integralClosure A L) (D a₂))).property
   -- the restriction of `DK` to `A'`
   let D' : Derivation k ↥(integralClosure A L)
       ↥(integralClosure A L) :=

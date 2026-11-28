@@ -41,6 +41,9 @@ Auxiliary constructions for
   (`AlgebraicGeometry.Space.AffineExtension.isQuasiCompact_of_isAffineSpace`).
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -248,13 +251,13 @@ theorem isFinitePresentationOnSite_of_isFinitePresentation {X : (BigFppfOver B S
   obtain ⟨D, hD⟩ := hM.exists_quasicoherentData
   refine ⟨fun U => ⟨{p : Σ W : (smallEtaleRingedSite B S hS X hX).C, (W ⟶ U) //
     ∃ i, Nonempty (p.1 ⟶ D.X i)},
-    fun p => p.1.1, fun p => p.1.2, ?_, fun p => ?_⟩⟩
+    fun p => p.val.1, fun p => p.val.2, ?_, fun p => ?_⟩⟩
   · refine (SmallEtale.topology B S hS X).superset_covering ?_ (D.coversTop U)
     intro W g hg
     obtain ⟨i, ⟨t⟩⟩ := (Sieve.mem_ofObjects_iff _ _).1 hg
     exact Sieve.ofArrows_mk (fun p : {p : Σ W : (smallEtaleRingedSite B S hS X hX).C, (W ⟶ U) //
-      ∃ i, Nonempty (p.1 ⟶ D.X i)} => p.1.1) (fun p => p.1.2) ⟨⟨W, g⟩, i, ⟨t⟩⟩
-  · obtain ⟨i, ⟨t⟩⟩ := p.2
+      ∃ i, Nonempty (p.1 ⟶ D.X i)} => p.val.1) (fun p => p.val.2) ⟨⟨W, g⟩, i, ⟨t⟩⟩
+  · obtain ⟨i, ⟨t⟩⟩ := p.property
     have := hD.isFinite_presentation i
     have : ∀ Z : (smallEtaleRingedSite B S hS X hX).C,
         HasSheafify ((smallEtaleRingedSite B S hS X hX).J.over Z) AddCommGrpCat.{u} :=
@@ -269,8 +272,6 @@ theorem isFinitePresentationOnSite_of_isFinitePresentation {X : (BigFppfOver B S
 
 /-! ### Quasi-compactness of morphisms to affine spaces -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is slow
 /-- A morphism from a quasi-compact algebraic space to a representable presheaf with affine
 underlying scheme is quasi-compact. -/
 theorem isQuasiCompact_to_yoneda {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -290,8 +291,6 @@ theorem isQuasiCompact_to_yoneda {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (isAlgebraicSpace_yoneda B S hS W) (isSurjective_of_presheafSurjective B S hS a hasurj)
       rfl h')
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site is slow
 /-- A morphism from a quasi-compact algebraic space to an affine algebraic space is
 quasi-compact. -/
 theorem isQuasiCompact_of_isAffineSpace {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}

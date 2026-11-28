@@ -79,7 +79,7 @@ universe u w
 variable (B : BigFppfSite.{u}) {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The big fppf site of the scheme underlying an object of the big fppf site of `S`. -/
-abbrev siteOver (U : BigFppfOver B S hS) := BigFppfOver B U.left.1 U.left.2
+abbrev siteOver (U : BigFppfOver B S hS) := BigFppfOver B U.left.obj U.left.property
 
 /-- A morphism `r : U ⟶ V` of the big fppf site of `S`, read as a 1-morphism of the categories
 fibred in groupoids the two objects represent. -/

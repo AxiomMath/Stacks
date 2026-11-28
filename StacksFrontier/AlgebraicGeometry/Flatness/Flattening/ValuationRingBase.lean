@@ -209,7 +209,7 @@ private theorem torsion_eq_bot_of_injective_mod_maximalIdeal
     have hkill : (a : S.A) • S.u (t : S.N) = 0 :=
       (S.u.map_smul _ _).symm.trans ((congrArg S.u ha).trans (map_zero S.u))
     have hu : S.u (t : S.N) = 0 :=
-      (smul_eq_zero.mp hkill).resolve_left (mem_nonZeroDivisors_iff_ne_zero.mp a.2)
+      (smul_eq_zero.mp hkill).resolve_left (mem_nonZeroDivisors_iff_ne_zero.mp a.property)
     have hres : pN.mkQ (t : S.N) = 0 := by
       apply S.injective_mod_maximalIdeal
       change qU (pN.mkQ (t : S.N)) = qU (pN.mkQ 0)
@@ -218,10 +218,10 @@ private theorem torsion_eq_bot_of_injective_mod_maximalIdeal
     have htquot : Submodule.Quotient.mk t = 0 := torsion_mapQ_injective S hmap
     exact (Submodule.Quotient.mk_eq_zero pT).mp htquot
   have htopbot : (⊤ : Submodule S.B T) = ⊥ :=
-    Submodule.eq_bot_of_le_smul_of_le_jacobson_bot
+    Submodule.eq_bot_of_le_smul_of_le_jacobson
       (IsLocalRing.maximalIdeal S.B) ⊤ Module.Finite.fg_top
       (top_le_maximalIdeal_smul_top_of_isLocalHom hTle)
-      (IsLocalRing.maximalIdeal_le_jacobson ⊥)
+      (IsLocalRing.ringJacobson_eq_maximalIdeal S.B).ge
   refine le_antisymm (fun x hx => ?_) bot_le
   have ht : (⟨x, hx⟩ : T) ∈ (⊤ : Submodule S.B T) := Submodule.mem_top
   rw [htopbot] at ht

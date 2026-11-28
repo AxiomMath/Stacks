@@ -43,7 +43,7 @@ public theorem finiteEtaleFiberProjection_map_τ (y : GeometricPoint Y) (a : K)
     finiteEtaleFiberProjection f y T.cover
         ((finiteEtaleFiberFunctor y).map ((finiteEtaleBaseChange f).map (T.τ a)) p) =
       (finiteEtaleFiberFunctor (y.map f)).map (T.τ a) (finiteEtaleFiberProjection f y T.cover p) :=
-  Subtype.ext ((Category.assoc _ _ _).trans ((congrArg (p.1 ≫ ·)
+  Subtype.ext ((Category.assoc _ _ _).trans ((congrArg (p.val ≫ ·)
     (finiteEtaleBaseChange_map_left_fst f (T.τ a))).trans (Category.assoc _ _ _).symm))
 
 /-- **The base change `T ×_X Y` of a torsor cover, a torsor cover of `Y`.** -/

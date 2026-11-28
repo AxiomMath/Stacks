@@ -454,28 +454,30 @@ abbrev UnitalSeries (R : ChowCohomologySeriesRing C G sX) : Type (u + 1) :=
 /-- The unital series form a commutative group under the Cauchy product, with the formal inverse
 as inverse. -/
 instance unitalSeriesCommGroup : CommGroup (UnitalSeries R) where
-  mul a b := ⟨chowSeriesMul R.gradedMul a.1 b.1, by
+  mul a b := ⟨chowSeriesMul R.gradedMul a.val b.val, by
     rw [chowSeriesMul, Finset.Nat.antidiagonal_zero, Finset.sum_singleton,
-      chowSeriesTerm_of_add R.gradedMul a.1 b.1 (show 0 + 0 = 0 from rfl), a.2, b.2]
+      chowSeriesTerm_of_add R.gradedMul a.val b.val (show 0 + 0 = 0 from rfl), a.property,
+          b.property]
     exact R.gradedMul_one_apply_zero 0 (R.one 0)⟩
   one := ⟨R.one, rfl⟩
-  inv a := ⟨R.formalInverse a.1, R.formalInverse_zero a.1⟩
-  mul_assoc a b c := Subtype.ext (R.mul_assoc a.1 b.1 c.1)
-  one_mul a := Subtype.ext (R.one_mul a.1)
-  mul_one a := Subtype.ext ((R.mul_comm _ _).trans (R.one_mul a.1))
-  inv_mul_cancel a := Subtype.ext ((R.mul_comm _ _).trans (R.chowSeriesMul_formalInverse a.1 a.2))
-  mul_comm a b := Subtype.ext (R.mul_comm a.1 b.1)
+  inv a := ⟨R.formalInverse a.val, R.formalInverse_zero a.val⟩
+  mul_assoc a b c := Subtype.ext (R.mul_assoc a.val b.val c.val)
+  one_mul a := Subtype.ext (R.one_mul a.val)
+  mul_one a := Subtype.ext ((R.mul_comm _ _).trans (R.one_mul a.val))
+  inv_mul_cancel a :=
+      Subtype.ext ((R.mul_comm _ _).trans (R.chowSeriesMul_formalInverse a.val a.property))
+  mul_comm a b := Subtype.ext (R.mul_comm a.val b.val)
 
 /-- The underlying series of a product of unital series is their Cauchy product. -/
 @[simp] theorem UnitalSeries.val_mul (a b : UnitalSeries R) :
-    (a * b).1 = chowSeriesMul R.gradedMul a.1 b.1 := rfl
+    (a * b).val = chowSeriesMul R.gradedMul a.val b.val := rfl
 
 /-- The underlying series of the unit is the unit series `R.one`. -/
-@[simp] theorem UnitalSeries.val_one : (1 : UnitalSeries R).1 = R.one := rfl
+@[simp] theorem UnitalSeries.val_one : (1 : UnitalSeries R).val = R.one := rfl
 
 /-- The underlying series of an inverse is the formal inverse of the underlying series. -/
 @[simp] theorem UnitalSeries.val_inv (a : UnitalSeries R) :
-    (a⁻¹).1 = R.formalInverse a.1 := rfl
+    (a⁻¹).val = R.formalInverse a.val := rfl
 
 end ChowCohomologySeriesRing
 
@@ -688,7 +690,7 @@ with target `Stacks.Chow.TotalChowClass` and value the total Chern class
 `Stacks.Chow.totalChernKGroupMap_spec`. -/
 def chernClassKGroup (D : TotalChernClassSeries C G sX R) :
     AlgebraicGeometry.VectorBundleKZero X → chowCohomologySeries C G sX :=
-  fun α => (Additive.toMul (chernClassKGroupHom D α) : UnitalSeries R).1
+  fun α => (Additive.toMul (chernClassKGroupHom D α) : UnitalSeries R).val
 
 /-- The Chern class map sends the generator `[ℰ]` to the total Chern class `c(ℰ)`. -/
 theorem chernClassKGroup_classOf (D : TotalChernClassSeries C G sX R) (E : X.Modules) :

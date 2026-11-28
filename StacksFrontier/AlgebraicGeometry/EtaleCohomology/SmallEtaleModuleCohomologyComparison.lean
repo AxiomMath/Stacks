@@ -41,11 +41,6 @@ but not a `CategoryTheory.SmallCategory`.
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-/- With the module-universe-`max u v r w` instances in the import closure, instance search for
-`Abelian` on the modules at module universe `u` commits to them and then fails on the universe
-constraint; the priority raise makes it find `SheafOfModules.instAbelian` first. -/
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 namespace AlgebraicGeometry.SmallEtale
 
 universe u

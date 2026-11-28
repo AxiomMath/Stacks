@@ -27,8 +27,13 @@ of the opens of a scheme. Deriving those from the general machinery at each of t
 occurrences below is what pushes those statements over the typeclass budget; naming them once
 makes each occurrence a single step. -/
 
-/-- Abelian groups have a sheafification on the slice site of an open of a topological space. -/
-instance hasWeakSheafifyOverOpens {T : Type u} [TopologicalSpace T] (U : Opens T) :
+/-- Abelian groups have a sheafification on the slice site of an open of a topological space.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+theorem hasWeakSheafifyOverOpens {T : Type u} [TopologicalSpace T] (U : Opens T) :
     HasWeakSheafify ((Opens.grothendieckTopology T).over U) AddCommGrpCat.{u} :=
   inferInstance
 
@@ -39,8 +44,13 @@ instance isRightAdjointSheafToPresheafOverOpens {T : Type u} [TopologicalSpace T
   inferInstance
 
 /-- On the slice site of an open of a topological space, the weak equivalences of presheaves of
-abelian groups are the locally bijective maps. -/
-instance wEqualsLocallyBijectiveOverOpens {T : Type u} [TopologicalSpace T] (U : Opens T) :
+abelian groups are the locally bijective maps.
+
+Not an instance: instance search finds this through Mathlib's plus construction
+(`CategoryTheory.instHasSheafifyOfPreservesLimitsForgetOfHasFiniteLimitsOfSmallOppositeCover` and
+the generic `WEqualsLocallyBijective` instance), so that the abelian structures built on it have one
+elaborated form; use it by name only where a term is wanted. -/
+theorem wEqualsLocallyBijectiveOverOpens {T : Type u} [TopologicalSpace T] (U : Opens T) :
     ((Opens.grothendieckTopology T).over U).WEqualsLocallyBijective AddCommGrpCat.{u} :=
   inferInstance
 
@@ -381,7 +391,7 @@ private lemma sheafIntertwiner_evaluation_commutes
         ((sheafHomApp HFF U U le_rfl s f) ⊗ₜ[X.presheaf.obj (op U)] l)) := by
   dsimp only
   rw [sheafHomEvaluation_tmul, sheafHomEvaluation_tmul]
-  exact l.2 U le_rfl s f
+  exact l.property U le_rfl s f
 
 /-- A morphism of presheaves of modules into a sheaf whose components are bijective on arbitrarily
 small opens around every point induces an isomorphism after sheafification. -/

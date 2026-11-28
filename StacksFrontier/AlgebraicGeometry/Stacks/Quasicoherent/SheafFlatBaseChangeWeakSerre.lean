@@ -141,7 +141,7 @@ noncomputable def sheafRestrictComparison {x z : 𝒳} (φ : z ⟶ x) :
     have hnat := restrictModulePullbackComparison_naturality B E h S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B) φ α.val
     have hl := (PresheafOfModules.sheafificationAdjunction
-        (𝟙 (SmallEtale.structureSheaf E (p.obj z).left.1
+        (𝟙 (SmallEtale.structureSheaf E (p.obj z).left.obj
           (contains_base B E h S hS p z)).obj)).homEquiv_naturality_left_symm
       (Y := (restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G)
       ((PresheafOfModules.pullback.{u}
@@ -152,13 +152,13 @@ noncomputable def sheafRestrictComparison {x z : 𝒳} (φ : z ⟶ x) :
       (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
         (etaleTopology_le_topology B) G.val)
     have hr := (PresheafOfModules.sheafificationAdjunction
-        (𝟙 (SmallEtale.structureSheaf E (p.obj z).left.1
+        (𝟙 (SmallEtale.structureSheaf E (p.obj z).left.obj
           (contains_base B E h S hS p z)).obj)).homEquiv_naturality_right_symm
       (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
         (etaleTopology_le_topology B) F.val)
       ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).map α)
     exact hl.symm.trans ((congrArg (((PresheafOfModules.sheafificationAdjunction
-        (𝟙 (SmallEtale.structureSheaf E (p.obj z).left.1
+        (𝟙 (SmallEtale.structureSheaf E (p.obj z).left.obj
           (contains_base B E h S hS p z)).obj)).homEquiv _
       ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj G)).symm) hnat).trans hr)
 
@@ -168,7 +168,7 @@ theorem sheafRestrictComparison_app {x z : 𝒳} (φ : z ⟶ x)
       (etaleTopology_le_topology B))) :
     (sheafRestrictComparison B E h S hS p hp φ).app F =
       ((PresheafOfModules.sheafificationAdjunction
-        (𝟙 (SmallEtale.structureSheaf E (p.obj z).left.1
+        (𝟙 (SmallEtale.structureSheaf E (p.obj z).left.obj
           (contains_base B E h S hS p z)).obj)).homEquiv _
         ((restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)).symm
         (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
@@ -195,12 +195,12 @@ theorem hasSheafFlatBaseChangeProperty_iff_isIso_sheafRestrictComparison
         IsIso ((sheafRestrictComparison B E h S hS p hp φ).app F) := by
   refine forall_congr' fun z => forall_congr' fun x => forall_congr' fun φ =>
     imp_congr_right fun _ => ?_
-  have : (SmallEtale.topology E (p.obj z).left.1
+  have : (SmallEtale.topology E (p.obj z).left.obj
       (contains_base B E h S hS p z)).WEqualsLocallyBijective AddCommGrpCat.{u} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
   rw [restrictModulePullbackComparisonUnivLE_eq]
   exact (PresheafOfModules.isIso_sheafificationAdjunction_homEquiv_symm_iff
-    (𝟙 (SmallEtale.structureSheaf E (p.obj z).left.1 (contains_base B E h S hS p z)).obj)
+    (𝟙 (SmallEtale.structureSheaf E (p.obj z).left.obj (contains_base B E h S hS p z)).obj)
     (G := (restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp z).obj F)
     (restrictModulePullbackComparison B E h S hS p hp φ (etaleTopology B)
       (etaleTopology_le_topology B) F.val)).symm
@@ -286,8 +286,6 @@ private theorem exact_epi_shortExact_map_sheafRestrictComparison
   exact ⟨hT.exact.map_of_epi_of_preservesCokernel P inferInstance inferInstance,
     (inferInstance : Epi (P.map T.g)), hT.map_of_exact _⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `IsIso` and `Mono` on maps of short complexes of sheaves of modules
 /-- **The comparison map of sheaves is an isomorphism at an extension** of two modules at which
 it is an isomorphism. The source functor is right exact and the target functor exact, so the
 comparison is a map from a right exact sequence to a short exact one, isomorphic at the ends; the
@@ -306,8 +304,6 @@ theorem isIso_sheafRestrictComparison_app_of_shortExact
   have : Mono (T.map _).f := mono_of_mono_fac ψ.comm₁₂.symm
   exact ShortComplex.isIso₂_of_shortExact_of_isIso₁₃ ψ ⟨hPe⟩ hR
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `Mono` through the associated-module and pullback functors
 omit [HasWeakSheafify (associatedTopology B S hS p (etaleTopology B)) AddCommGrpCat.{u}]
   [(associatedTopology B S hS p (etaleTopology B)).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- Along a flat morphism, the inverse image of sheaves of modules keeps the image `f^a` of a
@@ -315,26 +311,22 @@ monomorphism `f` of modules on the scheme a monomorphism: it is `(a^*f)^a`, and 
 `a` flat (**Stacks 02N4**). -/
 private theorem mono_map_sheafifiedPullbackComparison_associatedModule
     (hflat : Flat (B.inclusion.map (p.map φ).left))
-    {M₁ M₂ : (p.obj x).left.1.Modules} (f : M₁ ⟶ M₂) [Mono f] :
-    Mono ((SmallEtale.associatedModule E (p.obj x).left.1
+    {M₁ M₂ : (p.obj x).left.obj.Modules} (f : M₁ ⟶ M₂) [Mono f] :
+    Mono ((SmallEtale.associatedModule E (p.obj x).left.obj
       (contains_base B E h S hS p x) ⋙ sheafifiedPullbackComparison B E h S hS p hp
         (etaleTopology B) (etaleTopology_le_topology B) φ).map f) := by
   have := preservesFiniteLimits_pullback_of_flat (B.inclusion.map (p.map φ).left)
-  have := SmallEtale.preservesFiniteLimits_associatedModule E (p.obj z).left.1
+  have := SmallEtale.preservesFiniteLimits_associatedModule E (p.obj z).left.obj
     (contains_base B E h S hS p z)
   let N := associatedModuleSmallEtaleBaseChangeIso B E h S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B) φ
   have : Mono (N.hom.app _ ≫ (Scheme.Modules.pullback (B.inclusion.map (p.map φ).left) ⋙
-      SmallEtale.associatedModule E (p.obj z).left.1 (contains_base B E h S hS p z)).map f) :=
+      SmallEtale.associatedModule E (p.obj z).left.obj (contains_base B E h S hS p z)).map f) :=
     mono_comp' (@IsIso.mono_of_iso _ _ _ _ (N.hom.app _) (Iso.isIso_hom (N.app _)))
       (Functor.map_mono _ _)
   rw [← N.hom.naturality f] at this
   exact @mono_of_mono _ _ _ _ _ _ (N.hom.app _) this
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `Mono` through the restriction functors is expensive
-set_option maxHeartbeats 800000 in
--- instance search for `Mono` and finite-limit preservation through the restriction functors
 /-- **The inverse image of sheaves of modules along a flat morphism is injective on
 monomorphisms between quasi-coherent modules.** For `φ : z ⟶ x` over a flat morphism `a` and a
 monomorphism `ι : F₁ ⟶ F₂` of locally quasi-coherent étale sheaves of `𝒪_𝒳`-modules, the
@@ -360,7 +352,7 @@ theorem mono_map_sheafifiedPullbackComparison_restrict
   obtain ⟨hM₂, 𝓕₂, ⟨e₂⟩⟩ := exists_associatedModule_iso_restrictModuleToSmallEtale B E h S hS p hp
     F₂.val h₂ x
   let r := restrictSheafToSmallEtale.{u, v, w, u} B E h S hS p hp x
-  let A := SmallEtale.associatedModuleQcoh E (p.obj x).left.1 (contains_base B E h S hS p x)
+  let A := SmallEtale.associatedModuleQcoh E (p.obj x).left.obj (contains_base B E h S hS p x)
   let g : A.obj 𝓕₁ ⟶ A.obj 𝓕₂ := e₁.hom ≫ r.map ι ≫ e₂.inv
   have hrι : Mono (r.map ι) := by
     have : PreservesFiniteLimits r :=
@@ -371,16 +363,16 @@ theorem mono_map_sheafifiedPullbackComparison_restrict
   let ι₀ : 𝓕₁ ⟶ 𝓕₂ := A.preimage g
   have hι₀ : A.map ι₀ = g := A.map_preimage g
   have hι₀m : Mono ι₀.hom := by
-    have hK := (SheafOfModules.isQuasicoherent (p.obj x).left.1.ringCatSheaf).prop_kernel
+    have hK := (SheafOfModules.isQuasicoherent (p.obj x).left.obj.ringCatSheaf).prop_kernel
       ι₀.hom 𝓕₁.property 𝓕₂.property
     let kι : (⟨kernel ι₀.hom, hK⟩ : (SheafOfModules.isQuasicoherent
-        (p.obj x).left.1.ringCatSheaf).FullSubcategory) ⟶ 𝓕₁ :=
+        (p.obj x).left.obj.ringCatSheaf).FullSubcategory) ⟶ 𝓕₁ :=
       ObjectProperty.homMk (kernel.ι ι₀.hom)
     have h0 : kι ≫ ι₀ = 0 := ObjectProperty.hom_ext _ (kernel.condition ι₀.hom)
     have hm : Mono ι₀ := A.mono_of_mono_map (hι₀ ▸ hg)
     have : kι = 0 := (cancel_mono ι₀).1 (h0.trans zero_comp.symm)
     exact Abelian.mono_of_kernel_ι_eq_zero _ (congrArg (fun t => t.hom) this)
-  have : Mono (C := (p.obj x).left.1.Modules) ι₀.hom := hι₀m
+  have : Mono (C := (p.obj x).left.obj.Modules) ι₀.hom := hι₀m
   have h4 := mono_map_sheafifiedPullbackComparison_associatedModule B E h S hS p hp φ hflat ι₀.hom
   let P := sheafifiedPullbackComparison B E h S hS p hp (etaleTopology B)
     (etaleTopology_le_topology B) φ

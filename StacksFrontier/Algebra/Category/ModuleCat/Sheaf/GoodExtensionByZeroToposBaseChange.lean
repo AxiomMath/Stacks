@@ -213,7 +213,7 @@ end HomEquiv
 
 section Good
 
-variable {Y : AlgebraicGeometry.RingedTopos.{u, u, u}}
+variable {Y : AlgebraicGeometry.RingedSite.{u, u, u}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{u})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{u})]

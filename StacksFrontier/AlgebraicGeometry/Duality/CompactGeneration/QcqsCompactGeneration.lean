@@ -344,7 +344,7 @@ theorem isIso_unit_of_forall_hom_koszulQC_eq_zero {r : ℕ} (f : Fin r → A)
     IsIso ((restrictedDerivedRestrictAdjunction (openComplement f).ι).unit.app E) := by
   rw [isIso_restrictedDerivedRestrictAdjunction_unit_app_iff]
   have h' := (forall_hom_shift_eq_zero_iff _ _ _).1 h
-  exact isIso_unit_of_hom_koszulObject_eq_zero f E.obj E.2
+  exact isIso_unit_of_hom_koszulObject_eq_zero f E.obj E.property
     (eq_zero_of_forall_hom_koszulQC_eq_zero f h')
 
 end Koszul
@@ -697,7 +697,8 @@ theorem exists_compact_generators_option_of_step {ι : Type u}
       have hC' := (forall_hom_shift_eq_zero_iff _ _ _).1 (fun n g => hC PUnit.unit n g)
       have hCV : IsZero ((restrictedDerivedRestrict jV).obj C) := by
         refine isZero_fullSubcategory_of_isZero_obj
-          (isZero_of_forall_hom_koszulObject_eq_zero f _ ((restrictedDerivedRestrict jV).obj C).2
+          (isZero_of_forall_hom_koszulObject_eq_zero f _
+              ((restrictedDerivedRestrict jV).obj C).property
             ?_ fun n g => ?_)
         · exact isZero_derivedRestrict_comp_of_isZero (openComplement f).ι iU jV jU hsq.w.symm
             ((DerivedCategoryB.derivedCategoryB (A := U.Modules)
@@ -813,7 +814,8 @@ theorem exists_compact_generators_option_of_cover {Y : Scheme.{u}} [QuasiSeparat
       congr 1
       simp [f]
     · refine le_trans (le_of_eq ?_)
-        (le_iSup₂ (f := fun g _ => (Spec (CommRingCat.of A)).basicOpen g) (e.symm i).1 (e.symm i).2)
+        (le_iSup₂ (f := fun g _ => (Spec (CommRingCat.of A)).basicOpen g) (e.symm i).val
+            (e.symm i).property)
       congr 1
       simp [f]
   refine exists_compact_generators_option_of_step' U.ι jV f hW (jV ∣_ U)
@@ -936,12 +938,12 @@ theorem exists_finite_compact_generators (X : Scheme.{u}) [CompactSpace X]
   let t := hs.toFinset
   let e := t.equivFin
   refine exists_finite_compact_generators_of_affineCover t.card X
-    (fun i => ((e.symm i).1 : X.Opens)) (fun i => (e.symm i).1.2) ?_
+    (fun i => ((e.symm i).val : X.Opens)) (fun i => (e.symm i).val.property) ?_
   rw [hX]
   refine le_antisymm (iSup_le fun i => ?_) (iSup₂_le fun W hW => ?_)
-  · exact le_iSup₂ (f := fun (W : X.affineOpens) (_ : W ∈ s) => (W : X.Opens)) (e.symm i).1
-      (hs.mem_toFinset.mp (e.symm i).2)
-  · exact le_trans (le_of_eq rfl) (le_iSup (fun i => ((e.symm i).1 : X.Opens))
+  · exact le_iSup₂ (f := fun (W : X.affineOpens) (_ : W ∈ s) => (W : X.Opens)) (e.symm i).val
+      (hs.mem_toFinset.mp (e.symm i).property)
+  · exact le_trans (le_of_eq rfl) (le_iSup (fun i => ((e.symm i).val : X.Opens))
       (e ⟨W, hs.mem_toFinset.mpr hW⟩) |>.trans' (by simp))
 
 /-- **[Stacks, Tag 09IS], in the compactly generated form of [Stacks, Tag 09SQ].** Let `X` be a

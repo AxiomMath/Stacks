@@ -136,7 +136,7 @@ private lemma restrictPieceMap_range {B B' S Y : Scheme.{u}} {V : S.Opens}
   ext z
   constructor
   · rintro ⟨y, rfl⟩
-    refine ⟨y.1, ?_⟩
+    refine ⟨y.val, ?_⟩
     exact (congrArg (fun f => f y) hc.w).symm
   · rintro ⟨y, hy⟩
     obtain ⟨w, hw, _⟩ := Scheme.exists_preimage_of_isPullback hc z y hy.symm
@@ -166,8 +166,7 @@ private lemma isIso_coprod_desc_restrictPieceMap {B B' S X Y : Scheme.{u}} {V : 
       ← TopologicalSpace.Opens.coe_inj, TopologicalSpace.Opens.coe_inf,
       TopologicalSpace.Opens.coe_bot, TopologicalSpace.Opens.coe_sup,
       TopologicalSpace.Opens.coe_top, Scheme.Hom.coe_opensRange,
-      restrictPieceMap_range, Set.inf_eq_inter, Set.sup_eq_union,
-      Set.bot_eq_empty, Set.top_eq_univ] using hc
+      restrictPieceMap_range, Set.bot_eq_empty, Set.top_eq_univ] using hc
   obtain ⟨hcolim⟩ := nonempty_isColimit_binaryCofanMk_of_isCompl _ _ hc'
   change IsIso ((coprodIsCoprod _ _).coconePointUniqueUpToIso hcolim).hom
   infer_instance
@@ -635,12 +634,14 @@ public theorem exists_finite_openClosed_subgroupoid
       {z | pullback.snd G.objects.hom M.toBase z = M.point ∧
         pullback.fst G.objects.hom M.toBase z ∈ orbit} := by
     rw [hbaseU]
-    exact image_fiber_of_range_iff J _ M.point _ hJfiber
+    exact image_fiber_of_range_iff J _ M.point
+      {z | pullback.fst G.objects.hom M.toBase z ∈ orbit} hJfiber
   have hLimage : L '' {r : H.arrows.left | H.arrows.hom r = M.point} =
       {z | pullback.snd G.arrows.hom M.toBase z = M.point ∧
         G.source.left (pullback.fst G.arrows.hom M.toBase z) ∈ orbit} := by
     rw [hbaseR]
-    exact image_fiber_of_range_iff L _ M.point _ hLfiber
+    exact image_fiber_of_range_iff L _ M.point
+      {z | G.source.left (pullback.fst G.arrows.hom M.toBase z) ∈ orbit} hLfiber
   obtain ⟨v, hvf, hvb⟩ := Scheme.Pullback.exists_preimage_pullback
     (f := G.objects.hom) (g := M.toBase) u M.point (hu.trans M.map_point.symm)
   have hvJ : v ∈ Set.range J := (hJfiber v hvb).mpr (by

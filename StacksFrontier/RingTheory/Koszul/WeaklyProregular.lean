@@ -181,7 +181,7 @@ theorem powAugmentationZero_gradedDifferential (f : Fin r → R) (n : ℕ)
     powAugmentationZero f n ((regularModule (powAlgebra f n)).gradedDifferential (-1) x) = 0 := by
   have hy : x.val ∈ ⋀[R]^1 (Fin r → R) := by
     rw [← powAlgebra_grading_neg_one f n]
-    exact x.2
+    exact x.property
   have hz : ((regularModule (powAlgebra f n)).gradedDifferential (-1) x).val
       = algebraMap R (ExteriorAlgebra R (Fin r → R))
           (seqDual (fun i => f i ^ n)
@@ -281,7 +281,7 @@ theorem exists_gradedDifferential_eq (f : Fin r → R) (n : ℕ)
   obtain ⟨x', rfl⟩ := hw
   have hx : (x' : ExteriorAlgebra R (Fin r → R)) ∈ (powAlgebra f n).grading (-1) := by
     rw [powAlgebra_grading_neg_one f n]
-    exact x'.2
+    exact x'.property
   refine ⟨⟨x'.val, hx⟩, Subtype.ext ?_⟩
   rw [coe_gradedDifferential_neg_one, coe_eq_algebraMap_gradeZeroEquiv f n z, ← hwz]
   exact (d_apply_coe (seqDual fun i => f i ^ n) 0 x').symm.trans

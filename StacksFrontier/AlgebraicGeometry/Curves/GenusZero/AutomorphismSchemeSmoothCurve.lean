@@ -65,7 +65,7 @@ theorem nonempty_iso_projectiveLineOver_of_genus_eq_zero (hg : genus f = 0) :
   have : IsNormal X := isNormal_of_smooth f
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
   obtain ⟨x, hx⟩ : (closedPoints X).Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro h
     have := closure_closedPoints (X := X)
     rw [h, closure_empty] at this

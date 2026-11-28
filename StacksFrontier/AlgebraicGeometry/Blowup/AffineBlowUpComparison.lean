@@ -78,10 +78,10 @@ theorem nonempty_over_iso_blowUpToBase :
   have hJ : Ideal.map e.hom.hom (ℐ.ideal U) = K := by
     rw [hU, Ideal.map_map, hφψ, Ideal.map_id]
   have hI : Ideal.map e.inv.hom K = ℐ.ideal U := hU.symm
-  have hκ : (Stacks.RelativeProj.isAffineOpen U).isoSpec.inv ≫ U.1.ι = Spec.map e.inv := by
+  have hκ : (Stacks.RelativeProj.isAffineOpen U).isoSpec.inv ≫ U.val.ι = Spec.map e.inv := by
     change (isAffineOpen_top (Spec (CommRingCat.of R))).fromSpec = Spec.map e.inv
     rw [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv]
-  have hιiso : IsIso U.1.ι := by
+  have hιiso : IsIso U.val.ι := by
     change IsIso (Scheme.topIso _).hom
     infer_instance
   have hchart := Stacks.Blowup.isPullback_blowUpChart ℐ U

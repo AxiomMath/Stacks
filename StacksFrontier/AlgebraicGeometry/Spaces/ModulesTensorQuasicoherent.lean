@@ -47,6 +47,9 @@ transported from `AlgebraicGeometry.Space.isQuasicoherentOnSite_tensorModule` ac
 * [Stacks Project, Tag 03GA](https://stacks.math.columbia.edu/tag/03GA)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory MonoidalCategory
@@ -103,21 +106,21 @@ quasi-coherent `𝒪_Y`-module `N` along a morphism `f : X ⟶ Y` of algebraic s
 granted `AlgebraicGeometry.Space.HasLocalInverseImagePresentations B S hS f`. -/
 theorem isQuasicoherentOnSite_tensorObj_modulePullback (f : X ⟶ Y)
     (hf : HasLocalInverseImagePresentations B S hS f)
-    (M : Modules.{u, u} B S hS X.1 X.2) (N : Modules.{u, u} B S hS Y.1 Y.2)
+    (M : Modules.{u, u} B S hS X.obj X.property) (N : Modules.{u, u} B S hS Y.obj Y.property)
     [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] :
     (M ⊗ (modulePullback B S hS f).obj N).IsQuasicoherentOnSite :=
   let := isQuasicoherentOnSite_modulePullback B S hS f hf N inferInstance
-  isQuasicoherentOnSite_tensorObj B S hS X.1 X.2 M ((modulePullback B S hS f).obj N)
+  isQuasicoherentOnSite_tensorObj B S hS X.obj X.property M ((modulePullback B S hS f).obj N)
 
 /-- The tensor product of a quasi-coherent `𝒪_X`-module `M` against the pullback `f^*N` of a
 quasi-coherent `𝒪_Y`-module `N` along an arbitrary morphism `f : X ⟶ Y` of algebraic spaces is
 quasi-coherent. -/
 theorem isQuasicoherentOnSite_tensorObj_modulePullback_of_isQuasicoherentOnSite (f : X ⟶ Y)
-    (M : Modules.{u, u} B S hS X.1 X.2) (N : Modules.{u, u} B S hS Y.1 Y.2)
+    (M : Modules.{u, u} B S hS X.obj X.property) (N : Modules.{u, u} B S hS Y.obj Y.property)
     [M.IsQuasicoherentOnSite] [N.IsQuasicoherentOnSite] :
     (M ⊗ (modulePullback B S hS f).obj N).IsQuasicoherentOnSite :=
   let := isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f N inferInstance
-  isQuasicoherentOnSite_tensorObj B S hS X.1 X.2 M ((modulePullback B S hS f).obj N)
+  isQuasicoherentOnSite_tensorObj B S hS X.obj X.property M ((modulePullback B S hS f).obj N)
 
 end Pullback
 

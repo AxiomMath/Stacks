@@ -142,7 +142,7 @@ theorem isPullback_toQuotientPresheaf (F : C ⥤ Over S) {R U R' U' : Over S}
               _ = r' ≫ j'.target := by rw [hcart.lift_fst]
               _ = y := hr's
           simpa [ff, points] using htarget
-    have hct : IsLimit ct := (PullbackCone.isLimitEquivBijective ct).2 hbije
+    have hct : IsLimit ct := (PullbackCone.isLimitEquivBijective ct).invFun hbije
     exact (IsLimit.equivOfNatIsoOfIso (cospanCompIso ((evaluation Cᵒᵖ (Type u)).obj T') m q')
       (((evaluation Cᵒᵖ (Type u)).obj T').mapCone c) ct
       (WalkingCospan.ext (Iso.refl _) (by

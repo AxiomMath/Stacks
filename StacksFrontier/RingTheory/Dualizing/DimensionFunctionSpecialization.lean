@@ -352,7 +352,7 @@ private theorem strictAnti_of_step {A : Type*} [CommRing A] [IsNoetherianRing A]
       q.asIdeal.height.toNat - p.asIdeal.height.toNat = n → p ⤳ q → p ≠ q → d q < d p := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro p q _ hpq hne
       have hpq' : p.asIdeal < q.asIdeal :=
         lt_of_le_of_ne ((PrimeSpectrum.le_iff_specializes p q).2 hpq)

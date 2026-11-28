@@ -112,10 +112,10 @@ private def relocalizeYonedaRepresentableBy (g : S ⟶ S') (U : Over S) :
     toFun := fun f => ⟨⟨f.left ≫ U.hom, Over.homMk f.left rfl⟩, by
       change (f.left ≫ U.hom) ≫ g = T.hom
       simpa only [Over.map_obj_hom, Category.assoc] using f.w⟩
-    invFun := fun s => Over.homMk s.1.2.left (by
-      change s.1.2.left ≫ (U.hom ≫ g) = T.hom
-      rw [← Category.assoc, s.1.2.w]
-      exact s.2)
+    invFun := fun s => Over.homMk s.val.2.left (by
+      change s.val.2.left ≫ (U.hom ≫ g) = T.hom
+      rw [← Category.assoc, s.val.2.w]
+      exact s.property)
     left_inv := fun f => by ext; rfl
     right_inv := fun ⟨⟨a, b⟩, ha⟩ => by
       apply Subtype.ext
@@ -151,7 +151,7 @@ represented by `g` itself. -/
 private def relocalizeProjection (g : S ⟶ S') (F : (Over S')ᵒᵖ ⥤ Type v) :
     (OverShriek.relocalizePresheafFunctor g).obj
       ((OverShriek.relocalizeRestrict g).obj F) ⟶ yoneda.obj (Over.mk g) where
-  app T := ↾fun s => Over.homMk s.1.1 s.2
+  app T := ↾fun s => Over.homMk s.val.1 s.property
   naturality T T' f := by ext s; rfl
 
 /-- Two sections of a binary product of presheaves agree when both projections do. -/
@@ -424,7 +424,7 @@ private theorem isOpen_range_pointsMap_of_isOpenSubspace
     (V : Subfunctor X) (hV : IsOpenSubspace B S hS V) :
     IsOpen (Set.range (pointsMap B S hS V.toFunctor V.ι)) := by
   rw [← openSubspacesOrderIso_apply B S hS X hX ⟨V, hV⟩]
-  exact (openSubspacesOrderIso B S hS X hX ⟨V, hV⟩).2
+  exact (openSubspacesOrderIso B S hS X hX ⟨V, hV⟩).is_open'
 
 private theorem exists_quasiCompact_openSubspace_within
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -443,8 +443,8 @@ private theorem exists_quasiCompact_openSubspace_within
   have hxU : x ∈ U := hU.1.2.2
   let e := openSubspacesOrderIso B S hS X hX
   let W := e.symm ⟨U, hUopen⟩
-  let V : Subfunctor X := W.1
-  have hV : IsOpenSubspace B S hS V := W.2
+  let V : Subfunctor X := W.val
+  have hV : IsOpenSubspace B S hS V := W.property
   have hVrange : Set.range (pointsMap B S hS V.toFunctor V.ι) = U := by
     have happly := openSubspacesOrderIso_apply B S hS X hX ⟨V, hV⟩
     have hinv : e ⟨V, hV⟩ = ⟨U, hUopen⟩ := by
@@ -513,8 +513,6 @@ private theorem isRepresentable_of_quasiAffine_fpqc_baseChange
   exact isRepresentable_of_natIso (yoneda.obj W)
     (e ≪≫ asIso (pullback.snd (𝟙 (yoneda.obj V)) f))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site
 private theorem quasiAffine_of_open_factor
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hF : IsAlgebraicSpace B S hS F)
@@ -801,7 +799,7 @@ private theorem isRepresentable_of_closedPoints_schematic
     by_contra hn
     obtain ⟨x, hxC, hxclosed⟩ := nonempty_inter_closedPoints
       (X := points B (Spec (.of k)) hk X)
-      (Set.nonempty_iff_ne_empty.mpr hn) hCclosed.isLocallyClosed
+      (Set.ne_empty_iff_nonempty.mp hn) hCclosed.isLocallyClosed
     exact hxC (hclosed x (by simpa using hxclosed))
   have hrange : ∀ x : points B (Spec (.of k)) hk X, x ∈ r :=
     Set.eq_univ_iff_forall.mp (Set.compl_empty_iff.mp hCempty)
@@ -836,7 +834,7 @@ private theorem exists_affine_factor_of_finite_over_algebraicallyClosed
   let : CompactSpace (T.obj A) := AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace a
   let : IsArtinianScheme (T.obj A) := ⟨⟩
   let : Fintype (T.obj A) := Fintype.ofFinite _
-  let : T1Space A.left.1 := inferInstanceAs (T1Space (T.obj A))
+  let : T1Space A.left.obj := inferInstanceAs (T1Space (T.obj A))
   let ρ (x : T.obj A) : V ⟶ A := Over.homMk
     (ObjectProperty.homMk (AlgebraicGeometry.pointOfClosedPoint a x isClosed_singleton)) (by
       apply ObjectProperty.hom_ext
@@ -871,22 +869,16 @@ private theorem exists_affine_factor_of_finite_over_algebraicallyClosed
 
 /-! ### Stacks 0B88 -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits of presheaves on the big fppf site
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_DecentFiniteTypeScheme
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (J : Type) :
     HasLimitsOfShape (Discrete J) ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for binary products of presheaves on the big fppf site
 local instance (priority := high) hasBinaryProducts_presheaf_DecentFiniteTypeScheme
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
     HasBinaryProducts ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site
 /-- **Stacks 0B88.** Let `k` be a field with algebraic closure `K = k̄` and let `X` be an
 algebraic space over `k`.  Assume
 

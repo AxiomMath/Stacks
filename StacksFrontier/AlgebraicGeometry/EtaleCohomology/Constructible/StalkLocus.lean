@@ -181,8 +181,8 @@ variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 geometric point. -/
 public theorem geometricPointFiber_structure_base (t : GeometricPoint S)
     {U : SmallEtale B S hS} (y : (geometricPointFiber B S hS t).obj U) :
-    (B.inclusion.map U.obj.hom).base (y.1.base default) = t.hom.base default := by
-  simpa using congrArg (fun m : t.source ⟶ S => m.base default) y.2
+    (B.inclusion.map U.obj.hom).base (y.val.base default) = t.hom.base default := by
+  simpa using congrArg (fun m : t.source ⟶ S => m.base default) y.property
 
 /-- Every geometric point of `S` lifts to a member of any covering family of the final object of
 the small étale site of `S`; the lift sits above the image of the geometric point. -/
@@ -191,7 +191,7 @@ public theorem exists_geometricPointFiber_of_coverFinal {I : Type*}
     (hf : Sieve.ofArrows V f ∈ SmallEtale.topology B S hS (SmallEtale.final B S hS))
     (t : GeometricPoint S) :
     ∃ (i : I) (y : (geometricPointFiber B S hS t).obj (V i)),
-      (B.inclusion.map (V i).obj.hom).base (y.1.base default) = t.hom.base default := by
+      (B.inclusion.map (V i).obj.hom).base (y.val.base default) = t.hom.base default := by
   obtain ⟨Y, g, hg, y', hy'⟩ := geometricPointFiber_jointly_surjective B S hS t
     (Sieve.ofArrows V f) hf (SmallEtale.finalLift B S hS t)
   obtain ⟨i, a, rfl⟩ := (Sieve.mem_ofArrows_iff V f g).mp hg
@@ -257,7 +257,7 @@ public theorem isClopen_setOf_exists_geometricPoint_property_etaleStalk_map
       obtain ⟨i, y, hy⟩ := exists_geometricPointFiber_of_coverFinal B S hS V cov hcov t
       obtain ⟨uF, uG, hu⟩ := Stacks.ConstantSheaf.exists_equiv_sheafFiber_map_of_constantOver
         (geometricPointSitePoint B S hS t) y φ (g i) (eF i) (eG i) (hsq i)
-      exact ⟨i, (hQ _ _ _ _ _ _ uF uG hu).mp hQt, y.1.base default, hy.trans htz⟩
+      exact ⟨i, (hQ _ _ _ _ _ _ uF uG hu).mp hQt, y.val.base default, hy.trans htz⟩
     · rintro ⟨i, hQg, v, hv⟩
       obtain ⟨t, y, htz⟩ := exists_geometricPoint_fiber_of_point B S hS (V i) v
       obtain ⟨uF, uG, hu⟩ := Stacks.ConstantSheaf.exists_equiv_sheafFiber_map_of_constantOver
@@ -462,7 +462,7 @@ public theorem isClopen_setOf_exists_geometricPoint_property_etaleStalk
     constructor
     · rintro ⟨t, htz, hQt⟩
       obtain ⟨i, y, hy⟩ := exists_geometricPointFiber_of_coverFinal B S hS V cov hcov t
-      refine ⟨i, ?_, y.1.base default, hy.trans htz⟩
+      refine ⟨i, ?_, y.val.base default, hy.trans htz⟩
       exact (hQ (Stacks.ConstantSheaf.sheafFiberIsoOfConstantOver
         (geometricPointSitePoint B S hS t) y F (E i) (hE i).some)).mp hQt
     · rintro ⟨i, hQE, v, hv⟩

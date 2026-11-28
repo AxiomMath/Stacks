@@ -119,7 +119,7 @@ variable (s : RelativeProjSituation.{u, u}) (ℐ : s.MulStableGradedSubmodule)
 /-- The restriction `f^*𝒜 ⟶ f^*(𝒜/ℐ)` of the quotient homomorphism is surjective on homogeneous
 sections over the affine opens of `T`. -/
 theorem surjectiveOnAffineSections_quotientHomPoints_hom
-    (T : BigFppfOver s.site s.base s.containsBase) (f : yoneda.obj T ⟶ s.space.1) :
+    (T : BigFppfOver s.site s.base s.containsBase) (f : yoneda.obj T ⟶ s.space.obj) :
     Stacks.AlgebraicGeometry.ProjBundleSurjection.SurjectiveOnAffineSections
       ((s.quotientHomPoints ℐ hℐ).hom T f) :=
   Stacks.AlgebraicGeometry.RelativeProjGradedIdeal.surjectiveOnAffineSections_of_epi _
@@ -139,7 +139,7 @@ Both readings in `Proj_T(f^*𝒜)` are closed immersions with the ideal sheaf of
 (`…RelativeProjGradedIdeal.DegreeQuotientPresentation.ker_eq_ker_relativeMapHom`), the fibre by
 `AlgebraicGeometry.Space.RelativeProjSituation.isPullback_quotientFibreMap`. -/
 theorem range_eq_range_quotientFibreMap (T : BigFppfOver s.site s.base s.containsBase)
-    (f : yoneda.obj T ⟶ s.space.1) {Y : BigFppfOver s.site s.base s.containsBase}
+    (f : yoneda.obj T ⟶ s.space.obj) {Y : BigFppfOver s.site s.base s.containsBase}
     (j : Y ⟶ s.relativeProjPoints.fibre T f)
     [_root_.AlgebraicGeometry.IsClosedImmersion
       ((BigFppfOver.toScheme s.site s.base s.containsBase).map j ≫

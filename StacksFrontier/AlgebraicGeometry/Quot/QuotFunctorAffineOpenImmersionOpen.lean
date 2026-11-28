@@ -49,13 +49,6 @@ In the namespace `AlgebraicGeometry.Space`:
 
 open CategoryTheory CategoryTheory.Limits
 
--- The modules here have their sections in the universe of the schemes, which the ambient-universe
--- abelian structure of `Stacks.Cohomology.SiteModules.moduleSheavesAbelian` cannot describe; left
--- in place it is selected ahead of `SheafOfModules.instAbelian` and leaves the module universe
--- of the subobjects and cokernels below unsolved.
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace AlgebraicGeometry.Space
 
 universe u

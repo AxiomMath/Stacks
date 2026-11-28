@@ -107,7 +107,7 @@ lemma nonempty_quotient_equiv (p : Ideal (nodeRing k)) (q : Ideal k[X])
 /-- If `s ∈ 𝔭` then `𝔭` contains every element of `R` vanishing at `0`. -/
 lemma mem_of_eval_zero {p : Ideal (nodeRing k)} [hp : p.IsPrime] (hs : sElt ∈ p)
     {r : nodeRing k} (h0 : (r : k[X]).eval 0 = 0) : r ∈ p := by
-  have h1 : (r : k[X]).eval 1 = 0 := by rw [← (mem_nodeRing_iff _).1 r.2, h0]
+  have h1 : (r : k[X]).eval 1 = 0 := by rw [← (mem_nodeRing_iff _).1 r.property, h0]
   obtain ⟨a, ha⟩ := X_mul_X_sub_one_dvd h0 h1
   have hrr : r * r = sElt * sMul (a * a) := by
     apply Subtype.ext
@@ -261,11 +261,11 @@ theorem mkM_eq_rankZM_smul (M : Type u) [AddCommGroup M] [Module (nodeRing k) M]
 /-- Every element of `K'₀(R)` is its rank times `[R]`. -/
 theorem eq_rankHom_smul_freeClass' (x : K0PrimeOfFinPres (nodeRing k)) :
     x = rankHom (nodeRing k) x • freeClass' := by
-  let π : FreeAbelianGroup (K0'Gen (nodeRing k)) →+ K0PrimeOfFinPres (nodeRing k) :=
+  let π : FreeAddCommGroup (K0'Gen (nodeRing k)) →+ K0PrimeOfFinPres (nodeRing k) :=
     QuotientAddGroup.mk' (K0'Rel (nodeRing k))
   obtain ⟨z, rfl⟩ := QuotientAddGroup.mk'_surjective (K0'Rel (nodeRing k)) x
   change π z = rankHom _ (π z) • freeClass'
-  induction z using FreeAbelianGroup.induction_on with
+  induction z using FreeAddCommGroup.induction_on with
   | zero => simp
   | of p =>
     change K0PrimeOfFinPres.mk _ p = rankHom _ (K0PrimeOfFinPres.mk _ p) • freeClass'
@@ -402,37 +402,37 @@ theorem gluedInvariant_shortExact {A B C : Type u} [AddCommGroup A] [Module (nod
     gluedInvariant k B = gluedInvariant k A + gluedInvariant k C := by
   obtain ⟨l, hl⟩ := Module.projective_lifting_property g LinearMap.id hg
   have hex : Function.Exact f g := LinearMap.exact_iff.mpr hfg.symm
-  rw [gluedInvariant_iso ((Function.Exact.splitSurjectiveEquiv hex hf) ⟨l, hl⟩).1,
+  rw [gluedInvariant_iso ((Function.Exact.splitSurjectiveEquiv hex hf) ⟨l, hl⟩).val,
     gluedInvariant_prod]
 
 /-- The invariant on the generators of `K₀(R)`. -/
 def genInvariant (p : K0Gen (nodeRing k)) : Additive kˣ × ℤ :=
-  haveI : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p.1) := p.2
-  gluedInvariant k (K0'Gen.module (nodeRing k) p.1)
+  haveI : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p.val) := p.property
+  gluedInvariant k (K0'Gen.module (nodeRing k) p.val)
 
 /-- The homomorphism `K₀(R) → k^* ⊕ ℤ`, `[P] ↦ (det φ, n)` for `P ≅ glued φ`. -/
 def invariantHom : K0OfProjGen (nodeRing k) →+ Additive kˣ × ℤ :=
-  QuotientAddGroup.lift (K0RelOfProjGen (nodeRing k)) (FreeAbelianGroup.lift genInvariant) (by
+  QuotientAddGroup.lift (K0RelOfProjGen (nodeRing k)) (FreeAddCommGroup.lift genInvariant) (by
     rw [K0RelOfProjGen, AddSubgroup.closure_le]
     rintro x ⟨p₁, p₂, p₃, ⟨f, g, hf, hg, hfg⟩, rfl⟩
-    have : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p₁.1) := p₁.2
-    have : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p₂.1) := p₂.2
-    have : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p₃.1) := p₃.2
+    have : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p₁.val) := p₁.property
+    have : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p₂.val) := p₂.property
+    have : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p₃.val) := p₃.property
     have h := gluedInvariant_shortExact f g hf hg hfg
-    simp only [SetLike.mem_coe, AddMonoidHom.mem_ker, map_sub, FreeAbelianGroup.lift_apply_of,
+    simp only [SetLike.mem_coe, AddMonoidHom.mem_ker, map_sub, FreeAddCommGroup.lift_apply_of,
       genInvariant]
     rw [h]
     abel)
 
 lemma invariantHom_mk (p : K0Gen (nodeRing k)) :
     invariantHom (K0OfProjGen.mk (nodeRing k) p) = genInvariant p :=
-  FreeAbelianGroup.lift_apply_of _ _
+  FreeAddCommGroup.lift_apply_of _ _
 
 lemma invariantHom_mkM (P : Type u) [AddCommGroup P] [Module (nodeRing k) P]
     [Module.Finite (nodeRing k) P] [Module.Projective (nodeRing k) P] :
     invariantHom (K0OfProjGen.mkM (nodeRing k) P) = gluedInvariant k P := by
   obtain ⟨p, ⟨e⟩⟩ := K0OfProjGen.exists_gen_of_iso (R := nodeRing k) P
-  have : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p.1) := p.2
+  have : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p.val) := p.property
   rw [K0OfProjGen.mkM_eq_mk_of_iso P e, invariantHom_mk]
   exact gluedInvariant_iso e
 
@@ -492,25 +492,25 @@ lemma mkM_glued_diagonal (n : ℕ) (U : Fin n → kˣ)
     simp
 
 lemma invHom_invariantHom (y : K0OfProjGen (nodeRing k)) : invHom (invariantHom y) = y := by
-  let π : FreeAbelianGroup (K0Gen (nodeRing k)) →+ K0OfProjGen (nodeRing k) :=
+  let π : FreeAddCommGroup (K0Gen (nodeRing k)) →+ K0OfProjGen (nodeRing k) :=
     QuotientAddGroup.mk' (K0RelOfProjGen (nodeRing k))
   obtain ⟨z, rfl⟩ := QuotientAddGroup.mk'_surjective (K0RelOfProjGen (nodeRing k)) y
   change invHom (invariantHom (π z)) = π z
-  induction z using FreeAbelianGroup.induction_on with
+  induction z using FreeAddCommGroup.induction_on with
   | zero => simp
   | of p =>
     change invHom (invariantHom (K0OfProjGen.mk _ p)) = K0OfProjGen.mk _ p
-    have : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p.1) := p.2
-    rw [← K0OfProjGen.mkM_eq_mk_of_iso (K0'Gen.module _ p.1) (LinearEquiv.refl _ _),
+    have : Module.Projective (nodeRing k) (K0'Gen.module (nodeRing k) p.val) := p.property
+    rw [← K0OfProjGen.mkM_eq_mk_of_iso (K0'Gen.module _ p.val) (LinearEquiv.refl _ _),
       invariantHom_mkM]
-    obtain ⟨n, φ, hφ, ⟨e⟩⟩ := exists_linearEquiv_glued (k := k) (K0'Gen.module _ p.1)
+    obtain ⟨n, φ, hφ, ⟨e⟩⟩ := exists_linearEquiv_glued (k := k) (K0'Gen.module _ p.val)
     obtain ⟨D, hD, ⟨e'⟩⟩ := exists_gluedEquiv_diagonal φ
     have hD0 : ∀ i, D i ≠ 0 := by
       have : ∏ i, D i ≠ 0 := by rw [hD]; exact hφ.ne_zero
       exact fun i => (Finset.prod_ne_zero_iff.mp this) i (Finset.mem_univ i)
     let U : Fin n → kˣ := fun i => Units.mk0 (D i) (hD0 i)
     have hDU : D = fun i => (U i : k) := rfl
-    let e₂ : K0'Gen.module (nodeRing k) p.1 ≃ₗ[nodeRing k] glued (diagonal fun i => (U i : k)) :=
+    let e₂ : K0'Gen.module (nodeRing k) p.val ≃ₗ[nodeRing k] glued (diagonal fun i => (U i : k)) :=
       e.trans (hDU ▸ e')
     have : Module.Projective (nodeRing k) (glued (diagonal fun i => (U i : k))) :=
       Module.Projective.of_equiv e₂

@@ -184,10 +184,10 @@ variable {R : Type u} [CommRing R] {A A' C C' : Type u} [AddCommGroup A] [Module
 /-- The kernels of two linear maps intertwined by linear equivalences are equivalent. -/
 def kerEquivOfComm (φ : A →ₗ[R] C) (ψ : A' →ₗ[R] C') (e₁ : A ≃ₗ[R] A') (e₂ : C ≃ₗ[R] C')
     (h : ∀ x, e₂ (φ x) = ψ (e₁ x)) : LinearMap.ker φ ≃ₗ[R] LinearMap.ker ψ where
-  toFun x := ⟨e₁ x, by rw [LinearMap.mem_ker, ← h, LinearMap.mem_ker.mp x.2, map_zero]⟩
+  toFun x := ⟨e₁ x, by rw [LinearMap.mem_ker, ← h, LinearMap.mem_ker.mp x.property, map_zero]⟩
   invFun y := ⟨e₁.symm y, by
     rw [LinearMap.mem_ker, ← e₂.map_eq_zero_iff, h, e₁.apply_symm_apply]
-    exact LinearMap.mem_ker.mp y.2⟩
+    exact LinearMap.mem_ker.mp y.property⟩
   map_add' x y := by ext; simp
   map_smul' r x := by ext; simp
   left_inv x := by ext; simp
@@ -784,7 +784,7 @@ def coverSC {N : Type u} [AddCommGroup N] [Module R N] {j : ℕ} (p : (Fin j →
     ShortComplex (ModuleCat.{u} R) :=
   ShortComplex.mk (ModuleCat.ofHom (LinearMap.ker p).subtype) (ModuleCat.ofHom p) (by
     ext x
-    exact x.2)
+    exact x.property)
 
 /-- For a surjection `p : R^j → N`, the complex `0 → ker p → R^j → N → 0` is short exact. -/
 theorem coverSC_shortExact {N : Type u} [AddCommGroup N] [Module R N] {j : ℕ}
@@ -820,8 +820,8 @@ def kerDiagEquiv (M : Type u) [AddCommGroup M] [Module R M] {N₁ N₂ : Type u}
 /-- The kernel of a `B`-linear map, twisted along `β`, is the kernel of the twisted map. -/
 def twistKerEquiv {P P' : Type u} [AddCommGroup P] [Module B P] [AddCommGroup P'] [Module B P']
     (φ : P →ₗ[B] P') : Twist β (LinearMap.ker φ) ≃ₗ[R] LinearMap.ker (twistMap β φ) where
-  toFun x := ⟨(x : LinearMap.ker φ).1, (x : LinearMap.ker φ).2⟩
-  invFun y := (⟨y.1, y.2⟩ : LinearMap.ker φ)
+  toFun x := ⟨(x : LinearMap.ker φ).val, (x : LinearMap.ker φ).property⟩
+  invFun y := (⟨y.val, y.property⟩ : LinearMap.ker φ)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv _ := rfl

@@ -200,10 +200,10 @@ theorem right_left (ι : B₀ ≅ R.obj A₀) [IsIso (adj.counit.app A₀)] (K' 
 /-- **The bijection between the `P`-quotients of `A₀` and the `Q`-quotients of `B₀`.** -/
 def subobjectEquiv (ι : B₀ ≅ R.obj A₀) [IsIso (adj.counit.app A₀)] :
     {K : Subobject A₀ // P (cokernel K.arrow)} ≃ {K' : Subobject B₀ // Q (cokernel K'.arrow)} where
-  toFun K := ⟨rightSubobject ι K.1, h.mem_right hA₀ ι K.1 K.2⟩
-  invFun K' := ⟨leftSubobject (adj := adj) ι K'.1, h.mem_left ι K'.1 K'.2⟩
-  left_inv K := Subtype.ext (h.left_right hA₀ ι K.1 K.2)
-  right_inv K' := Subtype.ext (h.right_left ι K'.1 K'.2)
+  toFun K := ⟨rightSubobject ι K.val, h.mem_right hA₀ ι K.val K.property⟩
+  invFun K' := ⟨leftSubobject (adj := adj) ι K'.val, h.mem_left ι K'.val K'.property⟩
+  left_inv K := Subtype.ext (h.left_right hA₀ ι K.val K.property)
+  right_inv K' := Subtype.ext (h.right_left ι K'.val K'.property)
 
 end QuotientCorrespondence
 

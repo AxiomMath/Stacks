@@ -70,7 +70,7 @@ private theorem pointsMap_algebraicSpaceStackMap_spacePointMap
   have hnat := spacePointMap_representing_naturality B S hS F G
     (fibredCategory B S hS F) (fibredCategory B S hS G)
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (StacksRepresentableCFG.EquivalenceOver.refl _) (associatedMap B S hS g).1 x
+    (StacksRepresentableCFG.EquivalenceOver.refl _) (associatedMap B S hS g).val x
   rw [representingMap_associatedMap] at hnat
   exact hnat.symm
 
@@ -286,11 +286,11 @@ theorem exists_sectionFamily_of_isFlat
     intro T v hv
     have hcomp : V.ι ≫ g = (m ≫ qj j) ≫ W.ι := by
       rw [← hm, Category.assoc, hιq j, ← Category.assoc]
-    have h : g.app T v = ((m ≫ qj j).app T ⟨v, hv⟩).1 :=
+    have h : g.app T v = ((m ≫ qj j).app T ⟨v, hv⟩).val :=
       ConcreteCategory.congr_hom (NatTrans.congr_app hcomp T) (⟨v, hv⟩ : V.toFunctor.obj T)
     change g.app T v ∈ W.obj T
     rw [h]
-    exact ((m ≫ qj j).app T ⟨v, hv⟩).2
+    exact ((m ≫ qj j).app T ⟨v, hv⟩).property
   choose j V hVo hVqc hyV hVle m hm using hloc
   -- `g⁻¹(W)` is quasi-compact, so finitely many of these neighbourhoods cover it
   have hpre := Space.isOpenSubspace_preimage B S hS g W hY hY₀ hW
@@ -306,7 +306,7 @@ theorem exists_sectionFamily_of_isFlat
       (hyV y hy))
   refine ⟨Y₀, hY₀, g, hgprop, hgsurj, hY₀qc, hY₀qs, t.card, ⟨?_⟩⟩
   exact
-    { U := fun i => V _ (t.equivFin.symm i).1.2
+    { U := fun i => V _ (t.equivFin.symm i).val.property
       isOpen := fun i => hVo _ _
       isQC := fun i => hVqc _ _
       le := fun i => hVle _ _

@@ -93,8 +93,8 @@ theorem schemeDeltaDimension_le_of_isOpenImmersion (C : ChowSituation.{u}) {V W 
     (hW : schemeDeltaDimension C sW ≤ (k : EInt)) : schemeDeltaDimension C sV ≤ (k : EInt) := by
   rw [schemeDeltaDimension_eq_iSup]
   refine iSup_le fun Zc => WithBotTop.coe_le_coe.mpr ?_
-  have hgp := Zc.2.1.isGenericPoint_genericPoint
-    (isClosed_of_mem_irreducibleComponents (Zc : Set V) Zc.2)
+  have hgp := Zc.property.1.isGenericPoint_genericPoint
+    (isClosed_of_mem_irreducibleComponents (Zc : Set V) Zc.property)
   rw [deltaDimension_eq_of_isGenericPoint C sV _ _ hgp, ← hv,
     relativeDimension_comp_isOpenImmersion]
   exact relativeDimension_le_of_schemeDeltaDimension_le' C sW hW _
@@ -678,7 +678,7 @@ theorem chowGroupRestrict_topChernCap_of_ne (s e : ℕ) (hs : U ≤ rankLocus E 
     (k : ℤ) (α : chowGroup C sX k) :
     chowGroupRestrict C sX (U.ι ≫ sX) U.ι rfl (k - e) (topChernCap C sX E k e α) = 0 := by
   rw [chowGroupRestrict_topChernCap_eq_idRule,
-    idRule_topChernTotalClass_of_ne C sX E s e he U.ι (fun t ↦ hs t.2)]
+    idRule_topChernTotalClass_of_ne C sX E s e he U.ι (fun t ↦ hs t.property)]
 
 end TopChern
 

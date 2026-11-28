@@ -68,9 +68,9 @@ instance isFiltered {X : Scheme.{u}} (F : X.Modules) : IsFiltered (FinitelyPrese
   have : IsFilteredOrEmpty (FinitelyPresentedOver F) :=
     { cocone_objs := by
         intro A B
-        have hA : A.1.left.IsFinitePresentation := A.2
-        have hB : B.1.left.IsFinitePresentation := B.2
-        refine ⟨⟨Over.mk (biprod.desc A.1.hom B.1.hom),
+        have hA : A.obj.left.IsFinitePresentation := A.property
+        have hB : B.obj.left.IsFinitePresentation := B.property
+        refine ⟨⟨Over.mk (biprod.desc A.obj.hom B.obj.hom),
             AlgebraicGeometry.isFinitePresentation_biprod _ _⟩,
           ObjectProperty.homMk (Over.homMk biprod.inl),
           ObjectProperty.homMk (Over.homMk biprod.inr), trivial⟩

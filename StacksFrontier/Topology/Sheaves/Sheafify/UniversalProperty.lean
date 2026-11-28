@@ -107,7 +107,7 @@ instance isLocallySurjective_toSheafify :
     CategoryTheory.Presheaf.IsLocallySurjective (Opens.grothendieckTopology X) F.toSheafify where
   imageSieve_mem {U} t := by
     intro x hx
-    obtain ⟨V, hxV, i, g, hg⟩ := t.2 ⟨x, hx⟩
+    obtain ⟨V, hxV, i, g, hg⟩ := t.property ⟨x, hx⟩
     refine ⟨V, i, ⟨g, ?_⟩, hxV⟩
     apply Subtype.ext
     funext y
@@ -124,7 +124,7 @@ theorem existsUnique_toSheafify_comp_eq (G : Sheaf (Type v) X) (η : F ⟶ G.pre
     ∃! γ : F.sheafify.presheaf ⟶ G.presheaf, F.toSheafify ≫ γ = η := by
   have hW : (Opens.grothendieckTopology X).W F.toSheafify :=
     (Opens.grothendieckTopology X).W_of_isLocallyBijective F.toSheafify
-  have hb := hW G.presheaf G.2
+  have hb := hW G.presheaf G.property
   obtain ⟨γ, hγ⟩ := hb.2 η
   exact ⟨γ, hγ, fun γ' h => hb.1 (h.trans hγ.symm)⟩
 

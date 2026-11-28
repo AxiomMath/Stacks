@@ -54,10 +54,10 @@ carrying `L(n P₀)` into `L(n P₁)` for every `n`. There is a constant `γ` su
 than `P₀` at which `σ y ≡ y ^ (r²)` for every regular `y` has
 `∑_{x ∈ S} deg x + 1 ≤ r² + (2γ + 1) r`. -/
 theorem exists_sum_curveDeg_add_one_le_twisted [Finite k] (pr : ℕ) [Fact pr.Prime] [CharP k pr]
-    (P₀ P₁ : CurvePlace X) (hcl : IsClosed ({P₀.1} : Set X)) (hP₀ : curveDeg k p P₀ = 1)
+    (P₀ P₁ : CurvePlace X) (hcl : IsClosed ({P₀.val} : Set X)) (hP₀ : curveDeg k p P₀ = 1)
     (hP₁ : curveDeg k p P₁ = 1)
     (hsurj : Function.Surjective fun c : k =>
-      IsLocalRing.residue (X.presheaf.stalk P₀.1) ((fieldToStalk p P₀.1).hom c))
+      IsLocalRing.residue (X.presheaf.stalk P₀.val) ((fieldToStalk p P₀.val).hom c))
     (σ : X.functionField → X.functionField)
     (hσ : ∀ n, ∀ y ∈ poleSpace (curveVal hdvr) P₀ n, σ y ∈ poleSpace (curveVal hdvr) P₁ n) :
     ∃ γ : ℕ, ∀ e : ℕ, γ ^ 2 + 3 * γ + 1 < pr ^ e →
@@ -71,8 +71,8 @@ theorem exists_sum_curveDeg_add_one_le_twisted [Finite k] (pr : ℕ) [Fact pr.Pr
     charP_of_injective_algebraMap (algebraMap k X.functionField).injective pr
   have hD := hasDegreeFormula_curveVal hdvr k p
   have hres : IsResidueRational (k := k) (curveVal hdvr P₀) := by
-    have := hdvr P₀.1 P₀.2
-    exact isResidueRational_schemeVal p P₀.2 hsurj
+    have := hdvr P₀.val P₀.property
+    exact isResidueRational_schemeVal p P₀.property hsurj
   obtain ⟨e₀, a, b, ha, ha0, hae, hb, hb0, hbe⟩ :=
     exists_consecutive_poleOrders hdvr k p P₀ hP₀ hcl
   have hRR := pow_le_natCard_poleSpace hD hP₀ hres e₀ ha ha0 hae hb hb0 hbe
@@ -82,7 +82,7 @@ theorem exists_sum_curveDeg_add_one_le_twisted [Finite k] (pr : ℕ) [Fact pr.Pr
 
 /-- The place `s(P)` of a curve, for an automorphism `s`: an isomorphism preserves coheights. -/
 def placeMap (s : X ≅ X) (P : CurvePlace X) : CurvePlace X :=
-  ⟨s.hom.base P.1, (coheight_eq_of_isOpenImmersion s.hom).trans P.2⟩
+  ⟨s.hom.base P.val, (coheight_eq_of_isOpenImmersion s.hom).trans P.property⟩
 
 /-- **An automorphism moves valuations.** For an automorphism `s` of `X` and the induced
 automorphism `σ` of the function field, `ord_{s(P)}(σ f) = ord_P(f)`. -/
@@ -94,7 +94,7 @@ theorem curveVal_placeMap (s : X ≅ X) (P : CurvePlace X) (f : X.functionField)
   have hσf : Stacks.Chow.functionFieldRingEquivOfIso s f ≠ 0 :=
     (map_ne_zero_iff _ (Stacks.Chow.functionFieldRingEquivOfIso s).injective).2 hf
   rw [← coe_ordZ hσf, ← coe_ordZ hf, ordZ_curveVal, ordZ_curveVal]
-  exact congrArg _ (Stacks.Chow.ord_functionFieldRingEquivOfIso s f P.1)
+  exact congrArg _ (Stacks.Chow.ord_functionFieldRingEquivOfIso s f P.val)
 
 /-- **An automorphism moves Riemann–Roch spaces.** The automorphism `σ` of the function field
 induced by an automorphism `s` of `X` carries `L(n P₀)` into `L(n s(P₀))`. This is the hypothesis
@@ -106,7 +106,7 @@ theorem mapsTo_poleSpace_placeMap (s : X ≅ X) (P₀ : CurvePlace X) (n : ℕ) 
   refine ⟨(curveVal_placeMap hdvr s P₀ y).symm ▸ hy.1, fun P hP => ?_⟩
   have hPeq : P = placeMap s (placeMap s.symm P) := by
     refine Subtype.ext ?_
-    have h := congrArg (fun g : X ⟶ X => g.base P.1) s.inv_hom_id
+    have h := congrArg (fun g : X ⟶ X => g.base P.val) s.inv_hom_id
     simp [placeMap]
   have hne : placeMap s.symm P ≠ P₀ := by
     intro h

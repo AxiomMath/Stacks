@@ -238,7 +238,7 @@ theorem hasCompactification_of_two_opens
     have hx := congrArg (fun m : U₂.toScheme ⟶ Y₂' => m.base x) (Scheme.Hom.toImage_imageι a₂)
     change a₂.imageι.base (a₂.toImage.base x) = V₂'.ι.base (e₂'.base x) at hx
     rw [hx]
-    exact (e₂'.base x).2
+    exact (e₂'.base x).property
   set e₂E : U₂.toScheme ⟶ O₂.toScheme := IsOpenImmersion.lift O₂.ι a₂.toImage
     (by simpa only [Scheme.Opens.range_ι] using hE₂range) with he₂Edef
   have he₂EO : e₂E ≫ O₂.ι = a₂.toImage := IsOpenImmersion.lift_fac _ _ _
@@ -255,7 +255,7 @@ theorem hasCompactification_of_two_opens
       change p₂E.base (e₂E.base x) = U₂.ι.base x at hx
       change p₂E.base (e₂E.base x) ∈ (U₂ : Set U)
       rw [hx]
-      exact x.2
+      exact x.property
     set t : U₂.toScheme ⟶ (p₂E ⁻¹ᵁ U₂).toScheme := IsOpenImmersion.lift (p₂E ⁻¹ᵁ U₂).ι e₂E
       (by simpa only [Scheme.Opens.range_ι] using hrange) with htdef
     have ht : t ≫ (p₂E ∣_ U₂) = 𝟙 U₂.toScheme := by
@@ -304,14 +304,14 @@ theorem hasCompactification_of_two_opens
   have hWcompact : IsCompact (W : Set Y₁') := TopologicalSpace.NoetherianSpace.isCompact _
   have : IsIso ((sW.imageι ≫ pullback.fst Q₁old Q₂) ∣_ W) :=
     isIso_morphismRestrict_imageι_comp_of_section (pullback.fst Q₁old Q₂) W
-      (hWcompact.isRetrocompact W.2) sW hsW₁
+      (hWcompact.isRetrocompact W.is_open') sW hsW₁
   set P₁ : sW.image ⟶ Y₁' := sW.imageι ≫ pullback.fst Q₁old Q₂ with hP₁def
   have : IsProper P₁ := by rw [hP₁def]; infer_instance
   have : CompactSpace sW.image := (quasiCompact_iff_compactSpace P₁).mp inferInstance
   have : QuasiSeparatedSpace sW.image := quasiSeparatedSpace_of_quasiSeparated P₁
   have hB₁V : B₁ ⊆ (V₁' : Set Y₁') := by
     rintro x ⟨v₁, -, rfl⟩
-    exact v₁.2
+    exact v₁.property
   have hB₁closed : IsClosed (V₁'.ι.base ⁻¹' B₁) := by
     have hc : IsClosed (p₁'.base ⁻¹' ((U₁ : Set U)ᶜ)) :=
       U₁.isOpen.isClosed_compl.preimage p₁'.continuous
@@ -319,7 +319,7 @@ theorem hasCompactification_of_two_opens
   have hWle : W ≤ V₁' := by
     intro x hx
     obtain ⟨v, -, rfl⟩ := hx
-    exact v.2
+    exact v.property
   have hB₁W : B₁ ⊆ (W : Set Y₁') := by
     rintro x ⟨v, hvbad, rfl⟩
     have hv₂ : p₁'.base v ∈ U₂ := by
@@ -370,7 +370,7 @@ theorem hasCompactification_of_two_opens
       (by
         rintro y ⟨x, rfl⟩
         rw [hsW₁]
-        exact hWle x.2)
+        exact hWle x.property)
       hsWb₁ hsWb₂ I₁ (blowUpIso I₁) (blowUpIso_hom_blowUpToBase I₁) hI₁disj
   set pImg : sWb.image ⟶ blowUp I₁ := sWb.imageι ≫ pullback.fst (d₁b ≫ Q₁old) Q₂ with hpImgdef
   set qImg : sWb.image ⟶ Y₂' := sWb.imageι ≫ pullback.snd (d₁b ≫ Q₁old) Q₂ with hqImgdef
@@ -543,7 +543,7 @@ theorem hasCompactification_of_two_opens
       change p₁'.base (aK.base x) = U₂.ι.base ((g ≫ r₂).base x) at hh
       change p₁'.base (aK.base x) ∈ (U₂ : Set U)
       rw [hh]
-      exact ((g ≫ r₂).base x).2
+      exact ((g ≫ r₂).base x).property
     set gN₂ : Spec (.of D.K) ⟶ N₂.toScheme := IsOpenImmersion.lift N₂.ι aK
       (by simpa only [Scheme.Opens.range_ι] using haKrange) with hgN₂def
     set gW : Spec (.of D.K) ⟶ W.toScheme := gN₂ ≫ eW.inv with hgWdef

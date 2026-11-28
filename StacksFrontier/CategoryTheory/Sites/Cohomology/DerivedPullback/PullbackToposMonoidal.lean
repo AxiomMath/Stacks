@@ -66,7 +66,7 @@ private lemma map_id_comp_comp_id {C D : Type*} [Category C] [Category D] (G : C
 
 section Monoidal
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -121,7 +121,7 @@ never declares them (with the same remaining binders as before), so instance sea
 global `Stacks.SheafOfModules.coefficientSheafification`, as the omitted variables did before. -/
 section MonoidalDelta
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

@@ -195,7 +195,7 @@ private theorem isFractionRing_of_injective_map
     have hst0 : (s : B) * t ≠ 0 := by
       intro hst
       have hts : t * (s : B) = 0 := by simpa [mul_comm] using hst
-      exact ht ((mem_nonZeroDivisors_iff_right.mp s.2) t hts)
+      exact ht ((mem_nonZeroDivisors_iff_right.mp s.property) t hts)
     have hzero : fQ c * fQ (algebraMap B C ((s : B) * t)) = 0 := by
       calc
         _ = fQ c * (algebraMap B (FractionRing B) s *
@@ -211,12 +211,12 @@ private theorem isFractionRing_of_injective_map
       simpa [map_mul] using hzero)
     have hzero' : algebraMap B C ((s : B) * t) * c = 0 := by
       simpa [mul_comm] using hcprod
-    have := (mem_nonZeroDivisors_iff_right.mp c.2)
+    have := (mem_nonZeroDivisors_iff_right.mp c.property)
       (algebraMap B C ((s : B) * t)) hzero'
     exact hst0 (hBtoC (by simpa using this))
   · intro z
     obtain ⟨⟨b, s⟩, hbs⟩ := IsLocalization.surj (nonZeroDivisors B) z
-    refine ⟨⟨algebraMap B C b, ⟨algebraMap B C (s : B), hreg s s.2⟩⟩, ?_⟩
+    refine ⟨⟨algebraMap B C b, ⟨algebraMap B C (s : B), hreg s s.property⟩⟩, ?_⟩
     change z * fQ (algebraMap B C s) = fQ (algebraMap B C b)
     rw [hfQB, hfQB]
     exact hbs
@@ -249,7 +249,7 @@ private noncomputable def integralClosureTensorProductEquivOfIsNormal
     IsLocalization.tensor (FractionRing A) (nonZeroDivisors A)
   have hu : ∀ y : Algebra.algebraMapSubmonoid B (nonZeroDivisors A),
       IsUnit (algebraMap B (FractionRing B) y) := fun y =>
-    IsLocalization.map_units (FractionRing B) ⟨y.1, hWle y.2⟩
+    IsLocalization.map_units (FractionRing B) ⟨y.val, hWle y.property⟩
   let F : T →+* FractionRing B := IsLocalization.lift hu
   have hFc (b : B) : F (algebraMap B T b) = algebraMap B (FractionRing B) b :=
     IsLocalization.lift_eq hu b
@@ -371,26 +371,26 @@ private lemma length_fiber_eq_one_of_isReduced
 
 private noncomputable def localizationAtMinimalPrimeEquivResidueField
     (A : Type u) [CommRing A] [_root_.IsReduced A]
-    (p : minimalPrimes A) (hp : p.1.IsPrime) :
-      @Localization.AtPrime A _ p.1 hp ≃ₐ[A] @Ideal.ResidueField A _ p.1 hp := by
-  letI : p.1.IsPrime := hp
-  letI : Field (@Localization.AtPrime A _ p.1 hp) :=
-    (isField_localizationAtPrime_of_minimal A p.1 p.2).toField
-  let f : @Localization.AtPrime A _ p.1 hp →ₐ[A] @Ideal.ResidueField A _ p.1 hp :=
-    IsScalarTower.toAlgHom A (@Localization.AtPrime A _ p.1 hp)
-      (@Ideal.ResidueField A _ p.1 hp)
+    (p : minimalPrimes A) (hp : p.val.IsPrime) :
+      @Localization.AtPrime A _ p.val hp ≃ₐ[A] @Ideal.ResidueField A _ p.val hp := by
+  letI : p.val.IsPrime := hp
+  letI : Field (@Localization.AtPrime A _ p.val hp) :=
+    (isField_localizationAtPrime_of_minimal A p.val p.property).toField
+  let f : @Localization.AtPrime A _ p.val hp →ₐ[A] @Ideal.ResidueField A _ p.val hp :=
+    IsScalarTower.toAlgHom A (@Localization.AtPrime A _ p.val hp)
+      (@Ideal.ResidueField A _ p.val hp)
   exact AlgEquiv.ofBijective f ⟨f.toRingHom.injective, IsLocalRing.residue_surjective⟩
 
 private noncomputable def minimalPrimeResidueFieldProductEquivFractionRing
     (A : Type u) [CommRing A] [_root_.IsReduced A] [Finite (minimalPrimes A)] :
     Stacks.NormalizationStalkAmbient.minimalPrimeResidueFieldProduct A ≃ₐ[A] FractionRing A := by
-  letI : (p : minimalPrimes A) → (p.1).IsPrime := fun p => p.2.1.1
+  letI : (p : minimalPrimes A) → (p.val).IsPrime := fun p => p.property.1.1
   let e := (Finite.equivFin (minimalPrimes A)).symm
   let q : Fin (Nat.card (minimalPrimes A)) → Ideal A := fun i => (e i : Ideal A)
   have hunion : (⋃ i, (q i : Set A)) = ⋃ p ∈ minimalPrimes A, (p : Set A) := by
     apply Set.Subset.antisymm
     · exact Set.iUnion_subset fun i =>
-        Set.subset_biUnion_of_mem (s := minimalPrimes A) (e i).2
+        Set.subset_biUnion_of_mem (s := minimalPrimes A) (e i).property
     · intro x hx
       obtain ⟨p, hp, hpx⟩ := Set.mem_iUnion₂.mp hx
       obtain ⟨i, hi⟩ := e.surjective ⟨p, hp⟩
@@ -405,7 +405,7 @@ private noncomputable def minimalPrimeResidueFieldProductEquivFractionRing
       Set.ext fun x => mem_zeroDivisorsSet_iff x
     rw [hsets, ← iUnion_minimalPrimes_eq_zeroDivisors A, hunion]
   let eFrac := Classical.choice (total_fraction_ring_isoProd_localization_atPrime
-    (Nat.card (minimalPrimes A)) q (fun i => (e i).2)
+    (Nat.card (minimalPrimes A)) q (fun i => (e i).property)
     (fun i j hij => e.injective (Subtype.ext hij)) hzd)
   let eLoc : (∀ i : Fin (Nat.card (minimalPrimes A)), Localization.AtPrime (q i)) ≃ₐ[A]
       (∀ p : minimalPrimes A, Localization.AtPrime (p : Ideal A)) :=
@@ -414,7 +414,7 @@ private noncomputable def minimalPrimeResidueFieldProductEquivFractionRing
   let eRes : (∀ p : minimalPrimes A, Localization.AtPrime (p : Ideal A)) ≃ₐ[A]
       Stacks.NormalizationStalkAmbient.minimalPrimeResidueFieldProduct A :=
     AlgEquiv.piCongrRight fun p =>
-      localizationAtMinimalPrimeEquivResidueField A p p.2.1.1
+      localizationAtMinimalPrimeEquivResidueField A p p.property.1.1
   exact ((eFrac.trans eLoc).trans eRes).symm
 
 private noncomputable def minimalPrimeResidueFieldProductRingEquivFractionRing
@@ -605,7 +605,7 @@ private lemma residueField_geometricallyReduced_of_separable_above
     (f : X ⟶ Spec (.of k)) (ν : Z ⟶ X) (z : Z) (x : X) (hx : ν z = x)
     (hsep : letI : Algebra k (Z.residueField z) :=
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (ν ≫ f).appTop ≫ Z.Γevaluation z).hom.toAlgebra
-      Algebra.IsSeparableExtension k (Z.residueField z)) :
+      Algebra.IsTranscendentalSeparable k (Z.residueField z)) :
     letI : Algebra k (X.presheaf.stalk x) :=
       letI : Algebra k ((Spec (.of k)).presheaf.stalk (f x)) :=
         StructureSheaf.stalkAlgebra k (f x)
@@ -642,7 +642,7 @@ private lemma residueField_geometricallyReduced_of_separable_above
   have : Algebra.IsGeometricallyReduced k (Z.residueField z) := by
     rw [Algebra.isGeometricallyReduced_field_iff]
     have : _root_.IsReduced (Z.residueField z ⊗[k] AlgebraicClosure k) :=
-      Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated
+      Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated
         (Or.inl hsep)
     exact isReduced_of_injective
       (Algebra.TensorProduct.comm k (AlgebraicClosure k) (Z.residueField z))
@@ -710,7 +710,7 @@ public lemma deltaInvariant_stalk_baseChange
       ∀ x' : Xnorm, ν x' = x →
         letI : Algebra k (Xnorm.residueField x') :=
           ((Scheme.ΓSpecIso (.of k)).inv ≫ (ν ≫ f).appTop ≫ Xnorm.Γevaluation x').hom.toAlgebra
-        Algebra.IsSeparableExtension k (Xnorm.residueField x'))
+        Algebra.IsTranscendentalSeparable k (Xnorm.residueField x'))
     (hdimY : ringKrullDim
       ((pullback f (Spec.map (CommRingCat.ofHom (algebraMap k K))) : Scheme.{u}).presheaf.stalk y)
         = 1) :
@@ -772,7 +772,7 @@ public lemma deltaInvariant_stalk_baseChange
   let B := (pullback f g : Scheme.{u}).presheaf.stalk y
   let : Algebra A B := (p.stalkMap y).hom.toAlgebra
   let hX := finite_irreducibleComponents_of_locallyOfFiniteType k f
-  let (q : minimalPrimes (↑A)) : q.1.IsPrime := q.2.1.1
+  let (q : minimalPrimes (↑A)) : q.val.IsPrime := q.property.1.1
   let D := Stacks.NormalizationStalkAmbient.minimalPrimeResidueFieldProduct (↑A)
   let : Algebra (↑A) D :=
     (Stacks.NormalizationStalkAmbient.minimalPrimeResidueFieldProductHom (↑A)).toAlgebra

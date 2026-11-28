@@ -306,7 +306,7 @@ prescribed open of the source of a closed immersion. -/
 private theorem exists_affine_open_with_preimage_le {Y X : Scheme.{u}}
     (i : Y ⟶ X) [IsClosedImmersion i] (W : Y.Opens) (y : Y) (hy : y ∈ W) :
     ∃ U : X.Opens, IsAffineOpen U ∧ i y ∈ U ∧ i ⁻¹ᵁ U ≤ W := by
-  obtain ⟨V, hV, hpre⟩ := i.isClosedEmbedding.isInducing.isOpen_iff.mp W.2
+  obtain ⟨V, hV, hpre⟩ := i.isClosedEmbedding.isInducing.isOpen_iff.mp W.is_open'
   have hxy : i y ∈ V := by
     change y ∈ i.base ⁻¹' V
     rw [hpre]
@@ -387,7 +387,7 @@ private theorem exists_affine_h1Regular_generators_of_closedImmersion
   obtain ⟨U, hzU, r, a, hker, hreg⟩ :=
     (AlgebraicGeometry.isKoszulRegularIdealSheaf_iff_kerGeneratedBy j).mp hkos (j z)
       (subset_closure (Set.mem_range_self z))
-  exact ⟨U.1, hzU, U.2, r, a, hker, hreg.isH1Regular⟩
+  exact ⟨U.val, hzU, U.property, r, a, hker, hreg.isH1Regular⟩
 
 /-- Sections of a closed subscheme lift to sections of an affine ambient scheme. -/
 private theorem exists_sections_lift_of_closedImmersion_affine

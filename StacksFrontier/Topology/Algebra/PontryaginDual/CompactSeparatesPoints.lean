@@ -78,6 +78,7 @@ def characterOf (tr : A →* B) (htr : ∀ g, ‖tr g‖ ≤ 1) (φ : WeakDual.c
     rw [heq]
     exact ((map_continuous φ).comp hc).div_const _
 
+omit [NormOneClass B] in
 /-- The values of `characterOf` are those of `φ ∘ tr`. -/
 theorem coe_characterOf_apply (tr : A →* B) (htr : ∀ g, ‖tr g‖ ≤ 1)
     (φ : WeakDual.characterSpace ℂ B) {p : B} (hp : φ p ≠ 0) (hc : Continuous fun g => tr g * p)
@@ -169,7 +170,8 @@ theorem exists_character_of_translate_mul_ne (P : Lp ℂ 2 μ →L[ℂ] Lp ℂ 2
   let p : translationAlgebra μ P := ⟨P, mem_translationAlgebra μ (Or.inr rfl)⟩
   refine exists_character_of_mul_sub_ne_zero (translateHom μ P) (fun g => norm_translate_le μ g)
     (p := p) ?_ (a := a) fun h => ha (sub_eq_zero.1 (congrArg Subtype.val h))
-  exact hcont.subtype_mk fun g => (translationAlgebra μ P).mul_mem (translateHom μ P g).2 p.2
+  exact hcont.subtype_mk fun g =>
+    (translationAlgebra μ P).mul_mem (translateHom μ P g).property p.property
 
 end Gelfand
 

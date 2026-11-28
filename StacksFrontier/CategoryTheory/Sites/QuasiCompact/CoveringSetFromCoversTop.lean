@@ -144,7 +144,7 @@ theorem forall_exists_mem_coveringSetOfObjects_and_isQuasiCompact_prod_self_of_i
       ∀ K ∈ coveringSetOfObjects J {U | J.IsQuasiCompactObject U}, IsQuasiCompact (K ⨯ K) := by
   refine ⟨fun G hG => ?_, fun K hK =>
     isQuasiCompact_prod_self_of_mem_coveringSetOfObjects (fun W hW W' hW' => hc W W' hW hW') hK⟩
-  let Y : (Σ U : {U : C // J.IsQuasiCompactObject U}, G.obj.obj (op U.1)) → C := fun p => p.1.1
+  let Y : (Σ U : {U : C // J.IsQuasiCompactObject U}, G.obj.obj (op U.val)) → C := fun p => p.1.val
   have hY : J.CoversTop Y := by
     intro W
     obtain ⟨T, hT, hTsec⟩ := exists_covering_nonempty_section hG W
@@ -162,11 +162,11 @@ theorem forall_exists_mem_coveringSetOfObjects_and_isQuasiCompact_prod_self_of_i
   rw [hdesc] at hsurj
   obtain ⟨T, hT, hTsurj⟩ := ha _ _ _ hsurj
   have : Finite T := hT.to_subtype
-  refine ⟨∐ fun j : T => (sheafifiedYoneda J).obj (Y j.1),
-    ⟨T, inferInstance, fun j => Y j.1, fun j => j.1.1.2, rfl⟩,
-    ⟨Sigma.desc fun j => (sectionEquiv J).symm j.1.2⟩, ?_⟩
-  have hdesc' : terminal.from (∐ fun j : T => (sheafifiedYoneda J).obj (Y j.1)) =
-      Sigma.desc fun j : T => terminal.from ((sheafifiedYoneda J).obj (Y j.1)) :=
+  refine ⟨∐ fun j : T => (sheafifiedYoneda J).obj (Y j.val),
+    ⟨T, inferInstance, fun j => Y j.val, fun j => j.val.1.property, rfl⟩,
+    ⟨Sigma.desc fun j => (sectionEquiv J).symm j.val.2⟩, ?_⟩
+  have hdesc' : terminal.from (∐ fun j : T => (sheafifiedYoneda J).obj (Y j.val)) =
+      Sigma.desc fun j : T => terminal.from ((sheafifiedYoneda J).obj (Y j.val)) :=
     terminal.hom_ext _ _
   rw [hdesc']
   exact hTsurj

@@ -452,8 +452,8 @@ changed along the flat projection `B × C → C` by the product decomposition of
 theorem exists_distTriang_fundamentalVertex_of_injective
     (hf : Function.Injective (algebraMap B C)) :
     ∃ (α : fundamentalVertex₁.{u, u, u + 1, u + 1} A B C ⟶ fundamentalVertex₂.{u, u, u + 1} A C)
-      (β : fundamentalVertex₂.{u, u, u + 1} A C ⟶ fundamentalVertex₃.{u, u, u + 1} B C)
-      (δ : fundamentalVertex₃.{u, u, u + 1} B C ⟶
+      (β : fundamentalVertex₂.{u, u, u + 1} A C ⟶ fundamentalVertex₃.{u, u + 1} B C)
+      (δ : fundamentalVertex₃.{u, u + 1} B C ⟶
         (fundamentalVertex₁.{u, u, u + 1, u + 1} A B C)⟦(1 : ℤ)⟧),
       Triangle.mk α β δ ∈ distTriang (DerivedCategory (ModuleCat.{u} C)) :=
   exists_distTriang_fundamentalVertex_of_quasiIso_leg A B C hf

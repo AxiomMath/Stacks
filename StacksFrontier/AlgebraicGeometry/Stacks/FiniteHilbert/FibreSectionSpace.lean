@@ -11,6 +11,7 @@ public import StacksFrontier.CategoryTheory.Sites.Localization.Relocalize
 public import StacksFrontier.CategoryTheory.TwoYoneda.Basic
 public import StacksFrontier.AlgebraicGeometry.Stacks.ReindexedSectionRepresentation
 public import StacksFrontier.AlgebraicGeometry.Stacks.RelocalizedSectionsFibre
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # The fibre of a morphism of finite Hilbert categories is a space of sections

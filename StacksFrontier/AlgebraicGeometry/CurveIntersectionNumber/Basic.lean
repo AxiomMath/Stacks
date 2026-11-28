@@ -126,7 +126,7 @@ characteristics of the twists of `𝒪_X` by integer powers of `𝓛` as its val
 vectors and has `c` as the coefficient of `n₁ ⋯ n_d`. -/
 @[sga "6 XIII 2.1" "Y = X and all L_i equal"]
 def IsSelfIntersectionNumber (d : ℕ) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (c : ℚ) : Prop :=
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (c : ℚ) : Prop :=
   haveI : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
     Stacks.AlgebraicGeometry.CurveEulerBridge.isCoherent_unit k f
   ∃ P : MvPolynomial (Fin d) ℚ, P.totalDegree ≤ d ∧
@@ -140,7 +140,7 @@ def IsSelfIntersectionNumber (d : ℕ) (L : X.Modules)
 Raising the single exponent from `0` to `1` tensors the empty twist of `𝒪_X` by `𝓛`, and
 `𝒪_X ⊗ 𝓛 ≅ 𝓛`. -/
 def twistedSheafUnitOneIso (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     twistedSheaf (SheafOfModules.unit X.ringCatSheaf) (fun _ : Fin 1 ↦ L)
       (fun _ ↦ (1 : ℤ)) ≅ L :=
   have hupd : Function.update (0 : Fin 1 → ℤ) 0 ((0 : Fin 1 → ℤ) 0 + 1) = fun _ ↦ (1 : ℤ) := by
@@ -150,10 +150,10 @@ def twistedSheafUnitOneIso (L : X.Modules)
   eqToIso (congrArg
       (twistedSheaf (SheafOfModules.unit X.ringCatSheaf) (fun _ : Fin 1 ↦ L)) hupd.symm) ≪≫
     twistedSheafUpdateIso (SheafOfModules.unit X.ringCatSheaf) (fun _ : Fin 1 ↦ L) 0 0 ≪≫
-    tensorProductIso X.presheaf X.ringCatSheaf.2
+    tensorProductIso X.presheaf X.ringCatSheaf.property
       (twistedSheafZeroIso (SheafOfModules.unit X.ringCatSheaf) (fun _ : Fin 1 ↦ L))
       (Iso.refl L) ≪≫
-    tensorProductLeftUnitor X.presheaf X.ringCatSheaf.2 L
+    tensorProductLeftUnitor X.presheaf X.ringCatSheaf.property L
 
 /-- **[Stacks, Tag 0BS1] and [Stacks, Tag 0BS0]**: on a proper scheme of dimension at most one
 over a field, the numerical intersection number of an invertible module with the whole space is
@@ -168,7 +168,7 @@ therefore `χ(X, 𝓛) - χ(X, 𝒪_X)`, which is the degree of [Stacks, Tag 0AY
   stacks 0BS1 "the intersection number and the degree"]
 theorem eq_invertibleCurveDegree_of_isSelfIntersectionNumber
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] {c : ℚ}
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {c : ℚ}
     (hc : IsSelfIntersectionNumber k f 1 L c) :
     c = (invertibleCurveDegree k f hdim L : ℚ) := by
   have hO : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=
@@ -216,7 +216,7 @@ Ampleness of `𝓛`, which [Stacks, Tag 0BEW] assumes, is not needed: it makes t
 @[stacks 0BS1 "the degree of X with respect to an invertible module"]
 theorem isSelfIntersectionNumber_one_iff_of_topologicalKrullDim_eq_one
     (hdim : topologicalKrullDim X = 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (c : ℚ) :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (c : ℚ) :
     IsSelfIntersectionNumber k f ((topologicalKrullDim X).unbotD 0).toNat L c ↔
       IsSelfIntersectionNumber k f 1 L c := by
   rw [hdim]
@@ -226,7 +226,7 @@ theorem isSelfIntersectionNumber_one_iff_of_topologicalKrullDim_eq_one
 rational polynomial representing the Euler characteristics of the twists is unique, by
 `AlgebraicGeometry.eulerPolynomial_twistedSheaf_unique`, so its coefficients are determined. -/
 theorem IsSelfIntersectionNumber.unique {d : ℕ} (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] {c₁ c₂ : ℚ}
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {c₁ c₂ : ℚ}
     (h₁ : IsSelfIntersectionNumber k f d L c₁) (h₂ : IsSelfIntersectionNumber k f d L c₂) :
     c₁ = c₂ := by
   have : (SheafOfModules.unit X.ringCatSheaf).IsCoherent :=

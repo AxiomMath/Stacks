@@ -80,7 +80,7 @@ theorem relativeInvertibleDegreeHomAt_classOfZero {T : Over (Spec (.of k))}
     (x : (functorZero f hdim σ hσ ⋙ forget GrpCat).obj (op T)) (t : T.left) :
     relativeInvertibleDegreeHomAt (bcProj f T) (topologicalKrullDim_fiber_bcProj_le f hdim T) t
       (classOfZero f hdim σ hσ x) = 0 := by
-  have h := (mem_groupZero_iff f hdim σ hσ T _).1 (Multiplicative.toAdd x).2 t
+  have h := (mem_groupZero_iff f hdim σ hσ T _).1 (Multiplicative.toAdd x).property t
   rwa [degree_apply] at h
 
 omit [SmoothOfRelativeDimension 1 f] in

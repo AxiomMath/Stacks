@@ -56,13 +56,13 @@ namespace Stacks
 /-- The open inclusion `j : U → X` of an open subset, regarded as a morphism in `TopCat`. -/
 @[implicit_reducible]
 noncomputable def openInclusion (X : TopCat.{u}) (U : Opens X) : TopCat.of (U : Type _) ⟶ X :=
-  TopCat.ofHom ⟨((↑) : U → X), continuous_subtype_val⟩
+  TopCat.ofHom ⟨((↑) : U → X), continuous_subtypeVal⟩
 
 /-- The induced functor on opens `Opens U ⥤ Opens X` sending an open `V' ⊆ U` to itself viewed
 as an open in `X`. -/
 @[implicit_reducible]
 noncomputable def opensFunctor (X : TopCat.{u}) (U : Opens X) : Opens (U : Type _) ⥤ Opens X :=
-  IsOpenMap.functor (f := openInclusion X U) U.isOpen.isOpenMap_subtype_val
+  IsOpenMap.functor (f := openInclusion X U) U.isOpen.isOpenMap_subtypeVal
 
 /-- Pointwise left Kan extensions along `(opensFunctor X U).op` exist when `C` has colimits.
 Stated explicitly: since Lean v4.35.0 the instance search for the `∀ F` form times out. -/
@@ -184,7 +184,7 @@ instance opensFunctor_isCocontinuous (X : TopCat.{u}) (U : Opens X) :
     intro V S hS x hx
     obtain ⟨W', f', hf', hxW'⟩ := hS (x : X) ⟨x, hx, rfl⟩
     exact
-      ⟨⟨Subtype.val ⁻¹' (W' : Set X), W'.isOpen.preimage continuous_subtype_val⟩,
+      ⟨⟨Subtype.val ⁻¹' (W' : Set X), W'.isOpen.preimage continuous_subtypeVal⟩,
         homOfLE
           (fun y hy => by
             obtain ⟨z, hz, hzy⟩ := (leOfHom f') hy
@@ -203,7 +203,7 @@ instance opensFunctor_isContinuous (X : TopCat.{u}) (U : Opens X) :
   · apply compatiblePreservingOfDownwardsClosed
     intro V W hW
     set c' : Opens (U : Type _) :=
-      ⟨Subtype.val ⁻¹' (W : Set X), W.isOpen.preimage continuous_subtype_val⟩
+      ⟨Subtype.val ⁻¹' (W : Set X), W.isOpen.preimage continuous_subtypeVal⟩
     refine ⟨c', ?_⟩
     have heq : (opensFunctor X U).obj c' = W := by
       apply Opens.ext
@@ -331,7 +331,7 @@ private noncomputable def lan_obj_isInitial' (X : TopCat.{u}) (U : Opens X) {C :
     constructor
     intro ⟨W_op, _, f⟩
     obtain ⟨z, -, hz⟩ := leOfHom f.unop hxV
-    exact hxU (hz ▸ z.2)
+    exact hxU (hz ▸ z.property)
   have iso := L.leftKanExtensionObjIsoColimit P (op V)
   set D := CostructuredArrow.proj L (op V) ⋙ P
   have hinit : IsInitial (colimit D) := by
@@ -453,14 +453,14 @@ private lemma isIso_sheafPushforwardContinuous_map_counit_hom (S : AlgebraicStru
 `x ∈ U`. -/
 private noncomputable def openNhdsFunctor (X : TopCat.{u}) (U : Opens X) (x : X)
     (hxU : x ∈ (U : Set X)) : @OpenNhds (TopCat.of (U : Type _)) ⟨x, hxU⟩ ⥤ @OpenNhds X x where
-  obj V := ⟨(opensFunctor X U).obj V.1, ⟨⟨x, hxU⟩, V.2, rfl⟩⟩
+  obj V := ⟨(opensFunctor X U).obj V.val, ⟨⟨x, hxU⟩, V.property, rfl⟩⟩
   map f := homOfLE ((opensFunctor X U).monotone (leOfHom f))
 
 /-- `openNhdsFunctor` is initial, being left adjoint to taking preimages along the inclusion. -/
 private instance openNhdsFunctor_initial (X : TopCat.{u}) (U : Opens X) (x : X)
     (hxU : x ∈ (U : Set X)) : (openNhdsFunctor X U x hxU).Initial := by
   let R : @OpenNhds X x ⥤ @OpenNhds (TopCat.of (U : Type _)) ⟨x, hxU⟩ :=
-    { obj := fun W => ⟨(Opens.map (openInclusion X U)).obj W.1, W.2⟩
+    { obj := fun W => ⟨(Opens.map (openInclusion X U)).obj W.val, W.property⟩
       map := fun f => homOfLE ((Opens.map (openInclusion X U)).monotone (leOfHom f)) }
   have adj : openNhdsFunctor X U x hxU ⊣ R :=
     Adjunction.mkOfHomEquiv

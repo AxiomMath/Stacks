@@ -126,7 +126,7 @@ def motiveFunctorLefschetzIso :
     (by
       funext n
       ext v
-      exact congrArg Subtype.val (fibrePoint_apply_of_mem_ker hA hB hC x hx n v v.2))
+      exact congrArg Subtype.val (fibrePoint_apply_of_mem_ker hA hB hC x hx n v v.property))
     (by
       funext n
       ext v

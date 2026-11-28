@@ -303,7 +303,7 @@ theorem isRegularSection_iff_etaleLocalRing (f : GlobalFunctions B S hS X hX) :
     refine isSMulRegular_of_forall_isSMulRegular_germ (etaleChartScheme B S hS U)
       (chartValue B S hS X hX f U) fun z ↦ ?_
     obtain ⟨x, p, z', hz⟩ := exists_geo_lift_at_chart_point B S hS X U z
-    let N : SmallEtaleNeighborhood x := ⟨U, p.1, p.2⟩
+    let N : SmallEtaleNeighborhood x := ⟨U, p.val, p.property⟩
     let _ : Field x.val.carrier := x.val.field
     let _ : Unique ((BigFppfOver.toScheme B S hS).obj x.val.siteObject) := by
       change Unique (Spec (.of x.val.carrier))

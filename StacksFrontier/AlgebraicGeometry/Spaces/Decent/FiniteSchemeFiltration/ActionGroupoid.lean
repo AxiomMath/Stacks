@@ -23,8 +23,6 @@ universe u v u₁ v₁
 
 namespace AlgebraicGeometry.Space
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_actionGroupoid
@@ -640,9 +638,10 @@ theorem exists_openSubspace_etaleImage
       (AlgebraicGeometry.Space.isOpenMap_pointsMap_of_isEtale B S hS f
         (AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS V) hX hf).isOpen_range⟩
   let U := I.symm O
-  refine ⟨U.1, U.2, ?_⟩
+  refine ⟨U.val, U.property, ?_⟩
   have h := AlgebraicGeometry.Space.openSubspacesOrderIso_apply B S hS X hX U
-  change (I U).1 = Set.range (AlgebraicGeometry.Space.pointsMap B S hS U.1.toFunctor U.1.ι) at h
+  change (I U).carrier = Set.range (AlgebraicGeometry.Space.pointsMap B S hS U.val.toFunctor
+      U.val.ι) at h
   rw [show I U = O by exact I.apply_symm_apply O] at h
   exact h.symm
 

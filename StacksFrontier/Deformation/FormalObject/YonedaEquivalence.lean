@@ -86,12 +86,12 @@ variable {α β γ : (coyoneda.obj (Opposite.op R)).Elements}
 
 /-- The arrow between chosen pushforwards induced by a fibre arrow and an arrow of points. -/
 public noncomputable def pushforwardMap (t : x ⟶ y) (g : α ⟶ β) :
-    ((P α.2).obj x).1 ⟶ ((P β.2).obj y).1 := by
-  have := (P α.2).cocartesian x
-  have := (P β.2).cocartesian y
-  have := t.2
-  exact Functor.IsStronglyCocartesian.map q α.2 ((P α.2).inclusion x)
-    g.map_val.symm (t.1 ≫ (P β.2).inclusion y)
+    ((P α.val).obj x).val ⟶ ((P β.val).obj y).val := by
+  have := (P α.val).cocartesian x
+  have := (P β.val).cocartesian y
+  have := t.property
+  exact Functor.IsStronglyCocartesian.map q α.val ((P α.val).inclusion x)
+    g.map_val.symm (t.val ≫ (P β.val).inclusion y)
 
 /-- The induced arrow lies over the given arrow between points. -/
 public lemma pushforwardMap_lift (t : x ⟶ y) (g : α ⟶ β) :
@@ -101,22 +101,22 @@ public lemma pushforwardMap_lift (t : x ⟶ y) (g : α ⟶ β) :
 
 /-- The triangle characterizing the induced arrow between chosen pushforwards. -/
 public lemma pushforwardMap_fac (t : x ⟶ y) (g : α ⟶ β) :
-    (P α.2).inclusion x ≫ pushforwardMap q P t g =
-      t.1 ≫ (P β.2).inclusion y := by
+    (P α.val).inclusion x ≫ pushforwardMap q P t g =
+      t.val ≫ (P β.val).inclusion y := by
   unfold pushforwardMap
-  have := (P α.2).cocartesian x
-  have := (P β.2).cocartesian y
-  have := t.2
+  have := (P α.val).cocartesian x
+  have := (P β.val).cocartesian y
+  have := t.property
   apply Functor.IsStronglyCocartesian.fac
 
 /-- Identity arrows induce the identity on a chosen pushforward. -/
 public lemma pushforwardMap_id (x : q.Fiber R)
     (α : (coyoneda.obj (Opposite.op R)).Elements) :
     pushforwardMap q P (𝟙 x) (𝟙 α) = 𝟙 _ := by
-  have := (P α.2).cocartesian x
+  have := (P α.val).cocartesian x
   have := pushforwardMap_lift q P (𝟙 x) (𝟙 α)
-  have := IsHomLift.id ((P α.2).obj x).2
-  apply Functor.IsStronglyCocartesian.ext q α.2 ((P α.2).inclusion x) (𝟙 α.1)
+  have := IsHomLift.id ((P α.val).obj x).property
+  apply Functor.IsStronglyCocartesian.ext q α.val ((P α.val).inclusion x) (𝟙 α.obj)
   rw [pushforwardMap_fac, Category.comp_id]
   exact Category.id_comp _
 
@@ -125,11 +125,11 @@ public lemma pushforwardMap_comp (t : x ⟶ y) (s : y ⟶ z)
     (g : α ⟶ β) (h : β ⟶ γ) :
     pushforwardMap q P (t ≫ s) (g ≫ h) =
       pushforwardMap q P t g ≫ pushforwardMap q P s h := by
-  have := (P α.2).cocartesian x
+  have := (P α.val).cocartesian x
   have := pushforwardMap_lift q P (t ≫ s) (g ≫ h)
   have := pushforwardMap_lift q P t g
   have := pushforwardMap_lift q P s h
-  apply Functor.IsStronglyCocartesian.ext q α.2 ((P α.2).inclusion x) (g.hom ≫ h.hom)
+  apply Functor.IsStronglyCocartesian.ext q α.val ((P α.val).inclusion x) (g.hom ≫ h.hom)
   rw [pushforwardMap_fac, ← Category.assoc, pushforwardMap_fac,
     Category.assoc, pushforwardMap_fac]
   exact Category.assoc _ _ _
@@ -141,12 +141,12 @@ public noncomputable def yonedaPushforward (x : q.Fiber R) :
       (BasedCategory.ofFunctor (Functor.Elements.π (coyoneda.obj (Opposite.op R))))
       (BasedCategory.ofFunctor q) := by
   let H : (coyoneda.obj (Opposite.op R)).Elements ⥤ D :=
-    { obj := fun α ↦ ((P α.2).obj x).1
+    { obj := fun α ↦ ((P α.val).obj x).val
       map := fun g ↦ pushforwardMap q P (𝟙 x) g
       map_id := fun α ↦ pushforwardMap_id q P x α
       map_comp := fun g h ↦ by
         simpa only [Category.id_comp] using pushforwardMap_comp q P (𝟙 x) (𝟙 x) g h }
-  refine ⟨H, CategoryTheory.Functor.ext (fun α ↦ ((P α.2).obj x).2) fun α β g => ?_⟩
+  refine ⟨H, CategoryTheory.Functor.ext (fun α ↦ ((P α.val).obj x).property) fun α β g => ?_⟩
   have := pushforwardMap_lift q P (𝟙 x) g
   exact IsHomLift.fac' q g.hom _
 
@@ -297,7 +297,7 @@ public noncomputable def iota (R : CompleteLocalAlgCat.{u, v, w} Λ k)
 public theorem iota_obj (R S : CompleteLocalAlgCat.{u, v, w} Λ k)
     (P : ChosenCompletePushforwards (FormalObject.projection (p := p)))
     (ξ : (FormalObject.projection (p := p)).Fiber R) (f : R ⟶ S) :
-    ((iota R P).obj ξ).obj ⟨f⟩ = ((P f).obj ξ).1 := rfl
+    ((iota R P).obj ξ).obj ⟨f⟩ = ((P f).obj ξ).val := rfl
 
 /-- `Ψ` from Tag 06HA, using the canonical identification of the two presentations
 of the restriction of the represented cofibered set. -/
@@ -486,9 +486,9 @@ public noncomputable def associatedMorphismEvaluationIso
   classical
   let a := associatedMorphism hp ξ pushforwards
   let xFiber := E.equivalence.functor.obj a.toBasedFunctor
-  let x : FormalObject p := xFiber.1
+  let x : FormalObject p := xFiber.val
   have hx : x.base = ξ.base := by
-    simpa [x, xFiber, FormalObject.projection_obj] using xFiber.2
+    simpa [x, xFiber, FormalObject.projection_obj] using xFiber.property
   let qpt (n : ℕ) : (restrictedCoyoneda ξ.base).Elements :=
     Functor.elementsMk _ (AdicTruncation.obj ξ.base n) (E.quotientPoint n)
   let qobj (n : ℕ) :
@@ -508,17 +508,17 @@ public noncomputable def associatedMorphismEvaluationIso
     let α := qpt n
     let m := a.level α
     let z₀ := (pushforwards (a.factor α)).obj ⟨ξ.level m, ξ.level_eq m⟩
-    let z : F := z₀.1
+    let z : F := z₀.val
     have hin : p.IsHomLift (a.factor α)
         ((pushforwards (a.factor α)).inclusion ⟨ξ.level m, ξ.level_eq m⟩) :=
       (pushforwards (a.factor α)).cocartesian ⟨ξ.level m, ξ.level_eq m⟩ |>.toIsHomLift
-    have hei : p.IsHomLift (𝟙 α.1) (eqToHom (a.obj_eq α).symm) :=
-      IsHomLift.eqToHom_domain_lift_id (a.obj_eq α).symm z₀.2
+    have hei : p.IsHomLift (𝟙 α.obj) (eqToHom (a.obj_eq α).symm) :=
+      IsHomLift.eqToHom_domain_lift_id (a.obj_eq α).symm z₀.property
     have hpin : p.IsHomLift (a.factor α) (a.pointInclusion α) := by
       rw [(comp_eqToHom_iff (a.obj_eq α) (a.pointInclusion α)
         ((pushforwards (a.factor α)).inclusion ⟨ξ.level m, ξ.level_eq m⟩)).mp
           (a.pointInclusion_eq α)]
-      simpa only [Category.comp_id] using IsHomLift.comp p (a.factor α) (𝟙 α.1)
+      simpa only [Category.comp_id] using IsHomLift.comp p (a.factor α) (𝟙 α.obj)
         ((pushforwards (a.factor α)).inclusion ⟨ξ.level m, ξ.level_eq m⟩)
         (eqToHom (a.obj_eq α).symm)
     obtain ⟨b, hb, hbl⟩ := point_lift ξ (a.factor_spec (qpt n)).2.2
@@ -589,7 +589,7 @@ public noncomputable def associatedMorphismEvaluationIso
         (L (n + 1)).hom ≫ x.transition n := by
       have hh := E.transition_comm a.toBasedFunctor n
       change assocMap n ≫ (L n).hom =
-        (L (n + 1)).hom ≫ (E.equivalence.functor.obj a.toBasedFunctor).1.transition n
+        (L (n + 1)).hom ≫ (E.equivalence.functor.obj a.toBasedFunctor).val.transition n
         at hh
       simpa [x, xFiber, FormalObject.projection_obj] using hh
     have hW := htransition n
@@ -646,10 +646,10 @@ public noncomputable def associatedMorphismEvaluationIso
       change (J n).symm.hom ≫ (J n).hom = 𝟙 _
       simp
   have hf : (FormalObject.projection (p := p)).IsHomLift (𝟙 ξ.base) f := by
-    apply IsHomLift.of_fac' (FormalObject.projection (p := p)) (𝟙 ξ.base) f xFiber.2 rfl
+    apply IsHomLift.of_fac' (FormalObject.projection (p := p)) (𝟙 ξ.base) f xFiber.property rfl
     simp [FormalObject.projection_map, f]
   have hg : (FormalObject.projection (p := p)).IsHomLift (𝟙 ξ.base) g := by
-    apply IsHomLift.of_fac' (FormalObject.projection (p := p)) (𝟙 ξ.base) g rfl xFiber.2
+    apply IsHomLift.of_fac' (FormalObject.projection (p := p)) (𝟙 ξ.base) g rfl xFiber.property
     simp [FormalObject.projection_map, g]
   exact {
     hom := ⟨f, hf⟩
@@ -674,7 +674,7 @@ public theorem associatedMorphismEvaluationIso_hom_app
     transitionTo ξ h ≫ (associatedMorphism hp ξ pushforwards).pointInclusion
         (Functor.elementsMk _ (AdicTruncation.obj ξ.base n) (E.quotientPoint n)) ≫
       (E.levelIso (associatedMorphism hp ξ pushforwards).toBasedFunctor n).hom ≫
-        (associatedMorphismEvaluationIso hp ξ E pushforwards).hom.1.app n = 𝟙 _ := by
+        (associatedMorphismEvaluationIso hp ξ E pushforwards).hom.val.app n = 𝟙 _ := by
   have key : ∀ {X X' Y Z : F} (t : X ⟶ X') (c : X' ⟶ Y) (hi : IsIso (t ≫ c)) (L : Y ≅ Z),
       t ≫ c ≫ L.hom ≫ L.inv ≫ @CategoryTheory.inv F _ X Y (t ≫ c) hi = 𝟙 X := by
     intro X X' Y Z t c _ L

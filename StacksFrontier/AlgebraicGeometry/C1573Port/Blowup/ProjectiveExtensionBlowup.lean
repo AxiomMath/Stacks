@@ -174,13 +174,13 @@ theorem C1573.exists_iso_blowUp_comap_centreSheaf {T : Scheme.{u}} (hU : IsCompa
   have hr1 : Set.range (Y.ι ≫ p).base ⊆ Set.range (t ⁻¹ᵁ U).ι.base := by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨y, rfl⟩
-    exact y.2
+    exact y.property
   have hr2 : Set.range (Y.ι ≫ k).base ⊆ Set.range (π ⁻¹ᵁ U).ι.base := by
     rw [Scheme.Opens.range_ι]
     rintro _ ⟨y, rfl⟩
     change (Y.ι ≫ k ≫ π).base y ∈ U
     rw [hk]
-    exact y.2
+    exact y.property
   set a₁ := IsOpenImmersion.lift (t ⁻¹ᵁ U).ι (Y.ι ≫ p) hr1 with ha₁
   set a₂ := IsOpenImmersion.lift (π ⁻¹ᵁ U).ι (Y.ι ≫ k) hr2 with ha₂
   have ha₁' : a₁ ≫ (t ⁻¹ᵁ U).ι = Y.ι ≫ p := IsOpenImmersion.lift_fac _ _ _

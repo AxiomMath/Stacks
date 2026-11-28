@@ -82,10 +82,10 @@ abbrev PairSection (U : Cᵒᵖ) : Type (max u v w) :=
 
 /-- The restriction of a section of `ℰ` along a morphism of the site. -/
 def pairSectionMap {U V : Cᵒᵖ} (h : U ⟶ V) (p : D.PairSection U) : D.PairSection V :=
-  ⟨(D.front.O'.obj.map h p.1.1, D.back.O'.obj.map h p.1.2), by
-    change D.g.hom.app V (D.front.reduction.hom.app V (D.front.O'.obj.map h p.1.1)) =
-      D.back.reduction.hom.app V (D.back.O'.obj.map h p.1.2)
-    rw [sheafHom_naturality_apply, sheafHom_naturality_apply, p.2,
+  ⟨(D.front.O'.obj.map h p.val.1, D.back.O'.obj.map h p.val.2), by
+    change D.g.hom.app V (D.front.reduction.hom.app V (D.front.O'.obj.map h p.val.1)) =
+      D.back.reduction.hom.app V (D.back.O'.obj.map h p.val.2)
+    rw [sheafHom_naturality_apply, sheafHom_naturality_apply, p.property,
       sheafHom_naturality_apply]⟩
 
 omit [HasWeakSheafify J CommRingCat] [HasWeakSheafify J AddCommGrpCat]
@@ -94,9 +94,9 @@ omit [HasWeakSheafify J CommRingCat] [HasWeakSheafify J AddCommGrpCat]
 /-- Restriction of sections of `ℰ` is the identity on the identity of the site. -/
 theorem pairSectionMap_id (U : Cᵒᵖ) (p : D.PairSection U) : D.pairSectionMap (𝟙 U) p = p := by
   refine Subtype.ext (Prod.ext ?_ ?_)
-  · change D.front.O'.obj.map (𝟙 U) p.1.1 = p.1.1
+  · change D.front.O'.obj.map (𝟙 U) p.val.1 = p.val.1
     simp
-  · change D.back.O'.obj.map (𝟙 U) p.1.2 = p.1.2
+  · change D.back.O'.obj.map (𝟙 U) p.val.2 = p.val.2
     simp
 
 omit [HasWeakSheafify J CommRingCat] [HasWeakSheafify J AddCommGrpCat]
@@ -106,11 +106,11 @@ omit [HasWeakSheafify J CommRingCat] [HasWeakSheafify J AddCommGrpCat]
 theorem pairSectionMap_comp {U V W : Cᵒᵖ} (h : U ⟶ V) (k : V ⟶ W) (p : D.PairSection U) :
     D.pairSectionMap (h ≫ k) p = D.pairSectionMap k (D.pairSectionMap h p) := by
   refine Subtype.ext (Prod.ext ?_ ?_)
-  · change D.front.O'.obj.map (h ≫ k) p.1.1 =
-      D.front.O'.obj.map k (D.front.O'.obj.map h p.1.1)
+  · change D.front.O'.obj.map (h ≫ k) p.val.1 =
+      D.front.O'.obj.map k (D.front.O'.obj.map h p.val.1)
     simp
-  · change D.back.O'.obj.map (h ≫ k) p.1.2 =
-      D.back.O'.obj.map k (D.back.O'.obj.map h p.1.2)
+  · change D.back.O'.obj.map (h ≫ k) p.val.2 =
+      D.back.O'.obj.map k (D.back.O'.obj.map h p.val.2)
     simp
 
 /-- The sheaf of sets `ℰ = 𝒪_{X'₁} ×_{𝒪_{X₂}} 𝒪_{X'₂}` of Step 1 of the proof of
@@ -129,12 +129,12 @@ def pairPresheaf : Functor Cᵒᵖ (Type (max u v w)) where
 
 /-- The first projection `ℰ ⟶ 𝒪_{X'₁}`, as a morphism of presheaves of sets. -/
 def pairFst : pairPresheaf D ⟶ underlyingPresheaf J D.front.O' where
-  app U := TypeCat.ofHom fun p : D.PairSection U => p.1.1
+  app U := TypeCat.ofHom fun p : D.PairSection U => p.val.1
   naturality _ _ _ := rfl
 
 /-- The second projection `ℰ ⟶ 𝒪_{X'₂}`, as a morphism of presheaves of sets. -/
 def pairSnd : pairPresheaf D ⟶ underlyingPresheaf J D.back.O' where
-  app U := TypeCat.ofHom fun p : D.PairSection U => p.1.2
+  app U := TypeCat.ofHom fun p : D.PairSection U => p.val.2
   naturality _ _ _ := rfl
 
 /-- The surjection `α : ℰ ⟶ 𝒪_{X₁}` of Step 1 of the proof of
@@ -153,7 +153,7 @@ omit [HasWeakSheafify J CommRingCat.{max u v w}] [HasWeakSheafify J AddCommGrpCa
 /-- On sections, `α` sends a pair `(x, y)` to the reduction of `x` in `𝒪_{X₁}`. -/
 @[simp]
 theorem pairAlpha_app (U : Cᵒᵖ) (p : D.PairSection U) :
-    (pairAlpha D).app U p = D.front.reduction.hom.app U p.1.1 := by
+    (pairAlpha D).app U p = D.front.reduction.hom.app U p.val.1 := by
   simp only [pairAlpha, pairFst, NatTrans.comp_app, Functor.whiskerRight_app]
   rfl
 
@@ -198,7 +198,7 @@ theorem pairSnd_comp_reduction :
         (forget CommRingCat.{max u v w}) := by
   ext U p
   simp only [pairAlpha, pairSnd, pairFst, NatTrans.comp_app, Functor.whiskerRight_app]
-  exact p.2.symm
+  exact p.property.symm
 
 /-! ### The two algebra maps `a` and `b` -/
 
@@ -338,8 +338,8 @@ algebra map `a`: the source's `a|_{ℐ'}`. It exists because `a` is over the pre
 carries `ℐ'` into the kernel of the reduction of the front layer, which `𝒢₁` is identified
 with. -/
 def frontIdealSection (X : Cᵒᵖ) (x : D.thickIdeal X) : D.front.G.val.obj X :=
-  (D.front.exists_incl ((frontAlgebra D).hom.app X x.1)
-    ((reduction_frontAlgebra_apply D X x.1).trans (RingHom.mem_ker.mp x.2))).choose
+  (D.front.exists_incl ((frontAlgebra D).hom.app X x.val)
+    ((reduction_frontAlgebra_apply D X x.val).trans (RingHom.mem_ker.mp x.property))).choose
 
 omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
@@ -348,15 +348,15 @@ omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [HasSheafify J AddCommGrpCat.{max u v w}] in
 /-- The inclusion of `𝒢₁` into `𝒪_{X'₁}` sends `frontIdealSection D X x` to `a(x)`. -/
 theorem incl_frontIdealSection (X : Cᵒᵖ) (x : D.thickIdeal X) :
-    D.front.incl (frontIdealSection D X x) = (frontAlgebra D).hom.app X x.1 :=
-  (D.front.exists_incl ((frontAlgebra D).hom.app X x.1)
-    ((reduction_frontAlgebra_apply D X x.1).trans (RingHom.mem_ker.mp x.2))).choose_spec
+    D.front.incl (frontIdealSection D X x) = (frontAlgebra D).hom.app X x.val :=
+  (D.front.exists_incl ((frontAlgebra D).hom.app X x.val)
+    ((reduction_frontAlgebra_apply D X x.val).trans (RingHom.mem_ker.mp x.property))).choose_spec
 
 /-- The section of the ideal `𝒢₂` of the back layer attached to a local section of `ℐ'` by the
 algebra map `b`: the source's `b|_{ℐ'}`. -/
 def backIdealSection (X : Cᵒᵖ) (x : D.thickIdeal X) : D.back.G.val.obj X :=
-  (D.back.exists_incl ((backAlgebra D).hom.app X x.1) (by
-    rw [reduction_backAlgebra_apply, RingHom.mem_ker.mp x.2, map_zero])).choose
+  (D.back.exists_incl ((backAlgebra D).hom.app X x.val) (by
+    rw [reduction_backAlgebra_apply, RingHom.mem_ker.mp x.property, map_zero])).choose
 
 omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
@@ -365,9 +365,9 @@ omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [HasSheafify J AddCommGrpCat.{max u v w}] in
 /-- The inclusion of `𝒢₂` into `𝒪_{X'₂}` sends `backIdealSection D X x` to `b(x)`. -/
 theorem incl_backIdealSection (X : Cᵒᵖ) (x : D.thickIdeal X) :
-    D.back.incl (backIdealSection D X x) = (backAlgebra D).hom.app X x.1 :=
-  (D.back.exists_incl ((backAlgebra D).hom.app X x.1) (by
-    rw [reduction_backAlgebra_apply, RingHom.mem_ker.mp x.2, map_zero])).choose_spec
+    D.back.incl (backIdealSection D X x) = (backAlgebra D).hom.app X x.val :=
+  (D.back.exists_incl ((backAlgebra D).hom.app X x.val) (by
+    rw [reduction_backAlgebra_apply, RingHom.mem_ker.mp x.property, map_zero])).choose_spec
 
 omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
@@ -391,7 +391,7 @@ theorem frontIdealSection_add (X : Cᵒᵖ) (x y : D.thickIdeal X) :
     frontIdealSection D X (x + y) = frontIdealSection D X x + frontIdealSection D X y := by
   refine D.front.incl_injective ?_
   rw [incl_frontIdealSection, D.front.incl_add, incl_frontIdealSection, incl_frontIdealSection]
-  exact map_add ((frontAlgebra D).hom.app X).hom x.1 y.1
+  exact map_add ((frontAlgebra D).hom.app X).hom x.val y.val
 
 omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
@@ -407,7 +407,7 @@ theorem frontIdealSection_smul (X : Cᵒᵖ)
   refine D.front.incl_injective ?_
   rw [incl_frontIdealSection, ← reduction_frontAlgebra_apply, ← D.front.mul_incl,
     incl_frontIdealSection]
-  exact map_mul ((frontAlgebra D).hom.app X).hom r x.1
+  exact map_mul ((frontAlgebra D).hom.app X).hom r x.val
 
 omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
@@ -417,12 +417,12 @@ omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
 /-- `frontIdealSection` commutes with restriction along a morphism `f : X ⟶ Y`. -/
 theorem frontIdealSection_map {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : D.thickIdeal X) :
     frontIdealSection D Y
-        ⟨(freeAlgebraSheaf J D.front.OB' (pairPresheaf D)).obj.map f x.1,
-          map_kernel (thickenedPresentation D).hom f x.2⟩ =
+        ⟨(freeAlgebraSheaf J D.front.OB' (pairPresheaf D)).obj.map f x.val,
+          map_kernel (thickenedPresentation D).hom f x.property⟩ =
       D.front.G.val.map f (frontIdealSection D X x) := by
   refine D.front.incl_injective ?_
   rw [incl_frontIdealSection, D.front.incl_naturality, incl_frontIdealSection]
-  exact sheafHom_naturality_apply J (frontAlgebra D) f x.1
+  exact sheafHom_naturality_apply J (frontAlgebra D) f x.val
 
 omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
@@ -446,7 +446,7 @@ theorem backIdealSection_add (X : Cᵒᵖ) (x y : D.thickIdeal X) :
     backIdealSection D X (x + y) = backIdealSection D X x + backIdealSection D X y := by
   refine D.back.incl_injective ?_
   rw [incl_backIdealSection, D.back.incl_add, incl_backIdealSection, incl_backIdealSection]
-  exact map_add ((backAlgebra D).hom.app X).hom x.1 y.1
+  exact map_add ((backAlgebra D).hom.app X).hom x.val y.val
 
 omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
@@ -463,7 +463,7 @@ theorem backIdealSection_smul (X : Cᵒᵖ)
   refine D.back.incl_injective ?_
   rw [incl_backIdealSection, ← reduction_backAlgebra_apply, ← D.back.mul_incl,
     incl_backIdealSection]
-  exact map_mul ((backAlgebra D).hom.app X).hom r x.1
+  exact map_mul ((backAlgebra D).hom.app X).hom r x.val
 
 omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{max u v w}]
@@ -473,12 +473,12 @@ omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
 /-- `backIdealSection` commutes with restriction along a morphism `f : X ⟶ Y`. -/
 theorem backIdealSection_map {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : D.thickIdeal X) :
     backIdealSection D Y
-        ⟨(freeAlgebraSheaf J D.front.OB' (pairPresheaf D)).obj.map f x.1,
-          map_kernel (thickenedPresentation D).hom f x.2⟩ =
+        ⟨(freeAlgebraSheaf J D.front.OB' (pairPresheaf D)).obj.map f x.val,
+          map_kernel (thickenedPresentation D).hom f x.property⟩ =
       D.back.G.val.map f (backIdealSection D X x) := by
   refine D.back.incl_injective ?_
   rw [incl_backIdealSection, D.back.incl_naturality, incl_backIdealSection]
-  exact sheafHom_naturality_apply J (backAlgebra D) f x.1
+  exact sheafHom_naturality_apply J (backAlgebra D) f x.val
 
 /-- **The restriction datum `ν ∘ a|_{ℐ'}` of Step 1.** The algebra map `a` carries a local
 section of `ℐ'` into the ideal `𝒢₁`, and `ν` carries that into `𝒢₂`, read as a module over
@@ -594,7 +594,7 @@ theorem frontRestriction_eq_backRestriction (X : Cᵒᵖ) (x : D.thickIdeal X)
       y ∈ coefficientKernelIdeal J D.front.baseReduction (pairPresheaf D) X →
       ∀ (h : y ∈ D.thickIdeal X),
         (frontRestriction D).app X ⟨y, h⟩ = (backRestriction D).app X ⟨y, h⟩ by
-    have := hsuf x.1 hx x.2
+    have := hsuf x.val hx x.property
     exact (congrArg (fun y => (frontRestriction D).app X y) (Subtype.ext rfl)).trans
       (this.trans (congrArg (fun y => (backRestriction D).app X y) (Subtype.ext rfl)))
   intro y hy

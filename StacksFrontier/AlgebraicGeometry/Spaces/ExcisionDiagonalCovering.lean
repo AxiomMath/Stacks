@@ -85,8 +85,6 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {V W : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : V ⟶ W)
   (hV : IsAlgebraicSpace B S hS V) (hW : IsAlgebraicSpace B S hS W)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` for presheaves on the big fppf site is a deep instance search
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_ExcisionDiagonalCovering :
@@ -264,7 +262,7 @@ theorem range_offDiagPreimage_le_openComplement :
   have hz : κ.app A (((offDiagOpen B S hS f).preimage κ).ι.app A z) ∈
       (openComplement B S hS (Subfunctor.range (pullback.diagonal f))).obj A := by
     rw [← offDiagOpen_eq_openComplement B S hS f]
-    exact z.2
+    exact z.property
   refine hz A' a ?_
   refine hdiag A' ?_
   change (pullback.fst f f ≫ f).app A' ((pullback f f).map a

@@ -153,7 +153,7 @@ theorem exists_pullbackGlobalSections_ne_zero [IsNoetherianRing A] [IsProper π]
       (((moduleGlobalSections Xp).rightDerived i).obj (SheafOfModules.unit Xp.ringCatSheaf)))
     (hfield : IsField Γ(Xp, ⊤)) :
     ∃ s : Γ(L, ⊤), AlgebraicGeometry.pullbackGlobalSections gp L s ≠ 0 := by
-  have hLag : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L :=
+  have hLag : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry X.presheaf _ L).mp hL
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian π
   have : L.IsCoherent := Stacks.AlgebraicGeometry.CoherentKernel.isCoherent_of_isInvertible X L

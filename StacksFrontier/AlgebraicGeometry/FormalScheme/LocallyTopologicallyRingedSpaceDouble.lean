@@ -202,9 +202,9 @@ theorem doubleSpaceι_twist :
     φ.hom.toHom.base ≫ (X.ofRestrict W).toHom.base ≫ doubleSpaceι X W false =
       (X.ofRestrict W).toHom.base ≫ doubleSpaceι X W true := by
   ext x
-  change doubleSpaceι X W false (φ.hom.toHom.base x).1 = doubleSpaceι X W true x.1
+  change doubleSpaceι X W false (φ.hom.toHom.base x).val = doubleSpaceι X W true x.val
   rw [hφ x, doubleSpaceι_eq_iff]
-  exact ⟨rfl, Or.inr x.2⟩
+  exact ⟨rfl, Or.inr x.property⟩
 
 /-- The pushforward of `𝒪_W` along the inclusion of `W` into the copy `true` of the double:
 the presheaf in which the two copies of a section are compared. -/
@@ -342,7 +342,7 @@ theorem isIso_doubleιHom_c_app (b : Bool) (V : Opens (doubleSpace X W))
       rintro ⟨d⟩
       cases c <;> cases d
       exacts [h₁, h₂, h₂, h₁]
-    · exact ⟨_, (Fork.IsLimit.lift' hE l (by cases c; exacts [hl, hl.symm])).2⟩
+    · exact ⟨_, (Fork.IsLimit.lift' hE l (by cases c; exacts [hl, hl.symm])).property⟩
     · cases c
       exacts [w, w.symm]
   cases b

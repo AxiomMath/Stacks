@@ -112,8 +112,8 @@ private lemma quasiIsoAt_zero_fromGlobalSections_iff :
       rintro _ rfl _
       exact Iff.rfl
     exact key _ (fromGlobalSections_f_zero p f F) _
-  · simp; rfl
-  · simp; rfl
+  · simp
+  · simp
   · exact (complex p f F).shape 0 0 (by simp)
 
 /-- The `ℕ`-indexed extended Čech complex, with `Γ(X, F)` in degree `0`, is acyclic if and only

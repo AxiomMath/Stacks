@@ -75,7 +75,7 @@ public lemma completionComparison_composite_smul
     let D := DividedPowerRing.of
       (AdicCompletion (DividedPowers.pAdicIdeal (A := B) p) B)
       (DividedPowers.completionIdeal J p hp)
-      (DividedPowers.completedDividedPowers J delta p hp).1
+      (DividedPowers.completedDividedPowers J delta p hp).val
     let Mc := dividedPowerDifferentials (A := A) D.dividedPowers
     let Fadd := hcmp.fromCompletionLimit.trans hcmp.fromOriginalLimit.symm
     ∀ (r : D) (x : AdicCompletion (DividedPowers.pAdicIdeal (A := D) p) Mc),
@@ -184,7 +184,7 @@ public noncomputable def completedDividedPowerDifferential
       let D := DividedPowerRing.of
         (pAdicCompletedDividedPowerEnvelope s f hf)
         (DividedPowers.completionIdeal E.ideal s.p hp)
-        (DividedPowers.completedDividedPowers E.ideal E.dividedPowers s.p hp).1
+        (DividedPowers.completedDividedPowers E.ideal E.dividedPowers s.p hp).val
       letI : Algebra s.A D :=
         ((algebraMap E D).comp env.structureMap.toRingHom).toAlgebra
       { d : DividedPowerDerivation s.A D (algebraMap s.A D) Ω //
@@ -202,7 +202,7 @@ public noncomputable def completedDividedPowerDifferential
     let D := DividedPowerRing.of
       (pAdicCompletedDividedPowerEnvelope s f hf)
       (DividedPowers.completionIdeal E.ideal s.p hp)
-      (DividedPowers.completedDividedPowers E.ideal E.dividedPowers s.p hp).1
+      (DividedPowers.completedDividedPowers E.ideal E.dividedPowers s.p hp).val
     letI : Algebra s.A D :=
       @AdicCompletion.instAlgebra (↑E) (↑s.A) inferInstance inferInstance
         (DividedPowers.pAdicIdeal (A := E) s.p)
@@ -272,7 +272,7 @@ public noncomputable def completedDividedPowerDifferential
     change hcmp.fromCompletionAt e
         (Submodule.Quotient.mk
           (dividedPowerDifferential (A := s.A)
-            (DividedPowers.completedDividedPowers E.ideal E.dividedPowers s.p hp).1
+            (DividedPowers.completedDividedPowers E.ideal E.dividedPowers s.p hp).val
             (algebraMap E
               (AdicCompletion (DividedPowers.pAdicIdeal (A := E) s.p) E) b))) =
       hcmp.fromOriginalAt e
@@ -352,7 +352,7 @@ public noncomputable def pAdicCompletedDividedPowerDifferentialsEquivCompletion
         (dividedPowerDifferentials (A := s.A)
           (DividedPowers.completedDividedPowers (polynomialDividedPowerEnvelopeRing s f).ideal
             (polynomialDividedPowerEnvelopeRing s f).dividedPowers s.p
-            (polynomialDividedPowerEnvelope_prime_nilpotent s f)).1) :=
+            (polynomialDividedPowerEnvelope_prime_nilpotent s f)).val) :=
   ((presentationDifferentialsCompletionComparison s f).fromOriginalLimit).trans
     ((presentationDifferentialsCompletionComparison s f).fromCompletionLimit).symm
 

@@ -61,13 +61,13 @@ theorem exists_flatBaseChange {C' : Type u} [CommRing C']
   have : IsFiniteLocallyFree G'.groupoid.source.left := G'.source_isFiniteLocallyFree
   have : IsFiniteLocallyFree G'.groupoid.target.left := G'.target_isFiniteLocallyFree
   -- the base-changed object and arrow schemes lie in the site
-  have hC' : B.Contains (Spec (.of C')) := BigFppfSite.contains_of_mono B eT.inv T.left.2
+  have hC' : B.Contains (Spec (.of C')) := BigFppfSite.contains_of_mono B eT.inv T.left.property
   have hU'c : B.Contains G'.groupoid.objects.left :=
     BigFppfSite.contains_of_mono B G'.objects_isPullback.isoPullback.hom
-      (Scheme.size_pullback_lt _ _ K.U.left.2 hC')
+      (Scheme.size_pullback_lt _ _ K.U.left.property hC')
   have hV'c : B.Contains G'.groupoid.arrows.left :=
     BigFppfSite.contains_of_mono B G'.arrows_isPullback.isoPullback.hom
-      (Scheme.size_pullback_lt _ _ K.V.left.2 hC')
+      (Scheme.size_pullback_lt _ _ K.V.left.property hC')
   let XU : Over S := Over.mk (G'.objectsProjection ≫ K.groupoidScheme.objects.hom)
   let XV : Over S := Over.mk (G'.arrowsProjection ≫ K.groupoidScheme.arrows.hom)
   let U' : BigFppfOver B S hS := Space.schemeSiteObject B hS (X := XU) hU'c

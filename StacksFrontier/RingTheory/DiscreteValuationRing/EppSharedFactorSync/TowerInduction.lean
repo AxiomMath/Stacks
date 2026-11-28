@@ -292,7 +292,7 @@ theorem familyTowerSolvable_of_forall_factorFamily (p : ℕ) [Fact p.Prime]
         (integralClosure (C i) (F i k))).toSMul
       (inferInstance : Algebra R (integralClosure (C i) (F i k))).toSMul := fun i k =>
     IsScalarTower.of_algebraMap_eq fun a =>
-      Subtype.ext (IsScalarTower.algebraMap_apply K₁ (H i (jj i k)) (F i k) a.1)
+      Subtype.ext (IsScalarTower.algebraMap_apply K₁ (H i (jj i k)) (F i k) a.val)
   have : ∀ i k, IsScalarTower A R
       (integralClosure (S i) (H i (jj i k))) := fun i k =>
     IsScalarTower.of_algebraMap_eq fun a =>
@@ -601,7 +601,7 @@ theorem familyTowerSolvableAux_all (p : ℕ) [Fact p.Prime]
     ∀ n, FamilyTowerSolvableAux.{u} p n := by
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro ι _ A K B C L M
     intros
     rename_i hweak _ _ hepp halt

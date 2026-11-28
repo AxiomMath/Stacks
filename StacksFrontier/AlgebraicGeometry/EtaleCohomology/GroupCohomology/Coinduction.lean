@@ -244,12 +244,12 @@ variable {H}
 lemma coinductionCarrier_apply_mul {N : ContinuousGModule.{v, w} H}
     (f : coinductionCarrier H N) (h : H) (x : G) :
     (f : G → N.obj.obj.V) (h * x) = (N.obj.obj.ρ h).asHom.hom ((f : G → N.obj.obj.V) x) :=
-  f.2.1 h x
+  f.property.1 h x
 
 /-- The right stabilizer of a function in the coinduced module is open. -/
 lemma isOpen_rightStabilizer {N : ContinuousGModule.{v, w} H} (f : coinductionCarrier H N) :
     IsOpen (rightStabilizer (f : G → N.obj.obj.V) : Set G) :=
-  f.2.2
+  f.property.2
 
 /-- Right translation of a function in the coinduced module. -/
 def coinductionTranslate {N : ContinuousGModule.{v, w} H} (g : G) (f : coinductionCarrier H N) :
@@ -353,14 +353,14 @@ def coinduction : ContinuousGModule.{v, max v w} H ⥤ ContinuousGModule.{v, max
 @[simp]
 lemma coinduction_obj_ρ (N : ContinuousGModule.{v, max v w} H) (g : G)
     (f : coinductionCarrier H N) (x : G) :
-    ((((coinduction H).obj N).obj.obj.ρ g).asHom.hom f : coinductionCarrier H N).1 x =
+    ((((coinduction H).obj N).obj.obj.ρ g).asHom.hom f : coinductionCarrier H N).val x =
       (f : G → N.obj.obj.V) (x * g) := rfl
 
 /-- Coinduction of a morphism `φ` sends `f` to the function `x ↦ φ (f x)`. -/
 @[simp]
 lemma coinduction_map_apply {N N' : ContinuousGModule.{v, max v w} H} (φ : N ⟶ N')
     (f : coinductionCarrier H N) (x : G) :
-    (((coinduction H).map φ).hom.hom.hom.hom f : coinductionCarrier H N').1 x =
+    (((coinduction H).map φ).hom.hom.hom.hom f : coinductionCarrier H N').val x =
       φ.hom.hom.hom.hom ((f : G → N.obj.obj.V) x) := rfl
 
 variable (G) in
@@ -379,7 +379,7 @@ def elementStabilizer (M : ContinuousGModule.{v, w} G) (m : M.obj.obj.V) : Subgr
 /-- The function `x ↦ ψ (x • m)` attached to an `H`-equivariant map `ψ` out of a discrete
 `G`-module and an element `m`, as an element of the coinduced module. -/
 def coinductionLift {M : ContinuousGModule.{v, max v w} G} {N : ContinuousGModule.{v, max v w} H}
-    (ψ : (restriction H.subtype continuous_subtype_val).obj M ⟶ N) (m : M.obj.obj.V) :
+    (ψ : (restriction H.subtype continuous_subtypeVal).obj M ⟶ N) (m : M.obj.obj.V) :
     coinductionCarrier H N :=
   ⟨fun x ↦ ψ.hom.hom.hom.hom ((M.obj.obj.ρ x).asHom.hom m), fun h x ↦ by
       change ψ.hom.hom.hom.hom ((M.obj.obj.ρ (h * x)).asHom.hom m) = _
@@ -394,7 +394,7 @@ def coinductionLift {M : ContinuousGModule.{v, max v w} G} {N : ContinuousGModul
 variable (H) in
 /-- **Restriction from `G` to a subgroup `H` is left adjoint to coinduction.** -/
 def restrictionCoinductionAdjunction :
-    restriction.{v, v, max v w} H.subtype continuous_subtype_val ⊣ coinduction.{v, w} H :=
+    restriction.{v, v, max v w} H.subtype continuous_subtypeVal ⊣ coinduction.{v, w} H :=
   Adjunction.mkOfHomEquiv
     { homEquiv M N :=
         { toFun ψ := (gModuleHomEquiv G _ _).symm
@@ -414,23 +414,23 @@ def restrictionCoinductionAdjunction :
                   ψ.hom.hom.hom.hom ((M.obj.obj.ρ (x * g)).asHom.hom m)
                 rw [ρ_mul_apply])⟩
           invFun χ := (gModuleHomEquiv H _ _).symm
-            ⟨{ toFun m := (χ.hom.hom.hom.hom m : coinductionCarrier H N).1 1
+            ⟨{ toFun m := (χ.hom.hom.hom.hom m : coinductionCarrier H N).val 1
                map_zero' := by
-                 change (χ.hom.hom.hom.hom 0 : coinductionCarrier H N).1 1 = 0
-                 exact (congrArg (fun f : coinductionCarrier H N ↦ f.1 1)
+                 change (χ.hom.hom.hom.hom 0 : coinductionCarrier H N).val 1 = 0
+                 exact (congrArg (fun f : coinductionCarrier H N ↦ f.val 1)
                    (LinearMap.map_zero χ.hom.hom.hom.hom)).trans rfl
                map_add' a b := by
-                 change (χ.hom.hom.hom.hom (a + b) : coinductionCarrier H N).1 1 =
-                   (χ.hom.hom.hom.hom a : coinductionCarrier H N).1 1 +
-                     (χ.hom.hom.hom.hom b : coinductionCarrier H N).1 1
-                 exact (congrArg (fun f : coinductionCarrier H N ↦ f.1 1)
+                 change (χ.hom.hom.hom.hom (a + b) : coinductionCarrier H N).val 1 =
+                   (χ.hom.hom.hom.hom a : coinductionCarrier H N).val 1 +
+                     (χ.hom.hom.hom.hom b : coinductionCarrier H N).val 1
+                 exact (congrArg (fun f : coinductionCarrier H N ↦ f.val 1)
                    (LinearMap.map_add χ.hom.hom.hom.hom a b)).trans rfl },
               fun h m ↦ by
                 change (χ.hom.hom.hom.hom ((M.obj.obj.ρ (h : G)).asHom.hom m) :
-                  coinductionCarrier H N).1 1 =
-                  (N.obj.obj.ρ h).asHom.hom ((χ.hom.hom.hom.hom m : coinductionCarrier H N).1 1)
+                  coinductionCarrier H N).val 1 =
+                  (N.obj.obj.ρ h).asHom.hom ((χ.hom.hom.hom.hom m : coinductionCarrier H N).val 1)
                 rw [hom_comm χ (h : G) m]
-                change (χ.hom.hom.hom.hom m : coinductionCarrier H N).1 (1 * (h : G)) = _
+                change (χ.hom.hom.hom.hom m : coinductionCarrier H N).val (1 * (h : G)) = _
                 have := coinductionCarrier_apply_mul (χ.hom.hom.hom.hom m : coinductionCarrier H N)
                   h 1
                 rw [mul_one] at this
@@ -445,11 +445,12 @@ def restrictionCoinductionAdjunction :
             intro m
             apply Subtype.ext
             funext x
-            change (χ.hom.hom.hom.hom ((M.obj.obj.ρ x).asHom.hom m) : coinductionCarrier H N).1 1 =
-              (χ.hom.hom.hom.hom m : coinductionCarrier H N).1 x
+            change
+              (χ.hom.hom.hom.hom ((M.obj.obj.ρ x).asHom.hom m) : coinductionCarrier H N).val 1 =
+                (χ.hom.hom.hom.hom m : coinductionCarrier H N).val x
             rw [hom_comm χ x m]
-            change (χ.hom.hom.hom.hom m : coinductionCarrier H N).1 (1 * x) =
-              (χ.hom.hom.hom.hom m : coinductionCarrier H N).1 x
+            change (χ.hom.hom.hom.hom m : coinductionCarrier H N).val (1 * x) =
+              (χ.hom.hom.hom.hom m : coinductionCarrier H N).val x
             rw [one_mul] }
       homEquiv_naturality_left_symm _ _ := hom_ext fun _ ↦ rfl
       homEquiv_naturality_right _ _ := hom_ext fun _ ↦ Subtype.ext (funext fun _ ↦ rfl) }
@@ -458,9 +459,9 @@ def restrictionCoinductionAdjunction :
 `x ↦ ψ (x • m)`. -/
 lemma restrictionCoinductionAdjunction_homEquiv_apply {M : ContinuousGModule.{v, max v w} G}
     {N : ContinuousGModule.{v, max v w} H}
-    (ψ : (restriction H.subtype continuous_subtype_val).obj M ⟶ N) (m : M.obj.obj.V) (x : G) :
+    (ψ : (restriction H.subtype continuous_subtypeVal).obj M ⟶ N) (m : M.obj.obj.V) (x : G) :
     (((restrictionCoinductionAdjunction H).homEquiv M N ψ).hom.hom.hom.hom m :
-      coinductionCarrier H N).1 x = ψ.hom.hom.hom.hom ((M.obj.obj.ρ x).asHom.hom m) := by
+      coinductionCarrier H N).val x = ψ.hom.hom.hom.hom ((M.obj.obj.ρ x).asHom.hom m) := by
   simp only [restrictionCoinductionAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
   rfl
 
@@ -468,13 +469,13 @@ lemma restrictionCoinductionAdjunction_homEquiv_apply {M : ContinuousGModule.{v,
 lemma restrictionCoinductionAdjunction_unit_app_apply (M : ContinuousGModule.{v, max v w} G)
     (m : M.obj.obj.V) (x : G) :
     (((restrictionCoinductionAdjunction H).unit.app M).hom.hom.hom.hom m :
-      coinductionCarrier H _).1 x = (M.obj.obj.ρ x).asHom.hom m := by
+      coinductionCarrier H _).val x = (M.obj.obj.ρ x).asHom.hom m := by
   rw [← Adjunction.homEquiv_id, restrictionCoinductionAdjunction_homEquiv_apply]
   rfl
 
 /-- Coinduction is an additive functor. -/
 instance : (coinduction.{v, w} H).Additive :=
-  letI := restriction_additive.{v, v, max v w} H.subtype continuous_subtype_val
+  letI := restriction_additive.{v, v, max v w} H.subtype continuous_subtypeVal
   (restrictionCoinductionAdjunction H).right_adjoint_additive
 
 /-- Coinduction preserves finite limits. -/
@@ -485,7 +486,7 @@ instance : PreservesFiniteLimits (coinduction.{v, w} H) :=
 
 /-- Coinduction sends injective objects to injective objects. -/
 instance : (coinduction.{v, w} H).PreservesInjectiveObjects :=
-  letI := restriction_preservesMonomorphisms.{v, v, max v w} H.subtype continuous_subtype_val
+  letI := restriction_preservesMonomorphisms.{v, v, max v w} H.subtype continuous_subtypeVal
   Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
     (restrictionCoinductionAdjunction H)
 
@@ -570,7 +571,7 @@ theorem surjective_coinduction_map {N N'' : ContinuousGModule.{v, max v w} H} (�
     (hφ : Function.Surjective φ.hom.hom.hom.hom) :
     Function.Surjective ((coinduction H).map φ).hom.hom.hom.hom := by
   intro f''
-  set F : G → N''.obj.obj.V := (f'' : coinductionCarrier H N'').1
+  set F : G → N''.obj.obj.V := (f'' : coinductionCarrier H N'').val
   set π : N.obj.obj.V → N''.obj.obj.V := fun y ↦ φ.hom.hom.hom.hom y
   set lift : N''.obj.obj.V → N.obj.obj.V := Function.surjInv hφ
   have hlift : ∀ s, π (lift s) = s := Function.surjInv_eq hφ

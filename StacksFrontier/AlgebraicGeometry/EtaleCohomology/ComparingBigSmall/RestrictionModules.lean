@@ -58,8 +58,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 namespace AlgebraicGeometry
 
 /-- A scheme flat over `Spec ℤ` has no `2`-torsion in its rings of sections. -/
@@ -68,7 +66,8 @@ theorem eq_zero_of_mul_two_eq_zero_of_flat {X : Scheme.{u}}
     (ha : a * 2 = 0) : a = 0 := by
   apply X.IsSheaf.section_ext
   intro x hx
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
+    X.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   have hVU' : V ≤ U := hVU
   refine ⟨V, hVU', hxV, ?_⟩
   have hflat : (f.appLE ⊤ V le_top).hom.Flat :=

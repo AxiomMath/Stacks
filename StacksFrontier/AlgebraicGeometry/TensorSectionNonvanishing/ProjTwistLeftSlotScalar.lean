@@ -159,8 +159,6 @@ variable {S : Type u} [CommRing S] {σ : Type u} [SetLike σ S] [AddSubgroupClas
   (𝒮 : ℕ → σ) [GradedRing 𝒮] {f : S} {d : ℕ}
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 /-- **Multiplication by `f ^ m` is bijective on the sections of `ℱ(N)` over every open inside
 `D₊(f)`**, with the twist degrees and the degree of the scalar carried as variables.

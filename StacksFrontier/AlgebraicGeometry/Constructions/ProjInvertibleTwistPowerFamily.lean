@@ -124,7 +124,7 @@ theorem bijective_toSpanSingleton_span {t : T} (ht : ∀ r : R, r • t = 0 → 
   constructor
   · exact fun r r' hrr' ↦ injective_smul_of_ne_zero ht (congrArg Subtype.val hrr')
   · intro x
-    obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp x.2
+    obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp x.property
     exact ⟨r, Subtype.ext hr⟩
 
 /-- **The `R`-multiples of a non-torsion element form an invertible submodule**: it is free of

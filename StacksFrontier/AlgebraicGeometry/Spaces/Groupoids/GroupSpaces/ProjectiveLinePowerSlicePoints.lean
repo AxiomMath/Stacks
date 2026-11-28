@@ -298,7 +298,7 @@ theorem comp_coordinateProjection_eq_iff (n : ℕ) (I : Finset (Fin n))
       ((congrArg (fun α ↦ α ≫ Pi.π (fun _ : I => projectiveLineFunctor k B hk) ⟨i, hi⟩) h).trans
         (comp_comp_eq_of_comp_eq η (coordinateProjection_comp_pi k B hk n I ⟨i, hi⟩)))
   · exact (comp_comp_eq_of_comp_eq ξ (coordinateProjection_comp_pi k B hk n I j)).trans
-      ((h j.1 j.2).trans
+      ((h j.val j.property).trans
         (comp_comp_eq_of_comp_eq η (coordinateProjection_comp_pi k B hk n I j)).symm)
 
 /-! ### The orbit statement in the functor-of-points vocabulary -/

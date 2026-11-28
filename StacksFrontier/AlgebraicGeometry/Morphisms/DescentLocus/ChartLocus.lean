@@ -96,7 +96,7 @@ theorem exists_lift_chartOver_iff [Mono j] {T : Scheme.{u}} (t : T ⟶ W) :
     refine ⟨m' ≫ (fibreInsideOpen p U).ι, by rw [Category.assoc]; exact hm, ?_⟩
     rintro _ ⟨x, rfl⟩
     rw [Scheme.Hom.comp_apply]
-    exact (m' x).2
+    exact (m' x).property
   · rintro ⟨l, hl, hrange⟩
     have : IsOpenImmersion (fibreInsideOpen p U).ι := inferInstance
     have hr : Set.range l ⊆ Set.range (fibreInsideOpen p U).ι := by

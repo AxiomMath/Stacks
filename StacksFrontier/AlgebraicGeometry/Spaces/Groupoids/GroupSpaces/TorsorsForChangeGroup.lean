@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.GroupSpaces.TorsorsForIsomSheaf
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Changing the acting group of a torsor along an isomorphism

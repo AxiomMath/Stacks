@@ -16,6 +16,7 @@ public import StacksFrontier.AlgebraicGeometry.Morphisms.FiniteLocallyFreeOfRank
 public import StacksFrontier.AlgebraicGeometry.Morphisms.QuasiFinite.ResidueDegree
 public import StacksFrontier.RingTheory.Module.LocallyFree.Field
 public import StacksFrontier.RingTheory.Module.LocallyFree.SheafBridge
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # A degree bound bounds the sum of residue degrees in a fibre

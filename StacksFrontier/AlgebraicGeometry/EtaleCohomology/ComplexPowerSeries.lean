@@ -145,6 +145,7 @@ private theorem exists_algEquiv_prod_of_etale_strictlyHenselian
   have : Algebra.Etale R (C × B) := Algebra.Etale.of_equiv e
   let : Algebra (C × B) B := (RingHom.snd C B).toAlgebra
   have : IsScalarTower R (C × B) B := .of_algebraMap_eq fun _ => rfl
+  have : Algebra.Etale (C × B) B := .of_isLocalizationAway (0, 1)
   have : Algebra.Etale R B := Algebra.Etale.comp R (C × B) B
   have : Module.Flat R C := Module.Flat.of_retract
     (LinearMap.inl R C B) (LinearMap.fst R C B) (by ext; rfl)
@@ -400,7 +401,7 @@ theorem exists_algEquiv_pi_puncturedKummerAlgebra
   have : StrictlyHenselianLocalRing R := powerSeries_strictlyHenselian
   have : CharZero (IsLocalRing.ResidueField R) :=
     (PowerSeries.residueFieldOfPowerSeries (k := ℂ)).toRingHom.charZero
-  have hX : Irreducible (PowerSeries.X : R) := PowerSeries.X_irreducible
+  have hX : Irreducible (PowerSeries.X : R) := PowerSeries.irreducible_X
   have : IsLocalization.Away (PowerSeries.X : R) K :=
     isLocalizationAway_of_irreducible R K PowerSeries.X hX
   have : Algebra.Etale R K := Algebra.Etale.of_isLocalizationAway PowerSeries.X

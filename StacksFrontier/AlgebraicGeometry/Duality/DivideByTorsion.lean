@@ -185,7 +185,7 @@ theorem supportLocalCohomologyToModule_mem_primaryComponent
       Ideal.primaryComponent M I := by
   obtain ⟨n, hn⟩ := exists_pow_smul_supportLocalCohomologyToModule_eq_zero A I hI M x
   rw [Ideal.primaryComponent_mem]
-  exact ⟨n, Submodule.mem_torsionBySet_iff _ _ |>.2 fun a => hn a a.2⟩
+  exact ⟨n, Submodule.mem_torsionBySet_iff _ _ |>.2 fun a => hn a a.property⟩
 
 /-- The canonical map `H^0_Z(M) ⟶ M[I^∞]`, the corestriction of the map to `M` along the
 inclusion of the torsion submodule. -/
@@ -315,7 +315,7 @@ theorem eq_zero_of_pow_smul_eq_zero {A : Type u} [CommRing A]
       have hmem : y ∈ Submodule.torsionBySet A N (I : Set A) := by
         rw [Submodule.mem_torsionBySet_iff]
         intro a
-        exact hyI a.1 a.2
+        exact hyI a.val a.property
       rw [hN] at hmem
       simpa using hmem
 

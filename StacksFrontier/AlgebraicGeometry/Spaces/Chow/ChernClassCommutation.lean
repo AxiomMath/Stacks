@@ -294,11 +294,11 @@ theorem cap_canonicalFirstChernCapCanonicalChowMap {Y : D.Ambient} (g : Y ⟶ X)
   have hNs : IsInvertibleSheaf D (g ≫ sX) hY N :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hN
   have hE := vanishingLocus_zero D (g ≫ sX) hY N
-  have : IsIso (vanishingLocus D (g ≫ sX) hY N 0).1.ι := (Subfunctor.eq_top_iff_isIso _).mp hE
-  have hι : IsProper D.site D.base D.base_mem (vanishingLocus D (g ≫ sX) hY N 0).1.ι :=
+  have : IsIso (vanishingLocus D (g ≫ sX) hY N 0).val.ι := (Subfunctor.eq_top_iff_isIso _).mp hE
+  have hι : IsProper D.site D.base D.base_mem (vanishingLocus D (g ≫ sX) hY N 0).val.ι :=
     isProper_of_isIso D.site D.base D.base_mem _
   have hEg := isGood_vanishingLocus_comp D sX g hY N 0
-  obtain ⟨β, h₁, h₂⟩ := c.proper_naturality g hY (vanishingLocus D (g ≫ sX) hY N 0).1.ι hEg hι
+  obtain ⟨β, h₁, h₂⟩ := c.proper_naturality g hY (vanishingLocus D (g ≫ sX) hY N 0).val.ι hEg hι
     k l hkl (gysinCycleMap D (g ≫ sX) (vanishingLocus D (g ≫ sX) hY N 0)
       (isGood_vanishingLocus D (g ≫ sX) hY N 0) k (sectionGysinRule D (g ≫ sX) hY N 0 k hNs) α)
   have h₃ := c.gysin_naturality g hY N 0 hNs k l hkl
@@ -306,16 +306,16 @@ theorem cap_canonicalFirstChernCapCanonicalChowMap {Y : D.Ambient} (g : Y ⟶ X)
   rw [← hγ, sectionGysinChowGroupMap_chowClassCanonical,
     sectionGysinChowGroupMap_chowClassCanonical] at h₃
   have h₄ := congrArg (chowGroupCanonicalProperPushforward.{u + 1} D
-    (((vanishingLocus D (g ≫ sX) hY N 0).1.ι ≫ g) ≫ sX) hEg (g ≫ sX) hY
+    (((vanishingLocus D (g ≫ sX) hY N 0).val.ι ≫ g) ≫ sX) hEg (g ≫ sX) hY
     (Category.assoc _ g sX).symm hι l) (h₁.symm.trans h₃)
   have h₅ : chowClassCanonical.{u + 1} D (g ≫ sX) hY l
-        (properCyclePushforward D (((vanishingLocus D (g ≫ sX) hY N 0).1.ι ≫ g) ≫ sX) hEg
+        (properCyclePushforward D (((vanishingLocus D (g ≫ sX) hY N 0).val.ι ≫ g) ≫ sX) hEg
           (g ≫ sX) hY (Category.assoc _ g sX).symm hι.2.1.2 l β) =
       chowClassCanonical.{u + 1} D (g ≫ sX) hY l
-        (properCyclePushforward D ((vanishingLocus D (g ≫ sX) hY N 0).1.ι ≫ g ≫ sX)
+        (properCyclePushforward D ((vanishingLocus D (g ≫ sX) hY N 0).val.ι ≫ g ≫ sX)
           (isGood_vanishingLocus D (g ≫ sX) hY N 0) (g ≫ sX) hY rfl
           (isQuasiCompact_of_isClosedImmersion' D.site D.base D.base_mem
-            (vanishingLocus D (g ≫ sX) hY N 0).2.2) l
+            (vanishingLocus D (g ≫ sX) hY N 0).property.2) l
           (gysinCycleMap D (g ≫ sX) (vanishingLocus D (g ≫ sX) hY N 0)
             (isGood_vanishingLocus D (g ≫ sX) hY N 0) l (sectionGysinRule D (g ≫ sX) hY N 0 l hNs)
             γ)) := h₄

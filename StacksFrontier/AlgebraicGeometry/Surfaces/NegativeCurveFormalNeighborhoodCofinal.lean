@@ -49,7 +49,7 @@ public theorem pow_le_comap_map_formalNeighborhoodChart_of_chart
     (M : ℕ) :
     D.ideal V ^ (n + 1) ≤ Ideal.comap (Ideal.Quotient.mk (D.ideal V ^ (M + 1)))
       (Ideal.map (formalNeighborhoodChart D V M) (formalNeighborhoodFiltration D 1)) := by
-  obtain ⟨K, hK⟩ : ∃ K : Ideal Γ(X, V.1), K = Ideal.comap
+  obtain ⟨K, hK⟩ : ∃ K : Ideal Γ(X, V.val), K = Ideal.comap
       (Ideal.Quotient.mk (D.ideal V ^ (M + 1)))
       (Ideal.map (formalNeighborhoodChart D V M) (formalNeighborhoodFiltration D 1)) := ⟨_, rfl⟩
   rw [← hK]
@@ -82,11 +82,11 @@ public theorem pow_le_comap_map_formalNeighborhoodChart_of_chart
 
 /-- The point of an affine open `V` over a prime of `Γ(X, V)`, with that prime as its
 `AlgebraicGeometry.Scheme.IdealSheafData.chartPrime`. -/
-private theorem exists_mem_chartPrime_eq (V : X.affineOpens) (P : Ideal Γ(X, V.1)) [P.IsPrime] :
-    ∃ (x : X) (hx : x ∈ V.1), chartPrime V.1 x hx = P := by
-  have hV : IsAffineOpen V.1 := V.2
-  set y : Spec Γ(X, V.1) := (⟨P, inferInstance⟩ : PrimeSpectrum Γ(X, V.1))
-  have hx : hV.fromSpec y ∈ V.1 := by
+private theorem exists_mem_chartPrime_eq (V : X.affineOpens) (P : Ideal Γ(X, V.val)) [P.IsPrime] :
+    ∃ (x : X) (hx : x ∈ V.val), chartPrime V.val x hx = P := by
+  have hV : IsAffineOpen V.val := V.property
+  set y : Spec Γ(X, V.val) := (⟨P, inferInstance⟩ : PrimeSpectrum Γ(X, V.val))
+  have hx : hV.fromSpec y ∈ V.val := by
     have h : hV.fromSpec y ∈ Set.range hV.fromSpec := ⟨y, rfl⟩
     rwa [hV.range_fromSpec] at h
   refine ⟨hV.fromSpec y, hx, ?_⟩
@@ -101,9 +101,9 @@ private theorem exists_mem_chartPrime_eq (V : X.affineOpens) (P : Ideal Γ(X, V.
 and `tⁿ⁺¹ h` presents the symbol of the section. -/
 private theorem exists_lift_presentation
     (hsurj : ∀ m, Function.Surjective (thickeningRestriction D m)) {V : X.affineOpens}
-    {t : Γ(X, V.1)} (hVt : D.ideal V = Ideal.span {t}) {n : ℕ}
+    {t : Γ(X, V.val)} (hVt : D.ideal V = Ideal.span {t}) {n : ℕ}
     (σ : conormalPowSections D n) :
-    ∃ (a : formalNeighborhoodRing D) (h : Γ(X, V.1)),
+    ∃ (a : formalNeighborhoodRing D) (h : Γ(X, V.val)),
       a ∈ formalNeighborhoodFiltration D (n + 1) ∧
       gradedSectionsHom D n σ = formalNeighborhoodProjection D (n + 1) a ∧
       formalNeighborhoodChart D V (n + 1) a = Ideal.Quotient.mk _ (t ^ (n + 1) * h) ∧
@@ -122,9 +122,9 @@ point of `C` over `V` has a global section of `Lⁿ⁺¹` not vanishing there, t
 symbols of the global sections generate `I(V)ⁿ⁺¹` modulo `I(V)ⁿ⁺²`. -/
 public theorem le_span_chartGlobalSymbols_of_nonvanishing
     (hsurj : ∀ m, Function.Surjective (thickeningRestriction D m)) {V : X.affineOpens}
-    {t : Γ(X, V.1)} (ht : t ∈ nonZeroDivisors Γ(X, V.1)) (hVt : D.ideal V = Ideal.span {t})
+    {t : Γ(X, V.val)} (ht : t ∈ nonZeroDivisors Γ(X, V.val)) (hVt : D.ideal V = Ideal.span {t})
     {n : ℕ}
-    (hnv : ∀ (x' : D.subscheme), D.subschemeι.base x' ∈ V.1 → ∃ σ : conormalPowSections D n,
+    (hnv : ∀ (x' : D.subscheme), D.subschemeι.base x' ∈ V.val → ∃ σ : conormalPowSections D n,
       (((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))).presheaf.Γgerm
         x').hom σ ∉ Stacks.ModuleStalk.maximalSmul
           ((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (n + 1)))) x') :
@@ -138,7 +138,7 @@ public theorem le_span_chartGlobalSymbols_of_nonvanishing
     by_contra hne
     obtain ⟨P, hPmax, hP⟩ := Ideal.exists_le_maximal _ hne
     obtain ⟨x, hx, hxP⟩ := exists_mem_chartPrime_eq V P
-    have htP : t ∈ chartPrime V.1 x hx := hxP ▸ hP (le_sup_right (b := Ideal.span {t})
+    have htP : t ∈ chartPrime V.val x hx := hxP ▸ hP (le_sup_right (b := Ideal.span {t})
       (Ideal.mem_span_singleton_self t))
     have hxD : x ∈ D.support := by
       rw [mem_support_iff_of_mem hx, Scheme.mem_zeroLocus_iff]
@@ -214,8 +214,8 @@ include h0 hg φ in
 section of order `0` at `p`, and by `s²` off `p`. -/
 private theorem nonvanishing_conormal_sq
     (hsurj : ∀ m, Function.Surjective (thickeningRestriction D m))
-    {V : X.affineOpens} {t : Γ(X, V.1)} (ht : t ∈ nonZeroDivisors Γ(X, V.1))
-    (hVt : D.ideal V = Ideal.span {t}) (x' : D.subscheme) (hx : D.subschemeι.base x' ∈ V.1) :
+    {V : X.affineOpens} {t : Γ(X, V.val)} (ht : t ∈ nonZeroDivisors Γ(X, V.val))
+    (hVt : D.ideal V = Ideal.span {t}) (x' : D.subscheme) (hx : D.subschemeι.base x' ∈ V.val) :
     ∃ σ : conormalPowSections D 1,
       (((Scheme.Modules.pullback D.subschemeι).obj (negativeTwist (D ^ (1 + 1)))).presheaf.Γgerm
         x').hom σ ∉ Stacks.ModuleStalk.maximalSmul
@@ -227,7 +227,7 @@ private theorem nonvanishing_conormal_sq
   obtain ⟨a, ha, has⟩ := exists_projection_eq_of_thickeningRestriction_eq_zero D 0 hsurj
     ((gradedSectionsHom_eq_iff D 0 _).2 ⟨s, rfl⟩)
   have hP := ideal_le_chartPrime D V hx (subschemeι_mem_support x')
-  have hdom : IsDomain (Γ(X, V.1) ⧸ chartPrime V.1 (D.subschemeι.base x') hx) :=
+  have hdom : IsDomain (Γ(X, V.val) ⧸ chartPrime V.val (D.subschemeι.base x') hx) :=
     Ideal.Quotient.isDomain _
   have hva : chartPointValue D V t hP (0 + 1) a ≠ 0 := fun h =>
     hs x' hxp ((germ_mem_maximalSmul_iff_chartPointValue_eq_zero ht hVt x' hx 0 s has.symm).2 h)
@@ -246,7 +246,7 @@ include h0 hg φ in
 `I(V)^{2k}` maps into `𝔪^k · Γ(X, V) / I(V)^{M+1}`, where `𝔪` is the maximal ideal of the complete
 Noetherian local ring of compatible functions. -/
 public theorem pow_le_comap_map_maximalIdeal_pow_of_genusOne {V : X.affineOpens}
-    {t : Γ(X, V.1)} (ht : t ∈ nonZeroDivisors Γ(X, V.1)) (hVt : D.ideal V = Ideal.span {t})
+    {t : Γ(X, V.val)} (ht : t ∈ nonZeroDivisors Γ(X, V.val)) (hVt : D.ideal V = Ideal.span {t})
     (M k : ℕ) :
     letI := (formalNeighborhoodRing_of_genusOne h0 hg p hp φ).1.isLocal
     D.ideal V ^ (2 * k) ≤ Ideal.comap (Ideal.Quotient.mk (D.ideal V ^ (M + 1)))
@@ -282,7 +282,7 @@ public theorem pow_le_comap_map_maximalIdeal_pow_of_genusOne_of_iso {k : Type u}
       (⟨{point p}, isClosed_point (D.subscheme ↘ Spec (.of k)) p hp⟩ : Closeds D.subscheme) ^ 1)]
     (ψ : (Scheme.Modules.pullback D.subschemeι).obj (negativeTwist D) ≅
       pointDivisorSheaf p hp 1)
-    {V : X.affineOpens} {t : Γ(X, V.1)} (ht : t ∈ nonZeroDivisors Γ(X, V.1))
+    {V : X.affineOpens} {t : Γ(X, V.val)} (ht : t ∈ nonZeroDivisors Γ(X, V.val))
     (hVt : D.ideal V = Ideal.span {t}) (M k' : ℕ) :
     letI := (formalNeighborhoodRing_of_genusOne_of_iso h0 hg p hp ψ).1.isLocal
     D.ideal V ^ (2 * k') ≤ Ideal.comap (Ideal.Quotient.mk (D.ideal V ^ (M + 1)))

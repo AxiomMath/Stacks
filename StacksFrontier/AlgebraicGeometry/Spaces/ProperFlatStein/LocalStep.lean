@@ -270,7 +270,7 @@ private theorem connectedPullback_snd_opensSiteObjectInclusion {P : (BigFppfOver
   rw [numberGeometricConnectedComponents_baseChange B S hS hP hU₀sp hUsp g _, Function.comp_apply]
   refine hcount _ ?_
   rw [pointsToScheme_pointsMap_yoneda, map_opensSiteObjectInclusion]
-  exact (pointsToScheme B S hS _ t.image).2
+  exact (pointsToScheme B S hS _ t.image).property
 
 /-- A morphism `q : V ⟶ U` of affine objects of the site is an isomorphism of schemes as soon as
 the global functions of an algebraic space `P` are computed both over `V` (along `m`) and over `U`
@@ -414,7 +414,7 @@ theorem isOpenImmersion_map_opensSiteObjectInclusion (U : BigFppfOver B S hS)
 theorem map_opensSiteObjectInclusion_apply (U : BigFppfOver B S hS)
     (W : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (x : (BigFppfOver.toScheme B S hS).obj (opensSiteObject B S hS U W)) :
-    (BigFppfOver.toScheme B S hS).map (opensSiteObjectInclusion B S hS U W) x = x.1 := by
+    (BigFppfOver.toScheme B S hS).map (opensSiteObjectInclusion B S hS U W) x = x.val := by
   rw [map_opensSiteObjectInclusion]
   rfl
 
@@ -432,7 +432,7 @@ private theorem range_map_comp_subset_range_map_opensSiteObjectInclusion
   have hx' : (BigFppfOver.toScheme B S hS).map lami x ∈
       (BigFppfOver.toScheme B S hS).map (ι ≫ p₀) ⁻¹ᵁ W := by
     rw [map_opensSiteObjectInclusion]
-    exact x.2
+    exact x.property
   have hmem : t ∈ (BigFppfOver.toScheme B S hS).map p₀ ⁻¹ᵁ W := by
     change (BigFppfOver.toScheme B S hS).map p₀ t ∈ W
     rw [← hx, ← Scheme.Hom.comp_apply]
@@ -507,7 +507,7 @@ private theorem exists_apply_eq_of_comp_eq_map {T₀ U₀ : BigFppfOver B S hS} 
     change (BigFppfOver.toScheme B S hS).map (ι i ≫ p₀) v ∈ W
     rw [Functor.map_comp, Scheme.Hom.comp_apply, hv,
       map_opensSiteObjectInclusion_apply B S hS T₀]
-    exact t.2
+    exact t.property
   refine ⟨i, ⟨v, hvmem⟩, ?_⟩
   apply ((BigFppfOver.toScheme B S hS).map lam).isOpenEmbedding.injective
   change (μ i ≫ (BigFppfOver.toScheme B S hS).map lam) ⟨v, hvmem⟩ = _

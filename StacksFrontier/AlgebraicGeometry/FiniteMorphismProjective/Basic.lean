@@ -200,7 +200,7 @@ public theorem isHProjective_of_isFinite_of_isAffine {X S : Scheme.{u}} (f : X �
   let _ : Algebra ↥Γ(S, ⊤) ↥Γ(X, ⊤) := (f.appTop).hom.toAlgebra
   have : Module.Finite ↥Γ(S, ⊤) ↥Γ(X, ⊤) := f.finite_appTop
   obtain ⟨n, g, hg⟩ := Module.Finite.exists_fin (R := ↥Γ(S, ⊤)) (M := ↥Γ(X, ⊤))
-  set a : {j : Fin (n + 1) // j ≠ 0} → ↥Γ(X, ⊤) := fun j => g (j.1.pred j.2) with ha
+  set a : {j : Fin (n + 1) // j ≠ 0} → ↥Γ(X, ⊤) := fun j => g (j.val.pred j.property) with ha
   have hgen : Submodule.span ↥Γ(S, ⊤) (Set.range a) = ⊤ := by
     rw [show Set.range a = Set.range g from Set.Subset.antisymm
       (by rintro _ ⟨j, rfl⟩; exact ⟨_, rfl⟩)
@@ -234,7 +234,7 @@ a finite morphism is finite, and an affine open is an affine scheme. -/
 @[ega "II 6.1.11" "special case"]
 public theorem isHProjective_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]
     (V : S.affineOpens) : Stacks.HProjective.IsHProjective (f ∣_ (V : S.Opens)) :=
-  have : IsAffine (V : S.Opens).toScheme := V.2
+  have : IsAffine (V : S.Opens).toScheme := V.property
   isHProjective_of_isFinite_of_isAffine _
 
 /-- **A finite morphism is H-projective over the members of an open cover of its base**, namely

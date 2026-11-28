@@ -139,14 +139,14 @@ theorem formallySmoothAffineLocally_of_exists_lift_of_size_lt {κ : Cardinal.{u}
       (Scheme.ΓSpecIso Rr).commRingCatIsoToRingEquiv.toEquiv) hRr)
   rw [formallySmoothAffineLocally_iff_appLE]
   intro V₀ W e
-  let instAlg : Algebra Γ(S, V₀.1) Γ(X, W.1) := (f.appLE V₀.1 W.1 e).hom.toAlgebra
-  have hW : #Γ(X, W.1) < κ := lt_of_le_of_lt (X.mk_sections_le_size W) hX
+  let instAlg : Algebra Γ(S, V₀.val) Γ(X, W.val) := (f.appLE V₀.val W.val e).hom.toAlgebra
+  have hW : #Γ(X, W.val) < κ := lt_of_le_of_lt (X.mk_sections_le_size W) hX
   refine formallySmooth_of_exists_section_of_mk_lt hκ
     (lt_of_le_of_lt (S.mk_sections_le_size V₀) hS) hW ?_
   intro Q _ _ π hπ hπ2 hQ
-  obtain ⟨s, hs₁, hs₂⟩ := exists_appLE_section_of_exists_lift f V₀.2 W.2 e
+  obtain ⟨s, hs₁, hs₂⟩ := exists_appLE_section_of_exists_lift f V₀.property W.property e
     (Q := CommRingCat.of Q) (CommRingCat.ofHom π.toRingHom) hπ hπ2
-    (CommRingCat.ofHom (algebraMap Γ(S, V₀.1) Q))
+    (CommRingCat.ofHom (algebraMap Γ(S, V₀.val) Q))
     (CommRingCat.hom_ext (RingHom.ext fun r => π.commutes r))
     (fun g k hgk => H _ _ inferInstance inferInstance
       (hspec _ hW) (hspec _ hQ) _

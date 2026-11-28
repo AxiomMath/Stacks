@@ -153,21 +153,21 @@ theorem isTraceElement_baseChange
   let : Module A₂ (dualizingModule (FiniteOpenFactorization.baseChange F A₂)) :=
     Module.compHom _ (algebraMap A₂ (A₂ ⊗[A] B))
   have hrestr (z : dualizingModule (FiniteOpenFactorization.baseChange F₁ A₂)) :
-      RI.1 z = RD.1 (tower.1 z) := by
+      RI.val z = RD.val (tower.val z) := by
     refine LinearMap.ext fun c => ?_
     induction z using TensorProduct.inductionOn with
     | tmul f b =>
-      change RI.1 (dualizingModule.tmul Fiter f b) c =
-        RD.1 (tower.1 (dualizingModule.tmul Fiter f b)) c
-      rw [RI.2 f b c, tower.2 f b]
-      exact (htrace f b c).trans (RD.2 (f.comp cM.symm.toLinearMap) (cB b) c).symm
+      change RI.val (dualizingModule.tmul Fiter f b) c =
+        RD.val (tower.val (dualizingModule.tmul Fiter f b)) c
+      rw [RI.property f b c, tower.property f b]
+      exact (htrace f b c).trans (RD.property (f.comp cM.symm.toLinearMap) (cB b) c).symm
     | add z₁ z₂ hz₁ hz₂ =>
       let w₁ : dualizingModule (FiniteOpenFactorization.baseChange F₁ A₂) := z₁
       let w₂ : dualizingModule (FiniteOpenFactorization.baseChange F₁ A₂) := z₂
-      have hw₁ : RI.1 w₁ c = RD.1 (tower.1 w₁) c := by simpa [w₁] using hz₁
-      have hw₂ : RI.1 w₂ c = RD.1 (tower.1 w₂) c := by simpa [w₂] using hz₂
-      change RI.1 (w₁ + w₂) c = RD.1 (tower.1 (w₁ + w₂)) c
-      rw [RI.1.map_add, tower.1.map_add, RD.1.map_add]
+      have hw₁ : RI.val w₁ c = RD.val (tower.val w₁) c := by simpa [w₁] using hz₁
+      have hw₂ : RI.val w₂ c = RD.val (tower.val w₂) c := by simpa [w₂] using hz₂
+      change RI.val (w₁ + w₂) c = RD.val (tower.val (w₁ + w₂)) c
+      rw [RI.val.map_add, tower.val.map_add, RD.val.map_add]
       exact congrArg₂ (· + ·) hw₁ hw₂
   refine ⟨hp, hmfiniteIter, hmprojIter, ?_⟩
   rw [hrestr (dualizingModule.baseChange F₁ A₂ (dualizingModule.baseChange F A₁ τ)),

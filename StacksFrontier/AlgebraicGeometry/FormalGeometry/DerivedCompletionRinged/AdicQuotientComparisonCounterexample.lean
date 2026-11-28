@@ -39,6 +39,10 @@ carries them into degree `-2`, where they see the derived limit but not `K^∧`.
 * [Stacks Project, Tag 0CQH](https://stacks.math.columbia.edu/tag/0CQH)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
@@ -55,8 +59,10 @@ attribute [local instance] hasProductsOfShape_nat_derivedCategory_ringSheaf
 variable (A : Type u) [CommRing A] (x : A)
 
 /-- The sheaf of ideals `(x)` on the one-point ringed site is of finite type. -/
-instance isFiniteType_idealX : (idealX A x).toSheafOfModules.IsFiniteType :=
+theorem isFiniteType_idealX : (idealX A x).toSheafOfModules.IsFiniteType :=
   isFiniteType_idealOfGlobalSections (site A) _
+
+attribute [local instance] AlgebraicGeometry.RingedSite.isFiniteType_idealX
 
 /-- The tower `n ↦ ℐⁿ⁺¹` of the positive powers of a sheaf of ideals, with the inclusions. -/
 def idealPowTower

@@ -175,7 +175,7 @@ theorem away_ringHom_ext_coordFrac {n : ℕ} (i : Fin (n + 1)) {R : Type*} [Comm
       simp only [map_prod, map_pow, h]
   | algebraMap r =>
       obtain ⟨c, hc⟩ := (Submodule.mem_one).1
-        (by simpa only [MvPolynomial.homogeneousSubmodule_zero] using r.2)
+        (by simpa only [MvPolynomial.homogeneousSubmodule_zero] using r.property)
       have hr : r = ((c.down : ℤ) : coordGrading.{u} n 0) := by
         apply Subtype.ext
         rw [← hc, SetLike.GradeZero.coe_intCast, MvPolynomial.algebraMap_eq,

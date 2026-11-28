@@ -298,7 +298,7 @@ theorem exists_totallyRamified_isWeakSolution_or_extensionLevel_le_or_finiteSupp
         rw [Polynomial.finsetSum_coeff]
         apply Finset.sum_eq_zero
         intro i hi
-        rw [Polynomial.coeff_monomial, ite_eq_right (by
+        rw [Polynomial.coeff_monomial_apply, ite_eq_right (by
           have := Finset.mem_range.mp hi
           omega)]
       rw [hzero]

@@ -270,7 +270,7 @@ noncomputable def restrictionPushforwardUnit :
 degreewise direct image followed by degreewise restriction. On a K-injective complex the
 comparison for the direct image is invertible, and the one for the restriction is invertible
 everywhere because restriction is exact. -/
-instance isRightDerivedFunctor_pushforwardRestrictionUnit :
+theorem isRightDerivedFunctor_pushforwardRestrictionUnit :
     letI : (DerivedCategory.Qh
           (C := SheafOfModules.{u}
             (Stacks.SheafOfModules.Tensor.ringSheaf X.ringedTopos.O))).IsLocalization
@@ -315,12 +315,15 @@ instance isRightDerivedFunctor_pushforwardRestrictionUnit :
         ((f.toRingedToposSiteHom.pushforwardTopos.mapHomotopyCategory (ComplexShape.up ℤ)).obj
           ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj I)))
 
+attribute [local instance]
+  Stacks.Cohomology.Localization.isRightDerivedFunctor_pushforwardRestrictionUnit
+
 /-- The derived restriction followed by the derived direct image along the localized morphism is
 a right derived functor of degreewise restriction followed by degreewise direct image. The
 restriction of a K-injective complex is K-injective (Stacks 08FI), so the comparison for the
 direct image is invertible on it; the one for the restriction is invertible everywhere because
 restriction is exact. -/
-instance isRightDerivedFunctor_restrictionPushforwardUnit :
+theorem isRightDerivedFunctor_restrictionPushforwardUnit :
     letI := DerivedCategory.instIsLocalizationHomotopyCategoryIntUpQhQuasiIso
       (C := SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
     (derivedRestriction X (f.u.obj V) ⋙
@@ -346,6 +349,9 @@ instance isRightDerivedFunctor_restrictionPushforwardUnit :
       isIso_derivedPushforwardUnit_app_of_isKInjective.{u}
         (f.localized V).toRingedToposSiteHom _
         (isKInjective_over X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (f.u.obj V) I))
+
+attribute [local instance]
+  Stacks.Cohomology.Localization.isRightDerivedFunctor_restrictionPushforwardUnit
 
 /-- The underived identity, read on the homotopy categories of cochain complexes. -/
 noncomputable def homotopyPushforwardRestrictionIso :

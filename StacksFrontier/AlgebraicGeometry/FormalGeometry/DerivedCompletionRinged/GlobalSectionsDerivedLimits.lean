@@ -196,7 +196,7 @@ sheaves of `𝒪`-modules. This is the scalar at which the Milnor condition on `
 abbrev globalSectionScalar (x : A) :
     CatCenter (SheafOfModules.{u} ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))) :=
   Stacks.SheafOfModules.globalSectionToEnd ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    ⟨(ρ x).1, (ρ x).2⟩
+    ⟨(ρ x).val, (ρ x).property⟩
 
 /-- **`Γ(𝒞, -)` intertwines multiplication by `ρ x` with multiplication by `x`.** The `A`-action
 on `Γ(𝒞, M) = Hom_𝒪(𝒪, M)` is precomposition with multiplication by `ρ x` on the source `𝒪`,

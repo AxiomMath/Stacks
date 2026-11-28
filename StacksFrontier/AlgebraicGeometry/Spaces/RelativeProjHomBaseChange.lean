@@ -116,8 +116,6 @@ namespace GradedAlgebraRestriction
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- discrete limits of presheaves on the big fppf site are not found within the default budget
 /-- Products of presheaves on the big fppf site over `S` (instance search times out without this
 shortcut). -/
 private instance (priority := high) hasLimitsOfShape_discrete_relativeProjHomBaseChange
@@ -147,11 +145,11 @@ theorem sectionOfPoint_eq_comp_projComparison (T : BigFppfOver B S hS) (f : yone
       (ρ.quadrupleRelativeProjPoints hc hX).sectionOfPoint T' (yoneda.map r ≫ f) (𝟙 T') u hu' ≫
         (BigFppfOver.toScheme B S hS).map (ρ.projComparison hc f r) := by
   have h1 := ((ρ.quadrupleRelativeProjPoints hc hX).pointEquivOver T' (yoneda.map r ≫ f) (𝟙 T')
-    ⟨u, hu'⟩).2
+    ⟨u, hu'⟩).property
   have h2 := (ρ.quadrupleRelativeProjPoints hc hX).map_pointEquivOver T' (yoneda.map r ≫ f)
     (𝟙 T') ⟨u, hu'⟩
   set s' := ((ρ.quadrupleRelativeProjPoints hc hX).pointEquivOver T' (yoneda.map r ≫ f) (𝟙 T')
-    ⟨u, hu'⟩).1 with hs'
+    ⟨u, hu'⟩).val with hs'
   have hs : (s' ≫ ρ.projComparison hc f r) ≫
       (ρ.quadrupleRelativeProjPoints hc hX).fibreHom T f = r :=
     (Category.assoc _ _ _).trans ((congrArg (s' ≫ ·)
@@ -166,7 +164,7 @@ theorem sectionOfPoint_eq_comp_projComparison (T : BigFppfOver B S hS) (f : yone
       (ρ.projToQuadrupleSpace_comp hc hX f r)).symm.trans (Category.assoc _ _ _).symm).trans
         (congrArg (· ≫ ρ.projToQuadrupleSpace hc hX f) (Functor.map_comp _ _ _).symm))
   change (BigFppfOver.toScheme B S hS).map
-      ((ρ.quadrupleRelativeProjPoints hc hX).pointEquivOver T f r ⟨u, hu⟩).1 ≫ 𝟙 _ =
+      ((ρ.quadrupleRelativeProjPoints hc hX).pointEquivOver T f r ⟨u, hu⟩).val ≫ 𝟙 _ =
     ((BigFppfOver.toScheme B S hS).map s' ≫ 𝟙 _) ≫ _
   rw [key, Category.comp_id, Category.comp_id]
   exact (BigFppfOver.toScheme B S hS).map_comp _ _

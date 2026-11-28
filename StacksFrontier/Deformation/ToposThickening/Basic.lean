@@ -58,7 +58,7 @@ square-zero property is sectionwise multiplication in `O`.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory TensorProduct
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w'
@@ -219,8 +219,8 @@ private lemma yonedaExtension_exactShortComplex
   exact E.exact_g
 
 
-variable {X : RingedTopos.{v, u, w}}
-  {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}}
+  {Y : RingedSite.{u', v', w'}}
 
 /-- The forgetful functor from sheaves of modules over the structure sheaf of `Y` to
 presheaves of modules preserves finite limits. -/
@@ -295,8 +295,8 @@ private lemma sheafModule_mono_val
   (SheafOfModules.forget.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).map_mono f
 
 private lemma extension_action_maps_to_zero
-    {X : RingedTopos.{v, u, w}}
-    {Y : RingedTopos.{v', u', w'}}
+    {X : RingedSite.{u, v, w}}
+    {Y : RingedSite.{u', v', w'}}
     [X.J.HasSheafCompose (forget RingCat.{w})]
     [Y.J.HasSheafCompose (forget RingCat.{w'})]
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

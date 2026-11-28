@@ -145,7 +145,7 @@ theorem isInvertible_dualizingSheafOverField_of_hasAtWorstNodalSingularities (k 
     [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
     [ConnectedSpace X] (hdim : topologicalKrullDim X = 1)
     (hnodal : Stacks.Curves.HasAtWorstNodalSingularities k X) :
-    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+    SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (Stacks.Duality.dualizingSheafOverField (X ↘ Spec (.of k))) :=
   have := isGorenstein_of_connectedSpace_of_hasAtWorstNodalSingularities k X hdim hnodal
   isInvertible_dualizingSheafOverField_of_connectedSpace k (X ↘ Spec (.of k)) hdim
@@ -224,7 +224,7 @@ theorem invertibleCurveDegree_neg_and_isRationalTail_of_lt_finrank_cohomologyOve
   -- the sequence `0 ⟶ ω_Y ⟶ ω_X|_Y ⟶ 𝒪_{Y ∩ X'} ⟶ 0`
   obtain ⟨a, b, w, hS⟩ := (Stacks.Curves.dualizingSheafOverField_closedSubcurve_of_isInvertible
     f hXeq hdim Y hYeq hY).2.2.2.2.2.2.2.2.1
-  let : SheafOfModules.IsInvertible Y.subscheme.presheaf Y.subscheme.ringCatSheaf.2
+  let : SheafOfModules.IsInvertible Y.subscheme.presheaf Y.subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback Y.subschemeι).obj (Stacks.Duality.dualizingSheafOverField f)) :=
     Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback Y.subschemeι _ hω
   -- `Y` meets the closure of its complement
@@ -341,7 +341,7 @@ theorem invertibleCurveDegree_pullback_dualizingSheafOverField_neg_of_isRational
   have hCeq : Equidimensional C.subscheme := Equidimensional.of_preirreducibleSpace C.subscheme
   obtain ⟨a, b, w, hS⟩ := (Stacks.Curves.dualizingSheafOverField_closedSubcurve_of_isInvertible
     f hXeq hdim C hCeq hCdim).2.2.2.2.2.2.2.2.1
-  let : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.2
+  let : SheafOfModules.IsInvertible C.subscheme.presheaf C.subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback C.subschemeι).obj (Stacks.Duality.dualizingSheafOverField f)) :=
     Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback C.subschemeι _ hω
   let : Field Γ(C.subscheme, ⊤) := (isField_of_universallyClosed k fC).toField

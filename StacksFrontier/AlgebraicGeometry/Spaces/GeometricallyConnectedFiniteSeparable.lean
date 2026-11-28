@@ -7,6 +7,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.IntegralUniversallyClosed
 public import StacksFrontier.AlgebraicGeometry.Spaces.LocallyCompactPoints
 public import StacksFrontier.AlgebraicGeometry.Spaces.OpenSubspaceGeneralizations
 public import StacksFrontier.AlgebraicGeometry.Spaces.QuasiCompactOpenGaloisDescent
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Geometric connectedness is tested by finite separable extensions
@@ -325,7 +326,7 @@ private theorem connectedSpace_relocalizeRestrict_of_forall_finite_separable
         (fieldExtensionMap B k k hk hk) X x)
     exact ⟨y⟩
   refine connectedSpace_iff_clopen.mpr ⟨hne, fun U hU ↦ or_iff_not_imp_left.mpr fun hUempty ↦ ?_⟩
-  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hUempty
+  obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.mp hUempty
   obtain ⟨W, hW, hWqc, hxW, hWU⟩ :=
     exists_isQuasiCompactSpace_isOpenSubspace_range_subset B (Spec (.of K)) hK hXK U hU.isOpen
       x hx

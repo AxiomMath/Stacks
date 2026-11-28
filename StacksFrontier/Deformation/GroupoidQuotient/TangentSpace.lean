@@ -296,8 +296,9 @@ public noncomputable def quotientTangentEquiv
       obtain ⟨i⟩ := (Quotient.exact hmk : Nonempty
         (quotientFiberObject G ε u ≅ quotientFiberObject G ε u₀))
       let r := arrowOfQuotientFiberHom G ε (x := u) (y := u₀) i.hom
-      refine LinearMap.mem_range.mpr ⟨classOf 𝓡 h𝓡.cofibered (objectFiber ε r.1), ?_⟩
-      rw [LinearMap.sub_apply, ds_class r.1, dt_class r.1, r.2.1, r.2.2, ← hu, ← hu₀]
+      refine LinearMap.mem_range.mpr ⟨classOf 𝓡 h𝓡.cofibered (objectFiber ε r.val), ?_⟩
+      rw [LinearMap.sub_apply, ds_class r.val, dt_class r.val, r.property.1, r.property.2,
+          ← hu, ← hu₀]
       simp
     · intro x hx
       rw [LinearMap.mem_ker]

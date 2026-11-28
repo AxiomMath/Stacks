@@ -38,6 +38,10 @@ the statement keeps them because the source does.
 * [Stacks Project, Tag 0A52](https://stacks.math.columbia.edu/tag/0A52)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public section
 
 open CategoryTheory AlgebraicGeometry

@@ -32,6 +32,9 @@ so the reduction of the Kummer class `κ_N(a) ∈ H¹(V, ℤ/N)` is the Kummer c
 * `Stacks.EtaleCohomology.ExtensionTorsor.kummerUnitClass_comp_unitSheafReduction`
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian AlgebraicGeometry Opposite

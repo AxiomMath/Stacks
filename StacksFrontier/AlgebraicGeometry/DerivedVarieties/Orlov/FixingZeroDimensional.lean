@@ -660,7 +660,7 @@ private theorem nonempty_iso_map_of_supp_subset_singleton (hX : IsRegular X.left
   have hpM := isPerfect_single_of_isCoherent X.left hX M hMcoh
   have hdim : topologicalKrullDim (SheafOfModules.supp M) = 0 := by
     rw [Set.eq_singleton_iff_nonempty_unique_mem.mpr
-      ⟨Set.nonempty_iff_ne_empty.mpr hM0, fun y hy => hsupp hy⟩]
+      ⟨Set.ne_empty_iff_nonempty.mp hM0, fun y hy => hsupp hy⟩]
     exact le_antisymm (topologicalKrullDim_zero_of_discreteTopology _)
       (Order.krullDim_nonneg_iff.mpr
         ⟨⟨closure {⟨x, rfl⟩}, isIrreducible_singleton.closure, isClosed_closure⟩⟩)

@@ -12,18 +12,18 @@ Noetherian; if moreover `f` is quasi-compact and `S` is Noetherian, then `X` is 
 
 ## Main results
 
-* `AlgebraicGeometry.isLocallyNoetherian_of_locallyOfFiniteType` — the source of a morphism locally
-  of finite type to a locally Noetherian scheme is locally Noetherian; together with
-  `AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType` (the Noetherian case) this is Tag 01T6.
+* Mathlib's `AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian`, tagged here — the source
+  of a morphism locally of finite type to a locally Noetherian scheme is locally Noetherian;
+  together with `AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType` (the Noetherian case)
+  this is Tag 01T6.
 * `AlgebraicGeometry.isLocallyNoetherian_of_isFinite` and
   `AlgebraicGeometry.isNoetherian_of_isFinite` — the two cases for a finite morphism.
 
 ## Implementation notes
 
 The locally Noetherian case is Mathlib's
-`AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian`; it is restated below as
-`isLocallyNoetherian_of_locallyOfFiniteType` so that the Stacks attribute sits on a declaration
-of this library. Compactness of the source is the only thing the
+`AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian`, which carries the tag through
+`add_to_stacks` below. Compactness of the source is the only thing the
 Noetherian case adds: `IsNoetherian` is `IsLocallyNoetherian` together with `CompactSpace`, and the
 latter comes from quasi-compactness of `f` over a compact target, by Mathlib's
 `AlgebraicGeometry.QuasiCompact.compactSpace_of_compactSpace`. The Noetherian case, with `f`
@@ -53,15 +53,6 @@ add_to_ega "IV 1.3.3" AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
 add_to_ega "IV 1.3.5" "identity base change"
   AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
 add_to_ega "IV 4.7.3" "partial" AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian
-
-/-- **Stacks 01T6, locally Noetherian case.** If `f : X ⟶ S` is locally of finite type and `S` is
-locally Noetherian, then `X` is locally Noetherian. This restates Mathlib's
-`AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian`; the Noetherian case is
-`AlgebraicGeometry.isNoetherian_of_locallyOfFiniteType`. -/
-@[stacks 01T6 "locally Noetherian case: `f` locally of finite type, `S` locally Noetherian"]
-theorem isLocallyNoetherian_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
-    [LocallyOfFiniteType f] [IsLocallyNoetherian S] : IsLocallyNoetherian X :=
-  LocallyOfFiniteType.isLocallyNoetherian f
 
 /-- The source of a finite morphism with locally Noetherian target is locally Noetherian. -/
 theorem isLocallyNoetherian_of_isFinite {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f]

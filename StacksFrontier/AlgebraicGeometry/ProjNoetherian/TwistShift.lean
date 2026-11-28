@@ -130,10 +130,6 @@ namespace Stacks.AlgebraicGeometry.ProjNoetherianTwistShift
 
 universe u w t
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
-
 variable {A M : Type u} {σ : Type w} {τ : Type t} [CommRing A] [AddCommGroup M] [Module A M]
   [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ) [GradedRing 𝒜]
   [SetLike τ M] [AddSubgroupClass τ M] (𝒨 : ℤ → τ) [DirectSum.Decomposition 𝒨]
@@ -173,7 +169,7 @@ theorem isIso_moduleTwistMap_of_ratioLocus_eq_top {d : ℕ}
       (AlgebraicGeometry.Proj 𝒜).toRingedSpace)).map (moduleTwistMap 𝒜 𝒨 ((d : ℤ) * n)))
   exact @isIso_of_reflects_iso _ _ _ _ _ _ _ (SheafOfModules.toSheaf
     (structureSheafRing (AlgebraicGeometry.Proj 𝒜).toRingedSpace)) h
-    (PresheafOfModules.instReflectsIsomorphismsSheafOfModulesSheafAddCommGrpCatToSheaf_1
+    (PresheafOfModules.instReflectsIsomorphismsSheafOfModulesSheafAddCommGrpCatToSheaf
       (R := structureSheafRing (AlgebraicGeometry.Proj 𝒜).toRingedSpace))
 
 /-! ### Transporting the associated sheaf along an equality of gradings -/

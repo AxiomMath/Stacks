@@ -72,7 +72,7 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe u
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -106,7 +106,7 @@ theorem moduleSheafFunctor_map_pullbackAdjPushforwardModules_unit_app
 
 section Comp
 
-variable {Z : RingedTopos.{u, u, u}}
+variable {Z : RingedSite.{u, u, u}}
   [Z.J.HasSheafCompose (forget RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
 

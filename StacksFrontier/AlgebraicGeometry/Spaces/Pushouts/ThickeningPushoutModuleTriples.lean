@@ -272,14 +272,16 @@ noncomputable abbrev overlapComparison :
     (ambientRestriction i f g) (commonToAmbient_comp_eq i f g)
 
 /-- **The comparison functor of Stacks 08KV**: `𝒢' ↦ ((V ⟶ V')^*𝒢', (U' ⟶ V')^*𝒢', can)`. -/
-noncomputable abbrev restrictionFunctor : Modules.{u, u} B S hS V'.1 V'.2 ⥤ GluingTriple i f g :=
+noncomputable abbrev restrictionFunctor :
+    Modules.{u, u} B S hS V'.obj V'.property ⥤ GluingTriple i f g :=
   squareRestrictionFunctor (commonToTarget i f g) (targetRestriction i f g)
     (commonToAmbient i f g) (ambientRestriction i f g) (commonToAmbient_comp_eq i f g)
 
 /-- **The gluing functor**: a triple `(𝒢, ℱ', φ)` goes to the fibre product
 `(V ⟶ V')_*𝒢 ×_{(U ⟶ V')_*ℱ} (U' ⟶ V')_*ℱ'`, the common target being the direct image along
 `U ⟶ V ⟶ V'`. -/
-noncomputable abbrev gluingFunctor : GluingTriple i f g ⥤ Modules.{u, u} B S hS V'.1 V'.2 :=
+noncomputable abbrev gluingFunctor :
+    GluingTriple i f g ⥤ Modules.{u, u} B S hS V'.obj V'.property :=
   squareGluingFunctor (commonToTarget i f g) (targetRestriction i f g)
     (commonToAmbient i f g) (ambientRestriction i f g) (commonToAmbient_comp_eq i f g)
 

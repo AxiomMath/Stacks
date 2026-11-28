@@ -98,7 +98,7 @@ private theorem isUnit_iff_forall_prime_not_mem {R : Type*} [CommRing R] (x : R)
     IsUnit x ↔ ∀ p : PrimeSpectrum R, x ∉ p.asIdeal := by
   constructor
   · intro hx p hxp
-    exact p.2.ne_top (p.asIdeal.eq_top_of_isUnit_mem hxp hx)
+    exact p.isPrime.ne_top (p.asIdeal.eq_top_of_isUnit_mem hxp hx)
   · intro hx
     apply PrimeSpectrum.basicOpen_eq_top_iff_isUnit.mp
     apply SetLike.coe_injective
@@ -198,7 +198,7 @@ theorem localization_comap_range (I : Ideal A) (f : A) :
           (M := Submonoid.powers (Ideal.Quotient.mk I f))).mp hone
       obtain ⟨y, hyp, hyx⟩ :=
         (Ideal.mem_map_iff_of_surjective (Ideal.Quotient.mk I)
-          Ideal.Quotient.mk_surjective).mp w.1.2
+          Ideal.Quotient.mk_surjective).mp w.1.property
       have hyS : y ∈ localizationSubmonoid I f := by
         change IsUnit (algebraMap (A ⧸ I) (locallyClosedCoordinateRing I f)
           (Ideal.Quotient.mk I y))

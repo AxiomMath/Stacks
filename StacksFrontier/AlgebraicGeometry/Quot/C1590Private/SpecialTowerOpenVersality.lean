@@ -180,7 +180,8 @@ theorem exists_cocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
     rw [htoBase]
     exact ker_appTop_sq_of_isFirstOrderThickening _ (hthick m)
   have hR : ∀ m, B.Contains (Spec (.of (R m))) := fun m =>
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (VS.obj (Y m)).isoSpec.inv) (Y m).left.2
+    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion (VS.obj (Y m)).isoSpec.inv) (Y
+        m).left.property
   -- the structure morphisms factor through `W`
   have hYS : ∀ m, VS.map (p.map (c m)) ≫ B.inclusion.map (Y m).hom =
       B.inclusion.map (Y 0).hom := fun m => toScheme_map_comp_inclusion_map_hom (p.map (c m))
@@ -303,9 +304,9 @@ theorem exists_cocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
     change AugmentedSiteRing.map p x' hx' hp _ (Quotient.mk _ ⟨Q, hQ⟩) = Quotient.mk _ (D m) at h
     rw [hmap] at h
     obtain ⟨ε⟩ := Quotient.exact h
-    refine ⟨ε.inv.1.right ≫ φ, ?_⟩
-    have hw := Under.w ε.inv.1
-    change d m ≫ ε.inv.1.right = e.1.hom at hw
+    refine ⟨ε.inv.val.right ≫ φ, ?_⟩
+    have hw := Under.w ε.inv.val
+    change d m ≫ ε.inv.val.right = e.val.hom at hw
     rw [← Category.assoc, hw, hφ]
   choose μ hμ using hm
   have h₀ : inv (ψ 0) ≫ μ 0 = inv φx ≫ Q.hom := by
@@ -490,7 +491,7 @@ theorem exists_open_isVersalAt_of_isAffine_of_isSpecialSquareZeroTowerEffectiveO
     simp only [eqToHom_refl, Category.id_comp] at hmem
     have hv : v n ∈ X.basicOpen ((V.map (p.map (fromX (n + 1)))).appTop r) := by
       rwa [← Scheme.preimage_basicOpen_top]
-    exact ((isAffineOpen_top X).mem_basicOpen_iff_notMem_primeIdealOf _ trivial).mp hv hr
+    exact ((isAffineOpen_top X).mem_basicOpen_iff_notMem_primeIdealOf ⟨v n, trivial⟩ _).mp hv hr
   obtain ⟨ξ, ι, hcomp, hthick₁⟩ := exists_weakCocone_of_isSpecialSquareZeroTowerEffectiveOnClasses
     hp hE x xs step fromX ⟨hzero, hfrom0⟩ hfromS inferInstance ⟨G, hGaff, hxG⟩ hthick hstep
     (IsLocallyNoetherian.component_noetherian ⟨⊤, isAffineOpen_top X⟩) 𝔪 h𝔪 h𝔪ne hann
@@ -541,8 +542,8 @@ theorem isOpenVersality_of_isSpecialSquareZeroTowerEffectiveOnClasses
       ∀ (x : F) (hx : (p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
         IsFiniteTypePoint u₀ →
         IsVersalAt U (p ⋙ Over.post B.inclusion) u₀ x hx →
-        ∃ W : U.left.Opens, u₀ ∈ W.1 ∧
-          ∀ u ∈ W.1, IsFiniteTypePoint u →
+        ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
+          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
             IsVersalAt U (p ⋙ Over.post B.inclusion) u x hx := by
   classical
   intro U hU x hx u₀ hu₀ hvers
@@ -554,7 +555,7 @@ theorem isOpenVersality_of_isSpecialSquareZeroTowerEffectiveOnClasses
   obtain ⟨U₁, hU₁aff, hu₀U₁, hU₁G⟩ :=
     exists_isAffineOpen_mem_and_subset (X := V.obj (p.obj x)) (U := fS ⁻¹ᵁ G) (x := u₀) hu₀G
   have hU₁c : B.Contains U₁ :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion U₁.ι) (p.obj x).left.2
+    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion U₁.ι) (p.obj x).left.property
   let T₁ := AlgebraicGeometry.BigFppfOver.siteObjectOver B S hS (p.obj x) hU₁c U₁.ι
   let j₁ : T₁ ⟶ p.obj x := AlgebraicGeometry.BigFppfOver.siteMapOver B S hS (p.obj x) hU₁c U₁.ι
   obtain ⟨x₁, ρ, hρ⟩ := hp.exists_lift j₁ x rfl

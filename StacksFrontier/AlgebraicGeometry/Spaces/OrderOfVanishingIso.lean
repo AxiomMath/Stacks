@@ -77,7 +77,7 @@ theorem ordTotalFrac_ringEquiv (k : K) :
     exact ((IsLocalization.map_units K b).map (ordTotalFrac R (K := K))).ne_zero
   have h₁ := ordTotalFrac_mk'_mul_ord (K := K) a b
   have h₂ := ordTotalFrac_mk'_mul_ord (K := K') (σ a)
-    ⟨σ b, (mem_nonZeroDivisors_ringEquiv_iff σ).2 b.2⟩
+    ⟨σ b, (mem_nonZeroDivisors_ringEquiv_iff σ).2 b.property⟩
   rw [ordMonoidWithZeroHom_ringEquiv, ordMonoidWithZeroHom_ringEquiv] at h₂
   change ordTotalFrac R' (IsLocalization.ringEquivOfRingEquiv K K' σ
     _ (IsLocalization.mk' K a b)) = _

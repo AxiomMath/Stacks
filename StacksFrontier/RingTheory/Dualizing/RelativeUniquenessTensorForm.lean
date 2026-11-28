@@ -449,17 +449,17 @@ lemma flat_restrictScalars_dual_tensor_X (s : A →+* S) (N : CochainComplex (Mo
   let : Algebra A S := s.toAlgebra
   let U := ModuleCat.restrictScalars s
   let F : {pq : ℤ × ℤ // pq.1 + pq.2 = n} → ModuleCat.{u} S :=
-    fun pq => (dual N).X pq.1.1 ⊗ Y.X pq.1.2
+    fun pq => (dual N).X pq.val.1 ⊗ Y.X pq.val.2
   have hF : ∀ j, Module.Flat A (U.obj (F j)) := by
     intro j
-    have := flat_dual_X N j.1.1
-    let _ : Module A (Y.X j.1.2) := (U.obj (Y.X j.1.2)).isModule
-    let _ : Module A ((dual N).X j.1.1) := (U.obj ((dual N).X j.1.1)).isModule
-    have : IsScalarTower A S (Y.X j.1.2) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-    have : IsScalarTower A S ((dual N).X j.1.1) :=
+    have := flat_dual_X N j.val.1
+    let _ : Module A (Y.X j.val.2) := (U.obj (Y.X j.val.2)).isModule
+    let _ : Module A ((dual N).X j.val.1) := (U.obj ((dual N).X j.val.1)).isModule
+    have : IsScalarTower A S (Y.X j.val.2) := IsScalarTower.of_algebraMap_smul fun _ _ => rfl
+    have : IsScalarTower A S ((dual N).X j.val.1) :=
       IsScalarTower.of_algebraMap_smul fun _ _ => rfl
-    have : Module.Flat A (Y.X j.1.2) := hY j.1.2
-    exact flat_tensorProduct' ((dual N).X j.1.1) (Y.X j.1.2)
+    have : Module.Flat A (Y.X j.val.2) := hY j.val.2
+    exact flat_tensorProduct' ((dual N).X j.val.1) (Y.X j.val.2)
   change Module.Flat A (U.obj (∐ F : ModuleCat.{u} S))
   have hds : Module.Flat A (U.obj (ModuleCat.of S (DirectSum _ fun j => (F j : Type u)))) :=
     (Module.Flat.directSum : Module.Flat A (DirectSum _ fun j => (U.obj (F j) : Type u)))

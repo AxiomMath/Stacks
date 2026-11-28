@@ -73,7 +73,7 @@ private theorem insertionPair_sum_eq_zero {r : ℕ} {M : Type*} [AddCommMonoid M
     exact Finset.mem_univ _
   · intro a _
     rfl
-set_option backward.isDefEq.respectTransparency false in
+
 private theorem coefficientKoszulDifferential_square {r : ℕ} (f : Fin r → A) (n : ℕ)
     (K : CochainComplex (ModuleCat.{v} A) ℤ) (t : ℤ) :
     coefficientKoszulDifferential f n K t ≫ coefficientKoszulDifferential f n K (t + 1) = 0 := by
@@ -173,7 +173,6 @@ private theorem tensor_mk_naturality {R : Type u} [CommRing R]
   intro x
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem comparisonTerm_naturality {r : ℕ} (f : Fin r → A) (p : Option ℤ) (n : ℕ)
     {K L : CochainComplex (ModuleCat.{v} A) ℤ} (g : K ⟶ L) (t : ℤ) :
     (AdicKoszul.moduleUniverseLift A).map (filteredMapTerm (r := r) p g t) ≫
@@ -251,7 +250,6 @@ private def gradedTermSection {r : ℕ} (p : ℤ) (hp : p ≤ 0)
           (by simp [hS, abs_of_nonpos hp])).hom.hom.comp (LinearMap.proj ⟨S, hS⟩)))
     else 0) ≫ termSection (some p) K t
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem gradedTermSection_component {r : ℕ} (p : ℤ) (hp : p ≤ 0)
     (K : CochainComplex (ModuleCat.{v} A) ℤ) (t : ℤ) (S : KoszulBasis r p.natAbs) :
     gradedTermSection p hp K t ≫ gradedComponentTerm p hp K S t =
@@ -301,7 +299,6 @@ private theorem gradedProjection_epi {r : ℕ} {f : Fin r → A} (h : FormulaLaw
           congrArg (fun a ↦ (gradedTermIso r p K t).hom ≫ a) hsec }
   exact this.epi
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem gradedComponentTerm_eq_zero {r : ℕ} (p : ℤ) (hp : p ≤ 0)
     (K : CochainComplex (ModuleCat.{v} A) ℤ) (t : ℤ) (S : KoszulBasis r p.natAbs)
     (x : filteredTerm (r := r) (some p) K t)
@@ -320,7 +317,6 @@ private theorem gradedComponentTerm_eq_zero {r : ℕ} (p : ℤ) (hp : p ≤ 0)
     ((termProjection (some p) K t).hom x S.val)
   exact hid.symm.trans (hz'.trans (map_zero _))
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem gradedProjection_kernel {r : ℕ} {f : Fin r → A} (h : FormulaLaws.{u, v} f)
     (p : ℤ) (hp : p ≤ 0) (n : ℕ) (K : CochainComplex (ModuleCat.{v} A) ℤ) (t : ℤ)
     (x : (h.stage (some p) n K).X t) (hx : (h.gradedProjection p hp n K).f t x = 0) :
@@ -388,8 +384,6 @@ private theorem graded_isIso {r : ℕ} {f : Fin r → A} (h : FormulaLaws.{u, v}
   ((cokernelIsCokernel (gradedShortComplex h p hp n K).f).nonempty_isColimit_iff_isIso_desc).mp
     ⟨(gradedShortComplex_shortExact h p hp n K).gIsCokernel⟩
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 private theorem quasiIso_middle {C : Type*} [Category* C] [Abelian C]
     {S₁ S₂ : ShortComplex (CochainComplex C ℤ)} (φ : S₁ ⟶ S₂)
     (hS₁ : S₁.ShortExact) (hS₂ : S₂.ShortExact) [QuasiIso φ.τ₁] [QuasiIso φ.τ₃] :
@@ -423,7 +417,6 @@ private theorem quasiIso_middle {C : Type*} [Category* C] [Abelian C]
     · exact inferInstanceAs (Mono (HomologicalComplex.homologyMap φ.τ₁ (i + 1)))
   exact isIso_of_mono_of_epi _
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem quasiIso_piMap {ι : Type} [Finite ι]
     {K L : ι → CochainComplex (ModuleCat.{v} A) ℤ} (g : ∀ i, K i ⟶ L i)
     [∀ i, QuasiIso (g i)] : QuasiIso (Limits.Pi.map g) := by
@@ -449,7 +442,6 @@ private theorem quasiIso_piMap {ι : Type} [Finite ι]
     infer_instance
   exact IsIso.of_isIso_comp_right (F.map (Limits.Pi.map g)) (piComparison F L)
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem coefficientKoszulGradedPiece_map_quasiIso (r : ℕ) (p : ℤ)
     {K L : CochainComplex (ModuleCat.{v} A) ℤ} (g : K ⟶ L) [QuasiIso g] :
     QuasiIso ((coefficientKoszulGradedPiece (A := A) r p).map g) :=
@@ -481,7 +473,6 @@ private theorem stageMap_quasiIso_of_pos {r : ℕ} {f : Fin r → A} (h : Formul
   have := (stage_isZero h p hp n K).isIso (stage_isZero h p hp n L) (h.stageMap (some p) n g)
   infer_instance
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem stageMap_quasiIso_neg {r : ℕ} {f : Fin r → A} (h : FormulaLaws.{u, v} f)
     (d n : ℕ) {K L : CochainComplex (ModuleCat.{v} A) ℤ}
     (g : K ⟶ L) [QuasiIso g] : QuasiIso (h.stageMap (some (-(d : ℤ))) n g) := by
@@ -595,22 +586,21 @@ private theorem exteriorPower_basis_coe_of_card {r j : ℕ} (S : Finset (Fin r))
 private theorem koszul_d_basis {r : ℕ} (f : Fin r → A) (j : ℕ)
     (S : KoszulBasis r (j + 1)) :
     Koszul.d (Koszul.seqDual f) j ((Pi.basisFun A (Fin r)).exteriorPower (j + 1) S) =
-      ∑ i : S.1, ((-1 : A) ^ (S.1.filter (· < i.1)).card * f i.1) •
+      ∑ i : S.val, ((-1 : A) ^ (S.val.filter (· < i.val)).card * f i.val) •
         (Pi.basisFun A (Fin r)).exteriorPower j
-          ⟨S.1.erase i.1, by
-            change (S.1.erase i.1).card = j
-            rw [Finset.card_erase_of_mem i.2, S.2]; omega⟩ := by
+          ⟨S.val.erase i.val, by
+            change (S.val.erase i.val).card = j
+            rw [Finset.card_erase_of_mem i.property, S.property]; omega⟩ := by
   apply Subtype.ext
-  erw [Koszul.d_apply_coe, exteriorPower_basis_coe_of_card S.1 S.2,
+  erw [Koszul.d_apply_coe, exteriorPower_basis_coe_of_card S.val S.property,
     contraction_orderedWedge]
   simp only [Koszul.seqDual_single, Submodule.coe_sum, Submodule.coe_smul]
-  rw [← Finset.sum_coe_sort S.1]
+  rw [← Finset.sum_coe_sort S.val]
   apply Finset.sum_congr rfl
   intro i _
   congr 1
-  exact (exteriorPower_basis_coe_of_card (S.1.erase i.1) _).symm
+  exact (exteriorPower_basis_coe_of_card (S.val.erase i.val) _).symm
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem koszulPowerTransition_basis {r : ℕ} (f : Fin r → A)
     (m n : ℕ) (hmn : n ≤ m) (S : Finset (Fin r)) :
     (AdicKoszul.koszulPowerTransition f m n hmn).f S.card
@@ -787,7 +777,6 @@ private theorem comparison_inclusion {r : ℕ} {f : Fin r → A}
   · rw [termProjection_proj_eq_zero q K t S hS, Functor.map_zero]
     simp
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensor_mk_smul {R : Type u} [CommRing R]
     (M N : ModuleCat.{u} R) (a : R) (e : N) :
     (a • 𝟙 M) ≫ ModuleCat.ofHom ((TensorProduct.mk R M N).flip e) =

@@ -297,7 +297,7 @@ private lemma isFirstOrderThickening_of_openCover {Z Y : Scheme.{u}} (g : Z ⟶ 
   have := hc
   refine ⟨hc, ?_⟩
   let V : (Σ i, (𝒱.X i).affineOpens) → Y.affineOpens := fun a =>
-    ⟨𝒱.f a.1 ''ᵁ a.2, a.2.2.image_of_isOpenImmersion (𝒱.f a.1)⟩
+    ⟨𝒱.f a.1 ''ᵁ a.2, a.2.property.image_of_isOpenImmersion (𝒱.f a.1)⟩
   have hV : ⨆ a, (V a : Y.Opens) = ⊤ := by
     apply top_unique
     intro y _
@@ -305,7 +305,7 @@ private lemma isFirstOrderThickening_of_openCover {Z Y : Scheme.{u}} (g : Z ⟶ 
     let U : (𝒱.X i).affineOpens :=
       ⟨(𝒱.X i).affineCover.f ((𝒱.X i).affineCover.idx x) |>.opensRange,
         isAffineOpen_opensRange _⟩
-    have hxU : x ∈ U.1 := (𝒱.X i).affineCover.covers x
+    have hxU : x ∈ U.val := (𝒱.X i).affineCover.covers x
     exact (TopologicalSpace.Opens.mem_iSup).mpr ⟨⟨i, U⟩, ⟨x, hxU, hx⟩⟩
   apply Scheme.IdealSheafData.ext_of_iSup_eq_top V hV
   rintro ⟨i, U⟩

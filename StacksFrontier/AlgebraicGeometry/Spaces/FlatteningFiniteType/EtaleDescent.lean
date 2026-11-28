@@ -66,14 +66,14 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_of_etaleCover
     {A A₂ X X₂ A' : AlgebraicSpaces B S hS} (f : X ⟶ A) (b : A' ⟶ A) (f₂ : X₂ ⟶ A₂)
     (b₂ : A' ⟶ A₂) (k : A₂ ⟶ A) [Mono k.hom] (u : X₂ ⟶ X) (hu : IsEtale B S hS u.hom)
     (hus : IsSurjective B S hS u.hom) (hf : f₂.hom ≫ k.hom = u.hom ≫ f.hom)
-    (hbk : b₂.hom ≫ k.hom = b.hom) (E : ClosedSubspaces B S hS A'.1)
+    (hbk : b₂.hom ≫ k.hom = b.hom) (E : ClosedSubspaces B S hS A'.obj)
     (hE : IsEffectiveCartierDivisor B S hS A' E)
-    (hflat : IsFlat B S hS (strictTransformSpaceToBlowUp B S hS f₂ b₂ E.1).hom)
+    (hflat : IsFlat B S hS (strictTransformSpaceToBlowUp B S hS f₂ b₂ E.val).hom)
     (hlfp : IsLocallyOfFinitePresentation B S hS
-      (strictTransformSpaceToBlowUp B S hS f₂ b₂ E.1).hom) :
-    IsFlat B S hS (strictTransformSpaceToBlowUp B S hS f b E.1).hom ∧
+      (strictTransformSpaceToBlowUp B S hS f₂ b₂ E.val).hom) :
+    IsFlat B S hS (strictTransformSpaceToBlowUp B S hS f b E.val).hom ∧
       IsLocallyOfFinitePresentation B S hS
-        (strictTransformSpaceToBlowUp B S hS f b E.1).hom := by
+        (strictTransformSpaceToBlowUp B S hS f b E.val).hom := by
   -- the comparison of the two ambient fibre products
   have hw : (pullback.fst f₂.hom b₂.hom ≫ u.hom) ≫ f.hom = pullback.snd f₂.hom b₂.hom ≫ b.hom := by
     rw [Category.assoc, ← hf, ← hbk, ← Category.assoc, pullback.condition, Category.assoc]
@@ -84,7 +84,7 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_of_etaleCover
     rw [Category.comp_id]
     exact ObjectProperty.hom_ext _ (pullback.lift_snd _ _ _)
   -- `can` is the base change of `u`
-  have hM : IsPullback b₂.hom (𝟙 A'.1) k.hom b.hom :=
+  have hM : IsPullback b₂.hom (𝟙 A'.obj) k.hom b.hom :=
     IsPullback.of_vert_isIso_mono ⟨by rw [hbk, Category.id_comp]⟩
   have hP2 := (IsPullback.of_hasPullback f₂.hom b₂.hom).paste_vert hM
   rw [Category.comp_id, hf] at hP2
@@ -95,8 +95,9 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_of_etaleCover
     rw [pullback.lift_snd]
     exact hP2.flip
   have hcanE : IsEtale B S hS can.hom :=
-    isEtale_of_isPullback_of_isAlgebraicSpace B S hS hsq (strictTransformPullback B S hS f₂ b₂).2
-      (strictTransformPullback B S hS f b).2 X₂.2 X.2 hu
+    isEtale_of_isPullback_of_isAlgebraicSpace B S hS hsq (strictTransformPullback B S hS f₂
+        b₂).property
+      (strictTransformPullback B S hS f b).property X₂.property X.property hu
   have hcanS : IsSurjective B S hS can.hom := by
     have hsq' : IsPullback (strictTransformPullbackToSource B S hS f₂ b₂) can u
         (strictTransformPullbackToSource B S hS f b) :=
@@ -104,20 +105,20 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_of_etaleCover
         (ObjectProperty.hom_ext _ (pullback.lift_fst _ _ hw).symm) hsq.flip
     exact isSurjective_of_isPullback B S hS hsq' hus
   -- the strict transform of `X₂` is the inverse image of that of `X`
-  have hT := exceptionalPreimageSet_eq_preimage_of_comp_eq B S hS f b E.1 f₂ b₂ E.1 (𝟙 A') can
+  have hT := exceptionalPreimageSet_eq_preimage_of_comp_eq B S hS f b E.val f₂ b₂ E.val (𝟙 A') can
     hcanB (by simp)
   have heq := strictTransformSubfunctor_eq_preimage_of_isEffectiveCartierDivisor B S hS f b E hE
-    f₂ b₂ E.1 can hcanE hT
-  set G := strictTransformSubfunctor B S hS f b E.1 with hG
+    f₂ b₂ E.val can hcanE hT
+  set G := strictTransformSubfunctor B S hS f b E.val with hG
   have hGcl : IsClosedSubspace B S hS G :=
     strictTransformSubfunctor_isClosedSubspace B S hS f b _
   have hGpcl : IsClosedSubspace B S hS (G.preimage can.hom) :=
-    isClosedSubspace_preimage B S hS can.hom G (strictTransformPullback B S hS f b).2
-      (strictTransformPullback B S hS f₂ b₂).2 hGcl
-  change IsFlat B S hS ((strictTransformSubfunctor B S hS f₂ b₂ E.1).ι ≫
+    isClosedSubspace_preimage B S hS can.hom G (strictTransformPullback B S hS f b).property
+      (strictTransformPullback B S hS f₂ b₂).property hGcl
+  change IsFlat B S hS ((strictTransformSubfunctor B S hS f₂ b₂ E.val).ι ≫
     (strictTransformPullbackToBlowUp B S hS f₂ b₂).hom) at hflat
   change IsLocallyOfFinitePresentation B S hS
-    ((strictTransformSubfunctor B S hS f₂ b₂ E.1).ι ≫
+    ((strictTransformSubfunctor B S hS f₂ b₂ E.val).ι ≫
       (strictTransformPullbackToBlowUp B S hS f₂ b₂).hom) at hlfp
   rw [heq] at hflat hlfp
   change IsFlat B S hS (G.ι ≫ (strictTransformPullbackToBlowUp B S hS f b).hom) ∧
@@ -133,7 +134,8 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_of_etaleCover
     rw [← h2', ← Category.assoc, ← Category.assoc, ← Subfunctor.fromPreimage_ι]
   have hr : IsEtale B S hS (G.fromPreimage can.hom) :=
     isEtale_of_isPullback_of_isAlgebraicSpace B S hS hsqG hGpcl.1 hGcl.1
-      (strictTransformPullback B S hS f₂ b₂).2 (strictTransformPullback B S hS f b).2 hcanE
+      (strictTransformPullback B S hS f₂ b₂).property (strictTransformPullback B S hS f
+          b).property hcanE
   have hrs : IsSurjective B S hS (G.fromPreimage can.hom) := by
     let Gs : AlgebraicSpaces B S hS := ⟨G.toFunctor, hGcl.1⟩
     let Gps : AlgebraicSpaces B S hS := ⟨(G.preimage can.hom).toFunctor, hGpcl.1⟩
@@ -147,7 +149,8 @@ theorem isFlat_and_isLocallyOfFinitePresentation_strictTransform_of_etaleCover
   rw [hcomp] at hflat hlfp
   exact ⟨isFlat_of_comp_of_isSurjective_of_isFlat B S hS hGpcl.1 hGcl.1 _ _ hrs
       (isFlat_of_isEtale B S hS hr) hflat,
-    isLocallyOfFinitePresentation_of_comp_of_isEtale_of_isSurjective hGpcl.1 hGcl.1 A'.2 hr hrs
+    isLocallyOfFinitePresentation_of_comp_of_isEtale_of_isSurjective hGpcl.1 hGcl.1
+        A'.property hr hrs
       hlfp⟩
 
 end AlgebraicGeometry.Space

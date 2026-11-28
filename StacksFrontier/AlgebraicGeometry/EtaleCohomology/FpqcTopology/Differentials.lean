@@ -197,7 +197,6 @@ private theorem universalRelativeDerivation_d_X_ne_zero (p : ℕ) [Fact p.Prime]
   intro hz
   refine hΩd ?_
   rw [← he.1 a, show (Scheme.Hom.universalRelativeDerivation b).d a = 0 from hz, map_zero]
-  rfl
 
 /-- The Frobenius endomorphism of the affine line `Spec 𝔽ₚ[u]` over `Spec 𝔽ₚ` kills the relative
 differential `du`, since it sends `u` to `u ^ p` and `d(u ^ p) = p u ^ (p - 1) du = 0`. -/

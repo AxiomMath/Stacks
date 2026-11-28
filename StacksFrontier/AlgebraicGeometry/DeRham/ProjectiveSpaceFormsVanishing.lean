@@ -68,7 +68,7 @@ theorem isZero_relativeDifferentialForms_of_lt {A : Type u} [CommRing A] (m : â„
   exact @exteriorPower.subsingleton_of_span_eq_top_of_card_lt
     (projStalk A (m + 1) x) _ _ _ (moduleStalkProjDifferentials A (m + 1) x)
     {j : Fin (m + 1 + 1) // j â‰  i} _
-    (fun j => chartDiffGerm A (m + 1) x i hxi j.1)
+    (fun j => chartDiffGerm A (m + 1) x i hxi j.val)
     (span_range_chartDiffGerm_eq_top A (m + 1) x i hxi hxi) p hcard
 
 end Stacks.AlgebraicGeometry.ProjectiveSpaceForms

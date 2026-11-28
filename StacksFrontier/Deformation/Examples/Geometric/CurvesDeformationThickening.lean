@@ -245,7 +245,7 @@ theorem exists_iso_schemeSpace_total
   have : IsAffine ((BigFppfOver.toScheme B integerBase hZ).obj (integerSiteObject B hZ hA)) :=
     inferInstanceAs (IsAffine (Spec (.of A)))
   have := hi.mono
-  have hrep : total.1.IsRepresentable :=
+  have hrep : total.obj.IsRepresentable :=
     Space.isRepresentable_of_isPullback_isFiniteOrderThickening B integerBase hZ
       (T₀ := integerSiteObject B hZ hk) (T := integerSiteObject B hZ hA)
       (curveFamilyOfScheme X B hZ hk hdim).total.property total.property arrow.baseMap hthick
@@ -253,8 +253,8 @@ theorem exists_iso_schemeSpace_total
       (AlgebraicSpaces.isPullback_hom B integerBase hZ arrow.cartesian) hi.isClosedImmersion
       ⟨Space.pointsMap_injective_of_mono B integerBase hZ _, hi.surjective_pointsMap⟩
       (inferInstanceAs (yoneda.obj _).IsRepresentable)
-  exact ⟨total.1.reprX,
-    ⟨(ObjectProperty.fullyFaithfulι _).preimageIso total.1.reprW.symm⟩⟩
+  exact ⟨total.obj.reprX,
+    ⟨(ObjectProperty.fullyFaithfulι _).preimageIso total.obj.reprW.symm⟩⟩
 
 /-- **Every deformation of `x₀` comes from a deformation of `X`**: every object of
 `𝓕_{Curves, k, x₀}` receives an isomorphism over `𝒞_Λ` from the image of a deformation of `X`,

@@ -349,7 +349,7 @@ private theorem range_diagonal_of_isIso_restrict
     {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens)
     (hIso : IsIso (f ∣_ U)) :
     (x : {y : ↑(pullback f f) // (pullback.fst f f ≫ f) y ∈ U}) →
-      x.1 ∈ Set.range (pullback.diagonal f) := by
+      x.val ∈ Set.range (pullback.diagonal f) := by
   classical
   let V : X.Opens := f ⁻¹ᵁ U
   let j : V.toScheme ⟶ X := V.ι
@@ -382,20 +382,20 @@ private theorem range_diagonal_of_isIso_restrict
         _ = (j ≫ pullback.diagonal f) ≫ pullback.snd f f := by
           rw [Category.assoc, pullback.diagonal_snd, Category.comp_id]
   intro x
-  have hbase₁ : f (pullback.fst f f x.1) ∈ U := by
-    change (pullback.fst f f ≫ f) x.1 ∈ U
-    exact x.2
-  have hbase₂ : f (pullback.snd f f x.1) ∈ U := by
-    have heq := congrArg (fun k : pullback f f ⟶ Y => k x.1) pullback.condition
-    change f (pullback.fst f f x.1) = f (pullback.snd f f x.1) at heq
+  have hbase₁ : f (pullback.fst f f x.val) ∈ U := by
+    change (pullback.fst f f ≫ f) x.val ∈ U
+    exact x.property
+  have hbase₂ : f (pullback.snd f f x.val) ∈ U := by
+    have heq := congrArg (fun k : pullback f f ⟶ Y => k x.val) pullback.condition
+    change f (pullback.fst f f x.val) = f (pullback.snd f f x.val) at heq
     rw [← heq]
     exact hbase₁
-  have hx₁ : pullback.fst f f x.1 ∈ Set.range j :=
-    ⟨⟨pullback.fst f f x.1, hbase₁⟩, rfl⟩
-  have hx₂ : pullback.snd f f x.1 ∈ Set.range j :=
-    ⟨⟨pullback.snd f f x.1, hbase₂⟩, rfl⟩
-  have hxmap : x.1 ∈ Set.range a := by
-    have haux : x.1 ∈ Set.range
+  have hx₁ : pullback.fst f f x.val ∈ Set.range j :=
+    ⟨⟨pullback.fst f f x.val, hbase₁⟩, rfl⟩
+  have hx₂ : pullback.snd f f x.val ∈ Set.range j :=
+    ⟨⟨pullback.snd f f x.val, hbase₂⟩, rfl⟩
+  have hxmap : x.val ∈ Set.range a := by
+    have haux : x.val ∈ Set.range
         (pullback.map g g f f j j k h₁ h₁) := by
       rw [Scheme.Pullback.range_map]
       exact ⟨hx₁, hx₂⟩
@@ -403,7 +403,7 @@ private theorem range_diagonal_of_isIso_restrict
   obtain ⟨t, ht⟩ := hxmap
   obtain ⟨v, hv⟩ := (pullback.diagonal g).surjective t
   refine ⟨j v, ?_⟩
-  have heq : (pullback.diagonal f) (j v) = x.1 := by
+  have heq : (pullback.diagonal f) (j v) = x.val := by
     calc
       (pullback.diagonal f) (j v) = (pullback.diagonal g ≫ a) v := by
         rw [hdiag]
@@ -411,7 +411,7 @@ private theorem range_diagonal_of_isIso_restrict
       _ = a t := by
         change a ((pullback.diagonal g) v) = a t
         rw [hv]
-      _ = x.1 := ht
+      _ = x.val := ht
   exact heq
 
 /-- An identification of the centre with the closed subscheme cut out by an ideal sheaf is an
@@ -465,7 +465,7 @@ private theorem isHCovering_center_and_modification
     · right
       let : IsIso (b ∣_ U) := hIso
       obtain ⟨y, hy⟩ := (b ∣_ U).surjective ⟨x, hx⟩
-      refine ⟨y.1, ?_⟩
+      refine ⟨y.val, ?_⟩
       have hval := congrArg Subtype.val hy
       simpa only [morphismRestrict_base_coe] using hval
   have : IsProper b := hb.proper
@@ -759,21 +759,22 @@ private theorem bigAffineH_isSheafFor_of_standardH
   choose e he using hα'
   let I := Set.range α
   let toRange : E₀.I₀ → I := fun k => ⟨α k, ⟨k, rfl⟩⟩
-  have hsurj : Function.Surjective toRange := fun i => ⟨i.2.choose, Subtype.ext i.2.choose_spec⟩
+  have hsurj : Function.Surjective toRange := fun i => ⟨i.property.choose,
+      Subtype.ext i.property.choose_spec⟩
   let G : PreZeroHypercover.{u + 1} (B.inclusion.obj T) :=
-    ⟨I, fun i => (Q.map B.inclusion).X i.1, fun i => (Q.map B.inclusion).f i.1⟩
+    ⟨I, fun i => (Q.map B.inclusion).X i.val, fun i => (Q.map B.inclusion).f i.val⟩
   have hGstandard : IsStandardHCovering G.f :=
     standardH_of_refinement_iso hstandard' toRange (fun k => e k)
       (fun k => by simpa [G, toRange] using he k) hsurj
   have hGh : IsHCovering G.X G.f := hGstandard.isHCovering
   let V : PreZeroHypercover.{u + 1} T :=
-    ⟨I, fun i => Q.X i.1, fun i => Q.f i.1⟩
+    ⟨I, fun i => Q.X i.val, fun i => Q.f i.val⟩
   have hVcover : B.IsCovering ⟨T, V⟩ :=
     ⟨hGh, (Cardinal.mk_le_of_injective Subtype.val_injective).trans hQ.2⟩
   let Vobj (i : I) : BigAffineH B S hS :=
-    { obj := Over.mk (Q.f i.1 ≫ X'.hom)
+    { obj := Over.mk (Q.f i.val ≫ X'.hom)
       property := hGstandard.2.1 i }
-  let vmap (i : I) : u.obj (Vobj i) ⟶ X' := Over.homMk (Q.f i.1)
+  let vmap (i : I) : u.obj (Vobj i) ⟶ X' := Over.homMk (Q.f i.val)
   let D : PreZeroHypercover X :=
     ⟨I, fun i => Vobj i, fun i => ObjectProperty.homMk (vmap i)⟩
   have hDcover : BigAffineH.IsCovering B S hS ⟨X, D⟩ := ⟨hVcover, hGstandard⟩
@@ -821,10 +822,10 @@ private theorem bigAffineH_isSheafFor_of_standardH
     exact he k
   have htautED : PreZeroHypercover.TautologicallyEquivalent E D := by
     refine ⟨⟨α', fun k => ⟨eover k, htri k⟩⟩, ?_⟩
-    refine ⟨(fun i => i.2.choose), ?_⟩
+    refine ⟨(fun i => i.property.choose), ?_⟩
     intro i
-    let k : E.I₀ := i.2.choose
-    have hk : α' k = i := Subtype.ext i.2.choose_spec
+    let k : E.I₀ := i.property.choose
+    have hk : α' k = i := Subtype.ext i.property.choose_spec
     let αiso := eqToIso (congrArg D.X hk)
     refine ⟨αiso.symm ≪≫ (eover k).symm, ?_⟩
     calc

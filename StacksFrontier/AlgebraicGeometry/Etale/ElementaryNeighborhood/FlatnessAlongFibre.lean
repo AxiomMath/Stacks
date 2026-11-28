@@ -567,7 +567,7 @@ theorem exists_elementaryEtaleNeighborhood_open_flat_along_fibre
       exact hmem y
     let : CompactSpace T := inferInstance
     obtain ⟨I, hI⟩ := (isCompact_univ : IsCompact (Set.univ : Set T)).elim_finite_subcover
-      (fun y : T => (O y : Set T)) (fun y => (O y).2)
+      (fun y : T => (O y : Set T)) (fun y => (O y).is_open')
       (by
         intro y hy
         exact Set.mem_iUnion.mpr ⟨y, hcover y⟩)
@@ -581,11 +581,11 @@ theorem exists_elementaryEtaleNeighborhood_open_flat_along_fibre
       apply hW
       apply List.mem_map.mpr
       exact ⟨y, Finset.mem_toList.mpr hy, rfl⟩
-    let φ : ∀ i : {y : T // y ∈ I}, W ⟶ E i.1 := fun i =>
-      Classical.choice (hW' i.1 i.2)
+    let φ : ∀ i : {y : T // y ∈ I}, W ⟶ E i.val := fun i =>
+      Classical.choice (hW' i.val i.property)
     let Vref : ∀ i : {y : T // y ∈ I},
         (pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)).Opens :=
-      fun i => (refinementPullbackMap f (φ i)) ⁻¹ᵁ V i.1
+      fun i => (refinementPullbackMap f (φ i)) ⁻¹ᵁ V i.val
     let Vunion : (pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)).Opens :=
       ⨆ i : {y : T // y ∈ I}, Vref i
     refine ⟨W.obj, W.property, ?_⟩
@@ -604,17 +604,17 @@ theorem exists_elementaryEtaleNeighborhood_open_flat_along_fibre
       rw [refinementPullbackMap_fiberToLocalPullback]
       exact hyO
     · intro z
-      obtain ⟨i, hzi⟩ := TopologicalSpace.Opens.mem_iSup.mp z.2
+      obtain ⟨i, hzi⟩ := TopologicalSpace.Opens.mem_iSup.mp z.property
       let Vi := Vref i
       let P := pullback f (W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase)
       let qW := W.obj.scheme.fromSpecStalk W.obj.point ≫ W.obj.toBase
       let j : Vunion.toScheme ⟶ P := Vunion.ι
       let ji : Vi.toScheme ⟶ P := Vi.ι
       let k : Vi.toScheme ⟶ Vunion.toScheme := P.homOfLE (le_iSup Vref i)
-      let wi : Vi.toScheme := ⟨z.1, hzi⟩
+      let wi : Vi.toScheme := ⟨z.val, hzi⟩
       have hkw : k wi = z := by
-        change (P.homOfLE (le_iSup Vref i)) ⟨z.1, hzi⟩ = z
-        exact Scheme.homOfLE_apply' (le_iSup Vref i) z.1 hzi
+        change (P.homOfLE (le_iSup Vref i)) ⟨z.val, hzi⟩ = z
+        exact Scheme.homOfLE_apply' (le_iSup Vref i) z.val hzi
       have : IsOpenImmersion k := by infer_instance
       have hkflat : AlgebraicGeometry.IsFlatAt k.toLRSHom.toShHom wi := by
         have hFlat : Flat k := inferInstance
@@ -635,9 +635,9 @@ theorem exists_elementaryEtaleNeighborhood_open_flat_along_fibre
       have hp : k ≫ pV = pi := by
         simp [pV, pi, ← Category.assoc, hki]
       have hNi : AlgebraicGeometry.IsFlatOver qi.toLRSHom.toShHom Ni := by
-        exact flatOnRefinementPreimage f F (φ i) (V i.1)
+        exact flatOnRefinementPreimage f F (φ i) (V i.val)
           (by
-            simpa [Vref, Vi] using hflat i.1)
+            simpa [Vref, Vi] using hflat i.val)
       have hpull : AlgebraicGeometry.IsFlatOverAt (k ≫ qV).toLRSHom.toShHom
           ((Scheme.Modules.pullback k).obj NV) wi :=
         (flatOverAt_iff_of_iso (k ≫ qV) (modulePullbackCompIso hp F).symm wi).mp

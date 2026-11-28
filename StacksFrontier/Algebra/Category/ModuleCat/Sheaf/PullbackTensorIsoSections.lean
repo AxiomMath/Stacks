@@ -45,7 +45,7 @@ universe w w' v u v' u'
 
 attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -90,7 +90,7 @@ theorem pullbackTensorIso_inv_val_app_toSheafify_unit
 /-- The sealed sheafification of a morphism of presheaves commutes with the units, on local
 sections. -/
 private theorem sheafification_map_app_toSheafify
-    {X : RingedTopos.{v, u, w}} [HasWeakSheafify X.J AddCommGrpCat.{w}]
+    {X : RingedSite.{u, v, w}} [HasWeakSheafify X.J AddCommGrpCat.{w}]
     [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}]
     {P Q : PresheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj}
     (g : P ⟶ Q) (U : X.Cᵒᵖ) (z : P.obj U) :
@@ -210,7 +210,7 @@ theorem tensorIsoOfNatIsoRight_pullbackTensorIso_inv_val_app_toSheafify
 
 section SameUniverse
 
-variable {X Y : RingedTopos.{v, u, w}}
+variable {X Y : RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -297,7 +297,7 @@ theorem tensorIsoOfNatIsoRight_trans_eqToIso_pullbackTensorIso_inv_val_app_toShe
 
 section SameUniverse
 
-variable {X Y : RingedTopos.{v, u, w}}
+variable {X Y : RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]

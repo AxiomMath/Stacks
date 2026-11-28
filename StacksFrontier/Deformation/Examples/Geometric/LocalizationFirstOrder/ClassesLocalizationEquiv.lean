@@ -141,7 +141,7 @@ private theorem exists_extension_of_cotangentMap
         kernelEquiv := e
         map_I := by
           intro i
-          have hi : (i : k) = 0 := i.2
+          have hi : (i : k) = 0 := i.property
           change (e (0 : N) : C) = algebraMap k C i
           simp [hi] }
   let : Algebra k X.B' := X.algebraA'B'

@@ -209,8 +209,8 @@ theorem _root_.AlgebraicGeometry.Space.QuasiCoherentDescent.pullbackComparison_h
     {S : Scheme.{u}} {hS : B.Contains S} {X Y Z X' Y' Z' : AlgebraicSpaces B S hS}
     (hX : X = X') (hY : Y = Y') (hZZ : Z = Z') {q : Z ⟶ Y} {f : Y ⟶ X} {k : Z ⟶ X}
     {q' : Z' ⟶ Y'} {f' : Y' ⟶ X'} {k' : Z' ⟶ X'} (hq : HEq q q') (hf : HEq f f') (hk : HEq k k')
-    (hqk : q ≫ f = k) (hqk' : q' ≫ f' = k') {N : Space.Modules.{u, u} B S hS X.1 X.2}
-    {N' : Space.Modules.{u, u} B S hS X'.1 X'.2} (hN : HEq N N') :
+    (hqk : q ≫ f = k) (hqk' : q' ≫ f' = k') {N : Space.Modules.{u, u} B S hS X.obj X.property}
+    {N' : Space.Modules.{u, u} B S hS X'.obj X'.property} (hN : HEq N N') :
     HEq (Space.QuasiCoherentDescent.pullbackComparison B S hS q f k hqk N).hom
       (Space.QuasiCoherentDescent.pullbackComparison B S hS q' f' k' hqk' N').hom := by
   subst hX hY hZZ
@@ -229,12 +229,12 @@ theorem modulesPseudofunctor_square_of_heq
     (hZZ : Z = Z') (q : Z ⟶ Y) (f : Y ⟶ X) (k : Z ⟶ X) (hk : q ≫ f = k)
     (hF : f.op.toLoc ≫ q.op.toLoc = k.op.toLoc) (q' : Z' ⟶ Y') (f' : Y' ⟶ X') (k' : Z' ⟶ X')
     (hk' : q' ≫ f' = k') (hq : HEq q q') (hf : HEq f f') (hkk : HEq k k')
-    (L : Space.Modules.{u, u} B integerBase (hZ B) X.1 X.2)
-    (L' : Space.Modules.{u, u} B integerBase (hZ B) X'.1 X'.2)
-    (hL : HEq L L') (MY : Space.Modules.{u, u} B integerBase (hZ B) Y.1 Y.2)
-    (MY' : Space.Modules.{u, u} B integerBase (hZ B) Y'.1 Y'.2) (hMY : HEq MY MY')
-    (MZ : Space.Modules.{u, u} B integerBase (hZ B) Z.1 Z.2)
-    (MZ' : Space.Modules.{u, u} B integerBase (hZ B) Z'.1 Z'.2)
+    (L : Space.Modules.{u, u} B integerBase (hZ B) X.obj X.property)
+    (L' : Space.Modules.{u, u} B integerBase (hZ B) X'.obj X'.property)
+    (hL : HEq L L') (MY : Space.Modules.{u, u} B integerBase (hZ B) Y.obj Y.property)
+    (MY' : Space.Modules.{u, u} B integerBase (hZ B) Y'.obj Y'.property) (hMY : HEq MY MY')
+    (MZ : Space.Modules.{u, u} B integerBase (hZ B) Z.obj Z.property)
+    (MZ' : Space.Modules.{u, u} B integerBase (hZ B) Z'.obj Z'.property)
     (hMZ : HEq MZ MZ') (σY : MY ⟶ (Space.modulePullback B integerBase (hZ B) f).obj L)
     (σY' : MY' ⟶ (Space.modulePullback B integerBase (hZ B) f').obj L') (hσY : HEq σY σY')
     (σZ : MZ ⟶ (Space.modulePullback B integerBase (hZ B) k).obj L)

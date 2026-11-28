@@ -138,7 +138,6 @@ universe u
 
 namespace Stacks.AlgebraicGeometry.TwistChart
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable {S : Scheme.{u}} (𝒜 : Stacks.AlgebraicGeometry.RelativeProjBridge.SheafGradedAlgebra S)
   (L : S.Modules) [Stacks.SheafOfModules.IsInvertible S.sheaf.obj S.ringCatSheaf.property L]
@@ -388,17 +387,18 @@ theorem chartProjIso_hom_toBase (U : S.AffineZariskiSite)
       (twist 𝒜 L).toGradedAlgebra.toBase U := by
   have hzero : Spec.map (CommRingCat.ofHom
           (RelativeProj.zeroHom _ _ (chartGradedHom 𝒜 L e))) ≫
-        Spec.map (𝒜.toGradedAlgebra.strZero U) ≫ U.2.fromSpec =
-      Spec.map ((twist 𝒜 L).toGradedAlgebra.strZero U) ≫ U.2.fromSpec :=
-    (Category.assoc _ _ _).symm.trans (congrArg (fun f => f ≫ U.2.fromSpec)
+        Spec.map (𝒜.toGradedAlgebra.strZero U) ≫ U.property.fromSpec =
+      Spec.map ((twist 𝒜 L).toGradedAlgebra.strZero U) ≫ U.property.fromSpec :=
+    (Category.assoc _ _ _).symm.trans (congrArg (fun f => f ≫ U.property.fromSpec)
       ((Spec.map_comp (𝒜.toGradedAlgebra.strZero U) _).symm.trans
         (congrArg Spec.map (strZero_comp_zeroHom_chartGradedHom 𝒜 L U e))))
   change (chartProjIso 𝒜 L U e).hom ≫ AlgebraicGeometry.Proj.toSpecZero
-        (𝒜.toGradedAlgebra.grading U) ≫ Spec.map (𝒜.toGradedAlgebra.strZero U) ≫ U.2.fromSpec =
+        (𝒜.toGradedAlgebra.grading U) ≫ Spec.map (𝒜.toGradedAlgebra.strZero
+            U) ≫ U.property.fromSpec =
       AlgebraicGeometry.Proj.toSpecZero ((twist 𝒜 L).toGradedAlgebra.grading U) ≫
-        Spec.map ((twist 𝒜 L).toGradedAlgebra.strZero U) ≫ U.2.fromSpec
+        Spec.map ((twist 𝒜 L).toGradedAlgebra.strZero U) ≫ U.property.fromSpec
   refine Eq.trans (Category.assoc _ _ _).symm (Eq.trans (congrArg
-    (fun f => f ≫ Spec.map (𝒜.toGradedAlgebra.strZero U) ≫ U.2.fromSpec)
+    (fun f => f ≫ Spec.map (𝒜.toGradedAlgebra.strZero U) ≫ U.property.fromSpec)
     (chartProjIso_hom_toSpecZero 𝒜 L U e)) ?_)
   exact (Category.assoc _ _ _).trans (congrArg (fun f => AlgebraicGeometry.Proj.toSpecZero
     ((twist 𝒜 L).toGradedAlgebra.grading U) ≫ f) hzero)

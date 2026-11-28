@@ -97,6 +97,10 @@ commutes with direct sums ([Stacks, Tag 03Q5]), and through the edge map the `j`
 * [Stacks Project, Tag 0A3P](https://stacks.math.columbia.edu/tag/0A3P)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Abelian CategoryTheory.Limits Opposite
@@ -203,7 +207,7 @@ theorem preservesColimitsOfShape_discrete_sheafSections_smallEtale {X : Scheme.{
   have : E.Additive := Functor.additive_of_preserves_binary_products _
   let : HasCoproducts.{u + 1}
       (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
-    fun _ => Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, 0} X _
+    ⟨fun _ => Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, 0} X _⟩
   let : HasColimitsOfShape (Finset (Discrete α))
       (Sheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}) :=
     Scheme.hasColimitsOfShape_sheaf_smallEtaleTopology.{u, 0} X _

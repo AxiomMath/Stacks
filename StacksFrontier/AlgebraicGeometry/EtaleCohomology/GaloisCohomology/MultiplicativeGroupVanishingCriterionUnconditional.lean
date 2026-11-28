@@ -147,7 +147,7 @@ theorem isZero_continuousGroupCohomology_units_of_fourTerm (hBr : ∀ y : Brauer
     (S₁ S₂ : ShortComplex (ContinuousGModule.{u, u} Gal(Ω/K)))
     (hS₁ : S₁.ShortExact) (hS₂ : S₂.ShortExact)
     (hmid : S₁.X₂ ≅ unitsContinuousGModule K Ω) (e : S₁.X₃ ≅ S₂.X₁)
-    (hrat : Module ℚ S₂.X₂.1.1.V)
+    (hrat : Module ℚ S₂.X₂.obj.obj.V)
     (h03R8₂sub : ∀ q : ℕ, 2 ≤ q →
       IsZero (continuousGroupCohomology.{u, u} Gal(Ω/K) q S₁.X₁))
     (h03R8₂quot : ∀ q : ℕ, 2 ≤ q →

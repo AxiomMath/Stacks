@@ -162,13 +162,13 @@ theorem completionSheaf_yoneda_hom_ext_of_isLocallyNoetherian {V : BigFppfOver B
     Scheme.exists_factor_isLocallyNoetherian_of_range_subset
       ((BigFppfOver.toScheme B S hS).map x) hWs hrange w
   let Ow : (BigFppfOver.toScheme B S hS).obj W.unop → BigFppfOver B S hS := fun w =>
-    BigFppfOver.mk B S hS (B.contains_of_mono (O w).ι W.unop.left.2)
+    BigFppfOver.mk B S hS (B.contains_of_mono (O w).ι W.unop.left.property)
       ((O w).ι ≫ B.inclusion.map W.unop.hom)
   let k : ∀ w, Ow w ⟶ W.unop := fun w =>
     Over.homMk (ObjectProperty.homMk (O w).ι) (by apply ObjectProperty.hom_ext; rfl)
   let Nw : (BigFppfOver.toScheme B S hS).obj W.unop → BigFppfOver B S hS := fun w =>
     have := hmono w
-    BigFppfOver.mk B S hS (B.contains_of_mono (n w) V.left.2) (n w ≫ B.inclusion.map V.hom)
+    BigFppfOver.mk B S hS (B.contains_of_mono (n w) V.left.property) (n w ≫ B.inclusion.map V.hom)
   let nw : ∀ w, Nw w ⟶ V := fun w =>
     Over.homMk (ObjectProperty.homMk (n w)) (by apply ObjectProperty.hom_ext; rfl)
   have hxw : ∀ w, (O w).ι ≫ (BigFppfOver.toScheme B S hS).map x ≫ B.inclusion.map V.hom =

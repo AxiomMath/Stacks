@@ -276,7 +276,7 @@ theorem _root_.AlgebraicGeometry.Space.range_pointsMapULift_completionSubfunctor
   · rintro ⟨p, rfl⟩
     induction p using Quot.ind with
     | _ p =>
-      have hmem := p.value.2
+      have hmem := p.value.property
         ({ carrier := p.carrier
            contained := p.contained
            toBase := p.toBase
@@ -286,8 +286,8 @@ theorem _root_.AlgebraicGeometry.Space.range_pointsMapULift_completionSubfunctor
             (yoneda.obj (p.siteObject B S hS
               (Space.completionSubfunctorULift B S hS X T).toFunctor)))
       have hval : X.map (𝟙 (p.siteObject B S hS
-            (Space.completionSubfunctorULift B S hS X T).toFunctor)).op p.value.1 =
-          p.value.1 := by
+            (Space.completionSubfunctorULift B S hS X T).toFunctor)).op p.value.val =
+          p.value.val := by
         simp
       exact Set.mem_of_eq_of_mem (congrArg (fun v => (⟨p.carrier, p.contained, p.toBase, v⟩ :
         Space.FieldValuedPointULift.{u + 1} B S hS X).class B S hS X) hval.symm) hmem
@@ -338,7 +338,7 @@ theorem isCompact_compl_preimage_of_isQuasiCompactULift {Z W : FppfSheaf B S hS}
     (IsPullback.of_hasPullback gs ιs).map
       (sheafToPresheaf (BigFppfOver.topology B S hS) (Type (u + 1)))
   have hPsheaf : Presheaf.IsSheaf (BigFppfOver.topology B S hS) (pullback g ι) :=
-    (Presheaf.isSheaf_of_iso_iff hsq.isoPullback).mp (pullback gs ιs).2
+    (Presheaf.isSheaf_of_iso_iff hsq.isoPullback).mp (pullback gs ιs).property
   obtain ⟨U, a, hUc, hs, he⟩ := hqc Z.obj hZ hZqc g
   have hPalg : Space.IsAlgebraicSpaceULift.{u + 1} B S hS (pullback g ι) :=
     Space.isAlgebraicSpaceULift_of_relative_surjective_etale B S hS hPsheaf

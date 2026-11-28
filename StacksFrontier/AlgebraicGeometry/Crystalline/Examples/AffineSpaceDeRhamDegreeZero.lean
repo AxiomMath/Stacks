@@ -305,11 +305,11 @@ public def kerCompletedDifferentialZeroEquiv :
   · refine LinearMap.ext fun xi ↦ ?_
     refine Subtype.ext ?_
     change T.completedFormsZeroEquiv.symm
-      (algebraMap T.A T.D (T.monomialCoeff 0 (T.completedFormsZeroEquiv xi.1))) = xi.1
+      (algebraMap T.A T.D (T.monomialCoeff 0 (T.completedFormsZeroEquiv xi.val))) = xi.val
     refine T.completedFormsZeroEquiv.injective ?_
     rw [LinearEquiv.apply_symm_apply]
     exact (T.eq_algebraMap_of_pderiv_eq_zero
-      (T.pderiv_completedFormsZeroEquiv_eq_zero (LinearMap.mem_ker.mp xi.2))).symm
+      (T.pderiv_completedFormsZeroEquiv_eq_zero (LinearMap.mem_ker.mp xi.property))).symm
 
 end AffineSpaceCrystallineSetup
 

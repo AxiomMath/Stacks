@@ -88,7 +88,7 @@ definition one whose image under `g` lies in `V`. -/
 theorem range_restrictι_comp_subset :
     Set.range (X.restrictι (g.hom ⁻¹ᵁ V) ≫ g).hom.base ⊆ (V : Set Y.scheme) := by
   rintro _ ⟨x, rfl⟩
-  exact x.2
+  exact x.property
 
 /-- **The restriction of a morphism of divided power schemes to the preimage of an open of the
 target**, the factorization of `X|_{g⁻¹V} ⟶ X ⟶ Y` through `Y|_V` given by
@@ -109,11 +109,11 @@ theorem range_subset_preimage_of_restrictι_comp {a : Z ⟶ Y.restrict V} {b : Z
     (h : a ≫ Y.restrictι V = b ≫ g) :
     Set.range b.hom.base ⊆ ((g.hom ⁻¹ᵁ V : X.scheme.Opens) : Set X.scheme) := by
   rintro _ ⟨z, rfl⟩
-  have hz : g.hom.base (b.hom.base z) = (a.hom.base z).1 :=
+  have hz : g.hom.base (b.hom.base z) = (a.hom.base z).val :=
     congrArg (fun k : Z ⟶ Y ↦ k.hom.base z) h.symm
   change g.hom.base (b.hom.base z) ∈ V
   rw [hz]
-  exact (a.hom.base z).2
+  exact (a.hom.base z).property
 
 /-- **Restriction to an open is a fibre square of divided power schemes**: the restriction of `X`
 to the preimage of an open `V` of `Y` is the fibre product of `g : X ⟶ Y` with `Y|_V ⟶ Y`.

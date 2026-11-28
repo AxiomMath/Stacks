@@ -41,6 +41,13 @@ the chart `X₀ ≅ h_{T₀}` of the affine stage); so `C` descends to a stage (
 * [Stacks Project, Tag 0BC7](https://stacks.math.columbia.edu/tag/0BC7)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -64,12 +71,12 @@ variable {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (A : LimitSituation B S hS 
 /-- **The rings of global functions of the stages above the chosen one**, shrunk to the universe
 of the site, as a functor on the stages. -/
 def stagesGlobalFunctions : A.Stages ⥤ CommRingCat.{u} where
-  obj i := CommRingCat.of (Shrink.{u} (globalFunctions' B S hS (A.stage i.1).1))
+  obj i := CommRingCat.of (Shrink.{u} (globalFunctions' B S hS (A.stage i.val).obj))
   map {i j} h := CommRingCat.ofHom ((Shrink.ringEquiv _).symm.toRingHom.comp
     ((globalFunctionsMap B S hS (A.transition (leOfHom h))).comp (Shrink.ringEquiv _).toRingHom))
   map_id i := by
     refine CommRingCat.hom_ext (RingHom.ext fun x => ?_)
-    change (Shrink.ringEquiv _).symm (globalFunctionsMap B S hS (A.transition (le_refl i.1))
+    change (Shrink.ringEquiv _).symm (globalFunctionsMap B S hS (A.transition (le_refl i.val))
       (Shrink.ringEquiv _ x)) = x
     rw [transition_self, globalFunctionsMap_id, RingHom.id_apply, RingEquiv.symm_apply_apply]
   map_comp {i j k} h h' := by
@@ -141,13 +148,14 @@ theorem exists_isPerfect_derivedPullback_iso_of_isAffineSpace
     { pt := CommRingCat.of A
       ι :=
         { app := fun i => CommRingCat.ofHom (σ.symm.toRingHom.comp
-            ((globalFunctionsMap B S hS (L.projection hX i.1)).comp (Shrink.ringEquiv _).toRingHom))
+            ((globalFunctionsMap B S hS (L.projection hX i.val)).comp
+                (Shrink.ringEquiv _).toRingHom))
           naturality := fun i j h => by
             refine CommRingCat.hom_ext (RingHom.ext fun x => ?_)
-            change σ.symm (globalFunctionsMap B S hS (L.projection hX j.1)
+            change σ.symm (globalFunctionsMap B S hS (L.projection hX j.val)
               (Shrink.ringEquiv _ ((Shrink.ringEquiv _).symm (globalFunctionsMap B S hS
                 (L.transition (leOfHom h)) (Shrink.ringEquiv _ x))))) =
-              σ.symm (globalFunctionsMap B S hS (L.projection hX i.1) (Shrink.ringEquiv _ x))
+              σ.symm (globalFunctionsMap B S hS (L.projection hX i.val) (Shrink.ringEquiv _ x))
             rw [RingEquiv.apply_symm_apply, ← RingHom.comp_apply, ← globalFunctionsMap_comp,
               L.projection_comp_transition hX (leOfHom h)] } }
   have hc' : Stacks.IsStagesColimit (G := fun i => R.obj i) (T := c.pt)
@@ -176,18 +184,18 @@ theorem exists_isPerfect_derivedPullback_iso_of_isAffineSpace
     intro n hn
     by_contra hz
     exact (not_lt.2 (hb' hz)) hn
-  let ψs : ∀ i : L.Stages, R.obj i →+* (SpacesEtale.structurePresheaf B S hS (L.stage i.1)).obj
-      (op (SpacesEtale.idObj B S hS (L.stage i.1))) := fun i =>
-    (Shrink.ringEquiv (globalFunctions' B S hS (L.stage i.1).1)).toRingHom
-  let gs : ∀ i : L.Stages, (⟨D.limitCone.pt, hX⟩ : AlgebraicSpaces B S hS) ⟶ L.stage i.1 :=
-    fun i => L.projection hX i.1
+  let ψs : ∀ i : L.Stages, R.obj i →+* (SpacesEtale.structurePresheaf B S hS (L.stage i.val)).obj
+      (op (SpacesEtale.idObj B S hS (L.stage i.val))) := fun i =>
+    (Shrink.ringEquiv (globalFunctions' B S hS (L.stage i.val).obj)).toRingHom
+  let gs : ∀ i : L.Stages, (⟨D.limitCone.pt, hX⟩ : AlgebraicSpaces B S hS) ⟶ L.stage i.val :=
+    fun i => L.projection hX i.val
   have hψ : ∀ (i : L.Stages) (x : R.obj i), globalFunctionsMap B S hS (gs i) (ψs i x) =
       ψ₀ (c.ι.app i x) := fun i x => by
     change _ = σ (σ.symm _)
     exact (σ.apply_symm_apply _).symm
   obtain ⟨i, Eᵢ, hEᵢ, eᵢ⟩ := exists_isPerfect_derivedPullback_iso_of_pointTensor B S hS R c hc
-    (X := ⟨D.limitCone.pt, hX⟩) ψ₀ (fun i => L.stage i.1) gs ψs hψ E C a b hCa hCb hfin hproj eE
-  exact ⟨i.1, i.2, Eᵢ, hEᵢ, eᵢ⟩
+    (X := ⟨D.limitCone.pt, hX⟩) ψ₀ (fun i => L.stage i.val) gs ψs hψ E C a b hCa hCb hfin hproj eE
+  exact ⟨i.val, i.property, Eᵢ, hEᵢ, eᵢ⟩
 
 end DescentSituation
 

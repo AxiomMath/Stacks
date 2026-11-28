@@ -118,7 +118,7 @@ theorem away_mem_of_ratios (E : X.Modules) [E.IsQuasicoherent] {U : X.Opens}
     (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent E)
   have key : ∀ (n : ℕ), ∀ y ∈ SymPow.symmetricPower n Γ(X, U) Γ(E, U),
       ∀ (x : (alg E).sectionRing U) (hx : x ∈ (alg E).grading U (n • 1)), e x = y →
-        φ (Away.mk ((alg E).grading U) a.2 n x hx) ∈ T := by
+        φ (Away.mk ((alg E).grading U) a.property n x hx) ∈ T := by
     intro n
     induction n with
     | zero =>
@@ -132,7 +132,7 @@ theorem away_mem_of_ratios (E : X.Modules) [E.IsQuasicoherent] {U : X.Opens}
         rw [← Stacks.SymTwistChart.symSectionRingEquiv_symm_algebraMap E
           (Stacks.SymGraded.isQuasicoherentPieces_of_isQuasicoherent E) hU r]
         exact (e.symm_apply_apply x).symm.trans (congrArg e.symm hxy)
-      have : Away.mk ((alg E).grading U) a.2 0 x hx = awayAlgHom E a r := by
+      have : Away.mk ((alg E).grading U) a.property 0 x hx = awayAlgHom E a r := by
         apply HomogeneousLocalization.val_injective
         rw [Away.val_mk, val_awayAlgHom, hx']
         congr 1
@@ -146,7 +146,7 @@ theorem away_mem_of_ratios (E : X.Modules) [E.IsQuasicoherent] {U : X.Opens}
       rw [hsucc] at hy
       refine Submodule.mul_induction_on' (C := fun y _ => ∀ (x : (alg E).sectionRing U)
         (hx : x ∈ (alg E).grading U ((n + 1) • 1)), e x = y →
-          φ (Away.mk ((alg E).grading U) a.2 (n + 1) x hx) ∈ T) ?_ ?_ hy
+          φ (Away.mk ((alg E).grading U) a.property (n + 1) x hx) ∈ T) ?_ ?_ hy
       · intro y₁ hy₁ z hz x hx hxy
         obtain ⟨h, rfl⟩ := hz
         have hy₁' : e.symm y₁ ∈ (alg E).grading U (n • 1) := by
@@ -156,8 +156,8 @@ theorem away_mem_of_ratios (E : X.Modules) [E.IsQuasicoherent] {U : X.Opens}
           rwa [RingEquiv.apply_symm_apply]
         have hx' : x = e.symm y₁ * deg1 E hU h :=
           (e.symm_apply_apply x).symm.trans ((congrArg e.symm hxy).trans (map_mul e.symm _ _))
-        have : Away.mk ((alg E).grading U) a.2 (n + 1) x hx =
-            Away.mk ((alg E).grading U) a.2 n (e.symm y₁) hy₁' * ratioOf E hU a h := by
+        have : Away.mk ((alg E).grading U) a.property (n + 1) x hx =
+            Away.mk ((alg E).grading U) a.property n (e.symm y₁) hy₁' * ratioOf E hU a h := by
           apply HomogeneousLocalization.val_injective
           rw [HomogeneousLocalization.val_mul, Away.val_mk, Away.val_mk, ratioOf, ratio,
             Away.val_mk, Localization.mk_mul, hx']
@@ -177,15 +177,15 @@ theorem away_mem_of_ratios (E : X.Modules) [E.IsQuasicoherent] {U : X.Opens}
           exact hw
         have hx' : x = e.symm y₁ + e.symm y₂ :=
           (e.symm_apply_apply x).symm.trans ((congrArg e.symm hxy).trans (map_add e.symm _ _))
-        have : Away.mk ((alg E).grading U) a.2 (n + 1) x hx =
-            Away.mk ((alg E).grading U) a.2 (n + 1) (e.symm y₁) (hm y₁ hy₁) +
-              Away.mk ((alg E).grading U) a.2 (n + 1) (e.symm y₂) (hm y₂ hy₂) := by
+        have : Away.mk ((alg E).grading U) a.property (n + 1) x hx =
+            Away.mk ((alg E).grading U) a.property (n + 1) (e.symm y₁) (hm y₁ hy₁) +
+              Away.mk ((alg E).grading U) a.property (n + 1) (e.symm y₂) (hm y₂ hy₂) := by
           apply HomogeneousLocalization.val_injective
           rw [HomogeneousLocalization.val_add, Away.val_mk, Away.val_mk, Away.val_mk,
             Localization.add_mk_self, hx']
         rw [this, map_add]
         exact T.add_mem (ih₁ _ _ (e.apply_symm_apply y₁)) (ih₂ _ _ (e.apply_symm_apply y₂))
-  obtain ⟨n, x, hx, rfl⟩ := Away.mk_surjective ((alg E).grading U) a.2 z
+  obtain ⟨n, x, hx, rfl⟩ := Away.mk_surjective ((alg E).grading U) a.property z
   refine key n (e x) ?_ x hx rfl
   refine (Stacks.SymGraded.AffinePieces.mem_symmetricPower_symSectionRingEquiv E hU _ n x).mpr ?_
   simpa only [smul_eq_mul, mul_one] using hx
@@ -342,7 +342,7 @@ attribute [local instance] Stacks.SheafOfModules.monoidalCategoryPresheafOfModul
 `AlgebraicGeometry.Proj.awayι_preimage_basicOpen`. -/
 theorem ratio_eq_isLocalizationElem (E : X.Modules) [E.IsQuasicoherent] {U : X.Opens}
     (a x : (alg E).grading U 1) :
-    ratio E a x = Away.isLocalizationElem a.2 x.2 := by
+    ratio E a x = Away.isLocalizationElem a.property x.property := by
   apply HomogeneousLocalization.val_injective
   simp only [ratio, Away.val_mk, pow_one]
 
@@ -354,9 +354,9 @@ theorem mem_range_chartι_of_unit (E : X.Modules) [E.IsQuasicoherent] {U : X.Ope
     (hq : q ∈ (Spec _).basicOpen ((Scheme.ΓSpecIso _).inv (ratio E a x))) :
     chartι E hU a q ∈ Set.range (chartι E hU x) := by
   rw [basicOpen_eq_of_affine, ratio_eq_isLocalizationElem,
-    ← Proj.awayι_preimage_basicOpen _ a.2 Nat.one_pos x.2 Nat.one_pos] at hq
-  obtain ⟨q', hq'⟩ : Proj.awayι _ (a : (alg E).sectionRing U) a.2 Nat.one_pos q ∈
-      (Proj.awayι _ (x : (alg E).sectionRing U) x.2 Nat.one_pos).opensRange := by
+    ← Proj.awayι_preimage_basicOpen _ a.property Nat.one_pos x.property Nat.one_pos] at hq
+  obtain ⟨q', hq'⟩ : Proj.awayι _ (a : (alg E).sectionRing U) a.property Nat.one_pos q ∈
+      (Proj.awayι _ (x : (alg E).sectionRing U) x.property Nat.one_pos).opensRange := by
     rw [Proj.opensRange_awayι]
     exact hq
   refine ⟨q', ?_⟩

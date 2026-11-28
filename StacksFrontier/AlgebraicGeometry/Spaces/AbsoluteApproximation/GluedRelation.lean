@@ -217,7 +217,7 @@ lemma exists_gluePairInr_of_forall_mem {T : Scheme.{u}} (r : T ⟶ Scheme.gluePa
   refine ⟨IsOpenImmersion.lift (Scheme.gluePairInr ι d) (U.ι ≫ r) ?_,
     IsOpenImmersion.lift_fac _ _ _⟩
   rintro _ ⟨u, rfl⟩
-  have hu : r u.1 ∈ gluedRelationProj ι d p hp ⁻¹ᵁ ι.opensRange := hU u.2
+  have hu : r u.val ∈ gluedRelationProj ι d p hp ⁻¹ᵁ ι.opensRange := hU u.property
   rw [preimage_opensRange_gluedRelationProj] at hu
   exact hu
 
@@ -236,7 +236,7 @@ lemma exists_gluePairInl_of_not_mem {T : Scheme.{u}} (r : T ⟶ Scheme.gluePair 
       exact ⟨q, hq⟩
   · exact ⟨IsOpenImmersion.lift (Scheme.gluePairInl ι d) (_ ≫ r) (by
       rintro _ ⟨u, rfl⟩
-      exact u.2), IsOpenImmersion.lift_fac _ _ _⟩
+      exact u.property), IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- A point of the diagonal piece `V` of the glued relation projects to itself. -/
 private lemma comp_gluedRelationProj_of_comp_gluePairInl {T U : Scheme.{u}} {v : U ⟶ V}

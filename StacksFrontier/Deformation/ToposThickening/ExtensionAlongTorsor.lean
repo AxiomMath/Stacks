@@ -281,8 +281,8 @@ theorem exists_factor_extensionKernelIn (hS : S.ShortExact) (d : ExtensionAlong 
 /-- The quotient of `F` by the subobject cut out by `d` is the cokernel of `ker d ⟶ S.X₂ ⟶ F`. -/
 noncomputable def cokernelIsoExtensionKernelIn (d : ExtensionAlong S c) :
     cokernel ((kernelSubobject d.val).arrow ≫ j) ≅ cokernel (extensionKernelIn j d).arrow :=
-  (cokernelEpiComp (Subobject.underlyingIso ((kernelSubobject d.val).arrow ≫ j)).hom
-    ((kernelSubobject d.val).arrow ≫ j)).symm ≪≫
+  (cokernelEpiComp ((kernelSubobject d.val).arrow ≫ j)
+    (Subobject.underlyingIso ((kernelSubobject d.val).arrow ≫ j)).hom).symm ≪≫
     cokernelIsoOfEq (Subobject.underlyingIso_hom_comp_eq_mk _)
 
 /-- The inclusion `M ⟶ F/K'` of the target of `c` into the quotient by a subobject `K'` of `F`

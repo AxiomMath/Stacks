@@ -296,13 +296,16 @@ def representedAffineEdge :
         (representedSpaceMap_comp B S hS g₂ g))) ≫
     (representedAffineToposPullbackIso B S hS (g₂ ≫ g)).hom
 
+omit [IsAffine ((BigFppfOver.toScheme B S hS).obj U')] in
 /-- The comparison `representedAffineEdge` along `g₂ ≫ g` is an isomorphism. -/
-instance isIso_representedAffineEdge : IsIso (representedAffineEdge B S hS g g₂) :=
+theorem isIso_representedAffineEdge : IsIso (representedAffineEdge B S hS g g₂) :=
   @IsIso.comp_isIso _ _ _ _ _ _ _
     (Functor.isoWhiskerLeft (representedAffineToposAssociated B S hS U)
       (eqToIso (congrArg (smallEtaleModulePullbackFamily B S hS _ _)
         (representedSpaceMap_comp B S hS g₂ g)))).isIso_hom
     (representedAffineToposPullbackIso B S hS (g₂ ≫ g)).isIso_hom
+
+attribute [local instance] AlgebraicGeometry.Space.isIso_representedAffineEdge
 
 /-- The path through `U'` and the single edge differ by a scalar. -/
 theorem exists_representedAffinePathLeft_eq_edge :
@@ -399,12 +402,9 @@ theorem representedAffinePathLeft_eq_edge :
 
 end Triangle
 
+attribute [local instance] AlgebraicGeometry.Space.isIso_representedAffineEdge
+
 section DerivedTriangle
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 10000] HasDerivedCategory.standard
 

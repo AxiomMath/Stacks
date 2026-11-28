@@ -185,7 +185,7 @@ private theorem mem_of_mem_range_of_rationalPoint {s : Spec (.of k) ⟶ X} {V : 
   obtain ⟨t, rfl⟩ := hx
   obtain ⟨t₀, ht₀⟩ := hv₀
   rw [Subsingleton.elim t t₀, ht₀]
-  exact v₀.2
+  exact v₀.property
 
 /-- A point of `pr⁻¹(V)` outside every `D(pr^♯ ψ_m)` lies over the common zero set of the `ψ_m`. -/
 private theorem fieldBaseChangeProj_mem_range_of_forall_not_mem_basicOpen {s : Spec (.of k) ⟶ X}
@@ -219,7 +219,7 @@ private theorem irreducibleSpace_preimage_fieldBaseChangeProj [QuasiCompact f]
   have hy₀U : y₀ ∈ fieldBaseChangeProj (Over.mk f) kbar ⁻¹ᵁ V := by
     change (pullback.fst f (specAlgebraMap k kbar)).base y₀ ∈ V
     rw [hy₀]
-    exact v₀.2
+    exact v₀.property
   exact Subtype.irreducibleSpace ((IrreducibleSpace.isIrreducible_univ _).2.subset_irreducible
     ⟨y₀, hy₀U⟩ (fieldBaseChangeProj (Over.mk f) kbar ⁻¹ᵁ V).isOpen subset_rfl (Set.subset_univ _))
 

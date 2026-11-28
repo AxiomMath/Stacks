@@ -341,7 +341,7 @@ abbrev closedSub (t : UniversalFirstOrderThickening B S hS h) :
 /-- The smaller space of a universal first-order thickening, as an algebraic space: a closed
 subspace of an algebraic space is one. -/
 abbrev subSpace (t : UniversalFirstOrderThickening B S hS h) : AlgebraicSpaces B S hS :=
-  ⟨t.sub.toFunctor, t.closedSub.2.1⟩
+  ⟨t.sub.toFunctor, t.closedSub.property.1⟩
 
 /-- The identification of `Z` with the smaller space of a universal first-order thickening,
 read as a morphism of algebraic spaces. -/

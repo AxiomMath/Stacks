@@ -117,7 +117,7 @@ def liftedAssociatedMap
     liftedFibredCategory X ⥤ᵇ liftedFibredCategory Y :=
   BasedFunctor.comp
     (BasedFunctor.comp (liftedFibredCategoryDown X)
-      (associatedMap C S hS a.hom).1.hom)
+      (associatedMap C S hS a.hom).val.hom)
     ⟨ULiftHom.up, rfl⟩
 
 /-- The projection of the enlarged object space to the quotient stack. -/
@@ -257,8 +257,8 @@ private theorem pointwise_hom_ext
     (G : GroupoidInAlgebraicSpaces C S hS B)
     {x y : pointwiseCategory G} (f g : x ⟶ y)
     (hb : f.base = g.base)
-    (hr : (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op x.base) _ _ f.fiber).1 =
-      (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op x.base) _ _ g.fiber).1) :
+    (hr : (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op x.base) _ _ f.fiber).val =
+      (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op x.base) _ _ g.fiber).val) :
     f = g := by
   cases f with | mk fb ff =>
     cases g with | mk gb gf =>
@@ -286,7 +286,7 @@ private theorem pointwiseArrow_value
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS) (r : G.arrows.obj.obj (Opposite.op T)) :
     (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _
-      (pointwiseArrow G T r).fiber).1 = r :=
+      (pointwiseArrow G T r).fiber).val = r :=
   (quotientStackTwoArrow_app G ⟨T, Discrete.mk r⟩).choose_spec.2.1
 
 private theorem pointwiseArrow_image
@@ -300,10 +300,10 @@ private theorem pointwise_arrow_endpoints
     (G : GroupoidInAlgebraicSpaces C S hS B)
     (T : BigFppfOver C S hS) (x y : G.objects.obj.obj (Opposite.op T))
     (f : (⟨T, x⟩ : pointwiseCategory G) ⟶ ⟨T, y⟩) (hf : f.base = 𝟙 T) :
-    let r := (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ f.fiber).1
+    let r := (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ f.fiber).val
     G.source.hom.app (Opposite.op T) r = x ∧
       G.target.hom.app (Opposite.op T) r = y := by
-  have h := (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ f.fiber).2
+  have h := (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ f.fiber).property
   refine ⟨h.1, ?_⟩
   exact h.2.trans (by change G.objects.obj.map f.base.op y = y; simp [hf])
 
@@ -358,8 +358,8 @@ private theorem pointwise_map_heq_of_value
     (f : (⟨T, x⟩ : pointwiseCategory G) ⟶ ⟨T, y⟩)
     (g : (⟨T, x'⟩ : pointwiseCategory G) ⟶ ⟨T, y'⟩)
     (hb : f.base = g.base)
-    (hr : (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ f.fiber).1 =
-      (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ g.fiber).1) :
+    (hr : (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ f.fiber).val =
+      (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ g.fiber).val) :
     HEq ((pointwiseToQuotientStack G).map f)
       ((pointwiseToQuotientStack G).map g) := by
   subst x' y'
@@ -374,8 +374,8 @@ private theorem pointwise_value_eq_of_map_heq
     (g : (⟨T, x'⟩ : pointwiseCategory G) ⟶ ⟨T, y'⟩)
     (h : HEq ((pointwiseToQuotientStack G).map f)
       ((pointwiseToQuotientStack G).map g)) :
-    (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ f.fiber).1 =
-      (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ g.fiber).1 := by
+    (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ f.fiber).val =
+      (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ g.fiber).val := by
   subst x' y'
   let := (pointwiseToQuotientStack_fullyFaithful G).2
   have he := (pointwiseToQuotientStack G).map_injective (eq_of_heq h)
@@ -496,7 +496,7 @@ private theorem comparison_obj_surjective
       (evaluationGroupoidFunctor G.toGroupoidInFunctors)).p (𝟙 T) g
     change g.base = eqToHom (rfl : T = T) ≫ 𝟙 T ≫ eqToHom (rfl : T = T) at hh
     simpa using hh
-  let r := (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ g.fiber).1
+  let r := (G.toGroupoidInFunctors.evaluationArrowEquiv (Opposite.op T) _ _ g.fiber).val
   obtain ⟨hs, ht⟩ := pointwise_arrow_endpoints G T x y g hgb
   refine ⟨⟨T, Discrete.mk r⟩, relativeProduct_ext G _ _ rfl ?_ ?_ ?_⟩
   · exact (comparison_source G T r).trans (by rw [hs])

@@ -139,7 +139,6 @@ theorem exists_iso_pullback_completionSheafMap
     apply uliftYonedaEquiv.symm_apply_eq.mpr
     change ULift.up (yonedaEquiv v) = _
     simp [uliftYonedaEquiv, yonedaEquiv, H]
-    rfl
   have hbig := ((IsPullback.of_hasPullback ξ
     (Space.completionSheafMap B S hS f T).hom).flip.paste_horiz hp).flip
   rw [hξ] at hbig
@@ -363,8 +362,6 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] Space.pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- synthesizing `HasPullbacks` for presheaves on the big fppf site exceeds the default limit
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_ModificationOutputQuasiCompact :

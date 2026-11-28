@@ -161,7 +161,7 @@ theorem exists_affine_etale_chart_through {X' : (BigFppfOver B S hS)ᵒᵖ ⥤ T
     exact inferInstanceAs (Etale O.ι)
   obtain ⟨z₂, hz₂⟩ := exists_factorization_of_isOpenImmersion jU hjUo (jP ≫ fst) (by
     rintro _ ⟨w, rfl⟩
-    have hw : (BigFppfOver.toScheme B S hS).map fst w.1 ∈ O := w.2
+    have hw : (BigFppfOver.toScheme B S hS).map fst w.val ∈ O := w.property
     refine ⟨⟨_, hw⟩, ?_⟩
     rw [Functor.map_comp]
     change O.ι ⟨_, hw⟩ = (BigFppfOver.toScheme B S hS).map fst (O'.ι w)
@@ -190,7 +190,7 @@ theorem range_yoneda_map_openIncl_le_openSubspaceOfPoints {X₁ : BigFppfOver B 
     rw [yonedaEquiv_symm_app_eq_comp,
       yonedaEquiv.symm_apply_eq.mpr (yonedaEquiv_yoneda_map k).symm, ← Functor.map_comp,
       pointsToScheme_pointsMap_yoneda, Functor.map_comp, Scheme.Hom.comp_apply]
-    exact ((BigFppfOver.toScheme B S hS).map k (pointsToScheme B S hS _ w)).2
+    exact ((BigFppfOver.toScheme B S hS).map k (pointsToScheme B S hS _ w)).property
   exact hmem ⟨_, hw, rfl⟩
 
 /-- **Étaleness off `T`.** Let `f₁ : X'₁ ⟶ h_{X₁}` be an isomorphism over the open complement of a
@@ -340,7 +340,7 @@ theorem exists_app_eq_of_completionOverMap_app_eq {X : (BigFppfOver B S hS)ᵒ�
       (pointsMap B S hS N.left N.hom ⁻¹' T)).toFunctor.obj W)
     (hs : (completionOverMap B S hS T a).hom.app W s =
       (completionSheafIsoSubfunctor B S hS hN _).inv.app W ξ) :
-    ∃ y : M.left.obj W, a.left.app W y = ξ.1.down := by
+    ∃ y : M.left.obj W, a.left.app W y = ξ.val.down := by
   let iM := completionSheafIsoSubfunctor B S hS hM (pointsMap B S hS M.left M.hom ⁻¹' T)
   let iN := completionSheafIsoSubfunctor B S hS hN (pointsMap B S hS N.left N.hom ⁻¹' T)
   let φ := completionSubfunctorMap B S hS a.left (pointsMap B S hS M.left M.hom ⁻¹' T)
@@ -362,7 +362,7 @@ theorem exists_app_eq_of_completionOverMap_app_eq {X : (BigFppfOver B S hS)ᵒ�
   have hid : iN.hom.app W (iN.inv.app W ξ) = ξ :=
     congrFun (congrArg (fun ψ => (ψ.app W : _ → _)) iN.inv_hom_id) ξ
   rw [hs, hid] at h1
-  exact ⟨(iM.hom.app W s).1.down, (congrArg (fun x => x.1.down) h1).symm⟩
+  exact ⟨(iM.hom.app W s).val.down, (congrArg (fun x => x.val.down) h1).symm⟩
 
 /-- Transporting the source of a completed morphism along an equality of morphisms. -/
 theorem eqToHom_comp_completionSheafMap {M N : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {φ ψ : M ⟶ N}
@@ -441,7 +441,7 @@ theorem exists_isCompletionLift_of_completionSheafMap_eq {X₁ Y₁ V Y' : BigFp
           (pointsMap B S hS _ (yoneda.map h) ⁻¹' T₁)).toFunctor.obj (op Z)),
         (completionSheafMap B S hS (yoneda.map f') _).hom.app (op Z) t =
             (completionSheafIsoSubfunctor B S hS hY₁ _).inv.app (op Z) ξ →
-          ∃ y : Z ⟶ Y'', y ≫ b ≫ f' = ξ.1.down := by
+          ∃ y : Z ⟶ Y'', y ≫ b ≫ f' = ξ.val.down := by
   classical
   let T := pointsMap B S hS _ (yoneda.map h) ⁻¹' T₁
   let vO : Over.mk (v ≫ f₁) ⟶ Over.mk f₁ := Over.homMk v rfl
@@ -571,7 +571,7 @@ theorem exists_isCompletionLift_affineOver
       (y : (yoneda.obj (FormalSpace.affineOver B S hS hR s)).obj W)
       (hy : HasImageIn B S hS (yoneda.obj (FormalSpace.affineOver B S hS hR s))
         (pointsMap B S hS _ (yoneda.map h) ⁻¹' T₁) W.unop y),
-      f₁.app W (α₁.app W ⟨ULift.up y, hy⟩).1.down = (yoneda.map h).app W y)
+      f₁.app W (α₁.app W ⟨ULift.up y, hy⟩).val.down = (yoneda.map h).app W y)
     (q : points B S hS (yoneda.obj (FormalSpace.affineOver B S hS hR s)))
     (hq : pointsMap B S hS _ (yoneda.map h) q ∈ T₁) :
     ∃ (V : BigFppfOver B S hS) (π : V ⟶ FormalSpace.affineOver B S hS hR s),
@@ -597,7 +597,7 @@ theorem exists_isCompletionLift_affineOver
   let s₀ : K₀ ⟶ Y₁ := p.value
   have hs₀T : HasImageIn B S hS (yoneda.obj Y₁) T K₀ s₀ := hasImageIn_fieldValuedPoint p hq
   let x : yoneda.obj K₀ ⟶ X'₁ :=
-    yonedaEquiv.symm ((α₁.app (op K₀) ⟨ULift.up s₀, hs₀T⟩).1.down)
+    yonedaEquiv.symm ((α₁.app (op K₀) ⟨ULift.up s₀, hs₀T⟩).val.down)
   have hK₀pts : ∀ r : points B S hS (yoneda.obj K₀),
       pointsMap B S hS _ (yoneda.map s₀) r = Quot.mk _ p :=
     pointsMap_yoneda_value_eq_class p
@@ -682,8 +682,8 @@ theorem exists_isCompletionLift_affineOver
           (op Z) ξ₂ := by
     apply Subtype.ext
     apply ULift.ext
-    calc (α₁.app (op Z) ξ₁).1.down
-        = X'₁.map p'.op (α₁.app (op K₀) ⟨ULift.up s₀, hs₀T⟩).1.down :=
+    calc (α₁.app (op Z) ξ₁).val.down
+        = X'₁.map p'.op (α₁.app (op K₀) ⟨ULift.up s₀, hs₀T⟩).val.down :=
           completionHom_app_map (α := α₁) p'.op s₀ hs₀T hz₁T
       _ = (yoneda.map p' ≫ x).app (op Z) (𝟙 Z) := by
           change _ = x.app (op Z) (𝟙 Z ≫ p')
@@ -782,7 +782,7 @@ theorem affineCompletionLiftProperty : AffineCompletionLiftProperty B S hS := by
       (y : (yoneda.obj (FormalSpace.affineOver B S hS hR s)).obj W)
       (hy : HasImageIn B S hS (yoneda.obj (FormalSpace.affineOver B S hS hR s))
         (pointsMap B S hS _ (yoneda.map (ι ≫ h)) ⁻¹' T₁) W.unop y),
-      f₁.app W (α₁'.app W ⟨ULift.up y, hy⟩).1.down = (yoneda.map (ι ≫ h)).app W y := by
+      f₁.app W (α₁'.app W ⟨ULift.up y, hy⟩).val.down = (yoneda.map (ι ≫ h)).app W y := by
     intro W y hy
     refine (hα₁ W ((yoneda.map ι).app W y) _).trans ?_
     change (y ≫ ι) ≫ h = y ≫ ι ≫ h

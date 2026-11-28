@@ -159,7 +159,7 @@ def sigmaSubtypeIsoOfIsZero {ι : Type*} (F : ι → C) [HasCoproduct F] (S : Se
       · exact (hz i hi).eq_of_src _ _
     · intro t m hm
       refine Limits.Sigma.hom_ext (f := fun j : S => F j) _ _ fun j => ?_
-      simpa [c, j.2] using hm j
+      simpa [c, j.property] using hm j
   exact hc.coconePointUniqueUpToIso (colimit.isColimit (Discrete.functor F))
 
 end FiniteSupport
@@ -192,7 +192,7 @@ theorem isZero_restrict_of_disjoint (M : X.Modules) (V : X.Opens)
     IsZero ((Scheme.Modules.restrictFunctor V.ι).obj M) := by
   refine isZero_of_forall_isZero_stalk _ fun y => ?_
   refine IsZero.of_iso ?_ ((Scheme.Modules.restrictStalkNatIso V.ι y).app M)
-  exact isZero_stalk_of_notMem_supp M _ fun hm => Set.disjoint_left.1 h hm y.2
+  exact isZero_stalk_of_notMem_supp M _ fun hm => Set.disjoint_left.1 h hm y.property
 
 /-- **The support of a module vanishing on an open is disjoint from it.** -/
 theorem disjoint_of_isZero_restrict (M : X.Modules) (V : X.Opens)

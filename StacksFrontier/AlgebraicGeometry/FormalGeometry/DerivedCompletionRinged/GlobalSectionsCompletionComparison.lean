@@ -179,14 +179,14 @@ variable (X : RingedSite.{u, u, u}) [HasWeakSheafify X.J CommRingCat.{u}]
 def globalSectionOfSectionsSubring
     (s : RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) :
     Presheaf.globalSections (X.O.obj ⋙ forget CommRingCat.{u}) :=
-  (Presheaf.globalSectionsEquivSections _).symm ⟨s.1, fun g ↦ s.2 g⟩
+  (Presheaf.globalSectionsEquivSections _).symm ⟨s.val, fun g ↦ s.property g⟩
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- The value of `globalSectionOfSectionsSubring s` over `U` is `s` at `U`. -/
 @[simp]
 theorem globalSectionVal_globalSectionOfSectionsSubring
     (s : RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj) (U : X.Cᵒᵖ) :
-    globalSectionVal (globalSectionOfSectionsSubring X s) U = s.1 U := by
+    globalSectionVal (globalSectionOfSectionsSubring X s) U = s.val U := by
   unfold globalSectionVal globalSectionOfSectionsSubring
   rw [Equiv.apply_symm_apply]
 
@@ -211,15 +211,16 @@ theorem moduleGlobalSectionsOver_map_baseSmulCenter (c : A)
   apply ModuleCat.hom_ext
   apply LinearMap.ext
   intro x
-  have hfam : awayFamily X (globalSectionOfSectionsSubring X (ρ c)) = ⟨(ρ c).1, (ρ c).2⟩ := by
+  have hfam : awayFamily X (globalSectionOfSectionsSubring X (ρ c)) = ⟨(ρ c).val,
+      (ρ c).property⟩ := by
     ext U
     exact globalSectionVal_globalSectionOfSectionsSubring X (ρ c) U
   change x ≫ ((baseSmulCenter X A ρ c).app P ≫ 𝟙 P) =
     CatCenter.app (Stacks.SheafOfModules.globalSectionToEnd
-      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟨(ρ c).1, (ρ c).2⟩) _ ≫ x
+      (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟨(ρ c).val, (ρ c).property⟩) _ ≫ x
   rw [Category.comp_id, baseSmulCenter, hfam]
   exact CatCenter.naturality (Stacks.SheafOfModules.globalSectionToEnd
-    (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟨(ρ c).1, (ρ c).2⟩) x
+    (Stacks.SheafOfModules.Tensor.ringSheaf X.O) ⟨(ρ c).val, (ρ c).property⟩) x
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- **Derived global sections carry multiplication by `ρ c` to multiplication by `c`.** -/
@@ -473,11 +474,11 @@ theorem isCompletionAcyclicHom_stupidTruncGE_one :
       (DerivedCategory.singleFunctor
         (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) i)
       (fun S : AlternatingCech.Idx r i ↦
-        awayModule X (prodGlobalSection (baseGenerators X A ρ a) S.1))).symm ?_
+        awayModule X (prodGlobalSection (baseGenerators X A ρ a) S.val))).symm ?_
   refine IsCompletionAcyclicHom.pi _ fun S ↦ ?_
-  refine isCompletionAcyclicHom_singleFunctor_awayModule hG S.1
+  refine isCompletionAcyclicHom_singleFunctor_awayModule hG S.val
     (Finset.card_pos.1 ?_) (by omega)
-  have := S.2
+  have := S.property
   omega
 
 /-- Precomposition with `u` is bijective as soon as `u ≫ e₁ = e₂ ≫ v` for isomorphisms `e₁, e₂`
@@ -583,7 +584,7 @@ def idealSheafOfIdeal (I : Ideal A) :
     SheafOfModules.Submodule (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
   SheafOfModules.Submodule.generatedBy
     (F := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-    (fun p : I × X.Cᵒᵖ ↦ p.2) (fun p ↦ (ρ p.1).1 p.2)
+    (fun p : I × X.Cᵒᵖ ↦ p.2) (fun p ↦ (ρ p.1).val p.2)
 
 omit [HasWeakSheafify X.J CommRingCat.{u}] in
 /-- `idealSheafOfIdeal X A ρ I` is the ideal sheaf `I𝒪` in the sense of
@@ -592,10 +593,10 @@ theorem isIdealSheafGeneratedBy_idealSheafOfIdeal (I : Ideal A) :
     IsIdealSheafGeneratedBy A I X ρ (idealSheafOfIdeal X A ρ I) :=
   ⟨fun c U hc ↦ SheafOfModules.Submodule.mem_generatedBy
       (F := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-      (fun p : I × X.Cᵒᵖ ↦ p.2) (fun p ↦ (ρ p.1).1 p.2) (⟨c, hc⟩, U),
+      (fun p : I × X.Cᵒᵖ ↦ p.2) (fun p ↦ (ρ p.1).val p.2) (⟨c, hc⟩, U),
     fun _ h𝓙 ↦ SheafOfModules.Submodule.generatedBy_le
       (F := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
-      (fun p : I × X.Cᵒᵖ ↦ p.2) (fun p ↦ (ρ p.1).1 p.2) fun p ↦ h𝓙 p.1 p.2 p.1.2⟩
+      (fun p : I × X.Cᵒᵖ ↦ p.2) (fun p ↦ (ρ p.1).val p.2) fun p ↦ h𝓙 p.1 p.2 p.1.property⟩
 
 end IdealSheaf
 

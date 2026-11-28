@@ -26,16 +26,14 @@ representables.
   representables.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
 
 universe u c c'
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 namespace Stacks.Generic
 
@@ -240,8 +238,8 @@ attribute [local instance]
 
 section Derived
 
-variable {X : AlgebraicGeometry.RingedTopos.{u, c, u}}
-    {Y : AlgebraicGeometry.RingedTopos.{u, c', u}}
+variable {X : AlgebraicGeometry.RingedSite.{c, u, u}}
+    {Y : AlgebraicGeometry.RingedSite.{c', u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -422,8 +420,8 @@ theorem derivedPullback_map_Q_comparison
 computation of `Lf^*` in each factor and the K-flat comparison, it is the K-flat comparison
 followed by the computation of `Lf^*` of the total complex and Stacks 03EL. -/
 theorem derivedPullbackTensorIso_hom_app_comp_comparison
-    (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X.toRingedSite)
-    (TY : Stacks.SheafOfModules.DerivedTensorProduct.{c', u, u} Y.toRingedSite)
+    (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X)
+    (TY : Stacks.SheafOfModules.DerivedTensorProduct.{c', u, u} Y)
     (K L : CochainComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)) ℤ)
     (hK : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) K)
     (hL : CochainComplex.KFlatBifunctor.KFlat (Stacks.SheafOfModules.Tensor.sheafTensor Y.O) L)
@@ -502,8 +500,8 @@ variable {A A' : Type u} [CommRing A] [CommRing A'] (φ : A →+* A')
   (β : Φ ⋙ (Stacks.Cohomology.DerivedPullbackOfToposHom.derivedPullback f) ≅
       (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
           φ).functor ⋙ Φ')
-  (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X.toRingedSite)
-  (TY : Stacks.SheafOfModules.DerivedTensorProduct.{c', u, u} Y.toRingedSite)
+  (TX : Stacks.SheafOfModules.DerivedTensorProduct.{c, u, u} X)
+  (TY : Stacks.SheafOfModules.DerivedTensorProduct.{c', u, u} Y)
   (B1 : Φ ⋙ TY.tensor ⋙ (Functor.whiskeringLeft _ _ _).obj Φ ≅
     (CochainComplex.DerivedTensor.canonicalDerivedTensorProduct A).tensor ⋙
         (Functor.whiskeringRight _ _ _).obj Φ)

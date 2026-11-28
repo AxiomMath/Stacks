@@ -45,6 +45,10 @@ equivalences with the small models
   étale base change for the derived direct image on the models.
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
+attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallModelPostcomp_ringedTopos
+
 @[expose] public noncomputable section
 
 universe u

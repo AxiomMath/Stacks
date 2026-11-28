@@ -237,7 +237,7 @@ theorem isQuasicoherentOnSite_moduleLowerShriekSucc
   let P : 𝒳.val.val.obj → Prop := fun z =>
     ∃ hz : flatObject B S hS 𝒳.val z, (H.over ⟨z, hz⟩).HasGlobalPresentation
   have hP : ∀ x, flatObject B S hS 𝒳.val x →
-      Sieve.ofObjects (fun z : {z // flatObject B S hS 𝒳.val z ∧ P z} => z.1) x ∈
+      Sieve.ofObjects (fun z : {z // flatObject B S hS 𝒳.val z ∧ P z} => z.val) x ∈
         AlgebraicGeometry.Stack.fppfTopology B S hS 𝒳.val x := by
     intro x hx
     obtain ⟨I, V, g, hcov, hpres⟩ := hH.locally_hasGlobalPresentation ⟨x, hx⟩

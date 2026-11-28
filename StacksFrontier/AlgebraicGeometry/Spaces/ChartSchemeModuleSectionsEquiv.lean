@@ -66,8 +66,8 @@ functions on the open, the scalars on the target being restricted along
 This is `AlgebraicGeometry.Space.chartSectionsLinearEquiv` preceded by the component at `W` of
 `AlgebraicGeometry.Space.chartSchemeModuleIsoRestrictModule`, which is what carries the consumers'
 spelling of the chart restriction to the three-pushforward spelling the former is stated at. -/
-noncomputable def chartSchemeModuleSectionsLinearEquiv (M : Modules.{u, u} B S hS X.1 X.2)
-    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.1)
+noncomputable def chartSchemeModuleSectionsLinearEquiv (M : Modules.{u, u} B S hS X.obj X.property)
+    (hM : M.IsQuasicoherentOnSite) (A : SmallEtale B S hS X.obj)
     (W : (chartScheme A).Opens) :
     (chartSchemeModule B S hS X M hM A).val.obj (op W)
       ≃ₗ[(chartScheme A).ringCatSheaf.obj.obj (op W)]

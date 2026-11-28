@@ -220,7 +220,7 @@ theorem eq_toMeromorphicSectionSheafAsModule_iff_eq_germ {U : X.Opens}
       constantGenericStalkModuleSection X F U v) :
     σ = (toMeromorphicSectionSheafAsModule X F).val.app (op U) t ↔
       v = F.presheaf.germ U (genericPoint X) hU t := by
-  have ht := (meromorphicSectionSheafIsoConstant X F).2 U t hU
+  have ht := (meromorphicSectionSheafIsoConstant X F).property U t hU
   refine ⟨fun h => (constantGenericStalkModuleSection_bijective X F U hU).1
     (hσ.symm.trans ((congrArg
       ((meromorphicSectionSheafIsoConstant X F).val.hom.val.app (op U)) h).trans ht)),

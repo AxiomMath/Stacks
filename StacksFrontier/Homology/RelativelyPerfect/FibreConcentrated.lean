@@ -200,7 +200,7 @@ theorem ker_eq_range_and_flat_quotient_of_exact_mod_primes
       -- the action of a fraction of `R_p` on a fraction
       have hsmul : ∀ (a : R) (σ : p.primeCompl) (m : M) (v : q.primeCompl),
           IsLocalization.mk' Rp a σ • LocalizedModule.mk m v =
-            LocalizedModule.mk (algebraMap R A a • m) (⟨algebraMap R A σ, σ.2⟩ * v) := by
+            LocalizedModule.mk (algebraMap R A a • m) (⟨algebraMap R A σ, σ.property⟩ * v) := by
         intro a σ m v
         rw [← algebraMap_smul Aq (IsLocalization.mk' Rp a σ) (LocalizedModule.mk m v)]
         change φq (IsLocalization.mk' Rp a σ) • LocalizedModule.mk m v = _
@@ -217,7 +217,7 @@ theorem ker_eq_range_and_flat_quotient_of_exact_mod_primes
             rintro c _ ⟨z', hz', u, rfl⟩
             obtain ⟨⟨a, σ⟩, rfl⟩ := IsLocalization.mk'_surjective (S := Rp) p.primeCompl c
             exact ⟨algebraMap R A a • z', smul_mem_smul_top_of_mem p _ hz',
-              ⟨algebraMap R A σ, σ.2⟩ * u, hsmul a σ z' u⟩ }
+              ⟨algebraMap R A σ, σ.property⟩ * u, hsmul a σ z' u⟩ }
       have hle : maximalIdeal Rp • (⊤ : Submodule Rp (LocalizedModule q.primeCompl M)) ≤ T := by
         rw [Submodule.smul_le]
         intro r hr w _
@@ -225,7 +225,7 @@ theorem ker_eq_range_and_flat_quotient_of_exact_mod_primes
         have ha : a ∈ p := (IsLocalization.AtPrime.mk'_mem_maximal_iff Rp p a σ).1 hr
         induction w using LocalizedModule.induction_on with
         | h m v =>
-          refine ⟨algebraMap R A a • m, ?_, ⟨algebraMap R A σ, σ.2⟩ * v, ?_⟩
+          refine ⟨algebraMap R A a • m, ?_, ⟨algebraMap R A σ, σ.property⟩ * v, ?_⟩
           · rw [algebraMap_smul]
             exact Submodule.smul_mem_smul ha Submodule.mem_top
           · exact hsmul a σ m v
@@ -333,7 +333,7 @@ theorem ker_eq_range_and_flat_quotient_of_exact_mod_primes
         refine ⟨(t : A) • x, ?_⟩
         rw [map_smul]
         simpa [mul_smul, Submonoid.smul_def] using ht
-      exact (t * s).2 (hIq hts)
+      exact (t * s).property (hIq hts)
   · exact Module.flat_of_isLocalized_maximal A (N ⧸ LinearMap.range e)
       (fun P _ => LocalizedModule P.primeCompl N ⧸ (LinearMap.range e).localized P.primeCompl)
       (fun P _ => (LinearMap.range e).toLocalizedQuotient P.primeCompl) (fun P _ => (hloc P).2)
@@ -476,7 +476,7 @@ theorem flat_ker_quotient_of_flat (d : P →ₗ[A] Q) (e : Q →ₗ[A] N)
   have hle : LinearMap.range d ≤ LinearMap.ker e.rangeRestrict := by
     rintro _ ⟨x, rfl⟩
     exact LinearMap.mem_ker.2 <| Subtype.ext <|
-      (congrArg e (ht x)).symm.trans (LinearMap.mem_ker.1 (t x).2)
+      (congrArg e (ht x)).symm.trans (LinearMap.mem_ker.1 (t x).property)
   let g : (Q ⧸ LinearMap.range d) →ₗ[A] LinearMap.range e := (LinearMap.range d).liftQ _ hle
   have hg : Function.Surjective g := fun ⟨_, y, hy⟩ => ⟨Submodule.Quotient.mk y, Subtype.ext hy⟩
   have hflatker : Module.Flat R (LinearMap.ker (g.restrictScalars R)) :=
@@ -505,7 +505,7 @@ theorem flat_ker_quotient_of_flat (d : P →ₗ[A] Q) (e : Q →ₗ[A] N)
     rintro ⟨z, hz⟩
     obtain ⟨z, rfl⟩ := Submodule.mkQ_surjective _ z
     rw [← hz, LinearMap.mem_ker]
-    exact Subtype.ext z.2
+    exact Subtype.ext z.property
   exact (Module.Flat.equiv_iff (((LinearEquiv.ofInjective (f.restrictScalars R) hf).trans
     (LinearEquiv.ofEq _ _ hrange)))).2 hflatker
 

@@ -150,19 +150,19 @@ private lemma exists_epi_sigma_extensionByZeroUnit
     ∃ (I : Type (max u v w m))
       (E : I → SheafOfModules.{max u v w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)),
       (∀ i, E i ∈ Set.range fun U : {U : X.C // X.J.IsQuasiCompactObject U} =>
-        extensionByZeroUnit.{v, u, w, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U.1) ∧
+        extensionByZeroUnit.{v, u, w, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U.val) ∧
       ∃ f : (∐ E) ⟶ M, Epi f := by
   classical
   let I : Type (max u v w m) :=
-    Σ U : {U : X.C // X.J.IsQuasiCompactObject U}, M.val.obj (op U.1)
-  let U : I → X.C := fun i => i.1.1
+    Σ U : {U : X.C // X.J.IsQuasiCompactObject U}, M.val.obj (op U.val)
+  let U : I → X.C := fun i => i.1.val
   let E : I → SheafOfModules.{max u v w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) :=
     fun i => extensionByZeroUnit.{v, u, w, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) (U i)
   let fs : (i : I) → E i ⟶ M := fun i =>
     (extensionByZeroHomEquiv.{v, u, w, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
       (U i) M).symm i.2
   let f : (∐ E) ⟶ M := Sigma.desc fs
-  refine ⟨I, E, fun i => ⟨⟨U i, i.1.2⟩, rfl⟩, ⟨f, ⟨?_⟩⟩⟩
+  refine ⟨I, E, fun i => ⟨⟨U i, i.1.property⟩, rfl⟩, ⟨f, ⟨?_⟩⟩⟩
   intro N a b hab
   apply SheafOfModules.hom_ext
   apply PresheafOfModules.hom_ext
@@ -223,7 +223,7 @@ public theorem exists_retract_finiteComplex_extensionByZero_of_isCompactObject
   let generators :
       Set (SheafOfModules.{max u v w m} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) :=
     Set.range fun U : {U : X.C // X.J.IsQuasiCompactObject U} =>
-      extensionByZeroUnit.{v, u, w, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U.1
+      extensionByZeroUnit.{v, u, w, m} X.J (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U.val
   have hcompact : ∀ E ∈ generators, IsCompactObject.{max u v w m} E := by
     rintro E ⟨⟨U, hU⟩, rfl⟩
     exact isCompactObject_extensionByZeroUnit.{u, v, w, m} X U hU
@@ -237,7 +237,7 @@ public theorem exists_retract_finiteComplex_extensionByZero_of_isCompactObject
   refine ⟨L, a, b, hGE, hLE, fun i => ?_, hret⟩
   obtain ⟨n, E, hE, ⟨hL⟩⟩ := hterms i
   choose W hW using fun j => Set.mem_range.mp (hE j)
-  exact ⟨n, fun j => (W j).1, fun j => (W j).2,
+  exact ⟨n, fun j => (W j).val, fun j => (W j).property,
     ⟨hL.trans (eqToIso (congrArg (fun F : Fin n → _ => ∐ F) (funext fun j => (hW j).symm)))⟩⟩
 
 end Stacks.Cohomology

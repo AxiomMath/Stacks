@@ -1177,8 +1177,8 @@ variable {K₁ L₁ K₂ L₂ K₃ L₃ : CochainComplex (ModuleCat.{v} A) ℤ}
 
 private lemma proof_coneMap_fst (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂)
     (a : K₁ ⟶ K₂) (b : L₁ ⟶ L₂) (w : φ₁ ≫ b = a ≫ φ₂) (n : ℤ) :
-    (mappingCone.map φ₁ φ₂ a b w).f n ≫ (mappingCone.fst φ₂).1.v n (n + 1) rfl =
-      (mappingCone.fst φ₁).1.v n (n + 1) rfl ≫ a.f (n + 1) := by
+    (mappingCone.map φ₁ φ₂ a b w).f n ≫ (mappingCone.fst φ₂).val.v n (n + 1) rfl =
+      (mappingCone.fst φ₁).val.v n (n + 1) rfl ≫ a.f (n + 1) := by
   simp [mappingCone.map, mappingCone.desc_f _ _ _ _ n (n + 1) rfl]
 
 private lemma proof_coneMap_snd (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂)
@@ -1190,8 +1190,8 @@ private lemma proof_coneMap_snd (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂)
 private lemma coneMap_fst_apply (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂)
     (a : K₁ ⟶ K₂) (b : L₁ ⟶ L₂) (w : φ₁ ≫ b = a ≫ φ₂) (n : ℤ)
     (x : (mappingCone φ₁).X n) :
-    (mappingCone.fst φ₂).1.v n (n + 1) rfl ((mappingCone.map φ₁ φ₂ a b w).f n x) =
-      a.f (n + 1) ((mappingCone.fst φ₁).1.v n (n + 1) rfl x) :=
+    (mappingCone.fst φ₂).val.v n (n + 1) rfl ((mappingCone.map φ₁ φ₂ a b w).f n x) =
+      a.f (n + 1) ((mappingCone.fst φ₁).val.v n (n + 1) rfl x) :=
   ConcreteCategory.congr_hom (proof_coneMap_fst φ₁ φ₂ a b w n) x
 
 private lemma coneMap_snd_apply (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂)
@@ -1203,17 +1203,17 @@ private lemma coneMap_snd_apply (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂)
 
 private lemma cone_ext_element (φ : K₁ ⟶ L₁) (n : ℤ)
     {x y : (mappingCone φ).X n}
-    (h₁ : (mappingCone.fst φ).1.v n (n + 1) rfl x =
-      (mappingCone.fst φ).1.v n (n + 1) rfl y)
+    (h₁ : (mappingCone.fst φ).val.v n (n + 1) rfl x =
+      (mappingCone.fst φ).val.v n (n + 1) rfl y)
     (h₂ : (mappingCone.snd φ).v n n (add_zero n) x =
       (mappingCone.snd φ).v n n (add_zero n) y) : x = y := by
   have hx := ConcreteCategory.congr_hom (mappingCone.id_X φ n (n + 1) rfl) x
   have hy := ConcreteCategory.congr_hom (mappingCone.id_X φ n (n + 1) rfl) y
   change (mappingCone.inl φ).v (n + 1) n (by omega)
-      ((mappingCone.fst φ).1.v n (n + 1) rfl x) +
+      ((mappingCone.fst φ).val.v n (n + 1) rfl x) +
       (mappingCone.inr φ).f n ((mappingCone.snd φ).v n n (add_zero n) x) = x at hx
   change (mappingCone.inl φ).v (n + 1) n (by omega)
-      ((mappingCone.fst φ).1.v n (n + 1) rfl y) +
+      ((mappingCone.fst φ).val.v n (n + 1) rfl y) +
       (mappingCone.inr φ).f n ((mappingCone.snd φ).v n n (add_zero n) y) = y at hy
   rw [← hx, ← hy, h₁, h₂]
 
@@ -1222,7 +1222,7 @@ private lemma coneMap_f_surjective (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L�
     (ha : Function.Surjective (a.f (n + 1))) (hb : Function.Surjective (b.f n)) :
     Function.Surjective ((mappingCone.map φ₁ φ₂ a b w).f n) := by
   intro y
-  obtain ⟨x, hx⟩ := ha ((mappingCone.fst φ₂).1.v n (n + 1) rfl y)
+  obtain ⟨x, hx⟩ := ha ((mappingCone.fst φ₂).val.v n (n + 1) rfl y)
   obtain ⟨z, hz⟩ := hb ((mappingCone.snd φ₂).v n n (add_zero n) y)
   refine ⟨(mappingCone.inl φ₁).v (n + 1) n (by omega) x + (mappingCone.inr φ₁).f n z,
     cone_ext_element φ₂ n ?_ ?_⟩
@@ -1241,7 +1241,7 @@ private lemma coneMap_f_exact (φ₁ : K₁ ⟶ L₁) (φ₂ : K₂ ⟶ L₂) (�
   intro y
   constructor
   · intro hy
-    have hfst : a₂.f (n + 1) ((mappingCone.fst φ₂).1.v n (n + 1) rfl y) = 0 := by
+    have hfst : a₂.f (n + 1) ((mappingCone.fst φ₂).val.v n (n + 1) rfl y) = 0 := by
       rw [← ModuleCat.comp_apply, ← proof_coneMap_fst _ _ _ _ w₂, ModuleCat.comp_apply, hy,
         map_zero]
     have hsnd : b₂.f n ((mappingCone.snd φ₂).v n n (add_zero n) y) = 0 := by

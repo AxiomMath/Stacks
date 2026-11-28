@@ -121,8 +121,8 @@ theorem nsmul_id_continuousGroupCohomology_one_eq_zero
     rfl
   refine nsmul_id_rightDerivedPlus_one_eq_zero
     (continuousGModuleInvariants.{u, max u v} G) hS P.injective e fun y => ?_
-  obtain ⟨x, hx⟩ := hgsurj y.1
-  have hyinv : ∀ g : G, ((cokernel P.f).obj.obj.ρ g).asHom.hom y.1 = y.1 := y.2
+  obtain ⟨x, hx⟩ := hgsurj y.val
+  have hyinv : ∀ g : G, ((cokernel P.f).obj.obj.ρ g).asHom.hom y.val = y.val := y.property
   have hker : ∀ g : G, ∃ m : M.obj.obj.V, fl m = (P.J.obj.obj.ρ g).asHom.hom x - x :=
     fun g ↦ hexact _ (by rw [map_sub, hgeq, hx, hyinv]; exact sub_self _)
   choose c hc using hker
@@ -142,7 +142,7 @@ theorem nsmul_id_continuousGroupCohomology_one_eq_zero
     abel
   refine ⟨⟨e • x - fl m₀, hfix⟩, ?_⟩
   apply Subtype.ext
-  change gl (e • x - fl m₀) = (e • y).1
+  change gl (e • x - fl m₀) = (e • y).val
   rw [map_sub, hgfl, map_nsmul, hx, sub_zero]
   rfl
 

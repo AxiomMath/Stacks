@@ -204,7 +204,7 @@ def actionPointwiseArrow {A A' : (actionPointwiseCategory hB G X hX).obj} (f : A
     (G.obj.X ⊗ X).left.obj (op A.base) :=
   let D := (groupoidOfAction ⟨B, hB⟩ G.obj.X X G.property hX).groupoid.toGroupoidInFunctors
   let r := (D.evaluationArrowEquiv (op A.base) A.fiber
-    ((D.objects.map (op f.base)) A'.fiber) f.fiber).1
+    ((D.objects.map (op f.base)) A'.fiber) f.fiber).val
   cast (congrArg (fun Y : AlgebraicSpaces 𝒞 S hS => Y.obj.obj (op A.base))
     (groupoidOfAction ⟨B, hB⟩ G.obj.X X G.property hX).arrows_eq) r
 

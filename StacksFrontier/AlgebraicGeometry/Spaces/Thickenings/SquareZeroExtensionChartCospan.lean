@@ -131,11 +131,11 @@ structure sheaf at the fibre product
 horizontal edges are then rewritten by the naturality of the reduction, so that the square reads
 as one about the arrows of the chart diagram out of `𝒜(T)`. -/
 theorem isPushout_π_app_cospan_of_isAffine
-    {T R R' P : SmallEtale B S hS X.1} {p : R ⟶ T} {p' : R' ⟶ T} {a : P ⟶ R} {b : P ⟶ R'}
+    {T R R' P : SmallEtale B S hS X.obj} {p : R ⟶ T} {p' : R' ⟶ T} {a : P ⟶ R} {b : P ⟶ R'}
     (hpb : IsPullback a b p p')
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj T)))
-    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj R)))
-    (hR' : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj R')))
+    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj T)))
+    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R)))
+    (hR' : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R')))
     [Algebra (E.A.obj.obj (op T)) (E.A.obj.obj (op R'))]
     (halg : algebraMap (E.A.obj.obj (op T)) (E.A.obj.obj (op R')) = (E.A.obj.map p'.op).hom) :
     IsPushout (E.A.obj.map p.op ≫ E.π.hom.app (op R)) (E.A.obj.map p'.op)
@@ -143,7 +143,7 @@ theorem isPushout_π_app_cospan_of_isAffine
       (E.A.obj.map b.op ≫ E.π.hom.app (op P)) := by
   rw [E.π.hom.naturality p.op, E.π.hom.naturality b.op]
   exact (isPushout_π_app_of_isAffine B S hS E p' hR' hT halg).paste_horiz
-    (SmallEtale.isPushout_structurePresheaf_map_of_isPullback B S hS X.1 hpb hT hR hR')
+    (SmallEtale.isPushout_structurePresheaf_map_of_isPullback B S hS X.obj hpb hT hR hR')
 
 /-- **The sections of a square-zero extension of the structure sheaf carry a fibre product of
 affine charts to a tensor product**: for a fibre product square `P = R ×_T R'` of the small étale
@@ -161,20 +161,20 @@ out each step and where it comes from.
 No affineness is asked of `P`: it is automatic for a fibre product of affine charts over an
 affine chart. -/
 theorem isPushout_A_map_of_isPullback_of_isAffine
-    {T R R' P : SmallEtale B S hS X.1} {p : R ⟶ T} {p' : R' ⟶ T} {a : P ⟶ R} {b : P ⟶ R'}
+    {T R R' P : SmallEtale B S hS X.obj} {p : R ⟶ T} {p' : R' ⟶ T} {a : P ⟶ R} {b : P ⟶ R'}
     (hpb : IsPullback a b p p')
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj T)))
-    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj R)))
+    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj T)))
+    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R)))
     (hR' : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS X.1).obj R'))) :
+      ((SmallEtale.toOver B S hS X.obj).obj R'))) :
     IsPushout (E.A.obj.map p.op) (E.A.obj.map p'.op)
       (E.A.obj.map a.op) (E.A.obj.map b.op) := by
   have _ := hT
   have _ := hR
   have _ := hR'
   have hP : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS X.1).obj P)) :=
-    IsAffine.of_isIso ((hpb.map (SmallEtale.toOver B S hS X.1)).map
+      ((SmallEtale.toOver B S hS X.obj).obj P)) :=
+    IsAffine.of_isIso ((hpb.map (SmallEtale.toOver B S hS X.obj)).map
       (BigFppfOver.toScheme B S hS)).isoPullback.hom
   let algTR : Algebra (E.A.obj.obj (op T)) (E.A.obj.obj (op R)) :=
     (E.A.obj.map p.op).hom.toAlgebra
@@ -262,12 +262,12 @@ for; what that field's `CategoryTheory.JointlyMono₂` part asks for is a differ
 not here — see the implementation notes of
 `StacksFrontier.AlgebraicGeometry.Spaces.Thickenings.SquareZeroExtensionChartRelation`. -/
 theorem isPullback_chartSpec_map_of_isPullback_of_isAffine
-    {T R R' P : SmallEtale B S hS X.1} {p : R ⟶ T} {p' : R' ⟶ T} {a : P ⟶ R} {b : P ⟶ R'}
+    {T R R' P : SmallEtale B S hS X.obj} {p : R ⟶ T} {p' : R' ⟶ T} {a : P ⟶ R} {b : P ⟶ R'}
     (hpb : IsPullback a b p p')
-    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj T)))
-    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj R)))
+    (hT : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj T)))
+    (hR : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj R)))
     (hR' : IsAffine ((BigFppfOver.toScheme B S hS).obj
-      ((SmallEtale.toOver B S hS X.1).obj R'))) :
+      ((SmallEtale.toOver B S hS X.obj).obj R'))) :
     IsPullback ((chartSpec B S hS E).map a) ((chartSpec B S hS E).map b)
       ((chartSpec B S hS E).map p) ((chartSpec B S hS E).map p') :=
   AlgebraicGeometry.isPullback_SpecMap_of_isPushout _ _ _ _

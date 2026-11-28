@@ -102,19 +102,19 @@ omit [E.IsQuasicoherent] in
 /-- The determinant of a finite locally free module of rank `n + 1` is invertible. -/
 theorem isInvertible_det_of_rank {n : ℕ}
     (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) :
-    Stacks.SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.2 (det E n) :=
+    Stacks.SheafOfModules.IsInvertible S.presheaf S.ringCatSheaf.property (det E n) :=
   have := (Scheme.Modules.isFiniteLocallyFreeOfRank_iff E (n + 1)).mp hfree
   Scheme.Modules.isInvertible_exteriorPower_self E (n + 1)
 
 /-- `π^*𝓛(-n-1)` is invertible. -/
 theorem isInvertible_dualizingModule
     (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1)) :
-    Stacks.SheafOfModules.IsInvertible (bundle E hqc).presheaf (bundle E hqc).ringCatSheaf.2
+    Stacks.SheafOfModules.IsInvertible (bundle E hqc).presheaf (bundle E hqc).ringCatSheaf.property
       (dualizingModule E hqc D n) := by
   have := isInvertible_det_of_rank E hfree
   rw [dualizingModule, Stacks.ProjectionFormula.tensorRightInvertible_obj]
   exact Stacks.SheafOfModules.tensorProduct_isInvertible (bundle E hqc).presheaf
-    (bundle E hqc).ringCatSheaf.2 (negTwist E hqc D (n + 1))
+    (bundle E hqc).ringCatSheaf.property (negTwist E hqc D (n + 1))
     ((Scheme.Modules.pullback (proj E hqc)).obj (det E n))
 
 /-- `π^*𝓛(-n-1)` is quasi-coherent. -/

@@ -3,6 +3,7 @@ module
 public import StacksFrontier.AlgebraicGeometry.Size.Monomorphism
 public import StacksFrontier.AlgebraicGeometry.Spaces.AffineAtlas
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoproductDecomposition
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # A coproduct of algebraic spaces is an algebraic space
@@ -465,16 +466,16 @@ theorem exists_isPullback_of_isColimit_cofan {I : Type w}
   -- the index type of the pieces with a point, shrunk into the working universe
   have hJinj : Function.Injective
       (fun n : {i : I // Nonempty ((BigFppfOver.toScheme B S hS).obj (A i))} =>
-        (BigFppfOver.toScheme B S hS).map (pa n.1) n.2.some) := by
+        (BigFppfOver.toScheme B S hS).map (pa n.val) n.property.some) := by
     intro n m hnm
     refine Subtype.ext ?_
     by_contra hne
-    exact hAdisj n.1 m.1 hne _ _ hnm
+    exact hAdisj n.val m.val hne _ _ hnm
   have hJsmall : Small.{u} {i : I // Nonempty ((BigFppfOver.toScheme B S hS).obj (A i))} :=
     small_of_injective hJinj
   set K : Type u := Shrink.{u} {i : I // Nonempty ((BigFppfOver.toScheme B S hS).obj (A i))}
     with hKdef
-  set ix : K → I := fun n => ((equivShrink _).symm n).1 with hixdef
+  set ix : K → I := fun n => ((equivShrink _).symm n).val with hixdef
   have hixinj : Function.Injective ix := fun n m h =>
     (equivShrink _).symm.injective (Subtype.ext h)
   have hKcard : #K ≤ #(↥((BigFppfOver.toScheme B S hS).obj a)) :=

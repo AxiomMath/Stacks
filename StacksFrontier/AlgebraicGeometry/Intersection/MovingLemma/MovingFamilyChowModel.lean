@@ -242,7 +242,7 @@ public theorem exists_movingFamily_projectiveLineProduct
         topologicalKrullDim (projectiveSpaceOfModule k V) ≤
       topologicalKrullDim ↥(C : Set (projectiveSpaceOfModule k V)) + topologicalKrullDim ↥X)
     {ι : Type*} [Finite ι] (T : ι → Set (projectiveSpaceOfModule k V))
-    (hTX : ∀ i, T i ⊆ X) (hTc : ∀ i, IsClosed {x : X | x.1 ∈ T i})
+    (hTX : ∀ i, T i ⊆ X) (hTc : ∀ i, IsClosed {x : X | x.val ∈ T i})
     (hTirr : ∀ i, IsIrreducible (T i)) :
     ∃ Cfam : IrreducibleCloseds
         (Stacks.Chow.projectiveLineProduct (projectiveSpaceOfModuleToSpec k V)),

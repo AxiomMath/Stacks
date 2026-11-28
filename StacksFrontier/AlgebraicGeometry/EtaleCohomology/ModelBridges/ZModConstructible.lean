@@ -1,4 +1,5 @@
 module
+public import StacksFrontier.AlgebraicGeometry.Etale.FShriekStalk
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.ExamplesSheaves.ConstantSheafSections
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Integral.Fiber
 public import StacksFrontier.Topology.Sheaves.Modules.TensorExactness
@@ -64,6 +65,9 @@ commutes with forgetting on the nose.
 
 * [Stacks Project, Tag 03RW](https://stacks.math.columbia.edu/tag/03RW)
 -/
+
+attribute [local instance high]
+  AlgebraicGeometry.hasSheafify_smallEtaleTopology
 
 @[expose] public noncomputable section
 
@@ -233,10 +237,14 @@ underlying abelian sheaf of the inverse image, and that is then locally constant
 generated values. -/
 theorem isConstructibleModuleSheaf_zmod_of_isConstructibleAbelianSheaf (X : B.Scheme)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} (ZMod n)))
-    (hF : IsConstructibleAbelianSheaf B X
-      ((sheafCompose _
-        (forget₂ (ModuleCat.{max (u + 1) r} (ZMod n)) AddCommGrpCat.{max (u + 1) r})).obj F)) :
+    (hF : haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} B
+      haveI := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
+      IsConstructibleAbelianSheaf B X
+        ((sheafCompose _
+          (forget₂ (ModuleCat.{max (u + 1) r} (ZMod n)) AddCommGrpCat.{max (u + 1) r})).obj F)) :
     IsConstructibleModuleSheaf B X (ZMod n) F := by
+  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, r} B
+  have := SmallEtale.hasWeakSheafify_over_addCommGrpCat.{u, r} B
   have : ∀ (T : B.Scheme) (V : SmallEtale B T.obj T.property),
       ((SmallEtale.topology B T.obj T.property).over V).PreservesSheafification
         (forget₂ (ModuleCat.{max (u + 1) r} (ZMod n)) AddCommGrpCat.{max (u + 1) r}) :=

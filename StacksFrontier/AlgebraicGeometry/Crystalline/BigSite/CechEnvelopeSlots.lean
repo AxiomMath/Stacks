@@ -64,6 +64,16 @@ canonical.
 * [Stacks Project, Tag 07N5](https://stacks.math.columbia.edu/tag/07N5)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -133,7 +143,7 @@ theorem prod_update_slotIncl_self (k : ι) (b : ∀ j, R j) (x : R k) :
   Finset.prod_congr rfl fun j hj ↦ by rw [Function.update_of_ne (Finset.ne_of_mem_erase hj)]
 
 /-- The multilinear map `b ↦ (∏_{j ≠ k} b_j) · d b_k`. -/
-def slotMultilinear (k : ι) : MultilinearMap A R Ω[P⁄A] :=
+def slotMultilinear (k : ι) : (Π j, R j) →ₘₗ[A] Ω[P⁄A] :=
   MultilinearMap.mk' (fun b ↦ (∏ j ∈ Finset.univ.erase k, slotIncl e j (b j)) •
     KaehlerDifferential.D A P (slotIncl e k (b k)))
   (fun b i x y ↦ by
@@ -146,9 +156,9 @@ def slotMultilinear (k : ι) : MultilinearMap A R Ω[P⁄A] :=
     by_cases hi : i = k
     · subst hi
       simp only [prod_update_slotIncl_self, Function.update_self, map_smul, Derivation.map_smul,
-        smul_comm _ c]
+        smul_comm _ c, RingHom.id_apply]
     · simp only [prod_update_slotIncl_of_ne e k hi, Function.update_of_ne (Ne.symm hi), map_smul,
-        smul_mul_assoc, smul_assoc])
+        smul_mul_assoc, smul_assoc, RingHom.id_apply])
 
 /-- The value of `slotMultilinear`. -/
 theorem slotMultilinear_apply (k : ι) (b : ∀ j, R j) :

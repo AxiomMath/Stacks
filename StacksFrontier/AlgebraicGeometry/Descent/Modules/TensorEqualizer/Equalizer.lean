@@ -144,10 +144,10 @@ public theorem tensorPushforward_isEqualizer_aux
     dsimp [k, i, l]
     cases m with
     | up m =>
-        change DescentData.descentComparisonHom R A D (ULift.up (eC.symm m.1)) =
-          (1 : A) ⊗ₜ[R] eC (eC.symm m.1)
+        change DescentData.descentComparisonHom R A D (ULift.up (eC.symm m.val)) =
+          (1 : A) ⊗ₜ[R] eC (eC.symm m.val)
         rw [DescentData.descentComparisonHom_apply]
-        exact m.2
+        exact m.property
   have hi : Function.Injective i := by
     intro x y hxy
     apply eI.injective

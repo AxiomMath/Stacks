@@ -54,7 +54,7 @@ ringed topoi `(Sh(C), O) ⟶ (Sh(D), i_*O)` (Stacks 03DM). Then
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedTopos RingedToposHom ClosedRingedImmersion)
+open AlgebraicGeometry (RingedSite RingedToposHom ClosedRingedImmersion)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.SheafOfModules.FlatSquareZero (ringMap)
 open Deformation.ToposThickening.ReductionPresentation
@@ -65,14 +65,14 @@ namespace Deformation.ToposThickening
 
 section Ambient
 
-variable {X : RingedTopos.{v, u, w}} {X' : RingedTopos.{v', u', w}}
+variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [X'.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
 
 /-- The site of the target of `i`, carrying the direct image `i_*O` of the structure sheaf of the
 source. -/
-noncomputable abbrev ambientRingedTopos (i : RingedToposHom X X') : RingedTopos.{v', u', w} :=
+noncomputable abbrev ambientRingedTopos (i : RingedToposHom X X') : RingedSite.{u', v', w} :=
   { C := X'.C, J := X'.J, O := (pushforwardCommRingFunctor i.toToposHom).obj X.O }
 
 /-- `i`, read as a morphism to `ambientRingedTopos i`; its structure map is the identity. -/
@@ -82,8 +82,10 @@ noncomputable def toAmbient (i : RingedToposHom X X') :
   fSharp := 𝟙 _
 
 /-- The structure map of `toAmbient i` is the identity, hence an isomorphism. -/
-instance (i : RingedToposHom X X') : IsIso (toAmbient i).fSharp :=
+theorem isIso_toAmbient_fSharp (i : RingedToposHom X X') : IsIso (toAmbient i).fSharp :=
   inferInstanceAs (IsIso (𝟙 _))
+
+attribute [local instance] Deformation.ToposThickening.isIso_toAmbient_fSharp
 
 /-- For a first order thickening, `toAmbient i` is a closed immersion of ringed topoi with
 invertible structure map. -/
@@ -131,6 +133,8 @@ theorem FirstOrderThickening.isFinitePresentation_pushforward {i : RingedToposHo
 
 end Ambient
 
+attribute [local instance] Deformation.ToposThickening.isIso_toAmbient_fSharp
+
 
 section KernelProduct
 
@@ -162,7 +166,7 @@ lemma exists_sum_of_mem_kernelProductSubmodule {π : O ⟶ R}
       (y : Fin N → ToType (F'.val.obj U)), (∀ r, ringMapApp π U (c r) = 0) ∧
         x = ∑ r, c r • y r := by
   obtain ⟨N, f, g, rfl⟩ := Submodule.mem_span_set'.1 hx
-  choose a m ha hg using fun r => (g r).2
+  choose a m ha hg using fun r => (g r).property
   refine ⟨N, fun r => f r * a r, m, fun r => by rw [map_mul, ha r, mul_zero], ?_⟩
   refine Finset.sum_congr rfl fun r _ => ?_
   rw [← hg r, smul_smul]
@@ -276,7 +280,7 @@ end TensorMono
 
 section Lift
 
-variable {X : RingedTopos.{v, u, w}} {X' : RingedTopos.{v', u', w}}
+variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [X'.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -359,7 +363,7 @@ theorem FirstOrderThickening.kernelIsIdealProduct (hi : FirstOrderThickening i)
     refine Stacks.PresheafOfModules.Submodule.le_sheafify _ _
       (Submodule.subset_span ⟨_, m, ?_, rfl⟩)
     exact (hi.kernel V _).2 ⟨a, rfl⟩
-  have hy := SheafOfModules.Submodule.le_iff.1 hle _ y.2
+  have hy := SheafOfModules.Submodule.le_iff.1 hle _ y.property
   obtain ⟨S, hS, hmem⟩ := Stacks.PresheafOfModules.Submodule.mem_sheafify_iff.1 hy
   refine ⟨S, hS, fun V f hf => ?_⟩
   exact exists_sum_of_mem_kernelProductSubmodule (hmem f hf)

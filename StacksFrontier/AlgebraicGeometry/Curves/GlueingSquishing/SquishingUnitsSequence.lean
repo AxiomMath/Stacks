@@ -322,16 +322,16 @@ def epsilonLogDerivCocone {k : Type u} [Field k] {X' X : Scheme.{u}} (f : X' ⟶
           X'.toLocallyRingedSpace.toRingedSpace)).presheaf) := by
   refine ⟨AddCommGrpCat.of k, ?_, ?_⟩
   · intro U
-    exact AddCommGrpCat.ofHom (epsilonLogDerivAddHom θ (f ⁻¹ᵁ U.unop.1) (by
-      change f.base (θ.base (IsLocalRing.closedPoint (DualNumber k))) ∈ U.unop.1
-      exact U.unop.2))
+    exact AddCommGrpCat.ofHom (epsilonLogDerivAddHom θ (f ⁻¹ᵁ U.unop.val) (by
+      change f.base (θ.base (IsLocalRing.closedPoint (DualNumber k))) ∈ U.unop.val
+      exact U.unop.property))
   · intro U V inc
-    have hpre : f ⁻¹ᵁ V.unop.1 ≤ f ⁻¹ᵁ U.unop.1 := fun z hz => inc.unop.le hz
-    have hpt : θ.base (IsLocalRing.closedPoint (DualNumber k)) ∈ f ⁻¹ᵁ V.unop.1 := V.unop.2
+    have hpre : f ⁻¹ᵁ V.unop.val ≤ f ⁻¹ᵁ U.unop.val := fun z hz => inc.unop.le hz
+    have hpt : θ.base (IsLocalRing.closedPoint (DualNumber k)) ∈ f ⁻¹ᵁ V.unop.val := V.unop.property
     ext s
-    change epsilonLogDeriv θ (f ⁻¹ᵁ V.unop.1) hpt
+    change epsilonLogDeriv θ (f ⁻¹ᵁ V.unop.val) hpt
         (Units.map (X'.presheaf.map (homOfLE hpre).op).hom.toMonoidHom s) =
-      epsilonLogDeriv θ (f ⁻¹ᵁ U.unop.1) (hpre hpt) s
+      epsilonLogDeriv θ (f ⁻¹ᵁ U.unop.val) (hpre hpt) s
     exact epsilonLogDeriv_res θ hpre hpt s
 
 /-- The logarithmic `ε`-derivative on the stalk of `f_*𝒪_{X'}^*` at the contracted point. -/

@@ -140,7 +140,7 @@ theorem isReflexive_iff_stalk_isReflexive_or_depth_two (X : Scheme.{u}) [IsInteg
     let : Module.Finite Γ(X, U) Γ(F, U) :=
       Stacks.AlgebraicGeometry.CoherentFinite.finite_sections F hU
     refine isReflexive_iff_localized_isReflexive_or_depth_two.2 fun q hq => ?_
-    have hqU : hU.fromSpec ⟨q, hq⟩ ∈ U := (hU.isoSpec.inv ⟨q, hq⟩).2
+    have hqU : hU.fromSpec ⟨q, hq⟩ ∈ U := (hU.isoSpec.inv ⟨q, hq⟩).property
     have hq' : hU.primeIdealOf ⟨hU.fromSpec ⟨q, hq⟩, hqU⟩ = ⟨q, hq⟩ :=
       hU.fromSpec.isOpenEmbedding.injective
         (hU.fromSpec_primeIdealOf ⟨hU.fromSpec ⟨q, hq⟩, hqU⟩)

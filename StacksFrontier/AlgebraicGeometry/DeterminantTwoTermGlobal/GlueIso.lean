@@ -47,27 +47,28 @@ theorem map_modules_id {U : X.Opens} (f : U ⟶ U) (x : Γ(G, U)) : G.presheaf.m
 /-- The compatible family of the images under `e` of the restrictions of a section of `G` over
 `U` to the affine opens contained in `U`. -/
 def familyOfSectionsEquiv (U : X.Opens) (b : Γ(G, U)) : D.Sections U :=
-  ⟨fun V => (e V.1).symm (G.presheaf.map (homOfLE V.2).op b), fun V W h => by
-    apply (e W.1).injective
+  ⟨fun V => (e V.val).symm (G.presheaf.map (homOfLE V.property).op b), fun V W h => by
+    apply (e W.val).injective
     rw [he, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply, map_comp_modules]
     rfl⟩
 
 /-- The value of `familyOfSectionsEquiv` at an affine open `V ⊆ U`. -/
 theorem familyOfSectionsEquiv_apply (U : X.Opens) (b : Γ(G, U)) (V : AffBelow U) :
-    (D.familyOfSectionsEquiv G e he U b).1 V =
-      (e V.1).symm (G.presheaf.map (homOfLE V.2).op b) := rfl
+    (D.familyOfSectionsEquiv G e he U b).val V =
+      (e V.val).symm (G.presheaf.map (homOfLE V.property).op b) := rfl
 
 /-- `familyOfSectionsEquiv` as a `Γ(X, U)`-linear map. -/
 def familyOfSectionsEquivₗ (U : X.Opens) : Γ(G, U) →ₗ[Γ(X, U)] D.Sections U where
   toFun := D.familyOfSectionsEquiv G e he U
   map_add' a b := Subtype.ext (funext fun V => by
-    change (e V.1).symm (G.presheaf.map (homOfLE V.2).op (a + b)) =
-      (e V.1).symm (G.presheaf.map (homOfLE V.2).op a) +
-        (e V.1).symm (G.presheaf.map (homOfLE V.2).op b)
+    change (e V.val).symm (G.presheaf.map (homOfLE V.property).op (a + b)) =
+      (e V.val).symm (G.presheaf.map (homOfLE V.property).op a) +
+        (e V.val).symm (G.presheaf.map (homOfLE V.property).op b)
     rw [map_add, map_add])
   map_smul' r b := Subtype.ext (funext fun V => by
-    change (e V.1).symm (G.presheaf.map (homOfLE V.2).op (r • b)) =
-      X.presheaf.map (homOfLE V.2).op r • (e V.1).symm (G.presheaf.map (homOfLE V.2).op b)
+    change (e V.val).symm (G.presheaf.map (homOfLE V.property).op (r • b)) =
+      X.presheaf.map (homOfLE V.property).op r • (e V.val).symm (G.presheaf.map
+          (homOfLE V.property).op b)
     rw [Scheme.Modules.map_smul, map_smul])
 
 /-- `familyOfSectionsEquiv` commutes with restriction. -/
@@ -75,8 +76,8 @@ theorem familyOfSectionsEquiv_restrict {U U' : X.Opens} (h : U' ≤ U) (b : Γ(G
     D.familyOfSectionsEquiv G e he U' (G.presheaf.map (homOfLE h).op b) =
       D.restrict h (D.familyOfSectionsEquiv G e he U b) := by
   refine Subtype.ext (funext fun V => ?_)
-  change (e V.1).symm (G.presheaf.map (homOfLE V.2).op (G.presheaf.map (homOfLE h).op b)) =
-    (e V.1).symm (G.presheaf.map (homOfLE (V.2.trans h)).op b)
+  change (e V.val).symm (G.presheaf.map (homOfLE V.property).op (G.presheaf.map (homOfLE h).op b)) =
+    (e V.val).symm (G.presheaf.map (homOfLE (V.property.trans h)).op b)
   rw [map_comp_modules]
   rfl
 
@@ -122,7 +123,7 @@ variable [G.IsQuasicoherent]
 instance isIso_homOfSectionsEquiv : IsIso (D.homOfSectionsEquiv G e he) := by
   have := D.isQuasicoherent_toModules
   exact Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_bijective_app_of_isOpenCover _
-    (fun V : X.affineOpens => (V : X.Opens)) (iSup_affineOpens_eq_top X) (fun V => V.2)
+    (fun V : X.affineOpens => (V : X.Opens)) (iSup_affineOpens_eq_top X) (fun V => V.property)
     (D.bijective_homOfSectionsEquiv_app G e he)
 
 /-- **Recognition of the glued sheaf.** A quasi-coherent `𝒪_X`-module `G` whose sections over
@@ -156,8 +157,8 @@ theorem isoOfSectionsEquiv_inv_app (V : X.affineOpens) (b : Γ(G, V)) :
 to the compatible family of the images under `e` of its restrictions to the affine opens
 `V ⊆ U`. -/
 theorem sec_isoOfSectionsEquiv_inv_app (U : X.Opens) (b : Γ(G, U)) (V : AffBelow U) :
-    (D.sec U ((D.isoOfSectionsEquiv G e he).inv.val.app (op U) b)).1 V =
-      (e V.1).symm (G.presheaf.map (homOfLE V.2).op b) := rfl
+    (D.sec U ((D.isoOfSectionsEquiv G e he).inv.val.app (op U) b)).val V =
+      (e V.val).symm (G.presheaf.map (homOfLE V.property).op b) := rfl
 
 end AlgebraicGeometry.AffineLineSystem
 

@@ -46,6 +46,11 @@ category fibred in sets `Quot^P_{𝒪_X/X/B}` with the subfunctor.
 * [Stacks Project, Tag 0D00](https://stacks.math.columbia.edu/tag/0D00)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite

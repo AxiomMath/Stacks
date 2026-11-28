@@ -315,7 +315,7 @@ private def delta (R : AffineDeformation A B S hS toS hA)
 private lemma delta_apply (R : AffineDeformation A B S hS toS hA)
     (hq : Function.Surjective R.aug) (hsq : (RingHom.ker R.aug) ^ 2 = ⊥)
     (y : (prod (original R) (original R)).ring) :
-    (delta R hq hsq).hom y = (R.aug y.1.1, kerDifference R.aug y) :=
+    (delta R hq hsq).hom y = (R.aug y.val.1, kerDifference R.aug y) :=
   ((squareZeroDifferenceEquiv R.aug hq hsq).property y).2
 
 private lemma differenceMap_fst (R : AffineDeformation A B S hS toS hA)
@@ -361,7 +361,7 @@ private lemma delta_triple (R : AffineDeformation A B S hS toS hA)
         ((delta R hq hsq).hom ((triple13 R).hom y)).snd
     rw [delta_apply, delta_apply, delta_apply]
     apply Subtype.ext
-    change (y.1.1.1.2 - y.1.1.1.1) + (y.1.2 - y.1.1.1.2) = y.1.2 - y.1.1.1.1
+    change (y.val.1.val.2 - y.val.1.val.1) + (y.val.2 - y.val.1.val.2) = y.val.2 - y.val.1.val.1
     abel
 
 end BasedRing
@@ -518,7 +518,7 @@ private theorem nonempty_actionOnLiftsData
     (BasedRing.snd O W).toHom.right, e, BasedRing.differenceEquiv R hq hsq,
     rfl, rfl, rfl, rfl,
     (squareZeroDifferenceEquiv q hq hsq).property,
-    t₁, t₂, t, v.1.right, w.1.right, φ₁, φ₂, ψ, ε, ?_, ?_, ?_,
+    t₁, t₂, t, v.val.right, w.val.right, φ₁, φ₂, ψ, ε, ?_, ?_, ?_,
     hφ₁, hφ₂, hψ, hε, hw₁.trans hw₂.symm, ?_⟩
   · exact ht₁.symm.trans
       ((congrArg (AffineDeformation.map p x hx hp (BasedRing.snd O O).toHom) hv).trans
@@ -534,9 +534,9 @@ private theorem nonempty_actionOnLiftsData
     exact ht.symm.trans (congrArg (AffineDeformation.map p x hx hp
       (BasedRing.snd O W).toHom) hw.symm)
   · calc
-      t.1.hom ≫ ψ ≫ ε = w.1.hom ≫ ε := by rw [← Category.assoc, hwψ]
-      _ = v.1.hom := hwε
-      _ = t₁.1.hom ≫ φ₁ := hw₁.symm
+      t.val.hom ≫ ψ ≫ ε = w.val.hom ≫ ε := by rw [← Category.assoc, hwψ]
+      _ = v.val.hom := hwε
+      _ = t₁.val.hom ≫ φ₁ := hw₁.symm
 
 
 /-- **Stacks 07Y9 part (2)(b).** The difference-transport action of the tangent module

@@ -50,8 +50,6 @@ local instance (priority := high) hasPullback_presheaf_ContractionSolutionModifi
     HasLimit (cospan f g) :=
   hasPullbacks_presheaf_ContractionSolutionModificationIso.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- Synthesizing `HasPullbacks` for this sheaf category exceeds the default instance budget.
 /-- Pullbacks of fppf sheaves in `Type (u + 1)` on `BigFppfOver B S hS`: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_sheaf_ContractionSolutionModificationIso
@@ -352,8 +350,8 @@ theorem completionSheafRestrict_modificationHom :
   ext N z
   let e := Space.completionSheafIsoSubfunctor B S hS A.isAlgebraicSpace_Y.isSheaf
     (Space.pointsMap B S hS A.Y A.h ⁻¹' contractedLocus c α)
-  have hw : FormalSpace.presheafSection B S hS (e.hom.app (op N.unop.obj) z).1.down
-      (e.hom.app (op N.unop.obj) z).2 = z :=
+  have hw : FormalSpace.presheafSection B S hS (e.hom.app (op N.unop.obj) z).val.down
+      (e.hom.app (op N.unop.obj) z).property = z :=
     congrArg (fun φ => φ.app (op N.unop.obj) z) e.hom_inv_id
   change (A.eLeft ≫ pullback.fst c.g (completionSheafIsoWExt c α hX hft).hom).hom.app
       (op N.unop.obj) z =

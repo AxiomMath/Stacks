@@ -8,6 +8,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsPullback
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation.Surjective
 public import StacksFrontier.AlgebraicGeometry.Spaces.ReducedClosedSubspace
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Maps out of a reduced algebraic space into a closed subspace

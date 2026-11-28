@@ -93,7 +93,8 @@ theorem chartSection_map {C E : Type u} [CommRing C] [CommRing E] [Algebra A' C]
     [hC : InSite B C] [hE : InSite B E] (c : yoneda.obj (specOver B S hS s₀ C hC.out) ⟶ X)
     (hcp : c ≫ p = yoneda.map (specOverHom B S hS s₀ hA' hC.out (Algebra.ofId A' C)))
     (q : C →ₐ[A'] E) :
-    (RelSec.map q (relChartSection c hcp)).1 = c.app _ (specOverHom B S hS s₀ hC.out hE.out q) := by
+    (RelSec.map q (relChartSection c hcp)).val = c.app _ (specOverHom B S hS s₀ hC.out
+        hE.out q) := by
   rw [RelSec.map_val]
   change X.map _ (c.app _ (𝟙 _)) = _
   rw [← NatTrans.naturality_apply]
@@ -119,16 +120,16 @@ theorem chartUniqueLifts_of_formallyEtale {C : Type u} [CommRing C] [Algebra A' 
   intro E F _ _ _ _ hE hF π hπ hsq ζ z hz
   have hi := isSquareZeroClosedImmersion_specOverHom (B := B) (hS := hS) (s₀ := s₀) hπ hsq
   have hxy : c.app _ (specOverHom B S hS s₀ hC.out hF.out ζ) =
-      X.map (specOverHom B S hS s₀ hE.out hF.out π).op z.1 := by
+      X.map (specOverHom B S hS s₀ hE.out hF.out π).op z.val := by
     rw [← chartSection_map c hcp ζ]
     exact (congrArg Subtype.val hz).symm
   obtain ⟨u, ⟨hu₁, hu₂⟩, huniq⟩ := hc (specOver B S hS s₀ F hF.out) (specOver B S hS s₀ E hE.out)
     (inferInstanceAs (IsAffine (Spec (.of F)))) (inferInstanceAs (IsAffine (Spec (.of E)))) _
-    hi _ z.1 hxy
+    hi _ z.val hxy
   have hover : u ≫ specOverHom B S hS s₀ hA' hC.out (Algebra.ofId A' C) =
       specOverHom B S hS s₀ hA' hE.out (Algebra.ofId A' E) := by
     have h := congrArg (fun g => g.app (op (specOver B S hS s₀ E hE.out)) u) hcp
-    simp only [NatTrans.comp_app, types_comp_apply, hu₂, z.2] at h
+    simp only [NatTrans.comp_app, types_comp_apply, hu₂, z.property] at h
     exact h.symm
   obtain ⟨q, hq, hquniq⟩ := existsUnique_specOverHom (hA' := hA') u hover
   refine ⟨q, ⟨?_, ?_⟩, fun q' ⟨hq'₁, hq'₂⟩ => ?_⟩

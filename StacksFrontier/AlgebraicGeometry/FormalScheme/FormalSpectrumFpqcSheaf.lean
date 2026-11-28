@@ -88,7 +88,7 @@ theorem eq_of_comp_spfQuotientPoint_eq (hA : IsPreAdmissible A) (I : IdealsOfDef
       = (schemeToFormalScheme.map d).hom ≫ spfQuotientPoint A hA I) : c = d := by
   have hepi : Epi (spfGammaComponentHom A I) := by
     rw [spfGammaComponentHom, spfGammaComponentHomOn]
-    have : Epi (CommRingCat.ofHom (Ideal.Quotient.mk I.1)) :=
+    have : Epi (CommRingCat.ofHom (Ideal.Quotient.mk I.val)) :=
       ConcreteCategory.epi_of_surjective _ Ideal.Quotient.mk_surjective
     infer_instance
   refine hom_toSpec_ext ((cancel_epi (spfGammaComponentHom A I)).1 ?_)

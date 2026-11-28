@@ -55,7 +55,7 @@ of `g` is represented by an object of the site, smooth over the stage. -/
 abbrev HasSmoothStagePullbacks (D : QuotientSystem B S hS A) {X : FppfSheaf B S hS}
     (g : X ⟶ formalSpectrum D) : Prop :=
   ∀ J : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I },
-    ∃ (J' : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) (_ : J'.1 ≤ J.1)
+    ∃ (J' : { I : Ideal A // TopologicalRing.IsWeakIdealOfDefinition I }) (_ : J'.val ≤ J.val)
       (Y : BigFppfOver B S hS) (q : Y ⟶ (BigAffineFppf.inclusion B S hS).obj (D.stage J'))
       (p : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj Y ⟶ X),
       IsPullback p ((Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map q) g

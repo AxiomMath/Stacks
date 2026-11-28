@@ -28,6 +28,10 @@ performed on the cohomology class rather than on the cover it defines.
 * [Stacks Project, Tag 0EYT](https://stacks.math.columbia.edu/tag/0EYT)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -63,7 +67,7 @@ theorem exists_finite_stage_class [CompactSpace X] [QuasiSeparatedSpace X] (L : 
       AddCommGrpCat.{u + 1}).obj S) q) :
     ∃ (E : FExt k L)
       (ζE : Sheaf.H.{u + 1, u + 1}
-        ((constantSheaf (pullback (spectrumMap k E.1) f).smallEtaleTopology
+        ((constantSheaf (pullback (spectrumMap k E.val) f).smallEtaleTopology
         AddCommGrpCat.{u + 1}).obj S) q)
       (w : (etaleAbelianInverseImage.{u, u + 1}
           ((fextPullbackCone (k := k) (K := L) X f).π.app (op E))).obj
@@ -75,12 +79,12 @@ theorem exists_finite_stage_class [CompactSpace X] [QuasiSeparatedSpace X] (L : 
   obtain ⟨E, x, hx⟩ := exists_finiteDimensional_eq_etaleCohomologyMapTo_of_isAlgebraic f
     ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj S) q (Sheaf.H.map cL.inv q ζ)
   let cE := (etaleAbelianInverseImageConstantIso.{u, u + 1}
-    (pullback.snd (spectrumMap k E.1) f)).app S
-  let π : pullback (spectrumMap k L) f ⟶ pullback (spectrumMap k E.1) f :=
+    (pullback.snd (spectrumMap k E.val) f)).app S
+  let π : pullback (spectrumMap k L) f ⟶ pullback (spectrumMap k E.val) f :=
     (fextPullbackCone (k := k) (K := L) X f).π.app (op E)
-  have hπ : pullback.snd (spectrumMap k L) f = π ≫ pullback.snd (spectrumMap k E.1) f :=
+  have hπ : pullback.snd (spectrumMap k L) f = π ≫ pullback.snd (spectrumMap k E.val) f :=
     (Over.w ((Over.pullback f).map ((fextOverCone (k := k) (K := L)).π.app (op E)))).symm
-  let c := (etaleAbelianInverseImageCompIso'.{u, u + 1} π (pullback.snd (spectrumMap k E.1) f)
+  let c := (etaleAbelianInverseImageCompIso'.{u, u + 1} π (pullback.snd (spectrumMap k E.val) f)
     (pullback.snd (spectrumMap k L) f) hπ).inv.app
       ((constantSheaf X.smallEtaleTopology AddCommGrpCat.{u + 1}).obj S)
   have hx' : etaleCohomologyMapTo π c q x = Sheaf.H.map cL.inv q ζ := hx

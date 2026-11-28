@@ -223,8 +223,8 @@ of Stacks 02OW (2). The structure-sheaf case, `j_{η,*} κ(η)`, is the correspo
 decomposition of `𝒦_X` itself. -/
 abbrev genericPointStalkModule (X : Scheme.{u}) (F : X.Modules) (η : genericPoints X) :
     X.Modules :=
-  (Scheme.Modules.pushforward (X.fromSpecStalk η.1)).obj
-    ((Scheme.Modules.pullback (X.fromSpecStalk η.1)).obj F)
+  (Scheme.Modules.pushforward (X.fromSpecStalk η.val)).obj
+    ((Scheme.Modules.pullback (X.fromSpecStalk η.val)).obj F)
 
 /-- `Stacks.Divisors.isIso_map_meromorphicSectionSheaf` restated for the sheaf of meromorphic
 sections regarded as an `𝒪_X`-module: restriction of scalars does not change the underlying

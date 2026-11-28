@@ -177,7 +177,6 @@ public def derivedDiagramFunctorIso (R : ℕᵒᵖ ⥤ RingCat.{u})
   (derivedDiagramFunctor R).mapIso (DerivedCategory.Q.objObjPreimageIso K).symm ≪≫
     (derivedDiagramFunctorFactors R).app (DerivedCategory.Q.objPreimage K)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A triangulated functor that preserves countable products carries a derived limit of `F` to a
 derived limit of any system `G` isomorphic to the image of `F`. -/
 public theorem isDerivedLimit_map_of_iso
@@ -261,7 +260,6 @@ public def constantComplexIso (A : Type u) [Ring A]
   ext x
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The derived diagram of a constant system of complexes is, after restricting scalars, the
 constant inverse system on the original complex. -/
 public def constantComplexDerivedDiagramIso (A : Type u) [Ring A]
@@ -422,7 +420,6 @@ private theorem exists_lift_derivedModuleDiagram (A : Type u) [Ring A]
     (Functor.associator _ _ _).symm ≪≫
     isoWhiskerRight (complexSystemOfDiagramIso A M) DerivedCategory.Q ≪≫ e⟩⟩
 
-set_option backward.isDefEq.respectTransparency false in
 private def systemIndexEquivalence (R : ℕᵒᵖ ⥤ RingCat.{u}) :
     PresheafOfModules.{u} R ≌
       PresheafOfModules.{u} ((AsSmall.down : AsSmall.{u} ℕ ⥤ ℕ).op ⋙ R) where
@@ -669,7 +666,6 @@ public abbrev complexEvaluationDiagram (A : Type u) [Ring A] :=
   (moduleDiagramOfSystem A).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
     HomologicalComplex.complexOfFunctorsToFunctorToComplex
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The diagram of a complex of constant-ring module systems is, after restricting scalars along
 `constantLimitIso A`, its evaluation diagram. -/
 public def complexDiagramScalarsIso (A : Type u) [Ring A]
@@ -706,7 +702,6 @@ public def derivedModuleDiagramComplexIso (A : Type u) [Ring A]
   (Functor.associator _ _ _).symm ≪≫
     isoWhiskerRight (complexDiagramScalarsIso A K) DerivedCategory.Q
 
-set_option backward.isDefEq.respectTransparency false in
 private def tensorEvaluationIso (A : Type u) [CommRing A]
     (M : CochainComplex (PresheafOfModules.{u}
       ((Functor.const ℕᵒᵖ).obj (RingCat.of A))) ℤ)
@@ -890,7 +885,6 @@ public def constantTensorComplexDiagramIso (A : Type u) [CommRing A]
     (c.hom.app n ≫ 𝟙 P) ⊗ₘ D.map f
   rw [hc]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The derived module diagram of the derived tensor product of `M` with a constant system on `K`
 is, after restricting scalars, the diagram of `M` tensored with `K`. -/
 public def tensorDerivedDiagramIso (A : Type u) [CommRing A]
@@ -928,7 +922,6 @@ public def tensorDerivedDiagramIso (A : Type u) [CommRing A]
     (Functor.associator _ _ _).symm ≪≫
     isoWhiskerLeft _ (T.tensor.mapIso e)⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- **Stacks 091J.** The construction is the composite of the constant-system functor,
 derived tensor product with a lift of `E` in the derived category of compatible systems,
 and derived inverse limit. Its value at `K` is a derived limit of `K ⊗ᴸ[A] Eₙ`. -/

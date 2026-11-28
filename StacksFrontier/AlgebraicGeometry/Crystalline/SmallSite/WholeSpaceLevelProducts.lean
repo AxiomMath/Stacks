@@ -80,6 +80,13 @@ levels, `p^k` being zero on the level itself.
 * [Stacks Project, Tag 07JK](https://stacks.math.columbia.edu/tag/07JK)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Simplicial
@@ -200,7 +207,7 @@ def fiberSnd : B.fiberSubring →+* s.C :=
 /-- The two projections of the fibre product agree in `B/J`. -/
 theorem mk_fiberFst (x : B.fiberSubring) :
     Ideal.Quotient.mk B.ring.ideal (B.fiberFst x) = B.toQuotient (B.fiberSnd x) :=
-  x.2
+  x.property
 
 /-- The second projection `B ×_{B/J} C → C` is surjective, `B → B/J` being so. -/
 theorem fiberSnd_surjective : Function.Surjective B.fiberSnd := fun c => by

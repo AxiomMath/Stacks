@@ -57,6 +57,14 @@ whose inputs are
 * [Stacks Project, Tag 0F0G](https://stacks.math.columbia.edu/tag/0F0G)
 -/
 
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.hasLeftDerivedFunctor_ringedToposHom
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.hasMapBifunctor_sheafTensor
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.isEquivalence_smallModelDerivedPullback
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_additive
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_obj_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

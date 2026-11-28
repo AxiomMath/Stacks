@@ -213,9 +213,9 @@ private theorem splitCocycle_mk_iff (A : Type*) [Ring A] [Algebra K A]
 cocycle of any splitting of `A`. -/
 private theorem classification_eq_split (d : ℕ) (hd : d ≠ 0)
     (A : CentralSimpleAlgebraOfDegree.{u, v} K d)
-    (e : Ksep ⊗[K] A.1 ≃ₐ[Ksep] Matrix (Fin d) (Fin d) Ksep) :
+    (e : Ksep ⊗[K] A.val ≃ₐ[Ksep] Matrix (Fin d) (Fin d) Ksep) :
     centralSimpleAlgebraClassEquivPGLH1 K Ksep d hd (Quotient.mk _ A) =
-      Quotient.mk _ (splitPGLCocycle K Ksep d hd A.1 e) :=
+      Quotient.mk _ (splitPGLCocycle K Ksep d hd A.val e) :=
   Quotient.sound (.rel _ _ (centralSimpleAlgebraOfDegree_cocycle_changeSplit K Ksep d hd A e))
 
 /-- The class of a central simple algebra is computed by the projective cocycle of any splitting

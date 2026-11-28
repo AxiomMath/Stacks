@@ -38,8 +38,6 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace
 
 universe u
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 namespace Stacks.SheafOfModules
 
 /-- **An invertible module over a local ring is not `𝔪 M`.**  If `M ⊗ P ≃ R` over a local ring

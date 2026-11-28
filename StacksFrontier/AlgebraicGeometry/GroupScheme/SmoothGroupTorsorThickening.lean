@@ -132,7 +132,7 @@ theorem exists_mem_topology_cohomologyPresheaf_map_baseChange_eq_zero
   intro T' t' ht'
   obtain ⟨u, d, rfl⟩ := Sieve.ofArrows.exists ht'
   let m := (Over.map z).map ((Over.pullback z).map d)
-  refine hvan _ (P.map m.op (l u)).1.2 ((P.map m.op (l u)).2.trans ?_)
+  refine hvan _ (P.map m.op (l u)).val.2 ((P.map m.op (l u)).property.trans ?_)
   change Q.obj.map (m ≫ p.app _ (l u)).op σ = _
   rw [hl u, ← Functor.map_comp, ← Functor.map_comp]
 

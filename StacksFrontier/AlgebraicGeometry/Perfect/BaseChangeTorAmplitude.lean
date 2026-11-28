@@ -137,13 +137,13 @@ public theorem hasTorAmplitudeCanonical_torIndependentBaseChange
     (algebraMap R A) (algebraMap R B) (algebraMap A T) (algebraMap B T)
     sq Dbase.functor Dtop.functor Dbase.comparison Dtop.comparison
     Dbase.isLeftDerived Dtop.isLeftDerived
-  have : IsIso cmp.2.1 :=
+  have : IsIso cmp.2.val :=
     @RingTheory.TorIndependence.derivedBaseChangeComparison_isIso_of_torIndependent.{u, u, u, u,
       u, u + 1, u + 1, u + 1, u + 1}
     R A B T _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     hTor Dbase.functor Dtop.functor Dbase.comparison Dtop.comparison
     Dbase.isLeftDerived Dtop.isLeftDerived
-  exact hasTorAmplitudeCanonical_of_iso (R := B) (asIso (cmp.2.1.app E)) a b hbase
+  exact hasTorAmplitudeCanonical_of_iso (R := B) (asIso (cmp.2.val.app E)) a b hbase
 
 /-- Restriction of scalars along a ring isomorphism `R ≃+* S` preserves canonical Tor
 amplitude in `[a, b]`. -/

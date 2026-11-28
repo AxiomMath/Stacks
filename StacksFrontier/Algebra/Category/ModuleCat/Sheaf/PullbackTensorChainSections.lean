@@ -155,7 +155,7 @@ section Unit
 
 universe w' v' u' w₂ v₂ u₂
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -302,7 +302,7 @@ section Chain
 
 universe w' v' u'
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -362,7 +362,7 @@ lemma pairingApp_pullbackTensorStep4_symm (V : X.Cᵒᵖ)
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G).val.obj V) :
     pairingApp (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         ((pullbackTensorStep4 f F G (pullbackTensorTarget f F G)).symm
-          (pullbackTensorBottomHom f F G)).1 V x s =
+          (pullbackTensorBottomHom f F G)).val V x s =
       (pullbackTensorBottomHom f F G).val.app V
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
             ⟨inverseImageStructureCommRing f, Presheaf.isSheaf_of_isSheaf_comp _ _
@@ -397,7 +397,7 @@ lemma pairingApp_pullbackTensorBottom (V : X.Cᵒᵖ)
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj G).val.obj V) :
     pairingApp (inverseImageRingSheaf f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
         ((pullbackTensorStep4 f F G (pullbackTensorTarget f F G)).symm
-          (pullbackTensorBottomHom f F G)).1 V x s =
+          (pullbackTensorBottomHom f F G)).val V x s =
       ((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction X.O).unit.app
           (((extendScalarsFSharp f).obj
               ((inverseImageModules f.toToposHom
@@ -495,7 +495,7 @@ lemma pullbackTensorStep2_symm_step3_symm_val_app_unit_tmul
           (f.toToposHom.pushforward.map
             (prodComparison f.toToposHom.inverseImage
                 (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F)
-                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫ q.1))
+                (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G) ≫ q.val))
         ((Sheaf.sectionsFunctor Y.J U).map
           (f.toToposHom.adj.unit.app
             (moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) F ⨯

@@ -169,7 +169,8 @@ theorem exists_isFiniteLocallyFreeOfRank_of_isIntegral (M : T.Modules)
     (hM : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := T.ringCatSheaf) M) :
     ∃ r : ℕ, AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r := by
   have : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} (R := T.ringCatSheaf) M :=
-    ⟨hM.exists_isFiniteLocallyFreeData⟩
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u}
+      hM.exists_isFiniteLocallyFreeData
   obtain ⟨x⟩ : Nonempty T := inferInstance
   exact ⟨_, Scheme.Modules.isFiniteLocallyFreeOfRank_of_fiberRank_eq M _ x rfl⟩
 
@@ -200,8 +201,7 @@ theorem chernKFun_eq (M : T.Modules) (r : ℕ)
 theorem isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}} (M : X.Modules) (r : ℕ)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} M r] :
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := X.ringCatSheaf) M :=
-  ⟨(AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree M r
-    ).exists_isFiniteLocallyFreeData⟩
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree.{u, u, u} M r
 
 omit [IsIntegral T] in
 /-- Off the finite locally free modules the function `ℰ ↦ c(ℰ)` takes the value `1`. -/

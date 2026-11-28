@@ -107,7 +107,7 @@ private lemma appLE_smul_mem_idealPowerMultiple {X Y : Scheme.{u}} (f : X ⟶ Y)
   rw [Opens.mem_grothendieckTopology]
   intro z hz
   obtain ⟨V', ⟨W, hWaff, rfl⟩, hzV', hV'V⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hz V.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hz V.is_open'
   let T : X.affineOpens := ⟨W, hWaff⟩
   have hTV : (T : X.Opens) ≤ V := hV'V
   refine ⟨T, homOfLE hTV, ?_, hzV'⟩

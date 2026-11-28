@@ -193,7 +193,7 @@ theorem deRhamCohomologyCup_firstChernClass_eq_zero (hlog : p.HasLogPolesDeRhamC
     (SheafOfModules.deRhamDifferential (deRhamAlgebras p)) (divisorRestrictionPlus p Y)
     (divisorDeRhamPlusAbelianIso p Y) _
     (deRhamAbelianPushforwardMapPlus_comp_divisorDeRhamPlusAbelianIso p Y) m _ hr
-  rw [← hbb] at h0
+  replace h0 := (congrArg (fun z => ModuleCat.Hom.hom _ z) hbb).trans h0
   let cupB := AddMonoidHom.mk' (fun ξ => SheafOfModules.deRhamCohomologyCup (deRhamAlgebras p)
       (SheafOfModules.deRhamDifferential (deRhamAlgebras p)) 2 m ξ b)
     (fun x y => SheafOfModules.deRhamCohomologyCup_add_left _ _ 2 m x y b)

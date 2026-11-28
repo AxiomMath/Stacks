@@ -130,7 +130,7 @@ theorem injective_lid_comp_rTensor_subtype {R Q : Type*} [CommRing R] [AddCommGr
     induction x using TensorProduct.inductionOn with
     | tmul y q =>
       have hby : b * (y : R) ∈ Ideal.span {a} := by
-        rw [← hI]; exact Ideal.mul_mem_mul hb y.2
+        rw [← hI]; exact Ideal.mul_mem_mul hb y.property
       obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hby
       refine ⟨c • q, ?_, ?_⟩
       · have hy : b • y = c • (⟨a, haI⟩ : I) :=
@@ -433,8 +433,8 @@ variable (S)
 theorem evalAt_comp_torusMap_val :
     (evalAt S).comp (torusMap (Subtype.val : {j : σ // j ∉ S} → σ)) = AlgHom.id ℚ _ := by
   refine algHom_ext (fun j => ?_) (fun j => ?_)
-  · rw [AlgHom.comp_apply, torusMap_u, evalAt_u_of_not_mem j.2, AlgHom.id_apply]
-  · rw [AlgHom.comp_apply, torusMap_v, evalAt_v_of_not_mem j.2, AlgHom.id_apply]
+  · rw [AlgHom.comp_apply, torusMap_u, evalAt_u_of_not_mem j.property, AlgHom.id_apply]
+  · rw [AlgHom.comp_apply, torusMap_v, evalAt_v_of_not_mem j.property, AlgHom.id_apply]
 
 theorem evalAt_surjective : Function.Surjective (evalAt S) := fun y =>
   ⟨torusMap Subtype.val y, by
@@ -482,7 +482,7 @@ noncomputable def torusEquivOfIsEmpty (τ : Type) [IsEmpty τ] : torus τ ≃ₐ
     (Algebra.ofId ℚ (torus τ)) (Subsingleton.elim _ _)
     (algHom_ext (fun j => isEmptyElim j) (fun j => isEmptyElim j))
 
-instance : IsEmpty {j : σ // j ∉ (Set.univ : Set σ)} := ⟨fun j => j.2 (Set.mem_univ _)⟩
+instance : IsEmpty {j : σ // j ∉ (Set.univ : Set σ)} := ⟨fun j => j.property (Set.mem_univ _)⟩
 
 variable (σ) in
 /-- Evaluation of all coordinates at the point `(1, 0)`, as a map `torus σ → ℚ`. -/

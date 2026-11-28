@@ -220,7 +220,7 @@ theorem siteMapAlgAut_comp_fieldExtensionMap_of_mem_fixingSubgroup (B : BigFppfS
   rw [IntermediateField.mem_fixingSubgroup_iff] at hσ
   refine CommRingCat.hom_ext ?_
   ext x
-  exact hσ x.1 x.2
+  exact hσ x.val x.property
 
 /-- A morphism of the big fppf category over `S` commutes with the structure morphisms to the base,
 read on underlying schemes. -/
@@ -287,20 +287,20 @@ private theorem exists_isCompact_isOpen_image_eq {A P F : Type*} [TopologicalSpa
     ∃ W : Set A, IsOpen W ∧ IsCompact W ∧ m '' (e ⁻¹' W) = Z := by
   classical
   have himage (i : {W : Set A // IsOpen W ∧ IsCompact W ∧ W ⊆ O}) :
-      IsOpen (m '' (e ⁻¹' i.1)) := hm _ (i.2.1.preimage e.continuous)
-  have hcover : Z ⊆ ⋃ i : {W : Set A // IsOpen W ∧ IsCompact W ∧ W ⊆ O}, m '' (e ⁻¹' i.1) := by
+      IsOpen (m '' (e ⁻¹' i.val)) := hm _ (i.property.1.preimage e.continuous)
+  have hcover : Z ⊆ ⋃ i : {W : Set A // IsOpen W ∧ IsCompact W ∧ W ⊆ O}, m '' (e ⁻¹' i.val) := by
     intro y hy
     obtain ⟨p, rfl⟩ := hsurj y
     obtain ⟨W, hWo, hWc, hpW, hWO⟩ := hbasis (e p) ((hchar p).mp hy)
     exact Set.mem_iUnion.mpr ⟨⟨W, hWo, hWc, hWO⟩, p, hpW, rfl⟩
   obtain ⟨t, ht⟩ := hZ.elim_finite_subcover _ himage hcover
-  refine ⟨⋃ i ∈ (t : Set {W : Set A // IsOpen W ∧ IsCompact W ∧ W ⊆ O}), (i.1 : Set A),
-    isOpen_biUnion fun i _ ↦ i.2.1,
-    t.finite_toSet.isCompact_biUnion fun i _ ↦ i.2.2.1, Set.Subset.antisymm ?_ ?_⟩
+  refine ⟨⋃ i ∈ (t : Set {W : Set A // IsOpen W ∧ IsCompact W ∧ W ⊆ O}), (i.val : Set A),
+    isOpen_biUnion fun i _ ↦ i.property.1,
+    t.finite_toSet.isCompact_biUnion fun i _ ↦ i.property.2.1, Set.Subset.antisymm ?_ ?_⟩
   · rintro y ⟨p, hp, rfl⟩
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hp
     obtain ⟨hit, hmem⟩ := Set.mem_iUnion.mp hi
-    exact (hchar p).mpr (i.2.2.2 hmem)
+    exact (hchar p).mpr (i.property.2.2 hmem)
   · intro y hy
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (ht hy)
     obtain ⟨hit, q, hq, hqy⟩ := Set.mem_iUnion.mp hi
@@ -312,7 +312,7 @@ private theorem exists_isOpen_isCompact_mem_subset {Y : Scheme.{u}} {O : Set Y} 
     ∃ W : Set Y, IsOpen W ∧ IsCompact W ∧ a ∈ W ∧ W ⊆ O := by
   obtain ⟨W, hWaff, haW, hWO⟩ :=
     AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (U := ⟨O, hO⟩) ha
-  exact ⟨(W : Set Y), W.2, hWaff.isCompact, haW, hWO⟩
+  exact ⟨(W : Set Y), W.is_open', hWaff.isCompact, haW, hWO⟩
 
 /-- The underlying set of the preimage of an open set along a morphism of schemes. -/
 private theorem coe_preimage_opens {Y Z : Scheme.{u}} (f : Y ⟶ Z) (W : Z.Opens) :
@@ -711,7 +711,7 @@ theorem exists_finite_subextension_descending_isQuasiCompact_open (B : BigFppfSi
     hiWKrange
   obtain ⟨VE, hVE, hVEqc, factorVE, hfactorVE, hfactorVEpresheaf⟩ :=
     exists_isOpenSubspace_isQuasiCompact_image B (Spec (.of E)) hE hXE UE
-      (isoE.hom ≫ (OverShriek.relocalizeRestrict gE).map q0) hqEE WE.2 hWEcompact UW iW
+      (isoE.hom ≫ (OverShriek.relocalizeRestrict gE).map q0) hqEE WE.is_open' hWEcompact UW iW
       hiWrange'
   refine ⟨VE, hVE, hVEqc, ?_⟩
   obtain ⟨rSite, hrSiteScheme⟩ : ∃ rSite : (Over.map gEK).obj UK ⟶ UE,

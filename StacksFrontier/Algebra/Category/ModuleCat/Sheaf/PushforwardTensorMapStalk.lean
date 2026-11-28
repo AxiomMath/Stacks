@@ -90,20 +90,14 @@ open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sheaves.RingedToposMod
   Stacks.Sheaves.StalkInverseImage
 open scoped TensorProduct ChangeOfRings
 
-/- The global instance `Abelian (SheafOfModules.{max u v r w} O)` of the cohomology of modules
-leaves a stuck universe constraint against the modules here; the abelian structure used is the
-one at the pinned universes. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe w v u v' u' t
 
 namespace Stacks.SheafOfModules
 
 section Counit
 
-variable {X : AlgebraicGeometry.RingedTopos.{v, u, w}}
-  {Y : AlgebraicGeometry.RingedTopos.{v', u', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
+  {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -230,8 +224,8 @@ end RestrictScalars
 
 section Point
 
-variable {X : AlgebraicGeometry.RingedTopos.{v, u, w}}
-  {Y : AlgebraicGeometry.RingedTopos.{v', u', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
+  {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [LocallySmall.{w} X.C] [LocallySmall.{w} Y.C]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -393,8 +387,8 @@ attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSh
 open AlgebraicGeometry.SheafOfModules Stacks.SheafOfModules.RingedToposPullback
 open scoped CategoryTheory.Prod
 
-variable {X : AlgebraicGeometry.RingedTopos.{v, u, w}}
-  {Y : AlgebraicGeometry.RingedTopos.{v', u', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
+  {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
@@ -464,7 +458,7 @@ lemma pushforwardTensorMap_app_unit_tmul (V : Y.Cᵒᵖ) (a : G.val.obj V)
           (invChainPairing f G ((pushforwardModules f).obj F)
             ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
                 ((f.pullbackModules).obj G, F))
-            (tensorCounit f G F)).1) V a b := by
+            (tensorCounit f G F)).val) V a b := by
   have h' := pairingApp_bilinearEquivTensorSheafHom_symm (hA :=
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).property)
     (pushforwardTensorMap f G F) V a b
@@ -499,8 +493,8 @@ attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSh
 open AlgebraicGeometry.SheafOfModules Stacks.SheafOfModules.RingedToposPullback
 open scoped CategoryTheory.Prod
 
-variable {X : AlgebraicGeometry.RingedTopos.{v, u, w}}
-  {Y : AlgebraicGeometry.RingedTopos.{v', u', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
+  {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [LocallySmall.{w} X.C] [LocallySmall.{w} Y.C]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -564,7 +558,7 @@ lemma tensorSheafModuleFiberIso_hom_germ_invChainPairing (W : X.C) (w : Φ.fiber
             (invChainPairing f G ((pushforwardModules f).obj F)
               ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
                   ((f.pullbackModules).obj G, F))
-              (tensorCounit f G F)).1 (op W) a b)) =
+              (tensorCounit f G F)).val (op W) a b)) =
       Stacks.germ Φ X.O.obj ((f.pullbackModules).obj G).val W w
           (((structureAdjunction f).unit.app
             ((inverseImageModules f.toToposHom (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)).obj
@@ -606,7 +600,7 @@ lemma tensorSheafModuleFiberIso_hom_map_invChainPairing
             (invChainPairing f G ((pushforwardModules f).obj F)
               ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
                   ((f.pullbackModules).obj G, F))
-              (tensorCounit f G F)).1
+              (tensorCounit f G F)).val
             (Functor.prodObjMk (P := Φ.sheafFiber (A := Type w)) xa xb))) =
       (show (Stacks.sheafModuleFiberOfCommRing Φ X.O).obj ((f.pullbackModules).obj G) from
           (Stacks.sheafModuleFiber Φ (inverseImageRingSheaf f.toToposHom
@@ -641,7 +635,7 @@ lemma tensorSheafModuleFiberIso_hom_map_invChainPairing
         (invChainPairing f G ((pushforwardModules f).obj F)
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
               ((f.pullbackModules).obj G, F))
-          (tensorCounit f G F)).1)
+          (tensorCounit f G F)).val)
       (Φ.prodObjMk_toPresheafFiber W w _ _)).trans
       (Φ.toPresheafFiber_naturality_apply _ W w _))).trans ?_
   refine (congrArg (Stacks.tensorSheafModuleFiberIso Φ X.O ((f.pullbackModules).obj G) F).hom
@@ -748,7 +742,7 @@ lemma tensorSheafModuleFiberIso_hom_pushforwardStalkHom_map_pushforwardTensorMap
           (invChainPairing f G ((pushforwardModules f).obj F)
             ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
                 ((f.pullbackModules).obj G, F))
-            (tensorCounit f G F)).1) V v a b)).trans ?_
+            (tensorCounit f G F)).val) V v a b)).trans ?_
   refine (congrArg (fun z => (Stacks.tensorSheafModuleFiberIso Φ X.O ((f.pullbackModules).obj G)
       F).hom (moduleStalkComparison Φ (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
@@ -757,7 +751,7 @@ lemma tensorSheafModuleFiberIso_hom_pushforwardStalkHom_map_pushforwardTensorMap
       (invChainPairing f G ((pushforwardModules f).obj F)
         ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor X.O)).obj
             ((f.pullbackModules).obj G, F))
-        (tensorCounit f G F)).1 _)).trans ?_
+        (tensorCounit f G F)).val _)).trans ?_
   have hz := (Ψ.prodObjMk_toPresheafFiber
       (P := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O) G)
     (Q := Sheaf.moduleSheaf (Stacks.SheafOfModules.Tensor.ringSheaf Y.O)
@@ -786,8 +780,8 @@ section Criterion
 
 open AlgebraicGeometry.SheafOfModules
 
-variable {X : AlgebraicGeometry.RingedTopos.{v, u, w}}
-  {Y : AlgebraicGeometry.RingedTopos.{v', u', w}}
+variable {X : AlgebraicGeometry.RingedSite.{u, v, w}}
+  {Y : AlgebraicGeometry.RingedSite.{u', v', w}}
   [LocallySmall.{w} X.C] [LocallySmall.{w} Y.C]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

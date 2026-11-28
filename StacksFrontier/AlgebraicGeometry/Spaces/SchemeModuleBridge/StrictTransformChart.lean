@@ -78,6 +78,8 @@ scheme strict transform lives, so the two strict transforms are modules on the s
 * [Stacks Project, Tag 0863](https://stacks.math.columbia.edu/tag/0863)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -97,8 +99,8 @@ local instance (priority := high) hasPullback_hom_strictTransformChart
 section Chart
 
 variable {Y 𝔅 𝔅' : AlgebraicSpaces B S hS} (f : Y ⟶ 𝔅) (b : 𝔅' ⟶ 𝔅)
-  (cV : SmallEtale B S hS Y.1) {W W' : BigFppfOver B S hS}
-  (cW : yoneda.obj W ⟶ 𝔅.1) (cW' : yoneda.obj W' ⟶ 𝔅'.1)
+  (cV : SmallEtale B S hS Y.obj) {W W' : BigFppfOver B S hS}
+  (cW : yoneda.obj W ⟶ 𝔅.obj) (cW' : yoneda.obj W' ⟶ 𝔅'.obj)
   (p : cV.obj.left ⟶ W) (b₀ : W' ⟶ W)
   (hT : B.Contains (pullback ((BigFppfOver.toScheme B S hS).map p)
     ((BigFppfOver.toScheme B S hS).map b₀)))
@@ -134,7 +136,7 @@ variable {f b cV cW cW' p b₀} in
 /-- The morphism `V ×_W W' ⟶ Y ×_𝔅 𝔅'` induced by the charts. -/
 abbrev chartPullbackMap (hp : cV.obj.hom ≫ f.hom = yoneda.map p ≫ cW)
     (hb : yoneda.map b₀ ≫ cW = cW' ≫ b.hom) :
-    yoneda.obj (chartPullbackObj cV p b₀ hT) ⟶ (strictTransformPullback B S hS f b).1 :=
+    yoneda.obj (chartPullbackObj cV p b₀ hT) ⟶ (strictTransformPullback B S hS f b).obj :=
   Limits.pullback.lift (yoneda.map (chartPullbackFst cV p b₀ hT) ≫ cV.obj.hom)
     (yoneda.map (chartPullbackSnd cV p b₀ hT) ≫ cW') (by
       rw [Category.assoc, hp, Category.assoc, ← hb, ← Category.assoc, ← Category.assoc,
@@ -162,7 +164,7 @@ variable {f b cV cW cW' p b₀} in
 /-- The étale chart `V ×_W W' ⟶ Y ×_𝔅 𝔅'`: it is the base change of the chart `V ⟶ Y`. -/
 abbrev strictTransformBaseChangeChart (hp : cV.obj.hom ≫ f.hom = yoneda.map p ≫ cW)
     (hb : yoneda.map b₀ ≫ cW = cW' ≫ b.hom) (hsq : IsPullback (yoneda.map b₀) cW' cW b.hom) :
-    SmallEtale B S hS (strictTransformPullback B S hS f b).1 :=
+    SmallEtale B S hS (strictTransformPullback B S hS f b).obj :=
   ⟨CostructuredArrow.mk (chartPullbackMap hT hp hb),
     (MorphismProperty.relative_isStableUnderBaseChange _).of_isPullback
       (isPullback_chartPullbackMap hT hp hb hsq).flip cV.property⟩
@@ -185,29 +187,29 @@ theorem epi_of_surjective_app_isAffineOpen {X : Scheme.{u}} {M N : X.Modules} (�
   obtain ⟨V, hV, hxV, hVU⟩ := TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens hx
   exact ⟨V, hVU, h V hV _, hxV⟩
 
-variable {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.1)
+variable {X : AlgebraicSpaces B S hS} (U : SmallEtale B S hS X.obj)
   [(chartOpens B S hS U).IsContinuous (Opens.grothendieckTopology (chartScheme U))
-    (SmallEtale.topology B S hS X.1)]
+    (SmallEtale.topology B S hS X.obj)]
 
 /-- The direct image of a morphism of `𝒪_X`-modules to the Zariski site of an étale chart is an
 epimorphism as soon as the morphism is surjective on the sections over the charts cut out by
 the affine opens of the chart. -/
-theorem epi_pushforward_chartRestrictionSheafHom_map {N N' : Modules.{u, u} B S hS X.1 X.2}
+theorem epi_pushforward_chartRestrictionSheafHom_map {N N' : Modules.{u, u} B S hS X.obj X.property}
     (φ : N ⟶ N')
     (h : ∀ O : (chartScheme U).Opens, IsAffineOpen O →
       Function.Surjective (φ.val.app (op ((chartOpens B S hS U).obj O)))) :
-    Epi ((SheafOfModules.pushforward.{u} (chartRestrictionSheafHom B S hS X.2 U)).map φ) :=
+    Epi ((SheafOfModules.pushforward.{u} (chartRestrictionSheafHom B S hS X.property U)).map φ) :=
   epi_of_surjective_app_isAffineOpen _ fun O hO => h O hO
 
 /-- The restriction to an open `O` of the chart of the direct image of a morphism is a
 monomorphism as soon as the morphism is injective on the sections over the charts cut out by
 the opens inside `O`. -/
 theorem mono_restrictFunctor_pushforward_chartRestrictionSheafHom_map
-    {N N' : Modules.{u, u} B S hS X.1 X.2} (φ : N ⟶ N') (O : (chartScheme U).Opens)
+    {N N' : Modules.{u, u} B S hS X.obj X.property} (φ : N ⟶ N') (O : (chartScheme U).Opens)
     (h : ∀ O' : (chartScheme U).Opens, O' ≤ O →
       Function.Injective (φ.val.app (op ((chartOpens B S hS U).obj O')))) :
     Mono ((Scheme.Modules.restrictFunctor O.ι).map
-      ((SheafOfModules.pushforward.{u} (chartRestrictionSheafHom B S hS X.2 U)).map φ)) :=
+      ((SheafOfModules.pushforward.{u} (chartRestrictionSheafHom B S hS X.property U)).map φ)) :=
   Stacks.RegularSequence.mono_of_injective_app _ fun O' =>
     h _ (O.ι.image_le_opensRange O' |>.trans_eq (Scheme.Opens.opensRange_ι O))
 
@@ -215,12 +217,12 @@ theorem mono_restrictFunctor_pushforward_chartRestrictionSheafHom_map
 of a module as soon as a section over a chart cut out by an open which vanishes on the part of
 that open inside `O` vanishes. -/
 theorem mono_restrictAdjunction_unit_app_pushforward_chartRestrictionSheafHom
-    (N : Modules.{u, u} B S hS X.1 X.2) (O : (chartScheme U).Opens)
+    (N : Modules.{u, u} B S hS X.obj X.property) (O : (chartScheme U).Opens)
     (h : ∀ (O' : (chartScheme U).Opens) (s : N.val.obj (op ((chartOpens B S hS U).obj O'))),
       N.val.map ((chartOpens B S hS U).map (homOfLE (O.ι.image_preimage_le O'))).op s = 0 →
         s = 0) :
     Mono ((Scheme.Modules.restrictAdjunction O.ι).unit.app
-      ((SheafOfModules.pushforward.{u} (chartRestrictionSheafHom B S hS X.2 U)).obj N)) :=
+      ((SheafOfModules.pushforward.{u} (chartRestrictionSheafHom B S hS X.property U)).obj N)) :=
   Stacks.RegularSequence.mono_of_injective_app _ fun O' =>
     (injective_iff_map_eq_zero _).mpr (h O')
 
@@ -302,8 +304,8 @@ section SupportedQuotient
 
 attribute [local instance] pointTopology
 
-variable {X : AlgebraicSpaces B S hS} (T : SmallEtale B S hS X.1)
-  (TE : Set (points B S hS X.1)) (G : Modules.{u, u} B S hS X.1 X.2)
+variable {X : AlgebraicSpaces B S hS} (T : SmallEtale B S hS X.obj)
+  (TE : Set (points B S hS X.obj)) (G : Modules.{u, u} B S hS X.obj X.property)
   (Oc : (chartScheme T).Opens)
 
 /-- Over the charts cut out by the opens of a chart lying over the complement of `TE`, the
@@ -312,12 +314,14 @@ the quotient map is supported on `TE`, and the chart has no point over `TE`. -/
 theorem injective_cokernel_π_app_of_le
     (hOc : ∀ t, t ∈ Oc ↔ pointOfEtaleChart B S hS T t ∉ TE)
     (O' : (chartScheme T).Opens) (hO' : O' ≤ Oc) :
-    Function.Injective ((cokernel.π (supportedSectionsSubmodule B S hS X.1 X.2 TE G).ι).val.app
+    Function.Injective ((cokernel.π
+        (supportedSectionsSubmodule B S hS X.obj X.property TE G).ι).val.app
       (op ((chartOpens B S hS T).obj O'))) := by
   refine (injective_iff_map_eq_zero _).mpr fun t ht => ?_
   obtain ⟨k, rfl⟩ := (exact_app_cokernel_π B S hS _ ((chartOpens B S hS T).obj O') t).mp ht
-  have hk := (mem_supportedSectionsSubmodule_iff B S hS X.1 X.2 TE G _ k.1).mp k.2
-  refine eq_zero_of_supportOfSection_eq_empty (F := moduleAddSheaf B S hS X.1 X.2 G) _ k.1
+  have hk := (mem_supportedSectionsSubmodule_iff B S hS X.obj X.property TE G _ k.val).mp k.property
+  refine eq_zero_of_supportOfSection_eq_empty (F :=
+      moduleAddSheaf B S hS X.obj X.property G) _ k.val
     (Set.eq_empty_iff_forall_notMem.mpr fun y hy => ?_)
   have h1 : pointsMap B S hS _ ((chartOpens B S hS T).obj O').obj.hom y ∈ TE := hk hy
   rw [pointsMap_hom_eq_pointOfEtaleChart_chartSchemeMap (chartOpensHom B S hS X T O') y] at h1
@@ -329,9 +333,9 @@ complement of `TE`: it is then supported on `TE`, and the quotient has no such s
 theorem eq_zero_of_cokernel_π_restrict_eq_zero
     (hOc : ∀ t, t ∈ Oc ↔ pointOfEtaleChart B S hS T t ∉ TE) (hTE : IsClosed TE)
     (O' : (chartScheme T).Opens)
-    (s : (cokernel (supportedSectionsSubmodule B S hS X.1 X.2 TE G).ι).val.obj
+    (s : (cokernel (supportedSectionsSubmodule B S hS X.obj X.property TE G).ι).val.obj
       (op ((chartOpens B S hS T).obj O')))
-    (hs : (cokernel (supportedSectionsSubmodule B S hS X.1 X.2 TE G).ι).val.map
+    (hs : (cokernel (supportedSectionsSubmodule B S hS X.obj X.property TE G).ι).val.map
       ((chartOpens B S hS T).map (homOfLE (Oc.ι.image_preimage_le O'))).op s = 0) :
     s = 0 := by
   refine hasNoSectionsSupportedIn_cokernel_supportedSectionsSubmodule B S hS X TE hTE G _ s ?_
@@ -344,11 +348,12 @@ theorem eq_zero_of_cokernel_π_restrict_eq_zero
     simp only [Set.mem_preimage, Set.mem_compl_iff] at h1
     change pointsMap B S hS _ ((chartOpens B S hS T).obj O').obj.hom
       (pointsMap B S hS _ (yoneda.map i.hom.left) _) ∉ TE at h1
-    rw [pointsMap_chart_hom B S hS X.1 i,
+    rw [pointsMap_chart_hom B S hS X.obj i,
       pointsMap_hom_eq_pointOfEtaleChart_chartSchemeMap (i ≫ chartOpensHom B S hS X T O'),
       Equiv.apply_symm_apply] at h1
     exact h1)
-  have hcomp := (cokernel (supportedSectionsSubmodule B S hS X.1 X.2 TE G).ι).val.map_comp_apply
+  have hcomp := (cokernel
+      (supportedSectionsSubmodule B S hS X.obj X.property TE G).ι).val.map_comp_apply
     ((chartOpens B S hS T).map (homOfLE (Oc.ι.image_preimage_le O'))).op i'.op s
   rw [← hi']
   exact hcomp.trans ((congrArg _ hs).trans (map_zero _))
@@ -374,14 +379,14 @@ section Comparison
 attribute [local instance] pointTopology
 
 variable {Y 𝔅 𝔅' : AlgebraicSpaces B S hS} {f : Y ⟶ 𝔅} {b : 𝔅' ⟶ 𝔅}
-  {cV : SmallEtale B S hS Y.1} {W W' : BigFppfOver B S hS}
-  {cW : yoneda.obj W ⟶ 𝔅.1} {cW' : yoneda.obj W' ⟶ 𝔅'.1}
+  {cV : SmallEtale B S hS Y.obj} {W W' : BigFppfOver B S hS}
+  {cW : yoneda.obj W ⟶ 𝔅.obj} {cW' : yoneda.obj W' ⟶ 𝔅'.obj}
   {p : cV.obj.left ⟶ W} {b₀ : W' ⟶ W}
   (hT : B.Contains (pullback ((BigFppfOver.toScheme B S hS).map p)
     ((BigFppfOver.toScheme B S hS).map b₀)))
   (hp : cV.obj.hom ≫ f.hom = yoneda.map p ≫ cW)
   (hb : yoneda.map b₀ ≫ cW = cW' ≫ b.hom) (hsq : IsPullback (yoneda.map b₀) cW' cW b.hom)
-  (E : Subfunctor 𝔅'.1) (M : Modules.{u, u} B S hS Y.1 Y.2)
+  (E : Subfunctor 𝔅'.obj) (M : Modules.{u, u} B S hS Y.obj Y.property)
   (E₀ : ((BigFppfOver.toScheme B S hS).obj W').IdealSheafData)
 
 /-- **The chart restriction of the strict transform of a module is the strict transform of the
@@ -404,18 +409,18 @@ theorem nonempty_strictTransformSheaf_iso_restrictToChart (hM : M.IsQuasicoheren
         exceptionalPreimageSet B S hS f b E)
     (hclosed : IsClosed (exceptionalPreimageSet B S hS f b E))
     (hK : IsCartesianOnAffineCharts (supportedSectionsSubmodule B S hS
-      (strictTransformPullback B S hS f b).1 (strictTransformPullback B S hS f b).2
+      (strictTransformPullback B S hS f b).obj (strictTransformPullback B S hS f b).property
       (exceptionalPreimageSet B S hS f b E)
       ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj
         M)).toSheafOfModules) :
     Nonempty (Stacks.StrictTransform.sheaf ((BigFppfOver.toScheme B S hS).map p)
-        ((BigFppfOver.toScheme B S hS).map b₀) E₀ (restrictToChart B S hS Y.2 M cV) ≅
-      restrictToChart B S hS (strictTransformPullback B S hS f b).2
+        ((BigFppfOver.toScheme B S hS).map b₀) E₀ (restrictToChart B S hS Y.property M cV) ≅
+      restrictToChart B S hS (strictTransformPullback B S hS f b).property
         (strictTransformSheaf B S hS f b E M) (strictTransformBaseChangeChart hT hp hb hsq)) := by
-  let := isContinuous_chartOpens B S hS _ (strictTransformPullback B S hS f b).2
+  let := isContinuous_chartOpens B S hS _ (strictTransformPullback B S hS f b).property
     (strictTransformBaseChangeChart hT hp hb hsq)
   have hGcart := (isQuasicoherentOnSite_iff_isCartesianOnAffineCharts B S hS _
-    (strictTransformPullback B S hS f b).2 _).mp
+    (strictTransformPullback B S hS f b).property _).mp
     (isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS
       (strictTransformPullbackToSource B S hS f b) M hM)
   let Oc : (chartScheme (strictTransformBaseChangeChart hT hp hb hsq)).Opens :=
@@ -428,9 +433,10 @@ theorem nonempty_strictTransformSheaf_iso_restrictToChart (hM : M.IsQuasicoheren
       not_not]
     rfl
   let πs := (SheafOfModules.pushforward.{u} (chartRestrictionSheafHom B S hS
-    (strictTransformPullback B S hS f b).2 (strictTransformBaseChangeChart hT hp hb hsq))).map
+    (strictTransformPullback B S hS f b).property
+        (strictTransformBaseChangeChart hT hp hb hsq))).map
     (cokernel.π (supportedSectionsSubmodule B S hS
-      (strictTransformPullback B S hS f b).1 (strictTransformPullback B S hS f b).2
+      (strictTransformPullback B S hS f b).obj (strictTransformPullback B S hS f b).property
       (exceptionalPreimageSet B S hS f b E)
       ((modulePullback B S hS (strictTransformPullbackToSource B S hS f b)).obj M)).ι)
   have hepi : Epi πs :=

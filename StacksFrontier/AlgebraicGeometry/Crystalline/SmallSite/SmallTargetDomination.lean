@@ -80,6 +80,15 @@ independence steps being inputs to the composition functoriality of `f_{cris, *}
 * [Stacks Project, Tag 07RT](https://stacks.math.columbia.edu/tag/07RT)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -109,7 +118,7 @@ private theorem mem_topology_of_affine_pieces (A : Thickening S) (U : S.X.Opens)
     T ∈ topology S A := by
   choose W V' hxW hV'V hWV using Thickening.exists_affine_neighbourhood_toX_of_mem A U hA
   set Wfam : ULift.{u + 1} A.thickening.target.scheme → A.thickening.target.scheme.Opens :=
-    fun i ↦ (W i.down).1 with hWfam
+    fun i ↦ (W i.down).val with hWfam
   have hcov : Thickening.IsZariskiCovering (A.restrictOpenCover Wfam) :=
     A.isZariskiCovering_restrictOpenCover Wfam fun x ↦ ⟨⟨x⟩, hxW x⟩
   apply (topology S).superset_covering _
@@ -118,11 +127,11 @@ private theorem mem_topology_of_affine_pieces (A : Thickening S) (U : S.X.Opens)
   intro C g hg
   cases hg with
   | mk i =>
-    have : IsAffine ((W i.down).1 : Scheme.{u}) := (W i.down).property
-    have : IsAffine ((V' i.down).1 : Scheme.{u}) := (V' i.down).property
+    have : IsAffine ((W i.down).val : Scheme.{u}) := (W i.down).property
+    have : IsAffine ((V' i.down).val : Scheme.{u}) := (V' i.down).property
     have : IsAffine (A.restrictOpen (Wfam i)).thickening.target.scheme :=
-      inferInstanceAs (IsAffine ((W i.down).1 : Scheme.{u}))
-    exact hT (Wfam i) (V' i.down).1 (hV'V i.down)
+      inferInstanceAs (IsAffine ((W i.down).val : Scheme.{u}))
+    exact hT (Wfam i) (V' i.down).val (hV'V i.down)
       (by
         rintro _ ⟨z, rfl⟩
         exact ⟨⟨_, hWV i.down z.property⟩, rfl⟩) inferInstance

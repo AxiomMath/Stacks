@@ -37,6 +37,10 @@ sheaf of `𝒳` over `π(T ×_S Gⁿ)` vanishes, hence so do the higher right de
 * `AlgebraicGeometry.Stack.ClassifyingZModTwo.isZero_rightDerived_cechDirectImage_uliftUnit`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial
@@ -48,10 +52,6 @@ namespace AlgebraicGeometry.Stack.ClassifyingZModTwo
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ additive_fppfModuleSheafPushforwardOfStacks
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
 
 variable {C : BigFppfSite.{u}} {S : Scheme.{u}} (hS : C.Contains S)
 

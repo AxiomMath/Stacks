@@ -43,8 +43,6 @@ namespace FlatFppf
 
 attribute [local instance] hasSheafify_addCommGrpCat wEqualsLocallyBijective_addCommGrpCat
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (𝒳 : Stack.AlgebraicStacks.{u, w} B S hS)
 

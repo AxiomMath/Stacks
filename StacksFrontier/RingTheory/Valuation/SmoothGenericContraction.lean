@@ -315,7 +315,7 @@ private theorem invertible_span_of_isRegular
     constructor
     · exact fun a b h => hf.right (congrArg Subtype.val h)
     · intro a
-      obtain ⟨b, hb⟩ := Submodule.mem_span_singleton.mp a.2
+      obtain ⟨b, hb⟩ := Submodule.mem_span_singleton.mp a.property
       exact ⟨b, Subtype.ext hb⟩
   exact Module.Invertible.congr (LinearEquiv.ofBijective e he)
 
@@ -642,7 +642,7 @@ private theorem invertible_comap_generic_atPrime
   have : ValuationRing V := valuationRing_localization_atPrime p
   let kmap : V →ₐ[R] K := IsLocalization.liftAlgHom
     (f := Algebra.ofId R K) (fun s : p.primeCompl =>
-      IsLocalization.map_units K ⟨s.1, Ideal.primeCompl_le_nonZeroDivisors p s.2⟩)
+      IsLocalization.map_units K ⟨s.val, Ideal.primeCompl_le_nonZeroDivisors p s.property⟩)
   let : Algebra V K := kmap.toRingHom.toAlgebra
   have : IsScalarTower R V K := IsScalarTower.of_algebraMap_eq' kmap.comp_algebraMap.symm
   have : IsFractionRing V K :=
@@ -668,7 +668,7 @@ theorem _root_.Ideal.exists_away_eq_span_isRegular_of_invertible_atPrime
   have : Module.Free (Localization.Away r) (LocalizedModule.Away r I) := hfree
   let φ : Localization.Away r →+* T := IsLocalization.lift
     (fun s : Submonoid.powers r => IsLocalization.map_units T
-      ⟨s.1, (Submonoid.powers_le.mpr hr) s.2⟩)
+      ⟨s.val, (Submonoid.powers_le.mpr hr) s.property⟩)
   have : Nontrivial (Localization.Away r) := φ.domain_nontrivial
   obtain ⟨e⟩ := Module.nonempty_linearEquiv_of_finrank_eq_one
     (hrank.trans (Module.Invertible.finrank_eq_one T L))

@@ -81,7 +81,7 @@ theorem topologicalKrullDim_supp_cokernel_structureUnitHom_le_zero {X' X : Schem
     have h := supp_subset_compl_cokernel_structureUnitHom f U
     rwa [hU, compl_compl] at h
   refine (topologicalKrullDim_le_of_subset hsub).trans ?_
-  have : Subsingleton ({x} : Set X) := ⟨fun a b ↦ Subtype.ext (a.2.trans b.2.symm)⟩
+  have : Subsingleton ({x} : Set X) := ⟨fun a b ↦ Subtype.ext (a.property.trans b.property.symm)⟩
   have : Nonempty ({x} : Set X) := ⟨⟨x, rfl⟩⟩
   exact le_of_eq topologicalKrullDim_eq_zero_of_nonempty_subsingleton
 

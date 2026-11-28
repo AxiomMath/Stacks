@@ -290,16 +290,16 @@ public theorem isIso_torExtensionMap_of_flat_sameUniverse
       commutes' r := by simp [B₁] }
   have ha' : a'.toRingHom.Flat := flat_lift_swap fA _ hA'
   have hb' : b'.toRingHom.Flat := hB'
-  let := S.1.action R A B i
-  let := S.1.action R' A₁ B₁ i
-  let := S.1.action R' A' B' i
+  let := S.val.action R A B i
+  let := S.val.action R' A₁ B₁ i
+  let := S.val.action R' A' B' i
   let g := TorChangeOfRings.tensorProductMap R R' A B A₁ B₁ a b
   let g' := TorChangeOfRings.tensorProductMap R' R' A₁ B₁ A' B' a' b'
-  let e := S.1.extensionMap R R' A B A₁ B₁ i a b
-  let e' := S.1.extensionMap R' R' A₁ B₁ A' B' i a' b'
+  let e := S.val.extensionMap R R' A B A₁ B₁ i a b
+  let e' := S.val.extensionMap R' R' A₁ B₁ A' B' i a' b'
   have : Module.Flat R R' := RingHom.flat_algebraMap_iff.mp hR'
-  have : IsIso e := S.2.flat_baseChange R R' A B i
-  have : IsIso e' := S.2.flat_algebra_extension R' A₁ B₁ A' B' a' b' ha' hb' i
+  have : IsIso e := S.property.flat_baseChange R R' A B i
+  have : IsIso e' := S.property.flat_algebra_extension R' A₁ B₁ A' B' a' b' ha' hb' i
   have hg : TorChangeOfRings.tensorProductMap R R' A B A' B' fA fB = g'.comp g := by
     ext x <;> simp [g, g', TorChangeOfRings.tensorProductMap, a, b, a', b', A₁, B₁]
   let M := ModuleCat.of (A ⊗[R] B) (TorChangeOfRings.torObj R i A B)
@@ -310,18 +310,18 @@ public theorem isIso_torExtensionMap_of_flat_sameUniverse
   have hfA : (a'.restrictScalars R).comp a = fA := by ext x; simp [a', a, A₁]
   have hfB : (b'.restrictScalars R).comp b = fB := by ext x; simp [b', b, B₁]
   have hmap (x : TorChangeOfRings.torObj R i A B) :
-      S.1.map R R' A B A' B' i fA fB x =
-        S.1.map R' R' A₁ B₁ A' B' i a' b' (S.1.map R R' A B A₁ B₁ i a b x) := by
+      S.val.map R R' A B A' B' i fA fB x =
+        S.val.map R' R' A₁ B₁ A' B' i a' b' (S.val.map R R' A B A₁ B₁ i a b x) := by
     calc
-      _ = S.1.map R R' A B A' B' i ((a'.restrictScalars R).comp a)
+      _ = S.val.map R R' A B A' B' i ((a'.restrictScalars R).comp a)
           ((b'.restrictScalars R).comp b) x :=
         congrArg₂ (fun (fa : A →ₐ[R] A') (fb : B →ₐ[R] B') ↦
-          S.1.map R R' A B A' B' i fa fb x) hfA.symm hfB.symm
-      _ = _ := S.2.map_comp R R' R' A B A₁ B₁ A' B' i a b a' b' x
-  change IsIso (S.1.extensionMap R R' A B A' B' i fA fB)
-  generalize hd : S.1.extensionMap R R' A B A' B' i fA fB = d
+          S.val.map R R' A B A' B' i fa fb x) hfA.symm hfB.symm
+      _ = _ := S.property.map_comp R R' R' A B A₁ B₁ A' B' i a b a' b' x
+  change IsIso (S.val.extensionMap R R' A B A' B' i fA fB)
+  generalize hd : S.val.extensionMap R R' A B A' B' i fA fB = d
   have hdgen (x : TorChangeOfRings.torObj R i A B) :=
-    S.2.extension_one_tmul R R' A B A' B' i fA fB x
+    S.property.extension_one_tmul R R' A B A' B' i fA fB x
   simp only [hd, hmap] at hdgen
   clear hd
   revert d hdgen
@@ -334,10 +334,10 @@ public theorem isIso_torExtensionMap_of_flat_sameUniverse
     dsimp only [E]
     rw [ModuleCat.comp_apply, ModuleCat.extendScalarsComp_hom_app_one_tmul,
       ModuleCat.comp_apply]
-    change S.1.map R' R' A₁ B₁ A' B' i a' b' (S.1.map R R' A B A₁ B₁ i a b x) =
+    change S.val.map R' R' A₁ B₁ A' B' i a' b' (S.val.map R R' A B A₁ B₁ i a b x) =
       e' ((1 : A' ⊗[R'] B') ⊗ₜ[R' ⊗[R] A ⊗[R'] (R' ⊗[R] B)]
         (e ((1 : A₁ ⊗[R'] B₁) ⊗ₜ[A ⊗[R] B] x)))
-    rw [S.2.extension_one_tmul, S.2.extension_one_tmul]
+    rw [S.property.extension_one_tmul, S.property.extension_one_tmul]
   rw [heq]
   exact hE
 
@@ -838,7 +838,6 @@ variable {C₁ C₂ D H H' : Type*} [Category* C₁] [Category* C₂]
   [Category* D] [Category* H] [Category* H']
   {W₁ : MorphismProperty C₁} {W₂ : MorphismProperty C₂}
   (Φ : LocalizerMorphism W₁ W₂) [Φ.IsLeftDerivabilityStructure]
-  [Φ.IsLocalizedEquivalence]
   {Q : C₂ ⥤ D} [Q.IsLocalization W₂]
   {F : C₂ ⥤ H} (hF : Φ.Derives F)
   (LF : D ⥤ H) (α : Q ⋙ LF ⟶ F) [LF.IsLeftDerivedFunctor α W₂]
@@ -847,23 +846,11 @@ include hF in
 private lemma isLeftDerivedFunctor_postcomp (G : H ⥤ H') :
     (LF ⋙ G).IsLeftDerivedFunctor
       ((Functor.associator _ _ _).inv ≫ whiskerRight α G) W₂ := by
-  have := LeftDerivedByResolutions.hasPointwiseLeftDerivedFunctor_of_derives Φ F hF
-  let w := ((Φ.catCommSq W₁.Q Q).iso).inv
-  let E := (RightExtension.mk LF α).compTwoSquare w
-  have hE : E.IsPointwiseRightKanExtension :=
-    (LF.isPointwiseRightKanExtensionOfHasPointwiseLeftDerivedFunctor α W₂).compTwoSquare w
-  have : E.left.IsLeftDerivedFunctor E.hom W₁ := ⟨hE.isRightKanExtension⟩
-  have he : IsIso E.hom := isIso_of_isLeftDerivedFunctor_of_inverts E.left E.hom hF
-  let E' := RightExtension.mk (LF ⋙ G) ((Functor.associator _ _ _).inv ≫ whiskerRight α G)
-  have he' : IsIso (E'.compTwoSquare w).hom := by
-    rw [NatTrans.isIso_iff_isIso_app]
-    intro X
-    have : IsIso (G.map (E.hom.app X)) := inferInstance
-    convert this using 1 <;>
-      simp [E, E', RightExtension.compTwoSquare, map_comp]
-  exact ⟨(E'.isPointwiseRightKanExtensionOfCompTwoSquare w
-    ((E'.compTwoSquare w).isPointwiseRightKanExtensionOfIsIsoOfIsLocalization
-      W₁)).isRightKanExtension⟩
+  have hFG : Φ.Derives (F ⋙ G) := MorphismProperty.IsInvertedBy.of_comp _ _ hF G
+  refine hFG.isLeftDerivedFunctor_of_isIso _ fun X₁ ↦ ?_
+  have := hF.isIso' α X₁
+  simp only [NatTrans.comp_app, associator_inv_app, whiskerRight_app, Category.id_comp]
+  infer_instance
 end
 
 end Resolutions
@@ -913,8 +900,6 @@ private lemma isLeftDerivedFunctor_mapHomotopyCategory_postcomp
     simpa using h.homologyMap_eq n
   have := hasLeftResolutions_cellularLocalizerMorphism P hsum hcover
   have := isLeftDerivabilityStructure_cellularLocalizerMorphism P inferInstance
-  have := LeftDerivedByResolutions.isLocalizedEquivalence_inclusionLocalizerMorphism
-    (HomotopyCategory.quasiIso A (ComplexShape.up ℤ)) (cellular P)
   exact isLeftDerivedFunctor_postcomp (cellularLocalizerMorphism P)
     (derives_cellularLocalizerMorphism F P hsum hcover hFP) LF α G
 

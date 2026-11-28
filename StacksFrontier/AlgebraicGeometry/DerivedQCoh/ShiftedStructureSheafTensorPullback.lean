@@ -163,9 +163,8 @@ attribute [local instance] monoidalModules symmetricModules monoidalPreadditiveM
   monoidalClosedModules hasTensorModules modulePullback_preservesAntidiagonalCoproducts
   abelianModulesSheafTensor liftMonoidal
 
-attribute [local implicit_reducible] TopCat.Sheaf structureSheafRing
-  StacksDraft.KFlat.modulePullback CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing
+  StacksDraft.KFlat.modulePullback Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
@@ -327,9 +326,8 @@ open Stacks.Cohomology.KFlatDerivedPullback (derivedPullback_commShift)
 
 attribute [local instance] modulePullback_preservesAntidiagonalCoproducts
 
-attribute [local implicit_reducible] TopCat.Sheaf structureSheafRing
-  StacksDraft.KFlat.modulePullback CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing
+  StacksDraft.KFlat.modulePullback Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
   [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
@@ -371,6 +369,10 @@ theorem shiftedUnitShiftIso_hom_eq (Z : RingedSpace.{u, u}) (p : ℤ) :
         DerivedCategory.Q.map (shiftedUnitComplexShiftIso Z p).hom :=
   SingleFunctors.postcomp_shiftIso_hom_app ..
 
+omit [HasSheafify (Opens.grothendieckTopology X.carrier) AddCommGrpCat.{u}]
+  [(Opens.grothendieckTopology X.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [HasSheafify (Opens.grothendieckTopology Y.carrier) AddCommGrpCat.{u}]
+  [(Opens.grothendieckTopology Y.carrier).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The degreewise pullback of the shift isomorphism of the single complexes, against the
 comparison `pullbackShiftedUnitComplexIso` in degrees `0` and `p`. -/
 theorem pullbackShiftedUnitComplexIso_shift (p : ℤ) :

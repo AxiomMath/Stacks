@@ -124,14 +124,14 @@ theorem map_principalDivisorPushforward_of_iso {Z X : Scheme.{u}} (sZ : Z ⟶ C.
       = AlgebraicCycle.map (T.subschemeι ≫ q)
           (relativeDimension C.dimensionFunction (T.subschemeι ≫ sZ))
           (relativeDimension C.dimensionFunction sX)
-          (principalCycle T.subscheme ((rationalFunctionsEquivFunctionField T.subscheme).1
+          (principalCycle T.subscheme ((rationalFunctionsEquivFunctionField T.subscheme).val
             (g : rationalFunctions T.subscheme))) :=
         algebraicCycle_map_comp_relativeDimension C (T.subschemeι ≫ sZ) sZ sX T.subschemeι q
           rfl hq _
     _ = AlgebraicCycle.map (φ.hom ≫ W.subschemeι)
           (relativeDimension C.dimensionFunction (T.subschemeι ≫ sZ))
           (relativeDimension C.dimensionFunction sX)
-          (principalCycle T.subscheme ((rationalFunctionsEquivFunctionField T.subscheme).1
+          (principalCycle T.subscheme ((rationalFunctionsEquivFunctionField T.subscheme).val
             (g : rationalFunctions T.subscheme))) :=
         algebraicCycle_map_congr hφ.symm _ _ _
     _ = AlgebraicCycle.map W.subschemeι
@@ -140,7 +140,7 @@ theorem map_principalDivisorPushforward_of_iso {Z X : Scheme.{u}} (sZ : Z ⟶ C.
           (AlgebraicCycle.map φ.hom
             (relativeDimension C.dimensionFunction (T.subschemeι ≫ sZ))
             (relativeDimension C.dimensionFunction (W.subschemeι ≫ sX))
-            (principalCycle T.subscheme ((rationalFunctionsEquivFunctionField T.subscheme).1
+            (principalCycle T.subscheme ((rationalFunctionsEquivFunctionField T.subscheme).val
               (g : rationalFunctions T.subscheme)))) :=
         (algebraicCycle_map_comp_relativeDimension C (T.subschemeι ≫ sZ) (W.subschemeι ≫ sX) sX
           φ.hom W.subschemeι hφs rfl _).symm
@@ -224,7 +224,7 @@ theorem isRationallyEquivalentToZero_cyclePullbackAlongClosedImmersion (I : X.Id
     (hLocal : LocallyFinite fun j ↦ ((W j).support : Set X))
     (g : ∀ j, (rationalFunctions (W j).subscheme)ˣ)
     (hsub : ∀ j, ((W j).support : Set X) ⊆ (I.support : Set X)) (α : CycleGroup C sX k)
-    (hα : ∀ x : X, α.1 x = principalDivisorFamilyCoefficient C sX W hW g x) :
+    (hα : ∀ x : X, α.val x = principalDivisorFamilyCoefficient C sX W hW g x) :
     IsRationallyEquivalentToZero C (I.subschemeι ≫ sX) k
       (cyclePullbackAlongClosedImmersion C (I.subschemeι ≫ sX) sX I.subschemeι rfl k α) := by
   choose T hT gT hsupp hdim hmap using fun j ↦
@@ -252,33 +252,34 @@ theorem exists_rationallyEquivalentToZero_summandsToUnion (I J : X.IdealSheafDat
   classical
   obtain ⟨K, W, hW, hDim, hLocal, g, hcoeff⟩ := hα
   set P : K → Prop := fun j ↦ ((W j).support : Set X) ⊆ (I.support : Set X)
-  have hLoc : ∀ Q : K → Prop, LocallyFinite fun j : {j // Q j} ↦ ((W j.1).support : Set X) :=
+  have hLoc : ∀ Q : K → Prop, LocallyFinite fun j : {j // Q j} ↦ ((W j.val).support : Set X) :=
     fun _ ↦ hLocal.comp_injective Subtype.val_injective
-  have hsubR : ∀ j : {j // ¬ P j}, ((W j.1).support : Set X) ⊆ (J.support : Set X) := fun j ↦
-    (support_subset_left_or_right_of_isIntegral I J (W j.1) (hW j.1) hcover).resolve_left j.2
-  obtain ⟨αL, hαL⟩ := exists_principalDivisorFamilySum C sX k (fun j : {j // P j} ↦ W j.1)
-    (fun j ↦ hW j.1) (fun j ↦ hDim j.1) (hLoc _) fun j ↦ g j.1
-  obtain ⟨αR, hαR⟩ := exists_principalDivisorFamilySum C sX k (fun j : {j // ¬ P j} ↦ W j.1)
-    (fun j ↦ hW j.1) (fun j ↦ hDim j.1) (hLoc _) fun j ↦ g j.1
+  have hsubR : ∀ j : {j // ¬ P j}, ((W j.val).support : Set X) ⊆ (J.support : Set X) := fun j ↦
+    (support_subset_left_or_right_of_isIntegral I J (W j.val) (hW j.val) hcover).resolve_left
+        j.property
+  obtain ⟨αL, hαL⟩ := exists_principalDivisorFamilySum C sX k (fun j : {j // P j} ↦ W j.val)
+    (fun j ↦ hW j.val) (fun j ↦ hDim j.val) (hLoc _) fun j ↦ g j.val
+  obtain ⟨αR, hαR⟩ := exists_principalDivisorFamilySum C sX k (fun j : {j // ¬ P j} ↦ W j.val)
+    (fun j ↦ hW j.val) (fun j ↦ hDim j.val) (hLoc _) fun j ↦ g j.val
   have hsupport : ∀ (Q : K → Prop) (L : X.IdealSheafData)
-      (hQ : ∀ j : {j // Q j}, ((W j.1).support : Set X) ⊆ (L.support : Set X))
+      (hQ : ∀ j : {j // Q j}, ((W j.val).support : Set X) ⊆ (L.support : Set X))
       (β : CycleGroup C sX k)
-      (hβ : ∀ x : X, β.1 x = principalDivisorFamilyCoefficient C sX
-        (fun j : {j // Q j} ↦ W j.1) (fun j ↦ hW j.1) (fun j ↦ g j.1) x)
-      (x : X), x ∉ (L.support : Set X) → β.1 x = 0 := by
+      (hβ : ∀ x : X, β.val x = principalDivisorFamilyCoefficient C sX
+        (fun j : {j // Q j} ↦ W j.val) (fun j ↦ hW j.val) (fun j ↦ g j.val) x)
+      (x : X), x ∉ (L.support : Set X) → β.val x = 0 := by
     intro Q L hQ β hβ x hxL
     rw [hβ x]
     refine finsum_eq_zero_of_forall_eq_zero fun j ↦ ?_
     by_contra h
-    exact hxL (hQ j (support_principalDivisorPushforward_subset C sX (W j.1) (hW j.1)
-      (g j.1) (by simpa [Function.mem_support] using h)))
-  have hsplit : ∀ x : X, αL.1 x + αR.1 x = α.1 x := by
+    exact hxL (hQ j (support_principalDivisorPushforward_subset C sX (W j.val) (hW j.val)
+      (g j.val) (by simpa [Function.mem_support] using h)))
+  have hsplit : ∀ x : X, αL.val x + αR.val x = α.val x := by
     intro x
     have hfin : ∀ Q : K → Prop, (Function.support fun j : {j // Q j} ↦
-        principalDivisorPushforward C sX (W j.1) (hW j.1) (g j.1) x).Finite := fun Q ↦
+        principalDivisorPushforward C sX (W j.val) (hW j.val) (g j.val) x).Finite := fun Q ↦
       finite_support_of_locallyFinite _ (hLoc Q)
-        (fun j ↦ principalDivisorPushforward C sX (W j.1) (hW j.1) (g j.1))
-        (fun j ↦ support_principalDivisorPushforward_subset C sX (W j.1) (hW j.1) (g j.1)) x
+        (fun j ↦ principalDivisorPushforward C sX (W j.val) (hW j.val) (g j.val))
+        (fun j ↦ support_principalDivisorPushforward_subset C sX (W j.val) (hW j.val) (g j.val)) x
     rw [hαL x, hαR x, hcoeff x]
     change ((∑ᶠ j : {j // P j}, _) + ∑ᶠ j : {j // ¬ P j}, _) = ∑ᶠ j : K, _
     rw [← finsum_sum_elim _ _ (hfin _) (hfin _), ← finsum_comp_equiv (Equiv.sumCompl P)]
@@ -286,19 +287,20 @@ theorem exists_rationallyEquivalentToZero_summandsToUnion (I J : X.IdealSheafDat
   refine ⟨cyclePullbackAlongClosedImmersion C (I.subschemeι ≫ sX) sX I.subschemeι rfl k αL,
     cyclePullbackAlongClosedImmersion C (J.subschemeι ≫ sX) sX J.subschemeι rfl k αR,
     isRationallyEquivalentToZero_cyclePullbackAlongClosedImmersion C sX I k
-      (fun j : {j // P j} ↦ W j.1) (fun j ↦ hW j.1) (fun j ↦ hDim j.1) (hLoc _)
-      (fun j ↦ g j.1) (fun j ↦ j.2) αL hαL,
+      (fun j : {j // P j} ↦ W j.val) (fun j ↦ hW j.val) (fun j ↦ hDim j.val) (hLoc _)
+      (fun j ↦ g j.val) (fun j ↦ j.property) αL hαL,
     isRationallyEquivalentToZero_cyclePullbackAlongClosedImmersion C sX J k
-      (fun j : {j // ¬ P j} ↦ W j.1) (fun j ↦ hW j.1) (fun j ↦ hDim j.1) (hLoc _)
-      (fun j ↦ g j.1) hsubR αR hαR,
+      (fun j : {j // ¬ P j} ↦ W j.val) (fun j ↦ hW j.val) (fun j ↦ hDim j.val) (hLoc _)
+      (fun j ↦ g j.val) hsubR αR hαR,
     Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)⟩
-  have hadd : ∀ (q r : CycleGroup C sX k) (w : X), (q + r).1 w = q.1 w + r.1 w := fun _ _ _ ↦ rfl
+  have hadd : ∀ (q r : CycleGroup C sX k) (w : X),
+      (q + r).val w = q.val w + r.val w := fun _ _ _ ↦ rfl
   rw [summandsToUnion_apply, hadd]
   dsimp only
   rw [properPushforward_cyclePullbackAlongClosedImmersion_apply,
     properPushforward_cyclePullbackAlongClosedImmersion_apply, I.range_subschemeι,
     J.range_subschemeι,
-    Set.indicator_apply_eq_self.2 (hsupport P I (fun j ↦ j.2) αL hαL x),
+    Set.indicator_apply_eq_self.2 (hsupport P I (fun j ↦ j.property) αL hαL x),
     Set.indicator_apply_eq_self.2 (hsupport (fun j ↦ ¬ P j) J hsubR αR hαR x)]
   exact hsplit x
 

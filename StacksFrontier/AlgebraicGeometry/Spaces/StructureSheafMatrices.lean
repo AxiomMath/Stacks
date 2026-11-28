@@ -128,8 +128,6 @@ end CategoryTheory
 
 namespace AlgebraicGeometry.Space
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- The ring of functions on an object of the big fppf site. -/
@@ -204,8 +202,8 @@ theorem pullEnd_funEnd {T' T : BigFppfOver B S hS}
     pullEnd f (funEnd T a) = funEnd T' (((BigFppfOver.toScheme B S hS).map g).appTop.hom a) := by
   refine funEnd_injective_eq T' ?_
   refine Eq.trans ?_ (unitEndValueHom_funEnd T' _).symm
-  let d : ChartDiagram B S hS ((schemeSpaceFunctor B S hS).obj T').1
-      ((schemeSpaceFunctor B S hS).obj T).1 f.hom :=
+  let d : ChartDiagram B S hS ((schemeSpaceFunctor B S hS).obj T').obj
+      ((schemeSpaceFunctor B S hS).obj T).obj f.hom :=
     ⟨yonedaEtaleChart B S hS T', yonedaEtaleChart B S hS T, g, by
       change 𝟙 _ ≫ f.hom = yoneda.map g ≫ 𝟙 _
       rw [Category.id_comp, Category.comp_id, hf]⟩

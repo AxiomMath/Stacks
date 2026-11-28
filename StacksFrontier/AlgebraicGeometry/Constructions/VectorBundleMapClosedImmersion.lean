@@ -111,10 +111,11 @@ theorem isClosedImmersion_vectorBundleMap_of_epi (f : F ⟶ G) [Epi f] :
       rw [hpre]; exact isAffineOpen_preimage_vectorBundleToBase X G U) ?_
   refine Stacks.RelativeSpecClosedImmersion.surjective_app_of_surjective_appLE _ hpre hpre.ge ?_
   intro y
-  obtain ⟨b, rfl⟩ := (vectorBundleSections_bijective G U.2).2 y
+  obtain ⟨b, rfl⟩ := (vectorBundleSections_bijective G U.property).2 y
   obtain ⟨a, rfl⟩ := SymPow.symAlgMap_surjective (f := Stacks.AlgebraicGeometry.QcohLimits.appₗ f U)
-    (Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen X f U U.2) b
-  exact ⟨vectorBundleSections F U.2 a, vectorBundleMap_appLE_vectorBundleSections f U.2 _ a⟩
+    (Stacks.SectionEpiAffine.surjective_app_of_isAffineOpen X f U U.property) b
+  exact ⟨vectorBundleSections F U.property a,
+      vectorBundleMap_appLE_vectorBundleSections f U.property _ a⟩
 
 end AlgebraicGeometry.Scheme.Modules
 

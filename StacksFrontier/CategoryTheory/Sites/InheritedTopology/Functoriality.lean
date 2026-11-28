@@ -3,6 +3,7 @@ module
 public import StacksFrontier.CategoryTheory.FibredOneMorphism
 public import StacksFrontier.CategoryTheory.Sites.Stack.InheritedSite
 public import Mathlib.CategoryTheory.Sites.CoverLifting
+public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 public import Mathlib.Algebra.Order.Floor.Extended
 public import Mathlib.Algebra.Order.Interval.Basic
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic

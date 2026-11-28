@@ -61,7 +61,7 @@ public theorem exists_lift_of_finitePresentation {R A : CommRingCat.{u}} {X : Sc
     ∃ (V : X.Opens) (hxV : x ∈ V) (φ' : A ⟶ Γ(X, V)) (i : V ≤ U), IsAffineOpen V ∧
       φ = φ' ≫ X.presheaf.germ V x hxV ∧ φRX ≫ X.presheaf.map i.hom.op = φRA ≫ φ' := by
   obtain ⟨_, ⟨U₀, hU₀, rfl⟩, hxU₀, hU₀U⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hxU U.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hxU U.is_open'
   have iU₀U : U₀ ≤ U := hU₀U
   let : Algebra R Γ(X, U₀) := (φRX ≫ X.presheaf.map (homOfLE iU₀U).op).hom.toAlgebra
   let : Algebra R A := φRA.hom.toAlgebra
@@ -161,7 +161,7 @@ public theorem spread_out_of_locallyOfFinitePresentation
   have hxU : sX x ∈ U := hxU₀
   have hyU : sY y ∈ U := e ▸ hxU
   obtain ⟨_, ⟨V : Y.Opens, hV, rfl⟩, hyV₀, iVU₀⟩ :=
-    Y.isBasis_affineOpens.exists_subset_of_mem_open hyU (sY ⁻¹ᵁ U).2
+    Y.isBasis_affineOpens.exists_subset_of_mem_open hyU (sY ⁻¹ᵁ U).is_open'
   have hyV : y ∈ V := hyV₀
   have iVU : V ≤ sY ⁻¹ᵁ U := iVU₀
   have hcomm : sY.appLE U V iVU ≫ Y.presheaf.germ V y hyV ≫ φ =

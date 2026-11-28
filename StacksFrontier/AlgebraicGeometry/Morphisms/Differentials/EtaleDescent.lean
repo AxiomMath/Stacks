@@ -110,7 +110,7 @@ theorem isZero_relativeDifferentials_of_formallyUnramified {X S : Scheme.{u}} (f
     obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUW⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open
         (show x ∈ W ⊓ f ⁻¹ᵁ V from ⟨hxW, hxV⟩)
-        (W.2.inter (V.2.preimage f.continuous))
+        (W.is_open'.inter (V.is_open'.preimage f.continuous))
     have hzU := isZero_relativeDifferentials_app_of_formallyUnramified f hf hU hV
       (hUW.trans inf_le_right)
     have : Subsingleton (M.presheaf.obj (.op U)) := ModuleCat.isZero_iff_subsingleton.mp hzU

@@ -166,12 +166,13 @@ variable {Z W w} in
 /-- A section of `W_T → Z_T`, read as an element of `W(Z × T)` lying over the first projection. -/
 noncomputable def sectionsOverEquiv (T : BigFppfOver B U hU) :
     SectionsOver B U hU Z T W w ≃ (sectionSubfunctor Z W w).obj (op T) where
-  toFun σ := ⟨yonedaEquiv (X := Z ⨯ T) (F := W) ((prodYonedaIso T).hom ≫ σ.1), by
-    change w.app (op (Z ⨯ T)) (yonedaEquiv ((prodYonedaIso T).hom ≫ σ.1)) = prod.fst
-    rw [← yonedaEquiv_comp, Category.assoc, σ.2, prodYonedaIso_hom_snd, yonedaEquiv_yoneda_map]⟩
-  invFun s := ⟨(prodYonedaIso T).inv ≫ (yonedaEquiv (X := Z ⨯ T) (F := W)).symm s.1, by
-    have hs : w.app (op (Z ⨯ T)) s.1 = (prod.fst : Z ⨯ T ⟶ Z) := s.2
-    have h := yonedaEquiv_symm_naturality_right (Z ⨯ T) w s.1
+  toFun σ := ⟨yonedaEquiv (X := Z ⨯ T) (F := W) ((prodYonedaIso T).hom ≫ σ.val), by
+    change w.app (op (Z ⨯ T)) (yonedaEquiv ((prodYonedaIso T).hom ≫ σ.val)) = prod.fst
+    rw [← yonedaEquiv_comp, Category.assoc, σ.property, prodYonedaIso_hom_snd,
+      yonedaEquiv_yoneda_map]⟩
+  invFun s := ⟨(prodYonedaIso T).inv ≫ (yonedaEquiv (X := Z ⨯ T) (F := W)).symm s.val, by
+    have hs : w.app (op (Z ⨯ T)) s.val = (prod.fst : Z ⨯ T ⟶ Z) := s.property
+    have h := yonedaEquiv_symm_naturality_right (Z ⨯ T) w s.val
     rw [Category.assoc, h, hs, Iso.inv_comp_eq, prodYonedaIso_hom_snd]
     rfl⟩
   left_inv σ := by
@@ -187,10 +188,10 @@ variable {Z W w} in
 restriction maps of `T ↦ W(Z × T)`. -/
 theorem sectionsOverEquiv_restrict {T T' : BigFppfOver B U hU} (f : T' ⟶ T)
     (σ : SectionsOver B U hU Z T W w) :
-    (sectionsOverEquiv T' (SectionsOver.restrict f σ)).1 =
-      (sectionAmbient Z W).map f.op (sectionsOverEquiv T σ).1 := by
-  change yonedaEquiv ((prodYonedaIso T').hom ≫ prod.map (yoneda.map f) (𝟙 _) ≫ σ.1) =
-    W.map (prod.map (𝟙 Z) f).op (yonedaEquiv ((prodYonedaIso T).hom ≫ σ.1))
+    (sectionsOverEquiv T' (SectionsOver.restrict f σ)).val =
+      (sectionAmbient Z W).map f.op (sectionsOverEquiv T σ).val := by
+  change yonedaEquiv ((prodYonedaIso T').hom ≫ prod.map (yoneda.map f) (𝟙 _) ≫ σ.val) =
+    W.map (prod.map (𝟙 Z) f).op (yonedaEquiv ((prodYonedaIso T).hom ≫ σ.val))
   rw [yonedaEquiv_naturality, ← Category.assoc, ← prodYonedaIso_naturality, Category.assoc]
 
 /-- The space of sections of `w : W ⟶ h_Z` is the subfunctor of `T ↦ W(Z × T)` of the elements
@@ -201,7 +202,7 @@ noncomputable def sectionSpaceIsoSubfunctor :
     ((sectionSpaceEquiv B U hU Z T.unop W w).trans (sectionsOverEquiv T.unop))) (by
     intro T T' f
     ext s
-    exact Subtype.ext <| (congrArg (fun σ => (sectionsOverEquiv T'.unop σ).1)
+    exact Subtype.ext <| (congrArg (fun σ => (sectionsOverEquiv T'.unop σ).val)
       (sectionSpaceEquiv_restrict w f.unop s)).trans (sectionsOverEquiv_restrict f.unop _))
 
 /-- **The space of sections of a morphism to a representable presheaf is a sheaf** as soon as the
@@ -232,7 +233,7 @@ variable {Z : BigFppfOver B U hU} {W : (BigFppfOver B U hU)ᵒᵖ ⥤ Type u} {w
 /-- Two sections of `W_T ⟶ Z_T`, as one morphism to the fibre square of `w`. -/
 noncomputable def sectionPairLift {T : BigFppfOver B U hU} (σ τ : SectionsOver B U hU Z T W w) :
     yoneda.obj T ⨯ yoneda.obj Z ⟶ pullback w w :=
-  pullback.lift σ.1 τ.1 (by rw [σ.2, τ.2])
+  pullback.lift σ.val τ.val (by rw [σ.property, τ.property])
 
 /-- **The locus in `T` over which two sections of `W_T ⟶ Z_T` agree**: the locus over which
 `Z_T ⟶ W ×_Z W` lands in the diagonal. -/
@@ -486,7 +487,7 @@ theorem exists_lift_sectionsOver
           SectionsOver.pushforward (g := p) rfl σ' = SectionsOver.restrict g σ := by
   let G := BigFppfOver.toScheme B U hU
   let e := PreservesLimitPair.iso yoneda T Z
-  let χ : yoneda.obj (T ⨯ Z) ⟶ W := e.hom ≫ σ.1
+  let χ : yoneda.obj (T ⨯ Z) ⟶ W := e.hom ≫ σ.val
   let hrep := hpE.rep
   have hsq : IsPullback (hrep.fst χ) (yoneda.map (hrep.snd χ)) p χ := hrep.isPullback χ
   have hS : _root_.AlgebraicGeometry.Surjective (G.map (hrep.snd χ)) := hpS.property _ _ _ hsq
@@ -502,16 +503,16 @@ theorem exists_lift_sectionsOver
   let τ : yoneda.obj T' ⨯ yoneda.obj Z ⟶ yoneda.obj V := e'.inv ≫ yoneda.map (k ≫ t) ≫ hrep.fst χ
   have hkt : k ≫ t ≫ hrep.snd χ = prod.map g (𝟙 Z) := by
     rw [ht, pullback.lift_fst]
-  have hτp : τ ≫ p = prod.map (yoneda.map g) (𝟙 _) ≫ σ.1 := by
+  have hτp : τ ≫ p = prod.map (yoneda.map g) (𝟙 _) ≫ σ.val := by
     calc τ ≫ p = e'.inv ≫ yoneda.map (k ≫ t) ≫ yoneda.map (hrep.snd χ) ≫ χ := by
           simp only [τ, Category.assoc, hsq.w]
-      _ = e'.inv ≫ yoneda.map (prod.map g (𝟙 Z)) ≫ e.hom ≫ σ.1 := by
+      _ = e'.inv ≫ yoneda.map (prod.map g (𝟙 Z)) ≫ e.hom ≫ σ.val := by
           rw [← yoneda.map_comp_assoc, Category.assoc, hkt]
-      _ = prod.map (yoneda.map g) (𝟙 _) ≫ σ.1 := by
+      _ = prod.map (yoneda.map g) (𝟙 _) ≫ σ.val := by
           rw [← preservesLimitPair_iso_inv_comp_map_comp_hom g]
           simp only [Category.assoc, e, e']
   refine ⟨T', g, ⟨τ, ?_⟩, hgS, hgE, Subtype.ext hτp⟩
-  rw [← Category.assoc, hτp, Category.assoc, σ.2, prod.map_snd, Category.comp_id]
+  rw [← Category.assoc, hτp, Category.assoc, σ.property, prod.map_snd, Category.comp_id]
 
 end Lift
 

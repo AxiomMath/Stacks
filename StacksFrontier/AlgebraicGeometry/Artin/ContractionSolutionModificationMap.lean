@@ -57,8 +57,6 @@ local instance (priority := high) hasPullback_presheaf_ContractionSolutionModifi
     HasLimit (cospan f g) :=
   hasPullbacks_presheaf_ContractionSolutionModificationMap.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- Instance search for these pullbacks times out at the default `synthInstance.maxHeartbeats`.
 /-- Pullbacks of fppf sheaves in `Type (u + 1)` on `BigFppfOver B S hS`: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_sheaf_ContractionSolutionModificationMap
@@ -220,16 +218,16 @@ theorem hasImageIn_of_completionSheafInclusion_app_eq {F : (BigFppfOver B S hS)�
         (ULift.up v)) :
     Space.HasImageIn B S hS F T U v := by
   let e := Space.completionSheafIsoSubfunctor B S hS hF T
-  have hw : FormalSpace.presheafSection B S hS (e.hom.app (op U) w).1.down
-      (e.hom.app (op U) w).2 = w :=
+  have hw : FormalSpace.presheafSection B S hS (e.hom.app (op U) w).val.down
+      (e.hom.app (op U) w).property = w :=
     congrArg (fun φ => φ.app (op U) w) e.hom_inv_id
-  have h2 := FormalSpace.inclusion_presheafSection B S hS (T := T) (e.hom.app (op U) w).1.down
-    (e.hom.app (op U) w).2
+  have h2 := FormalSpace.inclusion_presheafSection B S hS (T := T) (e.hom.app (op U) w).val.down
+    (e.hom.app (op U) w).property
   rw [hw] at h2
   have hv := congrArg (FormalSpace.ambientRead B S hS hFu) (h2.symm.trans h)
   rw [FormalSpace.ambientRead_toSheafify, FormalSpace.ambientRead_toSheafify] at hv
   rw [← hv]
-  exact (e.hom.app (op U) w).2
+  exact (e.hom.app (op U) w).property
 
 /-- Read on a section `x` with image in `Z`, the compatibility of `y : V ⟶ X'` with
 `s : V_{/Z} ⟶ X'_{/T'}` says that the section `y(x)` is the one `s` attaches to `x`. -/

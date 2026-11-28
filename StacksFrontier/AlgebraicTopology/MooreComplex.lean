@@ -13,6 +13,7 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Kernels
 public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
 public import StacksFrontier.AlgebraicTopology.EilenbergMacLane
 public import StacksFrontier.AlgebraicTopology.SimplicialObject.Skeleton
+public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 
 /-!
 # Moore complexes of simplicial objects in abelian categories
@@ -337,7 +338,7 @@ concentrated in the top degree, has `A` in degree `k` and `0` in every other deg
 
 section
 
-universe w' w v u v' u' v₁ u₁ v₂ u₂
+universe v u v' u' v₁ u₁
 
 namespace AlgebraicTopology
 
@@ -610,7 +611,7 @@ private lemma summandι_map {m n : ℕ} (β : ⦋n⦌ ⟶ ⦋k + 1⦌) (φ : ⦋
     unfold summandι
     split_ifs with h₁ h₂ h₂
     · rw [biproduct.ι_π, dite_eq_left (Subtype.ext h₁.symm), eqToHom_refl]
-    · exact absurd (h₁ ▸ b.2) h₂
+    · exact absurd (h₁ ▸ b.property) h₂
     · rw [biproduct.ι_π_ne _ (fun e => h₁ (congrArg Subtype.val e).symm)]
     · rw [zero_comp]
   · rw [summandι_of_not A k hβ, zero_comp,
@@ -621,8 +622,8 @@ private lemma ext_summand {n : ℕ} {Y : 𝒜} (f g : (emEobj A k).obj (op ⦋n�
     (h : ∀ α : ⦋n⦌ ⟶ ⦋k + 1⦌, coversBelow k α → summandι A k α ≫ f = summandι A k α ≫ g) :
     f = g :=
   biproduct.hom_ext' _ _ fun α => by
-    have := h α.1 α.2
-    rwa [summandι, dite_eq_left α.2] at this
+    have := h α.val α.property
+    rwa [summandι, dite_eq_left α.property] at this
 
 /-- A morphism `E_n ⟶ E_n` restricting to the inclusion on every admissible summand is the
 identity. -/
@@ -635,7 +636,7 @@ private lemma ext_summand_id {n : ℕ}
 /-- The map `h_n : E_n ⟶ E_{n + 1}` sending the summand of `α` to the summand of `α'`. -/
 private noncomputable def extendTopHom (n : ℕ) :
     (emEobj A k).obj (op ⦋n⦌) ⟶ (emEobj A k).obj (op ⦋n + 1⦌) :=
-  biproduct.desc fun α => summandι A k (extendTop α.1)
+  biproduct.desc fun α => summandι A k (extendTop α.val)
 
 /-- `h_n` sends the summand of `β` to the summand of `β'`. -/
 private lemma summandι_extendTopHom {n : ℕ} (β : ⦋n⦌ ⟶ ⦋k + 1⦌) :
@@ -840,68 +841,6 @@ section NormalizedExact
 
 open CategoryTheory CategoryTheory.Limits
 
-section Retract
-
-variable {C : Type u₁} [Category.{v₁} C] {D : Type u₂} [Category.{v₂} D]
-  {J : Type w} [Category.{w'} J] {F G : C ⥤ D}
-
-/-- A retract of functors is objectwise a retract. -/
-@[reassoc]
-private lemma i_app_comp_r_app (h : Retract F G) (X : C) :
-    h.i.app X ≫ h.r.app X = 𝟙 (F.obj X) :=
-  (h.map ((evaluation C D).obj X)).retract
-
-/-- A retract of functors dualizes: `F.op` is a retract of `G.op`. -/
-private def retractOp (h : Retract F G) : Retract F.op G.op :=
-  h.op.map (Functor.opHom C D)
-
-/-- A cone over `K ⋙ F` transported along the inclusion `h.i` to a cone over `K ⋙ G`. -/
-private abbrev transportCone (h : Retract F G) (K : J ⥤ C) (t : Cone (K ⋙ F)) : Cone (K ⋙ G) :=
-  (Cone.postcompose (Functor.whiskerLeft K h.i)).obj t
-
-/-- Transporting along `h.i` detects factorizations through the image of a cone: for a retract
-`h : Retract F G` of functors and a cone `c` over `K`, a morphism `m` factors the leg `j` of a cone
-`t` over `K ⋙ F` through `F.mapCone c` if and only if `m ≫ h.i` factors the leg `j` of the
-transported cone `transportCone h K t` through `G.mapCone c`. -/
-private lemma comp_π_iff (h : Retract F G) {K : J ⥤ C} {c : Cone K} {t : Cone (K ⋙ F)}
-    (m : t.pt ⟶ F.obj c.pt) (j : J) :
-    m ≫ F.map (c.π.app j) = t.π.app j ↔
-      (m ≫ h.i.app c.pt) ≫ G.map (c.π.app j) = t.π.app j ≫ h.i.app (K.obj j) := by
-  have : IsSplitMono (h.i.app (K.obj j)) := IsSplitMono.mk' ⟨h.r.app _, i_app_comp_r_app h _⟩
-  rw [Category.assoc, ← h.i.naturality, ← Category.assoc, cancel_mono]
-
-/-- A retract of a functor preserving the limit of `K` preserves the limit of `K`. -/
-private lemma preservesLimit_of_retract (h : Retract F G) (K : J ⥤ C) [PreservesLimit K G] :
-    PreservesLimit K F where
-  preserves {c} hc := by
-    have hG := isLimitOfPreserves G hc
-    have hfac : ∀ (t : Cone (K ⋙ F)) (j : J), hG.lift (transportCone h K t) ≫ G.map (c.π.app j) =
-        t.π.app j ≫ h.i.app (K.obj j) := fun t j => by simpa using hG.fac (transportCone h K t) j
-    refine ⟨{ lift := fun t => hG.lift (transportCone h K t) ≫ h.r.app c.pt
-              fac := fun t j => (comp_π_iff h _ j).mpr ?_
-              uniq := fun t m hm => ?_ }⟩
-    · rw [Category.assoc, Category.assoc, ← h.i.naturality, ← h.r.naturality_assoc,
-        ← Category.assoc, hfac t j, Category.assoc, i_app_comp_r_app_assoc]
-    · have key : m ≫ h.i.app c.pt = hG.lift (transportCone h K t) :=
-        hG.uniq (transportCone h K t) _ fun j => by
-          simpa using (comp_π_iff h m j).mp (by simpa using hm j)
-      rw [← key, Category.assoc, i_app_comp_r_app]
-      exact (Category.comp_id m).symm
-
-/-- A retract of a functor preserving finite limits preserves finite limits. -/
-private lemma preservesFiniteLimits_of_retract (h : Retract F G)
-    [PreservesFiniteLimits G] : PreservesFiniteLimits F :=
-  ⟨fun _ _ _ => ⟨fun {K} => preservesLimit_of_retract h K⟩⟩
-
-/-- A retract of a functor preserving finite colimits preserves finite colimits. -/
-private lemma preservesFiniteColimits_of_retract (h : Retract F G)
-    [PreservesFiniteColimits G] : PreservesFiniteColimits F :=
-  have : PreservesFiniteLimits G.op := preservesFiniteLimits_op G
-  have : PreservesFiniteLimits F.op := preservesFiniteLimits_of_retract (retractOp h)
-  preservesFiniteColimits_of_op F
-
-end Retract
-
 section
 
 variable (C : Type u) [Category.{v} C] [Abelian C]
@@ -922,7 +861,8 @@ public theorem exactFunctor_normalizedMooreComplex :
   have : PreservesFiniteColimits (alternatingFaceMapComplex C) :=
     Functor.preservesFiniteColimits_of_preservesHomology _
   exact (exactFunctor_iff _).mpr
-    ⟨preservesFiniteLimits_of_retract hr, preservesFiniteColimits_of_retract hr⟩
+    ⟨ObjectProperty.preservesFiniteLimits.prop_of_retract hr ‹_›,
+      ObjectProperty.preservesFiniteColimits.prop_of_retract hr ‹_›⟩
 
 end
 

@@ -52,7 +52,7 @@ theorem isSmooth_map_of_isSmooth {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
   change Space.IsSmooth B S hS (representingMap B S hS (fibredCategory B S hS X.obj)
     (fibredCategory B S hS Y.obj) X.obj Y.obj
     (StacksRepresentableCFG.EquivalenceOver.refl _)
-    (StacksRepresentableCFG.EquivalenceOver.refl _) (associatedMap B S hS f.hom).1)
+    (StacksRepresentableCFG.EquivalenceOver.refl _) (associatedMap B S hS f.hom).val)
   rw [representingMap_associatedMap]
   exact hf
 

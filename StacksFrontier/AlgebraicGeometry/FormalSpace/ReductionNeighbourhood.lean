@@ -234,13 +234,13 @@ theorem isPullback_subfunctorι_of_forall {C : Type*} [Category C] {F U V : C �
     have hy : c.app T y ∈ G.obj T := by
       have : (G.ι.app T) x = c.app T y := hxy
       rw [← this]
-      exact x.2
+      exact x.property
     obtain ⟨z, hz⟩ := h T y hy
     refine ⟨z, ?_, hz⟩
     apply Subtype.ext
-    change (l ≫ G.ι).app T z = x.1
+    change (l ≫ G.ι).app T z = x.val
     rw [hl]
-    change c.app T (r.app T z) = x.1
+    change c.app T (r.app T z) = x.val
     rw [hz]
     exact hxy.symm
 
@@ -521,7 +521,7 @@ theorem hasSchemePropertyULift_isNthOrderThickening_neighbourhoodDiagram {n m : 
           (neighbourhoodι hi m).hom.app (op a) (uliftYonedaEquiv.{u + 1} g) :=
         uliftYonedaEquiv_comp g (neighbourhoodι hi m).hom
       rw [this]
-      exact (uliftYonedaEquiv.{u + 1} g).2
+      exact (uliftYonedaEquiv.{u + 1} g).property
     rw [hker, ← pow_mul]
     exact pow_eq_bot_of_le (Nat.le_mul_of_pos_left _ (Nat.succ_pos n)) hmem
 

@@ -91,13 +91,13 @@ theorem adjoin_eq_top_of_leadingTerm {ι : Type*} [Fintype ι]
     have hsum : ∑ j : ι, c' j • x j = 0 := by
       rw [Fintype.sum_eq_add_sum_subtype_ne _ i]
       have hci : c' i = -γ := dite_eq_left rfl
-      have hcj : ∀ j : {j // j ≠ i}, c' j = c j := fun j => dite_eq_right j.2
+      have hcj : ∀ j : {j // j ≠ i}, c' j = c j := fun j => dite_eq_right j.property
       simp only [hci, hcj, hxi, ← Algebra.algebraMap_eq_smul_one]
       rw [map_neg, hγ, neg_add_cancel]
     have hzero := Fintype.linearIndependent_iff.mp hind c' hsum
     funext j
     have := hzero j
-    rwa [show c' j = c j from dite_eq_right j.2] at this
+    rwa [show c' j = c j from dite_eq_right j.property] at this
   have hvind : LinearIndependent k v := by
     refine Fintype.linearIndependent_iff.mpr fun c hc => ?_
     have hmem : ∑ j, c j • u j ∈ Ideal.span {r} := by

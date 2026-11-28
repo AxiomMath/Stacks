@@ -153,14 +153,14 @@ section Sheaves
 
 open AlgebraicGeometry.SmallEtale
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   (e : (isFiniteLocallyConstantAbelianSheaf.{u, u + 1, u + 1}
-      (SmallEtale.topology B X.1 X.2)).FullSubcategory ≌
-    (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (EtaleFundamentalGroup X.1 x)).FullSubcategory)
+      (SmallEtale.topology B X.obj X.property)).FullSubcategory ≌
+    (ContinuousGAddCommGrp.isFinite.{u + 1, u + 1} (EtaleFundamentalGroup X.obj x)).FullSubcategory)
   [e.functor.Additive]
-  {ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
-  {ρ' : EtaleFundamentalGroup X.1 x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
-  {ρ'' : EtaleFundamentalGroup X.1 x →* GL (Fin r'') ℤ_[ℓ]} (hρ'' : Continuous ρ'')
+  {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
+  {ρ' : EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
+  {ρ'' : EtaleFundamentalGroup X.obj x →* GL (Fin r'') ℤ_[ℓ]} (hρ'' : Continuous ρ'')
 
 /-- The image under `e` of the map of level modules, as a morphism of abelian sheaves with scalar
 operations. -/
@@ -178,7 +178,7 @@ public def representationLevelScalarsMap (A : Matrix (Fin r') (Fin r) ℤ_[ℓ])
 public def representationLevelMap (A : Matrix (Fin r') (Fin r) ℤ_[ℓ])
     (hA : ∀ g, A * (ρ g).val = (ρ' g).val * A) (k : ℕ) :
     representationLevelSheaf B X x e ρ hρ k ⟶ representationLevelSheaf B X x e ρ' hρ' k :=
-  (scalarActionToModuleSheaf (SmallEtale.topology B X.1 X.2) (ZMod (ℓ ^ k))).map
+  (scalarActionToModuleSheaf (SmallEtale.topology B X.obj X.property) (ZMod (ℓ ^ k))).map
     (representationLevelScalarsMap B X x e hρ hρ' A hA k)
 
 /-- On sections, the morphism of level sheaves is the image of the map of level modules. -/
@@ -192,9 +192,9 @@ public theorem representationLevelMap_hom_app_apply (A : Matrix (Fin r') (Fin r)
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
   ((smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.1 S.property)
-    (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [IsNoetherian X.1]
+    (SmallEtale.topology B S.obj S.property)
+    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [IsNoetherian X.obj]
 
 /-- **The morphism of ℓ-adic sheaves `ℱ_ρ → ℱ_{ρ'}` induced by an intertwiner** `A` of `ρ` and
 `ρ'`: on each level, the image under `e` of multiplication by `A` modulo `ℓ ^ (n + 1)`. -/

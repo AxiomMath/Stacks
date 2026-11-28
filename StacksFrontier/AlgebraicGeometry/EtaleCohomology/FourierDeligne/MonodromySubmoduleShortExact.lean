@@ -115,7 +115,7 @@ private theorem finiteTypeContinuousModuleOfStableι_comp_quotientπ
   apply ObjectProperty.hom_ext
   apply ObjectProperty.hom_ext
   refine Action.hom_ext _ _ (ModuleCat.hom_ext (LinearMap.ext fun x ↦ ?_))
-  exact (Submodule.Quotient.mk_eq_zero W).2 x.2
+  exact (Submodule.Quotient.mk_eq_zero W).2 x.property
 
 omit [Finite Λ] [IsTopologicalGroup H] in
 /-- An integer killing a map of finite-type continuous modules kills the underlying linear map. -/
@@ -343,9 +343,9 @@ submodule of the monodromy module `M` of `j⁻¹G` at `v̄`. Then there is a sho
 a monomorphism, such that every `e : ℕ` killing `A` kills `W` and every `e` killing `Q` maps `M`
 into `W`. -/
 theorem exists_shortExact_of_monodromy_submodule (B : BigEtaleSite.{u}) {X : Scheme.{u}}
-    (VB : B.Scheme) [ConnectedSpace VB.1] (jV : VB.1 ⟶ X) [IsOpenImmersion jV]
-    (v : GeometricPoint VB.1) (G : EtaleModules.{u, 0} Λ X)
-    (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ VB.1.smallEtaleTopology
+    (VB : B.Scheme) [ConnectedSpace VB.obj] (jV : VB.obj ⟶ X) [IsOpenImmersion jV]
+    (v : GeometricPoint VB.obj) (G : EtaleModules.{u, 0} Λ X)
+    (hG : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ VB.obj.smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} Λ jV).obj G))
     (W : Submodule Λ ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v
       Λ).functor.obj ⟨_, hG⟩).obj.obj.obj.V)
@@ -353,9 +353,9 @@ theorem exists_shortExact_of_monodromy_submodule (B : BigEtaleSite.{u}) {X : Sch
       Λ).functor.obj ⟨_, hG⟩).obj.obj.obj.ρ h).asHom.hom x ∈ W) :
     ∃ (A Q : EtaleModules.{u, 0} Λ X) (α : A ⟶ G) (β : G ⟶ Q) (w : α ≫ β = 0),
       (ShortComplex.mk α β w).ShortExact ∧
-      Stacks.ConstantSheaf.IsLocallyConstantWith Λ VB.1.smallEtaleTopology
+      Stacks.ConstantSheaf.IsLocallyConstantWith Λ VB.obj.smallEtaleTopology
         (fun E => Module.Finite Λ E) ((etaleModuleInverseImage.{u, 0} Λ jV).obj A) ∧
-      Stacks.ConstantSheaf.IsLocallyConstantWith Λ VB.1.smallEtaleTopology
+      Stacks.ConstantSheaf.IsLocallyConstantWith Λ VB.obj.smallEtaleTopology
         (fun E => Module.Finite Λ E) ((etaleModuleInverseImage.{u, 0} Λ jV).obj Q) ∧
       Mono ((etaleModuleInverseImageAdj.{u, 0} Λ jV).unit.app Q) ∧
       (∀ e : ℕ, e • 𝟙 A = 0 → e • finiteTypeContinuousModuleOfStableι
@@ -366,8 +366,8 @@ theorem exists_shortExact_of_monodromy_submodule (B : BigEtaleSite.{u}) {X : Sch
         W hW = 0) := by
   generalize finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B VB v Λ = EV at W hW ⊢
   let Xs : ObjectProperty.FullSubcategory
-      (fun F : EtaleModules.{u, 0} Λ VB.1 =>
-        Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ VB.1.smallEtaleTopology F) :=
+      (fun F : EtaleModules.{u, 0} Λ VB.obj =>
+        Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ VB.obj.smallEtaleTopology F) :=
     ⟨(etaleModuleInverseImage.{u, 0} Λ jV).obj G, hG⟩
   have : EV.inverse.Additive := (additive_of_equivalence_finiteTypeContinuousModule EV).1
   let π := finiteTypeContinuousModuleQuotientπ (EV.functor.obj Xs) W hW
@@ -376,8 +376,8 @@ theorem exists_shortExact_of_monodromy_submodule (B : BigEtaleSite.{u}) {X : Sch
   let bV : Xs ⟶ EV.inverse.obj (finiteTypeContinuousModuleQuotient (EV.functor.obj Xs) W hW) :=
     EV.unit.app Xs ≫ EV.inverse.map π
   obtain ⟨Qs, ⟨eQs⟩⟩ : ∃ Qs : ObjectProperty.FullSubcategory
-      (fun F : EtaleModules.{u, 0} Λ VB.1 =>
-        Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ VB.1.smallEtaleTopology F),
+      (fun F : EtaleModules.{u, 0} Λ VB.obj =>
+        Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ VB.obj.smallEtaleTopology F),
       Nonempty (EV.inverse.obj (finiteTypeContinuousModuleQuotient (EV.functor.obj Xs) W hW) ≅
         Qs) :=
     ⟨_, ⟨Iso.refl _⟩⟩

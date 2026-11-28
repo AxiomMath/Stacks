@@ -127,8 +127,8 @@ theorem isProper_toScheme_map_of_isPullback (X : CurveFamily B hZ)
     IsProper ((BigFppfOver.toScheme B integerBase hZ).map v) := by
   have h₁ : Space.IsProper B integerBase hZ (yoneda.map v) :=
     (Space.isProper_isStableUnderBaseChange B integerBase hZ).of_isPullback
-      (Space.isPullback_homMk B integerBase hZ X.total.2
-        (isAlgebraicSpace_yoneda B integerBase hZ W) (schemeSpace X.base).2
+      (Space.isPullback_homMk B integerBase hZ X.total.property
+        (isAlgebraicSpace_yoneda B integerBase hZ W) (schemeSpace X.base).property
         (isAlgebraicSpace_yoneda B integerBase hZ V) h) X.proper
   have h₂ := (Space.presheaf_isProper_iff B integerBase hZ (yoneda.map v)
     (isAlgebraicSpace_yoneda B integerBase hZ V) (isAlgebraicSpace_yoneda B integerBase hZ W)
@@ -337,9 +337,9 @@ base. -/
 noncomputable def residueFieldPoint (X : CurveFamily B hZ)
     (x : (BigFppfOver.toScheme B integerBase hZ).obj X.base) :
     Space.FieldValuedPoint B integerBase hZ (schemeSpace X.base).obj where
-  carrier := X.base.left.1.residueField x
-  contained := B.residueField_spec_contains X.base.left.2 x
-  toBase := X.base.left.1.fromSpecResidueField x ≫ X.base.hom.1
+  carrier := X.base.left.obj.residueField x
+  contained := B.residueField_spec_contains X.base.left.property x
+  toBase := X.base.left.obj.fromSpecResidueField x ≫ X.base.hom.hom
   value := Space.residueFieldMap B integerBase hZ X.base x _
 
 

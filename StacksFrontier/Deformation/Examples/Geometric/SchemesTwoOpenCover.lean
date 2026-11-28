@@ -354,7 +354,7 @@ def nestedOpenIso :
         = (fun x => (restrictDeformationι U P) ((restrictDeformation U P).specialMap x)) ''
             ((U.ι ⁻¹ᵁ V : U.toScheme.Opens) : Set U.toScheme) := Set.image_image _ _ _
       _ = (fun x => P.specialMap (U.ι x)) ''
-            ((U.ι ⁻¹ᵁ V : U.toScheme.Opens) : Set U.toScheme) := Set.image_congr' hpt
+            ((U.ι ⁻¹ᵁ V : U.toScheme.Opens) : Set U.toScheme) := Set.image_congr' rfl hpt
       _ = (⇑P.specialMap) ''
             ((⇑U.ι) '' ((U.ι ⁻¹ᵁ V : U.toScheme.Opens) : Set U.toScheme)) :=
           (Set.image_image _ _ _).symm
@@ -1034,7 +1034,7 @@ private theorem restrictedOpen_eq_opensRange {W : Over (Spec (.of k))} {U : W.le
     exact ⟨P.specialMap ⟨x, hx⟩, (apply_eq_of_comp_eq h ⟨x, hx⟩).symm⟩
   · rintro y ⟨z, rfl⟩
     obtain ⟨x, hx⟩ := deformationSpecialMap_surjective P z
-    exact ⟨U.ι x, x.2, by rw [← hx]; exact apply_eq_of_comp_eq h x⟩
+    exact ⟨U.ι x, x.property, by rw [← hx]; exact apply_eq_of_comp_eq h x⟩
 
 /-- The open that `U₁` cuts out in the glued deformation is its first chart. -/
 theorem restrictedOpen_glueDeformation_left :

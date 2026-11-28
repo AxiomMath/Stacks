@@ -315,7 +315,7 @@ private theorem exists_free_hom_of_sections (M : SheafOfModules.{r} R) [Small.{r
       Function.Surjective idx ∧ ∀ i, ιFree (idx i) ≫ π = g i := by
   set idx : ι → Shrink.{r} M.sections := fun i ↦ equivShrink _ (M.unitHomEquiv (g i)) with hidx
   refine ⟨Set.range idx, fun i ↦ ⟨idx i, i, rfl⟩,
-    M.freeHomEquiv.symm fun s ↦ (equivShrink M.sections).symm s.1, ?_, fun i ↦ ?_⟩
+    M.freeHomEquiv.symm fun s ↦ (equivShrink M.sections).symm s.val, ?_, fun i ↦ ?_⟩
   · rintro ⟨_, i, rfl⟩
     exact ⟨i, rfl⟩
   · rw [← unitHomEquiv_symm_freeHomEquiv_apply, Equiv.apply_symm_apply]

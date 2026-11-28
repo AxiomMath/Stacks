@@ -125,7 +125,7 @@ lifting condition read through `CategoryTheory.IsHomLift.eq_of_isHomLift`. -/
 theorem deformationFiberHom_base {P : SchemeDeformationCategory (Λ := Λ) (k := k) X}
     (f : deformationFiberObj P ⟶ deformationFiberObj P) : f.val.base = 𝟙 P.base := by
   have : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) X).IsHomLift (𝟙 P.base)
-      f.val := f.2
+      f.val := f.property
   exact (IsHomLift.eq_of_isHomLift (schemeDeformationCategoryProjection (Λ := Λ) (k := k) X)
     (𝟙 P.base) f.val).symm
 

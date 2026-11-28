@@ -173,7 +173,7 @@ theorem isSMulRegular_tilde_sections (M : ModuleCat.{u} R) {f : R}
   refine TopCat.Presheaf.IsSheaf.section_ext ((tilde.functor R).obj M).isSheaf ?_
   intro x hx
   obtain ⟨W, ⟨g, rfl⟩, hxW, hWV⟩ :=
-    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hx V.2
+    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hx V.is_open'
   set V' : (Spec R).Opens := PrimeSpectrum.basicOpen g with hV'
   refine ⟨V', hWV, hxW, isSMulRegular_tilde_sections_basicOpen R M hf g V' hV' ?_⟩
   change f • _ = f • _

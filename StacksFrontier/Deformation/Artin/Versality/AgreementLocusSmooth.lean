@@ -164,12 +164,12 @@ theorem smoothAt_of_isVersalAt_of_agreementLocus (hp : p.IsFiberedInGroupoids)
     rw [hclosed, ← Scheme.Hom.comp_apply, hi]
     rfl
   have hcB : B.Contains (Spec B₀) := contains_spec_of_isIso_residueFieldMap B
-    (p.obj x).left.2 (α ≫ π) hresU
+    (p.obj x).left.property (α ≫ π) hresU
   -- `Spec B'` has residue field that of `Spec B₀`, through the surjection
   have hcB' : B.Contains (Spec B') := by
     have e₁ := AlgebraicGeometry.Space.residueFieldEquivOfSurjective Φ hsurj
     exact AlgebraicGeometry.Space.contains_spec_of_isArtinianRing_of_residueFieldEquiv (R := B') B
-      (AlgebraicGeometry.BigFppfSite.residueField_spec_contains B (p.obj x).left.2 _)
+      (AlgebraicGeometry.BigFppfSite.residueField_spec_contains B (p.obj x).left.property _)
       (e₁.trans (residueFieldEquivOfIsIso (α ≫ π) hresU))
   -- the site objects over `Spec B₀` and `Spec B'`
   let TB : AlgebraicGeometry.BigFppfOver B S hS :=
@@ -326,7 +326,7 @@ theorem exists_localRetraction_of_isVersalAt (hp : p.IsFiberedInGroupoids) [p.Fa
   obtain ⟨W₀, j₀, hj₀, w₀, hw₀, s, hs, hcompat⟩ :=
     AlgebraicGeometry.exists_openImmersion_section_of_smoothAt π' hr i hi' u₀ hsmooth
   have hW : B.Contains W₀ :=
-    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion j₀) (p.obj ξ').left.2
+    lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion j₀) (p.obj ξ').left.property
   let W : AlgebraicGeometry.BigFppfOver B S hS :=
     Over.mk (ObjectProperty.homMk (X := B.obj hW) (Y := B.obj hS)
       (j₀ ≫ B.inclusion.map (p.obj ξ').hom))

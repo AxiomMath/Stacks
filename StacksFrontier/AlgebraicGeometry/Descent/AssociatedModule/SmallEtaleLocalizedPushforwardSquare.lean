@@ -47,13 +47,13 @@ holds as an equality of functors, and its derived form is the isomorphism
 * [Stacks Project, Tag 071N](https://stacks.math.columbia.edu/tag/071N)
 -/
 
+attribute [local instance] AlgebraicGeometry.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 namespace AlgebraicGeometry.SmallEtale
 

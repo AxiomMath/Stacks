@@ -144,8 +144,6 @@ private theorem singleton_presieve₀_mem_fppfPrecoverage {U V : BigFppfOver C S
   obtain ⟨z, hz⟩ := hsurj.surj t
   exact ⟨PUnit.unit, z, hz⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for presheaves and sheaves on slices of the big fppf site is deep
 /-- **Descending algebraicity of a large sheaf along one fppf covering morphism.** Let `P` be a
 sheaf on the slice of the big fppf site of `S` over `T`, with values in any universe, and let
 `v : V ⟶ T` be a morphism of the site which is surjective, flat and locally of finite
@@ -162,12 +160,12 @@ theorem exists_isAlgebraicSpace_of_single_cover {T : BigFppfOver C S hS}
     (hflat : Flat (C.inclusion.map v.left))
     (hlfp : LocallyOfFinitePresentation (C.inclusion.map v.left))
     (hsurj : Surjective (C.inclusion.map v.left))
-    (F₀ : (BigFppfOver C V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
-    (hF₀ : IsAlgebraicSpace C V.left.1 V.left.2 F₀)
+    (F₀ : (BigFppfOver C V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
+    (hF₀ : IsAlgebraicSpace C V.left.obj V.left.property F₀)
     (e₀ : F₀ ⋙ uliftFunctor.{w, u} ≅
       ((Over.iteratedSliceBackward V).op ⋙ (Over.map v).op ⋙ P) ⋙ uliftFunctor.{u, w}) :
-    ∃ F : (BigFppfOver C T.left.1 T.left.2)ᵒᵖ ⥤ Type u,
-      IsAlgebraicSpace C T.left.1 T.left.2 F ∧
+    ∃ F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u,
+      IsAlgebraicSpace C T.left.obj T.left.property F ∧
         Nonempty (F ⋙ uliftFunctor.{w, u} ≅
           ((Over.iteratedSliceBackward T).op ⋙ P) ⋙ uliftFunctor.{u, w}) := by
   classical
@@ -182,7 +180,7 @@ theorem exists_isAlgebraicSpace_of_single_cover {T : BigFppfOver C S hS}
     obtain ⟨i⟩ := hg
     obtain ⟨⟩ := i
     change A ⟶ V at h
-    let a : BigFppfOver C V.left.1 V.left.2 := Over.mk h.left
+    let a : BigFppfOver C V.left.obj V.left.property := Over.mk h.left
     let ea : Over.mk (h ≫ v) ≅ (Over.map v).obj ((Over.iteratedSliceBackward V).obj a) :=
       Over.isoMk (Over.isoMk (Iso.refl A.left) (by
         change 𝟙 A.left ≫ h.left ≫ V.hom = A.hom
@@ -209,11 +207,11 @@ theorem exists_isAlgebraicSpace_of_single_cover {T : BigFppfOver C S hS}
       simpa using (Over.w f).symm
     rw [← hA]
     exact hlocalSmall f.left hf'
-  have hsmallI : ∀ U : (BigFppfOver C T.left.1 T.left.2)ᵒᵖ, Small.{u} (I.obj U) := by
+  have hsmallI : ∀ U : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ, Small.{u} (I.obj U) := by
     intro U
     exact small_of_locally_small_on_sieve_essentiallySmall hP R' hR' hlocalSmall'
       (Over.mkIdTerminal.from ((Over.iteratedSliceBackward T).obj U.unop))
-  let F : (BigFppfOver C T.left.1 T.left.2)ᵒᵖ ⥤ Type u := {
+  let F : (BigFppfOver C T.left.obj T.left.property)ᵒᵖ ⥤ Type u := {
     obj U := Shrink (I.obj U)
     map {U V} f := TypeCat.ofHom
       ((equivShrink (I.obj V)).toFun ∘ I.map f ∘ (equivShrink (I.obj U)).symm)

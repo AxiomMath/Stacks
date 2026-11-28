@@ -101,8 +101,8 @@ the clause (i) identification above. -/
 theorem bijective_etaleLocalSolutionMap (hg : g.IsLocallyRinged) :
     Function.Bijective
       (fun a : EtaleLocalSolutions B Y.obj Y.property y P =>
-        (⟨fun i => etaleLocalRingHomOfSheafFiberIso B g x y e (a.1 i), by
-            have h := (bijOn_etaleLocalSolutions_etaleLocalRingHom B g x y e pres hg).1 a.2
+        (⟨fun i => etaleLocalRingHomOfSheafFiberIso B g x y e (a.val i), by
+            have h := (bijOn_etaleLocalSolutions_etaleLocalRingHom B g x y e pres hg).1 a.property
             rw [etaleLocalRingHomOfSheafFiberIso_comp_etaleCoefficientGerm_schemeHom
               B g x y e f hf] at h
             exact h⟩ :
@@ -113,14 +113,14 @@ theorem bijective_etaleLocalSolutionMap (hg : g.IsLocallyRinged) :
   have hbij := bijOn_etaleLocalSolutions_etaleLocalRingHom B g x y e pres hg
   constructor
   · intro a b hab
-    exact Subtype.ext (hbij.2.1 a.2 b.2 (congrArg Subtype.val hab))
+    exact Subtype.ext (hbij.2.1 a.property b.property (congrArg Subtype.val hab))
   · intro b
-    have hb : b.1 ∈ {c | MvPolynomial.IsSolution P
+    have hb : b.val ∈ {c | MvPolynomial.IsSolution P
         ((etaleLocalRingHomOfSheafFiberIso B g x y e).comp
           (etaleCoefficientGerm B Y.obj Y.property y)) c} := by
       rw [Set.mem_ofPred_eq,
         etaleLocalRingHomOfSheafFiberIso_comp_etaleCoefficientGerm_schemeHom B g x y e f hf]
-      exact b.2
+      exact b.property
     obtain ⟨a, ha, hfa⟩ := hbij.2.2 hb
     exact ⟨⟨a, ha⟩, Subtype.ext hfa⟩
 
@@ -157,7 +157,7 @@ theorem bijective_sheafFiber_map_comparisonSheafHom (hg : g.IsLocallyRinged) :
     refine Subtype.ext (funext fun i => ?_)
     refine (congrArg (fun z => (E₂ ((((geometricPointSitePoint B X.obj X.property x).sheafFiber
         (A := Type u)).map (comparisonSheafHom B g f hf V))
-          ((e'.app ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V)).toEquiv z))).1 i)
+          ((e'.app ((SmallEtale.topology B Y.obj Y.property).yoneda.obj V)).toEquiv z))).val i)
       (yonedaIso_symm_eq_toPresheafFiber_id B Y.obj Y.property y' V u)).trans ?_
     exact baseChangeGeometricPointFiberEquivSolutions_comparisonSheafHom_apply
       B g x y' e' f hf V pres u i

@@ -92,7 +92,7 @@ public theorem isIso_comparison_of_kFlat_restrictScalars
     (algebraMap R A) (algebraMap R B) (algebraMap A T) (algebraMap B T)
     sq Dbase.functor Dtop.functor Dbase.comparison Dtop.comparison
     Dbase.isLeftDerived Dtop.isLeftDerived
-  have hcmp : IsIso cmp.2.1 :=
+  have hcmp : IsIso cmp.2.val :=
     @derivedBaseChangeComparison_isIso_of_torIndependent.{u, u, u, u, u, u + 1, u + 1, u + 1,
         u + 1}
       R A B T _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
@@ -122,7 +122,7 @@ public theorem isIso_comparison_of_kFlat_restrictScalars
       intro b m
       change w (cmp.1.app N (v.symm (b ⊗ₜ[R] m))) = ((1 : A) ⊗ₜ[R] b) ⊗ₜ[A] m
       change w (cmp.1.app N (b ⊗ₜ[R,algebraMap R B] m)) = _
-      rw [cmp.2.2.1]
+      rw [cmp.2.property.1]
       change (Algebra.IsPushout.equiv R A B T).symm (algebraMap B T b) ⊗ₜ[A] m = _
       rw [Algebra.IsPushout.equiv_symm_algebraMap_right]
     exact (v.symm.bijective.of_comp_iff _).mp ((w.bijective.of_comp_iff' _).mp hψ)
@@ -152,7 +152,7 @@ public theorem isIso_comparison_of_kFlat_restrictScalars
       (algebraMap B T)).mapDerivedCategoryFactors.app
       (((ModuleCat.extendScalars (algebraMap A T)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj KM)).hom))
-  have hcmpapp : IsIso (cmp.2.1.app (DerivedCategory.Q.obj KM)) := inferInstance
+  have hcmpapp : IsIso (cmp.2.val.app (DerivedCategory.Q.obj KM)) := inferInstance
   have h1 : IsIso (Dbase.functor.map ((ModuleCat.restrictScalars
       (algebraMap R A)).mapDerivedCategoryFactors.hom.app KM)) := inferInstance
   have h3 : IsIso (DerivedCategory.Q.map

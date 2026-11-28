@@ -43,6 +43,13 @@ Everything stated is proved.  The hypothesis `p^{N+e} = 0` in `E(n)` is explicit
 claimed for smaller `e`.  No tag attribute is placed.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry Opposite DividedPowers Simplicial
@@ -66,7 +73,7 @@ theorem isDPMorphism_ringEquivOfBijective_symm {B C : Type*} [CommRing B] [CommR
   · obtain ⟨x, hx, rfl⟩ := key y hy
     exact Ideal.mem_comap.2 ((hsymm x).symm ▸ hx)
   · obtain ⟨x, hx, rfl⟩ := key y hy
-    rw [hsymm, hdp.2 x hx, hsymm]
+    rw [hsymm, hdp.dpow_comp x hx, hsymm]
 
 /-- **The ring map `Ê → C` of a divided power morphism `θ : E → C` is a divided power morphism**
 for the completed divided powers, when `p` is nilpotent in `E`: the inverse of
@@ -163,7 +170,8 @@ theorem isDPMorphism_envLevelMap_symm {n e : ℕ}
         (bijective_envLevelMap_of_pow_eq_zero hpe)).symm.toRingHom := by
   refine isDPMorphism_ringEquivOfBijective_symm _ (isDPMorphism_envLevelMap hp n e)
     fun y hy ↦ ?_
-  have hz := (isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv hp n e).1 (Ideal.mem_map_of_mem _ hy)
+  have hz := (isDPMorphism_wholeSpaceEnvelopeRingLevelEquiv hp n
+      e).ideal_comp (Ideal.mem_map_of_mem _ hy)
   obtain ⟨x, hx⟩ := surjective_mk_algebraMap (R := wsEnvelope hp n) S.p
     (_root_.Crystalline.uniformLevel (affineSituation S hp) + e)
     (wholeSpaceEnvelopeRingLevelEquiv hp n e y)

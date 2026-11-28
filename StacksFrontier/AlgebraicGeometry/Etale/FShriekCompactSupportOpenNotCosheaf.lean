@@ -139,9 +139,9 @@ public theorem not_surjective_compactlySupportedSections_openInclusion_coprod
     (h₂ : Set.range (B.inclusion.map j₂).base ≠ Set.univ) :
     ¬ Function.Surjective
       ((compactlySupportedSections_openInclusion k B j₁ f
-          (additiveStructureSheaf B X.obj X.property)).1.coprod
+          (additiveStructureSheaf B X.obj X.property)).val.coprod
         (compactlySupportedSections_openInclusion k B j₂ f
-          (additiveStructureSheaf B X.obj X.property)).1) := by
+          (additiveStructureSheaf B X.obj X.property)).val) := by
   let G := additiveStructureSheaf B X.obj X.property
   let T := (SmallEtale.toScheme B X.obj X.property).obj (SmallEtale.final B X.obj X.property)
   have : IsIntegral T := inferInstanceAs (IsIntegral X.obj)
@@ -152,7 +152,7 @@ public theorem not_surjective_compactlySupportedSections_openInclusion_coprod
     infer_instance
   have hzero (Y : B.Scheme) (j : Y ⟶ X) [IsOpenImmersion (B.inclusion.map j)]
       (hj : Set.range (B.inclusion.map j).base ≠ Set.univ) (s) :
-      ((compactlySupportedSections_openInclusion k B j f G).1 s).1 = 0 := by
+      ((compactlySupportedSections_openInclusion k B j f G).val s).val = 0 := by
     apply eq_zero_of_supportSection_ne_univ_additiveStructureSheaf B X.obj X.property
     rw [((compactlySupportedSections_openInclusion k B j f G).property.2 s).2]
     intro h
@@ -183,8 +183,8 @@ public theorem exists_zariskiCovering_not_surjective_compactlySupportedSections
       Set.range (B.inclusion.map j₁).base ∪ Set.range (B.inclusion.map j₂).base = Set.univ ∧
       ∃ F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u},
         ¬ Function.Surjective
-          ((compactlySupportedSections_openInclusion k B j₁ f F).1.coprod
-            (compactlySupportedSections_openInclusion k B j₂ f F).1) := by
+          ((compactlySupportedSections_openInclusion k B j₁ f F).val.coprod
+            (compactlySupportedSections_openInclusion k B j₂ f F).val) := by
   let S : Scheme.{u} := Spec (.of k)
   let P := Stacks.Chow.relativeProjectiveLine S
   let R₀ : Set P := Set.range (Stacks.Chow.lineZeroSection S)

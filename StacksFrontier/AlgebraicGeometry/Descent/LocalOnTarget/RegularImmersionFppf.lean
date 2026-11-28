@@ -118,7 +118,7 @@ theorem exists_surjective_flat_lfp_onto_openImage
     infer_instance
   have hsurj : Surjective gO := by
     refine ⟨fun z => ?_⟩
-    obtain ⟨y, hy⟩ := z.2
+    obtain ⟨y, hy⟩ := z.property
     exact ⟨y, Subtype.ext ((congrArg (fun a : V ⟶ X => a y) hgOι).trans hy)⟩
   exact ⟨O, gO, fun _ hx => hx, hsurj, hflat, hlfp, hgOι⟩
 

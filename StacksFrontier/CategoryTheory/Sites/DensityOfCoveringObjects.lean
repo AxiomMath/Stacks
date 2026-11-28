@@ -7,9 +7,10 @@ public import StacksFrontier.CategoryTheory.Sites.Density
 # Sheaves as colimits of sheafified representables of a covering family of objects
 
 Every sheaf of sets `F` on a site is the colimit of the sheafified representables `h_U^#` over
-its category of elements (`CategoryTheory.Sheaf.colimitOfRepresentable`). If `E` is a property
-of objects such that every object of the site has a covering by objects satisfying `E`, the
-same holds with the diagram restricted to the pairs `(U, s)` with `U` in `E` and `s ∈ F(U)`.
+the representable presheaves over `F` (`CategoryTheory.Sheaf.colimitOfRepresentable`). If `E` is
+a property of objects such that every object of the site has a covering by objects satisfying
+`E`, the same holds with the diagram restricted to the pairs `(U, s)` with `U` in `E` and
+`s ∈ F(U)`.
 
 The proof identifies a cocone with point `G` over the restricted diagram with a morphism of
 presheaves `F|_E ⟶ G|_E` on the full subcategory of `E`, via Yoneda's lemma for sheaves
@@ -71,7 +72,7 @@ omit [HasWeakSheafify J (Type max u v)] in
 /-- Every object of the restricted diagram satisfies `E`. -/
 theorem restrictedIndexingDiagram_obj_mem (i : (E.ι.op ⋙ F.obj).Elementsᵒᵖ) :
     E ((restrictedIndexingDiagram J F E).obj i) :=
-  (unop i).1.unop.property
+  (unop i).obj.unop.property
 
 /-- The cocone on the sheafified representables `h_U^#` of the restricted diagram with point
 `F`, whose leg at `(U, s)` is the morphism `h_U^# ⟶ F` corresponding to `s`. -/
@@ -79,16 +80,16 @@ noncomputable def restrictedCocone :
     Cocone (restrictedIndexingDiagram J F E ⋙ sheafifiedYoneda J) where
   pt := F
   ι :=
-    { app := fun i => (sectionEquiv J).symm (unop i).2
+    { app := fun i => (sectionEquiv J).symm (unop i).val
       naturality := fun i j f => by
-        have hf : F.obj.map (f.unop.1.unop.hom).op (unop j).2 = (unop i).2 := f.unop.2
-        exact (sectionEquiv_symm_map J f.unop.1.unop.hom (unop j).2).symm.trans
+        have hf : F.obj.map (f.unop.hom.unop.hom).op (unop j).val = (unop i).val := f.unop.map_val
+        exact (sectionEquiv_symm_map J f.unop.hom.unop.hom (unop j).val).symm.trans
           ((congrArg (sectionEquiv J).symm hf).trans (Category.comp_id _).symm) }
 
 /-- The section of `F` over `U` corresponding to the leg of the restricted cocone at `(U, s)` is
 `s`. -/
 theorem sectionEquiv_restrictedCocone_ι_app (i : (E.ι.op ⋙ F.obj).Elementsᵒᵖ) :
-    sectionEquiv J ((restrictedCocone J F E).ι.app i) = (unop i).2 :=
+    sectionEquiv J ((restrictedCocone J F E).ι.app i) = (unop i).val :=
   Equiv.apply_symm_apply _ _
 
 variable {J F E}
@@ -116,7 +117,7 @@ noncomputable def isColimitRestrictedCocone [E.ι.IsCoverDense J] :
   fac s i := by
     apply (sectionEquiv J).injective
     rw [sectionEquiv_comp, sectionEquiv_restrictedCocone_ι_app]
-    have h := congrArg (fun τ => τ.app (unop i).1 (unop i).2)
+    have h := congrArg (fun τ => τ.app (unop i).obj (unop i).val)
       ((Functor.IsCoverDense.restrictHomEquivHom (G := E.ι) (ℱ' := s.pt)).left_inv
         (restrictedCoconeHom s))
     exact h
@@ -137,9 +138,10 @@ noncomputable def isColimitRestrictedCocone [E.ι.IsCoverDense J] :
 Moreover, if `E` is a property of objects such that every object of the site has a covering by
 objects satisfying `E`, then the diagram may be taken with `U_i` in `E` for every `i`. -/
 @[stacks 0GLW "Both parts. The diagram of the first part is the one of
-  `CategoryTheory.Sheaf.colimitOfRepresentable`, over the opposite of the category of elements
-  of `F`; for the second part it is restricted to the pairs `(U, s)` with `U` in `E`, and the
-  colimit property is `CategoryTheory.Sheaf.isColimitRestrictedCocone`, deduced from Mathlib's
+  `CategoryTheory.Sheaf.colimitOfRepresentable`, over the category
+  `CostructuredArrow uliftYoneda F` of representable presheaves over `F`; for the second part it
+  is restricted to the pairs `(U, s)` with `U` in `E`, and the colimit property is
+  `CategoryTheory.Sheaf.isColimitRestrictedCocone`, deduced from Mathlib's
   `CategoryTheory.Functor.IsCoverDense.restrictHomEquivHom`. The equality `F = colim h_{U_i}^#`
   is a cocone with point `F` that is a colimit cocone. A covering of `X` by elements of `E` is a
   presieve on `X` of arrows with domains in `E` generating a covering sieve. The sheafified

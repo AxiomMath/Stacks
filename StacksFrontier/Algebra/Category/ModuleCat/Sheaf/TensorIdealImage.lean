@@ -119,7 +119,7 @@ theorem extendIdeal_eq_sheafify :
 
 section Tensor
 
-attribute [local instance_reducible] CategoryTheory.sheafCompose PresheafOfModules.unit
+attribute [local instance_reducible] PresheafOfModules.unit
 
 /-- The map `ℐ ⊗_𝒪 𝒪' ⟶ 𝒪 ⊗_𝒪 𝒪' ≅ 𝒪'` of `𝒪`-modules. -/
 def tensorIdealUnitMap :
@@ -226,7 +226,7 @@ theorem tensorIdealUnitMap_unit_mem (Y : Cᵒᵖ)
       ((congrArg _ (map_add _ a b)).trans (map_add _ _ _)) (add_mem ha hb)
   | tmul x g =>
     have hx : (ringSheafMap φ).hom.app Y (I.ι.val.app Y x) ∈ (extendedIdeal φ I).obj Y :=
-      RingedSite.mem_extendIdeal_of_mem _ I Y _ x.2
+      RingedSite.mem_extendIdeal_of_mem _ I Y _ x.property
     exact mem_extendedIdeal_of_eq φ I ((tensorIdealUnitMap_unit_tmul φ I Y x g).trans
       (mul_comm (show O'.obj.obj Y from (ringSheafMap φ).hom.app Y (I.ι.val.app Y x))
         (show O'.obj.obj Y from g)))
@@ -323,10 +323,10 @@ instance epi_tensorIdealMap : Epi (tensorIdealMap φ I) := by
   rw [Stacks.SheafOfModules.EpiMono.epi_iff_isLocallySurjective]
   constructor
   intro U s
-  have hs : (s : (extendedIdeal φ I).obj (Opposite.op U)).1 ∈
+  have hs : (s : (extendedIdeal φ I).obj (Opposite.op U)).val ∈
       (Stacks.SheafOfModules.Submodule.sheafify (extendIdealPresheaf φ I)).obj (Opposite.op U) := by
     rw [← extendIdeal_eq_sheafify]
-    exact s.2
+    exact s.property
   obtain ⟨S, hS, hSx⟩ := Stacks.PresheafOfModules.Submodule.mem_sheafify_iff.1 hs
   refine J.superset_covering (fun Y f hf ↦ ?_) hS
   obtain ⟨u, hu⟩ := exists_tensorIdealUnitMap_unit_eq φ I _ (hSx f hf)
@@ -342,9 +342,9 @@ def cokernelTensorIdealIso :
       (RestrictedRingModule φ))).map I.ι) ≅
       (_root_.SheafOfModules.restrictScalars (ringSheafMap φ)).obj
         (cokernel (extendedIdeal φ I).ι) :=
-  (@cokernelCompIsIso _ _ _ _ _ _ _
-    (sheafTensorRightUnitIso O (RestrictedRingModule φ)).hom inferInstance
-    (sheafTensorRightUnitIso O (RestrictedRingModule φ)).isIso_hom).symm ≪≫
+  (@cokernelCompIsIso _ _ _ _ _ _
+    (sheafTensorRightUnitIso O (RestrictedRingModule φ)).hom _
+    (sheafTensorRightUnitIso O (RestrictedRingModule φ)).isIso_hom inferInstance).symm ≪≫
     cokernelIsoOfEq (tensorIdealMap_comp_ι φ I).symm ≪≫
     cokernelEpiComp _ _ ≪≫
     (PreservesCokernel.iso (_root_.SheafOfModules.restrictScalars (ringSheafMap φ))
@@ -365,10 +365,10 @@ theorem π_comp_cokernelTensorIdealIso_hom :
   let unitIso := sheafTensorRightUnitIso O (RestrictedRingModule φ)
   let restriction := _root_.SheafOfModules.restrictScalars (ringSheafMap φ)
   let inclusion := restriction.map (extendedIdeal φ I).ι
-  let unitCokernelIso := @cokernelCompIsIso _ _ _ _ _ _ tensorArrow unitIso.hom
-    inferInstance unitIso.isIso_hom
+  let unitCokernelIso := @cokernelCompIsIso _ _ _ _ _ _ unitIso.hom tensorArrow
+    unitIso.isIso_hom inferInstance
   let equalityIso := cokernelIsoOfEq (tensorIdealMap_comp_ι φ I).symm
-  let epiIso := cokernelEpiComp (tensorIdealMap φ I) inclusion
+  let epiIso := cokernelEpiComp inclusion (tensorIdealMap φ I)
   let comparisonIso := PreservesCokernel.iso restriction (extendedIdeal φ I).ι
   have unitProjection : cokernel.π tensorArrow ≫ unitCokernelIso.inv =
       unitIso.hom ≫ cokernel.π (tensorArrow ≫ unitIso.hom) := cokernel.π_desc _ _ _

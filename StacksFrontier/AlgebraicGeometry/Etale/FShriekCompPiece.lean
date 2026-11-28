@@ -121,7 +121,7 @@ variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
 public abbrev compChartImage (W : SmallEtale B Z.obj Z.property)
     (T : FiniteSupport B (jX ≫ f ≫ g) W) :
     Set ((SmallEtale.toScheme B Y.obj Y.property).obj (compChartBase B g jY W)) :=
-  (B.inclusion.map (compChartMap B g sq W)).base '' T.1
+  (B.inclusion.map (compChartMap B g sq W)).base '' T.val
 
 omit [IsOpenImmersion (B.inclusion.map jX)] in
 /-- The image of a support finite over `W` is closed in `W ×_Z Y'` and proper over `W`, the
@@ -174,15 +174,19 @@ variable (B : BigEtaleSite.{u}) {X Y Z X' Y' : B.Scheme}
 supported in every closed subset of the base whose inverse image contains `E`. -/
 public theorem supportSection_toSheafify_generator_subset (W' : SmallEtale B Y.obj Y.property)
     (E : FiniteSupport B f W')
-    (s : supportedSections B X.obj X.property F (baseChange B f W') E.1
+    (s : supportedSections B X.obj X.property F (baseChange B f W') E.val
       (finiteSupport_isLocallyClosed B f W' E))
     (C : Set ((SmallEtale.toScheme B Y.obj Y.property).obj W')) (hC : IsClosed C)
-    (hE : E.1 ⊆ (B.inclusion.map (baseChangeObjProjection B f W')).base ⁻¹' C) :
+    (hE : E.val ⊆ (B.inclusion.map (baseChangeObjProjection B f W')).base ⁻¹' C) :
+    haveI :=
+      AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Y.obj Y.property
     supportSection B Y.obj Y.property ((fShriekFunctor.{u, v} B f).obj F) W'
         ((finiteSupportPushforwardGenerator B f F W' E ≫
           (toSheafify (SmallEtale.topology B Y.obj Y.property)
             ((finiteSupportPushforward.{u, max (u + 1) v} B f
               (fun _ => inferInstance)).val.obj F)).app (op W')) s) ⊆ C := by
+  have :=
+    AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Y.obj Y.property
   let U₀ : ((SmallEtale.toScheme B Y.obj Y.property).obj W').Opens := ⟨Cᶜ, hC.isOpen_compl⟩
   let i₀ := openObjectι B Y.obj Y.property W' U₀
   have hR : Set.range ((SmallEtale.toScheme B Y.obj Y.property).map i₀).base = Cᶜ :=
@@ -190,7 +194,7 @@ public theorem supportSection_toSheafify_generator_subset (W' : SmallEtale B Y.o
   refine (supportSection_subset_iff_zero_on_open B Y.obj Y.property
     ((fShriekFunctor.{u, v} B f).obj F) i₀ C hR _).2 ?_
   let d := finiteSupportBaseChange B f F i₀ E
-  have hempty : d.support.1 = ∅ := by
+  have hempty : d.support.val = ∅ := by
     rw [d.support_eq]
     refine Set.eq_empty_of_forall_notMem fun y hy => ?_
     have h2 : (B.inclusion.map (baseChangeObjProjection B f W'))
@@ -257,6 +261,7 @@ public theorem supportSection_compChartRestrict_subset (W : SmallEtale B Z.obj Z
         (baseChange B (jY ≫ g) W)
         (compChartRestrict B g F W ((colimit.ι _ T ≫ compChartApp B g sq hsq F W) a)) ⊆
       compChartImage B g sq W T := by
+  have := AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Y.obj Y.property
   obtain ⟨hC, -⟩ := exists_isProperOver_compChartImage B g sq W T
   have hsupp : supportSection B Y.obj Y.property ((fShriekFunctor.{u, v} B f).obj F)
       (compChartBase B g jY W) ((colimit.ι _ T ≫ compChartApp B g sq hsq F W) a) ⊆
@@ -346,6 +351,8 @@ public def compPiecePresheafMap :
         (fun _ => inferInstance)).val.obj ((openRestriction.{u, v} B jX).obj F) ⟶
       ((fShriekFunctor.{u, v} B (jY ≫ g)).obj
         ((openRestriction.{u, v} B jY).obj ((fShriekFunctor.{u, v} B f).obj F))).obj :=
+  haveI :=
+    AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Z.obj Z.property
   compPieceProperMap B g sq hsq F ≫
     ((finiteSupportPushforwardIso.{u, max (u + 1) v} B (jY ≫ g)).val.inv.app
       ((openRestriction.{u, v} B jY).obj ((fShriekFunctor.{u, v} B f).obj F))) ≫
@@ -357,6 +364,8 @@ covariance of Stacks 0F6S for `jY`. -/
 public def compPieceMap :
     (openShriekPushforward.{u, v} B jX (f ≫ g)).obj F ⟶
       (fShriekFunctor.{u, v} B g).obj ((fShriekFunctor.{u, v} B f).obj F) :=
+  haveI :=
+    AlgebraicGeometry.hasSheafify_smallEtaleTopology.{u, max (u + 1) v} B Z.obj Z.property
   ObjectProperty.homMk (sheafifyLift (SmallEtale.topology B Z.obj Z.property)
       (compPiecePresheafMap B g sq hsq F) (ObjectProperty.FullSubcategory.property _)) ≫
     (openCovarianceShriekMap.{u, v} B jY g).app ((fShriekFunctor.{u, v} B f).obj F)

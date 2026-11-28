@@ -192,14 +192,14 @@ change of scalar multiplication on `K`. -/
 @[instance_reducible]
 def baseChangeCohomologyModule (K : DerivedCategory (ModuleCat.{u} A)) (n : ℤ) :
     Module (A ⊗[R] R') (baseChangeCohomologyOverBase (R := R) (R' := R') K n) :=
-  (baseChangeCohomologyModuleData (R := R) (R' := R') K n).1
+  (baseChangeCohomologyModuleData (R := R) (R' := R') K n).val
 
 /-- The right tensor factor acts by the base-change `R'`-action already present. -/
 theorem baseChangeCohomologyModule_includeRight_smul (K : DerivedCategory (ModuleCat.{u} A))
     (n : ℤ) (r : R') (m : baseChangeCohomologyOverBase (R := R) (R' := R') K n) :
     letI := baseChangeCohomologyModule (R := R) (R' := R') K n
     (Algebra.TensorProduct.includeRight r : A ⊗[R] R') • m = r • m :=
-  (baseChangeCohomologyModuleData (R := R) (R' := R') K n).2.1 r m
+  (baseChangeCohomologyModuleData (R := R) (R' := R') K n).property.1 r m
 
 /-- The left tensor factor acts by derived base change of scalar multiplication on `K`. -/
 theorem baseChangeCohomologyModule_includeLeft_smul (K : DerivedCategory (ModuleCat.{u} A))
@@ -207,7 +207,7 @@ theorem baseChangeCohomologyModule_includeLeft_smul (K : DerivedCategory (Module
     letI := baseChangeCohomologyModule (R := R) (R' := R') K n
     (Algebra.TensorProduct.includeLeft (R := R) (S := R) a : A ⊗[R] R') • m =
       baseChangeCohomologyAction (R := R) (R' := R') K n a m :=
-  (baseChangeCohomologyModuleData (R := R) (R' := R') K n).2.2 a m
+  (baseChangeCohomologyModuleData (R := R) (R' := R') K n).property.2 a m
 
 /-- **The cohomology of a derived base change as a module over the ordinary tensor product.**
 The underlying additive group is `baseChangeCohomologyOverBase` unchanged; only the action is
@@ -283,7 +283,7 @@ def squareDerivedComparison :
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
       (algebraMap R R')).isLeftDerived
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u}
-      (algebraMap A A')).isLeftDerived).2.1
+      (algebraMap A A')).isLeftDerived).2.val
 
 /-- **The base-change comparison on cohomology, before adjunction.** The `R'`-linear map
 `H^n(K ⊗ᴸ_R R') ⟶ H^n(K')` given by the comparison of Stacks 065Z followed by `φ`, read through

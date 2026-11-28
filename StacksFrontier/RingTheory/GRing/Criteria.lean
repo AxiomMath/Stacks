@@ -402,12 +402,12 @@ private theorem isRegularRing_fiber_completion_of_finite
   classical
   let C := AdicCompletion (maximalIdeal (Localization.AtPrime p)) (Localization.AtPrime p)
   let D (s : p.primesOver S) :=
-    AdicCompletion (maximalIdeal (Localization.AtPrime s.1)) (Localization.AtPrime s.1)
+    AdicCompletion (maximalIdeal (Localization.AtPrime s.val)) (Localization.AtPrime s.val)
   let : Fintype (p.primesOver S) := (Algebra.QuasiFinite.finite_primesOver (S := S) p).fintype
   obtain ⟨e⟩ := AdicCompletion.nonempty_algEquiv_pi_primesOver
-    (R := R) (S := S) p (Localization.AtPrime p) (fun s => Localization.AtPrime s.1)
+    (R := R) (S := S) p (Localization.AtPrime p) (fun s => Localization.AtPrime s.val)
   have (s : p.primesOver S) : IsRegularRing (q.ResidueField ⊗[S] D s) :=
-    isRegularRing_formalFiber_of_forall_le h q s.1
+    isRegularRing_formalFiber_of_forall_le h q s.val
   have := isRegularRing_pi (fun s : p.primesOver S => q.ResidueField ⊗[S] D s)
   let e₁ := Algebra.TensorProduct.cancelBaseChange R S q.ResidueField q.ResidueField C
   let e₂ := Algebra.TensorProduct.congr
@@ -679,9 +679,9 @@ private theorem subsingleton_primesOver_of_pow_mem
     (q : Ideal A) : Subsingleton (q.primesOver B) := by
   refine ⟨fun r s => Subtype.ext (Ideal.ext fun b => ?_)⟩
   obtain ⟨n, hn, a, ha⟩ := hpow b
-  have hcomap : r.1.comap (algebraMap A B) = s.1.comap (algebraMap A B) :=
-    (Ideal.LiesOver.over (P := r.1) (p := q)).symm.trans
-      (Ideal.LiesOver.over (P := s.1) (p := q))
+  have hcomap : r.val.comap (algebraMap A B) = s.val.comap (algebraMap A B) :=
+    (Ideal.LiesOver.over (P := r.val) (p := q)).symm.trans
+      (Ideal.LiesOver.over (P := s.val) (p := q))
   rw [← (Ideal.primesOver.isPrime q r).pow_mem_iff_mem n hn,
     ← (Ideal.primesOver.isPrime q s).pow_mem_iff_mem n hn, ← ha]
   exact SetLike.ext_iff.mp hcomap a
@@ -725,14 +725,14 @@ private theorem nonempty_ringEquiv_formalFiber_of_subsingleton_primesOver
     (M : Type*) [CommRing M] [Algebra A M] [Algebra B M] [IsScalarTower A B M] :
     Nonempty
       ((AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q) ⊗[A] M)
-        ≃+* (AdicCompletion (maximalIdeal (Localization.AtPrime r.1))
-          (Localization.AtPrime r.1) ⊗[B] M)) := by
+        ≃+* (AdicCompletion (maximalIdeal (Localization.AtPrime r.val))
+          (Localization.AtPrime r.val) ⊗[B] M)) := by
   classical
   let C := AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q)
   let F := fun s : q.primesOver B =>
-    AdicCompletion (maximalIdeal (Localization.AtPrime s.1)) (Localization.AtPrime s.1)
+    AdicCompletion (maximalIdeal (Localization.AtPrime s.val)) (Localization.AtPrime s.val)
   obtain ⟨e⟩ := AdicCompletion.nonempty_algEquiv_pi_primesOver (S := B)
-    q (Localization.AtPrime q) (fun s => Localization.AtPrime s.1)
+    q (Localization.AtPrime q) (fun s => Localization.AtPrime s.val)
   have heval : Function.Bijective (Pi.evalAlgHom B F r) := by
     refine ⟨fun x y h ↦ funext fun s ↦ ?_, fun x => ⟨Pi.single r x, by simp⟩⟩
     obtain rfl : s = r := Subsingleton.elim _ _
@@ -753,8 +753,8 @@ private theorem exists_ringEquiv_formalFiber_of_isPurelyInseparable
     (q : Ideal A) [q.IsPrime] :
     ∃ r : q.primesOver B, Nonempty
       ((AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q) ⊗[A] M)
-        ≃+* (AdicCompletion (maximalIdeal (Localization.AtPrime r.1))
-          (Localization.AtPrime r.1) ⊗[B] M)) := by
+        ≃+* (AdicCompletion (maximalIdeal (Localization.AtPrime r.val))
+          (Localization.AtPrime r.val) ⊗[B] M)) := by
   have := subsingleton_primesOver_of_isPurelyInseparable (B := B) (K := K) (M := M) p q
   obtain ⟨r⟩ := (inferInstance : Nonempty (q.primesOver B))
   exact ⟨r, nonempty_ringEquiv_formalFiber_of_subsingleton_primesOver q r M⟩
@@ -920,7 +920,7 @@ private theorem nonempty_adjoinRoot_algEquiv_of_primitive_pow
     (hf : ¬ ∃ y : M, f = y ^ p)
     (hx : x ^ p = algebraMap M N f) (hgen : IntermediateField.adjoin M {x} = ⊤) :
     Nonempty (AdjoinRoot (Polynomial.X ^ p - Polynomial.C f) ≃ₐ[M] N) := by
-  have hirr := X_pow_sub_C_irreducible_of_prime (Fact.out : p.Prime)
+  have hirr := irreducible_X_pow_sub_C_of_prime (Fact.out : p.Prime)
     (fun y h => hf ⟨y, h.symm⟩)
   have heval : Polynomial.aeval x (Polynomial.X ^ p - Polynomial.C f) = 0 := by
     simp [hx]
@@ -994,7 +994,7 @@ private theorem isRegularRing_formalFiber_of_primitive_pow
       ((IntermediateField.adjoin M {y}).algebraMap_mem _)
   obtain ⟨e⟩ := nonempty_adjoinRoot_algEquiv_of_primitive_pow y _ hbp hy hygen
   have hregN := isRegularRing_formalFiber_of_adjoinRoot_algEquiv
-    (R := R) r.1 b hbp e hregB
+    (R := R) r.val b hbp e hregB
   exact IsRegularRing.of_ringEquiv eN.symm
 
 private theorem intermediateField_induction_of_pth_root
@@ -1008,7 +1008,7 @@ private theorem intermediateField_induction_of_pth_root
   have aux : ∀ n (F : IntermediateField K L), Module.finrank F L = n → P F → P ⊤ := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro F hn hF
       by_cases htop : F = ⊤
       · simpa [htop] using hF

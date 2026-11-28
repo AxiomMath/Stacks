@@ -344,7 +344,7 @@ theorem exists_finite_extension_isWeakSolution_of_constant_laurent_of_charP
     let algST : Algebra S T := (mapIntegralClosureOfTower B C E FF).toRingHom.toAlgebra
     let : Algebra S T := algST
     let hSTFFTower : IsScalarTower S T FF := IsScalarTower.of_algebraMap_eq fun x => by
-      change algebraMap E FF x.1 = algebraMap E FF x.1
+      change algebraMap E FF x.val = algebraMap E FF x.val
       rfl
     let : IsScalarTower S T FF := hSTFFTower
     let : IsScalarTower R S T := IsScalarTower.of_algebraMap_eq fun r => by

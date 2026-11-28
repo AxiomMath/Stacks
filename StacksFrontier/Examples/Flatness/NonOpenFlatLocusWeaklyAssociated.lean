@@ -53,6 +53,8 @@ on the represented space `X`.
 * [Stacks Project, Tag 0EMA](https://stacks.math.columbia.edu/tag/0EMA)
 -/
 
+attribute [local instance] Stacks.Examples.NonOpenFlatLocusSpace.isQuasicoherentOnSite_Fm
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry Polynomial
@@ -190,22 +192,22 @@ theorem ker_axisHom_le {p : Ideal A} (i : ℤ) (ht : t - (i : A) ∈ p)
 theorem minimalPrimes_subset (p : PrimeSpectrum A) (hp : p.asIdeal ∈ minimalPrimes A) :
     p = linePrime ∨ ∃ i, p = axisPrime i := by
   have hmin : ∀ q : PrimeSpectrum A, q.asIdeal ≤ p.asIdeal → p = q := fun q hq ↦
-    PrimeSpectrum.ext (le_antisymm (hp.2 ⟨q.2, bot_le⟩ hq) hq)
+    PrimeSpectrum.ext (le_antisymm (hp.2 ⟨q.isPrime, bot_le⟩ hq) hq)
   by_cases h : ∀ i, u i ∈ p.asIdeal
   · exact Or.inl (hmin linePrime (ker_lineHom_le h))
   · push Not at h
     obtain ⟨i, hi⟩ := h
     have ht : t - (i : A) ∈ p.asIdeal :=
-      (p.2.mem_or_mem (by rw [t_sub_mul_u]; exact p.asIdeal.zero_mem)).resolve_right hi
+      (p.isPrime.mem_or_mem (by rw [t_sub_mul_u]; exact p.asIdeal.zero_mem)).resolve_right hi
     refine Or.inr ⟨i, hmin (axisPrime i) (ker_axisHom_le i ht fun j hj ↦ ?_)⟩
-    refine (p.2.mem_or_mem (by rw [t_sub_mul_u]; exact p.asIdeal.zero_mem)).resolve_left ?_
+    refine (p.isPrime.mem_or_mem (by rw [t_sub_mul_u]; exact p.asIdeal.zero_mem)).resolve_left ?_
     intro htj
     have hdiff : algebraMap ℚ A ((j : ℚ) - i) ∈ p.asIdeal := by
       have : algebraMap ℚ A ((j : ℚ) - i) = (t - (i : A)) - (t - (j : A)) := by simp
       rw [this]
       exact p.asIdeal.sub_mem ht htj
     have hne : ((j : ℚ) - i) ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hj)
-    exact p.2.ne_top (Ideal.eq_top_of_isUnit_mem _ hdiff
+    exact p.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hdiff
       ((isUnit_iff_ne_zero.mpr hne).map (algebraMap ℚ A)))
 
 /-- The `n`-th shift carries the `i`-th axis to the `(i - n)`-th. -/
@@ -303,7 +305,7 @@ theorem mem_schemeWeaklyAssociatedPoints_of_mem_Xsp (s : PrimeSpectrum A)
   have h := (Space.isWeaklyAssociatedPoint_restrictToChart_idEtaleChart_iff B (Spec (.of ℚ)) hS
     (chart B hS) _ s).mpr hs
   exact (isWeaklyAssociatedPoint_iff_of_iso
-    (Space.restrictToChartUnitIso B (Spec (.of ℚ)) hS _ (Xsp B hS).2
+    (Space.restrictToChartUnitIso B (Spec (.of ℚ)) hS _ (Xsp B hS).property
       (Space.idEtaleChart B (Spec (.of ℚ)) hS (chart B hS))) s).mp h
 
 /-- **The weakly associated points of `Y = Spec A / ℤ` lie in a two-element set**: the images
@@ -336,8 +338,8 @@ theorem weaklyAssociatedPointsOfSpace_Ysp_finite :
 
 /-- The flat locus of `Fm` over `Y` is not open in `|X|`: its trace on a fibre is not open. -/
 theorem not_isOpen_flatLocus_Fm :
-    ¬ IsOpen (Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).2 (fmap B hS).hom (Fm B hS)) :=
-  fun h ↦ not_isOpen_setOf_mem_flatLocus B hS (continuous_subtype_val.isOpen_preimage _ h)
+    ¬ IsOpen (Space.flatLocus B (Spec (.of ℚ)) hS (Xsp B hS).property (fmap B hS).hom (Fm B hS)) :=
+  fun h ↦ not_isOpen_setOf_mem_flatLocus B hS (continuous_subtypeVal.isOpen_preimage _ h)
 
 end Site
 
@@ -348,12 +350,12 @@ and the flat locus of the module over `Y` is not open in `|X|`. -/
 theorem exists_not_isOpen_flatLocus :
     ∃ (B : BigFppfSite.{0}) (S : Scheme.{0}) (hS : B.Contains S)
       (X Y : AlgebraicSpaces B S hS) (f : X ⟶ Y)
-      (F : Space.Modules.{0, 0} B S hS X.1 X.2),
+      (F : Space.Modules.{0, 0} B S hS X.obj X.property),
       Space.IsLocallyOfFinitePresentation B S hS f.hom ∧ F.IsQuasicoherentOnSite ∧
         SheafOfModules.IsFiniteTypeOnSite F ∧
-        (∀ y : Space.points B S hS Y.1, ∃ W : Set (Space.points B S hS Y.1),
+        (∀ y : Space.points B S hS Y.obj, ∃ W : Set (Space.points B S hS Y.obj),
           IsOpen W ∧ y ∈ W ∧ (Space.weaklyAssociatedPointsOfSpace B S hS Y ∩ W).Finite) ∧
-        ¬ IsOpen (Space.flatLocus B S hS X.2 f.hom F) := by
+        ¬ IsOpen (Space.flatLocus B S hS X.property f.hom F) := by
   obtain ⟨B, hB⟩ := BigFppfSite.exists_containing ({Spec (CommRingCat.of ℚ)} : Set Scheme.{0})
   have hS : B.Contains (Spec (.of ℚ)) := hB _ (by simp)
   refine ⟨B, Spec (.of ℚ), hS, Xsp B hS, Ysp B hS, fmap B hS, Fm B hS,

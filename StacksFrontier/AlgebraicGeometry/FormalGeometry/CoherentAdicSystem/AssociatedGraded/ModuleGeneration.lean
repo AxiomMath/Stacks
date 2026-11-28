@@ -319,11 +319,11 @@ private def associatedGradedPieceEquivKernel
     exact Subtype.ext_iff
   have hsurj : Function.Surjective g := by
     intro z
-    obtain ⟨x, hx⟩ := hp z.1
+    obtain ⟨x, hx⟩ := hp z.val
     have hxS : x ∈ S := by
       change x ∈ AssociatedGraded.power (M := M) I n
       rw [← hqker, LinearMap.mem_ker, ← hcomp, LinearMap.comp_apply, hx]
-      exact z.2
+      exact z.property
     exact ⟨⟨x, hxS⟩, Subtype.ext hx⟩
   exact quotEquivOfKerComap g hker hsurj
 

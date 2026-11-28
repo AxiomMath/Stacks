@@ -554,7 +554,7 @@ theorem rootsOfUnityCoordinate_pow_ne_one {m n : ℕ} (hm : 0 < m) (hmn : m < n)
   have hne : (Polynomial.X ^ m - 1 : Polynomial (ULift.{u} ℤ)) ≠ 0 := by
     simpa using Polynomial.X_pow_sub_C_ne_zero hm (1 : ULift.{u} ℤ)
   have hdeg (d : ℕ) : (Polynomial.X ^ d - 1 : Polynomial (ULift.{u} ℤ)).natDegree = d := by
-    simpa using Polynomial.natDegree_X_pow_sub_C (R := ULift.{u} ℤ) (n := d) (r := 1)
+    simpa using Polynomial.natDegree_X_pow_sub_C (R := ULift.{u} ℤ) (n := d) 1
   have hle := hmonic.natDegree_le_of_dvd hne hval
   rw [hdeg, hdeg] at hle
   omega

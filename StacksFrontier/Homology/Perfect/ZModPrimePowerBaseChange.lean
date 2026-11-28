@@ -227,7 +227,7 @@ def levelReductionToBaseChange :
       TensorProduct.zero_tmul])
   naturality M N f := by
     refine coequalizer.hom_ext ?_
-    change cokernel.π _ ≫ cokernel.map _ _ f f (nsmul_id_comp f _) ≫ cokernel.desc _ _ _ =
+    change cokernel.π _ ≫ cokernel.map _ _ f f (nsmul_id_comp f _).symm ≫ cokernel.desc _ _ _ =
       cokernel.π _ ≫ cokernel.desc _ _ _ ≫ _
     rw [cokernel.π_desc_assoc, cokernel.π_desc_assoc, Category.assoc, cokernel.π_desc]
     exact ((ModuleCat.extendRestrictScalarsAdj.{v} (levelCast ℓ n)).unit.naturality f).symm

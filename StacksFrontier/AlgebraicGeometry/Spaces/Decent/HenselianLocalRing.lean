@@ -126,8 +126,8 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- The scheme underlying an elementary étale neighborhood, functorially. -/
 @[implicit_reducible]
 def neighborhoodScheme : ElementaryEtaleNeighborhood B S hS X hX x ⥤ Scheme.{u} where
-  obj U := U.scheme.left.1
-  map f := f.hom.left.1
+  obj U := U.scheme.left.obj
+  map f := f.hom.left.hom
   map_id _U := rfl
   map_comp _f _g := rfl
 

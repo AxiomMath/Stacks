@@ -94,9 +94,6 @@ homology of `Tot(F ⊗ [I^{n+1} ⟶ I^n])`, through the K-flat resolution `[I^{n
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 open Stacks.SheafOfModules.Invertible ( tensorRightFunctor_isEquivalence

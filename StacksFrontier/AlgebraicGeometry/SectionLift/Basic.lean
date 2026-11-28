@@ -130,9 +130,9 @@ The hypotheses are exactly those of [Stacks, Tag 01PG]: `X` quasi-compact and qu
 need not cover `X` nor be distinct. -/
 theorem exists_subobject_forall_mem_range (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent]
-    {ι : Type*} [Finite ι] (V : ι → X.affineOpens) (s : (k : ι) → Γ(F, (V k).1)) :
+    {ι : Type*} [Finite ι] (V : ι → X.affineOpens) (s : (k : ι) → Γ(F, (V k).val)) :
     ∃ G : FiniteTypeQuasicoherentSubobject F,
-      ∀ k, s k ∈ Set.range (G.obj.arrow.app (V k).1) := by
+      ∀ k, s k ∈ Set.range (G.obj.arrow.app (V k).val) := by
   classical
   have : Fintype ι := Fintype.ofFinite ι
   choose G hG using fun k =>
@@ -149,9 +149,9 @@ the number of sections may differ from one open to the next, as the `n_j` of the
 theorem exists_subobject_forall_mem_range_sigma (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent]
     {J : Type*} [Finite J] (V : J → X.affineOpens) {n : J → Type*} [∀ j, Finite (n j)]
-    (s : (j : J) → (t : n j) → Γ(F, (V j).1)) :
+    (s : (j : J) → (t : n j) → Γ(F, (V j).val)) :
     ∃ G : FiniteTypeQuasicoherentSubobject F,
-      ∀ (j : J) (t : n j), s j t ∈ Set.range (G.obj.arrow.app (V j).1) := by
+      ∀ (j : J) (t : n j), s j t ∈ Set.range (G.obj.arrow.app (V j).val) := by
   obtain ⟨G, hG⟩ :=
     exists_subobject_forall_mem_range F (fun p : Σ j, n j => V p.1) (fun p => s p.1 p.2)
   exact ⟨G, fun j t => hG ⟨j, t⟩⟩
@@ -166,9 +166,9 @@ along a morphism, take its symmetric algebra, form its projective bundle — sin
 `AlgebraicGeometry.Scheme.Modules` objects and not on subobjects. -/
 theorem exists_hom_forall_mem_range (F : X.Modules)
     [CompactSpace X] [QuasiSeparatedSpace X] [F.IsQuasicoherent]
-    {ι : Type*} [Finite ι] (V : ι → X.affineOpens) (s : (k : ι) → Γ(F, (V k).1)) :
+    {ι : Type*} [Finite ι] (V : ι → X.affineOpens) (s : (k : ι) → Γ(F, (V k).val)) :
     ∃ (E : X.Modules) (_ : E.IsQuasicoherent) (_ : SheafOfModules.IsFiniteType.{u, u, u} E)
-      (e : E ⟶ F), Mono e ∧ ∀ k, s k ∈ Set.range (e.app (V k).1) := by
+      (e : E ⟶ F), Mono e ∧ ∀ k, s k ∈ Set.range (e.app (V k).val) := by
   obtain ⟨G, hG⟩ := exists_subobject_forall_mem_range F V s
   exact ⟨(G.obj : X.Modules), G.property.1, G.property.2, G.obj.arrow, inferInstance, hG⟩
 
@@ -185,10 +185,10 @@ theorem exists_hom_forall_mem_range_pushforward {Y : Scheme.{u}} (f : Y ⟶ X)
     [QuasiCompact f] [QuasiSeparated f] (L : Y.Modules) [L.IsQuasicoherent]
     [CompactSpace X] [QuasiSeparatedSpace X]
     {ι : Type*} [Finite ι] (V : ι → X.affineOpens)
-    (s : (k : ι) → Γ((Scheme.Modules.pushforward f).obj L, (V k).1)) :
+    (s : (k : ι) → Γ((Scheme.Modules.pushforward f).obj L, (V k).val)) :
     ∃ (E : X.Modules) (_ : E.IsQuasicoherent) (_ : SheafOfModules.IsFiniteType.{u, u, u} E)
       (e : E ⟶ (Scheme.Modules.pushforward f).obj L),
-      Mono e ∧ ∀ k, s k ∈ Set.range (e.app (V k).1) :=
+      Mono e ∧ ∀ k, s k ∈ Set.range (e.app (V k).val) :=
   exists_hom_forall_mem_range ((Scheme.Modules.pushforward f).obj L) V s
 
 /-! ### Tag `07RM` at the bundle predicate -/

@@ -175,7 +175,7 @@ lemma derivedCategoryB_coherentInModules_obj
       ((coherentInModules X).ι.mapDerivedCategory.obj K) := fun n =>
   (coherentInModules X).prop_of_iso
     (((coherentInModules X).ι.mapDerivedCategoryHomologyIso n).app K).symm
-    ((DerivedCategory.homologyFunctor _ n).obj K).2
+    ((DerivedCategory.homologyFunctor _ n).obj K).property
 
 /-! ### The derived inclusion of the quasi-coherent modules on a Noetherian scheme -/
 

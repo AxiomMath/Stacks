@@ -466,7 +466,7 @@ theorem exists_iso_near_point_of_iso_fibre (S : BigFppfOver B integerBase hZ) (s
     hd hfl₁ hpr₁ hfp₁ hd₁ hfl₂ hpr₂ hfp₂ c₁ c₂ hc₁ hc₂ eX e₁ tX t₁ heX he₁ a₁ ha₁ h0 hR φ hφ hφc
   have hc := isLimitIntegerAffineNhdsCone (hZ := hZ) S s
   have hD : ∀ j, IsAffine ((𝒯).obj ((integerAffineNhdsDiagram (hZ := hZ) S s).obj j)) :=
-    fun j => j.unop.2.1
+    fun j => j.unop.property.1
   have P : FinitePresentationSpacesOver.IsFinitePresentationColimit B integerBase hZ
       (integerAffineNhdsDiagram (hZ := hZ) S s) (localSchemeObject S s) (integerAffineNhdsPi S s)
       (fun {_ _} e => (integerAffineNhdsCone (hZ := hZ) S s).w e) :=
@@ -574,7 +574,7 @@ theorem exists_iso_near_point_of_iso_fibre (S : BigFppfOver B integerBase hZ) (s
     infer_instance
   · change s ∈ Set.range (Scheme.Opens.ι j.unop.opens)
     rw [Scheme.Opens.range_ι]
-    exact j.unop.2.2
+    exact j.unop.property.2
 
 end Integers
 

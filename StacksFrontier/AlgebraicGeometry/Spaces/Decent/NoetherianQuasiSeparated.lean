@@ -268,11 +268,11 @@ private theorem compactSpace_pullback_of_affine_etale_charts
     set Zc : irreducibleComponents (F.obj D) :=
       ⟨irreducibleComponent y, irreducibleComponent_mem_irreducibleComponents y⟩ with hZc
     set η : genericPoints (F.obj D) := genericPoints.ofComponent Zc with hη
-    have hηy : η.1 ⤳ y :=
+    have hηy : η.val ⤳ y :=
       (genericPoints.isGenericPoint_ofComponent Zc).specializes
         (mem_irreducibleComponent (x := y))
-    have hmem : η.1 ∈ Z N := hηy.mem_open (Z N).isOpen hy
-    exact hm η.1 (hZanti (Finset.le_sup (hfin.mem_toFinset.mpr η.2)) hmem)
+    have hmem : η.val ∈ Z N := hηy.mem_open (Z N).isOpen hy
+    exact hm η.val (hZanti (Finset.le_sup (hfin.mem_toFinset.mpr η.property)) hmem)
   refine compactSpace_of_hasUniversallyBoundedFibers (F.map (hc.rep.snd d)) ⟨(N : ℤ), ?_⟩
   rw [boundsFiberDegrees_iff_field_baseChange]
   intro k _ gk

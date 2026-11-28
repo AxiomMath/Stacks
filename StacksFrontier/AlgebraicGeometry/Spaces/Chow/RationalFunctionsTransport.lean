@@ -120,7 +120,7 @@ theorem bijective_residueFieldHom_of_mono (hY : IsAlgebraicSpace B S hS Y)
     (x : points B S hS X) :
     Function.Bijective (residueFieldHom B S hS X Y hY hXdec hYdec f x) := by
   have hmono : Mono (residueFieldMorphism B S hS X hXdec x ≫ f) := by
-    have := (residueFieldRepresentative B S hS X hXdec x).2.2
+    have := (residueFieldRepresentative B S hS X hXdec x).property.2
     exact mono_comp _ _
   have : IsIso (CommRingCat.ofHom (residueFieldHom B S hS X Y hY hXdec hYdec f x)) :=
     (isIso_residueFieldHom_iff_mono B S hS X Y hY hXdec hYdec f x).mpr hmono

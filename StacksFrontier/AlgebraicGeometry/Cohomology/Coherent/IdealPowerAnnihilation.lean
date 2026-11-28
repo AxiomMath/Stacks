@@ -80,7 +80,7 @@ theorem exists_pow_le_of_le_radical {X : Scheme.{u}} [IsLocallyNoetherian X] [Co
   classical
   have key : ∀ U : X.affineOpens, ∃ n : ℕ, I.ideal U ^ n ≤ J.ideal U := by
     intro U
-    have : IsNoetherianRing Γ(X, U.1) := IsLocallyNoetherian.component_noetherian U
+    have : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
     exact Ideal.exists_pow_le_of_le_radical_of_fg (h U) (IsNoetherian.noetherian _)
   choose m hm using key
   obtain ⟨k, A, hA⟩ := X.exists_finite_affineOpens_sup_eq_top ⊥
@@ -134,11 +134,11 @@ sections over every open. -/
 lemma idealPowerMultiple_eq_bot_iff {X : Scheme.{u}} (I : X.IdealSheafData) (n : ℕ)
     (F : X.Modules) :
     idealPowerMultiple I n F = ⊥ ↔
-      ∀ U : X.affineOpens, I.ideal U ^ n • (⊤ : Submodule Γ(X, U.1) Γ(F, U.1)) = ⊥ := by
+      ∀ U : X.affineOpens, I.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(F, U.val)) = ⊥ := by
   rw [← le_bot_iff, idealPowerMultiple_le_iff]
   refine forall_congr' fun U => ⟨fun hU => ?_, fun hU => ?_⟩
-  · exact le_bot_iff.mp (hU.trans (SheafOfModules.Submodule.bot_obj F (op U.1)).le)
-  · exact hU.le.trans (SheafOfModules.Submodule.bot_obj F (op U.1)).ge
+  · exact le_bot_iff.mp (hU.trans (SheafOfModules.Submodule.bot_obj F (op U.val)).le)
+  · exact hU.le.trans (SheafOfModules.Submodule.bot_obj F (op U.val)).ge
 
 /-- A power of an ideal sheaf annihilates a quasi-coherent module of finite type exactly when
 that power is contained in the scheme-theoretic support of the module. -/

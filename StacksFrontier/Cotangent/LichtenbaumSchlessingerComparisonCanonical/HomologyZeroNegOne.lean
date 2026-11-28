@@ -311,17 +311,17 @@ theorem isIso_homologyMap_lsChainMap_negOne :
       rw [LinearMap.mem_ker, cotangentComplex_freeTensorToCotangent, hdt]
       rfl
     obtain ⟨h, hh⟩ := P.bijective_h1Cotangent_map_lsSectionHom.2 ⟨_, hker⟩
-    have hy0 : (ℕ𝕃).d (-1) 0 ((Algebra.Extension.naiveComplexXNegOneIso (𝓔 0)).inv h.1) = 0 := by
+    have hy0 : (ℕ𝕃).d (-1) 0 ((Algebra.Extension.naiveComplexXNegOneIso (𝓔 0)).inv h.val) = 0 := by
       apply ConcreteCategory.injective_of_mono_of_preservesPullback
         (Algebra.Extension.naiveComplexXZeroIso (𝓔 0)).hom
       rw [naiveComplex_d_negOne_zero_apply, Iso.inv_hom_id_apply, map_zero]
-      exact h.2
+      exact h.property
     obtain ⟨x, hx, y', hy'⟩ := HomologicalComplex.exists_of_epi_homologyMap (𝔼) (-2) (-1) 0
       (by simp) (by simp) _ hy0
     have hy'0 : y' = 0 := ((ModuleCat.isZero_iff_subsingleton).1
       (Algebra.Extension.isZero_naiveComplex_X (𝓔 0) (-2) (by decide) (by decide))).elim _ _
     have hcomp : CommAlgCat.naiveCotangentComparison A (CommAlgCat.of A B)
-        ((cotangentDegreeIsoOne (A := A) (B := B)).hom x) = h.1 := by
+        ((cotangentDegreeIsoOne (A := A) (B := B)).hom x) = h.val := by
       have e := congrArg (Algebra.Extension.naiveComplexXNegOneIso (𝓔 0)).hom hy'
       rw [hy'0, map_zero, add_zero, explicitNaiveComparison_f_negOne_apply,
         Iso.inv_hom_id_apply] at e

@@ -66,6 +66,10 @@ uses no property of the retraction beyond `u ≫ s = 𝟙`.
 * [Stacks Project, Tag 06Z0](https://stacks.math.columbia.edu/tag/06Z0)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry RingedSpaceModuleAdjunction
@@ -300,12 +304,8 @@ theorem homology_map_tensor_eq_of_pullbackSections_eq (a : X ⟶ S) (σ : S ⟶ 
     (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S)) m)
     (kunnethGlobalMapCanonical a a q p g hq hp K O) y'
   subst hd hd'
-  have hnat : ((tensorBase S).obj ((sectionsOverBase a).obj K)).map ((sectionsOverBase a).map t) ≫
-      kunnethGlobalMapCanonical a a q p g hq hp K M =
-      kunnethGlobalMapCanonical a a q p g hq hp K O ≫
-        (sectionsOverBase g).map (((derivedTensorProductFunctor W.sheaf).obj
-          ((derivedPullback q).obj K)).map ((derivedPullback p).map t)) :=
-    kunnethGlobalMap_naturality_right a a q p g hq hp (globalCupProductCanonical S) K t
+  have hnat := kunnethGlobalMap_naturality_right a a q p g hq hp (globalCupProductCanonical S) K t
+  simp only [← kunnethGlobalMapCanonical_eq] at hnat
   have h₁ := map_hom_apply_eq_of_comp_eq
     (DerivedCategory.homologyFunctor (ModuleCat.{u} (baseRing S)) m) _ _ _ _ hnat d
   have h₂ := map_hom_apply_eq_of_comp_eq

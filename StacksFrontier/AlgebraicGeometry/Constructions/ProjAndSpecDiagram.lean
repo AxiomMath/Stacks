@@ -102,7 +102,7 @@ theorem range_zToX : Set.range (zToX 𝒜) = ((openU 𝒜 : Set (Spec (CommRingC
   simp only [not_exists, not_and, not_not]
   refine ⟨fun hx d hd f => hx (Subtype.ext ?_), fun hx a ha => ?_⟩
   · change (GradedRing.projZeroRingHom 𝒜 (f : A)) = 0
-    rw [GradedRing.projZeroRingHom_apply, DirectSum.decompose_of_mem_ne 𝒜 f.2 hd.ne']
+    rw [GradedRing.projZeroRingHom_apply, DirectSum.decompose_of_mem_ne 𝒜 f.property hd.ne']
   · have ha0 : (DirectSum.decompose 𝒜 a 0 : A) = 0 :=
       congrArg Subtype.val (show GradedRing.projZeroRingHom' 𝒜 a = 0 from ha)
     rw [← DirectSum.sum_support_decompose 𝒜 a]
@@ -167,9 +167,6 @@ namespace Stacks.AlgebraicGeometry.ProjConeTwist
 universe u
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  PresheafOfModules.presheaf SheafOfModules.toSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
@@ -229,12 +226,12 @@ ones**: over a standard open of a positive-degree homogeneous element inside the
 comparison out of the direct sum is surjective. -/
 theorem exists_coneTwistDirectSumHom_app_eq (U : Opens (ProjectiveSpectrum.top 𝒜))
     (a : (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.obj (op U)) (x : U) :
-    ∃ (V : Opens (ProjectiveSpectrum.top 𝒜)) (hVU : V ≤ U), x.1 ∈ V ∧
+    ∃ (V : Opens (ProjectiveSpectrum.top 𝒜)) (hVU : V ≤ U), x.val ∈ V ∧
       ∃ z : Stacks.DirectSumType (fun m : ℤ => (nonnegTwistingSheaf 𝒜 m).val) (op V),
         (coneTwistDirectSumHom 𝒜).app (op V) z =
           (Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE hVU).op a := by
   obtain ⟨V, ⟨p, rfl⟩, hxV, hVU⟩ :=
-    Opens.isBasis_iff_nbhd.mp (isBasis_positiveBasicOpen 𝒜) x.2
+    Opens.isBasis_iff_nbhd.mp (isBasis_positiveBasicOpen 𝒜) x.property
   obtain ⟨z, hz⟩ := (bijective_coneTwistDirectSumHom_app 𝒜 p).2
     ((Stacks.Morphisms.pushforwardStructureSheaf (pi 𝒜)).val.map (homOfLE hVU).op a)
   exact ⟨positiveBasicOpen 𝒜 p, hVU, hxV, z, hz⟩
@@ -251,8 +248,8 @@ def nonnegTwistDegreeZeroIso :
 theorem val_nonnegTwistDegreeZeroIso_hom_apply (U : Opens (ProjectiveSpectrum.top 𝒜))
     (a : ((nonnegTwistAlgebra 𝒜).piece 0).val.obj (op U)) (x : U) :
     HomogeneousLocalization.val
-        (((nonnegTwistDegreeZeroIso 𝒜).hom.val.app (op U) a).1 x) =
-      (show (twistingSheaf 𝒜 0).val.obj (op U) from a).1 x :=
+        (((nonnegTwistDegreeZeroIso 𝒜).hom.val.app (op U) a).val x) =
+      (show (twistingSheaf 𝒜 0).val.obj (op U) from a).val x :=
   Stacks.AlgebraicGeometry.ProjEulerSequence.val_twistingSheafZeroIsoUnit_hom_apply 𝒜 U a x
 
 /-- The degree-zero identification is multiplicative. -/
@@ -288,8 +285,8 @@ theorem nonnegTwist_degreeZero_eq_smul_one (U : Opens (ProjectiveSpectrum.top �
         (nonnegTwistDegreeZeroIso 𝒜).hom.val.app (op U) a) •
       (show ((nonnegTwistAlgebra 𝒜).piece 0).val.obj (op U) from (twistOne 𝒜).eval (op U)) := by
   refine twistSection_ext 𝒜 fun x => ?_
-  change a.1 x = HomogeneousLocalization.val
-      (((nonnegTwistDegreeZeroIso 𝒜).hom.val.app (op U) a).1 x) • (1 : _)
+  change a.val x = HomogeneousLocalization.val
+      (((nonnegTwistDegreeZeroIso 𝒜).hom.val.app (op U) a).val x) • (1 : _)
   rw [val_nonnegTwistDegreeZeroIso_hom_apply, smul_eq_mul, mul_one]
 
 /-- **The inclusion of the degree-zero piece in `π_* 𝒪_L` is the structure map `𝒪_P ⟶ π_* 𝒪_L`**,
@@ -426,7 +423,7 @@ theorem zeroSection_appLE_coneTwistApp_eq_zero (m : ℕ) (hm : 0 < m) {f : A} {d
     change (Proj.awayToSection 𝒜 (tau 𝒜 (psi 𝒜 f))).hom
       (HomogeneousLocalization.Away.map (tau 𝒜) (psi 𝒜 f) (coneTwistAwayHom 𝒜 m d hf hd s)) = 0
     rw [coneTwistAwayHom_apply,
-      awayMap_tau_eq_zero 𝒜 hf hm ((awayGradingEquivSectionsTwist 𝒜 d hf hd m).symm s).2,
+      awayMap_tau_eq_zero 𝒜 hf hm ((awayGradingEquivSectionsTwist 𝒜 d hf hd m).symm s).property,
       map_zero]
   change ((AlgebraicGeometry.Proj 𝒜).presheaf.map (eqToHom hopen.symm).op).hom
     ((zeroSection 𝒜).appLE (Proj.basicOpen (grading 𝒜) (psi 𝒜 f))
@@ -445,31 +442,32 @@ theorem zeroSection_appLE_coneIota_eq_zero (m : ℤ) (hm : 0 < m)
       ((coneIota 𝒜 m).val.app (op U) s) = 0 := by
   obtain ⟨n, rfl⟩ : ∃ n : ℕ, m = (n : ℤ) := ⟨m.toNat, by omega⟩
   have hcover : U ≤ iSup (fun p : {p : PositiveElem 𝒜 // positiveBasicOpen 𝒜 p ≤ U} =>
-      positiveBasicOpen 𝒜 p.1) := by
+      positiveBasicOpen 𝒜 p.val) := by
     intro x hx
     rw [Opens.mem_iSup]
     obtain ⟨V, ⟨a, rfl⟩, hxV, hVW⟩ :=
       Opens.isBasis_iff_nbhd.mp (isBasis_positiveBasicOpen 𝒜) (show x ∈ U from hx)
     exact ⟨⟨a, hVW⟩, hxV⟩
   refine TopCat.Sheaf.eq_of_locally_eq' (AlgebraicGeometry.Proj 𝒜).sheaf
-    (fun p : {p : PositiveElem 𝒜 // positiveBasicOpen 𝒜 p ≤ U} => positiveBasicOpen 𝒜 p.1) U
-    (fun p => homOfLE p.2) hcover _ _ fun p => ?_
-  obtain ⟨d, hd, hf⟩ := p.1.2
-  have hle : Proj.basicOpen 𝒜 p.1.1 ≤ U := p.2
+    (fun p : {p : PositiveElem 𝒜 // positiveBasicOpen 𝒜 p ≤ U} => positiveBasicOpen 𝒜 p.val) U
+    (fun p => homOfLE p.property) hcover _ _ fun p => ?_
+  obtain ⟨d, hd, hf⟩ := p.val.property
+  have hle : Proj.basicOpen 𝒜 p.val.val ≤ U := p.property
   refine Eq.trans ?_ (map_zero (ConcreteCategory.hom
-    ((AlgebraicGeometry.Proj 𝒜).sheaf.obj.map (homOfLE p.2).op))).symm
+    ((AlgebraicGeometry.Proj 𝒜).sheaf.obj.map (homOfLE p.property).op))).symm
   have hres := PresheafOfModules.naturality_apply (coneTwistHom 𝒜 n).val (homOfLE hle).op s
-  change (coneTwistHom 𝒜 n).val.app (op (ProjectiveSpectrum.basicOpen 𝒜 p.1.1)) _ = _ at hres
+  change (coneTwistHom 𝒜 n).val.app (op (ProjectiveSpectrum.basicOpen 𝒜 p.val.val)) _ = _ at hres
   rw [coneTwistHom_app 𝒜 n hf hd] at hres
   have h1 := Scheme.Hom.appLE_map (zeroSection 𝒜) (le_zeroSection_preimage_pi_preimage 𝒜 U)
     (homOfLE hle).op
   have h2 := Scheme.Hom.map_appLE (zeroSection 𝒜)
-    (le_zeroSection_preimage_pi_preimage 𝒜 (Proj.basicOpen 𝒜 p.1.1))
+    (le_zeroSection_preimage_pi_preimage 𝒜 (Proj.basicOpen 𝒜 p.val.val))
     ((Opens.map (pi 𝒜).base).map (homOfLE hle)).op
   refine (ConcreteCategory.congr_hom h1 _).trans ?_
   refine (ConcreteCategory.congr_hom h2.symm _).trans ?_
-  refine (congrArg (fun z => ((zeroSection 𝒜).appLE (pi 𝒜 ⁻¹ᵁ Proj.basicOpen 𝒜 p.1.1)
-      (Proj.basicOpen 𝒜 p.1.1) (le_zeroSection_preimage_pi_preimage 𝒜 _)).hom z) hres.symm).trans ?_
+  refine (congrArg (fun z => ((zeroSection 𝒜).appLE (pi 𝒜 ⁻¹ᵁ Proj.basicOpen 𝒜 p.val.val)
+      (Proj.basicOpen 𝒜 p.val.val) (le_zeroSection_preimage_pi_preimage 𝒜 _)).hom z)
+          hres.symm).trans ?_
   exact zeroSection_appLE_coneTwistApp_eq_zero 𝒜 n (by omega) hf hd _
 
 /-- **The diagram of [Stacks, Tag 0EKG].** Let `A` be a graded ring, `X = Spec A`,

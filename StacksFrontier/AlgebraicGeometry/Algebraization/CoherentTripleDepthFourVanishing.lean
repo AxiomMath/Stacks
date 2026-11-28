@@ -63,7 +63,7 @@ namespace Stacks.Algebraization
 /-- **An invertible module on a scheme is finite locally free**, being finite locally free of
 rank one. -/
 theorem isFiniteLocallyFree_of_isInvertible_scheme (X : Scheme.{u}) (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     Scheme.Modules.IsFiniteLocallyFree L := by
   have h1 : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank
       (R := X.ringCatSheaf) L 1 :=
@@ -96,9 +96,9 @@ theorem eulerCharacteristic_eq_zero_of_three_le_depth_closedFibreSections (A : T
     (hreg : IsRegular f) (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 T.F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property T.F]
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 T.F₀]
+      (closedFibre A f).ringCatSheaf.property T.F₀]
     (hdepth : 3 ≤ Module.depth A (maximalIdeal A) A)
     (hNfin : Module.Finite A (closedFibreSectionsModule A f T : Type u))
     (hdN : 3 ≤ Module.depth A (maximalIdeal A) (closedFibreSectionsModule A f T : Type u)) :

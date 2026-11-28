@@ -213,19 +213,19 @@ theorem injective_mulUniformizer_app (U : S.X.Opens) :
     (U := op U) (s := m) (t := 0) ?_
   intro x hx
   obtain ⟨W, hxW, hWU, ⟨e⟩⟩ := exists_affineOpens_linearEquiv_le S.X F x U hx
-  refine ⟨W.1, hWU, hxW, ?_⟩
+  refine ⟨W.val, hWU, hxW, ?_⟩
   change F.presheaf.map (homOfLE hWU).op m = F.presheaf.map (homOfLE hWU).op 0
   rw [map_zero]
   have hres := congrArg (F.presheaf.map (homOfLE hWU).op) hm
   rw [Scheme.Modules.map_smul, map_zero] at hres
-  have hc := congrArg (fun ψ : CommRingCat.of S.R ⟶ Γ(S.X, W.1) ↦ ψ.hom S.π)
+  have hc := congrArg (fun ψ : CommRingCat.of S.R ⟶ Γ(S.X, W.val) ↦ ψ.hom S.π)
     (chartHom_comp_map S.X_to_R (homOfLE hWU).op)
   simp only [CommRingCat.hom_comp, RingHom.comp_apply] at hc
   rw [hc] at hres
   have he := congrArg e hres
   rw [map_smul, map_zero, smul_eq_mul, mul_comm] at he
   have h0 : e (F.presheaf.map (homOfLE hWU).op m) = 0 :=
-    injective_mul_chartHom_uniformizer S W.1 (he.trans (zero_mul _).symm)
+    injective_mul_chartHom_uniformizer S W.val (he.trans (zero_mul _).symm)
   exact (map_eq_zero_iff e e.injective).mp h0
 
 /-- **Multiplication by the uniformizer is a monomorphism on an invertible module.** -/

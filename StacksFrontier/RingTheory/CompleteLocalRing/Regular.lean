@@ -133,7 +133,7 @@ theorem exists_fin_generating_family {R M : Type*} [Semiring R] [AddCommMonoid M
   refine ⟨fun i => (e i : M), ?_⟩
   have hrange : Set.range (fun i => ((e i : M))) = (s : Set M) := by
     ext x
-    refine ⟨fun ⟨i, hi⟩ => hi ▸ (e i).2, fun hx => ⟨e.symm ⟨x, hx⟩, by simp⟩⟩
+    refine ⟨fun ⟨i, hi⟩ => hi ▸ (e i).property, fun hx => ⟨e.symm ⟨x, hx⟩, by simp⟩⟩
   rw [hrange]
   exact hspan
 

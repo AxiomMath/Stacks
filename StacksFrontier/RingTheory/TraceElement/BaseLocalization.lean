@@ -120,7 +120,7 @@ theorem linearMap_eq_of_isLocalization_away
     have hzero : algebraMap S Sf (δ (gen i)) = 0 := by simp [hδ, hpq]
     obtain ⟨m, hm⟩ :=
       (IsLocalization.map_eq_zero_iff (Submonoid.powers f) Sf (δ (gen i))).mp hzero
-    obtain ⟨j, hj⟩ := (Submonoid.mem_powers_iff m.1 f).mp m.2
+    obtain ⟨j, hj⟩ := (Submonoid.mem_powers_iff m.val f).mp m.property
     exact ⟨j, by simpa [hj] using hm⟩
   set exponent : ℕ := Finset.univ.sup fun i => Classical.choose (hex i) with hexponent
   have hkillGen (i : Fin n) : f ^ exponent * δ (gen i) = 0 := by
@@ -386,12 +386,12 @@ theorem isTraceElement_of_isLocalization_away
   let restrSf := finiteFactorRestriction FA0 Sf C D e' (fun _ => rfl) hfinite' hprojectiveSf
     hmfiniteSf hmprojectiveSf
   have hres (ω : dualizingModule FR) (c : C) :
-      algebraMap S Sf (restrS.1 (dualizingModule.baseChange FR S ω) c) =
-        restrSf.1 (dualizingModule.baseChange FA0 Sf
+      algebraMap S Sf (restrS.val (dualizingModule.baseChange FR S ω) c) =
+        restrSf.val (dualizingModule.baseChange FA0 Sf
           (dualizingModule_equiv_of_isLocalization_away f FR FA0 ω)) c := by
     refine dualizingModule.induction_on FR (motive := fun ω =>
-      algebraMap S Sf (restrS.1 (dualizingModule.baseChange FR S ω) c) =
-        restrSf.1 (dualizingModule.baseChange FA0 Sf
+      algebraMap S Sf (restrS.val (dualizingModule.baseChange FR S ω) c) =
+        restrSf.val (dualizingModule.baseChange FA0 Sf
           (dualizingModule_equiv_of_isLocalization_away f FR FA0 ω)) c) ω ?_ ?_
     · intro φ b
       let : Algebra FR.middle (A ⊗[R] FR.middle) := Algebra.TensorProduct.rightAlgebra
@@ -436,13 +436,13 @@ theorem isTraceElement_of_isLocalization_away
         (S := FRs.middle) (Sf := FA0sf.middle) (C := C) (algebraMap S FRs.middle q)
         ((e ((1 : S) ⊗ₜ[R] b)).1 * c)
       calc
-        algebraMap S Sf (restrS.1 (dualizingModule.baseChange FR S
+        algebraMap S Sf (restrS.val (dualizingModule.baseChange FR S
               (dualizingModule.tmul FR φ b)) c) =
             algebraMap S Sf ((Module.Dual.baseChange S φ)
               (finiteProjectiveTrace FRs.middle C (Algebra.lmul FRs.middle C
                 ((e ((1 : S) ⊗ₜ[R] b)).1 * c)))) :=
           congrArg (algebraMap S Sf)
-            (restrS.2 (Module.Dual.baseChange S φ) ((1 : S) ⊗ₜ[R] b) c)
+            (restrS.property (Module.Dual.baseChange S φ) ((1 : S) ⊗ₜ[R] b) c)
         _ = (Module.Dual.baseChange Sf ψ) (algebraMap FRs.middle FA0sf.middle
               (finiteProjectiveTrace FRs.middle C (Algebra.lmul FRs.middle C
                 ((e ((1 : S) ⊗ₜ[R] b)).1 * c)))) := hdual _
@@ -450,18 +450,18 @@ theorem isTraceElement_of_isLocalization_away
               (finiteProjectiveTrace FA0sf.middle C (Algebra.lmul FA0sf.middle C
                 ((e ((1 : S) ⊗ₜ[R] b)).1 * c))) :=
           congrArg (Module.Dual.baseChange Sf ψ) hvalue.symm
-        _ = restrSf.1 (dualizingModule.baseChange FA0 Sf
+        _ = restrSf.val (dualizingModule.baseChange FA0 Sf
               (dualizingModule_equiv_of_isLocalization_away f FR FA0
                 (dualizingModule.tmul FR φ b))) c := by
           rw [heq]
           symm
-          refine (restrSf.2 (Module.Dual.baseChange Sf ψ) ((1 : Sf) ⊗ₜ[A] b) c).trans ?_
+          refine (restrSf.property (Module.Dual.baseChange Sf ψ) ((1 : Sf) ⊗ₜ[A] b) c).trans ?_
           rw [hdecomp]
           rfl
     · intro ω₁ ω₂ h₁ h₂
       simp only [map_add, LinearMap.add_apply, h₁, h₂]
   have hpoint (c : C) :
-      algebraMap S Sf (restrS.1 (dualizingModule.baseChange FR S τR) c) =
+      algebraMap S Sf (restrS.val (dualizingModule.baseChange FR S τR) c) =
         algebraMap S Sf ((finiteProjectiveTrace S C).comp (Algebra.lmul S C).toLinearMap c) := by
     rw [hres τR c]
     refine (congrArg (fun k : Module.Dual Sf C => k c) htraceSf).trans ?_

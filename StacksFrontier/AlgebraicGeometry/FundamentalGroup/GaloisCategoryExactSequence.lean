@@ -77,16 +77,16 @@ private theorem exists_isColimit_binaryCofan_of_mono
   obtain ⟨ι, A, f, hc, hfin, hconn⟩ :=
     IsGaloisCategory.exists_finite_coproduct_connected (F := G) Y
   let J : Set ι := {j | Nonempty (G.obj (pullback i (f j)))}
-  let B : {j // j ∉ J} → C := fun j => A j.1
+  let B : {j // j ∉ J} → C := fun j => A j.val
   let Z := ∐ B
-  let u : Z ⟶ Y := Sigma.desc (fun j => f j.1)
+  let u : Z ⟶ Y := Sigma.desc (fun j => f j.val)
   let c : Cofan (fun j => G.obj (A j)) := Cofan.mk (G.obj Y) (fun j => G.map (f j))
   have hcG : IsColimit c := isColimitCofanMkObjOfIsColimit G A f hc
   have hcZ : IsColimit (Cofan.mk (G.obj Z)
       (fun j => G.map (Sigma.ι B j)) : Cofan fun j => G.obj (B j)) :=
     isColimitOfHasCoproductOfPreservesColimit G B
-  have hzu (j : {j // j ∉ J}) (a : G.obj (A j.1)) :
-      G.map u (G.map (Sigma.ι B j) a) = G.map (f j.1) a := by
+  have hzu (j : {j // j ∉ J}) (a : G.obj (A j.val)) :
+      G.map u (G.map (Sigma.ι B j) a) = G.map (f j.val) a := by
     rw [← G.map_comp_apply, Sigma.ι_comp_desc]
   have hrange : Set.range (G.map u) = (Set.range (G.map i))ᶜ := by
     ext y
@@ -94,8 +94,8 @@ private theorem exists_isColimit_binaryCofan_of_mono
     · rintro ⟨z, rfl⟩
       obtain ⟨j, a, rfl⟩ := Cofan.inj_jointly_surjective_of_isColimit hcZ z
       rintro ⟨x, hx⟩
-      exact j.2 ⟨(PullbackCone.IsLimit.equivPullbackObj
-        (isLimitOfHasPullbackOfPreservesLimit G i (f j.1))).symm ⟨⟨x, a⟩, hx.trans (hzu j a)⟩⟩
+      exact j.property ⟨(PullbackCone.IsLimit.equivPullbackObj
+        (isLimitOfHasPullbackOfPreservesLimit G i (f j.val))).symm ⟨⟨x, a⟩, hx.trans (hzu j a)⟩⟩
     · intro hy
       obtain ⟨j, a, hj⟩ := Cofan.inj_jointly_surjective_of_isColimit hcG y
       have hjnot : j ∉ J := fun hjmem => by
@@ -108,11 +108,11 @@ private theorem exists_isColimit_binaryCofan_of_mono
     intro z z' hz
     obtain ⟨j, a, rfl⟩ := Cofan.inj_jointly_surjective_of_isColimit hcZ z
     obtain ⟨k, b, rfl⟩ := Cofan.inj_jointly_surjective_of_isColimit hcZ z'
-    have heq : c.inj j.1 a = c.inj k.1 b := by
+    have heq : c.inj j.val a = c.inj k.val b := by
       change G.map u (G.map (Sigma.ι B j) a) = G.map u (G.map (Sigma.ι B k) b) at hz
       rwa [hzu j a, hzu k b] at hz
     obtain rfl : j = k := Subtype.ext (Cofan.eq_of_inj_apply_eq_of_isColimit hcG a b heq)
-    obtain rfl := Cofan.inj_injective_of_isColimit hcG j.1 heq
+    obtain rfl := Cofan.inj_injective_of_isColimit hcG j.val heq
     rfl
   have : Mono (G.map i) := Functor.map_mono G i
   have hc' : Nonempty (IsColimit (BinaryCofan.mk (G.map i) (G.map u))) :=

@@ -158,7 +158,7 @@ private theorem restrictedSchemeSheaf_map_mono
 
 private theorem mk_globalSections_le (V : Scheme.{u}) :
     Cardinal.mk Γ(V, ⊤) ≤ 2 ^ V.size := by
-  let r : Γ(V, ⊤) → ∀ U : V.affineOpens, Γ(V, U.1) :=
+  let r : Γ(V, ⊤) → ∀ U : V.affineOpens, Γ(V, U.val) :=
     fun x U => V.presheaf.map (Opposite.op (homOfLE le_top)) x
   have hr : Function.Injective r := by
     intro x y h
@@ -419,7 +419,7 @@ public lemma family_imageSieve_mem
 
 private lemma mk_points_le (T : Scheme.{u}) :
     Cardinal.mk T ≤ 2 ^ T.size := by
-  let m : T → Set T.affineOpens := fun x => {A | x ∈ A.1}
+  let m : T → Set T.affineOpens := fun x => {A | x ∈ A.val}
   have hm : Function.Injective m := by
     intro x y h
     apply (T.isBasis_affineOpens.eq_iff).mpr

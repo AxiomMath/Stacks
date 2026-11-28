@@ -311,7 +311,7 @@ theorem reesSingle_mem : ∀ (n : ℕ) (x : X), x ∈ genFiltration k b s n →
 
 /-- The inclusion of `F_n` as the degree `n` piece of the Rees module. -/
 noncomputable def reesIncl (n : ℕ) : genFiltration k b s n →ₗ[k] reesSubmodule k b s where
-  toFun y := ⟨reesSingle k b n (y : X), reesSingle_mem k b s n (y : X) y.2⟩
+  toFun y := ⟨reesSingle k b n (y : X), reesSingle_mem k b s n (y : X) y.property⟩
   map_add' y y' := Subtype.ext (map_add (reesSingle k b n) (y : X) y')
   map_smul' c y := Subtype.ext (map_smul (reesSingle k b n) c (y : X))
 
@@ -329,7 +329,7 @@ theorem reesIncl_injective (n : ℕ) : Function.Injective (reesIncl k b s n) := 
 
 theorem X_smul_reesIncl (j : Fin d) (n : ℕ) (y : genFiltration k b s n) :
     (MvPolynomial.X j : MvPolynomial (Fin d) k) • reesIncl k b s n y =
-      reesIncl k b s (n + 1) ⟨b j • (y : X), smul_mem_genFiltration j y.2⟩ := by
+      reesIncl k b s (n + 1) ⟨b j • (y : X), smul_mem_genFiltration j y.property⟩ := by
   apply Subtype.ext
   rw [Submodule.coe_smul, coe_reesIncl, coe_reesIncl]
   exact X_smul_reesSingle k b j n (y : X)
@@ -485,7 +485,7 @@ theorem isGradedFamily_reesFamily (hs : s.Finite) {G : ℕ → Submodule k X}
     exact LinearMap.map_le_range
   smul_mem i n a ha := by
     obtain ⟨y, hy, rfl⟩ := mem_reesFamily.mp ha
-    exact mem_reesFamily.mpr ⟨⟨b i • (y : X), smul_mem_genFiltration i y.2⟩, hG i n y hy,
+    exact mem_reesFamily.mpr ⟨⟨b i • (y : X), smul_mem_genFiltration i y.property⟩, hG i n y hy,
       (X_smul_reesIncl k b s i n y).symm⟩
 
 theorem smulMapsTo_reesFamily_X (hs : s.Finite) {P Q : ℕ → Submodule k X} (j : Fin d)
@@ -494,7 +494,7 @@ theorem smulMapsTo_reesFamily_X (hs : s.Finite) {P Q : ℕ → Submodule k X} (j
       (MvPolynomial.X j) 1 := by
   intro n a ha
   obtain ⟨y, hy, rfl⟩ := mem_reesFamily.mp ha
-  exact mem_reesFamily.mpr ⟨⟨b j • (y : X), smul_mem_genFiltration j y.2⟩, hPQ n y hy,
+  exact mem_reesFamily.mpr ⟨⟨b j • (y : X), smul_mem_genFiltration j y.property⟩, hPQ n y hy,
     (X_smul_reesIncl k b s j n y).symm⟩
 
 theorem smulMapsTo_reesFamily_sq (hs : s.Finite) {P Q : ℕ → Submodule k X} (i₁ i₂ : Fin d)
@@ -504,9 +504,9 @@ theorem smulMapsTo_reesFamily_sq (hs : s.Finite) {P Q : ℕ → Submodule k X} (
   intro n a ha
   obtain ⟨y, hy, rfl⟩ := mem_reesFamily.mp ha
   have m₁ : b i₁ • b i₁ • (y : X) ∈ genFiltration k b s (n + 1 + 1) :=
-    smul_mem_genFiltration i₁ (smul_mem_genFiltration i₁ y.2)
+    smul_mem_genFiltration i₁ (smul_mem_genFiltration i₁ y.property)
   have m₂ : b i₂ • b i₂ • (y : X) ∈ genFiltration k b s (n + 1 + 1) :=
-    smul_mem_genFiltration i₂ (smul_mem_genFiltration i₂ y.2)
+    smul_mem_genFiltration i₂ (smul_mem_genFiltration i₂ y.property)
   let z : genFiltration k b s (n + 1 + 1) :=
     ⟨b i₁ • b i₁ • (y : X) + b i₂ • b i₂ • (y : X), Submodule.add_mem _ m₁ m₂⟩
   have key : ((MvPolynomial.X i₁ : MvPolynomial (Fin d) k) ^ 2 + MvPolynomial.X i₂ ^ 2) •

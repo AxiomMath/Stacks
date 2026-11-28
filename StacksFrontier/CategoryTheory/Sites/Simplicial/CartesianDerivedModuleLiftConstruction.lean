@@ -69,6 +69,10 @@ map `X₀ ⟶ K'` fed to the tower argument is
 * [Stacks Project, Tag 0D9S](https://stacks.math.columbia.edu/tag/0D9S)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

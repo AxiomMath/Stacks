@@ -125,8 +125,8 @@ theorem exists_lower_bound_of_isCurve [Fintype k] (pr : ℕ) [Fact pr.Prime] [Ch
     rw [← IsScalarTower.algebraMap_apply k A X.functionField]
     rfl
   have hM : ∀ m : ℕ, m ≠ 0 →
-      {ψ : PointsOver A (algebraMap k Ω) | ∀ a, ψ.1 a ^ (Fintype.card k ^ m) = ψ.1 a}.Finite ∧
-      {ψ : PointsOver A (algebraMap k Ω) | ∀ a, ψ.1 a ^ (Fintype.card k ^ m) = ψ.1 a}.ncard ≤
+      {ψ : PointsOver A (algebraMap k Ω) | ∀ a, ψ.val a ^ (Fintype.card k ^ m) = ψ.val a}.Finite ∧
+      {ψ : PointsOver A (algebraMap k Ω) | ∀ a, ψ.val a ^ (Fintype.card k ^ m) = ψ.val a}.ncard ≤
         N m := fun m hm =>
     ncard_frobFixed_le pr p hdvr hkA (algebraMap k Ω) hm (N m) (hNcard m hm)
   obtain ⟨C, m₀, d, f, hd, h2d, hqf, hbound⟩ :=

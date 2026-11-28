@@ -61,7 +61,7 @@ open Functor
 variable {C : Type*} [Category C] {Y : Type*} [Category Y]
   (q : Y ⥤ C) (hq : q.IsFiberedInGroupoids)
   {U V : C} {g : V ⟶ U} {a : q.Fiber U} {b : q.Fiber V}
-  (φ : b.1 ⟶ a.1) (hφ : q.IsHomLift g φ)
+  (φ : b.val ⟶ a.val) (hφ : q.IsHomLift g φ)
 
 /-- Restriction of endomorphisms along a cartesian arrow carries the identity to the
 identity. -/

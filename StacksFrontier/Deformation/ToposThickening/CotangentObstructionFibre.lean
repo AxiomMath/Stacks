@@ -47,7 +47,7 @@ solutions are the classes restricting to `c`. This is the proof of Tag 0GQ9 with
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Stacks.Sites.FreeAlgebra Stacks.Sites.Conormal
 
@@ -55,7 +55,7 @@ universe t u v' u' w'
 
 namespace Deformation.ToposThickening.RingedToposExtensionProblem
 
-variable {X : RingedTopos.{u, u, u}} {B : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, u, u}} {B : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [B.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -207,7 +207,8 @@ theorem idealObstruction_twist (U : X.Cᵒᵖ) (a : S.I.val.obj U) :
       (conormalClass X.J ((inverseImageCommRingFunctor S.squareZeroProblem.f.toToposHom).obj
         S.thickenedBase.O) _ X.O (freeAlgebraSheafCoefficientMap X.J _ E'')
         (Q.reducedPresentation E'' β'') U
-        ⟨(baseChange X.J S.squareZeroProblem.baseReductionInverseImage E'').hom.app U p, p.2⟩) =
+        ⟨(baseChange X.J S.squareZeroProblem.baseReductionInverseImage E'').hom.app U p,
+            p.property⟩) =
       idealRestrictionOfExt ξ U a := by
     change (twistFunctional (S := S.squareZeroProblem) ξ).val.app U
       ((Stacks.SheafOfModules.presentationConormalMap.{u, u, u, u} X.J _ _ _
@@ -273,9 +274,9 @@ theorem nonempty_iff_exists_idealRestrictionOfExt :
   let O := S.squareZeroProblem.trivialSolution S.isIso_squareZeroProblem_baseReduction
   constructor
   · rintro ⟨P⟩
-    let Q := (S.solutionEquivSquareZero P).1
+    let Q := (S.solutionEquivSquareZero P).val
     have hQ : S.idealObstruction Q = 0 := (S.isCompatibleWithIdeal_iff_idealObstruction_eq_zero
-      Q).1 (S.solutionEquivSquareZero P).2
+      Q).1 (S.solutionEquivSquareZero P).property
     refine ⟨pairObstruction O Q, fun U a => ?_⟩
     obtain ⟨e⟩ := isomorphic_twist_trivialSolution (S := S) Q
     have h := (congrFun (congrFun (S.idealObstruction_of_iso e) U) a).trans

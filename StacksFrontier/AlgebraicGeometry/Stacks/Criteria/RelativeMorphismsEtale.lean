@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Flat
 public import StacksFrontier.AlgebraicGeometry.Spaces.RepresentabilityCriteria
 public import StacksFrontier.AlgebraicGeometry.Stacks.Criteria.RestrictionOfScalarsCartesian
 public import StacksFrontier.AlgebraicGeometry.Stacks.Criteria.RestrictionOfScalarsEtale
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Étale coverings and the relative morphism functor (Stacks 05Y5)

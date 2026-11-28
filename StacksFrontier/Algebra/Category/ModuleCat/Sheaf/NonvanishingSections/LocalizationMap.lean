@@ -23,6 +23,8 @@ there. This file constructs that map and identifies it by the fraction formula.
   `Stacks.SheafOfModules.degreeZeroLocalizationLift`.
 * `Stacks.SheafOfModules.sectionAtNonvanishingOpen` is the degree-zero homogeneous
   localization of the section module at `s`.
+* `Stacks.SheafOfModules.fractionAction` is the action `a ↦ a • z` of the degree-zero
+  localization of the section ring on it, through which the linearity statements are phrased.
 * `Stacks.SheafOfModules.tensorBasisAt` trivializes `F ⊗ L^{⊗ n}` over `X_s` by tensoring
   with `sⁿ`.
 * `Stacks.SheafOfModules.sectionLocalizationMap` is the resulting map from degree-zero
@@ -46,7 +48,6 @@ there. This file constructs that map and identifies it by the fraction formula.
 namespace Stacks.SheafOfModules
 
 attribute [local implicit_reducible] _root_.SheafOfModules.forget PresheafOfModules.restrictScalars
-  TopCat.Presheaf.IsSheaf TopCat.Sheaf AlgebraicGeometry.SheafedSpace.sheaf
 
 attribute [local instance_reducible] TensorSheafification.structureSheaf
 
@@ -495,6 +496,38 @@ public noncomputable def sectionAtNonvanishingOpen (s : L.sections) :=
     (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L)
     (sectionModuleGrading (sectionSiteRing X) (sectionSiteSheaf X) L F)
     (homogeneousSection X L s)
+
+/-- The action `a ↦ a • z` of the degree-zero localization of the section ring on a degree-zero
+fraction `z` of twisted sections, as an additive map. This is the action of `Submodule.module`:
+`sectionAtNonvanishingOpen X L F s` is a submodule over that ring.
+
+Statements about the action are spelled through this map. Instance search for the action on
+`sectionAtNonvanishingOpen X L F s` tries the scalar-tower instance `Submodule.smul` first, whose
+goal `SMul _ (LocalizedModule.Away _ _)` has no solution (the module structure the submodule is
+taken over is a `Module.compHom`, kept out of instance search) and is expensive to refute: the
+section ring and the twisted section module are direct sums of modules of sections. The module
+structure `Submodule.module`, which this map uses, is found directly. -/
+public noncomputable def fractionAction (s : L.sections) (z : sectionAtNonvanishingOpen X L F s) :
+    HomogeneousLocalization.Away
+        (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L)
+        (homogeneousSection X L s) →+
+      sectionAtNonvanishingOpen X L F s :=
+  (LinearMap.toSpanSingleton _ _ z).toAddMonoidHom
+
+/-- The underlying fraction of `a • z` is the product of the fraction `a` with that of `z`. -/
+public theorem fractionAction_val (s : L.sections) (z : sectionAtNonvanishingOpen X L F s)
+    (a : HomogeneousLocalization.Away
+      (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L)
+      (homogeneousSection X L s)) :
+    (fractionAction X L F s z a : LocalizedModule.Away
+        (R := sectionRing (sectionSiteRing X) (sectionSiteSheaf X) L)
+        (homogeneousSection X L s)
+        (sectionModule (sectionSiteRing X) (sectionSiteSheaf X) L F)) =
+      HomogeneousLocalization.val a • (z : LocalizedModule.Away
+        (R := sectionRing (sectionSiteRing X) (sectionSiteSheaf X) L)
+        (homogeneousSection X L s)
+        (sectionModule (sectionSiteRing X) (sectionSiteSheaf X) L F)) :=
+  rfl
 
 /-- The chosen section is a basis of the invertible module after restricting to its
 nonvanishing open.  This is the local inverse used to contract tensor powers in the
@@ -1121,7 +1154,8 @@ public theorem sectionLocalizationMap_fraction (s : L.sections) (n : ℕ)
   exact hdiv
 
 /-- The restriction-and-division map is linear over the induced map from the
-degree-zero homogeneous localization of the section ring to functions on `X_s`. -/
+degree-zero homogeneous localization of the section ring to functions on `X_s`: it sends
+`a • z = fractionAction X L F s z a` to `φ a • sectionLocalizationMap X L F s z`. -/
 @[stacks 0B5L "localized-ring linearity"]
 public theorem sectionLocalizationMap_smul (s : L.sections) :
     let U := nonvanishingOpen L s
@@ -1137,7 +1171,7 @@ public theorem sectionLocalizationMap_smul (s : L.sections) :
       ∀ (a : HomogeneousLocalization.Away
           (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L)
           (homogeneousSection X L s)) (z : sectionAtNonvanishingOpen X L F s),
-        sectionLocalizationMap X L F s (a • z) =
+        sectionLocalizationMap X L F s (fractionAction X L F s z a) =
           φ a • sectionLocalizationMap X L F s z := by
   let U := nonvanishingOpen L s
   let _mF : Module ((sectionSiteRing X).obj (op U)) (F.val.obj (op U)) :=
@@ -1194,7 +1228,7 @@ public theorem exists_sectionRingLocalizationMap (s : L.sections) :
         (a : HomogeneousLocalization.Away
           (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L)
           (homogeneousSection X L s)) (z : sectionAtNonvanishingOpen X L G s),
-        sectionLocalizationMap X L G s (a • z) =
+        sectionLocalizationMap X L G s (fractionAction X L G s z a) =
           (G.val.obj (op (nonvanishingOpen L s))).isModule.smul (φ a)
             (sectionLocalizationMap X L G s z) := by
   let A := sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L
@@ -1262,27 +1296,8 @@ public theorem sectionRingLocalizationMap_fraction (s : L.sections)
 
 /-- **The Tag 0B5L map is linear over the ring map of Tag 01PW**:
 `(a · z) ↦ φ(a) · (z ↦ section on X_s)`, for `φ` the map
-`Stacks.SheafOfModules.sectionRingLocalizationMap`. -/
-public theorem sectionLocalizationMap_smul_eq (s : L.sections)
-    (a : HomogeneousLocalization.Away
-      (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L)
-      (homogeneousSection X L s)) (z : sectionAtNonvanishingOpen X L F s) :
-    sectionLocalizationMap X L F s (a • z) =
-      (F.val.obj (op (nonvanishingOpen L s))).isModule.smul
-        (sectionRingLocalizationMap X L s a) (sectionLocalizationMap X L F s z) :=
-  (Classical.choose_spec (exists_sectionRingLocalizationMap X L s)).2 F a z
-
-/-- The action `a ↦ a • z` of the degree-zero localization of the section ring on a degree-zero
-fraction `z` of twisted sections, as an additive map. -/
-public noncomputable def fractionAction (s : L.sections) (z : sectionAtNonvanishingOpen X L F s) :
-    HomogeneousLocalization.Away
-        (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L)
-        (homogeneousSection X L s) →+
-      sectionAtNonvanishingOpen X L F s :=
-  (LinearMap.toSpanSingleton _ _ z).toAddMonoidHom
-
-/-- **The Tag 0B5L map is linear over the ring map of Tag 01PW**, in the form of
-`Stacks.SheafOfModules.fractionAction`. -/
+`Stacks.SheafOfModules.sectionRingLocalizationMap` and the action `a • z` spelled
+`Stacks.SheafOfModules.fractionAction X L F s z a`. -/
 public theorem sectionLocalizationMap_fractionAction (s : L.sections)
     (z : sectionAtNonvanishingOpen X L F s)
     (a : HomogeneousLocalization.Away
@@ -1291,22 +1306,7 @@ public theorem sectionLocalizationMap_fractionAction (s : L.sections)
     sectionLocalizationMap X L F s (fractionAction X L F s z a) =
       (F.val.obj (op (nonvanishingOpen L s))).isModule.smul
         (sectionRingLocalizationMap X L s a) (sectionLocalizationMap X L F s z) :=
-  sectionLocalizationMap_smul_eq X L F s a z
-
-/-- The underlying fraction of `a • z` is the product of the fraction `a` with that of `z`. -/
-public theorem fractionAction_val (s : L.sections) (z : sectionAtNonvanishingOpen X L F s)
-    (a : HomogeneousLocalization.Away
-      (sectionRingGrading (sectionSiteRing X) (sectionSiteSheaf X) L)
-      (homogeneousSection X L s)) :
-    (fractionAction X L F s z a : LocalizedModule.Away
-        (R := sectionRing (sectionSiteRing X) (sectionSiteSheaf X) L)
-        (homogeneousSection X L s)
-        (sectionModule (sectionSiteRing X) (sectionSiteSheaf X) L F)) =
-      HomogeneousLocalization.val a • (z : LocalizedModule.Away
-        (R := sectionRing (sectionSiteRing X) (sectionSiteSheaf X) L)
-        (homogeneousSection X L s)
-        (sectionModule (sectionSiteRing X) (sectionSiteSheaf X) L F)) :=
-  rfl
+  (Classical.choose_spec (exists_sectionRingLocalizationMap X L s)).2 F a z
 
 /-- **Multiplication by a homogeneous section of the section ring on `t ⊗ s⁰`.** For a global
 section `b` of `L^{⊗ n}` and a global section `t` of `F`, the action of `b` on the degree-zero

@@ -450,39 +450,39 @@ private theorem squareZero_kernelStalkInclusion_range
     (squareZero_kernelStalkInclusion_germ E x U hx m).trans hm⟩
 
 private theorem affine_germ_isLocalization {X : Scheme.{u}}
-    (U : X.affineOpens) (y : PrimeSpectrum Γ(X, U.1)) :
-    letI := (X.presheaf.germ U.1 (U.2.fromSpec y) (fromSpec_mem U y)).hom.toAlgebra
-    IsLocalization y.asIdeal.primeCompl (X.presheaf.stalk (U.2.fromSpec y)) := by
-  let x := U.2.fromSpec y
-  let := (X.presheaf.germ U.1 x (fromSpec_mem U y)).hom.toAlgebra
-  let : Algebra Γ(X, U.1) ((Spec Γ(X, U.1)).presheaf.stalk y) :=
-    (StructureSheaf.toStalk Γ(X, U.1) y).hom.toAlgebra
-  let : IsOpenImmersion U.2.fromSpec := U.2.isOpenImmersion_fromSpec
-  let : IsIso (U.2.fromSpec.stalkMap y) :=
-    isIso_stalkMap_of_isOpenImmersion U.2.fromSpec y
-  let e : X.presheaf.stalk x ≃+* (Spec Γ(X, U.1)).presheaf.stalk y :=
-    CategoryTheory.Iso.commRingCatIsoToRingEquiv (asIso (U.2.fromSpec.stalkMap y))
-  let e' : X.presheaf.stalk x ≃ₐ[Γ(X, U.1)]
-      (Spec Γ(X, U.1)).presheaf.stalk y :=
+    (U : X.affineOpens) (y : PrimeSpectrum Γ(X, U.val)) :
+    letI := (X.presheaf.germ U.val (U.property.fromSpec y) (fromSpec_mem U y)).hom.toAlgebra
+    IsLocalization y.asIdeal.primeCompl (X.presheaf.stalk (U.property.fromSpec y)) := by
+  let x := U.property.fromSpec y
+  let := (X.presheaf.germ U.val x (fromSpec_mem U y)).hom.toAlgebra
+  let : Algebra Γ(X, U.val) ((Spec Γ(X, U.val)).presheaf.stalk y) :=
+    (StructureSheaf.toStalk Γ(X, U.val) y).hom.toAlgebra
+  let : IsOpenImmersion U.property.fromSpec := U.property.isOpenImmersion_fromSpec
+  let : IsIso (U.property.fromSpec.stalkMap y) :=
+    isIso_stalkMap_of_isOpenImmersion U.property.fromSpec y
+  let e : X.presheaf.stalk x ≃+* (Spec Γ(X, U.val)).presheaf.stalk y :=
+    CategoryTheory.Iso.commRingCatIsoToRingEquiv (asIso (U.property.fromSpec.stalkMap y))
+  let e' : X.presheaf.stalk x ≃ₐ[Γ(X, U.val)]
+      (Spec Γ(X, U.val)).presheaf.stalk y :=
     { e with commutes' := fromSpec_stalkMap_germ U y }
   exact (IsLocalization.isLocalization_iff_of_algEquiv y.asIdeal.primeCompl e').mpr
-    (StructureSheaf.IsLocalization.to_stalk Γ(X, U.1) y)
+    (StructureSheaf.IsLocalization.to_stalk Γ(X, U.val) y)
 
 private theorem squareZero_affine_germ_isLocalization
     {X S : Scheme.{u}} {f : X ⟶ S} (E : SquareZeroExtension f)
-    (U : X.affineOpens) (y : PrimeSpectrum Γ(X, U.1)) :
-    let π : E.A.presheaf.obj (Opposite.op U.1) →+* Γ(X, U.1) :=
-    (E.π.hom.app (Opposite.op U.1)).hom
-    letI := (TopCat.Presheaf.germ E.A.presheaf U.1 (U.2.fromSpec y)
+    (U : X.affineOpens) (y : PrimeSpectrum Γ(X, U.val)) :
+    let π : E.A.presheaf.obj (Opposite.op U.val) →+* Γ(X, U.val) :=
+    (E.π.hom.app (Opposite.op U.val)).hom
+    letI := (TopCat.Presheaf.germ E.A.presheaf U.val (U.property.fromSpec y)
       (fromSpec_mem U y)).hom.toAlgebra
     IsLocalization (y.asIdeal.primeCompl.comap π)
-      (TopCat.Presheaf.stalk (C := CommRingCat.{u}) E.A.presheaf (U.2.fromSpec y)) := by
-  let x := U.2.fromSpec y
+      (TopCat.Presheaf.stalk (C := CommRingCat.{u}) E.A.presheaf (U.property.fromSpec y)) := by
+  let x := U.property.fromSpec y
   let hx := fromSpec_mem U y
-  let π : E.A.presheaf.obj (Opposite.op U.1) →+* Γ(X, U.1) :=
-    (E.π.hom.app (Opposite.op U.1)).hom
-  let γ := (TopCat.Presheaf.germ E.A.presheaf U.1 x hx).hom
-  let g := (X.presheaf.germ U.1 x hx).hom
+  let π : E.A.presheaf.obj (Opposite.op U.val) →+* Γ(X, U.val) :=
+    (E.π.hom.app (Opposite.op U.val)).hom
+  let γ := (TopCat.Presheaf.germ E.A.presheaf U.val x hx).hom
+  let g := (X.presheaf.germ U.val x hx).hom
   let p := ((TopCat.Presheaf.stalkFunctor CommRingCat x).map E.π.hom).hom
   let : IsLocalHom p := squareZero_stalkMap_isLocalHom E x
   let : E.I.IsQuasicoherent := E.quasicoherent
@@ -490,32 +490,32 @@ private theorem squareZero_affine_germ_isLocalization
   let : Module (X.presheaf.stalk x) (E.I.presheaf.stalk x) :=
     PresheafOfModules.instModuleCarrierStalkCommRingCatCarrierAbPresheafOpensCarrier
       (R := X.presheaf) E.I.val x
-  let : Module Γ(X, U.1) (E.I.presheaf.stalk x) :=
+  let : Module Γ(X, U.val) (E.I.presheaf.stalk x) :=
     Module.compHom _ g
   let : IsLocalization y.asIdeal.primeCompl (X.presheaf.stalk x) :=
     affine_germ_isLocalization U y
-  let : Module Γ(X, U.1) (E.I.val.obj (Opposite.op U.1)) :=
-    inferInstanceAs (Module Γ(X, U.1) Γ(E.I, U.1))
-  apply isLocalization_of_exact_comparison π γ g p (E.ι (Opposite.op U.1))
+  let : Module Γ(X, U.val) (E.I.val.obj (Opposite.op U.val)) :=
+    inferInstanceAs (Module Γ(X, U.val) Γ(E.I, U.val))
+  apply isLocalization_of_exact_comparison π γ g p (E.ι (Opposite.op U.val))
     (squareZero_kernelStalkInclusion E x) (affineModuleGermMap E.I U y)
     y.asIdeal.primeCompl rfl
-  · exact squareZero_sectionMap_surjective_of_affine E U.1 U.2
+  · exact squareZero_sectionMap_surjective_of_affine E U.val U.property
   · intro a
-    exact TopCat.Presheaf.stalkFunctor_map_germ_apply U.1 x hx E.π.hom a
+    exact TopCat.Presheaf.stalkFunctor_map_germ_apply U.val x hx E.π.hom a
   · intro a ha
-    obtain ⟨m, hm, _⟩ := E.exact_kernel (Opposite.op U.1) a ha
+    obtain ⟨m, hm, _⟩ := E.exact_kernel (Opposite.op U.val) a ha
     exact ⟨m, hm⟩
   · exact squareZero_kernelStalkInclusion_range E x
   · exact squareZero_kernelStalkInclusion_injective E x
-  · exact squareZero_kernelStalkInclusion_germ E x U.1 hx
-  · exact E.smul_lift (Opposite.op U.1)
-  · exact squareZero_kernelStalkInclusion_smul E x U.1 hx
+  · exact squareZero_kernelStalkInclusion_germ E x U.val hx
+  · exact E.smul_lift (Opposite.op U.val)
+  · exact squareZero_kernelStalkInclusion_smul E x U.val hx
   · exact affineModuleGermMap_isLocalized E.I U y
   · intro s
     apply (isUnit_map_iff p _).mp
     change IsUnit (p (γ s.val))
     rw [show p (γ s.val) = g (π s.val) from
-      TopCat.Presheaf.stalkFunctor_map_germ_apply U.1 x hx E.π.hom s.val]
+      TopCat.Presheaf.stalkFunctor_map_germ_apply U.val x hx E.π.hom s.val]
     exact IsLocalization.map_units (M := y.asIdeal.primeCompl)
       (X.presheaf.stalk x) ⟨π s.val, s.property⟩
 
@@ -594,7 +594,7 @@ theorem squareZero_affineChartToSpec_isIso
   let y := hU.primeIdealOf x
   have hy : hU.fromSpec y = U.ι x := hU.fromSpec_primeIdealOf x
   have hx := squareZero_affine_germ_isLocalization E ⟨U, hU⟩ y
-  have hx' : let := (TopCat.Presheaf.germ E.A.presheaf U (U.ι x) x.2).hom.toAlgebra;
+  have hx' : let := (TopCat.Presheaf.germ E.A.presheaf U (U.ι x) x.property).hom.toAlgebra;
       IsLocalization (y.asIdeal.primeCompl.comap (E.π.hom.app (Opposite.op U)).hom)
         (TopCat.Presheaf.stalk (C := CommRingCat.{u}) E.A.presheaf (U.ι x)) := by
     let P : X → Prop := fun z => ∀ hz : z ∈ U,
@@ -602,7 +602,7 @@ theorem squareZero_affineChartToSpec_isIso
       IsLocalization (y.asIdeal.primeCompl.comap (E.π.hom.app (Opposite.op U)).hom)
         (TopCat.Presheaf.stalk (C := CommRingCat.{u}) E.A.presheaf z)
     have hp : P (hU.fromSpec y) := fun _ => hx
-    exact (hy ▸ hp) x.2
+    exact (hy ▸ hp) x.property
   let T := thickenedAffineChart E U
   let eR : (E.A.presheaf.obj (Opposite.op U)) ≃+* T.presheaf.obj (Opposite.op ⊤) :=
     CategoryTheory.Iso.commRingCatIsoToRingEquiv
@@ -613,7 +613,7 @@ theorem squareZero_affineChartToSpec_isIso
       ((thickenedLocallyRingedSpace E).restrictStalkIso U.ι.isOpenEmbedding x).symm
   let M := y.asIdeal.primeCompl.comap (E.π.hom.app (Opposite.op U)).hom
   apply toΓSpec_stalkMap_isIso_of_isLocalization T x (M.map eR)
-  apply isLocalization_of_ringEquivs (TopCat.Presheaf.germ E.A.presheaf U (U.ι x) x.2).hom
+  apply isLocalization_of_ringEquivs (TopCat.Presheaf.germ E.A.presheaf U (U.ι x) x.property).hom
     (T.presheaf.Γgerm x).hom eR eT ?_ M hx'
   intro a
   apply ((ConcreteCategory.bijective_of_isIso

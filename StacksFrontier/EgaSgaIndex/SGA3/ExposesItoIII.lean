@@ -84,6 +84,7 @@ import Mathlib.CategoryTheory.Functor.Const
 import Mathlib.CategoryTheory.Functor.FunctorHom
 import Mathlib.CategoryTheory.Functor.Hom
 import Mathlib.CategoryTheory.Functor.KanExtension.Dense
+import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtCoyoneda
 import Mathlib.CategoryTheory.Galois.IsFundamentalgroup
 import Mathlib.CategoryTheory.Generator.Presheaf
 import Mathlib.CategoryTheory.Iso
@@ -97,7 +98,6 @@ import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 import Mathlib.CategoryTheory.Limits.Indization.Category
 import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
 import Mathlib.CategoryTheory.Limits.Preserves.Yoneda
-import Mathlib.CategoryTheory.Limits.Presheaf
 import Mathlib.CategoryTheory.Limits.Shapes.Diagonal
 import Mathlib.CategoryTheory.Limits.Shapes.DisjointCoproduct
 import Mathlib.CategoryTheory.Limits.Shapes.IsTerminal
@@ -326,38 +326,34 @@ add_to_sga "3 I 1.7" CategoryTheory.presheafHom
 add_to_sga "3 I 1.7" "special case" CategoryTheory.presheafHomSectionsEquiv
 add_to_sga "3 I 1.7" CategoryTheory.sheafHom
 add_to_sga "3 I 1.7" CategoryTheory.sheafHom'
-add_to_sga "3 I 1.7.0" CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaFlip
-add_to_sga "3 I 1.7.0" "component φ_E(S)"
-  CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaObj
-add_to_sga "3 I 1.7.0" CategoryTheory.Functor.Elements.isColimitCoconeπOpCompShrinkYonedaFlip
+add_to_sga "3 I 1.7.0" CategoryTheory.Functor.Elements.isColimitShrinkCoyonedaCocone
 add_to_sga "3 I 1.7.0" "bijectivity of φ_E(S)"
-  CategoryTheory.Functor.Elements.isColimitCoconeπOpCompShrinkYonedaObj
+  CategoryTheory.Functor.Elements.isColimitShrinkCoyonedaCoconeObj
+add_to_sga "3 I 1.7.0" CategoryTheory.Functor.Elements.isColimitShrinkYonedaCocone
+add_to_sga "3 I 1.7.0" CategoryTheory.Functor.Elements.isColimitUliftYonedaCocone
+add_to_sga "3 I 1.7.0" CategoryTheory.Functor.Elements.shrinkCoyonedaCocone
+add_to_sga "3 I 1.7.0" CategoryTheory.Functor.Elements.shrinkYonedaCocone
+add_to_sga "3 I 1.7.0" CategoryTheory.Functor.Elements.uliftYonedaCocone
 add_to_sga "3 I 1.7.0" "arrow condition" CategoryTheory.OverPresheafAux.MakesOverArrow
 add_to_sga "3 I 1.7.0" "hom-sets of C_/E" CategoryTheory.OverPresheafAux.OverArrows
-add_to_sga "3 I 1.7.0" CategoryTheory.Presheaf.coconeOfRepresentable
-add_to_sga "3 I 1.7.0" CategoryTheory.Presheaf.colimitOfRepresentable
-add_to_sga "3 I 1.7.0" "The diagram (V" CategoryTheory.Presheaf.functorToRepresentables
-add_to_sga "3 I 1.7.0" CategoryTheory.Presheaf.isColimitTautologicalCocone
-add_to_sga "3 I 1.7.0" CategoryTheory.Presheaf.isColimitTautologicalCocone'
+add_to_sga "3 I 1.7.0" CategoryTheory.denseAtUliftYoneda
+add_to_sga "3 I 1.7.0" CategoryTheory.denseAtYoneda
 add_to_sga "3 I 1.7.0" "partial" CategoryTheory.yonedaEquiv
-add_to_sga "3 I 1.7.1" CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaFlip
-add_to_sga "3 I 1.7.1" CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaObj
-add_to_sga "3 I 1.7.1" "more general"
-  CategoryTheory.Functor.Elements.isColimitCoconeπOpCompShrinkYonedaFlip
-add_to_sga "3 I 1.7.1" "partial"
-  CategoryTheory.Functor.Elements.isColimitCoconeπOpCompShrinkYonedaObj
+add_to_sga "3 I 1.7.1" "more general" CategoryTheory.Functor.Elements.isColimitShrinkCoyonedaCocone
+add_to_sga "3 I 1.7.1" "partial" CategoryTheory.Functor.Elements.isColimitShrinkCoyonedaCoconeObj
+add_to_sga "3 I 1.7.1" "more general" CategoryTheory.Functor.Elements.isColimitShrinkYonedaCocone
+add_to_sga "3 I 1.7.1" "more general" CategoryTheory.Functor.Elements.isColimitUliftYonedaCocone
+add_to_sga "3 I 1.7.1" CategoryTheory.Functor.Elements.shrinkCoyonedaCocone
+add_to_sga "3 I 1.7.1" CategoryTheory.Functor.Elements.shrinkYonedaCocone
 add_to_sga "3 I 1.7.1" "more general"
   CategoryTheory.Functor.Elements.shrinkYonedaCompWhiskeringLeftObjπCompColimIso
+add_to_sga "3 I 1.7.1" CategoryTheory.Functor.Elements.uliftYonedaCocone
 add_to_sga "3 I 1.7.1" CategoryTheory.MonoidalClosed.curry
 add_to_sga "3 I 1.7.1" "more general" CategoryTheory.MonoidalClosed.ihomCurryIso
 add_to_sga "3 I 1.7.1" CategoryTheory.MonoidalClosed.uncurry
 add_to_sga "3 I 1.7.1" "(a)" CategoryTheory.ParametrizedAdjunction.preservesLimit_flip_obj
 add_to_sga "3 I 1.7.1" "(a)" CategoryTheory.ParametrizedAdjunction.preservesLimitsOfShape_flip_obj
-add_to_sga "3 I 1.7.1" CategoryTheory.Presheaf.coconeOfRepresentable
-add_to_sga "3 I 1.7.1" "more general" CategoryTheory.Presheaf.colimitOfRepresentable
-add_to_sga "3 I 1.7.1" CategoryTheory.Presheaf.functorToRepresentables
-add_to_sga "3 I 1.7.1" CategoryTheory.Presheaf.isColimitTautologicalCocone
-add_to_sga "3 I 1.7.1" "more general" CategoryTheory.Presheaf.isColimitTautologicalCocone'
+add_to_sga "3 I 1.7.1" "more general" CategoryTheory.denseAtUliftYoneda
 add_to_sga "3 I 1.7.1" CategoryTheory.denseAtYoneda
 add_to_sga "3 I 1.7.2" CategoryTheory.Aut
 add_to_sga "3 I 1.7.2" CategoryTheory.End
@@ -666,7 +662,7 @@ add_to_sga "3 I 5.2" "Abelian groups" instEnoughInjectivesModuleCatInt
 add_to_sga "3 I 5.2" "special case" instEnoughInjectivesModuleCatOfSmall
 add_to_sga "3 I 5.2.0" "special case" ContRepresentation.coind
 add_to_sga "3 I 5.2.0" "partial" ContRepresentation.coindV
-add_to_sga "3 I 5.2.0" "special case" ContRepresentation.coind_toMonoidHom_apply_apply_coe
+add_to_sga "3 I 5.2.0" "special case" ContRepresentation.coind_apply_coe
 add_to_sga "3 I 5.2.0" "special case" Rep.coind
 add_to_sga "3 I 5.2.0" "special case" Rep.coind'
 add_to_sga "3 I 5.2.0" "Functor E, special case" Rep.coindFunctor

@@ -68,7 +68,7 @@ theorem exists_prod_one_add_mul_pow {R ι : Type*} [CommRing R] (s : Finset ι) 
 theorem isUnit_add_of_mem_jacobson {R : Type*} [CommRing R] {a b : R} (ha : IsUnit a)
     (hb : b ∈ Ideal.jacobson (⊥ : Ideal R)) : IsUnit (a + b) := by
   obtain ⟨u, rfl⟩ := ha
-  have h := Ideal.mem_jacobson_bot.mp hb (↑u⁻¹)
+  have h := Ring.mem_jacobson_iff.mp (Ideal.jacobson_bot.le hb) (↑u⁻¹)
   have he : (u : R) + b = (b * ↑u⁻¹ + 1) * u := by
     rw [add_mul, mul_assoc, Units.inv_mul, mul_one, one_mul, add_comm]
   rw [he]
@@ -102,7 +102,7 @@ theorem isIntegral_inv_of_isUnit {A F : Type*} [CommRing A] [Field F] [Algebra A
     have := congrArg (fun z : integralClosure A F => (z : F)) hv
     simpa using this
   rw [inv_eq_of_mul_eq_one_right h]
-  exact (mem_integralClosure_iff A F).mp v.2
+  exact (mem_integralClosure_iff A F).mp v.property
 
 /-- An element which is integral, with integral inverse, is a unit of the integral closure. -/
 theorem isUnit_of_isIntegral_inv {A F : Type*} [CommRing A] [Field F] [Algebra A F] {u : F}
@@ -142,7 +142,7 @@ theorem exists_pow_eq_mul_of_one_add_pow (A F : Type*) [CommRing A] [IsLocalRing
   refine ⟨((cR - algebraMap A R q * tR * r : R) : F), ?_, ?_, isIntegral_inv_of_isUnit hu, ?_⟩
   · have := congrArg (fun z : R => (z : F)) htp
     simpa using this
-  · exact (mem_integralClosure_iff A F).mp (cR - algebraMap A R q * tR * r).2
+  · exact (mem_integralClosure_iff A F).mp (cR - algebraMap A R q * tR * r).property
   · intro h0
     exact hu.ne_zero (Subtype.ext (by simpa using h0))
 
@@ -197,7 +197,7 @@ theorem dvd_ramificationIdx_of_pow_eq
     have h2 := hle V⁻¹ hV'
     rw [map_inv₀] at h2
     have hne : vB.valuation E V ≠ 0 := (Valuation.ne_zero_iff _).mpr hV0
-    exact le_antisymm h1 ((inv_le_one₀ (zero_lt_iff.mpr hne)).mp h2)
+    exact le_antisymm h1 ((inv_le_one₀ (pos_iff_ne_zero.mpr hne)).mp h2)
   have hval : vB.valuation E s ^ p =
       WithZero.exp (-(((mA.ramificationIdx' m * d : ℕ)) : ℤ)) := by
     rw [← map_pow, h, map_mul, map_pow, hvπB, hvV, mul_one, ← WithZero.exp_nsmul]
@@ -604,7 +604,7 @@ theorem exists_isGalois_totallyRamified_of_kummer
     rw [hΦapply'] at this ⊢
     rw [← AlgHom.comp_apply, hgφ, AlgHom.comp_apply, this]
   let gK : K₁ →ₐ[K] K₁ :=
-    { toFun := fun y => ⟨g y, hgK₁ y y.2⟩
+    { toFun := fun y => ⟨g y, hgK₁ y y.property⟩
       map_one' := Subtype.ext (map_one g)
       map_mul' := fun y z => Subtype.ext (map_mul g (y : AdjoinRoot f) z)
       map_zero' := Subtype.ext (map_zero g)
@@ -773,7 +773,8 @@ theorem exists_isGalois_totallyRamified
   -- the integral closure of `A` in `K(ζ)`
   let R' := integralClosure A 𝕂
   let J : Ideal R' := Ideal.jacobson ⊥
-  have hRint : ∀ y : R', IsIntegral A (y : 𝕂) := fun y => (mem_integralClosure_iff A 𝕂).mp y.2
+  have hRint : ∀ y : R', IsIntegral A (y : 𝕂) :=
+    fun y => (mem_integralClosure_iff A 𝕂).mp y.property
   let πR : R' := algebraMap A R' πA
   have hπR : (πR : 𝕂) = π' := rfl
   have hπJ : πR ∈ J := algebraMap_mem_jacobson A R' hπmem
@@ -907,7 +908,7 @@ theorem exists_isGalois_totallyRamified
     exact isIntegral_one.add ((isIntegral_algebraMap).mul hc'int)
   -- `β` is not a `p`-th power in `K(ζ)`
   have hirr : Irreducible (X ^ p - C β' : 𝕂[X]) := by
-    apply X_pow_sub_C_irreducible_of_prime hp'
+    apply irreducible_X_pow_sub_C_of_prime hp'
     intro γ hγ
     have hγint : IsIntegral A γ := IsIntegral.of_pow hp'.pos (by rw [hγ]; exact hβint)
     obtain ⟨u, hu, huint, huinv, hu0⟩ := exists_pow_eq_mul_of_one_add_pow A 𝕂 p hp' πA q

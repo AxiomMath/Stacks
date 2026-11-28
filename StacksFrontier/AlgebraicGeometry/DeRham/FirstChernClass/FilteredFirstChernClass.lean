@@ -168,6 +168,10 @@ nothing below depends on the choice.
 * [Stacks Project, Tag 09NU](https://stacks.math.columbia.edu/tag/09NU)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits ComplexShape Opposite TopologicalSpace
@@ -647,7 +651,7 @@ theorem hodgeFirstChernClassAbelian_eq
       (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} 2).map
         ((sectionsFunctor X.carrier ⊤).rightDerivedFunctorPlus.map
           (DerivedCategory.Plus.Q.map (logarithmicDifferentialSingleMapPlus B D))) := by
-    rw [degreeOneProjectionCohomologyMap, filteredLogarithmicDifferentialCohomologyMap,
+    simp only [degreeOneProjectionCohomologyMap, filteredLogarithmicDifferentialCohomologyMap,
       map_comp_hypercohomology,
       filteredLogarithmicDifferentialComplexMapPlus_degreeOneProjectionPlus]
   have h₁ := ConcreteCategory.congr_hom hcomp
@@ -656,10 +660,9 @@ theorem hodgeFirstChernClassAbelian_eq
     (sheafCohomologyOneIsoShiftedCohomologyTwo_hom_naturality
       (logarithmicDifferentialAbelianSheafHom B D))
     ((Stacks.Cohomology.Generators.h1UnitsAddEquivPicardGroup X).symm c)
-  rw [← hbridge] at h₂
+  simp only [← hbridge] at h₂
   simp only [ConcreteCategory.comp_apply] at h₁ h₂
-  rw [filteredFirstChernClass, AddMonoidHom.comp_apply, h₁]
-  exact h₂.symm
+  exact h₁.trans h₂.symm
 
 /-- The de Rham first Chern class of an invertible module. -/
 abbrev deRhamFirstChernClassAbelianOf (L : _root_.SheafOfModules.{u} (structureSheaf X.sheaf))

@@ -152,8 +152,8 @@ theorem exists_closedFibre_hom_of_smoothObject_completedLocalRing (D : VersalSit
           Spec.map (CommRingCat.ofHom (algebraMap (U.left.presheaf.stalk u₀)
             (AlgebraicGeometry.Scheme.completedLocalRing U.left u₀))) ≫
               U.left.fromSpecStalk u₀ ≫ U.hom) ∧
-      flatObject D.B D.S D.hS D.𝒳.val xR.obj.1 ∧
-      (∃ r : xR.obj.1 ⟶ x, Flat (D.B.inclusion.map (D.𝒳.val.val.p.map r).left)) ∧
+      flatObject D.B D.S D.hS D.𝒳.val xR.obj.obj ∧
+      (∃ r : xR.obj.obj ⟶ x, Flat (D.B.inclusion.map (D.𝒳.val.val.p.map r).left)) ∧
       Deformation.Artin.FormalObject.IsVersal D.B D.S D.hS D.𝒳.val.val.p D.𝒳.val.property
         ξ Λ iΛ hΛ ∧
       ∃ (_ : Algebra (ResidueField ξ.base.R) l) (_ : IsScalarTower Λ (ResidueField ξ.base.R) l),
@@ -324,8 +324,8 @@ theorem exists_closedFibre_hom_and_restriction_of_smoothObject (D : VersalSituat
         D.𝒳.val.property).obj xR)
       (_alg : Algebra Λ ξ.base.R)
       (hΛ : Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.R)) ≫ iΛ = ξ.base.toS),
-      flatObject D.B D.S D.hS D.𝒳.val xR.obj.1 ∧
-      (∃ r : xR.obj.1 ⟶ x, Flat (D.B.inclusion.map (D.𝒳.val.val.p.map r).left)) ∧
+      flatObject D.B D.S D.hS D.𝒳.val xR.obj.obj ∧
+      (∃ r : xR.obj.obj ⟶ x, Flat (D.B.inclusion.map (D.𝒳.val.val.p.map r).left)) ∧
       Deformation.Artin.FormalObject.IsVersal D.B D.S D.hS D.𝒳.val.val.p D.𝒳.val.property
         ξ Λ iΛ hΛ ∧
       ∃ (_ : Algebra (ResidueField ξ.base.R) l) (_ : IsScalarTower Λ (ResidueField ξ.base.R) l),
@@ -372,7 +372,7 @@ theorem exists_closedFibre_hom_of_smoothObject (D : VersalSituation.{u, w})
         D.𝒳.val.property).obj xR)
       (_alg : Algebra Λ ξ.base.R)
       (hΛ : Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.R)) ≫ iΛ = ξ.base.toS),
-      flatObject D.B D.S D.hS D.𝒳.val xR.obj.1 ∧
+      flatObject D.B D.S D.hS D.𝒳.val xR.obj.obj ∧
       Deformation.Artin.FormalObject.IsVersal D.B D.S D.hS D.𝒳.val.val.p D.𝒳.val.property
         ξ Λ iΛ hΛ ∧
       ∃ (_ : Algebra (ResidueField ξ.base.R) l) (_ : IsScalarTower Λ (ResidueField ξ.base.R) l),
@@ -461,9 +461,9 @@ theorem exists_chartPoint_closedFibre_completedLocalRing (D : VersalSituation.{u
                       ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').left u₀'))) ≫
                   ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').left.fromSpecStalk u₀' ≫
                     ((D.𝒳.val.val.p ⋙ Over.post D.B.inclusion).obj x').hom) ∧
-        flatObject D.B D.S D.hS D.𝒳.val xR.obj.1 ∧
+        flatObject D.B D.S D.hS D.𝒳.val xR.obj.obj ∧
         (∃ (x : D.𝒳.val.val.obj) (_ : smoothObject.{u, w} D.B D.S D.hS D.𝒳 x)
-          (r : xR.obj.1 ⟶ x), Flat (D.B.inclusion.map (D.𝒳.val.val.p.map r).left)) ∧
+          (r : xR.obj.obj ⟶ x), Flat (D.B.inclusion.map (D.𝒳.val.val.p.map r).left)) ∧
         Deformation.Artin.FormalObject.IsVersal D.B D.S D.hS D.𝒳.val.val.p D.𝒳.val.property
           ξ Λ iΛ hΛ ∧
         ∃ (_ : Algebra (ResidueField ξ.base.R) l)
@@ -558,7 +558,7 @@ theorem exists_chartPoint_closedFibre_completedLocalRing (D : VersalSituation.{u
     exact mapsTo_finiteTypePoints a hcl
   have hC : D.B.Contains (Spec (.of (AlgebraicGeometry.Scheme.completedLocalRing U.left u₀'))) := by
     have : IsNoetherian (D.𝒳.val.val.p.obj x').left.obj := ‹IsNoetherian U.left›
-    exact D.B.contains_spec_completedLocalRing (D.𝒳.val.val.p.obj x').left.2 u₀'
+    exact D.B.contains_spec_completedLocalRing (D.𝒳.val.val.p.obj x').left.property u₀'
   have H : Set.range (U.left.fromSpecResidueField u₀' ≫ U.hom).base ⊆ Set.range iΛ.base := by
     rintro _ ⟨z, rfl⟩
     have h₂ := schemeMap_comp_hom q hxₗ (rfl : q.obj x' = U) τ
@@ -614,9 +614,9 @@ theorem exists_chartPoint_closedFibre_and_restriction (D : VersalSituation.{u, w
           D.𝒳.val.property).obj xR)
         (_alg : Algebra Λ ξ.base.R)
         (hΛ : Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.R)) ≫ iΛ = ξ.base.toS),
-        flatObject D.B D.S D.hS D.𝒳.val xR.obj.1 ∧
+        flatObject D.B D.S D.hS D.𝒳.val xR.obj.obj ∧
         (∃ (x : D.𝒳.val.val.obj) (_ : smoothObject.{u, w} D.B D.S D.hS D.𝒳 x)
-          (r : xR.obj.1 ⟶ x), Flat (D.B.inclusion.map (D.𝒳.val.val.p.map r).left)) ∧
+          (r : xR.obj.obj ⟶ x), Flat (D.B.inclusion.map (D.𝒳.val.val.p.map r).left)) ∧
         Deformation.Artin.FormalObject.IsVersal D.B D.S D.hS D.𝒳.val.val.p D.𝒳.val.property
           ξ Λ iΛ hΛ ∧
         ∃ (_ : Algebra (ResidueField ξ.base.R) l)
@@ -664,7 +664,7 @@ theorem exists_chartPoint_closedFibre (D : VersalSituation.{u, w})
           D.𝒳.val.property).obj xR)
         (_alg : Algebra Λ ξ.base.R)
         (hΛ : Spec.map (CommRingCat.ofHom (algebraMap Λ ξ.base.R)) ≫ iΛ = ξ.base.toS),
-        flatObject D.B D.S D.hS D.𝒳.val xR.obj.1 ∧
+        flatObject D.B D.S D.hS D.𝒳.val xR.obj.obj ∧
         Deformation.Artin.FormalObject.IsVersal D.B D.S D.hS D.𝒳.val.val.p D.𝒳.val.property
           ξ Λ iΛ hΛ ∧
         ∃ (_ : Algebra (ResidueField ξ.base.R) l)

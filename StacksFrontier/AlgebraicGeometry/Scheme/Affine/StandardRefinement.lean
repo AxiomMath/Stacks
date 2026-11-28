@@ -52,16 +52,16 @@ theorem exists_isStandardOpenCover_basicOpen_eq_of_iSup_eq_top
         ∀ j, X.basicOpen (f j) = X.basicOpen (g j) := by
   classical
   have hlocal : ∀ x : V, ∃ (i : ι) (f : Γ(X, V)) (g : Γ(X, U i)),
-      X.basicOpen f = X.basicOpen g ∧ x.1 ∈ X.basicOpen f := by
+      X.basicOpen f = X.basicOpen g ∧ x.val ∈ X.basicOpen f := by
     intro x
-    obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hUcover.ge (Set.mem_univ x.1))
+    obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hUcover.ge (Set.mem_univ x.val))
     obtain ⟨f, g, hfg, hx⟩ :=
-      exists_basicOpen_le_affine_inter hV (hU i) x.1 ⟨x.2, hi⟩
+      exists_basicOpen_le_affine_inter hV (hU i) x.val ⟨x.property, hi⟩
     exact ⟨i, f, g, hfg, hfg ▸ hx⟩
   choose i₀ f₀ g₀ hfg₀ hx₀ using hlocal
   obtain ⟨t, ht⟩ := hV.isCompact.elim_finite_subcover
     (fun x : V => (X.basicOpen (f₀ x) : Set X))
-    (fun x => (X.basicOpen (f₀ x)).2)
+    (fun x => (X.basicOpen (f₀ x)).is_open')
     fun x hx => Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hx₀ ⟨x, hx⟩⟩
   let e : t ≃ Fin (Fintype.card t) := Fintype.equivFin t
   let f : Fin (Fintype.card t) → Γ(X, V) := fun j => f₀ (e.symm j)

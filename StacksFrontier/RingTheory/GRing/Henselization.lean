@@ -729,7 +729,7 @@ private lemma isGRing_henselizations_sameUniverse
     convert hr using 1
     exact RingHom.ext fun r => (he r).symm
   have hflocal : IsLocalHom f := by
-    apply ((IsLocalRing.local_hom_TFAE f).out 3 1).mp
+    apply ((IsLocalRing.local_hom_tfae f).out 3 1).mp
     rw [AdicCompletion.maximalIdeal_eq_map, Ideal.map_map]
     have hcomp : f.comp (algebraMap R C) =
         (algebraMap Rsh Csh).comp (algebraMap R Rsh) := RingHom.ext hf

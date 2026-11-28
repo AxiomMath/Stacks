@@ -39,17 +39,19 @@ components of the base-change comparisons, rather than as
 object inside a morphism forces the inverse-image functors to be unfolded.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance 10000]
+  AlgebraicGeometry.Space.hasKernel_modules_CoherentCompletionExistence
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
-attribute [local instance 5000] SheafOfModules.instAbelian
 attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 attribute [-instance] CategoryTheory.IsGrothendieckAbelian.hasExt
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -108,7 +110,7 @@ instance (T : SchemesOver D.Y) (K : Subobject (D.baseChangeModule T)) : Epi (D.q
 
 /-- The inclusion `K ⟶ F_T`, with `F_T` spelled as the inverse image of `F`. -/
 def kArrow {T : SchemesOver D.Y} (K : Subobject (D.baseChangeModule T)) :
-    (K : Modules.{u, u} B S hS (D.space T).1 (D.space T).2) ⟶
+    (K : Modules.{u, u} B S hS (D.space T).obj (D.space T).property) ⟶
       (modulePullback B S hS (D.sourceProjection T)).obj D.F :=
   K.arrow
 
@@ -205,7 +207,7 @@ variable (D : QuotSituation B S hS)
   (ι : ∀ T : BigFppfOver B S hS, (schemeSpaceFunctor B S hS).obj T ⟶ D.Y)
   [hY : ∀ T : BigFppfOver B S hS, Subsingleton ((schemeSpaceFunctor B S hS).obj T ⟶ D.Y)]
   {k : Type u} [Field k] (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  (hF : IsFlatOver B S hS D.X.2 D.f.hom D.F)
+  (hF : IsFlatOver B S hS D.X.property D.f.hom D.F)
 
 /-! ### The extension `r_*F_{k[V]}` -/
 

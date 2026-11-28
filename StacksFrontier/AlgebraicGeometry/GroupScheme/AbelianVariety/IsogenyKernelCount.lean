@@ -64,7 +64,7 @@ theorem comp_endPolyEval_of_comp_eq_one (α : G ⟶ G) [IsMonHom α] {Y : C} (x 
     have h1 : (1 : G ⟶ G) ≫ endPolyEval α (Polynomial.C c * Polynomial.X ^ n) = 1 := by
       rw [endPolyEval, ← postcompHom_apply]
       exact congrArg Additive.toMul (map_zero (Polynomial.aeval (postcompOf α)
-        (Polynomial.C c * Polynomial.X ^ n)).1)
+        (Polynomial.C c * Polynomial.X ^ n)).val)
     rw [← MonObj.comp_one (1 : Y ⟶ G), Category.assoc, h1]
 
 /-- The product of two homomorphisms into a commutative group object is a homomorphism. -/
@@ -231,8 +231,8 @@ theorem etale_left_of_comp_tangent_eq_zpow [IsAlgClosed k] : Etale β.left := by
     (show {y : A.left | AlgebraicGeometry.EtaleAt β.left y}ᶜ.Nonempty from ⟨x, hx⟩)
     hopen.isClosed_compl.isLocallyClosed
   let point : 𝟙_ (Over (Spec (.of k))) ⟶ A := Over.homMk
-    ((pointEquivClosedPoint A.hom).symm ⟨y, hyclosed⟩).1
-    ((pointEquivClosedPoint A.hom).symm ⟨y, hyclosed⟩).2
+    ((pointEquivClosedPoint A.hom).symm ⟨y, hyclosed⟩).val
+    ((pointEquivClosedPoint A.hom).symm ⟨y, hyclosed⟩).property
   have hpoint : point.left (IsLocalRing.closedPoint k) = y :=
     congrArg Subtype.val ((pointEquivClosedPoint A.hom).apply_symm_apply ⟨y, hyclosed⟩)
   have hidentity := etaleAt_unit_of_comp_tangent_eq_zpow k A β d hd hβ

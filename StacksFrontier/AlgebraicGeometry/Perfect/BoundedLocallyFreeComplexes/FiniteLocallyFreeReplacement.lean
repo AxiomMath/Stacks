@@ -732,19 +732,19 @@ private lemma exists_reindexed_cover_uniform_interval
     Opens.mem_iSup.mp (show x ∈ iSup U from by rw [hU]; trivial)
   choose ix hix using hpt
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover (fun x : T => (U (ix x) : Set T))
-    (fun x => (U (ix x)).2) (fun x _ => Set.mem_iUnion.mpr ⟨x, hix x⟩)
+    (fun x => (U (ix x)).is_open') (fun x _ => Set.mem_iUnion.mpr ⟨x, hix x⟩)
   refine ⟨-(s.sup fun y => (a (ix y)).natAbs : ℕ), (s.sup fun y => (b (ix y)).natAbs : ℕ),
-    {y : T // y ∈ s}, fun y => ix y.1, ?_, fun y => ?_⟩
+    {y : T // y ∈ s}, fun y => ix y.val, ?_, fun y => ?_⟩
   · refine le_antisymm le_top fun x _ => Opens.mem_iSup.mpr ?_
     have hx := hs (Set.mem_univ x)
     simp only [Set.mem_iUnion, exists_prop] at hx
     obtain ⟨y, hy, hxy⟩ := hx
     exact ⟨⟨y, hy⟩, hxy⟩
   · dsimp only
-    have h₁ : ((a (ix y.1)).natAbs : ℤ) ≤ ((s.sup fun z => (a (ix z)).natAbs : ℕ) : ℤ) :=
-      Int.ofNat_le.mpr (Finset.le_sup (f := fun z => (a (ix z)).natAbs) y.2)
-    have h₂ : ((b (ix y.1)).natAbs : ℤ) ≤ ((s.sup fun z => (b (ix z)).natAbs : ℕ) : ℤ) :=
-      Int.ofNat_le.mpr (Finset.le_sup (f := fun z => (b (ix z)).natAbs) y.2)
+    have h₁ : ((a (ix y.val)).natAbs : ℤ) ≤ ((s.sup fun z => (a (ix z)).natAbs : ℕ) : ℤ) :=
+      Int.ofNat_le.mpr (Finset.le_sup (f := fun z => (a (ix z)).natAbs) y.property)
+    have h₂ : ((b (ix y.val)).natAbs : ℤ) ≤ ((s.sup fun z => (b (ix z)).natAbs : ℕ) : ℤ) :=
+      Int.ofNat_le.mpr (Finset.le_sup (f := fun z => (b (ix z)).natAbs) y.property)
     omega
 
 /-- **A perfect object of `D(O_X)` on a quasi-compact ringed space has Tor amplitude in a single
@@ -882,7 +882,7 @@ private lemma isQuasicoherent_of_isFiniteLocallyFree (X : Scheme.{u}) (M : X.Mod
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.mk.{u, u, u}
       hM.exists_isFiniteLocallyFreeData
   have hfpM : M.IsFinitePresentation := Stacks.FiniteLocallyFree.isFinitePresentation M
-  obtain ⟨σ, -⟩ := hfpM.1
+  obtain ⟨σ, -⟩ := hfpM.exists_quasicoherentData
   exact σ.isQuasicoherent
 
 /-- **The resolution property applied to the cycles.** A finite locally free module maps to the

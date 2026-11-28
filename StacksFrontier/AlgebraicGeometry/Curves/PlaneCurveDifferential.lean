@@ -410,7 +410,7 @@ private theorem D_coordinate_ne_zero :
       φ (MvPolynomial.pderiv 1 C.equation) := by
     change dA (φ (MvPolynomial.X (0 : Fin 2))) = _
     rw [hdA_apply]
-    simp only [Fin.isValue, Derivation.coe_sub, Derivation.coe_smul, Pi.sub_apply,
+    simp only [Fin.isValue, FunLike.coe_sub, FunLike.coe_smul, Pi.sub_apply,
       Pi.smul_apply, smul_eq_mul, MvPolynomial.pderiv_X_of_ne (by decide : (0 : Fin 2) ≠ 1),
       mul_zero, sub_zero, map_mul, dP]
     rw [MvPolynomial.pderiv_X_self, map_one, mul_one]
@@ -418,7 +418,7 @@ private theorem D_coordinate_ne_zero :
       -φ (MvPolynomial.pderiv 0 C.equation) := by
     change dA (φ (MvPolynomial.X (1 : Fin 2))) = _
     rw [hdA_apply]
-    simp only [Fin.isValue, Derivation.coe_sub, Derivation.coe_smul, Pi.sub_apply,
+    simp only [Fin.isValue, FunLike.coe_sub, FunLike.coe_smul, Pi.sub_apply,
       Pi.smul_apply, MvPolynomial.pderiv_X_of_ne (by decide : (1 : Fin 2) ≠ 0), smul_eq_mul,
       mul_zero, zero_sub, map_neg, map_mul, dP]
     rw [MvPolynomial.pderiv_X_self, map_one, mul_one]

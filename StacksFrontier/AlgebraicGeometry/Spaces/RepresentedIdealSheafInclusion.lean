@@ -268,6 +268,9 @@ comparison.  Between isomorphisms the equality is discharged by `subst` and two 
 * [Stacks Project, Tag 06CC](https://stacks.math.columbia.edu/tag/06CC)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_representedAssociatedModule
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_representedAssociatedModule
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

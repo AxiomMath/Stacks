@@ -3,13 +3,12 @@ module
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic
 public import Mathlib.CategoryTheory.EffectiveEpi.Comp
 public import Mathlib.CategoryTheory.ExtremalEpi
+public import Mathlib.CategoryTheory.Subobject.Limits
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.SetTheory.Cardinal.Order
 
 @[expose] public section
-
-set_option backward.isDefEq.respectTransparency false
 
 /-!
 # Small subobjects mapping onto a quotient
@@ -245,7 +244,7 @@ theorem exists_subset_injective_epi [LocallySmall.{w'} C] [WellPowered.{w'} C]
       ∀ [HasCoproduct (fun (_ : S) => U)], Epi (subCoproductιMap U S ≫ g) := by
   set φ : ι → Subobject N := fun i => imageSubobject (Sigma.ι (fun (_ : ι) => U) i ≫ g) with hφ
   set T : Set (Subobject N) := Set.range φ
-  have hpre : ∀ t : T, ∃ i : ι, φ i = t.val := fun t => t.2
+  have hpre : ∀ t : T, ∃ i : ι, φ i = t.val := fun t => t.property
   choose j hj using hpre
   set S : Set ι := Set.range j
   have hsup_top : (⨆ i, φ i) = ⊤ := by

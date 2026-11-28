@@ -309,7 +309,7 @@ theorem predeformationFunctorOfCompEqCompMap_full [Φ.Faithful] :
     rw [← m''.arrow_base]
     simp
   obtain ⟨α, hα, hγ⟩ := hfull m''.arrow γ
-    (key.trans (by simp [γ, Over.eqToHom_left]; try rfl))
+    (key.trans (by simp [γ, Over.eqToHom_left]; rfl))
   let m : DeformationMorphism iS qX x₀ hx₀ e₁ e₂ :=
     { ringHom := m''.ringHom
       arrow := α
@@ -317,7 +317,7 @@ theorem predeformationFunctorOfCompEqCompMap_full [Φ.Faithful] :
       arrow_base := by
         rw [hγ]
         simp [γ, Over.eqToHom_left]
-        try rfl }
+        rfl }
   exact ⟨m, DeformationMorphism.ext_of_components _ _ _ _ rfl hα⟩
 
 include hfull hobj in

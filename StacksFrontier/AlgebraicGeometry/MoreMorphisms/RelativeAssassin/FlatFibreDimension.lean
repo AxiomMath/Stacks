@@ -132,7 +132,7 @@ private theorem affine_closed_fiber_point_dimension_eq_generic_fiber
   let eta : PrimeSpectrum A := ⊥
   have heta : genericPoint (Spec (.of A)) = eta := by
     simpa [eta] using genericPoint_eq_bot_of_affine (.of A)
-  have : eta.asIdeal.IsPrime := eta.2
+  have : eta.asIdeal.IsPrime := eta.isPrime
   calc
     topologicalKrullDimAt (f.fiber (f b)) (f.asFiber b) =
         ringKrullDim ((⊥ : Ideal A).Fiber B) :=
@@ -268,9 +268,9 @@ private lemma genericPoint_fiber_generic
 private lemma fiberι_fiberHomeoOfEq {X S : Scheme.{u}} (f : X ⟶ S) (s t : S) (h : s = t)
     (ξ : f.fiber s) : f.fiberι t (fiberHomeoOfEq f s t h ξ) = f.fiberι s ξ :=
   calc
-    f.fiberι t (fiberHomeoOfEq f s t h ξ) = (f.fiberHomeo t (fiberHomeoOfEq f s t h ξ)).1 :=
+    f.fiberι t (fiberHomeoOfEq f s t h ξ) = (f.fiberHomeo t (fiberHomeoOfEq f s t h ξ)).val :=
       (f.fiberHomeo_apply _ _).symm
-    _ = (f.fiberHomeo s ξ).1 := by simp [fiberHomeoOfEq, Homeomorph.setCongr]
+    _ = (f.fiberHomeo s ξ).val := by simp [fiberHomeoOfEq, Homeomorph.setCongr]
     _ = f.fiberι s ξ := f.fiberHomeo_apply _ _
 
 /-- A point of a fibre is carried to the corresponding point of the fibre through its image. -/
@@ -494,7 +494,7 @@ private lemma localFibreDim_eq_of_closedImmersion_over_affine
     (D : Set (qQ.fiber s)) (hD : D ∈ irreducibleComponents (qQ.fiber s))
     (hζD : IsGenericPoint ζ D) :
     topologicalKrullDimAt (qP.fiber s) ξ = topologicalKrullDimAt (qQ.fiber s) ζ := by
-  have : s.asIdeal.IsPrime := s.2
+  have : s.asIdeal.IsPrime := s.isPrime
   let k := (Spec (.of A)).fromSpecResidueField s
   let nF : qP.fiber s ⟶ qQ.fiber s :=
     Limits.pullback.map qP k qQ k n (𝟙 _) (𝟙 _) (by simpa using hn.symm) (by simp)

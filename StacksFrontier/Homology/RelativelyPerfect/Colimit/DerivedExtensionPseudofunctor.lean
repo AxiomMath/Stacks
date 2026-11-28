@@ -59,8 +59,6 @@ variable
           (extensionOfScalarsComplexComp.{max uR uA, uM} f g).inv.app P)
 
 
--- elaborating the composite natural transformations of derived functors below
-set_option backward.isDefEq.respectTransparency false in
 include hcomp in
 private def isColimit_stage_derivedHomFunctor
     {R₀ : Type uR} [CommRing R₀]
@@ -180,7 +178,6 @@ private theorem derivedExtensionScalarsComp_id_left
   rw [Category.assoc, hleft]
   exact (Category.comp_id _).trans (Category.id_comp _).symm
 
-set_option backward.isDefEq.respectTransparency false in
 include hcomp in
 private def derivedExtensionScalarsPseudofunctor :
     LocallyDiscrete CommRingCat.{u} ⥤ᵖ Cat.{max u v + 1, max u v + 1} :=
@@ -230,7 +227,6 @@ private def derivedExtensionScalarsPseudofunctor :
         Category.comp_id]
       exact hh.symm)
 
-set_option backward.isDefEq.respectTransparency false in
 include hcomp in
 private lemma derivedDiagram_mapId_inv
     {Index : Type uI} [Category.{uJ} Index] (diagram : Index ⥤ CommRingCat.{u})
@@ -322,8 +318,6 @@ private lemma flat_extendScalars_of_isPushout {R : Type uR} {A : Type uA} {S : T
     (e'.trans (Algebra.IsPushout.cancelBaseChange R S A B M))
 
 
--- elaborating the composite natural transformations of derived functors below
-set_option backward.isDefEq.respectTransparency false in
 private theorem isRelativelyPerfect_derivedExtensionScalars_of_isPushout
     {R S : Type uR} {A B : Type uA}
     [CommRing R] [CommRing A] [CommRing S] [CommRing B]
@@ -477,14 +471,14 @@ private lemma pullbackFiberProj_eq_compIso_inv
     {U V W : C} (x : p.Fiber U) (f : V ⟶ U) (g : W ⟶ V) :
     Functor.pullbackFiberProj x f g =
       Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f g).inv ≫
-        IsPreFibered.pullbackMap (Functor.pullbackFiber p x f).2 g := by
+        IsPreFibered.pullbackMap (Functor.pullbackFiber p x f).property g := by
   symm
   have hh : p.IsHomLift (𝟙 W ≫ g)
       (Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f g).inv ≫
-        IsPreFibered.pullbackMap (Functor.pullbackFiber p x f).2 g) := inferInstance
+        IsPreFibered.pullbackMap (Functor.pullbackFiber p x f).property g) := inferInstance
   have : p.IsHomLift g
       (Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso x f g).inv ≫
-        IsPreFibered.pullbackMap (Functor.pullbackFiber p x f).2 g) := by simpa using hh
+        IsPreFibered.pullbackMap (Functor.pullbackFiber p x f).property g) := by simpa using hh
   apply Functor.pullbackFiberProj_uniq x f g
   rw [Category.assoc, Functor.pullbackFiberCompIso_inv_fac]
 
@@ -499,7 +493,7 @@ private def splitFiberEvaluationRestrictIso {V W : C} (g : W ⟶ V) :
       (Functor.pullbackFiberCompIso o.obj o.hom g).hom ≫
         Functor.SplitFiber.restrictHom g (Functor.SplitFiber.toFiberHom α)
     apply Functor.fiber_hom_ext_of_cartesian (g ≫ o'.hom)
-      (IsPreFibered.pullbackMap o'.obj.2 (g ≫ o'.hom)) inferInstance
+      (IsPreFibered.pullbackMap o'.obj.property (g ≫ o'.hom)) inferInstance
     simp only [Functor.map_comp, Category.assoc, Functor.pullbackFiberCompIso_hom_fac,
       Functor.SplitFiber.restrictHom_fac]
     rw [pullbackFiberProj_eq_compIso_inv]
@@ -545,14 +539,15 @@ private def coGrothendieckPullbackObjIso {V W : I} (f : W ⟶ V) (X : F.obj ⟨o
         ((F.map f.op.toLoc).toFunctor.obj X) := by
   letI := CoGrothendieck.isStronglyCartesian_homCartesianLift X f
   exact Functor.fiberIsoOfCartesian f
-    (IsPreFibered.pullbackMap ((Fiber.inducedFunctor (CoGrothendieck.comp_const F V)).obj X).2 f)
+    (IsPreFibered.pullbackMap
+        ((Fiber.inducedFunctor (CoGrothendieck.comp_const F V)).obj X).property f)
     (CoGrothendieck.cartesianLift X f) inferInstance inferInstance
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma coGrothendieckPullbackObjIso_fac {V W : I} (f : W ⟶ V) (X : F.obj ⟨op V⟩) :
     Fiber.fiberInclusion.map (coGrothendieckPullbackObjIso F f X).hom ≫
         CoGrothendieck.cartesianLift X f =
-      IsPreFibered.pullbackMap ((Fiber.inducedFunctor (CoGrothendieck.comp_const F V)).obj X).2 f :=
+      IsPreFibered.pullbackMap ((Fiber.inducedFunctor (CoGrothendieck.comp_const F V)).obj
+          X).property f :=
   Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 set_option backward.isDefEq.respectTransparency false in
@@ -587,7 +582,6 @@ open CategoryTheory CategoryTheory.Functor CategoryTheory.Pseudofunctor Opposite
 open scoped CategoryTheory.Bicategory
 universe vI u v
 variable {I : Type uI} [Category.{vI} I]
-set_option backward.isDefEq.respectTransparency false in
 private def splitPseudofunctorMapIso (F : LocallyDiscrete I ⥤ᵖ Cat.{v, u})
     {i j : I} (f : i ⟶ j) :
     (splitPseudofunctorEquivalence F i).functor ⋙ (F.map f.toLoc).toFunctor ≅
@@ -618,7 +612,6 @@ open CategoryTheory CategoryTheory.Functor
 open scoped CategoryTheory.Bicategory
 universe vI u v w
 variable {I : Type uI} [Category.{vI} I]
-set_option backward.isDefEq.respectTransparency false in
 private def smallSplitPseudofunctorMapIso (F : LocallyDiscrete I ⥤ᵖ Cat.{v, u})
     {i j : I} (f : i ⟶ j) :
     (AsSmall.equiv.{max vI v, max uI u vI, w} (C := (splitPseudofunctor F).obj i)).symm.functor ⋙

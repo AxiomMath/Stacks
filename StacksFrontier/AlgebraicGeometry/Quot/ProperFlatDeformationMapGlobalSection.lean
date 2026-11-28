@@ -40,9 +40,6 @@ variable {C : Type*} [Category C] {J : GrothendieckTopology C}
   {A O : Sheaf J CommRingCat.{u}} {a : A ⟶ O}
   {M : SheafOfModules.{u} ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O)}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- Lean v4.35.0: `HasLimitsOfShape (Discrete J) (Cᵒᵖ ⥤ Type u)` (for `⊤_ Sheaf J (Type u)`)
--- exceeds the default typeclass budget.
 /-- **Global sections of the kernel are determined by their inclusions at `1`**, sectionwise. -/
 theorem hom_ext_of_incl (P : AlgebraExtension a M)
     {w w' : SheafOfModules.unit ((sheafCompose J (forget₂ CommRingCat.{u} RingCat.{u})).obj O) ⟶ M}
@@ -54,9 +51,6 @@ theorem hom_ext_of_incl (P : AlgebraExtension a M)
     w = w' :=
   hom_ext_ringOneHom (hom_ext_sections fun U p => P.incl_injective (h U p))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- Lean v4.35.0: `HasLimitsOfShape (Discrete J) (Cᵒᵖ ⥤ Type u)` (for `⊤_ Sheaf J (Type u)`)
--- exceeds the default typeclass budget.
 omit [J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [J.HasSheafCompose (forget RingCat.{u})] [J.HasSheafCompose (forget AddCommGrpCat.{u})] in
 /-- A global section of the underlying sheaf of sets of a sheaf of commutative rings, followed by
@@ -70,9 +64,6 @@ theorem sectionsFunctor_map_comp_sheafCompose_forget_map
       g.hom.app U ((sectionsFunctor J U).map σ p) :=
   rfl
 
-set_option synthInstance.maxHeartbeats 400000 in
--- Lean v4.35.0: `HasLimitsOfShape (Discrete J) (Cᵒᵖ ⥤ Type u)` (for `⊤_ Sheaf J (Type u)`)
--- exceeds the default typeclass budget.
 omit [J.HasSheafCompose (forget RingCat.{u})] [J.HasSheafCompose (forget AddCommGrpCat.{u})] in
 /-- The induced map of ideals on a section included as the value of a global section of the
 middle term: if `P.incl m` is the value at `p` of a global section `z` of the underlying sheaf of
@@ -100,8 +91,6 @@ open Deformation.Artin
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits on the small étale site times out at the default budget
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_ProperFlatDeformationMapGlobalSection
@@ -109,8 +98,6 @@ local instance (priority := high) hasLimitsOfShape_discrete_ProperFlatDeformatio
     HasLimitsOfShape (Discrete J) ((smallEtaleRingedTopos B S hS Z).Cᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits on the small étale site times out at the default budget
 /-- The terminal sheaf of sets on the small étale site (instance search times out without this
 shortcut). -/
 local instance (priority := high)
@@ -118,13 +105,11 @@ local instance (priority := high)
     (Z : AlgebraicSpaces B S hS) :
     HasLimitsOfShape (Discrete PEmpty.{1}) (smallEtaleRingedTopos B S hS Z).Topos :=
   haveI : HasLimitsOfShape (Discrete PEmpty.{1})
-      ((SmallEtale B S hS Z.1)ᵒᵖ ⥤ Type u) :=
+      ((SmallEtale B S hS Z.obj)ᵒᵖ ⥤ Type u) :=
     functorCategoryHasLimitsOfShape
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape
-    (sheafToPresheaf (SmallEtale.topology B S hS Z.1) (Type u))
+    (sheafToPresheaf (SmallEtale.topology B S hS Z.obj) (Type u))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits on the small étale site times out at the default budget
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discreteF_ProperFlatDeformationMapGlobalSection
@@ -132,8 +117,6 @@ local instance (priority := high) hasLimitsOfShape_discreteF_ProperFlatDeformati
     HasLimitsOfShape (Discrete J) ((SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits on the small étale site times out at the default budget
 /-- Discrete limits indexed by `Type` of presheaves of sets on the small étale site (instance
 search times out without this shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete₀_ProperFlatDeformationMapGlobalSection
@@ -141,8 +124,6 @@ local instance (priority := high) hasLimitsOfShape_discrete₀_ProperFlatDeforma
     HasLimitsOfShape (Discrete J) ((SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits on the small étale site times out at the default budget
 /-- Discrete limits of sheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasDiscreteLimits_topos_ProperFlatDeformationMapGlobalSection
@@ -189,8 +170,8 @@ local instance (x : DeformationObject iΛ (cartesianProperFlatProjection B S hS 
     Over.post B.inclusion) y₀ hy₀) (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥) :
     (smallEtalePostcomp B S hS (deformationThickeningIso B S hS x hsq).hom
     (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))).IsContinuous
-    (SmallEtale.topology B S hS y₀.obj.obj.left.1)
-    (SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).1) :=
+    (SmallEtale.topology B S hS y₀.obj.obj.left.obj)
+    (SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).obj) :=
   smallEtalePostcomp_isContinuous B S hS _ _
 
 /-- Postcomposition with the isomorphism `deformationThickeningIso` is cocontinuous for the small
@@ -199,8 +180,8 @@ local instance (x : DeformationObject iΛ (cartesianProperFlatProjection B S hS 
     Over.post B.inclusion) y₀ hy₀) (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥) :
     (smallEtalePostcomp B S hS (deformationThickeningIso B S hS x hsq).hom
     (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))).IsCocontinuous
-    (SmallEtale.topology B S hS y₀.obj.obj.left.1)
-    (SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).1) :=
+    (SmallEtale.topology B S hS y₀.obj.obj.left.obj)
+    (SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).obj) :=
   smallEtalePostcomp_isCocontinuous B S hS _ _
 
 /-- **The global section of the middle term of a deformation given by a function of its base**:
@@ -241,10 +222,10 @@ theorem deformationFunctionSection_eq
             (moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
               (unitModuleMul B S hS (deformationSpace B S hS x)
                 (globalFunctionsOfMap (deformationStructureMap B S hS x) a)) :
-            ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B S hS (deformationSpace B S hS x).1)
+            ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B S hS (deformationSpace B S hS x).obj)
               (forget CommRingCat.{u})).obj
                 (smallEtaleRingedTopos B S hS (deformationSpace B S hS x)).O) ≫
-        (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.1) (forget CommRingCat.{u})).map
+        (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (forget CommRingCat.{u})).map
           (etaleRestrictionRingComparison B S hS (deformationThickeningIso B S hS x hsq).hom
             (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))
             (subspaceInclusion B S hS (deformationSpace B S hS x)
@@ -269,10 +250,10 @@ abbrev deformationFunctionSectionE
         (moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
           (unitModuleMul B S hS (deformationSpace B S hS x)
             (globalFunctionsOfMap (deformationStructureMap B S hS x) a)) :
-        ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B S hS (deformationSpace B S hS x).1)
+        ⊤_ _ ⟶ (sheafCompose (SmallEtale.topology B S hS (deformationSpace B S hS x).obj)
           (forget CommRingCat.{u})).obj
             (smallEtaleRingedTopos B S hS (deformationSpace B S hS x)).O) ≫
-    (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.1) (forget CommRingCat.{u})).map
+    (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (forget CommRingCat.{u})).map
       (etaleRestrictionRingComparison B S hS (deformationThickeningIso B S hS x hsq).hom
         (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))
         (subspaceInclusion B S hS (deformationSpace B S hS x)
@@ -285,7 +266,7 @@ morphism `φ : x ⟶ x'` of deformations over `ρ : A ⟶ A'` and `a ∈ Γ(Spec
 theorem deformationFunctionSection_comp_forget_map_deformationMiddleMap
     (a : baseRing B S hS ((cartesianProperFlatProjection B S hS).obj x.point)) :
     deformationFunctionSection B S hS x hsq a ≫
-        (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.1) (forget CommRingCat.{u})).map
+        (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (forget CommRingCat.{u})).map
           (deformationMiddleMap B S hS φ hsq hsq') =
       deformationFunctionSection B S hS x' hsq'
         ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
@@ -315,18 +296,18 @@ theorem deformationFunctionSection_comp_forget_map_deformationMiddleMap
         globalFunctionsOfMap f a)
       (deformationMorphismSpaceMap_comp_structureMap B S hS φ)).trans
       (globalFunctionsOfMap_comp B S hS _ _ a)
-  refine (congrArg (· ≫ (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.1)
+  refine (congrArg (· ≫ (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.obj)
     (forget CommRingCat.{u})).map (deformationMiddleMap B S hS φ hsq hsq'))
     (deformationFunctionSection_eq B S hS x hsq a)).trans ?_
   refine (Category.assoc _ _ _).trans ?_
-  refine (congrArg (_ ≫ ·) ((sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.1)
+  refine (congrArg (_ ≫ ·) ((sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.obj)
     (forget CommRingCat.{u})).map_comp _ _).symm).trans ?_
   refine hI.trans ?_
   refine Eq.trans ?_ (deformationFunctionSection_eq B S hS x' hsq' _).symm
   refine congrArg (fun t => (smallEtaleRingedToposHom B S hS ((deformationThickeningIso B S hS x'
       hsq').hom ≫ subspaceInclusion B S hS (deformationSpace B S hS x')
         (deformationThickening B S hS x' hsq'))).toToposHom.inverseImage.globalSectionMap t ≫
-      (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.1) (forget CommRingCat.{u})).map
+      (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (forget CommRingCat.{u})).map
         (etaleRestrictionRingComparison B S hS (deformationThickeningIso B S hS x' hsq').hom
           (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x' hsq'))
           (subspaceInclusion B S hS (deformationSpace B S hS x')
@@ -340,12 +321,12 @@ read through `(e ≫ i)⁻¹𝒪_{X'} ≅ (i⁻¹𝒪_{X'})|_{X₀}`. -/
 theorem deformationFunctionSectionE_comp_forget_map_deformationMiddleMap
     (a : baseRing B S hS ((cartesianProperFlatProjection B S hS).obj x.point)) :
     deformationFunctionSectionE B S hS x hsq a ≫
-        (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.1) (forget CommRingCat.{u})).map
+        (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (forget CommRingCat.{u})).map
           (deformationMiddleMap B S hS φ hsq hsq') =
       deformationFunctionSectionE B S hS x' hsq'
         ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map
           ((cartesianProperFlatProjection B S hS).map φ.arrow)).op).hom a) :=
-  ((congrArg (· ≫ (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.1)
+  ((congrArg (· ≫ (sheafCompose (SmallEtale.topology B S hS y₀.obj.obj.left.obj)
       (forget CommRingCat.{u})).map (deformationMiddleMap B S hS φ hsq hsq'))
       (deformationFunctionSection_eq B S hS x hsq a)).symm.trans
     (deformationFunctionSection_comp_forget_map_deformationMiddleMap B S hS φ hsq hsq' a)).trans
@@ -426,7 +407,7 @@ theorem _root_.Deformation.Artin.squareZeroKerOfEqIso_inv_apply_coe
     (hA : A = (artinianSquareZeroExtensionFunctor Λ k).obj V)
     (hsq : RingHom.ker (residueMap A) ^ 2 = ⊥)
     (v : (forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V) :
-    ((show RingHom.ker (residueMap A) from (squareZeroKerOfEqIso Λ A V hA hsq).inv.hom v).1 : A) =
+    ((show RingHom.ker (residueMap A) from (squareZeroKerOfEqIso Λ A V hA hsq).inv.hom v).val : A) =
       (eqToHom hA.symm).hom.toRingHom (TrivSqZeroExt.inr (R := k) (M := V.obj) v) := by
   subst hA
   rfl
@@ -444,16 +425,16 @@ abbrev deformationTangentFunction (v : (forget₂ (FGModuleCat.{u} k) (ModuleCat
     (deformationBaseImmersion_Γ_surjective B S hS x)
     (deformationBaseImmersion_Γ_ker_sq B S hS x (ker_residueMap_sq_of_eq B S hS V x hx))
     (residueMap_surjective' x.algebra) (ker_residueMap_sq_of_eq B S hS V x hx)).inv.hom
-    ((squareZeroKerOfEqIso Λ x.algebra V hx (ker_residueMap_sq_of_eq B S hS V x hx)).inv.hom v)).1
+    ((squareZeroKerOfEqIso Λ x.algebra V hx (ker_residueMap_sq_of_eq B S hS V x hx)).inv.hom v)).val
 
 /-- **The section `1 ⊗ v` of `𝒪_{X₀} ⊗_k V` in the extension of a deformation over `k[V]`**,
 sectionwise: its inclusion into the middle term is the value of the global section given by the
 function `v` of the base (`AlgebraicGeometry.Space.deformationFunctionSection`). -/
 theorem deformationTangentExtension_incl_baseRingTensorSection
     (v : (forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V)
-    (W : (SmallEtale B S hS y₀.obj.obj.left.1)ᵒᵖ)
+    (W : (SmallEtale B S hS y₀.obj.obj.left.obj)ᵒᵖ)
     (p : (sectionsFunctor _ W).obj
-      (⊤_ Sheaf (SmallEtale.topology B S hS y₀.obj.obj.left.1) (Type u))) :
+      (⊤_ Sheaf (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (Type u))) :
     (deformationTangentExtension B S hS V x hx).incl
         ((baseRingTensorSection B S hS y₀.obj.obj.left (baseFieldHom B S hS (hy₀ := hy₀))
           ((forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V) v).val.app W
@@ -550,9 +531,9 @@ theorem Γ_map_map_arrow_deformationTangentFunction (f : V ⟶ V')
 private theorem incl_baseRingTensorSection_eq_sectionE
     (V : FGModuleCat.{u} k) (hx : x.algebra = (artinianSquareZeroExtensionFunctor Λ k).obj V)
     (v : (forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V)
-    (W : (SmallEtale B S hS y₀.obj.obj.left.1)ᵒᵖ)
+    (W : (SmallEtale B S hS y₀.obj.obj.left.obj)ᵒᵖ)
     (p : (sectionsFunctor _ W).obj
-      (⊤_ Sheaf (SmallEtale.topology B S hS y₀.obj.obj.left.1) (Type u))) :
+      (⊤_ Sheaf (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (Type u))) :
     (deformationTangentExtension B S hS V x hx).incl
         ((baseRingTensorSection B S hS y₀.obj.obj.left (baseFieldHom B S hS (hy₀ := hy₀))
           ((forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).obj V) v).val.app W
@@ -579,7 +560,7 @@ theorem deformationTangentKernelMap_eq (f : V ⟶ V')
     (baseFieldHom B S hS (hy₀ := hy₀)) ((forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k)).map f)
     v).symm
   refine Deformation.AlgebraExtension.hom_ext_of_incl
-    (J := SmallEtale.topology B S hS y₀.obj.obj.left.1)
+    (J := SmallEtale.topology B S hS y₀.obj.obj.left.obj)
     (deformationTangentExtension B S hS V' x' hx') fun W p => ?_
   have h1 := SheafOfModules.comp_val_app_apply
     (baseRingTensorSection B S hS y₀.obj.obj.left (baseFieldHom B S hS (hy₀ := hy₀))
@@ -595,7 +576,7 @@ theorem deformationTangentKernelMap_eq (f : V ⟶ V')
     (deformationTangentFunction B S hS V hx v)
   refine (congrArg (deformationTangentExtension B S hS V' x' hx').incl h1).trans ?_
   refine (Deformation.AlgebraExtension.incl_inducedKernelMap_val_app_eq.{u, u + 1, u}
-    (J := SmallEtale.topology B S hS y₀.obj.obj.left.1)
+    (J := SmallEtale.topology B S hS y₀.obj.obj.left.obj)
     (deformationTangentExtension B S hS V x hx) (deformationTangentExtension B S hS V' x' hx')
     (deformationTangentMiddleMap B S hS φ V V' hx hx')
     (deformationTangentMiddleMap_comp_reduction B S hS φ V V' hx hx') _ _ _ p h3 hz).trans ?_

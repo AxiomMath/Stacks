@@ -105,23 +105,23 @@ private theorem coheight_closure_le_height_map_quotientMk {A : Type u} [CommRing
         (Ideal.Quotient.mk (PrimeSpectrum.comap (Ideal.Quotient.mk I) a).asIdeal)).height := by
   set C : Set (Spec (.of (A ⧸ I))) := closure {a}
   set pa := PrimeSpectrum.comap (Ideal.Quotient.mk I) a
-  have hmem : ∀ c : C, pa.asIdeal ≤ (PrimeSpectrum.comap (Ideal.Quotient.mk I) c.1).asIdeal :=
-    fun c => (comap_quotientMk_asIdeal_le_iff I a c.1).mpr
-      ((specializes_iff_asIdeal_le a c.1).mp (specializes_iff_mem_closure.mpr c.2))
+  have hmem : ∀ c : C, pa.asIdeal ≤ (PrimeSpectrum.comap (Ideal.Quotient.mk I) c.val).asIdeal :=
+    fun c => (comap_quotientMk_asIdeal_le_iff I a c.val).mpr
+      ((specializes_iff_asIdeal_le a c.val).mp (specializes_iff_mem_closure.mpr c.property))
   let f : Cᵒᵈ → (PrimeSpectrum.zeroLocus (pa.asIdeal : Set A)) := fun c =>
-    ⟨PrimeSpectrum.comap (Ideal.Quotient.mk I) (OrderDual.ofDual c).1, by
+    ⟨PrimeSpectrum.comap (Ideal.Quotient.mk I) (OrderDual.ofDual c).val, by
       rw [PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe]
       exact hmem (OrderDual.ofDual c)⟩
   have hf : StrictMono f := by
     intro c d hcd
-    have hlt : (OrderDual.ofDual d).1 < (OrderDual.ofDual c).1 := hcd
+    have hlt : (OrderDual.ofDual d).val < (OrderDual.ofDual c).val := hcd
     rw [lt_iff_le_not_ge] at hlt
-    have h2 : ¬ (OrderDual.ofDual d).1 ⤳ (OrderDual.ofDual c).1 := fun h =>
+    have h2 : ¬ (OrderDual.ofDual d).val ⤳ (OrderDual.ofDual c).val := fun h =>
       hlt.2 (AlgebraicGeometry.Scheme.le_iff_specializes.mpr h)
     have hle := (comap_quotientMk_asIdeal_le_iff I _ _).mpr
       ((specializes_iff_asIdeal_le _ _).mp (Scheme.le_iff_specializes.mp hlt.1))
-    have hnle : ¬ (PrimeSpectrum.comap (Ideal.Quotient.mk I) (OrderDual.ofDual d).1).asIdeal ≤
-        (PrimeSpectrum.comap (Ideal.Quotient.mk I) (OrderDual.ofDual c).1).asIdeal := fun h =>
+    have hnle : ¬ (PrimeSpectrum.comap (Ideal.Quotient.mk I) (OrderDual.ofDual d).val).asIdeal ≤
+        (PrimeSpectrum.comap (Ideal.Quotient.mk I) (OrderDual.ofDual c).val).asIdeal := fun h =>
       h2 ((specializes_iff_asIdeal_le _ _).mpr ((comap_quotientMk_asIdeal_le_iff I _ _).mp h))
     exact lt_iff_le_not_ge.mpr ⟨hle, hnle⟩
   rw [Ideal.height_map_quotientMk_eq_orderHeight _ _ (hmem ⟨b, hb⟩), ← Order.height_toDual]

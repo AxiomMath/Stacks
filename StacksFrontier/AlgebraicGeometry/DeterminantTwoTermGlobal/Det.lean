@@ -87,14 +87,15 @@ theorem localDetMap_eq_self_of_idem {A : CommRingCat.{u}} (g : A ⟶ A) (hg : g 
 
 /-- **The system of local determinants on the affine opens of `X`.** -/
 def detSystem : AffineLineSystem X where
-  obj V := localDet K V.2.fromSpec
-  map {V W} h := localDetMap K (X.presheaf.map (homOfLE h).op) V.2.fromSpec W.2.fromSpec
+  obj V := localDet K V.property.fromSpec
+  map {V W} h := localDetMap K (X.presheaf.map
+      (homOfLE h).op) V.property.fromSpec W.property.fromSpec
     (IsAffineOpen.map_fromSpec _ _ _)
   map_id V x := localDetMap_eq_self_of_idem K _ (by rw [presheaf_map_comp])
     (fun a => AffineLineSystem.map_presheaf_id _ a) _ _ x
   map_map {V W W'} h h' x := by
     have hh : Spec.map (X.presheaf.map (homOfLE h).op ≫ X.presheaf.map (homOfLE h').op) ≫
-        V.2.fromSpec = W'.2.fromSpec := by
+        V.property.fromSpec = W'.property.fromSpec := by
       rw [presheaf_map_comp]
       exact IsAffineOpen.map_fromSpec _ _ _
     rw [← localDetMap_comp K _ _ _ _ _ _ _ hh]
@@ -103,7 +104,7 @@ def detSystem : AffineLineSystem X where
 
 /-- The determinant `det(M_V)` is an invertible `Γ(X, V)`-module. -/
 instance (V : X.affineOpens) : Module.Invertible Γ(X, V) ((detSystem K).obj V) :=
-  ((det Γ(X, V)).obj ⟨localComplex K V.2.fromSpec⟩).of.property
+  ((det Γ(X, V)).obj ⟨localComplex K V.property.fromSpec⟩).of.property
 
 /-- The determinant `det(M_V)` is a finite `Γ(X, V)`-module. -/
 instance (V : X.affineOpens) : Module.Finite Γ(X, V) ((detSystem K).obj V) := inferInstance
@@ -124,7 +125,7 @@ instance : (detModule K).IsQuasicoherent :=
 /-- **The determinant on an affine open is the determinant of More on Algebra, Section 0FJI** of
 the local avatar of `K`. -/
 def detSectionsEquiv (V : X.affineOpens) :
-    Γ(detModule K, V) ≃ₗ[Γ(X, V)] localDet K V.2.fromSpec :=
+    Γ(detModule K, V) ≃ₗ[Γ(X, V)] localDet K V.property.fromSpec :=
   (detSystem K).sectionsEquiv V
 
 /-- For affine opens `W ⊆ V`, the identifications `Γ(det(K), V) ≅ det(M_V)` and
@@ -132,7 +133,7 @@ def detSectionsEquiv (V : X.affineOpens) :
 theorem detSectionsEquiv_restrict {V W : X.affineOpens} (h : (W : X.Opens) ≤ V)
     (a : Γ(detModule K, V)) :
     detSectionsEquiv K W ((detModule K).presheaf.map (homOfLE h).op a) =
-      localDetMap K (X.presheaf.map (homOfLE h).op) V.2.fromSpec W.2.fromSpec
+      localDetMap K (X.presheaf.map (homOfLE h).op) V.property.fromSpec W.property.fromSpec
         (IsAffineOpen.map_fromSpec _ _ _) (detSectionsEquiv K V a) :=
   (detSystem K).sectionsEquiv_restrict h a
 
@@ -147,14 +148,14 @@ def IsRankZero : Prop :=
 canonical elements of More on Algebra, Section 0FJI of the local avatars, glued. -/
 def deltaSection (hK : IsRankZero K) : Γ(detModule K, ⊤) :=
   ((detSystem K).sec ⊤).symm
-    ⟨fun V => delta (localComplex K V.1.2.fromSpec) (hK _ _), fun _ _ _ =>
+    ⟨fun V => delta (localComplex K V.val.property.fromSpec) (hK _ _), fun _ _ _ =>
       localDetMap_delta K _ _ _ _ _ _⟩
 
 /-- For `K` of rank zero and `V` an affine open, the restriction of `δ(K)` to `V` corresponds to
 the canonical element `δ(M_V)` under `Γ(det(K), V) ≅ det(M_V)`. -/
 theorem detSectionsEquiv_deltaSection (hK : IsRankZero K) (V : X.affineOpens) :
     detSectionsEquiv K V ((detModule K).presheaf.map (homOfLE le_top).op (deltaSection K hK)) =
-      delta (localComplex K V.2.fromSpec) (hK _ _) :=
+      delta (localComplex K V.property.fromSpec) (hK _ _) :=
   rfl
 
 end AlgebraicGeometry.DeterminantTwoTerm

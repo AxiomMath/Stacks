@@ -187,7 +187,7 @@ private noncomputable def coextGluedUnderlying
     (hφ : coextCompatible α F S φ) : (coextPresheafHom α F).obj (Opposite.op U) :=
   let fam : Presieve.FamilyOfElements (coextPresheafHom α F) (S : Sieve U).arrows :=
     fun V f hf => coextUnderlying α F V (φ ⟨V, f, hf⟩)
-  ((coextPresheafHom_isSheaf α F).isSheafFor _ S.2).amalgamate fam
+  ((coextPresheafHom_isSheaf α F).isSheafFor _ S.property).amalgamate fam
     (coextUnderlyingCompatible α F S φ hφ)
 
 private theorem coextGluedUnderlying_restr
@@ -200,7 +200,7 @@ private theorem coextGluedUnderlying_restr
     (hφ : coextCompatible α F S φ) (I : S.Arrow) :
     (coextPresheafHom α F).map I.f.op (coextGluedUnderlying α F S φ hφ) =
       coextUnderlying α F I.Y (φ I) := by
-  exact ((coextPresheafHom_isSheaf α F).isSheafFor _ S.2).valid_glue (x := fun V f hf =>
+  exact ((coextPresheafHom_isSheaf α F).isSheafFor _ S.property).valid_glue (x := fun V f hf =>
     coextUnderlying α F V (φ ⟨V, f, hf⟩)) (coextUnderlyingCompatible α F S φ hφ) I.f I.hf
 
 private noncomputable def coextGluedHom
@@ -229,8 +229,8 @@ private noncomputable def coextGluedHom
     let T : ((J).over U).Cover W₀ :=
       ⟨(Sieve.overEquiv W₀).symm ((S : Sieve U).pullback W₀.hom), by
         rw [GrothendieckTopology.mem_over_iff, OrderIso.apply_symm_apply]
-        exact (J).pullback_stable W₀.hom S.2⟩
-    refine hFslice.isSeparated W₀ T.1 T.2 _ _ ?_
+        exact (J).pullback_stable W₀.hom S.property⟩
+    refine hFslice.isSeparated W₀ T.val T.property _ _ ?_
     intro Z g hg
     have hZmem : (S : Sieve U).arrows Z.hom := by
       have hmem : ((Sieve.overEquiv W₀).symm
@@ -287,7 +287,7 @@ private theorem coextRestrictToCover_bijective
   constructor
   · intro ψ ψ' hψ
     apply (PresheafOfModules.toPresheaf ((Over.forget U).op ⋙ 𝒪₁.obj)).map_injective
-    apply ((coextPresheafHom_isSheaf α F).isSheafFor S.1 S.2).isSeparatedFor.ext
+    apply ((coextPresheafHom_isSheaf α F).isSheafFor S.val S.property).isSeparatedFor.ext
     intro V f hf
     have hloc := congrFun (congrArg Subtype.val hψ) ⟨V, f, hf⟩
     change (coextPresheafHom α F).map f.op (coextUnderlying α F U ψ) =

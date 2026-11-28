@@ -374,13 +374,21 @@ theorem cotangentComplex_d_zero_one : (cotangentComplex J f).d 0 1 = 0 :=
 /-- The zeroth homology is the opcycles in degree zero, the cotangent complex vanishing in
 positive degrees. -/
 noncomputable def homologyZeroIsoOpcycles :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (cotangentComplex J f).homology 0 ≅ (cotangentComplex J f).opcycles 0 :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   (cotangentComplex J f).isoHomologyι 0 1 (by simp) (cotangentComplex_d_zero_one J f)
 
 /-- The canonical map from the degree-zero term of the base-changed simplicial module to the
 zeroth homology of the cotangent complex. -/
 noncomputable def homologyZeroProj :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (cotangentSimplicialModule J f).object.obj (op ⦋0⦌) ⟶ (cotangentComplex J f).homology 0 :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   (cotangentComplex_degreeIso J f 0).inv ≫ (cotangentComplex J f).pOpcycles 0 ≫
     (homologyZeroIsoOpcycles J f).inv
 
@@ -398,6 +406,8 @@ theorem objD_zero :
 theorem objD_zero_comp_homologyZeroProj :
     AlgebraicTopology.AlternatingFaceMapComplex.objD
         (cotangentSimplicialModule J f).object 0 ≫ homologyZeroProj J f = 0 := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have h : (cotangentComplex_degreeIso J f 1).hom ≫
       AlgebraicTopology.AlternatingFaceMapComplex.objD
         (cotangentSimplicialModule J f).object 0 ≫
@@ -419,6 +429,8 @@ theorem delta_comp_homologyZeroProj :
 
 /-- The projection to the zeroth homology is an epimorphism. -/
 instance epi_homologyZeroProj : Epi (homologyZeroProj J f) := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   rw [homologyZeroProj]
   infer_instance
 
@@ -438,7 +450,11 @@ theorem existsUnique_homologyZeroDesc {F : targetModules J B}
     (g : (cotangentSimplicialModule J f).object.obj (op ⦋0⦌) ⟶ F)
     (hg : (cotangentSimplicialModule J f).object.δ 0 ≫ g =
       (cotangentSimplicialModule J f).object.δ 1 ≫ g) :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     ∃! φ : (cotangentComplex J f).homology 0 ⟶ F, homologyZeroProj J f ≫ φ = g := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   have hobjD : AlgebraicTopology.AlternatingFaceMapComplex.objD
       (cotangentSimplicialModule J f).object 0 ≫ g = 0 := by
     rw [objD_zero, Preadditive.sub_comp, hg, sub_self]
@@ -509,7 +525,11 @@ theorem precompAug_faceSections {F : targetModules J B}
 /-- The universal `A`-derivation of `B` with values in the zeroth homology of the cotangent
 complex. -/
 noncomputable def homologyZeroDerivation :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     PresheafOfModulesOfCommRing.Derivation' ((cotangentComplex J f).homology 0).val f.hom :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   descendDerivation
     ((cotangentSimplicialModule J f).derivationEquiv (op ⦋0⦌)
       ((cotangentComplex J f).homology 0) (homologyZeroProj J f))
@@ -521,19 +541,27 @@ noncomputable def homologyZeroDerivation :
 derivation corepresented by the projection. -/
 theorem homologyZeroDerivation_aug (U : Cᵒᵖ)
     (p : (resolutionTerm J f (op ⦋0⦌)).obj.obj U) :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (homologyZeroDerivation J f).d (augSections J f U p) =
       ((cotangentSimplicialModule J f).derivationEquiv (op ⦋0⦌)
         ((cotangentComplex J f).homology 0) (homologyZeroProj J f)).d p :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   descendDerivation_aug _ _ U p
 
 /-- Postcomposing the universal derivation with a morphism out of the zeroth homology, then
 restricting along the augmentation, gives the derivation corepresented by the composite. -/
 theorem postcomp_homologyZeroDerivation_aug {F : targetModules J B}
-    (ψ : (cotangentComplex J f).homology 0 ⟶ F) (U : Cᵒᵖ)
+    (ψ : haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+      haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
+      (cotangentComplex J f).homology 0 ⟶ F) (U : Cᵒᵖ)
     (p : (resolutionTerm J f (op ⦋0⦌)).obj.obj U) :
     ((homologyZeroDerivation J f).postcomp ψ.val).d (augSections J f U p) =
       ((cotangentSimplicialModule J f).derivationEquiv (op ⦋0⦌) F
         (homologyZeroProj J f ≫ ψ)).d p := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   rw [(cotangentSimplicialModule J f).naturality (op ⦋0⦌) (homologyZeroProj J f) ψ]
   exact congrArg (fun (m : ((cotangentComplex J f).homology 0).val.obj U) =>
     (ψ.val.app U) m) (homologyZeroDerivation_aug J f U p)
@@ -542,8 +570,12 @@ theorem postcomp_homologyZeroDerivation_aug {F : targetModules J B}
 derivation with values in the zeroth homology of the cotangent complex. -/
 theorem homologyZeroDerivation_universal (F : targetModules J B)
     (D : PresheafOfModulesOfCommRing.Derivation' F.val f.hom) :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     ∃! φ : (cotangentComplex J f).homology 0 ⟶ F,
       (homologyZeroDerivation J f).postcomp φ.val = D := by
+  have := hasSheafifyAddCommGrpCat.{u, v, w} J
+  have := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   set g := ((cotangentSimplicialModule J f).derivationEquiv (op ⦋0⦌) F).symm
     (precompAug J f D) with hgdef
   have hgd : ((cotangentSimplicialModule J f).derivationEquiv (op ⦋0⦌) F) g =
@@ -567,8 +599,12 @@ theorem homologyZeroDerivation_universal (F : targetModules J B)
 /-- The zeroth homology of the cotangent complex corepresents the functor of relative
 derivations. -/
 noncomputable def derivationsFunctor_corepresentableBy :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (AlgebraicGeometry.SheafOfModules.derivationsFunctor.{max u v w} A B f).CorepresentableBy
       ((cotangentComplex J f).homology 0) :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   AlgebraicGeometry.SheafOfModules.universalDerivationCorepresentableBy A B f
     (homologyZeroDerivation J f) (homologyZeroDerivation_universal J f)
 
@@ -577,8 +613,12 @@ commutative rings on a site is its sheaf of relative differentials, the sheaf of
 corepresenting the relative derivations. -/
 @[stacks 08UR]
 noncomputable def cotangentComplex_homologyZeroIso :
+    haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+    haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
     (cotangentComplex J f).homology 0 ≅
       (AlgebraicGeometry.SheafOfModules.derivationsFunctor.{max u v w} A B f).coreprX :=
+  haveI := hasSheafifyAddCommGrpCat.{u, v, w} J
+  haveI := wEqualsLocallyBijectiveAddCommGrpCat.{u, v, w} J
   (derivationsFunctor_corepresentableBy J f).isoCoreprX
 
 

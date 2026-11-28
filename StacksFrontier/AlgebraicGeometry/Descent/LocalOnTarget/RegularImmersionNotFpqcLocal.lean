@@ -210,7 +210,7 @@ theorem isRegular_ofFn_padicInt_p (p : Nat.Primes) :
       rw [List.mem_singleton.mp hr, PadicInt.maximalIdeal_eq_span_p]
       exact Ideal.mem_span_singleton_self _),
     RingTheory.Sequence.isWeaklyRegular_singleton_iff]
-  exact IsSMulRegular.of_ne_zero (M := ℤ_[p]) (Nat.cast_ne_zero.mpr p.2.ne_zero)
+  exact IsSMulRegular.of_ne_zero (M := ℤ_[p]) (Nat.cast_ne_zero.mpr p.property.ne_zero)
 
 /-- `p` is a Koszul-regular sequence of length one in `ℤₚ`. -/
 theorem isKoszulRegular_padicInt_p (p : Nat.Primes) :

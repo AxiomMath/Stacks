@@ -100,7 +100,7 @@ theorem exists_reducedPointClosure_map {X S : Scheme.{u}} (f : X ⟶ S) (η : X)
   apply (Scheme.IdealSheafData.exists_lift_subschemeι_iff_range_subset_support J
     (I.subschemeι ≫ f)).2
   rintro _ ⟨z, rfl⟩
-  have hz : (I.subschemeι z : X) ∈ closure {η} := reducedPointClosure_support X η ▸ z.2
+  have hz : (I.subschemeι z : X) ∈ closure {η} := reducedPointClosure_support X η ▸ z.property
   have hclosure := image_closure_subset_closure_image f.continuous
     (show f (I.subschemeι z) ∈ f '' closure {η} from ⟨I.subschemeι z, hz, rfl⟩)
   change f (I.subschemeι z) ∈ (J.support : Set S)
@@ -129,7 +129,7 @@ minimal primes: every prime contains a minimal one, and coheight is antitone. -/
 theorem ringKrullDim_eq_iSup_minimalQuotients {R : Type u} [CommRing R] :
     ringKrullDim R =
       ⨆ p : {p : PrimeSpectrum R // p.asIdeal ∈ (⊥ : Ideal R).minimalPrimes},
-        ringKrullDim (R ⧸ p.1.asIdeal) := by
+        ringKrullDim (R ⧸ p.val.asIdeal) := by
   rw [ringKrullDim, Order.krullDim_eq_iSup_coheight]
   refine le_antisymm (iSup_le fun q => ?_) (iSup_le fun p => ?_)
   · obtain ⟨p, hp, hpq⟩ := Ideal.exists_minimalPrimes_le
@@ -142,15 +142,15 @@ theorem ringKrullDim_eq_iSup_minimalQuotients {R : Type u} [CommRing R] :
       _ = ringKrullDim (R ⧸ p'.asIdeal) := coheight_eq_ringKrullDim_quotient p'
       _ ≤ _ := le_iSup_of_le ⟨p', hp'⟩ le_rfl
   · rw [← coheight_eq_ringKrullDim_quotient]
-    exact le_iSup_of_le p.1 le_rfl
+    exact le_iSup_of_le p.val le_rfl
 
 theorem genericPointOfMinimalStalkPrime_specializes
     {X : Scheme.{u}} (x : X)
     (p : {p : PrimeSpectrum (X.presheaf.stalk x) //
       p.asIdeal ∈ (⊥ : Ideal (X.presheaf.stalk x)).minimalPrimes}) :
-    (genericPointOfMinimalStalkPrime x p).1 ⤳ x := by
-  have hmem : (genericPointOfMinimalStalkPrime x p).1 ∈ Set.range (X.fromSpecStalk x) :=
-    ⟨OrderDual.ofDual (primeSpectrumOrderIsoSpec (X.presheaf.stalk x) p.1), rfl⟩
+    (genericPointOfMinimalStalkPrime x p).val ⤳ x := by
+  have hmem : (genericPointOfMinimalStalkPrime x p).val ∈ Set.range (X.fromSpecStalk x) :=
+    ⟨OrderDual.ofDual (primeSpectrumOrderIsoSpec (X.presheaf.stalk x) p.val), rfl⟩
   rwa [Scheme.range_fromSpecStalk] at hmem
 
 /-- The local ring at `x` of the reduced closure of the generic point named by a minimal prime
@@ -164,11 +164,11 @@ theorem reducedPointClosure_stalk_dim_eq_quotient
       ringKrullDim
           ((reducedPointClosure X
             (genericPointOfMinimalStalkPrime x p)).subscheme.presheaf.stalk z) =
-        ringKrullDim (X.presheaf.stalk x ⧸ p.1.asIdeal) := by
+        ringKrullDim (X.presheaf.stalk x ⧸ p.val.asIdeal) := by
   let η := genericPointOfMinimalStalkPrime x p
-  let I := reducedPointClosure X η.1
+  let I := reducedPointClosure X η.val
   have hxI : x ∈ I.support := by
-    change x ∈ (closure {η.1} : Set X)
+    change x ∈ (closure {η.val} : Set X)
     exact specializes_iff_mem_closure.mp (genericPointOfMinimalStalkPrime_specializes x p)
   let z : I.subscheme := ⟨x, hxI⟩
   have hz : I.subschemeι z = x := rfl
@@ -179,7 +179,7 @@ theorem reducedPointClosure_stalk_dim_eq_quotient
   have hsurj : Function.Surjective φ :=
     (I.subschemeι.stalkMap_surjective z).comp (ConcreteCategory.bijective_of_isIso eX.hom).2
   let pSpec : Spec (CommRingCat.of (X.presheaf.stalk x)) :=
-    OrderDual.ofDual (primeSpectrumOrderIsoSpec (X.presheaf.stalk x) p.1)
+    OrderDual.ofDual (primeSpectrumOrderIsoSpec (X.presheaf.stalk x) p.val)
   have hdiag : Spec.map φcat ≫ X.fromSpecStalk x =
       I.subscheme.fromSpecStalk z ≫ I.subschemeι := by
     have hcongr : Spec.map eX.hom ≫ X.fromSpecStalk x = X.fromSpecStalk (I.subschemeι z) := by
@@ -190,15 +190,15 @@ theorem reducedPointClosure_stalk_dim_eq_quotient
       Scheme.SpecMap_stalkMap_fromSpecStalk I.subschemeι]
   have hpSpec : pSpec = (Spec.map φcat) (genericPoint (Spec (I.subscheme.presheaf.stalk z))) := by
     apply (X.fromSpecStalk x).isEmbedding.injective
-    change η.1 = _
+    change η.val = _
     calc
-      η.1 = I.subschemeι (genericPoint I.subscheme) :=
-        (reducedPointClosureι_genericPoint X η.1).symm
+      η.val = I.subschemeι (genericPoint I.subscheme) :=
+        (reducedPointClosureι_genericPoint X η.val).symm
       _ = (I.subscheme.fromSpecStalk z ≫ I.subschemeι)
             (genericPoint (Spec (I.subscheme.presheaf.stalk z))) := by
         rw [Scheme.Hom.comp_apply, fromSpecStalk_genericPoint]
       _ = _ := by rw [← hdiag, Scheme.Hom.comp_apply]
-  have hker : RingHom.ker φ = p.1.asIdeal := by
+  have hker : RingHom.ker φ = p.val.asIdeal := by
     have hq : (OrderDual.ofDual (specOrderIsoPrimeSpectrum (.of (X.presheaf.stalk x))
         ((Spec.map φcat) (genericPoint (Spec (I.subscheme.presheaf.stalk z)))))).asIdeal =
         RingHom.ker φ := by

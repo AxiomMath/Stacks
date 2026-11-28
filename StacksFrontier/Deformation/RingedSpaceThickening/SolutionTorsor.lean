@@ -370,8 +370,8 @@ def liftingObstructionSolution (P : NaiveCotangentTwoTerm single) (G : M) {Sol :
   o Q₁ Q₂ := liftingObstruction P G (xi Q₁ Q₂)
   o_add Q₁ Q₂ Q₃ := by
     rw [← liftingObstruction_add P G (xi Q₁ Q₂) (xi Q₂ Q₃), hxi Q₁ Q₂ Q₃]
-  twist Q ξ := (pushout Q (rep ξ).1).1
-  o_twist Q ξ := by rw [(pushout Q (rep ξ).1).2, (rep ξ).2]
+  twist Q ξ := (pushout Q (rep ξ).val).val
+  o_twist Q ξ := by rw [(pushout Q (rep ξ).val).property, (rep ξ).property]
 
 omit [single.Full] [single.Faithful] in
 /-- The obstruction class of `liftingObstructionSolution` between two solutions is the class

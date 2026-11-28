@@ -90,31 +90,34 @@ theorem TorIndependent.comp_of_isPullback {U V W W' V' : Scheme.{u}} {p : U ⟶ 
     {s : W' ⟶ W} {π₁ : V' ⟶ V} {π₂ : V' ⟶ W'} (sq : IsPullback π₁ π₂ q s)
     (hqs : TorIndependent q s) (hp : TorIndependent p π₁) : TorIndependent (p ≫ q) s := by
   refine ((torIndependent_tfae (p ≫ q) s).out 1 3).mpr ?_
-  refine ⟨W.affineOpens, fun i => i.1, iSup_affineOpens_eq_top W, fun i => i.2, fun i => ?_⟩
+  refine ⟨W.affineOpens, fun i => i.val, iSup_affineOpens_eq_top W, fun i => i.property,
+      fun i => ?_⟩
   let J := {x : U.affineOpens × V.affineOpens //
-    (x.2 : V.Opens) ≤ q ⁻¹ᵁ i.1 ∧ (x.1 : U.Opens) ≤ p ⁻¹ᵁ (x.2 : V.Opens)}
-  let K := {k : W'.affineOpens // (k : W'.Opens) ≤ s ⁻¹ᵁ i.1}
-  refine ⟨J, fun j => j.1.1.1, ?_, fun j => j.1.1.2, K, fun k => k.1.1, ?_, fun k => k.1.2,
+    (x.2 : V.Opens) ≤ q ⁻¹ᵁ i.val ∧ (x.1 : U.Opens) ≤ p ⁻¹ᵁ (x.2 : V.Opens)}
+  let K := {k : W'.affineOpens // (k : W'.Opens) ≤ s ⁻¹ᵁ i.val}
+  refine ⟨J, fun j => j.val.1.val, ?_, fun j => j.val.1.property, K, fun k => k.val.val, ?_,
+      fun k => k.val.property,
     fun j k => ?_⟩
   · apply le_antisymm
-    · refine iSup_le fun j => j.2.2.trans ?_
+    · refine iSup_le fun j => j.property.2.trans ?_
       rw [Scheme.Hom.comp_preimage]
-      exact Scheme.Hom.preimage_mono p j.2.1
+      exact Scheme.Hom.preimage_mono p j.property.1
     · intro x hx
       rw [Scheme.Hom.comp_preimage] at hx
       obtain ⟨_, ⟨V₀, hV₀, rfl⟩, hxV₀, hV₀le⟩ :=
-        V.isBasis_affineOpens.exists_subset_of_mem_open hx (q ⁻¹ᵁ i.1).2
+        V.isBasis_affineOpens.exists_subset_of_mem_open hx (q ⁻¹ᵁ i.val).is_open'
       obtain ⟨_, ⟨U₀, hU₀, rfl⟩, hxU₀, hU₀le⟩ :=
         U.isBasis_affineOpens.exists_subset_of_mem_open (show p.base x ∈ V₀ from hxV₀)
-          (p ⁻¹ᵁ V₀).2
+          (p ⁻¹ᵁ V₀).is_open'
       exact Opens.mem_iSup.mpr ⟨⟨(⟨U₀, hU₀⟩, ⟨V₀, hV₀⟩), hV₀le, hU₀le⟩, hxU₀⟩
   · apply le_antisymm
-    · exact iSup_le fun k => k.2
+    · exact iSup_le fun k => k.property
     · intro x hx
       obtain ⟨_, ⟨W₀, hW₀, rfl⟩, hxW₀, hW₀le⟩ :=
-        W'.isBasis_affineOpens.exists_subset_of_mem_open hx (s ⁻¹ᵁ i.1).2
+        W'.isBasis_affineOpens.exists_subset_of_mem_open hx (s ⁻¹ᵁ i.val).is_open'
       exact Opens.mem_iSup.mpr ⟨⟨⟨W₀, hW₀⟩, hW₀le⟩, hxW₀⟩
-  · exact torIndependent_appLE_comp_of_isPullback sq hqs hp i.2 j.1.2.2 j.1.1.2 k.1.2
-      j.2.1 j.2.2 k.2 _
+  · exact torIndependent_appLE_comp_of_isPullback sq hqs hp i.property j.val.2.property
+      j.val.1.property k.val.property
+      j.property.1 j.property.2 k.property _
 
 end AlgebraicGeometry

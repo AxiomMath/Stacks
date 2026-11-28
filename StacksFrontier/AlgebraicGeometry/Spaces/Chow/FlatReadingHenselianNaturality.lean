@@ -64,8 +64,8 @@ section Restriction
 
 variable {Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hY : IsAlgebraicSpace B S hS Y)
     (hintY : IsIntegralSpace B S hS Y)
-    {U V : BigFppfOver B S hS} [IsAffine U.left.1] [IsLocallyNoetherian U.left.1]
-    [IsAffine V.left.1] [IsLocallyNoetherian V.left.1]
+    {U V : BigFppfOver B S hS} [IsAffine U.left.obj] [IsLocallyNoetherian U.left.obj]
+    [IsAffine V.left.obj] [IsLocallyNoetherian V.left.obj]
 
 /-- **The reading of a rational function on a flat chart restricts along a morphism of flat
 charts.** If `cU : U → Y` and `cV : V → Y` are flat affine locally Noetherian charts of an
@@ -77,7 +77,7 @@ theorem rationalFunctionsToTotalFractionRingOfFlat_comp
     (cU : yoneda.obj U ⟶ Y) (hcU : IsFlat B S hS cU)
     (cV : yoneda.obj V ⟶ Y) (hcV : IsFlat B S hS cV) (j : U ⟶ V)
     (hsq : yoneda.map j ≫ cV = cU)
-    (hj : (Γ(V.left.1, ⊤))⁰ ≤ ((Γ(U.left.1, ⊤))⁰).comap (chartGlobalSectionsRestrict B S hS j))
+    (hj : (Γ(V.left.obj, ⊤))⁰ ≤ ((Γ(U.left.obj, ⊤))⁰).comap (chartGlobalSectionsRestrict B S hS j))
     (g : rationalFunctions B S hS hY) :
     rationalFunctionsToTotalFractionRingOfFlat B S hS hY hintY U cU hcU g =
       chartFractionMap B S hS j hj
@@ -129,14 +129,14 @@ theorem ElementaryEtaleNeighborhood.flat_hom {x : points B S hS X}
 /-- Restriction of global sections along a morphism of affine elementary étale neighbourhoods
 carries nonzerodivisors to nonzerodivisors, the morphism being flat. -/
 theorem ElementaryEtaleNeighborhood.nonZeroDivisors_le_comap_hom {x : points B S hS X}
-    {T U : ElementaryEtaleNeighborhood B S hS X hX x} [IsAffine T.scheme.left.1]
-    [IsAffine U.scheme.left.1] (c : T ⟶ U) :
-    (Γ(U.scheme.left.1, ⊤))⁰ ≤ ((Γ(T.scheme.left.1, ⊤))⁰).comap
+    {T U : ElementaryEtaleNeighborhood B S hS X hX x} [IsAffine T.scheme.left.obj]
+    [IsAffine U.scheme.left.obj] (c : T ⟶ U) :
+    (Γ(U.scheme.left.obj, ⊤))⁰ ≤ ((Γ(T.scheme.left.obj, ⊤))⁰).comap
       (chartGlobalSectionsRestrict B S hS c.hom) := by
   have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map c.hom) :=
     ElementaryEtaleNeighborhood.flat_hom B S hS hX c
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T.scheme) := ‹IsAffine T.scheme.left.1›
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := ‹IsAffine U.scheme.left.1›
+  have : IsAffine ((BigFppfOver.toScheme B S hS).obj T.scheme) := ‹IsAffine T.scheme.left.obj›
+  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := ‹IsAffine U.scheme.left.obj›
   exact fun _ hc => Ring.map_mem_nonZeroDivisors_of_flatHom
     (Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B S hS).map c.hom)) hc
 
@@ -147,8 +147,8 @@ neighbourhood. -/
 theorem PrimeDivisor.neighborhoodTotalFractionRingToGeneric_comp_chartFractionMap
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     {T U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)}
-    [IsAffine T.scheme.left.1] [IsAffine U.scheme.left.1] (c : T ⟶ U)
-    (y : FractionRing Γ(U.scheme.left.1, ⊤)) :
+    [IsAffine T.scheme.left.obj] [IsAffine U.scheme.left.obj] (c : T ⟶ U)
+    (y : FractionRing Γ(U.scheme.left.obj, ⊤)) :
     Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec T
         (chartFractionMap B S hS c.hom
           (ElementaryEtaleNeighborhood.nonZeroDivisors_le_comap_hom B S hS hX c) y) =
@@ -157,7 +157,7 @@ theorem PrimeDivisor.neighborhoodTotalFractionRingToGeneric_comp_chartFractionMa
         (chartFractionMap B S hS c.hom
           (ElementaryEtaleNeighborhood.nonZeroDivisors_le_comap_hom B S hS hX c)) =
       Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec U := by
-    refine IsLocalization.ringHom_ext (Γ(U.scheme.left.1, ⊤))⁰ (RingHom.ext fun a => ?_)
+    refine IsLocalization.ringHom_ext (Γ(U.scheme.left.obj, ⊤))⁰ (RingHom.ext fun a => ?_)
     rw [RingHom.comp_apply, RingHom.comp_apply, RingHom.comp_apply, chartFractionMap_algebraMap,
       PrimeDivisor.neighborhoodTotalFractionRingToGeneric,
       PrimeDivisor.neighborhoodTotalFractionRingToGeneric, IsLocalization.map_eq,
@@ -174,9 +174,9 @@ variable {T : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hT : IsAlgebraicSpace B S 
 /-- The reading of a rational function of `T` on an elementary étale neighbourhood `U` of a
 point of `X`, the chart `U → X → T` being flat. -/
 abbrev neighborhoodFlatReading {x : points B S hS X}
-    (U : ElementaryEtaleNeighborhood B S hS X hX x) [IsAffine U.scheme.left.1]
-    [IsLocallyNoetherian U.scheme.left.1] :
-    rationalFunctions B S hS hT →+* FractionRing Γ(U.scheme.left.1, ⊤) :=
+    (U : ElementaryEtaleNeighborhood B S hS X hX x) [IsAffine U.scheme.left.obj]
+    [IsLocallyNoetherian U.scheme.left.obj] :
+    rationalFunctions B S hS hT →+* FractionRing Γ(U.scheme.left.obj, ⊤) :=
   rationalFunctionsToTotalFractionRingOfFlat B S hS hT hintT U.scheme (U.toSpace ≫ f)
     (isFlat_comp B S hS (isAlgebraicSpace_yoneda B S hS U.scheme) hX hT U.toSpace f
       (isFlat_of_isEtale B S hS U.etale_toSpace) hf)
@@ -186,8 +186,8 @@ pushed into `Q(𝒪^h_{X, ξ})`, is unchanged by refining an affine neighbourhoo
 theorem PrimeDivisor.neighborhoodTotalFractionRingToGeneric_neighborhoodFlatReading_comp
     [IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec)]
     {V U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)}
-    [IsAffine V.scheme.left.1] [IsLocallyNoetherian V.scheme.left.1]
-    [IsAffine U.scheme.left.1] [IsLocallyNoetherian U.scheme.left.1] (c : V ⟶ U)
+    [IsAffine V.scheme.left.obj] [IsLocallyNoetherian V.scheme.left.obj]
+    [IsAffine U.scheme.left.obj] [IsLocallyNoetherian U.scheme.left.obj] (c : V ⟶ U)
     (g : rationalFunctions B S hS hT) :
     Z.neighborhoodTotalFractionRingToGeneric B S hS hX hdec V
         (neighborhoodFlatReading B S hS hX hT hintT f hf V g) =
@@ -206,7 +206,7 @@ generic chart, is computed on any affine elementary étale neighbourhood of `ξ`
 refined by a common affine one (Stacks 0BGV), and refining does not change the value. -/
 theorem PrimeDivisor.rationalFunctionsToGenericTotalFractionRingOfFlat_eq_neighborhood
     (U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X))
-    [IsAffine U.scheme.left.1] (g : rationalFunctions B S hS hT) :
+    [IsAffine U.scheme.left.obj] (g : rationalFunctions B S hS hT) :
     letI := Z.isLocallyNoetherian_chart B S hS hX hN U
     letI : IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
       henselianLocalRing_isLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec
@@ -253,17 +253,17 @@ private theorem map_maximalIdeal_of_iso {R R' : CommRingCat.{u}} [IsLocalRing R]
 morphism carries nonzerodivisors to nonzerodivisors. -/
 private theorem nonZeroDivisors_le_comap_of_isFlat_square (hf : IsFlat B S hS f)
     {x : points B S hS X} {y : points B S hS Y} (U : ElementaryEtaleNeighborhood B S hS X hX x)
-    (V : ElementaryEtaleNeighborhood B S hS Y hY y) [IsAffine U.scheme.left.1]
-    [IsAffine V.scheme.left.1] (j : U.scheme ⟶ V.scheme)
+    (V : ElementaryEtaleNeighborhood B S hS Y hY y) [IsAffine U.scheme.left.obj]
+    [IsAffine V.scheme.left.obj] (j : U.scheme ⟶ V.scheme)
     (hsq : yoneda.map j ≫ V.toSpace = U.toSpace ≫ f) :
-    (Γ(V.scheme.left.1, ⊤))⁰ ≤ ((Γ(U.scheme.left.1, ⊤))⁰).comap
+    (Γ(V.scheme.left.obj, ⊤))⁰ ≤ ((Γ(U.scheme.left.obj, ⊤))⁰).comap
       (chartGlobalSectionsRestrict B S hS j) := by
   have : AlgebraicGeometry.Flat ((BigFppfOver.toScheme B S hS).map j) :=
     hf U.scheme V.scheme U.toSpace V.toSpace j
       (ElementaryEtaleNeighborhood.presheaf_etale_toSpace B S hS hX U)
       (ElementaryEtaleNeighborhood.presheaf_etale_toSpace B S hS hY V) hsq
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := ‹IsAffine U.scheme.left.1›
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := ‹IsAffine V.scheme.left.1›
+  have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := ‹IsAffine U.scheme.left.obj›
+  have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := ‹IsAffine V.scheme.left.obj›
   exact fun _ hc => Ring.map_mem_nonZeroDivisors_of_flatHom
     (Scheme.Hom.flat_appTop ((BigFppfOver.toScheme B S hS).map j)) hc
 
@@ -273,24 +273,24 @@ private theorem map_stalkToHenselianLocalRing_germ_eq_neighborhoodSections
     {y : points B S hS Y} (hdecY : IsDecentSpace B S hS Y)
     {V : ElementaryEtaleNeighborhood B S hS Y hY y}
     {U₀ U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X)}
-    (j₀ : U₀.scheme ⟶ V.scheme) (hj₀ : j₀.left.1 U₀.point = V.point) (r : U ⟶ U₀)
+    (j₀ : U₀.scheme ⟶ V.scheme) (hj₀ : j₀.left.hom U₀.point = V.point) (r : U ⟶ U₀)
     (φ : (henselianLocalRing B S hS Y hY y hdecY : Type (u + 1)) →+*
       (henselianLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec : Type (u + 1)))
     (hcompat₀ : ∀ a, φ (stalkToHenselianLocalRing B S hS Y hY y hdecY V a) =
       stalkToHenselianLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec U₀
-        (((V.scheme.left.1.presheaf.stalkCongr (.of_eq hj₀.symm)).hom ≫
-          j₀.left.1.stalkMap U₀.point).hom a))
-    (a : Γ(V.scheme.left.1, ⊤)) :
+        (((V.scheme.left.obj.presheaf.stalkCongr (.of_eq hj₀.symm)).hom ≫
+          j₀.left.hom.stalkMap U₀.point).hom a))
+    (a : Γ(V.scheme.left.obj, ⊤)) :
     φ (stalkToHenselianLocalRing B S hS Y hY y hdecY V
-        (V.scheme.left.1.presheaf.germ ⊤ V.point trivial a)) =
+        (V.scheme.left.obj.presheaf.germ ⊤ V.point trivial a)) =
       Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U
         (chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) a) := by
-  have h1 := hcompat₀ (V.scheme.left.1.presheaf.germ ⊤ V.point trivial a)
-  rw [germ_top_stalkCongr_stalkMap j₀.left.1 hj₀ a] at h1
+  have h1 := hcompat₀ (V.scheme.left.obj.presheaf.germ ⊤ V.point trivial a)
+  rw [germ_top_stalkCongr_stalkMap j₀.left.hom hj₀ a] at h1
   have h2 := Z.neighborhoodSectionsToGenericHenselianLocalRing_naturality B S hS hX hdec r
-    (j₀.left.1.appTop a)
+    (j₀.left.hom.appTop a)
   rw [show chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) a =
-      r.hom.left.1.appTop (j₀.left.1.appTop a) by
+      r.hom.left.hom.appTop (j₀.left.hom.appTop a) by
     rw [chartGlobalSectionsRestrict, Functor.map_comp, Scheme.Hom.comp_appTop]; rfl, h2]
   exact h1
 
@@ -321,10 +321,10 @@ theorem PrimeDivisor.exists_henselianLocalRingHom_rationalFunctionsToGenericTota
         (j : U.scheme ⟶ V.scheme),
         yoneda.map j ≫ V.toSpace = U.toSpace ≫ f ∧
         primeDivisorFlatMultiplicity B S hS hX hdec Z hY hdecY W φ =
-          Module.length (U.scheme.left.1.presheaf.stalk U.point)
-            (U.scheme.left.1.presheaf.stalk U.point ⧸
-              Ideal.map (j.left.1.stalkMap U.point).hom
-                (maximalIdeal (V.scheme.left.1.presheaf.stalk (j.left.1 U.point)))) := by
+          Module.length (U.scheme.left.obj.presheaf.stalk U.point)
+            (U.scheme.left.obj.presheaf.stalk U.point ⧸
+              Ideal.map (j.left.hom.stalkMap U.point).hom
+                (maximalIdeal (V.scheme.left.obj.presheaf.stalk (j.left.hom U.point)))) := by
   let := henselianLocalRing_isLocalRing B S hS Y hY (W.genericPoint B S hS Y) hdecY
   let : IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
     henselianLocalRing_isLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec
@@ -335,8 +335,8 @@ theorem PrimeDivisor.exists_henselianLocalRingHom_rationalFunctionsToGenericTota
   refine ⟨φ, hφloc, hφflat hf, ?_, U₀, V, j₀, hsq₀, ?_⟩
   · obtain ⟨U, r, hUaff⟩ := ElementaryEtaleNeighborhood.exists_affine_refinement B S hS X hX
       (Z.genericPoint B S hS X) U₀
-    have : IsAffine V.scheme.left.1 := hVaff
-    have : IsAffine U.scheme.left.1 := hUaff
+    have : IsAffine V.scheme.left.obj := hVaff
+    have : IsAffine U.scheme.left.obj := hUaff
     have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := hUaff
     have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := hVaff
     have := Z.isLocallyNoetherian_chart B S hS hX hN U
@@ -345,7 +345,7 @@ theorem PrimeDivisor.exists_henselianLocalRingHom_rationalFunctionsToGenericTota
     have hsq : yoneda.map (r.hom ≫ j₀) ≫ V.toSpace = U.toSpace ≫ f := by
       rw [Functor.map_comp, Category.assoc, hsq₀, ← Category.assoc, r.over]
     have hj := nonZeroDivisors_le_comap_of_isFlat_square B S hS hX hY f hf U V (r.hom ≫ j₀) hsq
-    have hcompat : ∀ a : Γ(V.scheme.left.1, ⊤),
+    have hcompat : ∀ a : Γ(V.scheme.left.obj, ⊤),
         φ (W.neighborhoodSectionsToGenericHenselianLocalRing B S hS hY hdecY V a) =
           Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U
             (chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) a) :=
@@ -360,29 +360,29 @@ theorem PrimeDivisor.exists_henselianLocalRingHom_rationalFunctionsToGenericTota
     exact neighborhoodTotalFractionRingToGeneric_chartFractionMap B S hS hX hY hdec hdecY Z W U
       V (r.hom ≫ j₀) hj φ _ hcompat _
   · let := stalkAlgebra B S hS X hX (Z.genericPoint B S hS X) hdec U₀
-    have : IsLocalRing.IsHenselization (U₀.scheme.left.1.presheaf.stalk U₀.point)
-        (ResidueField (U₀.scheme.left.1.presheaf.stalk U₀.point))
+    have : IsLocalRing.IsHenselization (U₀.scheme.left.obj.presheaf.stalk U₀.point)
+        (ResidueField (U₀.scheme.left.obj.presheaf.stalk U₀.point))
         ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
       henselianLocalRing_isHenselization B S hS X hX (Z.genericPoint B S hS X) hdec U₀
-    have : Module.Flat (U₀.scheme.left.1.presheaf.stalk U₀.point)
+    have : Module.Flat (U₀.scheme.left.obj.presheaf.stalk U₀.point)
         ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
       IsLocalRing.IsHenselization.flat
-        (L := ResidueField (U₀.scheme.left.1.presheaf.stalk U₀.point))
-    have : IsLocalHom (algebraMap (U₀.scheme.left.1.presheaf.stalk U₀.point)
+        (L := ResidueField (U₀.scheme.left.obj.presheaf.stalk U₀.point))
+    have : IsLocalHom (algebraMap (U₀.scheme.left.obj.presheaf.stalk U₀.point)
         ↥(Z.genericHenselianLocalRing B S hS hX hdec)) :=
       isLocalHom_stalkToHenselianLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec U₀
     have hmaxU := map_maximalIdeal_stalkToHenselianLocalRing B S hS X hX
       (Z.genericPoint B S hS X) hdec U₀
     have hmaxV := map_maximalIdeal_stalkToHenselianLocalRing B S hS Y hY
       (W.genericPoint B S hS Y) hdecY V
-    have hcong : Ideal.map (V.scheme.left.1.presheaf.stalkCongr (.of_eq hj₀.symm)).hom.hom
-        (maximalIdeal (V.scheme.left.1.presheaf.stalk V.point)) =
-        maximalIdeal (V.scheme.left.1.presheaf.stalk (j₀.left.1 U₀.point)) :=
+    have hcong : Ideal.map (V.scheme.left.obj.presheaf.stalkCongr (.of_eq hj₀.symm)).hom.hom
+        (maximalIdeal (V.scheme.left.obj.presheaf.stalk V.point)) =
+        maximalIdeal (V.scheme.left.obj.presheaf.stalk (j₀.left.hom U₀.point)) :=
       map_maximalIdeal_of_iso _
     have hid : Ideal.map φ (maximalIdeal ↥(W.genericHenselianLocalRing B S hS hY hdecY)) =
         Ideal.map (stalkToHenselianLocalRing B S hS X hX (Z.genericPoint B S hS X) hdec U₀)
-          (Ideal.map (j₀.left.1.stalkMap U₀.point).hom
-            (maximalIdeal (V.scheme.left.1.presheaf.stalk (j₀.left.1 U₀.point)))) := by
+          (Ideal.map (j₀.left.hom.stalkMap U₀.point).hom
+            (maximalIdeal (V.scheme.left.obj.presheaf.stalk (j₀.left.hom U₀.point)))) := by
       rw [← hmaxV, ← hcong, Ideal.map_map, Ideal.map_map, Ideal.map_map]
       congr 1
       ext a
@@ -418,8 +418,8 @@ private theorem toNat_ord_sub_eq_of_mk'_eq {R : Type*} [CommRing R] [IsNoetheria
     (h : IsLocalization.mk' K (a : R) b = IsLocalization.mk' K (c : R) d) :
     ((Ring.ord R (a : R)).toNat : ℤ) - (Ring.ord R (b : R)).toNat =
       (Ring.ord R (c : R)).toNat - (Ring.ord R (d : R)).toNat := by
-  have hu1 := Ring.isUnit_mk'_of_mem (K := K) _ a.2 b
-  have hu2 := Ring.isUnit_mk'_of_mem (K := K) _ c.2 d
+  have hu1 := Ring.isUnit_mk'_of_mem (K := K) _ a.property b
+  have hu2 := Ring.isUnit_mk'_of_mem (K := K) _ c.property d
   rw [← Ring.ordTotalFracInt_mk' R a b hu1, ← Ring.ordTotalFracInt_mk' R c d hu2]
   exact Ring.ordTotalFracInt_congr R hu1 hu2 h
 
@@ -454,10 +454,10 @@ theorem PrimeDivisor.exists_natCast_ord_sub_eq_length_mul_ordRationalFunction
               (a : ↥(Z.genericHenselianLocalRing B S hS hX hdec))).toNat : ℤ) -
             ((Ring.ord ↥(Z.genericHenselianLocalRing B S hS hX hdec)
               (b : ↥(Z.genericHenselianLocalRing B S hS hX hdec))).toNat : ℤ) =
-          ((Module.length (U.scheme.left.1.presheaf.stalk U.point)
-            (U.scheme.left.1.presheaf.stalk U.point ⧸
-              Ideal.map (j.left.1.stalkMap U.point).hom
-                (maximalIdeal (V.scheme.left.1.presheaf.stalk (j.left.1 U.point))))).toNat :
+          ((Module.length (U.scheme.left.obj.presheaf.stalk U.point)
+            (U.scheme.left.obj.presheaf.stalk U.point ⧸
+              Ideal.map (j.left.hom.stalkMap U.point).hom
+                (maximalIdeal (V.scheme.left.obj.presheaf.stalk (j.left.hom U.point))))).toNat :
             ℤ) * ordRationalFunction B S hS hY hintY hNY g W := by
   let := henselianLocalRing_isLocalRing B S hS Y hY (W.genericPoint B S hS Y) hintY.isDecentSpace
   let : IsLocalRing ↥(Z.genericHenselianLocalRing B S hS hX hdec) :=
@@ -485,10 +485,10 @@ theorem PrimeDivisor.exists_natCast_ord_sub_eq_length_mul_ordRationalFunction
     (W.genericTotalFractionRing B S hS hY hintY.isDecentSpace) hgu
   have hφa : φ (a' : ↥(W.genericHenselianLocalRing B S hS hY hintY.isDecentSpace)) ∈
       (↥(Z.genericHenselianLocalRing B S hS hX hdec))⁰ :=
-    Ring.map_mem_nonZeroDivisors_of_flatHom hφflat a'.2
+    Ring.map_mem_nonZeroDivisors_of_flatHom hφflat a'.property
   have hφb : φ (b' : ↥(W.genericHenselianLocalRing B S hS hY hintY.isDecentSpace)) ∈
       (↥(Z.genericHenselianLocalRing B S hS hX hdec))⁰ :=
-    Ring.map_mem_nonZeroDivisors_of_flatHom hφflat b'.2
+    Ring.map_mem_nonZeroDivisors_of_flatHom hφflat b'.property
   have hread : IsLocalization.mk' (Z.genericTotalFractionRing B S hS hX hdec)
       (a : ↥(Z.genericHenselianLocalRing B S hS hX hdec)) b =
       IsLocalization.mk' (Z.genericTotalFractionRing B S hS hX hdec)
@@ -504,7 +504,8 @@ theorem PrimeDivisor.exists_natCast_ord_sub_eq_length_mul_ordRationalFunction
     ((Ring.ord _ (φ (b' : ↥(W.genericHenselianLocalRing B S hS hY
       hintY.isDecentSpace)))).toNat : ℤ) = _
   rw [Ring.ord_map_of_flatHom hφloc hφflat, Ring.ord_map_of_flatHom hφloc hφflat]
-  refine natCast_toNat_mul_sub_toNat_mul _ _ _ (Ring.ord_ne_top a'.2) (Ring.ord_ne_top b'.2)
+  refine natCast_toNat_mul_sub_toNat_mul _ _ _ (Ring.ord_ne_top a'.property) (Ring.ord_ne_top
+      b'.property)
     ?_ ?_
   · rw [← Ring.ord_map_of_flatHom hφloc hφflat]; exact Ring.ord_ne_top hφa
   · rw [← Ring.ord_map_of_flatHom hφloc hφflat]; exact Ring.ord_ne_top hφb
@@ -552,12 +553,12 @@ theorem PrimeDivisor.natCast_ord_sub_eq_zero_of_pointsMap_eq_genericPoint
   obtain ⟨V, U₀, j₀, hj₀, φ, hsq₀, hVaff, hφloc, hcompat₀, -⟩ := key
   obtain ⟨U, r, hUaff⟩ := ElementaryEtaleNeighborhood.exists_affine_refinement B S hS X hX
     (Z.genericPoint B S hS X) U₀
-  have : IsAffine V.scheme.left.1 := hVaff
-  have : IsAffine U.scheme.left.1 := hUaff
+  have : IsAffine V.scheme.left.obj := hVaff
+  have : IsAffine U.scheme.left.obj := hUaff
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj U.scheme) := hUaff
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj V.scheme) := hVaff
   have := Z.isLocallyNoetherian_chart B S hS hX hN U
-  have hVN : IsLocallyNoetherian V.scheme.left.1 :=
+  have hVN : IsLocallyNoetherian V.scheme.left.obj :=
     (exists_atlas_iff_forall_etale B S hS Y (fun T : Scheme.{u} => IsLocallyNoetherian T) hY).mp
       hNY V.scheme V.toSpace (ElementaryEtaleNeighborhood.presheaf_etale_toSpace B S hS hY V)
   have hsq : yoneda.map (r.hom ≫ j₀) ≫ V.toSpace = U.toSpace ≫ f := by
@@ -576,33 +577,33 @@ theorem PrimeDivisor.natCast_ord_sub_eq_zero_of_pointsMap_eq_genericPoint
     have h := mem_genericPoints_of_pointsMap_eq B S hS hY V.scheme V.toSpace V.etale_toSpace
       (hZ ▸ hdim0) _ V.map_point
     rwa [pointsToScheme_presheafPoint] at h
-  have hunit : ∀ x ∈ (Γ(V.scheme.left.1, ⊤))⁰,
+  have hunit : ∀ x ∈ (Γ(V.scheme.left.obj, ⊤))⁰,
       IsUnit (Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U
         (chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) x)) := by
     intro x hx
-    have hgx : IsUnit (V.scheme.left.1.presheaf.germ ⊤ V.point trivial x) :=
+    have hgx : IsUnit (V.scheme.left.obj.presheaf.germ ⊤ V.point trivial x) :=
       Stacks.AlgebraicGeometry.GenericPointSheaf.isUnit_of_mem_nonZeroDivisors_stalk hvgen
-        (V.scheme.left.1.nonZeroDivisors_le_comap_germ_top V.point hx)
+        (V.scheme.left.obj.nonZeroDivisors_le_comap_germ_top V.point hx)
     rw [← map_stalkToHenselianLocalRing_germ_eq_neighborhoodSections B S hS hX hdec Z hY _ j₀ hj₀
       r φ hcompat₀ x]
     exact (hgx.map _).map φ
-  obtain ⟨⟨s, t⟩, hst⟩ := IsLocalization.mk'_surjective (Γ(V.scheme.left.1, ⊤))⁰
+  obtain ⟨⟨s, t⟩, hst⟩ := IsLocalization.mk'_surjective (Γ(V.scheme.left.obj, ⊤))⁰
     (rationalFunctionsToTotalFractionRingOfFlat B S hS hY hintY V.scheme V.toSpace
       (isFlat_of_isEtale B S hS V.etale_toSpace) (g : rationalFunctions B S hS hY))
-  replace hst : IsLocalization.mk' (FractionRing Γ(V.scheme.left.1, ⊤)) s t =
+  replace hst : IsLocalization.mk' (FractionRing Γ(V.scheme.left.obj, ⊤)) s t =
       rationalFunctionsToTotalFractionRingOfFlat B S hS hY hintY V.scheme V.toSpace
         (isFlat_of_isEtale B S hS V.etale_toSpace) (g : rationalFunctions B S hS hY) := hst
-  have hs : s ∈ (Γ(V.scheme.left.1, ⊤))⁰ := by
+  have hs : s ∈ (Γ(V.scheme.left.obj, ⊤))⁰ := by
     refine Stacks.Chow.mem_nonZeroDivisors_of_isUnit_algebraMap
-      (Q := FractionRing Γ(V.scheme.left.1, ⊤)) ?_
-    rw [← IsLocalization.mk'_spec (FractionRing Γ(V.scheme.left.1, ⊤)) s t, hst]
+      (Q := FractionRing Γ(V.scheme.left.obj, ⊤)) ?_
+    rw [← IsLocalization.mk'_spec (FractionRing Γ(V.scheme.left.obj, ⊤)) s t, hst]
     exact (g.isUnit.map _).mul (IsLocalization.map_units _ t)
   have hread : Z.rationalFunctionsToGenericTotalFractionRingOfFlat B S hS hX hdec hN hY hintY f hf
       (g : rationalFunctions B S hS hY) =
       IsLocalization.mk' (Z.genericTotalFractionRing B S hS hX hdec)
         (Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U
           (chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) s))
-        ⟨_, (hunit _ t.2).mem_nonZeroDivisors⟩ := by
+        ⟨_, (hunit _ t.property).mem_nonZeroDivisors⟩ := by
     rw [Z.rationalFunctionsToGenericTotalFractionRingOfFlat_eq_neighborhood B S hS hX hdec hN
         hY hintY f hf U _, neighborhoodFlatReading,
       rationalFunctionsToTotalFractionRingOfFlat_comp B S hS hY hintY (U.toSpace ≫ f) _
@@ -610,14 +611,14 @@ theorem PrimeDivisor.natCast_ord_sub_eq_zero_of_pointsMap_eq_genericPoint
     simp only [chartFractionMap, PrimeDivisor.neighborhoodTotalFractionRingToGeneric,
       IsLocalization.map_mk']
   rw [toNat_ord_sub_eq_of_mk'_eq (Z.genericTotalFractionRing B S hS hX hdec) a b
-    ⟨_, (hunit _ hs).mem_nonZeroDivisors⟩ ⟨_, (hunit _ t.2).mem_nonZeroDivisors⟩
+    ⟨_, (hunit _ hs).mem_nonZeroDivisors⟩ ⟨_, (hunit _ t.property).mem_nonZeroDivisors⟩
     (hab.trans hread)]
   change (((Ring.ord _ (Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U
       (chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) s))).toNat : ℕ) : ℤ) -
     ((Ring.ord _ (Z.neighborhoodSectionsToGenericHenselianLocalRing B S hS hX hdec U
-      (chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) (t : Γ(V.scheme.left.1, ⊤))))).toNat :
+      (chartGlobalSectionsRestrict B S hS (r.hom ≫ j₀) (t : Γ(V.scheme.left.obj, ⊤))))).toNat :
         ℤ) = 0
-  rw [ord_eq_zero_of_isUnit (hunit _ hs), ord_eq_zero_of_isUnit (hunit _ t.2)]
+  rw [ord_eq_zero_of_isUnit (hunit _ hs), ord_eq_zero_of_isUnit (hunit _ t.property)]
   simp
 
 end Square

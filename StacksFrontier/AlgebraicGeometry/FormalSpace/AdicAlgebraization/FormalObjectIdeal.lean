@@ -59,9 +59,9 @@ theorem Ideal.iInf_sup_pow_eq_of_eq_sup_pow {R : Type*} [CommRing R] {m : Ideal 
   choose nxt hnxt hsub using step
   let seq : (k : ℕ) → { a : R // a ∈ J (n + k) } := fun k =>
     Nat.rec (motive := fun k => { a : R // a ∈ J (n + k) }) ⟨x, hx⟩
-      (fun k a => ⟨nxt k a.1 a.2, hnxt k a.1 a.2⟩) k
-  let g : ℕ → R := fun k => (seq k).1
-  have hg : ∀ k, g k ∈ J (n + k) := fun k => (seq k).2
+      (fun k a => ⟨nxt k a.val a.property, hnxt k a.val a.property⟩) k
+  let g : ℕ → R := fun k => (seq k).val
+  have hg : ∀ k, g k ∈ J (n + k) := fun k => (seq k).property
   have hg0 : g 0 = x := rfl
   have hgsucc : ∀ k, g k - g (k + 1) ∈ m ^ (n + k + 1) := fun k =>
     hsub k (g k) (hg k)

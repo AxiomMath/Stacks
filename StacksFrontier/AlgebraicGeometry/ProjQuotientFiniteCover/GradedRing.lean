@@ -88,7 +88,7 @@ def standardAffineChart {m : ℕ} (f : S) (hf : f ∈ 𝒮 m) (hm : 0 < m) :
 /-- The underlying open of `standardAffineChart 𝒮 f hf hm` is `D₊(f)`. -/
 @[simp]
 theorem standardAffineChart_coe {m : ℕ} (f : S) (hf : f ∈ 𝒮 m) (hm : 0 < m) :
-    (standardAffineChart 𝒮 f hf hm).1 = AlgebraicGeometry.Proj.basicOpen 𝒮 f := rfl
+    (standardAffineChart 𝒮 f hf hm).val = AlgebraicGeometry.Proj.basicOpen 𝒮 f := rfl
 
 /-- **Comparing two kernel ideal sheaves on the standard charts, at a graded ring.** For
 quasi-compact morphisms `p, q` to `Proj 𝒮` and homogeneous `f k` of positive degrees whose

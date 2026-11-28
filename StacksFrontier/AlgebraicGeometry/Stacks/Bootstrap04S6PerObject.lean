@@ -103,10 +103,10 @@ variable (C : BigFppfSite.{u}) (S : Scheme.{u}) (hS : C.Contains S)
 object of the big fppf site over `S`, then `AlgebraicGeometry.Stack.Bootstrap04S6` holds. -/
 theorem bootstrap04S6_of_isBootstrapAlgebraicSpaceAlongFlatSurjection
     (h : ∀ T : BigFppfOver C S hS,
-      Space.IsBootstrapAlgebraicSpaceAlongFlatSurjection C T.left.1 T.left.2) :
+      Space.IsBootstrapAlgebraicSpaceAlongFlatSurjection C T.left.obj T.left.property) :
     Bootstrap04S6 C S hS := by
   intro T F' hF' G' hG' g hg hgP
-  have hrep : Space.IsRepresentableByAlgebraicSpaces C T.left.1 T.left.2 g :=
+  have hrep : Space.IsRepresentableByAlgebraicSpaces C T.left.obj T.left.property g :=
     Space.IsRepresentableByAlgebraicSpaces.of_relativelyRepresentable hg
   exact h T g hF' hG' hrep
     (Space.hasProperty_surjectiveMorphismProperty_of_presheaf _ _ _ g
@@ -121,10 +121,10 @@ algebraic spaces is an algebraic space over every object of the big fppf site ov
 `AlgebraicGeometry.Stack.Bootstrap04S6` holds. -/
 theorem bootstrap04S6_of_quotientSheaf
     (h04S6 : ∀ T : BigFppfOver C S hS,
-      Space.Bootstrap04S6QuotientSheaf C T.left.1 T.left.2) :
+      Space.Bootstrap04S6QuotientSheaf C T.left.obj T.left.property) :
     Bootstrap04S6 C S hS :=
   bootstrap04S6_of_isBootstrapAlgebraicSpaceAlongFlatSurjection C S hS fun T =>
-    Space.isBootstrapAlgebraicSpaceAlongFlatSurjection_of_quotientSheaf C T.left.1 T.left.2
+    Space.isBootstrapAlgebraicSpaceAlongFlatSurjection_of_quotientSheaf C T.left.obj T.left.property
       (h04S6 T)
 
 end AlgebraicGeometry.Stack

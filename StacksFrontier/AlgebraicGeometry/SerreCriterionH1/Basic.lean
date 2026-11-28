@@ -150,14 +150,14 @@ private lemma isQuasicoherent_of_affine_restrict (X : Scheme.{u}) (M : X.Modules
     (h : ∀ U : X.Opens, IsAffineOpen U → (M.restrict U.ι).IsQuasicoherent) :
     M.IsQuasicoherent := by
   obtain ⟨S, hS, hcov⟩ := Opens.isBasis_iff_cover.mp X.isBasis_affineOpens ⊤
-  let U : S → X.Opens := fun i ↦ i.1
+  let U : S → X.Opens := fun i ↦ i.val
   have cov : (Opens.grothendieckTopology X).CoversTop U := by
     rw [Opens.coversTop_iff, IsOpenCover]
     exact (sSup_eq_iSup' S).symm.trans hcov.symm
   refine SheafOfModules.QuasicoherentData.isQuasicoherent.{u, u, u, u} (M := M)
     (SheafOfModules.QuasicoherentData.mk (M := M) S U cov (fun i ↦ ?_))
-  have : (M.restrict (U i).ι).IsQuasicoherent := h (U i) (hS i.2)
-  have : IsAffine (U i).toScheme := hS i.2
+  have : (M.restrict (U i).ι).IsQuasicoherent := h (U i) (hS i.property)
+  have : IsAffine (U i).toScheme := hS i.property
   have : ((overEquiv (U i)).inverse).IsEquivalence :=
     (overEquiv (U i)).isEquivalence_inverse
   let F := (overEquiv (U i)).inverse
@@ -399,16 +399,16 @@ private theorem exists_affine_basicOpen_mem_of_forall_isZero_H1_ideal
       trivial
     exact Opens.mem_iSup.mp hyTop
   obtain ⟨f, hybasic, hfU⟩ :=
-    exists_basicOpen_containing_closedPoint_subset_affine X hH₁ U U.2 y hyU hyclosed
-  let fU : Γ(X, U.1) := X.presheaf.map (homOfLE (show U.1 ≤ ⊤ from le_top)).op f
-  have hres := basicOpen_res_top f U.1
+    exists_basicOpen_containing_closedPoint_subset_affine X hH₁ U U.property y hyU hyclosed
+  let fU : Γ(X, U.val) := X.presheaf.map (homOfLE (show U.val ≤ ⊤ from le_top)).op f
+  have hres := basicOpen_res_top f U.val
   have hbasic : X.basicOpen f = X.basicOpen fU := by
     rw [inf_eq_right.mpr hfU] at hres
     exact hres.symm
   refine ⟨f, ?_⟩
   rw [hbasic] at hybasic ⊢
   exact ⟨(X.affineBasicOpen fU).property,
-    (specializes_iff_mem_closure.mpr hyx).mem_open (X.basicOpen fU).2 hybasic⟩
+    (specializes_iff_mem_closure.mpr hyx).mem_open (X.basicOpen fU).is_open' hybasic⟩
 
 private abbrev FinIndex (n : ℕ) := ULift.{u, 0} (Fin n)
 

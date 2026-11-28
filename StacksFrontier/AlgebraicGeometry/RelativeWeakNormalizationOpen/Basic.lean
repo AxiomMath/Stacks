@@ -252,7 +252,7 @@ private lemma isoImage_topIso_appTop
   let p₁ : {q : U.toScheme ⟶ Y // ⊤ ≤ q ⁻¹ᵁ V} := ⟨q₁, hq₁⟩
   let p₂ : {q : U.toScheme ⟶ Y // ⊤ ≤ q ⁻¹ᵁ V} := ⟨q₂, hq₂⟩
   have happ := congrArg (fun p : {q : U.toScheme ⟶ Y // ⊤ ≤ q ⁻¹ᵁ V} =>
-    p.1.appLE V ⊤ p.2) (Subtype.ext hcomp : p₁ = p₂)
+    p.val.appLE V ⊤ p.property) (Subtype.ext hcomp : p₁ = p₂)
   have hfirstComp :
       V.ι.appLE V ⊤ V.ι_preimage_self.ge ≫
           e.hom.appLE ⊤ ⊤ (by simp) = q₁.appLE V ⊤ hq₁ := by

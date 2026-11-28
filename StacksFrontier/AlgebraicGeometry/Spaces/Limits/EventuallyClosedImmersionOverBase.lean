@@ -315,10 +315,10 @@ theorem eventually_isClosedImmersion_app_of_isRepresentable_stage
   have _ : Nonempty Tail := ⟨⟨i₁, le_rfl⟩⟩
   have _ : IsDirected Tail (· ≤ ·) := by
     refine ⟨fun a b => ?_⟩
-    obtain ⟨k, hak, hbk⟩ := IsDirected.directed (r := (· ≤ ·)) a.1 b.1
-    exact ⟨⟨k, a.2.trans hak⟩, hak, hbk⟩
+    obtain ⟨k, hak, hbk⟩ := IsDirected.directed (r := (· ≤ ·)) a.val b.val
+    exact ⟨⟨k, a.property.trans hak⟩, hak, hbk⟩
   let incl : Tail ⥤ I :=
-    { obj i := i.1
+    { obj i := i.val
       map g := homOfLE (leOfHom g)
       map_id := by intros; exact Subsingleton.elim _ _
       map_comp := by intros; exact Subsingleton.elim _ _ }
@@ -345,7 +345,7 @@ theorem eventually_isClosedImmersion_app_of_isRepresentable_stage
     intro j
     have _ : (Esys.obj (op i₁)).IsRepresentable := hi₁rep
     exact Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
-      (Esys.map (homOfLE j.unop.2).op) (hEclosed _).1
+      (Esys.map (homOfLE j.unop.property).op) (hEclosed _).1
   have _ : eConeTail.pt.IsRepresentable :=
     Functor.isRepresentable_of_relativelyRepresentable_of_target_isRepresentable
       (sndLim) hclosedSnd.1
@@ -475,7 +475,8 @@ theorem eventually_isClosedImmersion_app_of_isRepresentable_stage
   -- The tail diagram of schemes is a limit, and Stacks 0A0N applies to it.
   let jBase : Tailᵒᵖ := op ⟨i₁, le_rfl⟩
   have hjBase : IsTerminal jBase :=
-    IsTerminal.ofUniqueHom (fun j => (homOfLE j.unop.2).op) (fun _ _ => Subsingleton.elim _ _)
+    IsTerminal.ofUniqueHom (fun j => (homOfLE j.unop.property).op) (fun _ _ =>
+        Subsingleton.elim _ _)
   have hconeTailLimit : IsLimit coneTail :=
     isLimit_inclusion_mapCone_of_closed B (VTail ⋙ Over.forget (B.obj hS)) jBase hjBase
       (fun j => hTailClosed (hjBase.from j))
@@ -493,8 +494,8 @@ theorem eventually_isClosedImmersion_app_of_isRepresentable_stage
   obtain ⟨jt, hjt⟩ := AlgebraicGeometry.eventually_isClosedImmersion_app_of_isLimit
     schemeTail mapTail coneTail hconeTailLimit mapLimit hconeTailComm
   -- Transport the conclusion back along the chart, by Stacks 03M4.
-  refine Filter.eventually_atTop.2 ⟨jt.unop.1, fun i hi => ?_⟩
-  have hiTail : i₁ ≤ i := jt.unop.2.trans hi
+  refine Filter.eventually_atTop.2 ⟨jt.unop.val, fun i hi => ?_⟩
+  have hiTail : i₁ ≤ i := jt.unop.property.trans hi
   have hj : _root_.AlgebraicGeometry.IsClosedImmersion
       (mapTail.app (op (⟨i, hiTail⟩ : Tail))) :=
     hjt (homOfLE (show jt.unop ≤ (⟨i, hiTail⟩ : Tail) from hi)).op

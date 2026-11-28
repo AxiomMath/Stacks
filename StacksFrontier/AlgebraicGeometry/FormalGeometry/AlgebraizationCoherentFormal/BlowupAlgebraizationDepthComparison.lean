@@ -239,11 +239,11 @@ theorem nonempty_blowupChartPoint (y' : (situationBlowUpU S).toScheme) :
     (Stacks.LocalCohomology.specIdealSheaf S.A S.I) ⟨⊤, isAffineOpen_top _⟩
   have hmem : (situationBlowUpU S).ι y' ∈ ⨆ r : blowupCentreIdeal S,
       (Stacks.Blowup.blowUpAffineChart (Stacks.LocalCohomology.specIdealSheaf S.A S.I)
-        ⟨⊤, isAffineOpen_top _⟩ r.2).opensRange := by
+        ⟨⊤, isAffineOpen_top _⟩ r.property).opensRange := by
     rw [h]
     trivial
   obtain ⟨r, Q, hQ⟩ := TopologicalSpace.Opens.mem_iSup.mp hmem
-  exact ⟨⟨r.1, r.2, Q, hQ⟩⟩
+  exact ⟨⟨r.val, r.property, Q, hQ⟩⟩
 
 variable {S} {y' : (situationBlowUpU S).toScheme} (c : BlowupChartPoint S y')
 

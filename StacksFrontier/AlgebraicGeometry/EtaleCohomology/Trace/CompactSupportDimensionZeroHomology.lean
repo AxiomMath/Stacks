@@ -266,9 +266,10 @@ def compactSupportTruncChainIso (r : ℕ) : (n : ℕ) → n ≤ r →
     haveI : IsIso (Functor.whiskerLeft (torsionHomologyNonneg Λ X).ι
         (compactSupportTruncToTrunc Λ f j kbar n r)) :=
       @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _
-        (fun K => isIso_compactSupportTruncToTrunc_app Λ f j kbar n r K.1
-          (isZero_compactSupportGradedHomology_of_lt Λ f j kbar hdim K.1 K.2 n r (by omega))
-          (isZero_compactSupportGradedHomology_of_lt Λ f j kbar hdim K.1 K.2 n (r + 1)
+        (fun K => isIso_compactSupportTruncToTrunc_app Λ f j kbar n r K.obj
+          (isZero_compactSupportGradedHomology_of_lt Λ f j kbar hdim K.obj K.property n r
+            (by omega))
+          (isZero_compactSupportGradedHomology_of_lt Λ f j kbar hdim K.obj K.property n (r + 1)
             (by omega)))
     compactSupportTruncChainIso r n (by omega) ≪≫
       asIso (Functor.whiskerLeft (torsionHomologyNonneg Λ X).ι
@@ -291,12 +292,12 @@ def compactSupportDimensionZeroHomologyIso (r : ℕ) :
         (compactSupportFrobeniusFunctor.{u, 0} Λ f j kbar ⋙
           DerivedCategory.Plus.homologyFunctor (ModuleCat.{u + 1} Λ) r))) :=
     @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _ (fun K => by
-      have := K.2.1
-      exact isIso_compactSupport_πTruncGE_zero Λ f j kbar r K.1)
+      have := K.property.1
+      exact isIso_compactSupport_πTruncGE_zero Λ f j kbar r K.obj)
   haveI : IsIso (Functor.whiskerLeft (torsionHomologyNonneg Λ X).ι
       (compactSupportGradedToTrunc Λ f j kbar r r)) :=
     @NatIso.isIso_of_isIso_app _ _ _ _ _ _ _
-      (fun K => isIso_compactSupportGradedToTrunc_app_self Λ f j kbar r K.1)
+      (fun K => isIso_compactSupportGradedToTrunc_app_self Λ f j kbar r K.obj)
   asIso (Functor.whiskerLeft (torsionHomologyNonneg Λ X).ι
       (Functor.whiskerRight (CochainComplex.Plus.πTruncGE 0)
         (compactSupportFrobeniusFunctor.{u, 0} Λ f j kbar ⋙
@@ -339,7 +340,7 @@ theorem compactSupportTruncChainIso_hom_frobenius (r : ℕ) (n : ℕ) (h : n ≤
   | succ n ih =>
     refine comp_trans_hom_eq_of_comm _ _ _ _ _ (ih (by omega)) ?_
     exact NatTrans.ext (funext fun K =>
-      NatTrans.congr_app (compactSupportTruncToTrunc_frobenius Λ f j kbar p q hcard n r) K.1)
+      NatTrans.congr_app (compactSupportTruncToTrunc_frobenius Λ f j kbar p q hcard n r) K.obj)
 
 /-- **The isomorphism `Hʳ_c(X_k̄, K) ≅ H⁰_c(X_k̄, Hʳ(K))` commutes with the geometric
 Frobenius** `π_X^*`. -/
@@ -360,7 +361,7 @@ theorem compactSupportDimensionZeroHomologyIso_hom_frobenius (r : ℕ) :
         (CochainComplex.Plus.truncGEFunctor 0) r)) _ ?_ ?_
   · exact NatTrans.ext (funext fun K => NatTrans.congr_app
       (compactSupportFrobeniusAlong_whiskerRight Λ f j kbar p q hcard
-        (CochainComplex.Plus.πTruncGE 0) r) K.1)
+        (CochainComplex.Plus.πTruncGE 0) r) K.obj)
   refine comp_trans_hom_eq_of_comm _ _ _ (Functor.whiskerLeft (torsionHomologyNonneg Λ X).ι
       (compactSupportFrobeniusAlong Λ f j kbar p q hcard
         (CochainComplex.Plus.truncGEFunctor r) r)) _
@@ -369,9 +370,9 @@ theorem compactSupportDimensionZeroHomologyIso_hom_frobenius (r : ℕ) :
       (compactSupportFrobeniusAlong Λ f j kbar p q hcard
         (CochainComplex.Plus.gradedFunctor r) r)) _ ?_ ?_
   · exact comp_symm_hom_eq_of_comm _ _ _ (NatTrans.ext (funext fun K => NatTrans.congr_app
-      (compactSupportGradedToTrunc_frobenius Λ f j kbar p q hcard r r) K.1))
+      (compactSupportGradedToTrunc_frobenius Λ f j kbar p q hcard r r) K.obj))
   · exact NatTrans.ext (funext fun K => NatTrans.congr_app
-      (compactSupportGradedHomologyIso_hom_frobenius Λ f j kbar p q hcard r r 0 (by omega)) K.1)
+      (compactSupportGradedHomologyIso_hom_frobenius Λ f j kbar p q hcard r r 0 (by omega)) K.obj)
 
 end Frobenius
 

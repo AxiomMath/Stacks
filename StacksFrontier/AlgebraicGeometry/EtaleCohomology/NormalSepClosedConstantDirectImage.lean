@@ -203,19 +203,19 @@ private theorem opensToEtale_functorPushforward_mem_iff (X : Scheme.{u})
         (((opensToEtale X).map (f i)).left) := h ▸ Set.mem_univ _
     obtain ⟨i, y, hy⟩ := Set.mem_iUnion.mp hm
     refine ⟨V i, f i, Sieve.ofArrows_mk _ _ i, ?_⟩
-    have hy' : y.1 = x := by
+    have hy' : y.val = x := by
       have h := congrArg Subtype.val hy
       change (X.homOfLE (f i).le y).val = x at h
       exact (X.homOfLE_apply (f i).le y).symm.trans h
-    exact hy' ▸ y.2
+    exact hy' ▸ y.property
   · intro h
     apply Set.eq_univ_of_forall
     intro x
-    obtain ⟨W, g, hg, hx⟩ := h x.1 x.2
+    obtain ⟨W, g, hg, hx⟩ := h x.val x.property
     obtain ⟨i, a, ha⟩ := Sieve.ofArrows.exists hg
-    refine Set.mem_iUnion.mpr ⟨i, ⟨x.1, a.le hx⟩, ?_⟩
+    refine Set.mem_iUnion.mpr ⟨i, ⟨x.val, a.le hx⟩, ?_⟩
     apply Subtype.ext
-    change (X.homOfLE (f i).le ⟨x.1, a.le hx⟩).val = x.val
+    change (X.homOfLE (f i).le ⟨x.val, a.le hx⟩).val = x.val
     exact X.homOfLE_apply _ _
 
 private theorem opensToEtale_isDenseSubsite

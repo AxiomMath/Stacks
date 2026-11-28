@@ -128,7 +128,7 @@ applies. -/
 theorem twistScalarSheafMap_mul_of_eq (i j : ℕ) (n m k : ℤ) (hm : (j : ℤ) + n = m)
     (hk : ((i + j : ℕ) : ℤ) + n = k) (hik : (i : ℤ) + m = k) (a : 𝒮 i) (b : 𝒮 j) :
     twistScalarSheafMap 𝒮 (i + j) n k hk
-        ⟨(a : S) * (b : S), SetLike.mul_mem_graded a.2 b.2⟩ =
+        ⟨(a : S) * (b : S), SetLike.mul_mem_graded a.property b.property⟩ =
       twistScalarSheafMap 𝒮 j n m hm b ≫ twistScalarSheafMap 𝒮 i m k hik a := by
   subst hm
   exact twistScalarSheafMap_mul 𝒮 i j n k hk hik a b

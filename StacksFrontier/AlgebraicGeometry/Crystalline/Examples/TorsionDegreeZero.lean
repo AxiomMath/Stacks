@@ -385,7 +385,7 @@ noncomputable abbrev completedIdeal : Ideal (completedEnvelope p) :=
 /-- The divided powers `γ̄` on `J̄ ⊆ D`, [Stacks, Tag 07KD]. -/
 noncomputable def completedGamma : DividedPowers (completedIdeal p) :=
   (DividedPowers.completedDividedPowers (envelope p).object.ideal
-    (envelope p).object.dividedPowers p (prime_nilpotent_mod_envelope p)).1
+    (envelope p).object.dividedPowers p (prime_nilpotent_mod_envelope p)).val
 
 /-- The completed envelope is an algebra over the base `ℤ_[p]`, through the structure map of the
 envelope. -/
@@ -418,7 +418,7 @@ theorem completedGamma_dpow_algebraMap (n : ℕ) {w : (envelope p).object}
       algebraMap (envelope p).object (completedEnvelope p)
         ((envelope p).object.dividedPowers.dpow n w) :=
   (DividedPowers.completedDividedPowers (envelope p).object.ideal
-    (envelope p).object.dividedPowers p (prime_nilpotent_mod_envelope p)).2 n w hw
+    (envelope p).object.dividedPowers p (prime_nilpotent_mod_envelope p)).property n w hw
       ⟨algebraMap (envelope p).object (completedEnvelope p) w,
         algebraMap_mem_completedIdeal p hw⟩ rfl
 

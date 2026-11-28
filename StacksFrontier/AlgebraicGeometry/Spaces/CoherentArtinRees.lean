@@ -142,7 +142,7 @@ theorem span_image_chartRestrictLinear_eq (M : Modules.{u, u} B S hS F hF) (G : 
               = chartRestrictLinear M φ ((G.ι.val.app (op U)).hom g) :=
             PresheafOfModules.naturality_apply G.ι.val φ.op g
           rw [hnat]
-          exact Submodule.subset_span ⟨(G.ι.val.app (op U)).hom g, g.2, rfl⟩
+          exact Submodule.subset_span ⟨(G.ι.val.app (op U)).hom g, g.property, rfl⟩
       | add t₁ t₂ h₁ h₂ => rw [map_add, map_add]; exact Submodule.add_mem _ h₁ h₂
     obtain ⟨t, ht⟩ := hG ⟨y, hy⟩
     have h := key t
@@ -270,7 +270,7 @@ include hF in
 /-- A family of charts refining a chart whose structure morphism is surjective covers the final
 object of the small étale site. -/
 theorem ofObjects_mem_topology_of_ofArrows {ι : Type*} {U : SmallEtale B S hS F}
-    (hUsurj : IsSurjective B S hS U.1.hom) (A : ι → SmallEtale B S hS F)
+    (hUsurj : IsSurjective B S hS U.obj.hom) (A : ι → SmallEtale B S hS F)
     (mm : ∀ i, A i ⟶ U) (hcov : Sieve.ofArrows A mm ∈ SmallEtale.topology B S hS F U)
     (X : SmallEtale B S hS F) :
     Sieve.ofObjects A X ∈ SmallEtale.topology B S hS F X := by
@@ -462,7 +462,7 @@ theorem exists_idealPowSmul_inf_eq_of_isQuasiCompactSpace (hqc : IsQuasiCompactS
     ⟨CostructuredArrow.mk f₀, presheaf_etale_of_isEtale B S hS hU₀et⟩
   have hUaff : IsAffine
       ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj U) := hU₀aff
-  have hUsurj : IsSurjective B S hS U.1.hom :=
+  have hUsurj : IsSurjective B S hS U.obj.hom :=
     (presheafSurjective_iff_isSurjective_yoneda B S hS F hF U₀ f₀).1 hU₀surj
   obtain ⟨Sv, hSv, hfac⟩ := exists_covering_through_noetherianAffine B S hS F hF hLN U
   obtain ⟨ι, hιfin, V, fV, -, hVle, hVcov⟩ :=

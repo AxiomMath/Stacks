@@ -117,7 +117,7 @@ private theorem exists_isPerfect_detecting_isZero_anyModel (X : Scheme.{u}) [Com
     DerivedCategoryB.derivedCategoryB_isClosedUnderIsomorphisms _ hB
   refine ⟨e.functor.obj E.obj,
     (derivedCategoryB_modelEquiv_functor_obj_iff
-      (SheafOfModules.isQuasicoherent X.ringCatSheaf) _ h E.obj).2 E.2,
+      (SheafOfModules.isQuasicoherent X.ringCatSheaf) _ h E.obj).2 E.property,
     (isPerfect_modelEquiv_iff (X := X.toRingedSpace) _ h E.obj).1 hEperf,
     fun N hN => ⟨fun hz n g => hz.eq_of_tgt _ _, fun hzero => ?_⟩⟩
   refine (Functor.map_isZero e.functor ?_).of_iso (e.counitIso.app N).symm

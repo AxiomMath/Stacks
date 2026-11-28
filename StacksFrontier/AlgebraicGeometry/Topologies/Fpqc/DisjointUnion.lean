@@ -84,7 +84,7 @@ private lemma compactOpenCovered_unit_of_homeomorph
   subst hgh
   rw [IsCompactOpenCovered.iff_of_unique] at hU ⊢
   obtain ⟨V, hV, hU⟩ := hU
-  exact ⟨⟨e '' (V : Set X), e.isOpenMap _ V.2⟩, hV.image e.continuous, by
+  exact ⟨⟨e '' (V : Set X), e.isOpenMap _ V.is_open'⟩, hV.image e.continuous, by
     rwa [Set.image_image]⟩
 
 private lemma compactOpenCovered_homeomorph_iff

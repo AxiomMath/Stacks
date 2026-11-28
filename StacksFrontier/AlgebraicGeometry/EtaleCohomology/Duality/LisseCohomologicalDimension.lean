@@ -118,7 +118,7 @@ theorem exists_comp_eq_id_directImage_inverseImage {Y T : Scheme.{u}} (π : T �
     rw [Nat.cast_mul, ZMod.natCast_zmod_val, inv_mul_cancel₀ hδ', Nat.cast_one]
   refine exists_comp_eq_id_of_equivalence EY ET adjB
     (etaleModuleInverseImageAdj.{u, 0} (ZMod p) π) isoR G
-    (c • (moduleTrace B YB.1 YB.property (SmallEtale.ofEtaleHom B fB) (ZMod p)).app G') ?_
+    (c • (moduleTrace B YB.obj YB.property (SmallEtale.ofEtaleHom B fB) (ZMod p)).app G') ?_
   rw [Preadditive.comp_nsmul, unit_comp_moduleTrace_eq_nsmul B fB (ZMod p) δ G', smul_smul,
     nsmul_id_sheaf_zmod_eq G' hc, one_smul]
   rfl

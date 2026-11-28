@@ -64,7 +64,7 @@ def affLegY : AlgebraicSpaces B S hS := ⟨G.obj.obj.right.left, G.obj.property.
 /-- The space `V' = V ×_U U'` of a glueing triple. -/
 def affLegV : AlgebraicSpaces B S hS :=
   ⟨((Over.pullback (D.U.fromPreimage D.f)).obj G.obj.obj.left).left,
-    isAlgebraicSpace_pullback B S hS _ _ G.obj.property.2.1 D.spaceV.2 D.spaceU.2⟩
+    isAlgebraicSpace_pullback B S hS _ _ G.obj.property.2.1 D.spaceV.property D.spaceU.property⟩
 
 /-- The leg `U' ⟶ U`. -/
 def affLegUHom : D.affLegU G ⟶ D.spaceU := ObjectProperty.homMk G.obj.obj.left.hom

@@ -176,14 +176,14 @@ theorem curvesPlus_classifying_factors_iff (X : CurveFamily B hZ)
     ((∃ g : BasedCategory.ofFunctor (Over.map X.base.hom) ⥤ᵇ
           (curvesPlusFiberedCategory B hZ).val,
         Nonempty (g.comp (curvesPlusInclusion B hZ).hom ≅ y)) ↔
-      ∃ Z : Subfunctor X.total.1, Space.IsClosedSubspace B integerBase hZ Z ∧
+      ∃ Z : Subfunctor X.total.obj, Space.IsClosedSubspace B integerBase hZ Z ∧
         Set.range (Space.pointsMap B integerBase hZ Z.toFunctor Z.ι) =
           CurveFamily.nonSmoothLocus B hZ X ∧
         Space.IsFinite B integerBase hZ (Z.ι ≫ X.toBase.hom)) ∧
     ((∃ g : BasedCategory.ofFunctor (Over.map X.base.hom) ⥤ᵇ
           (curvesPlusFiberedCategory B hZ).val,
         Nonempty (g.comp (curvesPlusInclusion B hZ).hom ≅ y)) ↔
-      ∀ Z : Subfunctor X.total.1, Space.IsClosedSubspace B integerBase hZ Z →
+      ∀ Z : Subfunctor X.total.obj, Space.IsClosedSubspace B integerBase hZ Z →
         Set.range (Space.pointsMap B integerBase hZ Z.toFunctor Z.ι) =
           CurveFamily.nonSmoothLocus B hZ X →
         Space.IsFinite B integerBase hZ (Z.ι ≫ X.toBase.hom)) :=
@@ -254,9 +254,9 @@ theorem isFiniteNonSmoothLocus_curveFamilyOfProperOverField_iff
   have hpts : Subsingleton (Space.points B integerBase hZ (schemeSpace X.base).obj) :=
     (Space.pointsEquivScheme B integerBase hZ X.base).subsingleton
   have hfib : ∀ y₀ : Space.points B integerBase hZ (schemeSpace X.base).obj,
-      {x : Space.points B integerBase hZ X.total.1 |
+      {x : Space.points B integerBase hZ X.total.obj |
         x ∈ CurveFamily.nonSmoothLocus B hZ X ∧
-          Space.pointsMap B integerBase hZ X.total.1 X.toBase.hom x = y₀} =
+          Space.pointsMap B integerBase hZ X.total.obj X.toBase.hom x = y₀} =
         CurveFamily.nonSmoothLocus B hZ X := fun y₀ => by
     ext x
     exact ⟨fun h => h.1, fun h => ⟨h, Subsingleton.elim _ _⟩⟩
@@ -266,7 +266,7 @@ theorem isFiniteNonSmoothLocus_curveFamilyOfProperOverField_iff
   · rcases isEmpty_or_nonempty (Space.points B integerBase hZ (schemeSpace X.base).obj)
       with hE | ⟨⟨y₀⟩⟩
     · have : IsEmpty ((BigFppfOver.toScheme B integerBase hZ).obj T) :=
-        ⟨fun t => hE.false (Space.pointsMap B integerBase hZ X.total.1 X.toBase.hom (eT.symm t))⟩
+        ⟨fun t => hE.false (Space.pointsMap B integerBase hZ X.total.obj X.toBase.hom (eT.symm t))⟩
       exact Set.toFinite _
     · have hfin := h y₀
       rw [hns] at hfin
@@ -320,14 +320,14 @@ theorem exists_curvesPlus :
           ((∃ g : BasedCategory.ofFunctor (Over.map X.base.hom) ⥤ᵇ
                 (curvesSubFiberedCategory B hZ P hP).val,
               Nonempty (g.comp (curvesSubInclusion B hZ P hP).hom ≅ y)) ↔
-            ∃ Z : Subfunctor X.total.1, Space.IsClosedSubspace B integerBase hZ Z ∧
+            ∃ Z : Subfunctor X.total.obj, Space.IsClosedSubspace B integerBase hZ Z ∧
               Set.range (Space.pointsMap B integerBase hZ Z.toFunctor Z.ι) =
                 CurveFamily.nonSmoothLocus B hZ X ∧
               Space.IsFinite B integerBase hZ (Z.ι ≫ X.toBase.hom)) ∧
           ((∃ g : BasedCategory.ofFunctor (Over.map X.base.hom) ⥤ᵇ
                 (curvesSubFiberedCategory B hZ P hP).val,
               Nonempty (g.comp (curvesSubInclusion B hZ P hP).hom ≅ y)) ↔
-            ∀ Z : Subfunctor X.total.1, Space.IsClosedSubspace B integerBase hZ Z →
+            ∀ Z : Subfunctor X.total.obj, Space.IsClosedSubspace B integerBase hZ Z →
               Set.range (Space.pointsMap B integerBase hZ Z.toFunctor Z.ι) =
                 CurveFamily.nonSmoothLocus B hZ X →
               Space.IsFinite B integerBase hZ (Z.ι ≫ X.toBase.hom))) ∧

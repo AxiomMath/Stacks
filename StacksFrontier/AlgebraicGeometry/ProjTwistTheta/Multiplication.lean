@@ -115,10 +115,8 @@ namespace Stacks.AlgebraicGeometry.ProjTwistTheta
 
 universe u w w'
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
-  TopCat.Presheaf.IsSheaf
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 /-! ### Morphisms out of a tensor product of sheaves of modules -/
 
@@ -213,9 +211,9 @@ public theorem twistPushforwardMap_mul_val (ψ : 𝒜 →+*ᵍ ℬ) (n m : ℤ)
         (((twistMultiplicationMap 𝒜 n m).val.app (.op U)).hom
           (Stacks.SheafOfModules.TensorStalkRingedSpace.toTensorSheafSection
             (AlgebraicGeometry.Proj 𝒜).toRingedSpace
-            (twistingSheaf 𝒜 n) (twistingSheaf 𝒜 m) (.op U) (s ⊗ₜ t)))).1 z =
-      (((twistPushforwardMap 𝒜 ℬ ψ n).val.app (.op U)).hom' s).1 z *
-        (((twistPushforwardMap 𝒜 ℬ ψ m).val.app (.op U)).hom' t).1 z := by
+            (twistingSheaf 𝒜 n) (twistingSheaf 𝒜 m) (.op U) (s ⊗ₜ t)))).val z =
+      (((twistPushforwardMap 𝒜 ℬ ψ n).val.app (.op U)).hom' s).val z *
+        (((twistPushforwardMap 𝒜 ℬ ψ m).val.app (.op U)).hom' t).val z := by
   refine Eq.trans (twistPushforwardMap_app_val 𝒜 ℬ ψ (n + m) (.op U) _ z) ?_
   refine Eq.trans (congrArg (twistFibreMap 𝒜 ℬ ψ (liftPt 𝒜 ℬ ψ z))
     (Stacks.AlgebraicGeometry.TwistTensor.twistMultiplicationMap_tmul 𝒜 n m U s t

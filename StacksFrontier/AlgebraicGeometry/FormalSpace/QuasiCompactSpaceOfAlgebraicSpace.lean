@@ -202,7 +202,7 @@ theorem isQuasiCompactSpace_of_isQuasiCompactSpace_of_iso
     refine (Space.isSurjectiveULift_whiskerRight_iff.{u + 1} B S hS m).mp ?_
     rwa [Space.IsSurjectiveULift, hm]
   have hT₀ : CompactSpace ((BigFppfOver.toScheme B S hS).obj T₀) := by
-    have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) := (D.obj i₀).2
+    have : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) := (D.obj i₀).property
     infer_instance
   exact Space.IsQuasiCompactSpace.of_isSurjective B S hS (isAlgebraicSpace_yoneda B S hS T₀) hP
     hmsurj (Space.isQuasiCompact_yoneda_of_compact B S hS T₀ hT₀)

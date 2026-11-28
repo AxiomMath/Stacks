@@ -30,6 +30,16 @@ functor that the (exact) étale pullback `AlgebraicGeometry.Space.etaleModulePul
 * [Stacks Project, Tag 03LP](https://stacks.math.columbia.edu/tag/03LP)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] AlgebraicGeometry.Space.additive_spacesEtaleModelModulesEquiv_functor
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
+attribute [local instance] AlgebraicGeometry.Space.instIsRightAdjointEtaleModulePullback
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -49,14 +59,17 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 model of `Y` through the equivalence `AlgebraicGeometry.Space.spacesEtaleModelModulesEquiv` of
 Stacks 03G1. -/
 abbrev spacesEtaleModelModulesEquivEtalePullback :
-    (spacesEtaleModelRingedTopos B S hS Y).Modules ⥤ Modules.{u, u} B S hS X.1 X.2 :=
+    (spacesEtaleModelRingedTopos B S hS Y).Modules ⥤ Modules.{u, u} B S hS X.obj X.property :=
   (spacesEtaleModelModulesEquiv B S hS Y).functor ⋙ etaleModulePullback.{u, u} B S hS j hj
 
 /-- The functor `AlgebraicGeometry.Space.spacesEtaleModelModulesEquivEtalePullback` is additive. -/
-instance spacesEtaleModelModulesEquivEtalePullback_additive :
+theorem spacesEtaleModelModulesEquivEtalePullback_additive :
     (spacesEtaleModelModulesEquivEtalePullback B S hS j hj).Additive :=
   haveI := etaleModulePullback_additive B S hS j hj
   Functor.additive_of_preserves_binary_products _
+
+attribute [local instance]
+  AlgebraicGeometry.Space.spacesEtaleModelModulesEquivEtalePullback_additive
 
 /-- **The derived pullback along an étale morphism on the spaces-étale models is the derived
 étale pullback on the small étale sites**, under the equivalences of Stacks 03G1. -/
@@ -151,7 +164,7 @@ theorem spacesEtaleModelDerivedPullbackCompIso_hom_app_comp_isoOfEtale
     have n := (spacesEtaleModelDerivedPullbackIsoOfEtale B S hS f hf).hom.naturality
       ((spacesEtaleModelHom B S hS g).pullbackTopos.mapDerivedCategoryFactorsh.hom.app J)
     simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.whiskerLeft_app]
-    rw [spacesEtaleModelDerivedPullbackIsoOfEtale_hom_app_Qh B S hS (f ≫ g) hfg J,
+    simp only [spacesEtaleModelDerivedPullbackIsoOfEtale_hom_app_Qh B S hS (f ≫ g) hfg J,
       reassoc_of% (spacesEtaleModelDerivedPullbackCompIso_hom_app_comp_derivedPullbackComparison_app
         B S hS f g J),
       Functor.mapDerivedCategoryCompIso_hom_app_Qh,
@@ -208,9 +221,12 @@ theorem spacesEtaleModelDerivedPullbackOfEtaleTransportIso_comp
   have := preservesFiniteLimits_spacesEtaleModelHom_pullbackTopos B S hS f hf
   have := preservesFiniteLimits_spacesEtaleModelHom_pullbackTopos B S hS g hg
   have := preservesFiniteLimits_spacesEtaleModelHom_pullbackTopos B S hS (f ≫ g) hfg
-  obtain ⟨_, _, _⟩ := exact_functor_of_equivalence (spacesEtaleModelModulesEquiv B S hS X)
-  obtain ⟨_, _, _⟩ := exact_functor_of_equivalence (spacesEtaleModelModulesEquiv B S hS Y)
-  obtain ⟨_, _, _⟩ := exact_functor_of_equivalence (spacesEtaleModelModulesEquiv B S hS Z)
+  have hobt1 := exact_functor_of_equivalence (spacesEtaleModelModulesEquiv B S hS X)
+  obtain ⟨_, _, _⟩ := hobt1
+  have hobt2 := exact_functor_of_equivalence (spacesEtaleModelModulesEquiv B S hS Y)
+  obtain ⟨_, _, _⟩ := hobt2
+  have hobt3 := exact_functor_of_equivalence (spacesEtaleModelModulesEquiv B S hS Z)
+  obtain ⟨_, _, _⟩ := hobt3
   have h := spacesEtaleModelDerivedPullbackCompIso_hom_app_comp_isoOfEtale B S hS f g hf hg hfg
   rw [← Stacks.DerivedCategoryComparisons.mapDerivedCategoryCompIso_inv_comp_isoOfNatIso_hom] at h
   exact comp_coherence_isoWhiskerRight_trans

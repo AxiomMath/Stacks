@@ -391,16 +391,12 @@ private lemma isLocallyOfFinitePresentation_of_isIso_precomp
   refine h U V (a ≫ inv e) b φ (MorphismProperty.RespectsIso.postcomp E (inv e) a ha) hb ?_
   simpa only [Category.assoc, IsIso.inv_hom_id_assoc] using hφ
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site times out at the default
 /-- Limits of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasLimits_presheaf :
     HasLimitsOfSize.{0, 0} ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf : HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) :=

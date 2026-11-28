@@ -291,7 +291,7 @@ theorem exists_forall_eval_mem_and_not_mem_augmentationIdealSq [Fact p.Prime] :
             (hδ _ _) (hδ _ _)]
           simp only [moment_piZModCoord_piZModBasis, E, O]
           split_ifs <;> first | (exfalso; omega) | norm_num
-        · intro ha; exact absurd (Finset.mem_range.2 a.2) ha
+        · intro ha; exact absurd (Finset.mem_range.2 a.isLt) ha
       · simp only [piZModBasis, Pi.mulSingle_apply]
         exact ite_eq_right_iff.2 fun h => absurd h (by have := i.isLt; omega)
     rw [← h1, h2]

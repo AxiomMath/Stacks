@@ -113,7 +113,7 @@ theorem traceCoord_eq_sum (hA : W.PoincareDuality) (hB : W.Kunneth)
       (hY : IsNonemptyEquidimensional Y d) (b : W.grade Y (2 * (d : ℤ))),
       W.traceCoord Y d hY b = W.traceProj Y d hY b := by
     intro Y hY b
-    rw [traceProj_of_mem W Y d hY b.2, trace_eq_traceCoord, LinearEquiv.apply_symm_apply]
+    rw [traceProj_of_mem W Y d hY b.property, trace_eq_traceCoord, LinearEquiv.apply_symm_apply]
   rw [hproj]
   conv_lhs => rw [← sum_extendByZero_pull (hA := hA) (hB := hB) (hC := hC) Finset.univ
     (fun i ↦ compAtι X i) (fun x ↦ exists_mem_range_compAtι X x)
@@ -138,7 +138,7 @@ structure VarietyGradedIso (W W' : WeilData k F) where
   e_mul : ∀ (V : (SmoothProjective k).FullSubcategory) (i j : ℤ)
     (a : W.grade ((toSchemeCat k).obj V) i) (b : W.grade ((toSchemeCat k).obj V) j),
     (e V (i + j) ⟨(a : W.H ((toSchemeCat k).obj V)) * (b : W.H ((toSchemeCat k).obj V)),
-      SetLike.GradedMul.mul_mem a.2 b.2⟩ : W'.H ((toSchemeCat k).obj V)) =
+      SetLike.GradedMul.mul_mem a.property b.property⟩ : W'.H ((toSchemeCat k).obj V)) =
       (e V i a : W'.H ((toSchemeCat k).obj V)) * (e V j b : W'.H ((toSchemeCat k).obj V))
   /-- They send `1` to `1`. -/
   e_one : ∀ V, (e V 0 ⟨1, SetLike.GradedOne.one_mem⟩ : W'.H ((toSchemeCat k).obj V)) = 1
@@ -159,10 +159,10 @@ def symm (Θ : VarietyGradedIso W W') : VarietyGradedIso W' W where
     rw [LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply] at h
     have h' : ((Θ.e V (i + j)).symm
         ⟨(a : W'.H ((toSchemeCat k).obj V)) * (b : W'.H ((toSchemeCat k).obj V)),
-          SetLike.GradedMul.mul_mem a.2 b.2⟩) =
+          SetLike.GradedMul.mul_mem a.property b.property⟩) =
         ⟨((Θ.e V i).symm a : W.H ((toSchemeCat k).obj V)) *
           ((Θ.e V j).symm b : W.H ((toSchemeCat k).obj V)),
-          SetLike.GradedMul.mul_mem ((Θ.e V i).symm a).2 ((Θ.e V j).symm b).2⟩ := by
+          SetLike.GradedMul.mul_mem ((Θ.e V i).symm a).property ((Θ.e V j).symm b).property⟩ := by
       apply (Θ.e V (i + j)).injective
       rw [LinearEquiv.apply_symm_apply]
       exact Subtype.ext h.symm
@@ -196,7 +196,7 @@ theorem extMap_mem (X : (SmoothProjectiveScheme k).FullSubcategory) (n : ℤ) (a
     Θ.extMap hA' hB' hC' X n a ∈ W'.grade X n := by
   rw [extMap, LinearMap.sum_apply]
   exact Submodule.sum_mem _ fun i _ ↦
-    extendByZero_mem (hA := hA') (hB := hB') (hC := hC') _ (Θ.e _ n _).2
+    extendByZero_mem (hA := hA') (hB := hB') (hC := hC') _ (Θ.e _ n _).property
 
 /-- **The extension `Θ_X : H^n(X) → H'^n(X)`.** -/
 def ext (X : (SmoothProjectiveScheme k).FullSubcategory) (n : ℤ) :
@@ -256,10 +256,10 @@ def toGradedIso : GradedIso W W' where
   e_mul X i j a b := by
     refine ext_of_pull_compAtι hA' hB' hC' fun l ↦ ?_
     have h : W.pullDeg (compAtι X l) (i + j) ⟨(a : W.H X) * (b : W.H X),
-        SetLike.GradedMul.mul_mem a.2 b.2⟩ =
+        SetLike.GradedMul.mul_mem a.property b.property⟩ =
         ⟨(W.pullDeg (compAtι X l) i a : W.H _) * (W.pullDeg (compAtι X l) j b : W.H _),
-          SetLike.GradedMul.mul_mem (W.pullDeg (compAtι X l) i a).2
-            (W.pullDeg (compAtι X l) j b).2⟩ :=
+          SetLike.GradedMul.mul_mem (W.pullDeg (compAtι X l) i a).property
+            (W.pullDeg (compAtι X l) j b).property⟩ :=
       Subtype.ext (by simp only [coe_pullDeg, map_mul])
     rw [extEquiv_apply, Θ.pull_ext hA' hB' hC', map_mul, extEquiv_apply, extEquiv_apply,
       Θ.pull_ext hA' hB' hC', Θ.pull_ext hA' hB' hC', ← Θ.e_mul, h]
@@ -363,7 +363,7 @@ theorem toIso_preservesCycleClass (κ : Fˣ) (hγ : ∀ (V : (SmoothProjective k
     rw [toGradedIso_cycleClassCoord hA hB hC hA' hB' hC' (κ : F) hγ X n α, smul_smul,
       val_inv_zpow_mul_pow, one_smul]
   · rw [codimensionChowGroup_eq_zero_of_neg X hi α]
-    simp
+    simp [-map_zero, LinearEquiv.map_zero, AddMonoidHom.map_zero]
 
 /-- **`Θ.toIso` preserves the trace maps**, if `Θ` scales them by `κ^d` on varieties. -/
 theorem toIso_preservesTrace (κ : Fˣ) (htr : ∀ (V : (SmoothProjective k).FullSubcategory) (d : ℕ)

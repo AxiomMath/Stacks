@@ -69,7 +69,7 @@ private theorem card_le_toENat_rank_quotient_add_one (k : Type u) [Field k] {ι 
     convert hli.cardinal_le_rank using 1
     exact (Equiv.sigmaPUnit ι).cardinal_eq.symm
   rw [← rank_quotient_add_rank_of_divisionRing N] at hprod
-  simpa [ENat.card, map_add] using
+  simpa [map_add] using
     Cardinal.enat_gc.monotone_u (hprod.trans (add_le_add_right hN _))
 
 /-- The delta invariant of a strictly henselian reduced Nagata
@@ -141,7 +141,7 @@ public lemma deltaInvariant_ge_numberOfGeometricBranches_sub_one_of_strictlyHens
     let y : N := ⟨g 1, ⟨1, rfl⟩⟩
     have hsurj : Function.Surjective (LinearMap.toSpanSingleton k N y) := by
       intro x
-      rcases x.2 with ⟨a, ha⟩
+      rcases x.property with ⟨a, ha⟩
       refine ⟨Ideal.Quotient.mk (maximalIdeal A) a, Subtype.ext ?_⟩
       change Ideal.Quotient.mk (maximalIdeal A) a • (y : p) = (x : p)
       rw [hmk]
@@ -242,7 +242,7 @@ private theorem normalization_factor_dim_one (A : Type u) [CommRing A]
     ∀ i, ringKrullDim (B i) = 1 := by
   classical
   let C := integralClosure A (FractionRing A)
-  let : IsNoetherianRing A := hA.1
+  let : IsNoetherianRing A := hA.isNoetherianRing
   let : Module.Finite A C := module_finite_integralClosure_fractionRing hA
   let : IsIntegralClosure C A (FractionRing A) := integralClosure.isIntegralClosure A _
   let : Algebra.IsIntegral A C := ⟨fun x => IsIntegralClosure.isIntegral A (FractionRing A) x⟩
@@ -328,12 +328,12 @@ private noncomputable def maximalSpectrum_pi_equiv_fin (m : ℕ) (B : Fin m → 
       have heval : Function.Surjective eval := Function.surjective_eval _
       have hqmax : q.asIdeal.IsMaximal := by
         have hmap := Ideal.map_eq_top_or_isMaximal_of_surjective (f := eval)
-          (I := M.asIdeal) heval M.2
+          (I := M.asIdeal) heval M.isMaximal
         have hMideal : M.asIdeal = Ideal.comap eval q.asIdeal := by
           simpa [eval, MaximalSpectrum.toPrimeSpectrum] using
             (congrArg PrimeSpectrum.asIdeal hq).symm
         rw [hMideal, Ideal.map_comap_of_surjective eval heval] at hmap
-        exact hmap.resolve_left q.2.ne_top
+        exact hmap.resolve_left q.isPrime.ne_top
       have hqeq : q.asIdeal = maximalIdeal (B i) := eq_maximalIdeal hqmax
       refine ⟨i, ?_⟩
       apply MaximalSpectrum.ext
@@ -360,7 +360,7 @@ public theorem exists_isWedge_of_deltaInvariant_eq_numberOfGeometricBranches_sub
       IsLocalRing.IsWedge A B := by
   classical
   let C := integralClosure A (FractionRing A)
-  let : IsNoetherianRing A := hA.1
+  let : IsNoetherianRing A := hA.isNoetherianRing
   let : Module.Finite A C := module_finite_integralClosure_fractionRing hA
   obtain ⟨m, B, hBcomm, hBalgebra, hBlocal, hBfinite, ⟨e⟩⟩ :=
     exists_algEquiv_pi_isLocalRing A C
@@ -612,7 +612,7 @@ public theorem exists_isWedge_of_deltaInvariant_eq_numberOfGeometricBranches_sub
     algebraMap_integralClosure_injective A (e.toRingEquiv.injective (congrArg Subtype.val hab))
   have hfW_surj : Function.Surjective fW := by
     intro y
-    let b : ∀ i : Fin (n + 1), B i := y.1
+    let b : ∀ i : Fin (n + 1), B i := y.val
     let c : C := e.symm b
     let xκ : κ := (eRes (Fin.last n)).symm
       (IsLocalRing.residue (B (Fin.last n)) (b (Fin.last n)))
@@ -620,7 +620,7 @@ public theorem exists_isWedge_of_deltaInvariant_eq_numberOfGeometricBranches_sub
     have hcommon (i : Fin (n + 1)) :
         (eRes i).symm (IsLocalRing.residue (B i) (b i)) = xκ := by
       rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
-      · have h := congrArg (eRes (Fin.last n)).symm (y.2 j)
+      · have h := congrArg (eRes (Fin.last n)).symm (y.property j)
         simpa [eW, xκ, RingEquiv.trans_apply] using h
       · simp [xκ]
     have hcoords : rhoC c = rhoA a₀ := by

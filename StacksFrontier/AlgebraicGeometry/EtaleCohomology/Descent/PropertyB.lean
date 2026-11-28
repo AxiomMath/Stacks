@@ -208,7 +208,7 @@ private lemma sectionLifting_of_hasPropertyB {X Y : Scheme.{u}} (f : X ⟶ Y)
     @MorphismProperty.Over.homMk Scheme.{u} (inferInstance : Category.{u, u + 1} Scheme.{u})
       (@Etale : MorphismProperty Scheme.{u}) (⊤ : MorphismProperty Scheme.{u}) X
       (inferInstance : (⊤ : MorphismProperty Scheme.{u}).IsMultiplicative)
-      (Etale.mk (𝒰.X i ↘ X)) P (𝒰.f i) (hOver.isOver_map i).1 (by trivial)
+      (Etale.mk (𝒰.X i ↘ X)) P (𝒰.f i) (hOver.isOver_map i).comp_over (by trivial)
   have hlift (i : 𝒰.I₀) :
       ∃ t : F.obj.obj (op (Etale.mk (𝒰.X i ↘ X))),
         η.hom.app (op (Etale.mk (𝒰.X i ↘ X))) t = G.obj.map (liftArrow i).op s :=

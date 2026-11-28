@@ -171,7 +171,7 @@ theorem commStalkRingMap_eq_stalkMap_lrs {Y W : LocallyRingedSpace.{u}} (g : Y �
 /-- **The comparison ring homomorphism of a morphism of locally ringed spaces is local.** -/
 theorem isLocalHom_commStalkRingMap_lrs {Y W : LocallyRingedSpace.{u}} (g : Y ⟶ W) (y : Y) :
     IsLocalHom (Stacks.PullbackTensorIso.commStalkRingMap g.toShHom y) :=
-  (commStalkRingMap_eq_stalkMap_lrs g y) ▸ g.2 y
+  (commStalkRingMap_eq_stalkMap_lrs g y) ▸ g.prop y
 
 /-- **The comparison ring homomorphism is local.** Immediate from
 `Stacks.NonvanishingPullback.commStalkRingMap_eq_stalkMap` and Mathlib's instance for the stalk

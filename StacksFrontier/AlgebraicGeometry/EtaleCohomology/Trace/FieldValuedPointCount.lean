@@ -81,9 +81,9 @@ def residueEmbeddingsEquivAlgHom (x : X) :
     residueEmbeddings f K x ≃ (X.residueField x →ₐ[k] K) :=
   let : Algebra k (X.residueField x) := (fieldToResidue f x).hom.toAlgebra
   { toFun := fun σ =>
-      { toRingHom := σ.1.hom
+      { toRingHom := σ.val.hom
         commutes' := fun r => by
-          have h := congrArg (fun φ : CommRingCat.of k ⟶ CommRingCat.of K => φ.hom r) σ.2
+          have h := congrArg (fun φ : CommRingCat.of k ⟶ CommRingCat.of K => φ.hom r) σ.property
           simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h
           exact h }
     invFun := fun φ => ⟨CommRingCat.ofHom φ.toRingHom, by
@@ -102,8 +102,8 @@ public def fieldValuedPointsEquiv :
       fun g => by
         conv_lhs => rw [← (Scheme.SpecToEquivOfField K X).symm_apply_apply g]
         exact fromSpecResidueField_comp_eq_iff f K _ _).trans
-    { toFun := fun c => ⟨c.1.1, ⟨c.1.2, c.2⟩⟩
-      invFun := fun c => ⟨⟨c.1, c.2.1⟩, c.2.2⟩
+    { toFun := fun c => ⟨c.val.1, ⟨c.val.2, c.property⟩⟩
+      invFun := fun c => ⟨⟨c.1, c.2.val⟩, c.2.property⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
 
@@ -163,10 +163,10 @@ the finite field `k` of degree `n`, then `#X(K) = ∑_{x ∈ |X|, deg x ∣ n} d
 public theorem natCard_fieldValuedPoints :
     Nat.card (fieldValuedPoints f K) =
       ∑ x ∈ (closedPointsDegreeLE f (Module.finrank k K)).filter
-        (fun x => residueDegree f x.1 ∣ Module.finrank k K), residueDegree f x.1 := by
+        (fun x => residueDegree f x.val ∣ Module.finrank k K), residueDegree f x.val := by
   have hpos : 0 < Module.finrank k K := Module.finrank_pos
   set S := (closedPointsDegreeLE f (Module.finrank k K)).filter
-    (fun x => residueDegree f x.1 ∣ Module.finrank k K)
+    (fun x => residueDegree f x.val ∣ Module.finrank k K)
   have hmem : ∀ (x : X) (σ : residueEmbeddings f K x),
       ∃ h : IsClosed ({x} : Set X), (⟨x, h⟩ : closedPoints X) ∈ S := by
     intro x σ
@@ -174,21 +174,21 @@ public theorem natCard_fieldValuedPoints :
     refine ⟨hc, Finset.mem_filter.2 ⟨?_, hd⟩⟩
     simp only [closedPointsDegreeLE, Set.Finite.mem_toFinset, Set.mem_ofPred_eq]
     exact Nat.le_of_dvd hpos hd
-  let e : (Σ x : X, residueEmbeddings f K x) ≃ Σ y : S, residueEmbeddings f K y.1.1 :=
+  let e : (Σ x : X, residueEmbeddings f K x) ≃ Σ y : S, residueEmbeddings f K y.val.val :=
     { toFun := fun c => ⟨⟨⟨c.1, (hmem c.1 c.2).1⟩, (hmem c.1 c.2).2⟩, c.2⟩
-      invFun := fun c => ⟨c.1.1.1, c.2⟩
+      invFun := fun c => ⟨c.1.val.val, c.2⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  have hfin : ∀ y : S, Finite (residueEmbeddings f K y.1.1) := by
+  have hfin : ∀ y : S, Finite (residueEmbeddings f K y.val.val) := by
     intro y
     refine Nat.finite_of_card_ne_zero ?_
-    have hd := (Finset.mem_filter.1 y.2).2
+    have hd := (Finset.mem_filter.1 y.property).2
     rw [natCard_residueEmbeddings, ite_eq_left hd]
     exact residueDegree_ne_zero_of_dvd_finrank f K hd
   rw [Nat.card_congr ((fieldValuedPointsEquiv f K).trans e), Nat.card_sigma,
     ← Finset.sum_coe_sort S]
   refine Finset.sum_congr rfl fun y _ => ?_
-  rw [natCard_residueEmbeddings, ite_eq_left (Finset.mem_filter.1 y.2).2]
+  rw [natCard_residueEmbeddings, ite_eq_left (Finset.mem_filter.1 y.property).2]
 
 end Count
 

@@ -100,7 +100,7 @@ public theorem bigSmoothOver_zariski_openCoverData (B : BigSmoothSite.{u}) (S : 
     simpa [U'] using hU
   let O : X.OpenCover.{u + 1} := X.openCoverOfIsOpenCover U' hU'
   let V : O.I₀ → B.category := fun i =>
-    ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T.left.2⟩
+    ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T.left.property⟩
   let f : ∀ i, V i ⟶ T.left := fun i => ⟨O.f i⟩
   let W : O.I₀ → BigSmoothOver B S hS := fun i => Over.mk (f i ≫ T.hom)
   let a : ∀ i, W i ⟶ T := fun i => Over.homMk (f i) (by simp [W])
@@ -112,8 +112,8 @@ public theorem bigSmoothOver_zariski_openCoverData (B : BigSmoothSite.{u}) (S : 
     rw [hpush]
     exact O.mem_grothendieckTopology
   · intro i y
-    change y.1 ∈ U' i
-    simpa [U'] using y.2
+    change y.val ∈ U' i
+    simpa [U'] using y.property
 
 /-- Locally constant `G`-valued maps form a sheaf on the big smooth site of `S`. -/
 public theorem locallyConstantMaps_isSheaf_bigSmooth (B : BigSmoothSite.{u}) (S : Scheme.{u})

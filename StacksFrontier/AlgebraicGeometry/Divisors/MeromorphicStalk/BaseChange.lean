@@ -213,12 +213,12 @@ def stalkTensorCocone :
   pt := AddCommGrpCat.of
     (TensorProduct ↑(O₁.stalk x) ↑(O₂.stalk x) ↑((presheafOn G).stalk x))
   ι :=
-    { app := fun V => AddCommGrpCat.ofHom (stalkTmulHom θ G x halg V.unop.1 V.unop.2)
+    { app := fun V => AddCommGrpCat.ofHom (stalkTmulHom θ G x halg V.unop.val V.unop.property)
       naturality := by
         intro V V' i
-        have h : (V'.unop.1 : Opens X) ≤ V.unop.1 := leOfHom ((OpenNhds.inclusion x).map i.unop)
+        have h : (V'.unop.val : Opens X) ≤ V.unop.val := leOfHom ((OpenNhds.inclusion x).map i.unop)
         exact AddCommGrpCat.hom_ext (AddMonoidHom.ext fun t =>
-          stalkTmulHom_res θ G x halg h V'.unop.2 t) }
+          stalkTmulHom_res θ G x halg h V'.unop.property t) }
 
 /-- The comparison map `(O₂ ⊗_{O₁} G)_x → O₂,x ⊗_{O₁,x} G_x`, obtained by descending the
 comparison maps on sections through the colimit defining the stalk. -/

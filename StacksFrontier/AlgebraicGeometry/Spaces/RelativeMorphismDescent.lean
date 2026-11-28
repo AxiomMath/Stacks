@@ -3,6 +3,7 @@ module
 public import StacksFrontier.AlgebraicGeometry.Spaces.CoveringComparison
 public import StacksFrontier.AlgebraicGeometry.Spaces.FpqcMorphismDescent
 public import StacksFrontier.AlgebraicGeometry.Spaces.RelativeMorphismHom
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Fppf descent of the pairs of Stacks 05Y1
@@ -142,7 +143,7 @@ theorem existsUnique_restrict_of_isFppfCovering
   let Vi : I → AlgebraicSpaces B S hS := fun i => AlgebraicSpaces.fiberProduct B S hS gA (fa i)
   let cA : ∀ i, Vi i ⟶ Pb := fun i => ObjectProperty.homMk (pullback.fst gA.hom (fa i).hom)
   let eA : ∀ i, Vi i ⟶ Ua i := fun i => ObjectProperty.homMk (pullback.snd gA.hom (fa i).hom)
-  have hcov : IsFppfCovering B S hS (fun i => (Vi i).1) (fun i => (cA i).hom) :=
+  have hcov : IsFppfCovering B S hS (fun i => (Vi i).obj) (fun i => (cA i).hom) :=
     isFppfCovering_fibreProduct B S hS Ua fa gA hf
   have hfpqcV : IsFpqcCovering B S hS (fun i => (cA i).hom) :=
     isFpqcCovering_of_isFppfCovering B S hS _ _ hcov
@@ -156,10 +157,10 @@ theorem existsUnique_restrict_of_isFppfCovering
     intro i
     rw [← hbase i, ← Category.assoc, ← hVcond i]
     exact hazx (cA i).hom
-  have hwc : ∀ i {Y} (m : Y ⟶ (Vi i).1), (m ≫ (eA i).hom) ≫ (p i).base =
+  have hwc : ∀ i {Y} (m : Y ⟶ (Vi i).obj), (m ≫ (eA i).hom) ≫ (p i).base =
       (m ≫ ((cA i).hom ≫ pullback.snd a z)) ≫ z := fun i _ m => by
     rw [Category.assoc, hw i, Category.assoc, Category.assoc, Category.assoc]
-  let kHom : ∀ i, (Vi i).1 ⟶ pullback a x := fun i =>
+  let kHom : ∀ i, (Vi i).obj ⟶ pullback a x := fun i =>
     pullback.lift ((cA i).hom ≫ pullback.fst a z)
       ((p i).eval (eA i).hom ((cA i).hom ≫ pullback.snd a z) (hw i))
       (by rw [RelativeMorphism.eval_comp]; exact hazx (cA i).hom)

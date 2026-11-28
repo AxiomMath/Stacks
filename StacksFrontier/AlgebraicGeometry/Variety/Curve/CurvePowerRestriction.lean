@@ -38,6 +38,10 @@ restriction rules for intersection numbers on `C^m`:
 * `Stacks.CurvePower.powerForm_cons_diagonal`: the diagonal rule.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CartesianMonoidalCategory MonoidalCategory
@@ -310,9 +314,9 @@ theorem exists_nsmul_eq_of_curveDeg_eq_zero {ℓ : ℕ} (hℓ : IsUnit (ℓ : k)
     (mem_picardDegreeZero_iff _ _ _ _).2 ((curveDeg_eq_picardDegree C hC A).symm.trans hA)
   obtain ⟨y, hy⟩ := AlgebraicGeometry.CurveGraph.picardDegreeZero_divisible (power C 1).hom
     (topologicalKrullDim_power_one_le C hC) hℓ ⟨e A, hA'⟩
-  refine ⟨e.symm y.1, ?_, ?_⟩
+  refine ⟨e.symm y.val, ?_, ?_⟩
   · rw [curveDeg_eq_picardDegree, AddEquiv.apply_symm_apply]
-    exact y.2
+    exact y.property
   · apply e.injective
     rw [map_nsmul, AddEquiv.apply_symm_apply]
     exact congrArg Subtype.val hy

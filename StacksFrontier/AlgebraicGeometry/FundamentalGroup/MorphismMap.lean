@@ -117,13 +117,13 @@ namespace AlgebraicGeometry
 def finiteEtaleFiberProjection {X Y : Scheme.{u}} (f : X ⟶ Y) (x : GeometricPoint X)
     (V : FiniteEtaleOver Y) :
     finiteEtaleFiber x ((finiteEtaleBaseChange f).obj V) → finiteEtaleFiber (x.map f) V :=
-  fun p ↦ ⟨p.1 ≫ pullback.fst V.hom f, by
-    have hp : p.1 ≫ pullback.snd V.hom f = x.hom := p.2
-    calc (p.1 ≫ pullback.fst V.hom f) ≫ V.hom
-        = p.1 ≫ pullback.fst V.hom f ≫ V.hom := Category.assoc _ _ _
-      _ = p.1 ≫ pullback.snd V.hom f ≫ f :=
-          congrArg (p.1 ≫ ·) (pullback.condition (f := V.hom) (g := f))
-      _ = (p.1 ≫ pullback.snd V.hom f) ≫ f := (Category.assoc _ _ _).symm
+  fun p ↦ ⟨p.val ≫ pullback.fst V.hom f, by
+    have hp : p.val ≫ pullback.snd V.hom f = x.hom := p.property
+    calc (p.val ≫ pullback.fst V.hom f) ≫ V.hom
+        = p.val ≫ pullback.fst V.hom f ≫ V.hom := Category.assoc _ _ _
+      _ = p.val ≫ pullback.snd V.hom f ≫ f :=
+          congrArg (p.val ≫ ·) (pullback.condition (f := V.hom) (g := f))
+      _ = (p.val ≫ pullback.snd V.hom f) ≫ f := (Category.assoc _ _ _).symm
       _ = x.hom ≫ f := congrArg (· ≫ f) hp⟩
 
 /-- The fibre projection of a base-changed finite étale cover is a bijection: a lift of `x.map f`
@@ -132,10 +132,10 @@ def finiteEtaleFiberProjectionEquiv {X Y : Scheme.{u}} (f : X ⟶ Y) (x : Geomet
     (V : FiniteEtaleOver Y) :
     finiteEtaleFiber x ((finiteEtaleBaseChange f).obj V) ≃ finiteEtaleFiber (x.map f) V where
   toFun := finiteEtaleFiberProjection f x V
-  invFun q := ⟨pullback.lift q.1 x.hom q.2, pullback.lift_snd _ _ _⟩
+  invFun q := ⟨pullback.lift q.val x.hom q.property, pullback.lift_snd _ _ _⟩
   left_inv p := by
     refine Subtype.ext (pullback.hom_ext (pullback.lift_fst _ _ _) ?_)
-    have hp : p.1 ≫ pullback.snd V.hom f = x.hom := p.2
+    have hp : p.val ≫ pullback.snd V.hom f = x.hom := p.property
     exact (pullback.lift_snd _ _ _).trans hp.symm
   right_inv q := Subtype.ext (pullback.lift_fst _ _ _)
 
@@ -147,14 +147,14 @@ def finiteEtaleFiberProjectionIso {X Y : Scheme.{u}} (f : X ⟶ Y) (x : Geometri
     (fun {V W} g ↦ by
       ext p
       refine Subtype.ext ?_
-      change (p.1 ≫ ((finiteEtaleBaseChange f).map g).left) ≫ pullback.fst W.hom f
-          = (p.1 ≫ pullback.fst V.hom f) ≫ g.left
-      calc (p.1 ≫ ((finiteEtaleBaseChange f).map g).left) ≫ pullback.fst W.hom f
-          = p.1 ≫ ((finiteEtaleBaseChange f).map g).left ≫ pullback.fst W.hom f :=
+      change (p.val ≫ ((finiteEtaleBaseChange f).map g).left) ≫ pullback.fst W.hom f
+          = (p.val ≫ pullback.fst V.hom f) ≫ g.left
+      calc (p.val ≫ ((finiteEtaleBaseChange f).map g).left) ≫ pullback.fst W.hom f
+          = p.val ≫ ((finiteEtaleBaseChange f).map g).left ≫ pullback.fst W.hom f :=
             Category.assoc _ _ _
-        _ = p.1 ≫ pullback.fst V.hom f ≫ g.left :=
-            congrArg (p.1 ≫ ·) (finiteEtaleBaseChange_map_left_fst f g)
-        _ = (p.1 ≫ pullback.fst V.hom f) ≫ g.left := (Category.assoc _ _ _).symm)
+        _ = p.val ≫ pullback.fst V.hom f ≫ g.left :=
+            congrArg (p.val ≫ ·) (finiteEtaleBaseChange_map_left_fst f g)
+        _ = (p.val ≫ pullback.fst V.hom f) ≫ g.left := (Category.assoc _ _ _).symm)
 
 /-- The forward component of the fibre-functor isomorphism is the fibre projection. -/
 theorem finiteEtaleFiberProjectionIso_hom_app_apply {X Y : Scheme.{u}} (f : X ⟶ Y)

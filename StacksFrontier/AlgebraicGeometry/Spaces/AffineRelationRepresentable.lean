@@ -6,6 +6,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation.KernelPair
 public import StacksFrontier.AlgebraicGeometry.Spaces.PresentationFromQuotient
 public import StacksFrontier.AlgebraicGeometry.Spaces.QuotientAlgebraic
 import StacksCore.Tactic.EgaSgaAttribute
+import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # An algebraic space with an affine finite flat presentation is representable

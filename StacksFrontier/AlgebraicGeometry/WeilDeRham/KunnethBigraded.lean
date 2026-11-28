@@ -83,7 +83,7 @@ theorem kunnethEquiv_mem_grade_of_mem_bigradedPiece {i j : ℤ} {w : 𝔇.H X �
   induction t using TensorProduct.inductionOn with
   | tmul a b =>
     rw [TensorProduct.map_tmul, kunnethEquivOfIsPullback_tmul]
-    exact SetLike.GradedMul.mul_mem (𝔇.pull_grade p i _ a.2) (𝔇.pull_grade q j _ b.2)
+    exact SetLike.GradedMul.mul_mem (𝔇.pull_grade p i _ a.property) (𝔇.pull_grade q j _ b.property)
   | add t t' ht ht' => rw [map_add, map_add]; exact Submodule.add_mem _ ht ht'
 
 end Stacks.WeilDeRham

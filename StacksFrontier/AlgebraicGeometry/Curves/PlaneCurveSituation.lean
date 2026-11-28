@@ -103,7 +103,7 @@ theorem not_X_zero_dvd_of_irreducible (hirr : Irreducible F)
     ¬ (X 0 : MvPolynomial (Fin 3) k) ∣ F := by
   rintro ⟨q, hq⟩
   rcases hirr.isUnit_or_isUnit hq with h | h
-  · exact (MvPolynomial.X_prime (R := k) (i := (0 : Fin 3))).not_isUnit h
+  · exact (MvPolynomial.prime_X (R := k) (i := (0 : Fin 3))).not_isUnit h
   · obtain ⟨r, -, rfl⟩ := MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp h
     exact hX r (by rw [hq, mul_comm])
 
@@ -131,7 +131,7 @@ theorem mk_X_zero_ne_zero :
   rw [Ne, Ideal.Quotient.eq_zero_iff_mem, Stacks.Models.PlaneCurveModel.toIdeal_equationIdeal,
     Ideal.mem_span_singleton]
   rintro ⟨q, hq⟩
-  rcases (MvPolynomial.X_prime (R := k) (i := (0 : Fin 3))).irreducible.isUnit_or_isUnit hq
+  rcases (MvPolynomial.prime_X (R := k) (i := (0 : Fin 3))).irreducible.isUnit_or_isUnit hq
     with h | h
   · exact hirr.not_isUnit h
   · obtain ⟨r, hr, rfl⟩ := MvPolynomial.isUnit_iff_eq_C_of_isReduced.mp h
@@ -430,12 +430,12 @@ def regularOpen : D.curve.Opens :=
 instance isNormal_regularOpen : IsNormal D.regularOpen.toScheme := by
   refine ⟨fun x => ?_, fun x => ?_⟩
   all_goals
-    have hreg : IsRegularLocalRing (D.curve.presheaf.stalk x.1) := x.2
+    have hreg : IsRegularLocalRing (D.curve.presheaf.stalk x.val) := x.property
     let e := (D.regularOpen.stalkIso x).commRingCatIsoToRingEquiv
-  · have := IsRegularLocalRing.isDomain (D.curve.presheaf.stalk x.1)
+  · have := IsRegularLocalRing.isDomain (D.curve.presheaf.stalk x.val)
     exact Function.Injective.isDomain e.toRingHom e.injective
-  · have := IsRegularLocalRing.isDomain (D.curve.presheaf.stalk x.1)
-    have := isIntegrallyClosed_of_isRegularLocalRing (D.curve.presheaf.stalk x.1)
+  · have := IsRegularLocalRing.isDomain (D.curve.presheaf.stalk x.val)
+    have := isIntegrallyClosed_of_isRegularLocalRing (D.curve.presheaf.stalk x.val)
     exact IsIntegrallyClosed.of_equiv e.symm
 
 /-- **Stacks 09U0.** The map `C ⟶ D` is an isomorphism over the nonsingular locus of `D`. -/
@@ -503,7 +503,7 @@ variable [PerfectField k]
 
 /-- **Stacks 09U0.** The divisor of zeros and poles of `ω` on `C` exists and is unique. -/
 theorem existsUnique_isDivisorOfRationalDifferential_differential :
-    ∃! KC : Stacks.Divisors.WeilDivisor D.abstractCurve,
+    ∃! KC : AlgebraicGeometry.WeilDivisor D.abstractCurve,
       Stacks.Divisors.IsDivisorOfRationalDifferential D.abstractCurve
         D.functionFieldRingEquivAbstractCurve D.differential KC :=
   existsUnique_isDivisorOfRationalDifferential k D.abstractCurveToSpec
@@ -512,7 +512,7 @@ theorem existsUnique_isDivisorOfRationalDifferential_differential :
 
 /-- **Stacks 09U0.** The canonical divisor `K_C`: the divisor of zeros and poles of `ω` on the
 abstract curve `C`. -/
-def canonicalDivisor : Stacks.Divisors.WeilDivisor D.abstractCurve :=
+def canonicalDivisor : AlgebraicGeometry.WeilDivisor D.abstractCurve :=
   D.existsUnique_isDivisorOfRationalDifferential_differential.exists.choose
 
 /-- `K_C` is the divisor of zeros and poles of `ω`. -/
@@ -522,7 +522,7 @@ theorem isDivisorOfRationalDifferential_canonicalDivisor :
   D.existsUnique_isDivisorOfRationalDifferential_differential.exists.choose_spec
 
 /-- `K_C` is the unique divisor of zeros and poles of `ω`. -/
-theorem eq_canonicalDivisor_iff (KC : Stacks.Divisors.WeilDivisor D.abstractCurve) :
+theorem eq_canonicalDivisor_iff (KC : AlgebraicGeometry.WeilDivisor D.abstractCurve) :
     KC = D.canonicalDivisor ↔
       Stacks.Divisors.IsDivisorOfRationalDifferential D.abstractCurve
         D.functionFieldRingEquivAbstractCurve D.differential KC :=
@@ -561,7 +561,7 @@ theorem situation :
       D.differential = -(D.affineChart.partialX⁻¹ •
         KaehlerDifferential.D k D.affineChart.FunctionField D.affineChart.y)) ∧
     D.differential ≠ 0 ∧
-    ∃! KC : Stacks.Divisors.WeilDivisor D.abstractCurve,
+    ∃! KC : AlgebraicGeometry.WeilDivisor D.abstractCurve,
       Stacks.Divisors.IsDivisorOfRationalDifferential D.abstractCurve
         D.functionFieldRingEquivAbstractCurve D.differential KC :=
   ⟨inferInstance, inferInstance, inferInstance, inferInstance, D.isRegular_abstractCurve,

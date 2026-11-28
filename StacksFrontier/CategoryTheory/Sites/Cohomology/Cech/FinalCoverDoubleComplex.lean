@@ -242,6 +242,7 @@ open Crystalline.CosimplicialDoubleComplex
 
 variable {A : Type u'} [Category.{v'} A] [HasProducts.{w} A] [Abelian A]
 
+omit [HasProducts.{w} A] in
 /-- Finite products of quasi-isomorphisms of cochain complexes in an abelian category are
 quasi-isomorphisms. -/
 theorem quasiIso_piMap {J : Type w} [Finite J] {K L : J → CochainComplex A ℕ}

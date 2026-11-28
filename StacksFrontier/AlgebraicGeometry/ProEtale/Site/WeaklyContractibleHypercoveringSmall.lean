@@ -161,7 +161,8 @@ instance : (IsQcqs B S hS).IsClosedUnderLimitsOfShape WalkingCospan where
     obtain ⟨_, _⟩ := p.prop_diag_obj WalkingCospan.one
     have hc := (IsLimit.postcomposeHomEquiv (diagramIsoCospan p.diag) _).symm p.isLimit
     let e : F.obj X ≅ pullback (F.map f) (F.map g) :=
-      ((PullbackCone.isLimitMapConeEquiv _ F).1 (isLimitOfPreserves F hc)).conePointUniqueUpToIso
+      ((PullbackCone.isLimitMapConeEquiv _ F).toFun
+          (isLimitOfPreserves F hc)).conePointUniqueUpToIso
         (pullback.isLimit _ _)
     have : QuasiSeparatedSpace ↥(Limits.pullback (C := Scheme.{u}) (F.map f) (F.map g)) :=
       quasiSeparatedSpace_of_quasiSeparated (pullback.snd (F.map f) (F.map g))

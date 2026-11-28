@@ -168,14 +168,14 @@ def kernelInvariantsFunctorResIso :
         have h1 : ψ (π γ) = π' (φ.symm γ) := by
           rw [hcomp, ← hφ, ContinuousMulEquiv.apply_symm_apply]
         change (kernelInvariantsQuotientRepresentation R π' hπ'
-            ((continuousModuleRes.{0, u + 1, u + 1} R φ₀).obj M) (ψ (π γ)) x).1 =
+            ((continuousModuleRes.{0, u + 1, u + 1} R φ₀).obj M) (ψ (π γ)) x).val =
           (kernelInvariantsQuotientRepresentation R π hπ M (π γ)
-            (LinearEquiv.ofEq _ _ (kernelInvariants_res_eq R φ₀ φ hφ ψ π π' hcomp M) x)).1
+            (LinearEquiv.ofEq _ _ (kernelInvariants_res_eq R φ₀ φ hφ ψ π π' hcomp M) x)).val
         rw [h1]
         have e : φ₀ (φ.symm γ) = γ := by rw [← hφ, ContinuousMulEquiv.apply_symm_apply]
         refine (kernelInvariantsQuotientRepresentation_apply R π' hπ' _ (φ.symm γ) x).trans ?_
         refine Eq.trans ?_ (kernelInvariantsQuotientRepresentation_apply R π hπ M γ _).symm
-        exact congrArg (fun g ↦ (M.obj.obj.ρ g).asHom.hom x.1) e)))
+        exact congrArg (fun g ↦ (M.obj.obj.ρ g).asHom.hom x.val) e)))
     fun _ ↦ ObjectProperty.hom_ext _ <| ObjectProperty.hom_ext _ <| Action.hom_ext _ _ <|
       ModuleCat.hom_ext <| LinearMap.ext fun x ↦ Subtype.ext (by dsimp; rfl)
 

@@ -49,18 +49,18 @@ public def representedRestrictionInverse
   refine
     { obj := fun X => (restrictedCoyoneda R).elementsMk X.base (X.obj.val ≫ eqToHom X.obj_eq)
       map := fun {X Y} f => Functor.Elements.homMk f.base (by
-        have hobj : X.obj.2 ≫ f.obj.hom = Y.obj.2 := by
+        have hobj : X.obj.val ≫ f.obj.hom = Y.obj.val := by
           simpa using f.obj.map_val
-        change (X.obj.2 ≫ eqToHom X.obj_eq) ≫
-          artinianToComplete.map f.base = Y.obj.2 ≫ eqToHom Y.obj_eq
+        change (X.obj.val ≫ eqToHom X.obj_eq) ≫
+          artinianToComplete.map f.base = Y.obj.val ≫ eqToHom Y.obj_eq
         calc
-          _ = X.obj.2 ≫ (eqToHom X.obj_eq ≫
+          _ = X.obj.val ≫ (eqToHom X.obj_eq ≫
               artinianToComplete.map f.base) := by simp [Category.assoc]
-          _ = X.obj.2 ≫ (f.obj.hom ≫ eqToHom Y.obj_eq) := by
+          _ = X.obj.val ≫ (f.obj.hom ≫ eqToHom Y.obj_eq) := by
             rw [f.comm]
             rfl
-          _ = (X.obj.2 ≫ f.obj.hom) ≫ eqToHom Y.obj_eq := by simp [Category.assoc]
-          _ = Y.obj.2 ≫ eqToHom Y.obj_eq := by rw [hobj])
+          _ = (X.obj.val ≫ f.obj.hom) ≫ eqToHom Y.obj_eq := by simp [Category.assoc]
+          _ = Y.obj.val ≫ eqToHom Y.obj_eq := by rw [hobj])
       map_id := ?_
       map_comp := ?_ }
   · intro X
@@ -287,7 +287,7 @@ public theorem representedProjection_cofibered
   · intro V U f x hx
     subst U
     let y : (coyoneda.obj (Opposite.op R)).Elements :=
-      (coyoneda.obj (Opposite.op R)).elementsMk V.unop (x.unop.2 ≫ f.unop)
+      (coyoneda.obj (Opposite.op R)).elementsMk V.unop (x.unop.val ≫ f.unop)
     let a : x.unop ⟶ y := ⟨f.unop, rfl⟩
     exact ⟨Opposite.op y, a.op, by
       change (representedProjection R).op.IsHomLift
@@ -296,8 +296,8 @@ public theorem representedProjection_cofibered
   · intro x y z φ ψ f hf
     have he : φ.unop.hom ≫ f.unop = ψ.unop.hom := congrArg Quiver.Hom.unop hf
     let a : y.unop ⟶ z.unop := ⟨f.unop, by
-      change y.unop.2 ≫ f.unop = z.unop.2
-      have hφ : x.unop.2 ≫ φ.unop.hom = y.unop.2 := φ.unop.map_val
+      change y.unop.val ≫ f.unop = z.unop.val
+      have hφ : x.unop.val ≫ φ.unop.hom = y.unop.val := φ.unop.map_val
       rw [← hφ, Category.assoc, he]
       exact ψ.unop.map_val⟩
     refine ⟨a.op, ⟨rfl, ?_⟩, ?_⟩
@@ -379,15 +379,15 @@ public theorem representedRestrictionInverse_adicLevel_eq
     refine Functor.Elements.ext ((representedRestrictionInverse R).obj L)
       ((restrictedCoyoneda R).elementsMk (AdicTruncation.obj R n) (canonicalQuotientPoint R n) :
         (restrictedCoyoneda R).Elements) hbase ?_
-    have hincl : (P.inclusion X n).hom = L.obj.2 := by
+    have hincl : (P.inclusion X n).hom = L.obj.val := by
       have h := (P.inclusion X n).map_val
-      change X.2 ≫ (P.inclusion X n).hom = L.obj.2 at h
+      change X.val ≫ (P.inclusion X n).hom = L.obj.val at h
       simpa [X, representedIdentityElement] using h
     have hfac := IsHomLift.fac' (representedProjection R) (P.baseMap X n)
       (P.inclusion X n)
     have hfac' : (P.inclusion X n).hom = P.baseMap X n ≫ eqToHom hc.symm := by
       simpa [representedProjection, Functor.Elements.π] using hfac
-    have hpoint : L.obj.2 ≫ eqToHom L.obj_eq ≫
+    have hpoint : L.obj.val ≫ eqToHom L.obj_eq ≫
         artinianToComplete.map (eqToHom hbaseX) = P.baseMap X n := by
       have hcast : eqToHom hc.symm ≫ eqToHom L.obj_eq ≫
           artinianToComplete.map (eqToHom hbaseX) = 𝟙 _ := by
@@ -401,7 +401,7 @@ public theorem representedRestrictionInverse_adicLevel_eq
       intro r
       rw [P.baseMap_hom, canonicalQuotientPoint_hom]
       rfl
-    change (L.obj.2 ≫ eqToHom L.obj_eq) ≫
+    change (L.obj.val ≫ eqToHom L.obj_eq) ≫
         artinianToComplete.map (eqToHom hbase) =
       canonicalQuotientPoint R n
     exact hpoint.trans hquot

@@ -30,15 +30,15 @@ See `StacksFrontier.Deformation.ToposThickening.ModulesOnThickening.FixedAction`
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits TensorProduct
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor)
 
 universe v u w v' u' w' e
 
 namespace Deformation.ToposThickening
 
-variable {X : RingedTopos.{v, u, w}}
-  {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}}
+  {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [Y.J.HasSheafCompose (forget RingCat.{w'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -148,7 +148,7 @@ private lemma extensionActionMap_unit_eq_iff
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj K) 0)
     (U : Y.Cᵒᵖ) (a : hi.I.val.obj U) (x : E.Z.left.val.obj U) (z : K.val.obj U) :
-    (extensionActionMap hi E).1.val.app U
+    (extensionActionMap hi E).val.val.app U
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
           ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).unit.app
           (PresheafOfModules.tensorObj hi.I.val F.val)).app U
@@ -237,7 +237,7 @@ private lemma middle_smul_eq_zero_of_extensionActionMap_eq_zero
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj K) 0)
-    (h : (extensionActionMap hi E).1 = 0)
+    (h : (extensionActionMap hi E).val = 0)
     (U : Y.Cᵒᵖ) (a : hi.I.val.obj U) (x : E.Z.left.val.obj U) :
     (show (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj U
       from hi.incl.val.app U a) • x = 0 := by
@@ -259,7 +259,7 @@ private lemma extensionActionMap_eq_zero_of_middle_smul_eq_zero
     (hE : ∀ (U : Y.Cᵒᵖ) (a : hi.I.val.obj U) (x : E.Z.left.val.obj U),
       (show (Stacks.SheafOfModules.Tensor.ringSheaf Y.O).obj.obj U
         from hi.incl.val.app U a) • x = 0) :
-    (extensionActionMap hi E).1 = 0 := by
+    (extensionActionMap hi E).val = 0 := by
   refine eq_of_agree_on_unit_tensor_lifts hi E _ 0 fun U a x => ?_
   rw [extensionActionMap_unit_eq_iff]
   exact (map_zero _).trans (hE U a x).symm
@@ -278,13 +278,13 @@ private lemma extensionActionMap_agrees_on_lift
     (φ : E.Z.left ⟶ E'.Z.left)
     (hf : E.f ≫ φ = E'.f)
     (U : Y.Cᵒᵖ) (a : hi.I.val.obj U) (x : E.Z.left.val.obj U) :
-    ((extensionActionMap hi E).1.val.app U)
+    ((extensionActionMap hi E).val.val.app U)
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
           ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).unit.app
           (PresheafOfModules.tensorObj hi.I.val F.val)).app U
           (a ⊗ₜ[((pushforwardCommRingFunctor i.toToposHom).obj X.O).obj.obj U]
             E.g.val.app U x)) =
-      ((extensionActionMap hi E').1.val.app U)
+      ((extensionActionMap hi E').val.val.app U)
         (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction
           ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).unit.app
           (PresheafOfModules.tensorObj hi.I.val F.val)).app U
@@ -310,7 +310,7 @@ private lemma extensionActionMap_eq_of_extensionHom
         (structureRingMap i)).obj K) 0)
     (φ : E.Z.left ⟶ E'.Z.left)
     (hf : E.f ≫ φ = E'.f) (hg : φ ≫ E'.g = E.g) :
-    (extensionActionMap hi E).1 = (extensionActionMap hi E').1 := by
+    (extensionActionMap hi E).val = (extensionActionMap hi E').val := by
   refine eq_of_agree_on_unit_tensor_lifts hi E _ _ fun U a x => ?_
   have hgU : E'.g.val.app U (φ.val.app U x) = E.g.val.app U x :=
     congrArg (fun q => q.val.app U x) hg
@@ -328,7 +328,7 @@ private lemma extensionActionMap_eq_of_extensionClass_eq
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj K) 0)
     (h : extensionClass F K E = extensionClass F K E') :
-    (extensionActionMap hi E).1 = (extensionActionMap hi E').1 := by
+    (extensionActionMap hi E).val = (extensionActionMap hi E').val := by
   have hS := yonedaExtension_shortExact E
   have hS' := yonedaExtension_shortExact E'
   have hiso :=
@@ -376,7 +376,7 @@ private noncomputable def actionOfExt
     ((Stacks.SheafOfModules.Tensor.sheafTensor
       ((pushforwardCommRingFunctor i.toToposHom).obj X.O)).obj hi.I).obj F ⟶ K :=
   (extensionActionMap hi
-    (Classical.choose (exists_extensionClass_eq.{_, _, _, _, _, _, e} F K x))).1
+    (Classical.choose (exists_extensionClass_eq.{_, _, _, _, _, _, e} F K x))).val
 
 private lemma actionOfExt_extensionClass
     [HasExt.{e} (SheafOfModules.{w'} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))]
@@ -388,7 +388,7 @@ private lemma actionOfExt_extensionClass
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj K) 0) :
-    actionOfExt hi F K (extensionClass F K E) = (extensionActionMap hi E).1 :=
+    actionOfExt hi F K (extensionClass F K E) = (extensionActionMap hi E).val :=
   extensionActionMap_eq_of_extensionClass_eq hi _ _ (Classical.choose_spec
     (exists_extensionClass_eq.{_, _, _, _, _, _, e} F K (extensionClass F K E)))
 
@@ -462,8 +462,8 @@ private lemma actionOfExt_naturality
   have hkernel : E.f ≫ φ = R.map (𝟙 K) ≫ E'.f := by
     rwa [CategoryTheory.Functor.map_id, Category.id_comp]
   have hn := idealActionMap_naturality D φ hkernel hg
-  change (extensionActionMap hi E).1 ≫ 𝟙 K =
-    idealTensorHom hi β ≫ (extensionActionMap hi E').1 at hn
+  change (extensionActionMap hi E).val ≫ 𝟙 K =
+    idealTensorHom hi β ≫ (extensionActionMap hi E').val at hn
   rw [Category.comp_id] at hn
   rwa [← hE, ← hE', actionOfExt_extensionClass, actionOfExt_extensionClass]
 
@@ -556,7 +556,7 @@ private lemma actionExtAddHom_eq_zero_iff
   constructor
   · intro hx
     obtain ⟨E, hE⟩ := exists_extensionClass_eq.{_, _, _, _, _, _, e} F K x
-    have hc : (extensionActionMap hi E).1 = 0 := by
+    have hc : (extensionActionMap hi E).val = 0 := by
       rwa [← actionOfExt_extensionClass, hE]
     have he : R.essImage E.Z.left :=
       (hi.essImage_restrictScalars_iff E.Z.left).2
@@ -603,7 +603,7 @@ noncomputable abbrev FixedActionExtensionClass
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj K) 0,
-      (extensionActionMap hi E).1 = c ∧ extensionClass F K E = ξ }
+      (extensionActionMap hi E).val = c ∧ extensionClass F K E = ξ }
 
 /-- **The classes with a fixed action form a coset.** If `b` is the class of an extension over
 the thickening inducing the action `c`, then an `Ext¹_O` class is the class of an extension
@@ -624,7 +624,7 @@ theorem exists_extensionActionMap_eq_iff_exists_add_mapExtAddHom
         (structureRingMap i)).obj F)
       ((SheafOfModules.restrictScalars
         (structureRingMap i)).obj K) 1) :
-    (∃ E, (extensionActionMap hi E).1 = c ∧ extensionClass F K E = x) ↔
+    (∃ E, (extensionActionMap hi E).val = c ∧ extensionClass F K E = x) ↔
       ∃ a : Abelian.Ext F K 1, b.val + (SheafOfModules.restrictScalars
         (structureRingMap i)).mapExtAddHom F K 1 a = x := by
   let f := (SheafOfModules.restrictScalars.{w'}
@@ -634,7 +634,7 @@ theorem exists_extensionActionMap_eq_iff_exists_add_mapExtAddHom
     obtain ⟨E, hc, he⟩ := b.property
     change actionOfExt hi F K b.val = c
     rw [← he, actionOfExt_extensionClass, hc]
-  have hp : (∃ E, (extensionActionMap hi E).1 = c ∧ extensionClass F K E = x) ↔ d x = c := by
+  have hp : (∃ E, (extensionActionMap hi E).val = c ∧ extensionClass F K E = x) ↔ d x = c := by
     constructor
     · rintro ⟨E, hc, rfl⟩
       exact (actionOfExt_extensionClass hi E).trans hc

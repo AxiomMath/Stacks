@@ -37,6 +37,13 @@ In Situation [Stacks, Tag 0DIK] let
 * [Stacks Project, Tag 0DIL](https://stacks.math.columbia.edu/tag/0DIL)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.hasProduct_spaceTower
+attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
+attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceQuasicoherentProp
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -84,10 +91,13 @@ theorem derivedLimit_isBoundedAbove :
   D.derivedLimit_isBoundedAbove_of_affineCase (affineCoheratorCase _ _ _)
 
 /-- The inclusion `D_QCoh(𝒪_X) ⥤ D(𝒪_X)` is a left adjoint. -/
-instance isLeftAdjoint_spaceQuasicoherentι :
+theorem isLeftAdjoint_spaceQuasicoherentι :
     (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
       D.X.left).ι.IsLeftAdjoint :=
   D.derivedLimit_isBoundedAbove.1
+
+attribute [local instance]
+  AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.isLeftAdjoint_spaceQuasicoherentι
 
 /-- **A chosen coherator `DQ_X`**: the right adjoint of `D_QCoh(𝒪_X) ⥤ D(𝒪_X)`. -/
 abbrev coherator :
@@ -124,6 +134,9 @@ theorem exists_spaceCohomologyVanishesAbove_quasicoherentLimit :
     D.isDerivedLimit_derivedLimit).2
 
 end SeparatedDerivedExistenceSystem
+
+attribute [local instance]
+  AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.isLeftAdjoint_spaceQuasicoherentι
 
 namespace DerivedExistenceSystem
 

@@ -304,7 +304,7 @@ theorem strictHenselizationBaseChangeDirectedDiagram_map_fst
         pullback.fst (etaleNeighborhoodDirectedObj B S hS s b).hom g =
       pullback.fst (etaleNeighborhoodDirectedObj B S hS s a).hom g ≫
         (etaleNeighborhoodDirectedDiagram B S hS s).map m :=
-  smallEtaleBaseChange_map_left_fst g ((affineEtaleNeighborhoodDirectedSystem B S hS s).map m).1
+  smallEtaleBaseChange_map_left_fst g ((affineEtaleNeighborhoodDirectedSystem B S hS s).map m).hom
 
 /-- The transition morphisms of the inverse system of the `T ×_S V` commute with the projections to
 `T`. -/
@@ -314,7 +314,7 @@ theorem strictHenselizationBaseChangeDirectedDiagram_map_snd
         pullback.snd (etaleNeighborhoodDirectedObj B S hS s b).hom g =
       pullback.snd (etaleNeighborhoodDirectedObj B S hS s a).hom g :=
   MorphismProperty.Over.w ((Stacks.EtaleCohomology.smallEtaleBaseChange g).map
-    ((affineEtaleNeighborhoodDirectedSystem B S hS s).map m).1)
+    ((affineEtaleNeighborhoodDirectedSystem B S hS s).map m).hom)
 
 /-- **`T ×_S Spec(𝒪^{sh}_{S,s})` as a cone on the inverse system of the `T ×_S V`**, with legs
 the canonical morphisms `AlgebraicGeometry.strictHenselizationBaseChangeEtaleLift`. -/
@@ -381,7 +381,7 @@ def strictHenselizationBaseChangeDirectedConeIsLimit :
   refine (IsLimit.equivOfNatIsoOfIso (strictHenselizationBaseChangeDirectedDiagramIso B hS g s)
     ((Over.pullback g ⋙ Over.forget T).mapCone (strictHenselizationDirectedOverCone B hS s))
     (strictHenselizationBaseChangeDirectedCone B hS g s)
-    (Cone.ext (pullbackSymmetry (strictHenselizationToBase B S hS s) g) fun a => ?_)).1
+    (Cone.ext (pullbackSymmetry (strictHenselizationToBase B S hS s) g) fun a => ?_)).toFun
     (isLimitOfPreserves (Over.pullback g ⋙ Over.forget T)
       (isLimitOfReflects (Over.forget S) hc))
   refine ((Category.comp_id _).trans ?_)
@@ -419,7 +419,7 @@ instance {a b : (affineEtaleNeighborhoodDirectedIndex B S hS s)ᵒᵖ} (m : a �
   have hw : (etaleNeighborhoodDirectedDiagram B S hS s).map m ≫
       (etaleNeighborhoodDirectedObj B S hS s b).hom =
         (etaleNeighborhoodDirectedObj B S hS s a).hom :=
-    MorphismProperty.Over.w ((affineEtaleNeighborhoodDirectedSystem B S hS s).map m).1
+    MorphismProperty.Over.w ((affineEtaleNeighborhoodDirectedSystem B S hS s).map m).hom
   have hs : IsPullback ((strictHenselizationBaseChangeDirectedDiagram B hS g s).map m ≫
         pullback.snd (etaleNeighborhoodDirectedObj B S hS s b).hom g)
       (pullback.fst (etaleNeighborhoodDirectedObj B S hS s a).hom g) g
@@ -639,9 +639,9 @@ theorem isIso_pushforwardStalkToStrictHenselizationSectionsAb_app :
           b)).obj F) (MorphismProperty.Over.mkIdTerminal _ _)).symm.map_eq_zero_iff).1 hm1).trans
             (map_zero _).symm)
     have hb := (Scheme.pointSmallEtale s.hom).toPresheafFiber_w_apply
-      ((affineEtaleNeighborhoodDirectedSystem B S hS s).map m).1
+      ((affineEtaleNeighborhoodDirectedSystem B S hS s).map m).hom
       (etaleNeighborhoodDirectedPoint B S hS s b) ((smallEtalePushforwardAb g).obj F).obj σa
-    rw [((affineEtaleNeighborhoodDirectedSystem B S hS s).map m).2] at hb
+    rw [((affineEtaleNeighborhoodDirectedSystem B S hS s).map m).map_val] at hb
     exact hb.symm.trans ((congrArg _ hσ).trans (map_zero _))
   · intro t
     obtain ⟨a, z, hz⟩ := hcoh.exists_eq ((Sheaf.H.equiv₀

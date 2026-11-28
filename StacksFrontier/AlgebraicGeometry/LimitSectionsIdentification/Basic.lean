@@ -114,11 +114,11 @@ def baseRing : CommRingCat.{u} :=
 abbrev Idx := {T : Finset bigField.{u} // (∅ : Finset bigField.{u}) ≤ T}
 
 /-- The ring of the stage `T`. -/
-def stageRing (T : Idx.{u}) : CommRingCat.{u} := CommRingCat.of (stage bigField.{u} T.1)
+def stageRing (T : Idx.{u}) : CommRingCat.{u} := CommRingCat.of (stage bigField.{u} T.val)
 
 /-- The inclusion of the base stage ring into the stage ring at `T`. -/
 def stageHom (T : Idx.{u}) : baseRing.{u} ⟶ stageRing T :=
-  CommRingCat.ofHom (stageMap bigField.{u} T.2)
+  CommRingCat.ofHom (stageMap bigField.{u} T.property)
 
 /-- The inclusion of stage rings along a transition of the index. -/
 def transHom {T T' : Idx.{u}} (f : T ⟶ T') : stageRing T ⟶ stageRing T' :=
@@ -133,7 +133,7 @@ theorem stage_w (T : Idx.{u}) :
 theorem trans_w {T T' : Idx.{u}} (f : T ⟶ T') :
     Spec.map (transHom f) ≫ Spec.map (stageHom T) = Spec.map (stageHom T') := by
   rw [← Spec.map_comp]
-  exact congrArg Spec.map (ofHom_stageMap_comp bigField.{u} T.2 (leOfHom f)).symm
+  exact congrArg Spec.map (ofHom_stageMap_comp bigField.{u} T.property (leOfHom f)).symm
 
 /-- The object of the diagram at the stage `T` is the spectrum of the stage ring over the base
 stage. -/

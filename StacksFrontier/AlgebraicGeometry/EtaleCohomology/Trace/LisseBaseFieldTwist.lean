@@ -140,7 +140,7 @@ theorem inv_finiteFieldFrobenius_hom :
   symm
   change (frobeniusSourceIso p q (baseFieldGeometricPoint kbar)).hom ≫
       Spec.map (CommRingCat.ofHom (arithmeticFrobenius k kbar p q hcard).symm.toAlgHom.toRingHom) ≫
-        w.1 = w.1
+        w.val = w.val
   rw [frobeniusSourceIso_hom, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   have hid : (iterateFrobenius kbar p q).comp
       (arithmeticFrobenius k kbar p q hcard).symm.toAlgHom.toRingHom = RingHom.id kbar := by
@@ -534,18 +534,18 @@ end Twist
 
 section Lisse
 
-variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.1] {k : Type u} [Field k]
-  [Fintype k] (f : U.1 ⟶ Spec (.of k)) (kbar : Type u) [Field kbar] [Algebra k kbar]
+variable (B : BigEtaleSite.{u}) (U : B.Scheme) [ConnectedSpace U.obj] {k : Type u} [Field k]
+  [Fintype k] (f : U.obj ⟶ Spec (.of k)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   [IsAlgClosed kbar] (m : ℕ) [NeZero m] (p q : ℕ) [Fact p.Prime] [CharP k p]
-  (hcard : Fintype.card k = p ^ q) (x : GeometricPoint U.1)
+  (hcard : Fintype.card k = p ^ q) (x : GeometricPoint U.obj)
   (hs : Function.Surjective (etaleFundamentalGroupMap f x))
-  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup U.1 x))
+  (Q : FiniteTypeContinuousModule.{0, u + 1, u + 1} (ZMod m) (EtaleFundamentalGroup U.obj x))
   (hQ : ∀ g, etaleFundamentalGroupMap f x g = 1 → Q.obj.obj.obj.ρ g = 1)
 
 /-- **Over `k̄` the lisse sheaf `ℱ_{Q₀}` of the descended module is the constant sheaf `Q`,
 carrying its Frobenius twist to the action of a lift `φ` of the inverse of the Frobenius of `k`
 followed by the twist of the constant sheaf.** -/
-theorem exists_isIso_twist_lisseEtaleSheaf_baseField (φ : EtaleFundamentalGroup U.1 x)
+theorem exists_isIso_twist_lisseEtaleSheaf_baseField (φ : EtaleFundamentalGroup U.obj x)
     (hφ : etaleFundamentalGroupMap f x φ = (finiteFieldFrobenius p q hcard (x.map f))⁻¹) :
     ∃ (u₀ : (etaleModuleInverseImage.{u, 0} (ZMod m)
         (fieldBaseChangeProj (Over.mk (𝟙 (Spec (.of k)))) kbar)).obj

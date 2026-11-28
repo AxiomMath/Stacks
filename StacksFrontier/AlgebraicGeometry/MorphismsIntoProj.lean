@@ -167,7 +167,7 @@ variable {σ : Type w} {A : Type u} [CommRing A] [SetLike σ A]
 degree-`d` element bundled as an element of `𝒜 d`. -/
 theorem basicOpen_le_degreeOpen {d : ℕ} (f : 𝒜 d) :
     AlgebraicGeometry.Proj.basicOpen 𝒜 (f : A) ≤ degreeOpen 𝒜 d :=
-  AlgebraicGeometry.Proj.basicOpen_le_degreeOpen 𝒜 f.2
+  AlgebraicGeometry.Proj.basicOpen_le_degreeOpen 𝒜 f.property
 
 /-- `U_d` lies in Tag 01MU's invertible locus `W_d`: each `D₊(f)` with `f` of degree `d` is one
 of the opens `D₊(f g)` with `deg f = deg g + d`, taking `g = 1`. -/
@@ -195,7 +195,7 @@ theorem isGoodOpen_degreeOpen (d : ℕ) :
 /-- The twist `𝒪_{U_d}(nd)` is an invertible sheaf on `U_d`. -/
 theorem isInvertible_pullback_twistingSheaf_degreeOpen (d : ℕ) (n : ℤ) :
     SheafOfModules.IsInvertible (degreeOpen 𝒜 d).toScheme.presheaf
-      (degreeOpen 𝒜 d).toScheme.ringCatSheaf.2
+      (degreeOpen 𝒜 d).toScheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (degreeOpen 𝒜 d).ι).obj
         (twistingSheaf 𝒜 ((d : ℤ) * n))) :=
   (isGoodOpen_degreeOpen 𝒜 d).1 n
@@ -247,7 +247,7 @@ theorem psiPullbackHom_apply (φ : Y ⟶ (degreeOpen 𝒜 d).toScheme) (n : ℕ)
 of `S`. -/
 def veroneseToGrade (d n : ℕ) : Stacks.Veronese.veroneseGrading 𝒜 d n →+ 𝒜 (n * d) where
   toFun x := ⟨((x : Stacks.Veronese.veroneseSubring 𝒜 d) : A),
-    Stacks.Veronese.mem_veroneseGrading 𝒜 |>.mp x.2⟩
+    Stacks.Veronese.mem_veroneseGrading 𝒜 |>.mp x.property⟩
   map_zero' := rfl
   map_add' _ _ := rfl
 
@@ -303,13 +303,14 @@ theorem nonvanishingLocus_psiPullbackHom_one (φ : Y ⟶ (degreeOpen 𝒜 d).toS
       (twistingSheaf 𝒜 ((1 * d : ℕ) : ℤ)) (by simp) (degreeSection 𝒜 (1 * d) f))
     (Set.ext fun y =>
       Stacks.AlgebraicGeometry.CommonDegreeTwist.mem_nonvanishingLocus_degreeSection_iff'
-        𝒜 d 1 f (degreeOpen_le_whereInvertible 𝒜 d (φ.base y).2))
+        𝒜 d 1 f (degreeOpen_le_whereInvertible 𝒜 d (φ.base y).property))
 
 /-- A homogeneous element of degree `d`, read as an element of degree one of the Veronese
 subring `S^{(d)}`. -/
 private def veroneseOfDegreeOne (d : ℕ) (f : 𝒜 (1 * d)) :
     Stacks.Veronese.veroneseGrading 𝒜 d 1 :=
-  ⟨⟨(f : A), Subring.subset_closure (Set.mem_iUnion.mpr ⟨1, SetLike.mem_coe.mpr f.2⟩)⟩, f.2⟩
+  ⟨⟨(f : A), Subring.subset_closure (Set.mem_iUnion.mpr ⟨1, SetLike.mem_coe.mpr f.property⟩)⟩,
+      f.property⟩
 
 /-- **The degree-one image of `ψ^d_φ` has no common zero.** The nonvanishing loci of the sections
 `ψ^d_φ(x)`, for `x` of Veronese degree one, cover `Y`: a point of `Y` maps into
@@ -321,8 +322,8 @@ theorem iUnion_nonvanishingLocus_psiPullbackVeroneseHom_one
         Stacks.Ample.nonvanishingLocus (pullbackTwist 𝒜 φ ((1 * d : ℕ) : ℤ))
           (psiPullbackVeroneseHom 𝒜 φ 1 x) = Set.univ := by
   refine Set.eq_univ_of_forall fun y => ?_
-  obtain ⟨g, hg⟩ := TopologicalSpace.Opens.mem_iSup.mp (φ.base y).2
-  let f : 𝒜 (1 * d) := ⟨(g : A), by rw [one_mul]; exact g.2⟩
+  obtain ⟨g, hg⟩ := TopologicalSpace.Opens.mem_iSup.mp (φ.base y).property
+  let f : 𝒜 (1 * d) := ⟨(g : A), by rw [one_mul]; exact g.property⟩
   exact Set.mem_iUnion.mpr ⟨veroneseOfDegreeOne 𝒜 d f,
     (nonvanishingLocus_psiPullbackHom_one 𝒜 φ f).ge hg⟩
 

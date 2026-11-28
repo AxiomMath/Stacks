@@ -53,25 +53,25 @@ theorem mem_basicOpen_iff_not_mem_toSpecΓ {Z : Scheme.{u}} (z : Z) (g : Γ(Z, �
 
 /-- **An affine chart and a prime at a point lying over `T₀`.** -/
 theorem exists_isAffineChart_prime_of_pointsMap_mem_range (X : AlgebraicSpaces B S hS)
-    {T T₀ : BigFppfOver B S hS} (h : X.1 ⟶ yoneda.obj T) (p₀ : T₀ ⟶ T)
-    (x : points B S hS X.1)
-    (hx : pointsMap B S hS X.1 h x ∈
+    {T T₀ : BigFppfOver B S hS} (h : X.obj ⟶ yoneda.obj T) (p₀ : T₀ ⟶ T)
+    (x : points B S hS X.obj)
+    (hx : pointsMap B S hS X.obj h x ∈
       Set.range (pointsMap B S hS (yoneda.obj T₀) (yoneda.map p₀))) :
-    ∃ (U : SmallEtale B S hS X.1) (_ : IsAffineChart B S hS X.1 U)
+    ∃ (U : SmallEtale B S hS X.obj) (_ : IsAffineChart B S hS X.obj U)
       (P : Ideal Γ(chartScheme U, ⊤)), P.IsPrime ∧
       RingHom.ker (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map p₀)).hom ≤
         P.comap (Scheme.Hom.appTop
-          ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (U.1.hom ≫ h)))).hom ∧
+          ((BigFppfOver.toScheme B S hS).map (yoneda.preimage (U.obj.hom ≫ h)))).hom ∧
       ∀ g : Γ(chartScheme U, ⊤), g ∉ P →
-        x ∈ chartPointsRange (X := X) (openChart B S hS X.1 U ((chartScheme U).basicOpen g)) := by
-  obtain ⟨W, b, hWaff, hb, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X.1 X.2 x
-  let U : SmallEtale B S hS X.1 := ⟨CostructuredArrow.mk b, hb⟩
+        x ∈ chartPointsRange (X := X) (openChart B S hS X.obj U ((chartScheme U).basicOpen g)) := by
+  obtain ⟨W, b, hWaff, hb, w, hw⟩ := exists_affine_etale_chart_at_point B S hS X.obj X.property x
+  let U : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk b, hb⟩
   let Z : Scheme.{u} := (BigFppfOver.toScheme B S hS).obj W
   let s : Z := pointsToScheme B S hS W w
   refine ⟨U, hWaff, (Z.toSpecΓ s).asIdeal, (Z.toSpecΓ s).isPrime, ?_, fun g hg => ?_⟩
   · obtain ⟨t, ht⟩ := hx
-    have e1 : pointsMap B S hS X.1 h x =
-        pointsMap B S hS (yoneda.obj W) (yoneda.map (yoneda.preimage (U.1.hom ≫ h))) w := by
+    have e1 : pointsMap B S hS X.obj h x =
+        pointsMap B S hS (yoneda.obj W) (yoneda.map (yoneda.preimage (U.obj.hom ≫ h))) w := by
       rw [yoneda.map_preimage, pointsMap_comp_apply, ← hw]
       rfl
     have e2 := congrArg (pointsToScheme B S hS T) (ht.trans e1)
@@ -80,7 +80,7 @@ theorem exists_isAffineChart_prime_of_pointsMap_mem_range (X : AlgebraicSpaces B
           (((BigFppfOver.toScheme B S hS).obj T₀).toSpecΓ
             (pointsToScheme B S hS T₀ t)).asIdeal =
         Ideal.comap (Scheme.Hom.appTop ((BigFppfOver.toScheme B S hS).map
-          (yoneda.preimage (U.1.hom ≫ h)))).hom (Z.toSpecΓ s).asIdeal :=
+          (yoneda.preimage (U.obj.hom ≫ h)))).hom (Z.toSpecΓ s).asIdeal :=
       (toSpecΓ_asIdeal_map _ _).symm.trans
         ((congrArg (fun z => (Scheme.toSpecΓ _ z).asIdeal) e2).trans (toSpecΓ_asIdeal_map _ _))
     intro a ha

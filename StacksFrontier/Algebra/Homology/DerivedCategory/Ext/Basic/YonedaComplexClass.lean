@@ -453,7 +453,7 @@ private noncomputable def coneβ :
     (eqToHom E.complex_X_left ≫ (shiftSingleXIso E.Z.left (k : ℤ) (-(k : ℤ)) (by omega)).inv) 0
 
 private lemma cone_eq :
-    (δ 0 1 (coneβ E) : Cochain E.complex ((coneSES E p hp).X₂⟦(k : ℤ)⟧) 1) + (coneα E).1.comp
+    (δ 0 1 (coneβ E) : Cochain E.complex ((coneSES E p hp).X₂⟦(k : ℤ)⟧) 1) + (coneα E).val.comp
     (Cochain.ofHom ((coneSES E p hp).f⟦(k : ℤ)⟧')) (add_zero 1) = 0 := by
   rw [coneα_coe]
   unfold coneαCochain coneβ

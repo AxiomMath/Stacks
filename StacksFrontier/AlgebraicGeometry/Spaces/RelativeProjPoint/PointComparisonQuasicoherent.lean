@@ -58,7 +58,7 @@ restriction map** (which is the composition comparison of Stacks 03LU, by
 `AlgebraicGeometry.Space.homEquiv_symm_gradedPullRestrictionApp`). -/
 theorem pointComparison_app_eq {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
-    (f : yoneda.obj T ⟶ X.1) (f' : yoneda.obj T' ⟶ X.1) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
+    (f : yoneda.obj T ⟶ X.obj) (f' : yoneda.obj T' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
     (pointComparison A τ f f' hf).app n =
       ((Stacks.RingedSpace.pullbackAdjunction
           (ringedSpaceHom ((BigFppfOver.toScheme B S hS).map τ))).homEquiv _ _).symm
@@ -257,7 +257,7 @@ theorem modulePullback_map_zariskiReadingIso_hom_comp_pointComparison_eq_homEqui
     (hH : ZariskiReadingDirectImageCompat τ) {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
     (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
-    (f : yoneda.obj T ⟶ X.1) (f' : yoneda.obj T' ⟶ X.1) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
+    (f : yoneda.obj T ⟶ X.obj) (f' : yoneda.obj T' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
     (modulePullback B S hS (representedSpaceMap B S hS τ)).map
         (zariskiReadingQuasicoherentIso T ((etalePointAlgebra A T f).piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA f n)).hom ≫
@@ -296,7 +296,7 @@ theorem modulePullback_map_zariskiReadingQuasicoherentIso_hom_comp_pointComparis
     (hH : ZariskiReadingDirectImageCompat τ) {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
     (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
-    (f : yoneda.obj T ⟶ X.1) (f' : yoneda.obj T' ⟶ X.1) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
+    (f : yoneda.obj T ⟶ X.obj) (f' : yoneda.obj T' ⟶ X.obj) (hf : yoneda.map τ ≫ f = f') (n : ℤ) :
     (modulePullback B S hS (representedSpaceMap B S hS τ)).map
         (zariskiReadingQuasicoherentIso T ((etalePointAlgebra A T f).piece n)
           (isQuasicoherentOnSite_etalePointAlgebra_piece A hA f n)).hom ≫

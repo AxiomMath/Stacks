@@ -64,9 +64,10 @@ theorem modulePushforwardPreservesQuasicoherence_ambientMorphism :
 /-- The kernel of a morphism of quasi-coherent `𝒪_X`-modules on the ambient space `X` of the
 formal glueing situation is quasi-coherent. -/
 theorem hasQuasicoherentKernels_spaceX :
-    HasQuasicoherentKernels B S hS D.spaceX.1 D.spaceX.2 :=
-  fun φ hM hN => @isQuasicoherentOnSite_kernel_of_quasicoherent B S hS D.spaceX.1 D.spaceX.2
-    _ _ φ hM hN
+    HasQuasicoherentKernels B S hS D.spaceX.obj D.spaceX.property :=
+  fun φ hM hN =>
+    @isQuasicoherentOnSite_kernel_of_quasicoherent B S hS D.spaceX.obj D.spaceX.property
+      _ _ φ hM hN
 
 /-! ### Quasi-compactness and quasi-separatedness of the two open immersions -/
 

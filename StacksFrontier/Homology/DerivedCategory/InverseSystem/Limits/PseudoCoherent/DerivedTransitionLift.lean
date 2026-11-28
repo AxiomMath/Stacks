@@ -119,7 +119,7 @@ private lemma exists_lift_of_reduction_quasiIso_of_lift
     letI : (ModuleCat.extendScalars.{u, u, max u v} (Ideal.Quotient.mk I)).IsLeftAdjoint :=
       (ModuleCat.extendRestrictScalarsAdj.{max u v} (Ideal.Quotient.mk I)).isLeftAdjoint
     letI : (ModuleCat.extendScalars.{u, u, max u v} (Ideal.Quotient.mk I)).Additive :=
-      CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+      CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
         (by change PreservesFiniteColimits _; infer_instance)
     ∃ P : CochainComplex (ModuleCat.{max u v} R) ℤ,
       P.IsStrictlyLE b ∧ p P ∧
@@ -138,7 +138,7 @@ private lemma exists_lift_of_reduction_quasiIso_of_lift
   let G := ModuleCat.restrictScalars.{max u v} (Ideal.Quotient.mk I)
   let adj := ModuleCat.extendRestrictScalarsAdj.{max u v} (Ideal.Quotient.mk I)
   let : F.IsLeftAdjoint := adj.isLeftAdjoint
-  let : F.Additive := CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+  let : F.Additive := CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
     (by change PreservesFiniteColimits _; infer_instance)
   let D := CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, v}
     (Ideal.Quotient.mk I)
@@ -192,7 +192,7 @@ private lemma exists_finiteFree_lift_of_reduction_quasiIso
     letI : (ModuleCat.extendScalars.{u, u, max u v} (Ideal.Quotient.mk I)).IsLeftAdjoint :=
       (ModuleCat.extendRestrictScalarsAdj.{max u v} (Ideal.Quotient.mk I)).isLeftAdjoint
     letI : (ModuleCat.extendScalars.{u, u, max u v} (Ideal.Quotient.mk I)).Additive :=
-      CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+      CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
         (by change PreservesFiniteColimits _; infer_instance)
     ∃ P : CochainComplex (ModuleCat.{max u v} R) ℤ,
       P.IsStrictlyLE b ∧ (∀ i, Module.Finite R (P.X i) ∧ Module.Free R (P.X i)) ∧
@@ -246,7 +246,6 @@ lemma epi_complex_pi_difference_of_surjective
       piComparison F M) := by rw [h]; infer_instance
   exact (epi_comp_iff_of_isIso _ (piComparison F M)).mp hδ
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The Milnor distinguished triangle of a degreewise surjective tower of cochain complexes:
 the derived limit sits in a triangle with the product of the terms and their difference map. -/
 lemma exists_distTriang_of_degreewise_surjective
@@ -311,7 +310,7 @@ public lemma extendScalarsGeneral_additive
     (ModuleCat.extendScalars.{u, w, max w v} f).Additive := by
   have : (ModuleCat.extendScalars.{u, w, max w v} f).IsLeftAdjoint :=
     (ModuleCat.extendRestrictScalarsAdj.{v} f).isLeftAdjoint
-  exact CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+  exact CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
     (by change PreservesFiniteColimits _; infer_instance)
 
 attribute [local instance] extendScalarsGeneral_additive
@@ -332,7 +331,6 @@ private lemma finiteFree_restrictScalars_ringEquiv
         rw [e.apply_symm_apply] }
   exact ⟨Module.Finite.of_surjective l.toLinearMap l.surjective, Module.Free.of_equiv l⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Lift a finite free reduction along a surjection, retaining the prescribed derived chain map. -/
 public lemma exists_finiteFree_lift_of_surjective_reduction
     {R : Type u} {S : Type w} [CommRing R] [CommRing S] (f : R →+* S)
@@ -415,7 +413,6 @@ lemma isKProjective_extendScalars_of_boundedAboveFiniteFree
     (ModuleCat.extendRestrictScalarsAdj.{max u v} f).map_projective _ (hp i)
   exact CochainComplex.isKProjective_of_projective _ b
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Lift a reduction retaining a prescribed derived transition map, given a lifting of the
 chain-level reduction through terms satisfying a predicate `p`. -/
 private lemma exists_lift_of_derived_transition_of_lift
@@ -607,7 +604,6 @@ private lemma exists_projective_lift_representing_iso_with_bound
     (show x ∈ (⊥ : Submodule R (P.X i)) from hbot ▸ Submodule.mem_top)
   exact ModuleCat.isZero_of_subsingleton _
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma exists_projective_lift_of_reduction_quasiIso
     {R : Type u} [CommRing R] (I : Ideal R) (hI : IsNilpotent I)
     (T : CochainComplex (ModuleCat.{max u v} R) ℤ) (hT : ∃ c, T.IsStrictlyLE c)
@@ -621,7 +617,7 @@ private lemma exists_projective_lift_of_reduction_quasiIso
     letI : (ModuleCat.extendScalars.{u, u, max u v} (Ideal.Quotient.mk I)).IsLeftAdjoint :=
       (ModuleCat.extendRestrictScalarsAdj.{max u v} (Ideal.Quotient.mk I)).isLeftAdjoint
     letI : (ModuleCat.extendScalars.{u, u, max u v} (Ideal.Quotient.mk I)).Additive :=
-      CategoryTheory.rightExactFunctor_le_additiveFunctor _ _ _
+      CategoryTheory.preservesFiniteColimits_le_additiveFunctor _ _ _
         (by change PreservesFiniteColimits _; infer_instance)
     ∃ P : CochainComplex (ModuleCat.{max u v} R) ℤ,
       P.IsStrictlyLE b ∧ (∀ i, Module.Projective R (P.X i)) ∧
@@ -643,7 +639,6 @@ private lemma exists_projective_lift_of_reduction_quasiIso
       hE e ⟨T, hTprojective, ⟨c, hc⟩, ⟨Iso.refl _⟩⟩
 
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Lift a projective reduction along a surjection with nilpotent kernel, retaining the
 prescribed derived chain map and its upper bound. -/
 public lemma exists_projective_lift_of_surjective_reduction
@@ -714,7 +709,6 @@ public lemma exists_projective_lift_of_surjective_reduction
   exact h
 
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Lift a bounded-above projective representative across a nilpotent surjection with the
 chosen transition map. Its chain-level adjoint is an isomorphism, and its localization agrees
 with the prescribed derived transition under the chosen representative isomorphisms. -/

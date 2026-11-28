@@ -168,7 +168,7 @@ theorem GeometricPoint.sourceAutElement_trans {S : Scheme.{u}} [ConnectedSpace S
   refine Aut.ext (Iso.ext (NatTrans.ext (funext fun _ => ?_)))
   ext q
   refine Subtype.ext ?_
-  change (α.hom ≫ β.hom) ≫ q.1 = α.hom ≫ β.hom ≫ q.1
+  change (α.hom ≫ β.hom) ≫ q.val = α.hom ≫ β.hom ≫ q.val
   rw [Category.assoc]
 
 /-- **Transport of the element of an automorphism of the source along an equality of geometric

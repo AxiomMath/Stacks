@@ -54,7 +54,7 @@ def etaleFundamentalGroupContinuousMulEquivOfEq {S : Scheme.{u}} [ConnectedSpace
   subst h
   exact ContinuousMulEquiv.refl _
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K]
 
@@ -68,7 +68,7 @@ abbrev perfectClosureModel : B.Scheme :=
 
 /-- The structure morphism `X' ⟶ Spec k'`. -/
 abbrev perfectClosureModelHom :
-    (perfectClosureModel B X f K).1 ⟶ Spec (.of (perfectClosure k K)) :=
+    (perfectClosureModel B X f K).obj ⟶ Spec (.of (perfectClosure k K)) :=
   pullback.snd (Over.mk f).hom (specAlgebraMap k (perfectClosure k K))
 
 /-- The projection `X' ⟶ X`. -/
@@ -148,11 +148,11 @@ def perfectClosureModelFundamentalGroupMap :
     letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
       (perfectClosureModelHom B X f K)
     letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-    EtaleFundamentalGroup (perfectClosureModel B X f K).1
+    EtaleFundamentalGroup (perfectClosureModel B X f K).obj
         ((perfectClosureModelPoint B X f K y).map
           (fieldBaseChangeObjProj B (perfectClosureModel B X f K) (perfectClosureModelHom B X f K)
             K (contains_fieldBaseChange_of_isCurve B _ _ K)).hom) →ₜ*
-      EtaleFundamentalGroup X.1
+      EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom) :=
   letI := connectedSpace_of_isCurve B X f
@@ -173,11 +173,11 @@ abbrev perfectClosureModelRes (Λ : Type) [Ring Λ] :
     letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
       (perfectClosureModelHom B X f K)
     letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom)) ⥤
       FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup
-        (perfectClosureModel B X f K).1
+        (perfectClosureModel B X f K).obj
         ((perfectClosureModelPoint B X f K y).map
           (fieldBaseChangeObjProj B (perfectClosureModel B X f K) (perfectClosureModelHom B X f K)
             K (contains_fieldBaseChange_of_isCurve B _ _ K)).hom)) :=

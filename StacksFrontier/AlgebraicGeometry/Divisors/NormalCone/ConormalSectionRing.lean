@@ -78,20 +78,20 @@ abbrev conormalSiteAlgebra : Stacks.AlgebraicGeometry.RelativeProj.GradedAlgebra
   res_str h r := (conormalSheafGradedAlgebra i).toGradedAlgebra.res_str h r
   isLocalization W f := (conormalSheafGradedAlgebra i).toGradedAlgebra.isLocalization W f
 
-variable (U : X.affineOpens) (hU : IsClosedImmersion (i.resLE U.1 (i ⁻¹ᵁ U.1) le_rfl))
+variable (U : X.affineOpens) (hU : IsClosedImmersion (i.resLE U.val (i ⁻¹ᵁ U.val) le_rfl))
 
 /-- **The ring homomorphism `Gr_I(R) ⟶ ⨁ₙ 𝒞_{Z/X,n}(i⁻¹U)`**, the degreewise identification of
 Stacks 0633 on each summand. -/
 def gradedSectionRingHom :
     AssociatedGraded.gradedRing (chartIdeal i U) →+*
-      (conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.1) :=
+      (conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.val) :=
   DirectSum.toSemiring
-    (fun n => (DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.1)) n).comp
+    (fun n => (DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.val)) n).comp
       ((affineSectionsEquiv i U hU).equiv n).toAddMonoidHom)
-    ((congrArg (DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.1)) 0)
+    ((congrArg (DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.val)) 0)
       (affineSectionsEquiv i U hU).map_one).trans (DirectSum.one_def _).symm)
     (fun {n m} a b =>
-      (congrArg (DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.1)) (n + m))
+      (congrArg (DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.val)) (n + m))
         ((affineSectionsEquiv i U hU).map_mul n m a b)).trans (DirectSum.of_mul_of _ _).symm)
 
 /-- On the degree-`n` summand, `gradedSectionRingHom` is the degree-`n` identification. -/
@@ -99,14 +99,14 @@ theorem gradedSectionRingHom_of (n : ℕ)
     (x : AssociatedGraded.piece (M := Γ(X, U)) (chartIdeal i U) n) :
     gradedSectionRingHom i U hU
         (DirectSum.of (fun k => AssociatedGraded.piece (M := Γ(X, U)) (chartIdeal i U) k) n x) =
-      DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.1)) n
+      DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.val)) n
         ((affineSectionsEquiv i U hU).equiv n x) :=
   DirectSum.toSemiring_of _ _ _ n x
 
 /-- The class of `a ∈ Iⁿ` goes to the homogeneous section of degree `n` that it names. -/
 theorem gradedSectionRingHom_classOfPow (n : ℕ) (a : ↥(chartIdeal i U ^ n)) :
     gradedSectionRingHom i U hU (AssociatedGraded.classOfPow (chartIdeal i U) n a) =
-      DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.1)) n
+      DirectSum.of ((conormalSheafGradedAlgebra i).sectionPieces (i ⁻¹ᵁ U.val)) n
         ((conormalAlgebra i).localMap U hU n a) :=
   (gradedSectionRingHom_of i U hU n _).trans
     (congrArg _ ((affineSectionsEquiv i U hU).map_mk n _))
@@ -136,7 +136,7 @@ theorem bijective_gradedSectionRingHom : Function.Bijective (gradedSectionRingHo
 /-- **`Gr_I(R) ≅ ⨁ₙ 𝒞_{Z/X,n}(i⁻¹U)` as rings.** -/
 def gradedSectionRingEquiv :
     AssociatedGraded.gradedRing (chartIdeal i U) ≃+*
-      (conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.1) :=
+      (conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.val) :=
   RingEquiv.ofBijective _ (bijective_gradedSectionRingHom i U hU)
 
 theorem gradedSectionRingEquiv_apply (z : AssociatedGraded.gradedRing (chartIdeal i U)) :
@@ -145,7 +145,7 @@ theorem gradedSectionRingEquiv_apply (z : AssociatedGraded.gradedRing (chartIdea
 /-- **`Gr_I(R) ≅ ⨁ₙ 𝒞_{Z/X,n}(i⁻¹U)` is graded.** -/
 def gradedSectionRingGradedHom :
     AssociatedGraded.grading (chartIdeal i U) →+*ᵍ
-      (conormalSheafGradedAlgebra i).grading (i ⁻¹ᵁ U.1) where
+      (conormalSheafGradedAlgebra i).grading (i ⁻¹ᵁ U.val) where
   toRingHom := gradedSectionRingHom i U hU
   map_mem {n x} hx := by
     obtain ⟨y, rfl⟩ := hx
@@ -161,7 +161,7 @@ theorem gradedSectionRingHom_gradeZero (r : Γ(X, U)) :
     gradedSectionRingHom i U hU
         (DirectSum.of (fun k => AssociatedGraded.piece (M := Γ(X, U)) (chartIdeal i U) k) 0
           (AssociatedGraded.gradeZeroMk (chartIdeal i U) r)) =
-      (conormalSheafGradedAlgebra i).strHom (i ⁻¹ᵁ U.1) ((i.app U).hom r) := by
+      (conormalSheafGradedAlgebra i).strHom (i ⁻¹ᵁ U.val) ((i.app U).hom r) := by
   rw [gradedSectionRingHom_of, SheafGradedAlgebra.strHom_apply]
   congr 1
   have hmk : AssociatedGraded.gradeZeroMk (chartIdeal i U) r =
@@ -169,25 +169,25 @@ theorem gradedSectionRingHom_gradeZero (r : Γ(X, U)) :
         AssociatedGraded.piece (M := Γ(X, U)) (chartIdeal i U) 0) :=
     congrArg (AssociatedGraded.mk (chartIdeal i U) 0) (Subtype.ext (mul_one r).symm)
   rw [hmk, (affineSectionsEquiv i U hU).map_smul]
-  exact congrArg (fun y => (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ U.1)) from
+  exact congrArg (fun y => (show Z.ringCatSheaf.obj.obj (op (i ⁻¹ᵁ U.val)) from
     (i.app U).hom r) • y) (affineSectionsEquiv i U hU).map_one
 
 /-- **The identification commutes with restriction to a smaller chart**, on classes. -/
 theorem gradedSectionRingHom_restrict_classOfPow (V : X.affineOpens)
-    (hV : IsClosedImmersion (i.resLE V.1 (i ⁻¹ᵁ V.1) le_rfl)) (hVU : V.1 ≤ U.1) (n : ℕ)
+    (hV : IsClosedImmersion (i.resLE V.val (i ⁻¹ᵁ V.val) le_rfl)) (hVU : V.val ≤ U.val) (n : ℕ)
     (a : ↥(chartIdeal i U ^ n)) :
     (conormalSheafGradedAlgebra i).resRingHom (i.preimage_mono hVU)
         (gradedSectionRingHom i U hU (AssociatedGraded.classOfPow (chartIdeal i U) n a)) =
       gradedSectionRingHom i V hV (AssociatedGraded.classOfPow (chartIdeal i V) n
         ⟨X.presheaf.map (homOfLE hVU).op (a : Γ(X, U)),
-          map_mem_chartIdeal_pow i hVU n a.2⟩) := by
+          map_mem_chartIdeal_pow i hVU n a.property⟩) := by
   rw [gradedSectionRingHom_classOfPow, gradedSectionRingHom_classOfPow]
   exact ((conormalSheafGradedAlgebra i).resRingHom_of _ _).trans (congrArg _
     ((conormalAlgebra i).localMap_naturality U V hVU (i.preimage_mono hVU) hU hV n a _ rfl))
 
 /-- **The identification commutes with restriction to a smaller chart.** -/
 theorem gradedSectionRingHom_restrict (V : X.affineOpens)
-    (hV : IsClosedImmersion (i.resLE V.1 (i ⁻¹ᵁ V.1) le_rfl)) (hVU : V.1 ≤ U.1)
+    (hV : IsClosedImmersion (i.resLE V.val (i ⁻¹ᵁ V.val) le_rfl)) (hVU : V.val ≤ U.val)
     (z : AssociatedGraded.gradedRing (chartIdeal i U)) :
     (conormalSheafGradedAlgebra i).resRingHom (i.preimage_mono hVU)
         (gradedSectionRingHom i U hU z) =
@@ -200,7 +200,7 @@ theorem gradedSectionRingHom_restrict (V : X.affineOpens)
   | of n x =>
       induction x using Submodule.Quotient.induction_on with
       | _ a =>
-        have ha : (a : Γ(X, U)) ∈ chartIdeal i U ^ n := by simpa using a.2
+        have ha : (a : Γ(X, U)) ∈ chartIdeal i U ^ n := by simpa using a.property
         exact (gradedSectionRingHom_restrict_classOfPow i U hU V hV hVU n ⟨a, ha⟩).trans
           (congrArg _ (AssociatedGraded.gradedRingMapOfRingHom_of
             (X.presheaf.map (homOfLE hVU).op).hom

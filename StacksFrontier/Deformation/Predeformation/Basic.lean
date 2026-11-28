@@ -370,7 +370,7 @@ private lemma objectsOver_arrow_map
     {F : Type u₁} [Category.{v₁} F]
     (p : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k)
     (x : p.Fiber (residueFieldObject.{u, v, w} Λ k))
-    (y : Over x.1)
+    (y : Over x.val)
     (hy : p.obj y.left = residueFieldObject.{u, v, w} Λ k) :
     p.map y.hom = eqToHom hy ≫ eqToHom x.property.symm := by
   have hR : eqToHom hy.symm ≫ p.map y.hom ≫ eqToHom x.property = 𝟙 _ :=
@@ -385,7 +385,7 @@ private lemma objectsOver_arrow_isIso
     (p : F ⥤ ArtinianLocalAlgCat.{u, max v w, w} Λ k)
     (hp : p.op.IsFiberedInGroupoids)
     (x : p.Fiber (residueFieldObject.{u, v, w} Λ k))
-    (y : Over x.1)
+    (y : Over x.val)
     (hy : p.obj y.left = residueFieldObject.{u, v, w} Λ k) : IsIso y.hom := by
   have hmap := objectsOver_arrow_map p x y hy
   let : IsIso (p.map y.hom) := hmap ▸ inferInstance
@@ -407,14 +407,14 @@ public theorem isPredeformationCategory_objectsOverFunctor
     (hp : IsCofiberedInGroupoids p)
     (x : p.Fiber (residueFieldObject.{u, v, w} Λ k)) :
     IsPredeformationCategory
-      (objectsOverFunctor p x.1) := by
+      (objectsOverFunctor p x.val) := by
   classical
-  let q := objectsOverFunctor p x.1
+  let q := objectsOverFunctor p x.val
   refine ⟨?_, ?_⟩
   · change q.op.IsFiberedInGroupoids
     refine ⟨?_, ?_⟩
     · intro V U f a ha
-      let a0 : Over x.1 := Opposite.unop a
+      let a0 : Over x.val := Opposite.unop a
       have ha' : p.obj a0.left = Opposite.unop U := by
         simpa [q] using congrArg Opposite.unop ha
       obtain ⟨b, φ, hb, hφ⟩ := cofibered_lift hp ha' f.unop
@@ -431,7 +431,7 @@ public theorem isPredeformationCategory_objectsOverFunctor
       obtain ⟨β, hβ, _⟩ :=
         existsUnique_factor_of_isHomLift hp φ a0.hom
           (residueMorphism (p.obj b) ≫ eqToHom x.property.symm) htri
-      let b0 : Over x.1 := Over.mk β
+      let b0 : Over x.val := Over.mk β
       let g : a0 ⟶ b0 := Over.homMk φ hβ.2
       have hg : q.IsHomLift f.unop g := by
         let := hφ
@@ -442,9 +442,9 @@ public theorem isPredeformationCategory_objectsOverFunctor
       refine ⟨Opposite.op b0, g.op, ?_⟩
       simpa using hgop
     · intro a b c φ ψ f h
-      let a0 : Over x.1 := Opposite.unop a
-      let b0 : Over x.1 := Opposite.unop b
-      let c0 : Over x.1 := Opposite.unop c
+      let a0 : Over x.val := Opposite.unop a
+      let b0 : Over x.val := Opposite.unop b
+      let c0 : Over x.val := Opposite.unop c
       have hbase : q.map φ.unop ≫ f.unop = q.map ψ.unop := by
         simpa using congrArg Quiver.Hom.unop h
       have hpbase : p.map φ.unop.left ≫ f.unop = p.map ψ.unop.left := by
@@ -485,11 +485,11 @@ public theorem isPredeformationCategory_objectsOverFunctor
   · apply (CategoryTheory.equiv_punit_iff_unique (q.Fiber
       (residueFieldObject.{u, v, w} Λ k))).2
     refine ⟨?_, ?_⟩
-    · refine ⟨⟨Over.mk (𝟙 x.1), ?_⟩⟩
+    · refine ⟨⟨Over.mk (𝟙 x.val), ?_⟩⟩
       simpa [q] using x.property
     · intro y z
-      let y0 : Over x.1 := y.1
-      let z0 : Over x.1 := z.1
+      let y0 : Over x.val := y.val
+      let z0 : Over x.val := z.val
       have hy : p.obj y0.left = residueFieldObject.{u, v, w} Λ k := by
         simpa [q, y0] using y.property
       have hz : p.obj z0.left = residueFieldObject.{u, v, w} Λ k := by
@@ -514,8 +514,8 @@ public theorem isPredeformationCategory_objectsOverFunctor
       intro f
       apply Functor.Fiber.hom_ext
       apply Over.OverMorphism.ext
-      change f.1.left = mF.1.left
-      exact (cancel_mono z0.hom).mp (by rw [Over.w f.1, Over.w mF.1])
+      change f.val.left = mF.val.left
+      exact (cancel_mono z0.hom).mp (by rw [Over.w f.val, Over.w mF.val])
 
 end
 
@@ -538,7 +538,7 @@ public theorem categoryOfElements_π_isCofibered
     rcases x with ⟨x⟩
     change Opposite.op ((Functor.Elements.π F).obj x) = Opposite.op U at hx
     cases hx
-    let y := F.elementsMk V (F.map f.unop x.2)
+    let y := F.elementsMk V (F.map f.unop x.val)
     let g : x ⟶ y := Functor.Elements.homMk (x := x) (y := y) f.unop rfl
     refine ⟨Opposite.op y, g.op, ?_⟩
     have hmap : (Functor.Elements.π F).op.map g.op = f := by
@@ -553,11 +553,11 @@ public theorem categoryOfElements_π_isCofibered
       simpa using congrArg Quiver.Hom.unop hf
     let g : y ⟶ z := Functor.Elements.homMk (x := y) (y := z) f.unop (by
       calc
-        F.map f.unop y.2 = F.map f.unop (F.map φ.unop.hom x.2) := by
+        F.map f.unop y.val = F.map f.unop (F.map φ.unop.hom x.val) := by
           rw [Functor.Elements.Hom.map_val]
-        _ = F.map (φ.unop.hom ≫ f.unop) x.2 := by rw [Functor.map_comp_apply]
-        _ = F.map ψ.unop.hom x.2 := by rw [hbase]
-        _ = z.2 := Functor.Elements.Hom.map_val ψ.unop)
+        _ = F.map (φ.unop.hom ≫ f.unop) x.val := by rw [Functor.map_comp_apply]
+        _ = F.map ψ.unop.hom x.val := by rw [hbase]
+        _ = z.val := Functor.Elements.Hom.map_val ψ.unop)
     refine ⟨g.op, ⟨?_, ?_⟩, ?_⟩
     · have hmap : (Functor.Elements.π F).op.map g.op = f := by
         apply Quiver.Hom.opEquiv.injective; simp [g, Functor.Elements.π]
@@ -578,9 +578,9 @@ private theorem categoryOfElements_fiber_hom_subsingleton
     (S : C) {X Y : (Functor.Elements.π F).Fiber S} (f g : X ⟶ Y) : f = g := by
   apply Functor.Fiber.hom_ext; apply Functor.map_injective (Functor.Elements.π F)
   let : (Functor.Elements.π F).IsHomLift (𝟙 S)
-      (Functor.Fiber.fiberInclusion.map f) := f.2
+      (Functor.Fiber.fiberInclusion.map f) := f.property
   let : (Functor.Elements.π F).IsHomLift (𝟙 S)
-      (Functor.Fiber.fiberInclusion.map g) := g.2
+      (Functor.Fiber.fiberInclusion.map g) := g.property
   have hf := IsHomLift.fac' (Functor.Elements.π F) (𝟙 S) (Functor.Fiber.fiberInclusion.map f)
   have hg := IsHomLift.fac' (Functor.Elements.π F) (𝟙 S) (Functor.Fiber.fiberInclusion.map g)
   rw [hf, hg]
@@ -588,15 +588,15 @@ private theorem categoryOfElements_fiber_hom_subsingleton
 private def categoryOfElements_fiberIso
     {C : Type u} [Category.{v} C] (F : C ⥤ Type t)
     (S : C) (X : (Functor.Elements.π F).Fiber S) (a : F.obj S)
-    (ha : F.map (eqToHom X.2) X.1.2 = a) :
+    (ha : F.map (eqToHom X.property) X.val.val = a) :
     X ≅ (⟨F.elementsMk S a, rfl⟩ : (Functor.Elements.π F).Fiber S) := by
   let Y := F.elementsMk S a
-  let e : X.1 ≅ Y := Functor.Elements.isoMk (x := X.1) (y := Y) (eqToIso X.2) ha
+  let e : X.val ≅ Y := Functor.Elements.isoMk (x := X.val) (y := Y) (eqToIso X.property) ha
   have hhom : (Functor.Elements.π F).IsHomLift (𝟙 S) e.hom := by
-    apply IsHomLift.of_fac' (Functor.Elements.π F) (𝟙 S) e.hom X.2 rfl
+    apply IsHomLift.of_fac' (Functor.Elements.π F) (𝟙 S) e.hom X.property rfl
     simp [e, Functor.Elements.isoMk, Functor.Elements.homMk, Functor.Elements.π]
   have hinv : (Functor.Elements.π F).IsHomLift (𝟙 S) e.inv := by
-    apply IsHomLift.of_fac' (Functor.Elements.π F) (𝟙 S) e.inv rfl X.2
+    apply IsHomLift.of_fac' (Functor.Elements.π F) (𝟙 S) e.inv rfl X.property
     simp [e, Functor.Elements.isoMk, Functor.Elements.homMk, Functor.Elements.π]
   let Z : (Functor.Elements.π F).Fiber S := ⟨Y, rfl⟩
   let hom : X ⟶ Z := ⟨e.hom, hhom⟩
@@ -639,13 +639,13 @@ public theorem isPredeformationCategory_iff
       have hbase' : p.map (Functor.Fiber.fiberInclusion.map g) =
           𝟙 (residueFieldObject Λ k) := by
         let : p.IsHomLift (𝟙 (residueFieldObject Λ k))
-            (Functor.Fiber.fiberInclusion.map g) := g.2
+            (Functor.Fiber.fiberInclusion.map g) := g.property
         have hfac := IsHomLift.fac' p (𝟙 (residueFieldObject Λ k))
           (Functor.Fiber.fiberInclusion.map g)
-        have hX : X.2 = rfl := Subsingleton.elim _ _
-        have hY : Y.2 = rfl := Subsingleton.elim _ _
+        have hX : X.property = rfl := Subsingleton.elim _ _
+        have hY : Y.property = rfl := Subsingleton.elim _ _
         change p.map (Functor.Fiber.fiberInclusion.map g) =
-          eqToHom X.2 ≫ 𝟙 (residueFieldObject Λ k) ≫ eqToHom Y.2.symm at hfac
+          eqToHom X.property ≫ 𝟙 (residueFieldObject Λ k) ≫ eqToHom Y.property.symm at hfac
         rw [hX, hY] at hfac
         simpa [X, Y, p, Functor.Elements.π] using hfac
       have hval := Functor.Elements.Hom.map_val (Functor.Fiber.fiberInclusion.map g)
@@ -654,7 +654,7 @@ public theorem isPredeformationCategory_iff
       exact (Functor.map_id_apply F (residueFieldObject Λ k) a).symm.trans hval
     have hn : Nonempty (F.obj (residueFieldObject Λ k)) := by
       let X := e.inverse.obj (Discrete.mk PUnit.unit)
-      exact ⟨F.map (eqToHom X.2) X.1.2⟩
+      exact ⟨F.map (eqToHom X.property) X.val.val⟩
     let : Subsingleton (F.obj (residueFieldObject Λ k)) := hs
     exact nonempty_unique _
   · intro h

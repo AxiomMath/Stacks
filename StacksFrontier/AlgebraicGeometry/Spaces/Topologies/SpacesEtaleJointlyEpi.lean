@@ -77,7 +77,7 @@ theorem ofArrows_mem_of_jointlyEpi {Q : C} {K : Type w} {P : K → C} (a : ∀ k
   refine J.transitive hsieve R fun T t ht => ?_
   obtain ⟨y, hy⟩ := ht
   obtain rfl : m.hom.app (op T) y = t := by simpa using hy
-  exact y.2
+  exact y.property
 
 end CategoryTheory.GrothendieckTopology
 
@@ -119,9 +119,9 @@ theorem exists_isCovering_le_of_mem_topology {U : SpacesEtale B S hS X} {R : Sie
 /-- **Through every point of the target of a covering sieve of the spaces-étale site passes a
 member of the sieve.** -/
 theorem exists_points_of_mem_topology {U : SpacesEtale B S hS X} {R : Sieve U}
-    (hR : R ∈ topology B S hS X U) (x : points B S hS ((toSpaces B S hS X).obj U).1) :
+    (hR : R ∈ topology B S hS X U) (x : points B S hS ((toSpaces B S hS X).obj U).obj) :
     ∃ (V : SpacesEtale B S hS X) (h : V ⟶ U), R h ∧
-      ∃ y : points B S hS ((toSpaces B S hS X).obj V).1,
+      ∃ y : points B S hS ((toSpaces B S hS X).obj V).obj,
         pointsMap B S hS _ ((toSpaces B S hS X).map h).hom y = x := by
   obtain ⟨E, hE, hle⟩ := exists_isCovering_le_of_mem_topology B S hS hR
   obtain ⟨i, y, hy⟩ := hE x
@@ -136,8 +136,8 @@ theorem exists_points_of_jointlyEpi {Q : SpacesEtale B S hS X} {K : Type w}
       (α β : (topology B S hS X).yoneda.obj Q ⟶ H),
       (∀ k, (topology B S hS X).yoneda.map (a k) ≫ α =
         (topology B S hS X).yoneda.map (a k) ≫ β) → α = β)
-    (x : points B S hS ((toSpaces B S hS X).obj Q).1) :
-    ∃ (k : K) (y : points B S hS ((toSpaces B S hS X).obj (P k)).1),
+    (x : points B S hS ((toSpaces B S hS X).obj Q).obj) :
+    ∃ (k : K) (y : points B S hS ((toSpaces B S hS X).obj (P k)).obj),
       pointsMap B S hS _ ((toSpaces B S hS X).map (a k)).hom y = x := by
   obtain ⟨V, g, ⟨W, b, c, ⟨k⟩, rfl⟩, y, hy⟩ := exists_points_of_mem_topology B S hS
     ((topology B S hS X).ofArrows_mem_of_jointlyEpi a h) x

@@ -114,7 +114,7 @@ theorem exists_etale_decomposition_of_locallyQuasiFinite
     exact (TopologicalSpace.Opens.coe_disjoint).mp
       (hdisj (Set.mem_univ _) (Set.mem_univ _) hne)
   · refine Set.eq_univ_of_forall fun p ↦ ?_
-    have hp : p ∈ ⋃ k, (D k).1 := by rw [hcover]; trivial
+    have hp : p ∈ ⋃ k, (D k).carrier := by rw [hcover]; trivial
     obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hp
     cases k with
     | none => exact Or.inl hk

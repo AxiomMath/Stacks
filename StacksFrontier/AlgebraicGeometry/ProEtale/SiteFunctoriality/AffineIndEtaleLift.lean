@@ -1341,7 +1341,7 @@ public noncomputable def affineIndEtaleBaseChangeSiteRingIso
         (affineClosedImmersionRingData B i).1).op).obj U).unop) ≅
       (((affineIndEtaleBaseChange B i ⋙ affineIndEtaleGlobalSections B Z ⋙
         rebaseIndEtaleAlongIso (affineClosedImmersionRingData B i).2).obj U).unop) :=
-  (affineIndEtaleBaseChangeSiteRingData B i U).1
+  (affineIndEtaleBaseChangeSiteRingData B i U).val
 
 /-- The first pushout inclusion corresponds to the first projection of the fibre product. -/
 public lemma affineIndEtaleBaseChangeSiteRingIso_inl
@@ -1352,7 +1352,7 @@ public lemma affineIndEtaleBaseChangeSiteRingIso_inl
         (CommRingCat.ofHom (Ideal.Quotient.mk (affineClosedImmersionRingData B i).1)) ≫
       Under.Hom.right (affineIndEtaleBaseChangeSiteRingIso B i U).hom.hom =
     (B.inclusion.map (pullback.fst U.obj.obj.hom i)).appTop :=
-  (affineIndEtaleBaseChangeSiteRingData B i U).2.1
+  (affineIndEtaleBaseChangeSiteRingData B i U).property.1
 
 /-- The second pushout inclusion corresponds to the second projection of the fibre product. -/
 public lemma affineIndEtaleBaseChangeSiteRingIso_inr
@@ -1364,7 +1364,7 @@ public lemma affineIndEtaleBaseChangeSiteRingIso_inr
       Under.Hom.right (affineIndEtaleBaseChangeSiteRingIso B i U).hom.hom =
     (affineClosedImmersionRingData B i).2.hom ≫
       (B.inclusion.map (pullback.snd U.obj.obj.hom i)).appTop :=
-  (affineIndEtaleBaseChangeSiteRingData B i U).2.2.1
+  (affineIndEtaleBaseChangeSiteRingData B i U).property.2.1
 
 /-- The inverse comparison takes the first projection to the first pushout inclusion. -/
 public lemma affineIndEtaleBaseChangeSiteRingIso_inl_inv
@@ -1375,7 +1375,7 @@ public lemma affineIndEtaleBaseChangeSiteRingIso_inl_inv
       Under.Hom.right (affineIndEtaleBaseChangeSiteRingIso B i U).symm.hom.hom =
     pushout.inl (B.inclusion.map U.obj.obj.hom).appTop
       (CommRingCat.ofHom (Ideal.Quotient.mk (affineClosedImmersionRingData B i).1)) :=
-  (affineIndEtaleBaseChangeSiteRingData B i U).2.2.2.1
+  (affineIndEtaleBaseChangeSiteRingData B i U).property.2.2.1
 
 /-- The inverse comparison takes the second projection to the second pushout inclusion. -/
 public lemma affineIndEtaleBaseChangeSiteRingIso_inr_inv
@@ -1387,7 +1387,7 @@ public lemma affineIndEtaleBaseChangeSiteRingIso_inr_inv
       Under.Hom.right (affineIndEtaleBaseChangeSiteRingIso B i U).symm.hom.hom =
     pushout.inr (B.inclusion.map U.obj.obj.hom).appTop
       (CommRingCat.ofHom (Ideal.Quotient.mk (affineClosedImmersionRingData B i).1)) :=
-  (affineIndEtaleBaseChangeSiteRingData B i U).2.2.2.2
+  (affineIndEtaleBaseChangeSiteRingData B i U).property.2.2.2
 
 /-- Transport of ind-étale algebras along an isomorphism of base rings is fully faithful, on
 the opposite categories. -/
@@ -1454,7 +1454,6 @@ public noncomputable def rebaseIndEtaleAlongIso_fullyFaithful
   dsimp [rebaseIndEtaleAlongIso, b]
   exact Functor.FullyFaithful.op (F := G) hG
 
-set_option backward.isDefEq.respectTransparency false in
 private noncomputable def affineIndEtaleLiftSiteRingCommutingIso
     (B : BigProetaleSite.{u}) {X Z : B.Scheme} (i : Z ⟶ X)
     [IsAffine X.obj] [IsAffine Z.obj] [IsClosedImmersion (B.inclusion.map i)] :

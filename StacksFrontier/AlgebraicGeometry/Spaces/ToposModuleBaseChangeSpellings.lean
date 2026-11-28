@@ -233,7 +233,7 @@ theorem toposModuleBaseChangeMap_eq_moduleBaseChangeMap (comm : g' ≫ f = f' �
 `𝒪_X`-module:  the two whiskerings become the comparison of **Stacks 03LU** at `f`, pushed into
 `g^*`, and its inverse at `f'`, evaluated at `(g')^*K`. -/
 theorem toposModuleBaseChangeMap_app_eq (comm : g' ≫ f = f' ≫ g)
-    (K : Modules.{u, u} B S hS X.1 X.2) :
+    (K : Modules.{u, u} B S hS X.obj X.property) :
     (toposModuleBaseChangeMap f g f' g' comm).app K =
       (modulePullback B S hS g).map ((modulePushforwardIso B S hS f).hom.app K) ≫
         (moduleBaseChangeMap f g f' g' comm).app K ≫
@@ -262,7 +262,7 @@ images. -/
 theorem isIso_toposModuleBaseChangeMap_app_of_isFlat {f : X ⟶ Y} {g : Y' ⟶ Y} {f' : X' ⟶ Y'}
     {g' : X' ⟶ X} (sq : IsPullback g' f' f g) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom) (hg : IsFlat B S hS g.hom)
-    (F : Modules.{u, u} B S hS X.1 X.2) (hF : F.IsQuasicoherentOnSite) :
+    (F : Modules.{u, u} B S hS X.obj X.property) (hF : F.IsQuasicoherentOnSite) :
     IsIso ((toposModuleBaseChangeMap f g f' g' sq.w).app F) := by
   have := isIso_moduleBaseChangeMap_app_of_isFlat sq hfqc hfqs hg F hF
   rw [toposModuleBaseChangeMap_app_eq f g f' g' sq.w F]

@@ -484,7 +484,7 @@ theorem comparisonSqZero_app_graphSection (h : d.CompatibleHom) (X : Cᵒᵖ)
     rw [graphSection_fst, graphSection_snd, h.kernel_comm X g, map_neg, add_neg_cancel]
   · change d.π.hom.app X (sqZeroExtFst (M := modules d.N) (graphSection d.π d.N d.c X g)) = 0
     rw [graphSection_fst]
-    exact g.2
+    exact g.property
 
 /-- The comparison `(g^{-1}𝒪_{X'} ⋉ 𝒢)/J ⟶ 𝒪'₂` on the objectwise quotient by the graph
 ideal. -/
@@ -764,7 +764,7 @@ def trivialPushoutData : PushoutData (𝟙 R : R ⟶ R) N where
   app_smul X r g := (smul_zero r).symm
   app_map f g := (map_zero ((modules N).presheaf.map f).hom).symm
   smul_eq_zero X g m := by
-    have hg : (g : ↥(R.obj.obj X)) = 0 := g.2
+    have hg : (g : ↥(R.obj.obj X)) = 0 := g.property
     rw [hg, zero_smul]
 
 /-- **The witness setup**: `g^{-1}𝒪_{X'} = g^{-1}𝒪_X = 𝒪_Y = g^{-1}f^{-1}𝒪_S = R` and
@@ -799,7 +799,7 @@ def trivialCompatibleHom : (trivialData R N).CompatibleHom where
     rw [Category.id_comp]
     exact sqZeroExtSheafInl_comp_sqZeroExtSheafProj R N
   kernel_comm X g := by
-    have hg : (g : ↥(R.obj.obj X)) = 0 := g.2
+    have hg : (g : ↥(R.obj.obj X)) = 0 := g.property
     rw [hg]
     exact (map_zero _).trans (map_zero ((trivialData R N).inr X)).symm
 

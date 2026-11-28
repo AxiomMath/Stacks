@@ -61,7 +61,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   (hθ : ∀ s : Spec (.of k), relativeInvertibleDegreeHomAt f hdim s θ = d)
   {H : Over (Spec (.of k))} (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
@@ -86,7 +86,7 @@ private theorem exists_isAffineOpen_mem_factor {R Y : Scheme.{u}} (r : R ⟶ Y) 
     IsOpenImmersion.lift_fac _ _ _⟩
   rintro _ ⟨z, rfl⟩
   rw [Scheme.Opens.range_ι]
-  exact hOU z.2
+  exact hOU z.property
 
 omit [Flat f] [LocallyOfFinitePresentation f] in
 /-- `famHom` with the coefficient-tuple rewritten along an equality of base maps. -/
@@ -186,7 +186,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   (hθ : ∀ s : Spec (.of k), relativeInvertibleDegreeHomAt f hdim s θ = d)
   {H : Over (Spec (.of k))} (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
@@ -264,7 +264,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
   (hθ : ∀ s : Spec (.of k), relativeInvertibleDegreeHomAt f hdim s θ = d)
   {H : Over (Spec (.of k))} (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d)
   {B₀ : Over (Spec (.of k))} (L₀ : (bc f B₀).Modules)
-  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀)
+  (hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.property L₀)
   {m : ℕ} (es : Fin (m + 1) → Γ(L₀, ⊤)) {V : B₀.left.Opens} (hbasis : IsSectionBasis f L₀ es V)
   (hdeg₀ : ∀ b : B₀.left, relativeInvertibleDegreeHomAt (bcProj f B₀)
     (topologicalKrullDim_fiber_bcProj_le f hdim B₀) b
@@ -539,7 +539,7 @@ private theorem exists_lift_abelPreimage (Ψ₀ : projectiveSpaceOver m V'.toSch
     change γ.left (Ψ₀ y) = V'.ι ((projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) y) at hy
     change γ.left (Ψ₀ y) ∈ V'
     rw [hy]
-    exact ((projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) y).2
+    exact ((projectiveSpaceOver m V'.toScheme ↘ V'.toScheme) y).property
   have hΨι : IsOpenImmersion.lift G.ι Ψ₀ hrange ≫ G.ι = Ψ₀ := IsOpenImmersion.lift_fac _ _ _
   have hγ' : ((γ.left ∣_ V') ≫ V'.ι) = G.ι ≫ γ.left := morphismRestrict_ι _ _
   refine ⟨_, hΨι, ?_⟩
@@ -646,7 +646,8 @@ theorem isLocallyProjectiveSpace_abelMorphism {k : Type u} [Field k] {X : Scheme
     (abelTranslatedClass f hdim σ hσ A e θ)
   have := L.property
   let L₀ := (Scheme.Modules.pullback (bcMap f ι₀)).obj L.obj
-  have hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf (bc f B₀).ringCatSheaf.2 L₀ :=
+  have hL₀ : Stacks.SheafOfModules.IsInvertible (bc f B₀).presheaf
+      (bc f B₀).ringCatSheaf.property L₀ :=
     Stacks.Modules.isInvertible_pullback (bcMap f ι₀) L.obj
   have hclass : Stacks.SheafOfModules.picardClass (bc f B₀).presheaf
       (Stacks.RingedSpace.structureIsSheaf (bc f B₀).toRingedSpace) L₀ hL₀ =
@@ -666,7 +667,7 @@ theorem isLocallyProjectiveSpace_abelMorphism {k : Type u} [Field k] {X : Scheme
   have hrange : Set.range V'.ι ⊆ Set.range W.ι := by
     rw [Scheme.Opens.range_ι, Scheme.Opens.range_ι]
     rintro _ ⟨z, -, rfl⟩
-    exact z.2
+    exact z.property
   let jV : V'.toScheme ⟶ B₀.left := IsOpenImmersion.lift W.ι V'.ι hrange
   have hj : jV ≫ ι₀.left = V'.ι := IsOpenImmersion.lift_fac _ _ _
   have hjV : Set.range jV ⊆ V := by
@@ -674,7 +675,7 @@ theorem isLocallyProjectiveSpace_abelMorphism {k : Type u} [Field k] {X : Scheme
     have hz : W.ι (jV z) ∈ V' := by
       have hj' : jV ≫ W.ι = V'.ι := hj
       rw [← Scheme.Hom.comp_apply, hj']
-      exact z.2
+      exact z.property
     obtain ⟨w, hw, hw'⟩ := hz
     rwa [← W.ι.isOpenEmbedding.injective hw']
   refine ⟨V', ⟨⟨y, hyW⟩, hy, rfl⟩, ?_⟩

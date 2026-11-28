@@ -218,13 +218,14 @@ proof produces. -/
 restrictions of psi to the test schemes of U(psi); the tag is \
 AlgebraicGeometry.Space.RelativeProjSituation.tag0D2Z"]
 public def morphism : L.locus.toFunctor ⟶ Proj where
-  app U := ↾fun a => yonedaEquiv (d.pointOfPair TA i hgen rep X f a.1 (L.pair a.2))
+  app U := ↾fun a => yonedaEquiv (d.pointOfPair TA i hgen rep X f a.val (L.pair a.property))
   naturality U V h := by
     ext a
     refine Eq.trans ?_ (yonedaEquiv_naturality'
-      (d.pointOfPair TA i hgen rep X f a.1 (L.pair a.2)) h).symm
-    exact congrArg yonedaEquiv (d.map_comp_pointOfPair TA i hgen rep X f a.1 h.unop
-      (L.pair a.2) (L.pair (L.locus.map h a.2)) (L.pair_isPullback h.unop a.2)).symm
+      (d.pointOfPair TA i hgen rep X f a.val (L.pair a.property)) h).symm
+    exact congrArg yonedaEquiv (d.map_comp_pointOfPair TA i hgen rep X f a.val h.unop
+      (L.pair a.property) (L.pair (L.locus.map h a.property))
+          (L.pair_isPullback h.unop a.property)).symm
 
 /-- **`r_{ℒ,ψ}` is a morphism over `Y`**, as [Stacks, Tag 0D2Z] asserts: composing it with the
 structure morphism `π : Proj_Y(𝒜) ⟶ Y` gives the restriction of `f : X ⟶ Y` to `U(ψ)`. -/

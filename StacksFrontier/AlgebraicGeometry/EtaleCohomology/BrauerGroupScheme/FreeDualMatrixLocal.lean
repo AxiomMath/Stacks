@@ -150,15 +150,15 @@ theorem unitEnd_eq_of_cover {r r' : R₀ S}
     r = r' := by
   refine unitEnd_eq_of_forall_opens fun U => ?_
   choose V hV hVeq using h
-  refine TopCat.Sheaf.eq_of_locally_eq' S.sheaf (fun x : U => V x.1 ⊓ U) U
+  refine TopCat.Sheaf.eq_of_locally_eq' S.sheaf (fun x : U => V x.val ⊓ U) U
     (fun x => homOfLE inf_le_right) (fun y hy => Opens.mem_iSup.mpr ⟨⟨y, hy⟩, ⟨hV y, hy⟩⟩)
     _ _ fun x => ?_
   have res {W W' : S.Opens} (hle : W ≤ W')
       (h : unitEndValueHom S W' r = unitEndValueHom S W' r') :
       unitEndValueHom S W r = unitEndValueHom S W r' := by
     rw [← unitEndValueHom_res hle, ← unitEndValueHom_res hle, h]
-  exact ((unitEndValueHom_res (inf_le_right : V x.1 ⊓ U ≤ U) r).trans
-    (res inf_le_left (hVeq x.1))).trans (unitEndValueHom_res inf_le_right r').symm
+  exact ((unitEndValueHom_res (inf_le_right : V x.val ⊓ U ≤ U) r).trans
+    (res inf_le_left (hVeq x.val))).trans (unitEndValueHom_res inf_le_right r').symm
 
 end Stacks.EtaleCohomology.BrauerScheme
 

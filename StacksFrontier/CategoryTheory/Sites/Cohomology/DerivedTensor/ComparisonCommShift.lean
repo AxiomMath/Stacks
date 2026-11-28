@@ -386,7 +386,7 @@ theorem unitNatIso_commShift_ofExact :
   refine @NatTrans.commShift_of_eq _ _ _ _ _ _ _ _ _ _ _ _ _ _ i8 ?_
   ext P
   refine (DerivedTensorProduct.unitNatIso_hom_app_Q _ P.obj).trans ?_
-  refine Eq.trans (congrArg (· ≫ _) (toTensor_eq_kFlatComparison X P.2 _)) ?_
+  refine Eq.trans (congrArg (· ≫ _) (toTensor_eq_kFlatComparison X P.property _)) ?_
   simp only [NatTrans.comp_app, Functor.whiskerLeft_app, Functor.whiskerRight_app,
     Functor.leftUnitor_hom_app, Functor.rightUnitor_inv_app, kFlatComparisonFlipIso_hom_app,
     Category.comp_id]

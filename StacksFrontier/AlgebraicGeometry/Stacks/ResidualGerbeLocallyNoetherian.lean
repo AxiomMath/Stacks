@@ -227,7 +227,7 @@ theorem exists_isResidualGerbeAt_of_isLocallyNoetherianStack (𝒳 : AlgebraicSt
     AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   have hK : B.Contains (Spec (.of K)) :=
     lt_of_le_of_lt (Scheme.size_le_of_mono_quasiCompact (g ≫ πA))
-      (Scheme.size_lt_of_isOpenImmersion hW.fromSpec U₀.left.2)
+      (Scheme.size_lt_of_isOpenImmersion hW.fromSpec U₀.left.property)
   let φK : Spec (.of K) ⟶ X := g ≫ i
   let jl : B.obj hK ⟶ U₀.left := B.inclusion.preimage φK
   let Fb : BigFppfOver B S hS := Over.mk (jl ≫ U₀.hom)

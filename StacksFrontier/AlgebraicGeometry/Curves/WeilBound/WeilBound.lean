@@ -59,7 +59,7 @@ theorem isAlgebraic_zmod_algebraicClosure (k : Type u) [Field k] [Finite k] (p :
     simpa using congrArg Subtype.val
       (FiniteField.pow_card (⟨z, IntermediateField.mem_adjoin_simple_self k z⟩ : k⟮z⟯))
   refine ⟨Polynomial.X ^ Fintype.card k⟮z⟯ - Polynomial.X,
-    FiniteField.X_pow_card_sub_X_ne_zero _ Fintype.one_lt_card, ?_⟩
+    Polynomial.X_pow_sub_X_ne_zero Fintype.one_lt_card, ?_⟩
   simp [hpow]
 
 /-- If `N = 1 - ∑ zᵢ ^ m + q ^ m` for `r` complex numbers `zᵢ` of norm at most `c`, then

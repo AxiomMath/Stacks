@@ -110,7 +110,7 @@ variable [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} 𝒞] {
 
 /-- The module `𝒞 ⊕ 𝒪_X` is quasi-coherent. -/
 instance isQuasicoherent_module : (module 𝒞).IsQuasicoherent :=
-  Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree _
+  Stacks.AlgebraicGeometry.CoherenceCriteria.isQuasicoherent_of_isFiniteLocallyFree (module 𝒞)
 
 /-- The ring isomorphism `Γ(V, Sym^*(𝒞 ⊕ 𝒪_X)) ≅ Sym_R(M × R)`, as a ring homomorphism. -/
 def chartRingHom :
@@ -318,7 +318,7 @@ theorem chartRingInv_ι (m : Γ(𝒞, V)) :
 /-- **The fraction `m / T` corresponds to the generator `m` of `Sym_R(M)`.** -/
 theorem chartAwayEquiv_symm_ι (m : Γ(𝒞, V)) :
     (chartAwayEquiv 𝒞 hV).symm (SymmetricAlgebra.ι Γ(X, V) Γ(𝒞, V) m) =
-      HomogeneousLocalization.Away.mk ((symAlg 𝒞).grading V) (chartT 𝒞 V).2 1
+      HomogeneousLocalization.Away.mk ((symAlg 𝒞).grading V) (chartT 𝒞 V).property 1
         ((chartE 𝒞 m : (symAlg 𝒞).grading V 1) : (symAlg 𝒞).sectionRing V)
         (by simp) := by
   have hs : (chartAwayEquiv 𝒞 hV).symm (SymmetricAlgebra.ι Γ(X, V) Γ(𝒞, V) m) =
@@ -328,7 +328,7 @@ theorem chartAwayEquiv_symm_ι (m : Γ(𝒞, V)) :
   change HomogeneousLocalization.map (chartGradedInv 𝒞 hV) (powers_adjoinedGen_le_comap 𝒞 hV)
     (HomogeneousLocalization.Away.mk _ (Stacks.SymAdjoinChart.adjoinedGen_mem_one _ _) 1 _ _) = _
   rw [HomogeneousLocalization.map_away_mk (chartGradedInv 𝒞 hV) (chartRingInv_adjoinedGen 𝒞 hV)
-    _ (chartT 𝒞 V).2]
+    _ (chartT 𝒞 V).property]
   congr 1
   exact chartRingInv_ι 𝒞 hV m
 

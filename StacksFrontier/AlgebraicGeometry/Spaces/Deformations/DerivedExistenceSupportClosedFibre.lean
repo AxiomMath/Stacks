@@ -44,6 +44,14 @@ localization, so `x` is not in the support of `Hⁱ(K)`.
 * [Stacks Project, Tag 068U](https://stacks.math.columbia.edu/tag/068U)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.moduleChartSections
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -103,9 +111,6 @@ end Algebra
 
 namespace AlgebraicGeometry.Space
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 attribute [local instance] pointTopology
 attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
 attribute [local instance 10000] HasDerivedCategory.standard
@@ -121,12 +126,12 @@ Then for every `i` a point of the support of `Hⁱ(K)` in the image of `|X₀|` 
 point `x₀ ∉ Z₀` the derived fibre of `K` vanishes, and by Nakayama so does every `Hⁱ(K)` near
 `j₀(x₀)`. -/
 theorem supportOfSheaf_homology_quasicoherentLimit_inter_range_subset (i : ℤ) :
-    supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.1
+    supportOfSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
         ((SheafOfModules.toSheaf (Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-            D.X.left.2).O)).obj
+          (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+            D.X.left.property).O)).obj
           ((DerivedCategory.homologyFunctor (Modules.{u, u} D.B (limitBase D.system)
-            D.containsLimitBase D.X.left.1 D.X.left.2) i).obj
+            D.containsLimitBase D.X.left.obj D.X.left.property) i).obj
             ((spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase
               D.X.left).ι.obj D.quasicoherentLimit))) ∩
         Set.range (pointsMap D.B (limitBase D.system) D.containsLimitBase _
@@ -145,11 +150,11 @@ theorem supportOfSheaf_homology_quasicoherentLimit_inter_range_subset (i : ℤ) 
   by_contra hxZ
   -- an affine étale chart `u : U ⟶ X` at `x`, with point `z`
   obtain ⟨W, b, hWaff, hb, w, hw⟩ :=
-    exists_affine_etale_chart_at_point B S hS X.1 X.2 (pointsMap B S hS _ j₀.hom x₀)
-  let U : SmallEtale B S hS X.1 := ⟨CostructuredArrow.mk b, hb⟩
-  have hU : IsAffineChart B S hS X.1 U := hWaff
+    exists_affine_etale_chart_at_point B S hS X.obj X.property (pointsMap B S hS _ j₀.hom x₀)
+  let U : SmallEtale B S hS X.obj := ⟨CostructuredArrow.mk b, hb⟩
+  have hU : IsAffineChart B S hS X.obj U := hWaff
   have : IsAffine (chartScheme U) := hWaff
-  let T := (SmallEtale.toOver B S hS X.1).obj U
+  let T := (SmallEtale.toOver B S hS X.obj).obj U
   have : IsAffine ((BigFppfOver.toScheme B S hS).obj T) := hWaff
   let u := representedChartToSpace X U
   let F := (spaceDerivedHomology B S hS X i).obj K
@@ -160,7 +165,7 @@ theorem supportOfSheaf_homology_quasicoherentLimit_inter_range_subset (i : ℤ) 
         pointsMap B S hS _ j₀.hom x₀ := by
     rw [Equiv.symm_apply_apply]
     exact hw
-  have hz : z ∈ SheafOfModules.supp (restrictToChart B S hS X.2 F U) := by
+  have hz : z ∈ SheafOfModules.supp (restrictToChart B S hS X.property F U) := by
     rw [supp_restrictToChart_eq_preimage_supportOfSheaf_of_isQuasicoherent, Set.mem_preimage]
     change pointsMap B S hS (yoneda.obj W) U.obj.hom ((pointsEquivScheme B S hS W).symm z) ∈ _
     rw [hzx]
@@ -182,7 +187,7 @@ theorem supportOfSheaf_homology_quasicoherentLimit_inter_range_subset (i : ℤ) 
     intro P p q
     ext Y a
     exact (Over.mkIdTerminal (X := B.obj hS)).hom_ext _ _
-  let u₀ : yoneda.obj V ⟶ (spaceAt D.system B hS D.containsBaseAt D.X 0).1 :=
+  let u₀ : yoneda.obj V ⟶ (spaceAt D.system B hS D.containsBaseAt D.X 0).obj :=
     pullback.lift (yoneda.map (pullback.snd tA π₀)) (yoneda.map (pullback.fst tA π₀) ≫ u.hom)
       (hterm _ _)
   let u₀' : (⟨yoneda.obj V, isAlgebraicSpace_yoneda B S hS V⟩ : AlgebraicSpaces B S hS) ⟶

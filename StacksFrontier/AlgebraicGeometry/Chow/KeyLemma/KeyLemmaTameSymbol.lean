@@ -57,15 +57,15 @@ variable {A : Type u} [CommRing A] [IsDomain A] [IsNoetherianRing A]
 units of `A_𝔮`, then `∂_{A_𝔮}(f, g) = 1`: on nonzerodivisors of `A_𝔮` the symbol is the formula
 of Stacks 0EAQ, which is `1` on two units. -/
 theorem formulaTameSymbol_eq_one_of_units (p : HeightOnePrime A)
-    {f g : (FractionRing A)ˣ} (u v : (Localization.AtPrime p.1.asIdeal)ˣ)
-    (hu : algebraMap (Localization.AtPrime p.1.asIdeal) (FractionRing A) u = f)
-    (hv : algebraMap (Localization.AtPrime p.1.asIdeal) (FractionRing A) v = g) :
+    {f g : (FractionRing A)ˣ} (u v : (Localization.AtPrime p.val.asIdeal)ˣ)
+    (hu : algebraMap (Localization.AtPrime p.val.asIdeal) (FractionRing A) u = f)
+    (hv : algebraMap (Localization.AtPrime p.val.asIdeal) (FractionRing A) v = g) :
     formulaTameSymbol (ringKrullDim_localization_heightOnePrime p) (FractionRing A) f g = 1 := by
   have hf : f = regularFractionUnit (Q := FractionRing A)
-      (⟨u, u.isUnit.mem_nonZeroDivisors⟩ : nonZeroDivisors (Localization.AtPrime p.1.asIdeal)) :=
+      (⟨u, u.isUnit.mem_nonZeroDivisors⟩ : nonZeroDivisors (Localization.AtPrime p.val.asIdeal)) :=
     Units.ext (by rw [regularFractionUnit_val]; exact hu.symm)
   have hg : g = regularFractionUnit (Q := FractionRing A)
-      (⟨v, v.isUnit.mem_nonZeroDivisors⟩ : nonZeroDivisors (Localization.AtPrime p.1.asIdeal)) :=
+      (⟨v, v.isUnit.mem_nonZeroDivisors⟩ : nonZeroDivisors (Localization.AtPrime p.val.asIdeal)) :=
     Units.ext (by rw [regularFractionUnit_val]; exact hv.symm)
   rw [hf, hg, formulaTameSymbol_regularFractionUnit]
   exact tameSymbolValue_eq_one_of_isUnit u.isUnit v.isUnit
@@ -76,23 +76,23 @@ theorem exists_unit_eq_of_notMem (p : HeightOnePrime A) {f : (FractionRing A)ˣ}
     (a b : nonZeroDivisors A)
     (hf : f = regularFractionUnit (Q := FractionRing A) a *
       (regularFractionUnit (Q := FractionRing A) b)⁻¹)
-    (ha : (a : A) ∉ p.1.asIdeal) (hb : (b : A) ∉ p.1.asIdeal) :
-    ∃ u : (Localization.AtPrime p.1.asIdeal)ˣ,
-      algebraMap (Localization.AtPrime p.1.asIdeal) (FractionRing A) u = f := by
-  obtain ⟨ua, hua⟩ := isUnit_toLocalizationNonZeroDivisor p.1.asIdeal a ha
-  obtain ⟨ub, hub⟩ := isUnit_toLocalizationNonZeroDivisor p.1.asIdeal b hb
+    (ha : (a : A) ∉ p.val.asIdeal) (hb : (b : A) ∉ p.val.asIdeal) :
+    ∃ u : (Localization.AtPrime p.val.asIdeal)ˣ,
+      algebraMap (Localization.AtPrime p.val.asIdeal) (FractionRing A) u = f := by
+  obtain ⟨ua, hua⟩ := isUnit_toLocalizationNonZeroDivisor p.val.asIdeal a ha
+  obtain ⟨ub, hub⟩ := isUnit_toLocalizationNonZeroDivisor p.val.asIdeal b hb
   refine ⟨ua * ub⁻¹, ?_⟩
-  have hφ : ∀ x : A, algebraMap (Localization.AtPrime p.1.asIdeal) (FractionRing A)
-      (algebraMap A (Localization.AtPrime p.1.asIdeal) x) = algebraMap A (FractionRing A) x :=
-    fun x => (IsScalarTower.algebraMap_apply A (Localization.AtPrime p.1.asIdeal)
+  have hφ : ∀ x : A, algebraMap (Localization.AtPrime p.val.asIdeal) (FractionRing A)
+      (algebraMap A (Localization.AtPrime p.val.asIdeal) x) = algebraMap A (FractionRing A) x :=
+    fun x => (IsScalarTower.algebraMap_apply A (Localization.AtPrime p.val.asIdeal)
       (FractionRing A) x).symm
-  have hua' : algebraMap (Localization.AtPrime p.1.asIdeal) (FractionRing A) ua =
+  have hua' : algebraMap (Localization.AtPrime p.val.asIdeal) (FractionRing A) ua =
       algebraMap A (FractionRing A) a := by
     rw [hua]; exact hφ a
-  have hub' : algebraMap (Localization.AtPrime p.1.asIdeal) (FractionRing A) ub =
+  have hub' : algebraMap (Localization.AtPrime p.val.asIdeal) (FractionRing A) ub =
       algebraMap A (FractionRing A) b := by
     rw [hub]; exact hφ b
-  have hinv : algebraMap (Localization.AtPrime p.1.asIdeal) (FractionRing A) ↑ub⁻¹ =
+  have hinv : algebraMap (Localization.AtPrime p.val.asIdeal) (FractionRing A) ↑ub⁻¹ =
       (algebraMap A (FractionRing A) b)⁻¹ := by
     rw [← hub']
     refine eq_inv_of_mul_eq_one_left ?_
@@ -106,14 +106,15 @@ height-one primes `𝔮` of `A` such that `f` or `g` is not an element of `A_�
 `a, b, c, d`. -/
 theorem finite_setOf_not_localUnit (f g : (FractionRing A)ˣ) :
     {p : HeightOnePrime A |
-      ¬ ((∃ u : (Localization.AtPrime p.1.asIdeal)ˣ,
-          algebraMap (Localization.AtPrime p.1.asIdeal) (FractionRing A) u = f) ∧
-        ∃ v : (Localization.AtPrime p.1.asIdeal)ˣ,
-          algebraMap (Localization.AtPrime p.1.asIdeal) (FractionRing A) v = g)}.Finite := by
+      ¬ ((∃ u : (Localization.AtPrime p.val.asIdeal)ˣ,
+          algebraMap (Localization.AtPrime p.val.asIdeal) (FractionRing A) u = f) ∧
+        ∃ v : (Localization.AtPrime p.val.asIdeal)ˣ,
+          algebraMap (Localization.AtPrime p.val.asIdeal) (FractionRing A) v = g)}.Finite := by
   obtain ⟨a, b, hf⟩ := exists_presentation_fractionRing f
   obtain ⟨c, d, hg⟩ := exists_presentation_fractionRing g
-  refine ((((finite_heightOnePrime_mem a.2).union (finite_heightOnePrime_mem b.2)).union
-    (finite_heightOnePrime_mem c.2)).union (finite_heightOnePrime_mem d.2)).subset
+  refine ((((finite_heightOnePrime_mem a.property).union
+      (finite_heightOnePrime_mem b.property)).union
+    (finite_heightOnePrime_mem c.property)).union (finite_heightOnePrime_mem d.property)).subset
     fun p hp => ?_
   by_contra hmem
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or] at hmem

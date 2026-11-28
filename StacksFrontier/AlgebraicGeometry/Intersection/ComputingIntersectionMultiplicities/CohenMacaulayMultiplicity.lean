@@ -266,7 +266,7 @@ private theorem module_supportDim_eq_zero_of_support_eq_maximal
     Module.supportDim A M = 0 := by
   have hne : Module.supportDim A M ≠ ⊥ := Module.supportDim_ne_bot_of_nontrivial A M
   have hsub : Subsingleton (Module.support A M) :=
-    ⟨fun a b => Subtype.ext (PrimeSpectrum.ext (by rw [h a.1 a.2, h b.1 b.2]))⟩
+    ⟨fun a b => Subtype.ext (PrimeSpectrum.ext (by rw [h a.val a.property, h b.val b.property]))⟩
   rw [Module.supportDim] at hne ⊢
   have hnonempty : Nonempty (Module.support A M) := Order.krullDim_ne_bot_iff.mp hne
   exact Order.krullDim_eq_zero

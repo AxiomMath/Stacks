@@ -93,6 +93,10 @@ presentation `h093C`.
 * [Stacks Project, Tag 0F0M](https://stacks.math.columbia.edu/tag/0F0M)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -193,10 +197,13 @@ public theorem exists_isFilteredColimit_isConstructibleAbelianSheaf
     (hXq : QuasiSeparatedSpace X.obj)
     (F : Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
     (hF : IsTorsionAbelianSheaf B X F) :
+    haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
     ∃ (I : Type (u + 1)) (_ : SmallCategory I) (_ : IsFiltered I)
       (D : I ⥤ Sheaf (SmallEtale.topology B X.obj X.property) AddCommGrpCat.{u + 1})
       (ι : D ⟶ (Functor.const I).obj F), Nonempty (IsColimit (Cocone.mk F ι)) ∧
-        ∀ i, IsConstructibleAbelianSheaf B X (D.obj i) := by
+        ∀ i, IsConstructibleAbelianSheaf B X (D.obj i) :=
+  haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, 0} B
+  by
   obtain ⟨I, hI, hfilt, D, ι, hcolim, hD⟩ := h093C F hF
   exact ⟨I, hI, hfilt, D, ι, hcolim,
     fun i => isConstructibleAbelianSheaf_of_hasFiniteZModShriekPresentation B X h03S8 hXc hXq

@@ -130,6 +130,10 @@ missing for the right-orthogonality route of this file; for the tag itself, see 
 * [Stacks Project, Tag 00EJ](https://stacks.math.columbia.edu/tag/00EJ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
@@ -162,6 +166,7 @@ instance preservesFiniteColimits_restrictScalars (α : R ⟶ R') :
       (SheafOfModules.restrictScalars.{u} α ⋙ SheafOfModules.toSheaf R) := by
     change PreservesFiniteColimits (SheafOfModules.toSheaf.{u} R')
     infer_instance
+  have : HasFiniteColimits (SheafOfModules.{u} R) := inferInstance
   exact preservesFiniteColimits_of_reflects_of_preserves _ (SheafOfModules.toSheaf R)
 
 end Exactness

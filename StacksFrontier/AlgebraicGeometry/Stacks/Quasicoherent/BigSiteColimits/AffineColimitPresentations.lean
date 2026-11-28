@@ -122,18 +122,18 @@ noncomputable def isColimitCokernelCoforkCofan {Jdx : Type w} {Qj Pj Nj : Jdx �
   haveI : Epi b := epi_of_isColimit_cofan hN hb fun j ↦ Cofork.IsColimit.epi (hbj j)
   CokernelCofork.IsColimit.ofπ' _ _ fun {_} k hk ↦ by
     refine ⟨Cofan.IsColimit.desc hN fun j ↦ (CokernelCofork.IsColimit.desc' (hbj j)
-      (pinj j ≫ k) ?_).1, ?_⟩
+      (pinj j ≫ k) ?_).val, ?_⟩
     · rw [← Category.assoc, ← ha j, Category.assoc, hk, comp_zero]
     · refine Cofan.IsColimit.hom_ext hP _ _ fun j ↦ ?_
       have hd : ninj j ≫ Cofan.IsColimit.desc hN (fun j ↦ (CokernelCofork.IsColimit.desc'
             (hbj j) (pinj j ≫ k) (by rw [← Category.assoc, ← ha j, Category.assoc, hk,
-              comp_zero])).1) =
+              comp_zero])).val) =
           (CokernelCofork.IsColimit.desc' (hbj j) (pinj j ≫ k)
-            (by rw [← Category.assoc, ← ha j, Category.assoc, hk, comp_zero])).1 :=
+            (by rw [← Category.assoc, ← ha j, Category.assoc, hk, comp_zero])).val :=
         Cofan.IsColimit.fac hN _ j
       change pinj j ≫ b ≫ _ = pinj j ≫ k
       rw [← Category.assoc, hb j, Category.assoc, hd]
-      exact (CokernelCofork.IsColimit.desc' (hbj j) (pinj j ≫ k) _).2
+      exact (CokernelCofork.IsColimit.desc' (hbj j) (pinj j ≫ k) _).property
 
 end ZeroMorphisms
 

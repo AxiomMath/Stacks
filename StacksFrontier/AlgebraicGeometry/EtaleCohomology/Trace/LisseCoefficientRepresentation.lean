@@ -49,21 +49,21 @@ namespace Stacks.EtaleCohomology
 
 section Scalar
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime] {r r' : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1]
-  {ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
-  {ρ' : EtaleFundamentalGroup X.1 x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
+  [IsNoetherian X.obj]
+  {ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℤ_[ℓ]} (hρ : Continuous ρ)
+  {ρ' : EtaleFundamentalGroup X.obj x →* GL (Fin r') ℤ_[ℓ]} (hρ' : Continuous ρ')
 
 /-- **Multiplication by `c ∈ ℤ_ℓ` in the middle of a composite multiplies its matrix by `c`.** -/
 public theorem representationLAdicSheafHomMatrix_comp_scalarEnd_comp
@@ -87,28 +87,28 @@ end Scalar
 
 section Isogeny
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1]
+  [IsNoetherian X.obj]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B X ℓ O)
-  {r : ℕ} (ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+  {r : ℕ} (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
   (φ : F.toLAdicSheaf ⟶ LAdicSheaf.representationSheaf B X x ρ hρ)
   (ψ : LAdicSheaf.representationSheaf B X x ρ hρ ⟶ F.toLAdicSheaf)
 
 /-- **The endomorphism `ψ ∘ o ∘ φ` of `ℱ_ρ`** induced by `o ∈ O` through an isogeny
 `φ : F → ℱ_ρ`, `ψ : ℱ_ρ → F`, as an endomorphism of the sheaf of the integral model of `ρ`. -/
 public def isogenyCoefficientEnd (o : O) :
-    haveI := compactSpace_etaleFundamentalGroup X.1 x
+    haveI := compactSpace_etaleFundamentalGroup X.obj x
     End (representationLAdicSheaf B X x
       (canonicalFiniteLocallyConstantAbelianSheafEquivalence B X x)
       (integralModel ρ hρ) (continuous_integralModel ρ hρ)) :=
@@ -117,16 +117,16 @@ public def isogenyCoefficientEnd (o : O) :
 /-- **The matrix of `ψ ∘ o ∘ φ`**, an integral matrix commuting with the integral model of `ρ`
 (`Stacks.EtaleCohomology.representationLAdicSheafHomMatrix`). -/
 public def isogenyCoefficientMatrix (o : O) : Matrix (Fin r) (Fin r) ℤ_[ℓ] :=
-  haveI := compactSpace_etaleFundamentalGroup X.1 x
+  haveI := compactSpace_etaleFundamentalGroup X.obj x
   representationLAdicSheafEndMatrix B X x (continuous_integralModel ρ hρ)
     (isogenyCoefficientEnd B X x F ρ hρ φ ψ o)
 
 /-- The matrix of `ψ ∘ o ∘ φ` commutes with the integral model of `ρ`. -/
-public theorem isogenyCoefficientMatrix_mul (o : O) (g : EtaleFundamentalGroup X.1 x) :
-    haveI := compactSpace_etaleFundamentalGroup X.1 x
+public theorem isogenyCoefficientMatrix_mul (o : O) (g : EtaleFundamentalGroup X.obj x) :
+    haveI := compactSpace_etaleFundamentalGroup X.obj x
     isogenyCoefficientMatrix B X x F ρ hρ φ ψ o * (integralModel ρ hρ g).val =
       (integralModel ρ hρ g).val * isogenyCoefficientMatrix B X x F ρ hρ φ ψ o :=
-  have := compactSpace_etaleFundamentalGroup X.1 x
+  have := compactSpace_etaleFundamentalGroup X.obj x
   representationLAdicSheafHomMatrix_mul B X x _ _ _ g
 
 variable (N : ℕ)
@@ -197,7 +197,7 @@ public theorem isogenyCoefficientMatrix_zero :
 /-- The matrix of `ψ ∘ c ∘ φ` for `c ∈ ℤ_ℓ` is `c ℓᴺ`. -/
 public theorem isogenyCoefficientMatrix_algebraMap (hψφ : ψ ≫ φ = (ℓ ^ N) • 𝟙 _) (c : ℤ_[ℓ]) :
     isogenyCoefficientMatrix B X x F ρ hρ φ ψ (algebraMap ℤ_[ℓ] O c) = (c * ℓ ^ N) • 1 := by
-  have := compactSpace_etaleFundamentalGroup X.1 x
+  have := compactSpace_etaleFundamentalGroup X.obj x
   have h1 := isogenyCoefficientMatrix_one B X x F ρ hρ φ ψ N hψφ
   rw [isogenyCoefficientMatrix, representationLAdicSheafEndMatrix_apply,
     isogenyCoefficientEnd_one_eq] at h1
@@ -236,14 +236,14 @@ public theorem isogenyCoefficientRingHom_apply (hφψ : φ ≫ ψ = (ℓ ^ N) �
 
 /-- The rational action `o ↦ ℓ⁻ᴺ (ψ ∘ o ∘ φ)` commutes with the integral model of `ρ`. -/
 public theorem isogenyCoefficientRingHom_commute (hφψ : φ ≫ ψ = (ℓ ^ N) • 𝟙 _)
-    (hψφ : ψ ≫ φ = (ℓ ^ N) • 𝟙 _) (o : O) (g : EtaleFundamentalGroup X.1 x) :
-    haveI := compactSpace_etaleFundamentalGroup X.1 x
+    (hψφ : ψ ≫ φ = (ℓ ^ N) • 𝟙 _) (o : O) (g : EtaleFundamentalGroup X.obj x) :
+    haveI := compactSpace_etaleFundamentalGroup X.obj x
     isogenyCoefficientRingHom B X x F ρ hρ φ ψ N hφψ hψφ o *
         (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
           (integralModel ρ hρ g)).val =
       (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
           (integralModel ρ hρ g)).val * isogenyCoefficientRingHom B X x F ρ hρ φ ψ N hφψ hψφ o := by
-  have := compactSpace_etaleFundamentalGroup X.1 x
+  have := compactSpace_etaleFundamentalGroup X.obj x
   rw [isogenyCoefficientRingHom_apply, smul_mul_assoc, mul_smul_comm]
   congr 1
   change (PadicInt.Coe.ringHom (p := ℓ)).mapMatrix _ *
@@ -299,7 +299,7 @@ public theorem isogenyCoefficientERingHom_algebraMap (hφψ : φ ≫ ψ = (ℓ ^
     isogenyCoefficientERingHom B X x F ρ hρ φ ψ N E hφψ hψφ (algebraMap O E o) =
       isogenyCoefficientRingHom B X x F ρ hρ φ ψ N hφψ hψφ o := by
   change (IsLocalization.lift (M := Submonoid.powers (ℓ : O)) (S := E)
-    (isUnit_isogenyCoefficientRingHom' B X x F ρ hρ φ ψ N hφψ hψφ) (algebraMap O E o)).1 = _
+    (isUnit_isogenyCoefficientRingHom' B X x F ρ hρ φ ψ N hφψ hψφ) (algebraMap O E o)).val = _
   rw [IsLocalization.lift_eq]
   rfl
 
@@ -311,7 +311,7 @@ public theorem isogenyCoefficientERingHom_mem (hφψ : φ ≫ ψ = (ℓ ^ N) •
     isogenyCoefficientERingHom B X x F ρ hρ φ ψ N E hφψ hψφ e ∈
       isogenyCoefficientAlgebra B X x F ρ hρ φ ψ N hφψ hψφ :=
   (IsLocalization.lift (M := Submonoid.powers (ℓ : O)) (S := E)
-    (isUnit_isogenyCoefficientRingHom' B X x F ρ hρ φ ψ N hφψ hψφ) e).2
+    (isUnit_isogenyCoefficientRingHom' B X x F ρ hρ φ ψ N hφψ hψφ) e).property
 
 /-- The action of `E` restricts to the scalars `ℚ_ℓ` when `ℤ_ℓ → O → E` and `ℤ_ℓ → ℚ_ℓ → E`
 agree. -/
@@ -361,15 +361,15 @@ public theorem isogenyCoefficientAlgHom_algebraMap (hφψ : φ ≫ ψ = (ℓ ^ N
 public theorem isogenyCoefficientAlgHom_commute (hφψ : φ ≫ ψ = (ℓ ^ N) • 𝟙 _)
     (hψφ : ψ ≫ φ = (ℓ ^ N) • 𝟙 _)
     (hOE : ∀ c : ℤ_[ℓ], algebraMap O E (algebraMap ℤ_[ℓ] O c) = algebraMap ℚ_[ℓ] E c)
-    (g : EtaleFundamentalGroup X.1 x) (e : E) :
-    haveI := compactSpace_etaleFundamentalGroup X.1 x
+    (g : EtaleFundamentalGroup X.obj x) (e : E) :
+    haveI := compactSpace_etaleFundamentalGroup X.obj x
     isogenyCoefficientAlgHom B X x F ρ hρ φ ψ N E hφψ hψφ hOE e *
         (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
           (integralModel ρ hρ g)).val =
       (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
           (integralModel ρ hρ g)).val *
         isogenyCoefficientAlgHom B X x F ρ hρ φ ψ N E hφψ hψφ hOE e :=
-  have := compactSpace_etaleFundamentalGroup X.1 x
+  have := compactSpace_etaleFundamentalGroup X.obj x
   (Algebra.commute_of_mem_adjoin_of_forall_mem_commute
     (isogenyCoefficientERingHom_mem B X x F ρ hρ φ ψ N E hφψ hψφ e) (by
       rintro _ ⟨o, rfl⟩
@@ -379,19 +379,19 @@ end Isogeny
 
 section Descent
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   {ℓ : ℕ} [Fact ℓ.Prime]
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [IsNoetherian X.1]
+  [IsNoetherian X.obj]
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (F : LAdicSheaf.CoefficientSheaf B X ℓ O)
   (E : Type) [Field E] [Algebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E] [Algebra O E]
   [IsLocalization (Submonoid.powers (ℓ : O)) E]
@@ -410,24 +410,24 @@ and the action `α` of `E` through the isogeny (`Stacks.EtaleCohomology.isogenyC
 `Stacks.EtaleCohomology.representationLevelTrivialization_stalkEquiv_stalkMap_of_hom`) to the
 scalar matrices `Res_b(e · 1)`. -/
 public theorem exists_restrictScalarsRep_of_isLisse (hF : F.toLAdicSheaf.IsLisse) :
-    haveI := compactSpace_etaleFundamentalGroup X.1 x
-    ∃ (r : ℕ) (ρ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
+    haveI := compactSpace_etaleFundamentalGroup X.obj x
+    ∃ (r : ℕ) (ρ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hρ : Continuous ρ)
       (φ : F.toLAdicSheaf ⟶ LAdicSheaf.representationSheaf B X x ρ hρ)
       (ψ : LAdicSheaf.representationSheaf B X x ρ hρ ⟶ F.toLAdicSheaf) (N : ℕ)
       (hφψ : φ ≫ ψ = (ℓ ^ N) • 𝟙 _) (hψφ : ψ ≫ φ = (ℓ ^ N) • 𝟙 _)
-      (m : ℕ) (τ : EtaleFundamentalGroup X.1 x →* GL (Fin m) E)
+      (m : ℕ) (τ : EtaleFundamentalGroup X.obj x →* GL (Fin m) E)
       (P : Matrix (Fin r) (Fin (m * d)) ℚ_[ℓ]) (Q : Matrix (Fin (m * d)) (Fin r) ℚ_[ℓ]),
       Continuous (restrictScalarsRep b τ) ∧ P * Q = 1 ∧ Q * P = 1 ∧
       (∀ e : E, Q * isogenyCoefficientAlgHom B X x F ρ hρ φ ψ N E hφψ hψφ hOE e * P =
         restrictScalarsMatrix b (Matrix.scalar (Fin m) e)) ∧
-      ∀ g : EtaleFundamentalGroup X.1 x,
+      ∀ g : EtaleFundamentalGroup X.obj x,
         Q * (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))
           (integralModel ρ hρ g)).val * P = (restrictScalarsRep b τ g).val := by
-  have := compactSpace_etaleFundamentalGroup X.1 x
+  have := compactSpace_etaleFundamentalGroup X.obj x
   obtain ⟨r, ρ, hρ, φ, ψ, N, hφψ, hψφ⟩ :=
     LAdicSheaf.exists_representationSheaf_isogeny_of_isLisse ℓ (B := B) (X := X) (x := x)
       (F := F.toLAdicSheaf) hF
-  let ρ₀ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℚ_[ℓ] :=
+  let ρ₀ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ] :=
     (Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := ℓ))).comp (integralModel ρ hρ)
   obtain ⟨m, τ, P, Q, hPQ, hQP, hα, hτ⟩ := exists_restrictScalarsRep_conj b
     (isogenyCoefficientAlgHom B X x F ρ hρ φ ψ N E hφψ hψφ hOE) ρ₀

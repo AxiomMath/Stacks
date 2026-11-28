@@ -95,7 +95,7 @@ finitely many hyperplanes**, when `k` is infinite. The open contains a nonempty 
 polynomial function, and the product of that polynomial with the linear forms is a nonzero
 polynomial over an infinite field, so it does not vanish at some `k`-point. -/
 theorem exists_parameterPoint_mem_and_ne_zero [Infinite D.k]
-    (U : (𝔸(D.basisIndex; Spec (.of D.k))).Opens) (hU : U.1.Nonempty)
+    (U : (𝔸(D.basisIndex; Spec (.of D.k))).Opens) (hU : U.carrier.Nonempty)
     {ι : Type*} [Finite ι] (ℓ : ι → D.V →ₗ[D.k] D.k) (hℓ : ∀ c, ℓ c ≠ 0) :
     ∃ a : Fin (Module.finrank D.k D.V) → D.k,
       (∀ p : Spec (.of D.k), D.parameterPoint a p ∈ U) ∧ ∀ c, ℓ c (∑ i, a i • D.basis i) ≠ 0 := by

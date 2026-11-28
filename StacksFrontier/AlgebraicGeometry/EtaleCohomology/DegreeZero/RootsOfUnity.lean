@@ -73,12 +73,12 @@ group is the subgroup of `n`-th roots of unity of the group. -/
 def rootsOfUnityPowerKernelEquiv (A : Type u) [CommGroup A] (n : ℕ) :
     (AddMonoidHom.ker (n • (AddMonoidHom.id (Additive A)))) ≃
       {x : A // x ^ n = 1} where
-  toFun x := ⟨Additive.toMul x.1, by
-    simpa [toMul_nsmul] using congrArg Additive.toMul (show n • x.1 = 0 from x.2)⟩
-  invFun x := ⟨Additive.ofMul x.1, by
-    change n • Additive.ofMul x.1 = 0
+  toFun x := ⟨Additive.toMul x.val, by
+    simpa [toMul_nsmul] using congrArg Additive.toMul (show n • x.val = 0 from x.property)⟩
+  invFun x := ⟨Additive.ofMul x.val, by
+    change n • Additive.ofMul x.val = 0
     apply Additive.toMul.injective
-    simpa [toMul_nsmul] using x.2⟩
+    simpa [toMul_nsmul] using x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -127,7 +127,7 @@ theorem rootsSheafSectionsEquiv_val
       (SmallEtale.toScheme B X hX)
       (unitsPresheaf_isSheaf_smallEtale B X hX) n).obj.obj
       (Opposite.op (SmallEtale.final B X hX))) :
-    (rootsSheafSectionsEquiv B X hX n z).1 =
+    (rootsSheafSectionsEquiv B X hX n z).val =
       Additive.toMul ((Limits.kernel.ι
         (powerSheaf (SmallEtale.topology B X hX)
           (SmallEtale.toScheme B X hX)
@@ -159,11 +159,11 @@ theorem rootsSheafSectionsEquiv_val
       Limits.PreservesKernel.iso_hom]
     simpa [E] using Limits.kernelComparison_comp_ι p E
   have hz := congrArg (fun g : AddCommGrpCat.Hom _ _ => g.hom z) he
-  have hroot : (rootsSheafSectionsEquiv B X hX n z).1 =
-      Additive.toMul (e.hom.hom z).1 := by
+  have hroot : (rootsSheafSectionsEquiv B X hX n z).val =
+      Additive.toMul (e.hom.hom z).val := by
     simp only [rootsSheafSectionsEquiv]
     dsimp only [rootsOfUnityPowerKernelEquiv]
-    change Additive.toMul (e.hom.hom z).1 = _
+    change Additive.toMul (e.hom.hom z).val = _
     rfl
   rw [hroot]
   exact congrArg Additive.toMul hz
@@ -195,7 +195,7 @@ theorem etaleH0EquivRootsOfUnitySections_val
       (rootsOfUnitySheaf (SmallEtale.topology B X hX)
         (SmallEtale.toScheme B X hX)
         (unitsPresheaf_isSheaf_smallEtale B X hX) n) 0) :
-    (etaleH0EquivRootsOfUnitySections B X hX n x).1 =
+    (etaleH0EquivRootsOfUnitySections B X hX n x).val =
       Additive.toMul
         ((Limits.kernel.ι
           (powerSheaf (SmallEtale.topology B X hX)

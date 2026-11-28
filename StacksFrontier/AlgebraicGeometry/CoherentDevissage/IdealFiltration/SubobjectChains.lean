@@ -117,7 +117,7 @@ def cokernelPullbackIso {C : Type u} [Category C] [Abelian C]
     exact (Subobject.isPullback q B).flip
   have hsquare : IsPullback t pB pD v :=
     houter.of_right hp (Subobject.isPullback q D).flip
-  let β := cokernel.map t v pB pD hp
+  let β := cokernel.map t v pB pD hp.symm
   haveI : Epi (pullback.fst D.arrow q) := Abelian.epi_pullback_of_epi_g D.arrow q
   let e := (Subobject.isPullback q D).isoPullback
   have heq : e.hom ≫ pullback.fst D.arrow q = pD := by

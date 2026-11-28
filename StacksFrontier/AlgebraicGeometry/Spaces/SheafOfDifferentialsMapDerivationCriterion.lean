@@ -106,7 +106,7 @@ obtained by composing the structure map `f♯ : 𝒪_X ⟶ f_*𝒪_{X'}` with th
 This is the `Y`-derivation `f_*d_{X'/Y'} ∘ f♯` of Stacks 04CX, postcomposed with the direct
 image of `g`. -/
 def restrictDerivation (f : X' ⟶ X) (p : X ⟶ Y) (p' : X' ⟶ Y') (q : Y' ⟶ Y)
-    (hcomm : f ≫ p = p' ≫ q) (C : Modules.{u, u} B S hS X'.1 X'.2)
+    (hcomm : f ≫ p = p' ≫ q) (C : Modules.{u, u} B S hS X'.obj X'.property)
     (g : sheafOfDifferentials B S hS p' ⟶ C) :
     PresheafOfModulesOfCommRing.Derivation' ((modulePushforward B S hS f).obj C).val
       (structureSharpInverseImage B S hS p).hom :=
@@ -137,7 +137,7 @@ The transpose along `f^* ⊣ f_*` is natural in its right argument, so the deriv
 attached to `c_f` is `f_*d_{X'/Y'} ∘ f♯` by the characterizing property of Stacks 04CX. -/
 theorem derivationDirectImageEquiv_sheafOfDifferentialsMap_comp_eq_restrictDerivation
     (f : X' ⟶ X) (p : X ⟶ Y) (p' : X' ⟶ Y') (q : Y' ⟶ Y) (hcomm : f ≫ p = p' ≫ q)
-    (C : Modules.{u, u} B S hS X'.1 X'.2) (g : sheafOfDifferentials B S hS p' ⟶ C) :
+    (C : Modules.{u, u} B S hS X'.obj X'.property) (g : sheafOfDifferentials B S hS p' ⟶ C) :
     derivationDirectImageEquiv B S hS f p C
         (sheafOfDifferentialsMap B S hS f p p' q hcomm ≫ g) =
       restrictDerivation B S hS f p p' q hcomm C g := by
@@ -148,7 +148,7 @@ theorem derivationDirectImageEquiv_sheafOfDifferentialsMap_comp_eq_restrictDeriv
 /-- Restriction of derivations is bijective exactly when precomposition with the comparison map of
 Stacks 04CX is. -/
 private theorem bijective_restrictDerivation_iff (f : X' ⟶ X) (p : X ⟶ Y) (p' : X' ⟶ Y')
-    (q : Y' ⟶ Y) (hcomm : f ≫ p = p' ≫ q) (C : Modules.{u, u} B S hS X'.1 X'.2) :
+    (q : Y' ⟶ Y) (hcomm : f ≫ p = p' ≫ q) (C : Modules.{u, u} B S hS X'.obj X'.property) :
     Function.Bijective (restrictDerivation B S hS f p p' q hcomm C) ↔
       Function.Bijective
         (fun g : sheafOfDifferentials B S hS p' ⟶ C ↦
@@ -163,7 +163,7 @@ map of Stacks 04CX is an isomorphism.** -/
 theorem bijective_restrictDerivation_of_isIso (f : X' ⟶ X) (p : X ⟶ Y) (p' : X' ⟶ Y')
     (q : Y' ⟶ Y) (hcomm : f ≫ p = p' ≫ q)
     (h : IsIso (sheafOfDifferentialsMap B S hS f p p' q hcomm))
-    (C : Modules.{u, u} B S hS X'.1 X'.2) :
+    (C : Modules.{u, u} B S hS X'.obj X'.property) :
     Function.Bijective (restrictDerivation B S hS f p p' q hcomm C) := by
   refine (bijective_restrictDerivation_iff B S hS f p p' q hcomm C).2
     ⟨fun g₁ g₂ hg ↦ (cancel_epi (sheafOfDifferentialsMap B S hS f p p' q hcomm)).1 hg,
@@ -179,7 +179,7 @@ says that precomposition with the comparison map is a bijection on the morphisms
 as well. -/
 theorem isIso_of_bijective_restrictDerivation (f : X' ⟶ X) (p : X ⟶ Y) (p' : X' ⟶ Y')
     (q : Y' ⟶ Y) (hcomm : f ≫ p = p' ≫ q)
-    (h : ∀ C : Modules.{u, u} B S hS X'.1 X'.2,
+    (h : ∀ C : Modules.{u, u} B S hS X'.obj X'.property,
       Function.Bijective (restrictDerivation B S hS f p p' q hcomm C)) :
     IsIso (sheafOfDifferentialsMap B S hS f p p' q hcomm) := by
   set c := sheafOfDifferentialsMap B S hS f p p' q hcomm with hc

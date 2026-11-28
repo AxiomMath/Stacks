@@ -321,15 +321,15 @@ theorem finite_irreducibleComponents (D : NormalizationData B S hS F)
     (hfinite : (irreducibleComponents (points B S hS F)).Finite) :
     (irreducibleComponents (points B S hS D.space)).Finite := by
   have hNdec : IsDecentSpace B S hS D.space := D.isDecentSpace hF hdec
-  have hsoberF := stacksSober_points_of_isDecentSpace B S hS hF hdec
-  let : T0Space (points B S hS F) := (stacksSober_iff_t0_and_quasiSober.mp hsoberF).1
+  have hsoberF := t0Space_and_quasiSober_points_of_isDecentSpace B S hS hF hdec
+  let : T0Space (points B S hS F) := hsoberF.1
   have hFcodim : {x : points B S hS F | localRingDimension B S hS x = 0}.Finite := by
     rw [← genericPoints_eq_setOf_localRingDimension_eq_zero B S hS hF hdec]
     exact genericPoints.finite hfinite
-  have hsoberN := stacksSober_points_of_isDecentSpace B S hS D.isAlgebraicSpace hNdec
-  let : T0Space (points B S hS D.space) := (stacksSober_iff_t0_and_quasiSober.mp hsoberN).1
+  have hsoberN := t0Space_and_quasiSober_points_of_isDecentSpace B S hS D.isAlgebraicSpace hNdec
+  let : T0Space (points B S hS D.space) := hsoberN.1
   let : QuasiSober (points B S hS D.space) :=
-    (stacksSober_iff_t0_and_quasiSober.mp hsoberN).2
+    hsoberN.2
   have hNgeneric : (genericPoints (points B S hS D.space)).Finite := by
     rw [genericPoints_eq_setOf_localRingDimension_eq_zero B S hS D.isAlgebraicSpace hNdec]
     exact (D.bijOn_codimensionZeroPoints_hom hF).finite_iff_finite.mpr hFcodim

@@ -121,25 +121,25 @@ theorem nonempty_section_of_isClosedImmersion_of_isDominant
     {U V : BigFppfOver B S hS} (j : V ⟶ U)
     [IsReduced ((BigFppfOver.toScheme B S hS).obj U)]
     [IsDominant ((BigFppfOver.toScheme B S hS).map j)]
-    (F : (BigFppfOver B U.left.1 U.left.2)ᵒᵖ ⥤ Type u)
-    (hF : IsAlgebraicSpace B U.left.1 U.left.2 F)
+    (F : (BigFppfOver B U.left.obj U.left.property)ᵒᵖ ⥤ Type u)
+    (hF : IsAlgebraicSpace B U.left.obj U.left.property F)
     (hp : Space.IsClosedImmersion B S hS
       (algebraicSpaceMap B S hS U
-        ((spacesOverSmallerBaseFunctor B U.left.1 S U.left.2 hS U.hom).obj ⟨F, hF⟩)).hom)
+        ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩)).hom)
     (s : F.obj (.op (Over.mk j.left))) :
     Nonempty (F.obj (.op (Over.mk (𝟙 U.left)))) := by
-  let G := spacesOverSmallerBaseFunctor B U.left.1 S U.left.2 hS U.hom
-  let A : AlgebraicSpaces B U.left.1 U.left.2 := ⟨F, hF⟩
-  let i := (spacesOverSmallerBaseFunctorForgetIso B U.left.1 S U.left.2 hS U.hom).app A
+  let G := spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom
+  let A : AlgebraicSpaces B U.left.obj U.left.property := ⟨F, hF⟩
+  let i := (spacesOverSmallerBaseFunctorForgetIso B U.left.obj S U.left.property hS U.hom).app A
   let z : ((OverShriek.relocalizePresheafFunctor U.hom).obj F).obj (.op V) := ⟨⟨j.left, s⟩, j.w⟩
-  have hz : ((G.obj A).1.hom.app (.op V)) (i.inv.app (.op V) z) = j :=
-    spacesOverSmallerBaseFunctor_hom_app_forgetIso_inv_app B U.left.1 S U.left.2 hS U.hom A
+  have hz : ((G.obj A).obj.hom.app (.op V)) (i.inv.app (.op V) z) = j :=
+    spacesOverSmallerBaseFunctor_hom_app_forgetIso_inv_app B U.left.obj S U.left.property hS U.hom A
       (.op V) z
   obtain ⟨t, ht⟩ := exists_section_of_isClosedImmersion_of_isDominant B S hS j _ hp
     (i.inv.app (.op V) z) hz
   let z' := i.hom.app (.op U) t
-  have hφ : z'.1.1 = 𝟙 U.left := congrArg (fun g => g.left) ht
-  exact ⟨hφ ▸ z'.1.2⟩
+  have hφ : z'.val.1 = 𝟙 U.left := congrArg (fun g => g.left) ht
+  exact ⟨hφ ▸ z'.val.2⟩
 
 /-! ### Sections of the relative inertia -/
 
@@ -252,7 +252,7 @@ theorem eq_id_of_isClosedImmersion_relativeInertiaNeutralSection (f : 𝒳 ⟶ �
   let J := Over.iteratedSliceBackward U
   have hθapp (t) : IsIso (θ.hom.app t) :=
     𝒳.property.isIso_of_isHomLift_id (θ.hom.app t) (θ.hom.app_isHomLift t)
-  let y : BigFppfOver B U.left.1 U.left.2 ⥤ RelativeInertia f.hom.toFunctor :=
+  let y : BigFppfOver B U.left.obj U.left.property ⥤ RelativeInertia f.hom.toFunctor :=
     { obj := fun t => ⟨a.hom.obj (J.obj t),
         .of (@asIso _ _ _ _ (θ.hom.app (J.obj t)) (hθapp (J.obj t))), hθ _⟩
       map := fun g => ⟨a.hom.map (J.map g), θ.hom.toNatTrans.naturality (J.map g)⟩

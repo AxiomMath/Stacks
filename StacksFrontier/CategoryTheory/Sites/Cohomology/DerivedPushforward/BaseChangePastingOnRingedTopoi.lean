@@ -369,7 +369,7 @@ theorem conjugateEquiv_iso_inv {A B : Type*} [Category* A] [Category* B]
 
 section Transport
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -413,7 +413,7 @@ end Transport
 
 section Congr
 
-variable {X Y Z : RingedTopos.{u, u, u}}
+variable {X Y Z : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -487,7 +487,7 @@ end Congr
 
 section Square
 
-variable {X' X Y' Y : RingedTopos.{u, u, u}}
+variable {X' X Y' Y : RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -572,7 +572,7 @@ end Square
 
 section Pushforward
 
-variable {X Y Z : RingedTopos.{u, u, u}}
+variable {X Y Z : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -645,7 +645,7 @@ end Pushforward
 
 section Horizontal
 
-variable {X X' X'' Y Y' Y'' : RingedTopos.{u, u, u}}
+variable {X X' X'' Y Y' Y'' : RingedSite.{u, u, u}}
   (f : RingedToposSiteHom X Y) (f' : RingedToposSiteHom X' Y')
   (f'' : RingedToposSiteHom X'' Y'') (g' : RingedToposSiteHom X' X)
   (g'' : RingedToposSiteHom X'' X') (g : RingedToposSiteHom Y' Y)
@@ -848,7 +848,7 @@ end Horizontal
 
 section Stacked
 
-variable {B B' C C' D D' : RingedTopos.{u, u, u}}
+variable {B B' C C' D D' : RingedSite.{u, u, u}}
   (f : RingedToposSiteHom B C) (g : RingedToposSiteHom C D)
   (f' : RingedToposSiteHom B' C') (g' : RingedToposSiteHom C' D')
   (k : RingedToposSiteHom B' B) (l : RingedToposSiteHom C' C)

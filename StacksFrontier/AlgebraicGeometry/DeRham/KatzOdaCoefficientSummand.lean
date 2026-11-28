@@ -33,10 +33,8 @@ open Stacks.Sheaves.RingedSpaceCotangent (baseStructureMap)
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing CategoryTheory.sheafCompose
+attribute [local implicit_reducible] structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
-attribute [local instance_reducible] AlgebraicGeometry.SheafedSpace.sheaf
-attribute [-instance] Stacks.Cohomology.SpectralLimit.hasSheafifyOpensMax
 
 namespace Stacks.DeRhamSmooth
 

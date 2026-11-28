@@ -103,7 +103,7 @@ theorem exists_isAffine_etaleNeighborhood_completeDevissage_affineCover {X S : S
   -- carrying a complete dévissage.
   have key : ∀ z : {z : ↥(pullback f S'.toBase) // pullback.snd f S'.toBase z = S'.point},
       ∃ (A : Scheme.{u}) (e : A ⟶ pullback f S'.toBase),
-        IsAffine A ∧ Etale e ∧ z.1 ∈ Set.range e ∧
+        IsAffine A ∧ Etale e ∧ z.val ∈ Set.range e ∧
         ∃ (hl : LocallyOfFiniteType (e ≫ pullback.snd f S'.toBase))
           (hq : ((Scheme.Modules.pullback (e ≫ pullback.fst f S'.toBase)).obj F).IsQuasicoherent)
           (ht : ((Scheme.Modules.pullback (e ≫ pullback.fst f S'.toBase)).obj F).IsFiniteType),

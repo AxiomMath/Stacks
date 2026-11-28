@@ -349,12 +349,12 @@ theorem hasFiniteTorDimension_derivedPushforward_affineOpen
       ((schemeDerivedPushforward (f ∣_ (V : S.Opens))).obj
         ((Scheme.Modules.restrictFunctor (f ⁻¹ᵁ (V : S.Opens)).ι).mapDerivedCategory.obj E)) := by
   have hX : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
-  have : IsAffine (V : S.Opens).toScheme := V.2
+  have : IsAffine (V : S.Opens).toScheme := V.property
   have : Perfect (f ∣_ (V : S.Opens)) :=
     IsZariskiLocalAtTarget.restrict (P := @Perfect) inferInstance _
   have : CompactSpace (f ⁻¹ᵁ (V : S.Opens)).toScheme :=
     isCompact_iff_compactSpace.mp
-      (QuasiCompact.isCompact_preimage (f := f) _ (V : S.Opens).isOpen V.2.isCompact)
+      (QuasiCompact.isCompact_preimage (f := f) _ (V : S.Opens).isOpen V.property.isCompact)
   have : QuasiSeparatedSpace (f ⁻¹ᵁ (V : S.Opens)).toScheme :=
     quasiSeparatedSpace_of_quasiSeparated (f ⁻¹ᵁ (V : S.Opens)).ι
   have hqcE : ∀ i : ℤ,

@@ -87,12 +87,12 @@ theorem isIso_pullback_snd_yoneda_map_openSubspaceOfPoints {V W : BigFppfOver B 
   rw [isIso_pullback_snd_ι_iff_existsUnique]
   intro W' w
   set x := yonedaEquiv w
-  set a : W' ⟶ V := x.1
+  set a : W' ⟶ V := x.val
   have hwa : w ≫ (openSubspaceOfPoints B S hS (yoneda.obj V) Zᶜ).ι = yoneda.map a := by
     apply yonedaEquiv.injective
     rw [yonedaEquiv_comp, yonedaEquiv_yoneda_map]
     rfl
-  have hpts : Set.range (pointsMap B S hS _ (yoneda.map a)) ⊆ Zᶜ := x.2
+  have hpts : Set.range (pointsMap B S hS _ (yoneda.map a)) ⊆ Zᶜ := x.property
   have hrange : Set.range ((𝒯).map a) ⊆ U := by
     rintro _ ⟨z, rfl⟩
     obtain ⟨p, rfl⟩ := surjective_pointsToScheme B S hS W' z

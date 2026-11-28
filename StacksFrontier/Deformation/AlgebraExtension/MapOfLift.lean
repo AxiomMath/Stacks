@@ -60,12 +60,12 @@ variable (P : AlgebraExtension a M)
 
 /-- The section of `ℳ` corresponding to a section of the kernel of the reduction. -/
 noncomputable def kernelPreimage {U : Cᵒᵖ} (x : kernelIdeal P.reduction.hom U) : M.val.obj U :=
-  (P.exists_incl (x : P.extension.obj.obj U) x.2).choose
+  (P.exists_incl (x : P.extension.obj.obj U) x.property).choose
 
 /-- The inclusion `ℳ ⟶ 𝒪'_P` sends `kernelPreimage x` to `x`. -/
 theorem incl_kernelPreimage {U : Cᵒᵖ} (x : kernelIdeal P.reduction.hom U) :
     P.incl (P.kernelPreimage x) = (x : P.extension.obj.obj U) :=
-  (P.exists_incl (x : P.extension.obj.obj U) x.2).choose_spec
+  (P.exists_incl (x : P.extension.obj.obj U) x.property).choose_spec
 
 /-- `kernelPreimage x` is the unique section of `ℳ` whose image in `𝒪'_P` is `x`. -/
 theorem kernelPreimage_eq {U : Cᵒᵖ} (x : kernelIdeal P.reduction.hom U) (m : M.val.obj U)
@@ -93,7 +93,7 @@ variable (P : AlgebraExtension a M) {R : Sheaf J CommRingCat.{u}} (ℓ : R ⟶ P
 /-- A local relation of the presentation `R ⟶ 𝒪` is carried by `ℓ` into the square-zero ideal. -/
 theorem lift_mem_kernelIdeal (U : Cᵒᵖ) (g : kernelIdeal (ℓ ≫ P.reduction).hom U) :
     ((ℓ.hom.app U).hom (g : R.obj.obj U)) ∈ kernelIdeal P.reduction.hom U :=
-  g.2
+  g.property
 
 /-- The restriction `ℓ|_ℐ : ℐ ⟶ ℳ` of a presentation of `P` to the kernel of `R ⟶ 𝒪`. -/
 noncomputable def liftKernel (U : Cᵒᵖ) (g : kernelIdeal (ℓ ≫ P.reduction).hom U) :
@@ -129,7 +129,7 @@ noncomputable def ofLift : PresentationPushout a M where
             (NatTrans.naturality_apply ℓ.hom f (g : R.obj.obj U)).symm))
       smul_eq_zero := fun U g m => by
         have h : (show (underlyingRingSheaf O).obj.obj U from
-            (ℓ ≫ P.reduction).hom.app U (g : R.obj.obj U)) = 0 := RingHom.mem_ker.1 g.2
+            (ℓ ≫ P.reduction).hom.app U (g : R.obj.obj U)) = 0 := RingHom.mem_ker.1 g.property
         have h2 : (show (underlyingRingSheaf O).obj.obj U from
               (ℓ ≫ P.reduction).hom.app U (g : R.obj.obj U)) •
             (show M.val.obj U from m) = 0 := by

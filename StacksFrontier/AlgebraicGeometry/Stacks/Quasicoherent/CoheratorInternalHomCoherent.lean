@@ -117,14 +117,14 @@ namespace AlgebraicGeometry.Stack.FlatFppf
 
 universe u w
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {𝒳 : Stack.AlgebraicStacks.{u, w} B S hS}
 
 /-- The ringed fppf site of an algebraic stack is essentially small. -/
-instance (priority := low) : EssentiallySmall.{u} (fppfRingedSite B S hS 𝒳).C :=
+theorem essentiallySmall_priority : EssentiallySmall.{u} (fppfRingedSite B S hS 𝒳).C :=
   essentiallySmall_obj_algebraicStack B S hS 𝒳
+
+attribute [local instance 100] AlgebraicGeometry.Stack.FlatFppf.essentiallySmall_priority
 
 /-- An object of `𝒳`, read as an object of its ringed fppf site. -/
 abbrev siteObj (z : 𝒳.val.val.obj) : (fppfRingedSite B S hS 𝒳).C := z
@@ -209,14 +209,14 @@ theorem exists_sheafHomEval_eq
   obtain ⟨α, hα⟩ := Stacks.SheafOfModules.FreeSheafification.exists_hom_of_terminal
     (Over.mk (𝟙 z)) (Over.isTerminalMkId z) (F.over z) (F.val.obj (op z))
     (Module.BaseChange.Relations (fibredSectionRing B S hS 𝒳.val.val.p z) (F.val.obj (op z)))
-    (fun i ↦ i) (fun k ↦ k.1) (fun k ↦ k.2)
+    (fun i ↦ i) (fun k ↦ k.val) (fun k ↦ k.property)
     (hgen_over_of_isCartesianBetweenAffines B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F hF hz)
     (hrel_over_of_isCartesianBetweenAffines B S hS 𝒳.val.val.p 𝒳.val.isFiberedInGroupoids F hF hz)
     (G.over z) (fun i ↦ ψ i) (fun k ↦ by
-      change (k.1.sum fun i r ↦ r • ψ i) = 0
-      calc (k.1.sum fun i r ↦ r • ψ i) = ψ (k.1.sum fun i r ↦ r • i) := by
+      change (k.val.sum fun i r ↦ r • ψ i) = 0
+      calc (k.val.sum fun i r ↦ r • ψ i) = ψ (k.val.sum fun i r ↦ r • i) := by
             rw [map_finsuppSum]; exact Finset.sum_congr rfl fun i _ ↦ (ψ.map_smul _ _).symm
-        _ = 0 := by rw [k.2, map_zero])
+        _ = 0 := by rw [k.property, map_zero])
   obtain ⟨k, hk⟩ := (sheafHomEquiv F G z).surjective α.val
   exact ⟨k, fun m ↦ (congrArg (fun β : (restrFun (fppfRingedSite B S hS 𝒳).O.obj
     (siteObj z)).obj F.val ⟶ (restrFun (fppfRingedSite B S hS 𝒳).O.obj (siteObj z)).obj G.val ↦
@@ -527,7 +527,7 @@ theorem isCoherent_coheratorInternalHom
   have hGc := isCartesianBetweenAffines_of_isQuasicoherentOnSite _ G hG.1.1
   refine (isCoherent_iff_isCoherentModule B S hS 𝒳 h𝒳 _).2 ⟨fun U ↦ ?_⟩
   refine ⟨Σ w : 𝒳.val.val.obj, {g : w ⟶ U // noetherianFlatSieve 𝒳 U g}, fun i ↦ i.1,
-    fun i ↦ i.2.1, ?_, fun i ↦ ?_⟩
+    fun i ↦ i.2.val, ?_, fun i ↦ ?_⟩
   · refine GrothendieckTopology.superset_covering _ ?_ (noetherianFlatSieve_mem 𝒳 h𝒳 U)
     intro Y h hh
     exact ⟨Y, 𝟙 Y, h, Presieve.ofArrows.mk (⟨Y, h, hh⟩ :

@@ -46,10 +46,11 @@ public theorem BigZariskiSite.precoverage_eq_comap (B : BigZariskiSite.{u}) :
     exact hE.1
   · intro hR
     let E : PreZeroHypercover.{u + 1} X :=
-      ⟨R.uncurry, fun i => i.1.1, fun i => i.1.2⟩
+      ⟨R.uncurry, fun i => i.val.1, fun i => i.val.2⟩
     have hE : E.presieve₀ = R := by
       funext Y g
-      exact propext ⟨fun ⟨i⟩ => i.2, fun hg => Presieve.ofArrows.mk (⟨⟨Y, g⟩, hg⟩ : R.uncurry)⟩
+      exact propext ⟨fun ⟨i⟩ => i.property,
+          fun hg => Presieve.ofArrows.mk (⟨⟨Y, g⟩, hg⟩ : R.uncurry)⟩
     have hZ : IsZariskiCovering ⟨X, E⟩ := by
       change (E.map B.inclusion).presieve₀ ∈ Scheme.zariskiPretopology _
       rw [PreZeroHypercover.presieve₀_map, hE]

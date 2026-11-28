@@ -317,7 +317,7 @@ theorem isContractionOfExceptionalCurve_of_openImmersion {X X' V' : Scheme.{u}} 
       rfl
     have hrange : Set.range (U₀.ι ≫ g).base ⊆ Set.range hj.base := by
       rintro _ ⟨x, rfl⟩
-      have hx : U₀.ι.base x ∈ g ⁻¹ᵁ hj.opensRange := by rw [hpreO]; exact x.2
+      have hx : U₀.ι.base x ∈ g ⁻¹ᵁ hj.opensRange := by rw [hpreO]; exact x.property
       exact hx
     let g₀ := IsOpenImmersion.lift hj (U₀.ι ≫ g) hrange
     have hg₀ : g₀ ≫ blowUpToBase
@@ -384,7 +384,7 @@ theorem exists_isContractionOfExceptionalCurve_of_chart {X V' : Scheme.{u}} [IsN
   have hrange₂ : Set.range (O'.ι ≫ U₀.ι).base ⊆ Set.range W₀.ι.base := by
     rintro _ ⟨y, rfl⟩
     rw [Scheme.Opens.range_ι]
-    exact (hO' _).1 y.2
+    exact (hO' _).1 y.property
   let i₂ : O'.toScheme ⟶ W₀.toScheme := IsOpenImmersion.lift W₀.ι (O'.ι ≫ U₀.ι) hrange₂
   have hi₂ : i₂ ≫ W₀.ι = O'.ι ≫ U₀.ι := IsOpenImmersion.lift_fac _ _ _
   have : IsOpenImmersion i₂ := by
@@ -426,7 +426,7 @@ theorem exists_isContractionOfExceptionalCurve_of_chart {X V' : Scheme.{u}} [IsN
       obtain ⟨o, -, ho⟩ := (pushout_inl_eq_inr_iff i₁ i₂ y ⟨x, hxW⟩).1 hy'
       have := base_apply_eq_of_comp_eq hi₂ o
       rw [ho] at this
-      exact hxU (by rw [show x = W₀.ι.base ⟨x, hxW⟩ from rfl, this]; exact (O'.ι.base o).2)
+      exact hxU (by rw [show x = W₀.ι.base ⟨x, hxW⟩ from rfl, this]; exact (O'.ι.base o).property)
     · intro hxU
       exact ⟨c.base ⟨x, hxU⟩, (hbUx ⟨x, hxU⟩).symm⟩
   have hpreK : b ⁻¹ᵁ k.opensRange = W₀ := by
@@ -443,7 +443,7 @@ theorem exists_isContractionOfExceptionalCurve_of_chart {X V' : Scheme.{u}} [IsN
         rw [hw, ← hcx]
         exact (hbUx ⟨x, hxU⟩).symm
       obtain ⟨o, ho, -⟩ := (pushout_inl_eq_inr_iff i₁ i₂ v w).1 hw'
-      exact o.2 ho
+      exact o.property ho
     · intro hxW
       exact ⟨⟨x, hxW⟩, (hbWx ⟨x, hxW⟩).symm⟩
   have hcovX' : j.opensRange ⊔ k.opensRange = ⊤ :=
@@ -481,7 +481,7 @@ theorem exists_isContractionOfExceptionalCurve_of_chart {X V' : Scheme.{u}} [IsN
     infer_instance
   have hDK : D.comap (b ⁻¹ᵁ k.opensRange).ι = ⊤ := by
     rw [hpreK]
-    exact comap_eq_top_of_forall_notMem_support D W₀.ι fun y => (hmemW₀ _).1 y.2
+    exact comap_eq_top_of_forall_notMem_support D W₀.ι fun y => (hmemW₀ _).1 y.property
   exact ⟨pushout i₁ i₂, b, j, k, inferInstance, inferInstance, hbU, hbW, hpreJ, hpreK, hcovX',
     hbK, isContractionOfExceptionalCurve_of_openImmersion D hD hne b U₀ c hc j hbU hpreJ
       k.opensRange hcovX' hbK hDK⟩

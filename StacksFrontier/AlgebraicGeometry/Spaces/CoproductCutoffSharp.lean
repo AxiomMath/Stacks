@@ -105,8 +105,9 @@ theorem exists_cofinal_family_mk_eq_cof {κ : Cardinal.{u}} (hlim : Order.IsSucc
     ∃ (I : Type u) (ν : I → Cardinal.{u}), #I = κ.ord.cof ∧ (∀ i, ν i < κ) ∧
       ∀ c < κ, ∃ i, c < ν i := by
   obtain ⟨s, hs, hs'⟩ := Order.exists_cof_eq κ.ord.ToType
-  refine ⟨s, fun i => ((Ordinal.ToType.mk.symm i.1 : Set.Iio κ.ord) : Ordinal).card,
-    by rw [hs', Ordinal.cof_toType], fun i => Cardinal.lt_ord.1 (Ordinal.ToType.mk.symm i.1).2,
+  refine ⟨s, fun i => ((Ordinal.ToType.mk.symm i.val : Set.Iio κ.ord) : Ordinal).card,
+    by rw [hs', Ordinal.cof_toType],
+    fun i => Cardinal.lt_ord.1 (Ordinal.ToType.mk.symm i.val).property,
     fun c hc => ?_⟩
   have h : (Order.succ c).ord < κ.ord := Cardinal.ord_lt_ord.2 (hlim.succ_lt hc)
   obtain ⟨b, hb, hle⟩ := hs (Ordinal.ToType.mk ⟨_, h⟩)
@@ -155,7 +156,7 @@ theorem BigFppfSite.exists_family_not_contains_sigma_of_cof_lt (B : BigFppfSite.
       (max_lt hbase (hν i))
   let Z : I → Scheme.{u} := fun i =>
     (BigFppfOver.toScheme B (Spec (CommRingCat.of (ULift.{u} ℤ))) hbase).obj (T i)
-  refine ⟨I, Z, hI, hI.trans_lt hsing, fun i => (T i).left.2, fun hsigma => ?_⟩
+  refine ⟨I, Z, hI, hI.trans_lt hsing, fun i => (T i).left.property, fun hsigma => ?_⟩
   obtain ⟨i, hi⟩ := hcofinal _
     (Scheme.max_two_pow_mk_size_lt_of_isStrongPrelimit B.cutoff_isStrongPrelimit hsigma)
   exact absurd (((le_max_right _ _).trans (hT i)).trans (Scheme.size_le_of_mono (Sigma.ι Z i)))

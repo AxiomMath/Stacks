@@ -152,7 +152,7 @@ private theorem exists_iso_finiteEtaleBaseChange_of_isSplitCover_section {S X T 
   have hrange : Set.range (k ≫ α) ⊆ U.ι.opensRange := by
     rintro _ ⟨t', rfl⟩
     rw [Scheme.Opens.opensRange_ι]
-    have h1 : k t' ∈ s₀ ⁻¹ᵁ φ ⁻¹ᵁ XU := t'.2
+    have h1 : k t' ∈ s₀ ⁻¹ᵁ φ ⁻¹ᵁ XU := t'.property
     change f (φ (s₀ (k t'))) ∈ U at h1
     rwa [hfφs] at h1
   let m := IsOpenImmersion.lift U.ι (k ≫ α) hrange
@@ -511,7 +511,7 @@ private theorem exists_finiteEtaleOver_extending_puncturedSpectrum
     (isPullback_morphismRestrict g Good).flip
   have : IsFinite (g ∣_ Good) := MorphismProperty.of_isPullback hres hgfin
   have : Etale (g ∣_ Good) := (etale_iff_forall_etaleAt _).2 fun e' =>
-    (etaleAt_iff_of_isPullback hres (Or.inr inferInstance) e').1 (hgood _ e'.2)
+    (etaleAt_iff_of_isPullback hres (Or.inr inferInstance) e').1 (hgood _ e'.property)
   let EGood : FiniteEtaleOver Good.toScheme :=
     MorphismProperty.Over.mk ⊤ (g ∣_ Good) ⟨inferInstance, inferInstance⟩
   have := essSurj_finiteEtaleBaseChange_of_smooth f Good hfibG hdenseG
@@ -592,7 +592,7 @@ theorem Abhyankar.exists_finiteEtaleGaloisCover_extending_puncturedSpectrum
     rw [Scheme.Opens.opensRange_ι]
     change f (σ (U.ι u)) ∈ U
     rw [apply_section_apply hσ]
-    exact u.2
+    exact u.property
   let σU := IsOpenImmersion.lift XU.ι (U.ι ≫ σ) hσrange
   have hσU : σU ≫ XU.ι = U.ι ≫ σ := IsOpenImmersion.lift_fac _ _ _
   -- `Y` splits along `σ|_U`, because the torsor `Y` has the section `t` there

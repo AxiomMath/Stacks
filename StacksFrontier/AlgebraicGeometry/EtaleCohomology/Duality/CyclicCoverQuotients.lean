@@ -41,7 +41,7 @@ section Generators
 /-- The inclusion of the torsor into the underlying sheaf of sets of `E`. -/
 def torsorIncl : torsor i ε w ⟶
     (sheafCompose X.smallEtaleTopology (forget (ModuleCat.{u + 1} (ZMod ℓ)))).obj E :=
-  ⟨{ app := fun _ => TypeCat.ofHom fun p => p.1
+  ⟨{ app := fun _ => TypeCat.ofHom fun p => p.val
      naturality := fun _ _ _ => rfl }⟩
 
 /-- The generator `[p]` of `Λ[P]` attached to a section `p` of the torsor. -/
@@ -94,7 +94,7 @@ variable {i ε w}
 
 /-- **`φ [p] = p`.** -/
 theorem extensionMap_generator {V : X.Etale} (p : (torsor i ε w).obj.obj (op V)) :
-    (extensionMap i ε w).hom.app (op V) (generator i ε w p) = p.1 := by
+    (extensionMap i ε w).hom.app (op V) (generator i ε w p) = p.val := by
   rw [apply_generator, extensionMap, Equiv.apply_symm_apply]
   rfl
 
@@ -124,7 +124,7 @@ theorem shift_comp_extensionMap :
     i.hom.app (op V) ((augmentation i ε w).hom.app (op V) (generator i ε w p))
   rw [shift_generator, map_sub, extensionMap_generator, extensionMap_generator,
     augmentation_generator, translation_app]
-  exact add_sub_cancel_right (i.hom.app (op V) (oneSection ℓ V)) (p.1 : E.obj.obj (op V))
+  exact add_sub_cancel_right (i.hom.app (op V) (oneSection ℓ V)) (p.val : E.obj.obj (op V))
 
 /-- `ε̃ ∘ s = 0`. -/
 theorem shift_comp_augmentation : (shift hS).asHom ≫ augmentation i ε w = 0 := by

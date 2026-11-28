@@ -98,47 +98,47 @@ Nagata target. -/
 theorem finite_integralClosure_of_isNagataScheme
     {W V : Scheme.{u}} (g : W ⟶ V) [LocallyOfFiniteType g] [QuasiCompact g] [QuasiSeparated g]
     [IsReduced W] (hV : IsNagataScheme V) (U : V.affineOpens) :
-    letI := (g.app U.1).hom.toAlgebra
-    Module.Finite Γ(V, U.1) (integralClosure Γ(V, U.1) Γ(W, g ⁻¹ᵁ U.1)) := by
+    letI := (g.app U.val).hom.toAlgebra
+    Module.Finite Γ(V, U.val) (integralClosure Γ(V, U.val) Γ(W, g ⁻¹ᵁ U.val)) := by
   have : IsFinite g.fromNormalization :=
     AlgebraicGeometry.isFinite_fromNormalization_of_locallyOfFiniteType g hV
-  let := (g.app U.1).hom.toAlgebra
-  let : Algebra Γ(V, U.1) Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.1) :=
-    (g.fromNormalization.app U.1).hom.toAlgebra
-  have h := IsFinite.finite_app g.fromNormalization U.1 U.2
-  let : Module.Finite Γ(V, U.1)
-      Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.1) := RingHom.finite_algebraMap.mp h
-  let e := Scheme.Hom.normalizationObjIso g U.2
-  let er : Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.1) ≃+*
-      integralClosure Γ(V, U.1) Γ(W, g ⁻¹ᵁ U.1) := e.commRingCatIsoToRingEquiv
-  have e2 : g ⁻¹ᵁ U.1 ≤ g.toNormalization ⁻¹ᵁ (g.fromNormalization ⁻¹ᵁ U.1) := by
-    rw [← Scheme.Hom.comp_preimage g.toNormalization g.fromNormalization U.1,
+  let := (g.app U.val).hom.toAlgebra
+  let : Algebra Γ(V, U.val) Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.val) :=
+    (g.fromNormalization.app U.val).hom.toAlgebra
+  have h := IsFinite.finite_app g.fromNormalization U.val U.property
+  let : Module.Finite Γ(V, U.val)
+      Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.val) := RingHom.finite_algebraMap.mp h
+  let e := Scheme.Hom.normalizationObjIso g U.property
+  let er : Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.val) ≃+*
+      integralClosure Γ(V, U.val) Γ(W, g ⁻¹ᵁ U.val) := e.commRingCatIsoToRingEquiv
+  have e2 : g ⁻¹ᵁ U.val ≤ g.toNormalization ⁻¹ᵁ (g.fromNormalization ⁻¹ᵁ U.val) := by
+    rw [← Scheme.Hom.comp_preimage g.toNormalization g.fromNormalization U.val,
       g.toNormalization_fromNormalization]
-  have hcomp : g.fromNormalization.app U.1 ≫
-      g.toNormalization.appLE (g.fromNormalization ⁻¹ᵁ U.1) (g ⁻¹ᵁ U.1) e2 = g.app U.1 := by
+  have hcomp : g.fromNormalization.app U.val ≫
+      g.toNormalization.appLE (g.fromNormalization ⁻¹ᵁ U.val) (g ⁻¹ᵁ U.val) e2 = g.app U.val := by
     calc
-      _ = Scheme.Hom.appLE g.fromNormalization U.1 (g.fromNormalization ⁻¹ᵁ U.1)
-          le_rfl ≫ g.toNormalization.appLE (g.fromNormalization ⁻¹ᵁ U.1)
-            (g ⁻¹ᵁ U.1) e2 := by rw [← Scheme.Hom.app_eq_appLE]
-      _ = Scheme.Hom.appLE (g.toNormalization ≫ g.fromNormalization) U.1
-          (g ⁻¹ᵁ U.1) _ := Scheme.Hom.appLE_comp_appLE g.toNormalization
-            g.fromNormalization U.1 (g.fromNormalization ⁻¹ᵁ U.1) (g ⁻¹ᵁ U.1) le_rfl e2
-      _ = g.app U.1 := by
+      _ = Scheme.Hom.appLE g.fromNormalization U.val (g.fromNormalization ⁻¹ᵁ U.val)
+          le_rfl ≫ g.toNormalization.appLE (g.fromNormalization ⁻¹ᵁ U.val)
+            (g ⁻¹ᵁ U.val) e2 := by rw [← Scheme.Hom.app_eq_appLE]
+      _ = Scheme.Hom.appLE (g.toNormalization ≫ g.fromNormalization) U.val
+          (g ⁻¹ᵁ U.val) _ := Scheme.Hom.appLE_comp_appLE g.toNormalization
+            g.fromNormalization U.val (g.fromNormalization ⁻¹ᵁ U.val) (g ⁻¹ᵁ U.val) le_rfl e2
+      _ = g.app U.val := by
         simp only [g.toNormalization_fromNormalization, Scheme.Hom.app_eq_appLE]
-  have her (r : Γ(V, U.1)) : er (algebraMap Γ(V, U.1)
-      Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.1) r) =
-      algebraMap Γ(V, U.1) (integralClosure Γ(V, U.1) Γ(W, g ⁻¹ᵁ U.1)) r := by
+  have her (r : Γ(V, U.val)) : er (algebraMap Γ(V, U.val)
+      Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.val) r) =
+      algebraMap Γ(V, U.val) (integralClosure Γ(V, U.val) Γ(W, g ⁻¹ᵁ U.val)) r := by
     apply Subtype.ext
     have hval := ConcreteCategory.congr_hom
-      (Scheme.Hom.normalizationObjIso_hom_val g U.2)
-      ((g.fromNormalization.app U.1).hom r)
+      (Scheme.Hom.normalizationObjIso_hom_val g U.property)
+      ((g.fromNormalization.app U.val).hom r)
     calc
-      _ = (g.toNormalization.appLE (g.fromNormalization ⁻¹ᵁ U.1)
-          (g ⁻¹ᵁ U.1) e2).hom ((g.fromNormalization.app U.1).hom r) := hval
-      _ = (g.app U.1).hom r := ConcreteCategory.congr_hom hcomp r
+      _ = (g.toNormalization.appLE (g.fromNormalization ⁻¹ᵁ U.val)
+          (g ⁻¹ᵁ U.val) e2).hom ((g.fromNormalization.app U.val).hom r) := hval
+      _ = (g.app U.val).hom r := ConcreteCategory.congr_hom hcomp r
       _ = _ := rfl
-  let ea : Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.1) ≃ₐ[Γ(V, U.1)]
-      integralClosure Γ(V, U.1) Γ(W, g ⁻¹ᵁ U.1) := AlgEquiv.ofRingEquiv her
+  let ea : Γ(g.normalization, g.fromNormalization ⁻¹ᵁ U.val) ≃ₐ[Γ(V, U.val)]
+      integralClosure Γ(V, U.val) Γ(W, g ⁻¹ᵁ U.val) := AlgEquiv.ofRingEquiv her
   exact Module.Finite.equiv ea.toLinearEquiv
 
 /-- An integral morphism of affine schemes over a Nagata affine base is finite as soon as its

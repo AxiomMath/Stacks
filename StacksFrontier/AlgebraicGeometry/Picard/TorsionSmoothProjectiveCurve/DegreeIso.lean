@@ -70,7 +70,7 @@ theorem invertibleCurveDegree_eq_of_bijective_algebraMap (k κ : Type u) [Field 
     (hcompat : ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appTop).hom =
       ((Scheme.ΓSpecIso (.of κ)).inv ≫ g.appTop).hom.comp (algebraMap k κ))
     (hdim : topologicalKrullDim Z ≤ 1) (L : Z.Modules)
-    [SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.2 L] :
+    [SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property L] :
     invertibleCurveDegree k f hdim L = invertibleCurveDegree κ g hdim L := by
   have h1 : Module.finrank k κ = 1 := by
     rw [← (AlgEquiv.ofBijective (Algebra.ofId k κ) hbij).toLinearEquiv.finrank_eq]

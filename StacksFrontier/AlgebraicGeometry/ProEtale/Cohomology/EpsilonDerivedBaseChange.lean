@@ -44,8 +44,7 @@ namespace AlgebraicGeometry.ProEtale
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance] hasSheafify_proetale_addCommGrpCat_succ
-  isGrothendieckAbelian_proetale_ab_succ enoughInjectives_proetale_ab_succ
+attribute [local instance] isGrothendieckAbelian_proetale_ab_succ enoughInjectives_proetale_ab_succ
 
 /-- The category of sheaves of `AddCommGrpCat.{u + 1}` on the small étale site of `X` is a
 Grothendieck abelian category. -/

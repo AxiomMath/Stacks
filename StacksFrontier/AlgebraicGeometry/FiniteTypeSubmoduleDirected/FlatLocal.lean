@@ -77,7 +77,8 @@ theorem comp_eq_zero_of_ofHom_le {A B F G : T.Modules} (g : A ⟶ F) (h : B ⟶ 
   change c.app U (g.app U s) = 0
   have hle' := PresheafOfModules.Submodule.le_iff.1 (SheafOfModules.Submodule.le_iff.1 hle)
   have hmem : g.app U s ∈ (ofHom h).obj (op U) := hle' (op U) (le_obj_ofHom g U ⟨s, rfl⟩)
-  choose V hVU hxV t ht using fun x : {x : T // x ∈ U} => (mem_ofHom_iff h _).1 hmem x.1 x.2
+  choose V hVU hxV t ht using fun x : {x : T // x ∈ U} => (mem_ofHom_iff h
+      _).1 hmem x.val x.property
   have hcover : U ≤ iSup V := fun x hx => Opens.mem_iSup.mpr ⟨⟨x, hx⟩, hxV ⟨x, hx⟩⟩
   refine (Stacks.AlgebraicGeometry.CardinalGeneration.asSheaf G).eq_of_locally_eq' V U
     (fun i => homOfLE (hVU i)) hcover _ _ fun i => ?_
@@ -151,7 +152,7 @@ theorem le_of_forall_ofHom_pullback_le {ι : Type v} {T : ι → Scheme.{u}} (q 
     rw [hk']
     rfl
   rw [← e]
-  exact ((k.app U) ⟨s, hs⟩).2
+  exact ((k.app U) ⟨s, hs⟩).property
 
 /-- **The inclusion of quasi-coherent submodules is fpqc local**: for an fpqc covering family
 `{q i}` of `X`, `N ≤ N'` holds exactly when, for every `i`, the image of `q i ^* N` in

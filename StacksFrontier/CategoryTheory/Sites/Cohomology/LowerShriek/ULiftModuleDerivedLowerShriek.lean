@@ -145,11 +145,6 @@ variable [EssentiallySmall.{max r w} C] [EssentiallySmall.{max r w} D]
 
 attribute [local instance] Stacks.essentiallySmall_over
 
--- the abelian structure of the library on sheaves of modules whose sections contain the site
--- would be met first by instance search here, with a universe constraint it cannot solve
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 /-- **The lower shriek of `Stacks.SheafOfModules` is the transport of the lower shriek over the
 raised structure sheaf**: both are left adjoint to `g^*`, read on either side of the transport. -/
 def lowerShriekCompIso

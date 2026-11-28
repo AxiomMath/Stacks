@@ -49,8 +49,8 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 Noetherian base are connected.** -/
 theorem connectedPullback_of_isProper_of_isIso_fSharp {X Y : AlgebraicSpaces B S hS}
     (f : X ⟶ Y) (hf : IsProper B S hS f.hom) (hfs : IsSurjective B S hS f.hom)
-    (hY : HasEtaleLocalProperty B S hS Y.1 (fun T : Scheme.{u} => IsLocallyNoetherian T))
-    [IsIso (smallEtaleRingedToposHom B S hS f).fSharp] (y : GeometricPoint B S hS Y.1) :
+    (hY : HasEtaleLocalProperty B S hS Y.obj (fun T : Scheme.{u} => IsLocallyNoetherian T))
+    [IsIso (smallEtaleRingedToposHom B S hS f).fSharp] (y : GeometricPoint B S hS Y.obj) :
     ConnectedPullback B S hS f.hom (yonedaEquiv.symm y.val.value) := by
   refine (connectedSpace_geometricFiber_iff_forall_scheme_etaleNeighborhood B S hS X.property
     Y.property f.hom y).2 fun U W e => ?_

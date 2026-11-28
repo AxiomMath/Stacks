@@ -154,7 +154,7 @@ theorem restrictedCoyoneda_preservesFiniteLimits
       apply hc.hom_ext
       intro j
       apply adicTruncation_hom_ext
-      have hj := congrArg (fun s : (K ⋙ F).sections => s.1 j) hxy
+      have hj := congrArg (fun s : (K ⋙ F).sections => s.val j) hxy
       have hj' : (F.map (c.π.app j) x).hom = (F.map (c.π.app j) y).hom :=
         congrArg (fun z => z.hom) hj
       change ((artinianToComplete.map (c.π.app j)).hom.comp x.hom) =
@@ -166,7 +166,7 @@ theorem restrictedCoyoneda_preservesFiniteLimits
     rwa [ha, hb] at hfinal
   have hb : Function.Bijective (Types.sectionOfCone cF) := by
     refine ⟨secTo_injective, fun s => ?_⟩
-    let α (j : J) : F.obj (K.obj j) := s.1 j
+    let α (j : J) : F.obj (K.obj j) := s.val j
     let a (j : J) : Q ⟶ K.obj j :=
       Classical.choose
         (exists_factorThroughAdicTruncation (α j) (finiteDiagramExponent_kills K j))
@@ -180,7 +180,7 @@ theorem restrictedCoyoneda_preservesFiniteLimits
         naturality := by
           intro i j f
           apply adicTruncation_hom_ext
-          have hs := s.2 f
+          have hs := s.property f
           change F.map (K.map f) (α i) = α j at hs
           have hs' := congrArg (fun z => z.hom) hs
           change (K.map f).hom.comp (α i).hom = (α j).hom at hs'
@@ -190,7 +190,7 @@ theorem restrictedCoyoneda_preservesFiniteLimits
     }
     let x : cF.pt := F.map (hc.lift d) q
     refine ⟨x, Subtype.ext (funext fun j => ?_)⟩
-    change q ≫ artinianToComplete.map (hc.lift d ≫ c.π.app j) = s.1 j
+    change q ≫ artinianToComplete.map (hc.lift d ≫ c.π.app j) = s.val j
     rw [hc.fac d j]
     exact factorMap (K.obj j) (α j) (a j) (ha j)
   exact (Types.isLimit_iff_bijective_sectionOfCone cF).2 hb

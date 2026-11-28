@@ -28,8 +28,6 @@ public import StacksFrontier.LinearAlgebra.Matrix.BoundedComplex
 
 @[expose] public section
 
-set_option maxRecDepth 4096
-
 /-!
 # The direct-sum locus of the eta complex
 
@@ -114,8 +112,8 @@ public def etaDirectSumIdeal {A : Type u} [CommRing A] (C : BoundedComplex A) (f
   let P := fpowSub f (Fin (C.rank i) → A) i
   let Q := fpowSub f (Fin (C.rank (i + 1)) → A) (i + 1)
   let inclusion : E →ₗ[A] P × Q := LinearMap.prod
-    (LinearMap.codRestrict P E.subtype (fun x ↦ x.2.1))
-    (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x ↦ x.2.2))
+    (LinearMap.codRestrict P E.subtype (fun x ↦ x.property.1))
+    (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x ↦ x.property.2))
   let B := A ⧸ Ideal.span {f}
   let inclusionB : (B ⊗[A] E) →ₗ[B] (B ⊗[A] P) × (B ⊗[A] Q) :=
     (TensorProduct.prodRight A B B P Q).toLinearMap.comp (inclusion.baseChange B)
@@ -285,9 +283,9 @@ private abbrev etaInclusion
     {A M N : Type*} [CommRing A] [AddCommGroup M] [Module A M]
     [AddCommGroup N] [Module A N] (f : A) (d : M →ₗ[A] N) (i : ℤ) :=
   LinearMap.prod
-    (LinearMap.codRestrict (fpowSub f M i) (fetaTerm f d i).subtype (fun x => x.2.1))
+    (LinearMap.codRestrict (fpowSub f M i) (fetaTerm f d i).subtype (fun x => x.property.1))
     (LinearMap.codRestrict (fpowSub f N (i + 1))
-      ((fLoc f d).comp (fetaTerm f d i).subtype) (fun x => x.2.2))
+      ((fLoc f d).comp (fetaTerm f d i).subtype) (fun x => x.property.2))
 
 private lemma reduced_graph_iff_eta
     {A M N : Type*} [CommRing A] [AddCommGroup M] [Module A M]
@@ -304,9 +302,9 @@ private lemma reduced_graph_iff_eta
     (fpowEquiv f hN (i + 1)) _ B D
   ext x
   · rfl
-  · change fpowMap f N (i + 1) x.1.2 = fLoc f d (fpowMap f M i x.1.1)
+  · change fpowMap f N (i + 1) x.val.2 = fLoc f d (fpowMap f M i x.val.1)
     rw [fpowMap_succ]
-    have hx : d x.1.1 = f • x.1.2 := sub_eq_zero.mp x.2
+    have hx : d x.val.1 = f • x.val.2 := sub_eq_zero.mp x.property
     simp only [fpowMap_apply, fLoc_zpow_smul, fLoc_toLoc, hx]
 
 section Graph
@@ -321,10 +319,10 @@ private def graphMapOfComm (f : A) (d : M₀ →ₗ[A] M₁) (e : N₀ →ₗ[A]
     LinearMap.ker (graphMap f d) →ₗ[A] LinearMap.ker (graphMap f e) :=
   ((u.prodMap v).comp (LinearMap.ker (graphMap f d)).subtype).codRestrict _ (by
     intro x
-    change e (u x.1.1) - f • v x.1.2 = 0
-    have hh : e (u x.1.1) = v (d x.1.1) := LinearMap.congr_fun h x.1.1
+    change e (u x.val.1) - f • v x.val.2 = 0
+    have hh : e (u x.val.1) = v (d x.val.1) := LinearMap.congr_fun h x.val.1
     rw [hh]
-    have hx : d x.1.1 = f • x.1.2 := sub_eq_zero.mp x.2
+    have hx : d x.val.1 = f • x.val.2 := sub_eq_zero.mp x.property
     rw [hx, map_smul, sub_self])
 
 private lemma reduced_graph_of_homotopy (f : A)
@@ -349,18 +347,18 @@ private lemma reduced_graph_of_homotopy (f : A)
     (LinearMap.prod (-(p.comp (h₀.comp ((LinearMap.fst A N₀ N₁).comp t)))) 0).codRestrict
       _ (by
         intro x
-        change e (-(p (h₀ x.1.1))) - f • (0 : N₁) = 0
-        have hh : e (p (h₀ x.1.1)) = 0 := LinearMap.congr_fun hp (h₀ x.1.1)
+        change e (-(p (h₀ x.val.1))) - f • (0 : N₁) = 0
+        have hh : e (p (h₀ x.val.1)) = 0 := LinearMap.congr_fun hp (h₀ x.val.1)
         rw [map_neg, hh]
         simp)
   let w : LinearMap.ker (graphMap f e) →ₗ[A] N₀ × N₁ :=
     LinearMap.prod (-(h₁.comp ((LinearMap.snd A N₀ N₁).comp t))) 0
   apply reduced_factorization s t a (v₀.prodMap v₁) c k w f rfl _ B hf D hs
   ext x
-  · have hx : e x.1.1 = f • x.1.2 := sub_eq_zero.mp x.2
-    have hh := LinearMap.congr_fun hvu x.1.1
-    change v₀ (u₀ x.1.1) = h₁ (e x.1.1) + p (h₀ x.1.1) + x.1.1 at hh
-    change x.1.1 = v₀ (u₀ x.1.1) + -(p (h₀ x.1.1)) + f • -(h₁ x.1.2)
+  · have hx : e x.val.1 = f • x.val.2 := sub_eq_zero.mp x.property
+    have hh := LinearMap.congr_fun hvu x.val.1
+    change v₀ (u₀ x.val.1) = h₁ (e x.val.1) + p (h₀ x.val.1) + x.val.1 at hh
+    change x.val.1 = v₀ (u₀ x.val.1) + -(p (h₀ x.val.1)) + f • -(h₁ x.val.2)
     rw [hh, hx, map_smul, smul_neg]
     abel
   · simp [Stacks.SplitInjectionDirectSum.q₁, s, t, c, k, w, graphMapOfComm]
@@ -566,10 +564,10 @@ public def etaReductionMap {A : Type u} [CommRing A] (C : BoundedComplex A) (f :
         EtaPow.fpowSub f (Fin (C.rank (i + 1)) → A) (i + 1) :=
     LinearMap.prod
       (LinearMap.codRestrict _ (EtaPow.fetaTerm f (C.d i).mulVecLin i).subtype
-        (fun x => x.2.1))
+        (fun x => x.property.1))
       (LinearMap.codRestrict _
         ((EtaPow.fLoc f (C.d i).mulVecLin).comp
-          (EtaPow.fetaTerm f (C.d i).mulVecLin i).subtype) (fun x => x.2.2))
+          (EtaPow.fetaTerm f (C.d i).mulVecLin i).subtype) (fun x => x.property.2))
   exact (TensorProduct.prodRight A (A ⧸ Ideal.span {f}) (A ⧸ Ideal.span {f})
     (EtaPow.fpowSub f (Fin (C.rank i) → A) i)
     (EtaPow.fpowSub f (Fin (C.rank (i + 1)) → A) (i + 1))).toLinearMap.comp
@@ -581,8 +579,8 @@ public theorem etaReductionMap_tmul {A : Type u} [CommRing A]
     (C : BoundedComplex A) (f : A) (i : ℤ) (r : A ⧸ Ideal.span {f})
     (x : EtaPow.fetaTerm f (C.d i).mulVecLin i) :
     etaReductionMap C f i (r ⊗ₜ[A] x) =
-      (r ⊗ₜ[A] (⟨x.1, x.2.1⟩ : EtaPow.fpowSub f (Fin (C.rank i) → A) i),
-        r ⊗ₜ[A] (⟨EtaPow.fLoc f (C.d i).mulVecLin x.1, x.2.2⟩ :
+      (r ⊗ₜ[A] (⟨x.val, x.property.1⟩ : EtaPow.fpowSub f (Fin (C.rank i) → A) i),
+        r ⊗ₜ[A] (⟨EtaPow.fLoc f (C.d i).mulVecLin x.val, x.property.2⟩ :
           EtaPow.fpowSub f (Fin (C.rank (i + 1)) → A) (i + 1))) := rfl
 
 
@@ -699,7 +697,7 @@ private theorem finite_projective_homology_of_splittings {R : Type u} [CommRing 
   have hr : r ∘ₗ K.subtype = LinearMap.id := by
     ext x
     change (x : S.X₂) - b (S.g x) = x
-    rw [show S.g x = 0 from x.2, map_zero, sub_zero]
+    rw [show S.g x = 0 from x.property, map_zero, sub_zero]
   let : Module.Projective R K := Module.Projective.of_split K.subtype r hr
   let : Module.Finite R K := Module.Finite.of_surjective r (fun x =>
     ⟨x, LinearMap.congr_fun hr x⟩)
@@ -992,9 +990,9 @@ private abbrev etaPowInclusion {A P Q : Type*} [CommRing A]
     (f : A) (d : P →ₗ[A] Q) (i : ℤ) :
     EtaPow.fetaTerm f d i →ₗ[A] EtaPow.fpowSub f P i × EtaPow.fpowSub f Q (i + 1) :=
   LinearMap.prod
-    (LinearMap.codRestrict _ (EtaPow.fetaTerm f d i).subtype (fun x => x.2.1))
+    (LinearMap.codRestrict _ (EtaPow.fetaTerm f d i).subtype (fun x => x.property.1))
     (LinearMap.codRestrict _
-      ((EtaPow.fLoc f d).comp (EtaPow.fetaTerm f d i).subtype) (fun x => x.2.2))
+      ((EtaPow.fLoc f d).comp (EtaPow.fetaTerm f d i).subtype) (fun x => x.property.2))
 
 private abbrev etaInclusion {A : Type u} [CommRing A] (f : A)
     (M : CochainComplex (ModuleCat.{u} A) ℤ) (i : ℤ) :
@@ -1032,8 +1030,8 @@ private theorem localizedModule_subsingleton_of_le_ker {A R B : Type*}
   apply LocalizedModule.subsingleton_iff.mpr
   intro x
   obtain ⟨s, hs⟩ := (IsLocalization.map_eq_zero_iff (S.map (algebraMap A R))
-    B x.1).mp (hJ x.2)
-  obtain ⟨a, ha, he⟩ := s.2
+    B x.val).mp (hJ x.property)
+  obtain ⟨a, ha, he⟩ := s.property
   refine ⟨a, ha, ?_⟩
   apply Subtype.ext
   change a • (x : R) = 0
@@ -1068,7 +1066,6 @@ private theorem extendScalarsEquiv_map {A B : Type u} [CommRing A] [CommRing B]
   | tmul b n => rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem etaInclusion_associatedComplex_split {A : Type u} [CommRing A]
     (C : BoundedComplex A) (f : A) (hf : IsRegular f) (i : ℤ)
     (hI : (idealI C f i).IsPrincipal) :
@@ -1078,7 +1075,6 @@ private theorem etaInclusion_associatedComplex_split {A : Type u} [CommRing A]
   exact
     (EtaPow.LocallyFree.etaTerm_finite_projective_and_split_of_idealI_isPrincipal C f hf i hI).2
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem etaTerm_associatedComplex_finite_projective {A : Type u} [CommRing A]
     (C : BoundedComplex A) (f : A) (hf : IsRegular f) (i : ℤ)
     (hI : (idealI C f i).IsPrincipal) :
@@ -1090,7 +1086,6 @@ private theorem etaTerm_associatedComplex_finite_projective {A : Type u} [CommRi
   rw [associatedComplex_d]
   exact And.intro hfin hproj
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem etaReductionMap_eq {A B : Type u} [CommRing A] [CommRing B]
     (C : BoundedComplex A) (f : A) [Algebra (A ⧸ Ideal.span {f}) B] (i : ℤ)
     (h : Stacks.SplitInjectionDirectSum.IdentifiesDirectSum (etaReductionMap C f i) B) :
@@ -1115,7 +1110,6 @@ private theorem generalizedInverse_congr {R E F E' F' : Type*} [CommRing R]
     LinearEquiv.apply_symm_apply]
   exact LinearMap.congr_fun ha (e x)
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem finite_projective_etaHomology {A B : Type u} [CommRing A] [CommRing B]
     (C : BoundedComplex A) (f : A) (hf : IsRegular f)
     (hI : ∀ i : ℤ, (idealI C f i).IsPrincipal)
@@ -1198,7 +1192,6 @@ public theorem finite_projective_homology_extendScalars_etaObject {A B : Type u}
         (ComplexShape.up ℤ)).obj (EtaComplex.etaObject f (associatedComplex C))).homology i) :=
   finite_projective_etaHomology C f hf hI hB i
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_boundary_of_epi_cyclesMap {A : Type u} [CommRing A]
     {M L₁ L₂ : CochainComplex (ModuleCat.{u} A) ℤ}
     (f : A) (q₁ : M ⟶ L₁) (q₂ : M ⟶ L₂) (r : L₂ ⟶ L₁)
@@ -1249,7 +1242,6 @@ private abbrev tensorCokernelProjection {A : Type u} [CommRing A]
   (Stacks.Eta.BocksteinVanishing.tensorUnitComplexIso M).hom ≫
     (tensorWithCochainComplex M).map (CategoryTheory.Limits.cokernel.π a)
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorCokernelProjection_surjective {A : Type u} [CommRing A]
     (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (a : ModuleCat.of A A ⟶ ModuleCat.of A A) (i : ℤ) :
@@ -1263,7 +1255,6 @@ private theorem tensorCokernelProjection_surjective {A : Type u} [CommRing A]
   exact ((ModuleCat.epi_iff_surjective _).mp h).comp
     ((ModuleCat.epi_iff_surjective _).mp inferInstance)
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensorCokernelProjection_eq_zero_iff {A : Type u} [CommRing A]
     (M : CochainComplex (ModuleCat.{u} A) ℤ)
     (a : ModuleCat.of A A ⟶ ModuleCat.of A A) (f : A) (ha : a = f • 𝟙 _)
@@ -1417,7 +1408,6 @@ private theorem furtherBaseChange_map {A D B P Q : Type*}
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul r x => simp [furtherBaseChange]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem snd_mem_range_of_lifted_relation {A D B E P Q : Type*}
     [CommRing A] [CommRing D] [CommRing B]
     [Algebra A D] [Algebra A B] [Algebra D B] [IsScalarTower A D B]
@@ -1510,7 +1500,6 @@ private theorem identifiesDirectSum_of_snd_mem_range {A R B E P Q : Type*}
     refine ⟨eE.symm y, eN.injective ?_⟩
     simp only [hn, hq₂, LinearMap.comp_apply, LinearEquiv.apply_symm_apply, hy]
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_boundary_atPrime {A : Type u} [CommRing A]
     (C : BoundedComplex A) (f : A) (hf : IsRegular f)
     (p : Ideal A) [hp : p.IsPrime] (hE : CyclesLiftAt C f p hp) (i : ℤ)
@@ -1542,7 +1531,6 @@ private theorem exists_boundary_atPrime {A : Type u} [CommRing A]
   change n = M.d i (i + 1) z.down + g • w.down at hh
   rwa [associatedComplex_d] at hh
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem exists_boundary_baseChange_atPrime {A : Type u} [CommRing A]
     (C : BoundedComplex A) (f : A) (hf : IsRegular f)
     (p : Ideal A) [hp : p.IsPrime] (hE : CyclesLiftAt C f p hp) (i : ℤ)
@@ -1588,7 +1576,6 @@ private theorem etaReductionMap_identifiesDirectSum_atPrime {A : Type u} [CommRi
     exact Ideal.mem_map_of_mem _ (Ideal.subset_span (Set.mem_singleton f))
   · exact exists_boundary_baseChange_atPrime C f hf p hE i
 
-set_option backward.isDefEq.respectTransparency false in
 /-- **Stacks 0F81.** The sum of the degreewise direct-sum obstruction ideals is finitely
 generated.  Its quotient is a finitely presented closed immersion, the ideal vanishes at primes
 where cycles lift (equivalently, where the localized Bockstein operators vanish), primes where
@@ -1858,7 +1845,7 @@ private noncomputable def kerBaseChangeEquiv [Module.Flat A B]
     (B ⊗[A] LinearMap.ker L) ≃ₗ[B] LinearMap.ker L' := by
   set Θ : (B ⊗[A] (M × N)) ≃ₗ[B] M' × N' :=
     (TensorProduct.prodRight A B B M N).trans (eM.prodCongr eN) with hΘ
-  have hcomp : L ∘ₗ (LinearMap.ker L).subtype = 0 := LinearMap.ext fun x => x.2
+  have hcomp : L ∘ₗ (LinearMap.ker L).subtype = 0 := LinearMap.ext fun x => x.property
   have hzero : ∀ w : B ⊗[A] LinearMap.ker L,
       L.baseChange B ((LinearMap.ker L).subtype.baseChange B w) = 0 := by
     intro w
@@ -1881,7 +1868,7 @@ private noncomputable def kerBaseChangeEquiv [Module.Flat A B]
             (Θ.symm (y : M' × N'))) = Θ (Θ.symm (y : M' × N')) from rfl,
         LinearEquiv.apply_symm_apply] at hh
       rw [hh, map_zero]
-      exact y.2
+      exact y.property
     obtain ⟨w, hw⟩ := exists_preimage_of_baseChange_eq_zero L hker
     refine ⟨w, Subtype.ext ?_⟩
     change Θ ((LinearMap.ker L).subtype.baseChange B w) = (y : M' × N')
@@ -2060,7 +2047,7 @@ private def kerGraphUnitMulEquiv (f : A) (u : Aˣ) (d : M →ₗ[A] N) :
     (LinearMap.codRestrict _
       ((unitSndEquiv M N u).toLinearMap.comp
         (LinearMap.ker (graphMap ((u : A) * f) d)).subtype)
-      fun x => (mem_ker_graphMap_unit_mul_iff f u d x.1).mp x.2)
+      fun x => (mem_ker_graphMap_unit_mul_iff f u d x.val).mp x.property)
     (LinearMap.codRestrict _
       ((unitSndEquiv M N u⁻¹).toLinearMap.comp (LinearMap.ker (graphMap f d)).subtype)
       fun x => (mem_ker_graphMap_unit_mul_iff f u d _).mpr (by
@@ -2071,7 +2058,7 @@ private def kerGraphUnitMulEquiv (f : A) (u : Aˣ) (d : M →ₗ[A] N) :
             change (u : A) • ((u⁻¹ : Aˣ) : A) • ((x : M × N)).2 = ((x : M × N)).2
             rw [smul_smul, Units.mul_inv, one_smul]⟩
         rw [h]
-        exact x.2))
+        exact x.property))
     (LinearMap.ext fun x => Subtype.ext (Prod.ext_iff.mpr ⟨rfl, by
       change (u : A) • ((u⁻¹ : Aˣ) : A) • ((x : M × N)).2 = ((x : M × N)).2
       rw [smul_smul, Units.mul_inv, one_smul]⟩))

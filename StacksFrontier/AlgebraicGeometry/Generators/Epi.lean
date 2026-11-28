@@ -97,9 +97,9 @@ theorem surjective_conormalQuotientMap_app {Z X : Scheme.{u}} (i : Z ⟶ X) [IsI
     ((Stacks.Conormal.pushforwardConormalIsoCotangent i U i' hfac V hV I e he).hom.hom t)
   obtain ⟨x, hxa⟩ :=
     (Sections.exists_idealSheaf_section_iff_mem_ker_ideal i' V hV (a : Γ(U.toScheme, V))).2
-      (hI ▸ a.2)
+      (hI ▸ a.property)
   have hxI : (kernel.ι (SheafOfModules.unitToPushforwardObjUnit
-      (structureSheafHom i'.toLRSHom.toShHom))).val.app (.op V) x ∈ I := hxa ▸ a.2
+      (structureSheafHom i'.toLRSHom.toShHom))).val.app (.op V) x ∈ I := hxa ▸ a.property
   have : IsIso (Stacks.Conormal.pushforwardConormalIsoCotangent
     i U i' hfac V hV I e he).hom := Iso.isIso_hom _
   refine ⟨x, (ConcreteCategory.bijective_of_isIso
@@ -120,7 +120,7 @@ theorem isLocallySurjective_conormalQuotientMap {Z X : Scheme.{u}} (i : Z ⟶ X)
   refine (TopCat.Presheaf.isLocallySurjective_iff _).mpr ?_
   intro W t p hp
   obtain ⟨_, ⟨V, hV, rfl⟩, hpV, hVW⟩ :=
-    U.toScheme.isBasis_affineOpens.exists_subset_of_mem_open hp W.2
+    U.toScheme.isBasis_affineOpens.exists_subset_of_mem_open hp W.is_open'
   obtain ⟨s, hs⟩ := surjective_conormalQuotientMap_app i U i' hfac V hV
     (((modulePushforward i'.toLRSHom.toShHom).obj (Stacks.Conormal.conormalSheaf i)).val.map
       (homOfLE hVW).op t)

@@ -408,7 +408,6 @@ complex with a K-flat one is acyclic. -/
 theorem isZero_stalk_torSheaf_of_isZero_stalk_left (X : Scheme.{u}) (F G : X.Modules) (p : ℕ)
     (x : X) (hF : IsZero ((Scheme.Modules.stalkFunctor X x).obj F)) :
     IsZero ((Scheme.Modules.stalkFunctor X x).obj (torSheaf X F G p)) := by
-  let _stalkCommRing := StacksDraft.StalkTensor.commRing_stalk_ringSheaf X.sheaf x
   refine isZero_stalk_torSheaf_of_acyclic X F G p x fun P Q hP hQ eP _ => ?_
   exact HomologicalComplex.Acyclic.of_iso
     (Stacks.SheafOfModules.KFlatStalkCriterion.stalkTensorComplexIso X.sheaf x P Q).symm
@@ -422,7 +421,6 @@ complex is K-flat in the left variable of the tensor product as well. -/
 theorem isZero_stalk_torSheaf_of_isZero_stalk_right (X : Scheme.{u}) (F G : X.Modules) (p : ℕ)
     (x : X) (hG : IsZero ((Scheme.Modules.stalkFunctor X x).obj G)) :
     IsZero ((Scheme.Modules.stalkFunctor X x).obj (torSheaf X F G p)) := by
-  let _stalkCommRing := StacksDraft.StalkTensor.commRing_stalk_ringSheaf X.sheaf x
   refine isZero_stalk_torSheaf_of_acyclic X F G p x fun P Q hP _ _ eQ => ?_
   exact HomologicalComplex.Acyclic.of_iso
     (Stacks.SheafOfModules.KFlatStalkCriterion.stalkTensorComplexIso X.sheaf x P Q).symm

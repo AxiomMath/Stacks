@@ -280,7 +280,8 @@ agree. -/
 theorem isCoherent_iff {Y : Type u} [TopologicalSpace Y]
     {R : Sheaf (Opens.grothendieckTopology Y) RingCat.{u}} (M : SheafOfModules.{u} R) :
     _root_.SheafOfModules.IsCoherent M ↔ Stacks.SheafOfModules.IsCoherent M :=
-  ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
+  ⟨fun h => ⟨h.isFiniteType, h.kernel_isFiniteType⟩,
+      fun h => ⟨h.isFiniteType, h.kernel_isFiniteType⟩⟩
 
 /-- The tensor product of a coherent sheaf of modules with a locally trivial one is coherent. -/
 theorem isCoherent_tensorSheaf_of_isLocallyTrivial
@@ -297,7 +298,7 @@ theorem isCoherent_tensorSheaf_of_isLocallyTrivial
     Stacks.SheafOfModules.isFiniteType_over_of_isFiniteType (W i)
   have hft : (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(X).presheaf, (X).IsSheaf⟩).obj (M)).obj
       (N))).over (W i)).IsFiniteType :=
-    @Stacks.SheafOfModules.isFiniteType_of_iso _ _ _ _ _ _ _ _ _ ε.symm (by exact hMW)
+    @Stacks.SheafOfModules.isFiniteType_of_iso.{u} _ _ _ _ _ _ _ _ _ ε.symm (by exact hMW)
   exact @Stacks.SheafOfModules.isCoherentOn_of_mono _ _ _ _ _ (by exact hMc) _ hft ε.hom
     (@IsIso.mono_of_iso _ _ _ _ ε.hom ε.isIso_hom)
 
@@ -453,7 +454,7 @@ noncomputable def cokernelTensorLeftOverIso
 private noncomputable def cokernelIsoCompIso {𝒜 : Type*} [Category 𝒜] [Abelian 𝒜]
     {W₁ W₂ Z₁ Z₂ : 𝒜} (e : W₁ ≅ W₂) (f : W₂ ⟶ Z₁) (e' : Z₁ ≅ Z₂) :
     Limits.cokernel (e.hom ≫ f ≫ e'.hom) ≅ Limits.cokernel f :=
-  Limits.cokernelEpiComp e.hom (f ≫ e'.hom) ≪≫ Limits.cokernelCompIsIso f e'.hom
+  Limits.cokernelEpiComp (f ≫ e'.hom) e.hom ≪≫ Limits.cokernelCompIsIso e'.hom f
 
 /-- If `F|_U` has a finite presentation and `G` is coherent, then `G ⊗ F` is coherent on `U`. -/
 theorem isCoherentOn_tensorSheaf_of_presentation
@@ -535,11 +536,11 @@ theorem tensorSheaf_isCoherent (X : AlgebraicGeometry.RingedSpace.{u, u})
 /-- On a scheme, the tensor product of a coherent sheaf of modules with an invertible one is
 coherent. -/
 theorem isCoherent_tensorSheaf_of_isInvertible (X : Scheme.{u}) (M N : X.Modules)
-    [_root_.SheafOfModules.IsCoherent M] [IsInvertible X.presheaf X.ringCatSheaf.2 N] :
+    [_root_.SheafOfModules.IsCoherent M] [IsInvertible X.presheaf X.ringCatSheaf.property N] :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf, Presheaf.isSheaf_of_isSheaf_comp _
-        (X.presheaf) (forget₂ CommRingCat RingCat) (X.ringCatSheaf.2)⟩).obj (M)).obj
+        (X.presheaf) (forget₂ CommRingCat RingCat) (X.ringCatSheaf.property)⟩).obj (M)).obj
         (N))).IsCoherent := by
-  have hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 N :=
+  have hN : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N :=
     (Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry _ _ N).2 ‹_›
   have : Stacks.SheafOfModules.Invertible.IsLocallyTrivial N :=
     Stacks.SheafOfModules.Invertible.isLocallyTrivial_of_isInvertible (X := X.toRingedSpace) N
@@ -554,7 +555,7 @@ open CategoryTheory
 
 /-- Every twist of a coherent sheaf of modules by invertible sheaves of modules is coherent. -/
 theorem twistedSheaf_isCoherent {X : Scheme.{u}} {r : ℕ} (F : X.Modules) (L : Fin r → X.Modules)
-    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 (L i)]
+    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
     [_root_.SheafOfModules.IsCoherent F] (n : Fin r → ℤ) :
     (twistedSheaf F L n).IsCoherent :=
   twistedSheaf_isCoherent_of_tensorSheaf_isCoherent F L n fun M N _ _ =>

@@ -1005,21 +1005,22 @@ theorem hasTwistedCompactAnnihilation [F.IsQuasicoherent] (s : L.sections) :
   choose VV hVV ee hmemV hresV using fun (x : X) (hx : x ∈ W) =>
     exists_pow_twistSectionByPower_restrict_eq X L F s n W a b hab x hx
   obtain ⟨σ, hσ⟩ := hW.elim_finite_subcover
-    (fun i : {y : X // y ∈ W} => (VV i.1 i.2 : Set X))
-    (fun i => (VV i.1 i.2).isOpen)
+    (fun i : {y : X // y ∈ W} => (VV i.val i.property : Set X))
+    (fun i => (VV i.val i.property).isOpen)
     (fun z hz => Set.mem_iUnion.2 ⟨⟨z, hz⟩, hmemV z hz⟩)
-  obtain ⟨k, hk⟩ := Finite.exists_le fun i : {i : {y : X // y ∈ W} // i ∈ σ} => ee i.1.1 i.1.2
+  obtain ⟨k, hk⟩ :=
+    Finite.exists_le fun i : {i : {y : X // y ∈ W} // i ∈ σ} => ee i.val.val i.val.property
   refine ⟨k, fun N hN => ?_⟩
   refine sections_eq_of_open_cover X ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(sectionSiteRing
       X), Presheaf.isSheaf_of_isSheaf_comp _ ((sectionSiteRing X)) (forget₂ CommRingCat RingCat)
       ((sectionSiteSheaf X))⟩).obj (F)).obj ((TensorPower.tensorPower (sectionSiteRing X)
       (sectionSiteSheaf X)
       L ((n + N : ℕ) : ℤ))))) W
-    (fun i : {i : {y : X // y ∈ W} // i ∈ σ} => VV i.1.1 i.1.2)
-    (fun i => hVV i.1.1 i.1.2) (fun z hz => ?_) _ _ (fun i => ?_)
-  · obtain ⟨i, hiσ, hzi⟩ : ∃ i ∈ σ, z ∈ VV i.1 i.2 := by simpa using hσ hz
+    (fun i : {i : {y : X // y ∈ W} // i ∈ σ} => VV i.val.val i.val.property)
+    (fun i => hVV i.val.val i.val.property) (fun z hz => ?_) _ _ (fun i => ?_)
+  · obtain ⟨i, hiσ, hzi⟩ : ∃ i ∈ σ, z ∈ VV i.val i.property := by simpa using hσ hz
     exact ⟨⟨i, hiσ⟩, hzi⟩
-  · exact hresV i.1.1 i.1.2 N ((hk i).trans hN)
+  · exact hresV i.val.val i.val.property N ((hk i).trans hN)
 
 /-- **The chart step of Tag 01PW's proof.** Let `X` be a scheme, `L` an invertible `𝒪_X`-module,
 `s` a global section of `L` and `ℱ` a quasi-coherent `𝒪_X`-module. Every point has an affine
@@ -1270,44 +1271,46 @@ private theorem exists_fraction_of_section_of_locally [CompactSpace X] [QuasiSep
   obtain ⟨σ, hσ⟩ := (CompactSpace.isCompact_univ (X := X)).elim_finite_subcover
     (fun y : X => (V y : Set X)) (fun y => (V y).isOpen)
     (fun z _ => Set.mem_iUnion.2 ⟨z, hmemV z⟩)
-  have hcover : ∀ x : X, ∃ y : {y : X // y ∈ σ}, x ∈ V y.1 := by
+  have hcover : ∀ x : X, ∃ y : {y : X // y ∈ σ}, x ∈ V y.val := by
     intro x
     obtain ⟨y, hyσ, hxy⟩ : ∃ y ∈ σ, x ∈ V y := by simpa using hσ (Set.mem_univ x)
     exact ⟨⟨y, hyσ⟩, hxy⟩
   have hqc : ∀ y z : X, IsCompact ((V y ⊓ V z : Opens X.toRingedSpace) : Set X) := fun y z =>
     QuasiSeparatedSpace.inter_isCompact (V y : Set X) (V z : Set X)
       (V y).isOpen (hcptV y) (V z).isOpen (hcptV z)
-  obtain ⟨e, he⟩ := Finite.exists_le fun y : {y : X // y ∈ σ} => n₀ y.1
+  obtain ⟨e, he⟩ := Finite.exists_le fun y : {y : X // y ∈ σ} => n₀ y.val
   have hpair : ∀ y z : {y : X // y ∈ σ}, ∃ k : ℕ, ∀ N : ℕ, k ≤ N →
-      twistSectionByPower X L H s e N (V y.1 ⊓ V z.1)
+      twistSectionByPower X L H s e N (V y.val ⊓ V z.val)
           (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(sectionSiteRing X),
               Presheaf.isSheaf_of_isSheaf_comp _ ((sectionSiteRing X)) (forget₂ CommRingCat RingCat)
               ((sectionSiteSheaf X))⟩).obj (H)).obj ((TensorPower.tensorPower (sectionSiteRing X)
               (sectionSiteSheaf X)
-              L (e : ℤ))))).val.map (homOfLE (inf_le_left : V y.1 ⊓ V z.1 ≤ V y.1)).op
-                (aa y.1 e)) =
-        twistSectionByPower X L H s e N (V y.1 ⊓ V z.1)
+              L (e : ℤ))))).val.map (homOfLE (inf_le_left : V y.val ⊓ V z.val ≤ V y.val)).op
+                (aa y.val e)) =
+        twistSectionByPower X L H s e N (V y.val ⊓ V z.val)
           (((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(sectionSiteRing X),
               Presheaf.isSheaf_of_isSheaf_comp _ ((sectionSiteRing X)) (forget₂ CommRingCat RingCat)
               ((sectionSiteSheaf X))⟩).obj (H)).obj ((TensorPower.tensorPower (sectionSiteRing X)
               (sectionSiteSheaf X)
-              L (e : ℤ))))).val.map (homOfLE (inf_le_right : V y.1 ⊓ V z.1 ≤ V z.1)).op
-                (aa z.1 e)) := by
+              L (e : ℤ))))).val.map (homOfLE (inf_le_right : V y.val ⊓ V z.val ≤ V z.val)).op
+                (aa z.val e)) := by
     intro y z
-    refine hann (V y.1 ⊓ V z.1) (hqc y.1 z.1) e _ _ ?_
-    rw [res_tensorSectionAtOpen_inf X L H s e (inf_le_left : V y.1 ⊓ V z.1 ≤ V y.1) t
-        (aa y.1 e) (hresV y.1 e (he y)),
-      res_tensorSectionAtOpen_inf X L H s e (inf_le_right : V y.1 ⊓ V z.1 ≤ V z.1) t
-        (aa z.1 e) (hresV z.1 e (he z))]
+    refine hann (V y.val ⊓ V z.val) (hqc y.val z.val) e _ _ ?_
+    rw [res_tensorSectionAtOpen_inf X L H s e (inf_le_left : V y.val ⊓ V z.val ≤ V y.val) t
+        (aa y.val e) (hresV y.val e (he y)),
+      res_tensorSectionAtOpen_inf X L H s e (inf_le_right : V y.val ⊓ V z.val ≤ V z.val) t
+        (aa z.val e) (hresV z.val e (he z))]
   choose kf hkf using hpair
   obtain ⟨e', he'⟩ := Finite.exists_le fun p : {y : X // y ∈ σ} × {y : X // y ∈ σ} => kf p.1 p.2
-  have hcompat := isCompatible_of_map_eq X _ (fun y : {y : X // y ∈ σ} => V y.1)
-    (fun y => twistSectionByPower X L H s e e' (V y.1) (aa y.1 e)) (fun y z => by
-      rw [twistSectionByPower_res X L H s e e' (inf_le_left : V y.1 ⊓ V z.1 ≤ V y.1) (aa y.1 e),
-        twistSectionByPower_res X L H s e e' (inf_le_right : V y.1 ⊓ V z.1 ≤ V z.1) (aa z.1 e)]
+  have hcompat := isCompatible_of_map_eq X _ (fun y : {y : X // y ∈ σ} => V y.val)
+    (fun y => twistSectionByPower X L H s e e' (V y.val) (aa y.val e)) (fun y z => by
+      rw [twistSectionByPower_res X L H s e e' (inf_le_left : V y.val ⊓ V z.val ≤ V y.val)
+          (aa y.val e),
+        twistSectionByPower_res X L H s e e' (inf_le_right : V y.val ⊓ V z.val ≤ V z.val)
+          (aa z.val e)]
       exact hkf y z e' (he' (y, z)))
   obtain ⟨b, hb⟩ := exists_global_section_of_compatible_cover X _
-    (fun y : {y : X // y ∈ σ} => V y.1) hcover _ hcompat
+    (fun y : {y : X // y ∈ σ} => V y.val) hcover _ hcompat
   refine ⟨e + e', b, ?_⟩
   refine sections_eq_of_open_cover X
     ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(sectionSiteRing X),
@@ -1316,12 +1319,12 @@ private theorem exists_fraction_of_section_of_locally [CompactSpace X] [QuasiSep
         (sectionSiteSheaf X) L
         ((e + e' : ℕ) : ℤ)))))
     (nonvanishingOpen L s)
-    (fun y : {y : X // y ∈ σ} => V y.1 ⊓ nonvanishingOpen L s)
+    (fun y : {y : X // y ∈ σ} => V y.val ⊓ nonvanishingOpen L s)
     (fun _ => inf_le_right) (fun x hx => by
       obtain ⟨y, hy⟩ := hcover x
       exact ⟨y, hy, hx⟩) _ _ (fun y => ?_)
-  exact map_inf_map_terminal_eq_tensorSectionAtOpen X L H s e e' t (V y.1) (aa y.1 e)
-    (hresV y.1 e (he y)) b (hb y)
+  exact map_inf_map_terminal_eq_tensorSectionAtOpen X L H s e e' t (V y.val) (aa y.val e)
+    (hresV y.val e (he y)) b (hb y)
 
 /-- **A twisted global section of degree `N` over `sᴺ` is a degree-zero fraction.** -/
 private theorem mk_mem_sectionAtNonvanishingOpen (s : L.sections) (N : ℕ)

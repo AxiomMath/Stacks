@@ -107,7 +107,6 @@ open HomologicalComplex ComplexShape
 
 variable {C : Type u} [Category.{v} C] [HasZeroMorphisms C] [HasZeroObject C]
 
-attribute [local instance] mono_ιStupidTrunc
 
 /-- **The comparison of two stupid truncations is an isomorphism when the degrees between the two
 indices carry nothing.** The map `σ^{≥b}K ⟶ σ^{≥a}K` of

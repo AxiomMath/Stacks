@@ -39,11 +39,14 @@ variable {O O₀ : Sheaf J CommRingCat.{u}}
 /-! ### Extension of scalars preserves flatness and bounds -/
 
 /-- **Stacks 05V4 at the spelling of the lift statements**: extension of scalars takes a flat
-sheaf of modules to a flat sheaf of modules. -/
+sheaf of modules to a flat sheaf of modules. This is `Stacks.FlatChangeOfRings.isFlat_extendScalars`
+read through the comparison `Deformation.ComplexLift.extensionOfScalarsIsoChangeOfRings` of the
+two sheafifications. -/
 theorem flatObjects_extensionOfScalars (f : O ⟶ O₀)
     {N : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf O)} (hN : flatObjects O N) :
     flatObjects O₀ ((extensionOfScalars f).obj N) :=
-  Stacks.FlatChangeOfRings.isFlat_extendScalars f N hN
+  flatObjects_of_iso ((extensionOfScalarsIsoChangeOfRings f).app N).symm
+    (Stacks.FlatChangeOfRings.isFlat_extendScalars f N hN)
 
 /-- A functor preserving zero morphisms takes a zero object to a zero object. -/
 private theorem isZero_obj_of_isZero {A B : Type*} [Category A] [Category B]

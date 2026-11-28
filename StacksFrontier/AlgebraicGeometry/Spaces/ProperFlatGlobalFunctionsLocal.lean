@@ -40,16 +40,15 @@ scheme, and `C` the Čech complex of its structure sheaf for `U`
 * [Stacks Project, Tag 0E6B](https://stacks.math.columbia.edu/tag/0E6B)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_structureSheaf
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasBinaryProducts
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Simplicial ComplexShape
 open Stacks.Cohomology.SiteModules
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 universe u
 
@@ -215,7 +214,7 @@ theorem equalizerTensorExact_iff_bijective_algebraMap_lTensorEqualizer :
     refine ⟨fun a b hab => hinj ?_, fun s => ?_⟩
     · rw [← coe_algebraMap_lTensorEqualizer (p₁ := p₁) (p₂ := p₂) a,
         ← coe_algebraMap_lTensorEqualizer (p₁ := p₁) (p₂ := p₂) b, hab]
-    · obtain ⟨a, ha⟩ := hex s ((hmem s).2 s.2)
+    · obtain ⟨a, ha⟩ := hex s ((hmem s).2 s.property)
       exact ⟨a, Subtype.ext ((coe_algebraMap_lTensorEqualizer a).trans ha)⟩
   · rintro ⟨hinj, hsurj⟩
     refine ⟨fun a b hab => hinj (Subtype.ext ?_), fun x hx => ?_⟩

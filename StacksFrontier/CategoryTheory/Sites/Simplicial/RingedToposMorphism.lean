@@ -99,7 +99,7 @@ along the total morphism is the degreewise direct image of the inverse image to 
 
 The homomorphism of structure sheaves of a `RingedMorphism` is stored at the level of sheaves of
 *rings*, which is the level at which Stacks 0DGZ states it, while a ringed topos in this
-development — `AlgebraicGeometry.RingedTopos`, after Stacks 01D3 part (1) — carries a sheaf of
+development — `AlgebraicGeometry.RingedSite`, after Stacks 01D3 part (1) — carries a sheaf of
 *commutative* rings. So the statements below quantify over a `RingedMorphism` whose two sheaves
 of rings are the underlying sheaves of rings of given sheaves of commutative rings, which is
 exactly the generality in which "morphism of ringed topoi" exists here; the passage from the one
@@ -282,7 +282,7 @@ end CategoryTheory
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X : RingedTopos.{u, u, u}} {Y : RingedTopos.{u, u, u}} {Z : RingedTopos.{u, u, u}}
+variable {X : RingedSite.{u, u, u}} {Y : RingedSite.{u, u, u}} {Z : RingedSite.{u, u, u}}
 
 /-- The inverse-image form of the structure map of a composite of morphisms of ringed topoi is
 the inverse image along the inner morphism of the structure map of the outer one, followed by the
@@ -612,7 +612,7 @@ the square of underlying direct images; so it is invertible as soon as that mate
 
 section SquareMate
 
-variable {A B A' B' : RingedTopos.{u, u, u}}
+variable {A B A' B' : RingedSite.{u, u, u}}
   [A.J.HasSheafCompose (forget RingCat.{u})] [B.J.HasSheafCompose (forget RingCat.{u})]
   [A'.J.HasSheafCompose (forget RingCat.{u})] [B'.J.HasSheafCompose (forget RingCat.{u})]
   [A.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

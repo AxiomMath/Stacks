@@ -67,10 +67,8 @@ universe u
 instance search, which works at `reducible` transparency, sees through neither;
 `AlgebraicGeometry.Scheme.unitModule` is a third such chain. -/
 attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
-  AlgebraicGeometry.SheafedSpace.sheaf AlgebraicGeometry.Scheme.Modules
-  AlgebraicGeometry.Scheme.Modules.Hom AlgebraicGeometry.Scheme.Modules.instCategory
-  CategoryTheory.sheafCompose TopCat.Sheaf TopCat.Presheaf.IsSheaf
-  AlgebraicGeometry.Scheme.unitModule
+  AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.Hom
+  AlgebraicGeometry.Scheme.Modules.instCategory AlgebraicGeometry.Scheme.unitModule
 
 section Abstract
 
@@ -175,8 +173,8 @@ theorem moduleChartPullbackIso_hom_app_unit {X Y : Scheme.{u}} (g : Y ≅ X) (M 
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} V.toScheme.sheaf).obj
       ((Scheme.Modules.pullback V.ι).obj M))
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} V.toScheme.sheaf).obj L)
-    (tensorLeftFunctorCompPullback V.ι.toLRSHom.toShHom V.toScheme.ringCatSheaf.2
-      Y.ringCatSheaf.2 M)
+    (tensorLeftFunctorCompPullback V.ι.toLRSHom.toShHom V.toScheme.ringCatSheaf.property
+      Y.ringCatSheaf.property M)
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} V.toScheme.sheaf).mapIso
       (X := (Scheme.Modules.pullback V.ι).obj M) (Y := L)
       (((Scheme.Modules.restrictFunctorIsoPullback V.ι).app M).symm ≪≫ hres))

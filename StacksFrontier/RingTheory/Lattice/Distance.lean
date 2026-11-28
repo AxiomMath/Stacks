@@ -1,6 +1,7 @@
 module
 
-public import Mathlib.Algebra.Module.Lattice
+public import Mathlib.Algebra.Module.Lattice.Basic
+public import Mathlib.Algebra.Module.Lattice.Full
 public import Mathlib.RingTheory.KrullDimension.Basic
 import Mathlib.RingTheory.KrullDimension.Field
 public import Mathlib.RingTheory.Length
@@ -13,7 +14,7 @@ import StacksCore.Tactic.EgaSgaAttribute
 
 Let `R` be a Noetherian domain with fraction field `K` and let `V` be a `K`-vector space. A
 *lattice* in `V` is a finite `R`-submodule `M ⊆ V` with `V = K ⊗_R M`; this is
-`Submodule.IsBaseChangeLattice`, equivalent to Mathlib's `Submodule.IsLattice K M` (finitely
+`Submodule.IsBaseChangeLattice`, equivalent to Mathlib's `Submodule.IsFullLattice K M` (finitely
 generated over `R` and spanning `V` over `K`). When `R` has Krull dimension one, the quotient
 of one lattice by a smaller one has finite length, and length measures how far apart two lattices
 lie.
@@ -43,8 +44,8 @@ antisymmetric, and `d(M, M') = length_R(M/M')` when `M' ⊆ M`.
 ## Main results
 
 * `span_eq_top_of_isBaseChange`: if `K ⊗_R M → V` is an isomorphism then `M` spans `V` over `K`.
-* `Submodule.isBaseChangeLattice_iff_isLattice`: over the fraction field, the source's notion of
-  lattice is Mathlib's `Submodule.IsLattice`.
+* `Submodule.isBaseChangeLattice_iff_isFullLattice`: over the fraction field, the source's notion
+  of lattice is Mathlib's `Submodule.IsFullLattice`.
 * `Submodule.span_eq_top_iff_exists_basis`: `M` spans `V` over `K` iff it contains a `K`-basis.
 * `Module.length_quotient_map_of_injective`: length is additive along an injective linear map.
 * `Module.length_quotSMulTop_mul`: `length_R(M ⧸ abM) = length_R(M ⧸ aM) + length_R(M ⧸ bM)` for
@@ -53,8 +54,8 @@ antisymmetric, and `d(M, M') = length_R(M/M')` when `M' ⊆ M`.
   ring of dimension at most one, `length_R(R/(ab)) = length_R(R/(a)) + length_R(R/(b))`, and these
   lengths are finite.
 * `Module.length_quotient_submoduleOf_eq_add`: additivity of length along a chain of submodules.
-* `Submodule.isLattice_tfae_of_le_and_iff_of_ge_and_inf_sup`: the two recognition criteria and
-  closure of the lattices under `⊓` and `⊔`.
+* `Submodule.isFullLattice_tfae_of_le_and_iff_of_ge_and_inf_sup`: the two recognition criteria
+  and closure of the lattices under `⊓` and `⊔`.
 * `Submodule.lengthDist_of_le`: `d(M, M') = length_R(M/M')` for `M' ≤ M`.
 * `Submodule.lengthDist_eq_sub`: the distance measured through a common sublattice.
 * `Submodule.lengthDist_eq_sub_of_le` and `Submodule.lengthDist_eq_sub_sup`: the distance
@@ -95,8 +96,8 @@ variable {R : Type*} [CommRing R] (K : Type*) [Field K] [Algebra R K]
 `V = K ⊗_R M`, that is, the canonical map `K ⊗_R M → V` induced by the inclusion `M ↪ V` is an
 isomorphism. -/
 @[stacks 02ME "The source's definition: `M` is a finite `R`-submodule of `V` and the canonical map
-`K ⊗_R M → V` is an isomorphism. `Submodule.isBaseChangeLattice_iff_isLattice` identifies it with
-Mathlib's `Submodule.IsLattice K M` (finite generation and `span_K M = ⊤`), and
+`K ⊗_R M → V` is an isomorphism. `Submodule.isBaseChangeLattice_iff_isFullLattice` identifies it
+with Mathlib's `Submodule.IsFullLattice K M` (finite generation and `span_K M = ⊤`), and
 `Submodule.span_eq_top_iff_exists_basis` is the remark that the condition means `M` contains a
 `K`-basis of `V`; that a lattice over a discrete valuation ring is free is Mathlib's
 `Submodule.IsLattice.free`. The notion is stated for any ring `R` and `K`-vector space `V`, the
@@ -118,7 +119,7 @@ lemma Submodule.isLocalizedModule_subtype_iff_span_eq_top [IsFractionRing R K]
       rw [Submonoid.smul_def, ← algebraMap_smul K (s : R) y, smul_smul, IsLocalization.mk'_spec,
         map_one, one_smul]
     rw [← hy, hs]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span x.2)
+    exact Submodule.smul_mem _ _ (Submodule.subset_span x.property)
   · intro h
     refine ⟨fun s ↦ ?_, fun y ↦ ?_, fun {x₁ x₂} hx ↦ ⟨1, by rw [M.injective_subtype hx]⟩⟩
     · obtain ⟨u, hu⟩ := IsLocalization.map_units K s
@@ -162,16 +163,18 @@ lemma Submodule.isBaseChange_subtype_iff_span_eq_top [IsFractionRing R K] (M : S
     Submodule.isLocalizedModule_subtype_iff_span_eq_top K]
 
 /-- When `K` is the fraction field of `R`, a finite `R`-submodule `M ⊆ V` with `V = K ⊗_R M` is
-exactly a lattice in Mathlib's sense: finitely generated and spanning `V` over `K`. -/
+exactly a full lattice in Mathlib's sense: finitely generated and spanning `V` over `K`. -/
 @[stacks 02ME "The source's definition `Submodule.IsBaseChangeLattice` (`M` finite over `R` and
-`K ⊗_R M → V` an isomorphism) is equivalent to Mathlib's `Submodule.IsLattice K M` (`M` finite over
-`R` and `span_K M = ⊤`). Proved for any ring `R` with fraction field `K` and any `K`-vector space
-`V`; the source's further hypotheses (`R` Noetherian local of dimension one, `V` finite
-dimensional) are not needed."]
-theorem Submodule.isBaseChangeLattice_iff_isLattice [IsFractionRing R K] (M : Submodule R V) :
-    M.IsBaseChangeLattice K ↔ Submodule.IsLattice K M := by
+`K ⊗_R M → V` an isomorphism) is equivalent to Mathlib's `Submodule.IsFullLattice K M` (`M`
+finite over `R` and `span_K M = ⊤`; over the fraction field the linear independence condition of
+`Submodule.IsLattice` is automatic). Proved for any ring `R` with fraction field `K` and any
+`K`-vector space `V`; the source's further hypotheses (`R` Noetherian local of dimension one, `V`
+finite dimensional) are not needed."]
+theorem Submodule.isBaseChangeLattice_iff_isFullLattice [IsFractionRing R K] (M : Submodule R V) :
+    M.IsBaseChangeLattice K ↔ Submodule.IsFullLattice K M := by
   rw [Submodule.IsBaseChangeLattice, Submodule.isBaseChange_subtype_iff_span_eq_top K]
-  exact ⟨fun ⟨h₁, h₂⟩ ↦ ⟨h₁, h₂⟩, fun h ↦ ⟨h.fg, h.span_eq_top⟩⟩
+  exact ⟨fun ⟨h₁, h₂⟩ ↦ { toIsLattice := Submodule.IsLattice.of_fg K h₁, span_eq_top := h₂ },
+    fun h ↦ ⟨Submodule.IsLattice.fg K M, h.span_eq_top⟩⟩
 
 omit [Algebra R K] [IsScalarTower R K V] in
 /-- The remark following the definition of a lattice: `M` spans `V` over `K` exactly when `M`
@@ -225,7 +228,7 @@ identity in `ℕ∞`. -/
 @[stacks 02MF "(4). Stated for arbitrary submodules `N ≤ S ≤ A` of a module over a ring, and as an
 identity in `ℕ∞`, so that no finiteness and none of the source's hypotheses — locality, dimension
 one, lattices, finite dimensionality of `V` — are needed. Parts (1)-(3) are
-`Submodule.isLattice_tfae_of_le_and_iff_of_ge_and_inf_sup` and part (5) is
+`Submodule.isFullLattice_tfae_of_le_and_iff_of_ge_and_inf_sup` and part (5) is
 `Submodule.lengthDist_eq_sub_of_le_inf_of_sup_le`."]
 theorem Module.length_quotient_submoduleOf_eq_add {N S A : Submodule R V} (hNS : N ≤ S)
     (hSA : S ≤ A) :
@@ -396,18 +399,6 @@ private theorem span_eq_top_of_forall_smul_mem {M M' : Submodule R V} {f : R} (h
   obtain ⟨r, hr₀, hrx⟩ := hM x
   exact ⟨f * r, mul_ne_zero hf hr₀, by rw [mul_smul]; exact hfM _ hrx⟩
 
-/-- The intersection of two spanning submodules spans. -/
-private theorem span_inf_eq_top {M M' : Submodule R V}
-    (hM : Submodule.span K (M : Set V) = ⊤) (hM' : Submodule.span K (M' : Set V) = ⊤) :
-    Submodule.span K ((M ⊓ M' : Submodule R V) : Set V) = ⊤ := by
-  rw [span_eq_top_iff_forall_exists_ne_zero_smul_mem] at hM hM' ⊢
-  intro x
-  obtain ⟨r, hr₀, hrx⟩ := hM x
-  obtain ⟨r', hr'₀, hr'x⟩ := hM' x
-  refine ⟨r * r', mul_ne_zero hr₀ hr'₀, Submodule.mem_inf.mpr ⟨?_, ?_⟩⟩
-  · rw [mul_comm, mul_smul]; exact M.smul_mem _ hrx
-  · rw [mul_smul]; exact M'.smul_mem _ hr'x
-
 end Denominators
 
 section Quotient
@@ -420,7 +411,7 @@ private theorem isTorsionBy_quotient_submoduleOf_iff (M M' : Submodule R V) (f :
   rw [Module.isTorsionBy_quotient_iff]
   refine ⟨fun h x hx => ?_, fun h x => ?_⟩
   · simpa [Submodule.submoduleOf] using h ⟨x, hx⟩
-  · simpa [Submodule.submoduleOf] using h (x : V) x.2
+  · simpa [Submodule.submoduleOf] using h (x : V) x.property
 
 /-- For `M` a finitely generated submodule over a Noetherian domain of Krull dimension one, the
 relative quotient `M/(M ∩ M')` has finite length exactly when a single nonzero element of `R`
@@ -459,11 +450,12 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] {K : Type*} 
 
 /-- For lattices `M`, `M'` over a Noetherian domain of Krull dimension one which is not a field,
 `length_R(M/(M ∩ M')) < ∞`. -/
-theorem Module.length_quotient_submoduleOf_ne_top_of_isLattice [Ring.KrullDimLE 1 R]
-    (hR : ¬ IsField R) {M M' : Submodule R V} [Submodule.IsLattice K M]
-    [Submodule.IsLattice K M'] : Module.length R (↥M ⧸ M'.submoduleOf M) ≠ ⊤ :=
-  (length_quotient_submoduleOf_ne_top_iff hR ‹Submodule.IsLattice K M›.fg).mpr
-    (exists_ne_zero_smul_le ‹Submodule.IsLattice K M'›.span_eq_top ‹Submodule.IsLattice K M›.fg)
+theorem Module.length_quotient_submoduleOf_ne_top_of_isFullLattice [Ring.KrullDimLE 1 R]
+    (hR : ¬ IsField R) {M M' : Submodule R V} [Submodule.IsFullLattice K M]
+    [Submodule.IsFullLattice K M'] : Module.length R (↥M ⧸ M'.submoduleOf M) ≠ ⊤ :=
+  (length_quotient_submoduleOf_ne_top_iff hR (Submodule.IsLattice.fg K M)).mpr
+    (exists_ne_zero_smul_le ‹Submodule.IsFullLattice K M'›.span_eq_top
+      (Submodule.IsLattice.fg K M))
 
 /-- Let `R` be a Noetherian domain with fraction field `K` and let `V` be a `K`-vector space. If
 `R` has Krull dimension `1` then: (1) for `M` a lattice and `M ≤ M'`, the conditions "`M'` is a
@@ -473,50 +465,40 @@ hypothesis on the dimension: (3) if `M` and `M'` are lattices then so are `M ⊓
 @[stacks 02MF "Parts (1)-(3). Locality is dropped, being used by no part, and finite
 dimensionality of `V` follows from the existence of a lattice. Dimension one is an antecedent of
 parts (1) and (2), over which it is sharp — it is not weakened to `Ring.KrullDimLE 1 R`, which
-breaks (2) — and part (3) holds over any Noetherian domain, strengthening Mathlib's
-`Submodule.IsLattice.inf`. Parts (4) and (5) hold for arbitrary submodules of a module over a
-ring, with none of these hypotheses; part (5) needs the lattices of its statement, whose
-quotients have finite length by (1)-(2). They are `Module.length_quotient_submoduleOf_eq_add` and
+breaks (2) — and part (3) holds over any Noetherian domain: it is Mathlib's
+`Submodule.IsFullLattice.inf` and `Submodule.IsFullLattice.sup`. Parts (4) and (5) hold for
+arbitrary submodules of a module over a ring, with none of these hypotheses; part (5) needs the
+lattices of its statement, whose quotients have finite length by (1)-(2). They are
+`Module.length_quotient_submoduleOf_eq_add` and
 `Submodule.lengthDist_eq_sub_of_le_inf_of_sup_le`."]
-theorem Submodule.isLattice_tfae_of_le_and_iff_of_ge_and_inf_sup {R : Type*} [CommRing R]
+theorem Submodule.isFullLattice_tfae_of_le_and_iff_of_ge_and_inf_sup {R : Type*} [CommRing R]
     [IsDomain R] [IsNoetherianRing R] {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
     {V : Type*} [AddCommGroup V] [Module K V] [Module R V] [IsScalarTower R K V] :
     (ringKrullDim R = 1 →
-      (∀ M M' : Submodule R V, Submodule.IsLattice K M → M ≤ M' →
-          [Submodule.IsLattice K M', Module.length R (↥M' ⧸ M.submoduleOf M') ≠ ⊤,
+      (∀ M M' : Submodule R V, Submodule.IsFullLattice K M → M ≤ M' →
+          [Submodule.IsFullLattice K M', Module.length R (↥M' ⧸ M.submoduleOf M') ≠ ⊤,
             M'.FG].TFAE) ∧
-      (∀ M M' : Submodule R V, Submodule.IsLattice K M → M' ≤ M →
-          (Submodule.IsLattice K M' ↔ Module.length R (↥M ⧸ M'.submoduleOf M) ≠ ⊤))) ∧
-    (∀ M M' : Submodule R V, Submodule.IsLattice K M → Submodule.IsLattice K M' →
-        Submodule.IsLattice K (M ⊓ M') ∧ Submodule.IsLattice K (M ⊔ M')) := by
-  refine ⟨fun hdim => ?_, fun M M' hM hM' => ?_⟩
-  · have : Ring.KrullDimLE 1 R := Ring.krullDimLE_iff.mpr (by simp [hdim])
-    have hR : ¬ IsField R := fun hR => by
-      rw [ringKrullDim_eq_zero_of_isField hR] at hdim; exact zero_ne_one hdim
-    refine ⟨fun M M' hM hle => ?_, fun M M' hM hle => ?_⟩
-    · have : Submodule.IsLattice K M := hM
-      tfae_have 1 → 2 := fun h => by
-        have : Submodule.IsLattice K M' := h
-        exact Module.length_quotient_submoduleOf_ne_top_of_isLattice hR
-      tfae_have 2 → 3 := fg_of_le_of_length_quotient_ne_top hM.fg hle
-      tfae_have 3 → 1 := fun h => Submodule.IsLattice.of_le_of_isLattice_of_fg K hle h
-      tfae_finish
-    · have : Submodule.IsLattice K M := hM
-      refine ⟨fun h => ?_, fun hlen => ?_⟩
-      · have : Submodule.IsLattice K M' := h
-        exact Module.length_quotient_submoduleOf_ne_top_of_isLattice hR
-      · obtain ⟨f, hf₀, hf⟩ := (length_quotient_submoduleOf_ne_top_iff hR hM.fg).mp hlen
-        exact ⟨hM.fg.of_le hle, span_eq_top_of_forall_smul_mem hf₀ hf hM.span_eq_top⟩
-  · have : Submodule.IsLattice K M := hM
-    have : Submodule.IsLattice K M' := hM'
-    exact ⟨⟨hM.fg.of_le inf_le_left, span_inf_eq_top hM.span_eq_top hM'.span_eq_top⟩,
-      Submodule.IsLattice.sup K M M'⟩
-
-/-- Over a Noetherian domain, the intersection of two lattices is a lattice. -/
-instance Submodule.IsLattice.inf_of_isNoetherianRing (M M' : Submodule R V)
-    [Submodule.IsLattice K M] [Submodule.IsLattice K M'] : Submodule.IsLattice K (M ⊓ M') :=
-  ((Submodule.isLattice_tfae_of_le_and_iff_of_ge_and_inf_sup (K := K)).2 M M' inferInstance
-    inferInstance).1
+      (∀ M M' : Submodule R V, Submodule.IsFullLattice K M → M' ≤ M →
+          (Submodule.IsFullLattice K M' ↔ Module.length R (↥M ⧸ M'.submoduleOf M) ≠ ⊤))) ∧
+    (∀ M M' : Submodule R V, Submodule.IsFullLattice K M → Submodule.IsFullLattice K M' →
+        Submodule.IsFullLattice K (M ⊓ M') ∧ Submodule.IsFullLattice K (M ⊔ M')) := by
+  refine ⟨fun hdim => ?_, fun M M' hM hM' => ⟨inferInstance, inferInstance⟩⟩
+  have : Ring.KrullDimLE 1 R := Ring.krullDimLE_iff.mpr (by simp [hdim])
+  have hR : ¬ IsField R := fun hR => by
+    rw [ringKrullDim_eq_zero_of_isField hR] at hdim; exact zero_ne_one hdim
+  refine ⟨fun M M' hM hle => ?_, fun M M' hM hle => ?_⟩
+  · tfae_have 1 → 2 := fun _ =>
+      Module.length_quotient_submoduleOf_ne_top_of_isFullLattice (K := K) hR
+    tfae_have 2 → 3 := fg_of_le_of_length_quotient_ne_top (Submodule.IsLattice.fg K M) hle
+    tfae_have 3 → 1 := fun h => Submodule.IsFullLattice.of_le_of_fg K hle h
+    tfae_finish
+  · refine ⟨fun _ => Module.length_quotient_submoduleOf_ne_top_of_isFullLattice (K := K) hR,
+      fun hlen => ?_⟩
+    obtain ⟨f, hf₀, hf⟩ :=
+      (length_quotient_submoduleOf_ne_top_iff hR (Submodule.IsLattice.fg K M)).mp hlen
+    exact
+      { toIsLattice := Submodule.IsLattice.of_fg K ((Submodule.IsLattice.fg K M).of_le hle)
+        span_eq_top := span_eq_top_of_forall_smul_mem hf₀ hf hM.span_eq_top }
 
 end Lattice
 
@@ -567,14 +549,14 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] [Ring.KrullD
 /-- For a chain of lattices `N ≤ S ≤ A`, `length_R(A/N) = length_R(S/N) + length_R(A/S)` as an
 identity of natural numbers. -/
 private theorem toNat_length_quotient_submoduleOf_eq_add (hR : ¬ IsField R) {N S A : Submodule R V}
-    [Submodule.IsLattice K N] [Submodule.IsLattice K S] [Submodule.IsLattice K A] (hNS : N ≤ S)
-    (hSA : S ≤ A) :
+    [Submodule.IsFullLattice K N] [Submodule.IsFullLattice K S] [Submodule.IsFullLattice K A]
+    (hNS : N ≤ S) (hSA : S ≤ A) :
     (Module.length R (↥A ⧸ N.submoduleOf A)).toNat
       = (Module.length R (↥S ⧸ N.submoduleOf S)).toNat
         + (Module.length R (↥A ⧸ S.submoduleOf A)).toNat := by
   rw [Module.length_quotient_submoduleOf_eq_add hNS hSA,
-    ENat.toNat_add (Module.length_quotient_submoduleOf_ne_top_of_isLattice (K := K) hR)
-      (Module.length_quotient_submoduleOf_ne_top_of_isLattice (K := K) hR)]
+    ENat.toNat_add (Module.length_quotient_submoduleOf_ne_top_of_isFullLattice (K := K) hR)
+      (Module.length_quotient_submoduleOf_ne_top_of_isFullLattice (K := K) hR)]
 
 /-- For lattices `M`, `M'` and a lattice `N` below both,
 `d(M, M') = length_R(M/N) - length_R(M'/N)`. -/
@@ -585,8 +567,8 @@ length_R(M/N) - length_R(M'/N)`, with `d(M, M')` the left side. The whole chain 
 spelled as the pair `Ring.KrullDimLE 1 R` and `¬ IsField R`, which over a Noetherian domain is
 `ringKrullDim R = 1`."]
 theorem Submodule.lengthDist_eq_sub (hR : ¬ IsField R) {M M' N : Submodule R V}
-    [Submodule.IsLattice K M] [Submodule.IsLattice K M'] [Submodule.IsLattice K N] (hNM : N ≤ M)
-    (hNM' : N ≤ M') :
+    [Submodule.IsFullLattice K M] [Submodule.IsFullLattice K M'] [Submodule.IsFullLattice K N]
+    (hNM : N ≤ M) (hNM' : N ≤ M') :
     M.lengthDist M' = ((Module.length R (↥M ⧸ N.submoduleOf M)).toNat : ℤ)
       - ((Module.length R (↥M' ⧸ N.submoduleOf M')).toNat : ℤ) := by
   rw [Submodule.lengthDist,
@@ -598,8 +580,8 @@ theorem Submodule.lengthDist_eq_sub (hR : ¬ IsField R) {M M' N : Submodule R V}
 /-- For lattices `M`, `M'` and a lattice `N'` above both,
 `d(M, M') = length_R(N'/M') - length_R(N'/M)`. -/
 theorem Submodule.lengthDist_eq_sub_of_le (hR : ¬ IsField R) {M M' N' : Submodule R V}
-    [Submodule.IsLattice K M] [Submodule.IsLattice K M'] [Submodule.IsLattice K N'] (hMN' : M ≤ N')
-    (hM'N' : M' ≤ N') :
+    [Submodule.IsFullLattice K M] [Submodule.IsFullLattice K M'] [Submodule.IsFullLattice K N']
+    (hMN' : M ≤ N') (hM'N' : M' ≤ N') :
     M.lengthDist M' = ((Module.length R (↥N' ⧸ M'.submoduleOf N')).toNat : ℤ)
       - ((Module.length R (↥N' ⧸ M.submoduleOf N')).toNat : ℤ) := by
   have h := (toNat_length_quotient_submoduleOf_eq_add (K := K) hR (inf_le_left (b := M')) hMN').symm
@@ -609,11 +591,10 @@ theorem Submodule.lengthDist_eq_sub_of_le (hR : ¬ IsField R) {M M' N' : Submodu
 
 /-- For lattices `M`, `M'`, `d(M, M') = length_R((M + M')/M') - length_R((M + M')/M)`. -/
 theorem Submodule.lengthDist_eq_sub_sup (hR : ¬ IsField R) (M M' : Submodule R V)
-    [Submodule.IsLattice K M] [Submodule.IsLattice K M'] :
+    [Submodule.IsFullLattice K M] [Submodule.IsFullLattice K M'] :
     M.lengthDist M' = ((Module.length R (↥(M ⊔ M') ⧸ M'.submoduleOf (M ⊔ M'))).toNat : ℤ)
-      - ((Module.length R (↥(M ⊔ M') ⧸ M.submoduleOf (M ⊔ M'))).toNat : ℤ) := by
-  have : Submodule.IsLattice K (M ⊔ M') := Submodule.IsLattice.sup K M M'
-  exact Submodule.lengthDist_eq_sub_of_le (K := K) hR le_sup_left le_sup_right
+      - ((Module.length R (↥(M ⊔ M') ⧸ M.submoduleOf (M ⊔ M'))).toNat : ℤ) :=
+  Submodule.lengthDist_eq_sub_of_le (K := K) hR le_sup_left le_sup_right
 
 /-- Let `R` be a Noetherian domain of Krull dimension one with fraction field `K`, and let `M`,
 `M'`, `N`, `N'` be lattices in a `K`-vector space with `N ⊆ M ∩ M'` and `M + M' ⊆ N'`. Then
@@ -625,8 +606,9 @@ Locality is dropped and dimension one is spelled as the pair `Ring.KrullDimLE 1 
 `V` follows from the existence of a lattice. Each length is truncated from `ℕ∞` by `ENat.toNat`,
 which is faithful here since every quotient of lattices involved has finite length by (1)-(2)."]
 theorem Submodule.lengthDist_eq_sub_of_le_inf_of_sup_le (hR : ¬ IsField R)
-    {M M' N N' : Submodule R V} [Submodule.IsLattice K M] [Submodule.IsLattice K M']
-    [Submodule.IsLattice K N] [Submodule.IsLattice K N'] (hN : N ≤ M ⊓ M') (hN' : M ⊔ M' ≤ N') :
+    {M M' N N' : Submodule R V} [Submodule.IsFullLattice K M] [Submodule.IsFullLattice K M']
+    [Submodule.IsFullLattice K N] [Submodule.IsFullLattice K N'] (hN : N ≤ M ⊓ M')
+    (hN' : M ⊔ M' ≤ N') :
     ((Module.length R (↥M ⧸ (M ⊓ M').submoduleOf M)).toNat : ℤ)
         - ((Module.length R (↥M' ⧸ (M ⊓ M').submoduleOf M')).toNat : ℤ)
       = ((Module.length R (↥M ⧸ N.submoduleOf M)).toNat : ℤ)
@@ -651,7 +633,7 @@ theorem Submodule.lengthDist_eq_sub_of_le_inf_of_sup_le (hR : ¬ IsField R)
 `Ring.KrullDimLE 1 R` and `¬ IsField R`, which over a Noetherian domain is `ringKrullDim R = 1`;
 finite dimensionality of `V` follows from the existence of a lattice."]
 theorem Submodule.lengthDist_additive (hR : ¬ IsField R) (M M' M'' : Submodule R V)
-    [Submodule.IsLattice K M] [Submodule.IsLattice K M'] [Submodule.IsLattice K M''] :
+    [Submodule.IsFullLattice K M] [Submodule.IsFullLattice K M'] [Submodule.IsFullLattice K M''] :
     M.lengthDist M'' = M.lengthDist M' + M'.lengthDist M'' := by
   have h₁ : M ⊓ M' ⊓ M'' ≤ M := inf_le_left.trans inf_le_left
   have h₂ : M ⊓ M' ⊓ M'' ≤ M' := inf_le_left.trans inf_le_right

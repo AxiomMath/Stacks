@@ -66,10 +66,7 @@ No `@[stacks]` attribute is claimed: this is a step of the proof of Stacks 0H15.
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
+attribute [-instance] Stacks.ModulesOnACategory.ChaoticComparison.sheafOfModules_hasDerivedCategory
   Stacks.ModulesOnACategory.QuasiCoherentEquivalence.rsPreservesFiniteLimits
   Stacks.ModulesOnACategory.QuasiCoherentEquivalence.rsPreservesFiniteColimits
 

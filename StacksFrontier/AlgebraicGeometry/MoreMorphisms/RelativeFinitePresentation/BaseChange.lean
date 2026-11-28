@@ -221,8 +221,8 @@ theorem isFinitelyPresentedRelative_baseChange
   obtain ⟨J, V, hVcover, hVaff, hMcharts⟩ := hM
   choose I U hUcover hUaff hUrel using hMcharts
   let J' := Σ j : J, {V' : S'.affineOpens // (V' : S'.Opens) ≤ g ⁻¹ᵁ V j}
-  let V'out : J' → S'.Opens := fun j => j.2.1.1
-  refine ⟨J', V'out, ?_, fun j => j.2.1.2, ?_⟩
+  let V'out : J' → S'.Opens := fun j => j.2.val.val
+  refine ⟨J', V'out, ?_, fun j => j.2.val.property, ?_⟩
   · apply le_antisymm le_top
     intro y _
     have hycover : g.base y ∈ ⨆ j, V j := by

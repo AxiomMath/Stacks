@@ -308,7 +308,7 @@ theorem range_morphismRestrict_base (i : Z ⟶ X) (W : X.Opens) :
     have hzW : z ∈ i ⁻¹ᵁ W := by
       change i.base z ∈ W
       rw [hz]
-      exact w.2
+      exact w.property
     exact ⟨⟨z, hzW⟩, Subtype.ext ((morphismRestrict_base_coe i W ⟨z, hzW⟩).trans hz)⟩
 
 open Stacks.Perfect.CechDerivedSupport in
@@ -612,7 +612,7 @@ theorem chartCls_vanish (i : Z ⟶ X) [IsClosedImmersion i] (π : X ⟶ S) {d : 
   have hmem : r ∈ (definingIdealOfHom i).obj (op V) :=
     (mem_definingIdealOfHom_iff_app_eq_zero i V r).mpr hr
   choose V' hle hxV cc hcc using fun x : ↥V =>
-    exists_eq_sum_of_isGeneratedByOn hgen hV r hmem x.1 x.2
+    exists_eq_sum_of_isGeneratedByOn hgen hV r hmem x.val x.property
   refine TopCat.Sheaf.eq_of_locally_eq'
     (F := (⟨(gysinTarget i π (d + 1) p).presheaf, (gysinTarget i π (d + 1) p).isSheaf⟩ :
       TopCat.Sheaf Ab.{u} X))
@@ -848,7 +848,7 @@ theorem exists_changeOfEquations (i : Z ⟶ X) {Wa Wb : X.Opens} {c : ℕ}
         X.presheaf.map (homOfLE hU).op (X.presheaf.map (homOfLE hb).op (fb j)) =
           ∑ l, cc l * X.presheaf.map (homOfLE (hU.trans ha)).op (fa l) :=
     fun x j => exists_eq_sum_of_isGeneratedByOn hgen ha _
-      ((mem_definingIdealOfHom_iff_app_eq_zero i V _).mpr (hvanish V hb j)) x.1 x.2
+      ((mem_definingIdealOfHom_iff_app_eq_zero i V _).mpr (hvanish V hb j)) x.val x.property
   choose U hU hxU cc hcc using hstep
   have haff : ∀ x : ↥V, ∃ O : X.Opens, IsAffineOpen O ∧ (x : X) ∈ O ∧
       (O : Set X) ⊆ (V : Set X) ∩ ⋂ j : Fin c, (U x j : Set X) := by
@@ -856,7 +856,7 @@ theorem exists_changeOfEquations (i : Z ⟶ X) {Wa Wb : X.Opens} {c : ℕ}
     obtain ⟨_, ⟨O, hO, rfl⟩, hxO, hOsub⟩ :=
       X.isBasis_affineOpens.exists_subset_of_mem_open
         (show (x : X) ∈ (V : Set X) ∩ ⋂ j : Fin c, (U x j : Set X) from
-          ⟨x.2, Set.mem_iInter.2 fun j => hxU x j⟩)
+          ⟨x.property, Set.mem_iInter.2 fun j => hxU x j⟩)
         (V.isOpen.inter (isOpen_iInter_of_finite fun j => (U x j).isOpen))
     exact ⟨O, hO, hxO, hOsub⟩
   choose O hOaff hxO hOsub using haff

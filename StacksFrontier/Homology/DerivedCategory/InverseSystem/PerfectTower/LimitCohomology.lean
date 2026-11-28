@@ -121,7 +121,7 @@ public abbrev limitCohomology {ℓ : ℕ} [Fact ℓ.Prime] (T : PerfectTower.{v}
 public def limitCohomologyProjection {ℓ : ℕ} [Fact ℓ.Prime] (T : PerfectTower.{v} ℓ)
     (i : ℤ) (n : ℕ) :
     limitCohomology T i →ₗ[ℤ_[ℓ]] levelCohomology T i n where
-  toFun a := a.1 n
+  toFun a := a.val n
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -251,9 +251,9 @@ public theorem finite_setOf_nontrivial_limitCohomology {ℓ : ℕ} [Fact ℓ.Pri
 family `Hⁱ(πₙ)`. -/
 public def limitCohomologyEndo {ℓ : ℕ} [Fact ℓ.Prime] (T : PerfectTower.{v} ℓ) (i : ℤ) :
     limitCohomology T i →ₗ[ℤ_[ℓ]] limitCohomology T i where
-  toFun a := ⟨fun n => levelCohomologyEndoₗ T i n (a.1 n), by
+  toFun a := ⟨fun n => levelCohomologyEndoₗ T i n (a.val n), by
     intro n
-    rw [levelCohomologyTransitionₗ_endo T i n (a.1 (n + 1)), a.2 n]⟩
+    rw [levelCohomologyTransitionₗ_endo T i n (a.val (n + 1)), a.property n]⟩
   map_add' a b := by
     ext n
     exact map_add (levelCohomologyEndoₗ T i n) _ _

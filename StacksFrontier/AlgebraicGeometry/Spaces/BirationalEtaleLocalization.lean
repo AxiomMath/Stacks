@@ -64,8 +64,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for pullbacks of presheaves on the big fppf site times out at the default budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_BirationalEtaleLocalization :
@@ -555,7 +553,7 @@ private theorem t0_and_quasiSober_points {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Typ
     letI := pointTopology B S hS F
     T0Space (points B S hS F) ∧ QuasiSober (points B S hS F) := by
   let := pointTopology B S hS F
-  exact stacksSober_iff_t0_and_quasiSober.mp (stacksSober_points_of_isDecentSpace B S hS hF hd)
+  exact t0Space_and_quasiSober_points_of_isDecentSpace B S hS hF hd
 
 /-- **Stacks 0B4D, decency.** The base change of a decent algebraic space along an étale
 morphism from a representable presheaf is decent. -/
@@ -595,16 +593,16 @@ theorem finite_irreducibleComponents_of_isEtale_of_isAffine
   have hfiniteYgp : (genericPoints Ypts).Finite := genericPoints.finite hfiniteY
   have : Finite (genericPoints Ypts) := hfiniteYgp.to_subtype
   have hmapGeneric (v : genericPoints Vpts) :
-      pointsMap B S hS (yoneda.obj V) g v.1 ∈ genericPoints Ypts :=
+      pointsMap B S hS (yoneda.obj V) g v.val ∈ genericPoints Ypts :=
     genericPoints_map_of_isEtale B S hS (isAlgebraicSpace_yoneda B S hS V) hY hdecentY hg
-      v.1 v.2
+      v.val v.property
   let m : genericPoints Vpts → genericPoints Ypts := fun v =>
-    ⟨pointsMap B S hS (yoneda.obj V) g v.1, hmapGeneric v⟩
+    ⟨pointsMap B S hS (yoneda.obj V) g v.val, hmapGeneric v⟩
   have hgChart := chartEtale_of_isEtale B S hS V hg
   have hfiber (y : genericPoints Ypts) :
-      (pointsMap B S hS (yoneda.obj V) g ⁻¹' {y.1}).Finite :=
+      (pointsMap B S hS (yoneda.obj V) g ⁻¹' {y.val}).Finite :=
     ((hasFiniteChartAndRelationFibersAt_iff_hasQuasiCompactMonomorphicFieldRepresentative
-      B S hS Y hY y.1).2 (hdecentY y.1) V (by assumption) g hgChart).1
+      B S hS Y hY y.val).2 (hdecentY y.val) V (by assumption) g hgChart).1
   have himage : (m '' (Set.univ : Set (genericPoints Vpts))).Finite := Set.toFinite _
   have hfiniteVgp : (Set.univ : Set (genericPoints Vpts)).Finite :=
     Set.Finite.of_finite_fibers m himage (by
@@ -687,16 +685,16 @@ private theorem bijOn_genericPoints_pullback_snd
   have hp : IsEtale B S hS p := isEtale_pullback_fst B S hS hX hV hY f g hg
   have hbijection := hf.bijOn B S hS hX hY hdecentX hdecentY hfiniteX hfiniteY
   have hmapGeneric (w : genericPoints (points B S hS W)) :
-      pointsMap B S hS W q w.1 ∈ genericPoints (points B S hS V) :=
+      pointsMap B S hS W q w.val ∈ genericPoints (points B S hS V) :=
     pointsMap_pullback_snd_mem_genericPoints B S hS hX hV hY hdecentX hdecentY hfiniteX
-      hfiniteY f hf g hg w.1 w.2
+      hfiniteY f hf g hg w.val w.property
   let m : genericPoints (points B S hS W) → genericPoints (points B S hS V) := fun w =>
-    ⟨pointsMap B S hS W q w.1, hmapGeneric w⟩
+    ⟨pointsMap B S hS W q w.val, hmapGeneric w⟩
   have hinj : Function.Injective m := by
     intro w w' heq
-    have hqeq : pointsMap B S hS W q w.1 = pointsMap B S hS W q w'.1 :=
+    have hqeq : pointsMap B S hS W q w.val = pointsMap B S hS W q w'.val :=
       congrArg Subtype.val heq
-    let v := pointsMap B S hS W q w.1
+    let v := pointsMap B S hS W q w.val
     let y := pointsMap B S hS V g v
     have hy : y ∈ genericPoints (points B S hS Y) :=
       genericPoints_map_of_isEtale B S hS hV hY hdecentY hg v (hmapGeneric w)
@@ -710,7 +708,7 @@ private theorem bijOn_genericPoints_pullback_snd
         B S hS hY hfiniteY y hy hdecentY hX hdecentX hfiniteX f hf
     have : IsIso (pullback.snd q (pullback.fst g a)) := isIso_pullback_snd_pullback_fst f a g
     exact Subtype.ext <| pointsMap_injective_over_isIso_pullback B S hS q (pullback.fst g a)
-      w.1 w'.1 v' hv'.symm hqeq
+      w.val w'.val v' hv'.symm hqeq
   refine ⟨fun w hw => hmapGeneric ⟨w, hw⟩, ?_, ?_⟩
   · intro w hw w' hw' heq
     exact congrArg Subtype.val (hinj (a₁ := ⟨w, hw⟩) (a₂ := ⟨w', hw'⟩) (Subtype.ext heq))
@@ -760,9 +758,9 @@ theorem finite_irreducibleComponents_pullback_of_isEtale
     (genericPoints.finite hVfinite).to_subtype
   have : Finite (genericPoints (points B S hS W)) :=
     Finite.of_injective (fun w : genericPoints (points B S hS W) =>
-      (⟨pointsMap B S hS _ (pullback.snd f g) w.1, hbij.mapsTo w.2⟩ :
+      (⟨pointsMap B S hS _ (pullback.snd f g) w.val, hbij.mapsTo w.property⟩ :
         genericPoints (points B S hS (yoneda.obj V))))
-      (fun w w' h => Subtype.ext (hbij.injOn w.2 w'.2 (congrArg Subtype.val h)))
+      (fun w w' h => Subtype.ext (hbij.injOn w.property w'.property (congrArg Subtype.val h)))
   have : Finite (irreducibleComponents (points B S hS W)) :=
     Finite.of_equiv _ (genericPoints.equiv (α := points B S hS W))
   exact Set.toFinite _

@@ -37,8 +37,8 @@ variable {X : Scheme.{u}}
 irreducible component is an affine morphism: the preimage of an open set is everything if the
 generic point lies in it, and empty otherwise. -/
 instance isAffineHom_fromSpecStalk_of_mem_genericPoints (η : genericPoints X) :
-    IsAffineHom (X.fromSpecStalk η.1) :=
-  Stacks.AlgebraicGeometry.MeromorphicQuasicoherent.isAffineHom_fromSpecStalk η.2
+    IsAffineHom (X.fromSpecStalk η.val) :=
+  Stacks.AlgebraicGeometry.MeromorphicQuasicoherent.isAffineHom_fromSpecStalk η.property
 
 /-! ### Restriction to an open commutes with products -/
 
@@ -100,10 +100,10 @@ noncomputable def piSubtypeIsoOfSubsingletonHom {C : Type*} [Category C] [HasZer
     {ι : Type*} (P : ι → C) (p : ι → Prop) [HasProductsOfShape ι C]
     [HasProductsOfShape {i // p i} C]
     (hz : ∀ i, ¬ p i → ∀ W : C, Subsingleton (W ⟶ P i)) :
-    ∏ᶜ P ≅ ∏ᶜ fun s : {i // p i} ↦ P s.1 :=
+    ∏ᶜ P ≅ ∏ᶜ fun s : {i // p i} ↦ P s.val :=
   letI : DecidablePred p := Classical.decPred p
-  { hom := Pi.lift fun s ↦ Pi.π P s.1
-    inv := Pi.lift fun i ↦ if h : p i then Pi.π (fun s : {i // p i} ↦ P s.1) ⟨i, h⟩ else 0
+  { hom := Pi.lift fun s ↦ Pi.π P s.val
+    inv := Pi.lift fun i ↦ if h : p i then Pi.π (fun s : {i // p i} ↦ P s.val) ⟨i, h⟩ else 0
     hom_inv_id := by
       refine Pi.hom_ext _ _ fun i ↦ ?_
       rw [Category.assoc, Pi.lift_comp_π, Category.id_comp]
@@ -113,7 +113,8 @@ noncomputable def piSubtypeIsoOfSubsingletonHom {C : Type*} [Category C] [HasZer
         exact (hz i h (∏ᶜ P)).elim _ _
     inv_hom_id := by
       refine Pi.hom_ext _ _ fun s ↦ ?_
-      rw [Category.assoc, Pi.lift_comp_π, Pi.lift_comp_π, dite_eq_left_of_eq_true (eq_true s.2),
+      rw [Category.assoc, Pi.lift_comp_π, Pi.lift_comp_π,
+        dite_eq_left_of_eq_true (eq_true s.property),
         Category.id_comp] }
 
 end AlgebraicGeometry

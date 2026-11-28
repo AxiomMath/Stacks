@@ -9,6 +9,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.PointsRepresentable
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation.BigFppfSite
 public import StacksFrontier.AlgebraicGeometry.Topologies.Fppf.StandardCoverings
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Finiteness of the fibres of an étale chart above a point
@@ -125,7 +126,7 @@ private theorem exists_affineOpenFamily_cover (T : BigFppfOver B S hS) :
   obtain ⟨W, hW, hWU⟩ := exists_isCovering_tautologicallyEquivalent_openCover B T₀ U
   rcases hWU with ⟨⟨α, hα⟩, ⟨β, hβ⟩⟩
   let I := U.I₀
-  let Ai : I → B.Schemes := fun i => B.obj (Scheme.size_lt_of_isOpenImmersion (U.f i) T₀.2)
+  let Ai : I → B.Schemes := fun i => B.obj (Scheme.size_lt_of_isOpenImmersion (U.f i) T₀.property)
   let mi : ∀ i, Ai i ⟶ T₀ := fun i =>
     B.inclusion.preimage (X := Ai i) (Y := T₀)
       (show B.inclusion.obj (Ai i) ⟶ B.inclusion.obj T₀ from U.f i)

@@ -603,12 +603,12 @@ theorem localizedBivariantGradingMul_vanishesInNegativeDegrees (p q r : ℕ)
     LocalizedGrading.VanishesInNegativeDegrees C G sX f r
       (localizedBivariantGradingMul C G sX f hRG hgysP hgys hgysc p q r a b) := by
   refine ⟨fun i hi ↦ ?_, fun i hi ↦ absurd hi ?_⟩
-  · change ∑ j ∈ Finset.Icc (min 0 i.1) (max 0 i.1),
-        localizedGradingMulAmbientTerm C G sX f hRG hgysP hgys hgysc p q a b i.1 j = 0
+  · change ∑ j ∈ Finset.Icc (min 0 i.val) (max 0 i.val),
+        localizedGradingMulAmbientTerm C G sX f hRG hgysP hgys hgysc p q a b i.val j = 0
     refine Finset.sum_eq_zero fun j hj ↦ ?_
     rw [Finset.mem_Icc] at hj
-    exact localizedGradingMulAmbientTerm_eq_zero hRG hgysP hgys hgysc ha hb i.1 j (by omega)
-  · have := i.2
+    exact localizedGradingMulAmbientTerm_eq_zero hRG hgysP hgys hgysc ha hb i.val j (by omega)
+  · have := i.property
     omega
 
 /-- **Stacks 0FA0.** The multiplication
@@ -682,21 +682,21 @@ theorem eq_localizedBivariantGradingMulHom (p q r : ℕ)
 /-- From the cutoff on, `Stacks.Chow.localizedGradingSingleLow` vanishes. -/
 @[simp]
 theorem localizedGradingSingleLow_snd (p : ℕ) (i : {i : ℤ // i < (p : ℤ)})
-    (a : chowCohomologyComponent C G sX i.1) (k : {k : ℤ // (p : ℤ) ≤ k}) :
+    (a : chowCohomologyComponent C G sX i.val) (k : {k : ℤ // (p : ℤ) ≤ k}) :
     (localizedGradingSingleLow C G sX f p i a).2 k = 0 :=
   rfl
 
 /-- At its own degree, `Stacks.Chow.localizedGradingSingleLow` is the class it was built from. -/
 theorem localizedGradingSingleLow_fst_self (p : ℕ) (i : {i : ℤ // i < (p : ℤ)})
-    (a : chowCohomologyComponent C G sX i.1) :
+    (a : chowCohomologyComponent C G sX i.val) :
     (localizedGradingSingleLow C G sX f p i a).1 i = a :=
-  Pi.single_eq_same (M := fun k : {i : ℤ // i < (p : ℤ)} ↦ chowCohomologyComponent C G sX k.1) i a
+  Pi.single_eq_same (M := fun k : {i : ℤ // i < (p : ℤ)} ↦ chowCohomologyComponent C G sX k.val) i a
 
 /-- In every other degree below the cutoff, `Stacks.Chow.localizedGradingSingleLow` vanishes. -/
 theorem localizedGradingSingleLow_fst_of_ne (p : ℕ) (i : {i : ℤ // i < (p : ℤ)})
-    (a : chowCohomologyComponent C G sX i.1) (k : {k : ℤ // k < (p : ℤ)}) (hk : k.1 ≠ i.1) :
+    (a : chowCohomologyComponent C G sX i.val) (k : {k : ℤ // k < (p : ℤ)}) (hk : k.val ≠ i.val) :
     (localizedGradingSingleLow C G sX f p i a).1 k = 0 :=
-  Pi.single_eq_of_ne (M := fun k : {i : ℤ // i < (p : ℤ)} ↦ chowCohomologyComponent C G sX k.1)
+  Pi.single_eq_of_ne (M := fun k : {i : ℤ // i < (p : ℤ)} ↦ chowCohomologyComponent C G sX k.val)
     (fun h ↦ hk (congrArg Subtype.val h)) a
 
 /-- **The product of two classes carried by ambient degrees whose sum reaches the cutoff is zero.**
@@ -708,8 +708,8 @@ the convolution has no term, since the only candidate degree is `i + j ≥ p`, a
 above it every term is one of the unprescribed ones, whose value is `0`
 (`Stacks.Chow.localizedGradingMulLocalizedTerm_of_lt_of_lt`). -/
 theorem localizedBivariantGradingInternalMul_singleLow_eq_zero (p : ℕ)
-    (i j : {i : ℤ // i < (p : ℤ)}) (hij : (p : ℤ) ≤ i.1 + j.1)
-    (u : chowCohomologyComponent C G sX i.1) (v : chowCohomologyComponent C G sX j.1) :
+    (i j : {i : ℤ // i < (p : ℤ)}) (hij : (p : ℤ) ≤ i.val + j.val)
+    (u : chowCohomologyComponent C G sX i.val) (v : chowCohomologyComponent C G sX j.val) :
     localizedBivariantGradingInternalMul C G sX f hRG hgysP hgys hgysc p
         (localizedGradingSingleLow C G sX f p i u)
         (localizedGradingSingleLow C G sX f p j v) = 0 := by
@@ -718,10 +718,10 @@ theorem localizedBivariantGradingInternalMul_singleLow_eq_zero (p : ℕ)
     change ∑ t ∈ Finset.Icc (min 0 dv) (max 0 dv), _ = (0 : chowCohomologyComponent C G sX dv)
     refine Finset.sum_eq_zero fun t _ ↦ ?_
     unfold localizedGradingMulAmbientTerm
-    by_cases ht : t = i.1
+    by_cases ht : t = i.val
     · subst ht
       rw [localizedGradingComponentOnAmbient_singleLow_of_ne C G sX f hRG hgysP hgysc p j v
-          (dv - i.1) (by omega), chowCohomologyComposite_zero_right, map_zero]
+          (dv - i.val) (by omega), chowCohomologyComposite_zero_right, map_zero]
     · rw [localizedGradingComponentOnAmbient_singleLow_of_ne C G sX f hRG hgysP hgysc p i u t ht,
         chowCohomologyComposite_zero_left, map_zero]
   · obtain ⟨dv, hdv⟩ := d
@@ -732,7 +732,7 @@ theorem localizedBivariantGradingInternalMul_singleLow_eq_zero (p : ℕ)
     refine Finset.sum_eq_zero fun t _ ↦ ?_
     refine localizedGradingMulLocalizedTerm_eq_zero_of_snd_eq_zero C G sX f hgys hgysc p _ _ dv t
       (localizedGradingSingleLow_snd C G sX f p i u) fun ht hk ↦ ?_
-    by_cases hti : t = i.1
+    by_cases hti : t = i.val
     · exact Or.inr (localizedGradingSingleLow_snd C G sX f p j v ⟨dv - t, hk⟩)
     · exact Or.inl (localizedGradingSingleLow_fst_of_ne C G sX f p i u ⟨t, ht⟩ hti)
 
@@ -746,20 +746,20 @@ theorem's vanishing says about the pairings of the source: applied twice, at `n 
 at `j + k`, it writes the degree `n` component of `u · (v · c)` as
 `res(u) ∘ (res(v) ∘ cₖ)`. -/
 theorem localizedBivariantGradingInternalMul_singleLow_snd (p : ℕ) (i : {i : ℤ // i < (p : ℤ)})
-    (hi0 : 0 ≤ i.1) (u : chowCohomologyComponent C G sX i.1)
+    (hi0 : 0 ≤ i.val) (u : chowCohomologyComponent C G sX i.val)
     (c : localizedBivariantGrading C G (f ≫ sX) sX f rfl p) (n : ℤ) (hn : (p : ℤ) ≤ n)
-    (hin : (p : ℤ) ≤ n - i.1) :
+    (hin : (p : ℤ) ≤ n - i.val) :
     (localizedBivariantGradingInternalMul C G sX f hRG hgysP hgys hgysc p
         (localizedGradingSingleLow C G sX f p i u) c).2 ⟨n, hn⟩ =
-      bivariantClassDegreeCongr C G (f ≫ sX) sX f rfl (by ring : i.1 + (n - i.1) = n)
-        (localizedMulChowBivariant C G sX f hgys hgysc i.1 (n - i.1) u
-          (c.2 ⟨n - i.1, hin⟩)) := by
+      bivariantClassDegreeCongr C G (f ≫ sX) sX f rfl (by ring : i.val + (n - i.val) = n)
+        (localizedMulChowBivariant C G sX f hgys hgysc i.val (n - i.val) u
+          (c.2 ⟨n - i.val, hin⟩)) := by
   change ∑ t ∈ Finset.Icc (min 0 n) (max 0 n),
       localizedGradingMulLocalizedTerm C G sX f hgys hgysc p p
         (localizedGradingSingleLow C G sX f p i u) c n t = _
-  rw [Finset.sum_eq_single_of_mem i.1 (Finset.mem_Icc.2 ⟨by omega, by omega⟩) ?_]
+  rw [Finset.sum_eq_single_of_mem i.val (Finset.mem_Icc.2 ⟨by omega, by omega⟩) ?_]
   · unfold localizedGradingMulLocalizedTerm
-    rw [dite_eq_right (not_le.2 i.2), dite_eq_left hin, localizedGradingSingleLow_fst_self]
+    rw [dite_eq_right (not_le.2 i.property), dite_eq_left hin, localizedGradingSingleLow_fst_self]
   · intro t _ ht
     exact localizedGradingMulLocalizedTerm_eq_zero_of_snd_eq_zero C G sX f hgys hgysc p _ _ n t
       (localizedGradingSingleLow_snd C G sX f p i u) fun htp _ ↦
@@ -789,8 +789,8 @@ theorem localizedBivariantGradingInternalMul_singleLow_eq_zero_of_assoc (p : ℕ
           (localizedBivariantGradingInternalMul C G sX f hRG hgysP hgys hgysc p a b) c =
         localizedBivariantGradingInternalMul C G sX f hRG hgysP hgys hgysc p a
           (localizedBivariantGradingInternalMul C G sX f hRG hgysP hgys hgysc p b c))
-    (i j : {i : ℤ // i < (p : ℤ)}) (hij : (p : ℤ) ≤ i.1 + j.1)
-    (u : chowCohomologyComponent C G sX i.1) (v : chowCohomologyComponent C G sX j.1)
+    (i j : {i : ℤ // i < (p : ℤ)}) (hij : (p : ℤ) ≤ i.val + j.val)
+    (u : chowCohomologyComponent C G sX i.val) (v : chowCohomologyComponent C G sX j.val)
     (c : localizedBivariantGrading C G (f ≫ sX) sX f rfl p) :
     localizedBivariantGradingInternalMul C G sX f hRG hgysP hgys hgysc p
         (localizedGradingSingleLow C G sX f p i u)
@@ -823,7 +823,7 @@ source's graded algebra on `A⁽ᵖ⁾(Z ⟶ X)` is unital. -/
 the degree 0 slot, which is a slot of A^(p)(Z ⟶ X) exactly for p ≥ 1"]
 def localizedBivariantGradingOne (p : ℕ) :
     localizedBivariantGrading C G (f ≫ sX) sX f rfl p :=
-  (fun i ↦ if h : (0 : ℤ) = i.1 then
+  (fun i ↦ if h : (0 : ℤ) = i.val then
       bivariantClassDegreeCongr C G sX sX (𝟙 X) (Category.id_comp sX) h
         (bivariantIdentityClass C sX G hgysinX)
     else 0,
@@ -868,7 +868,7 @@ theorem localizedBivariantGradingOne_snd (p : ℕ) (i : {i : ℤ // (p : ℤ) �
 theorem localizedBivariantGradingOne_vanishesInNegativeDegrees (p : ℕ) :
     LocalizedGrading.VanishesInNegativeDegrees C G sX f p
       (localizedBivariantGradingOne C G sX f hgysinX p) :=
-  ⟨fun i hi ↦ localizedBivariantGradingOne_fst_of_ne C G sX f hgysinX p i.2 (by omega),
+  ⟨fun i hi ↦ localizedBivariantGradingOne_fst_of_ne C G sX f hgysinX p i.property (by omega),
     fun _ _ ↦ rfl⟩
 
 end One

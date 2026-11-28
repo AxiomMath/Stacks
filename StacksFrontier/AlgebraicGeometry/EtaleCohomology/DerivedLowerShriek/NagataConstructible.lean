@@ -47,18 +47,6 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
   SmallEtale.isRightAdjoint_smallEtalePushforward_moduleCat_ring
   etaleModuleInverseImage_preservesFiniteLimits etaleModuleInverseImage_preservesFiniteColimits
 
--- instances of `Stacks.Models.RegularModelSituation` whose conclusions (`QuasiCompact ?f`, ...)
--- match every goal and send instance search into a loop; they are irrelevant here
-attribute [-instance] Stacks.Models.RegularModelSituation.commRingR
-  Stacks.Models.RegularModelSituation.isDomainR
-  Stacks.Models.RegularModelSituation.isDiscreteValuationRingR
-  Stacks.Models.RegularModelSituation.fieldK Stacks.Models.RegularModelSituation.algebraRK
-  Stacks.Models.RegularModelSituation.isFractionRingRK Stacks.Models.RegularModelSituation.fieldk
-  Stacks.Models.RegularModelSituation.algebraRk Stacks.Models.RegularModelSituation.isCurve
-  Stacks.Models.RegularModelSituation.smooth Stacks.Models.RegularModelSituation.flat
-  Stacks.Models.RegularModelSituation.locallyOfFiniteType
-  Stacks.Models.RegularModelSituation.quasiCompact
-
 /-- **`R^p f̄_*(j_! F) = H^p(Rf_! F)`** for a sheaf `F` placed in degree `0`: `Rf_! = Rf̄_* ∘ Rj_!`
 and `Rj_!(F[0]) = (j_! F)[0]`, extension by zero being exact. -/
 theorem nonempty_rightDerived_iso_homology_derivedLowerShriek_singleFunctor {X Y : Scheme.{u}}

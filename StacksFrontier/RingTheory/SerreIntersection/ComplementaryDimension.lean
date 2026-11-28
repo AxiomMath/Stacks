@@ -285,7 +285,7 @@ theorem ker_pairQuot_le :
       rw [LinearMap.lTensor_tmul]
       change y ⊗ₜ[R] (n : N) ∈ _
       refine Submodule.smul_induction_on
-        (p := fun n₀ => y ⊗ₜ[R] n₀ ∈ J • (⊤ : Submodule B (Pair α β M N))) n.2
+        (p := fun n₀ => y ⊗ₜ[R] n₀ ∈ J • (⊤ : Submodule B (Pair α β M N))) n.property
         (fun a ha n₀ _ => ?_) (fun n₁ n₂ h₁ h₂ => ?_)
       · rw [TensorProduct.tmul_smul]
         change (β a • y) ⊗ₜ[R] n₀ ∈ J • (⊤ : Submodule B (Pair α β M N))
@@ -306,7 +306,7 @@ theorem ker_pairQuot_le :
         change Twist.mk β (Twist.mk α b ⊗ₜ[R] (m : M) : Ext α M) ⊗ₜ[R] n ∈ _
         refine Submodule.smul_induction_on
           (p := fun m₀ => Twist.mk β (Twist.mk α b ⊗ₜ[R] m₀ : Ext α M) ⊗ₜ[R] n ∈
-            J • (⊤ : Submodule B (Pair α β M N))) m.2
+            J • (⊤ : Submodule B (Pair α β M N))) m.property
           (fun a ha m₀ _ => ?_) (fun m₁ m₂ h₁ h₂ => ?_)
         · rw [← TensorProduct.smul_tmul, Twist.rsmul_mk, ← Twist.smul_mk,
             ← TensorProduct.smul_tmul', ← Twist.smul_mk, ← TensorProduct.smul_tmul']

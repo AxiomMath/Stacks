@@ -86,7 +86,7 @@ theorem koszulAt_iff_exists_opens {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFin
   constructor
   · intro hx
     refine ⟨⟨{z : X | KoszulAt f z}, isOpen_koszulAt f⟩, hx, fun z => ?_⟩
-    exact koszulAt_precomp_openImmersion f _ z z.2
+    exact koszulAt_precomp_openImmersion f _ z z.property
   · rintro ⟨U, hxU, hU⟩
     obtain ⟨-, V, hzV, P, i, π, hi, hK, hπ, hfac⟩ := hU ⟨x, hxU⟩
     have : IsImmersion i := hi

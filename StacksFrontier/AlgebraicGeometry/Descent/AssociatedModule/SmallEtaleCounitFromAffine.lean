@@ -217,8 +217,8 @@ public theorem isIso_counit_of_affineRestriction
         (op ((affineSubordinateCover B S hS T).X i))) := by
     intro T i
     exact bijective_counit_val_app_of_isAffine_of_affineRestriction B S hS G hG h
-      (T := openSubObj B S hS T i.down.1.1) i.down.1.2 i.down.2.1.2
-      (openSubHomOver B S hS T i.down.2.2)
+      (T := openSubObj B S hS T i.down.1.val) i.down.1.property i.down.2.val.property
+      (openSubHomOver B S hS T i.down.2.property)
   have hinj : Sheaf.IsLocallyInjective
       ((_root_.SheafOfModules.toSheaf (structureSheaf B S hS)).map θ) := by
     rw [← Sheaf.isLocallyInjective_sheafToPresheaf_map_iff]

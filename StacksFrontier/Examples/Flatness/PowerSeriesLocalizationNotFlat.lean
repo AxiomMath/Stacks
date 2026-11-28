@@ -661,16 +661,12 @@ private theorem y_mul_squareZeroGenerator (k : Type u) [CommRing k] (n : ℕ) :
 
 private def localizedElementInverse (k : Type u) [CommRing k] :
     Localization.Away (nonflatPowerSeriesElement k) := by
-  let : CommSemiring (nonflatPowerSeriesRing k) := inferInstance
-  let : CommSemiring (Localization.Away (nonflatPowerSeriesElement k)) := inferInstance
   let u : (Localization.Away (nonflatPowerSeriesElement k))ˣ :=
     (IsLocalization.Away.algebraMap_isUnit (nonflatPowerSeriesElement k)).unit
   exact (u⁻¹).val
 
 private def localizedBaseXInverse (k : Type u) [CommRing k] :
     localizedBase k := by
-  let : CommSemiring (coordinateBase k) := inferInstance
-  let : CommSemiring (localizedBase k) := inferInstance
   let u : (localizedBase k)ˣ :=
     (IsLocalization.Away.algebraMap_isUnit
       (MvPolynomial.X (1 : Fin 2) : coordinateBase k)).unit
@@ -678,8 +674,6 @@ private def localizedBaseXInverse (k : Type u) [CommRing k] :
 
 private def localizedPolynomialXInverse (k : Type u)
     [CommRing k] : localizedModule k := by
-  let : CommSemiring (Polynomial k) := Polynomial.commSemiring
-  let : CommSemiring (localizedModule k) := inferInstance
   let u : (localizedModule k)ˣ :=
     (IsLocalization.Away.algebraMap_isUnit (Polynomial.X : Polynomial k)).unit
   exact (u⁻¹).val
@@ -687,31 +681,21 @@ private def localizedPolynomialXInverse (k : Type u)
 private theorem localizedElementInverse_mul (k : Type u) [CommRing k] :
     algebraMap (nonflatPowerSeriesRing k) (Localization.Away (nonflatPowerSeriesElement k))
         (nonflatPowerSeriesElement k) * localizedElementInverse k = 1 := by
-  let : CommSemiring (nonflatPowerSeriesRing k) := inferInstance
-  let : CommSemiring (Localization.Away (nonflatPowerSeriesElement k)) := inferInstance
   simp [localizedElementInverse]
 
 private theorem localizedBaseXInverse_mul (k : Type u) [CommRing k] :
     algebraMap (coordinateBase k) (localizedBase k)
         (MvPolynomial.X (1 : Fin 2)) * localizedBaseXInverse k = 1 := by
-  let : CommSemiring (coordinateBase k) := inferInstance
-  let : CommSemiring (localizedBase k) := inferInstance
   simp [localizedBaseXInverse]
 
 private theorem localizedPolynomialXInverse_mul (k : Type u) [CommRing k] :
     algebraMap (Polynomial k) (localizedModule k) Polynomial.X *
       localizedPolynomialXInverse k = 1 := by
-  let : CommSemiring (Polynomial k) := Polynomial.commSemiring
-  let : CommSemiring (localizedModule k) := inferInstance
   simp [localizedPolynomialXInverse]
 
 private theorem localizedAction_baseXInverse (k : Type u) [CommRing k] :
     localizedAction k (localizedBaseXInverse k) =
       localizedPolynomialXInverse k := by
-  let : CommSemiring (coordinateBase k) := inferInstance
-  let : CommSemiring (localizedBase k) := inferInstance
-  let : CommSemiring (Polynomial k) := Polynomial.commSemiring
-  let : CommSemiring (localizedModule k) := inferInstance
   have hz : IsUnit (localizedAction k
       (algebraMap (coordinateBase k) (localizedBase k)
         (MvPolynomial.X (1 : Fin 2)))) := by
@@ -732,8 +716,6 @@ private theorem localizedAction_baseXInverse (k : Type u) [CommRing k] :
 
 private def kernelSeries (k : Type u) [CommRing k] :
     PowerSeries (Localization.Away (nonflatPowerSeriesElement k)) := by
-  let : CommSemiring (nonflatPowerSeriesRing k) := inferInstance
-  let : CommSemiring (Localization.Away (nonflatPowerSeriesElement k)) := inferInstance
   exact PowerSeries.mk (fun n =>
       algebraMap (nonflatPowerSeriesRing k) (Localization.Away (nonflatPowerSeriesElement k))
         (squareZeroGenerator k n) *
@@ -778,14 +760,6 @@ private theorem simultaneousLocalizedCoordinateMap_localizedElementInverse
       TrivSqZeroExt.inl (R := localizedBase k)
         (M := simultaneousLocalizedModule k)
         (localizedBaseXInverse k) := by
-  let : CommSemiring (nonflatPowerSeriesRing k) := inferInstance
-  let : CommSemiring (Localization.Away (nonflatPowerSeriesElement k)) := inferInstance
-  let : CommSemiring (coordinateBase k) := inferInstance
-  let : CommSemiring (localizedBase k) := inferInstance
-  let : CommSemiring (Polynomial k) := Polynomial.commSemiring
-  let : CommSemiring (localizedModule k) := inferInstance
-  let : CommSemiring (simultaneousLocalizedModule k) := inferInstance
-  let : CommSemiring (simultaneousLocalizedExtension k) := TrivSqZeroExt.commSemiring
   have hz : IsUnit (simultaneousLocalizedCoordinateMap k
       (algebraMap (nonflatPowerSeriesRing k)
         (Localization.Away (nonflatPowerSeriesElement k)) (nonflatPowerSeriesElement k))) :=
@@ -808,8 +782,6 @@ private theorem simultaneousLocalizedCoordinateMap_localizedElementInverse
 
 private def seriesRatio (k : Type u) [CommRing k] :
     PowerSeries (localizedModule k) := by
-  let : CommSemiring (Polynomial k) := Polynomial.commSemiring
-  let : CommSemiring (localizedModule k) := inferInstance
   exact PowerSeries.X * PowerSeries.C
     (localizedPolynomialXInverse k)
 
@@ -818,8 +790,6 @@ private theorem seriesRatio_pow_coeff (k : Type u) [CommRing k] (n d : ℕ) :
       if d = n then
         localizedPolynomialXInverse k ^ n
       else 0 := by
-  let : CommSemiring (Polynomial k) := Polynomial.commSemiring
-  let : CommSemiring (localizedModule k) := inferInstance
   rw [seriesRatio, mul_pow, ← map_pow, PowerSeries.coeff_mul_C,
     PowerSeries.coeff_X_pow]
   split_ifs <;> simp_all
@@ -936,11 +906,6 @@ private theorem simultaneousExtensionModuleSeries_kernelSeries (k : Type u) [Com
     map_pow (TrivSqZeroExt.inlHom (localizedBase k) (simultaneousLocalizedModule k)) _ _
   rw [← hpow, TrivSqZeroExt.inr_mul_inl]
   simp only [IsCentralScalar.op_smul_eq_smul]
-  let : CommSemiring (Polynomial k) := Polynomial.commSemiring
-  let : CommSemiring (localizedModule k) := inferInstance
-  let : CommSemiring (coordinateBase k) := inferInstance
-  let : CommSemiring (localizedBase k) := inferInstance
-  let : CommSemiring (simultaneousLocalizedModule k) := inferInstance
   change (localizedAction k (localizedBaseXInverse k ^ d) •
       Pi.single d (1 : localizedModule k)) n = _
   rw [map_pow, localizedAction_baseXInverse k, seriesRatio_pow_coeff k n d]

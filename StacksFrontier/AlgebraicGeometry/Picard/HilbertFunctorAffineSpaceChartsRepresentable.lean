@@ -693,7 +693,7 @@ theorem chartSubfunctor_representableBy (W : Fin d → MvPolynomial n Γ(S, ⊤)
       (fun f ↦ ⟨baseChange _ f (univFamily S n d W),
         (chartSubfunctor S n d W).map f.op univFamily_mem⟩)
       ⟨fun f f' h ↦ eq_of_baseChange_univFamily_eq' (congrArg Subtype.val h),
-        fun Z ↦ (exists_baseChange_univFamily_eq' Z.2).imp fun f hf ↦ Subtype.ext hf⟩
+        fun Z ↦ (exists_baseChange_univFamily_eq' Z.property).imp fun f hf ↦ Subtype.ext hf⟩
     homEquiv_comp := fun f g ↦ Subtype.ext (baseChange_comp _ f g _) }⟩⟩
 
 end Represent

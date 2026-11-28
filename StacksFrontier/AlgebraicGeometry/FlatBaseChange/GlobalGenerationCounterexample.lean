@@ -109,7 +109,7 @@ lemma exists_extend_of_isCompl {U₁ U₂ : Y.Opens} (hinf : U₁ ⊓ U₂ = ⊥
     ∃ σ : ToType (N.val.presheaf.obj (op ⊤)), N.val.presheaf.map (homOfLE le_top).op σ = τ := by
   let S : TopCat.Sheaf AddCommGrpCat.{u} Y.carrier := ⟨N.val.presheaf, N.isSheaf⟩
   let U : Bool → Y.Opens := fun b => cond b U₁ U₂
-  let sf : ∀ b, ToType (S.1.obj (op (U b))) := fun b => match b with
+  let sf : ∀ b, ToType (S.obj.obj (op (U b))) := fun b => match b with
     | true => τ
     | false => 0
   obtain ⟨σ, hσ, -⟩ := S.existsUnique_gluing' ⊤ (U := U) (fun _ => homOfLE le_top)
@@ -373,7 +373,7 @@ lemma fst_eq_snd_of_forall_mem_ringC {ℓ : ringL.{u}}
     (ℓ : K.{u} × K.{u}).1 = (ℓ : K.{u} × K.{u}).2 := by
   refine sub_eq_zero.mp (eq_zero_of_forall_mem_pow_three_mul fun m => ?_)
   obtain ⟨c, hc⟩ := h m
-  obtain ⟨-, -, y, hy, hc'⟩ := c.2
+  obtain ⟨-, -, y, hy, hc'⟩ := c.property
   refine ⟨y, hy, ?_⟩
   rw [← hc]
   exact hc'
@@ -387,7 +387,7 @@ def idealP : Ideal ringR.{u} where
   zero_mem' := ⟨0, zero_mem _, by simp⟩
   smul_mem' := by
     rintro c a ⟨y, hy, ha⟩
-    exact ⟨(c : K × K).2 * y, mul_mem c.2.2 hy, by
+    exact ⟨(c : K × K).2 * y, mul_mem c.property.2 hy, by
       simp only [smul_eq_mul, Subring.coe_mul, Prod.snd_mul, ha]; ring⟩
 
 /-- `x / 3^n ∈ 2 ℤ[1/3]` exactly when `2 ∣ x`. -/
@@ -433,8 +433,8 @@ instance : idealP.{u}.IsPrime where
     norm_num at this
   mem_or_mem' := by
     rintro a b ⟨y, hy, hab⟩
-    obtain ⟨x, n, hxa⟩ := exists_eq_div_of_mem_zInv_three a.2.2
-    obtain ⟨x', n', hxb⟩ := exists_eq_div_of_mem_zInv_three b.2.2
+    obtain ⟨x, n, hxa⟩ := exists_eq_div_of_mem_zInv_three a.property.2
+    obtain ⟨x', n', hxb⟩ := exists_eq_div_of_mem_zInv_three b.property.2
     have hprod : (⟨((x * x' : ℤ) : ℚ) / 3 ^ (n + n')⟩ : K.{u}) = 2 * y := by
       rw [← hab]
       simp only [Subring.coe_mul, Prod.snd_mul, hxa, hxb]
@@ -938,7 +938,7 @@ lemma readR_mem_idealP (σ : ToType (Fs.{u}.val.obj (op ⊤)))
   rw [hcoeff, show readV Vo_le_W₁ (toΓ c₁) = readV (Vo_le_W₁.trans le_rfl) (toΓ c₁) from rfl,
     readV_eq_readR (le_refl W₁)] at hdiag
   refine ⟨((readR le_rfl (toΓ c₁) : ringR.{u}) : K.{u} × K.{u}).1,
-    (readR le_rfl (toΓ c₁)).2.1, ?_⟩
+    (readR le_rfl (toΓ c₁)).property.1, ?_⟩
   have : ((readR le_rfl (toΓ c₁) : ringR.{u}) : K.{u} × K.{u}).1 * 2 =
       ((readR le_rfl (toΓ c₁) : ringR.{u}) : K.{u} × K.{u}).2 * 1 := hdiag
   rw [mul_one] at this

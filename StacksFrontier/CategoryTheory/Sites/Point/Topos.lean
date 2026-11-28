@@ -440,22 +440,22 @@ private theorem isCofiltered_presheafFiber
 
 /-- Every element of `p⁻¹(P^#)` comes from `p⁻¹(h_U^#)` along a map of the canonical
 colimit presentation of `P` by representables. -/
-private theorem exists_map_coconeOfRepresentable_eq
+private theorem exists_map_uliftYonedaCocone_eq
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
     (p : PointOfTopos.{max u v, v, u} J) (P : Cᵒᵖ ⥤ Type max u v)
     (x : (presheafToSheaf J (Type max u v) ⋙ p.inverseImage).obj P) :
     ∃ (j : P.Elementsᵒᵖ)
       (z : (presheafToSheaf J (Type max u v) ⋙ p.inverseImage).obj
-        ((Presheaf.functorToRepresentables P).obj j)),
+        (((Functor.Elements.π P).leftOp ⋙ uliftYoneda.{u}).obj j)),
       (presheafToSheaf J (Type max u v) ⋙ p.inverseImage).map
-        ((Presheaf.coconeOfRepresentable P).ι.app j) z = x := by
+        ((Functor.Elements.uliftYonedaCocone P).ι.app j) z = x := by
   have : PreservesColimitsOfSize.{v, max u v} (presheafToSheaf J (Type max u v)) :=
     (sheafificationAdjunction J (Type max u v)).leftAdjoint_preservesColimits
   have : PreservesColimitsOfSize.{v, max u v} p.inverseImage :=
     p.adj.leftAdjoint_preservesColimits
   exact Types.jointly_surjective_of_isColimit
     (isColimitOfPreserves (presheafToSheaf J (Type max u v) ⋙ p.inverseImage)
-      (Presheaf.colimitOfRepresentable P)) x
+      (Functor.Elements.isColimitUliftYonedaCocone P)) x
 
 private theorem isCofiltered_sheafifiedYoneda_fiber
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
@@ -470,9 +470,9 @@ private theorem isCofiltered_sheafifiedYoneda_fiber
   change IsCofiltered (F ⋙ G).Elements
   apply cofiltered_elements_comp_of_full_faithful F G
   rintro @⟨P, x⟩
-  obtain ⟨j, y, hy⟩ := p.exists_map_coconeOfRepresentable_eq P x
+  obtain ⟨j, y, hy⟩ := p.exists_map_uliftYonedaCocone_eq P x
   exact ⟨.mk (obj := j.unop.obj.unop) y,
-    ⟨Functor.Elements.homMk ((Presheaf.coconeOfRepresentable P).ι.app j) hy⟩⟩
+    ⟨Functor.Elements.homMk ((Functor.Elements.uliftYonedaCocone P).ι.app j) hy⟩⟩
 
 private theorem initiallySmall_sheafifiedYoneda_fiber
     {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
@@ -493,7 +493,7 @@ private theorem sieve_uliftFunctorInclusion_isIso
     Presheaf.isLocallyInjective_of_injective J f (fun Y x y h => by
       apply ULift.ext
       apply Subtype.ext
-      change ULift.up x.down.1 = ULift.up y.down.1 at h
+      change ULift.up x.down.val = ULift.up y.down.val at h
       exact congrArg ULift.down h)
   have : Presheaf.IsLocallySurjective J f := by
     constructor
@@ -513,12 +513,12 @@ private theorem sieve_uliftFunctorInclusion_isIso
   rw [← J.W_iff]
   exact J.W_of_isLocallyBijective f
 
-private theorem sieve_coconeOfRepresentable_comp
+private theorem sieve_uliftYonedaCocone_comp
     {C : Type u} [Category.{v} C] {X : C} (S : Sieve X)
     (j : (S.uliftFunctor.{u}).Elementsᵒᵖ) :
-    (Presheaf.coconeOfRepresentable (S.uliftFunctor.{u})).ι.app j ≫
+    (Functor.Elements.uliftYonedaCocone (S.uliftFunctor.{u})).ι.app j ≫
       S.uliftFunctorInclusion =
-        uliftYoneda.map j.unop.val.down.1 := by
+        uliftYoneda.map j.unop.val.down.val := by
   ext Y t
   rfl
 
@@ -548,15 +548,15 @@ theorem exists_sitePoint_fiber_eq {C : Type u} [Category.{v} C] {J : Grothendiec
     dsimp [G]
     infer_instance
   let y : G.obj P := inv (G.map f) x
-  obtain ⟨j, z, hz⟩ := p.exists_map_coconeOfRepresentable_eq P y
-  refine ⟨j.unop.obj.unop, j.unop.val.down.1, j.unop.val.down.2, z, ?_⟩
-  change G.map (uliftYoneda.map j.unop.val.down.1) z = x
-  let l := (Presheaf.coconeOfRepresentable P).ι.app j
+  obtain ⟨j, z, hz⟩ := p.exists_map_uliftYonedaCocone_eq P y
+  refine ⟨j.unop.obj.unop, j.unop.val.down.val, j.unop.val.down.property, z, ?_⟩
+  change G.map (uliftYoneda.map j.unop.val.down.val) z = x
+  let l := (Functor.Elements.uliftYonedaCocone P).ι.app j
   have hz' : G.map l z = y := hz
-  have hmaps : G.map (uliftYoneda.map j.unop.val.down.1) =
+  have hmaps : G.map (uliftYoneda.map j.unop.val.down.val) =
       G.map l ≫ G.map f :=
-    (congrArg G.map (sieve_coconeOfRepresentable_comp S j)).symm.trans (G.map_comp l f)
-  have hcalc : G.map (uliftYoneda.map j.unop.val.down.1) z =
+    (congrArg G.map (sieve_uliftYonedaCocone_comp S j)).symm.trans (G.map_comp l f)
+  have hcalc : G.map (uliftYoneda.map j.unop.val.down.val) z =
       G.map f (G.map l z) :=
     (ConcreteCategory.congr_hom hmaps z).trans
       (CategoryTheory.comp_apply (G.map l) (G.map f) z)

@@ -78,7 +78,7 @@ def thickeningDerivationAlong :
       ((Scheme.Modules.pushforward (differentialsThickeningι w hT)).obj E).val
       (differentialsThickeningToBase w hT).c where
   d {V} :=
-    { toFun := fun s => (show (extensionSheaf f p).presheaf.obj V from s).1.snd
+    { toFun := fun s => (show (extensionSheaf f p).presheaf.obj V from s).val.snd
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
   d_mul {V} a b := extensionSheaf_mul_snd (f := f) (p := p) V a b
@@ -104,7 +104,7 @@ theorem thickeningDifferentialsHom_d (V : (differentialsThickening w hT).Opens)
     (s : Γ(differentialsThickening w hT, V)) :
     ((thickeningDifferentialsHom w hT).val.app (op V)).hom
         ((Scheme.Hom.universalRelativeDerivation (differentialsThickeningToBase w hT)).d s) =
-      (show (extensionSheaf f p).presheaf.obj (op V) from s).1.snd :=
+      (show (extensionSheaf f p).presheaf.obj (op V) from s).val.snd :=
   congrArg (fun D : SheafOfModules.SheafDerivation _ _ => D.d s)
     ((SheafOfModules.universalDerivation_isUniversal _).postcomp_desc (thickeningDerivation w hT))
 
@@ -144,7 +144,7 @@ theorem thickeningDifferentialsMap_comp :
     V t)).symm
   refine Eq.trans ?_ (eqToHom_relativeDifferentials_app_d
     (differentialsThickeningι_comp_toBase w hT) _ _).symm
-  exact ((show (extensionSheaf f p).presheaf.obj (op V) from t).2).symm
+  exact ((show (extensionSheaf f p).presheaf.obj (op V) from t).property).symm
 
 /-- **The map `𝒞_{X/X'} ⟶ 𝓜`** induced on kernels by `i^*Ω_{X'/S} ⟶ 𝓔`. -/
 def thickeningConormalHom :
@@ -181,7 +181,7 @@ theorem isIso_thickeningConormalHom : IsIso (thickeningConormalHom w hT) := by
       (((Stacks.ConormalSequenceRight.idealConormalQuotientMap (differentialsThickeningι w hT) ≫
         (modulePushforward (differentialsThickeningι w hT).toLRSHom.toShHom).map
           (thickeningConormalHom w hT)).val.app (op V)).hom y) =
-      (show (extensionSheaf f p).presheaf.obj (op V) from incl y).1.snd := by
+      (show (extensionSheaf f p).presheaf.obj (op V) from incl y).val.snd := by
     intro y
     have h1 := congrArg (fun φ => ((Stacks.ConormalSequenceRight.idealConormalQuotientMap
       (differentialsThickeningι w hT) ≫ (modulePushforward
@@ -194,7 +194,7 @@ theorem isIso_thickeningConormalHom : IsIso (thickeningConormalHom w hT) := by
           _ _ _ V y).trans ?_
       rw [thickeningDifferentialsMap, Equiv.apply_symm_apply]
       exact thickeningDifferentialsHom_d w hT V _
-  have hfst : ∀ y, (show (extensionSheaf f p).presheaf.obj (op V) from incl y).1.fst = 0 :=
+  have hfst : ∀ y, (show (extensionSheaf f p).presheaf.obj (op V) from incl y).val.fst = 0 :=
     fun y => by
       have hy : incl y ∈ RingHom.ker ((differentialsThickeningι w hT).app V).hom := by
         rw [← Stacks.ClosedImmersion.range_idealSheafι_val_app]
@@ -213,7 +213,7 @@ theorem isIso_thickeningConormalHom : IsIso (thickeningConormalHom w hT) := by
     rw [Stacks.ClosedImmersion.range_idealSheafι_val_app]
     exact RingHom.mem_ker.mpr (extensionKernelInclusion_mem_kernel w _ m)
   exact ⟨y, hj ((key y).trans (congrArg (fun z : Γ(differentialsThickening w hT, V) =>
-    (show (extensionSheaf f p).presheaf.obj (op V) from z).1.snd) hy))⟩
+    (show (extensionSheaf f p).presheaf.obj (op V) from z).val.snd) hy))⟩
 
 /-- **The morphism from the conormal sequence of `X ⊂ X'` to the given extension**, the identity
 on `Ω_{X/S}`. -/

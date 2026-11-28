@@ -594,21 +594,21 @@ theorem cycleGroupRestrict_fundamentalCycle (k : ℤ) :
     have h1 := cycleAssociatedToClosedSubscheme_apply C sX (𝟙 X) k ⟨v z, hvz⟩
       (by change relativeDimension C.dimensionFunction sX (v z) = k; rw [← hδ]; exact hz.2)
     have h2 := cycleAssociatedToClosedSubscheme_apply C sU (𝟙 U) k ⟨z, hz.1⟩ hz.2
-    change (cycleAssociatedToClosedSubscheme C sX (𝟙 X) k).1 (v z) =
-      (cycleAssociatedToClosedSubscheme C sU (𝟙 U) k).1 z
+    change (cycleAssociatedToClosedSubscheme C sX (𝟙 X) k).val (v z) =
+      (cycleAssociatedToClosedSubscheme C sU (𝟙 U) k).val z
     refine h1.trans (Eq.trans ?_ h2.symm)
     rw [componentMultiplicity_eq_length_stalk, componentMultiplicity_eq_length_stalk]
     exact congrArg (fun n : ℕ∞ => ((n.toNat : ℕ) : ℤ)) (Module.length_eq_of_ringEquiv
       (asIso (v.stalkMap z)).commRingCatIsoToRingEquiv)
-  · change (cycleAssociatedToClosedSubscheme C sX (𝟙 X) k).1 (v z) =
-      (cycleAssociatedToClosedSubscheme C sU (𝟙 U) k).1 z
+  · change (cycleAssociatedToClosedSubscheme C sX (𝟙 X) k).val (v z) =
+      (cycleAssociatedToClosedSubscheme C sU (𝟙 U) k).val z
     rw [cycleAssociatedToClosedSubscheme_apply_eq_zero C sX (𝟙 X) k (v z) ?_,
       cycleAssociatedToClosedSubscheme_apply_eq_zero C sU (𝟙 U) k z ?_]
     · rintro ⟨ξ, hξ, hd⟩
-      exact hz ⟨hξ ▸ ξ.2, hd⟩
+      exact hz ⟨hξ ▸ ξ.property, hd⟩
     · rintro ⟨ξ, hξ, hd⟩
-      have hξ' : ξ.1 = v z := hξ
-      refine hz ⟨v.isOpenEmbedding.mem_genericPoints_iff.1 (hξ' ▸ ξ.2), ?_⟩
+      have hξ' : ξ.val = v z := hξ
+      refine hz ⟨v.isOpenEmbedding.mem_genericPoints_iff.1 (hξ' ▸ ξ.property), ?_⟩
       rw [hδ]
       exact hd
 
@@ -626,7 +626,7 @@ vanishes in every degree `k ≠ n`. -/
 theorem fundamentalChowClass_eq_zero_of_deltaDimension_eq {T : Scheme.{u}} (sT : T ⟶ C.S)
     [LocallyOfFiniteType sT] {n k : ℤ}
     (hT : ∀ W : irreducibleComponents T, deltaDimension C sT
-      ⟨W, W.2.1, isClosed_of_mem_irreducibleComponents (W : Set T) W.2⟩ = n)
+      ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set T) W.property⟩ = n)
     (hk : k ≠ n) : fundamentalChowClass C sT k = 0 := by
   rw [fundamentalChowClass, fundamentalCycle_eq_zero_of_notMem_fundamentalClassDegrees C sT ?_,
     map_zero]
@@ -762,7 +762,7 @@ theorem chowGroupRestrict_lciGysinChow_fundamentalChowClass
       (chowGroupRestrict_congr C _ _ u₀ hu₀ (n - q) (w ≫ v') hw.symm _)) z
   rw [hR]
   have hT : ∀ W : irreducibleComponents (V : Scheme.{u}), deltaDimension C (V.ι ≫ sY)
-      ⟨W, W.2.1, isClosed_of_mem_irreducibleComponents (W : Set V) W.2⟩ = nb :=
+      ⟨W, W.property.1, isClosed_of_mem_irreducibleComponents (W : Set V) W.property⟩ = nb :=
     deltaDimension_connectedComponentOpens C sY hY b
   by_cases hn : n = nb
   swap

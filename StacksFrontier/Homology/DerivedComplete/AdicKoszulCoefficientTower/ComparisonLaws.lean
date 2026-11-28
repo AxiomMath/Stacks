@@ -4,6 +4,7 @@ public import StacksFrontier.Homology.DerivedComplete.AdicKoszulCoefficientTower
 import all StacksFrontier.Homology.DerivedComplete.AdicKoszulCoefficientTower.Formulas
 import all StacksFrontier.Homology.DerivedComplete.AdicKoszulCoefficientTower.FiltrationLaws
 import all StacksFrontier.Homology.DerivedComplete.AdicKoszulCoefficientTower.GradedQuasiIso
+import StacksFrontier.Algebra.Homology.Embedding.StupidTrunc
 import Mathlib
 import all Mathlib.CategoryTheory.Limits.HasLimits
 
@@ -60,7 +61,7 @@ private theorem comparison_transition {r : ℕ} {f : Fin r → A}
     rw [← Category.assoc, filteredTransitionTerm_projection, Category.assoc,
       coefficientKoszulTransitionTerm_proj, ← Category.assoc]
   rw [hpr, Functor.map_comp]
-  try simp only [Category.assoc]
+  simp only [Category.assoc]
   erw [← Category.assoc (ModuleCat.ofHom
       ((TensorProduct.mk (ULift.{v} A)
         (((complexUniverseLift (A := A)).obj K).X (t + S.card)) _).flip
@@ -182,12 +183,12 @@ private theorem standardKoszul_d_exteriorBasis
       (i := degree) rfl
     (standardKoszulStage family none power).d (-((degree + 1 : ℕ) : ℤ)) (-(degree : ℤ))
         (sourceIso.inv ((Pi.basisFun A (Fin rank)).exteriorPower (degree + 1) subset)) =
-      ∑ index : subset.1,
-        ((-1 : A) ^ (subset.1.filter (· < index.1)).card * family index.1 ^ (power + 1)) •
+      ∑ index : subset.val,
+        ((-1 : A) ^ (subset.val.filter (· < index.val)).card * family index.val ^ (power + 1)) •
           targetIso.inv ((Pi.basisFun A (Fin rank)).exteriorPower degree
-            ⟨subset.1.erase index.1, by
-              change (subset.1.erase index.1).card = degree
-              rw [Finset.card_erase_of_mem index.2, subset.2]; omega⟩) := by
+            ⟨subset.val.erase index.val, by
+              change (subset.val.erase index.val).card = degree
+              rw [Finset.card_erase_of_mem index.property, subset.property]; omega⟩) := by
   dsimp only
   let complex := Koszul.seqComplex (fun index => family index ^ (power + 1))
   let sourceIso := HomologicalComplex.extendXIso complex ComplexShape.embeddingDownNat
@@ -226,7 +227,7 @@ private theorem stupidTruncSection_comm_of_le
       (ComplexShape.embeddingUpIntGE cutoff).f (i - cutoff).toNat = i := by
     change cutoff + ((i - cutoff).toNat : ℤ) = i
     omega
-  rw [stupidTrunc_d_eq complex _ (index source sourceSurvives) (index target targetSurvives)]
+  rw [complex.stupidTrunc_d_eq _ (index source sourceSurvives) (index target targetSurvives)]
   simp only [stupidTruncSection, dite_eq_left sourceSurvives, dite_eq_left targetSurvives,
     Iso.inv_hom_id_assoc]
 
@@ -256,13 +257,13 @@ private theorem standardKoszul_d_exteriorBasis_cutoff
     (standardKoszulStage family cutoff power).d (-((degree + 1 : ℕ) : ℤ)) (-(degree : ℤ))
         (standardKoszulSectionTerm family cutoff power (-((degree + 1 : ℕ) : ℤ))
           (sourceIso.inv ((Pi.basisFun A (Fin rank)).exteriorPower (degree + 1) subset))) =
-      ∑ index : subset.1,
-        ((-1 : A) ^ (subset.1.filter (· < index.1)).card * family index.1 ^ (power + 1)) •
+      ∑ index : subset.val,
+        ((-1 : A) ^ (subset.val.filter (· < index.val)).card * family index.val ^ (power + 1)) •
           standardKoszulSectionTerm family cutoff power (-(degree : ℤ))
             (targetIso.inv ((Pi.basisFun A (Fin rank)).exteriorPower degree
-              ⟨subset.1.erase index.1, by
-                change (subset.1.erase index.1).card = degree
-                rw [Finset.card_erase_of_mem index.2, subset.2]; omega⟩)) := by
+              ⟨subset.val.erase index.val, by
+                change (subset.val.erase index.val).card = degree
+                rw [Finset.card_erase_of_mem index.property, subset.property]; omega⟩)) := by
   have targetSurvives : CutoffLE cutoff (some (-(degree : ℤ))) := by
     cases cutoff with
     | none => trivial
@@ -341,7 +342,6 @@ private theorem tensor_summand_differential_apply
       totalIndex)
   simpa [Units.smul_def, ← Int.cast_smul_eq_zsmul A, Int.coe_negOnePow] using equality
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem tensor_koszul_basis_differential
     {rank : ℕ} (family : Fin rank → A) (cutoff : Option ℤ) (power degree : ℕ)
     (coefficient : CochainComplex (ModuleCat.{u} A) ℤ)
@@ -363,17 +363,17 @@ private theorem tensor_koszul_basis_differential
         ℤ))
         (totalDegree + 1) (by omega)
         (coefficient.d coefficientDegree (coefficientDegree + 1) left ⊗ₜ[A] sourceBasis) +
-      ∑ index : subset.1,
+      ∑ index : subset.val,
         ((-1 : A) ^ coefficientDegree.natAbs *
-          ((-1 : A) ^ (subset.1.filter (· < index.1)).card * family index.1 ^ (power + 1))) •
+          ((-1 : A) ^ (subset.val.filter (· < index.val)).card * family index.val ^ (power + 1))) •
         HomologicalComplex.ιTensorObj coefficient factor coefficientDegree (-(degree : ℤ))
           (totalDegree + 1) (by omega)
           (left ⊗ₜ[A] standardKoszulSectionTerm family cutoff power (-(degree : ℤ))
             ((HomologicalComplex.extendXIso complex ComplexShape.embeddingDownNat
               (i := degree) rfl).inv ((Pi.basisFun A (Fin rank)).exteriorPower degree
-                ⟨subset.1.erase index.1, by
-                  change (subset.1.erase index.1).card = degree
-                  rw [Finset.card_erase_of_mem index.2, subset.2]; omega⟩))) := by
+                ⟨subset.val.erase index.val, by
+                  change (subset.val.erase index.val).card = degree
+                  rw [Finset.card_erase_of_mem index.property, subset.property]; omega⟩))) := by
   dsimp only
   rw [tensor_summand_differential_apply coefficient (standardKoszulStage family cutoff power)
     coefficientDegree (-((degree + 1 : ℕ) : ℤ)) totalDegree totalIndex (-(degree : ℤ)) (by omega)]
@@ -388,8 +388,8 @@ private theorem tensor_koszul_basis_differential
 private def subsetEraseInsertEquiv {index : Type*} [DecidableEq index] :
     (Σ subset : Finset index, {element // element ∈ subset}) ≃
       (Σ subset : Finset index, {element // element ∉ subset}) where
-  toFun pair := ⟨pair.1.erase pair.2.1, pair.2.1, Finset.notMem_erase _ _⟩
-  invFun pair := ⟨insert pair.2.1 pair.1, pair.2.1, Finset.mem_insert_self _ _⟩
+  toFun pair := ⟨pair.1.erase pair.2.val, pair.2.val, Finset.notMem_erase _ _⟩
+  invFun pair := ⟨insert pair.2.val pair.1, pair.2.val, Finset.mem_insert_self _ _⟩
   left_inv := by
     rintro ⟨subset, element, member⟩
     apply Sigma.ext (Finset.insert_erase member)
@@ -404,12 +404,12 @@ private theorem sum_erase_eq_sum_insert
     {index target : Type*} [Fintype index] [DecidableEq index] [AddCommMonoid target]
     (term : (subset : Finset index) → {element // element ∉ subset} → target) :
     (∑ subset : Finset index, ∑ element : subset,
-        term (subset.erase element.1) ⟨element.1, Finset.notMem_erase _ _⟩) =
+        term (subset.erase element.val) ⟨element.val, Finset.notMem_erase _ _⟩) =
       ∑ subset : Finset index, ∑ element : {element // element ∉ subset}, term subset element := by
   classical
   simpa only [Fintype.sum_sigma] using
     Fintype.sum_equiv (subsetEraseInsertEquiv (index := index))
-      (fun pair => term (pair.1.erase pair.2.1) ⟨pair.2.1, Finset.notMem_erase _ _⟩)
+      (fun pair => term (pair.1.erase pair.2.val) ⟨pair.2.val, Finset.notMem_erase _ _⟩)
       (fun pair => term pair.1 pair.2) (fun _ => rfl)
 
 private theorem filter_lt_erase {index : Type*} [LinearOrder index]
@@ -423,16 +423,16 @@ private theorem filter_lt_erase {index : Type*} [LinearOrder index]
 
 /-- Erasing an element of a finset shifts the cast cardinality by one. -/
 private theorem add_card_erase_eq {rank : ℕ} (degree : ℤ) (subset : Finset (Fin rank))
-    (index : subset) : degree + subset.card = degree + 1 + (subset.erase index.1).card := by
-  have := Finset.card_erase_of_mem index.2
-  have := Finset.card_pos.mpr ⟨index.1, index.2⟩
+    (index : subset) : degree + subset.card = degree + 1 + (subset.erase index.val).card := by
+  have := Finset.card_erase_of_mem index.property
+  have := Finset.card_pos.mpr ⟨index.val, index.property⟩
   omega
 
 /-- Inserting a new element into a finset shifts the cast cardinality by one. -/
 private theorem add_card_insert_eq {rank : ℕ} (degree : ℤ) (subset : Finset (Fin rank))
     (index : {element // element ∉ subset}) :
-    degree + (insert index.1 subset).card = degree + 1 + subset.card := by
-  have := Finset.card_insert_of_notMem index.2
+    degree + (insert index.val subset).card = degree + 1 + subset.card := by
+  have := Finset.card_insert_of_notMem index.property
   omega
 
 private theorem signed_koszul_sum_erase_eq_sum_insert
@@ -441,20 +441,20 @@ private theorem signed_koszul_sum_erase_eq_sum_insert
     (payload : Finset (Fin rank) → Finset (Fin rank) → Fin rank → target) :
     (∑ subset : Finset (Fin rank), ∑ element : subset,
         ((-1 : A) ^ (totalDegree + subset.card).natAbs *
-          (-1 : A) ^ (subset.filter (· < element.1)).card * family element.1 ^ (power + 1)) •
-          payload (subset.erase element.1) subset element.1) =
+          (-1 : A) ^ (subset.filter (· < element.val)).card * family element.val ^ (power + 1)) •
+          payload (subset.erase element.val) subset element.val) =
       ∑ subset : Finset (Fin rank), ∑ element : {element // element ∉ subset},
         ((-1 : A) ^ (totalDegree + subset.card + 1).natAbs *
-          (-1 : A) ^ (subset.filter (· < element.1)).card * family element.1 ^ (power + 1)) •
-          payload subset (insert element.1 subset) element.1 := by
+          (-1 : A) ^ (subset.filter (· < element.val)).card * family element.val ^ (power + 1)) •
+          payload subset (insert element.val subset) element.val := by
   classical
   rw [← sum_erase_eq_sum_insert]
   apply Finset.sum_congr rfl
   intro subset _
   apply Finset.sum_congr rfl
   intro element _
-  rw [Finset.insert_erase element.2, filter_lt_erase]
-  rw [show totalDegree + subset.card = totalDegree + (subset.erase element.1).card + 1 by
+  rw [Finset.insert_erase element.property, filter_lt_erase]
+  rw [show totalDegree + subset.card = totalDegree + (subset.erase element.val).card + 1 by
     have := add_card_erase_eq totalDegree subset element
     omega]
 
@@ -545,22 +545,23 @@ private theorem koszulTensorBasisAt_differential
       koszulTensorBasisAt family cutoff power coefficient exteriorDegree subset
         (coefficientDegree + 1) (totalDegree + 1) (by omega)
         (coefficient.d coefficientDegree (coefficientDegree + 1) element) +
-      ∑ index : subset.1,
+      ∑ index : subset.val,
         ((-1 : A) ^ coefficientDegree.natAbs *
-          ((-1 : A) ^ (subset.1.filter (· < index.1)).card * family index.1 ^ (power + 1))) •
+          ((-1 : A) ^ (subset.val.filter (· < index.val)).card * family index.val ^ (power + 1))) •
           koszulTensorBasisAt family cutoff power coefficient (exteriorDegree - 1)
-            ⟨subset.1.erase index.1, by rw [Finset.card_erase_of_mem index.2, subset.2]⟩
+            ⟨subset.val.erase index.val,
+                by rw [Finset.card_erase_of_mem index.property, subset.property]⟩
             coefficientDegree (totalDegree + 1) (by
-              have positive : 0 < exteriorDegree := subset.2 ▸ Finset.card_pos.mpr ⟨index.1,
-                index.2⟩
+              have positive : 0 < exteriorDegree :=
+                subset.property ▸ Finset.card_pos.mpr ⟨index.val, index.property⟩
               rw [Nat.cast_sub (by omega : 1 ≤ exteriorDegree)]
               simp only [Nat.cast_one]
               omega) element := by
   cases exteriorDegree with
   | zero =>
-    have empty : subset.1 = ∅ := Finset.card_eq_zero.mp subset.2
-    let : IsEmpty subset.1 := ⟨fun index => by simpa only [empty, Finset.notMem_empty] using
-      index.2⟩
+    have empty : subset.val = ∅ := Finset.card_eq_zero.mp subset.property
+    let : IsEmpty subset.val := ⟨fun index => by simpa only [empty, Finset.notMem_empty] using
+      index.property⟩
     simp only [Finset.univ_eq_empty, Finset.sum_empty, add_zero]
     have coefficientEquality : coefficientDegree = totalDegree := by omega
     subst coefficientDegree
@@ -589,9 +590,9 @@ private theorem koszulTensorBasisAt_eq_value
     (element : coefficient.X coefficientDegree) :
     koszulTensorBasisAt family cutoff power coefficient exteriorDegree subset
         coefficientDegree totalDegree totalIndex element =
-      koszulTensorBasisValue family cutoff power coefficient totalDegree subset.1
-        ((eqToHom (congrArg coefficient.X (show coefficientDegree = totalDegree + subset.1.card by
-          rw [subset.2]; omega))) element) := by
+      koszulTensorBasisValue family cutoff power coefficient totalDegree subset.val
+        ((eqToHom (congrArg coefficient.X (show coefficientDegree = totalDegree + subset.val.card by
+          rw [subset.property]; omega))) element) := by
   rcases subset with ⟨subset, cardinality⟩
   dsimp only at *
   subst exteriorDegree
@@ -620,8 +621,9 @@ private theorem koszulTensorBasisValue_differential
         (coefficient.d (degree + subset.card) ((degree + 1) + subset.card) element) +
       ∑ index : subset,
         ((-1 : A) ^ (degree + subset.card).natAbs *
-          ((-1 : A) ^ (subset.filter (· < index.1)).card * family index.1 ^ (power + 1))) •
-          koszulTensorBasisValue family cutoff power coefficient (degree + 1) (subset.erase index.1)
+          ((-1 : A) ^ (subset.filter (· < index.val)).card * family index.val ^ (power + 1))) •
+          koszulTensorBasisValue family cutoff power coefficient (degree +
+              1) (subset.erase index.val)
             ((eqToHom (congrArg coefficient.X (add_card_erase_eq degree subset index)))
               element) := by
   have differential := koszulTensorBasisAt_differential family cutoff power coefficient subset.card
@@ -684,8 +686,8 @@ private theorem summedComparison_differential
           (coefficient.d (degree + subset.card) ((degree + 1) + subset.card) (elements subset)) +
         ∑ index : subset,
           ((-1 : A) ^ (degree + subset.card).natAbs *
-            (-1 : A) ^ (subset.filter (· < index.1)).card * family index.1 ^ (power + 1)) •
-            payload (subset.erase index.1) subset index.1 := by
+            (-1 : A) ^ (subset.filter (· < index.val)).card * family index.val ^ (power + 1)) •
+            payload (subset.erase index.val) subset index.val := by
     have erasedDegree (index : subset) := add_card_erase_eq degree subset index
     by_cases survives : CutoffLE cutoff (some (-(subset.card : ℤ)))
     · simpa only [payload, movedCoefficient, dite_eq_left (erasedDegree _), mul_assoc] using
@@ -740,23 +742,22 @@ private theorem liftedCoefficientDifferential_apply
   apply Finset.sum_congr rfl
   intro index _
   change ((-1 : ULift.{v} A) ^ (degree + subset.card + 1).natAbs *
-      (-1 : ULift.{v} A) ^ (subset.filter (· < index.1)).card *
-        (ULift.up (family index.1) : ULift.{v} A) ^ (power + 1)).down •
+      (-1 : ULift.{v} A) ^ (subset.filter (· < index.val)).card *
+        (ULift.up (family index.val) : ULift.{v} A) ^ (power + 1)).down •
           (_ : coefficient.X ((degree + 1) + subset.card)) =
     ((-1 : A) ^ (degree + subset.card + 1).natAbs *
-      (-1 : A) ^ (subset.filter (· < index.1)).card * family index.1 ^ (power + 1)) •
+      (-1 : A) ^ (subset.filter (· < index.val)).card * family index.val ^ (power + 1)) •
         (_ : coefficient.X ((degree + 1) + subset.card))
   have scalarEquality : ((-1 : ULift.{v} A) ^ (degree + subset.card + 1).natAbs *
-      (-1 : ULift.{v} A) ^ (subset.filter (· < index.1)).card *
-        (ULift.up (family index.1) : ULift.{v} A) ^ (power + 1)).down =
+      (-1 : ULift.{v} A) ^ (subset.filter (· < index.val)).card *
+        (ULift.up (family index.val) : ULift.{v} A) ^ (power + 1)).down =
     (-1 : A) ^ (degree + subset.card + 1).natAbs *
-      (-1 : A) ^ (subset.filter (· < index.1)).card * family index.1 ^ (power + 1) := by
+      (-1 : A) ^ (subset.filter (· < index.val)).card * family index.val ^ (power + 1) := by
     rfl
   rw [scalarEquality]
   congr 1
   exact lifted_coefficient_eqToHom coefficient (add_card_insert_eq degree subset index) _
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem comparison_comm_succ
     {rank : ℕ} (family : Fin rank → A) (cutoff : Option ℤ) (power : ℕ)
     (coefficient : CochainComplex (ModuleCat.{v} A) ℤ) (degree : ℤ) :

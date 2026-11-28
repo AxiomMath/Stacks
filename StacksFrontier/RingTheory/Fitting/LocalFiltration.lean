@@ -155,7 +155,7 @@ def gradedQuotMapEquiv (φ : M →ₗ[R] M₂) (hφ : Function.Injective φ) (N 
   · intro hy
     have hy' : (y : M₂) ∈ N.map φ := hy
     obtain ⟨x, hxN, hx⟩ := hy'
-    obtain ⟨x', hx'P, hx'⟩ := y.2
+    obtain ⟨x', hx'P, hx'⟩ := y.property
     have hxx' : x = x' := hφ (by rw [hx, hx'])
     have hxP : x ∈ P := by rw [hxx']; exact hx'P
     have hxN' : x ∈ N := hxN
@@ -177,7 +177,7 @@ def gradedQuotComapEquiv (φ : M →ₗ[R] M₂) (hφ : Function.Surjective φ) 
       obtain ⟨a, ha⟩ := hφ (b : M₂)
       have haP : a ∈ P.comap φ := by
         rw [Submodule.mem_comap, ha]
-        exact b.2
+        exact b.property
       refine ⟨⟨a, haP⟩, ?_⟩
       have hb : φ.restrict hres ⟨a, haP⟩ = b := Subtype.ext (by rw [hψcoe]; exact ha)
       rw [LinearMap.comp_apply, hb, Submodule.mkQ_apply]

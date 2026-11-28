@@ -309,7 +309,7 @@ omit [Algebra R A] [IsScalarTower R A A₁] in
 @[instance_reducible]
 def middleModule (K : DerivedCategory (ModuleCat.{u} A)) (n : ℤ) :
     Module (A₁ ⊗[R] R') (middleCohomology (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n) :=
-  (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).1
+  (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).val
 
 /-- **The `A`-side part of the map induced by a morphism of squares**, on derived base changes:
 `K|_R ⊗ᴸ_R R' ⟶ (K ⊗ᴸ_A A₁)|_R ⊗ᴸ_R R'`, the restriction to `R` taken through `R₁`. -/
@@ -447,8 +447,8 @@ def middleLinearMap (K : DerivedCategory (ModuleCat.{u} A)) (n : ℤ) :
           rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
         rw [ht₁, ht, mul_smul, mul_smul, baseChangeCohomologyModule_includeLeft_smul,
           middleHomologyMap_action, baseChangeCohomologyModule_includeRight_smul, θ.map_smul,
-          (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).2.2,
-          (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).2.1] }
+          (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).property.2,
+          (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).property.1] }
 
 omit [Algebra R A'] [Algebra A A'] [Algebra R' A'] [IsScalarTower R A A'] [IsScalarTower R R' A']
   [Algebra R₁ A₁'] [Algebra A₁ A₁'] [Algebra R₁' A₁'] [IsScalarTower R₁ A₁ A₁']
@@ -495,7 +495,8 @@ theorem isBaseChange_middleLinearMap [Module.Flat A A₁] (K : DerivedCategory (
     (isBaseChangeOfActions_middleHomologyMap (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁)
       K n).isBaseChange
       (fun x m => (baseChangeCohomologyModule_includeLeft_smul (R := R) (R' := R') K n x m).symm)
-      (fun y m => ((middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).2.2 y m).symm)
+      (fun y m =>
+          ((middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).property.2 y m).symm)
       _ (fun _ => rfl)
   refine isBaseChange_of_isBaseChange_of_span (T := A) (T' := A₁) _ hj fun x => ?_
   induction x using TensorProduct.inductionOn with
@@ -628,7 +629,7 @@ def middleComparisonLinearMap (K : DerivedCategory (ModuleCat.{u} A)) (n : ℤ) 
       induction t using TensorProduct.inductionOn generalizing m with
       | add x y hx hy =>
         rw [add_smul, q.hom.map_add, hx, hy, map_add, add_smul]
-        all_goals rfl
+        rfl
       | tmul a r =>
         have ht : a ⊗ₜ[R] r =
             (Algebra.TensorProduct.includeLeft (R := R) (S := R) a : A₁ ⊗[R] R') *
@@ -643,8 +644,8 @@ def middleComparisonLinearMap (K : DerivedCategory (ModuleCat.{u} A)) (n : ℤ) 
           change _ = (a ⊗ₜ[R₁] 1) * (1 ⊗ₜ[R₁] algebraMap R' R₁' r)
           rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
         rw [ht₁, ht, mul_smul, mul_smul,
-          (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).2.2,
-          (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).2.1, hA,
+          (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).property.2,
+          (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).property.1, hA,
           q.hom.map_smul, baseChangeCohomologyModule_includeLeft_smul,
           baseChangeCohomologyModule_includeRight_smul]
         rfl }
@@ -716,8 +717,8 @@ theorem isBaseChange_middleComparisonLinearMap [Module.Flat R R₁]
     | tmul r s =>
       rw [hνtmul, tmul_eq_includeLeft_mul_includeRight (R := R) (algebraMap R₁ A₁ r) s,
         tmul_eq_includeLeft_mul_includeRight (R := R) r s, mul_smul, mul_smul,
-        (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).2.2,
-        (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).2.1,
+        (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).property.2,
+        (middleModuleData (R := R) (R' := R') (R₁ := R₁) (A₁ := A₁) K n).property.1,
         middleAction_algebraMap₁, baseChangeCohomologyModule_includeLeft_smul,
         baseChangeCohomologyModule_includeRight_smul]
   have : IsScalarTower T C M := ⟨fun t c m => by

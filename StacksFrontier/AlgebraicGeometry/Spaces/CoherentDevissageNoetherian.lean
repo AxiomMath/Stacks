@@ -97,16 +97,19 @@ Stacks 07UR by `AlgebraicGeometry.Space.hasIdealDevissage_of_isCoherent`, cohere
 `AlgebraicGeometry.Space.isCoherent_modulePushforward_quasicoherentIdeal`, and Stacks 07UQ by
 `AlgebraicGeometry.Space.existsIdealInjectionDevissageStep_of_isNoetherian`. -/
 theorem property_of_coherent_of_isNoetherian (hZtop : B.Contains (⊤_ Scheme.{u}))
-    (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.1)
-    (P : Modules.{u, u} B S hS X.1 X.2 → Prop)
-    (hzero : ∀ M : Modules.{u, u} B S hS X.1 X.2, IsZero M → P M)
+    (X : AlgebraicSpaces B S hS) (hX : IsNoetherian B S hS hZtop X.obj)
+    (P : Modules.{u, u} B S hS X.obj X.property → Prop)
+    (hzero : ∀ M : Modules.{u, u} B S hS X.obj X.property, IsZero M → P M)
     (h1 : TwoOutOfThreeCoherent B S hS X P)
-    (h2 : ∀ F : Modules.{u, u} B S hS X.1 X.2, IsCoherent B S hS X.1 X.2 F → ∀ r : ℕ, 1 ≤ r →
+    (h2 : ∀ F : Modules.{u, u} B S hS X.obj X.property,
+        IsCoherent B S hS X.obj X.property F → ∀ r : ℕ, 1 ≤ r →
       P (⨁ fun _ : Fin r => F) → P F)
     (h3 : HasCoherentWitnessOnIntegralSubspaces B S hS X P)
-    (M : Modules.{u, u} B S hS X.1 X.2) (hM : IsCoherent B S hS X.1 X.2 M) : P M := by
-  let P' : Modules.{u, u} B S hS X.1 X.2 → Prop := fun N => IsCoherent B S hS X.1 X.2 N → P N
-  have hdev : ∀ N : Modules.{u, u} B S hS X.1 X.2, IsCoherent B S hS X.1 X.2 N →
+    (M : Modules.{u, u} B S hS X.obj X.property) (hM : IsCoherent B S hS X.obj X.property
+        M) : P M := by
+  let P' : Modules.{u, u} B S hS X.obj X.property → Prop :=
+    fun N => IsCoherent B S hS X.obj X.property N → P N
+  have hdev : ∀ N : Modules.{u, u} B S hS X.obj X.property, IsCoherent B S hS X.obj X.property N →
       HasIdealDevissage B S hS X N :=
     hasIdealDevissage_of_isCoherent B S hS hZtop X hX
   have h07UH : IdealPushforwardCoherent B S hS X := fun Z hZ I =>
@@ -117,11 +120,12 @@ theorem property_of_coherent_of_isNoetherian (hZtop : B.Contains (⊤_ Scheme.{u
     ⟨fun a b _ => t₁ (a c₁) (b c₃), fun a b _ => t₂ (a c₂) (b c₃),
       fun a b _ => t₃ (a c₁) (b c₂)⟩
   have h2' : ClosedUnderDirectSumDescent B S hS X P' := fun F r hr hP hF =>
-    h2 F hF r hr (hP (isCoherent_biproductConst B S hS X.1 X.2 F hF r))
+    h2 F hF r hr (hP (isCoherent_biproductConst B S hS X.obj X.property F hF r))
   have h3' : HasCoherentWitnessOnIntegralSubspaces B S hS X P' := fun Z hZ hint => by
     obtain ⟨G, hG, hsupp, hP⟩ := h3 Z hZ hint
     exact ⟨G, hG, hsupp, fun _ => hP⟩
-  have hzero' : ∀ N : Modules.{u, u} B S hS X.1 X.2, IsZero N → P' N := fun N hN _ => hzero N hN
+  have hzero' : ∀ N : Modules.{u, u} B S hS X.obj X.property, IsZero N → P' N :=
+    fun N hN _ => hzero N hN
   exact property_of_forall_hasIdealDevissage B S hS X hdev P' hzero'
     (closedUnderCoherentExtensions_of_twoOutOfThreeCoherent B S hS X P' h1')
     (fun Z hZ hint I =>

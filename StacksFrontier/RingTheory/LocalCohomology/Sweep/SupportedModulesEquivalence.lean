@@ -303,7 +303,7 @@ private theorem isZero_localCohomologyWithSupportIn_single
   refine isZero_of_isColimit_of_isZero
     (isColimitClosedSupportCoconeOfKInjective.{u, v} T i K) (fun J ↦ ?_)
   refine (isZero_localCohomologyWithSupportIn_zeroLocus_single.{u, v} A hdim
-    (OrderDual.ofDual J).1 M i hi).of_iso ?_
+    (OrderDual.ofDual J).val M i hi).of_iso ?_
   exact (DerivedCategory.homologyFunctor (ModuleCat.{max u v} A) i).mapIso
     ((derivedSectionsWithSupportIn.{u, v} A (ClosedSupportIdeal.support A J)).mapIso eY)
 

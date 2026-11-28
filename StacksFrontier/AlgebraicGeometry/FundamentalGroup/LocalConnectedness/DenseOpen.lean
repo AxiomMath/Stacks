@@ -468,22 +468,22 @@ lemma spread_finiteEtale_hom_from_gluingData
   let aZ := aa Z
   let bY := bb Y
   let bZ := bb Z
-  let fOpen : DY.1.left ⟶ DZ.1.left :=
+  let fOpen : DY.obj.left ⟶ DZ.obj.left :=
     ObjectProperty.homMk (aY.hom ≫ fUo ≫ aZ.inv)
-  let fLocal : DY.1.right ⟶ DZ.1.right :=
+  let fLocal : DY.obj.right ⟶ DZ.obj.right :=
     ObjectProperty.homMk (bY.hom ≫ fAo ≫ bZ.inv)
   have hsq :
-      (restrictOpenToPuncturedLocal S U x).map fOpen ≫ DZ.1.hom =
-        DY.1.hom ≫ (restrictLocalToPuncturedLocal S U x).map fLocal := by
+      (restrictOpenToPuncturedLocal S U x).map fOpen ≫ DZ.obj.hom =
+        DY.obj.hom ≫ (restrictLocalToPuncturedLocal S U x).map fLocal := by
     apply ObjectProperty.hom_ext
     change (Over.pullback (S.fromSpecStalk x ∣_ U)).map
-        (aY.hom ≫ fUo ≫ aZ.inv) ≫ DZ.1.hom.hom =
-      DY.1.hom.hom ≫ (Over.pullback ((S.fromSpecStalk x ⁻¹ᵁ U).ι)).map
+        (aY.hom ≫ fUo ≫ aZ.inv) ≫ DZ.obj.hom.hom =
+      DY.obj.hom.hom ≫ (Over.pullback ((S.fromSpecStalk x ⁻¹ᵁ U).ι)).map
         (bY.hom ≫ fAo ≫ bZ.inv)
     have hside : ∀ D : FiniteEtaleOver S,
         (Over.pullback (S.fromSpecStalk x ∣_ U)).map (aa D).hom ≫
             (canonicalOverlapIso S U x (Over.mk D.hom)).hom =
-          ((Q ⋙ e.functor).obj (neighborhoodModelOfFiniteEtale U x D)).1.hom.hom ≫
+          ((Q ⋙ e.functor).obj (neighborhoodModelOfFiniteEtale U x D)).obj.hom.hom ≫
             (Over.pullback ((S.fromSpecStalk x ⁻¹ᵁ U).ι)).map (bb D).hom := by
       intro D
       have hD := hc (neighborhoodModelOfFiniteEtale U x D)
@@ -505,7 +505,7 @@ lemma spread_finiteEtale_hom_from_gluingData
       rfl
     exact functor_conjugate_square (Over.pullback (S.fromSpecStalk x ∣_ U))
       (Over.pullback ((S.fromSpecStalk x ⁻¹ᵁ U).ι)) aY aZ bY bZ
-      DY.1.hom.hom DZ.1.hom.hom
+      DY.obj.hom.hom DZ.obj.hom.hom
       (canonicalOverlapIso S U x (Over.mk Y.hom)).hom
       (canonicalOverlapIso S U x (Over.mk Z.hom)).hom
       fUo fAo (hside Y) (hside Z) hcompat

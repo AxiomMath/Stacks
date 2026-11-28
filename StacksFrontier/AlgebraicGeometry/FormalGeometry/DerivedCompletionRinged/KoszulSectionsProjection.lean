@@ -432,11 +432,11 @@ evaluation at an object is a ring map out of them, so the composite carries a pr
 to the product of the powers. -/
 theorem koszulFamily_globalSectionOfSections (e : Fin r → ℕ) :
     koszulFamily X (fun i => globalSectionOfSections (ρ (a i))) e =
-      ⟨(ρ (moduleKoszulValue a e)).1, fun g => (ρ (moduleKoszulValue a e)).2 g⟩ := by
+      ⟨(ρ (moduleKoszulValue a e)).val, fun g => (ρ (moduleKoszulValue a e)).property g⟩ := by
   refine Subtype.ext (funext fun U => ?_)
   change koszulValue X (fun i => globalSectionOfSections (ρ (a i))) e U =
-    (ρ (moduleKoszulValue a e)).1 U
-  have hev : ∀ x : A, (ρ x).1 U = ((sectionsEval U).comp ρ) x := fun _ => rfl
+    (ρ (moduleKoszulValue a e)).val U
+  have hev : ∀ x : A, (ρ x).val U = ((sectionsEval U).comp ρ) x := fun _ => rfl
   rw [koszulValue, hev, moduleKoszulValue, map_prod]
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [map_pow, ← hev, globalSectionVal_globalSectionOfSections]

@@ -409,7 +409,7 @@ public theorem fundamentalGroupEquiv_zeroScheme_of_hasPurity
   ⟨_, (AlgebraicGeometry.fundamentalGroupContinuousMulEquivOfFiniteEtaleBaseChange
       (zeroScheme X L s).subschemeι
       (isEquivalence_finiteEtaleBaseChange_zeroScheme_of_hasPurity k f L hL s hdepth hpurity
-        halgebraize) y).2⟩
+        halgebraize) y).property⟩
 
 /-! ### Tag 0ELE -/
 

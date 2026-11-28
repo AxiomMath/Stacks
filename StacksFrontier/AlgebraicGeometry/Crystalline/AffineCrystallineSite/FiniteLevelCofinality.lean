@@ -73,8 +73,8 @@ public def completedOfCrystalline
   ring := Y.obj.ring
   fromBase := Y.obj.fromBase
   isComplete := by
-    have h := ((crystallineEquivalenceNilpotentCompleted S).1.functor.obj Y).obj.isComplete
-    rwa [(crystallineEquivalenceNilpotentCompleted S).2.1 Y] at h
+    have h := ((crystallineEquivalenceNilpotentCompleted S).val.functor.obj Y).obj.isComplete
+    rwa [(crystallineEquivalenceNilpotentCompleted S).property.1 Y] at h
   toQuotient := Y.obj.toQuotient
   commutes := Y.obj.commutes
   toQuotient_bijective := Y.property

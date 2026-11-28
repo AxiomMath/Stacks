@@ -131,7 +131,7 @@ theorem flat_of_flat_quotient_and_localization
     have hzL : eL.symm (locI z) = 0 := hIinj hnat
     exact eL.symm.injective hzL
   obtain ⟨s, hs⟩ := (IsLocalizedModule.eq_zero_iff (S := Submonoid.powers t) locI).mp hloczero
-  obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff s.1 t).mp s.2
+  obtain ⟨n, hn⟩ := (Submonoid.mem_powers_iff s.val t).mp s.property
   have hs' : t ^ n • z = 0 := by simpa [Submonoid.smul_def, hn] using hs
   have hz : z = 0 := hpow n z hs'
   have hsub : x - y = 0 := eB.injective (by simpa [z] using hz)
@@ -152,7 +152,7 @@ theorem flat_restrict_open_of_flatAt
     {X S : Scheme.{u}} (f : X ⟶ S) (U : X.Opens)
     (hU : ∀ x : X, x ∈ U → IsFlatAt f.toLRSHom.toShHom x) :
     Flat (U.ι ≫ f) :=
-  Flat.of_stalkMap _ fun y => flat_stalkMap_comp_of_isOpenImmersion U.ι f y (hU y.1 y.2)
+  Flat.of_stalkMap _ fun y => flat_stalkMap_comp_of_isOpenImmersion U.ι f y (hU y.val y.property)
 
 /-- **The basic open of a local equation misses the divisor.** If on an affine open `U` the divisor
 `I` is presented as the vanishing locus of `t ∈ Γ(X, U)`, then no point of `X.basicOpen t` lies in
@@ -274,7 +274,7 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
     have hYV : (⊤ : (Y.toScheme).Opens) ≤ gS ⁻¹ᵁ V := by
       intro z hz
       change f (j z) ∈ V
-      exact z.2
+      exact z.property
     have hZV : Z ≤ gS ⁻¹ᵁ V := le_trans (by simp) hYV
     let A := Γ(S, V)
     let B := Γ(Y.toScheme, U)
@@ -285,14 +285,14 @@ theorem flat_of_flat_off_relativeEffectiveCartierDivisor
       have hflatφ :
           (((Z.ι ≫ gS).appLE V ⊤ (by
             intro z hz
-            exact hZV z.2)).hom).Flat :=
+            exact hZV z.property)).hom).Flat :=
         Flat.flat_appLE (Z.ι ≫ gS) hV (isAffineOpen_top Z.toScheme) (by
           intro z hz
-          exact hZV z.2)
+          exact hZV z.property)
       have hmap : Z.topIso.symm.hom.hom.comp ψ =
           ((Z.ι ≫ gS).appLE V ⊤ (by
             intro z hz
-            exact hZV z.2)).hom := by
+            exact hZV z.property)).hom := by
         dsimp [ψ]
         have htop : Z.topIso.inv = Z.ι.appLE Z ⊤ (by simp) := by
           ext s

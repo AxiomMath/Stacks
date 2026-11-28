@@ -130,7 +130,7 @@ of the pushforwards `j_{η,*} 𝒪_{X,η}` is a map of `𝒪_X`-algebras: compos
 `𝒪_X ⟶ 𝒦_X` it is the product of the canonical maps `𝒪_X ⟶ j_{η,*} 𝒪_{X,η}`. -/
 theorem toTotalQuotientSheaf_comp_toGenericPointStalkProduct (X : Scheme.{u}) :
     X.toTotalQuotientSheaf ≫ toGenericPointStalkProduct X =
-      Pi.lift fun η : genericPoints X ↦ toStalkSpecPushforwardStructure X η.1 := by
+      Pi.lift fun η : genericPoints X ↦ toStalkSpecPushforwardStructure X η.val := by
   refine Pi.hom_ext _ _ fun η ↦ ?_
   rw [Category.assoc, toGenericPointStalkProduct, Pi.lift_comp_π, Pi.lift_comp_π,
     toTotalQuotientSheaf_comp_toStalkSpecPushforwardSheaf]
@@ -159,7 +159,7 @@ theorem genericPointDecomposition_of_hasNoEmbeddedPoints (X : Scheme.{u})
     [IsLocallyNoetherian X] (hX : HasNoEmbeddedPoints X) :
     (IsIso (toGenericPointStalkProduct X) ∧
       X.toTotalQuotientSheaf ≫ toGenericPointStalkProduct X =
-        Pi.lift fun η : genericPoints X ↦ toStalkSpecPushforwardStructure X η.1) ∧
+        Pi.lift fun η : genericPoints X ↦ toStalkSpecPushforwardStructure X η.val) ∧
     (IsIso (toGenericPointStalkModulePi X) ∧
       IsIso (sigmaPiComparison fun η : genericPoints X ↦ genericPointStalkModule X η)) ∧
     (meromorphicFunctions X).IsQuasicoherent ∧
@@ -189,12 +189,12 @@ theorem genericPointDecomposition_of_hasNoEmbeddedPoints (X : Scheme.{u})
   · exact isIso_sigmaPiComparison_of_locallyFinite _ (fun V : X.affineOpens ↦ (V : X.Opens))
       (IsOpenCover.mk (iSup_affineOpens_eq_top X))
       (fun V η ↦ (η : X) ∈ (V : X.Opens))
-      (fun V ↦ finite_genericPoints_mem_of_isCompact X _ V.2.isCompact hfinite)
+      (fun V ↦ finite_genericPoints_mem_of_isCompact X _ V.property.isCompact hfinite)
       (fun _ η hη ↦ isZero_restrict_genericPointStalkModule η hη)
   · exact isIso_sigmaPiComparison_of_locallyFinite _ (fun V : X.affineOpens ↦ (V : X.Opens))
       (IsOpenCover.mk (iSup_affineOpens_eq_top X))
       (fun V η ↦ (η : X) ∈ (V : X.Opens))
-      (fun V ↦ finite_genericPoints_mem_of_isCompact X _ V.2.isCompact hfinite)
+      (fun V ↦ finite_genericPoints_mem_of_isCompact X _ V.property.isCompact hfinite)
       (fun _ η hη ↦ isZero_restrict_genericPointStalkModuleOf F η hη)
 
 end AlgebraicGeometry

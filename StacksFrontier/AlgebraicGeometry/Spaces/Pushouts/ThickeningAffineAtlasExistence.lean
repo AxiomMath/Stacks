@@ -263,17 +263,17 @@ squares over `X' ⟶ Y'` and `Y ⟶ Y'` are cartesian; and the span admits a
 `AlgebraicGeometry.Space.ThickeningAffineAtlas`. -/
 theorem exists_chartCube_of_charts
     {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y) (hi : IsThickeningHom B S hS i)
-    {V : BigFppfOver B S hS} (q : yoneda.obj V ⟶ Y.1)
+    {V : BigFppfOver B S hS} (q : yoneda.obj V ⟶ Y.obj)
     (hqS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) q)
     (hqE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) q)
-    {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.1) (g : U ⟶ V)
+    {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.obj) (g : U ⟶ V)
     (hpaff : IsPullback p (yoneda.map g) f.hom q)
     [hgaff : _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map g)]
-    {U' : BigFppfOver B S hS} (p' : yoneda.obj U' ⟶ X'.1) (k : U ⟶ U')
+    {U' : BigFppfOver B S hS} (p' : yoneda.obj U' ⟶ X'.obj) (k : U ⟶ U')
     (hp'S : (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) p')
@@ -283,7 +283,7 @@ theorem exists_chartCube_of_charts
     (hthick : IsPullback (yoneda.map k) p p' i.hom)
     (hk : Stacks.Thickenings.IsThickening ((BigFppfOver.toScheme B S hS).map k)) :
     ∃ (P : BigFppfOver B S hS) (a : U' ⟶ P) (b : V ⟶ P) (E : AlgebraicSpaces B S hS)
-      (aY : X' ⟶ E) (bY : Y ⟶ E) (qm : yoneda.obj P ⟶ E.1),
+      (aY : X' ⟶ E) (bY : Y ⟶ E) (qm : yoneda.obj P ⟶ E.obj),
       IsPushout ((BigFppfOver.toScheme B S hS).map k) ((BigFppfOver.toScheme B S hS).map g)
         ((BigFppfOver.toScheme B S hS).map a) ((BigFppfOver.toScheme B S hS).map b) ∧
       IsPushout i f aY bY ∧
@@ -347,14 +347,14 @@ the span admits a `AlgebraicGeometry.Space.ThickeningAffineAtlas`. -/
 theorem nonempty_thickeningAffineAtlas_of_chartLift
     {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X') (f : X ⟶ Y) (hi : IsThickeningHom B S hS i)
     (hf : IsAffineHom B S hS f.hom)
-    (hlift : ∀ {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.1),
+    (hlift : ∀ {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) p →
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) p →
-      ∃ (U' : BigFppfOver B S hS) (p' : yoneda.obj U' ⟶ X'.1) (k : U ⟶ U'),
+      ∃ (U' : BigFppfOver B S hS) (p' : yoneda.obj U' ⟶ X'.obj) (k : U ⟶ U'),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) p' ∧
@@ -384,14 +384,14 @@ lift across every thickening — the chart form of the essential surjectivity ha
 `AlgebraicGeometry.Space.exists_etaleChart_lift_of_isThickeningHom`. -/
 theorem hasThickeningAffineAtlases_of_chartLift
     (hlift : ∀ {X X' : AlgebraicSpaces B S hS} (i : X ⟶ X'), IsThickeningHom B S hS i →
-      ∀ {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.1),
+      ∀ {U : BigFppfOver B S hS} (p : yoneda.obj U ⟶ X.obj),
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) p →
       (MorphismProperty.presheaf (MorphismProperty.inverseImage
         (@AlgebraicGeometry.Etale.{u} : MorphismProperty Scheme.{u})
         (BigFppfOver.toScheme B S hS))) p →
-      ∃ (U' : BigFppfOver B S hS) (p' : yoneda.obj U' ⟶ X'.1) (k : U ⟶ U'),
+      ∃ (U' : BigFppfOver B S hS) (p' : yoneda.obj U' ⟶ X'.obj) (k : U ⟶ U'),
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
           (BigFppfOver.toScheme B S hS))) p' ∧

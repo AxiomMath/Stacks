@@ -448,7 +448,7 @@ private theorem subsingleton_correspondence_projectiveBundle_of_lt (f e : ℕ) (
     Subsingleton (Correspondence (fieldChowSituation k) (partBase Z.obj.hom f)
       (partBase (projectiveBundle X E n).obj.hom e) e s) := by
   have : IsEmpty (dimPart (projectiveBundle X E n).obj.hom e).toScheme :=
-    ⟨fun x ↦ not_mem_dimPart_projectiveBundle_of_lt X E n (by omega) x.1 x.2⟩
+    ⟨fun x ↦ not_mem_dimPart_projectiveBundle_of_lt X E n (by omega) x.val x.property⟩
   exact subsingleton_correspondence_of_isEmpty_right _ _ _ e s
 
 /-- `∑_i c_i ∘ u_i` for `u_i` supported on the single block `(f, d)`. -/
@@ -596,7 +596,7 @@ theorem bijective_component_val {Y : (SmoothProjectiveScheme k).FullSubcategory}
     Function.Bijective fun u : twistedMotive Z m ⟶ twistedMotive Y m' ↦
       ChowMotiveCat.component (m' - m) u.val := by
   refine ⟨fun u v huv ↦ TwistedKaroubi.hom_ext ?_, fun x ↦ ?_⟩
-  · rw [← ChowMotiveCat.homOf_component u.2.1, ← ChowMotiveCat.homOf_component v.2.1]
+  · rw [← ChowMotiveCat.homOf_component u.property.1, ← ChowMotiveCat.homOf_component v.property.1]
     exact congrArg _ huv
   · exact ⟨TwistedKaroubi.Hom.mk (ChowMotiveCat.homOf _ x)
       ⟨ChowMotiveCat.homOf_mem_grade x, Category.id_comp _, Category.comp_id _⟩,
@@ -697,7 +697,7 @@ variable {k : Type u} [Field k]
 /-- **The motive of the empty scheme is zero**: correspondences between empty schemes vanish. -/
 theorem isZero_twistedMotive_of_isEmpty (Y : (SmoothProjectiveScheme k).FullSubcategory)
     [IsEmpty Y.obj.left] (m : ℤ) : IsZero (twistedMotive Y m) := by
-  have : ∀ d, IsEmpty (dimPart Y.obj.hom d).toScheme := fun d ↦ ⟨fun x ↦ isEmptyElim x.1⟩
+  have : ∀ d, IsEmpty (dimPart Y.obj.hom d).toScheme := fun d ↦ ⟨fun x ↦ isEmptyElim x.val⟩
   have : ∀ (r : ℤ) (d e : ℕ), Subsingleton (Correspondence (fieldChowSituation k)
       (partBase Y.obj.hom d) (partBase Y.obj.hom e) e r) := fun r d e ↦
     subsingleton_correspondence_of_isEmpty_left _ _ _ e r

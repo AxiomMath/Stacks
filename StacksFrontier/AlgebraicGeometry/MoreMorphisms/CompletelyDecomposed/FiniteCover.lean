@@ -116,8 +116,8 @@ private lemma exists_factor_through_localizationAway_quotient
 /-- Every element of a residue field at a point of an affine open is a fraction of sections. -/
 private lemma exists_fraction_evaluation {X : Scheme} {U : X.Opens}
     (hU : IsAffineOpen U) (x : U) (a : X.residueField x) :
-    ∃ r s : Γ(X, U), X.evaluation U x x.2 s ≠ 0 ∧
-      a * X.evaluation U x x.2 s = X.evaluation U x x.2 r := by
+    ∃ r s : Γ(X, U), X.evaluation U x x.property s ≠ 0 ∧
+      a * X.evaluation U x x.property s = X.evaluation U x x.property r := by
   have := hU.isLocalization_stalk x
   obtain ⟨b, rfl⟩ := X.residue_surjective x a
   obtain ⟨⟨r, s⟩, e⟩ := IsLocalization.surj (hU.primeIdealOf x).asIdeal.primeCompl b
@@ -126,29 +126,29 @@ private lemma exists_fraction_evaluation {X : Scheme} {U : X.Opens}
       (algebraMap Γ(X, U) (X.presheaf.stalk x) s) ≠ 0
     rw [Ne, IsLocalRing.residue_eq_zero_iff,
       IsLocalization.AtPrime.to_map_mem_maximal_iff _ (hU.primeIdealOf x).asIdeal]
-    exact s.2
-  · change b * X.presheaf.germ U x x.2 s = X.presheaf.germ U x x.2 r at e
-    change (X.residue x) b * (X.residue x) (X.presheaf.germ U x x.2 s) =
-      (X.residue x) (X.presheaf.germ U x x.2 r)
+    exact s.property
+  · change b * X.presheaf.germ U x x.property s = X.presheaf.germ U x x.property r at e
+    change (X.residue x) b * (X.residue x) (X.presheaf.germ U x x.property s) =
+      (X.residue x) (X.presheaf.germ U x x.property r)
     rw [← map_mul, e]
 
 /-- Evaluating a section of the target at the image point and transporting along the morphism
 agree. -/
 private lemma appLE_evaluation {X Y : Scheme} (f : X ⟶ Y) {U : Y.Opens}
     {V : X.Opens} (h : V ≤ f ⁻¹ᵁ U) (x : V) :
-    f.appLE U V h ≫ X.evaluation V x x.2 =
-      Y.evaluation U (f x) (h x.2) ≫ f.residueFieldMap x := by
+    f.appLE U V h ≫ X.evaluation V x x.property =
+      Y.evaluation U (f x) (h x.property) ≫ f.residueFieldMap x := by
   simp only [Scheme.evaluation, Scheme.Hom.appLE, Category.assoc,
     TopCat.Presheaf.germ_res_assoc, Scheme.residue_residueFieldMap]
-  exact (f.germ_stalkMap_assoc U x (h x.2) (X.residue x)).symm
+  exact (f.germ_stalkMap_assoc U x (h x.property) (X.residue x)).symm
 
 /-- The spectrum of the residue field at a point of an affine open maps into the ambient
 scheme through the affine open. -/
 private lemma SpecMap_evaluation_fromSpec {X : Scheme} {U : X.Opens}
     (hU : IsAffineOpen U) (x : U) :
-    Spec.map (X.evaluation U x x.2) ≫ hU.fromSpec = X.fromSpecResidueField x := by
+    Spec.map (X.evaluation U x x.property) ≫ hU.fromSpec = X.fromSpecResidueField x := by
   rw [Scheme.evaluation, Spec.map_comp, Category.assoc]
-  change Spec.map (X.residue x) ≫ hU.fromSpecStalk x.2 = _
+  change Spec.map (X.residue x) ≫ hU.fromSpecStalk x.property = _
   rw [hU.fromSpecStalk_eq_fromSpecStalk]
   rfl
 
@@ -276,11 +276,11 @@ private theorem finite_cover_of_pointwise_sections {X Y : Scheme.{u}} (f : X ⟶
     fun y _ => Set.mem_iUnion.mpr ⟨y, hd y⟩
   obtain ⟨T, hT⟩ := @IsCompact.elim_finite_subcover Y (constructibleTopology Y)
     Set.univ Y hcompact (fun y => Set.range (d y).g) hopen hcover
-  let D (i : Fin T.card) : LocalSectionData f := d (T.equivFin.symm i).1
+  let D (i : Fin T.card) : LocalSectionData f := d (T.equivFin.symm i).val
   have hpoint (y : Y) : ∃ i : Fin T.card, ∃ z : (D i).Z, (D i).g z = y := by
     obtain ⟨y', hy'T, hz⟩ := Set.mem_iUnion₂.mp (hT (Set.mem_univ y))
     obtain ⟨i, hi⟩ := T.equivFin.symm.surjective ⟨y', hy'T⟩
-    obtain rfl : (T.equivFin.symm i).1 = y' := congrArg Subtype.val hi
+    obtain rfl : (T.equivFin.symm i).val = y' := congrArg Subtype.val hi
     obtain ⟨z, rfl⟩ := hz
     exact ⟨i, z, rfl⟩
   refine ⟨T.card, fun i => (D i).Z, fun i => (D i).g, ?_, fun i => (D i).isImmersion,

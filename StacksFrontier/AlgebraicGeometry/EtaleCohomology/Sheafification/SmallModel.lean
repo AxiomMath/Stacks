@@ -170,7 +170,7 @@ private lemma plus_mk_identityCover (x : F.obj (op U)) :
     change I.f = I.f ≫ 𝟙 U
     simp
   rw [Meq.congr_apply _ heq ((leOfHom h) _ I.hf)]
-  have hid : (identityH0 J F U x).1 PUnit.unit = x := by
+  have hid : (identityH0 J F U x).val PUnit.unit = x := by
     dsimp [identityH0, identityCover, Precoverage.ZeroHypercover.singleton]
     change F.map (𝟙 (op U)) x = x
     exact F.map_id_apply _ _
@@ -185,13 +185,14 @@ theorem exists_common_refinement
       Nonempty (H.toPreZeroHypercover.Hom E.toPreZeroHypercover) ∧
         Nonempty (H.toPreZeroHypercover.Hom G.toPreZeroHypercover) := by
   let W : Sieve U := (familyCover J U E : Sieve U) ⊓ (familyCover J U G : Sieve U)
-  have hW : W ∈ J U := J.intersection_covering (familyCover J U E).2 (familyCover J U G).2
+  have hW : W ∈ J U := J.intersection_covering (familyCover J U E).property (familyCover J U
+      G).property
   let H : J.toPrecoverage.ZeroHypercover.{u} U :=
     ⟨W.arrows.preZeroHypercover, by
       simpa using (GrothendieckTopology.arrows_mem_toPrecoverage_iff J W).2 hW⟩
   have hWE : W ≤ E.toPreZeroHypercover.sieve₀ := inf_le_left
   have hWG : W ≤ G.toPreZeroHypercover.sieve₀ := inf_le_right
-  have hmem (i : H.toPreZeroHypercover.I₀) : W (H.toPreZeroHypercover.f i) := i.2
+  have hmem (i : H.toPreZeroHypercover.I₀) : W (H.toPreZeroHypercover.f i) := i.property
   let witnessesE (i : H.toPreZeroHypercover.I₀) :=
     (Sieve.mem_ofArrows_iff E.toPreZeroHypercover.X E.toPreZeroHypercover.f _).1
       (hWE _ (hmem i))

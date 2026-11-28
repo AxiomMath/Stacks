@@ -423,7 +423,6 @@ re-reduces the sheafification and the structure projection under it, which does 
 within the heartbeat budget — so the bifunctor is opaque and the ring sheaf transparent, and
 the two spellings are then matched syntactically. Nothing about the terms produced changes. -/
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
-  AlgebraicGeometry.SheafedSpace.sheaf TopCat.Sheaf
 attribute [local irreducible] Stacks.SheafOfModules.Tensor.sheafTensor
 
 variable {X X' : RingedSpace.{u, u}} (i : X ⟶ X')

@@ -94,10 +94,10 @@ theorem mem_dedekindDifferent_iff_smul_dual_le_span_one_mem (b : B) :
   constructor
   · intro h g
     obtain ⟨y, rfl⟩ := e.surjective g
-    obtain ⟨c, hc⟩ := h y y.2
+    obtain ⟨c, hc⟩ := h y y.property
     have hy : b • y = c • oneC := by
       apply Subtype.ext
-      exact (smul_eq_smul_one_iff_algebraMap_eq_mul b c y.1).mpr hc
+      exact (smul_eq_smul_one_iff_algebraMap_eq_mul b c y.val).mpr hc
     have heq := congrArg e hy
     rw [map_smul, map_smul] at heq
     change b • e y ∈ Submodule.span B {e oneC}

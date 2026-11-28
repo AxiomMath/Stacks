@@ -89,7 +89,6 @@ namespace Stacks.EvenWeightProj
 universe u
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 /-- The weight assigning degree `2` to the single variable of `k[X]`. -/
 public def evenWeight : Fin 1 → ℕ := fun _ => 2
@@ -146,7 +145,7 @@ public def pt : ProjectiveSpectrum (grading k) where
 public theorem ne_zero_of_mem_primeCompl
     (s : (pt k).asHomogeneousIdeal.toIdeal.primeCompl) : (s : Poly k) ≠ 0 := by
   intro h
-  refine s.2 ?_
+  refine s.property ?_
   change (s : Poly k) ∈ (⊥ : HomogeneousIdeal (grading k)).toIdeal
   rw [HomogeneousIdeal.toIdeal_bot, Ideal.mem_bot]
   exact h

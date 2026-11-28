@@ -335,7 +335,7 @@ theorem isLocallySurjective_equalizerLift_fppfTopology_of_exists_base_hom
   obtain ⟨w, g, R, hR, hfac, i, c, hc⟩ := h y α hα
   have hcart := Functor.IsStronglyCartesian.homEquivBase 𝒳.val.p (p i)
     (hk := 𝒳.isFiberedInGroupoids.isStronglyCartesian (p i)) (g ≫ α)
-  exact ⟨w, g, R, hR, hfac, i, _, (hcart.symm ⟨c, hc⟩).2⟩
+  exact ⟨w, g, R, hR, hfac, i, _, (hcart.symm ⟨c, hc⟩).property⟩
 
 /-- **Condition (4) of Stacks 0GN4 at an arbitrary topology of Stacks 06TP, from one equalizing
 morphism which dominates every equalizing morphism after a covering taken downstairs.** Let
@@ -386,7 +386,7 @@ theorem isLocallySurjective_equalizerLift_associatedTopology_of_exists_dominatin
   obtain ⟨R, hR, hlift⟩ := h y α hα
   have hch : ∀ i : Σ T : BigFppfOver B S hS, {k : T ⟶ 𝒳.val.p.obj y // R.arrows k},
       ∃ (w : 𝒳.val.obj) (g : w ⟶ y) (r : w ⟶ V),
-        𝒳.val.p.IsHomLift i.2.1 g ∧ r ≫ pV = g ≫ α := fun i => hlift i.2.2
+        𝒳.val.p.IsHomLift i.2.val g ∧ r ≫ pV = g ≫ α := fun i => hlift i.2.property
   choose w g r hg hr using hch
   refine ⟨Sieve.ofArrows w g, ?_, ?_⟩
   · rw [associatedTopology, Functor.inheritedTopology_eq]

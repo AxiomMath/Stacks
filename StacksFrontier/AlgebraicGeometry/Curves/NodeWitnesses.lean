@@ -144,7 +144,7 @@ theorem isAdicComplete_maximalIdeal_quotient {A : Type*} [CommRing A] [IsLocalRi
   rw [← hmap, IsAdicComplete.map_algebraMap_iff]
   have := hA
   exact isAdicComplete_of_iInf_smul_eq_bot (maximalIdeal A)
-    (Ideal.iInf_pow_smul_eq_bot_of_le_jacobson _ (maximalIdeal_le_jacobson _))
+    (Ideal.iInf_pow_smul_eq_bot_of_le_jacobson _ (ringJacobson_eq_maximalIdeal A).ge)
 
 /-- A quotient of `k[[x_0, …, x_{n-1}]]` is complete for its own maximal ideal. -/
 theorem isAdicComplete_maximalIdeal_quotient_mvPowerSeries {n : ℕ}

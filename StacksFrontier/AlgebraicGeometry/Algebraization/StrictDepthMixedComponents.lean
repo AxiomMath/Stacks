@@ -87,7 +87,7 @@ public theorem not_le_asIdeal_of_mixed_irreducibleComponents (S : Algebraization
     (x : S.U.toScheme)
     (hmixed :
       let W : Set S.Y := S.Yι.base ⁻¹' closure ({S.U.ι.base x} : Set S.X)
-      let Z : Set W := {y | S.Yι.base y.1 ∈ Set.range S.Zι.base}
+      let Z : Set W := {y | S.Yι.base y.val ∈ Set.range S.Zι.base}
       (∃ C : Set W, C ∈ irreducibleComponents W ∧ C ⊆ Z) ∧
         (∃ C : Set W, C ∈ irreducibleComponents W ∧ ¬ C ⊆ Z)) :
     ¬ S.I ≤ (S.U.ι.base x).asIdeal := by
@@ -145,7 +145,7 @@ public theorem one_le_depth_stalk_of_mixed_irreducibleComponents
     (x : S.U.toScheme)
     (hmixed :
       let W : Set S.Y := S.Yι.base ⁻¹' closure ({S.U.ι.base x} : Set S.X)
-      let Z : Set W := {y | S.Yι.base y.1 ∈ Set.range S.Zι.base}
+      let Z : Set W := {y | S.Yι.base y.val ∈ Set.range S.Zι.base}
       (∃ C : Set W, C ∈ irreducibleComponents W ∧ C ⊆ Z) ∧
         (∃ C : Set W, C ∈ irreducibleComponents W ∧ ¬ C ⊆ Z)) :
     1 ≤ Module.depth (S.U.toScheme.presheaf.stalk x)

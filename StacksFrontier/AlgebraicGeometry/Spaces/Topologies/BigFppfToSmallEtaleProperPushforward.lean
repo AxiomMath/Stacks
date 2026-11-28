@@ -90,7 +90,7 @@ theorem smallBaseChange_comp_inclusionIso_hom_app_eq_id {X Y : T.Spaces} (f : Y 
     (U : Space.SpacesEtale T.fppfSite S T.fppf_mem X) :
     (smallBaseChange_comp_inclusionIso T f).hom.app U = 𝟙 _ := by
   apply Over.OverMorphism.ext
-  apply (IsPullback.of_hasPullback U.1.hom f).hom_ext <;>
+  apply (IsPullback.of_hasPullback U.obj.hom f).hom_ext <;>
   · simp only [smallBaseChange_comp_inclusionIso, smallBaseChange_comp_inclusionIsoApp]
     simp
     rfl

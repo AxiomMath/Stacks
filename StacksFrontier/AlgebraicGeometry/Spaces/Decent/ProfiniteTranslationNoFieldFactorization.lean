@@ -167,17 +167,18 @@ theorem evaluationPrime_surjective [CompactSpace G] [T2Space G] [TotallyDisconne
     exact (P.isPrime.mem_or_mem hmem).elim hUP hVP
   have hne : ∀ U : Set G, good U → U.Nonempty := by
     rintro U ⟨hU, hUP⟩
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     rintro rfl
     refine hUP ?_
     rw [show clopenInd k G (∅ : Set G) hU = 0 from clopenInd_empty k G]
     exact Ideal.zero_mem _
   obtain ⟨g, hg⟩ :=
     IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
-      (t := fun U : {U : Set G // good U} => U.1)
-      (fun U V => ⟨⟨U.1 ∩ V.1, hinter U.1 V.1 U.2 V.2⟩,
+      (t := fun U : {U : Set G // good U} => U.val)
+      (fun U V => ⟨⟨U.val ∩ V.val, hinter U.val V.val U.property V.property⟩,
         Set.inter_subset_left, Set.inter_subset_right⟩)
-      (fun U => hne U.1 U.2) (fun U => U.2.choose.1.isCompact) (fun U => U.2.choose.1)
+      (fun U => hne U.val U.property) (fun U => U.property.choose.1.isCompact) (fun U =>
+          U.property.choose.1)
   simp only [Set.mem_iInter] at hg
   have hmem : ∀ (U : Set G) (hU : IsClopen U), g ∈ U → clopenInd k G U hU ∉ P.asIdeal := by
     intro U hU hgU hP

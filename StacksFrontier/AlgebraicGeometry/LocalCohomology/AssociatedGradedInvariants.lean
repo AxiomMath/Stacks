@@ -175,7 +175,7 @@ exists at all; for `A` Noetherian one does, by
 theorem isRegularDegree_of_qInvariant_le
     (h : ∃ q₀ : ℕ, ∀ q : ℕ, q₀ ≤ q → IsRegularDegree I q) {q : ℕ} (hq : qInvariant I ≤ q) :
     IsRegularDegree I q :=
-  Nat.sInf_mem h q hq
+  Nat.sInf_mem (s := {q₀ : ℕ | ∀ q : ℕ, q₀ ≤ q → IsRegularDegree I q}) h q hq
 
 /-- **In the degenerate case `I = A` one has `d(S) = 0`.** Then `S = 0` by
 `AssociatedGraded.subsingleton_gradedRing_iff`, so `S₀` is the zero ring and `Spec(S₀)` has no
@@ -203,7 +203,7 @@ none. -/
 theorem subsingleton_twistGlobalSections_of_eq_top (h : I = ⊤) (q : ℕ) :
     Subsingleton (twistGlobalSections (grading I) q) := by
   have he := isEmpty_projGr_of_eq_top I h
-  exact ⟨fun s t => Subtype.ext (funext fun x => False.elim (he.false x.1))⟩
+  exact ⟨fun s t => Subtype.ext (funext fun x => False.elim (he.false x.val))⟩
 
 /-- **In the degenerate case `I = A` both conditions of [Stacks, Tag 0GA6] hold at every
 degree.** The vanishing clause is vacuous because `d(S) = 0` leaves no `i` with `1 ≤ i ≤ d(S)`,

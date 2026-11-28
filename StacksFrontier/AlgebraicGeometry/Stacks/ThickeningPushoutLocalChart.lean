@@ -93,17 +93,17 @@ structure LocalChartData (𝒵 : CatFiberedInGroupoids.{u, u, u + 1, u + 1} (Big
   surjective_q : Surjective ((BigFppfOver.toScheme B S hS).map q)
   hkg : k ≫ u₁ = g ≫ u₂
   /-- The morphism to `y`. -/
-  ψY : f₀.hom.obj (Over.mk (u₂ ≫ cP)) ⟶ y.1
+  ψY : f₀.hom.obj (Over.mk (u₂ ≫ cP)) ⟶ y.val
   isHomLift_ψY : 𝒵.val.p.IsHomLift t ψY
   /-- The morphism to `x'`. -/
-  ψX' : f₀.hom.obj (Over.mk (u₁ ≫ cP)) ⟶ x'.1
+  ψX' : f₀.hom.obj (Over.mk (u₁ ≫ cP)) ⟶ x'.val
   isHomLift_ψX' : 𝒵.val.p.IsHomLift t' ψX'
   /-- The factorisation over `X`. -/
-  lam : f₀.hom.obj (Over.mk (g ≫ u₂ ≫ cP)) ⟶ (c.obj f y).1
+  lam : f₀.hom.obj (Over.mk (g ≫ u₂ ≫ cP)) ⟶ (c.obj f y).val
   isHomLift_lam : 𝒵.val.p.IsHomLift r lam
   lam_fac : lam ≫ c.map f y =
     f₀.hom.map (Over.homMk g rfl : Over.mk (g ≫ u₂ ≫ cP) ⟶ Over.mk (u₂ ≫ cP)) ≫ ψY
-  lam_iso : lam ≫ α.hom.1 ≫ c.map i x' =
+  lam_iso : lam ≫ α.hom.val ≫ c.map i x' =
     f₀.hom.map (Over.homMk k (by simp only [Over.mk_hom, ← Category.assoc, hkg]) :
       Over.mk (g ≫ u₂ ≫ cP) ⟶ Over.mk (u₁ ≫ cP)) ≫ ψX'
 
@@ -300,13 +300,13 @@ noncomputable def localPreimageOfCharts (hf₀w : F₀ ⋙ p = Over.forget U₀)
     {u₁ : U'₁ ⟶ P} {u₂ : V₁ ⟶ P} {q : P ⟶ Y'} (cP : P ⟶ U₀)
     (hk : IsPullback k r t' i) (hg : IsPullback g r t f) (hu₁ : IsPullback u₁ t' q a)
     (hu₂ : IsPullback u₂ t q b) (hkg : k ≫ u₁ = g ≫ u₂)
-    (ψY : F₀.obj (Over.mk (u₂ ≫ cP)) ⟶ e.fst.1) (hψY : p.IsHomLift t ψY)
-    (ψX' : F₀.obj (Over.mk (u₁ ≫ cP)) ⟶ e.snd.1) (hψX' : p.IsHomLift t' ψX')
-    (lam : F₀.obj (Over.mk (g ≫ u₂ ≫ cP)) ⟶ (p.chosenPullbacks.obj f e.fst).1)
+    (ψY : F₀.obj (Over.mk (u₂ ≫ cP)) ⟶ e.fst.val) (hψY : p.IsHomLift t ψY)
+    (ψX' : F₀.obj (Over.mk (u₁ ≫ cP)) ⟶ e.snd.val) (hψX' : p.IsHomLift t' ψX')
+    (lam : F₀.obj (Over.mk (g ≫ u₂ ≫ cP)) ⟶ (p.chosenPullbacks.obj f e.fst).val)
     (hlam : p.IsHomLift r lam)
     (lam_fac : lam ≫ p.chosenPullbacks.map f e.fst =
       F₀.map (Over.homMk g rfl : Over.mk (g ≫ u₂ ≫ cP) ⟶ Over.mk (u₂ ≫ cP)) ≫ ψY)
-    (lam_iso : lam ≫ e.iso.hom.1 ≫ p.chosenPullbacks.map i e.snd =
+    (lam_iso : lam ≫ e.iso.hom.val ≫ p.chosenPullbacks.map i e.snd =
       F₀.map (Over.homMk k (by simp only [Over.mk_hom, ← Category.assoc, hkg]) :
         Over.mk (g ≫ u₂ ≫ cP) ⟶ Over.mk (u₁ ≫ cP)) ≫ ψX') :
     Deformation.Artin.LocalPreimage (p := p) (f := f) (i := i) (b := b) (a := a) w e q := by
@@ -373,7 +373,7 @@ noncomputable def localPreimageOfCharts (hf₀w : F₀ ⋙ p = Over.forget U₀)
       exact Over.OverMorphism.ext (by simp [hιXg])
     lam_iso := by
       rw [Category.assoc]
-      change _ ≫ lam ≫ e.iso.hom.1 ≫ _ = _
+      change _ ≫ lam ≫ e.iso.hom.val ≫ _ = _
       rw [lam_iso, ← F₀.map_comp_assoc, ← F₀.map_comp_assoc]
       congr 2
       exact Over.OverMorphism.ext (by simp [hιXk]) }

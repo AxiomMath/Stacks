@@ -10,6 +10,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Decent.PointsOfFibresCardi
 public import StacksFrontier.AlgebraicGeometry.Spaces.Decent.Specializations
 public import StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartFinitePoints
 public import StacksFrontier.AlgebraicGeometry.Spaces.SeparatedTfae
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Closed points above a closed point of the base
@@ -525,7 +526,7 @@ theorem exists_fieldValuedPoint_isClosedImmersion
       (iSup_affineOpens_eq_top _)]
     intro V
     have hVsize : B.Contains (V : ((BigFppfOver.toScheme B S hS).obj U).Opens).toScheme :=
-      (Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj U) V.1).trans_lt
+      (Scheme.size_coe_opens_le ((BigFppfOver.toScheme B S hS).obj U) V.val).trans_lt
         U.left.property
     let v : (Over.mk ((ObjectProperty.homMk
         (V : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι :
@@ -549,7 +550,7 @@ theorem exists_fieldValuedPoint_isClosedImmersion
     have hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj
         (Over.mk ((ObjectProperty.homMk
           (V : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι :
-            B.obj hVsize ⟶ U.left) ≫ U.hom) : BigFppfOver B S hS)) := V.2
+            B.obj hVsize ⟶ U.left) ≫ U.hom) : BigFppfOver B S hS)) := V.property
     have hVcpt : CompactSpace ((BigFppfOver.toScheme B S hS).obj
         (Over.mk ((ObjectProperty.homMk
           (V : ((BigFppfOver.toScheme B S hS).obj U).Opens).ι :
@@ -566,9 +567,9 @@ theorem exists_fieldValuedPoint_isClosedImmersion
       (IsPullback.of_hasPullback (hrep.snd a) v).map (BigFppfOver.toScheme B S hS)
     let j := sp.isoIsPullback _ _
       (isPullback_morphismRestrict
-        ((BigFppfOver.toScheme B S hS).map (hrep.snd a)) V.1).flip
+        ((BigFppfOver.toScheme B S hS).map (hrep.snd a)) V.val).flip
     have hj : j.inv ≫ (BigFppfOver.toScheme B S hS).map (pullback.snd (hrep.snd a) v) =
-        (BigFppfOver.toScheme B S hS).map (hrep.snd a) ∣_ V.1 := by simp [j]
+        (BigFppfOver.toScheme B S hS).map (hrep.snd a) ∣_ V.val := by simp [j]
     have hh := MorphismProperty.RespectsIso.precomp
       (@_root_.AlgebraicGeometry.IsClosedImmersion.{u}) j.inv _ hci
     rwa [hj] at hh

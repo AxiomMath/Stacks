@@ -99,7 +99,7 @@ public def hCohomologyComparisonIso
             ((hAssociatedBigEtaleSite B).topology.over X)).obj F)) :=
   cohomologyFineComparisonIso (hAssociatedBigEtaleSite B) B.precoverage
     (BigHSite.etalePrecoverage_le_precoverage B)
-    (fun X F => (smallEtaleInverseImage_isSheaf_h_and_isIso_unit B X.1 X.2 F).1)
+    (fun X F => (smallEtaleInverseImage_isSheaf_h_and_isIso_unit B X.obj X.property F).1)
     (BigHSite.properDirectImageComparison B) (BigHSite.exists_properRefinement B) X F hF q
 
 /-- **Stacks 0EWH (2).** Let `X` be a scheme, an object of a big h site `B`, and let `K` be an
@@ -135,7 +135,7 @@ public def hCohomologyComparisonPlusIso
   (DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u + 1} q).mapIso
     (derivedGlobalSectionsFineComparisonIso (hAssociatedBigEtaleSite B) B.precoverage
       (BigHSite.etalePrecoverage_le_precoverage B)
-      (fun X F => (smallEtaleInverseImage_isSheaf_h_and_isIso_unit B X.1 X.2 F).1)
+      (fun X F => (smallEtaleInverseImage_isSheaf_h_and_isIso_unit B X.obj X.property F).1)
       (BigHSite.properDirectImageComparison B) (BigHSite.exists_properRefinement B) X K hK)
 
 /-- **Stacks 0EWH, the example.** Let `X` be a scheme, an object of a big h site `B`, and let `A`
@@ -158,7 +158,7 @@ public def hCohomologyConstantComparisonIso (A : AddCommGrpCat.{u + 1}) (hA : Is
         ((constantSheaf (B.precoverage.toGrothendieck.over X) AddCommGrpCat.{u + 1}).obj A) :=
   cohomologyConstantFineComparisonIso (hAssociatedBigEtaleSite B) B.precoverage
     (BigHSite.etalePrecoverage_le_precoverage B)
-    (fun X F => (smallEtaleInverseImage_isSheaf_h_and_isIso_unit B X.1 X.2 F).1)
+    (fun X F => (smallEtaleInverseImage_isSheaf_h_and_isIso_unit B X.obj X.property F).1)
     (BigHSite.properDirectImageComparison B) (BigHSite.exists_properRefinement B) X A hA q
 
 end AlgebraicGeometry

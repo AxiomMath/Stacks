@@ -99,15 +99,15 @@ there, `AlgebraicGeometry.surjective_app_of_epi_of_isAffineOpen`; that is exactl
 cofork in modules. -/
 def cokernelEvaluationIsoOfIsAffineOpen {X : Scheme.{u}} {M N : X.Modules}
     [M.IsQuasicoherent] [N.IsQuasicoherent] (φ : M ⟶ N) (U : X.affineOpens) :
-    (_root_.SheafOfModules.evaluation X.ringCatSheaf (op U.1)).obj
+    (_root_.SheafOfModules.evaluation X.ringCatSheaf (op U.val)).obj
         (cokernel (C := X.Modules) φ) ≅
-      cokernel ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op U.1)).map φ) :=
+      cokernel ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op U.val)).map φ) :=
   haveI : (cokernel (C := X.Modules) φ).IsQuasicoherent :=
     Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel φ
   IsColimit.coconePointUniqueUpToIso
     (ModuleCat.isColimitCokernelCofork
-      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op U.1)).map φ)
-      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op U.1)).map
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op U.val)).map φ)
+      ((_root_.SheafOfModules.evaluation X.ringCatSheaf (op U.val)).map
         (cokernel.π (C := X.Modules) φ))
       (affine_sections_cokernel_exact φ U)
       (surjective_app_of_epi_of_isAffineOpen (cokernel.π (C := X.Modules) φ) U))
@@ -260,10 +260,10 @@ alternating Čech complex of the system of sections — the Koszul complex on th
 `(a_i|_U)^{n+1}` with coefficients in `Γ(U, ℱ)` — this is the identification of the cohomology
 sheaves of the Koszul complex, on an affine open, with the module-level Koszul cohomology. -/
 def koszulTopCohomologySectionsIso [F.IsQuasicoherent] (U : Y.affineOpens) :
-    (_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.1)).obj
+    (_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.val)).obj
         ((RingedSite.koszulPowerComplexOn
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n).homology ((r : ℤ) - 1 + 1)) ≅
-      (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.1)).mapHomologicalComplex
+      (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.val)).mapHomologicalComplex
           (ComplexShape.up ℤ)).obj
         (RingedSite.koszulPowerComplexOn
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n)).homology ((r : ℤ) - 1 + 1) := by
@@ -277,7 +277,7 @@ def koszulTopCohomologySectionsIso [F.IsQuasicoherent] (U : Y.affineOpens) :
   have hzero := isZero_X_koszulPowerComplexOn_of_gt Y f n F
     (p := (r : ℤ) - 1 + 1 + 1) (by omega)
   exact
-    (_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.1)).mapIso
+    (_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.val)).mapIso
         (homologyTopIsoCokernel (RingedSite.koszulPowerComplexOn
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n) ((r : ℤ) - 1) hzero) ≪≫
       @cokernelEvaluationIsoOfIsAffineOpen _ _ _ hq₁ hq₂
@@ -285,11 +285,11 @@ def koszulTopCohomologySectionsIso [F.IsQuasicoherent] (U : Y.affineOpens) :
           (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n).d
             ((r : ℤ) - 1) ((r : ℤ) - 1 + 1)) U ≪≫
       (homologyTopIsoCokernel
-        (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.1)).mapHomologicalComplex
+        (((_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.val)).mapHomologicalComplex
             (ComplexShape.up ℤ)).obj (RingedSite.koszulPowerComplexOn
               (Stacks.SheafOfModules.opensRingedSite Y.sheaf) f F n))
         ((r : ℤ) - 1)
-        (isZero_map_obj (_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.1)) hzero)).symm
+        (isZero_map_obj (_root_.SheafOfModules.evaluation Y.ringCatSheaf (op U.val)) hzero)).symm
 
 end Koszul
 

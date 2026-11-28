@@ -95,7 +95,7 @@ theorem map_basicOpen {R : CommRingCat.{u}} (f g : R)
     ((CommRingCat.ofHom (algebraMap R
         ((AlgebraicGeometry.structureSheafInType R R).obj.obj
           (.op (PrimeSpectrum.basicOpen f)))) ≫
-      (AlgebraicGeometry.Spec.structureSheaf R).1.map (homOfLE hfg).op).hom r) =
+      (AlgebraicGeometry.Spec.structureSheaf R).obj.map (homOfLE hfg).op).hom r) =
     (CommRingCat.Hom.hom (CommRingCat.ofHom (algebraMap R
       ((AlgebraicGeometry.structureSheafInType R R).obj.obj
         (.op (PrimeSpectrum.basicOpen g))))) r)

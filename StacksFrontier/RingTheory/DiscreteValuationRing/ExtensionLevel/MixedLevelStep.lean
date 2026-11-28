@@ -94,7 +94,7 @@ private theorem exists_integralClosure_pi_algEquiv
     exact IsIntegralClosure.algebraMap_injective R B F (congrFun hcoord i)
   have hsurj : Function.Surjective hC := by
     intro x
-    have hx : IsIntegral B (x : T) := isIntegral_trans (x : T) x.2
+    have hx : IsIntegral B (x : T) := isIntegral_trans (x : T) x.property
     have hxi (i : I) : IsIntegral B (e (x : T) i) :=
       (hx.map e.toAlgHom).map (Pi.evalAlgHom B (fun _ : I => F) i)
     let y : I → R := fun i => IsIntegralClosure.mk' R (e (x : T) i) (hxi i)

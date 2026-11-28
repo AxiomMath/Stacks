@@ -408,7 +408,7 @@ private lemma extensionRestrictionResolutionIso_action
     let U := (ModuleCat.restrictScalars f).mapDerivedCategory
     let Uc := CochainComplex.restrictScalarsLarge f
     let β := (ModuleCat.restrictScalars f).mapDerivedCategoryFactors
-    let a := (scalarAdjunctionWithUnitComparison f F α).1
+    let a := (scalarAdjunctionWithUnitComparison f F α).val
     let adj := (ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)
     (extensionRestrictionResolutionIso f F α P hP p (Uc.obj J)).inv ≫
       U.map (F.map (β.inv.app J)) ≫ U.map (a.counit.app (DerivedCategory.Q.obj J)) ≫
@@ -421,9 +421,9 @@ private lemma extensionRestrictionResolutionIso_action
   let β := (ModuleCat.restrictScalars f).mapDerivedCategoryFactors
   let a := scalarAdjunctionWithUnitComparison f F α
   let adj := (ModuleCat.extendRestrictScalarsAdj f).mapHomologicalComplex (.up ℤ)
-  have hc := counit_fac_of_unit_fac adj α β a.1 a.2 J
+  have hc := counit_fac_of_unit_fac adj α β a.val a.property J
   change (extensionRestrictionResolutionIso f F α P hP p (Uc.obj J)).inv ≫
-      U.map (F.map (β.inv.app J)) ≫ U.map (a.1.counit.app (DerivedCategory.Q.obj J)) ≫
+      U.map (F.map (β.inv.app J)) ≫ U.map (a.val.counit.app (DerivedCategory.Q.obj J)) ≫
         β.hom.app J = _
   rw [← hc, Functor.map_comp, Functor.map_comp]
   simp only [← Category.assoc, ← U.map_comp, ← F.map_comp,
@@ -619,7 +619,7 @@ private lemma projectionAction_resolution
     let _U := (ModuleCat.restrictScalars f).mapDerivedCategory
     let Uc := CochainComplex.restrictScalarsLarge f
     let β := (ModuleCat.restrictScalars f).mapDerivedCategoryFactors
-    let a := (scalarAdjunctionWithUnitComparison f F α).1
+    let a := (scalarAdjunctionWithUnitComparison f F α).val
     let proj := derivedExtensionRestrictionIso f F α
     let G := (Functor.curry.obj (tensor R)).obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
@@ -639,7 +639,7 @@ private lemma projectionAction_resolution
   dsimp only [Functor.comp_map] at hn
   let U := (ModuleCat.restrictScalars f).mapDerivedCategory
   let Uc := CochainComplex.restrictScalarsLarge f
-  let a := (scalarAdjunctionWithUnitComparison f F α).1
+  let a := (scalarAdjunctionWithUnitComparison f F α).val
   let pre := (tensorLeftIso P (Uc.obj J) hP).inv ≫
     (tensor R).map (CategoryTheory.Prod.mkHom (DerivedCategory.Q.map p) (𝟙 (DerivedCategory.Q.obj
       (Uc.obj J))))

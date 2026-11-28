@@ -44,17 +44,15 @@ namespace AlgebraicGeometry.Space.FlatThickeningDeformation
 open _root_.Deformation.ToposThickening.RingedToposExtensionProblem
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.1}
-  (hZ : IsFirstOrderThickening B S hS Y' Z.1) {X : AlgebraicSpaces B S hS}
+  {Y' : AlgebraicSpaces B S hS} {Z : ClosedSubspaces B S hS Y'.obj}
+  (hZ : IsFirstOrderThickening B S hS Y' Z.val) {X : AlgebraicSpaces B S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `PreservesFiniteProducts` of the étale sheaf pushforward is heavy
 /-- Restriction of sheaves of sets along an étale morphism preserves finite products; found
 directly, as instance search times out on it under Lean v4.35.0. -/
 local instance (priority := high) preservesFiniteProducts_smallEtalePostcomp_AmbientSolution
     {X X₀ : AlgebraicSpaces B S hS} (a : X ⟶ X₀) (ha : IsEtale B S hS a.hom) :
     Limits.PreservesFiniteProducts ((smallEtalePostcomp B S hS a ha).sheafPushforwardContinuous
-      (Type u) (SmallEtale.topology B S hS X.1) (SmallEtale.topology B S hS X₀.1)) :=
+      (Type u) (SmallEtale.topology B S hS X.obj) (SmallEtale.topology B S hS X₀.obj)) :=
   inferInstance
 
 /-- A composite with `eqToHom`s, computed from its two pieces. -/
@@ -102,7 +100,7 @@ theorem eqToHom_conj_self {𝒞 : Type*} [Category 𝒞] {A₁ A₂ : 𝒞} (b :
 
 section Cast
 
-variable {f₁ f₂ : X ⟶ (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)} (h : f₁ = f₂)
+variable {f₁ f₂ : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)} (h : f₁ = f₂)
   (P : (problem f₁ hZ).CompatibleFirstOrderThickening)
 
 /-- Transporting a solution along an equality `f₁ = f₂` does not change its middle term. -/
@@ -148,7 +146,7 @@ variable {X' X₀ W : AlgebraicSpaces B S hS} (incl : X₀ ⟶ X') (g : X' ⟶ Y
 omit hZ in
 /-- Equal morphisms of spaces have equal inverse images of a sheaf of rings. -/
 theorem inverseImage_congr {W₁ W₂ : AlgebraicSpaces B S hS} {p q : W₁ ⟶ W₂} (h : p = q)
-    (A : Sheaf (SmallEtale.topology B S hS W₂.1) CommRingCat.{u}) :
+    (A : Sheaf (SmallEtale.topology B S hS W₂.obj) CommRingCat.{u}) :
     (smallEtaleInverseImageRing B S hS p).obj A = (smallEtaleInverseImageRing B S hS q).obj A := by
   rw [h]
 
@@ -156,7 +154,7 @@ omit hZ in
 /-- Equal morphisms of spaces, precomposed with a common `r`, have equal inverse images of a
 sheaf of rings. -/
 theorem inverseImage_congr_comp {V W₁ W₂ : AlgebraicSpaces B S hS} (r : V ⟶ W₁)
-    {p q : W₁ ⟶ W₂} (h : p = q) (A : Sheaf (SmallEtale.topology B S hS W₂.1) CommRingCat.{u}) :
+    {p q : W₁ ⟶ W₂} (h : p = q) (A : Sheaf (SmallEtale.topology B S hS W₂.obj) CommRingCat.{u}) :
     (smallEtaleInverseImageRing B S hS (r ≫ p)).obj A =
       (smallEtaleInverseImageRing B S hS (r ≫ q)).obj A := by
   rw [h]
@@ -165,7 +163,7 @@ omit hZ in
 /-- The comparison `r⁻¹p⁻¹ ≅ (r ≫ p)⁻¹` commutes with the `eqToHom`s induced by an equality
 `p = q`. -/
 theorem compInverseImageRingIso_inv_app_eqToHom {V W₁ W₂ : AlgebraicSpaces B S hS}
-    (r : V ⟶ W₁) {p q : W₁ ⟶ W₂} (hpq : p = q) (A : Sheaf (SmallEtale.topology B S hS W₂.1)
+    (r : V ⟶ W₁) {p q : W₁ ⟶ W₂} (hpq : p = q) (A : Sheaf (SmallEtale.topology B S hS W₂.obj)
         CommRingCat.{u}) :
     (smallEtaleRingedToposHom_compInverseImageRingIso B S hS r p).inv.app A ≫
         (smallEtaleInverseImageRing B S hS r).map
@@ -182,8 +180,8 @@ the closed fibre: every composite morphism of spaces is a variable. -/
 theorem fibreRingIso_squareBaseIso_coherence :
     ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS ρ.hom e₀).inv.app
         ((smallEtaleInverseImageRing B S hS t).obj (smallEtaleRingedTopos B S hS Y').O) ≫
-        (inverseImageCommRingRestrictionIso (SmallEtale.topology B S hS X.1)
-      (SmallEtale.topology B S hS X₀.1)
+        (inverseImageCommRingRestrictionIso (SmallEtale.topology B S hS X.obj)
+      (SmallEtale.topology B S hS X₀.obj)
       (smallEtalePostcomp B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ))
       (smallEtaleRingedToposHom B S hS ρ.hom).toToposHom
       (smallToposMorphismTypeU_inverseImageIso B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ))
@@ -196,8 +194,8 @@ theorem fibreRingIso_squareBaseIso_coherence :
             (smallEtaleRingedTopos B S hS Y').O ≫
           (smallEtaleInverseImageRing B S hS incl).map
             (smallEtaleRingedToposHom B S hS g).fSharpInverseImage) ≫
-      ((inverseImageCommRingRestrictionIso (SmallEtale.topology B S hS X.1)
-      (SmallEtale.topology B S hS X₀.1)
+      ((inverseImageCommRingRestrictionIso (SmallEtale.topology B S hS X.obj)
+      (SmallEtale.topology B S hS X₀.obj)
       (smallEtalePostcomp B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ))
       (smallEtaleRingedToposHom B S hS ρ.hom).toToposHom
       (smallToposMorphismTypeU_inverseImageIso B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ))
@@ -226,8 +224,8 @@ theorem fibreRingIso_squareBaseIso_coherence :
         (smallEtaleRingedTopos B S hS Y').O)
     ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS ρ.hom (incl ≫ g)).inv.app
         (smallEtaleRingedTopos B S hS Y').O) ?_ ?_ ?_ ?_ ?_
-  · exact inverseImageCommRingRestrictionIso_naturality (SmallEtale.topology B S hS X.1)
-      (SmallEtale.topology B S hS X₀.1)
+  · exact inverseImageCommRingRestrictionIso_naturality (SmallEtale.topology B S hS X.obj)
+      (SmallEtale.topology B S hS X₀.obj)
       (smallEtalePostcomp B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ))
       (smallEtaleRingedToposHom B S hS ρ.hom).toToposHom
       (smallToposMorphismTypeU_inverseImageIso B S hS ρ.hom (isEtale_hom_of_iso B S hS ρ)) _
@@ -271,7 +269,7 @@ end BaseCoherence
 section FibreSolution
 
 variable {X₀ : AlgebraicSpaces B S hS} (ρ : X ≅ X₀)
-  (g : X₀ ⟶ (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS))
+  (g : X₀ ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS))
   (P : (problem g hZ).CompatibleFirstOrderThickening)
 
 /-- The middle term of `fibreSolution` is the restriction along `ρ` of the original middle term. -/
@@ -299,7 +297,7 @@ end FibreSolution
 
 namespace Deformation
 
-variable {f : X ⟶ (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS)} (D : Deformation f)
+variable {f : X ⟶ (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS)} (D : Deformation f)
 
 /-- The map from the thickened base to `i⁻¹𝒪_{X'}`: the inverse image along `i` of `f'^♯`,
 read through `f⁻¹t⁻¹𝒪_{Y'} ≅ (f ≫ t)⁻¹𝒪_{Y'} = (i ≫ f')⁻¹𝒪_{Y'} ≅ i⁻¹f'⁻¹𝒪_{Y'}` (Stacks 03G8). -/

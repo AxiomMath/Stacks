@@ -176,9 +176,9 @@ lemma nonempty_isColimit_ringCocone [Nonempty K] [IsDirected K (· ≤ ·)]
   · have h' : τ.app (stage j) ((sub j).val a) = τ.app (stage j) ((sub j).val a') := h
     obtain ⟨k', v, hv⟩ := hsep (stage j) ((sub j).val a) ((sub j).val a') h'
     obtain ⟨A', hA', hle⟩ := hcof k' (transport (leOfHom v) (sub j))
-      ((hfg _ _ j.2.2).map _)
+      ((hfg _ _ j.2.property).map _)
     have hjk : j ≤ (⟨k', A', hA'⟩ : StageSubalgebra F P) := ⟨leOfHom v, hle⟩
-    have key : ∀ x : sub j, (inclusionAlgHom hjk x).1 = F.map v x.1 := fun x ↦ by
+    have key : ∀ x : sub j, (inclusionAlgHom hjk x).val = F.map v x.val := fun x ↦ by
       rw [Subsingleton.elim v (homOfLE (le_stage hjk))]
       rfl
     exact ⟨⟨k', A', hA'⟩, homOfLE hjk,

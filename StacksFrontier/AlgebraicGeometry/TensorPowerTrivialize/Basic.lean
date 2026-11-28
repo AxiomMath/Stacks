@@ -239,7 +239,7 @@ theorem exists_isAffineOpen_trivialization (x : X) :
       Nonempty (Stacks.SheafDescent.Trivialization X.presheaf M.val V) := by
   obtain ⟨V, hxV, ⟨t⟩⟩ := Stacks.SectionProduct.exists_trivialization_at M x
   obtain ⟨_, ⟨V', hV', rfl⟩, hxV', hVV'⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open hxV V.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open hxV V.is_open'
   exact ⟨V', hxV', hV', ⟨t.comp (homOfLE hVV')⟩⟩
 
 section Powers

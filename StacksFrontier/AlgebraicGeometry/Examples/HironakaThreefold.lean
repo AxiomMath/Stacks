@@ -111,7 +111,7 @@ theorem range_ι_preimage_comp_ι {Y : Scheme.{u}} (U U' : Y.Opens) :
   ext x
   constructor
   · rintro ⟨y, rfl⟩
-    exact ⟨y.1.2, y.2⟩
+    exact ⟨y.val.property, y.property⟩
   · intro hx
     exact ⟨⟨⟨x, hx.1⟩, hx.2⟩, rfl⟩
 

@@ -181,9 +181,9 @@ basis of the finite-dimensional residue-field vector space `I / 𝔪 I`: they sp
 private theorem exists_fin_basis_mod_maximalIdeal_mul
     {R : Type*} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (I : Ideal R) :
     ∃ (r : ℕ) (x : Fin r → I),
-      (∀ y : I, ∃ a : Fin r → R, y.1 - ∑ i, a i * (x i).1 ∈ maximalIdeal R * I) ∧
+      (∀ y : I, ∃ a : Fin r → R, y.val - ∑ i, a i * (x i).val ∈ maximalIdeal R * I) ∧
       (∀ a : Fin r → R,
-        (∑ i, a i * (x i).1 ∈ maximalIdeal R * I) → ∀ i, a i ∈ maximalIdeal R) := by
+        (∑ i, a i * (x i).val ∈ maximalIdeal R * I) → ∀ i, a i ∈ maximalIdeal R) := by
   classical
   let m : Ideal R := maximalIdeal R
   let κ := ResidueField R
@@ -247,13 +247,13 @@ constant coefficient zero by uniqueness of the additive decomposition, and its l
 coefficients are then forced into the maximal ideal by the independence. -/
 private theorem ker_mvPowerSeriesEval_le_maximalIdeal_sq
     {R' R : CompleteLocalAlgCat.{u, v, w} Λ k} (f : R' ⟶ R) (I : Ideal R)
-    (hdecomp : ∀ z : R, ∃! q : R' × I, z = f.hom q.1 + q.2.1)
+    (hdecomp : ∀ z : R, ∃! q : R' × I, z = f.hom q.1 + q.2.val)
     {r : ℕ} (x : Fin r → I)
     (hindep : ∀ a : Fin r → R,
-      (∑ i, a i * (x i).1 ∈ maximalIdeal R * I) → ∀ i, a i ∈ maximalIdeal R)
+      (∑ i, a i * (x i).val ∈ maximalIdeal R * I) → ∀ i, a i ∈ maximalIdeal R)
     (F : MvPowerSeries (Fin r) R' →+* R) [IsLocalHom F]
     (hC : ∀ a, F (MvPowerSeries.C a) = f.hom a)
-    (hX : ∀ i, F (MvPowerSeries.X i) = (x i).1) :
+    (hX : ∀ i, F (MvPowerSeries.X i) = (x i).val) :
     RingHom.ker F ≤ maximalIdeal (MvPowerSeries (Fin r) R') ^ 2 := by
   classical
   intro s hs
@@ -263,9 +263,9 @@ private theorem ker_mvPowerSeriesEval_le_maximalIdeal_sq
       (s - MvPowerSeries.C (MvPowerSeries.constantCoeff s)) (by simp)
   have heq : s = MvPowerSeries.C (MvPowerSeries.constantCoeff s) +
       ∑ i, MvPowerSeries.X i * g i := by rw [← hg]; ring
-  have hsumI : ∑ i, (x i).1 * F (g i) ∈ I :=
-    Ideal.sum_mem _ (fun i _ => Ideal.mul_mem_right _ _ (x i).2)
-  have hrel : f.hom (MvPowerSeries.constantCoeff s) + ∑ i, (x i).1 * F (g i) = 0 := by
+  have hsumI : ∑ i, (x i).val * F (g i) ∈ I :=
+    Ideal.sum_mem _ (fun i _ => Ideal.mul_mem_right _ _ (x i).property)
+  have hrel : f.hom (MvPowerSeries.constantCoeff s) + ∑ i, (x i).val * F (g i) = 0 := by
     have he := congrArg F heq
     simpa only [hFs, map_add, map_sum, map_mul, hC, hX] using he.symm
   obtain ⟨_, _, hu⟩ := hdecomp 0
@@ -273,7 +273,7 @@ private theorem ker_mvPowerSeriesEval_le_maximalIdeal_sq
     congrArg Prod.fst
       ((hu (MvPowerSeries.constantCoeff s, ⟨_, hsumI⟩) hrel.symm).trans
         (hu (0, 0) (by simp)).symm)
-  have hz : ∑ i, F (g i) * (x i).1 = 0 := by
+  have hz : ∑ i, F (g i) * (x i).val = 0 := by
     simpa [hc, mul_comm] using hrel
   have hgm : ∀ i, g i ∈ maximalIdeal (MvPowerSeries (Fin r) R') := by
     intro i
@@ -405,13 +405,13 @@ private theorem adicTruncation_map_injective_of_lift
       rw [← maximalIdeal_comap π.hom.toRingHom]
       change π.hom s ∈ maximalIdeal B
       rw [hs]
-      exact b.2
+      exact b.property
     have hφsm : φ.hom s ∈ maximalIdeal R := (maximalIdeal_comap φ.hom.toRingHom).ge hsm
     refine ⟨(maximalIdeal R).toCotangent ⟨φ.hom s, hφsm⟩, ?_⟩
     rw [Ideal.mapCotangent_toCotangent]
     apply (maximalIdeal B).toCotangent_eq.mpr
     apply ker_adicTruncation_map_le_maximalIdeal_sq φ hφ hker n hn
-    change q.hom (t.hom (φ.hom s) - b.1) = 0
+    change q.hom (t.hom (φ.hom s) - b.val) = 0
     rw [map_sub, ht', ← hs, hπ, sub_self]
   have htsurj : Function.Surjective t.hom :=
     (surjective_iff_surjective_cotangentSpaceMap t).2 htcot
@@ -525,15 +525,15 @@ public theorem exists_mvPowerSeries_algEquiv_of_smallestDescent
   let f := d.inclusion.base
   obtain ⟨I, addEquiv, haddEquiv⟩ :=
     exists_ideal_prodAddEquiv_of_smallestDescent hp ξ hξ d
-  have hdecomp : ∀ z : ξ.base, ∃! q : d.object.base × I, z = f.hom q.1 + q.2.1 := fun z =>
+  have hdecomp : ∀ z : ξ.base, ∃! q : d.object.base × I, z = f.hom q.1 + q.2.val := fun z =>
     ⟨addEquiv.symm z, (addEquiv.apply_symm_apply z).symm.trans (haddEquiv _ _),
       fun q' hq' => addEquiv.injective
         ((haddEquiv q'.1 q'.2).trans (hq'.symm.trans (addEquiv.apply_symm_apply z).symm))⟩
   obtain ⟨r, x, hspan, hindep⟩ := exists_fin_basis_mod_maximalIdeal_mul I
   have hI : I ≤ maximalIdeal ξ.base :=
     ideal_le_maximalIdeal_of_prodDecomposition f I hdecomp
-  let xR : Fin r → ξ.base := fun i => (x i).1
-  have hx : ∀ i, xR i ∈ maximalIdeal ξ.base := fun i => hI (x i).2
+  let xR : Fin r → ξ.base := fun i => (x i).val
+  have hx : ∀ i, xR i ∈ maximalIdeal ξ.base := fun i => hI (x i).property
   let F : MvPowerSeries (Fin r) d.object.base →+* ξ.base := mvPowerSeriesEval f xR hx
   have hF_C : ∀ a : d.object.base, F (MvPowerSeries.C a) = f.hom a :=
     mvPowerSeriesEval_C f xR hx

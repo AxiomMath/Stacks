@@ -472,11 +472,9 @@ theorem derivedCategoryHomEquiv_comp_rightDerivedMap
       (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map f ≫
         (F.mapHomotopyCategory (ComplexShape.up ℤ)).map f' := by
     rw [Functor.map_comp, ← Functor.mapHomotopyCategory_map, hu]
-    rfl
   have e₂ : (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map (g ≫ u) =
       (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map g ≫ f' := by
     rw [Functor.map_comp, hu]
-    rfl
   have h₁ := (derivedCategoryHomEquiv_spec adj hc hd s t f g hfg ψ).1 hψ
   have h₂ := (derivedCategoryHomEquiv_spec adj hc' hd (MorphismProperty.Under.mk ⊤ s' hs') t
     (f ≫ (F.mapHomologicalComplex (ComplexShape.up ℤ)).map u) (g ≫ u) hfg' (ψ ≫ ρ)).1 <|
@@ -544,13 +542,11 @@ theorem derivedCategoryHomEquiv_map_comp
   have e₁ : (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map (w ≫ f) =
       v ≫ (HomotopyCategory.quotient B (ComplexShape.up ℤ)).map f := by
     rw [Functor.map_comp, hw]
-    rfl
   have e₂ : (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map w ≫ g) =
       (G.mapHomotopyCategory (ComplexShape.up ℤ)).map v ≫
         (HomotopyCategory.quotient A (ComplexShape.up ℤ)).map g := by
     rw [Functor.map_comp, ← Functor.mapHomotopyCategory_map, hw]
-    rfl
   have h₁ := (derivedCategoryHomEquiv_spec adj hc hd s t f g hfg ψ).1 hψ
   have h₂ := (derivedCategoryHomEquiv_spec adj hc hd' s (MorphismProperty.Over.mk ⊤ t' ht')
     (w ≫ f) ((G.mapHomologicalComplex (ComplexShape.up ℤ)).map w ≫ g) hfg'

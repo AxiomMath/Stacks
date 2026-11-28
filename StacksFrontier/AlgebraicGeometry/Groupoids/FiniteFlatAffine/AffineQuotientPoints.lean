@@ -8,6 +8,7 @@ public import StacksFrontier.AlgebraicGeometry.Groupoids.FiniteFlatAffine.Nilpot
 public import StacksFrontier.AlgebraicGeometry.Groupoids.FiniteFlatAffine.PolynomialDescent
 public import StacksFrontier.AlgebraicGeometry.Groupoids.InvariantPointsHelpers
 public import StacksFrontier.RingTheory.Spectrum.Prime.Integral
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # Points of the affine quotient of a finite locally free groupoid
@@ -175,7 +176,7 @@ theorem surjective_objectsToInvariantSpectrum {S : Scheme.{u}} (G : GroupoidSche
     Function.Surjective (objectsToInvariantSpectrum G).base := by
   have hsurj : Function.Surjective
       (PrimeSpectrum.comap (Subring.subtype (invariantRing G))) :=
-    integral_overring_surjective _ (isIntegral_invariantRing G) fun _ _ h ↦ Subtype.ext h
+    RingHom.IsIntegral.comap_surjective (isIntegral_invariantRing G) fun _ _ h ↦ Subtype.ext h
   have hΓ : Function.Surjective (G.objects.left.toSpecΓ).base := by
     let _ : IsIso G.objects.left.toSpecΓ := IsAffine.affine
     exact (TopCat.epi_iff_surjective _).mp inferInstance

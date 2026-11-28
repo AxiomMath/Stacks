@@ -228,8 +228,8 @@ public theorem exists_intermediateField_blockDiagonal (X : A → Matrix (Fin m) 
   set E' := IntermediateField.adjoin E S with hE'
   have hint : ∀ x ∈ S, IsIntegral E x := by
     rintro x (⟨ij, rfl⟩ | ⟨ij, rfl⟩)
-    · exact (mem_algebraicClosure_iff.mp (Pm ij.1 ij.2).2).isIntegral
-    · exact (mem_algebraicClosure_iff.mp (Qm ij.1 ij.2).2).isIntegral
+    · exact (mem_algebraicClosure_iff.mp (Pm ij.1 ij.2).property).isIntegral
+    · exact (mem_algebraicClosure_iff.mp (Qm ij.1 ij.2).property).isIntegral
   have : Finite S := ((Set.finite_range _).union (Set.finite_range _)).to_subtype
   have hfin : FiniteDimensional E E' := IntermediateField.finiteDimensional_adjoin hint
   let PE : Matrix (Σ i, Fin (ms i)) (Σ i, Fin (ms i)) E' := fun i j =>

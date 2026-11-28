@@ -281,8 +281,8 @@ variable {C : Type w} [Category.{x} C] [Preadditive C] [HasBinaryBiproducts C]
 /-- The cone shift scales the `-fst` cocycle defining the connecting map. -/
 public theorem coneShiftIso_hom_neg_fst (n i : ℤ) :
     (mappingCone.shiftIso φ n).hom.f i ≫
-        (-(mappingCone.fst (φ⟦n⟧')).1.v i (i + 1) rfl) =
-      n.negOnePow • (-(mappingCone.fst φ).1.v (i + n) (i + 1 + n) (by omega)) := by
+        (-(mappingCone.fst (φ⟦n⟧')).val.v i (i + 1) rfl) =
+      n.negOnePow • (-(mappingCone.fst φ).val.v (i + n) (i + 1 + n) (by omega)) := by
   dsimp [mappingCone.shiftIso]
   simp [mappingCone.lift_f_fst_v, Cocycle.coe_units_smul, Cocycle.shift_coe,
     Cochain.units_smul_v, Cochain.shift_v', smul_neg]
@@ -299,8 +299,6 @@ public theorem coneShiftIso_hom_inr (n : ℤ) :
       Cochain.units_smul_v, Cochain.shift_v']
   · simp [mappingCone.shiftIso, Cochain.shift_v']
 
-set_option backward.defeqAttrib.useBackward true in
-set_option backward.isDefEq.respectTransparency false in
 /-- The connecting morphism acquires precisely the shift sign. -/
 public theorem coneShiftIso_hom_mor₃ (n : ℤ) :
     (mappingCone.shiftIso φ n).hom ≫ (mappingCone.triangle (φ⟦n⟧')).mor₃ =
@@ -518,7 +516,6 @@ public theorem TruncationIdentifications.inclusion_truncIn
       (homology A p).map (F.map ((truncIn A p).app K)) := by
   simp [TruncationIdentifications.inclusion]
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma moduleDerivedLimit_isDerivedLimit
     (A : Type u) [CommRing A]
     [HasProductsOfShape ℕ (DerivedCategory (ModuleCat.{v} A))]

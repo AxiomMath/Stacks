@@ -125,7 +125,7 @@ private theorem pinchedCurve_finiteIrreducibleComponents [Module.Finite k K]
   cases isEmpty_or_nonempty U with
   | inl hU =>
     have : IsEmpty (irreducibleComponents U) :=
-      ⟨fun C => isEmptyElim C.2.1.nonempty.some⟩
+      ⟨fun C => isEmptyElim C.property.1.nonempty.some⟩
     exact Set.toFinite _
   | inr hU =>
     rw [irreducibleComponents_eq_singleton]

@@ -549,7 +549,7 @@ theorem exists_presentation_finite_generators (A₀ : Type u) [CommRing A₀] (M
             R := LinearMap.ker (Finsupp.linearCombination A₀ var)
             relation := Subtype.val
             var := var
-            linearCombination_var_relation := fun r => r.2
+            linearCombination_var_relation := fun r => r.property
             toIsPresentation := Module.Relations.Solution.isPresentation_mk _ hG ?_ }, ‹_›⟩
   exact (Submodule.span_eq _).symm.trans (congrArg (Submodule.span A₀) Subtype.range_coe.symm)
 

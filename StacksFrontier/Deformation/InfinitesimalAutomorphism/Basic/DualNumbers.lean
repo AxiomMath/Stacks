@@ -79,7 +79,8 @@ def derivationDualNumberAlgHom {k : Type w} {P : Type (max w m)} [Field k] [Comm
       map_mul' := by
         intro x y
         rw [D.leibniz]
-        ext <;> (simp [add_mul, mul_add, add_assoc, add_comm]; try ring)
+        ext <;> simp [add_mul, mul_add, add_assoc, add_comm]
+        ring
       map_zero' := by simp
       map_add' := by
         intro x y
@@ -166,7 +167,7 @@ theorem derivationDualNumberAlgHom_add {k : Type w} {P : Type (max w m)} [Field 
   refine eq_derivationDualNumberAlgHom _ _ (fun x => ?_) fun x => ?_
   · rw [AlgHom.comp_apply, derivationDualNumberAlgHom_inl E x, map_add,
       derivationDualNumberAlgHom_inl D x, derivationDualNumberAlgHom_inr D (E x),
-      Derivation.add_apply]
+      add_apply]
     ext <;> simp [add_assoc]
   · rw [AlgHom.comp_apply, derivationDualNumberAlgHom_inr, derivationDualNumberAlgHom_inr]
 

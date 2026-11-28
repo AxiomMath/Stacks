@@ -254,13 +254,14 @@ theorem exists_isAffineOpen_nsmul_smallEtaleStalkAb_eq_zero {X S : Scheme.{u}} (
   have hsC : s ∉ f '' Wᶜ := fun ⟨x, hx, hxs⟩ => hx (hT hxs)
   have hmem : ∀ y : f ⁻¹' {s}, s ∈ S.basicOpen ((n y : ℕ) : Γ(S, ⊤)) := by
     intro y
-    have h1 : y.1 ∈ X.basicOpen ((n y : ℕ) : Γ(X, ⊤)) := by
-      rw [← X.evaluation_ne_zero_iff_mem_basicOpen (U := ⊤) y.1 trivial, map_natCast]
+    have h1 : y.val ∈ X.basicOpen ((n y : ℕ) : Γ(X, ⊤)) := by
+      rw [← X.evaluation_ne_zero_iff_mem_basicOpen (U := ⊤) y.val trivial, map_natCast]
       exact hn0 y
-    have h2 : f y.1 ∈ S.basicOpen ((n y : ℕ) : Γ(S, ⊤)) := by
-      change y.1 ∈ f ⁻¹ᵁ S.basicOpen ((n y : ℕ) : Γ(S, ⊤))
+    have h2 : f y.val ∈ S.basicOpen ((n y : ℕ) : Γ(S, ⊤)) := by
+      change y.val ∈ f ⁻¹ᵁ S.basicOpen ((n y : ℕ) : Γ(S, ⊤))
       rwa [Scheme.preimage_basicOpen, map_natCast]
-    exact (congrArg (· ∈ S.basicOpen ((n y : ℕ) : Γ(S, ⊤))) (show f y.1 = s from y.2)).mp h2
+    exact (congrArg (· ∈ S.basicOpen ((n y : ℕ) : Γ(S, ⊤)))
+        (show f y.val = s from y.property)).mp h2
   have hprod : ∀ T' : Finset (f ⁻¹' {s}),
       s ∈ S.basicOpen (((∏ y ∈ T', n y : ℕ) : Γ(S, ⊤))) := by
     intro T'
@@ -370,7 +371,7 @@ theorem isFiniteTypeLocallyConstantModuleSheaf_rightDerived_of_smooth_of_isPrope
           change (t.hom ≫ pullback.fst f U.ι ≫ f) default ∈ U
           rw [sq.w]
           change U.ι ((t.hom ≫ fU) default) ∈ U
-          exact ((t.hom ≫ fU) default).2)) a
+          exact ((t.hom ≫ fU) default).property)) a
   have hunit : IsUnit ((N : ℕ) : Γ(UB.obj, ⊤)) := by
     have h := hNU.map (U.topIso.inv).hom
     rwa [map_natCast] at h

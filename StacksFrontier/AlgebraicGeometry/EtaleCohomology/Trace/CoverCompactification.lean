@@ -114,7 +114,7 @@ theorem preimage_opensRange_eq_of_comp_eq {Vb : Scheme.{u}} [IrreducibleSpace Vb
     rw [← hj', Scheme.Hom.comp_apply, hv]
     rfl
   · rintro ⟨v, rfl⟩
-    exact hjW ⟨v, rfl⟩ |>.elim fun w hw => hw ▸ w.2
+    exact hjW ⟨v, rfl⟩ |>.elim fun w hw => hw ▸ w.property
 
 /-- A morphism from `V` to a proper `k`-scheme `Y` that is compatible with the structure maps
 extends along an open immersion `j : V ⟶ V̄` into a curve with finite closed-point

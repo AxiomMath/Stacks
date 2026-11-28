@@ -84,6 +84,11 @@ the underlying derived abelian sheaf of a restriction of scalars with that of th
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+attribute [local instance]
+  Stacks.Cohomology.hasLeftDerivedFunctor_pullbackOnHomotopy_coefficientChange
+open Stacks.Sites.FibredCategory.FibredCategorySituation in
+attribute [local instance] hasPointwiseLeftDerivedFunctor_abelianLowerShriekOnHomotopy
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -126,7 +131,8 @@ abbrev toAbelian (A : SimplicialObject (Sheaf J CommRingCat.{u})) :
 /-- The underlying abelian sheaf functor preserves finite colimits. -/
 instance (A : SimplicialObject (Sheaf J CommRingCat.{u})) :
     PreservesFiniteColimits (toAbelian J A) :=
-  Stacks.SheafOfModules.instPreservesFiniteColimitsToSheaf _
+  Stacks.SheafOfModules.instPreservesFiniteColimitsToSheaf
+    (Stacks.SheafOfModules.Tensor.ringSheaf (commRingSheaf J A))
 
 /-- The underlying derived abelian sheaf on `Δ × C` of an object of `D(A_•)`. -/
 abbrev toAbelianDerived (A : SimplicialObject (Sheaf J CommRingCat.{u})) :
@@ -204,7 +210,7 @@ abbrev baseChangeAdjunction : baseChange J φ ⊣ restrictScalars J φ :=
 
 /-- Extension of scalars is additive. -/
 instance baseChange_additive : (baseChange J φ).Additive :=
-  RingedToposSiteHom.pullbackTopos_additive _
+  RingedToposSiteHom.pullbackTopos_additive (coefficientChangeHom J φ)
 
 /-- Restriction of scalars is additive. -/
 instance restrictScalars_additive : (restrictScalars J φ).Additive :=

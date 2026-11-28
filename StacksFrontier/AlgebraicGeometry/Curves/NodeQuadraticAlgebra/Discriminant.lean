@@ -125,7 +125,7 @@ public theorem four_mul_add_mul_self_notMem_maximalIdeal_of_isNodalAlgebra (k : 
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective
       (I := (maximalIdeal R).map (algebraMap R ↥(integralClosure R (FractionRing R)))) z
     obtain ⟨a₀, a₁, hx⟩ :=
-      Stacks.DerivationExtension.exists_add_mul_of_sup_span_eq_top τ hspan x.2
+      Stacks.DerivationExtension.exists_add_mul_of_sup_span_eq_top τ hspan x.property
     have hrange : Set.range ![(1 : quadraticAlgebra R), s] = {1, s} := by
       rw [show ({1, s} : Set (quadraticAlgebra R)) = {s, 1} from Set.pair_comm 1 s]
       simp [Matrix.range_cons, Matrix.range_empty]

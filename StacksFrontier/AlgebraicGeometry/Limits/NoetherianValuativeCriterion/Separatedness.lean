@@ -225,7 +225,7 @@ private theorem eq_of_closedPoint_eq_of_specMap_comp_eq
     have hs := (IsLocalRing.specializes_closedPoint p).map k.continuous
     rw [hk] at hs
     rw [Scheme.Opens.range_ι]
-    exact hs.mem_open U.2 hxU
+    exact hs.mem_open U.is_open' hxU
   let fU : Spec (.of A) ⟶ Scheme.Opens.toScheme U :=
     IsOpenImmersion.lift (Scheme.Opens.ι U) f (hrange f rfl)
   let gU : Spec (.of A) ⟶ Scheme.Opens.toScheme U :=

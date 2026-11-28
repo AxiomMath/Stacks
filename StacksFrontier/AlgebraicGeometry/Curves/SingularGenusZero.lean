@@ -166,7 +166,7 @@ theorem normalizationFiberResidueMap_germ_top
     normalizationFiberResidueMap X hX x y
         (((Scheme.normalization X hX).base _*
           (Scheme.normalizationScheme X hX).presheaf).germ ⊤ x trivial a) =
-      (Scheme.normalizationScheme X hX).Γevaluation y.1 a := by
+      (Scheme.normalizationScheme X hX).Γevaluation y.val a := by
   obtain ⟨y, rfl⟩ := y
   change (Scheme.normalizationScheme X hX).residue y
       ((Scheme.normalizationScheme X hX).presheaf.stalkPushforward CommRingCat
@@ -190,7 +190,7 @@ theorem existsUnique_normalization_fiber_of_isMaximal
     letI := normalizationPushforwardStalkAlgebra X hX x
     ∃ y : {y : Scheme.normalizationScheme X hX // Scheme.normalization X hX y = x},
       (∀ z : {y : Scheme.normalizationScheme X hX // Scheme.normalization X hX y = x}, z = y) ∧
-      ∃ e : (Scheme.normalizationScheme X hX).residueField y.1 ≃+*
+      ∃ e : (Scheme.normalizationScheme X hX).residueField y.val ≃+*
           (normalizationPushforwardStalk X hX x ⧸
             Ideal.map (algebraMap (X.presheaf.stalk x) (normalizationPushforwardStalk X hX x))
               (IsLocalRing.maximalIdeal (X.presheaf.stalk x))),
@@ -219,9 +219,9 @@ theorem isNormal_of_subset_regularLocus (U : X.Opens) (hU : (U : Set X) ⊆ regu
     IsNormal U.toScheme := by
   rw [isNormal_iff_stalk_normal]
   intro z
-  have hreg : IsRegularLocalRing (X.presheaf.stalk z.1) := hU z.2
-  have : IsDomain (X.presheaf.stalk z.1) := IsRegularLocalRing.isDomain _
-  have : IsIntegrallyClosed (X.presheaf.stalk z.1) := isIntegrallyClosed_of_isRegularLocalRing _
+  have hreg : IsRegularLocalRing (X.presheaf.stalk z.val) := hU z.property
+  have : IsDomain (X.presheaf.stalk z.val) := IsRegularLocalRing.isDomain _
+  have : IsIntegrallyClosed (X.presheaf.stalk z.val) := isIntegrallyClosed_of_isRegularLocalRing _
   let e := (U.stalkIso z).commRingCatIsoToRingEquiv
   have : IsDomain (U.toScheme.presheaf.stalk z) := Function.Injective.isDomain e.toRingHom
       e.injective
@@ -364,11 +364,11 @@ local ring. This is `AlgebraicGeometry.suppStalkPiAddEquiv` ([Stacks, Tag 0AYT] 
 def cohomologyOverFieldZeroLinearEquivPiStalk :
     cohomologyOverField k f F 0 ≃ₗ[k] ∀ x : ↥(_root_.SheafOfModules.supp F),
       (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) ≫
-        X.presheaf.germ ⊤ x.1 trivial).hom).obj (OXModule.stalk F x.1) :=
+        X.presheaf.germ ⊤ x.val trivial).hom).obj (OXModule.stalk F x.val) :=
   (cohomologyOverFieldZeroLinearIso k f F).toLinearEquiv.trans
     { toAddEquiv := suppStalkPiAddEquiv k f F hF
       map_smul' := fun _ s => funext fun x =>
-        PresheafOfModules.germ_smul (R := X.presheaf) F.val x.1 ⊤ trivial _ s }
+        PresheafOfModules.germ_smul (R := X.presheaf) F.val x.val ⊤ trivial _ s }
 
 /-- Each stalk of a coherent module with zero-dimensional support on a proper scheme over `k` is
 finite-dimensional over `k`. -/
@@ -376,14 +376,15 @@ private theorem finiteDimensional_stalk_of_supp_le_zero
     (hF : topologicalKrullDim (_root_.SheafOfModules.supp F) ≤ 0)
     (x : ↥(_root_.SheafOfModules.supp F)) :
     FiniteDimensional k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
-      f.appLE ⊤ ⊤ (by simp) ≫ X.presheaf.germ ⊤ x.1 trivial).hom).obj (OXModule.stalk F x.1)) := by
+      f.appLE ⊤ ⊤ (by simp) ≫ X.presheaf.germ ⊤ x.val trivial).hom).obj
+          (OXModule.stalk F x.val)) := by
   have := finiteDimensional_cohomologyOverField_of_isProper k f F 0
   have := Module.Finite.equiv (cohomologyOverFieldZeroLinearEquivPiStalk k f F hF)
   classical
   exact Module.Finite.of_surjective (LinearMap.proj (R := k)
     (φ := fun y : ↥(_root_.SheafOfModules.supp F) =>
       (ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ _ ≫
-        X.presheaf.germ ⊤ y.1 trivial).hom).obj (OXModule.stalk F y.1)) x)
+        X.presheaf.germ ⊤ y.val trivial).hom).obj (OXModule.stalk F y.val)) x)
     fun y => ⟨Pi.single x y, by simp⟩
 
 /-- **`dim_k H⁰(X, ℱ) = ∑_{x ∈ Supp ℱ} dim_k ℱ_x`** for a coherent module `ℱ` with
@@ -393,7 +394,7 @@ theorem finrank_cohomologyOverField_zero_eq_sum_finrank_stalk :
     Module.finrank k (cohomologyOverField k f F 0) =
       ∑ x : ↥(_root_.SheafOfModules.supp F), Module.finrank k
         ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫ f.appLE ⊤ ⊤ (by simp) ≫
-          X.presheaf.germ ⊤ x.1 trivial).hom).obj (OXModule.stalk F x.1)) := by
+          X.presheaf.germ ⊤ x.val trivial).hom).obj (OXModule.stalk F x.val)) := by
   let : Fintype ↥(_root_.SheafOfModules.supp F) := (finite_supp_of_supp_le_zero k f F hF).fintype
   have e := cohomologyOverFieldZeroLinearEquivPiStalk k f F hF
   have := finiteDimensional_stalk_of_supp_le_zero k f F hF
@@ -726,23 +727,23 @@ theorem exists_singularLocus_eq_singleton [IsCurve k f] [IsProper f]
   -- the dimension of the stalks
   let d : ↥(_root_.SheafOfModules.supp (normalizationQuotient X hX)) → ℕ := fun x =>
     Module.finrank k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
-      f.appTop ≫ X.presheaf.germ ⊤ x.1 trivial).hom).obj
-        (OXModule.stalk (normalizationQuotient X hX) x.1))
+      f.appTop ≫ X.presheaf.germ ⊤ x.val trivial).hom).obj
+        (OXModule.stalk (normalizationQuotient X hX) x.val))
   have hsum' : Module.finrank k (cohomologyOverField k f (normalizationQuotient X hX) 0) =
       ∑ x, d x := by
     rw [hsum]
-    exact Finset.sum_congr rfl fun x _ => finrank_restrictScalars_congr (hφ x.1) _
+    exact Finset.sum_congr rfl fun x _ => finrank_restrictScalars_congr (hφ x.val) _
   -- finite dimensionality of each stalk
   have hfinS : ∀ x : ↥(_root_.SheafOfModules.supp (normalizationQuotient X hX)),
       FiniteDimensional k ((ModuleCat.restrictScalars ((Scheme.ΓSpecIso (.of k)).inv ≫
-        f.appTop ≫ X.presheaf.germ ⊤ x.1 trivial).hom).obj
-          (OXModule.stalk (normalizationQuotient X hX) x.1)) := by
+        f.appTop ≫ X.presheaf.germ ⊤ x.val trivial).hom).obj
+          (OXModule.stalk (normalizationQuotient X hX) x.val)) := by
     intro x
-    exact finiteDimensional_restrictScalars_congr (hφ x.1) _
+    exact finiteDimensional_restrictScalars_congr (hφ x.val) _
       (@finiteDimensional_stalk_of_supp_le_zero k _ X f _ _ hQcoh hQsupp x)
   have hlow : ∀ x : ↥(_root_.SheafOfModules.supp (normalizationQuotient X hX)),
       Module.finrank k Γ(normalizationSchemeOverField k f, ⊤) ≤ 2 * d x := fun x =>
-    (normalization_stalk_count k f x.1 (hsupp ▸ x.2) (hfinS x)).1
+    (normalization_stalk_count k f x.val (hsupp ▸ x.property) (hfinS x)).1
   -- there is only one singular point
   obtain ⟨x, hx⟩ := hsing
   have hxS : x ∈ _root_.SheafOfModules.supp (normalizationQuotient X hX) := hsupp ▸ hx
@@ -993,7 +994,7 @@ theorem exists_projectiveLine_normalization_of_genus_eq_zero (k : Type u) [Field
   have hdim1 : topologicalKrullDim X = 1 := IsCurve.topologicalKrullDim_eq_one (k := k) f
   let : Unique ↥(singularLocus X) :=
     { default := ⟨normalizationOverField k f y, hx⟩
-      uniq := fun s => Subtype.ext (Set.mem_singleton_iff.mp (hsingx ▸ s.2)) }
+      uniq := fun s => Subtype.ext (Set.mem_singleton_iff.mp (hsingx ▸ s.property)) }
   obtain ⟨eQ⟩ :=
     NormalizationQuotientDirectSum.normalizationQuotientIsoCoproductSkyscraper
       X hN hdim1

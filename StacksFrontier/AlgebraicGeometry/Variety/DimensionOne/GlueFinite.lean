@@ -176,14 +176,14 @@ private lemma isNoetherian_of_openCover
   let U i := AlgebraicGeometry.Scheme.Hom.opensRange (g i)
   let S i : X.affineOpens := ⟨U i,
     AlgebraicGeometry.isAffineOpen_opensRange (g i)⟩
-  have hS : (⨆ i, (S i).1 : X.Opens) = ⊤ := by
+  have hS : (⨆ i, (S i).val : X.Opens) = ⊤ := by
     apply TopologicalSpace.Opens.ext
     rw [TopologicalSpace.Opens.coe_iSup, TopologicalSpace.Opens.coe_top]
     change (⋃ i, Set.range (PrimeSpectrum.comap (f i))) = Set.univ
     exact h_cover
   have hX : AlgebraicGeometry.IsNoetherian X :=
     (AlgebraicGeometry.isNoetherian_iff_of_finite_iSup_eq_top hS).mpr fun i => by
-      let e : (B i) ≃+* ↑(X.presheaf.obj (Opposite.op (S i).1)) :=
+      let e : (B i) ≃+* ↑(X.presheaf.obj (Opposite.op (S i).val)) :=
         (((AlgebraicGeometry.Scheme.ΓSpecIso (CommRingCat.of (B i))).symm ≪≫
           AlgebraicGeometry.IsOpenImmersion.ΓIsoTop (g i)).commRingCatIsoToRingEquiv)
       exact isNoetherianRing_of_ringEquiv (B i) e
@@ -398,7 +398,7 @@ private lemma finite_maximalSpectrum_of_cover
   let S := {q : Σ i, MaximalSpectrum (B i) |
     (PrimeSpectrum.comap (f q.1) q.2.toPrimeSpectrum).asIdeal.IsMaximal}
   let g : S → MaximalSpectrum R := fun q =>
-    ⟨PrimeSpectrum.comap (f q.1.1) q.1.2.toPrimeSpectrum, q.2⟩
+    ⟨PrimeSpectrum.comap (f q.val.1) q.val.2.toPrimeSpectrum, q.property⟩
   have hg : Function.Surjective g := by
     intro x
     obtain ⟨i, hi⟩ := Set.mem_iUnion.mp (Set.eq_univ_iff_forall.mp h_cover x.toPrimeSpectrum)
@@ -422,8 +422,8 @@ private lemma mem_finiteIntersection {K : Type u} [CommRing K] {ι : Type v}
 
 private def finiteIntersectionInclusion {K : Type u} [CommRing K] {ι : Type v}
     (B : ι → Subring K) (s : Finset ι) (i : {j // j ∈ s}) :
-    finiteIntersection B s →+* B i.1 :=
-  Subring.inclusion (fun x hx => (mem_finiteIntersection B s x).mp hx i.1 i.2)
+    finiteIntersection B s →+* B i.val :=
+  Subring.inclusion (fun x hx => (mem_finiteIntersection B s x).mp hx i.val i.property)
 
 private lemma isOpenImmersion_specMap_of_bijective
     {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B)
@@ -635,17 +635,17 @@ private lemma surjective_tensorProduct_lift_finiteIntersection {j : ι} {s : Fin
   let _ : IsFractionRing C K := d.fraction
   obtain ⟨x, hx, hys⟩ :=
     Ring.exists_ne_zero_inverse_mem_jacobson_of_tensorProduct_surjective
-      (B j) (fun i : {i // i ∈ s} => B i.1) (fun i => h_dim i.1)
-      (fun i => h_surj j i.1 fun h => hj (h ▸ i.2))
+      (B j) (fun i : {i // i ∈ s} => B i.val) (fun i => h_dim i.val)
+      (fun i => h_surj j i.val fun h => hj (h ▸ i.property))
   let y : C := ⟨(x : K)⁻¹, (mem_finiteIntersection B s _).2 (by
     intro i hi
     obtain ⟨yi, hyi, _⟩ := hys ⟨i, hi⟩
     rw [← hyi]
-    exact yi.2)⟩
+    exact yi.property)⟩
   have hyjac : y ∈ Ideal.jacobson (⊥ : Ideal C) := by
-    refine mem_jacobson_of_openCover C (fun i : {i // i ∈ s} => B i.1)
+    refine mem_jacobson_of_openCover C (fun i : {i // i ∈ s} => B i.val)
       (finiteIntersectionInclusion B s) (fun _ => Subring.inclusion_injective _)
-      (fun i => h_dim i.1) d.cover d.dimension fun i => ?_
+      (fun i => h_dim i.val) d.cover d.dimension fun i => ?_
     obtain ⟨yi, hyi, hyijac⟩ := hys i
     have hyieq : finiteIntersectionInclusion B s i y = yi := Subtype.ext hyi.symm
     rw [hyieq]
@@ -686,7 +686,7 @@ private lemma finiteIntersectionData_insert [DecidableEq ι] {j : ι} {s : Finse
     · exact Set.mem_iUnion.mpr ⟨⟨j, Finset.mem_insert_self j s⟩, q,
         comap_eq_of_eq_comp _ _ he _ _ (by ext; rfl) hq⟩
     · obtain ⟨i, q, hq⟩ := Set.mem_iUnion.mp (Set.eq_univ_iff_forall.mp d.cover qC)
-      refine Set.mem_iUnion.mpr ⟨⟨i.1, Finset.mem_insert_of_mem i.2⟩, q,
+      refine Set.mem_iUnion.mpr ⟨⟨i.val, Finset.mem_insert_of_mem i.property⟩, q,
         comap_eq_of_eq_comp _ _ he
           ((finiteIntersectionInclusion B s i).comp (Subring.inclusion inf_le_right)) _
           (by ext; rfl) ?_⟩
@@ -790,7 +790,7 @@ lemma iUnion_range_comap_gluedSubringInclusion :
   refine Set.eq_univ_iff_forall.mpr fun p => ?_
   obtain ⟨i, q, hq⟩ := Set.mem_iUnion.mp
     (Set.eq_univ_iff_forall.mp d.cover (PrimeSpectrum.comap (Subring.inclusion hEq.ge) p))
-  exact Set.mem_iUnion.mpr ⟨i.1, q, comap_eq_of_eq_comp _ _ he _ _ (by ext; rfl) hq⟩
+  exact Set.mem_iUnion.mpr ⟨i.val, q, comap_eq_of_eq_comp _ _ he _ _ (by ext; rfl) hq⟩
 
 /-- Every closed point of the spectrum of the intersection is in the image of exactly one
 member of the family. -/

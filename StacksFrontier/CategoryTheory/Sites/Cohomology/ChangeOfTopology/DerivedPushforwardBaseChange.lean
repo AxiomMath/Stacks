@@ -11,6 +11,7 @@ public import StacksFrontier.CategoryTheory.Sites.Cohomology.ChangeOfTopology.Co
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.ChangeOfTopology.DerivedBaseChange
 public import StacksFrontier.Homology.DerivedIndexing.Basic
 import StacksCore.Tactic.StacksAttribute
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # Derived base change for a change of topology
@@ -507,9 +508,7 @@ private lemma isIso_homotopyBaseChangeCore (S : CohomologyComparison C) {X Y : C
           S.coarse_le_fine Y).counit) (ComplexShape.up ℤ)).app
             (((overPushforward S.fineCoverage.toGrothendieck f).mapHomologicalComplex
               (ComplexShape.up ℤ)).obj JP.obj))).isIso_hom
-  rw [← isIso_iff_of_reflects_iso _ (HomotopyCategory.Plus.ι
-    (AbelianSheaves S.fineCoverage.toGrothendieck Y))]
-  exact hcplx
+  exact (ObjectProperty.isIso_hom_iff _).mp hcplx
 
 /-- **The comparison of Stacks 0EZF part (2) on bounded below homotopy categories.** Assume the
 vanishing conditions `(V_n)`. For a bounded below complex `I` of injective sheaves on the coarse

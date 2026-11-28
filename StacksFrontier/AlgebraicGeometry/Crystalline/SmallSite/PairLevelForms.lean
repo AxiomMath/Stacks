@@ -46,6 +46,13 @@ the connection at each level.
 * [Stacks Project, Proposition 60.21.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry Simplicial
@@ -219,7 +226,7 @@ theorem isDPMorphism_wsCompletionMap_pairRing :
     intro x hx
     exact _root_.Crystalline.of_mem_completionIdeal _ _ _ hx
   refine ⟨Ideal.map_le_iff_le_comap.mpr hmem, fun {n} x hx ↦ ?_⟩
-  exact (DividedPowers.completedDividedPowers _ _ _ _).2 n x hx ⟨_, hmem x hx⟩ rfl
+  exact (DividedPowers.completedDividedPowers _ _ _ _).property n x hx ⟨_, hmem x hx⟩ rfl
 
 /-- **The reduction `E(0) → Γ(T_e, 𝒪)` is a divided power morphism.** -/
 theorem isDPMorphism_envLevelMap_zero :

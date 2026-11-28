@@ -72,7 +72,7 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
   let : Algebra B D.object := D.algebraMap.toRingHom.toAlgebra
   let : Algebra B B' := φ.toRingHom.toAlgebra
   let T : Type u := J
-  let f : T → B := fun t => t.1
+  let f : T → B := fun t => t.val
   let f' : T → B' := fun t => φ.toRingHom (f t)
   have hgen : J = B.ideal ⊔ Ideal.span (Set.range f) := by
     apply le_antisymm
@@ -98,9 +98,9 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
   have hgen' : J' = B'.ideal ⊔ Ideal.span (Set.range f') := by
     rw [hJ'_eq, hmapGen, sup_comm]
   let ψData := surjectiveDividedPowerPolynomialMap B T J hJ f hgen D
-  let ψ := ψData.1
+  let ψ := ψData.val
   let ψ'Data := surjectiveDividedPowerPolynomialMap B' T J' hJ' f' hgen' D'
-  let ψ' := ψ'Data.1
+  let ψ' := ψ'Data.val
   let P := DividedPowerAlgebra B (T →₀ B)
   let P' := DividedPowerAlgebra B' (T →₀ B')
   let α : P →+* P' :=
@@ -123,7 +123,7 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
     (congrArg (Ideal.quotEquivOfEq hRawEq) (heRaw p b')).trans (Ideal.quotEquivOfEq_mk hRawEq _)
   let eTarget : (P' ⧸ K') ≃+* D'.object :=
     (Ideal.quotEquivOfEq hker'.symm).trans
-      (RingHom.quotientKerEquivOfSurjective (f := ψ'.toRingHom) ψ'Data.2.2.2)
+      (RingHom.quotientKerEquivOfSurjective (f := ψ'.toRingHom) ψ'Data.property.2.2)
   have hTargetPure (z : P') : eTarget (Ideal.Quotient.mk K' z) = ψ'.toRingHom z := by
     rw [RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
       RingHom.quotientKerEquivOfSurjective_apply_mk]
@@ -156,7 +156,7 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
           cases h
           rfl
         apply hext
-        exact hRing⟩).2
+        exact hRing⟩).property
   let coeff :=
     setIndexedDividedPowerPolynomialCoefficientDPMorphism
       B T
@@ -196,11 +196,11 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
           (dividedPowerPolynomialVariable B t) = (k t : D'.object)) := by
     constructor
     · change baseMap.comp (ψ.comp coeff) = _
-      rw [ψData.2.1, hbaseMap]
+      rw [ψData.property.1, hbaseMap]
     · intro t
       change baseMap.toRingHom (ψ.toRingHom
         (dividedPowerPolynomialVariable B t)) = _
-      rw [show ψ.toRingHom (dividedPowerPolynomialVariable B t) = _ from ψData.2.2.1 t]
+      rw [show ψ.toRingHom (dividedPowerPolynomialVariable B t) = _ from ψData.property.2.1 t]
       have hb := congrArg (fun g => g.toRingHom (f t)) hbaseMap
       simpa [DividedPowers.DPMorphism.comp_toRingHom, halgMap D, halgMap D', k, a] using hb
   have hPolyProp :
@@ -211,12 +211,12 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
     · change ψ'.comp (αDP.comp coeff) = _
       rw [hCoeffChange]
       change (ψ'.comp coeff').comp φ = _
-      rw [ψ'Data.2.1]
+      rw [ψ'Data.property.1]
     · intro t
       change ψ'.toRingHom (αDP.toRingHom
         (dividedPowerPolynomialVariable B t)) = _
       rw [hVarChange]
-      rw [show ψ'.toRingHom (dividedPowerPolynomialVariable B' t) = _ from ψ'Data.2.2.1 t]
+      rw [show ψ'.toRingHom (dividedPowerPolynomialVariable B' t) = _ from ψ'Data.property.2.1 t]
   have hcomp : baseMap.comp ψ = ψ'.comp αDP := by
     obtain ⟨g, hg, hUnique⟩ := hUnique
     have hbase := hUnique (baseMap.comp ψ) hBaseMapProp
@@ -228,9 +228,9 @@ public theorem dividedPowerEnvelope_baseChange_of_flat_quotient
   have hψ'coeff (b : B') :
       ψ'.toRingHom (algebraMap B' P' b) = D'.algebraMap.toRingHom b := by
     rw [halgMap D']
-    exact congrArg (fun g => g.toRingHom b) ψ'Data.2.1
+    exact congrArg (fun g => g.toRingHom b) ψ'Data.property.1
   refine ⟨eSource.trans eTarget, fun x y => ?_⟩
-  obtain ⟨p, rfl⟩ := ψData.2.2.2 x
+  obtain ⟨p, rfl⟩ := ψData.property.2.2 x
   change eTarget (eSource (TensorProduct.tmul B (ψ.toRingHom p) y)) = _
   rw [hSourcePure, hTargetPure, map_mul, ← hcompApply, hψ'coeff]
   rfl

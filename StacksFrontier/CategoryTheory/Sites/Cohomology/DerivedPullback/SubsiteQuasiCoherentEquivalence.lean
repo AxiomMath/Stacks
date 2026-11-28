@@ -76,6 +76,11 @@ derived functor of an exact functor into the two models of its target, together 
 * [Stacks Project, Tag 079Q](https://stacks.math.columbia.edu/tag/079Q)
 -/
 
+attribute [local instance]
+  Stacks.Cohomology.FullyFaithfulSubsite.preservesFiniteColimits_pushforwardTopos
+attribute [local instance]
+  Stacks.Cohomology.FullyFaithfulSubsite.preservesFiniteLimits_pushforwardTopos
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
@@ -486,16 +491,33 @@ is terminal in the slice over `u y`. -/
 def localizedTerminal (y : Y.C) : IsTerminal ((f.localized y).u.obj (Over.mk (𝟙 y))) :=
   Over.mkIdTerminal.ofIso (Over.isoMk (Iso.refl _) (by simp [Over.post]))
 
+omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
+    [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [∀ U : Y.C, HasSheafify (Y.J.over U) AddCommGrpCat.{u}]
+    [∀ U : Y.C, (Y.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The localization of a morphism of ringed sites with invertible structure map has invertible
 structure map. -/
-instance isIso_localized_fsharp [IsIso f.fsharp] (y : Y.C) : IsIso (f.localized y).fsharp :=
+theorem isIso_localized_fsharp [IsIso f.fsharp] (y : Y.C) : IsIso (f.localized y).fsharp :=
   inferInstanceAs (IsIso ((Y.J.overPullback CommRingCat.{u} y).map f.fsharp))
 
+attribute [local instance] Stacks.Cohomology.SubsiteQuasiCoherentEquivalence.isIso_localized_fsharp
+
+omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
+    [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
+    [∀ U : Y.C, HasSheafify (Y.J.over U) AddCommGrpCat.{u}]
+    [∀ U : Y.C, (Y.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The structure map of the localized morphism at the terminal object `id_y` is invertible
 when that of the morphism is. -/
-instance isIso_structureMapAt_localized [IsIso f.fsharp] (y : Y.C) :
+theorem isIso_structureMapAt_localized [IsIso f.fsharp] (y : Y.C) :
     IsIso (structureMapAt (f.localized y) (Over.mk (𝟙 y))) :=
   inferInstanceAs (IsIso ((f.localized y).toRingedToposSiteHom.fSharpPresheaf.app _))
+
+attribute [local instance]
+  Stacks.Cohomology.SubsiteQuasiCoherentEquivalence.isIso_structureMapAt_localized
 
 variable [IsIso f.fsharp]
 
@@ -612,6 +634,11 @@ theorem isIso_comparison_smallDerivedPullback_of_hom
     (isCartesianPushforward_restriction_smallDerivedPullback f hunit K hK y _)
 
 end Local
+
+attribute [local instance] Stacks.Cohomology.SubsiteQuasiCoherentEquivalence.isIso_localized_fsharp
+
+attribute [local instance]
+  Stacks.Cohomology.SubsiteQuasiCoherentEquivalence.isIso_structureMapAt_localized
 
 /-- **A descent cover of an object `x` of the source.** A family of arrows `π i : obj i ⟶ x`
 generating a covering sieve, each `obj i` mapping to an object in the image of `u`, along which

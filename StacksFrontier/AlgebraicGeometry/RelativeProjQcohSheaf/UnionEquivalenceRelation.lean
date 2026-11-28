@@ -220,7 +220,7 @@ theorem Quadruple.equivalent_of_cofinallyEqual {x y : PositiveQuadruple f A}
     (hxy : CofinallyEqual x y) : Quadruple.Equivalent x.2 y.2 := by
   obtain ⟨e, a, a', ha, ha', h, h', hEq⟩ := hxy
   rw [Fd.scale_mk, Fd.scale_mk, Fd.congrDegree_mk, Fd.congrDegree_mk] at hEq
-  exact Quadruple.equivalent_of_strictlyEquivalent_scale x.1.2 y.1.2 ha ha' h h'
+  exact Quadruple.equivalent_of_strictlyEquivalent_scale x.1.property y.1.property ha ha' h h'
     ((Fd.mk_eq_mk_iff _ _).mp hEq)
 
 /-- The relation `UnionRel` defining the union of the display 01NX is cofinal equality. -/

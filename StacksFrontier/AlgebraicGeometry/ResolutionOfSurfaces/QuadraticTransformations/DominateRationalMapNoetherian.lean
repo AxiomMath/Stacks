@@ -185,7 +185,7 @@ theorem exists_pointBlowupChain_resolving_partialMap_of_isNoetherian
     {S X Y : Scheme.{u}} [X.Over S] [Y.Over S] [IsNoetherian X] [IsProper (Y ↘ S)]
     (hreg : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x))
     (hdim : ∀ x : X, ringKrullDim (X.presheaf.stalk x) ≤ 2)
-    (f : X.PartialMap Y) [f.IsOver S] :
+    (f : X.PartialMap Y) [f.IsOver (X ↘ S) (Y ↘ S)] :
     ∃ (T : Finset X) (Z : Scheme.{u}) (p : Z ⟶ X) (h : Z ⟶ Y),
       (∀ x ∈ T, IsClosed ({x} : Set X)) ∧ (∀ x ∈ T, ringKrullDim (X.presheaf.stalk x) = 2) ∧
       (∀ x ∈ T, x ∉ f.domain) ∧ PointBlowupChain X (T : Set X) Z p ∧
@@ -196,7 +196,7 @@ theorem exists_pointBlowupChain_resolving_partialMap_of_isNoetherian
     exists_cofinite_extension_of_isNoetherian (X ↘ S) (Y ↘ S) hreg hdim f.domain f.dense_domain
       f.hom hf
   let f' : X.PartialMap Y := ⟨V, f.dense_domain.mono hUV, g⟩
-  have : f'.IsOver S := Scheme.PartialMap.isOver_iff.mpr hg
+  have : f'.IsOver (X ↘ S) (Y ↘ S) := Scheme.PartialMap.isOver_iff.mpr hg
   obtain ⟨Z, p, h, hchain, hS, hagree⟩ :=
     exists_pointBlowupChain_resolving_partialMap pointBlowupDescent
       (fun d _ _ _ T V hV hc hr hd q _ _ hdom =>

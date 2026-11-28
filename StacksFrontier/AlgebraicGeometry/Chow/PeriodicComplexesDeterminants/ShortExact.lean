@@ -69,7 +69,7 @@ private theorem rangeMap_surjective
     (hcomm : g.comp h = h.comp f) (hsurj : Function.Surjective h) :
     Function.Surjective (rangeMap f g h hcomm) := by
   intro y
-  obtain ⟨b, hb⟩ := y.2
+  obtain ⟨b, hb⟩ := y.property
   obtain ⟨a, rfl⟩ := hsurj b
   exact ⟨⟨f a, a, rfl⟩, Subtype.ext <| (LinearMap.congr_fun hcomm a).symm.trans hb⟩
 
@@ -96,7 +96,7 @@ private theorem rangeMap_exact
   constructor
   · intro hy
     have hyval : p y = 0 := by simpa [rangeMap] using congrArg Subtype.val hy
-    obtain ⟨b₀, hb₀⟩ := y.2
+    obtain ⟨b₀, hb₀⟩ := y.property
     obtain ⟨c, hc⟩ := (hgf₃ (p b₀)).mp <|
       (LinearMap.congr_fun hfp b₀).trans (by simpa [hb₀] using hyval)
     obtain ⟨b₁, hb₁⟩ := hsurj c

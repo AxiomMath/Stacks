@@ -67,7 +67,7 @@ theorem bot_mem_of_completionSheaf_yoneda {V : BigFppfOver B S hS}
     (⊥ : Sieve U.unop) ∈ BigFppfOver.topology B S hS U.unop :=
   bot_mem_of_hasImageIn_of_eq_empty hZ
     ((Space.completionSheafIsoSubfunctor B S hS (isAlgebraicSpace_yoneda B S hS V).isSheaf
-      Z).hom.app U e).2
+      Z).hom.app U e).property
 
 /-- A sheaf has at most one section over an object carrying a section of the completion of a
 representable presheaf along the empty set. -/
@@ -341,7 +341,7 @@ theorem comp_openPartHom_ι (hX : IsAlgebraicSpace B S hS X)
   have h := congrArg (fun τ => (τ.app (op V) (ULift.up (yonedaEquiv (C := BigFppfOver B S hS)
     (X := V.obj) u))).down) (existsUnique_openPartHom c α hX hft).exists.choose_spec
   rw [Equiv.eq_symm_apply, yonedaEquiv_comp]
-  change ((openPartHom c α hX hft).app (op V.obj) (yonedaEquiv u)).1 = _
+  change ((openPartHom c α hX hft).app (op V.obj) (yonedaEquiv u)).val = _
   refine (congrArg Subtype.val h).trans ?_
   change (α.hom.app (op V) (c.emptyTriple V.obj (yonedaEquiv.symm (yonedaEquiv u)))).down = _
   rw [Equiv.symm_apply_apply]

@@ -87,7 +87,7 @@ theorem exists_nsmul_eq_of_addEquiv {M N : Type*} [AddCommGroup M] [AddCommGroup
 theorem finite_nsmul_torsion_of_addEquiv {M N : Type*} [AddCommGroup M] [AddCommGroup N]
     (e : M ≃+ N) {ℓ : ℕ} (h : Finite {c : N // ℓ • c = 0}) : Finite {c : M // ℓ • c = 0} :=
   Finite.of_injective (fun c =>
-      (⟨e c.1, by rw [← map_nsmul, c.2, map_zero]⟩ : {c : N // ℓ • c = 0}))
+      (⟨e c.val, by rw [← map_nsmul, c.property, map_zero]⟩ : {c : N // ℓ • c = 0}))
     fun c c' hc => Subtype.ext (e.injective (congrArg Subtype.val hc))
 
 /-- Transport of finiteness of the quotient by `ℓ` along an isomorphism. -/
@@ -138,7 +138,7 @@ theorem sheafH_one_multiplicativeSheaf_of_classGroup {ℓ : ℕ} (hℓ : ℓ ≠
   have hker := ker_closedPointClassGroupRestriction g q j
   have hK : φ.ker.FG := by
     rw [hker]
-    have : Finite {y : closedPoints Y | y.1 ∉ Set.range j.base} :=
+    have : Finite {y : closedPoints Y | y.val ∉ Set.range j.base} :=
       (hfin.preimage Subtype.val_injective.injOn).to_subtype
     exact (AddSubgroup.fg_iff _).2 ⟨_, rfl, Set.toFinite _⟩
   let pt := fun y : closedPoints Y =>
@@ -146,7 +146,7 @@ theorem sheafH_one_multiplicativeSheaf_of_classGroup {ℓ : ℕ} (hℓ : ℓ ≠
   have hgen := closure_range_closedPointClassGroup_single Y
   refine ⟨fun hX => exists_nsmul_eq_of_addEquiv e ?_,
     finite_nsmul_torsion_of_addEquiv e ?_, finite_quotient_nsmul_of_addEquiv e ?_⟩
-  · obtain ⟨y, hy⟩ : ∃ y : closedPoints Y, y.1 ∉ Set.range j.base := by
+  · obtain ⟨y, hy⟩ : ∃ y : closedPoints Y, y.val ∉ Set.range j.base := by
       by_contra hne
       push Not at hne
       have hsurj : Function.Surjective j.base := by

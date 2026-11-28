@@ -86,7 +86,7 @@ include e Φ in
 sections over `W` of the modules `Ñ|_U` are computed by `Z` naturally in `N`, and every
 compatible family of elements of the `Z(M/IⁿM)` comes from one element of `Z(M)`. -/
 theorem exists_comparisonAt_eq_of_surjective_lift
-    (hW : ∀ x : (complementZeroLocus A a : Scheme), I ≤ x.1.asIdeal → x ∈ W)
+    (hW : ∀ x : (complementZeroLocus A a : Scheme), I ≤ x.val.asIdeal → x ∈ W)
     (hlift : Function.Surjective (ConcreteCategory.hom
       (limit.lift (idealPowerQuotientTower.{u, u} I M ⋙ Z)
         (Z.mapCone (idealPowerQuotientCone.{u, u} I M)))))

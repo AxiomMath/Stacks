@@ -51,7 +51,7 @@ theorem invertibleCurveDegree_eq_finrank_mul_of_comp_SpecMap (k k' : Type u) [Fi
     (f' : Y ⟶ Spec (.of k')) [IsProper f']
     (hf : f' ≫ Spec.map (CommRingCat.ofHom (algebraMap k k')) = f)
     (hdim : topologicalKrullDim Y ≤ 1) (L : Y.Modules)
-    [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L] :
+    [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L] :
     invertibleCurveDegree k f hdim L =
       (Module.finrank k k' : ℤ) * invertibleCurveDegree k' f' hdim L := by
   subst hf
@@ -177,7 +177,7 @@ theorem nonempty_pullback_dualizingSheafOverField_iso_contraction_bridge
     hnodal C hC
   obtain ⟨N, hN, ⟨e⟩⟩ :=
     exists_pullback_iso_of_pullback_subschemeι_iso_unit_contraction_bridge hdim hnodal hc _ eC
-  have : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 N :=
+  have : AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property N :=
     Stacks.SheafOfModules.IsInvertible.toAlgebraicGeometry _ _ _ hN
   have : SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1 :=
     Stacks.ProjectiveFromSections.isFiniteLocallyFreeOfRank_one_of_isInvertibleModule N

@@ -82,12 +82,9 @@ attribute [local instance] HasDerivedCategory.standard
 
 section General
 
-attribute [local implicit_reducible] TopCat.Sheaf structureSheafRing
-  Stacks.Cohomology.CechSheaf.sectionsPresheaf Stacks.Cohomology.CechSheaf.cechComplexFunctorOfCover
-  cechComplexNatFunctor
-  Stacks.Cohomology.CechDerived.cechComplexIntFunctor ComplexShape.Embedding.extendFunctor
-attribute [local instance_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing Stacks.Cohomology.CechSheaf.sectionsPresheaf
+  Stacks.Cohomology.CechSheaf.cechComplexFunctorOfCover cechComplexNatFunctor
+  Stacks.Cohomology.CechDerived.cechComplexIntFunctor
 
 variable {Z Z' : RingedSpace.{u, u}} (h : Z' ⟶ Z) {I : Type u} (U : I → Opens Z.carrier)
   (hU : (⊤ : Opens Z.carrier) = ⨆ i, U i)
@@ -698,12 +695,9 @@ end Classes
 
 section Pullback
 
-attribute [local implicit_reducible] TopCat.Sheaf structureSheafRing
-  Stacks.Cohomology.CechSheaf.sectionsPresheaf Stacks.Cohomology.CechSheaf.cechComplexFunctorOfCover
-  cechComplexNatFunctor
-  Stacks.Cohomology.CechDerived.cechComplexIntFunctor ComplexShape.Embedding.extendFunctor
-attribute [local instance_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing Stacks.Cohomology.CechSheaf.sectionsPresheaf
+  Stacks.Cohomology.CechSheaf.cechComplexFunctorOfCover cechComplexNatFunctor
+  Stacks.Cohomology.CechDerived.cechComplexIntFunctor
 
 variable {Z Z' : RingedSpace.{u, u}} (h : Z' ⟶ Z) {I : Type u} (U : I → Opens Z.carrier)
   (hU : (⊤ : Opens Z.carrier) = ⨆ i, U i)
@@ -813,7 +807,7 @@ theorem cohomologyPullback_cechBaseClass_of_injective
     (cohomologyPullback h (𝟙 _) n).hom ((cechBaseClass Z U hU (pushforwardPlus h J') n).hom y) =
       (cechBaseClass Z' (fun i => (Opens.map h.hom.base).obj (U i)) hU' J' n).hom
         ((cechPullbackHomology h U hU hU' J'.obj n).hom y) := by
-  obtain ⟨a, ha⟩ := (CochainComplex.plus_iff _ J'.1).mp J'.2
+  obtain ⟨a, ha⟩ := (CochainComplex.plus_iff _ J'.obj).mp J'.property
   have hP : CochainComplex.IsStrictlyGE ((pushforwardComplex h).obj J'.obj) a := by
     rw [CochainComplex.isStrictlyGE_iff]
     intro i hi

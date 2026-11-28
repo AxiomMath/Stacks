@@ -84,6 +84,15 @@ theorem liftedCohomologyDeltaFunctor_isUniversal :
   exact Functor.map_isZero AddCommGrpCat.uliftFunctor.{u + 1, u}
     (Functor.isZero_rightDerived_obj_injective_succ (secF R ⊤) n I)
 
+/-- The functors of the lifted cohomology `δ`-functor are the right derived functors of global
+sections, composed with `ULift`. Stated once at a variable degree, this identity lets
+`extLiftedCohomologyZeroIso` reach `(liftedCohomologyDeltaFunctor R).functor 0` without
+unfolding the `δ`-functor at the literal degree `0`. -/
+def liftedCohomologyDeltaFunctorFunctorIso (n : ℕ) :
+    (liftedCohomologyDeltaFunctor R).functor n ≅
+      (secF R ⊤).rightDerived n ⋙ AddCommGrpCat.uliftFunctor.{u + 1, u} :=
+  Iso.refl _
+
 /-- In degree zero both `δ`-functors are global sections:
 `Ext^0(O_X, -) = Hom(O_X, -) = Γ(X, -) = H^0(X, -)`. -/
 def extLiftedCohomologyZeroIso :
@@ -99,7 +108,8 @@ def extLiftedCohomologyZeroIso :
     Functor.isoWhiskerRight (globalSectionsIsoSectionsTop R)
       AddCommGrpCat.uliftFunctor.{u + 1, u} ≪≫
     Functor.isoWhiskerRight (asIso (secF R ⊤).toRightDerivedZero)
-      AddCommGrpCat.uliftFunctor.{u + 1, u}
+      AddCommGrpCat.uliftFunctor.{u + 1, u} ≪≫
+    (liftedCohomologyDeltaFunctorFunctorIso R 0).symm
 
 /-- The isomorphism of universal `δ`-functors `Ext^*(O_X, -) ≅ H^*(X, -)` extending the
 identification in degree zero. -/

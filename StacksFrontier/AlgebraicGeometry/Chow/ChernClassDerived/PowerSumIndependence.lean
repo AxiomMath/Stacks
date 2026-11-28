@@ -72,8 +72,7 @@ theorem powerSumKFun_eq (p : ℕ) (M : Y.Modules)
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M] :
     powerSumKFun C sY p M = powerSumOfFiniteLocallyFree C sY M p := by
   have h : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} (R := Y.ringCatSheaf) M :=
-    ⟨(‹AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M›
-      ).exists_isFiniteLocallyFreeData⟩
+    ‹AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFree.{u, u, u} M›
   rw [powerSumKFun, dite_eq_left h]
 
 /-- The homomorphism `P_p : K_0(Vect(Y)) → ∏_q A^q(Y)` sending the class of a finite locally free

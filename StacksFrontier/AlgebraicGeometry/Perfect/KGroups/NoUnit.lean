@@ -56,6 +56,10 @@ the alternating sum of lengths is a homomorphism `K₀(D_{Z, perf}(𝒪_X)) → 
 * [Stacks Project, Tag 0FCR](https://stacks.math.columbia.edu/tag/0FCR)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

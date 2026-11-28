@@ -29,11 +29,11 @@ pair of maps into `Z` that agree on `T` agree is the restriction of exactly one 
 * [Stacks Project, Tag 0DLH](https://stacks.math.columbia.edu/tag/0DLH)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 universe u
 
@@ -133,11 +133,13 @@ theorem existsUnique_sliceTestHom {Z₀ : BigFppfOver B S hS} (p : Z₀ ⟶ P.T.
     rw [sliceTestLiftFamily_trans, sliceTestLiftFamily_trans]
     exact hc _ p₁ p₂
   obtain ⟨y, hy, hyu⟩ := hsf x hx
-  have hyφ : (sliceTestTrans P.T P.E P.relativelyPerfect P.noNegativeFibreExt f).comp y.1 = φ := by
+  have hyφ :
+      (sliceTestTrans P.T P.E P.relativelyPerfect P.noNegativeFibreExt f).comp y.val = φ := by
     have := congrArg Subtype.val hy
-    change L.trans f ≫ y.1 = φ at this
+    change L.trans f ≫ y.val = φ at this
     rwa [sliceTestLiftFamily_trans] at this
-  refine ⟨y.1, sliceTest_base_eq_of_isHomLift P E' hE' hX' _ y.1 y.2, hyφ, fun θ' hθ' hθ'φ => ?_⟩
+  refine ⟨y.val, sliceTest_base_eq_of_isHomLift P E' hE' hX' _ y.val y.property, hyφ,
+      fun θ' hθ' hθ'φ => ?_⟩
   have e := hyu ⟨θ', sliceTest_isHomLift_of_base_eq P E' hE' hX' _ θ' hθ'⟩ (by
     refine Subtype.ext ?_
     change L.trans f ≫ θ' = φ

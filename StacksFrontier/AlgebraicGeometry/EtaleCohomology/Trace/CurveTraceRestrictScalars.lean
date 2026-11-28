@@ -256,7 +256,6 @@ theorem restrictScalars_map_constantSheafΓAdj_counit (G : EtaleModules.{u, 0} �
           ((Sheaf.ΓNatIsoSheafSections Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)
             terminalIsTerminal).hom.app G)) := by
     rw [← Functor.map_comp, hγ]
-    rfl
   calc (etaleModuleRestrictScalars ψ Y).map
         ((constantSheafΓAdj Y.smallEtaleTopology (ModuleCat.{u + 1} Λ)).counit.app G)
       = (etaleModuleRestrictScalars ψ Y).map

@@ -127,7 +127,7 @@ theorem isIso_of_isAffineHom_of_isIso_app {X Y : Scheme.{u}} (q : X ⟶ Y) [IsAf
       (f := q ∣_ U) (fun W : (U : Scheme.{u}).affineOpens => (W : (U : Scheme.{u}).Opens))
       (iSup_affineOpens_eq_top _) fun W => ?_)
   have hV : IsAffineOpen (U.ι ''ᵁ (W : (U : Scheme.{u}).Opens)) :=
-    W.2.image_of_isOpenImmersion U.ι
+    W.property.image_of_isOpenImmersion U.ι
   have hVU : U.ι ''ᵁ (W : (U : Scheme.{u}).Opens) ≤ U :=
     (Scheme.Hom.image_le_opensRange U.ι _).trans (Scheme.Opens.opensRange_ι U).le
   exact (MorphismProperty.arrow_mk_iso_iff (MorphismProperty.isomorphisms Scheme)

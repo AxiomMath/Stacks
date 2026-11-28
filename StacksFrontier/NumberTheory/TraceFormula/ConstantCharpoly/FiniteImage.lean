@@ -162,7 +162,7 @@ theorem exists_isOpen_forall_conjMatrix_apply_eq_one_apply
   classical
   have : NeZero ℓ := ⟨(Fact.out : ℓ.Prime).ne_zero⟩
   have hcont : Continuous fun g : H => (ρ g).val :=
-    Units.continuous_val.comp (ρ.continuous.comp continuous_subtype_val)
+    Units.continuous_val.comp (ρ.continuous.comp continuous_subtypeVal)
   have hne : ∀ i j, d j - d i = s → i ≠ j := by
     rintro i j h rfl
     omega
@@ -187,7 +187,7 @@ theorem exists_isOpen_forall_conjMatrix_apply_eq_one_apply
         funext i j
         simp only [Subgroup.coe_mul, Pi.add_apply]
         split_ifs with hij
-        · exact hadd g g.2 h h.2 i j hij
+        · exact hadd g g.property h h.property i j hij
         · rw [add_zero] }
   have hθ : ∀ g : H, θ g = Multiplicative.ofAdd fun i j =>
       if d j - d i = s then conjMatrix F P (ρ g).val i j else 0 := fun g => rfl
@@ -206,7 +206,7 @@ theorem exists_isOpen_forall_conjMatrix_apply_eq_one_apply
     rw [map_add, hfL', hfL', hfL', hadd g hg h hh i j hij, map_add, Finsupp.add_apply, mul_add]
   have hχ : ∀ i j, d j - d i = s → ∀ k (m : ℕ),
       ∃ χ : {χ : H →* Multiplicative (ZMod ℓ) // Continuous χ}, ∀ g : H,
-        Multiplicative.toAdd (χ.1 g) = PowerSeries.coeff m (f i j k (ρ g).val) := by
+        Multiplicative.toAdd (χ.val g) = PowerSeries.coeff m (f i j k (ρ g).val) := by
     intro i j hij k m
     have h0 : f i j k (ρ 1).val = 0 := by
       have := hfadd 1 H.one_mem 1 H.one_mem i j hij k
@@ -216,11 +216,12 @@ theorem exists_isOpen_forall_conjMatrix_apply_eq_one_apply
       { toFun := fun g => Multiplicative.ofAdd (PowerSeries.coeff m (f i j k (ρ g).val))
         map_one' := by rw [OneMemClass.coe_one, h0, map_zero, ofAdd_zero]
         map_mul' := fun g h => by
-          simp only [Subgroup.coe_mul, hfadd g g.2 h h.2 i j hij k, map_add, ofAdd_add] }
+          simp only [Subgroup.coe_mul, hfadd g g.property h h.property i j hij k, map_add,
+            ofAdd_add] }
     exact ⟨⟨χ, continuous_ofAdd.comp ((PowerSeries.WithPiTopology.continuous_coeff _ m).comp
       ((hf i j k).comp hcont))⟩, fun g => rfl⟩
   have hfib : ∀ g h : H, (∀ χ : {χ : H →* Multiplicative (ZMod ℓ) // Continuous χ},
-      χ.1 g = χ.1 h) → θ g = θ h := by
+      χ.val g = χ.val h) → θ g = θ h := by
     intro g h hgh
     rw [hθ, hθ]
     congr 1
@@ -236,11 +237,11 @@ theorem exists_isOpen_forall_conjMatrix_apply_eq_one_apply
       exact mul_left_cancel₀ (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (hr i j k)) h2
     · rfl
   let ev : H → ({χ : H →* Multiplicative (ZMod ℓ) // Continuous χ} → Multiplicative (ZMod ℓ)) :=
-    fun g χ => χ.1 g
+    fun g χ => χ.val g
   have hfin : (Set.range θ).Finite := by
-    refine (Set.finite_range fun v : Set.range ev => θ v.2.choose).subset ?_
+    refine (Set.finite_range fun v : Set.range ev => θ v.property.choose).subset ?_
     rintro _ ⟨g, rfl⟩
-    have hspec := (⟨ev g, g, rfl⟩ : Set.range ev).2.choose_spec
+    have hspec := (⟨ev g, g, rfl⟩ : Set.range ev).property.choose_spec
     exact ⟨⟨ev g, g, rfl⟩, hfib _ _ fun χ => congrFun hspec χ⟩
   have : Finite θ.range := hfin.to_subtype
   have := Subgroup.finiteIndex_ker θ
@@ -260,10 +261,10 @@ theorem exists_isOpen_forall_conjMatrix_apply_eq_one_apply
   have hopen : IsOpen (θ.ker : Set H) := θ.ker.isOpen_of_isClosed_of_finiteIndex hclosed
   refine ⟨θ.ker.map H.subtype, ?_, Subgroup.map_subtype_le _, ?_⟩
   · rw [Subgroup.coe_map, Subgroup.coe_subtype]
-    exact hH.isOpenMap_subtype_val _ hopen
+    exact hH.isOpenMap_subtypeVal _ hopen
   · rintro _ ⟨g, hg, rfl⟩ i j hij
     rcases lt_or_eq_of_le (show d j - d i ≤ s by omega) with h | h
-    · exact hlev g g.2 i j h
+    · exact hlev g g.property i j h
     · rw [Matrix.one_apply_ne (hne i j h)]
       exact (hker g).mp hg i j h
 
@@ -318,7 +319,7 @@ theorem finite_range_of_charpoly_coeff_mem_range_C
         (fun a : Γ => conjMatrix F P (ρ a).val) d (fun a => hup a)
         (fun a b => ⟨a * b, by rw [Subgroup.coe_mul, map_mul, Units.val_mul, conjMatrix_mul]⟩)
         ⟨1, by rw [OneMemClass.coe_one, map_one, Units.val_one, conjMatrix_one]⟩
-        (fun a => isNilpotent_conjMatrix_sub_one P ⟨n, hnilR a a.2⟩) hirr ⟨g, hg⟩ (by omega)
+        (fun a => isNilpotent_conjMatrix_sub_one P ⟨n, hnilR a a.property⟩) hirr ⟨g, hg⟩ (by omega)
   have key : ∀ k : ℕ, ∃ H : Subgroup G, IsOpen (H : Set G) ∧ ∀ g ∈ H, ∀ i j,
       d j - d i < (k : ℤ) + 1 →
         conjMatrix F P (ρ g).val i j = (1 : Matrix (Fin n) (Fin n) E) i j := by

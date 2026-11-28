@@ -222,7 +222,7 @@ theorem exists_isStableModel_of_fibresStableContractionsAt
       rwa [hu₁]
     · change T.map φ u₁ ∈ N₁
       rwa [hu₁]
-  have hNO : B.Contains O.toScheme := B.contains_of_mono O.ι U.left.2
+  have hNO : B.Contains O.toScheme := B.contains_of_mono O.ι U.left.property
   let ι := BigFppfOver.siteMapOver B integerBase hZ U hNO O.ι
   let U' := BigFppfOver.siteObjectOver B integerBase hZ U hNO O.ι
   have hO : ∀ x : T.obj U', T.map ι x ∈ O := fun x => by

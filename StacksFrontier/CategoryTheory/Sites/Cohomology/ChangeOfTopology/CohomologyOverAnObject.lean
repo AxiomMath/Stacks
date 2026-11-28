@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.ChangeOfTopology.HigherDirectImageRestriction
 public import StacksFrontier.CategoryTheory.Sites.Cohomology.ChangeOfTopology.VanishingConditionSucc
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # Cohomology over an object of a localized site
@@ -279,7 +280,7 @@ lemma exists_coarseCover_iff_vanishingSieve_mem (S : CohomologyComparison C) (m 
         S.coarseCoverage.toGrothendieck.over X V := by
   refine ⟨fun ⟨R, hR⟩ ↦ ?_, fun h ↦ ⟨⟨_, h⟩, fun g ↦ g.hf⟩⟩
   exact (S.coarseCoverage.toGrothendieck.over X).superset_covering
-    (fun _ h hh ↦ hR ⟨_, h, hh⟩) R.2
+    (fun _ h hh ↦ hR ⟨_, h, hh⟩) R.property
 
 /-- **Stacks 0EZC, over an arbitrary object of the localized site.** Under `(Vₙ)`, a class of
 degree `n + 1` over an object `V` of `C_τ/X` dies on a covering of `V` for the coarser topology
@@ -336,10 +337,10 @@ theorem mem_range_cohomologyComparison_over_iff (S : CohomologyComparison C) (n 
   · rintro ⟨R, hR⟩
     obtain ⟨R₀, hR₀mem, hR₀le⟩ :=
       S.coarseCoverage.mem_toGrothendieck_iff_of_isStableUnderComposition.mp
-        ((S.coarseCoverage.toGrothendieck.mem_over_iff R.1).1 R.2)
+        ((S.coarseCoverage.toGrothendieck.mem_over_iff R.val).1 R.property)
     exact ⟨R₀, hR₀mem, fun Z w hw ↦ (sheafCohomologyOverIso_restriction_eq_zero_iff
       S.fineCoverage.toGrothendieck F V (n + 1) w ξ).2
-      (hR ⟨_, _, (Sieve.overEquiv_iff R.1 w).1 (hR₀le _ w hw)⟩)⟩
+      (hR ⟨_, _, (Sieve.overEquiv_iff R.val w).1 (hR₀le _ w hw)⟩)⟩
 
 /-- **The descent statement for a single covering arrow of the distinguished class, in purely
 derived form.** For `f : W ⟶ V` a morphism of the site localized at `X` whose underlying arrow

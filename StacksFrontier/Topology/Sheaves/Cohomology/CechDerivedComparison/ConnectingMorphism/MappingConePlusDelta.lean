@@ -44,7 +44,7 @@ noncomputable def plusQhCompιIso (C : Type*) [Category* C] [Abelian C]
     DerivedCategory.Plus.Qh (C := C) ⋙ DerivedCategory.Plus.ι ≅
       HomotopyCategory.Plus.ι C ⋙ DerivedCategory.Qh :=
   (DerivedCategory.TStructure.t (C := C)).plus.liftCompιIso _
-    (fun X => (DerivedCategory.Plus.Qh.obj X).2)
+    (fun X => (DerivedCategory.Plus.Qh.obj X).property)
 
 /-- `plusQhCompιIso` is compatible with the shift. -/
 instance natTransCommShiftPlusQhCompιIso (C : Type*) [Category* C] [Abelian C]
@@ -72,7 +72,7 @@ is available as an instance. -/
 noncomputable def mapHomotopyCategoryPlusCompιIso :
     F.mapHomotopyCategoryPlus ⋙ HomotopyCategory.Plus.ι B ≅
       HomotopyCategory.Plus.ι A ⋙ F.mapHomotopyCategory (up ℤ) :=
-  (HomotopyCategory.plus B).liftCompιIso _ (fun X => (F.mapHomotopyCategoryPlus.obj X).2)
+  (HomotopyCategory.plus B).liftCompιIso _ (fun X => (F.mapHomotopyCategoryPlus.obj X).property)
 
 /-- `mapHomotopyCategoryPlusCompιIso` is compatible with the shift. -/
 instance natTransCommShiftMapHomotopyCategoryPlusCompιIso :

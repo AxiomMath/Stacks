@@ -196,7 +196,7 @@ theorem Problem.exists_lift (𝔓 : Problem D) (hf : IsSmooth B S hS 𝔓.f) :
     refine ⟨k, ((BigFppfOver.toScheme B S hS).map (eU D (j k)).inv).base u, ?_⟩
     rw [← Scheme.Hom.comp_apply, ← Functor.map_comp, eU_inv_mO, hu]
   obtain ⟨z, hz, -⟩ := existsUnique_map_eq_of_etale_of_jointlySurjective B S hS 𝔓.hX
-    (fun k => O (Bk k)) mk hmet hmsurj (fun k => (z' k).1) (fun k l => by
+    (fun k => O (Bk k)) mk hmet hmsurj (fun k => (z' k).val) (fun k l => by
       have P := isPullback_tensor (Bk k) (Bk l)
       rw [← P.isoPullback_inv_fst, ← P.isoPullback_inv_snd, op_comp, op_comp,
         Functor.map_comp_apply, Functor.map_comp_apply]
@@ -205,10 +205,10 @@ theorem Problem.exists_lift (𝔓 : Problem D) (hf : IsSmooth B S hS 𝔓.f) :
   · refine eq_of_forall_map_eq 𝔓.hX (fun k => O₀ (Bk k)) (fun k => mO₀ (toBase (Bk k)))
       (fun k => etale_mO₀ _ (hmet k)) (exists_mO₀ Bk hmsurj) _ _ fun k => ?_
     rw [map_map, ← incl_mO, ← map_map]
-    exact (congrArg _ (hz k)).trans (z' k).2.1
+    exact (congrArg _ (hz k)).trans (z' k).property.1
   · refine eq_of_forall_map_eq 𝔓.hY (fun k => O (Bk k)) mk hmet hmsurj _ _ fun k => ?_
     rw [← NatTrans.naturality_apply]
-    exact (congrArg _ (hz k)).trans (z' k).2.2
+    exact (congrArg _ (hz k)).trans (z' k).property.2
 
 end AlgebraicGeometry.Space.SmoothLift
 

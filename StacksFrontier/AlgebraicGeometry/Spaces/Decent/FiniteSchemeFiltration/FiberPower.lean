@@ -80,8 +80,6 @@ universe u v u₁ v₁
 
 namespace AlgebraicGeometry.Space
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem size_le_of_surjective_flat_locallyOfFinitePresentation
     {X Y : Scheme.{u}} (f : X ⟶ Y)
     (hf : Flat f) (hfp : LocallyOfFinitePresentation f) (hs : Surjective f) :
@@ -100,8 +98,6 @@ theorem size_le_of_surjective_flat_locallyOfFinitePresentation
   exact Scheme.size_le_of_fpqc_factorsThrough f E.X E.f hE
     (fun _ ↦ ⟨𝟙 X, Category.id_comp f⟩)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem reasonable_of_quasiSeparated
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (hZ : B.Contains (⊤_ Scheme.{u}))
@@ -118,8 +114,6 @@ theorem reasonable_of_quasiSeparated
   exact AlgebraicGeometry.Space.isReasonableSpace_of_isVeryReasonableSpace
     B S hS X hX hvr
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem exists_affine_etale_atlas_of_quasiCompact
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u)
@@ -133,8 +127,6 @@ theorem exists_affine_etale_atlas_of_quasiCompact
   (AlgebraicGeometry.Space.isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover
     B S hS X hX).mp hqc
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem compactSpace_of_surjective_continuous
     {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     [CompactSpace α] (f : α → β) (hf : Function.Surjective f)
@@ -143,8 +135,6 @@ private theorem compactSpace_of_surjective_continuous
   have hrange : Set.range f = Set.univ := Set.range_eq_univ.mpr hf
   exact ⟨by rw [← hrange]; exact himage⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem compactSpace_of_finiteFlatQuotient
     {S : Scheme.{u}} {G : Stacks.Groupoids.GroupoidScheme S}
     (Q : Stacks.Groupoids.FiniteFlatQuotient G)
@@ -153,8 +143,6 @@ theorem compactSpace_of_finiteFlatQuotient
   exact compactSpace_of_surjective_continuous Q.quotientMap.left.base
     Q.surjective.surj (by fun_prop)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 /-- The quotient of a finite locally free equivalence relation each of whose nonempty closed
 subsets contains a point with affine-contained orbit, chosen from Stacks 07S6. -/
 noncomputable def finiteFlatQuotientOfAffineOrbits
@@ -175,8 +163,6 @@ noncomputable def finiteFlatQuotientOfAffineOrbits
   rintro _ ⟨r, hr, rfl⟩
   exact hWorbit r hr
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem compactAndSeparated_finiteFlatQuotient
     {S : Scheme.{u}} (G : Stacks.Groupoids.GroupoidScheme S)
     [Stacks.Morphisms.IsFiniteLocallyFree G.source.left]
@@ -195,8 +181,6 @@ private theorem compactAndSeparated_finiteFlatQuotient
     Stacks.Groupoids.FiniteFlatQuotient.isSeparated_space
       (finiteFlatQuotientOfAffineOrbits G hrel horbit) inferInstance⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem exists_affineOpen_containing_finiteOrbit
     {U Y : Scheme.{u}}
     {G : Type*} [Group G] [Finite G] (a : G →* Aut U)
@@ -214,8 +198,6 @@ theorem exists_affineOpen_containing_finiteOrbit
   intro g
   exact hcontains ⟨g, rfl⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem exists_affineOpen_containing_groupoidOrbit
     {S Y : Scheme.{u}} (R : Stacks.Groupoids.GroupoidScheme S)
     {G : Type*} [Group G] [Finite G]
@@ -236,8 +218,6 @@ private theorem exists_affineOpen_containing_groupoidOrbit
   rw [hg, hr]
   exact hcontains g
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 /-- An object of the big fppf site over `S` whose represented presheaf is a quasi-compact
 algebraic space has compact underlying scheme. -/
 theorem compact_of_isQuasiCompact_yoneda
@@ -258,24 +238,18 @@ theorem compact_of_isQuasiCompact_yoneda
     compactSpace_of_surjective_continuous (q.map m).base hm.surj (by fun_prop)
   infer_instance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_fiberPower
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) :
     HasPullbacks ((AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private instance (priority := high) hasPullback_presheaf_fiberPower
     {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     {X Y Z : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (f : X ⟶ Z) (g : Y ⟶ Z) :
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem compact_represented_pullback
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -290,8 +264,6 @@ private theorem compact_represented_pullback
   exact compact_of_isQuasiCompact_yoneda B S hS _
     (isQuasiCompactSpace_of_iso B S hS (hf.isPullback g).flip.isoPullback.symm hp)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 /-- The `(n + 1)`-fold fibre power of a represented map, with its map to the base. -/
 noncomputable def fiberPower
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
@@ -302,8 +274,6 @@ noncomputable def fiberPower
       let P := fiberPower f hf n
       ⟨hf.pullback P.2, hf.fst P.2 ≫ f⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 /-- Projection from a fibre power to its oldest factor. -/
 noncomputable def fiberPowerBaseProjection
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
@@ -312,8 +282,6 @@ noncomputable def fiberPowerBaseProjection
   | 0 => 𝟙 U
   | n + 1 => hf.snd (fiberPower f hf n).2 ≫ fiberPowerBaseProjection f hf n
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem etale_separated_fiberPowerBaseProjection
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -348,8 +316,6 @@ theorem etale_separated_fiberPowerBaseProjection
       rw [q.map_comp]
       exact ⟨inferInstance, inferInstance⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 noncomputable def fiberPowerProjection
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f) :
@@ -358,8 +324,6 @@ noncomputable def fiberPowerProjection
   | n + 1, i => Fin.cases (hf.fst' (fiberPower f hf n).2)
       (fun j => hf.snd (fiberPower f hf n).2 ≫ fiberPowerProjection f hf n j) i
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem fiberPowerProjection_comp
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -377,8 +341,6 @@ theorem fiberPowerProjection_comp
         rw [Functor.map_comp, Category.assoc, ih]
         exact (hf.w _).symm
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem fiberPower_hom_ext
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -400,8 +362,6 @@ theorem fiberPower_hom_ext
           b ≫ (hf.snd (fiberPower f hf n).2 ≫ fiberPowerProjection f hf n i) at hi
         exact (Category.assoc _ _ _).trans (hi.trans (Category.assoc _ _ _).symm)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 noncomputable def fiberPowerLift
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U V : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -419,7 +379,7 @@ noncomputable def fiberPowerLift
       exact Category.comp_id _
   | succ n ih =>
       let l := ih (fun i ↦ a i.succ) (fun i ↦ ha i.succ)
-      let m := hf.lift' (a 0) l.1 ((ha 0).trans l.2.1.symm)
+      let m := hf.lift' (a 0) l.val ((ha 0).trans l.property.1.symm)
       refine ⟨m, ?_, ?_⟩
       · change yoneda.map m ≫ hf.fst (fiberPower f hf n).2 ≫ f = g
         simpa [m, Functor.relativelyRepresentable.lift', ← Category.assoc] using ha 0
@@ -430,10 +390,8 @@ noncomputable def fiberPowerLift
         · change m ≫ (hf.snd (fiberPower f hf n).2 ≫
             fiberPowerProjection f hf n j) = _
           rw [← Category.assoc, Functor.relativelyRepresentable.lift'_snd]
-          exact l.2.2 j
+          exact l.property.2 j
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 noncomputable def fiberPowerPermute
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -441,30 +399,24 @@ noncomputable def fiberPowerPermute
     (fiberPower f hf n).1 ⟶ (fiberPower f hf n).1 :=
   (fiberPowerLift f hf n (fiberPower f hf n).2
     (fun i ↦ fiberPowerProjection f hf n (σ i))
-    (fun i ↦ fiberPowerProjection_comp f hf n (σ i))).1
+    (fun i ↦ fiberPowerProjection_comp f hf n (σ i))).val
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem fiberPowerPermute_projection
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (n : ℕ) (σ : Equiv.Perm (Fin (n + 1))) (i : Fin (n + 1)) :
     fiberPowerPermute f hf n σ ≫ fiberPowerProjection f hf n i =
       fiberPowerProjection f hf n (σ i) :=
-  (fiberPowerLift f hf n (fiberPower f hf n).2 _ _).2.2 i
+  (fiberPowerLift f hf n (fiberPower f hf n).2 _ _).property.2 i
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem fiberPowerPermute_comp_base
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
     (n : ℕ) (σ : Equiv.Perm (Fin (n + 1))) :
     yoneda.map (fiberPowerPermute f hf n σ) ≫ (fiberPower f hf n).2 =
       (fiberPower f hf n).2 :=
-  (fiberPowerLift f hf n (fiberPower f hf n).2 _ _).2.1
+  (fiberPowerLift f hf n (fiberPower f hf n).2 _ _).property.1
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem fiberPowerPermute_injective
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U V : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -478,8 +430,6 @@ theorem fiberPowerPermute_injective
   have hi := congrArg (fun k ↦ k ≫ fiberPowerProjection f hf n i) h
   simpa only [Category.assoc, fiberPowerPermute_projection] using hi
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem fiberPowerPermute_comp
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -490,8 +440,6 @@ theorem fiberPowerPermute_comp
   intro i
   simp [Category.assoc, fiberPowerPermute_projection]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private noncomputable def fiberPowerPermutationIso
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -508,8 +456,6 @@ private noncomputable def fiberPowerPermutationIso
     intro i
     simp [Category.assoc, fiberPowerPermute_projection]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem isPullback_diagonal_of_isLimit_fork
     {C : Type*} [Category* C] {E A U X : C}
     (p q : A ⟶ U) (f : U ⟶ X) [HasPullback f f]
@@ -543,8 +489,6 @@ private theorem isPullback_diagonal_of_isLimit_fork
   · intro s m _ hm
     exact Fork.IsLimit.hom_ext hE (hm.trans (Fork.IsLimit.lift_ι' hE _ _).symm)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem property_equalizer_of_diagonal
     {C : Type*} [Category.{u} C] (P : MorphismProperty C)
     {X : Cᵒᵖ ⥤ Type u} {U A : C} (f : yoneda.obj U ⟶ X)
@@ -563,8 +507,6 @@ private theorem property_equalizer_of_diagonal
     (isPullback_diagonal_of_isLimit_fork (yoneda.map p) (yoneda.map q) f hpq
       (yoneda.map e) he hE)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem compact_fiberPower
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -579,8 +521,6 @@ private theorem compact_fiberPower
   | succ n ih =>
       exact compact_represented_pullback B S hS f (fiberPower f hf n).2 hf hqc ih
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 noncomputable def fiberPowerPair
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -589,8 +529,6 @@ noncomputable def fiberPowerPair
     (yoneda.map (fiberPowerProjection f hf n j))
     ((fiberPowerProjection_comp f hf n i).trans (fiberPowerProjection_comp f hf n j).symm)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 /-- The first coordinate of the pair map of a fibre power is the first of the two
 projections. -/
 theorem fiberPowerPair_fst
@@ -601,8 +539,6 @@ theorem fiberPowerPair_fst
       yoneda.map (fiberPowerProjection f hf n i) :=
   pullback.lift_fst _ _ _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 /-- The second coordinate of the pair map of a fibre power is the second of the two
 projections. -/
 theorem fiberPowerPair_snd
@@ -613,8 +549,6 @@ theorem fiberPowerPair_snd
       yoneda.map (fiberPowerProjection f hf n j) :=
   pullback.lift_snd _ _ _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem fiberPowerPermute_pair
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -625,8 +559,6 @@ private theorem fiberPowerPermute_pair
     simp only [fiberPowerPair, Category.assoc, pullback.lift_fst, pullback.lift_snd,
       ← Functor.map_comp, fiberPowerPermute_projection]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private noncomputable def coordinateDiagonalPermute
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -638,8 +570,6 @@ private noncomputable def coordinateDiagonalPermute
     (hd.snd (fiberPowerPair f hf n (σ i) (σ j)) ≫ fiberPowerPermute f hf n σ)
     (by rw [Functor.map_comp, Category.assoc, fiberPowerPermute_pair]; exact hd.w _)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem coordinateDiagonalPermute_snd
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -649,8 +579,6 @@ private theorem coordinateDiagonalPermute_snd
       hd.snd (fiberPowerPair f hf n (σ i) (σ j)) ≫ fiberPowerPermute f hf n σ :=
   hd.lift_snd _ _ _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem isClopen_coordinateDiagonal
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -668,8 +596,6 @@ theorem isClopen_coordinateDiagonal
     hc.property k (ho.rep.fst k) (ho.rep.snd k) (ho.rep.isPullback k)
   exact ⟨d.isClosedEmbedding.isClosed_range, d.isOpenEmbedding.isOpen_range⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem preimage_range_represented_pullback
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -696,8 +622,6 @@ private theorem preimage_range_represented_pullback
   exact (AlgebraicGeometry.range_snd_of_isPullback
     (hp'.map (AlgebraicGeometry.BigFppfOver.toScheme B S hS))).symm
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem fiberPower_snd_pair
     {C : Type*} [Category.{u} C] {X : Cᵒᵖ ⥤ Type u} {U : C}
     (f : yoneda.obj U ⟶ X) (hf : yoneda.relativelyRepresentable f)
@@ -712,8 +636,6 @@ private theorem fiberPower_snd_pair
     exact (yoneda.map_comp _ _).symm.trans
       (fiberPowerPair_snd f hf (n + 1) i.succ j.succ).symm
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 /-- The complement of the coordinate diagonals in a fibre power. -/
 noncomputable def distinctFiberPowerLocus
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
@@ -725,13 +647,11 @@ noncomputable def distinctFiberPowerLocus
     ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).obj (fiberPower f hf n).1).Opens :=
   ⟨(⋃ ij : {ij : Fin (n + 1) × Fin (n + 1) // ij.1 ≠ ij.2},
       Set.range ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
-        (ho.rep.snd (fiberPowerPair f hf n ij.1.1 ij.1.2))).base)ᶜ,
+        (ho.rep.snd (fiberPowerPair f hf n ij.val.1 ij.val.2))).base)ᶜ,
     (isClopen_iUnion_of_finite
       (fun ij : {ij : Fin (n + 1) × Fin (n + 1) // ij.1 ≠ ij.2} ↦
-      isClopen_coordinateDiagonal B S hS f hf ho hc n ij.1.1 ij.1.2)).compl.isOpen⟩
+      isClopen_coordinateDiagonal B S hS f hf ho hc n ij.val.1 ij.val.2)).compl.isOpen⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem mapsTo_distinctFiberPowerLocus_snd
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -741,8 +661,8 @@ theorem mapsTo_distinctFiberPowerLocus_snd
     (hc : AlgebraicGeometry.Space.IsClosedImmersion B S hS (pullback.diagonal f)) (n : ℕ) :
     Set.MapsTo ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
       (hf.snd (fiberPower f hf n).2))
-      (distinctFiberPowerLocus B S hS f hf ho hc (n + 1)).1
-      (distinctFiberPowerLocus B S hS f hf ho hc n).1 := by
+      (distinctFiberPowerLocus B S hS f hf ho hc (n + 1)).carrier
+      (distinctFiberPowerLocus B S hS f hf ho hc n).carrier := by
   intro x hx hbad
   obtain ⟨⟨⟨i, j⟩, hij⟩, hbad⟩ := Set.mem_iUnion.mp hbad
   apply hx
@@ -752,8 +672,6 @@ theorem mapsTo_distinctFiberPowerLocus_snd
     (hf.snd (fiberPower f hf n).2) (fiberPower_snd_pair f hf n i j)
   exact heq ▸ hbad
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem compact_distinctFiberPowerLocus
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -768,10 +686,8 @@ theorem compact_distinctFiberPowerLocus
   apply isCompact_iff_compactSpace.mp
   exact (isClopen_iUnion_of_finite
     (fun ij : {ij : Fin (n + 1) × Fin (n + 1) // ij.1 ≠ ij.2} ↦
-      isClopen_coordinateDiagonal B S hS f hf ho hc n ij.1.1 ij.1.2)).compl.isClosed.isCompact
+      isClopen_coordinateDiagonal B S hS f hf ho hc n ij.val.1 ij.val.2)).compl.isClosed.isCompact
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem mapsTo_coordinateDiagonal
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -793,8 +709,6 @@ private theorem mapsTo_coordinateDiagonal
   simpa only [Functor.map_comp, Scheme.Hom.comp_apply] using
     congrArg (fun k ↦ k y) h
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 private theorem mapsTo_coordinateDiagonals
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
@@ -806,10 +720,10 @@ private theorem mapsTo_coordinateDiagonals
       ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map (fiberPowerPermute f hf n σ))
       (⋃ ij : {ij : Fin (n + 1) × Fin (n + 1) // ij.1 ≠ ij.2},
         Set.range ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
-          (hd.snd (fiberPowerPair f hf n ij.1.1 ij.1.2))))
+          (hd.snd (fiberPowerPair f hf n ij.val.1 ij.val.2))))
       (⋃ ij : {ij : Fin (n + 1) × Fin (n + 1) // ij.1 ≠ ij.2},
         Set.range ((AlgebraicGeometry.BigFppfOver.toScheme B S hS).map
-          (hd.snd (fiberPowerPair f hf n ij.1.1 ij.1.2)))) := by
+          (hd.snd (fiberPowerPair f hf n ij.val.1 ij.val.2)))) := by
   intro x hx
   obtain ⟨⟨⟨i, j⟩, hij⟩, hx⟩ := Set.mem_iUnion.mp hx
   refine Set.mem_iUnion.mpr ⟨⟨(σ.symm i, σ.symm j),
@@ -820,8 +734,6 @@ private theorem mapsTo_coordinateDiagonals
       (hd.snd (fiberPowerPair f hf n a b))))
     (σ.apply_symm_apply i) (σ.apply_symm_apply j)).mpr hx
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 theorem mapsTo_distinctFiberPowerLocus
     (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X : (AlgebraicGeometry.BigFppfOver B S hS)ᵒᵖ ⥤ Type u}

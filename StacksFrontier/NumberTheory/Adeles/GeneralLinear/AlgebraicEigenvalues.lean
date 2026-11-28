@@ -121,8 +121,8 @@ public theorem IsCentralMultiplier.zpow {z : (AdeleRing K)ˣ} {μ : Λ} (hμ : �
     (h : IsCentralMultiplier n F z μ) (m : ℤ) : IsCentralMultiplier n F (z ^ m) (μ ^ m) := by
   induction m using Int.induction_on with
   | zero => rw [zpow_zero, zpow_zero]; exact isCentralMultiplier_one
-  | succ i ih => rw [zpow_add_one, zpow_add_one₀ hμ]; exact ih.mul h
-  | pred i ih => rw [zpow_sub_one, zpow_sub_one₀ hμ]; exact ih.mul (h.inv hμ)
+  | succ i ih => rw [_root_.zpow_add_one, zpow_add_one₀ hμ]; exact ih.mul h
+  | pred i ih => rw [_root_.zpow_sub_one, zpow_sub_one₀ hμ]; exact ih.mul (h.inv hμ)
 
 /-- Finite products of ideles act by the products of the multipliers. -/
 public theorem isCentralMultiplier_prod {ι : Type*} (s : Finset ι) {z : ι → (AdeleRing K)ˣ}
@@ -269,7 +269,7 @@ public theorem exists_finset_isCentralMultiplier {F : GL (Fin n) (AdeleRing K) �
   have hZ := (((hμ (idelOfDiv k K D')).mul
     ((isCentralMultiplier_diagUnit k hR hκ).inv one_ne_zero)).mul
     (hw₀.zpow one_ne_zero (-m)))
-  rw [inv_one, mul_one, one_zpow, mul_one] at hZ
+  rw [inv_one, mul_one, _root_.one_zpow, mul_one] at hZ
   refine hZ.of_idelDiv_eq k hL ?_
   rw [idelDiv_mul, idelDiv_mul, idelDiv_inv, idelDiv_idelOfDiv, idelDiv_diagUnit, idelDiv_zpow,
     idelDiv_unifInvIdele]
@@ -314,7 +314,7 @@ public theorem exists_isAlgebraic_mul_pow (hS : FiniteSupportModCenter.{u, w} K 
   have hZ := isCentralMultiplier_of_isHeckeEigenformGL k hn hgL hg
   have ht'w₀ : t' w₀ n = 1 := by
     change t w₀ n * c ^ (-((n : ℤ) * (d₀ : ℤ))) = 1
-    rw [← hc, zpow_neg, show (n : ℤ) * (d₀ : ℤ) = ((n * d₀ : ℕ) : ℤ) by push_cast; ring,
+    rw [← hc, _root_.zpow_neg, show (n : ℤ) * (d₀ : ℤ) = ((n * d₀ : ℕ) : ℤ) by push_cast; ring,
       zpow_natCast, mul_inv_cancel₀ (pow_ne_zero _ hc0)]
   have hw₀ : IsCentralMultiplier n g (unifInvIdele k w₀) 1 := ht'w₀ ▸ hZ w₀
   choose μ hμ0 hμ using exists_isCentralMultiplier k hg.ne_zero hgL hZ
@@ -365,7 +365,7 @@ public theorem exists_isAlgebraic_mul_pow (hS : FiniteSupportModCenter.{u, w} K 
   have heq : t v i * c⁻¹ ^ (i * Stacks.Drinfeld.placeDegree k K v) = t' v i := by
     change t v i * c⁻¹ ^ (i * Stacks.Drinfeld.placeDegree k K v) =
       t v i * c ^ (-((i : ℤ) * (Stacks.Drinfeld.placeDegree k K v : ℤ)))
-    rw [zpow_neg, inv_pow, ← zpow_natCast, Nat.cast_mul]
+    rw [_root_.zpow_neg, inv_pow, ← zpow_natCast, Nat.cast_mul]
   rw [heq]
   exact halg
 

@@ -460,7 +460,8 @@ public theorem existsUnique_improvement_of_isClosed_notReachedFromOutside
     ∃ (G : X.Modules) (φ : F ⟶ G), IsImprovement Z φ ∧
       ∀ (H : X.Modules) (ψ : F ⟶ H), IsImprovement Z ψ → ∃! e : G ≅ H, φ ≫ e.hom = ψ :=
   existsUnique_improvement_of_disjoint_closure_lowDepthNotReached X Z hZ F hX hFibres
-    (Set.disjoint_left.mpr fun _ hx hr => (closure_minimal (fun _ hy => hy.1) hclosed hx).2 hr)
+    (Set.disjoint_left.mpr fun _ hx hr =>
+      (closure_minimal (fun y (hy : y ∈ LowDepthNotReached Z _ F) => hy.1) hclosed hx).2 hr)
 
 end AlgebraicGeometry
 

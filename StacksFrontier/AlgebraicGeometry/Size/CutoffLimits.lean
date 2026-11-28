@@ -77,13 +77,13 @@ theorem exists_schemeBelow_countable_limits_colimits (S₀ : Set Scheme.{u}) [Sm
   have hsucc : ∀ μ < κ, succ μ < κ := fun μ hμ => (succ_le_of_lt (cantor μ)).trans_lt (hsl hμ)
   have H := hν κ hsucc hcof hclosed
   refine ⟨κ, hκ, hsl, hcof, fun S hS => ?_, fun S T hT =>
-    ⟨⟨T, Scheme.size_lt_of_le_stacksBound hκ hsl S.2 hT⟩, ⟨Iso.refl _⟩⟩, fun J _ _ F => ?_,
+    ⟨⟨T, Scheme.size_lt_of_le_stacksBound hκ hsl S.property hT⟩, ⟨Iso.refl _⟩⟩, fun J _ _ F => ?_,
     fun J _ _ F => ?_⟩
   · exact ((le_ciSup (f := fun S : S₀ => (S : Scheme.{u}).size) Cardinal.bddAbove_of_small
       ⟨S, hS⟩).trans (le_max_right _ _)).trans_lt hμκ
-  · obtain ⟨h1, h2, -, -⟩ := H J (F ⋙ schemeBelowInclusion κ) fun j => (F.obj j).2
+  · obtain ⟨h1, h2, -, -⟩ := H J (F ⋙ schemeBelowInclusion κ) fun j => (F.obj j).property
     exact (schemeSizeBelow κ).hasLimit_iff_and_isIso_limit_post F h1 h2
-  · obtain ⟨-, -, h3, h4⟩ := H J (F ⋙ schemeBelowInclusion κ) fun j => (F.obj j).2
+  · obtain ⟨-, -, h3, h4⟩ := H J (F ⋙ schemeBelowInclusion κ) fun j => (F.obj j).property
     exact (schemeSizeBelow κ).hasColimit_iff_and_isIso_colimit_post F h3 h4
 
 end AlgebraicGeometry

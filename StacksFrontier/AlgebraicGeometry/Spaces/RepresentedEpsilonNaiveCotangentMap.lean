@@ -66,6 +66,11 @@ adjunct is the square `AlgebraicGeometry.Space.representedEpsilonNaiveCotangentS
 * [Stacks Project, Tag 03D7](https://stacks.math.columbia.edu/tag/03D7)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedSmallEtale_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
+attribute [local instance]
+  AlgebraicGeometry.Space.wEqualsLocallyBijective_representedSmallEtale_addCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -173,7 +178,9 @@ theorem representedZariskiNaiveCotangentComplex_eq :
 `AlgebraicGeometry.Scheme.Hom.toposNaiveCotangentComplexULiftIso` for `f₀`. -/
 def representedZariskiNaiveCotangentComplexIso :
     representedZariskiToposNaiveCotangentComplex B S hS φ ≅
-      ((_root_.SheafOfModules.uliftFunctor.{u, u, u, u, u + 1}).mapHomologicalComplex
+      ((_root_.SheafOfModules.uliftFunctor.{u, u, u, u, u + 1}
+        (R := Stacks.SheafOfModules.Tensor.ringSheaf
+          ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.O)).mapHomologicalComplex
         (ComplexShape.up ℤ)).obj
         (Scheme.naiveCotangentComplex ((BigFppfOver.toScheme B S hS).map φ)) :=
   Scheme.Hom.toposNaiveCotangentComplexULiftIso ((BigFppfOver.toScheme B S hS).map φ)
@@ -223,17 +230,22 @@ def representedEpsilonNaiveCotangentPushforwardMap :
 
 /-- Sheafification of abelian presheaves with sections in `Type (u + 1)` on the Zariski site of
 `X₀`. -/
-instance hasSheafify_representedZariski_addCommGrpCat (U : BigFppfOver B S hS) :
+theorem hasSheafify_representedZariski_addCommGrpCat (U : BigFppfOver B S hS) :
     HasSheafify ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J
       AddCommGrpCat.{u + 1} :=
   GrothendieckTopology.hasSheafify_addCommGrpCat.{u + 1, u, u} _
 
+attribute [local instance] AlgebraicGeometry.Space.hasSheafify_representedZariski_addCommGrpCat
+
 /-- Weak equivalences of abelian presheaves with sections in `Type (u + 1)` on the Zariski site
 of `X₀` are the locally bijective morphisms. -/
-instance wEqualsLocallyBijective_representedZariski_addCommGrpCat (U : BigFppfOver B S hS) :
+theorem wEqualsLocallyBijective_representedZariski_addCommGrpCat (U : BigFppfOver B S hS) :
     ((BigFppfOver.toScheme B S hS).obj U).zariskiRingedTopos.J.WEqualsLocallyBijective
       AddCommGrpCat.{u + 1} :=
   AlgebraicGeometry.SheafOfModules.wEqualsLocallyBijective_addCommGrpCat.{u + 1, u, u} _
+
+attribute [local instance]
+  AlgebraicGeometry.Space.wEqualsLocallyBijective_representedZariski_addCommGrpCat
 
 /-- **The canonical map `ε^* NL_{𝒪_{X₀}/f_0^{-1}𝒪_{Y₀}} ⟶ NL_{X/Y}` of Stacks 0D0X**, of complexes
 of sheaves of `𝒪_X`-modules with sections in `Type (u + 1)`: the adjunct, under the termwise

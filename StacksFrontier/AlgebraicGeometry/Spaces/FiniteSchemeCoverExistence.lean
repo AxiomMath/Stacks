@@ -80,7 +80,7 @@ theorem exists_isFinitePresentationOnSite_hom_forall_mem_range (hZ : B.Contains 
       ∃ γ : G ⟶ M, ∀ x ∈ t, ∃ y, γ.val.app (op (T x)) y = σ x := by
   have hcart := isCartesianOnAffineCharts_of_isQuasicoherentOnSite B S hS X hX M hM
   obtain ⟨D, hD⟩ := (chartExtensionProperty_id (hX := hX) hZ hXqc hXqs hcart).exists_forall_mem
-    hcart t T (fun x => (T x).1.hom) (fun _ => Category.comp_id _) hT σ
+    hcart t T (fun x => (T x).obj.hom) (fun _ => Category.comp_id _) hT σ
   let N := D.toSubmodule M
   have : N.toSheafOfModules.IsFiniteTypeOnSite := D.isFiniteTypeOnSite_toSubmodule hcart
   have hNqc : N.toSheafOfModules.IsQuasicoherentOnSite :=
@@ -128,8 +128,8 @@ theorem exists_finiteSchemeCover_refining_of_isAffine {X : (BigFppfOver B S hS)�
       (isAffineHom_of_isIntegralHom π hπint)
   let Tc : {x // x ∈ s} ⊕ {x // x ∈ s'} → SmallEtale B S hS X := Sum.elim (fun _ => Vs) fun _ => Us
   let σ : ∀ x, M.val.obj (op (Tc x)) := fun x => match x with
-    | Sum.inl x => x.1
-    | Sum.inr x => x.1
+    | Sum.inl x => x.val
+    | Sum.inr x => x.val
   obtain ⟨G, hGqc, hGfp, γ, hγ⟩ := exists_isFinitePresentationOnSite_hom_forall_mem_range B S hS
     hZ hX hXqc hXqs M hM Finset.univ Tc (fun x => match x with
       | Sum.inl _ => hVs

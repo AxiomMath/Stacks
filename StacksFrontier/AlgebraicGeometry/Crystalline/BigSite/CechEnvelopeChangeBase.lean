@@ -59,6 +59,16 @@ are flat.
 * [Stacks Project, Tag 07H1](https://stacks.math.columbia.edu/tag/07H1)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -425,7 +435,7 @@ theorem algEquiv_comp_algebraMap :
 /-- The divided power morphism of envelopes along an isomorphism of algebras. -/
 def envelopeTransport : DividedPowers.DPMorphism D₁.object.dividedPowers D₂.object.dividedPowers :=
   (envelopePairMap D₁ D₂ (DividedPowers.DPMorphism.id A.dividedPowers) e.toRingHom h₁₂
-    (algEquiv_comp_algebraMap e)).1
+    (algEquiv_comp_algebraMap e)).val
 
 /-- `envelopeTransport` restricts to the isomorphism of algebras. -/
 theorem envelopeTransport_algebraMap (x : B₁) :

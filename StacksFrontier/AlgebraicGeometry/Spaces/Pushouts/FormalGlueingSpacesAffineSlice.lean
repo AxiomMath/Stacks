@@ -108,9 +108,9 @@ instance : (isAffinePresheaf B S hS).IsStableUnderBaseChange where
 /-- A space over `X` whose two restrictions — the two legs of its glueing triple — are affine is
 affine over `X`. This is `isAffineHom_iff_restrictions` read in the category `Over X`. -/
 theorem affineOverX_of_legs (D : FormalGlueingSituation B S hS) (T : spacesOverX D)
-    (hU : IsAffineHom B S hS (pullback.snd T.1.hom D.U.ι))
-    (hY : IsAffineHom B S hS (pullback.snd T.1.hom D.f)) : affineOverX D T :=
-  (isAffineHom_iff_restrictions D (X' := ⟨T.1.left, T.2⟩) ⟨T.1.hom⟩).2
+    (hU : IsAffineHom B S hS (pullback.snd T.obj.hom D.U.ι))
+    (hY : IsAffineHom B S hS (pullback.snd T.obj.hom D.f)) : affineOverX D T :=
+  (isAffineHom_iff_restrictions D (X' := ⟨T.obj.left, T.property⟩) ⟨T.obj.hom⟩).2
     ⟨(property_pullback_snd_hom_iff (isAffinePresheaf B S hS) _ _).1 hU,
       (property_pullback_snd_hom_iff (isAffinePresheaf B S hS) _ _).1 hY⟩
 

@@ -88,10 +88,6 @@ so that the higher direct images are those of the Abelian structure of Mathlib.
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 namespace CategoryTheory
 
 section MateRealization

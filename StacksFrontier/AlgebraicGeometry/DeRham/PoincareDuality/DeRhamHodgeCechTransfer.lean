@@ -48,8 +48,7 @@ universe u
 namespace AlgebraicGeometry.Scheme.Hom
 
 open scoped Stacks.StandardDerivedModel
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 

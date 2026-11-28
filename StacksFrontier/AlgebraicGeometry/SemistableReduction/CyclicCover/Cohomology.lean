@@ -341,7 +341,7 @@ theorem bijective_coverSnd_appTop (hdim : topologicalKrullDim Z ≤ 1) (hn : n �
     refine (htot x).trans ?_
     refine Finset.sum_eq_single i₀ (fun i _ hi => ?_) (by simp)
     rw [pullbackSymPow_eq_zero f S hdim hord (i := i) (Nat.pos_of_ne_zero fun h => hi (Fin.ext h))
-      i.2 ((biproduct.π M i).app ⊤ x), map_zero]
+      i.isLt ((biproduct.π M i).app ⊤ x), map_zero]
   have hπι : ∀ y, (biproduct.π M i₀).app ⊤ ((biproduct.ι M i₀).app ⊤ y) = y := fun y => by
     rw [← ConcreteCategory.comp_apply, ← Scheme.Modules.Hom.comp_app, biproduct.ι_π_self]
     rfl
@@ -519,7 +519,7 @@ theorem genus_cover (hdim : topologicalKrullDim Z ≤ 1) (hn : n ≠ 0)
       (symPow f L ((Fin.succ j : Fin (m + 1)) : ℕ)) 1) : ℤ) = genus f - 1 := fun j => by
     rw [finrank_cohomologyOverField_eq_of_iso k f (symPowIsoTensorPower f L _) 1]
     exact finrank_cohomologyOverField_one_tensorPow f hdim hord (Nat.succ_pos _)
-      (Fin.succ j).2
+      (Fin.succ j).isLt
   push_cast
   rw [h0, Finset.sum_congr rfl fun j _ => hs j, Finset.sum_const, Finset.card_univ,
     Fintype.card_fin]

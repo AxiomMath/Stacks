@@ -126,7 +126,7 @@ theorem coeff_univPoly_eq {n d : ℕ} (i : Fin n) (m : Fin n →₀ ℕ) :
     refine Finset.sum_eq_zero fun E _ ↦ ?_
     rw [coeff_monomial, ite_eq_right, map_zero]
     rintro rfl
-    exact hm (by simpa [multiIndexExponent] using E.2)
+    exact hm (by simpa [multiIndexExponent] using E.property)
 
 /-- The truncation `univBase n D → univBase n d`, `d ≤ D`, killing the universal coefficients of
 the monomials of degree above `d`. -/
@@ -140,7 +140,8 @@ noncomputable def univIncl (n : ℕ) {d D : ℕ} (hdD : d ≤ D) :
     univBase.{u} n d →+* univBase.{u} n D :=
   (rename fun iE : Fin n × MultiIndex n d ↦
     (iE.1, MultiIndex.ofFinsupp (multiIndexExponent n d iE.2)
-      ((by simpa [multiIndexExponent] using iE.2.2 : ∑ j, multiIndexExponent n d iE.2 j ≤ d).trans
+      ((by simpa [multiIndexExponent] using iE.2.property : ∑ j,
+             multiIndexExponent n d iE.2 j ≤ d).trans
         hdD))).toRingHom
 
 /-- The bounded multi-index read off from the exponent of a bounded multi-index `E` is `E`. -/
@@ -166,7 +167,7 @@ theorem univTrunc_comp_univIncl (n : ℕ) {d D : ℕ} (hdD : d ≤ D) :
   · simp [univTrunc, univIncl]
   · obtain ⟨i, E⟩ := iE
     have hE : ∑ j, multiIndexExponent n d E j ≤ d := by
-      simpa [multiIndexExponent] using E.2
+      simpa [multiIndexExponent] using E.property
     simp only [univTrunc, univIncl, AlgHom.toRingHom_eq_coe, RingHom.coe_comp, RingHom.coe_coe,
       Function.comp_apply, rename_X, aeval_X, multiIndexExponent_ofFinsupp, dite_eq_left hE,
       ofFinsupp_multiIndexExponent, RingHom.id_apply]

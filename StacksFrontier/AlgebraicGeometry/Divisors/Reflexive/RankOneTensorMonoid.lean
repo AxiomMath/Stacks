@@ -231,7 +231,7 @@ coherent reflexive module is that module. -/
 noncomputable def tensorObjUnit (F : CoherentReflexiveModules X) :
     tensorObj F (unitObj X) ≅ F :=
   (hullReflection X).mapIso (ObjectProperty.isoMk _
-      (Stacks.SheafOfModules.Invertible.tensorProductRightUnitor X.presheaf X.ringCatSheaf.2
+      (Stacks.SheafOfModules.Invertible.tensorProductRightUnitor X.presheaf X.ringCatSheaf.property
         F.obj.obj)) ≪≫
     hullReflectionInclusionIso F
 
@@ -246,7 +246,7 @@ functoriality of the ordinary tensor product. -/
 noncomputable def tensorObjIso {F F' G G' : CoherentReflexiveModules X} (e : F ≅ F')
     (f : G ≅ G') : tensorObj F G ≅ tensorObj F' G' :=
   (hullReflection X).mapIso (ObjectProperty.isoMk _
-    (Stacks.SheafOfModules.Invertible.tensorProductIso X.presheaf X.ringCatSheaf.2
+    (Stacks.SheafOfModules.Invertible.tensorProductIso X.presheaf X.ringCatSheaf.property
       ((inclusion X ⋙ ObjectProperty.ι _).mapIso e)
       ((inclusion X ⋙ ObjectProperty.ι _).mapIso f)))
 

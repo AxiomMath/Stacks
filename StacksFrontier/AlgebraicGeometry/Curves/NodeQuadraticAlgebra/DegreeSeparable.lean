@@ -44,7 +44,7 @@ theorem exists_nodalQuadraticRelation_nonzero (hA : IsNodalAlgebra k A) :
       e ⟨0⟩ = (maximalIdeal A).toCotangent x ∧
       e ⟨1⟩ = (maximalIdeal A).toCotangent y ∧
       residue A a ≠ 0 ∧ residue A (4 * a * c - b ^ 2) ≠ 0 ∧
-      a * x.1 ^ 2 + b * x.1 * y.1 + c * y.1 ^ 2 ∈ (maximalIdeal A) ^ 3 := by
+      a * x.val ^ 2 + b * x.val * y.val + c * y.val ^ 2 ∈ (maximalIdeal A) ^ 3 := by
   classical
   obtain ⟨x, y, e, a, b, c, hx, hy, hdisc, hrel⟩ :=
     (hasNodalQuadraticRelation_iff_exists_basis A).mp hA.2.2
@@ -86,7 +86,8 @@ theorem quadraticAdjoinRoot_equiv (a b c : ResidueField A) (ha : a ≠ 0) :
       QuadraticAlgebra (ResidueField A) (-(c / a)) (-(b / a))) := by
   let f : Polynomial (ResidueField A) :=
     Polynomial.C a * Polynomial.X ^ 2 + Polynomial.C b * Polynomial.X + Polynomial.C c
-  have hf : f ≠ 0 := fun h => by simpa [f, ha] using congrArg (Polynomial.coeff · 2) h
+  have hf : f ≠ 0 := fun h => by
+    simpa [f, ha] using congrArg (fun p : Polynomial (ResidueField A) ↦ p.coeff 2) h
   let pb₁ : PowerBasis (ResidueField A) (AdjoinRoot f) := AdjoinRoot.powerBasis hf
   let pb₂ : PowerBasis (ResidueField A)
       (QuadraticAlgebra (ResidueField A) (-(c / a)) (-(b / a))) :=

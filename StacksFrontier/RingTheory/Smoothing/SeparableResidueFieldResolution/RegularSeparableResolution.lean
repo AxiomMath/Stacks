@@ -50,8 +50,8 @@ can be resolved at `q`: it factors as `k → A → B → Λ` with `B` of finite 
 
 ## Main results
 
-* `Stacks.Smoothing.canBeResolved_of_isRegularLocalRing_of_isSeparableExtension`: the resolution
-  above.
+* `Stacks.Smoothing.canBeResolved_of_isRegularLocalRing_of_isTranscendentalSeparable`: the
+  resolution above.
 
 ## Implementation notes
 
@@ -80,7 +80,7 @@ universe u v w u' v' t
 with `Λ` Noetherian, `q` minimal over `𝔥_A = √(H_{A/k} Λ)`, `Λ_q` a regular local ring and the
 residue field extension `κ(q)/k` separable. Then the chain can be resolved at `q`. -/
 @[stacks 07FE]
-theorem canBeResolved_of_isRegularLocalRing_of_isSeparableExtension
+theorem canBeResolved_of_isRegularLocalRing_of_isTranscendentalSeparable
     (k : Type u) (A : Type v) (Lambda : Type w)
     [Field k] [CommRing A] [CommRing Lambda]
     [Algebra k A] [Algebra k Lambda] [Algebra A Lambda]
@@ -89,7 +89,7 @@ theorem canBeResolved_of_isRegularLocalRing_of_isSeparableExtension
     (hq : (Ideal.map (algebraMap A Lambda)
       (Stacks.Smoothing.singularIdeal k A)).radical.IsMinimalPrime q)
     [IsRegularLocalRing (Localization.AtPrime q)]
-    [Algebra.IsSeparableExtension k q.ResidueField] :
+    [Algebra.IsTranscendentalSeparable k q.ResidueField] :
     CanBeResolved k A Lambda q := by
   let S : LocalSmoothingSituation.{u, v, w} := {
     R := k
@@ -582,14 +582,14 @@ theorem canBeResolved_of_isRegularLocalRing_of_isSeparableExtension
           (Q ⧸ Ideal.map (algebraMap (R ⧸ I) Q) m) (eR.symm a) := by
     apply eQ.injective
     rw [eQ.apply_symm_apply, hcompat, eR.apply_symm_apply]
-  have hsepResidue : Algebra.IsSeparableExtension
+  have hsepResidue : Algebra.IsTranscendentalSeparable
       ((R ⧸ I) ⧸ m) (Q ⧸ Ideal.map (algebraMap (R ⧸ I) Q) m) :=
-    isSeparableExtension_of_ringEquiv_square eR.symm eQ.symm hcompat'
-      (inferInstance : Algebra.IsSeparableExtension k q.ResidueField)
+    isTranscendentalSeparable_of_ringEquiv_square eR.symm eQ.symm hcompat'
+      (inferInstance : Algebra.IsTranscendentalSeparable k q.ResidueField)
   let := hsepResidue
   have hPTResidue : IsFilteredColimitOfSmooth.{u, w, max u w} ((R ⧸ I) ⧸ m)
       (Q ⧸ Ideal.map (algebraMap (R ⧸ I) Q) m) :=
-    isFilteredColimitOfSmooth_of_isSeparableExtension _ _
+    isFilteredColimitOfSmooth_of_isTranscendentalSeparable _ _
   have hPTQ : IsFilteredColimitOfSmooth.{u, w, max u w} (R ⧸ I) Q :=
     isFilteredColimitOfSmooth_of_isNilpotent m hmNilpotent hPTResidue inferInstance
   let T := Lambda ⧸ IΛ

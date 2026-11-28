@@ -154,12 +154,12 @@ theorem tensorSheaf_isFinitePresentation
   obtain ⟨qG, hqG⟩ := SheafOfModules.IsFinitePresentation.exists_quasicoherentData G
   let I := Σ i : qF.I, Σ j : qG.I,
     {V : X.C // Nonempty ((V ⟶ qF.X i) × (V ⟶ qG.X j))}
-  let Y (z : I) := z.2.2.1
+  let Y (z : I) := z.2.2.val
   let pres (z : I) := tensorOverPresentation X (Y z) F G
     (Stacks.SheafOfModules.LocalKernel.presentationOver
-      (Classical.choice z.2.2.2).1 (qF.presentation z.1))
+      (Classical.choice z.2.2.property).1 (qF.presentation z.1))
     (Stacks.SheafOfModules.LocalKernel.presentationOver
-      (Classical.choice z.2.2.2).2 (qG.presentation z.2.1))
+      (Classical.choice z.2.2.property).2 (qG.presentation z.2.1))
   refine ⟨⟨{ I := I, X := Y, coversTop := ?_, presentation := pres }, ⟨fun z => ?_⟩⟩⟩
   · intro W
     exact X.J.transitive (qF.coversTop W) (Sieve.ofObjects Y W) (by

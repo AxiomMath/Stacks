@@ -56,19 +56,19 @@ theorem hasAtMostOnePoint_completionSheaf_of_subsingleton {X : (BigFppfOver B S 
     HasAtMostOnePoint (Space.completionSheaf B S hS X T) := by
   intro K₁ K₂ _ _ h₁ h₂ p₁ p₂ w₁ w₂
   let e := Space.completionSheafIsoSubfunctor B S hS hX T
-  let P₁ : Space.FieldValuedPoint B S hS X := ⟨K₁, h₁, p₁, (e.hom.app _ w₁).1.down⟩
-  let P₂ : Space.FieldValuedPoint B S hS X := ⟨K₂, h₂, p₂, (e.hom.app _ w₂).1.down⟩
+  let P₁ : Space.FieldValuedPoint B S hS X := ⟨K₁, h₁, p₁, (e.hom.app _ w₁).val.down⟩
+  let P₂ : Space.FieldValuedPoint B S hS X := ⟨K₂, h₂, p₂, (e.hom.app _ w₂).val.down⟩
   have hP₁ : P₁.class B S hS X ∈ T :=
-    (Space.hasImageIn_iff_class_mem B S hS X T P₁).1 (e.hom.app _ w₁).2
+    (Space.hasImageIn_iff_class_mem B S hS X T P₁).1 (e.hom.app _ w₁).property
   have hP₂ : P₂.class B S hS X ∈ T :=
-    (Space.hasImageIn_iff_class_mem B S hS X T P₂).1 (e.hom.app _ w₂).2
+    (Space.hasImageIn_iff_class_mem B S hS X T P₂).1 (e.hom.app _ w₂).property
   obtain ⟨r, ⟨f₁, hf₁⟩, ⟨f₂, hf₂⟩⟩ :=
     (Space.FieldValuedPoint.class_eq_class_iff B S hS X P₁ P₂).1 (hT hP₁ hP₂)
   refine ⟨r.carrier, inferInstance, r.contained, r.toBase, f₁, f₂, ?_⟩
   have key : ∀ (P : Space.FieldValuedPoint B S hS X)
       (w : (Space.completionSheaf B S hS X T).obj.obj (op P.siteObject))
-      (_ : P.value = (e.hom.app _ w).1.down) (f : r.siteObject ⟶ P.siteObject),
-      (e.hom.app _ ((Space.completionSheaf B S hS X T).obj.map f.op w)).1.down =
+      (_ : P.value = (e.hom.app _ w).val.down) (f : r.siteObject ⟶ P.siteObject),
+      (e.hom.app _ ((Space.completionSheaf B S hS X T).obj.map f.op w)).val.down =
         X.map f.op P.value := by
     intro P w hw f
     rw [NatTrans.naturality_apply e.hom f.op, hw]

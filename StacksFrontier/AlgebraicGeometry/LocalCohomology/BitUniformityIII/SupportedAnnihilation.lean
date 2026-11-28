@@ -82,7 +82,7 @@ theorem exists_resScalarRetraction (P : ANCPresentation I n c M) {a : A} (ha : a
     exact (P.range_incl_eq_ker_proj.le ⟨x, rfl⟩ : _)
   obtain ⟨h, hh⟩ := AlgebraicGeometry.exists_scalar_retraction_of_projective_factorization
     P.incl P.proj hzero P.range_incl_eq_ker_proj P.proj_surjective P.incl_injective
-    (Ideal.Quotient.mk (I ^ n) a) (M.2.2 _ (Ideal.mem_map_of_mem _ ha))
+    (Ideal.Quotient.mk (I ^ n) a) (M.property.2 _ (Ideal.mem_map_of_mem _ ha))
   refine ⟨(ModuleCat.restrictScalars (Ideal.Quotient.mk (I ^ n))).map (ModuleCat.ofHom h), ?_⟩
   ext x
   exact congrArg (fun φ => φ x) hh

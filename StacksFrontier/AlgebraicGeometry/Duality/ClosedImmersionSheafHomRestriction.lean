@@ -362,8 +362,9 @@ theorem isDualizingComplex_derivedSheafHom [IsLocallyNoetherian W] (K : DerivedC
     haveI : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
     IsDualizingComplex ((cq i).derivedSheafHomExactSupport.obj K) := by
   have : IsLocallyNoetherian Z := LocallyOfFiniteType.isLocallyNoetherian i
-  refine isDualizingComplex_of_hasDualizingModelOn_cover (fun V : W.affineOpens => i ⁻¹ᵁ V.1)
-    (fun V => V.2.preimage i) ?_ (fun V => hasDualizingModelOn_derivedSheafHom i K V.2 (hK V.1 V.2))
+  refine isDualizingComplex_of_hasDualizingModelOn_cover (fun V : W.affineOpens => i ⁻¹ᵁ V.val)
+    (fun V => V.property.preimage i) ?_ (fun V =>
+        hasDualizingModelOn_derivedSheafHom i K V.property (hK V.val V.property))
   rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top]
   rfl
 

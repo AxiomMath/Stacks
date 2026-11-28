@@ -91,9 +91,6 @@ open Stacks.Cohomology.DerivedInternalHomPullback.EquivalenceTranspose
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
-
 -- This file-local attribute is needed because `Stacks.SheafOfModules.Tensor.ringSheaf`
 -- carries no declaration-site `@[reducible]`; its reducibility is granted file by file
 -- through local attribute entries, as here.
@@ -236,9 +233,6 @@ open Stacks.Cohomology.DerivedInternalHomPullback.EquivalenceTranspose
 open Stacks.Cohomology.DerivedProjectionFormula (singleUnit)
 
 attribute [local instance 10000] HasDerivedCategory.standard
-
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 variable (X : RingedSpace.{u, u}) (x : X.carrier)
 

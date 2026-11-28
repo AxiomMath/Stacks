@@ -443,7 +443,7 @@ theorem exists_singularPointBlowupChain_isRegular_of_forall_acc
       Set.Finite.toFinset_eq_empty] at hM
   · intro W hW hM
     obtain ⟨w, hwsing⟩ : (singularLocus W).Nonempty :=
-      Set.nonempty_iff_ne_empty.mpr fun hempty => hM (by
+      Set.ne_empty_iff_nonempty.mp fun hempty => hM (by
         rw [stageMeasure, dite_eq_left hW.2.2.2.1]
         simp [hempty])
     exact ⟨w, _, hwsing, hW.blowUp_of_mem_singularLocus w

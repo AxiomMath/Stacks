@@ -267,17 +267,17 @@ public theorem exists_algHom_section_of_cotangentComplex_comp_eq {ι : Type u}
       P.toExtension.CotangentSpace →ₗ[A] RingHom.ker (algebraMap A' A))
     (hδ : letI := Stacks.Smooth.kerModule hq hsq
       ∀ x : P.toExtension.ker,
-        (δ (P.toExtension.cotangentComplex (Algebra.Extension.Cotangent.mk x))).1 =
-          MvPolynomial.aeval a' (x.1 : MvPolynomial ι Λ)) :
+        (δ (P.toExtension.cotangentComplex (Algebra.Extension.Cotangent.mk x))).val =
+          MvPolynomial.aeval a' (x.val : MvPolynomial ι Λ)) :
     ∃ σ : A →ₐ[Λ] A', (algebraMap A' A).comp (σ : A →+* A') = RingHom.id A := by
   let := Stacks.Smooth.kerModule hq hsq
   let h₁ := generatorsLiftHom P hq a' ha'
   -- the corrected lifts
-  let b' : ι → A' := fun i => a' i - (δ (P.cotangentSpaceBasis i)).1
+  let b' : ι → A' := fun i => a' i - (δ (P.cotangentSpaceBasis i)).val
   have hb'spec : ∀ i, algebraMap A' A (b' i) = P.val i := by
     intro i
-    change algebraMap A' A (a' i - (δ (P.cotangentSpaceBasis i)).1) = P.val i
-    rw [map_sub, RingHom.mem_ker.1 (δ (P.cotangentSpaceBasis i)).2, sub_zero, ha' i]
+    change algebraMap A' A (a' i - (δ (P.cotangentSpaceBasis i)).val) = P.val i
+    rw [map_sub, RingHom.mem_ker.1 (δ (P.cotangentSpaceBasis i)).property, sub_zero, ha' i]
   let h₂ := generatorsLiftHom P hq b' hb'spec
   let δ' : P.toExtension.CotangentSpace →ₗ[A]
       (Algebra.Extension.ofSurjective (Algebra.ofId A' A) hq).Cotangent :=
@@ -291,10 +291,10 @@ public theorem exists_algHom_section_of_cotangentComplex_comp_eq {ι : Type u}
         -(δ (P.cotangentSpaceBasis i)) := by
       refine Subtype.ext (hcoe.trans ?_)
       change MvPolynomial.aeval b' (MvPolynomial.X i) -
-        MvPolynomial.aeval a' (MvPolynomial.X i) = -(δ (P.cotangentSpaceBasis i)).1
+        MvPolynomial.aeval a' (MvPolynomial.X i) = -(δ (P.cotangentSpaceBasis i)).val
       rw [MvPolynomial.aeval_X, MvPolynomial.aeval_X]
-      change a' i - (δ (P.cotangentSpaceBasis i)).1 - a' i =
-        -(δ (P.cotangentSpaceBasis i)).1
+      change a' i - (δ (P.cotangentSpaceBasis i)).val - a' i =
+        -(δ (P.cotangentSpaceBasis i)).val
       ring
     have h1 : Algebra.Extension.Hom.sub h₂ h₁ (P.cotangentSpaceBasis i) =
         Algebra.Extension.Cotangent.mk
@@ -309,8 +309,8 @@ public theorem exists_algHom_section_of_cotangentComplex_comp_eq {ι : Type u}
     obtain ⟨x, rfl⟩ := Algebra.Extension.Cotangent.mk_surjective z
     rw [Algebra.Extension.Cotangent.map_mk h₁ x, LinearMap.comp_apply, hδ'apply]
     refine congrArg Algebra.Extension.Cotangent.mk (Subtype.ext ?_)
-    change MvPolynomial.aeval a' (x.1 : MvPolynomial ι Λ) =
-      (δ (P.toExtension.cotangentComplex (Algebra.Extension.Cotangent.mk x))).1
+    change MvPolynomial.aeval a' (x.val : MvPolynomial ι Λ) =
+      (δ (P.toExtension.cotangentComplex (Algebra.Extension.Cotangent.mk x))).val
     exact (hδ x).symm
   -- hence the corrected morphism induces zero
   have hmap₂ : Algebra.Extension.Cotangent.map h₂ = 0 := by
@@ -429,17 +429,17 @@ public theorem exists_algHom_section_of_surjective_derivedTensorFibre_neg_one
   have hψ : ∀ x, algebraMap A' A (h₁.toRingHom x) = algebraMap P.toExtension.Ring A x :=
     h₁.algebraMap_toRingHom
   have hk : ∀ x : P.toExtension.ker,
-      (kmap (Algebra.Extension.Cotangent.mk x)).1 =
-        h₁.toRingHom (x.1 : MvPolynomial A Λ) := by
+      (kmap (Algebra.Extension.Cotangent.mk x)).val =
+        h₁.toRingHom (x.val : MvPolynomial A Λ) := by
     intro x
-    have hmem : h₁.toRingHom (x.1 : MvPolynomial A Λ) ∈ RingHom.ker (algebraMap A' A) :=
-      RingHom.mem_ker.2 ((hψ _).trans (RingHom.mem_ker.1 x.2))
-    have hΦz : Φ ⟨h₁.toRingHom (x.1 : MvPolynomial A Λ), hmem⟩
+    have hmem : h₁.toRingHom (x.val : MvPolynomial A Λ) ∈ RingHom.ker (algebraMap A' A) :=
+      RingHom.mem_ker.2 ((hψ _).trans (RingHom.mem_ker.1 x.property))
+    have hΦz : Φ ⟨h₁.toRingHom (x.val : MvPolynomial A Λ), hmem⟩
         = Algebra.Extension.Cotangent.map h₁ (Algebra.Extension.Cotangent.mk x) := by
       rw [Algebra.Extension.Cotangent.map_mk h₁ x]
       rfl
     change (Φ.symm (Algebra.Extension.Cotangent.map h₁
-      (Algebra.Extension.Cotangent.mk x))).1 = _
+      (Algebra.Extension.Cotangent.mk x))).val = _
     rw [← hΦz, LinearEquiv.symm_apply_apply]
   have hbridge := derivedNaiveCotangentComplexIso_hom_comp_cotangentExtensionClass
     P (P.defaultHom (NaiveCotangent.canonicalGenerators Λ A)) hq hsq h₁.toRingHom hψ
@@ -456,8 +456,8 @@ public theorem exists_algHom_section_of_surjective_derivedTensorFibre_neg_one
       ModuleCat.of A (RingHom.ker (algebraMap A' A)) =>
         m.hom (Algebra.Extension.Cotangent.mk x)) hδeq
     simpa [ModuleCat.comp_apply] using h2
-  have hval : (δ.hom ((nlRestrict A P).d (Algebra.Extension.Cotangent.mk x))).1
-      = MvPolynomial.aeval a' (x.1 : MvPolynomial A Λ) := by
+  have hval : (δ.hom ((nlRestrict A P).d (Algebra.Extension.Cotangent.mk x))).val
+      = MvPolynomial.aeval a' (x.val : MvPolynomial A Λ) := by
     rw [← h]
     exact hk x
   exact hval

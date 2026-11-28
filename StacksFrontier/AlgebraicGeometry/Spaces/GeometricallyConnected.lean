@@ -13,6 +13,7 @@ public import StacksFrontier.AlgebraicGeometry.Variety.Geometrically.Irreducible
 public import StacksFrontier.CategoryTheory.Sites.Localization.Relocalize
 public import StacksFrontier.CategoryTheory.Sites.Localization.RelocalizeRestrict
 public import StacksFrontier.RingTheory.GeometricallyConnected
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Geometrically connected algebraic spaces
@@ -406,8 +407,8 @@ of `X` it carries along the comparison of the object with the recorded factoriza
 theorem relocalizeRestrictCounit_app_apply {W : (Over U)ᵒᵖ}
     (x : ((relocalizePresheafFunctor f).obj ((relocalizeRestrict f).obj X)).obj W) :
     (relocalizeRestrictCounit f X).app W x =
-      X.map (Over.homMk (𝟙 (Opposite.unop W).left) (by rw [Category.id_comp]; exact x.2) :
-        Opposite.unop W ⟶ Over.mk (x.1.1 ≫ f)).op x.1.2 := rfl
+      X.map (Over.homMk (𝟙 (Opposite.unop W).left) (by rw [Category.id_comp]; exact x.property) :
+        Opposite.unop W ⟶ Over.mk (x.val.1 ≫ f)).op x.val.2 := rfl
 
 /-- Restricting a section of `X` along the comparison identifying an object of the slice with
 the factorization recorded by a section of the lower-shriek extension is a bijection. -/

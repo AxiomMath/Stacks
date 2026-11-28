@@ -794,8 +794,8 @@ private noncomputable def powerTorsionObjectOfRadicalEq
     (hrad : I.radical = J.radical)
     (X : Dualizing.PowerTorsionDerivedCategory A I hI) :
     Dualizing.PowerTorsionDerivedCategory A J hJ :=
-  ⟨X.1, fun n =>
-    (isIPowerTorsion_iff_of_radical_eq _ I J hI hJ hrad).mp (X.2 n)⟩
+  ⟨X.obj, fun n =>
+    (isIPowerTorsion_iff_of_radical_eq _ I J hI hJ hrad).mp (X.property n)⟩
 
 private theorem localCohomologyMapOfLE_comp_augmentation
     {A : Type u} [CommRing A]
@@ -1043,7 +1043,6 @@ private theorem exists_lift_of_smul_eq_zero
         have h0 : (H.map T.mor₂).hom (f • y) = 0 := by
           rw [hy]; exact map_zero _
         rw [h0, map_zero, smul_zero]
-        exact map_zero _
   have hex := DerivedCategory.HomologySequence.exact₂ T hT' i
   rw [ShortComplex.ShortExact.moduleCat_exact_iff_function_exact] at hex
   obtain ⟨z, hz⟩ := (hex y).mp hyzero

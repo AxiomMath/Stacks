@@ -554,7 +554,7 @@ attribute [local instance] tensorLocAlgebra isScalarTower_tensorLoc isLocalizati
 /-- The elements `1 ⊗ g` of `K ⊗_A B` with `B_g` flat over `A` generate the unit ideal. -/
 theorem span_one_tmul_flat_eq_top :
     Ideal.span (Set.range fun g : {g : B // Module.Flat A (Localization.Away g)} =>
-      ((1 : FractionRing A) ⊗ₜ[A] g.1 : FractionRing A ⊗[A] B)) = ⊤ := by
+      ((1 : FractionRing A) ⊗ₜ[A] g.val : FractionRing A ⊗[A] B)) = ⊤ := by
   by_contra hne
   obtain ⟨P, hP, hle⟩ := Ideal.exists_le_maximal _ hne
   let iB : B →+* FractionRing A ⊗[A] B := Algebra.TensorProduct.includeRight.toRingHom
@@ -587,10 +587,10 @@ theorem baseChange_eq_traceK_of_isTraceElement (Bg : B → Type u) [∀ g, CommR
   let R := FractionRing A ⊗[A] B
   let M := dualizingModule (factK (A := A) (B := B))
   let s : Set R := Set.range fun g : {g : B // Module.Flat A (Localization.Away g)} =>
-    ((1 : FractionRing A) ⊗ₜ[A] g.1 : R)
+    ((1 : FractionRing A) ⊗ₜ[A] g.val : R)
   refine Module.eq_of_isLocalized_span s (span_one_tmul_flat_eq_top (setup := setup))
-    (fun r => LocalizedModule (Submonoid.powers r.1) M)
-    (fun r => LocalizedModule.mkLinearMap (Submonoid.powers r.1) M) _ _ fun r => ?_
+    (fun r => LocalizedModule (Submonoid.powers r.val) M)
+    (fun r => LocalizedModule.mkLinearMap (Submonoid.powers r.val) M) _ _ fun r => ?_
   obtain ⟨_, ⟨g, hg⟩, rfl⟩ := r
   have : Module.Flat A (Bg g) := (Module.Flat.equiv_iff
     ((IsLocalization.algEquiv (Submonoid.powers g) (Localization.Away g)

@@ -79,9 +79,6 @@ and there is only one (`AlgebraicGeometry.SheafOfModules.DeRhamDifferential.eq`)
 
 @[expose] public section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
-
 open CategoryTheory Opposite TopologicalSpace
 open scoped TensorProduct DirectSum
 

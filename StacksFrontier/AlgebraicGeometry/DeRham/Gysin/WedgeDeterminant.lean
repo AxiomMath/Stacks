@@ -141,7 +141,7 @@ variable {ι : Type*}
 
 /-- A multilinear map vanishes modulo a family of scalars as soon as one of its arguments
 does. -/
-theorem map_mem_smulSpan_of_coord (Λ : MultilinearMap R (fun _ : ι => W) P) (f : Fin c → R)
+theorem map_mem_smulSpan_of_coord (Λ : (ι → W) →ₘₗ[R] P) (f : Fin c → R)
     (m : ι → W) (j : ι) (hj : m j ∈ smulSpan R W f) : Λ m ∈ smulSpan R P f := by
   classical
   obtain ⟨η, hη⟩ := (mem_smulSpan_iff R W f (m j)).mp hj
@@ -153,7 +153,7 @@ theorem map_mem_smulSpan_of_coord (Λ : MultilinearMap R (fun _ : ι => W) P) (f
 
 /-- **Perturbing every argument of a multilinear map by something vanishing modulo a family of
 scalars perturbs the value by something vanishing modulo that family.** -/
-theorem map_add_sub_mem_smulSpan [Finite ι] (Λ : MultilinearMap R (fun _ : ι => W) P)
+theorem map_add_sub_mem_smulSpan [Finite ι] (Λ : (ι → W) →ₘₗ[R] P)
     (f : Fin c → R) (u v : ι → W) (hv : ∀ j, v j ∈ smulSpan R W f) :
     Λ (u + v) - Λ u ∈ smulSpan R P f := by
   classical
@@ -401,9 +401,9 @@ def wedgeGenStep (π : X ⟶ S) (V : X.Opens) (c : ℕ) :
 
 /-- The ordered wedge `AlgebraicGeometry.Scheme.Hom.wedgeGen`, as a multilinear map. -/
 def wedgeGenMulti (π : X ⟶ S) (V : X.Opens) :
-    (c : ℕ) → MultilinearMap Γ(X, V) (fun _ : Fin c => Γ(relativeDifferentials π, V))
+    (c : ℕ) → (Fin c → Γ(relativeDifferentials π, V)) →ₘₗ[Γ(X, V)]
       Γ(relativeDifferentialForms π (c : ℤ), V)
-  | 0 => MultilinearMap.constOfIsEmpty Γ(X, V) _
+  | 0 => MultilinearMap.constOfIsEmpty (RingHom.id Γ(X, V)) _
       ((relativeDifferentialFormsAlgebra π).one.eval (op V))
   | c + 1 => ((wedgeGenStep π V c).compMultilinearMap (wedgeGenMulti π V c)).uncurryRight
 

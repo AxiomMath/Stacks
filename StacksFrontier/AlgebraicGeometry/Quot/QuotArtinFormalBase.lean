@@ -205,10 +205,10 @@ theorem QuotSitePresheafModel.formalEffective_of_quotients {D : QuotSituation B 
     (hquot : ∀ K : ∀ n, D.properlySupportedQuotients
         (D.testOver ι (truncationOver B S hS A contains n)),
       (∀ n, D.quotientPullback (D.testHom ι (truncationOverSucc B S hS A contains n))
-          (K (n + 1)).1 = (K n).1) →
+          (K (n + 1)).val = (K n).val) →
         ∃ Kl : D.properlySupportedQuotients (D.testOver ι (baseOver B S hS A hA)),
-          ∀ n, D.quotientPullback (D.testHom ι (restrictionToBase B S hS A hA contains n)) Kl.1 =
-            (K n).1)
+          ∀ n, D.quotientPullback (D.testHom ι (restrictionToBase B S hS A hA contains n)) Kl.val =
+            (K n).val)
     (t : ∀ n, M.presheaf.obj (op (truncationOver B S hS A contains n)))
     (ht : ∀ n, M.presheaf.map (truncationOverSucc B S hS A contains n).op (t (n + 1)) = t n) :
     ∃ x : M.presheaf.obj (op (baseOver B S hS A hA)),

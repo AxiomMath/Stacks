@@ -146,7 +146,7 @@ noncomputable def schemeResidueFieldPoint (U : BigFppfOver B S hS)
   let X := (BigFppfOver.toScheme B S hS).obj U
   let hx : B.Contains (Spec (.of (X.residueField x))) :=
     Scheme.size_lt_of_mono_quasiCompact (X.fromSpecResidueField x) U.left.property
-  exact ⟨X.residueField x, hx, X.fromSpecResidueField x ≫ U.hom.1,
+  exact ⟨X.residueField x, hx, X.fromSpecResidueField x ≫ U.hom.hom,
     residueFieldMap B S hS U x hx⟩
 
 /-- A field-valued point of a represented presheaf dominates the residue field point at its
@@ -166,7 +166,7 @@ theorem dominates_schemeResidueFieldPoint (U : BigFppfOver B S hS)
   let ep := X.SpecToEquivOfField p.carrier sp
   have hsp : Spec.map ep.2 ≫ X.fromSpecResidueField ep.1 = sp :=
     (X.SpecToEquivOfField p.carrier).symm_apply_apply sp
-  have hpbase : sp ≫ U.hom.1 = p.toBase := by
+  have hpbase : sp ≫ U.hom.hom = p.toBase := by
     have h := congrArg B.inclusion.map p.value.w
     rwa [B.inclusion.map_comp] at h
   let e₀ : B.obj p.contained ⟶ B.obj hx := B.inclusion.preimage (Spec.map ep.2)
@@ -175,7 +175,7 @@ theorem dominates_schemeResidueFieldPoint (U : BigFppfOver B S hS)
     change B.inclusion.map e₀ ≫ B.inclusion.map R.hom =
       B.inclusion.map (FieldValuedPoint.siteObject B S hS (yoneda.obj U) p).hom
     rw [B.inclusion.map_preimage]
-    change Spec.map ep.2 ≫ X.fromSpecResidueField ep.1 ≫ U.hom.1 = p.toBase
+    change Spec.map ep.2 ≫ X.fromSpecResidueField ep.1 ≫ U.hom.hom = p.toBase
     rw [← Category.assoc, hsp, hpbase]
   let e : FieldValuedPoint.siteObject B S hS (yoneda.obj U) p ⟶ R := Over.homMk e₀ he₀
   refine ⟨e, ?_⟩

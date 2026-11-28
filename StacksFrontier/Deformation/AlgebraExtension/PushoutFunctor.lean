@@ -63,7 +63,7 @@ noncomputable def pushoutAlongData (P : AlgebraExtension a M) : PresentationPush
           (PresheafOfModules.naturality_apply φ.val f (P.kernelPreimage g))
       smul_eq_zero := fun U g m => by
         have h : (show (underlyingRingSheaf O).obj.obj U from
-            P.reduction.hom.app U (g : P.extension.obj.obj U)) = 0 := RingHom.mem_ker.1 g.2
+            P.reduction.hom.app U (g : P.extension.obj.obj U)) = 0 := RingHom.mem_ker.1 g.property
         have h2 : (show (underlyingRingSheaf O).obj.obj U from
               P.reduction.hom.app U (g : P.extension.obj.obj U)) •
             (show N.val.obj U from m) = 0 := by

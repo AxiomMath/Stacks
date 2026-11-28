@@ -194,8 +194,8 @@ theorem existsUnique_lift_of_formallyEtale {F G : (BigFppfOver B S hS)ᵒᵖ ⥤
     change residueMap A r = 0 ↔ _
     simp [residueMap, IsLocalRing.residue_eq_zero_iff]
   obtain ⟨n, hn⟩ : IsNilpotent (IsLocalRing.maximalIdeal A) := by
-    rw [← IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) bot_ne_top]
-    exact IsArtinianRing.isNilpotent_jacobson_bot
+    rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
+    exact IsArtinianRing.isNilpotent_jacobson A
   exact Space.existsUnique_lift_specOverHom_of_isNilpotent a ha iΛ n hπ
     (by rwa [hker]) hA hk x₀ y hy
 
@@ -318,8 +318,8 @@ theorem exists_deformationObject_of_formallyEtale (ha : Space.FormallyEtale a)
     exact hax.symm
   let e := PresheafOfCategories.fiberIsoOfSectionOfObj_eq eQ rfl
     (Functor.congr_obj hK d.point) hs
-  let ψ' : c.point ⟶ K.obj d.point := e.hom.1
-  have hψ'L : p𝒲.IsHomLift (𝟙 (p𝒲.obj c.point)) ψ' := e.hom.2
+  let ψ' : c.point ⟶ K.obj d.point := e.hom.val
+  have hψ'L : p𝒲.IsHomLift (𝟙 (p𝒲.obj c.point)) ψ' := e.hom.property
   have hψ'map : p𝒲.map ψ' = eqToHom (Functor.congr_obj hK d.point).symm := by
     rw [IsHomLift.fac' p𝒲 (𝟙 (p𝒲.obj c.point)) ψ']
     simp

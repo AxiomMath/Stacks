@@ -82,20 +82,6 @@ private lemma finite_of_etale_over_isArtinianRing
     exact Module.Finite.of_surjective eL.symm.toLinearMap eL.symm.surjective
   exact Module.Finite.of_quasiFinite
 
-/-- The image of an ideal inside the Jacobson radical under a surjection is again inside the
-Jacobson radical. -/
-private lemma map_le_jacobson_of_surjective
-    {R S : Type*} [CommRing R] [CommRing S]
-    (f : R →+* S) (hf : Function.Surjective f) (J : Ideal R)
-    (hJ : J ≤ (⊥ : Ideal R).jacobson) :
-    J.map f ≤ (⊥ : Ideal S).jacobson := by
-  rw [Ideal.map_le_iff_le_comap]
-  intro x hx
-  apply Ideal.mem_jacobson_bot.mpr
-  intro y
-  obtain ⟨y, rfl⟩ := hf y
-  simpa using f.isUnit_map (Ideal.mem_jacobson_bot.mp (hJ hx) y)
-
 /-- **Stacks 0GGI.** Let `φ : A → B` be an adic morphism of Noetherian weakly admissible
 topological rings which is topologically of finite type and flat and whose reduction modulo an
 ideal of definition `I ⊆ A` is étale.  If `q ⊆ B` is a rig-closed prime whose contraction to `A`
@@ -160,25 +146,27 @@ public lemma map_comap_eq_map_of_rigPoint_of_etale_quotient
   let : IsUniformAddGroup B := isUniformAddGroup_of_addCommGroup (G := B)
   have hBcomplete : IsAdicComplete (I₀.map φ) B :=
     hJ₀.isAdicComplete_iff.mpr ⟨hB.2.1, hB.2.2⟩
-  have hIimageJac : I.map φ ≤ (⊥ : Ideal B).jacobson := by
+  have hIimageJac : I.map φ ≤ Ring.jacobson B := by
     refine Ideal.map_le_iff_le_comap.mpr fun a ha ↦ ?_
     have htn : IsTopologicallyNilpotent (φ a) :=
       (isTopologicallyNilpotent_of_mem_isIdealOfDefinition hI ha).map hφ
     have hJopen : IsOpen ((I₀.map φ : Ideal B) : Set B) := by
       simpa using (isAdic_iff.mp hJ₀).1 1
     obtain ⟨n, hn⟩ := htn.exists_pow_mem_of_mem_nhds (hJopen.mem_nhds (Ideal.zero_mem _))
-    exact ((Ideal.radical_mono (IsAdicComplete.le_jacobson_bot (I₀.map φ))).trans
-      (Ideal.isRadical_jacobson (⊥ : Ideal B))) (Ideal.mem_radical_iff.mpr ⟨n, hn⟩)
+    have hrad : (Ring.jacobson B).IsRadical := by
+      simpa only [Ideal.jacobson_bot] using Ideal.isRadical_jacobson (⊥ : Ideal B)
+    exact ((Ideal.radical_mono (IsAdicComplete.le_jacobson (I₀.map φ))).trans hrad)
+      (Ideal.mem_radical_iff.mpr ⟨n, hn⟩)
   let fbar : R →+* C := Ideal.quotientMap P φ Ideal.le_comap_map
   let : Algebra R C := fbar.toAlgebra
   have hfbar : fbar.comp (Ideal.Quotient.mk p) = (Ideal.Quotient.mk P).comp φ :=
     Ideal.quotientMap_comp_mk Ideal.le_comap_map
   have hJmap : (I.map φ).map (Ideal.Quotient.mk P) = Ibar.map fbar := by
     rw [Ideal.map_map, Ideal.map_map, ← hfbar]
-  have hIbarJac : Ibar.map fbar ≤ (⊥ : Ideal C).jacobson := by
+  have hIbarJac : Ibar.map fbar ≤ Ring.jacobson C := by
     rw [← hJmap]
-    exact map_le_jacobson_of_surjective (Ideal.Quotient.mk P)
-      Ideal.Quotient.mk_surjective (I.map φ) hIimageJac
+    exact Ideal.map_le_iff_le_comap.mpr
+      (hIimageJac.trans (Ring.le_comap_jacobson (Ideal.Quotient.mk P)))
   have hCsep : ⨅ n : ℕ, Ibar ^ n • (⊤ : Submodule R C) = ⊥ := by
     let : IsNoetherianRing C := inferInstance
     have hHausC : IsHausdorff (Ibar.map fbar) C := IsHausdorff.of_le_jacobson _ _ hIbarJac
@@ -255,7 +243,7 @@ public lemma map_comap_eq_map_of_rigPoint_of_etale_quotient
     refine Submodule.Quotient.induction_on _ x fun c ↦ ?_
     change Submodule.Quotient.mk (p := Ibar • (⊤ : Submodule R C)) (r • c) = 0
     rw [Submodule.Quotient.mk_eq_zero]
-    exact Submodule.smul_mem_smul r.2 Submodule.mem_top
+    exact Submodule.smul_mem_smul r.property Submodule.mem_top
   let : Module T (C ⧸ (Ibar • (⊤ : Submodule R C))) := hFiberTorsion.module
   have : IsScalarTower R T (C ⧸ (Ibar • (⊤ : Submodule R C))) :=
     hFiberTorsion.isScalarTower
@@ -293,10 +281,10 @@ public lemma map_comap_eq_map_of_rigPoint_of_etale_quotient
     ⟨fun x y ↦ eOmegaQuot.symm.injective (hOmegaTensorSubsingleton.elim _ _)⟩
   have hOmegaSpan : Ibar • (⊤ : Submodule R Ω[C⁄R]) = ⊤ :=
     Submodule.Quotient.subsingleton_iff.mp hOmegaQuotSubsingleton
-  have hIbarJacR : Ibar ≤ (⊥ : Ideal R).jacobson :=
-    hIbarle.trans (IsLocalRing.maximalIdeal_le_jacobson ⊥)
+  have hIbarJacR : Ibar ≤ Ring.jacobson R :=
+    hIbarle.trans (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge
   have hOmegaBot : (⊤ : Submodule R Ω[C⁄R]) = ⊥ := by
-    apply Submodule.eq_bot_of_le_smul_of_le_jacobson_bot Ibar ⊤
+    apply Submodule.eq_bot_of_le_smul_of_le_jacobson Ibar ⊤
       (Module.finite_def.mp hfiniteOmegaR) ?_ hIbarJacR
     rw [hOmegaSpan]
   have hOmegaZero (x : Ω[C⁄R]) : x = 0 := (Submodule.mem_bot R).mp (hOmegaBot ▸ Submodule.mem_top)

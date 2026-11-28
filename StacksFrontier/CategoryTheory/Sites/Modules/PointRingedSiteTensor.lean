@@ -19,6 +19,8 @@ identification, naturally in both variables.
 * `Stacks.PointRingedSite.evSheafTensorNatIso`: the same, as an isomorphism of bifunctors.
 -/
 
+attribute [local instance] Stacks.PointRingedSite.ev_faithful
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory

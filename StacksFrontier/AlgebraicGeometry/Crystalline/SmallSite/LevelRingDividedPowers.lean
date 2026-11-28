@@ -104,6 +104,13 @@ the degreewise composite nor its assembly is built here.
 * [Stacks Project, Tag 07LF](https://stacks.math.columbia.edu/tag/07LF)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry
@@ -250,8 +257,8 @@ theorem ideal_map_of_isDPMorphism_symm {B C : Type*} [CommRing B] [CommRing C]
     (f : B ≃+* C) (hf : delta.IsDPMorphism epsilon (f : B →+* C))
     (hg : epsilon.IsDPMorphism delta (f.symm : C →+* B)) :
     J.map (f : B →+* C) = L := by
-  refine le_antisymm hf.1 fun y hy ↦ ?_
-  have hx : f.symm y ∈ J := hg.1 (Ideal.mem_map_of_mem _ hy)
+  refine le_antisymm hf.ideal_comp fun y hy ↦ ?_
+  have hx : f.symm y ∈ J := hg.ideal_comp (Ideal.mem_map_of_mem _ hy)
   exact Eq.subst (motive := fun z ↦ z ∈ J.map (f : B →+* C)) (f.apply_symm_apply y)
     (Ideal.mem_map_of_mem _ hx)
 

@@ -76,8 +76,6 @@ noncomputable abbrev arrowsBetween {T : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u}
     (a b : T ⟶ G.objects.obj) : (BigFppfOver C S hS)ᵒᵖ ⥤ Type u :=
   pullback (prod.lift a b) (prod.lift G.target.hom G.source.hom)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for products of presheaves on the big fppf site is slow
 /-- Products of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance (priority := high) hasLimitsOfShape_discrete_presheaf_FlatStabilizerQuotient

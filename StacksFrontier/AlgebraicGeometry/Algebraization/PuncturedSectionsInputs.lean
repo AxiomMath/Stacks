@@ -117,7 +117,7 @@ public theorem finite_puncturedSections_of_isInvertible (A : Type u) [CommRing A
     [IsNoetherianRing A] (F : (Stacks.Divisors.puncturedSpectrum A).toScheme.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property F]
     (hdepth : 2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) A) :
     letI := puncturedSectionsModule A F
     Module.Finite A Γ(F, ⊤) := by
@@ -138,7 +138,7 @@ public theorem two_le_depth_puncturedSections_of_isInvertible (A : Type u) [Comm
     (F : (Stacks.Divisors.puncturedSpectrum A).toScheme.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property F]
     (hdepth : 2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) A) :
     letI := puncturedSectionsModule A F
     2 ≤ Module.depth A (IsLocalRing.maximalIdeal A) Γ(F, ⊤) := by
@@ -166,7 +166,7 @@ public theorem isSMulRegular_puncturedSections (A : Type u) [CommRing A] [IsLoca
     (F : (Stacks.Divisors.puncturedSpectrum A).toScheme.Modules)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 F] :
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property F] :
     letI := puncturedSectionsModule A F
     IsSMulRegular Γ(F, ⊤) f := by
   let := puncturedSectionsModule A F
@@ -213,9 +213,9 @@ public theorem ker_globalSectionsMap (A : Type u) [CommRing A] [IsLocalRing A]
     (T : CoherentTriple A f)
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (Stacks.Divisors.puncturedSpectrum A).toScheme.presheaf
-      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.2 T.F]
+      (Stacks.Divisors.puncturedSpectrum A).toScheme.ringCatSheaf.property T.F]
     [AlgebraicGeometry.SheafOfModules.IsInvertible (closedFibre A f).presheaf
-      (closedFibre A f).ringCatSheaf.2 T.F₀]
+      (closedFibre A f).ringCatSheaf.property T.F₀]
     (hdepth : 3 ≤ Module.depth A (IsLocalRing.maximalIdeal A) A) :
     letI := puncturedSectionsModule A T.F
     letI := puncturedClosedFibreSectionsModule A f

@@ -231,7 +231,7 @@ theorem Scheme.isIso_of_mono_of_iSup_eq_top {X Y : Scheme.{u}} (f : X ⟶ Y) [Mo
     rw [Scheme.Opens.range_ι]
     change f ((s i) y) ∈ U i
     rw [← Scheme.Hom.comp_apply, hs]
-    exact y.2
+    exact y.property
   let t := IsOpenImmersion.lift (f ⁻¹ᵁ U i).ι (s i) hle
   have ht : t ≫ f ∣_ U i = 𝟙 _ := by
     rw [← cancel_mono (U i).ι, Category.assoc, morphismRestrict_ι, IsOpenImmersion.lift_fac_assoc,
@@ -333,23 +333,23 @@ noncomputable def isLimitMapConeToSchemeOfIsLimitMapConeYoneda
       fun f => Space.isAffineHom_of_presheaf
         ((Space.presheaf_yoneda_map_iff B S hS (P := @_root_.AlgebraicGeometry.IsAffineHom)
           inferInstance (E.map f)).mpr (hAffine f))
-    have key : ∀ U : (D'.obj i₀).affineOpens, B.Contains (limit.π D' i₀ ⁻¹ᵁ U.1 : Scheme) := by
+    have key : ∀ U : (D'.obj i₀).affineOpens, B.Contains (limit.π D' i₀ ⁻¹ᵁ U.val : Scheme) := by
       intro U
-      have hU : B.Contains (U.1 : Scheme) :=
-        Scheme.size_lt_of_isOpenImmersion U.1.ι (E.obj i₀).left.property
+      have hU : B.Contains (U.val : Scheme) :=
+        Scheme.size_lt_of_isOpenImmersion U.val.ι (E.obj i₀).left.property
       let Zs : BigAffineFppf B S hS :=
-        ⟨siteObject B S hS hU (U.1.ι ≫ B.inclusion.map (E.obj i₀).hom), U.2⟩
+        ⟨siteObject B S hS hU (U.val.ι ≫ B.inclusion.map (E.obj i₀).hom), U.property⟩
       let ιs : (BigAffineFppf.inclusion B S hS).obj Zs ⟶ E.obj i₀ :=
-        Over.homMk (ObjectProperty.homMk U.1.ι) (ObjectProperty.hom_ext _ rfl)
+        Over.homMk (ObjectProperty.homMk U.val.ι) (ObjectProperty.hom_ext _ rfl)
       let Ch := Space.affineChartSystem B S hS i₀ (E ⋙ yoneda) Zs (yoneda.map ιs) hAffSp
       exact BigFppfOver.contains_of_isPullback_of_limitInSite Ch
         (hconv i₀ Zs (yoneda.map ιs) Ch.diagram Ch.iso) (limit.isLimit D')
-        (limit.π D' i₀ ⁻¹ᵁ U.1).ι (limit.π D' i₀ ∣_ U.1) (isPullback_morphismRestrict _ _).flip
-    have hsec : ∀ U : (D'.obj i₀).affineOpens, ∃ s : (limit.π D' i₀ ⁻¹ᵁ U.1 : Scheme) ⟶
-        (BigFppfOver.toScheme B S hS).obj c.pt, s ≫ φ = (limit.π D' i₀ ⁻¹ᵁ U.1).ι := by
+        (limit.π D' i₀ ⁻¹ᵁ U.val).ι (limit.π D' i₀ ∣_ U.val) (isPullback_morphismRestrict _ _).flip
+    have hsec : ∀ U : (D'.obj i₀).affineOpens, ∃ s : (limit.π D' i₀ ⁻¹ᵁ U.val : Scheme) ⟶
+        (BigFppfOver.toScheme B S hS).obj c.pt, s ≫ φ = (limit.π D' i₀ ⁻¹ᵁ U.val).ι := by
       intro U
       obtain ⟨s, hs⟩ := BigFppfOver.exists_toScheme_lift_of_isLimit hcs (key U)
-        (fun j => (limit.π D' i₀ ⁻¹ᵁ U.1).ι ≫ limit.π D' j)
+        (fun j => (limit.π D' i₀ ⁻¹ᵁ U.val).ι ≫ limit.π D' j)
         (fun f => by
           rw [Category.assoc]
           exact congrArg (_ ≫ ·) (limit.w D' f))
@@ -357,7 +357,7 @@ noncomputable def isLimitMapConeToSchemeOfIsLimitMapConeYoneda
       rw [Category.assoc, limit.lift_π]
       exact hs j
     exact Scheme.isIso_of_mono_of_iSup_eq_top φ
-      (fun U : (D'.obj i₀).affineOpens => limit.π D' i₀ ⁻¹ᵁ U.1)
+      (fun U : (D'.obj i₀).affineOpens => limit.π D' i₀ ⁻¹ᵁ U.val)
       ((limit.π D' i₀).iSup_preimage_eq_top (iSup_affineOpens_eq_top _))
       (fun U => (hsec U).choose) (fun U => (hsec U).choose_spec)
   have : IsIso ((limit.isLimit D').lift ((BigFppfOver.toScheme B S hS).mapCone c)) := this

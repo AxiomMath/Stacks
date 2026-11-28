@@ -105,7 +105,7 @@ trivial one, and the difference class is natural for base change. -/
 theorem fiberExtClassAt_naturality {V W : FGModuleCat.{u} k} (g : V ⟶ W)
     (x : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) X).Fiber (coordBase V))
     (y : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) X).Fiber (coordBase W))
-    (a : x.1 ⟶ y.1) [(schemeDeformationCategoryProjection X).IsHomLift
+    (a : x.val ⟶ y.val) [(schemeDeformationCategoryProjection X).IsHomLift
       ((squareZeroExtensionArtinian.{u, u, u} Λ k).map g) a] :
     fiberExtClassAt X W y = (schemeTangentExtFunctor X).map g (fiberExtClassAt X V x) := by
   have hy := isomorphic_fiberSolution_baseChange (Λ := Λ) g x y a
@@ -141,7 +141,7 @@ theorem tangentExtClassAt_naturality {V W : FGModuleCat.{u} k} (g : V ⟶ W)
   obtain ⟨x, rfl⟩ := classOf_surjective (schemeDeformationBased (Λ := Λ) X)
     (schemeDeformation_cofibered X) ((squareZeroExtensionArtinian Λ k).obj V) z
   obtain ⟨y₀, φ, hφ⟩ := exists_pushforward (schemeDeformation_cofibered X)
-    ((squareZeroExtensionArtinian.{u, u, u} Λ k).map g) x.1 x.2
+    ((squareZeroExtensionArtinian.{u, u, u} Λ k).map g) x.val x.property
   have : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) X).IsHomLift
       ((squareZeroExtensionArtinian.{u, u, u} Λ k).map g) φ := hφ
   let y : (schemeDeformationCategoryProjection (Λ := Λ) (k := k) X).Fiber (coordBase W) :=

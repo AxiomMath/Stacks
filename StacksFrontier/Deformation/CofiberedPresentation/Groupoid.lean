@@ -63,11 +63,11 @@ over the base. -/
 def uliftElementsEquivalence :
     U.Elements ≌ (U ⋙ uliftFunctor.{w, uU}).Elements where
   functor :=
-    { obj x := (U ⋙ uliftFunctor.{w, uU}).elementsMk x.1 (ULift.up x.2)
-      map g := Functor.Elements.homMk g.1 (congrArg ULift.up g.2) }
+    { obj x := (U ⋙ uliftFunctor.{w, uU}).elementsMk x.obj (ULift.up x.val)
+      map g := Functor.Elements.homMk g.hom (congrArg ULift.up g.map_val) }
   inverse :=
-    { obj x := U.elementsMk x.1 x.2.down
-      map g := Functor.Elements.homMk g.1 (congrArg ULift.down g.2) }
+    { obj x := U.elementsMk x.obj x.val.down
+      map g := Functor.Elements.homMk g.hom (congrArg ULift.down g.map_val) }
   unitIso := NatIso.ofComponents (fun _ ↦ Iso.refl _) (by
     intros
     apply Functor.Elements.hom_ext
@@ -531,10 +531,10 @@ private noncomputable def presentationToTwoFibreFunctor
     (presentationArrowFunctor p U f over hp).Elements ⥤
       TwoFibreProductOver (Functor.Elements.π U)
         (Functor.Elements.π U) p f f where
-  obj q := presentationTwoFibreObject p U f over q.2
-  map {P Q} e := presentationToTwoFibreHom p U f over hp P.2 Q.2 e.hom (by
+  obj q := presentationTwoFibreObject p U f over q.val
+  map {P Q} e := presentationToTwoFibreHom p U f over hp P.val Q.val e.hom (by
     have h := Functor.Elements.Hom.map_val e
-    change mapPresentationArrow p U f over hp e.hom P.2 = Q.2 at h
+    change mapPresentationArrow p U f over hp e.hom P.val = Q.val at h
     exact h)
   map_id P := by
     cases P
@@ -552,8 +552,8 @@ private noncomputable def presentationToTwoFibreFunctor
 private noncomputable def presentationArrowOfTwoFibreProduct
     (Q : TwoFibreProductOver (Functor.Elements.π U)
       (Functor.Elements.π U) p f f) : PresentationArrow p U f over Q.base := by
-  let target := U.map (eqToHom Q.hx) Q.x.2
-  let source := U.map (eqToHom Q.hy) Q.y.2
+  let target := U.map (eqToHom Q.hx) Q.x.val
+  let source := U.map (eqToHom Q.hy) Q.y.val
   have htarget : (Q.x : U.Elements) = U.elementsMk Q.base target :=
     Functor.Elements.ext Q.x (U.elementsMk Q.base target) Q.hx (by simp [target])
   have hsource : (Q.y : U.Elements) = U.elementsMk Q.base source :=
@@ -587,10 +587,10 @@ private abbrev PresentationFibreProduct :=
     (Functor.Elements.π U) p f f
 
 private def presentationFibreTarget (Q : PresentationFibreProduct p U f) : U.obj Q.base :=
-  U.map (eqToHom Q.hx) Q.x.2
+  U.map (eqToHom Q.hx) Q.x.val
 
 private def presentationFibreSource (Q : PresentationFibreProduct p U f) : U.obj Q.base :=
-  U.map (eqToHom Q.hy) Q.y.2
+  U.map (eqToHom Q.hy) Q.y.val
 
 private lemma presentationFibreTargetEq (Q : PresentationFibreProduct p U f) :
     Q.x = U.elementsMk Q.base (presentationFibreTarget p U f Q) :=
@@ -627,9 +627,9 @@ private lemma presentationFibreHom_b_val
 
 /-- A morphism of elements over `g` relates the points of the fibres over `T` and `T'`. -/
 private lemma map_eqToHom_snd_eq {T T' : C} (g : T ⟶ T') {x x' : U.Elements}
-    (hx : x.1 = T) (hx' : x'.1 = T') (a : x ⟶ x')
+    (hx : x.obj = T) (hx' : x'.obj = T') (a : x ⟶ x')
     (ha : a.hom = eqToHom hx ≫ g ≫ eqToHom hx'.symm) :
-    U.map (eqToHom hx') x'.2 = U.map g (U.map (eqToHom hx) x.2) := by
+    U.map (eqToHom hx') x'.val = U.map g (U.map (eqToHom hx) x.val) := by
   rw [← Functor.Elements.Hom.map_val a, ha]
   simp [Functor.map_comp]
 
@@ -754,13 +754,13 @@ private lemma presentationUnitObjectEq
     (x : (presentationArrowFunctor p U f over hp).Elements) :
     x = (presentationToTwoFibreFunctor p U f over hp ⋙
       presentationFromTwoFibreFunctor p U f over hp).obj x :=
-  congrArg (fun a => (presentationArrowFunctor p U f over hp).elementsMk x.1 a)
-    (presentationArrowOfTwoFibreProduct_toObject p U f over x.2).symm
+  congrArg (fun a => (presentationArrowFunctor p U f over hp).elementsMk x.obj a)
+    (presentationArrowOfTwoFibreProduct_toObject p U f over x.val).symm
 
 private lemma presentationUnitObjectEq_base
     (hp : IsCofiberedInGroupoids p)
     (x : (presentationArrowFunctor p U f over hp).Elements) :
-    ((eqToIso (presentationUnitObjectEq p U f over hp x)).hom).hom = 𝟙 x.1 :=
+    ((eqToIso (presentationUnitObjectEq p U f over hp x)).hom).hom = 𝟙 x.obj :=
   (elements_eqToHom_val (presentationUnitObjectEq p U f over hp x)).trans (eqToHom_refl _ _)
 
 private lemma presentationTwoFibreObject_fromObject_base
@@ -798,7 +798,7 @@ private noncomputable def presentationFibreEquivalence
   functor_unitIso_comp x := by
     have h1 := presentationUnitObjectEq_base p U f over hp x
     have h2 := presentationTwoFibreObject_fromObject_base p U f over
-      (presentationTwoFibreObject p U f over x.2)
+      (presentationTwoFibreObject p U f over x.val)
     apply presentationFibreHom_ext p U f
     simp only [TwoFibreProductOver.comp_hbase, TwoFibreProductOver.id_hbase,
       presentationToTwoFibreFunctor, NatIso.ofComponents_hom_app,
@@ -814,8 +814,8 @@ private def presentationVerticalIsoHom (T : C) (x y : U.obj T) :=
 private def presentationVerticalIsoCategory (T : C) : Category (U.obj T) where
   Hom x y := presentationVerticalIsoHom p U f over T x y
   id x := ⟨Iso.refl _, by simp⟩
-  comp g h := ⟨h.1.trans g.1, by
-    rw [Iso.trans_hom, Functor.map_comp, h.2, g.2]
+  comp g h := ⟨h.val.trans g.val, by
+    rw [Iso.trans_hom, Functor.map_comp, h.property, g.property]
     simp⟩
   id_comp g := by
     apply Subtype.ext; apply Iso.ext
@@ -829,15 +829,15 @@ private def presentationVerticalIsoCategory (T : C) : Category (U.obj T) where
 
 private lemma presentationVerticalIso_symm {T : C} {x y : U.obj T}
     (i : presentationVerticalIsoHom p U f over T x y) :
-    p.map i.1.symm.hom = eqToHom (elementBaseEq p U f over T x) ≫
+    p.map i.val.symm.hom = eqToHom (elementBaseEq p U f over T x) ≫
       eqToHom (elementBaseEq p U f over T y).symm := by
-  have hIso : p.mapIso i.1 = eqToIso
+  have hIso : p.mapIso i.val = eqToIso
       ((elementBaseEq p U f over T y).trans
         (elementBaseEq p U f over T x).symm) := by
     apply Iso.ext
-    simpa using i.2
+    simpa using i.property
   calc
-    p.map i.1.symm.hom = (p.mapIso i.1).inv := by simp
+    p.map i.val.symm.hom = (p.mapIso i.val).inv := by simp
     _ = (eqToIso ((elementBaseEq p U f over T y).trans
         (elementBaseEq p U f over T x).symm)).inv := congrArg Iso.inv hIso
     _ = eqToHom (elementBaseEq p U f over T x) ≫
@@ -847,23 +847,23 @@ private lemma presentationVerticalIso_symm {T : C} {x y : U.obj T}
 private noncomputable def presentationArrowGroupoid (T : C) : Groupoid (U.obj T) := by
   exact {
     toCategory := presentationVerticalIsoCategory p U f over T
-    inv := fun a => ⟨a.1.symm, presentationVerticalIso_symm p U f over a⟩
+    inv := fun a => ⟨a.val.symm, presentationVerticalIso_symm p U f over a⟩
     inv_comp := by
       intro x y a
       apply Subtype.ext; apply Iso.ext
-      change (a.1.trans a.1.symm).hom = (Iso.refl _).hom
+      change (a.val.trans a.val.symm).hom = (Iso.refl _).hom
       simp
     comp_inv := by
       intro x y a
       apply Subtype.ext; apply Iso.ext
-      change (a.1.symm.trans a.1).hom = (Iso.refl _).hom
+      change (a.val.symm.trans a.val).hom = (Iso.refl _).hom
       simp
   }
 
 private def presentationArrowHomEquiv (T : C) (x y : U.obj T) :
     presentationVerticalIsoHom p U f over T x y ≃
       {a : PresentationArrow p U f over T // a.source = x ∧ a.target = y} where
-  toFun a := ⟨⟨y, x, a.1, a.2⟩, rfl, rfl⟩
+  toFun a := ⟨⟨y, x, a.val, a.property⟩, rfl, rfl⟩
   invFun a := by
     rcases a with ⟨⟨target, source, iso, vertical⟩, hs, ht⟩
     change source = x at hs
@@ -882,7 +882,7 @@ private lemma presentationPointwiseGroupoid (T : C) :
       (fun a : PresentationArrow p U f over T => ULift.up.{w, uU} a.source)
       (fun a => ULift.up.{w, uU} a.target)
       (fun q => PresentationArrow.comp (p := p) (U := U) (f := f) (over := over)
-        q.1.1 q.1.2 (congrArg (ULift.down.{w, uU}) q.2))) := by
+        q.val.1 q.val.2 (congrArg (ULift.down.{w, uU}) q.property))) := by
   let : Category (U.obj T) := presentationVerticalIsoCategory p U f over T
   let : Groupoid (U.obj T) := presentationArrowGroupoid p U f over T
   let : CategoryTheory.Category.{max w uU} (ULift.{w, uU} (U.obj T)) := {
@@ -916,23 +916,23 @@ private lemma presentationPointwiseGroupoid (T : C) :
           exact {
             toFun := fun k =>
               let z := e k.down
-              ⟨z.1, ⟨congrArg (ULift.up.{w, uU}) z.2.1,
-                congrArg (ULift.up.{w, uU}) z.2.2⟩⟩
-            invFun := fun z => ULift.up (e.symm ⟨z.1, by
+              ⟨z.val, ⟨congrArg (ULift.up.{w, uU}) z.property.1,
+                congrArg (ULift.up.{w, uU}) z.property.2⟩⟩
+            invFun := fun z => ULift.up (e.symm ⟨z.val, by
               constructor
-              · exact congrArg (ULift.down.{w, uU}) z.2.1
-              · exact congrArg (ULift.down.{w, uU}) z.2.2⟩)
+              · exact congrArg (ULift.down.{w, uU}) z.property.1
+              · exact congrArg (ULift.down.{w, uU}) z.property.2⟩)
             left_inv := by
               intro k
               apply ULift.ext
               dsimp
               let q : { a : PresentationArrow p U f over T //
-                    a.source = x ∧ a.target = y } := ⟨(e k.down).1, by
+                    a.source = x ∧ a.target = y } := ⟨(e k.down).val, by
                 constructor
                 · exact congrArg (ULift.down.{w, uU})
-                    (congrArg (ULift.up.{w, uU}) (e k.down).2.1)
+                    (congrArg (ULift.up.{w, uU}) (e k.down).property.1)
                 · exact congrArg (ULift.down.{w, uU})
-                    (congrArg (ULift.up.{w, uU}) (e k.down).2.2)⟩
+                    (congrArg (ULift.up.{w, uU}) (e k.down).property.2)⟩
               change e.symm q = k.down
               have hq : q = e k.down := by
                 apply Subtype.ext
@@ -1007,12 +1007,12 @@ private noncomputable def presentationComp
       (presentationSource p U f over hp) (presentationTarget p U f over hp) ⟶
       presentationArrowFunctor p U f over hp where
   app T := ↾fun q =>
-    PresentationArrow.comp p U f over q.1.1 q.1.2 (congrArg ULift.down q.2)
+    PresentationArrow.comp p U f over q.val.1 q.val.2 (congrArg ULift.down q.property)
   naturality := by
     intro X Y g
     ext q
-    exact (mapPresentationArrow_comp p U f over hp g q.1.1 q.1.2
-      (congrArg ULift.down q.2)).symm
+    exact (mapPresentationArrow_comp p U f over hp g q.val.1 q.val.2
+      (congrArg ULift.down q.property)).symm
 
 /-- The presentation data attached to a morphism from `U` to `F`: a groupoid in functors whose
 arrow functor is the two-fibre product, and whose source, target, and composition are the

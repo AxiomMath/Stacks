@@ -73,14 +73,15 @@ In the namespace `Stacks.Examples.DerivedExistenceNotFlat`:
 * [Stacks Project, Tag 067F](https://stacks.math.columbia.edu/tag/067F)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.additive_representedAffineSections
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry AlgebraicGeometry.Space
 open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt baseProjection)
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -204,8 +205,9 @@ theorem qcohDerived_structureObjectAt (n : ℕ) :
       (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) n)
       (structureObjectAt F hFs f n) :=
   qcohDerived_singleFunctor_structureModule
-    (X := (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) n).1)
-    (hX := (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) n).2)
+    (X := (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) n).obj)
+    (hX := (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f)
+        n).property)
 
 /-- `Liₙ^* 𝒪_{Xₙ₊₁}[0] ≅ 𝒪_{Xₙ}[0]`. -/
 abbrev structureObjectTransition (n : ℕ) :
@@ -217,14 +219,15 @@ abbrev structureObjectTransition (n : ℕ) :
 /-- `X ⟶ Spec A` is proper, being a closed immersion. -/
 theorem isProper_space_hom :
     IsProper (site F) (limitBase F) (site_contains F) (space F f).hom.hom :=
-  isProper_of_isClosedImmersion _ _ _ (space F f).left.2 (schemeSpace _).2 _
+  isProper_of_isClosedImmersion _ _ _ (space F f).left.property (schemeSpace _).property _
     (isClosedImmersion_space_hom F f)
 
 /-- All of `|Xₙ|` is proper over `Spec Aₙ`: `Xₙ ⟶ Spec Aₙ` is a closed immersion. -/
 theorem isProperOver_univ (n : ℕ) :
     IsProperOver (site F) (limitBase F) (site_contains F)
-      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) n).2
-      (schemeSpace (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) n)).2
+      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) n).property
+      (schemeSpace
+          (baseObjectAt F (site F) (site_contains F) (site_contains_baseAt F hFs) n)).property
       (spaceBaseProjection F (site F) (site_contains F) (site_contains_baseAt F hFs)
         (space F f) n).hom
       (isLocallyOfFiniteType_spaceBaseProjection F (site F) (site_contains F)
@@ -233,10 +236,10 @@ theorem isProperOver_univ (n : ℕ) :
           (site_contains F) (isFinitePresentation_space_hom F f).1) n)
       Set.univ isClosed_univ :=
   isProper_comp' _ _ _ _ _ (spaceAt F (site F) (site_contains F)
-      (site_contains_baseAt F hFs) (space F f) n).2 (schemeSpace _).2
+      (site_contains_baseAt F hFs) (space F f) n).property (schemeSpace _).property
     (isProper_of_isClosedImmersion _ _ _
       (isClosedSubspace_reducedClosedSubspace _ _ _ _ _ _ _).1
-      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) n).2 _
+      (spaceAt F (site F) (site_contains F) (site_contains_baseAt F hFs) (space F f) n).property _
       (isClosedImmersion_ι_reducedClosedSubspace _ _ _ _ _ _))
     (isProper_spaceBaseProjection F (site F) (site_contains F) (site_contains_baseAt F hFs)
       (space F f) (isProper_space_hom F f) n)
@@ -284,34 +287,34 @@ theorem isRelativelyPseudoCoherent_structureObject (X : AlgebraicSpaces B S hS)
     (T : BigFppfOver B S hS) [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj T)]
     (g : X ⟶ schemeSpace T) (hg : IsLocallyOfFiniteType B S hS g.hom)
     (hE : QcohDerived B S hS X ((DerivedCategory.singleFunctor _ 0).obj (SheafOfModules.unit _))) :
-    IsRelativelyPseudoCoherent B S hS X.1 X.2 g.hom hg ⟨_, hE⟩ := by
+    IsRelativelyPseudoCoherent B S hS X.obj X.property g.hom hg ⟨_, hE⟩ := by
   intro m U V φ hc hU hV
   let := hU
   let := hV
   let : LocallyOfFiniteType ((BigFppfOver.toScheme B S hS).map φ) :=
     hg _ _ U.obj.hom V.obj.hom φ U.property V.property hc
-  let : Algebra ((structurePresheaf B S hS (schemeSpace T).1).obj (op V))
-      ((structurePresheaf B S hS X.1).obj (op U)) :=
+  let : Algebra ((structurePresheaf B S hS (schemeSpace T).obj).obj (op V))
+      ((structurePresheaf B S hS X.obj).obj (op U)) :=
     (((BigFppfOver.toScheme B S hS).map φ).appTop.hom).toAlgebra
-  let : Algebra.FiniteType ((structurePresheaf B S hS (schemeSpace T).1).obj (op V))
-      ((structurePresheaf B S hS X.1).obj (op U)) :=
+  let : Algebra.FiniteType ((structurePresheaf B S hS (schemeSpace T).obj).obj (op V))
+      ((structurePresheaf B S hS X.obj).obj (op U)) :=
     HasRingHomProperty.appTop (@LocallyOfFiniteType) ((BigFppfOver.toScheme B S hS).map φ)
       inferInstance
-  have : IsNoetherianRing ((structurePresheaf B S hS (schemeSpace T).1).obj (op V)) :=
+  have : IsNoetherianRing ((structurePresheaf B S hS (schemeSpace T).obj).obj (op V)) :=
     isNoetherianRing_structurePresheaf T V hV
-  have hUa : IsAffineChart B S hS X.1 U := hU
+  have hUa : IsAffineChart B S hS X.obj U := hU
   let ev := _root_.SheafOfModules.evaluation
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O) (op U)
-  let E : DerivedCategory (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) :=
+    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O) (op U)
+  let E : DerivedCategory (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) :=
     (DerivedCategory.singleFunctor _ 0).obj (SheafOfModules.unit _)
   have e (i : ℤ) : (DerivedCategory.homologyFunctor
-      (ModuleCat ((structurePresheaf B S hS X.1).obj (op U))) i).obj
-        (chartDerivedSections B S hS X.1 X.2 U ⟨_, hE⟩) ≅
+      (ModuleCat ((structurePresheaf B S hS X.obj).obj (op U))) i).obj
+        (chartDerivedSections B S hS X.obj X.property U ⟨_, hE⟩) ≅
       ev.obj ((spaceDerivedHomology B S hS X i).obj E) :=
     (chartDerivedSectionsHomologyIso B S hS X _ hE U hUa i).symm
   have hz (i : ℤ) (hi : i ≠ 0) : Subsingleton ((DerivedCategory.homologyFunctor
-      (ModuleCat ((structurePresheaf B S hS X.1).obj (op U))) i).obj
-        (chartDerivedSections B S hS X.1 X.2 U ⟨_, hE⟩)) := by
+      (ModuleCat ((structurePresheaf B S hS X.obj).obj (op U))) i).obj
+        (chartDerivedSections B S hS X.obj X.property U ⟨_, hE⟩)) := by
     refine ModuleCat.subsingleton_of_isZero (IsZero.of_iso ?_ (e i))
     refine Functor.map_isZero ev ?_
     rcases lt_or_gt_of_ne hi with hi | hi
@@ -322,14 +325,16 @@ theorem isRelativelyPseudoCoherent_structureObject (X : AlgebraicSpaces B S hS)
   · have := hz i hi.ne'
     exact ModuleCat.isZero_of_subsingleton _
   · rcases eq_or_ne i 0 with rfl | hi
-    · let R' := (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O)
+    · let R' :=
+        (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
       let e₀ := ev.mapIso
         ((DerivedCategory.singleFunctorCompHomologyFunctorIso
-          (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.1 X.2) 0).app (SheafOfModules.unit R'))
+          (AlgebraicGeometry.Space.Modules.{u, u} B S hS X.obj X.property) 0).app
+              (SheafOfModules.unit R'))
       let e₁ : (ev.obj ((spaceDerivedHomology B S hS X 0).obj E) :
-          ModuleCat ((structurePresheaf B S hS X.1).obj (op U))) ≅
-          ModuleCat.of ((structurePresheaf B S hS X.1).obj (op U))
-            ((structurePresheaf B S hS X.1).obj (op U)) := e₀
+          ModuleCat ((structurePresheaf B S hS X.obj).obj (op U))) ≅
+          ModuleCat.of ((structurePresheaf B S hS X.obj).obj (op U))
+            ((structurePresheaf B S hS X.obj).obj (op U)) := e₀
       exact Module.Finite.equiv ((e 0) ≪≫ e₁).toLinearEquiv.symm
     · have := hz i hi
       exact ⟨⟨∅, Subsingleton.elim _ _⟩⟩
@@ -620,8 +625,8 @@ theorem not_exists_isRelativelyPseudoCoherent_stageZero_iso
     ¬ ∃ (K : DerivedCategory (SheafOfModules.{u}
         (ringedToposStructureRingSheaf (site F) (limitBase F) (site_contains F) (space F f).left)))
       (hK : QcohDerived (site F) (limitBase F) (site_contains F) (space F f).left K),
-      IsRelativelyPseudoCoherent (site F) (limitBase F) (site_contains F) (space F f).left.1
-          (space F f).left.2 (space F f).hom.hom
+      IsRelativelyPseudoCoherent (site F) (limitBase F) (site_contains F) (space F f).left.obj
+          (space F f).left.property (space F f).hom.hom
           (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation (site F) (limitBase F)
             (site_contains F) (isFinitePresentation_space_hom F f).1) ⟨K, hK⟩ ∧
         Nonempty ((smallEtaleDerivedModulePullback (site F) (limitBase F) (site_contains F)
@@ -638,12 +643,12 @@ theorem not_exists_isRelativelyPseudoCoherent_stageZero_iso
   let U := selfChart (site F) (limitBase F) (site_contains F) T
   let V := selfChart (site F) (limitBase F) (site_contains F)
     (limitBaseObject F (site F) (site_contains F))
-  have hUa : IsAffineChart (site F) (limitBase F) (site_contains F) (space F f).left.1 U :=
+  have hUa : IsAffineChart (site F) (limitBase F) (site_contains F) (space F f).left.obj U :=
     isAffine_quotientObject F f
-  let R := (structurePresheaf (site F) (limitBase F) (site_contains F) (space F f).left.1).obj
+  let R := (structurePresheaf (site F) (limitBase F) (site_contains F) (space F f).left.obj).obj
     (op U)
-  let N := chartDerivedSections (site F) (limitBase F) (site_contains F) (space F f).left.1
-    (space F f).left.2 U ⟨K, hK⟩
+  let N := chartDerivedSections (site F) (limitBase F) (site_contains F) (space F f).left.obj
+    (space F f).left.property U ⟨K, hK⟩
   let e (i : ℤ) : (DerivedCategory.homologyFunctor (ModuleCat.{u} R) i).obj N ≅
       ((DerivedCategory.homologyFunctor (ModuleCat.{u} RT) i).obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} RT) 0).obj (ModuleCat.of RT RT)) :
@@ -672,7 +677,7 @@ theorem not_exists_isRelativelyPseudoCoherent_stageZero_iso
   have hU : IsAffine (chartScheme U) := isAffine_quotientObject F f
   have hV : IsAffine (chartScheme V) := isAffine_limitBaseObject F
   let RA := (structurePresheaf (site F) (limitBase F) (site_contains F)
-    (schemeSpace (limitBaseObject F (site F) (site_contains F))).1).obj (op V)
+    (schemeSpace (limitBaseObject F (site F) (site_contains F))).obj).obj (op V)
   let : Algebra RA R := (quotientSpecMap F f).appTop.hom.toAlgebra
   let α : MvPolynomial (Fin 0) RA →ₐ[RA] R :=
     (Algebra.ofId RA R).comp (MvPolynomial.isEmptyAlgEquiv RA (Fin 0)).toAlgHom
@@ -812,8 +817,8 @@ theorem not_forall_exists_isRelativelyPseudoCoherent_stageDerivedPullback_iso :
       ∃ (K : DerivedCategory (SheafOfModules.{0}
           (ringedToposStructureRingSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left)))
         (hK : QcohDerived D.B (limitBase D.system) D.containsLimitBase D.X.left K),
-        IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-            D.X.left.2 D.X.hom.hom
+        IsRelativelyPseudoCoherent D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+            D.X.left.property D.X.hom.hom
             (isLocallyOfFiniteType_of_isLocallyOfFinitePresentation D.B (limitBase D.system)
               D.containsLimitBase D.finitePresentation.1) ⟨K, hK⟩ ∧
           ∀ n : ℕ, Nonempty ((smallEtaleDerivedModulePullback D.B (limitBase D.system)

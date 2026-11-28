@@ -511,7 +511,7 @@ theorem exists_isAdmissibleBlowup_disjoint_closures [CompactSpace X] [QuasiSepar
       show U.ι.base t ∈ (K.support : Set X)
       rw [← Set.mem_preimage, hKT]
       exact htT
-    · exact hIdisj.mono_left (by rintro _ ⟨t, -, rfl⟩; exact t.2)
+    · exact hIdisj.mono_left (by rintro _ ⟨t, -, rfl⟩; exact t.property)
   exact ⟨blowUp I, blowUpToBase I, hadm,
     hST.mono (hrange J₁ T₁ hpre₁) (hrange J₂ T₂ hpre₂)⟩
 

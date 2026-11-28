@@ -132,7 +132,7 @@ produces; the scheme-level comparison, Stacks 04CS, is a different statement, pr
 `StacksFrontier/AlgebraicGeometry/Spaces/SheafOfDifferentialsSiteTransport.lean`. -/
 abbrev SheafOfDifferentialsEtaleChartComparison {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) :
     Prop :=
-  ∀ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.1) (b : yoneda.obj V ⟶ Y.1) (ψ : U ⟶ V),
+  ∀ (U V : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X.obj) (b : yoneda.obj V ⟶ Y.obj) (ψ : U ⟶ V),
     (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf a →
     (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
@@ -198,13 +198,13 @@ theorem isFiniteLocallyFreeOnSite_sheafOfDifferentials {X Y : AlgebraicSpaces B 
     (f : X ⟶ Y) (hf : IsSmooth B S hS f.hom)
     (hsite : SheafOfDifferentialsSchemeSiteComparison B S hS) :
     SheafOfModules.IsFiniteLocallyFreeOnSite (sheafOfDifferentials B S hS f) := by
-  obtain ⟨V, b, hbSurj, hbEtale⟩ := Y.2.exists_atlas
+  obtain ⟨V, b, hbSurj, hbEtale⟩ := Y.property.exists_atlas
   obtain ⟨U, a, ψ, hdiag, haSurj, haEtale⟩ :=
-    exists_surjective_etale_presentation_lift B S hS X.2 Y.2 f.hom V b hbSurj hbEtale
+    exists_surjective_etale_presentation_lift B S hS X.property Y.property f.hom V b hbSurj hbEtale
   have hcEt : IsEtale B S hS (ObjectProperty.homMk a : schemeSpace U ⟶ X).hom :=
     isEtale_of_presheaf_etale B S hS haEtale
   have hcSurj : IsSurjective B S hS (ObjectProperty.homMk a : schemeSpace U ⟶ X).hom :=
-    (presheafSurjective_iff_isSurjective_yoneda B S hS X.1 X.2 U a).1 haSurj
+    (presheafSurjective_iff_isSurjective_yoneda B S hS X.obj X.property U a).1 haSurj
   have hψ : Smooth ((BigFppfOver.toScheme B S hS).map ψ) :=
     hf U V a b ψ haEtale hbEtale hdiag.symm
   have hscheme : SheafOfModules.IsFiniteLocallyFreeOnSite

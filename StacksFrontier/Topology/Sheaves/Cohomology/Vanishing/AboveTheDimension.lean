@@ -33,6 +33,7 @@ public import StacksFrontier.Topology.Spectral.ConstructiblyClosedStable
 public import StacksFrontier.Topology.Spectral.LimitGeneralizations
 public import StacksFrontier.Topology.Spectral.ProfiniteCharacterization
 import StacksFrontier.CategoryTheory.Sites.LocalImageSheaf
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # Cohomology of a spectral space in degrees above its dimension
@@ -431,7 +432,7 @@ private lemma specialization_eq_of_krullDim_zero (hX : topologicalKrullDim X = 0
 private lemma qcOpen_isClosed_of_krullDim_zero (hX : topologicalKrullDim X = 0)
     {U : Set X} (hUo : IsOpen U) (hUc : IsCompact U) : IsClosed U := by
   apply isClosed_of_isClosed_constructibleTopology_of_stableUnderSpecialization
-  · exact hUc.isClopen_constructibleTopology hUo |>.1
+  · exact hUc.isClopen_constructibleTopology_of_isOpen hUo |>.1
   · intro x y hxy hx
     rw [specialization_eq_of_krullDim_zero hX hxy] at hx
     exact hx
@@ -475,7 +476,7 @@ private lemma chainInGeneralizationDifference_lt (d : ℕ)
   let z : Fin (p.length + 1) → X := fun i => (y i).val
   have hzs : ∀ i : Fin p.length, z i.succ ⤳ z i.castSucc := by
     intro i
-    exact (hs i).map continuous_subtype_val
+    exact (hs i).map continuous_subtypeVal
   obtain ⟨e, heE, hye⟩ := (y 0).property.1
   have hne : z 0 ≠ e := by
     intro heq
@@ -605,7 +606,7 @@ theorem exists_isCompact_sup_eq_top_inf_le
     intro y hy
     exact Set.mem_iUnion.mpr ⟨⟨y, hy⟩, hyA ⟨y, hy⟩⟩
   have hAo (y : B) : @IsOpen X (constructibleTopology X) (A y : Set X)ᶜ :=
-    ((hAc y).isClopen_constructibleTopology (A y).isOpen).1.isOpen_compl
+    ((hAc y).isClopen_constructibleTopology_of_isOpen (A y).isOpen).1.isOpen_compl
   obtain ⟨t, ht⟩ := @IsCompact.elim_finite_subcover X (constructibleTopology X)
     B B hBc (fun y : B => (A y : Set X)ᶜ) hAo hcov
   let T : Set (Set X) := (fun y : B => (A y : Set X)) '' (t : Set B)
@@ -738,7 +739,7 @@ theorem cohomology_subsingleton_of_surjective_top_restrictions
     (q : ℕ) (hq : d < q) (U : Opens X) (hU : IsCompact (U : Set X)) :
     Subsingleton ((F.cohomologyPresheaf q).obj (op U)) := by
   induction q using Nat.strong_induction_on generalizing U with
-  | h q ih =>
+  | ind q ih =>
     apply subsingleton_of_forall_eq 0
     intro x
     apply cohomology_eq_zero_of_surjective_restrictions F q (by omega) _ U hU x

@@ -113,16 +113,12 @@ universe u
 
 namespace AlgebraicGeometry
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasProducts` of presheaves on the big fppf site times out by default
 /-- Products of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasProducts_presheaf_ProperValuativeLifting {B : BigFppfSite.{u}}
     {S : Scheme.{u}} {hS : B.Contains S} :
     HasProducts.{0} ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site times out by default
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_ProperValuativeLifting {B : BigFppfSite.{u}}
@@ -602,10 +598,10 @@ theorem formalSpectrumMap_comp_formalSpectrumToSpec {R C : Type u} [CommRing R]
     {D' : QuotientSystem B S hS C} (e : ContinuousHom D D') (hIe : I.map e.toRingHom ≤ I')
     (hRS : B.Contains (Spec (.of R))) (q : Spec (.of R) ⟶ S)
     (hq : ∀ J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.1)) ≫ q = D.overS J)
+      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J)
     (hCS : B.Contains (Spec (.of C)))
     (hq' : ∀ K : { I : Ideal C // TopologicalRing.IsWeakIdealOfDefinition I },
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.1)) ≫
+      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) ≫
           (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q) = D'.overS K) :
     formalSpectrumMap hR e ≫ formalSpectrumToSpec D hRS q hq =
       formalSpectrumToSpec D' hCS (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q) hq' ≫
@@ -618,7 +614,7 @@ theorem formalSpectrumMap_comp_formalSpectrumToSpec {R C : Type u} [CommRing R]
   obtain ⟨n, hn⟩ := exists_pow_le_of_isWeakIdealOfDefinition hI' K'
   let J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I } :=
     ⟨I ^ (n + 1), isWeakIdealOfDefinition_pow_of_isAdic hI (Nat.succ_ne_zero n)⟩
-  have hJ : J.1 ≤ Ideal.comap e.toRingHom K'.1 := by
+  have hJ : J.val ≤ Ideal.comap e.toRingHom K'.val := by
     refine Ideal.map_le_iff_le_comap.mp (le_trans ?_ hn)
     rw [Ideal.map_pow]
     exact (pow_le_pow_left' hIe (n + 1)).trans (Ideal.pow_le_pow_right (Nat.le_succ n))
@@ -629,9 +625,9 @@ theorem formalSpectrumMap_comp_formalSpectrumToSpec {R C : Type u} [CommRing R]
         Space.specSiteObjectMap e.toRingHom hRS hCS q := by
     apply Over.OverMorphism.ext
     apply ObjectProperty.hom_ext
-    change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.1 e.toRingHom hJ)) ≫
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.1)) =
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K'.1)) ≫
+    change Spec.map (CommRingCat.ofHom (Ideal.quotientMap K'.val e.toRingHom hJ)) ≫
+        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) =
+      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K'.val)) ≫
         Spec.map (CommRingCat.ofHom e.toRingHom)
     rw [← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
       Ideal.quotientMap_comp_mk]
@@ -680,10 +676,10 @@ private theorem formalSpectrumToSpec_comp_sheafifiedULiftMap_eq
     {D' : QuotientSystem B S hS C} (e : ContinuousHom D D') (hIe : I.map e.toRingHom ≤ I')
     (hRS : B.Contains (Spec (.of R))) (q : Spec (.of R) ⟶ S)
     (hq : ∀ J : { I : Ideal R // TopologicalRing.IsWeakIdealOfDefinition I },
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.1)) ≫ q = D.overS J)
+      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk J.val)) ≫ q = D.overS J)
     (hCS : B.Contains (Spec (.of C)))
     (hq' : ∀ K : { I : Ideal C // TopologicalRing.IsWeakIdealOfDefinition I },
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.1)) ≫
+      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) ≫
           (Spec.map (CommRingCat.ofHom e.toRingHom) ≫ q) = D'.overS K)
     (p : formalSpectrum D ⟶ Space.completionSheaf B S hS X T)
     (g : (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).obj
@@ -822,7 +818,7 @@ theorem isRigSurjective_completionSheafMap {X' X : (BigFppfOver B S hS)ᵒᵖ �
       overS := fun J K h => by
         rw [← hq J, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
           Ideal.quotientMap_comp_mk]
-        change _ = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.1)) ≫ qC
+        change _ = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) ≫ qC
         rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc] }
   -- the lift, through the cartesian completion square of Stacks 0APV
   let yC : (upliftedSheaf X' hX').obj.obj

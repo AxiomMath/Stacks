@@ -434,14 +434,14 @@ theorem exists_bundleFormulaA_eq_pow (hA3 : 𝔇.ProjectiveBundleAxiom) :
     rw [← h]
     refine Finset.sum_congr rfl fun i _ => ?_
     have hdeg : 2 * ((r + 1 : ℕ) : ℤ) = 2 * ((i : ℕ) : ℤ) + 2 * ((r + 1 - (i : ℕ) : ℕ) : ℤ) := by
-      have := i.2
+      have := i.isLt
       push_cast [Nat.cast_sub this.le]
       ring
     rw [hdeg, DirectSum.coe_decompose_mul_add_of_left_mem (𝔇.grade (bundle X E r)) (hηpow i),
       decompose_map (𝔇.grade X) (𝔇.grade (bundle X E r)) (𝔇.pull (bundleProj X E r))
         (𝔇.pull_grade _)]
   let a : Fin (r + 1) → 𝔇.A X := fun i =>
-    ⟨c' i, mem_evenPart_of_mem _ (DirectSum.decompose (𝔇.grade X) (c i) _).2⟩
+    ⟨c' i, mem_evenPart_of_mem _ (DirectSum.decompose (𝔇.grade X) (c i) _).property⟩
   refine ⟨a, Subtype.ext ?_⟩
   rw [coe_sum_A, SubmonoidClass.coe_pow, coe_c₁A_twistClass, ← hc']
 
@@ -486,7 +486,7 @@ theorem bijective_pullA_clopen :
       (fun i => 𝔇.pull (clopenSubobject X (U i) (hU i)).hom) (fun i n => 𝔇.pull_grade _ n)
       hH.1 (fun n : ℕ => 2 * (n : ℤ)) fun i => by
         rw [show 𝔇.pull (clopenSubobject X (U i) (hU i)).hom y = _ from congrFun hy i]
-        exact (g i).2
+        exact (g i).property
   exact ⟨⟨y, hym⟩, funext fun i => Subtype.ext (congrFun hy i)⟩
 
 include hA1 hdisj hcover in
@@ -529,7 +529,7 @@ def toChernSetup (hA1 : 𝔇.CoproductAxiom) (hA3 : 𝔇.ProjectiveBundleAxiom) 
   c₁ := 𝔇.c₁A
   c₁_mem X L := 𝔇.c₁A_mem_evenGrade X L
   c₁_central X L a := Subtype.ext (mul_comm_of_mem_evenPart _ (𝔇.graded_comm X)
-    (𝔇.c₁A X L).2 a.2)
+    (𝔇.c₁A X L).property a.property)
   bundleObject X E r hE := @bundleObject k _ X E r hE
   injective_bundleFormula_bundleObject X E r hE := @injective_bundleFormulaA k _ F _ 𝔇 X E r hE hA3
   exists_bundleFormula_eq_pow_bundleObject X E r hE :=

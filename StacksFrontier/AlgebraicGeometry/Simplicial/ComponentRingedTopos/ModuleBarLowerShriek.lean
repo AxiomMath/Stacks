@@ -59,7 +59,7 @@ namespace CategoryTheory.SimplicialSiteSituation
 attribute [local implicit_reducible] SimplicialSite.totalPseudofunctor
   Functor.toPseudofunctor' pseudofunctorOfIsLocallyDiscrete totalCategory Quiver.Hom.toLoc
   CoGrothendieck.category CoGrothendieck.categoryStruct CoGrothendieck.ι Cat.str
-  Grothendieck.ι Grothendieck.instCategory uliftFunctor componentFunctor component
+  Grothendieck.ι Grothendieck.instCategory componentFunctor component
   simplexIndices totalSimplexDegree PresheafOfModules.presheaf
 
 section General
@@ -221,7 +221,7 @@ def isColimitModuleSumFormulaLegCofan (n m : SimplexCategory)
   have h₁ : IsColimit (Cofan.mk (S.componentModuleLowerShriek (S.totalRingSheaf P) n ⋙
       S.componentModuleRestriction (S.totalRingSheaf P) m) fun φ => Sigma.ι F φ ≫ e.inv) :=
     (coproductIsCoproduct F).ofIsoColimit (Cofan.ext e.symm fun φ => rfl)
-  have h₂ := (Cofan.isColimitMapCoconeEquiv ((evaluation _ _).obj X) F _).1
+  have h₂ := (Cofan.isColimitMapCoconeEquiv ((evaluation _ _).obj X) F _).toFun
     (isColimitOfPreserves ((evaluation _ _).obj X) h₁)
   refine h₂.ofIsoColimit (Cofan.ext (Iso.refl _) fun φ => ?_)
   change (Sigma.ι F φ ≫ e.inv).app X ≫ 𝟙 _ = (S.moduleSumFormulaLeg P φ).app X

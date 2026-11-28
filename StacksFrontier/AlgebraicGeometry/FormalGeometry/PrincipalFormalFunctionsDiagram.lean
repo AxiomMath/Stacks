@@ -270,7 +270,7 @@ theorem nonempty_iso_derivedSections_koszulTower_derivedCompletion
   refine ⟨⟨eFhat⟩, ?_, fun p ↦
     ⟨(DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).mapIso eFhat⟩⟩
   exact DerivedCompleteRecurrence.isDerivedComplete_of_iso eFhat.symm
-    (completion.obj ((derivedSectionsOver X ρ).obj E)).2
+    (completion.obj ((derivedSectionsOver X ρ).obj E)).property
 
 /-! ### The nine-term diagram -/
 
@@ -1050,7 +1050,6 @@ theorem exists_formalFunctionsDiagram_principalKoszulTower
     simp only [HH, T, EA, C, eK, completionIso, completed, P]
     simp only [β, Iso.trans_hom, Iso.symm_hom, Category.assoc]
     rw [CompletionSequences.firstDerivedLimitIso_π_assoc, Iso.inv_hom_id_assoc, reassoc_of% e7]
-    exact Category.assoc _ _ _
   · -- the bottom comparison
     simp only [β, Iso.trans_inv, Iso.symm_inv]
     rw [CompletionSequences.firstDerivedLimitIso_π_assoc, e8, ← Category.assoc,
@@ -1212,7 +1211,7 @@ theorem nonempty_iso_derivedSections_quotientTower_derivedCompletion
   refine ⟨⟨eFhat⟩, ?_, fun p ↦
     ⟨(DerivedCategory.homologyFunctor (ModuleCat.{u} A) p).mapIso eFhat⟩⟩
   exact DerivedCompleteRecurrence.isDerivedComplete_of_iso eFhat.symm
-    (completion.obj ((derivedSectionsOver X ρ).obj sglF)).2
+    (completion.obj ((derivedSectionsOver X ρ).obj sglF)).property
 
 
 /-- **Formal functions for a principal ideal along the quotient tower: the whole diagram of

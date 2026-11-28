@@ -117,7 +117,7 @@ theorem map_baseChange_baseChangeEquiv_tmul
     (f : M →ₗ[R] N) (a : A) (x : module (R := R) (M := M)) :
     map h' (f.baseChange A) (baseChangeEquiv (a ⊗ₜ[R] x)) =
       baseChangeEquiv (a ⊗ₜ[R] map h f x) :=
-  Subtype.ext (map_baseChange_exteriorAlgebraBaseChange_symm_tmul A f a x.1)
+  Subtype.ext (map_baseChange_exteriorAlgebraBaseChange_symm_tmul A f a x.val)
 
 end
 
@@ -130,7 +130,7 @@ theorem mapEquiv_symm_apply {R : Type*} [CommRing R] {N₁ N₂ : Type*}
     (mapEquiv e).symm y = mapEquiv e.symm y := by
   rw [LinearEquiv.symm_apply_eq]
   apply Subtype.ext
-  change y.1 = ExteriorAlgebra.map e.toLinearMap (ExteriorAlgebra.map e.symm.toLinearMap y.1)
+  change y.val = ExteriorAlgebra.map e.toLinearMap (ExteriorAlgebra.map e.symm.toLinearMap y.val)
   rw [← AlgHom.comp_apply, ExteriorAlgebra.map_comp_map, LinearEquiv.comp_coe,
     LinearEquiv.symm_trans_self, LinearEquiv.refl_toLinearMap, ExteriorAlgebra.map_id,
     AlgHom.id_apply]
@@ -209,14 +209,14 @@ theorem mapEquiv_cancelBaseChange_baseChangeEquiv_tmul (a : A) (a' : A')
     mapEquiv (TensorProduct.AlgebraTensorModule.cancelBaseChange R A A' A' M)
         (baseChangeEquiv (a' ⊗ₜ[A] baseChangeEquiv (a ⊗ₜ[R] y))) =
       baseChangeEquiv ((a • a') ⊗ₜ[R] y) :=
-  Subtype.ext (map_cancelBaseChange_exteriorAlgebraBaseChange_symm A A' M a a' y.1)
+  Subtype.ext (map_cancelBaseChange_exteriorAlgebraBaseChange_symm A A' M a a' y.val)
 
 /-- The base-change comparison of determinant lines along the identity of `R`, read through
 `R ⊗_R M ≃ M`. -/
 theorem mapEquiv_lid_baseChangeEquiv_tmul (r : R)
     (y : ProjectiveDeterminant.module (R := R) (M := M)) :
     mapEquiv (TensorProduct.lid R M) (baseChangeEquiv (r ⊗ₜ[R] y)) = r • y :=
-  Subtype.ext (map_lid_exteriorAlgebraBaseChange_symm M r y.1)
+  Subtype.ext (map_lid_exteriorAlgebraBaseChange_symm M r y.val)
 
 end TowerDeterminant
 
@@ -260,7 +260,7 @@ def kernelBaseChangeEquiv [Module.Projective R N] (f : M →ₗ[R] N)
     refine ⟨p.baseChange A z, Subtype.ext ?_⟩
     rw [LinearMap.codRestrict_apply, ← LinearMap.comp_apply, ← LinearMap.baseChange_comp, hp',
       LinearMap.baseChange_sub, LinearMap.baseChange_id, LinearMap.baseChange_comp,
-      LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply, z.2, map_zero, sub_zero]
+      LinearMap.sub_apply, LinearMap.id_apply, LinearMap.comp_apply, z.property, map_zero, sub_zero]
 
 /-- `TwoTermComplex.kernelBaseChangeEquiv` is the base change of the inclusion of the kernel. -/
 theorem coe_kernelBaseChangeEquiv [Module.Projective R N] (f : M →ₗ[R] N)
@@ -337,9 +337,9 @@ theorem isQuasiIso_iff_bijective_kernelDifferential (a : Hom K L)
         rw [map_sub, x.property, y.property, sub_self, map_zero]
       exact Subtype.ext (sub_eq_zero.mp (congrArg Subtype.val (hqa.1.1 hminus)))
     · intro z
-      have hzq : a.hZero (Submodule.Quotient.mk z.1) = a.hZero 0 := by
+      have hzq : a.hZero (Submodule.Quotient.mk z.val) = a.hZero 0 := by
         rw [map_zero]
-        change Submodule.Quotient.mk (a.zero z.1) = 0
+        change Submodule.Quotient.mk (a.zero z.val) = 0
         rw [z.property]
         rfl
       obtain ⟨x, hx⟩ := (Submodule.Quotient.mk_eq_zero _).mp (hqa.2.1 hzq)
@@ -367,7 +367,7 @@ theorem isQuasiIso_iff_bijective_kernelDifferential (a : Hom K L)
         rw [map_sub, x.property, y.property, sub_self, map_zero]
       exact Subtype.ext (sub_eq_zero.mp (congrArg Subtype.val (hd.1 h0)))
     · intro y
-      obtain ⟨x, hx⟩ := ha.1 y.1
+      obtain ⟨x, hx⟩ := ha.1 y.val
       have hKx : K x ∈ LinearMap.ker a.zero := by
         rw [LinearMap.mem_ker, ← LinearMap.comp_apply, a.comm, LinearMap.comp_apply, hx]
         exact y.property
@@ -402,8 +402,9 @@ theorem isQuasiIso_iff_bijective_kernelDifferential (a : Hom K L)
 theorem isQuasiIso_of_bijective (a : Hom K L) (hn : Function.Bijective a.neg)
     (hz : Function.Bijective a.zero) : a.IsQuasiIso := by
   rw [isQuasiIso_iff_bijective_kernelDifferential a (.of_bijective hn hz)]
-  exact ⟨fun x y _ => Subtype.ext (hn.1 (x.2.trans y.2.symm)),
-    fun z => ⟨0, Subtype.ext ((map_zero K).trans (hz.1 (z.2.trans (map_zero a.zero).symm)).symm)⟩⟩
+  exact ⟨fun x y _ => Subtype.ext (hn.1 (x.property.trans y.property.symm)),
+    fun z =>
+      ⟨0, Subtype.ext ((map_zero K).trans (hz.1 (z.property.trans (map_zero a.zero).symm)).symm)⟩⟩
 
 end Hom
 
@@ -579,7 +580,7 @@ theorem detEquiv_eq_arrowCongr_of_bijective (a : Hom K L) (hn : Function.Bijecti
   let en := LinearEquiv.ofBijective a.neg hn
   let ez := LinearEquiv.ofBijective a.zero hz
   have : Subsingleton (LinearMap.ker a.neg) :=
-    ⟨fun x y => Subtype.ext (hn.1 (x.2.trans y.2.symm))⟩
+    ⟨fun x y => Subtype.ext (hn.1 (x.property.trans y.property.symm))⟩
   refine (D.unique _ fun φ x y => ?_).symm
   set c := ExteriorAlgebra.algebraMapInv (x : ExteriorAlgebra R (LinearMap.ker a.neg))
   have hx : (x : ExteriorAlgebra R (LinearMap.ker a.neg)) = algebraMap R _ c :=
@@ -620,10 +621,10 @@ theorem detEquiv_id (K : K₁ →ₗ[R] K₀) (ha : (Hom.id K).IsDegreewiseSurje
   have hx : (mapEquiv (LinearEquiv.ofBijective _ hb₁)).symm x = x := by
     rw [LinearEquiv.symm_apply_eq]
     apply Subtype.ext
-    change x.1 = ExteriorAlgebra.map LinearMap.id x.1
+    change x.val = ExteriorAlgebra.map LinearMap.id x.val
     rw [ExteriorAlgebra.map_id, AlgHom.id_apply]
   rw [hx]
-  change ExteriorAlgebra.map LinearMap.id (φ x).1 = (φ x).1
+  change ExteriorAlgebra.map LinearMap.id (φ x).val = (φ x).val
   rw [ExteriorAlgebra.map_id, AlgHom.id_apply]
 
 end Hom
@@ -831,8 +832,6 @@ private theorem compatibility_baseChange (a : Hom K L) (ha : a.IsDegreewiseSurje
               (D.compatibility ψ x₀ y₀)).trans ?_
           exact (compatibility_baseChange_right A a ha c ψ a₁ b x₀ y₀).symm
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search for `Module` structures on base-changed kernels and determinant lines
 /-- **The equivalence of determinant lines of a degreewise-surjective quasi-isomorphism commutes
 with base change.** -/
 theorem detEquiv_baseChange (a : Hom K L) (ha : a.IsDegreewiseSurjective) (hqa : a.IsQuasiIso)

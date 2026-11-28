@@ -49,6 +49,9 @@ underlying morphisms of schemes. Each direction is then a pullback along a morph
 topoi, which is what carries finite presentation (Stacks 03DO).
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits

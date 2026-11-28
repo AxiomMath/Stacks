@@ -105,10 +105,6 @@ whose hypotheses are `UnivLE` and hold here.
 open CategoryTheory CategoryTheory.Limits Opposite CategoryTheory.Abelian
 open Stacks.Cohomology.DerivedLowerShriek
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 namespace AlgebraicGeometry.Stack
 
 universe u w
@@ -209,21 +205,21 @@ theorem subsiteLowerShriekModulesAcyclic
   set ι := P.ι with hι
   set Cov : ∀ U : P.FullSubcategory,
       Set { E : PreZeroHypercover.{u + 1} U // E.sieve₀ ∈ J U } :=
-    fun U => { E | (∀ (j : E.1.I₀) ⦃W : P.FullSubcategory⦄ (g : W ⟶ U),
-        HasPullback (E.1.f j) g) ∧
-      (∀ (j : E.1.I₀) ⦃W : P.FullSubcategory⦄ (g : W ⟶ U),
-        PreservesLimit (cospan (E.1.f j) g) ι) } with hCov
+    fun U => { E | (∀ (j : E.val.I₀) ⦃W : P.FullSubcategory⦄ (g : W ⟶ U),
+        HasPullback (E.val.f j) g) ∧
+      (∀ (j : E.val.I₀) ⦃W : P.FullSubcategory⦄ (g : W ⟶ U),
+        PreservesLimit (cospan (E.val.f j) g) ι) } with hCov
   have hProducts : ∀ {U : P.FullSubcategory}
       (E : { E : PreZeroHypercover.{u + 1} U // E.sieve₀ ∈ J U }),
-      E ∈ Cov U → ∀ (q : ℕ) (i : Fin (q + 1) → E.1.I₀),
-        HasProduct (fun b ↦ Over.mk (E.1.f (i b))) :=
-    fun E hE q i => Stacks.Sites.hasProduct_fibreProducts E.1 hE.1 q i
+      E ∈ Cov U → ∀ (q : ℕ) (i : Fin (q + 1) → E.val.I₀),
+        HasProduct (fun b ↦ Over.mk (E.val.f (i b))) :=
+    fun E hE q i => Stacks.Sites.hasProduct_fibreProducts E.val hE.1 q i
   have hImageProducts : ∀ {U : P.FullSubcategory}
       (E : { E : PreZeroHypercover.{u + 1} U // E.sieve₀ ∈ J U }),
-      E ∈ Cov U → ∀ (q : ℕ) (i : Fin (q + 1) → (E.1.map ι).I₀),
-        HasProduct (fun b ↦ Over.mk ((E.1.map ι).f (i b))) :=
+      E ∈ Cov U → ∀ (q : ℕ) (i : Fin (q + 1) → (E.val.map ι).I₀),
+        HasProduct (fun b ↦ Over.mk ((E.val.map ι).f (i b))) :=
     fun E _ q i =>
-      Stacks.Sites.hasProduct_fibreProducts (E.1.map ι) (fun _ _ _ => inferInstance) q i
+      Stacks.Sites.hasProduct_fibreProducts (E.val.map ι) (fun _ _ _ => inferInstance) q i
   exact FreeRingUniverse.lowerShriekModules_acyclic_of_cech.{u} J
     (associatedTopology B S hS p τ) ι (structureSheaf B S hS p hp τ hτ)
     Cov hProducts hImageProducts
@@ -233,8 +229,8 @@ theorem subsiteLowerShriekModulesAcyclic
     (fun E hE q i => by
       let := hProducts E hE
       let := hImageProducts E hE
-      let := Stacks.Sites.preservesLimit_fibreProducts_overPost ι E.1 hE.1 hE.2 q i
-      exact Stacks.CechSite.isIso_cechProductMapOfFunctor ι E.1 q i)
+      let := Stacks.Sites.preservesLimit_fibreProducts_overPost ι E.val hE.1 hE.2 q i
+      exact Stacks.CechSite.isIso_cechProductMapOfFunctor ι E.val q i)
     a L hLE hLP hLac
 
 section Derived

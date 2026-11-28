@@ -41,12 +41,13 @@ are supplied here; they hold because the small étale site is essentially small 
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 open Stacks.Sheaves.UniverseLift
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 universe u
 

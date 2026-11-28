@@ -120,8 +120,9 @@ theorem isIso_morphismRestrict_of_finite_preimage_singleton {X Y : Scheme.{u}} (
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   have hD : ∀ r : Γ(Y, ⊤), Y.basicOpen r ≤ V → IsIso (f ∣_ Y.basicOpen r) := by
     intro r hr
-    have hc : IsCompact (f ⁻¹ᵁ (⊤ : Y.Opens)).1 := by simpa using isCompact_univ
-    have hqs : IsQuasiSeparated (f ⁻¹ᵁ (⊤ : Y.Opens)).1 := by simpa using isQuasiSeparated_univ
+    have hc : IsCompact (f ⁻¹ᵁ (⊤ : Y.Opens)).carrier := by simpa using isCompact_univ
+    have hqs : IsQuasiSeparated (f ⁻¹ᵁ
+        (⊤ : Y.Opens)).carrier := by simpa using isQuasiSeparated_univ
     have : IsIso (f.app ⊤) := inferInstanceAs (IsIso f.appTop)
     have happ : IsIso (f.app (Y.basicOpen r)) :=
       Stacks.AlgebraicGeometry.isIso_app_basicOpen f (isAffineOpen_top Y) hc hqs r
@@ -130,7 +131,7 @@ theorem isIso_morphismRestrict_of_finite_preimage_singleton {X Y : Scheme.{u}} (
     have hfin : IsFinite (f ∣_ Y.basicOpen r) := by
       refine (isFinite_iff_isProper_and_forall_finite_preimage_singleton _).2
         ⟨inferInstance, fun u ↦ ?_⟩
-      refine ((hV u.1 (hr u.2)).preimage Subtype.val_injective.injOn).subset fun x hx ↦ ?_
+      refine ((hV u.val (hr u.property)).preimage Subtype.val_injective.injOn).subset fun x hx ↦ ?_
       simp only [Set.mem_preimage, Set.mem_singleton_iff] at hx ⊢
       exact (morphismRestrict_base_coe f _ x).symm.trans (congrArg Subtype.val hx)
     have : IsAffine (f ⁻¹ᵁ Y.basicOpen r) := isAffine_of_isAffineHom (f ∣_ Y.basicOpen r)
@@ -145,19 +146,19 @@ theorem isIso_morphismRestrict_of_finite_preimage_singleton {X Y : Scheme.{u}} (
       (arrowIsoSpecΓOfIsAffine (f ∣_ Y.basicOpen r))).2 ?_
     exact (inferInstance : IsIso (Spec.map (f ∣_ Y.basicOpen r).appTop))
   let I := {r : Γ(Y, ⊤) // Y.basicOpen r ≤ V}
-  let U : I → V.toScheme.Opens := fun r ↦ V.ι ⁻¹ᵁ Y.basicOpen r.1
+  let U : I → V.toScheme.Opens := fun r ↦ V.ι ⁻¹ᵁ Y.basicOpen r.val
   have hU : iSup U = ⊤ := by
     refine eq_top_iff.2 fun x _ ↦ ?_
     obtain ⟨r, hr, hxr⟩ := (isAffineOpen_top Y).exists_basicOpen_le (V := V) x trivial
     exact Opens.mem_iSup.2 ⟨⟨r, hr⟩, hxr⟩
   refine IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme) U hU
     fun i ↦ ?_
-  have hi : V.ι ''ᵁ U i = Y.basicOpen i.1 := by
+  have hi : V.ι ''ᵁ U i = Y.basicOpen i.val := by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
-    exact inf_eq_right.2 i.2
+    exact inf_eq_right.2 i.property
   refine ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
     (morphismRestrictRestrict f V (U i) ≪≫ morphismRestrictEq f hi)).2 ?_
-  exact hD i.1 i.2
+  exact hD i.val i.property
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] {W : Scheme.{u}} (f : W ⟶ Spec (.of A))
 

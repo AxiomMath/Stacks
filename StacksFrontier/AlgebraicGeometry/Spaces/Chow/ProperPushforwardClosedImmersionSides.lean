@@ -255,17 +255,17 @@ theorem properCyclePushforward_cycleGroupClosedPushforward_of_comp_eq (hpB : p �
   have hXdec := D.isDecentSpace_of_isGood sX hX
   have hYdec := D.isDecentSpace_of_isGood sY hY
   refine Subtype.ext (funext fun Z' => ?_)
-  change (∑ᶠ Z, cycleClosedPushforward D hX.1 hT.1 hXdec hi c.1 Z *
+  change (∑ᶠ Z, cycleClosedPushforward D hX.1 hT.1 hXdec hi c.val Z *
       properCycleMult D sX hX sY hY p Z Z') =
     cycleClosedPushforward D hY.1 hT'.1 hYdec hi' (properCyclePushforward D sT hT sT' hT' hgB hg k
-      c).1 Z'
-  have hsupp : (Function.support fun Z => cycleClosedPushforward D hX.1 hT.1 hXdec hi c.1 Z *
+      c).val Z'
+  have hsupp : (Function.support fun Z => cycleClosedPushforward D hX.1 hT.1 hXdec hi c.val Z *
       properCycleMult D sX hX sY hY p Z Z') ⊆
       Set.range (IntegralClosedSubspace.pushforward D.site D.base D.base_mem hX.1 hT.1 hXdec hi) :=
     fun Z hZ => by
       by_contra hne
       refine hZ ?_
-      change cycleClosedPushforward D hX.1 hT.1 hXdec hi c.1 Z * _ = 0
+      change cycleClosedPushforward D hX.1 hT.1 hXdec hi c.val Z * _ = 0
       rw [cycleClosedPushforward_apply_of_forall_ne D hX.1 hT.1 hXdec hi _ Z
         fun V hV => hne ⟨V, hV⟩, zero_mul]
   rw [← finsum_mem_univ, ← finsum_mem_inter_support_eq _ (Set.range

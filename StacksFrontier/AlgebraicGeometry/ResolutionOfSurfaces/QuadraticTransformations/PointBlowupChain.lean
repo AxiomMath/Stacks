@@ -202,7 +202,7 @@ public theorem exists_pointBlowupChain_isEffectiveCartierDivisor
     rw [Scheme.IdealSheafData.comap_id]
     exact Stacks.Divisors.isEffectiveCartierDivisor_top
   · obtain ⟨x, hx⟩ : ((I.support : Set X)).Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
+      rw [← Set.ne_empty_iff_nonempty]
       intro hemp
       exact hItop ((Scheme.IdealSheafData.support_eq_bot_iff (I := I)).mp
         (TopologicalSpace.Closeds.coe_eq_empty.mp hemp))

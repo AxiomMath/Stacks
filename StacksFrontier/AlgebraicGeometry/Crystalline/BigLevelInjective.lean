@@ -42,6 +42,16 @@ module structure is faithful and preserves monomorphisms.
   acyclic for `Γ(CRIS(X/S_e), -)`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -67,13 +77,6 @@ general lower shriek of modules. -/
 abbrev levelStructureMap : S.levelChangeBaseRing he ⟶ S.levelChangeBaseRing he :=
   Stacks.SheafOfModules.structureMap (topology (S.levelSituation he)) (topology S)
     (S.levelChangeBase he) (crystallineStructureSheaf S)
-
-/-- The modules over `u_e^{-1}𝒪_{X/S}` are the modules over `𝒪_{X/S_e}`, which form an abelian
-category; registered locally so that instance search does not try the general instance at an
-undetermined universe. -/
-local instance instAbelianLevelRingModules :
-    Abelian (SheafOfModules.{u + 1} (S.levelChangeBaseRing he)) :=
-  instAbelianBigModuleSheaf (S.levelSituation he)
 
 /-- **The comparison of [Stacks, Tag 0798] is an isomorphism for `u_e`**: the slice functors of
 `u_e` are equivalences and the structure morphism of rings is the identity. -/

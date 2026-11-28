@@ -155,11 +155,11 @@ public lemma extension_preserves_discrete_coproducts
       change @Eq ((∐ fun x : S => E.functor.obj (K.obj x.val)) ⟶
           E.functor.obj (∐ fun x : T => K.obj x.val))
         ((Sigma.desc fun y : S => Sigma.ι (fun x : T => E.functor.obj (K.obj x.val))
-            ⟨y.1, h.down.down y.2⟩) ≫
+            ⟨y.val, h.down.down y.property⟩) ≫
           sigmaComparison E.functor (fun x : T => K.obj x.val))
         (sigmaComparison E.functor (fun x : S => K.obj x.val) ≫
           E.functor.map (Sigma.desc fun y : S => Sigma.ι (fun x : T => K.obj x.val)
-            ⟨y.1, h.down.down y.2⟩))
+            ⟨y.val, h.down.down y.property⟩))
       ext j
       rw [Sigma.ι_comp_desc_assoc, ι_comp_sigmaComparison, ι_comp_sigmaComparison_assoc,
         ← E.functor.map_comp, Sigma.ι_comp_desc])).symm
@@ -168,7 +168,7 @@ public lemma extension_preserves_discrete_coproducts
       PreservesFilteredColimitsOfSize.preserves_filtered_colimits (Finset (Discrete J))
     let cE := E.functor.mapCocone csrc
     let cD : Cocone D' := (Cocone.precompose α.inv).obj cE
-    have hcD : IsColimit cD := (IsColimit.precomposeHomEquiv α.symm cE).2
+    have hcD : IsColimit cD := (IsColimit.precomposeHomEquiv α.symm cE).invFun
       (isColimitOfPreserves E.functor
         (CoproductsFromFiniteFiltered.isColimitFiniteSubproductsCocone f))
     have : HasColimit D' := ⟨⟨cD, hcD⟩⟩

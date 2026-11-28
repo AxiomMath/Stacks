@@ -159,7 +159,7 @@ of the comparison, and `AlgebraicGeometry.Space.eq_pullbackCongr_comp_pullbackId
 theorem pointComparison_app_eq_of_eq_id {X : AlgebraicSpaces B S hS}
     (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf B S hS X))
     (hA : ∀ n, (A.piece n).IsQuasicoherentOnSite)
-    {T : BigFppfOver B S hS} (τ : T ⟶ T) (hτ : τ = 𝟙 T) (f : yoneda.obj T ⟶ X.1)
+    {T : BigFppfOver B S hS} (τ : T ⟶ T) (hτ : τ = 𝟙 T) (f : yoneda.obj T ⟶ X.obj)
     (hf : yoneda.map τ ≫ f = f) (n : ℤ) :
     (pointComparison A τ f f hf).app n =
       (Scheme.Modules.pullbackCongr ((congrArg (BigFppfOver.toScheme B S hS).map hτ).trans
@@ -299,7 +299,8 @@ theorem comp_comp_eq_of_split_of_comp_of_unit {C : Type*} [Category C]
 /-- Two transports along equalities of morphisms compose to the transport along the composite
 equality. -/
 theorem pullbackTransport_comp_pullbackTransport_eq {T X : AlgebraicSpaces B S hS}
-    (M : Modules.{u, u} B S hS X.1 X.2) {f g k : T ⟶ X} (h₁ : f = g) (h₂ : g = k) (h₃ : f = k) :
+    (M : Modules.{u, u} B S hS X.obj X.property) {f g k : T ⟶ X} (h₁ : f = g) (h₂ : g =
+        k) (h₃ : f = k) :
     pullbackTransport M h₁ ≫ pullbackTransport M h₂ = pullbackTransport M h₃ := by
   subst h₁ h₂
   rfl
@@ -371,7 +372,7 @@ variable (s : RelativeProjSituation.{u, m})
       (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
-  (W : BigFppfOver s.shrink.site s.shrink.base s.shrink.containsBase) (x : yoneda.obj W ⟶ X.1)
+  (W : BigFppfOver s.shrink.site s.shrink.base s.shrink.containsBase) (x : yoneda.obj W ⟶ X.obj)
   (d : ℕ)
 
 /-- **`ψ_d` of the restriction `x^*ψ` of `ψ` to a scheme point `x : W ⟶ X`, read back**: the
@@ -417,7 +418,7 @@ variable (s : RelativeProjSituation.{u, m})
       (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O.obj
       (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos s.shrink.site s.shrink.base s.shrink.containsBase X).O).property L))
-  {W : BigFppfOver s.site s.base s.containsBase} (x : yoneda.obj W ⟶ X.1)
+  {W : BigFppfOver s.site s.base s.containsBase} (x : yoneda.obj W ⟶ X.obj)
   (hx : (ofUnitalHom s f L ψ).locusOpen W x = ⊤) (d : ℕ)
 
 /-- The restriction of `ψ` to a scheme point in the restriction datum

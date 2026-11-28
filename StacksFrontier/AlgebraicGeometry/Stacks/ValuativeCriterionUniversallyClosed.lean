@@ -230,7 +230,7 @@ private theorem exists_isClosedImmersion_toScheme_map_range_eq {V : BigFppfOver 
     Scheme.IdealSheafData.vanishingIdeal ⟨TV, hTV⟩
   have hZ : B.Contains I.subscheme :=
     Scheme.size_lt_of_isClosedImmersion I.subschemeι V.left.property
-  exact ⟨Over.mk (⟨I.subschemeι ≫ V.hom.1⟩ : B.obj hZ ⟶ B.obj hS),
+  exact ⟨Over.mk (⟨I.subschemeι ≫ V.hom.hom⟩ : B.obj hZ ⟶ B.obj hS),
     Over.homMk (⟨I.subschemeι⟩ : B.obj hZ ⟶ V.left),
     by exact inferInstanceAs (AlgebraicGeometry.IsClosedImmersion I.subschemeι),
     Scheme.IdealSheafData.range_subschemeι_vanishingIdeal (X :=

@@ -249,7 +249,7 @@ theorem cechTermOneEquiv_quotCechSection (n : ℕ)
     (y : Γ(Stacks.Algebraization.idealPowerQuotient (AlgebraicGeometry.zeroScheme X L s) (n + 1)
       (natTensorPow L m), ⊤)) (j : Fin r) :
     Stacks.LocalCohomology.cechTermOneEquiv (famRing L fam) _
-        (quotCechSection L hL fam s haff m n y).1 j = quotCechCoords L hL fam s haff m n y j := by
+        (quotCechSection L hL fam s haff m n y).val j = quotCechCoords L hL fam s haff m n y j := by
   change Stacks.LocalCohomology.cechTermOneEquiv _ _
       ((Stacks.LocalCohomology.cechTermOneEquiv _ _).symm _) j = _
   rw [LinearEquiv.apply_symm_apply]
@@ -264,7 +264,8 @@ theorem quotCechSection_mem_kerDegree (n : ℕ)
         (integerGrading (S := sectionRing L) (grading L)) (sectionDegreeOne L s) (n + 1))
       (m : ℤ) := by
   refine (mem_gradedCechTerm_one_iff _ _ _ _ _ _).2 fun j => ?_
-  change Stacks.LocalCohomology.cechTermOneEquiv _ _ (quotCechSection L hL fam s haff m n y).1 j ∈ _
+  change Stacks.LocalCohomology.cechTermOneEquiv _ _ (quotCechSection L hL fam s haff m n
+      y).val j ∈ _
   rw [cechTermOneEquiv_quotCechSection]
   exact cechModMap_mem_gradedPiece (𝒜 := grading L) (fam := famRing L fam)
     (hc := fun i => Stacks.ExternalGrading.of_mem_summand 1 (fam i))
@@ -324,7 +325,7 @@ theorem quotCechSection_injective (hcov : ⨆ j, nvOpen L (fam j) = ⊤) (n : �
   refine TopCat.Sheaf.eq_of_locally_eq' (F := ⟨_, (Stacks.Algebraization.idealPowerQuotient
     (AlgebraicGeometry.zeroScheme X L s) (n + 1) (natTensorPow L m)).isSheaf⟩)
     (fun j => nvOpen L (fam j)) ⊤ (fun j => homOfLE le_top) hcov.ge y y' fun j => ?_
-  have hj := congrArg (fun x => Stacks.LocalCohomology.cechTermOneEquiv (famRing L fam) _ x.1 j) h
+  have hj := congrArg (fun x => Stacks.LocalCohomology.cechTermOneEquiv (famRing L fam) _ x.val j) h
   simp only [cechTermOneEquiv_quotCechSection] at hj
   set σ := (exists_quotPi_app_eq L fam s haff m n y j).choose
   set σ' := (exists_quotPi_app_eq L fam s haff m n y' j).choose

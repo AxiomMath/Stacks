@@ -73,8 +73,8 @@ theorem isH1RegularSequenceOn_iff_isH1Regular (hU : IsAffineOpen U) :
     have hmz : (hU.primeIdealOf z).asIdeal = m := congrArg PrimeSpectrum.asIdeal hz
     have ha' : ∑ i, a i * resFamily X.toRingedSpace (le_refl U) f i = 0 := by
       rwa [resFamily_self]
-    obtain ⟨W, hWU, hzW, hmem⟩ := h U (le_refl U) a ha' z.1 z.2
-    obtain ⟨g, hgW, hzg⟩ := hU.exists_basicOpen_le (⟨z.1, hzW⟩ : W) z.2
+    obtain ⟨W, hWU, hzW, hmem⟩ := h U (le_refl U) a ha' z.val z.property
+    obtain ⟨g, hgW, hzg⟩ := hU.exists_basicOpen_le (⟨z.val, hzW⟩ : W) z.property
     have := hU.isLocalization_basicOpen g
     have hmem₂ : resFamily X.toRingedSpace hgW (resFamily X.toRingedSpace hWU a)
         ∈ Koszul.relSpan
@@ -121,8 +121,8 @@ theorem isH1RegularIdealSheaf_iff_affine (X : Scheme.{u})
     (J : (structureSheafModule X.toRingedSpace).Submodule) :
     IsH1RegularIdealSheaf X.toRingedSpace J ↔
       ∀ x : X, x ∈ idealQuotientSupport X.toRingedSpace J →
-        ∃ (U : X.affineOpens) (_hx : x ∈ (U : Set X)) (r : ℕ) (f : Fin r → Γ(X, U.1)),
-          IsGeneratedByOn X.toRingedSpace J U.1 f ∧ Koszul.IsH1Regular f := by
+        ∃ (U : X.affineOpens) (_hx : x ∈ (U : Set X)) (r : ℕ) (f : Fin r → Γ(X, U.val)),
+          IsGeneratedByOn X.toRingedSpace J U.val f ∧ Koszul.IsH1Regular f := by
   constructor
   · intro h x hx
     obtain ⟨U₀, hxU₀, r, f, hreg, hgen⟩ := h x hx
@@ -133,7 +133,8 @@ theorem isH1RegularIdealSheaf_iff_affine (X : Scheme.{u})
         (isH1RegularSequenceOn_of_le X.toRingedSpace U₀ f V hVU₀ hreg)⟩
   · intro h x hx
     obtain ⟨U, hxU, r, f, hgen, hreg⟩ := h x hx
-    exact ⟨U.1, hxU, r, f, (isH1RegularSequenceOn_iff_isH1Regular X U.1 f U.2).mpr hreg, hgen⟩
+    exact ⟨U.val, hxU, r, f,
+        (isH1RegularSequenceOn_iff_isH1Regular X U.val f U.property).mpr hreg, hgen⟩
 
 end Stacks.AlgebraicGeometry.H1RegularIdealSheaf
 

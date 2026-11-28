@@ -134,6 +134,8 @@ was built to avoid.
   of étale scheme charts.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleModules_hasBinaryBiproducts
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -300,7 +302,7 @@ Stacks 03G2 (4) at `C`, carried by the direct image along the structure map of t
 identification of the two small étale sites and then by restriction to the small Zariski site
 of `U`. -/
 theorem isIso_representedSquareComparison_chart
-    (C : Modules.{u, u} B S hS (schemeSpace U').1 (schemeSpace U').2) :
+    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
     IsIso ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
       ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U)).map
@@ -316,7 +318,7 @@ theorem isIso_representedSquareComparison_chart
 iterated direct images round the square at `C`, carried by restriction to the small Zariski site
 of `U`. -/
 theorem isIso_representedSquareComparison_middle
-    (C : Modules.{u, u} B S hS (schemeSpace U').1 (schemeSpace U').2) :
+    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
     IsIso ((_root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)
         ((BigFppfOver.toScheme B S hS).obj U) U.left.property).map
       ((representedSquareMiddleNat B S hS k hk).app C)) :=
@@ -330,7 +332,7 @@ theorem isIso_representedSquareComparison_middle
 `AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso`, the comparison of the two composite
 restrictions, which is an isomorphism of functors. -/
 theorem isIso_representedSquareComparison_baseChange
-    (C : Modules.{u, u} B S hS (schemeSpace U').1 (schemeSpace U').2) :
+    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
     IsIso ((_root_.AlgebraicGeometry.SmallEtale.restrictModuleBaseChangeIso
         (associatedBigEtaleSite B) k.left).hom.app
       ((SheafOfModules.pushforward.{u} (representedStructureMapInverse B S hS U')).obj C)) :=
@@ -346,7 +348,7 @@ attribute [local irreducible] representedSmallEtaleEquivalence smallBaseChange
 /-- **The comparison `Φ` of Stacks 05ZC and Stacks 05ZD is an isomorphism.**  All three of its
 factors are, and this is what the derivation square of the two tags needs of it. -/
 theorem isIso_representedSquareComparison
-    (C : Modules.{u, u} B S hS (schemeSpace U').1 (schemeSpace U').2) :
+    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
     IsIso (representedSquareComparison B S hS k hk C) :=
   IsIso.comp_isIso' (isIso_representedSquareComparison_chart B S hS k hk C)
     (IsIso.comp_isIso' (isIso_representedSquareComparison_middle B S hS k hk C)
@@ -359,7 +361,7 @@ end Composition
 `AlgebraicGeometry.Space.isIso_representedSquareComparison`, through
 `SheafOfModules.isIso_val`. -/
 theorem bijective_postcomp_representedSquareComparison {V : BigFppfOver B S hS} (r : U ⟶ V)
-    (C : Modules.{u, u} B S hS (schemeSpace U').1 (schemeSpace U').2) :
+    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
     Function.Bijective (fun D : PresheafOfModulesOfCommRing.Derivation'
         ((_root_.AlgebraicGeometry.SmallEtale.restrictModule
             (associatedBigEtaleSite B) ((BigFppfOver.toScheme B S hS).obj U)
@@ -383,7 +385,7 @@ the universal property of `Ω_{yU'/yV'}` — Stacks 04CT,
 `yoneda.obj U'` with the morphisms out of `Ω_{U'/V'}`. -/
 theorem bijective_schemeZariskiHomEquiv_universalDerivation_postcomp
     {V' : BigFppfOver B S hS} (r' : U' ⟶ V')
-    (C : Modules.{u, u} B S hS (schemeSpace U').1 (schemeSpace U').2) :
+    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
     Function.Bijective (⇑(schemeZariskiHomEquiv B S hS r' C) ∘
       fun g : sheafOfDifferentials B S hS (schemeSpaceMap r') ⟶ C ↦
         (universalDerivation B S hS (schemeSpaceMap r')).postcomp g.val) :=
@@ -410,7 +412,7 @@ theorem bijective_restrictDerivation_schemeSquare {V V' : BigFppfOver B S hS} (r
     (hcart : IsPullback ((BigFppfOver.toScheme B S hS).map k)
       ((BigFppfOver.toScheme B S hS).map r') ((BigFppfOver.toScheme B S hS).map r)
       ((BigFppfOver.toScheme B S hS).map l))
-    (C : Modules.{u, u} B S hS (schemeSpace U').1 (schemeSpace U').2) :
+    (C : Modules.{u, u} B S hS (schemeSpace U').obj (schemeSpace U').property) :
     Function.Bijective (restrictDerivation B S hS (schemeSpaceMap k) (schemeSpaceMap r)
       (schemeSpaceMap r') (schemeSpaceMap l) hkr C) := by
   have hcart' : IsPullback

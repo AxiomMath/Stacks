@@ -152,12 +152,12 @@ theorem preimage_range_quasiFiniteLocus_comp_toNormalization {X Y : Scheme.{u}} 
     constructor
     · rintro ⟨x, rfl⟩
       rw [Scheme.Hom.comp_apply]
-      exact (Set.ext_iff.1 hpre (f.quasiFiniteLocus.ι x)).2 x.2
+      exact (Set.ext_iff.1 hpre (f.quasiFiniteLocus.ι x)).2 x.property
     · intro hy
       obtain ⟨z, hz⟩ := hsurj ⟨y, hy⟩
       have hzmem : ((f.toNormalization ⁻¹ᵁ U).ι z : X) ∈ (f.quasiFiniteLocus : Set X) := by
         rw [← hpre]
-        exact z.2
+        exact z.property
       have h2 : U.ι ((f.toNormalization ∣_ U) z) =
           f.toNormalization ((f.toNormalization ⁻¹ᵁ U).ι z) := by
         rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, morphismRestrict_ι]
@@ -213,8 +213,6 @@ attribute [local instance] pointTopology
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site needs a deep search
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 private instance hasPullbacks_presheaf_normalizationQuasiFiniteLocus :

@@ -78,7 +78,7 @@ public theorem preimage_basicOpen_morphismOfGeneratingSections (v : V) :
       nonvanishingOpen X L (ψ v) := by
   refine ((classifies_classifyingPair k V L ψ hψ).1 (degreeOneElement k V v)).trans ?_
   change nonvanishingOpen X (natTensorPow L 1)
-      ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V v).2 1) = _
+      ((veroneseOfLinearMap k V L ψ).pow (degreeOneElement k V v).property 1) = _
   rw [pow_degreeOneElement, nonvanishingOpen_twistOneSection]
 
 /-- **Which degree-one forms vanish at the image of a point:** those whose section vanishes

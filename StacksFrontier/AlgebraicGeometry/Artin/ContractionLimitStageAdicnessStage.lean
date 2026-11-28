@@ -301,8 +301,8 @@ theorem pow_le_map_of_forall_mem_sup {Bt : Type u} [CommRing Bt] {k k₁ : Over 
     exact hf₁ g hg
   have := AdicCompletion.isAdicComplete_self (stageIdeal I₀ k₁)
     (stageIdeal I₀ k₁).fg_of_isNoetherianRing
-  exact Submodule.le_of_le_smul_of_le_jacobson_bot
-    (((stageIdeal I₀ k₁).fg_of_isNoetherianRing.map _).pow) (IsAdicComplete.le_jacobson_bot _) hle
+  exact Submodule.le_of_le_smul_of_le_jacobson
+    (((stageIdeal I₀ k₁).fg_of_isNoetherianRing.map _).pow) (IsAdicComplete.le_jacobson _) hle
 
 include hκ in
 /-- **Adicness descends to a stage**: if `I^N A^∧ ⊆ J A^∧` for the image `φ` in `A^∧` of

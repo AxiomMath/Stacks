@@ -206,8 +206,8 @@ theorem isIso_baseChangeNatTrans_of_affineBases (w : g' ≫ f = f' ≫ g) (M : X
   refine isIso_baseChangeNatTrans_of_isOpenCover_le w M
     (I := { p : S.Opens × S'.Opens //
       IsAffineOpen p.1 ∧ IsAffineOpen p.2 ∧ p.2 ≤ g ⁻¹ᵁ p.1 })
-    (fun p => p.1.1) (fun p => p.1.2) (fun p => p.2.2.2) ?_
-    (fun p => hloc _ _ p.2.2.2 p.2.1 p.2.2.1)
+    (fun p => p.val.1) (fun p => p.val.2) (fun p => p.property.2.2) ?_
+    (fun p => hloc _ _ p.property.2.2 p.property.1 p.property.2.1)
   refine le_antisymm le_top fun x _ => ?_
   obtain ⟨U, hU, hxU, -⟩ :=
     AlgebraicGeometry.exists_isAffineOpen_mem_and_subset (X := S) (x := g.base x)

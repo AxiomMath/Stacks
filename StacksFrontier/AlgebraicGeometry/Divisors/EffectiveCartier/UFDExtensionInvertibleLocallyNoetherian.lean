@@ -113,7 +113,7 @@ theorem isInvertible_restrict_iSup (M : X.Modules) {ι : Type*} (V : ι → X.Op
     (fun i => (⨆ i, V i : X.Opens).ι ⁻¹ᵁ V i) ?_ ?_
   · refine eq_top_iff.mpr fun y _ => ?_
     rw [TopologicalSpace.Opens.mem_iSup]
-    obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp y.2
+    obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp y.property
     exact ⟨i, hi⟩
   · intro i
     exact Stacks.UFDExtensionGlobal.isInvertible_restrict_of_range_eq
@@ -199,12 +199,13 @@ def base (U : X.Opens) (N : X.Modules)
 def opens (p : Sys X U N) : Set X.Opens := {V | ∃ c ∈ p.charts, c.opn = V}
 
 /-- The chart carried by an open of `p.opens`. -/
-noncomputable def chartOf (p : Sys X U N) (V : p.opens) : Chart X := V.2.choose
+noncomputable def chartOf (p : Sys X U N) (V : p.opens) : Chart X := V.property.choose
 
-theorem chartOf_mem (p : Sys X U N) (V : p.opens) : p.chartOf V ∈ p.charts := V.2.choose_spec.1
+theorem chartOf_mem (p : Sys X U
+    N) (V : p.opens) : p.chartOf V ∈ p.charts := V.property.choose_spec.1
 
 theorem chartOf_opn (p : Sys X U N) (V : p.opens) : (p.chartOf V).opn = (V : X.Opens) :=
-  V.2.choose_spec.2
+  V.property.choose_spec.2
 
 /-- A chart is the chart chosen for its own open. -/
 theorem chartOf_eq (p : Sys X U N) {c : Chart X} (hc : c ∈ p.charts) :

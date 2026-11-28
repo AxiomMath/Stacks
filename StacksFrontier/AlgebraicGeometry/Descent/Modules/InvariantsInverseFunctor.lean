@@ -251,11 +251,11 @@ def invariantsCounitNatIso (h : Algebra.UniversallyInjective R A) :
       | tmul a m =>
         have hL : invariantsTensorEquiv R A h E
               (LinearMap.baseChange A (pushforwardMap R A g) (a ⊗ₜ[R] m)) =
-            a • ((pushforwardMap R A g m).1 : E.module) := by
+            a • ((pushforwardMap R A g m).val : E.module) := by
           rw [LinearMap.baseChange_tmul]
           exact invariantsTensorEquiv_tmul R A h E a _
         have hR : g.hom.hom (invariantsTensorEquiv R A h D (a ⊗ₜ[R] m)) =
-            a • g.hom.hom (m.1 : D.module) := by
+            a • g.hom.hom (m.val : D.module) := by
           rw [invariantsTensorEquiv_tmul R A h D a m]
           exact map_smul g.hom.hom a _
         rw [hL, hR]

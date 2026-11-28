@@ -138,7 +138,7 @@ theorem picPullbackSurjective_of_isReduced (i : Z ⟶ X) [IsClosedImmersion i] [
     [NoetherianSpace X] (hdim : topologicalKrullDim X ≤ 1) : LiftsInvertibleModules i := by
   intro L hL
   have hinv : ∀ b, AlgebraicGeometry.SheafOfModules.IsInvertible (coverScheme i b).presheaf
-      (coverScheme i b).ringCatSheaf.2 (coverModule i L b) := by
+      (coverScheme i b).ringCatSheaf.property (coverModule i L b) := by
     intro b
     cases b with
     | true => exact hL

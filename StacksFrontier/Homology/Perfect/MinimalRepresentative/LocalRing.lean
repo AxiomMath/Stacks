@@ -400,7 +400,6 @@ private theorem isUnit_one_add_of_mem_maximalIdeal {R : Type u} [CommRing R] [Is
     simpa using (IsLocalRing.maximalIdeal R).sub_mem h hx
   exact (IsLocalRing.maximalIdeal.isMaximal R).ne_top ((Ideal.eq_top_iff_one _).2 hone)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Extension of scalars does not change the rank of a free module. -/
 private theorem finrank_extendScalars {R A : Type u} [CommRing R] [CommRing A]
     [Nontrivial R] [Nontrivial A] (f : R →+* A) (M : ModuleCat.{max v u} R) [Module.Free R M] :
@@ -431,7 +430,6 @@ private theorem isIso_homotopyEquiv_hom_f_of_zero_differentials {k : Type u} [Fi
   exact (ConcreteCategory.isIso_iff_bijective _).mpr
     ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hrank).mpr hs, hs⟩
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The general form of [stacks 0BCC], for an arbitrary total derived extension-of-scalars datum
 `D` along the residue map of a local ring: let `K` be a pseudo-coherent object of the derived
 category of a commutative local ring `R` with residue field `κ`. The cohomology of `D.functor.obj

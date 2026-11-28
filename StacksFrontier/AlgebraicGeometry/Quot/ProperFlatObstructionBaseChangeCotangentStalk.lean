@@ -67,27 +67,27 @@ section Etale
 
 variable (B S hS) in
 /-- The stalk at `w̄` of `l⁻¹𝒪_X` is the étale local ring `𝒪_{X, l(w̄)}` (Stacks 04K2). -/
-def etaleInverseImageStalkEquiv (l : W ⟶ X) (w : GeometricPoint B S hS W.1) :
-    ((etaleSitePoint B S hS W.1 w W.2).presheafFiber (A := CommRingCat.{u})).obj
+def etaleInverseImageStalkEquiv (l : W ⟶ X) (w : GeometricPoint B S hS W.obj) :
+    ((etaleSitePoint B S hS W.obj w W.property).presheafFiber (A := CommRingCat.{u})).obj
         ((smallEtaleInverseImageRing B S hS l).obj (smallEtaleRingedTopos B S hS X).O).obj ≃+*
-      etaleLocalRing B S hS X.1 (geometricPointMap l.hom w) :=
+      etaleLocalRing B S hS X.obj (geometricPointMap l.hom w) :=
   (((smallEtaleInverseImageFiberRingIso B S hS l w).app
       (smallEtaleRingedTopos B S hS X).O).symm.commRingCatIsoToRingEquiv).trans
     (pointStalkRingEquiv B S hS X (geometricPointMap l.hom w))
 
 /-- **The stalk of the structure map `l⁻¹𝒪_X ⟶ 𝒪_W` is the homomorphism of étale local rings of
 Stacks 04NG.** -/
-theorem fSharpInverseImage_etaleStalk_apply (l : W ⟶ X) (w : GeometricPoint B S hS W.1)
-    (x : ((etaleSitePoint B S hS W.1 w W.2).presheafFiber (A := CommRingCat.{u})).obj
+theorem fSharpInverseImage_etaleStalk_apply (l : W ⟶ X) (w : GeometricPoint B S hS W.obj)
+    (x : ((etaleSitePoint B S hS W.obj w W.property).presheafFiber (A := CommRingCat.{u})).obj
         ((smallEtaleInverseImageRing B S hS l).obj (smallEtaleRingedTopos B S hS X).O).obj) :
     pointStalkRingEquiv B S hS W w
-        (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map
+        (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map
           (smallEtaleRingedToposHom B S hS l).fSharpInverseImage x) =
-      etaleLocalRingMap W.2 l.hom w (etaleInverseImageStalkEquiv B S hS l w x) :=
+      etaleLocalRingMap W.property l.hom w (etaleInverseImageStalkEquiv B S hS l w x) :=
   (congrArg (pointStalkRingEquiv B S hS W w)
     (ConcreteCategory.congr_hom (Iso.inv_hom_id_app_assoc
       (smallEtaleInverseImageFiberRingIso B S hS l w) (smallEtaleRingedTopos B S hS X).O
-      (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map
+      (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map
         (smallEtaleRingedToposHom B S hS l).fSharpInverseImage)) x).symm).trans
     (pointStalkRingEquiv_stalkStructureMap_apply l w _)
 
@@ -95,24 +95,24 @@ theorem fSharpInverseImage_etaleStalk_apply (l : W ⟶ X) (w : GeometricPoint B 
 étale local rings of Stacks 04NG of `l` at `k(w̄)`**, the source read through the comparison
 `k⁻¹l⁻¹ ≅ (k ≫ l)⁻¹`. -/
 theorem inverseImage_fSharpInverseImage_etaleStalk_apply (k : W ⟶ Y) (l : Y ⟶ Z)
-    (w : GeometricPoint B S hS W.1)
-    (x : ((etaleSitePoint B S hS W.1 w W.2).presheafFiber (A := CommRingCat.{u})).obj
+    (w : GeometricPoint B S hS W.obj)
+    (x : ((etaleSitePoint B S hS W.obj w W.property).presheafFiber (A := CommRingCat.{u})).obj
         ((smallEtaleInverseImageRing B S hS k).obj
           ((smallEtaleInverseImageRing B S hS l).obj (smallEtaleRingedTopos B S hS Z).O)).obj) :
     etaleInverseImageStalkEquiv B S hS k w
-        (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map
+        (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map
           ((smallEtaleInverseImageRing B S hS k).map
             (smallEtaleRingedToposHom B S hS l).fSharpInverseImage) x) =
-      etaleLocalRingMap Y.2 l.hom (geometricPointMap k.hom w)
+      etaleLocalRingMap Y.property l.hom (geometricPointMap k.hom w)
         (etaleInverseImageStalkEquiv B S hS (k ≫ l) w
-          (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map
+          (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map
             ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS k l).hom.app
               (smallEtaleRingedTopos B S hS Z).O) x)) := by
   have E1 := fun y => ConcreteCategory.congr_hom
     ((smallEtaleInverseImageFiberRingIso B S hS (k ≫ l) w).inv_hom_id_app
       (smallEtaleRingedTopos B S hS Z).O) y
   have E2 := fun y => (ConcreteCategory.congr_hom
-    (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map_comp
+    (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map_comp
       ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS k l).hom.app
         (smallEtaleRingedTopos B S hS Z).O)
       ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS k l).inv.app
@@ -120,19 +120,19 @@ theorem inverseImage_fSharpInverseImage_etaleStalk_apply (k : W ⟶ Y) (l : Y �
         (smallEtaleInverseImageRing B S hS k).map
           (smallEtaleRingedToposHom B S hS l).fSharpInverseImage)).symm y).trans
     (ConcreteCategory.congr_hom
-      (congrArg ((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map
+      (congrArg ((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map
         (Iso.hom_inv_id_app_assoc (smallEtaleRingedToposHom_compInverseImageRingIso B S hS k l)
           (smallEtaleRingedTopos B S hS Z).O _)) y)
   have E3 := fun y => (ConcreteCategory.congr_hom (fiberRingIso_comp_sheafFiber_map k l w) y).symm
   refine (congrArg (fun y => pointStalkRingEquiv B S hS Y (geometricPointMap k.hom w)
     ((smallEtaleInverseImageFiberRingIso B S hS k w).inv.app (smallEtaleRingedTopos B S hS Y).O y))
-    ((E2 x).symm.trans (congrArg (fun y => ((etaleSitePoint B S hS W.1 w W.2).sheafFiber
+    ((E2 x).symm.trans (congrArg (fun y => ((etaleSitePoint B S hS W.obj w W.property).sheafFiber
       (A := CommRingCat.{u})).map
         ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS k l).inv.app
           (smallEtaleRingedTopos B S hS Z).O ≫
         (smallEtaleInverseImageRing B S hS k).map
           (smallEtaleRingedToposHom B S hS l).fSharpInverseImage) y)
-      (E1 (((etaleSitePoint B S hS W.1 w W.2).sheafFiber
+      (E1 (((etaleSitePoint B S hS W.obj w W.property).sheafFiber
       (A := CommRingCat.{u})).map
         ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS k l).hom.app
         (smallEtaleRingedTopos B S hS Z).O) x)).symm))).trans ?_
@@ -141,14 +141,14 @@ theorem inverseImage_fSharpInverseImage_etaleStalk_apply (k : W ⟶ Y) (l : Y �
 
 /-- Transport along an equality of morphisms commutes with the stalk identifications. -/
 theorem etaleInverseImageStalkEquiv_eqToHom {k₁ k₂ : W ⟶ X} (e : k₁ = k₂)
-    (w : GeometricPoint B S hS W.1)
-    (y : ((etaleSitePoint B S hS W.1 w W.2).presheafFiber (A := CommRingCat.{u})).obj
+    (w : GeometricPoint B S hS W.obj)
+    (y : ((etaleSitePoint B S hS W.obj w W.property).presheafFiber (A := CommRingCat.{u})).obj
         ((smallEtaleInverseImageRing B S hS k₁).obj (smallEtaleRingedTopos B S hS X).O).obj) :
     etaleInverseImageStalkEquiv B S hS k₂ w
-        (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map
+        (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map
           (eqToHom (congrArg (fun k : W ⟶ X =>
             (smallEtaleInverseImageRing B S hS k).obj (smallEtaleRingedTopos B S hS X).O) e)) y) =
-      (eqToHom (congrArg (fun k : W ⟶ X => etaleLocalRing B S hS X.1 (geometricPointMap k.hom w))
+      (eqToHom (congrArg (fun k : W ⟶ X => etaleLocalRing B S hS X.obj (geometricPointMap k.hom w))
         e)).hom (etaleInverseImageStalkEquiv B S hS k₁ w y) := by
   subst e
   exact congrArg (etaleInverseImageStalkEquiv B S hS k₁ w)
@@ -156,12 +156,12 @@ theorem etaleInverseImageStalkEquiv_eqToHom {k₁ k₂ : W ⟶ X} (e : k₁ = k�
 
 variable (B S hS) in
 /-- The stalk at `w̄` of `k⁻¹l⁻¹𝒪_Z` is `𝒪_{Z, l(k(w̄))}`, through `k⁻¹l⁻¹ ≅ (k ≫ l)⁻¹`. -/
-def etaleTowerStalkEquiv (k : W ⟶ Y) (l : Y ⟶ Z) (w : GeometricPoint B S hS W.1) :
-    ((etaleSitePoint B S hS W.1 w W.2).presheafFiber (A := CommRingCat.{u})).obj
+def etaleTowerStalkEquiv (k : W ⟶ Y) (l : Y ⟶ Z) (w : GeometricPoint B S hS W.obj) :
+    ((etaleSitePoint B S hS W.obj w W.property).presheafFiber (A := CommRingCat.{u})).obj
         ((smallEtaleInverseImageRing B S hS k).obj
           ((smallEtaleInverseImageRing B S hS l).obj (smallEtaleRingedTopos B S hS Z).O)).obj ≃+*
-      etaleLocalRing B S hS Z.1 (geometricPointMap l.hom (geometricPointMap k.hom w)) :=
-  (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).mapIso
+      etaleLocalRing B S hS Z.obj (geometricPointMap l.hom (geometricPointMap k.hom w)) :=
+  (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).mapIso
       ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS k l).app
         (smallEtaleRingedTopos B S hS Z).O)).commRingCatIsoToRingEquiv.trans
     (etaleInverseImageStalkEquiv B S hS (k ≫ l) w)
@@ -169,14 +169,14 @@ def etaleTowerStalkEquiv (k : W ⟶ Y) (l : Y ⟶ Z) (w : GeometricPoint B S hS 
 /-- **The comparison `p⁻¹f⁻¹𝒪_Z ≅ q⁻¹g⁻¹𝒪_Z` of a commuting square is, on stalks, the transport
 `𝒪_{Z, f(p(w̄))} = 𝒪_{Z, g(q(w̄))}`.** -/
 theorem etaleTowerStalkEquiv_square {f : X ⟶ Z} {g : Y ⟶ Z} {p : W ⟶ X} {q : W ⟶ Y}
-    (h : p ≫ f = q ≫ g) (w : GeometricPoint B S hS W.1)
-    (x : ((etaleSitePoint B S hS W.1 w W.2).presheafFiber (A := CommRingCat.{u})).obj
+    (h : p ≫ f = q ≫ g) (w : GeometricPoint B S hS W.obj)
+    (x : ((etaleSitePoint B S hS W.obj w W.property).presheafFiber (A := CommRingCat.{u})).obj
         ((smallEtaleInverseImageRing B S hS p).obj
           ((smallEtaleInverseImageRing B S hS f).obj (smallEtaleRingedTopos B S hS Z).O)).obj) :
     etaleTowerStalkEquiv B S hS q g w
-        (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map
+        (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map
           (smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h).hom x) =
-      (eqToHom (congrArg (fun k : W ⟶ Z => etaleLocalRing B S hS Z.1 (geometricPointMap k.hom w))
+      (eqToHom (congrArg (fun k : W ⟶ Z => etaleLocalRing B S hS Z.obj (geometricPointMap k.hom w))
         h)).hom (etaleTowerStalkEquiv B S hS p f w x) := by
   have e : (smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h).hom ≫
       (smallEtaleRingedToposHom_compInverseImageRingIso B S hS q g).hom.app
@@ -189,14 +189,15 @@ theorem etaleTowerStalkEquiv_square {f : X ⟶ Z} {g : Y ⟶ Z} {p : W ⟶ X} {q
       Iso.app_inv, Iso.app_hom, eqToIso.hom, Category.assoc, Iso.inv_hom_id_app,
       Category.comp_id]
   have E := (ConcreteCategory.congr_hom
-    (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map_comp
+    (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map_comp
       (smallEtaleRingedToposHom_squareInverseImageRingIso B S hS h).hom
       ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS q g).hom.app
         (smallEtaleRingedTopos B S hS Z).O)).symm x).trans
       ((ConcreteCategory.congr_hom (congrArg
-        ((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map e) x).trans
+        ((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map
+            e) x).trans
         (ConcreteCategory.congr_hom
-          (((etaleSitePoint B S hS W.1 w W.2).sheafFiber (A := CommRingCat.{u})).map_comp
+          (((etaleSitePoint B S hS W.obj w W.property).sheafFiber (A := CommRingCat.{u})).map_comp
             ((smallEtaleRingedToposHom_compInverseImageRingIso B S hS p f).hom.app
               (smallEtaleRingedTopos B S hS Z).O)
             (eqToHom (congrArg (fun k : W ⟶ Z =>
@@ -224,7 +225,7 @@ theorem modelRingedToposHom_fSharpInverseImage_eq_restriction (f : X ⟶ Z) :
           (smallEtaleRingedToposHom B S hS f).fSharpInverseImage :=
   Deformation.ToposThickening.RingedToposExtensionProblem.siteTransportHom_fSharpInverseImage
     (X := smallEtaleRingedTopos B S hS X) (B := smallEtaleRingedTopos B S hS Z)
-    (smallEtaleModelTopology B S hS X.1) (smallEtaleModelEquiv B S hS X)
+    (smallEtaleModelTopology B S hS X.obj) (smallEtaleModelEquiv B S hS X)
     (smallEtaleRingedToposHom B S hS f)
 
 variable (f p) in

@@ -186,8 +186,6 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {T T' : BigF
 
 open Stacks.AlgebraicGeometry.RelativeProjQcohSheaf (ringedSpaceHom)
 
-set_option maxHeartbeats 400000 in
--- The statement and the proof each elaborate the long composite term once.
 /-- The conjugate of `representedSquareModulePullbackIso` as the composite of the comparisons of
 direct images round the square of `h`, as a term whose type fixes the spelling of the categories
 of modules. -/

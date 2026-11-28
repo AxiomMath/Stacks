@@ -51,7 +51,7 @@ which is `MvPowerSeries.constantCoeff ∘ MvPowerSeries.pderiv i`; the second de
 one used in the proofs, because the Leibniz rule for `pderiv` then gives the behaviour of linear
 coefficients on products for free, and that is the only property of them the argument needs. No
 model of `𝔪/𝔪²` is chosen: the statements are equalities of ideals of `A`, and the passage
-modulo `𝔪²` happens through `Submodule.le_of_le_smul_of_le_jacobson_bot`, Nakayama's lemma, and
+modulo `𝔪²` happens through `Submodule.le_of_le_smul_of_le_jacobson`, Nakayama's lemma, and
 `Stacks.MvPowerSeries.RegularParameters.mem_sq_maximalIdeal_of_linear_coeff_zero`.
 
 The nondegeneracy condition is written out in coefficients rather than through
@@ -177,8 +177,8 @@ theorem eq_maximalIdeal_of_le_sup_sq {n : ℕ} {J : Ideal (MvPowerSeries (Fin n)
   have hfg : (maximalIdeal (MvPowerSeries (Fin n) k)).FG := by
     rw [MvPowerSeries.maximalIdeal_eq_span_range_X]
     exact Submodule.fg_span (Set.finite_range _)
-  refine Submodule.le_of_le_smul_of_le_jacobson_bot hfg
-    (le_of_eq (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).symm) ?_
+  refine Submodule.le_of_le_smul_of_le_jacobson hfg
+    (IsLocalRing.ringJacobson_eq_maximalIdeal _).ge ?_
   rwa [Ideal.smul_eq_mul, ← pow_two]
 
 /-! ### Two elements generating the maximal ideal of `k[[x_0, x_1]]` -/

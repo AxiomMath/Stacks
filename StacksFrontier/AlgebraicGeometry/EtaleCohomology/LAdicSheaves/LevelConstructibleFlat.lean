@@ -143,19 +143,19 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
   [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-    HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+  [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+    HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.1 X.property)
+  [∀ n : ℕ, HasWeakSheafify (SmallEtale.topology B X.obj X.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  [AlgebraicGeometry.IsNoetherian X.1] [Fact ℓ.Prime]
+  [AlgebraicGeometry.IsNoetherian X.obj] [Fact ℓ.Prime]
 
 /-- The finite-level stalks of an ℓ-adic sheaf with flat levels are finite projective
 `ℤ/ℓⁿ⁺¹ℤ`-modules: finite, and flat over a local ring. -/
 theorem LAdicSheaf.projective_finiteLevelStalk (F : LAdicSheaf B X ℓ)
-    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (s : GeometricPoint X.1) (n : ℕ) :
+    (hF : ∀ n, PowExact ℓ (n + 1) (F.level n)) (s : GeometricPoint X.obj) (n : ℕ) :
     Module.Projective (ZMod (ℓ ^ (n + 1))) (finiteLevelStalk B X ℓ F s n) := by
   have := zmod_pow_succ_isLocalRing (ℓ := ℓ) n
   have : Finite (finiteLevelStalk B X ℓ F s n) := finite_finiteLevelStalk B X ℓ F s n

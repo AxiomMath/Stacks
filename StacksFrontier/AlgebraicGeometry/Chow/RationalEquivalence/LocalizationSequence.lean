@@ -89,7 +89,7 @@ theorem principalDivisorPushforward_apply_image (C : ChowSituation.{u}) {X : Sch
     [hW : IsIntegral W.subscheme] [IsLocallyNoetherian W.subscheme]
     (g : (rationalFunctions W.subscheme)ˣ) (w : W.subscheme) :
     principalDivisorPushforward C p W hW g (W.subschemeι.base w) =
-      principalCycle W.subscheme ((rationalFunctionsEquivFunctionField W.subscheme).1
+      principalCycle W.subscheme ((rationalFunctionsEquivFunctionField W.subscheme).val
         (g : rationalFunctions W.subscheme)) w :=
   algebraicCycle_map_relativeDimension_apply_image C (W.subschemeι ≫ p) p W.subschemeι rfl _ w
 

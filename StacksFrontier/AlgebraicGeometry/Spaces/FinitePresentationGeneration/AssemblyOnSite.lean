@@ -45,7 +45,7 @@ local instance : HasColimitsOfSize.{u, u} (PresheafOfModules.{u} R.obj) :=
 local instance : HasColimitsOfSize.{u, u} (SheafOfModules.{u} R) := inferInstance
 
 local instance : HasFiniteCoproducts (SheafOfModules.{u} R) :=
-  @hasFiniteCoproducts_of_hasCoproducts.{u} _ _ fun _ => HasColimitsOfSize.has_colimits_of_shape _
+  hasFiniteCoproducts_of_hasCoproducts.{u} _
 
 local instance : HasBinaryCoproducts (SheafOfModules.{u} R) :=
   HasColimitsOfSize.has_colimits_of_shape (self := hasColimitsOfSizeShrink.{0, 0} _) _

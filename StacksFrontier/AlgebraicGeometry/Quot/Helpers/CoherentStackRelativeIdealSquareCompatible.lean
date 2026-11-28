@@ -64,6 +64,15 @@ ends of its own composite.
 * [Stacks Project, Tag 08WA](https://stacks.math.columbia.edu/tag/08WA)
 -/
 
+attribute [local instance 10000]
+  AlgebraicGeometry.Space.QuotientSituation.relBaseBottom_hasWeakSheafify
+attribute [local instance 10000]
+  AlgebraicGeometry.Space.QuotientSituation.relBaseTop_hasSheafCompose_forget
+attribute [local instance 10000]
+  AlgebraicGeometry.Space.QuotientSituation.relBaseTop_hasWeakSheafify
+attribute [local instance 10000]
+  AlgebraicGeometry.Space.QuotientSituation.relBaseTop_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

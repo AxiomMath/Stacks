@@ -90,7 +90,7 @@ theorem ord_algebraMap_eq_ringOrd {ξ : X} (hco : coheight ξ = 1)
   have : Ring.KrullDimLE 1 (X.presheaf.stalk ξ) := krullDimLE_one_stalk_of_coheight_eq_one hco
   rw [Scheme.ord_eq_iff hco (algebraMap_functionField_ne_zero hb)]
   change (Ring.ordFrac (X.presheaf.stalk ξ)) _ = _
-  rw [Ring.ordFrac_eq_ord _ hb,
+  rw [Ring.ordFrac_eq_ord _,
     Ring.ordMonoidWithZeroHom_eq_coe _ (mem_nonZeroDivisors_of_ne_zero hb) hn]
 
 /-- **The order of vanishing of a fraction is the difference of the `Ring.ord`s of its numerator

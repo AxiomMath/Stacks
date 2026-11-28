@@ -76,10 +76,10 @@ private theorem deduplicateFamily_card_le_of_maps
     intro p q hpq
     apply Subtype.ext
     calc
-      p.1 = ⟨E.X (rep p), E.f (rep p)⟩ := (Classical.choose_spec p.property).symm
+      p.val = ⟨E.X (rep p), E.f (rep p)⟩ := (Classical.choose_spec p.property).symm
       _ = ⟨E.X (rep q), E.f (rep q)⟩ :=
         pair_eq_of_combIndex_eq α hX hf (rep p) (rep q) hpq
-      _ = q.1 := Classical.choose_spec q.property
+      _ = q.val := Classical.choose_spec q.property
   exact Cardinal.mk_le_of_injective hm
 
 private theorem finite_standard_refinement

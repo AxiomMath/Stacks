@@ -331,7 +331,8 @@ theorem totalChern_exteriorPower_of_hasQuotients : ∀ (r : ℕ) (V : Y.Modules)
       have hQr := isFiniteLocallyFreeOfRank_of_hasQuotients r Q _ hQ
       have hVr := isFiniteLocallyFreeOfRank_of_hasQuotients (r + 1) V L h
       have hN : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} N 1 :=
-        AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso eN.symm inferInstance
+        AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} eN.symm
+          inferInstance
       set x : Fin (r + 1) → chernTotalSubring C sY := fun i => firstChernTot C sY (L i) with hx
       have hlast : chernTotal C sY N 1 = 1 + x (Fin.last r) := by
         rw [chernTotal_congr C sY eN rfl, chernTotal_rank_one]
@@ -372,7 +373,7 @@ theorem totalChern_exteriorPower_of_hasQuotients : ∀ (r : ℕ) (V : Y.Modules)
           have hd : k + 1 + 1 = 1 + (k + 1) := by omega
           have h1N : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
               (Scheme.Modules.exteriorPower N 1) 1 :=
-            AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso
+            AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
               (_root_.SheafOfModules.algebras _ N).exteriorPowerOneIso.symm inferInstance
           obtain ⟨φ, w', hS'⟩ := Scheme.Modules.shortExact_exteriorPower_of_rankOne f g w hS r k
           set s : Finset (Finset (Fin r)) := powersetCard (k + 1) univ with hs

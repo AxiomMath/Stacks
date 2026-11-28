@@ -234,7 +234,7 @@ theorem comp_chartT_eq' {T : Over S} {V : Scheme.{u}} (h : V ⟶ ambient T)
 theorem chartT_apply_eq {T : Over S} (a : ambient T) (ha : T.hom (proj T a) ∈ W) (b b' : Bool) :
     chartT W T b a = chartT W T b' a := by
   let O : (ambient T).Opens := (proj T ≫ T.hom) ⁻¹ᵁ W
-  exact congrArg (fun f ↦ f (⟨a, ha⟩ : O)) (comp_chartT_eq' O.ι (fun v ↦ v.2) b b')
+  exact congrArg (fun f ↦ f (⟨a, ha⟩ : O)) (comp_chartT_eq' O.ι (fun v ↦ v.property) b b')
 
 /-- If two morphisms over `X` agree on an open `U`, then the induced map to the fibre product
 sends `U` into the diagonal. -/
@@ -286,7 +286,7 @@ private theorem isClosed_setOf_mem_sup_comap_chartT {T : Over S} (I : (total W T
       have hO : O.ι ≫ ψ₁ = O.ι ≫ ψ₂ := by
         rw [← cancel_mono I.subschemeι, Category.assoc, Category.assoc, hψ₁, hψ₂,
           ← Category.assoc, ← Category.assoc]
-        exact comp_chartT_eq' (T := T) (O.ι ≫ J.subschemeι) (fun v ↦ v.2) b (!b)
+        exact comp_chartT_eq' (T := T) (O.ι ≫ J.subschemeι) (fun v ↦ v.property) b (!b)
       exact subset_preimage_range_diagonal hπ O hO hw
     · have h₂ : chartT W T b (J.subschemeι w) = chartT W T (!b) (J.subschemeι w) := by
         rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, ← hψ₁, ← hψ₂,

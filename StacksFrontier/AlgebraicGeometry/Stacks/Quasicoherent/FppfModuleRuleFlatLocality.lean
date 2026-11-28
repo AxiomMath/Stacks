@@ -367,9 +367,10 @@ theorem mem_of_isFlat_isLocallyOfFinitePresentation_jointlySurjective
   classical
   let C := {c : Σ A : BigFppfOver B S hS, schemeStack.{u, w} B S hS A ⟶ 𝒳 //
     IsAffine ((BigFppfOver.toScheme B S hS).obj c.1) ∧ AlgebraicStacks.IsSmooth B S hS c.2}
-  refine hlocal (J := C) (𝒵 := fun c => schemeStack.{u, w} B S hS c.1.1) (fun c => c.1.2)
-    (fun c => c.2.2) ?_ F (fun c => mem_fppfModulesPullback_of_isAffine M hpull hpush heq hlocal
-      f hflat hlfp hjs F hF c.2.1 c.1.2)
+  refine hlocal (J := C) (𝒵 := fun c => schemeStack.{u, w} B S hS c.val.1) (fun c => c.val.2)
+    (fun c => c.property.2) ?_ F
+    (fun c => mem_fppfModulesPullback_of_isAffine M hpull hpush heq hlocal
+      f hflat hlfp hjs F hF c.property.1 c.val.2)
   refine (Set.eq_univ_of_forall fun ξ => ?_).symm
   obtain ⟨U, c, hcsm, hcsurj⟩ := exists_smooth_surjective_schemeStack.{u, w} B S hS 𝒳
   obtain ⟨t, rfl⟩ := hcsurj ξ

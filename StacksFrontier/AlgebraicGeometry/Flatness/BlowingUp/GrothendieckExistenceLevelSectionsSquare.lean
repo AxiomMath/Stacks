@@ -66,6 +66,10 @@ functors exist.
 * [Stacks Project, Tag 0D5W](https://stacks.math.columbia.edu/tag/0D5W)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -1108,7 +1112,8 @@ theorem levelSectionsSquare_eq (U : S.X.left.Opens) (hU : IsCompact (U : Set S.X
     (S.levelOpen U n).ι.toLRSHom.toShHom U.ι.toLRSHom.toShHom
     (S.closedImmersion n).toLRSHom.toShHom (S.levelOpen_square U n).symm (S.levelOpen_square U n)
     (G := (DerivedCategory.singleFunctor
-      (SheafOfModules (structureSheafRing (schemeAt S.system S.X n).toSheafedSpace)) 0).obj (S.F n))
+      (SheafOfModules.{u} (structureSheafRing (schemeAt S.system S.X n).toSheafedSpace)) 0).obj
+        (S.F n))
     ((@closedImmersionDerivedPushforwardSingleIso _ _ (S.closedImmersion n)
       (S.closedSchemeProjection n)).hom.app (S.F n))
     (derivedPullbackSingleIsoOfFlat (S.levelOpen U n).ι (S.F n)).hom _ rfl

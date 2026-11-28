@@ -50,11 +50,6 @@ In the namespace `AlgebraicGeometry.Stack.FlatFppf`:
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
--- the abelian structure of the library on sheaves of modules whose sections contain the site
--- would be met first by instance search here, with a universe constraint it cannot solve
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace Stacks.Cohomology.DerivedLowerShriek.ULift
 
 universe w r v₁ u₁ v₂ u₂

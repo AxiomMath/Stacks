@@ -222,11 +222,11 @@ theorem pointsMap_ι_reducedClosedSubspace_singleton {X : AlgebraicSpaces B S hS
 point `z` of `Z` maps to `z`. -/
 theorem pointsMap_preimage_closedPointSubspace {Z P : AlgebraicSpaces B S hS}
     {z : points B S hS Z.obj} {hz : IsClosed ({z} : Set (points B S hS Z.obj))} {p : P ⟶ Z}
-    (y : points B S hS ((closedPointSubspace B S hS z hz).1.preimage p.hom).toFunctor) :
+    (y : points B S hS ((closedPointSubspace B S hS z hz).val.preimage p.hom).toFunctor) :
     pointsMap B S hS P.obj p.hom
-        (pointsMap B S hS _ ((closedPointSubspace B S hS z hz).1.preimage p.hom).ι y) = z := by
+        (pointsMap B S hS _ ((closedPointSubspace B S hS z hz).val.preimage p.hom).ι y) = z := by
   have h := congrArg (fun k => pointsMap B S hS _ k y)
-    (Subfunctor.fromPreimage_ι (closedPointSubspace B S hS z hz).1 p.hom)
+    (Subfunctor.fromPreimage_ι (closedPointSubspace B S hS z hz).val p.hom)
   simp only [pointsMap_comp_apply] at h
   rw [← h]
   exact pointsMap_ι_reducedClosedSubspace_singleton z hz _
@@ -246,9 +246,9 @@ private theorem pointsMap_toSpaceHom_preimage_closedPointSubspace {Z P : Algebra
     {i : Fin n} {g : Z ⟶ D.space} {p : P ⟶ Z} {q : P ⟶ D.neighborhoodSpace i}
     (sq : IsPullback p q g (D.toSpaceHom i)) {z : points B S hS Z.obj}
     {hz : IsClosed ({z} : Set (points B S hS Z.obj))}
-    (y : points B S hS ((closedPointSubspace B S hS z hz).1.preimage p.hom).toFunctor) :
+    (y : points B S hS ((closedPointSubspace B S hS z hz).val.preimage p.hom).toFunctor) :
     pointsMap B S hS _ (D.toSpaceHom i).hom (pointsMap B S hS P.obj q.hom
-      (pointsMap B S hS _ ((closedPointSubspace B S hS z hz).1.preimage p.hom).ι y)) =
+      (pointsMap B S hS _ ((closedPointSubspace B S hS z hz).val.preimage p.hom).ι y)) =
         pointsMap B S hS Z.obj g.hom z := by
   have hwhom : p.hom ≫ g.hom = q.hom ≫ (D.toSpaceHom i).hom := by
     rw [← ObjectProperty.FullSubcategory.comp_hom, ← ObjectProperty.FullSubcategory.comp_hom,
@@ -264,7 +264,7 @@ theorem isEmpty_points_preimage_closedPointSubspace {Z P : AlgebraicSpaces B S h
     {hz : IsClosed ({z} : Set (points B S hS Z.obj))}
     (hzj : pointsMap B S hS Z.obj g.hom z = D.point j) :
     IsEmpty (points B S hS
-      ((closedPointSubspace B S hS z hz).1.preimage p.hom).toFunctor) := by
+      ((closedPointSubspace B S hS z hz).val.preimage p.hom).toFunctor) := by
   refine ⟨fun y => ?_⟩
   exact D.map_ne_point i j hij _
     ((D.pointsMap_toSpaceHom_preimage_closedPointSubspace sq y).trans hzj)
@@ -287,8 +287,8 @@ theorem exists_preimage_closedPointSubspace {Z P : AlgebraicSpaces B S hS} {i : 
     (hzi : pointsMap B S hS Z.obj g.hom z = D.point i) :
     ∃ (w : points B S hS P.obj) (hw : IsClosed ({w} : Set (points B S hS P.obj))),
       pointsMap B S hS P.obj q.hom w = D.neighborhoodPoint i ∧
-        (closedPointSubspace B S hS z hz).1.preimage p.hom =
-          (closedPointSubspace B S hS w hw).1 := by
+        (closedPointSubspace B S hS z hz).val.preimage p.hom =
+          (closedPointSubspace B S hS w hw).val := by
   classical
   have hCred : HasEtaleLocalProperty B S hS
       (reducedClosedSubspace B S hS Z.obj Z.property {z} hz).toFunctor

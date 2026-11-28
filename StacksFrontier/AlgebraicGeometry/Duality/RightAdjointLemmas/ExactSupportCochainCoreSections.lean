@@ -78,8 +78,6 @@ open Stacks.SheafOfModules (ringedSite)
 
 universe u
 
-attribute [local instance_reducible] AlgebraicGeometry.SheafedSpace.sheaf
-  CategoryTheory.sheafCompose
 
 namespace RingedSpaceModuleAdjunction.ClosedQuotientMorphismOfRingedSpaces
 

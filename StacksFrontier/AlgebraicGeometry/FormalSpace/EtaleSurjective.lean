@@ -379,26 +379,26 @@ public theorem etaleFormalSpectrumMap_surjective_tfae (f : R →+* A)
       [ IsSurjective B S hS (formalSpectrumMap hB g),
         f.FaithfullyFlat,
         ∀ J : TopologicalRing.WeakIdealOfDefinitionIndex R,
-          (Ideal.quotientMap (J.1.map f) f Ideal.le_comap_map).FaithfullyFlat,
+          (Ideal.quotientMap (J.val.map f) f Ideal.le_comap_map).FaithfullyFlat,
         ∃ J : TopologicalRing.WeakIdealOfDefinitionIndex R,
-          (Ideal.quotientMap (J.1.map f) f Ideal.le_comap_map).FaithfullyFlat ] := by
+          (Ideal.quotientMap (J.val.map f) f Ideal.le_comap_map).FaithfullyFlat ] := by
   let : Algebra R A := f.toAlgebra
   let : Algebra.Etale R A := hA
   have hflat : f.Flat := inferInstanceAs (Module.Flat R A)
-  tfae_have 2 → 3 := fun h J => RingHom.faithfullyFlat_quotientMap f h J.1
+  tfae_have 2 → 3 := fun h J => RingHom.faithfullyFlat_quotientMap f h J.val
   tfae_have 3 → 4 := fun h => hB.1.elim fun J hJ => ⟨⟨J, hJ⟩, h _⟩
   tfae_have 4 → 2 := fun ⟨J, hJ⟩ =>
-    (RingHom.faithfullyFlat_iff_quotientMap f hflat J.1
-      (TopologicalRing.le_ringJacobson_of_isWeakIdealOfDefinition hB J.2)).mpr hJ
+    (RingHom.faithfullyFlat_iff_quotientMap f hflat J.val
+      (TopologicalRing.le_ringJacobson_of_isWeakIdealOfDefinition hB J.property)).mpr hJ
   tfae_have 1 ↔ 3 := by
     have hstage (J : TopologicalRing.WeakIdealOfDefinitionIndex R) :
         IsSurjective B S hS (formalSpectrumMap hB g) ↔
-          (Ideal.quotientMap (J.1.map f) f Ideal.le_comap_map).FaithfullyFlat := by
+          (Ideal.quotientMap (J.val.map f) f Ideal.le_comap_map).FaithfullyFlat := by
       let projection := TopologicalRing.CompletionOver.projection f J
       let kernel : TopologicalRing.WeakIdealOfDefinitionIndex
           (TopologicalRing.CompletionOver f) :=
         ⟨RingHom.ker projection, TopologicalRing.projection_ker_isWeakIdealOfDefinition f J⟩
-      have hle : J.1 ≤ Ideal.comap g.toRingHom kernel.1 := by
+      have hle : J.val ≤ Ideal.comap g.toRingHom kernel.val := by
         rw [hg]
         intro element helement
         change Ideal.Quotient.mk (TopologicalRing.extendedIdeal f J) (f element) = 0
@@ -421,34 +421,34 @@ public theorem etaleFormalSpectrumMap_surjective_tfae (f : R →+* A)
         ((surjective_pointsMapULift_sheafifiedYoneda_iff B S hS
           ((BigAffineFppf.inclusion B S hS).map stage)).trans ?_)
       change Surjective (Spec.map (CommRingCat.ofHom
-        (Ideal.quotientMap kernel.1 g.toRingHom hle))) ↔ _
+        (Ideal.quotientMap kernel.val g.toRingHom hle))) ↔ _
       let equivalence := projection.quotientKerEquivOfSurjective
         (TopologicalRing.CompletionOver.projection_surjective f J)
       let : IsIso (CommRingCat.ofHom equivalence.toRingHom) :=
         equivalence.toCommRingCatIso.isIso_hom
-      have heq : equivalence.toRingHom.comp (Ideal.quotientMap kernel.1 g.toRingHom hle) =
-          Ideal.quotientMap (J.1.map f) f Ideal.le_comap_map := by
+      have heq : equivalence.toRingHom.comp (Ideal.quotientMap kernel.val g.toRingHom hle) =
+          Ideal.quotientMap (J.val.map f) f Ideal.le_comap_map := by
         refine Ideal.Quotient.ringHom_ext ?_
         ext element
         change equivalence (Ideal.Quotient.mk (RingHom.ker projection) (g.toRingHom element)) =
-          Ideal.Quotient.mk (J.1.map f) (f element)
+          Ideal.Quotient.mk (J.val.map f) (f element)
         rw [RingHom.quotientKerEquivOfSurjective_apply_mk, hg]
         rfl
-      have hfaithful : (Ideal.quotientMap kernel.1 g.toRingHom hle).FaithfullyFlat ↔
-          (Ideal.quotientMap (J.1.map f) f Ideal.le_comap_map).FaithfullyFlat := by
+      have hfaithful : (Ideal.quotientMap kernel.val g.toRingHom hle).FaithfullyFlat ↔
+          (Ideal.quotientMap (J.val.map f) f Ideal.le_comap_map).FaithfullyFlat := by
         rw [← heq]
         exact (RingHom.FaithfullyFlat.respectsIso.cancel_right_isIso
-          (CommRingCat.ofHom (Ideal.quotientMap kernel.1 g.toRingHom hle))
+          (CommRingCat.ofHom (Ideal.quotientMap kernel.val g.toRingHom hle))
           (CommRingCat.ofHom equivalence.toRingHom)).symm
-      have hflatStage : (Ideal.quotientMap kernel.1 g.toRingHom hle).Flat := by
-        have hcomposed := RingHom.flat_quotientMap f hflat J.1
+      have hflatStage : (Ideal.quotientMap kernel.val g.toRingHom hle).Flat := by
+        have hcomposed := RingHom.flat_quotientMap f hflat J.val
         rw [← heq] at hcomposed
         exact (RingHom.Flat.respectsIso.cancel_right_isIso
-          (CommRingCat.ofHom (Ideal.quotientMap kernel.1 g.toRingHom hle))
+          (CommRingCat.ofHom (Ideal.quotientMap kernel.val g.toRingHom hle))
           (CommRingCat.ofHom equivalence.toRingHom)).mp hcomposed
       rw [← hfaithful]
       have hflatSpec : Flat (Spec.map (CommRingCat.ofHom
-          (Ideal.quotientMap kernel.1 g.toRingHom hle))) :=
+          (Ideal.quotientMap kernel.val g.toRingHom hle))) :=
         (HasRingHomProperty.Spec_iff (P := @Flat)).mpr hflatStage
       exact ⟨fun hsurjective => (flat_and_surjective_SpecMap_iff _).mp ⟨hflatSpec, hsurjective⟩,
         fun hfaithful => ((flat_and_surjective_SpecMap_iff _).mpr hfaithful).2⟩

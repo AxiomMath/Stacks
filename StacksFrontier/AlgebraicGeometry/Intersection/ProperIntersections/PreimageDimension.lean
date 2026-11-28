@@ -290,8 +290,8 @@ theorem exists_closed_point_mem_unique_irreducibleComponent (k : Type u) [Field 
   have : JacobsonSpace T := LocallyOfFiniteType.jacobsonSpace s
   set others : Set (Set T) := {V | V ∈ irreducibleComponents T ∧ V ≠ W} with hothers
   have hothersClosed : IsClosed (⋃₀ others) :=
-    (NoetherianSpace.finite_irreducibleComponents.subset fun _ hV => hV.1).isClosed_sUnion
-      fun V hV => isClosed_of_mem_irreducibleComponents V hV.1
+    (NoetherianSpace.finite_irreducibleComponents.subset (t := others)
+      fun _ hV => hV.1).isClosed_sUnion fun V hV => isClosed_of_mem_irreducibleComponents V hV.1
   have hηW : IsGenericPoint hW.1.genericPoint W :=
     hW.1.isGenericPoint_genericPoint_closure.trans
       (isClosed_of_mem_irreducibleComponents W hW).closure_eq

@@ -4,6 +4,7 @@ public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.DiagonalRepresentable
 public import StacksFrontier.AlgebraicGeometry.Spaces.Immersions
 public import StacksFrontier.AlgebraicGeometry.Spaces.MapDescent
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Effective descent of a morphism property along a surjective étale chart

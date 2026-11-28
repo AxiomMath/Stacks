@@ -64,8 +64,8 @@ is a hypothesis, and reindexing preserves coproducts.
 
 Unlike kernels and cokernels, the universe generality is not inherited. The library's 06V8 and its
 engine `AdequateFunctor.exists_retraction_of_shortExact` are stated only on the single-universe
-diagonal `ModuleValuedFunctor.{u, u} A`, because the weight-space decomposition of
-[Stacks, Tag 06UZ] and the lifting criterion of [Stacks, Tag 06V5] are proved for
+diagonal `PresheafOfModules.{u} (algebraRingDiagram.{u} A)`, because the weight-space decomposition
+of [Stacks, Tag 06UZ] and the lifting criterion of [Stacks, Tag 06V5] are proved for
 `AdequateFunctor.Laurent.ModuleValuedFunctor`, which pins the value universe to the universe of
 the base ring. An affine-section functor needs the value universe `max u m`, so neither the
 domain nor the universe of `AdequateFunctor.LinearlyAdequateSplitting` is reachable by

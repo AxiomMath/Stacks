@@ -160,7 +160,7 @@ theorem derivedBaseChangeAlgebraIso_hom_eq_comparison :
             (algebraMap A (TensorProduct R A R')) (algebraMap R' (TensorProduct R A R'))
             ((IsScalarTower.algebraMap_eq R A (TensorProduct R A R')).symm.trans
               (IsScalarTower.algebraMap_eq R R' (TensorProduct R A R')))
-            baseChangeR baseChangeA comparisonR comparisonA).2.1.app
+            baseChangeR baseChangeA comparisonR comparisonA).2.val.app
           (DerivedCategory.Q.obj
             ((HomologicalComplex.single (ModuleCat.{max v uR uA uRp} A)
               (ComplexShape.up ℤ) 0).obj (ModuleCat.of A (ULift.{max v uR uA uRp} A)))) ≫

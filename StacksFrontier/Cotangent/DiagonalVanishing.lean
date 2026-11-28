@@ -191,11 +191,11 @@ consumed. -/
 theorem isZero_cotangentComplexDerived_of_torIndependent
     (hTor : RingTheory.TorIndependence.TorIndependent A B (B : Type u))
     {α : fundamentalVertex₁.{u, u} B (B ⊗[A] B) B ⟶ fundamentalVertex₂.{u, u} B B}
-    {β : fundamentalVertex₂.{u, u} B B ⟶ fundamentalVertex₃.{u, u} (B ⊗[A] B) B}
-    {γ : fundamentalVertex₃.{u, u} (B ⊗[A] B) B ⟶
+    {β : fundamentalVertex₂.{u, u} B B ⟶ fundamentalVertex₃.{u} (B ⊗[A] B) B}
+    {γ : fundamentalVertex₃.{u} (B ⊗[A] B) B ⟶
       (fundamentalVertex₁.{u, u} B (B ⊗[A] B) B)⟦(1 : ℤ)⟧}
     (hT : Triangle.mk α β γ ∈ distTriang (DerivedCategory (ModuleCat.{u} B)))
-    (hCot : IsZero (fundamentalVertex₃.{u, u} (B ⊗[A] B) B)) :
+    (hCot : IsZero (fundamentalVertex₃.{u} (B ⊗[A] B) B)) :
     IsZero (cotangentComplexDerived.{u, u} A (CommAlgCat.of A B)) :=
   IsZero.of_iso
     (Triangle.isZero₁_of_isZero₂₃ _ hT (isZero_cotangentComplex_self B) hCot)

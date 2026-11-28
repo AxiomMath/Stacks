@@ -7,6 +7,7 @@ public import StacksFrontier.Topology.Sheaves.Cohomology.HigherDirectImage.Sheaf
 public import StacksFrontier.Topology.Sheaves.Cohomology.HigherDirectImage.LocalizationComparison
 public import StacksFrontier.Topology.Sheaves.Functors.Module.RingedSpace
 public import StacksCore.Tactic.StacksAttribute
+public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
 
 /-!
 # Higher direct images of a sheaf of modules and of its underlying abelian sheaf

@@ -182,10 +182,10 @@ universe u
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-    {X X' : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.1)
-    (Z' : ClosedSubspaces B S hS X'.1) (g : X ⟶ X')
-    (f : (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS) ⟶
-      (⟨Z'.1.toFunctor, Z'.2.1⟩ : AlgebraicSpaces B S hS))
+    {X X' : AlgebraicSpaces B S hS} (Z : ClosedSubspaces B S hS X.obj)
+    (Z' : ClosedSubspaces B S hS X'.obj) (g : X ⟶ X')
+    (f : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
+      (⟨Z'.val.toFunctor, Z'.property.1⟩ : AlgebraicSpaces B S hS))
 
 /-- **A comparison of module categories compatible with inverse image carries the map of
 conormal modules of a square of closed subspaces to the map of conormal sheaves of a square of
@@ -202,24 +202,24 @@ theorem conormalPullbackComparison_comparison_square
     (hsq : subspaceInclusion B S hS X Z ≫ g = f ≫ subspaceInclusion B S hS X' Z')
     {Zs Xs Zs' Xs' : RingedSpace.{u, u}} {is : Zs ⟶ Xs} {is' : Zs' ⟶ Xs'}
     {fs : Zs ⟶ Zs'} {gs : Xs ⟶ Xs'} (comm : is ≫ gs = fs ≫ is')
-    (EX : Modules.{u, u} B S hS X.1 X.2 ⥤
+    (EX : Modules.{u, u} B S hS X.obj X.property ⥤
       SheafOfModules.{u} (structureSheafRing Xs))
-    (EX' : Modules.{u, u} B S hS X'.1 X'.2 ⥤
+    (EX' : Modules.{u, u} B S hS X'.obj X'.property ⥤
       SheafOfModules.{u} (structureSheafRing Xs'))
-    (EZ : Modules.{u, u} B S hS Z.1.toFunctor Z.2.1 ⥤
+    (EZ : Modules.{u, u} B S hS Z.val.toFunctor Z.property.1 ⥤
       SheafOfModules.{u} (structureSheafRing Zs))
-    (EZ' : Modules.{u, u} B S hS Z'.1.toFunctor Z'.2.1 ⥤
+    (EZ' : Modules.{u, u} B S hS Z'.val.toFunctor Z'.property.1 ⥤
       SheafOfModules.{u} (structureSheafRing Zs'))
-    (pI : ∀ M : Modules.{u, u} B S hS X.1 X.2,
+    (pI : ∀ M : Modules.{u, u} B S hS X.obj X.property,
       EZ.obj ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj M) ⟶
         (RingedSpaceModuleAdjunction.modulePullback is).obj (EX.obj M))
-    (pI' : ∀ M : Modules.{u, u} B S hS X'.1 X'.2,
+    (pI' : ∀ M : Modules.{u, u} B S hS X'.obj X'.property,
       EZ'.obj ((modulePullback B S hS (subspaceInclusion B S hS X' Z')).obj M) ⟶
         (RingedSpaceModuleAdjunction.modulePullback is').obj (EX'.obj M))
-    (pG : ∀ M : Modules.{u, u} B S hS X'.1 X'.2,
+    (pG : ∀ M : Modules.{u, u} B S hS X'.obj X'.property,
       EX.obj ((modulePullback B S hS g).obj M) ⟶
         (RingedSpaceModuleAdjunction.modulePullback gs).obj (EX'.obj M))
-    (pF : ∀ M : Modules.{u, u} B S hS Z'.1.toFunctor Z'.2.1,
+    (pF : ∀ M : Modules.{u, u} B S hS Z'.val.toFunctor Z'.property.1,
       EZ.obj ((modulePullback B S hS f).obj M) ⟶
         (RingedSpaceModuleAdjunction.modulePullback fs).obj (EZ'.obj M))
     (eX : EX.obj (definingIdealSheaf B S hS X Z).toSheafOfModules ⟶
@@ -292,24 +292,24 @@ theorem conormalMap_comparison_square
     (hsq : subspaceInclusion B S hS X Z ≫ g = f ≫ subspaceInclusion B S hS X' Z')
     {Zs Xs Zs' Xs' : RingedSpace.{u, u}} {is : Zs ⟶ Xs} {is' : Zs' ⟶ Xs'}
     {fs : Zs ⟶ Zs'} {gs : Xs ⟶ Xs'} (comm : is ≫ gs = fs ≫ is')
-    (EX : Modules.{u, u} B S hS X.1 X.2 ⥤
+    (EX : Modules.{u, u} B S hS X.obj X.property ⥤
       SheafOfModules.{u} (structureSheafRing Xs))
-    (EX' : Modules.{u, u} B S hS X'.1 X'.2 ⥤
+    (EX' : Modules.{u, u} B S hS X'.obj X'.property ⥤
       SheafOfModules.{u} (structureSheafRing Xs'))
-    (EZ : Modules.{u, u} B S hS Z.1.toFunctor Z.2.1 ⥤
+    (EZ : Modules.{u, u} B S hS Z.val.toFunctor Z.property.1 ⥤
       SheafOfModules.{u} (structureSheafRing Zs))
-    (EZ' : Modules.{u, u} B S hS Z'.1.toFunctor Z'.2.1 ⥤
+    (EZ' : Modules.{u, u} B S hS Z'.val.toFunctor Z'.property.1 ⥤
       SheafOfModules.{u} (structureSheafRing Zs'))
-    (pI : ∀ M : Modules.{u, u} B S hS X.1 X.2,
+    (pI : ∀ M : Modules.{u, u} B S hS X.obj X.property,
       EZ.obj ((modulePullback B S hS (subspaceInclusion B S hS X Z)).obj M) ⟶
         (RingedSpaceModuleAdjunction.modulePullback is).obj (EX.obj M))
-    (pI' : ∀ M : Modules.{u, u} B S hS X'.1 X'.2,
+    (pI' : ∀ M : Modules.{u, u} B S hS X'.obj X'.property,
       EZ'.obj ((modulePullback B S hS (subspaceInclusion B S hS X' Z')).obj M) ⟶
         (RingedSpaceModuleAdjunction.modulePullback is').obj (EX'.obj M))
-    (pG : ∀ M : Modules.{u, u} B S hS X'.1 X'.2,
+    (pG : ∀ M : Modules.{u, u} B S hS X'.obj X'.property,
       EX.obj ((modulePullback B S hS g).obj M) ⟶
         (RingedSpaceModuleAdjunction.modulePullback gs).obj (EX'.obj M))
-    (pF : ∀ M : Modules.{u, u} B S hS Z'.1.toFunctor Z'.2.1,
+    (pF : ∀ M : Modules.{u, u} B S hS Z'.val.toFunctor Z'.property.1,
       EZ.obj ((modulePullback B S hS f).obj M) ⟶
         (RingedSpaceModuleAdjunction.modulePullback fs).obj (EZ'.obj M))
     (eX : EX.obj (definingIdealSheaf B S hS X Z).toSheafOfModules ⟶

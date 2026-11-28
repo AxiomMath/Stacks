@@ -101,7 +101,7 @@ theorem isAffine_preimage_of_bijective (R X : BigFppfOver B S hS) (V : S.Opens)
     have hπ : π.left.hom ≫ R.hom.hom = X.hom.hom := congrArg InducedCategory.Hom.hom (Over.w π)
     have hq : q.left.hom ≫ V.ι = X.hom.hom := congrArg InducedCategory.Hom.hom (Over.w q)
     rw [← Scheme.Hom.comp_apply, hπ, ← hq, Scheme.Hom.comp_apply]
-    exact (q.left.hom z).2
+    exact (q.left.hom z).property
   let m₀ := IsOpenImmersion.lift W.ι π.left.hom hXV
   have hm₀ : m₀ ≫ W.ι = π.left.hom := IsOpenImmersion.lift_fac W.ι π.left.hom hXV
   let m : X ⟶ O := Over.homMk (ObjectProperty.homMk (X := X.left) (Y := O.left) m₀) (by
@@ -132,7 +132,7 @@ theorem isAffine_preimage_of_bijective (R X : BigFppfOver B S hS) (V : S.Opens)
         have hg : (g ≫ ι).left.hom ≫ R.hom.hom = T.hom.hom :=
           congrArg InducedCategory.Hom.hom (Over.w (g ≫ ι))
         rw [← hg, Scheme.Hom.comp_apply]
-        exact (g.left.hom t).2
+        exact (g.left.hom t).property
       obtain ⟨f, hf⟩ := (hbij T hT).2 (g ≫ ι, homOfRangeLe B S hS V hT')
       refine ⟨f, ?_⟩
       change f ≫ m = g
@@ -166,7 +166,7 @@ theorem exists_iso_yoneda_isAffineHom_polarizedIsomSpace (U : BigFppfOver B S hS
   let e : yoneda.obj R ≅ F := F.reprW
   refine ⟨R, e.symm, ⟨fun V hV => ?_⟩⟩
   have hV' : IsAffine (B.inclusion.obj ((polarizedRestriction B hS hT U x
-      (BigFppfOver.opensObj B U.left.obj U.left.property V)).1).base) :=
+      (BigFppfOver.opensObj B U.left.obj U.left.property V)).val).base) :=
     isAffine_polarizedRestriction_base B hS hT U x _ hV
   obtain ⟨H, _, ι, hcard, hcorep⟩ :=
     PolarizedFamily.exists_corepresentation_isoOverBase_of_sectionBijection

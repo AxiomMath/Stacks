@@ -66,6 +66,10 @@ condition (3) of Situation 0GUJ holds there, as Stacks 0FE8 requires.
 * [Stacks Project, Tag 0GUK](https://stacks.math.columbia.edu/tag/0GUK)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits StrictlyPerfect
@@ -280,13 +284,13 @@ represented by a locally bounded complex of finite locally free modules, with `E
 in `A^p(Z₁ ∩ Z₂ ⟶ X)`. -/
 theorem localizedPowerSum_derivedTensor_of_isLocallyBoundedFiniteLocallyFree (p : ℕ) :
     ((LocalizedChernData.ofIsZero C f z E hE h 0).toSituation hc).localizedPowerSum h p =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.1.1 : ℤ) •
-        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.2; omega)
+      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C f z₁ z₂ sq z hz
             (((LocalizedChernData.ofIsZero C f z₁ E₁ hE₁ h₁ 0).toSituation hc₁).localizedPowerSum
-              h₁ q.1.1)
+              h₁ q.val.1)
             (((LocalizedChernData.ofIsZero C f z₂ E₂ hE₂ h₂ 0).toSituation hc₂).localizedPowerSum
-              h₂ q.1.2)) := by
+              h₂ q.val.2)) := by
   let S₁ := (LocalizedChernData.ofIsZero C f z₁ E₁ hE₁ h₁ 0).toSituation hc₁
   let S₂ := (LocalizedChernData.ofIsZero C f z₂ E₂ hE₂ h₂ 0).toSituation hc₂
   let S := (LocalizedChernData.ofIsZero C f z E hE h 0).toSituation hc
@@ -423,17 +427,22 @@ presentations of `F₁` and `F₂` the three objects are complexes, and the form
 theorem LocalizedChernData.localizedPowerSum_derivedTensorOfIsZero (p : ℕ) :
     (LocalizedChernData.derivedTensorOfIsZero C a i₁ i₂ hF₁ hF₂ h₁ h₂ 0).localizedPowerSum hE
         (isZero_derivedTensor_compl_pullback i₁ i₂ hF₁ hF₂ h₁ h₂) p =
-      ∑ q ∈ (antidiagonal p).attach, (p.choose q.1.1 : ℤ) •
-        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.2; omega)
+      ∑ q ∈ (antidiagonal p).attach, (p.choose q.val.1 : ℤ) •
+        bivariantClassDegreeCongr C _ _ _ _ rfl (by have := mem_antidiagonal.1 q.property; omega)
           (supportedIntersectionMul C a i₁ i₂ (IsPullback.of_hasPullback i₁ i₂) _ rfl
-            ((LocalizedChernData.ofIsZero C a i₁ F₁ hF₁ h₁ 0).localizedPowerSum hE₁ h₁ q.1.1)
-            ((LocalizedChernData.ofIsZero C a i₂ F₂ hF₂ h₂ 0).localizedPowerSum hE₂ h₂ q.1.2)) := by
-  let H := hE₁.some.tensor hE₂.some
-  have hc₁ := EnvelopePresentation.exists_isLocallyBoundedFiniteLocallyFree
-    (hE₁.some.tensorLeft hE₂.some)
+            ((LocalizedChernData.ofIsZero C a i₁ F₁ hF₁ h₁ 0).localizedPowerSum hE₁ h₁ q.val.1)
+            ((LocalizedChernData.ofIsZero C a i₂ F₂ hF₂ h₂ 0).localizedPowerSum hE₂ h₂
+                q.val.2)) := by
+  let H := hE₁.some.tensorLeft hE₂.some
+  have hc₁ := EnvelopePresentation.exists_isLocallyBoundedFiniteLocallyFree H
   have hc₂ := EnvelopePresentation.exists_isLocallyBoundedFiniteLocallyFree
     (hE₁.some.tensorRight hE₂.some)
-  have hc := EnvelopePresentation.exists_isLocallyBoundedFiniteLocallyFree H
+  obtain ⟨P, hP, ⟨e⟩⟩ := exists_isLocallyBoundedFiniteLocallyFree_derivedTensor hc₁ hc₂
+  have hc : ∃ P : CochainComplex (OXMod.{u, u, u} H.Y.toRingedSpace) ℤ,
+      IsLocallyBoundedFiniteLocallyFree P ∧ Nonempty (DerivedCategory.Q.obj P ≅
+        (derivedPullback H.f.toLRSHom.toShHom).obj
+          (((derivedTensorProductFunctor X.sheaf).obj F₁).obj F₂)) :=
+    ⟨P, hP, ⟨e ≪≫ (derivedPullbackDerivedTensorIso H.f F₁ F₂).symm⟩⟩
   have hY := localizedPowerSum_derivedTensor_of_isLocallyBoundedFiniteLocallyFree C (H.f ≫ a)
       (pullback.snd i₁ H.f) (pullback.snd i₂ H.f)
       (isPullback_pullbackMap_of_isPullback i₁ i₂ (IsPullback.of_hasPullback i₁ i₂)

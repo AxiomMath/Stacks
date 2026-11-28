@@ -32,6 +32,8 @@ comes locally from `𝒪_{X₀} ⊗ H₁(L_{Γ(X₀, Z)/Γ(Y₀, W)})`
   vanishes locally.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonFunctor
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Stacks.Sheaves.ToposPushforward

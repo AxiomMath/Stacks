@@ -565,9 +565,9 @@ theorem exists_coherent_generic_highTwist {R : Type u} [CommRing R] [IsNoetheria
         I.subschemeι (genericPoint I.subscheme) ∉ J.support →
         ∃ G' : G.Submodule,
           G'.toSheafOfModules.IsCoherent ∧
-          (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.1)),
-            (Scheme.Modules.Hom.app G'.ι U.1 s : Γ(G, U.1)) ∈
-              J.ideal U • (⊤ : Submodule Γ(X, U.1) Γ(G, U.1))) ∧
+          (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
+            (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
+              J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
           Function.Surjective
             (((TopCat.Presheaf.stalkFunctor Ab
               (I.subschemeι (genericPoint I.subscheme))).map
@@ -594,7 +594,7 @@ theorem exists_coherent_generic_highTwist {R : Type u} [CommRing R] [IsNoetheria
       exact FiniteDirectImageCoherent.isCoherent_pushforward_of_isFinite f M
     · have hobj := IdealPowerSmul.obj_idealPowSmul J 1 ((Scheme.Modules.pushforward f).obj F) U
       rw [pow_one] at hobj
-      exact hobj.le s.2
+      exact hobj.le s.property
 
 /-- **Clause (2) of [Stacks, Tag 0B5U] for `L`, from ampleness of `f^* L`.** Every coherent
 `𝒪_X`-module has eventually vanishing higher twisted cohomology.

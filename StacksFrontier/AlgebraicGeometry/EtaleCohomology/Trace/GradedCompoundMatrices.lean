@@ -132,7 +132,7 @@ public def subsetGrading (d : Fin n → ℤ) (S : Set.powersetCard (Fin n) k) : 
 theorem sum_ofFinEmbEquiv_symm (S : Set.powersetCard (Fin n) k) :
     ∑ i, d (ofFinEmbEquiv.symm S i) = subsetGrading k d S := by
   rw [subsetGrading, ofFinEmbEquiv_symm_apply]
-  conv_rhs => rw [← Finset.map_orderEmbOfFin_univ (S : Finset (Fin n)) S.2, Finset.sum_map]
+  conv_rhs => rw [← Finset.map_orderEmbOfFin_univ (S : Finset (Fin n)) S.property, Finset.sum_map]
   rfl
 
 /-- **The compound matrix of a graded upper triangular matrix is graded upper triangular** for the

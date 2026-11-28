@@ -473,7 +473,7 @@ theorem coverPreserving_restrictOpenFunctor (A : CrystallineThickening S) :
             PLift (R.arrows (homOfLE h))),
           x ∈ (A.restrictOpenHom W).hom.targetHom.hom ⁻¹ᵁ i.down.1 := by
       intro x
-      obtain ⟨V, m, hm, hxV⟩ := hR x.1 x.2
+      obtain ⟨V, m, hm, hxV⟩ := hR x.val x.property
       exact ⟨⟨V, leOfHom m, ⟨hm⟩⟩, hxV⟩
     refine (smallTopology S).superset_covering ?_
       (generate_mem_smallTopology_of_mem_restrictCoverage S ⟨_, _, hcov, rfl⟩)
@@ -502,9 +502,9 @@ theorem compatiblePreserving_restrictOpenFunctor (A : CrystallineThickening S) :
       exact congrArg (fun m ↦ m ≫ A.restrictOpenHom Z) he'
     have hmem : ∀ y : B.obj.thickening.target.scheme,
         (f₁ ≫ A.restrictOpenHom Y₁).hom.targetHom.hom.base y ∈ Y₁ ⊓ Y₂ := fun y ↦
-      ⟨(f₁.hom.targetHom.hom.base y).2,
+      ⟨(f₁.hom.targetHom.hom.base y).property,
         (congrArg (fun m : B ⟶ A ↦ m.hom.targetHom.hom.base y) hcomp).symm ▸
-          (f₂.hom.targetHom.hom.base y).2⟩
+          (f₂.hom.targetHom.hom.base y).property⟩
     obtain ⟨p, hp⟩ := exists_comp_restrictOpenHom_eq (Y₁ ⊓ Y₂)
       (f₁ ≫ A.restrictOpenHom Y₁) hmem
     have h1 := comp_restrictOpenLE_eq_of_comp_eq A (inf_le_left (a := Y₁) (b := Y₂)) p f₁ hp

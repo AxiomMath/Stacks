@@ -343,30 +343,30 @@ private def toLiftObj (V : FGModuleCat.{u} k)
 /-- The object a lift lives on lies over the site object `Spec k[V]`. -/
 private theorem liftFiber_obj (V : FGModuleCat.{u} k)
     (y : liftFiber B S hS toS hk p x₀ hx V) :
-    p.obj y.1.right = squareZeroOver k B S hS toS ((fgSiteModule B hk).obj V) :=
-  congrArg Under.right y.2
+    p.obj y.val.right = squareZeroOver k B S hS toS ((fgSiteModule B hk).obj V) :=
+  congrArg Under.right y.property
 
 /-- The arrow of a lift commutes with the square-zero immersion. -/
 private theorem liftFiber_comm (V : FGModuleCat.{u} k)
     (y : liftFiber B S hS toS hk p x₀ hx V) :
-    p.map y.1.hom ≫ eqToHom (liftFiber_obj B S hS toS hk p x₀ hx V y) =
+    p.map y.val.hom ≫ eqToHom (liftFiber_obj B S hS toS hk p x₀ hx V y) =
       eqToHom hx ≫ squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V) := by
-  have hw := Under.w (eqToHom y.2)
+  have hw := Under.w (eqToHom y.property)
   simp only [Under.eqToHom_right] at hw
   exact hw
 
 /-- The arrow of a lift lies over the square-zero immersion. -/
 private theorem liftFiber_isHomLift (V : FGModuleCat.{u} k)
     (y : liftFiber B S hS toS hk p x₀ hx V) :
-    p.IsHomLift (squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V)) y.1.hom :=
-  IsHomLift.of_commsq p _ y.1.hom hx (liftFiber_obj B S hS toS hk p x₀ hx V y)
+    p.IsHomLift (squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V)) y.val.hom :=
+  IsHomLift.of_commsq p _ y.val.hom hx (liftFiber_obj B S hS toS hk p x₀ hx V y)
     (liftFiber_comm B S hS toS hk p x₀ hx V y)
 
 include hx₀ hx in
 /-- The object a lift lives on is the spectrum of the corresponding object of `𝒞_Λ`. -/
 private theorem lift_base (V : FGModuleCat.{u} k)
     (y : liftFiber B S hS toS hk p x₀ hx V) :
-    (p ⋙ Over.post B.inclusion).obj y.1.right =
+    (p ⋙ Over.post B.inclusion).obj y.val.right =
       Over.mk (Spec.map (CommRingCat.ofHom
         (algebraMap Λ ((artinianSquareZeroExtensionFunctor Λ k).obj V))) ≫ iΛ) := by
   rw [← squareZeroOver_post B S hS iΛ toS hk p x₀ hx₀ hx V]
@@ -376,11 +376,11 @@ include hx₀ hx in
 /-- The arrow of a lift lies over the closed point of the spectrum of `k[V]`. -/
 private theorem lift_arrow_base (V : FGModuleCat.{u} k)
     (y : liftFiber B S hS toS hk p x₀ hx V)
-    (hb : (p ⋙ Over.post B.inclusion).obj y.1.right =
+    (hb : (p ⋙ Over.post B.inclusion).obj y.val.right =
       Over.mk (Spec.map (CommRingCat.ofHom
         (algebraMap Λ ((artinianSquareZeroExtensionFunctor Λ k).obj V))) ≫ iΛ)) :
     eqToHom (congrArg Over.left hx₀).symm ≫
-      ((p ⋙ Over.post B.inclusion).map y.1.hom).left ≫
+      ((p ⋙ Over.post B.inclusion).map y.val.hom).left ≫
         eqToHom (congrArg Over.left hb) =
       Spec.map (CommRingCat.ofHom
         (residueMap ((artinianSquareZeroExtensionFunctor Λ k).obj V))) := by
@@ -397,8 +397,8 @@ private def fromLiftObj (V : FGModuleCat.{u} k)
     (y : liftFiber B S hS toS hk p x₀ hx V) :
     DeformationObject iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀ where
   algebra := (artinianSquareZeroExtensionFunctor Λ k).obj V
-  point := y.1.right
-  arrow := y.1.hom
+  point := y.val.right
+  arrow := y.val.hom
   base := lift_base B S hS iΛ toS hk p x₀ hx₀ hx V y
   arrow_base := lift_arrow_base B S hS iΛ toS hk p x₀ hx₀ hx V y
     (lift_base B S hS iΛ toS hk p x₀ hx₀ hx V y)
@@ -468,12 +468,13 @@ private theorem deformationMorphism_map (V : FGModuleCat.{u} k)
 /-- A morphism of lifts over the identity is a comparison isomorphism on bases. -/
 private theorem liftMor_map (V : FGModuleCat.{u} k)
     (y y' : liftFiber B S hS toS hk p x₀ hx V) (ψ : y ⟶ y') :
-    p.map ψ.1.right =
-      eqToHom ((congrArg Under.right y.2).trans (congrArg Under.right y'.2).symm) := by
-  have := ψ.2
+    p.map ψ.val.right =
+      eqToHom ((congrArg Under.right y.property).trans
+          (congrArg Under.right y'.property).symm) := by
+  have := ψ.property
   have h := IsHomLift.fac' (Under.post p)
     (𝟙 (Under.mk (eqToHom hx ≫
-      squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V)))) ψ.1
+      squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V)))) ψ.val
   have h2 := congrArg Under.Hom.right h
   simp only [Under.eqToHom_right, Category.id_comp, eqToHom_trans] at h2
   exact h2
@@ -491,8 +492,8 @@ private def toLiftMor (V : FGModuleCat.{u} k)
       toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V d hd := by
   refine ⟨Under.homMk m.arrow m.triangle, ?_⟩
   refine IsHomLift.of_fac' (Under.post p) _ _
-    (toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V e he).2
-    (toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V d hd).2 ?_
+    (toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V e he).property
+    (toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V d hd).property ?_
   apply Under.UnderMorphism.ext
   simp only [Under.eqToHom_right, Category.id_comp, eqToHom_trans]
   exact deformationMorphism_map B S hS iΛ toS hk p x₀ hx₀ hx V d e hd he m hm
@@ -505,8 +506,8 @@ private def fromLiftMor (V : FGModuleCat.{u} k)
       (fromLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V y')
       (fromLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V y) where
   ringHom := 𝟙 _
-  arrow := ψ.1.right
-  triangle := Under.w ψ.1
+  arrow := ψ.val.right
+  triangle := Under.w ψ.val
   arrow_base := by
     have hψ := liftMor_map B S hS toS hk p x₀ hx V y y' ψ
     simp only [Functor.comp_map, hψ, eqToHom_map, Over.eqToHom_left, eqToHom_trans]
@@ -535,11 +536,11 @@ private theorem fiberMor_ringHom {A : ArtinianLocalAlgCat.{u, u, u} Λ k}
     (z z' : Functor.Fiber
       (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection A)
     (f : z ⟶ z') :
-    (f.1 : DeformationMorphism iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀ z.1 z'.1).ringHom =
-      eqToHom (z.2.trans z'.2.symm) := by
-  have := f.2
+    (f.val : DeformationMorphism iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀ z.val z'.val).ringHom =
+      eqToHom (z.property.trans z'.property.symm) := by
+  have := f.property
   have h := IsHomLift.fac'
-    (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection (𝟙 A) f.1
+    (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection (𝟙 A) f.val
   simp only [Category.id_comp, eqToHom_trans] at h
   exact h
 
@@ -550,7 +551,7 @@ private def toLiftFib (V : FGModuleCat.{u} k)
     (z : Functor.Fiber (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection
       ((artinianSquareZeroExtensionFunctor Λ k).obj V)) :
     liftFiber B S hS toS hk p x₀ hx V :=
-  toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V z.1 z.2
+  toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V z.val z.property
 
 include hx₀ hx in
 /-- A lift of the point, read as a deformation in the fibre over `k[V]`. -/
@@ -571,7 +572,7 @@ private theorem toLiftFib_isIsomorphic (V : FGModuleCat.{u} k)
   obtain ⟨e⟩ := h
   have : IsGroupoid (liftFiber B S hS toS hk p x₀ hx V) :=
     (underPost_isFiberedInGroupoids p hp x₀).fiber_isGroupoid _
-  let φ := toLiftMor B S hS iΛ toS hk p x₀ hx₀ hx V z.1 z'.1 z.2 z'.2 e.hom.1
+  let φ := toLiftMor B S hS iΛ toS hk p x₀ hx₀ hx V z.val z'.val z.property z'.property e.hom.val
     (fiberMor_ringHom B S hS iΛ p x₀ hx₀ z z' e.hom)
   have : IsIso φ := IsGroupoid.all_isIso φ
   exact ⟨(asIso φ).symm⟩
@@ -583,8 +584,8 @@ private theorem fromLiftMor_isHomLift (V : FGModuleCat.{u} k)
     (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection.IsHomLift
       (𝟙 ((artinianSquareZeroExtensionFunctor Λ k).obj V))
       (fromLiftMor B S hS iΛ toS hk p x₀ hx₀ hx V y y' ψ :
-        (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V y').1 ⟶
-          (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V y).1) := by
+        (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V y').val ⟶
+          (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V y).val) := by
   refine IsHomLift.of_fac' _ _ _ rfl rfl ?_
   simp only [eqToHom_refl, Category.comp_id]
   rfl
@@ -610,13 +611,13 @@ private theorem fromLiftFib_isIsomorphic (V : FGModuleCat.{u} k)
   · apply Subtype.ext
     refine DeformationMorphism.ext_of_components iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀
       (by rfl) ?_
-    change (e.hom.1).right ≫ (e.inv.1).right = 𝟙 _
-    exact congrArg (fun t : y ⟶ y => (t.1).right) e.hom_inv_id
+    change (e.hom.val).right ≫ (e.inv.val).right = 𝟙 _
+    exact congrArg (fun t : y ⟶ y => (t.val).right) e.hom_inv_id
   · apply Subtype.ext
     refine DeformationMorphism.ext_of_components iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀
       (by rfl) ?_
-    change (e.inv.1).right ≫ (e.hom.1).right = 𝟙 _
-    exact congrArg (fun t : y' ⟶ y' => (t.1).right) e.inv_hom_id
+    change (e.inv.val).right ≫ (e.hom.val).right = 𝟙 _
+    exact congrArg (fun t : y' ⟶ y' => (t.val).right) e.inv_hom_id
 
 include hx₀ hx in
 /-- The classes of deformations over `k[V]` are the classes of lifts of the point along the
@@ -634,7 +635,7 @@ private def liftClassEquiv (V : FGModuleCat.{u} k) :
     induction q using Quotient.ind with
     | _ z =>
       exact congrArg (Quotient.mk _)
-        (Subtype.ext (fromLiftObj_toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V z.1 z.2))
+        (Subtype.ext (fromLiftObj_toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V z.val z.property))
   right_inv q := by
     induction q using Quotient.ind with
     | _ y =>
@@ -646,7 +647,7 @@ include hx₀ hx in
 the induced arrow of `𝒞_Λ`. -/
 private theorem liftTransition_arrow_base {V W : FGModuleCat.{u} k} (f : V ⟶ W)
     (a' : liftFiber B S hS toS hk p x₀ hx V) (b' : liftFiber B S hS toS hk p x₀ hx W)
-    (φ : b'.1.right ⟶ a'.1.right)
+    (φ : b'.val.right ⟶ a'.val.right)
     [p.IsHomLift (squareZeroOverMap k B S hS toS ((fgSiteModule B hk).map f)) φ] :
     eqToHom (congrArg Over.left (lift_base B S hS iΛ toS hk p x₀ hx₀ hx W b')).symm ≫
       ((p ⋙ Over.post B.inclusion).map φ).left ≫
@@ -694,18 +695,18 @@ private theorem classOf_map_eq
       arrow_base := liftTransition_arrow_base B S hS iΛ toS hk p x₀ hx₀ hx f a' b'' φ }
   have hml0 : (predeformationCategory iΛ (p ⋙ Over.post B.inclusion)
       x₀ hx₀).projection.IsHomLift ((artinianSquareZeroExtensionFunctor Λ k).map f)
-      (m : (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V a').1 ⟶
-        (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx W b'').1) :=
+      (m : (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V a').val ⟶
+        (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx W b'').val) :=
     IsHomLift.of_fac' _ _ _ rfl rfl
       (by simp only [eqToHom_refl, Category.id_comp, Category.comp_id]; rfl)
   have hml : (BasedCategory.ofFunctor
       (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection).p.IsHomLift
       ((artinianSquareZeroExtensionFunctor Λ k).map f)
-      (m : (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V a').1 ⟶
-        (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx W b'').1) := hml0
+      (m : (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V a').val ⟶
+        (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx W b'').val) := hml0
   have hzz : fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V
       (toLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V z) = z :=
-    Subtype.ext (fromLiftObj_toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V z.1 z.2)
+    Subtype.ext (fromLiftObj_toLiftObj B S hS iΛ toS hk p x₀ hx₀ hx V z.val z.property)
   have hz : classOf _ hcof z =
       classOf _ hcof (fromLiftFib B S hS iΛ toS hk p x₀ hx₀ hx V a') := by
     refine (classOf_eq_of_isIsomorphic _ hcof _ _ ?_).symm
@@ -738,13 +739,13 @@ public theorem exists_deformationClassEquiv_squareZeroLiftClasses
         ∃ y : (Under.post p).Fiber (Under.mk (eqToHom hx ≫
             squareZeroArrow k B S hS toS hk ((fgSiteModule B hk).obj V))),
           c V (classOf _ hcof z) = Quotient.mk _ y ∧
-            ∃ (η : y.1.right ≅ ((predeformationCategory iΛ (p ⋙ Over.post B.inclusion)
-                x₀ hx₀).objects z.1).point)
-              (hbase : p.obj y.1.right = p.obj ((predeformationCategory iΛ
-                (p ⋙ Over.post B.inclusion) x₀ hx₀).objects z.1).point),
-              p.map η.hom = eqToHom hbase ∧ y.1.hom ≫ η.hom =
+            ∃ (η : y.val.right ≅ ((predeformationCategory iΛ (p ⋙ Over.post B.inclusion)
+                x₀ hx₀).objects z.val).point)
+              (hbase : p.obj y.val.right = p.obj ((predeformationCategory iΛ
+                (p ⋙ Over.post B.inclusion) x₀ hx₀).objects z.val).point),
+              p.map η.hom = eqToHom hbase ∧ y.val.hom ≫ η.hom =
                 ((predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).objects
-                  z.1).arrow) ∧
+                  z.val).arrow) ∧
       ∀ {V W : FGModuleCat.{u} k} (f : V ⟶ W) t b,
         IsPullbackOfSquareZeroLift k B S hS toS hk p x₀ hx ((fgSiteModule B hk).map f)
           (c V t) b →
@@ -1022,10 +1023,10 @@ public theorem tangentSpace_deformationCategory_linearEquiv
         ∃ y : (Under.post p).Fiber
             (Under.mk (eqToHom hx ≫ squareZeroArrow k B S hS toS hk M)),
           L.liftEquiv M (e (classOf 𝓕 hD.predeformation.cofibered z)) = Quotient.mk _ y ∧
-            ∃ (η : y.1.right ≅ (D.objects z.1).point)
-              (hbase : p.obj y.1.right = p.obj (D.objects z.1).point),
+            ∃ (η : y.val.right ≅ (D.objects z.val).point)
+              (hbase : p.obj y.val.right = p.obj (D.objects z.val).point),
               p.map η.hom = eqToHom hbase ∧
-                y.1.hom ≫ η.hom = (D.objects z.1).arrow := by
+                y.val.hom ≫ η.hom = (D.objects z.val).arrow := by
   intro D 𝓕 hD M L
   let : Fact (IsPredeformationCategory 𝓕.p) := ⟨hD.predeformation⟩
   let : Fact (SchlessingerConditionS2 (Functor.Elements.π
@@ -1118,8 +1119,8 @@ private abbrev trivialLift (V : FGModuleCat.{u} k) : liftFiber B S hS toS hk p x
 
 /-- The canonical arrow of trivial deformations attached to a map of vector spaces. -/
 private def trivialTransition {V W : FGModuleCat.{u} k} (f : V ⟶ W) :
-    (trivialLift B S hS toS hk p hp x₀ hx W).1 ⟶
-      (trivialLift B S hS toS hk p hp x₀ hx V).1 :=
+    (trivialLift B S hS toS hk p hp x₀ hx W).val ⟶
+      (trivialLift B S hS toS hk p hp x₀ hx V).val :=
   letI : (Under.post p : Under x₀ ⥤ Under (p.obj x₀)).IsFibered := underPost_isFibered p hp x₀
   Functor.pullbackFiberMap (Under.post p) (liftId k B S hS toS hk p x₀ hx)
     (liftBaseOverMap k B S hS toS hk p x₀ hx ((fgSiteModule B hk).map f))
@@ -1150,7 +1151,8 @@ private theorem trivialTransition_isHomLift {V W : FGModuleCat.{u} k} (f : V ⟶
   exact isHomLift_right_of_underPost B S hS p x₀
     (trivialTransition B S hS toS hk p hp x₀ hx f)
     (liftBaseOverMap k B S hS toS hk p x₀ hx ((fgSiteModule B hk).map f)).left
-    (trivialLift B S hS toS hk p hp x₀ hx W).2 (trivialLift B S hS toS hk p hp x₀ hx V).2
+    (trivialLift B S hS toS hk p hp x₀ hx W).property (trivialLift B S hS toS hk p hp x₀ hx
+        V).property
 
 /-- The trivial deformation over the trivial square-zero extension by `V`, read as an object
 of the fibre of the predeformation category. -/
@@ -1163,8 +1165,8 @@ private abbrev trivialDeformationFib (V : FGModuleCat.{u} k) :
 point. -/
 private def trivialDeformationMorphism {V W : FGModuleCat.{u} k} (f : V ⟶ W) :
     DeformationMorphism iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀
-      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).1
-      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx W).1 where
+      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).val
+      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx W).val where
   ringHom := (artinianSquareZeroExtensionFunctor Λ k).map f
   arrow := (trivialTransition B S hS toS hk p hp x₀ hx f).right
   triangle := Under.w (trivialTransition B S hS toS hk p hp x₀ hx f)
@@ -1180,17 +1182,17 @@ private theorem trivialDeformationMorphism_isHomLift {V W : FGModuleCat.{u} k} (
     (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection.IsHomLift
       ((artinianSquareZeroExtensionFunctor Λ k).map f)
       (trivialDeformationMorphism B S hS iΛ toS hk p hp x₀ hx₀ hx f :
-        (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).1 ⟶
-          (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx W).1) := by
+        (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).val ⟶
+          (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx W).val) := by
   refine IsHomLift.of_fac' _ _ _
-    (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).2
-    (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx W).2 ?_
+    (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).property
+    (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx W).property ?_
   rfl
 
 /-- The structure arrow of the trivial deformation over the zero module is an isomorphism:
 the square-zero immersion it lies over is one. -/
 private theorem isIso_trivialLift_zero_hom :
-    IsIso (trivialLift B S hS toS hk p hp x₀ hx (FGModuleCat.of k PUnit.{u + 1})).1.hom := by
+    IsIso (trivialLift B S hS toS hk p hp x₀ hx (FGModuleCat.of k PUnit.{u + 1})).val.hom := by
   have h0 : IsIso (squareZeroArrow k B S hS toS hk
       ((fgSiteModule B hk).obj (FGModuleCat.of k PUnit.{u + 1}))) :=
     squareZeroArrow_zero_isIso k B S hS toS hk
@@ -1198,11 +1200,11 @@ private theorem isIso_trivialLift_zero_hom :
     (trivialLift B S hS toS hk p hp x₀ hx (FGModuleCat.of k PUnit.{u + 1}))
   have := hp.isStronglyCartesian_homLift (squareZeroArrow k B S hS toS hk
       ((fgSiteModule B hk).obj (FGModuleCat.of k PUnit.{u + 1})))
-    (trivialLift B S hS toS hk p hp x₀ hx (FGModuleCat.of k PUnit.{u + 1})).1.hom
+    (trivialLift B S hS toS hk p hp x₀ hx (FGModuleCat.of k PUnit.{u + 1})).val.hom
   exact Functor.IsStronglyCartesian.isIso_of_base_isIso p
     (squareZeroArrow k B S hS toS hk
       ((fgSiteModule B hk).obj (FGModuleCat.of k PUnit.{u + 1})))
-    (trivialLift B S hS toS hk p hp x₀ hx (FGModuleCat.of k PUnit.{u + 1})).1.hom
+    (trivialLift B S hS toS hk p hp x₀ hx (FGModuleCat.of k PUnit.{u + 1})).val.hom
 
 /-- Endomorphisms of the trivial deformation over `k[V]`, read in the fibre of the
 predeformation category, are endomorphisms of the trivial lift of the point. -/
@@ -1212,10 +1214,10 @@ private def trivialEndEquiv (V : FGModuleCat.{u} k) :
       (trivialLift B S hS toS hk p hp x₀ hx V ⟶ trivialLift B S hS toS hk p hp x₀ hx V) where
   toFun f :=
     toLiftMor B S hS iΛ toS hk p x₀ hx₀ hx V
-      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).1
-      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).1
-      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).2
-      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).2 f.1
+      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).val
+      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).val
+      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).property
+      (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx V).property f.val
       (fiberMor_ringHom B S hS iΛ p x₀ hx₀ _ _ f)
   invFun χ := fromLiftFibMor B S hS iΛ toS hk p x₀ hx₀ hx V χ
   left_inv f := by
@@ -1252,8 +1254,8 @@ private theorem infinitesimalAutomorphismsAlongSplitPair_eq_top
       (trivialDeformationMorphism B S hS iΛ toS hk p hp x₀ hx₀ hx
         (0 : FGModuleCat.of k PUnit.{u + 1} ⟶ FGModuleCat.of k k) :
         (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx
-            (FGModuleCat.of k PUnit.{u + 1})).1 ⟶
-          (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx (FGModuleCat.of k k)).1)
+            (FGModuleCat.of k PUnit.{u + 1})).val ⟶
+          (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx (FGModuleCat.of k k)).val)
       (trivialDeformationMorphism_isHomLift B S hS iΛ toS hk p hp x₀ hx₀ hx 0) = ⊤ := by
   refine (Subgroup.eq_top_iff' _).2 fun a => ?_
   refine (mem_infinitesimalAutomorphismsAlongSplitPair_iff hcof (dualInclusion Λ k)
@@ -1319,7 +1321,7 @@ public theorem exists_trivialDeformationFunctor_infinitesimalAutomorphisms :
     ∃ (Z : ∀ V : FGModuleCat.{u} k, Functor.Fiber
         (predeformationCategory iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀).projection
           ((artinianSquareZeroExtensionFunctor Λ k).obj V))
-      (τ : ∀ {V W : FGModuleCat.{u} k} (_ : V ⟶ W), (Z V).1 ⟶ (Z W).1)
+      (τ : ∀ {V W : FGModuleCat.{u} k} (_ : V ⟶ W), (Z V).val ⟶ (Z W).val)
       (ψ : ∀ V : FGModuleCat.{u} k, (Z V ⟶ Z V) ≃
         (infinitesimalAutomorphismSetFunctor k B S hS toS hk p x₀ hx hp).obj
           ((fgSiteModule B hk).obj V)),
@@ -1328,7 +1330,7 @@ public theorem exists_trivialDeformationFunctor_infinitesimalAutomorphisms :
           ((artinianSquareZeroExtensionFunctor Λ k).map f) (τ f)) ∧
       (∀ {V W Y : FGModuleCat.{u} k} (f : V ⟶ W) (g : W ⟶ Y), τ (f ≫ g) = τ f ≫ τ g) ∧
       ∀ {V W : FGModuleCat.{u} k} (f : V ⟶ W) (θ : Z V ⟶ Z V) (θ' : Z W ⟶ Z W),
-        τ f ≫ θ'.1 = θ.1 ≫ τ f →
+        τ f ≫ θ'.val = θ.val ≫ τ f →
           ψ W θ' = (infinitesimalAutomorphismSetFunctor k B S hS toS hk p x₀ hx hp).map
             ((fgSiteModule B hk).map f) (ψ V θ) := by
   let : (Under.post p : Under x₀ ⥤ Under (p.obj x₀)).IsFibered := underPost_isFibered p hp x₀
@@ -1370,8 +1372,8 @@ private def infinitesimalComparison
         (trivialDeformationMorphism B S hS iΛ toS hk p hp x₀ hx₀ hx
           (0 : FGModuleCat.of k PUnit.{u + 1} ⟶ FGModuleCat.of k k) :
           (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx
-              (FGModuleCat.of k PUnit.{u + 1})).1 ⟶
-            (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx (FGModuleCat.of k k)).1)
+              (FGModuleCat.of k PUnit.{u + 1})).val ⟶
+            (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx (FGModuleCat.of k k)).val)
         (trivialDeformationMorphism_isHomLift B S hS iΛ toS hk p hp x₀ hx₀ hx 0)) ≃
       ((infinitesimalAutomorphismFunctor k B S hS toS hk p x₀ hx hp hRS).functor.obj
         ((fgSiteModule B hk).obj (FGModuleCat.of k k)) : Type w) :=
@@ -1392,18 +1394,18 @@ private theorem infinitesimalComparison_arrow
       (trivialDeformationMorphism B S hS iΛ toS hk p hp x₀ hx₀ hx
         (0 : FGModuleCat.of k PUnit.{u + 1} ⟶ FGModuleCat.of k k) :
         (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx
-            (FGModuleCat.of k PUnit.{u + 1})).1 ⟶
-          (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx (FGModuleCat.of k k)).1)
+            (FGModuleCat.of k PUnit.{u + 1})).val ⟶
+          (trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx (FGModuleCat.of k k)).val)
       (trivialDeformationMorphism_isHomLift B S hS iΛ toS hk p hp x₀ hx₀ hx 0))) :
     (((infinitesimalAutomorphismFunctor k B S hS toS hk p x₀ hx hp hRS).autEquiv
           ((fgSiteModule B hk).obj (FGModuleCat.of k k))
-        (infinitesimalComparison B S hS iΛ toS hk p hp x₀ hx₀ hx hRS hcof a)).1).right =
+        (infinitesimalComparison B S hS iΛ toS hk p hp x₀ hx₀ hx hRS hcof a)).val).right =
       (a.val.asIso.hom.val :
         DeformationMorphism iΛ (p ⋙ Over.post B.inclusion) x₀ hx₀ _ _).arrow := by
   change (((infinitesimalAutomorphismFunctor k B S hS toS hk p x₀ hx hp hRS).autEquiv _)
     (((infinitesimalAutomorphismFunctor k B S hS toS hk p x₀ hx hp hRS).autEquiv _).symm
       (trivialEndEquiv B S hS iΛ toS hk p hp x₀ hx₀ hx (FGModuleCat.of k k)
-        a.val.asIso.hom)) |>.1).right = _
+        a.val.asIso.hom)) |>.val).right = _
   rw [Equiv.apply_symm_apply]
   rfl
 
@@ -1438,18 +1440,18 @@ public theorem infinitesimalAutomorphisms_deformationCategory_linearEquiv
     let L := infinitesimalAutomorphismFunctor k B S hS toS hk p x₀ hx hp hRS
     let t := trivialDeformation k B S hS toS hk p x₀ hx hp M
     ∃ (hge : g ≫ e = 𝟙 A₀) (z₀ : D.projection.Fiber A₀) (zε : D.projection.Fiber Aε)
-      (i : z₀.1 ⟶ zε.1) (hi : D.projection.IsHomLift g i)
-      (η : (D.objects zε.1).point ≅ t.1.right),
+      (i : z₀.val ⟶ zε.val) (hi : D.projection.IsHomLift g i)
+      (η : (D.objects zε.val).point ≅ t.val.right),
       let G := ↥(infinitesimalAutomorphismsAlongSplitPair hD.predeformation.cofibered g e hge
         i hi)
-      (D.objects zε.1).arrow ≫ η.hom = t.1.hom ∧
+      (D.objects zε.val).arrow ≫ η.hom = t.val.hom ∧
         ∃ hA : AddCommGroup G,
           letI : AddCommGroup G := hA
           ∃ hM : Module k G,
             letI : Module k G := hM
             ∃ E : G ≃ₗ[k] (L.functor.obj M : Type w),
-              ∀ a : G, (L.autEquiv M (E a)).1.right =
-                η.inv ≫ (D.morphisms zε.1 zε.1 a.val.asIso.hom.val).arrow ≫ η.hom := by
+              ∀ a : G, (L.autEquiv M (E a)).val.right =
+                η.inv ≫ (D.morphisms zε.val zε.val a.val.asIso.hom.val).arrow ≫ η.hom := by
   intro D hD A₀ Aε g e M L t
   refine ⟨dualInclusion_comp_dualProjection Λ k,
     trivialDeformationFib B S hS iΛ toS hk p hp x₀ hx₀ hx (FGModuleCat.of k PUnit.{u + 1}),

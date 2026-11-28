@@ -670,11 +670,11 @@ theorem isPushout_etaleLocalRingHom_of_limit (sq : IsPullback g' f' f g)
   obtain ⟨U, hU, V, hV, _, _, hVU, hWU', hpV, hpW⟩ :=
     exists_affineOpen_chart_of_isPullback sq (x'.hom (closedPoint x'.residueField))
   have hpi : c.π.app i₀ (f' (x'.hom (closedPoint x'.residueField))) ∈
-      (p i₀ ⁻¹ᵁ (U : S.Opens)).1 := by
+      (p i₀ ⁻¹ᵁ (U : S.Opens)).carrier := by
     have h := hWU' hpW
     rwa [← hp i₀, Scheme.Hom.comp_preimage] at h
   obtain ⟨-, ⟨W₀, hW₀, rfl⟩, hpW₀, hW₀U⟩ :=
-    (D.obj i₀).isBasis_affineOpens.exists_subset_of_mem_open hpi (p i₀ ⁻¹ᵁ (U : S.Opens)).2
+    (D.obj i₀).isBasis_affineOpens.exists_subset_of_mem_open hpi (p i₀ ⁻¹ᵁ (U : S.Opens)).is_open'
   have _ : IsAffineHom (c.π.app i₀) := isAffineHom_π_app D c hc i₀
   have hW : IsAffineOpen (c.π.app i₀ ⁻¹ᵁ (W₀ : (D.obj i₀).Opens)) := hW₀.preimage (c.π.app i₀)
   have hle₀ : ∀ {Y : Scheme.{u}} (k : Y ⟶ D.obj i₀) (q : Y ⟶ S), k ≫ p i₀ = q →

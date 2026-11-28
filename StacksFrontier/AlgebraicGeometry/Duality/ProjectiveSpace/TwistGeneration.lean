@@ -196,7 +196,7 @@ theorem subsingleton_twistOver_shift_hom (K : DerivedCategory (projectiveSpaceOv
   have h₁ : ∀ (i : Fin (n + 1)) (p : ℤ), Subsingleton (twist (ULift.{u} ℤ) n (-(i : ℤ)) ⟶
       (shiftFunctor (DerivedCategory (Mods (ULift.{u} ℤ) n)) p).obj RK) := fun i p =>
     (twistHomEquiv n S K _ p).subsingleton_congr.1
-      ((forall_subsingleton_shift_hom_iff _ K).1 (h i (Nat.lt_succ_iff.1 i.2)) p)
+      ((forall_subsingleton_shift_hom_iff _ K).1 (h i (Nat.lt_succ_iff.1 i.isLt)) p)
   have h₂ : ∀ (p : ℤ) (f : twistSum (ULift.{u} ℤ) n ⟶
       (shiftFunctor (DerivedCategory (Mods (ULift.{u} ℤ) n)) p).obj RK), f = 0 :=
     fun p f => biproduct.hom_ext' _ _ fun i => (h₁ i p).elim _ _

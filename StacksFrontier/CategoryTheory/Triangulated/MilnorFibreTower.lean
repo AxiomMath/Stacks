@@ -300,7 +300,7 @@ public def degreeIso (F : ℕᵒᵖ ⥤ CochainComplex A ℤ) (i j : ℤ) (hij :
   hom := biprod.lift ((mappingCocone.fst (oneMinusShift F)).f i)
     ((mappingCocone.snd (oneMinusShift F)).v i j hij)
   inv := biprod.desc ((mappingCocone.inl (oneMinusShift F)).v i i (add_zero i))
-    ((mappingCocone.inr (oneMinusShift F)).1.v j i (by omega))
+    ((mappingCocone.inr (oneMinusShift F)).val.v j i (by omega))
   hom_inv_id := by
     rw [biprod.lift_desc]
     exact mappingCocone.id_X _ i j hij

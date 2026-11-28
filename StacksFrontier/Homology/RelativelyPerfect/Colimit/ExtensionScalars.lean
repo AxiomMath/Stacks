@@ -148,7 +148,7 @@ private def extensionScalarsComplexId.{u, v} (R : Type u) [CommRing R] :
   let e := NatIso.mapHomologicalComplex
     (ModuleCat.extendScalarsId.{u, max u v} R) (ComplexShape.up ℤ)
   exact Functor.isoWhiskerRight e DerivedCategory.Q
-set_option backward.isDefEq.respectTransparency false in
+
 /-- The unit comparison for derived extension of scalars, obtained by uniqueness. -/
 private def derivedExtensionScalarsId.{u, v} (R : Type u) [CommRing R] :
     𝟭 (DerivedCategory (ModuleCat.{max u v} R)) ≅
@@ -397,7 +397,6 @@ private theorem exists_derivedExtensionScalarsComp :
 
 end DerivedComposition
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The derived unit comparison agrees with the ordinary unit on complexes. -/
 private theorem derivedExtensionScalarsId_comparison.{u, v} (R : Type u) [CommRing R]
     (P : CochainComplex (ModuleCat.{max u v} R) ℤ) :
@@ -411,7 +410,6 @@ section ScalarExtensionCoherence
 
 universe u v
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Associativity for inverse scalar-extension comparisons. -/
 private lemma extendScalarsComp_inv_app
     {A B C D : Type u} [CommRing A] [CommRing B] [CommRing C] [CommRing D]
@@ -432,7 +430,6 @@ private lemma extendScalarsComp_inv_app
   have he : e₁ = e₂ := Iso.ext (ModuleCat.extendScalars_assoc.{u, max u v} f g h)
   simpa [e₁, e₂] using congrArg (fun e ↦ e.inv.app M) he
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The scalar-extension composition comparison at an identity map is the unit. -/
 private lemma extendScalarsComp_id_hom_app {A B : Type u} [CommRing A] [CommRing B]
     (f : A →+* B) (M : ModuleCat.{max u v} A) :
@@ -606,7 +603,6 @@ private lemma derivedHomBaseChange_ofHom
       (extensionOfScalarsComplexComp.{u, v} f g).inv.app F)
     ((totalDerivedExtensionScalars.{u, u, v} g).comparison.naturality ψ)
 
-set_option backward.isDefEq.respectTransparency false in
 include hcomp in
 /-- Successive base changes of a derived morphism agree with their composite. -/
 private theorem derivedHomBaseChange_comp
@@ -642,7 +638,6 @@ private theorem derivedHomBaseChange_comp
   erw [(comp g h).hom.naturality_assoc φ]
   simp
 
-set_option backward.isDefEq.respectTransparency false in
 include hcomp in
 /-- Base change along the identity acts identically on derived morphisms. -/
 private theorem derivedHomBaseChange_id
@@ -688,7 +683,6 @@ private theorem derivedHomBaseChangeAlong_rfl
   simp [derivedHomBaseChangeAlong, derivedHomBaseChange, Iso.homCongr,
     derivedExtensionScalarsCongr]
 
-set_option backward.isDefEq.respectTransparency false in
 include hcomp in
 /-- Base change along two commuting triangles is base change along the outer triangle. -/
 private theorem derivedHomBaseChangeAlong_comp
@@ -708,7 +702,6 @@ private theorem derivedHomBaseChangeAlong_comp
   exact (derivedHomBaseChange_comp comp hcomp f g h φ).trans
     (derivedHomBaseChangeAlong_rfl comp f (h.comp g) φ).symm
 
-set_option backward.isDefEq.respectTransparency false in
 include hcomp in
 /-- The identity triangle induces the identity map of derived Hom sets. -/
 private theorem derivedHomBaseChangeAlong_id
@@ -719,7 +712,6 @@ private theorem derivedHomBaseChangeAlong_id
     derivedHomBaseChangeAlong comp f (RingHom.id B) f (RingHom.id_comp f) φ = φ :=
   (derivedHomBaseChangeAlong_rfl comp f _ φ).trans (derivedHomBaseChange_id comp hcomp f φ)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Derived Hom between two base-changed objects, as a functor of the target ring. -/
 private def derivedHomFunctor {A : Type u} [CommRing A]
     (K L : DerivedCategory (ModuleCat.{max u v} A)) :

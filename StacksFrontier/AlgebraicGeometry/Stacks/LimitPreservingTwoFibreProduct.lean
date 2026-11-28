@@ -78,15 +78,15 @@ private lemma factor_through_stage
     [IsCofiltered I] (Dg : I ⥤ C) (cc : Cone Dg)
     [(colimitComparison pY Dg cc).Full]
     (i : I) (x : pX.Fiber cc.pt) (xi : pX.Fiber (Dg.obj i))
-    (yj : pY.Fiber (Dg.obj i)) (δ : x.1 ⟶ xi.1) (γ : G.obj x.1 ⟶ yj.1)
+    (yj : pY.Fiber (Dg.obj i)) (δ : x.val ⟶ xi.val) (γ : G.obj x.val ⟶ yj.val)
     [pX.IsHomLift (cc.π.app i) δ] [pY.IsHomLift (cc.π.app i) γ] :
     ∃ (k : I) (t : k ⟶ i) (xk : pX.Fiber (Dg.obj k))
-      (δk : x.1 ⟶ xk.1) (γk : G.obj xk.1 ⟶ yj.1),
+      (δk : x.val ⟶ xk.val) (γk : G.obj xk.val ⟶ yj.val),
       pX.IsHomLift (cc.π.app k) δk ∧ pY.IsHomLift (Dg.map t) γk ∧
       G.map δk ≫ γk = γ := by
-  let z : pY.Fiber cc.pt := ⟨G.obj x.1, (Functor.congr_obj hG x.1).trans x.2⟩
+  let z : pY.Fiber cc.pt := ⟨G.obj x.val, (Functor.congr_obj hG x.val).trans x.property⟩
   let yi : pY.Fiber (Dg.obj i) :=
-    ⟨G.obj xi.1, (Functor.congr_obj hG xi.1).trans xi.2⟩
+    ⟨G.obj xi.val, (Functor.congr_obj hG xi.val).trans xi.property⟩
   let aa : pY.SplitFiber (Dg.obj i) := ⟨Dg.obj i, yi, 𝟙 _⟩
   let bb : pY.SplitFiber (Dg.obj i) := ⟨Dg.obj i, yj, 𝟙 _⟩
   have hδY : pY.IsHomLift (cc.π.app i) (G.map δ) :=
@@ -118,16 +118,16 @@ private lemma factor_through_stage
       (congrArg (Functor.pullbackFiber pY yj) hi) hη hg).trans
         ((heq_of_eq (by simp [f] : η ≫ f = θ)).trans hθ.symm)
   let xk := Functor.pullbackFiber pX xi si
-  let d := Functor.IsPreFibered.pullbackMap xi.2 si
+  let d := Functor.IsPreFibered.pullbackMap xi.property si
   let δk := Functor.IsStronglyCartesian.map pX si d
     (g := cc.π.app k) (by simpa using hi.symm) δ
   let _ : pY.IsHomLift si (G.map d) := Functor.isHomLift_map_of_comp_eq hG si d
   let ηs := Functor.toPullbackFiber pY
-    (⟨G.obj xk.1, (Functor.congr_obj hG xk.1).trans xk.2⟩ : pY.Fiber (Dg.obj k))
+    (⟨G.obj xk.val, (Functor.congr_obj hG xk.val).trans xk.property⟩ : pY.Fiber (Dg.obj k))
     yi si (G.map d)
   let γk := Functor.Fiber.fiberInclusion.map ηs ≫
     Functor.Fiber.fiberInclusion.map g ≫
-      Functor.IsPreFibered.pullbackMap yj.2 si
+      Functor.IsPreFibered.pullbackMap yj.property si
   have hδk : pX.IsHomLift (cc.π.app k) δk := inferInstance
   let _ : pY.IsHomLift (cc.π.app k) (G.map δk) :=
     Functor.isHomLift_map_of_comp_eq hG _ δk
@@ -135,7 +135,7 @@ private lemma factor_through_stage
       Functor.Fiber.fiberInclusion.map ηk ≫
         Functor.pullbackFiberProj yi si (cc.π.app k) := by
     apply Functor.IsStronglyCartesian.ext pY si
-      (Functor.IsPreFibered.pullbackMap yi.2 si) (cc.π.app k)
+      (Functor.IsPreFibered.pullbackMap yi.property si) (cc.π.app k)
     dsimp only [ηs, ηk]
     simp only [Category.assoc, Functor.toPullbackFiber_fac,
       Functor.pullbackFiberProj_fac]
@@ -155,10 +155,10 @@ private lemma factor_through_stage
       ((Functor.SplitFiber.restrict pY (cc.π.app k)).map
         (X := (Functor.SplitFiber.restrict pY (Dg.map s)).obj aa)
         (Y := (Functor.SplitFiber.restrict pY (Dg.map s)).obj bb) g) ≫
-        Functor.IsPreFibered.pullbackMap yj.2 (cc.π.app k ≫ si) =
+        Functor.IsPreFibered.pullbackMap yj.property (cc.π.app k ≫ si) =
       Functor.pullbackFiberProj yi si (cc.π.app k) ≫
         Functor.Fiber.fiberInclusion.map g ≫
-          Functor.IsPreFibered.pullbackMap yj.2 si at hfac
+          Functor.IsPreFibered.pullbackMap yj.property si at hfac
     rw [Category.assoc, ← hfac, ← Functor.map_comp_assoc, hηg]
     exact Functor.toPullbackFiber_fac pY z yj _ γ
 
@@ -166,14 +166,14 @@ private lemma factor_through_stage
 to any earlier stage of the diagram. -/
 private lemma homLift_at_earlier_stage (pX : XA ⥤ C) [pX.IsFibered]
     (Dg : I ⥤ C) (cc : Cone Dg) {i k : I} (s : k ⟶ i)
-    (x : pX.Fiber cc.pt) (xi : pX.Fiber (Dg.obj i)) (δ : x.1 ⟶ xi.1)
+    (x : pX.Fiber cc.pt) (xi : pX.Fiber (Dg.obj i)) (δ : x.val ⟶ xi.val)
     (hδ : pX.IsHomLift (cc.π.app i) δ) :
-    ∃ (xk : pX.Fiber (Dg.obj k)) (δk : x.1 ⟶ xk.1),
+    ∃ (xk : pX.Fiber (Dg.obj k)) (δk : x.val ⟶ xk.val),
       pX.IsHomLift (cc.π.app k) δk := by
   let := hδ
   exact ⟨Functor.pullbackFiber pX xi (Dg.map s),
     Functor.IsStronglyCartesian.map pX (Dg.map s)
-      (Functor.IsPreFibered.pullbackMap xi.2 (Dg.map s))
+      (Functor.IsPreFibered.pullbackMap xi.property (Dg.map s))
       (g := cc.π.app k) (cc.w s).symm δ, inferInstance⟩
 
 /-- Object descent produces a representative at a stage mapping to any
@@ -181,7 +181,7 @@ prescribed stage. -/
 private lemma descentObj_at_stage (pX : XA ⥤ C) [pX.IsFibered]
     [IsCofiltered I] (Dg : I ⥤ C) (cc : Cone Dg) (hd : DescentObj pX Dg cc)
     (x : pX.Fiber cc.pt) (i : I) :
-    ∃ (k : I) (_s : k ⟶ i) (xk : pX.Fiber (Dg.obj k)) (δ : x.1 ⟶ xk.1),
+    ∃ (k : I) (_s : k ⟶ i) (xk : pX.Fiber (Dg.obj k)) (δ : x.val ⟶ xk.val),
       pX.IsHomLift (cc.π.app k) δ := by
   obtain ⟨i', xi', δ', hδ'⟩ := hd x
   obtain ⟨xk, δk, hδk⟩ := homLift_at_earlier_stage pX Dg cc
@@ -218,13 +218,13 @@ private lemma descentObj_twoFibreProduct
     IsHomLift.comp_lift_id_left' pM cc.pt Wiso.hom (cc.π.app k) (G.map δZ)
   obtain ⟨k', t, xk', δk, γk, hδk, hγk, hcomm⟩ :=
     factor_through_stage pA pM hM F hF Dg cc k x₀ xk
-      (⟨G.obj z₁.1, (Functor.congr_obj hG z₁.1).trans z₁.2⟩ : pM.Fiber (Dg.obj k))
+      (⟨G.obj z₁.val, (Functor.congr_obj hG z₁.val).trans z₁.property⟩ : pM.Fiber (Dg.obj k))
       δX (Wiso.hom ≫ G.map δZ)
   let := hδk
   let := hγk
   let ff := Dg.map t
   let zk := Functor.pullbackFiber pZ z₁ ff
-  let dZ := Functor.IsPreFibered.pullbackMap z₁.2 ff
+  let dZ := Functor.IsPreFibered.pullbackMap z₁.property ff
   let δkZ := Functor.IsStronglyCartesian.map pZ ff dZ
     (g := cc.π.app k') (cc.w t).symm δZ
   let : pM.IsHomLift ff (G.map dZ) :=
@@ -252,10 +252,10 @@ private lemma descentObj_twoFibreProduct
       ← G.map_comp, Functor.IsStronglyCartesian.fac]
   let Wk : TwoFibreProductOver pA pZ pM F G :=
     { base := Dg.obj k'
-      x := xk'.1
-      y := zk.1
-      hx := xk'.2
-      hy := zk.2
+      x := xk'.val
+      y := zk.val
+      hx := xk'.property
+      hy := zk.property
       iso := asIso αk
       vertical := by
         change pM.IsHomLift (𝟙 (Dg.obj k')) αk

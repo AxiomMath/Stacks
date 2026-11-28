@@ -361,7 +361,8 @@ theorem locallyHasFiniteTorDimension_of_isShriekOfStructureSheafOnCharts [Perfec
     (hw : IsShriekOfStructureSheafOnCharts f ω.obj) :
     RingedSpace.LocallyHasFiniteTorDimension
       (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _)
+      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base))
       ((Scheme.Hom.derivedScalarRestriction f.left).obj ω.obj) := by
   refine
     Scheme.Hom.locallyHasFiniteTorDimension_derivedScalarRestriction_of_exists_uniform_base_bound
@@ -393,7 +394,8 @@ theorem isPerfectRelativeTo_of_isShriekOfStructureSheafOnCharts [Flat f.left]
     (ω : quasiCoherentDerivedCategory.{u + 1, u} X.left)
     (hw : IsShriekOfStructureSheafOnCharts f ω.obj) :
     letI := locallyOfFinitePresentation_left f
-    f.left.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _)
+    f.left.IsPerfectRelativeTo (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (RingedSpace.inverseImage Y.left.toRingedSpace f.left.base))
       ω.obj :=
   let := locallyOfFinitePresentation_left f
   ⟨isPseudoCoherent_of_isShriekOfStructureSheafOnCharts f ω hw,

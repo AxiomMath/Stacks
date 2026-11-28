@@ -36,6 +36,16 @@ Everything lives in the namespace `Crystalline.GlobalCrystallineSituation.SmallS
 * [Stacks Project, Tag 07MW](https://stacks.math.columbia.edu/tag/07MW)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
@@ -154,6 +164,8 @@ def toAmbientModuleSheafGlobalSectionsIso :
     T.toAmbientModuleSheaf ⋙
         CrystallineThickening.ambientLinearGlobalSections T.crystallineThickening ≅
       baseGlobalSectionsFunctor T.toBase :=
+  haveI := instHasSheafifyOpensSpaceAddCommGrpCat
+      T.crystallineThickening.obj.thickening.target.scheme
   Functor.isoWhiskerLeft T.toAmbientModuleSheaf
       (Sheaf.ΓNatIsoSheafSections _ _ isTerminalTop) ≪≫
     NatIso.ofComponents T.toAmbientModuleSheafTopIso (fun _ => rfl)
@@ -163,7 +175,9 @@ section Derived
 variable [HasDerivedCategory.{w₁} (TwistedModules T.toBase)]
   [HasDerivedCategory.{w₂} (CrystallineThickening.AmbientModuleSheaf T.crystallineThickening)]
   [HasDerivedCategory.{w₃} (ModuleCat.{u + 1} Γ(S.S.scheme, ⊤))]
-  [hY : HasDerivedCategory.{w₄} (Sheaf (Opens.grothendieckTopology
+  [hY : haveI := instHasSheafifyOpensSpaceAddCommGrpCat
+            T.crystallineThickening.obj.thickening.target.scheme;
+    HasDerivedCategory.{w₄} (Sheaf (Opens.grothendieckTopology
     T.crystallineThickening.obj.thickening.target.scheme) AddCommGrpCat.{u + 1})]
   [HasDerivedCategory.{w₅} AddCommGrpCat.{u + 1}]
 
@@ -174,6 +188,9 @@ theorem rightAcyclic_toAmbientModuleSheaf_obj_of_injective (I : TwistedModules T
     [Injective I] :
     (CrystallineThickening.ambientLinearGlobalSections T.crystallineThickening).rightAcyclic
       (T.toAmbientModuleSheaf.obj I) := by
+  have := instHasSheafifyOpensSpaceAddCommGrpCat T.Y
+  have := instHasSheafifyOpensSpaceAddCommGrpCat
+      T.crystallineThickening.obj.thickening.target.scheme
   let : HasDerivedCategory.{w₄}
       (Sheaf (Opens.grothendieckTopology T.Y) AddCommGrpCat.{u + 1}) := hY
   have : EnoughInjectives (Sheaf (Opens.grothendieckTopology

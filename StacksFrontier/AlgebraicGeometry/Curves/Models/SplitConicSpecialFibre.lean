@@ -214,7 +214,7 @@ theorem point_comp_lineMap (y : Fin 3 → MvPolynomial (Fin (1 + 1)) κ)
   have hX : (X s : MvPolynomial (Fin (1 + 1)) κ) = lineHom π y hy hlin (conicCoord π t) := by
     change _ = conicHom π _ y hy (conicCoord π t)
     rw [conicHom_coord, ht]
-  rw [ProjPoint.point_congr _ _ hX _ ((lineHom π y hy hlin).2 (conicCoord_mem π t)) _ _
+  rw [ProjPoint.point_congr _ _ hX _ ((lineHom π y hy hlin).map_mem (conicCoord_mem π t)) _ _
     (by rw [← hX]; exact hu)]
   exact ProjPoint.point_comp_map _ _ _ _ _ _ _ _
 

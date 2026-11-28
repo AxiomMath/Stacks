@@ -245,7 +245,7 @@ theorem dualRepRightAction_algebraMap (a : A) :
       (single (1 : H) a • (φ : DualRep (restrictRep (A := A) ρ))) y
   refine Eq.trans ?_ (single_smul_dualRep (restrictRep (A := A) ρ) (1 : H) a
     (show DualRep (restrictRep (A := A) ρ) from φ) y).symm
-  rw [inv_one, map_one, Module.End.one_apply, algebraMap_smul, map_smul, smul_eq_mul]
+  rw [inv_one, map_one, one_apply_eq_self, algebraMap_smul, map_smul, smul_eq_mul]
 
 omit [Fintype H] in
 /-- `N^∨` is finite when `N` is, for `A = ℤ/n`. -/

@@ -37,12 +37,16 @@ Hence the obstruction groups of all deformations of `x₀` vanish as soon as
 * [Stacks Project, Tag 09DL](https://stacks.math.columbia.edu/tag/09DL)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+open AlgebraicGeometry.ProperFlatSpaceDeformation in
+attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy_specialFibreModelHom
+
 @[expose] public noncomputable section
 
 open CategoryTheory Deformation Deformation.Artin
-
-attribute [-instance] AlgebraicGeometry.Space.modelHasSheafifyULift
-  AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 namespace AlgebraicGeometry.ProperFlatSpaceDeformation
 

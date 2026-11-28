@@ -160,7 +160,7 @@ theorem exists_ne_zero_smul_eq_zero_of_mkQ_eq_zero {a : M}
     (h : (Submodule.torsion ℤ_[p] M).mkQ a = 0) : ∃ s : ℤ_[p], s ≠ 0 ∧ s • a = 0 := by
   rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h
   obtain ⟨s, hs⟩ := (Submodule.mem_torsion_iff a).1 h
-  exact ⟨s, nonZeroDivisors.ne_zero s.2, hs⟩
+  exact ⟨s, nonZeroDivisors.ne_zero s.property, hs⟩
 
 end Rational
 

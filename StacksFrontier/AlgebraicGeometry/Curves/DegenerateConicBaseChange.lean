@@ -152,7 +152,7 @@ theorem conicForm_irreducible {k : Type u} [Field k] (hk : ∀ c : k, c ^ 2 ≠ 
       map_pow, Polynomial.C_neg]
     ring
   rw [hmap]
-  refine X_pow_sub_C_irreducible_of_prime Nat.prime_two ?_
+  refine irreducible_X_pow_sub_C_of_prime Nat.prime_two ?_
   intro b hb
   have hx : algebraMap A F (MvPolynomial.X 0) ≠ 0 := by
     rw [Ne, IsFractionRing.to_map_eq_zero_iff]
@@ -392,7 +392,7 @@ theorem geometricallyIntegral_opens_ι {X : Scheme.{u}} {k : Type u} [Field k]
     refine ⟨⟨p, ?_⟩⟩
     change (Limits.pullback.fst f y).base p ∈ U
     rw [hp]
-    exact u.2
+    exact u.property
   have hpaste : IsPullback (Limits.pullback.fst f y ∣_ U)
       ((Limits.pullback.fst f y ⁻¹ᵁ U).ι ≫ Limits.pullback.snd f y) (U.ι ≫ f) y :=
     (isPullback_morphismRestrict (Limits.pullback.fst f y) U).paste_vert

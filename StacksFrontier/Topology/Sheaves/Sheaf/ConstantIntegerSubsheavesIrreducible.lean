@@ -81,7 +81,7 @@ private lemma exists_zmultiples_eq (H : AddSubgroup (ULift.{v} ℤ)) :
     refine ⟨?_, fun hz => ⟨ULift.up z, hz, rfl⟩⟩
     rintro ⟨x, hx, rfl⟩
     exact hx
-  obtain ⟨n, hn⟩ := (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top _).mp
+  obtain ⟨n, hn⟩ := (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq _).mp
     (H.map e.toAddMonoidHom).isAddCyclic
   replace hn := hn.symm
   refine ⟨ULift.up n, ?_⟩
@@ -120,7 +120,7 @@ private noncomputable def irreducibleConstantModelRestrictIsoApp (X : TopCat.{u}
   have pToQ : PLift (∃ x : ((Opens.toTopCat X).obj U), x ∈ V.unop) →
       PLift (∃ x : X, x ∈ O) := fun p => ⟨by
     obtain ⟨x, hx⟩ := p.down
-    exact ⟨x.1, Set.mem_image_of_mem _ hx⟩⟩
+    exact ⟨x.val, Set.mem_image_of_mem _ hx⟩⟩
   let f : (irreducibleConstantModel ((Opens.toTopCat X).obj U) A).obj V ⟶
       (restrictPresheaf (irreducibleConstantModel X A) U).obj V := AddCommGrpCat.ofHom {
     toFun := fun s h => s (qToP h)
@@ -170,7 +170,7 @@ private def sectionValueSubgroup (X : TopCat.{u}) [IrreducibleSpace X]
   add_mem' := by
     rintro a b ⟨U, hU, s, rfl⟩ ⟨V, hV, t, rfl⟩
     let W : Opens X := U ⊓ V
-    have hW : (W : Set X).Nonempty := nonempty_preirreducible_inter U.2 V.2 hU hV
+    have hW : (W : Set X).Nonempty := nonempty_preirreducible_inter U.is_open' V.is_open' hU hV
     let iU : W ⟶ U := homOfLE inf_le_left
     let iV : W ⟶ V := homOfLE inf_le_right
     refine ⟨W, hW, (F.map iU.op).hom s + (F.map iV.op).hom t, ?_⟩
@@ -536,7 +536,7 @@ theorem exists_open_restrict_iso_constant_zmultiples
     hd ▸ AddSubgroup.mem_zmultiples d
   have : IrreducibleSpace ((Opens.toTopCat X).obj U) :=
     Subtype.irreducibleSpace ⟨hU,
-      PreirreducibleSpace.isPreirreducible_univ.open_subset U.2 (Set.subset_univ _)⟩
+      PreirreducibleSpace.isPreirreducible_univ.open_subset U.is_open' (Set.subset_univ _)⟩
   exact ⟨U, hU, d, subsheafRestrictIso X H U hU d hd s hs, constantSheafRestrictIso X U _,
     constantSheafRestrictIso_unit X U _, subsheafRestrictIso_compat X H U hU d hd s hs⟩
 

@@ -253,7 +253,7 @@ private theorem transition_pure_homMk_id {U : Cᵒᵖ} {b : StructuredArrow U.un
 /-- The restriction of a homogeneous element is homogeneous of the same degree. -/
 def restrPiece {U V : C'ᵒᵖ} (a : V ⟶ U) {p : ℤ} (x : (X.obj V).grading p) :
     (X.obj U).grading p :=
-  ⟨X.restrFun a x, (X.restr a).map_grading p x x.2⟩
+  ⟨X.restrFun a x, (X.restr a).map_grading p x x.property⟩
 
 variable (U : Cᵒᵖ)
 
@@ -468,7 +468,7 @@ def diagramMap (f : X ⟶ Y) (U : Cᵒᵖ) : diagram X U ⟶ diagram Y U where
       (transition Y g.unop).toFun ((termMap f i.unop).toFun (pure X i.unop x c))
     rw [transition_pure, termMap_pure, termMap_pure]
     refine Eq.trans ?_ (transition_pure Y g.unop p
-      ⟨_, (f.app _).map_grading p x x.2⟩ c).symm
+      ⟨_, (f.app _).map_grading p x x.property⟩ c).symm
     exact congrArg (fun w => pure Y j.unop w c) (f.naturality g.unop.right.op x).symm
 
 /-- **A morphism of presheaves of section modules, on the extensions.** -/
@@ -495,7 +495,7 @@ def extMap (f : X ⟶ Y) : extSystem X ⟶ extSystem Y where
         change (restrLeg Y a j.unop).toFun ((termMap f j.unop).toFun (pure X j.unop x c)) =
           (termMap f (pre F a j.unop)).toFun ((restrLeg X a j.unop).toFun (pure X j.unop x c))
         rw [termMap_pure, restrLeg_pure, termMap_pure]
-        exact restrLeg_pure Y a j.unop p ⟨_, (f.app _).map_grading p x x.2⟩ c
+        exact restrLeg_pure Y a j.unop p ⟨_, (f.app _).map_grading p x x.property⟩ c
     exact congrArg (fun g => g.toFun w) key
 
 /-- The map on extensions sends the germ of `z` at `b` to the germ of its image under the map

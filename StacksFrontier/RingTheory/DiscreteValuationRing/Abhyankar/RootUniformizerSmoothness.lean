@@ -56,10 +56,6 @@ private theorem residueFieldMap_surjective_integralClosure_root_uniformizer
     IsLocalRing.eq_maximalIdeal hm
   subst m
   let := hl
-  replace hf : (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π n)).inertiaDeg A = 1 := by
-    rw [Ideal.inertiaDeg_eq_of_isMaximal (IsLocalRing.maximalIdeal A)
-      (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π n))]
-    simpa using hf
   rw [Ideal.inertiaDeg_eq_of_isMaximal (IsLocalRing.maximalIdeal A)
     (IsLocalRing.maximalIdeal (Stacks.KummerExtension.A1 K π n))] at hf
   change Module.finrank (IsLocalRing.ResidueField A)
@@ -219,7 +215,7 @@ theorem formallySmoothNAdic_over_root_uniformizer
     (hπ : Irreducible π) (hn : 2 ≤ n) (he : ramificationIndex A B = n)
     (htame : ringChar (IsLocalRing.ResidueField A) = 0 ∨
       Nat.Coprime (ringChar (IsLocalRing.ResidueField A)) n ∧
-        Algebra.IsSeparableExtension (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
+        Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField B))
     (f : L ⊗[K] Stacks.KummerExtension.K1 K π n →ₐ[L] E) (hf : Function.Surjective f) :
     RingHom.FormallySmoothNAdic.{y} (algebraMap (Stacks.KummerExtension.A1 K π n) D)
       (IsLocalRing.maximalIdeal D) := by
@@ -228,10 +224,10 @@ theorem formallySmoothNAdic_over_root_uniformizer
     (htame.imp_right And.left)
   have hunitB : IsUnit (n : B) := by
     simpa only [map_natCast] using hunitA.map (algebraMap A B)
-  have hs : Algebra.IsSeparableExtension (IsLocalRing.ResidueField A)
+  have hs : Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField A)
       (IsLocalRing.ResidueField B) := by
     rcases htame with h | h
-    · exact isSeparableExtension_of_ringChar_eq_zero _ _ h
+    · exact isTranscendentalSeparable_of_ringChar_eq_zero _ _ h
     · exact h.2
   let := hs
   obtain ⟨t, ht⟩ := IsDiscreteValuationRing.exists_prime B
@@ -270,7 +266,7 @@ private theorem exists_integralClosure_localization
       ∀ a : integralClosure R E,
         (algebraMap (integralClosure R E) (integralClosure Rₘ E) a : E) = (a : E) := by
   let f : integralClosure R E →+* integralClosure Rₘ E :=
-    { toFun := fun a ↦ ⟨a, a.2.tower_top⟩
+    { toFun := fun a ↦ ⟨a, a.property.tower_top⟩
       map_one' := rfl
       map_mul' := fun _ _ ↦ rfl
       map_zero' := rfl
@@ -372,7 +368,7 @@ theorem isLocalHom_localizationAtPrime_of_isIntegral
     [Algebra A C] [Algebra C D] [Algebra A D] [IsScalarTower A C D]
     [Algebra.IsIntegral A C] (p : Ideal C) [p.IsMaximal]
     [IsLocalization.AtPrime D p] [IsLocalRing D] : IsLocalHom (algebraMap A D) := by
-  apply ((IsLocalRing.local_hom_TFAE (algebraMap A D)).out 5 1).mp
+  apply ((IsLocalRing.local_hom_tfae (algebraMap A D)).out 5 1).mp
   rw [IsScalarTower.algebraMap_eq A C D, ← Ideal.comap_comap]
   change ((IsLocalRing.maximalIdeal D).under C).comap (algebraMap A C) = _
   rw [IsLocalization.AtPrime.under_maximalIdeal D p]
@@ -395,7 +391,8 @@ theorem exists_fractionRing_localizationAtPrime_algebra
       IsFractionRing (Localization.AtPrime p) E := by
   have hu (s : p.primeCompl) : IsUnit (algebraMap C E s) := by
     apply isUnit_iff_ne_zero.mpr
-    exact fun h ↦ s.2 ((IsFractionRing.injective C E (h.trans (map_zero _).symm)) ▸ p.zero_mem)
+    exact fun h ↦
+      s.property ((IsFractionRing.injective C E (h.trans (map_zero _).symm)) ▸ p.zero_mem)
   let f : Localization.AtPrime p →+* E := IsLocalization.lift hu
   let : Algebra (Localization.AtPrime p) E := f.toAlgebra
   let : IsScalarTower C (Localization.AtPrime p) E :=
@@ -408,7 +405,6 @@ set_option maxHeartbeats 800000 in
 -- expensive.
 set_option synthInstance.maxHeartbeats 80000 in
 set_option backward.isDefEq.respectTransparency false in
-set_option backward.isDefEq.respectTransparency.types false in
 -- The two canonical localizations carry the algebra structures of both field factors.
 theorem formallySmoothNAdic_tensorProduct_fieldFactor
     (A : Type u) (B : Type v) (K L K₁ E : Type*)
@@ -524,8 +520,8 @@ private theorem exists_integralClosure_equiv_of_isIntegral
     ∃ e : integralClosure A E ≃ₐ[A] (integralClosure C E).restrictScalars A,
       ∀ a : integralClosure A E, (e a : E) = (a : E) := by
   let e : integralClosure A E ≃ₐ[A] (integralClosure C E).restrictScalars A :=
-    { toFun := fun a ↦ ⟨a, a.2.tower_top⟩
-      invFun := fun a ↦ ⟨a, isIntegral_trans (R := A) (a : E) a.2⟩
+    { toFun := fun a ↦ ⟨a, a.property.tower_top⟩
+      invFun := fun a ↦ ⟨a, isIntegral_trans (R := A) (a : E) a.property⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl
       map_mul' := fun _ _ ↦ rfl
@@ -576,19 +572,19 @@ private theorem isLocalization_comap_of_ringEquiv
   constructor
   · intro r
     rw [hmap]
-    exact IsLocalization.map_units T ⟨e r, r.2⟩
+    exact IsLocalization.map_units T ⟨e r, r.property⟩
   · intro t
     obtain ⟨⟨s, m⟩, hm⟩ := IsLocalization.surj M t
     refine ⟨⟨e.symm s, ⟨e.symm m, ?_⟩⟩, ?_⟩
     · change e (e.symm (m : S)) ∈ M
-      simpa only [e.apply_symm_apply] using m.2
+      simpa only [e.apply_symm_apply] using m.property
     · simpa only [hmap, e.apply_symm_apply] using hm
   · intro a b hab
     rw [hmap, hmap] at hab
     obtain ⟨m, hm⟩ := (IsLocalization.eq_iff_exists M T).mp hab
     refine ⟨⟨e.symm m, ?_⟩, ?_⟩
     · change e (e.symm (m : S)) ∈ M
-      simpa only [e.apply_symm_apply] using m.2
+      simpa only [e.apply_symm_apply] using m.property
     · apply e.injective
       simpa only [map_mul, e.apply_symm_apply] using hm
 

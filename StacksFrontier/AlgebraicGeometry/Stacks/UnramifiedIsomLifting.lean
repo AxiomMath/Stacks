@@ -89,8 +89,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site exceeds the default budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_UnramifiedIsomLifting :
@@ -167,33 +165,34 @@ points.** Let `F` be an algebraic space over a scheme `T` of the big fppf site o
 structure morphism, read over `S`, is unramified. Two sections of `F` over `T` which agree after
 restriction to every field-valued point of `T` are equal. -/
 theorem eq_of_isUnramified_of_forall_fieldObject (T : BigFppfOver B S hS)
-    (F : (BigFppfOver B T.left.1 T.left.2)ᵒᵖ ⥤ Type u)
-    (hF : IsAlgebraicSpace B T.left.1 T.left.2 F)
+    (F : (BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)
+    (hF : IsAlgebraicSpace B T.left.obj T.left.property F)
     (hu : Space.IsUnramified B S hS
       (algebraicSpaceMap B S hS T
-        ((spacesOverSmallerBaseFunctor B T.left.1 S T.left.2 hS T.hom).obj ⟨F, hF⟩)).hom)
+        ((spacesOverSmallerBaseFunctor B T.left.obj S T.left.property hS T.hom).obj ⟨F, hF⟩)).hom)
     (e₁ e₂ : F.obj (op (Over.mk (𝟙 T.left))))
     (hpt : ∀ (a : Over T.left), IsFieldObject B S hS ((Over.map T.hom).obj a) →
       ∀ t : a ⟶ Over.mk (𝟙 T.left), F.map t.op e₁ = F.map t.op e₂) :
     e₁ = e₂ := by
-  have hu' : Space.IsUnramified B T.left.1 T.left.2 (Space.toYonedaId B T.left.1 T.left.2 F) :=
-    (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B T.left.1 S T.left.2 hS T.hom
+  have hu' : Space.IsUnramified B T.left.obj T.left.property (Space.toYonedaId B T.left.obj
+      T.left.property F) :=
+    (Space.holdsOnEveryEtaleChart_relocalizeToYoneda_iff B T.left.obj S T.left.property hS T.hom
       (@AlgebraicGeometry.Unramified.{u}) F).mp
       ((prop_algebraicSpaceMap_iff B S hS (Space.unramifiedMorphismProperty B S hS) T F hF).mp hu)
-  have hΔ : Space.IsOpenImmersion B T.left.1 T.left.2
-      (pullback.diagonal (Space.toYonedaId B T.left.1 T.left.2 F)) :=
-    Space.isOpenImmersion_diagonal_of_isUnramified B T.left.1 T.left.2 hF
-      (isAlgebraicSpace_yoneda B T.left.1 T.left.2 _) _ hu'
+  have hΔ : Space.IsOpenImmersion B T.left.obj T.left.property
+      (pullback.diagonal (Space.toYonedaId B T.left.obj T.left.property F)) :=
+    Space.isOpenImmersion_diagonal_of_isUnramified B T.left.obj T.left.property hF
+      (isAlgebraicSpace_yoneda B T.left.obj T.left.property _) _ hu'
   let σ₁ : yoneda.obj (Over.mk (𝟙 T.left)) ⟶ F := yonedaEquiv.symm e₁
   let σ₂ : yoneda.obj (Over.mk (𝟙 T.left)) ⟶ F := yonedaEquiv.symm e₂
-  have hσ : σ₁ ≫ Space.toYonedaId B T.left.1 T.left.2 F =
-      σ₂ ≫ Space.toYonedaId B T.left.1 T.left.2 F := by
+  have hσ : σ₁ ≫ Space.toYonedaId B T.left.obj T.left.property F =
+      σ₂ ≫ Space.toYonedaId B T.left.obj T.left.property F := by
     apply yonedaEquiv.injective
     rw [yonedaEquiv_comp, yonedaEquiv_comp]
     exact Over.OverMorphism.ext rfl
   have heq : σ₁ = σ₂ := by
-    refine Space.eq_of_isOpenImmersion_diagonal_of_forall_fieldValuedPoint B T.left.1 T.left.2
-      _ hΔ σ₁ σ₂ hσ fun p => ?_
+    refine Space.eq_of_isOpenImmersion_diagonal_of_forall_fieldValuedPoint B T.left.obj
+      T.left.property _ hΔ σ₁ σ₂ hσ fun p => ?_
     change F.map p.value.op e₁ = F.map p.value.op e₂
     exact hpt _ ⟨p.carrier, p.field, ⟨Iso.refl _⟩⟩ p.value
   simpa [σ₁, σ₂] using congrArg yonedaEquiv heq

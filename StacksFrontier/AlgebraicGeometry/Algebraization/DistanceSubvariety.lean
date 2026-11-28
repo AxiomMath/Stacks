@@ -52,10 +52,11 @@ open TopologicalSpace.IrreducibleCloseds (closureSingleton coe_closureSingleton)
 
 namespace Stacks.Algebraization
 
-/-- The underlying space of a scheme is sober in the sense of `StacksSober`. -/
+/-- The underlying space of a scheme is sober: Kolmogorov and quasi-sober. -/
 @[sga "4 IV 4.2.1" "partial"]
-private lemma distanceSubvariety_scheme_stacksSober (Y : Scheme.{u}) : StacksSober Y :=
-  stacksSober_iff_t0_and_quasiSober.mpr ⟨inferInstance, inferInstance⟩
+private lemma distanceSubvariety_scheme_t0Space_and_quasiSober (Y : Scheme.{u}) :
+    T0Space Y ∧ QuasiSober Y :=
+  ⟨inferInstance, inferInstance⟩
 
 /-- A dimension function is antitone with respect to specialization. -/
 private lemma dimensionFunction_le_of_specializes
@@ -75,7 +76,7 @@ private lemma topCodim_closureSingleton_eq_toNat_sub
     {Y : Scheme.{u}} [IsNoetherian Y] (δ : DimensionFunction Y) {a b : Y} (h : a ⤳ b) :
     IrreducibleClosedsCodim.topCodim (closureSingleton b) (closureSingleton a) =
       ((δ a - δ b).toNat : ℕ∞) :=
-  codim_closure_singleton_eq_delta_diff (distanceSubvariety_scheme_stacksSober Y) δ.toFun
+  codim_closure_singleton_eq_delta_diff δ.toFun
     δ.isDimensionFunctionForCatenary a b h
 
 /-- In an irreducible space, every connected component meets `closure {ζ}`. -/

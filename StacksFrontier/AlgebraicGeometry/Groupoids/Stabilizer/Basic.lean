@@ -514,7 +514,7 @@ noncomputable def stabilizerGroupStructure {S : Scheme.{u}} (G : GroupoidScheme 
 /-- The canonical group-object structure on the stabilizer. -/
 noncomputable instance {S : Scheme.{u}} (G : GroupoidScheme S) :
     GrpObj (stabilizer G) :=
-  (stabilizerGroupStructure G).1
+  (stabilizerGroupStructure G).val
 
 /-- Multiplication in the stabilizer is composition in the groupoid. -/
 lemma stabilizer_mul_comp_arrow {S : Scheme.{u}} (G : GroupoidScheme S)
@@ -522,7 +522,7 @@ lemma stabilizer_mul_comp_arrow {S : Scheme.{u}} (G : GroupoidScheme S)
     stabilizerArrowHom G (lift f g ≫ μ[stabilizer G]) =
       G.compose (stabilizerArrowHom G f) (stabilizerArrowHom G g)
         (stabilizerArrowHom_composable G f g) :=
-  (stabilizerGroupStructure G).2 T f g
+  (stabilizerGroupStructure G).property T f g
 
 end AlgebraicGeometry
 

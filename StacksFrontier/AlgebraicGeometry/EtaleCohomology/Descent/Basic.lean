@@ -60,14 +60,14 @@ namespace Stacks.EtaleCohomology
 /-- The part of a decomposition indexed by `J` that sits over one index `i` of the coarser index
 type `I`. -/
 noncomputable abbrev groupedPieces {I J : Type u} (h : J → I) (W : J → Scheme.{u}) (i : I) :=
-  ∐ fun j : {j : J // h j = i} => W j.1
+  ∐ fun j : {j : J // h j = i} => W j.val
 
 /-- **Regrouping a coproduct by an index map.** Summing the pieces over the fibres of `h` and then
 over `I` gives back the coproduct over `J`. -/
 noncomputable def groupedPiecesIso {I J : Type u} (h : J → I) (W : J → Scheme.{u}) :
     (∐ fun i : I => groupedPieces h W i) ≅ ∐ W := by
-  refine ⟨Sigma.desc (fun i => Sigma.desc (fun j => Sigma.ι W j.1)),
-    Sigma.desc (fun j => Sigma.ι (fun j' : {j' : J // h j' = h j} => W j'.1)
+  refine ⟨Sigma.desc (fun i => Sigma.desc (fun j => Sigma.ι W j.val)),
+    Sigma.desc (fun j => Sigma.ι (fun j' : {j' : J // h j' = h j} => W j'.val)
       ⟨j, rfl⟩ ≫ Sigma.ι (fun i : I => groupedPieces h W i) (h j)), ?_, ?_⟩
   · apply Sigma.hom_ext
     intro i
@@ -82,7 +82,7 @@ noncomputable def groupedPiecesIso {I J : Type u} (h : J → I) (W : J → Schem
 /-- The maps of a refinement, assembled on the regrouped coproducts. -/
 noncomputable def groupedPiecesMap {I J : Type u} (h : J → I) (W : J → Scheme.{u})
     (B : I → Scheme.{u}) (a : ∀ j, W j ⟶ B (h j)) (i : I) : groupedPieces h W i ⟶ B i :=
-  Sigma.desc fun j => a j.1 ≫ eqToHom (congrArg B j.2)
+  Sigma.desc fun j => a j.val ≫ eqToHom (congrArg B j.property)
 
 /-- Regrouping preserves a subordination equation on each individual piece. -/
 theorem groupedPiecesMap_subordinate {I J : Type u} (h : J → I)
@@ -90,8 +90,8 @@ theorem groupedPiecesMap_subordinate {I J : Type u} (h : J → I)
     (e : (∐ W) ≅ T) (a : ∀ j, W j ⟶ B (h j)) (t : ∀ i, B i ⟶ Z) (q : T ⟶ Z)
     (ha : ∀ j, a j ≫ t (h j) = Sigma.ι W j ≫ e.hom ≫ q)
     (i : I) (j : {j : J // h j = i}) :
-    Sigma.ι (fun j' : {j' : J // h j' = i} => W j'.1) j ≫ groupedPiecesMap h W B a i ≫ t i =
-      Sigma.ι W j.1 ≫ e.hom ≫ q := by
+    Sigma.ι (fun j' : {j' : J // h j' = i} => W j'.val) j ≫ groupedPiecesMap h W B a i ≫ t i =
+      Sigma.ι W j.val ≫ e.hom ≫ q := by
   rcases j with ⟨j, rfl⟩
   simp [groupedPiecesMap, ha]
 

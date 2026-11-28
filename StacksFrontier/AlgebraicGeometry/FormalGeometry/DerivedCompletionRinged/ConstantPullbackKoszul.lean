@@ -37,6 +37,8 @@ derived completion along `IΛ̲` is computed in [Stacks, Tag 099M].
 * [Stacks Project, Tag 099N](https://stacks.math.columbia.edu/tag/099N)
 -/
 
+attribute [local instance] AlgebraicGeometry.RingedSite.additive_constantModuleFunctor
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
@@ -53,10 +55,10 @@ variable {C : Type u} [Category.{u} C] {J : GrothendieckTopology C}
 global sections. -/
 theorem pullbackTerminalSection_constantSectionHom (a : Λ) :
     Stacks.Sheaves.RingedToposModules.pullbackTerminalSection
-        (constantRingedToposHom Λ f).toModulesHom (RingedTopos.constantSectionHom J Λ a) =
-      RingedTopos.constantSectionHom K Λ a := by
+        (constantRingedToposHom Λ f).toModulesHom (RingedSite.constantSectionHom J Λ a) =
+      RingedSite.constantSectionHom K Λ a := by
   change f.inverseImageTerminalIso.inv ≫
-    (f.inverseImage.map (RingedTopos.constantSectionHom J Λ a) ≫
+    (f.inverseImage.map (RingedSite.constantSectionHom J Λ a) ≫
       (sheafCompose K (forget RingCat.{u})).map
         (constantRingedToposHom Λ f).fSharpInverseImageRing) = _
   rw [map_constantSectionHom_comp_fSharpInverseImageRing, Iso.inv_hom_id_assoc]
@@ -74,7 +76,7 @@ theorem pullbackModules_map_constantScalar (a : Λ) :
         (Stacks.SheafOfModules.globalSectionToEnd _ (RingedSite.constantSection K Λ a)).asHom.app
           (SheafOfModules.unit _) := by
   have h := Stacks.Sheaves.RingedToposModules.pullbackModules_map_globalSectionToEnd_unit
-    (constantRingedToposHom Λ f).toModulesHom (RingedTopos.constantSectionHom J Λ a)
+    (constantRingedToposHom Λ f).toModulesHom (RingedSite.constantSectionHom J Λ a)
   rw [pullbackTerminalSection_constantSectionHom] at h
   exact h
 
@@ -86,8 +88,11 @@ abbrev constantPullbackFunctor :
 
 /-- The pullback of sheaves of modules along `MorphismOfTopoi.constantRingedToposHom` is
 additive. -/
-instance : (constantRingedToposHom Λ f).toModulesHom.pullbackModules.Additive :=
+theorem additive_constantRingedToposHom_pullbackModules :
+    (constantRingedToposHom Λ f).toModulesHom.pullbackModules.Additive :=
   RingedToposHom.pullbackModules_additive (constantRingedToposHom Λ f)
+
+attribute [local instance] MorphismOfTopoi.additive_constantRingedToposHom_pullbackModules
 
 /-- **`f^*Λ̲ ≅ Λ̲`**, read as constant sheaves of modules on `Λ`. -/
 def constantPullbackUnitIso :

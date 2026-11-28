@@ -78,13 +78,13 @@ private theorem size_cofilteredLimit_le
   have hπ : IsAffineHom (c.π.app j) := AlgebraicGeometry.isAffineHom_π_app E c hc j
   have : Nonempty (E.obj j).affineOpens := ⟨⟨⊥, isAffineOpen_bot _⟩⟩
   refine (Scheme.size_le_of_iSup_eq_top
-    (fun U : (E.obj j).affineOpens => c.π.app j ⁻¹ᵁ U.1)
+    (fun U : (E.obj j).affineOpens => c.π.app j ⁻¹ᵁ U.val)
     ((c.π.app j).iSup_preimage_eq_top (iSup_affineOpens_eq_top _))).trans ?_
   refine max_le ((Scheme.mk_affineOpens_le_size _).trans (hbE j)) (ciSup_le' fun U => ?_)
   let O := AlgebraicGeometry.opensDiagram E j U
   let oC := AlgebraicGeometry.opensCone E c j U
   have hoC : IsLimit oC := AlgebraicGeometry.isLimitOpensCone E c hc j U
-  have (k : Over j) : IsAffine (O.obj k) := U.2.preimage (E.map k.hom)
+  have (k : Over j) : IsAffine (O.obj k) := U.property.preimage (E.map k.hom)
   have (k : Over j) : CompactSpace (O.obj k) := inferInstance
   have (k : Over j) : QuasiSeparatedSpace (O.obj k) := inferInstance
   have : IsAffine oC.pt := Scheme.isAffine_of_isLimit oC hoC

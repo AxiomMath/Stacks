@@ -79,7 +79,7 @@ abbrev pieceModule (n : ℤ) : ModuleCat.{u} R := ModuleCat.of R (𝒢 n)
 /-- **The graded multiplication**, as an `R`-bilinear map of homogeneous pieces. -/
 def mulₗ (i j : ℤ) : 𝒢 i →ₗ[R] 𝒢 j →ₗ[R] 𝒢 (i + j) :=
   LinearMap.mk₂ R
-    (fun x y => ⟨(x : S) * (y : S), SetLike.mul_mem_graded x.2 y.2⟩)
+    (fun x y => ⟨(x : S) * (y : S), SetLike.mul_mem_graded x.property y.property⟩)
     (fun _ _ _ => Subtype.ext (add_mul _ _ _))
     (fun c x y => Subtype.ext (smul_mul_assoc c (x : S) (y : S)))
     (fun _ _ _ => Subtype.ext (mul_add _ _ _))
@@ -330,8 +330,8 @@ instance isQuasicoherent_specGradedAlgebra_piece (n : ℤ) :
 theorem isZero_specGradedAlgebra_piece {n : ℤ} (hn : 𝒢 n = ⊥) :
     Limits.IsZero ((specGradedAlgebra 𝒢).piece n) := by
   have hsub : Subsingleton (pieceModule 𝒢 n) :=
-    ⟨fun x y => Subtype.ext (((Submodule.eq_bot_iff _).1 hn _ x.2).trans
-      (((Submodule.eq_bot_iff _).1 hn _ y.2)).symm)⟩
+    ⟨fun x y => Subtype.ext (((Submodule.eq_bot_iff _).1 hn _ x.property).trans
+      (((Submodule.eq_bot_iff _).1 hn _ y.property)).symm)⟩
   have h0 : Limits.IsZero (pieceModule 𝒢 n) :=
     let := hsub
     ModuleCat.isZero_of_subsingleton _

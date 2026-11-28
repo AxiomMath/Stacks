@@ -243,7 +243,6 @@ section Scheme
 
 attribute [local instance] schemeMonoidal strictSchemeMonoidal
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf
 
 /-- **The snake identity out of an associativity constraint and the two unit laws**, with every
 object and morphism free.  The two inverse laws `u ≫ cu ≫ zh` and `v ≫ cv ≫ zh` of `A` against

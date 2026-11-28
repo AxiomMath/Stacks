@@ -311,13 +311,13 @@ theorem ArtinianLocalAlgCat.isSmallExtension_iff {B A : ArtinianLocalAlgCat.{u, 
   refine and_congr_right fun _ ↦ ⟨fun hs ↦ ?_, fun ⟨hne, hp, hm⟩ ↦ ?_⟩
   · have := IsSimpleModule.nontrivial B I
     obtain ⟨x, hx⟩ := exists_ne (0 : I)
-    refine ⟨fun hI ↦ hx (Subtype.ext ((Submodule.mem_bot B).mp (hI ▸ x.2))), ⟨⟨x, ?_⟩⟩, ?_⟩
+    refine ⟨fun hI ↦ hx (Subtype.ext ((Submodule.mem_bot B).mp (hI ▸ x.property))), ⟨⟨x, ?_⟩⟩, ?_⟩
     · ext y
       refine ⟨fun hy ↦ ?_, fun hy ↦ ?_⟩
       · obtain ⟨a, ha⟩ := IsSimpleModule.toSpanSingleton_surjective B hx ⟨y, hy⟩
         exact Submodule.mem_span_singleton.mpr ⟨a, by simpa using congrArg Subtype.val ha⟩
       · obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hy
-        exact I.smul_mem a x.2
+        exact I.smul_mem a x.property
     · have heq : Module.annihilator B I = maximalIdeal B :=
         IsLocalRing.eq_maximalIdeal IsSimpleModule.annihilator_isMaximal
       refine (Submodule.eq_bot_iff _).mpr fun z hz ↦ ?_
@@ -336,8 +336,8 @@ theorem ArtinianLocalAlgCat.isSmallExtension_iff {B A : ArtinianLocalAlgCat.{u, 
       rwa [hm, Ideal.mem_bot] at this
     have : Nontrivial I := Submodule.nontrivial_iff_ne_bot.mpr hne
     refine isSimpleModule_iff_toSpanSingleton_surjective.mpr ⟨this, fun z hz y ↦ ?_⟩
-    obtain ⟨c, hc⟩ := hgen z z.2
-    obtain ⟨b, hb⟩ := hgen y y.2
+    obtain ⟨c, hc⟩ := hgen z z.property
+    obtain ⟨b, hb⟩ := hgen y y.property
     have hcu : IsUnit c := by
       by_contra hcu
       exact hz (Subtype.ext (by rw [← hc]; exact hkill c ((mem_maximalIdeal c).mpr hcu)))
@@ -855,7 +855,7 @@ public noncomputable instance relativeCotangentSpace.module
     IsLocalRing.maximalIdeal S ^ 2
   apply le_add_left (a := IsLocalRing.maximalIdeal S ^ 2) le_rfl
   rw [pow_two]
-  exact Ideal.mul_mem_mul hr x.2
+  exact Ideal.mul_mem_mul hr x.property
 
 end
 
@@ -986,7 +986,7 @@ private lemma residue_length
   let : IsScalarTower Λ k' k := IsScalarTower.of_algebraMap_eq' rfl
   have hsurj : Function.Surjective (algebraMap Λ k') := by
     intro z; obtain ⟨a, ha⟩ := (Set.ext_iff.mp
-      (residueImageField_eq_range Λ k) z.1).mp z.2
+      (residueImageField_eq_range Λ k) z.val).mp z.property
     exact ⟨a, Subtype.ext ha⟩
   let : Module.Finite k' k := residueImageField_finite Λ k
   rw [Module.length_eq_of_surjective (R := k') (M := k) hsurj,
@@ -1117,7 +1117,7 @@ public def maximalIdealMap {A B : ArtinianLocalAlgCat.{u, v, w} Λ k} (f : A ⟶
   toFun x := ⟨f.hom x, by
     let _ : IsLocalHom f.hom.toRingHom := f.isLocal
     change (x : A) ∈ (maximalIdeal B).comap f.hom.toRingHom
-    simpa only [maximalIdeal_comap] using x.2⟩
+    simpa only [maximalIdeal_comap] using x.property⟩
   map_zero' := by
     apply Subtype.ext
     simp
@@ -1226,7 +1226,7 @@ public theorem surjective_iff_cotangentSpaceMap_surjective
       change x ∈ maximalIdeal A
       rw [← maximalIdeal_comap (f := f.hom.toRingHom)]
       change f.hom x ∈ maximalIdeal B
-      exact hx ▸ y.2
+      exact hx ▸ y.property
     refine ⟨I.toCotangent ⟨x, hxm⟩, ?_⟩
     simpa only [g, Ideal.mapCotangent_toCotangent] using
       congrArg J.toCotangent (Subtype.ext hx)
@@ -1239,7 +1239,7 @@ public theorem surjective_iff_cotangentSpaceMap_surjective
       obtain ⟨a, rfl⟩ := I.toCotangent_surjective x
       change (Ideal.mapCotangent I J f.hom _ (I.toCotangent a)) ∈ _
       rw [Ideal.mapCotangent_toCotangent]
-      exact Submodule.mem_map_of_mem (Ideal.mem_map_of_mem f.hom.toRingHom a.2)
+      exact Submodule.mem_map_of_mem (Ideal.mem_map_of_mem f.hom.toRingHom a.property)
     exact surjective_of_map_toCotangent_eq_top f hM
 
 /-- Surjectivity on `m / m²` is equivalent to surjectivity after also quotienting by the
@@ -1309,7 +1309,7 @@ public theorem cotangentSpaceMap_surjective_iff_relativeCotangentSpaceMap_surjec
       have huJ : u ∈ J := hmapJ (hbaseB hu)
       have huM : (⟨u, huJ⟩ : J) ∈ M := hbaseB hu
       have haM : maximalIdealMap f a ∈ M :=
-        Ideal.mem_map_of_mem f.hom.toRingHom a.2
+        Ideal.mem_map_of_mem f.hom.toRingHom a.property
       have heq : J.toCotangent (maximalIdealMap f a - y) =
           J.toCotangent (⟨u, huJ⟩ : J) := by
         apply (J.toCotangent_eq).mpr

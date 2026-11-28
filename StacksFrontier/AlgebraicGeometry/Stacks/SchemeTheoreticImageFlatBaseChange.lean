@@ -491,11 +491,11 @@ theorem flatLocalImage_of_covering (f : 𝒳 ⟶ 𝒴) ⦃U : BigFppfOver B S hS
     (y : 𝒴.val.val.p.Fiber U) ⦃R : Sieve U⦄ (hR : R ∈ BigFppfOver.topology B S hS U)
     (h : ∀ ⦃V : BigFppfOver B S hS⦄ (k : V ⟶ U), R k →
       k ∈ (objSubfunctor (fun φ hb => flatLocalImage_of_hom f φ hb) y).obj (op V)) :
-    flatLocalImage f y.1 := by
+    flatLocalImage f y.val := by
   intro V v hV hv T s ⟨β⟩
   have hT : 𝒴.val.val.p.obj (v.hom.hom.obj (Over.mk s)) = T := v.hom.hom.w_obj _
-  set g : T ⟶ U := eqToHom hT.symm ≫ 𝒴.val.val.p.map β ≫ eqToHom y.2
-  have hg : 𝒴.val.val.p.IsHomLift g β := IsHomLift.of_fac' _ g β hT y.2 (by simp [g])
+  set g : T ⟶ U := eqToHom hT.symm ≫ 𝒴.val.val.p.map β ≫ eqToHom y.property
+  have hg : 𝒴.val.val.p.IsHomLift g β := IsHomLift.of_fac' _ g β hT y.property (by simp [g])
   refine Space.mem_obj_of_sieve_le B S hS (BigFppfOver.isSheaf_yoneda_obj B S hS V) _
     (isClosedSubspace_chartImageSubfunctor f v).1.isSheaf s (R.pullback g)
     ((BigFppfOver.topology B S hS).pullback_stable g hR) fun {T'} m hm => ?_
@@ -642,11 +642,11 @@ theorem isClosedSubstack_flatLocalImage (f : 𝒳 ⟶ 𝒴) (hf : IsQuasiCompact
     IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ AlgebraicStacks.IsSmooth B S hS v}
   refine isClosedSubstack_of_isClosedSubspace_chartSubfunctor
     (fun φ hb => flatLocalImage_of_hom f φ hb) (flatLocalImage_of_covering f)
-    (V := fun j : J => j.1) (fun j => j.2.1) (fun j => j.2.2.2) ?_ fun j => ?_
+    (V := fun j : J => j.1) (fun j => j.2.val) (fun j => j.2.property.2) ?_ fun j => ?_
   · refine (Set.eq_univ_of_forall fun ξ => ?_).symm
     obtain ⟨V, v, hV, hv, hξ⟩ := exists_affine_smooth_chart 𝒴 ξ
     exact Set.mem_iUnion.2 ⟨⟨V, v, hV, hv⟩, hξ⟩
-  · rw [chartSubfunctor_flatLocalImage f hf j.2.1 j.2.2.1 j.2.2.2]
+  · rw [chartSubfunctor_flatLocalImage f hf j.2.val j.2.property.1 j.2.property.2]
     exact isClosedSubspace_chartImageSubfunctor f _
 
 /-- `f` factors through its flat-local image. -/
@@ -687,17 +687,17 @@ theorem inverseImage_flatLocalImage_le (f : 𝒳 ⟶ 𝒴) (b : 𝒴' ⟶ 𝒴)
   -- the charts of `𝒴'`, indexed by the smooth affine charts of `𝒴`
   let J := Σ V : BigFppfOver B S hS, {v : schemeStack.{u, w} B S hS V ⟶ 𝒴 //
     IsAffine ((BigFppfOver.toScheme B S hS).obj V) ∧ AlgebraicStacks.IsSmooth B S hS v}
-  let sqJ : ∀ j : J, Bicategory.TwoCommSq j.2.1 b := fun j =>
-    twoFibreProductSquareAlgebraicStacks B S hS j.2.1 b
+  let sqJ : ∀ j : J, Bicategory.TwoCommSq j.2.val b := fun j =>
+    twoFibreProductSquareAlgebraicStacks B S hS j.2.val b
   have hsqJ : ∀ j : J, Bicategory.IsTwoFibreProduct (sqJ j) := fun j =>
-    isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS j.2.1 b
+    isTwoFibreProduct_twoFibreProductSquareAlgebraicStacks B S hS j.2.val b
   choose E c hcsm hcs using fun j : J =>
     exists_smooth_surjective_schemeStack.{u, w} B S hS (sqJ j).pt
   let u : ∀ j : J, schemeStack.{u, w} B S hS (E j) ⟶ 𝒴' := fun j => c j ≫ (sqJ j).snd
   have hu : ∀ j, AlgebraicStacks.IsSmooth B S hS (u j) := fun j =>
     AlgebraicStacks.isSmooth_comp B S hS _ _ (hcsm j)
-      (AlgebraicStacks.isSmooth_baseChange B S hS j.2.1 b (sqJ j).swap
-        (Bicategory.isTwoFibreProduct_swap (hsqJ j)) j.2.2.2)
+      (AlgebraicStacks.isSmooth_baseChange B S hS j.2.val b (sqJ j).swap
+        (Bicategory.isTwoFibreProduct_swap (hsqJ j)) j.2.property.2)
   have hjs : (Set.univ : Set (AlgebraicStacks.points B S hS 𝒴')) =
       ⋃ j, Set.range (AlgebraicStacks.pointsMap B S hS (u j)) := by
     refine (Set.eq_univ_of_forall fun ξ => ?_).symm
@@ -719,17 +719,18 @@ theorem inverseImage_flatLocalImage_le (f : 𝒳 ⟶ 𝒴) (b : 𝒴' ⟶ 𝒴)
     have hq : Flat ((BigFppfOver.toScheme B S hS).map q) :=
       flat_siteMap_of_isFlat _ (AlgebraicStacks.isFlat_comp B S hS _ _
         (AlgebraicStacks.isFlat_of_isSmooth B S hS _ (hcsm j))
-        (AlgebraicStacks.isFlat_baseChange B S hS b j.2.1 (sqJ j) (hsqJ j) hb))
-    let e : schemeStackMap.{u, w} B S hS q ≫ j.2.1 ≅ u j ≫ b :=
-      Bicategory.whiskerRightIso (schemeStackMapIso B S hS (c j ≫ (sqJ j).fst)).symm j.2.1 ≪≫
-        Bicategory.associator (c j) (sqJ j).fst j.2.1 ≪≫ Bicategory.whiskerLeftIso (c j) (sqJ j).iso
+        (AlgebraicStacks.isFlat_baseChange B S hS b j.2.val (sqJ j) (hsqJ j) hb))
+    let e : schemeStackMap.{u, w} B S hS q ≫ j.2.val ≅ u j ≫ b :=
+      Bicategory.whiskerRightIso (schemeStackMapIso B S hS (c j ≫ (sqJ j).fst)).symm j.2.val ≪≫
+        Bicategory.associator (c j) (sqJ j).fst j.2.val ≪≫ Bicategory.whiskerLeftIso (c
+            j) (sqJ j).iso
         ≪≫ (Bicategory.associator (c j) (sqJ j).snd b).symm
-    have h₁ : ε.hom ∈ ((chartImageSubfunctor f j.2.1).preimage (yoneda.map q)).obj
+    have h₁ : ε.hom ∈ ((chartImageSubfunctor f j.2.val).preimage (yoneda.map q)).obj
         (op ε.left) :=
-      hε j.2.1 j.2.2.1 j.2.2.2 (ε.hom ≫ q)
+      hε j.2.val j.2.property.1 j.2.property.2 (ε.hom ≫ q)
         ⟨(CatFiberedInGroupoids.underlyingIso (algebraicStacksTwoIsoHom B S hS e)).hom.app
           (Over.mk ε.hom)⟩
-    have h₂ := preimage_chartImageSubfunctor_le f hf j.2.2.1 j.2.1 q hq _ h₁
+    have h₂ := preimage_chartImageSubfunctor_le f hf j.2.property.1 j.2.val q hq _ h₁
     rw [chartImageSubfunctor_congr f e] at h₂
     have h₃ : chartImageSubfunctor f (u j ≫ b) ≤ chartSubfunctor hP'i (u j) := by
       refine chartImageSubfunctor_le f _ (isClosedSubspace_chartSubfunctor hP'i hP'c (u j))

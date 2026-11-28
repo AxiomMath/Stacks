@@ -581,26 +581,26 @@ attribute [local instance] HasDerivedCategory.standard etaleModulePullback_addit
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   {W : AlgebraicSpaces B S hS} {Ve : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-  {Uo : Subfunctor W.1} {fV : Ve ⟶ W.1}
-  (hsq : IsElementaryDistinguishedSquare B S hS W.2 Uo fV)
-  [HasSheafify (smallEtaleRingedSite B S hS W.1 W.2).J AddCommGrpCat.{u}]
-  [(smallEtaleRingedSite B S hS W.1 W.2).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasSheafify (smallEtaleRingedSite B S hS (edsInter B S hS hsq).1
-    (edsInter B S hS hsq).2).J AddCommGrpCat.{u}]
-  [(smallEtaleRingedSite B S hS (edsInter B S hS hsq).1
-    (edsInter B S hS hsq).2).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  {shriekP : Modules.{u, u} B S hS (edsInter B S hS hsq).1 (edsInter B S hS hsq).2 ⥤
-    Modules.{u, u} B S hS W.1 W.2}
+  {Uo : Subfunctor W.obj} {fV : Ve ⟶ W.obj}
+  (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
+  [HasSheafify (smallEtaleRingedSite B S hS W.obj W.property).J AddCommGrpCat.{u}]
+  [(smallEtaleRingedSite B S hS W.obj W.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [HasSheafify (smallEtaleRingedSite B S hS (edsInter B S hS hsq).obj
+    (edsInter B S hS hsq).property).J AddCommGrpCat.{u}]
+  [(smallEtaleRingedSite B S hS (edsInter B S hS hsq).obj
+    (edsInter B S hS hsq).property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  {shriekP : Modules.{u, u} B S hS (edsInter B S hS hsq).obj (edsInter B S hS hsq).property ⥤
+    Modules.{u, u} B S hS W.obj W.property}
   [shriekP.Additive] [PreservesFiniteLimits shriekP] [PreservesFiniteColimits shriekP]
 
 section Open
 
-variable [HasSheafify (smallEtaleRingedSite B S hS (edsOpen B S hS hsq).1
-    (edsOpen B S hS hsq).2).J AddCommGrpCat.{u}]
-  [(smallEtaleRingedSite B S hS (edsOpen B S hS hsq).1
-    (edsOpen B S hS hsq).2).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  {shriekU : Modules.{u, u} B S hS (edsOpen B S hS hsq).1 (edsOpen B S hS hsq).2 ⥤
-    Modules.{u, u} B S hS W.1 W.2}
+variable [HasSheafify (smallEtaleRingedSite B S hS (edsOpen B S hS hsq).obj
+    (edsOpen B S hS hsq).property).J AddCommGrpCat.{u}]
+  [(smallEtaleRingedSite B S hS (edsOpen B S hS hsq).obj
+    (edsOpen B S hS hsq).property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  {shriekU : Modules.{u, u} B S hS (edsOpen B S hS hsq).obj (edsOpen B S hS hsq).property ⥤
+    Modules.{u, u} B S hS W.obj W.property}
   [shriekU.Additive] [PreservesFiniteLimits shriekU] [PreservesFiniteColimits shriekU]
 
 /-- **The derived form of the comparison out of the intersection through the open subspace is
@@ -610,7 +610,7 @@ of the one the comparison is built on. -/
 theorem mapDerivedCategory_edsShriekOpenComparison_app
     (adjU : shriekU ⊣ edsRestrictOpen B S hS hsq)
     (adjP : shriekP ⊣ edsRestrictInter B S hS hsq)
-    (F : DerivedCategory (Modules.{u, u} B S hS W.1 W.2)) :
+    (F : DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) :
     ((Functor.mapDerivedCategoryComp (edsRestrictInter B S hS hsq) shriekP).inv ≫
         NatTrans.mapDerivedCategory
           (edsShriekOpenComparison B S hS hsq adjU adjP) ≫
@@ -627,12 +627,12 @@ end Open
 
 section Etale
 
-variable [HasSheafify (smallEtaleRingedSite B S hS (edsEtale B S hS hsq).1
-    (edsEtale B S hS hsq).2).J AddCommGrpCat.{u}]
-  [(smallEtaleRingedSite B S hS (edsEtale B S hS hsq).1
-    (edsEtale B S hS hsq).2).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  {shriekV : Modules.{u, u} B S hS (edsEtale B S hS hsq).1 (edsEtale B S hS hsq).2 ⥤
-    Modules.{u, u} B S hS W.1 W.2}
+variable [HasSheafify (smallEtaleRingedSite B S hS (edsEtale B S hS hsq).obj
+    (edsEtale B S hS hsq).property).J AddCommGrpCat.{u}]
+  [(smallEtaleRingedSite B S hS (edsEtale B S hS hsq).obj
+    (edsEtale B S hS hsq).property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  {shriekV : Modules.{u, u} B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property ⥤
+    Modules.{u, u} B S hS W.obj W.property}
   [shriekV.Additive] [PreservesFiniteLimits shriekV] [PreservesFiniteColimits shriekV]
 
 /-- **The derived form of the comparison out of the intersection through the étale algebraic
@@ -642,7 +642,7 @@ for the second leg of the square. -/
 theorem mapDerivedCategory_edsShriekEtaleComparison_app
     (adjV : shriekV ⊣ edsRestrictEtale B S hS hsq)
     (adjP : shriekP ⊣ edsRestrictInter B S hS hsq)
-    (F : DerivedCategory (Modules.{u, u} B S hS W.1 W.2)) :
+    (F : DerivedCategory (Modules.{u, u} B S hS W.obj W.property)) :
     ((Functor.mapDerivedCategoryComp (edsRestrictInter B S hS hsq) shriekP).inv ≫
         NatTrans.mapDerivedCategory
           (edsShriekEtaleComparison B S hS hsq adjV adjP) ≫

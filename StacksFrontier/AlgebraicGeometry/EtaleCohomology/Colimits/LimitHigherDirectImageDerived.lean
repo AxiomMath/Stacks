@@ -100,6 +100,10 @@ Tags covered: 0GIU, 0GIV (the comparison maps of the two assertions and their na
 colimit assertions themselves are not proved, see the implementation notes).
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

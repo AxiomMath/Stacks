@@ -662,7 +662,7 @@ private def levelBaseIso (n : ℕ) :
   eqToIso (ξ.level_eq n)
 
 private def levelProjection (n : ℕ) :
-    (ξ.level n).total.1 ⟶
+    (ξ.level n).total.obj ⟶
       yoneda.obj ((Over.map (completeBaseArrow B hZ ξ hA)).obj
         (thickeningOver B hZ ξ hA n)) :=
   (ξ.level n).toBase.hom ≫ yoneda.map (levelBaseIso B hZ ξ hA n).hom

@@ -61,7 +61,7 @@ The argument is the one inside
 multiple of the germ of `t`, so a germ lying in `𝔪_y L_y` would force `𝔪_y L_y = L_y`, which
 `Stacks.SheafOfModules.maximalIdeal_smul_top_ne_top_of_isInvertible` forbids. -/
 theorem notMem_maximalSmul_germ_of_span_eq_top (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     {U : X.Opens} (hU : IsAffineOpen U) (t : Γ(L, U))
     (ht : Submodule.span Γ(X, U) {t} = ⊤) {y : X} (hy : y ∈ U) :
     (L.presheaf.germ U y hy).hom t ∉ Stacks.ModuleStalk.maximalSmul L y := by
@@ -89,7 +89,7 @@ theorem notMem_maximalSmul_germ_of_span_eq_top (L : X.Modules)
 it.** This is `Stacks.ProjectiveBundleConormal.notMem_maximalSmul_germ_of_span_eq_top` read
 through `Stacks.NonvanishingLocusRestrict.mem_nonvanishingLocusOn_iff`. -/
 theorem mem_nonvanishingLocusOn_of_span_eq_top (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     {U : X.Opens} (hU : IsAffineOpen U) (t : Γ(L, U))
     (ht : Submodule.span Γ(X, U) {t} = ⊤) {y : X} (hy : y ∈ U) :
     y ∈ Stacks.NonvanishingLocusRestrict.nonvanishingLocusOn L U t :=

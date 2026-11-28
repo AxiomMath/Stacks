@@ -223,19 +223,19 @@ private theorem pow_bijective_of_isAbsolutelyWeaklyNormal {Y : Scheme.{u}}
     Stacks.Frobenius.cast_eq_zero_of_isInCharacteristic hpY U
   have hinj (U : Y.Opens) : Function.Injective (fun s : Γ(Y, U) => s ^ p) :=
     pow_injective_of_isReduced p (hpU U)
-  have hsurj (U : Y.affineOpens) : Function.Surjective (fun s : Γ(Y, U.1) => s ^ p) := by
-    let := zmodAlgebraOfCastEqZero p Γ(Y, U.1) (hpU U.1)
+  have hsurj (U : Y.affineOpens) : Function.Surjective (fun s : Γ(Y, U.val) => s ^ p) := by
+    let := zmodAlgebraOfCastEqZero p Γ(Y, U.val) (hpU U.val)
     have hiff : IsAbsolutelyWeaklyNormal Y ↔
         ∀ V : Y.affineOpens, IsAbsolutelyWeaklyNormalRing Γ(Y, V.val) :=
       (isAbsolutelyWeaklyNormal_tfae Y).out 1 2
-    have hawn : IsAbsolutelyWeaklyNormalRing Γ(Y, U.1) := hiff.mp hY U
+    have hawn : IsAbsolutelyWeaklyNormalRing Γ(Y, U.val) := hiff.mp hY U
     exact ((isAbsolutelyWeaklyNormalRing_iff_perfectRing p hp.out _).mp hawn).bijective_frobenius.2
   refine ⟨hinj ⊤, fun s => ?_⟩
-  let U : Y.affineOpens → Y.Opens := fun V => V.1
+  let U : Y.affineOpens → Y.Opens := fun V => V.val
   have hcov : (⊤ : Y.Opens) ≤ iSup U := by rw [iSup_affineOpens_eq_top Y]
   choose r hr using fun V : Y.affineOpens =>
-    hsurj V (Y.presheaf.map (homOfLE le_top : V.1 ⟶ ⊤).op s)
-  have hr' (V : Y.affineOpens) : r V ^ p = Y.presheaf.map (homOfLE le_top : V.1 ⟶ ⊤).op s :=
+    hsurj V (Y.presheaf.map (homOfLE le_top : V.val ⟶ ⊤).op s)
+  have hr' (V : Y.affineOpens) : r V ^ p = Y.presheaf.map (homOfLE le_top : V.val ⟶ ⊤).op s :=
     hr V
   obtain ⟨t, ht, -⟩ := Y.sheaf.existsUnique_gluing' U ⊤ (fun V => homOfLE le_top) hcov r (by
     intro V W
@@ -245,10 +245,10 @@ private theorem pow_bijective_of_isAbsolutelyWeaklyNormal {Y : Scheme.{u}}
       ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← Functor.map_comp]
     rfl)
   let t' : Γ(Y, ⊤) := t
-  have ht' (V : Y.affineOpens) : Y.presheaf.map (homOfLE le_top : V.1 ⟶ ⊤).op t' = r V := ht V
+  have ht' (V : Y.affineOpens) : Y.presheaf.map (homOfLE le_top : V.val ⟶ ⊤).op t' = r V := ht V
   refine ⟨t', Y.sheaf.eq_of_locally_eq' U ⊤ (fun V => homOfLE le_top) hcov _ _ fun V => ?_⟩
-  change Y.presheaf.map (homOfLE le_top : V.1 ⟶ ⊤).op (t' ^ p) =
-    Y.presheaf.map (homOfLE le_top : V.1 ⟶ ⊤).op s
+  change Y.presheaf.map (homOfLE le_top : V.val ⟶ ⊤).op (t' ^ p) =
+    Y.presheaf.map (homOfLE le_top : V.val ⟶ ⊤).op s
   rw [map_pow, ht', hr']
 
 /-- On the absolute weak normalization of a scheme in which the prime `p` vanishes, taking
@@ -424,7 +424,7 @@ private theorem exists_pow_eq_app_of_isAffineOpen {Z : Scheme.{u}} (hZ : (p : Γ
 
 /-- A quasi-compact scheme is covered by finitely many affine opens. -/
 private theorem exists_finset_affineOpens_top_le (Z : Scheme.{u}) [CompactSpace Z] :
-    ∃ t : Finset Z.affineOpens, (⊤ : Z.Opens) ≤ ⨆ i : { V // V ∈ t }, i.1.1 := by
+    ∃ t : Finset Z.affineOpens, (⊤ : Z.Opens) ≤ ⨆ i : { V // V ∈ t }, i.val.val := by
   have hmem (x : Z) : ∃ V : Z.affineOpens, x ∈ (V : Z.Opens) := by
     have hx : x ∈ (⨆ V : Z.affineOpens, (V : Z.Opens)) := by
       rw [iSup_affineOpens_eq_top Z]
@@ -458,9 +458,9 @@ private theorem exists_pow_eq_appTop_of_compactSpace (Z : Scheme.{u}) [CompactSp
   let π := Z.absoluteWeakNormalizationHom
   let Y := Z.absoluteWeakNormalization
   obtain ⟨t, hcov⟩ := exists_finset_affineOpens_top_le Z
-  let U : { V // V ∈ t } → Z.Opens := fun i => i.1.1
+  let U : { V // V ∈ t } → Z.Opens := fun i => i.val.val
   choose n a ha using fun i : { V // V ∈ t } =>
-    exists_pow_eq_app_of_isAffineOpen p hZ i.1.2
+    exists_pow_eq_app_of_isAffineOpen p hZ i.val.property
       (Y.presheaf.map (homOfLE le_top : π ⁻¹ᵁ U i ⟶ ⊤).op g)
   let N := Finset.univ.sup n
   have hN (i : { V // V ∈ t }) : n i ≤ N := Finset.le_sup (Finset.mem_univ i)
@@ -478,8 +478,8 @@ private theorem exists_pow_eq_appTop_of_compactSpace (Z : Scheme.{u}) [CompactSp
       (Z.presheaf.map (homOfLE inf_le_left : U i ⊓ U j ⟶ U i).op (a i ^ p ^ (N - n i)) -
         Z.presheaf.map (homOfLE inf_le_right : U i ⊓ U j ⟶ U j).op (a j ^ p ^ (N - n j))) := by
     refine isNilpotent_of_absoluteWeakNormalizationHom_app_eq_zero
-      (QuasiSeparatedSpace.inter_isCompact _ _ (U i).isOpen i.1.2.isCompact (U j).isOpen
-        j.1.2.isCompact) _ ?_
+      (QuasiSeparatedSpace.inter_isCompact _ _ (U i).isOpen i.val.property.isCompact (U j).isOpen
+        j.val.property.isCompact) _ ?_
     change π.app _ (_ - _) = 0
     rw [map_sub, hres, hres, sub_self]
   choose k hk using fun i j => exists_pow_prime_pow_eq_zero p (hd i j)
@@ -487,7 +487,7 @@ private theorem exists_pow_eq_appTop_of_compactSpace (Z : Scheme.{u}) [CompactSp
   have hK (i j : { V // V ∈ t }) : k i j ≤ K :=
     (Finset.le_sup (f := fun j => k i j) (Finset.mem_univ j)).trans
       (Finset.le_sup (f := fun i => Finset.univ.sup fun j => k i j) (Finset.mem_univ i))
-  have hcompat : TopCat.Presheaf.IsCompatible Z.sheaf.1 U
+  have hcompat : TopCat.Presheaf.IsCompatible Z.sheaf.obj U
       (fun i => (a i ^ p ^ (N - n i)) ^ p ^ K) := by
     intro i j
     have h := pow_prime_pow_eq_of_sub_pow_eq_zero p

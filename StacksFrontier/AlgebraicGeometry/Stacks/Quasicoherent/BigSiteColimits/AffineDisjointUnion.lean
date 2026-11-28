@@ -240,7 +240,7 @@ theorem nonempty_finiteDisjointUnion (hp : p.IsFiberedInGroupoids) (x : 𝒳) {�
   set Zs : ι → Scheme.{u} := fun i => B.inclusion.obj (Zb i) with hZs
   have hDsize : B.Contains (∐ Zs) :=
     Scheme.size_sigmaObj_lt B.aleph0_lt_cutoff B.aleph0_lt_cutoff_cof
-      Cardinal.mk_le_aleph0 Zs fun i => (Zb i).2
+      Cardinal.mk_le_aleph0 Zs fun i => (Zb i).property
   set Db : B.Schemes := B.obj hDsize with hDb
   set ιb : ∀ i, Zb i ⟶ Db := fun i => ObjectProperty.homMk (Sigma.ι Zs i) with hιb
   set dq : Db ⟶ (p.obj x).left :=

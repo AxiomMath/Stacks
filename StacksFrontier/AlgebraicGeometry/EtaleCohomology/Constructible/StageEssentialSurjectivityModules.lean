@@ -182,7 +182,7 @@ theorem exists_iso_cokernel_elementaryMatrix {X : Scheme.{u}} [CompactSpace X]
     (isConstructibleEtaleModule_biproduct_freeModuleSheaf Λ U hU) hF
   obtain ⟨n', V, hV, q, hq⟩ := exists_epi_biproduct_freeModuleSheaf Λ (kernel p) hK
   let m := q ≫ kernel.ι p
-  let eF : cokernel m ≅ F := cokernelEpiComp q (kernel.ι p) ≪≫
+  let eF : cokernel m ≅ F := cokernelEpiComp (kernel.ι p) q ≪≫
     (colimit.isColimit _).coconePointUniqueUpToIso
       (Abelian.epiIsCokernelOfKernel _ (kernelIsKernel p))
   -- the components of `m` are locally elementary
@@ -221,7 +221,7 @@ theorem exists_iso_cokernel_elementaryMatrix {X : Scheme.{u}} [CompactSpace X]
   refine ⟨Σ b, Fin (k b), Fin n, inferInstance, inferInstance, W, U, fun x ↦ hEaff x.1 _, hU, N,
     φ, c, ⟨?_⟩⟩
   rw [← hmat]
-  exact cokernelEpiComp Ep m ≪≫ eF
+  exact cokernelEpiComp m Ep ≪≫ eF
 
 end Presentation
 

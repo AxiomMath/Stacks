@@ -104,15 +104,15 @@ noncomputable def dualNumbersDerivationData
       (squareZeroCoordinates.{u, v, w} (dualNumbersModule.{u, v, w} Λ k))
       (residueFieldCoordinates_residue.{u, v, w} (Λ := Λ) (k := k))
       (squareZeroCoordinates_residue.{u, v, w} (dualNumbersModule.{u, v, w} Λ k))
-      (specialFiberObject p hp).1
-      (specialFiberObject p hp).2 :=
+      (specialFiberObject p hp).val
+      (specialFiberObject p hp).property :=
   squareZeroDerivationMapAndAction p hp
     (residueFieldObject.{u, v, w} Λ k)
     (residueFieldCoordinates.{u, v, w} (Λ := Λ) (k := k))
     (residueFieldCoordinates_residue.{u, v, w} (Λ := Λ) (k := k))
     (dualNumbersModule.{u, v, w} Λ k)
-    (specialFiberObject p hp).1
-    (specialFiberObject p hp).2
+    (specialFiberObject p hp).val
+    (specialFiberObject p hp).property
 
 /-- The automorphism `a + εb ↦ a + ε(b + D a)` of the dual numbers. -/
 noncomputable def dualNumbersTwistHom
@@ -162,7 +162,7 @@ theorem dualNumbersTwistHom_zero
     (hp : IsPredeformationCategory p) :
     dualNumbersTwistHom p hp 0 = 𝟙 (artinianDualNumbers.{u, w, v} Λ k) := by
   refine dualNumbers_hom_ext fun a b => ?_
-  rw [dualNumbersTwistHom_apply_ulift, Derivation.zero_apply]
+  rw [dualNumbersTwistHom_apply_ulift, zero_apply]
   apply TrivSqZeroExt.ext
   · rfl
   · change (0 : ULift.{v, w} k) + (b + ULift.up.{v, w} (0 : k)) = 0 + b
@@ -178,7 +178,7 @@ theorem dualNumbersTwistHom_add
   rw [ArtinianLocalAlgCat.comp_hom]
   simp only [AlgHom.comp_apply]
   rw [dualNumbersTwistHom_apply_ulift, dualNumbersTwistHom_apply_ulift,
-    dualNumbersTwistHom_apply_ulift, Derivation.add_apply]
+    dualNumbersTwistHom_apply_ulift, add_apply]
   apply TrivSqZeroExt.ext
   · rfl
   · change (0 : ULift.{v, w} k) + (b + ULift.up.{v, w} (D a + E a)) =
@@ -230,9 +230,9 @@ structure DerivationActionData
   action_pushforward : ∀ (D : Derivation Λ k k)
       (x : predeformationTangentSpace.{u, v, w} p hp),
     ∃ (x' y : p.Fiber (artinianDualNumbers.{u, w, v} Λ k))
-      (φ : x'.1 ⟶ y.1),
+      (φ : x'.val ⟶ y.val),
       (classOf (BasedCategory.ofFunctor p) hp.cofibered x' = x) ∧
-        (p.map φ = eqToHom x'.2 ≫ twistMap D ≫ eqToHom y.2.symm) ∧
+        (p.map φ = eqToHom x'.property ≫ twistMap D ≫ eqToHom y.property.symm) ∧
           (classOf (BasedCategory.ofFunctor p) hp.cofibered y = action (D, x))
   /-- The zero derivation acts trivially. -/
   zero_action : ∀ x, action (0, x) = x
@@ -262,20 +262,20 @@ noncomputable def derivationAction
     obtain ⟨x', y, φ, hx, hfac, _⟩ :=
       (dualNumbersDerivationData p hp).action_pushforward
         (uliftDerivation.{u, v, w} D) (toSkeleton x₀)
-    let x'B : 𝓑.p.Fiber (artinianDualNumbers.{u, w, v} Λ k) := ⟨x'.1, x'.2⟩
-    let yB : 𝓑.p.Fiber (artinianDualNumbers.{u, w, v} Λ k) := ⟨y.1, y.2⟩
+    let x'B : 𝓑.p.Fiber (artinianDualNumbers.{u, w, v} Λ k) := ⟨x'.val, x'.property⟩
+    let yB : 𝓑.p.Fiber (artinianDualNumbers.{u, w, v} Λ k) := ⟨y.val, y.property⟩
     have hxB : toSkeleton x'B = toSkeleton x₀ := hx
     have hclass : classOf 𝓑 h𝓑 x'B = x :=
       (classOf_eq_of_isIsomorphic 𝓑 h𝓑 x'B x₀
         (CategoryTheory.toSkeleton_eq_toSkeleton_iff.mp hxB)).trans hx₀
     have hfac' : p.map φ =
-        eqToHom x'.2 ≫ dualNumbersTwistHom p hp D ≫ eqToHom y.2.symm := by
+        eqToHom x'.property ≫ dualNumbersTwistHom p hp D ≫ eqToHom y.property.symm := by
       simpa [dualNumbersTwistHom] using hfac
     have hfacB : 𝓑.p.map φ =
-        eqToHom x'B.2 ≫ dualNumbersTwistHom p hp D ≫ eqToHom yB.2.symm := hfac'
+        eqToHom x'B.property ≫ dualNumbersTwistHom p hp D ≫ eqToHom yB.property.symm := hfac'
     have hLift : 𝓑.p.IsHomLift (dualNumbersTwistHom p hp D) φ :=
       IsHomLift.of_fac' (p := 𝓑.p) (f := dualNumbersTwistHom p hp D) (φ := φ)
-        x'B.2 yB.2 hfacB
+        x'B.property yB.property hfacB
     let := hLift
     refine ⟨x'B, yB, φ, hclass, hfac', ?_⟩
     calc

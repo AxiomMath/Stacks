@@ -200,11 +200,6 @@ private theorem inverseLimit_bounded_pointwise
 end ModuleInverseLimit
 
 
--- The prefix systems below are compared with limits and products of restricted modules, whose
--- scalar actions agree only after unfolding the module structures involved.
-set_option backward.defeqAttrib.useBackward true
-set_option backward.isDefEq.respectTransparency false
-
 namespace ModuleInverseLimit
 
 private theorem mittagLeffler_computes_source

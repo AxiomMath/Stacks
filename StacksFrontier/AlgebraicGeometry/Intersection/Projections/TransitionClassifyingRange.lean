@@ -77,7 +77,6 @@ private theorem isClosed_singleton_base_comp_of_comp_eq_id {k : Type u} [Field k
 namespace ProjectiveSpaceOfModule
 
 attribute [local instance] isInvertible_tautologicalModule
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable (k V : Type u) [Field k] [AddCommGroup V] [Module k V]
   (X Y : Set (projectiveSpaceOfModule k V)) (hXc : IsClosed X) (hYc : IsClosed Y)
@@ -278,7 +277,7 @@ public theorem mem_transitionLocus_of_isClosed_singleton
   have hx : (transitionClassifyingOpen k V X Y hXc hYc b).ι.base x =
       (transitionSourcePoint k V X Y hXc hYc b pt c u u' w h).base a := by
     rw [← hpa, hpeq]
-  obtain ⟨φ, hφ⟩ := (mem_transitionClassifyingOpen_iff k V X Y hXc hYc b _).mp x.2
+  obtain ⟨φ, hφ⟩ := (mem_transitionClassifyingOpen_iff k V X Y hXc hYc b _).mp x.property
   have hφG : φ (transitionEnd k V f f' c u u' w h) ≠ 0 :=
     (mem_nonvanishingOpen_transitionSections_point_iff k V X Y hXc hYc b pt hpt' c u u' w h a
       f hf e₁ f' hf' e₂ φ).mp (hx ▸ hφ)

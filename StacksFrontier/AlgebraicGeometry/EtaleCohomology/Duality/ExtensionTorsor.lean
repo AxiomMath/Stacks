@@ -91,13 +91,13 @@ abbrev torsor : Sheaf X.smallEtaleTopology (Type (u + 1)) :=
 
 /-- A section `p` of the torsor satisfies `ε(p) = 1`. -/
 theorem torsor_spec {V : X.Etale} (p : (torsor i ε w).obj.obj (op V)) :
-    ε.hom.app (op V) p.1 = oneSection ℓ V := by
+    ε.hom.app (op V) p.val = oneSection ℓ V := by
   have h2 : (boundaryPresheafSection (abelianComplex i ε w) (oneHom i ε w)).app (op V)
       (ULift.up 1) = oneSection ℓ V := by
     rw [boundaryPresheafSection_oneHom]
     change (1 : ℤ) • oneSection ℓ V = _
     rw [one_smul]
-  exact p.2.trans h2
+  exact p.property.trans h2
 
 variable {i ε w} (hS : (ShortComplex.mk i ε w).ShortExact)
 
@@ -232,9 +232,8 @@ theorem fiberUnitIso_toPresheafFiber_oneSection {V : X.Etale} (y : Φ.fiber.obj 
       Φ.presheafFiber.map (toSheafify X.smallEtaleTopology
         ((Functor.const X.Etaleᵒᵖ).obj (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ)))))
         (Φ.toPresheafFiber V y ((Functor.const X.Etaleᵒᵖ).obj
-          (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ)))) (ULift.up 1)) := by
-    rw [oneSection, ← ModuleCat.comp_apply, Φ.toPresheafFiber_naturality]
-    rfl
+          (ModuleCat.of (ZMod ℓ) (ULift.{u + 1} (ZMod ℓ)))) (ULift.up 1)) :=
+    (Φ.toPresheafFiber_naturality_apply _ V y _).symm
   rw [h1]
   have h2 := congrArg (fun φ => φ (ULift.up 1 : ULift.{u + 1} (ZMod ℓ)))
     (congrArg (fun ψ => Φ.toPresheafFiber V y ((Functor.const X.Etaleᵒᵖ).obj

@@ -278,12 +278,13 @@ def descentSheafCongr {A : Type} [Ring A] {N₁ N₂ : Type (u + 1)} [AddCommGro
       EtaleGaloisCovering.descentSheaf.{u, 0, _, 0} C A N₂ ρ₂ :=
   (fullyFaithfulSheafToPresheaf _ _).preimageIso
     (NatIso.ofComponents (fun W => LinearEquiv.toModuleIso
-      ({ toFun := fun f => ⟨f.1.map e, fun h z => by
-            change e (f.1 _) = ρ₂ h (e (f.1 z))
-            rw [f.2 h z, he]⟩
-         invFun := fun f => ⟨f.1.map e.symm, fun h z => by
-            change e.symm (f.1 _) = ρ₁ h (e.symm (f.1 z))
-            rw [f.2 h z, ← e.symm_apply_apply (ρ₁ h (e.symm (f.1 z))), he, e.apply_symm_apply]⟩
+      ({ toFun := fun f => ⟨f.val.map e, fun h z => by
+            change e (f.val _) = ρ₂ h (e (f.val z))
+            rw [f.property h z, he]⟩
+         invFun := fun f => ⟨f.val.map e.symm, fun h z => by
+            change e.symm (f.val _) = ρ₁ h (e.symm (f.val z))
+            rw [f.property h z, ← e.symm_apply_apply (ρ₁ h (e.symm (f.val z))), he,
+                e.apply_symm_apply]⟩
          map_add' := fun _ _ => Subtype.ext (LocallyConstant.ext fun _ => map_add e _ _)
          map_smul' := fun _ _ => Subtype.ext (LocallyConstant.ext fun _ => map_smul e _ _)
          left_inv := fun f => Subtype.ext (LocallyConstant.ext fun _ => e.symm_apply_apply _)
@@ -316,15 +317,15 @@ def sourceHomEquivariantMapsEquiv (W : X.Etale) :
       ((LocallyConstant.evalₗ A z) ∘ₗ (Submodule.subtype _) ∘ₗ φ.toLinearMap),
       ((isLocallyConstant_evalₗ_comp ((Submodule.subtype _) ∘ₗ φ.toLinearMap)).comp
         (SourceHom.ofLinearMap (Λ := Λ)))⟩, fun h z => SourceHom.ext fun d =>
-      (φ.toLinearMap d).2 h z⟩
+      (φ.toLinearMap d).property h z⟩
   invFun f := SourceHom.ofLinearMap
-    { toFun := fun d => ⟨f.1.map fun ψ => ψ.toLinearMap d, fun h z => by
-        change (f.1 _).toLinearMap d = ρ' h ((f.1 z).toLinearMap d)
-        rw [f.2 h z]; rfl⟩
+    { toFun := fun d => ⟨f.val.map fun ψ => ψ.toLinearMap d, fun h z => by
+        change (f.val _).toLinearMap d = ρ' h ((f.val z).toLinearMap d)
+        rw [f.property h z]; rfl⟩
       map_add' := fun d d' => Subtype.ext (LocallyConstant.ext fun z =>
-        map_add (f.1 z).toLinearMap d d')
+        map_add (f.val z).toLinearMap d d')
       map_smul' := fun a d => Subtype.ext (LocallyConstant.ext fun z =>
-        map_smul (f.1 z).toLinearMap a d) }
+        map_smul (f.val z).toLinearMap a d) }
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv _ := rfl

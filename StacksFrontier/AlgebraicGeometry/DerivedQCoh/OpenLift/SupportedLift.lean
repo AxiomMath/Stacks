@@ -152,7 +152,7 @@ theorem exists_coneTower_restrict_iso_biprod (R : C ⥤ D) [R.CommShift ℤ] [R.
   suffices H : ∀ m : ℕ, m ≤ r → ∃ (E : C) (G : D) (_ : G ⊞ F ≅ R.obj E), Q E ∧
       (∀ i, s' i • 𝟙 (R.obj E) = 0) ∧ ∀ i : Fin r, i.val < m → ∃ k : ℕ, s i ^ k • 𝟙 E = 0 by
     obtain ⟨E, G, b, hE, -, hk⟩ := H r le_rfl
-    exact ⟨E, G, b, hE, fun i => hk i i.2⟩
+    exact ⟨E, G, b, hE, fun i => hk i i.isLt⟩
   intro m
   induction m with
   | zero => exact fun _ => ⟨E₀, G₀, b₀, hE₀, hs, fun i hi => absurd hi (Nat.not_lt_zero _)⟩

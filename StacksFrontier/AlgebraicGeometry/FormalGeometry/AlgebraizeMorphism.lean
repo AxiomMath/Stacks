@@ -393,7 +393,7 @@ public theorem existsUnique_algebraization_adicBaseChangeMap
     (g_compatible : ∀ n, adicBaseChangeSucc A I fX n ≫ g (n + 1) =
       g n ≫ adicBaseChangeSucc A I fY n) :
     ∃! algebraization : {h : X ⟶ Y // h ≫ fY = fX},
-      ∀ n, adicBaseChangeMap A I algebraization.1 algebraization.2 n = g n := by
+      ∀ n, adicBaseChangeMap A I algebraization.val algebraization.property n = g n := by
   have := hcomplete
   obtain ⟨Z, p, q, hp, hpq, hk⟩ :=
     exists_properGraph_of_adicSystem A I halg fX fY g g_over g_compatible
@@ -417,7 +417,7 @@ public theorem existsUnique_algebraization_adicBaseChangeMap
     · rw [adicBaseChangeMap_fst, ← hkp, Category.assoc, IsIso.hom_inv_id_assoc, hkq]
     · rw [adicBaseChangeMap_snd, g_over]
   refine ⟨⟨inv p ≫ q, hg⟩, hgn, fun a ha => Subtype.ext ?_⟩
-  refine hom_ext_of_adicBaseChangeMap A I hrig fX fY a.1 (inv p ≫ q) a.2 hg fun n => ?_
+  refine hom_ext_of_adicBaseChangeMap A I hrig fX fY a.val (inv p ≫ q) a.property hg fun n => ?_
   rw [ha n, hgn n]
 
 end AlgebraicGeometry

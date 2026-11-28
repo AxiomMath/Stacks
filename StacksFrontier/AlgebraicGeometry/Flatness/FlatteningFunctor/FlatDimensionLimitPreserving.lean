@@ -142,22 +142,22 @@ private theorem topologicalKrullDim_fiber_closed_bad_locus_le
   let B : Set X := f ⁻¹' {s}
   let C := {x : f.fiber s // ¬ IsFlatOverAt
     f.toLRSHom.toShHom F (f.fiberι s x)}
-  let k : A → B := fun z => ⟨i z.1, z.2⟩
+  let k : A → B := fun z => ⟨i z.val, z.property⟩
   have hkcont : Continuous k :=
-    (i.continuous.comp continuous_subtype_val).subtype_mk _
-  have hkemb : IsEmbedding k := IsEmbedding.of_comp hkcont continuous_subtype_val
+    (i.continuous.comp continuous_subtypeVal).subtype_mk _
+  have hkemb : IsEmbedding k := IsEmbedding.of_comp hkcont continuous_subtypeVal
     (i.isClosedEmbedding.isEmbedding.comp IsEmbedding.subtypeVal)
   let ψ : A → f.fiber s := fun z => (f.fiberHomeo s).symm (k z)
   have hψemb : IsEmbedding ψ := (f.fiberHomeo s).symm.isEmbedding.comp hkemb
   let φ : A → C := fun z => ⟨ψ z, by
-    have hzbad : ¬ IsFlatOverAt f.toLRSHom.toShHom F (i z.1) := by
-      have hr : i z.1 ∈ Set.range i := ⟨z.1, rfl⟩
-      have hr' : i z.1 ∈ {x : X | ¬ IsFlatOverAt
+    have hzbad : ¬ IsFlatOverAt f.toLRSHom.toShHom F (i z.val) := by
+      have hr : i z.val ∈ Set.range i := ⟨z.val, rfl⟩
+      have hr' : i z.val ∈ {x : X | ¬ IsFlatOverAt
           f.toLRSHom.toShHom F x} := hbad ▸ hr
       simpa only [Set.mem_ofPred_eq] using hr'
     simpa [ψ, k, Scheme.Hom.fiberι_fiberHomeo_symm] using hzbad⟩
   have hφcont : Continuous φ := hψemb.continuous.subtype_mk _
-  have hφemb : IsEmbedding φ := IsEmbedding.of_comp hφcont continuous_subtype_val hψemb
+  have hφemb : IsEmbedding φ := IsEmbedding.of_comp hφcont continuous_subtypeVal hψemb
   exact ((g.fiberHomeo s).isHomeomorph.topologicalKrullDim_eq).trans_le
     hφemb.isInducing.topologicalKrullDim_le
 
@@ -360,8 +360,8 @@ private theorem flatInDimensions_of_closed_bad_locus
   let A := (i ≫ f) ⁻¹' {s}
   let B := {x : f.fiber s // ¬ IsFlatOverAt
     f.toLRSHom.toShHom F (f.fiberι s x)}
-  let k : A → X := fun z => i z.1
-  let l : B → X := fun x => f.fiberι s x.1
+  let k : A → X := fun z => i z.val
+  let l : B → X := fun x => f.fiberι s x.val
   have hk : IsEmbedding k := i.isClosedEmbedding.isEmbedding.comp IsEmbedding.subtypeVal
   have hl : IsEmbedding l :=
     (IsPreimmersion.isEmbedding (f.fiberι s)).comp IsEmbedding.subtypeVal
@@ -369,12 +369,12 @@ private theorem flatInDimensions_of_closed_bad_locus
     rintro x ⟨b, rfl⟩
     have hb : l b ∈ Set.range i := by
       by_contra hx
-      exact b.2 (hflat _ hx)
+      exact b.property (hflat _ hx)
     obtain ⟨z, hz⟩ := hb
     have hzs : (i ≫ f) z = s := by
       change f (i z) = s
       rw [hz]
-      exact (f.fiberHomeo s b.1).property
+      exact (f.fiberHomeo s b.val).property
     exact ⟨⟨z, hzs⟩, hz⟩
   have hle : topologicalKrullDim B ≤ topologicalKrullDim A :=
     topologicalKrullDim_le_of_range_subset hk hl hrange
@@ -413,7 +413,7 @@ theorem isFlatOver_iff_isFlatOverInDimensionsGE_zero
   have hbot : topologicalKrullDim
       ↥{x : f.fiber s |
         ¬ IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s x)} = ⊥ :=
-    (topologicalKrullDim_eq_bot_iff_isEmpty _).2 ⟨fun x => x.2 (hflat (f.fiberι s x))⟩
+    (topologicalKrullDim_eq_bot_iff_isEmpty _).2 ⟨fun x => x.property (hflat (f.fiberι s x))⟩
   rw [hbot]
   exact WithBot.bot_lt_coe (0 : ℕ∞)
 

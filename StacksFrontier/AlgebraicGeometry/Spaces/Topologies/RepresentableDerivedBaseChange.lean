@@ -195,7 +195,6 @@ open Space Stacks.Homology.DerivedSquare
 variable {V W V' W' : BigFppfOver T.fppfSite S T.fppf_mem} (m : W ⟶ V) (n : V' ⟶ V)
   (n' : W' ⟶ W) (m' : W' ⟶ V')
 
-set_option synthInstance.maxHeartbeats 400000 in
 -- Lean v4.35.0: instance search for these limits on presheaves of the big fppf site and on the
 -- Kan extensions along the comparison functors times out; supply them directly.
 local instance hasLimitsOfSize_presheaf_RepresentableDerivedBaseChange :
@@ -205,8 +204,6 @@ local instance hasLimitsOfShape_presheaf_RepresentableDerivedBaseChange (J : Typ
     HasLimitsOfShape (Discrete J) ((BigFppfOver T.fppfSite S T.fppf_mem)ᵒᵖ ⥤ Type u) :=
   HasLimitsOfSize.has_limits_of_shape _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits along the comparison functor of the big fppf site is slow
 local instance hasLimitsOfShape_structuredArrow_RepresentableDerivedBaseChange
     (V₀ : BigFppfOver T.fppfSite S T.fppf_mem)
     (Y : (SpacesEtale T.fppfSite S T.fppf_mem (yonedaSpace T.fppfSite S T.fppf_mem V₀))ᵒᵖ) :

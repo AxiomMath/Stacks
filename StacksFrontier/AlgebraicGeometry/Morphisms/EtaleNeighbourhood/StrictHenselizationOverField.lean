@@ -113,16 +113,16 @@ private theorem exists_mvRatFunc_map_to_localRing
   have hval (p : MvPolynomial ι K) : ralg (φp p) = ψp p := by
     have hh := congrArg (fun g : MvPolynomial ι K →ₐ[K] F => g p) hcomp
     simpa only [AlgHom.comp_apply] using hh
-  have hunit (y : nonZeroDivisors (MvPolynomial ι K)) : IsUnit (φp y.1) := by
-    apply (IsLocalRing.residue_ne_zero_iff_isUnit (φp y.1)).mp
-    have hy : y.1 ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp y.2
-    have hne : ψp y.1 ≠ 0 := by
+  have hunit (y : nonZeroDivisors (MvPolynomial ι K)) : IsUnit (φp y.val) := by
+    apply (IsLocalRing.residue_ne_zero_iff_isUnit (φp y.val)).mp
+    have hy : y.val ≠ 0 := mem_nonZeroDivisors_iff_ne_zero.mp y.property
+    have hne : ψp y.val ≠ 0 := by
       intro hzero
       apply hy
       apply hψinj
       simpa using hzero
-    change ralg (φp y.1) ≠ 0
-    rw [hval y.1]
+    change ralg (φp y.val) ≠ 0
+    rw [hval y.val]
     exact hne
   let f : MvRatFunc ι K →+* A := IsLocalization.lift hunit
   have hconst : f.comp (algebraMap K (MvRatFunc ι K)) = algebraMap K A := by
@@ -237,9 +237,9 @@ private theorem toENat_trdeg_le_ringKrullDim (K B : Type u) [Field K] [CommRing 
   rw [Algebra.trdeg]
   apply ciSup_le'
   intro s
-  let P := MvPolynomial s.1 K
-  let φ : P →ₐ[K] B := MvPolynomial.aeval (Subtype.val : s.1 → B)
-  have hφ : Function.Injective φ := algebraicIndependent_iff_injective_aeval.mp s.2
+  let P := MvPolynomial s.val K
+  let φ : P →ₐ[K] B := MvPolynomial.aeval (Subtype.val : s.val → B)
+  have hφ : Function.Injective φ := algebraicIndependent_iff_injective_aeval.mp s.property
   obtain ⟨q, -, hq, hqφ⟩ := Ideal.exists_ideal_comap_le_prime
     (f := φ.toRingHom) (⊥ : Ideal P) (⊥ : Ideal B)
       (fun z hz => hφ (by simpa using (hz : φ z = 0)))
@@ -250,7 +250,7 @@ private theorem toENat_trdeg_le_ringKrullDim (K B : Type u) [Field K] [CommRing 
   simp only [P, MvPolynomial.trdeg_of_isDomain, Cardinal.lift_id] at hle
   have hfrac := trdeg_le_of_injective (IsScalarTower.toAlgHom K (B ⧸ q)
     (FractionRing (B ⧸ q))) (IsFractionRing.injective (B ⧸ q) (FractionRing (B ⧸ q)))
-  have hb : (Cardinal.toENat (Cardinal.mk s.1) : WithBot ℕ∞) ≤ n := by
+  have hb : (Cardinal.toENat (Cardinal.mk s.val) : WithBot ℕ∞) ≤ n := by
     calc
       _ ≤ (Cardinal.toENat (Algebra.trdeg K (FractionRing (B ⧸ q))) : WithBot ℕ∞) :=
         coe_toENat_le_coe_toENat (hle.trans hfrac)
@@ -322,7 +322,7 @@ private theorem isFilteredColimit_of_trdeg_le
     _ ≤ (Cardinal.toENat (Algebra.trdeg E A) : WithBot ℕ∞) +
         (Cardinal.toENat (Algebra.trdeg K E) : WithBot ℕ∞) := by
       gcongr
-      exact coe_toENat_le_coe_toENat (trdeg_le_of_injective S.val Subtype.val_injective)
+      exact trdeg_le_of_injective S.val Subtype.val_injective
     _ = (Cardinal.toENat (Algebra.trdeg K E + Algebra.trdeg E A) : WithBot ℕ∞) := by
       rw [map_add, WithBot.coe_add, add_comm]
     _ ≤ (Cardinal.toENat (Algebra.trdeg K A) : WithBot ℕ∞) :=
@@ -360,7 +360,7 @@ private theorem toENat_trdeg_le_of_ind_etale
   rw [Algebra.trdeg]
   apply ciSup_le'
   intro t
-  refine algebraicIndependent_bounded_of_finset_algebraicIndependent_bounded ?_ t.1 t.2
+  refine algebraicIndependent_bounded_of_finset_algebraicIndependent_bounded ?_ t.val t.property
   intro s hs
   obtain ⟨J, _, _, pres, hp⟩ := hind
   obtain ⟨j, y, hy⟩ := exists_rep_finite pres.cocone pres.isColimit (Subtype.val : s → A)
@@ -408,7 +408,7 @@ private theorem toENat_trdeg_henselization_le_topologicalKrullDimAt
   apply le_iInf
   intro U
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open U.2.1 U.2.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open U.property.1 U.property.2
   let B := Γ(X, V)
   let : Algebra B A := X.presheaf.algebra_section_stalk ⟨x, hxV⟩
   let : Nontrivial B := (algebraMap B A).domain_nontrivial

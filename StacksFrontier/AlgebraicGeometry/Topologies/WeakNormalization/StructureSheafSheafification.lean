@@ -445,15 +445,15 @@ private def singletonFamily {X : Over T} {Y : Scheme.{u}} (f : Y ⟶ (overToSche
 category of schemes, as a family in that slice. -/
 private def affineOpenFamily (X : Over T) : PreZeroHypercover.{u + 1} X where
   I₀ := ULift.{u + 1, u} ((overToScheme T).obj X).affineOpens
-  X i := overOfHom T i.down.1.ι
-    (Scheme.size_lt_of_isOpenImmersion i.down.1.ι X.left.property)
-  f i := overHomOfHom T i.down.1.ι
-    (Scheme.size_lt_of_isOpenImmersion i.down.1.ι X.left.property)
+  X i := overOfHom T i.down.val.ι
+    (Scheme.size_lt_of_isOpenImmersion i.down.val.ι X.left.property)
+  f i := overHomOfHom T i.down.val.ι
+    (Scheme.size_lt_of_isOpenImmersion i.down.val.ι X.left.property)
 
 /-- The underlying scheme of a member of the affine open family is affine. -/
 private theorem isAffine_affineOpenFamily (X : Over T) (i : (affineOpenFamily T X).I₀) :
     IsAffine ((overToScheme T).obj ((affineOpenFamily T X).X i)) :=
-  i.down.2
+  i.down.property
 
 /-- The one member family on a universal homeomorphism locally of finite presentation is a ph
 covering. -/
@@ -485,7 +485,7 @@ presentation. -/
 private theorem locallyOfFinitePresentation_affineOpenFamily (X : Over T)
     (i : (affineOpenFamily T X).I₀) :
     LocallyOfFinitePresentation ((overToScheme T).map ((affineOpenFamily T X).f i)) :=
-  inferInstanceAs (LocallyOfFinitePresentation (Scheme.Opens.ι i.down.1))
+  inferInstanceAs (LocallyOfFinitePresentation (Scheme.Opens.ι i.down.val))
 
 end OverSlice
 

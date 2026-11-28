@@ -77,7 +77,7 @@ free of rank one, so the two stalks have equal length. -/
 theorem sheafMultiplicity_tensorModules_of_isInvertible {X : Scheme.{u}} (G L : X.Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property L)
     (x : X) : sheafMultiplicity (tensorModules G L) x = sheafMultiplicity G x := by
-  have _ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L := hL
+  have _ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hL
   obtain ⟨W, hxW, a, hbasis⟩ := AlgebraicGeometry.exists_germ_basis_of_isInvertible L x
   let iL : Module (ringStalk X.toRingedSpace x) (grpStalk X.toRingedSpace L.val x) :=
     stalkModule X.toRingedSpace L.val x

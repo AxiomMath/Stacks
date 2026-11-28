@@ -385,7 +385,7 @@ pair of sections and
 germ. -/
 theorem exists_germ_basis_of_isInvertible
     (M : SheafOfModules.{u} (structureSheafRing X.toRingedSpace))
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 M] (x : X) :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M] (x : X) :
     ∃ (W : X.Opens) (hx : x ∈ W) (a : M.val.obj (op W)),
       Function.Bijective fun c : ringStalk X.toRingedSpace x =>
         c • grpGerm X.toRingedSpace M.val x W hx a := by
@@ -410,7 +410,7 @@ theorem exists_germ_basis_of_isInvertible
 theorem nonempty_tensorModulesIso_of_topologicalKrullDim_supp_le_zero [IsLocallyNoetherian X]
     (G : X.Modules) [G.IsCoherent]
     (hG : topologicalKrullDim (SheafOfModules.supp G) ≤ 0) (M : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 M] :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M] :
     Nonempty (tensorModules G M ≅ G) := by
   classical
   choose N hxN hN using fun x : ↥(SheafOfModules.supp G) =>
@@ -458,13 +458,13 @@ the support to be at most zero, because a scheme proper over a field has finite 
 noncomputable def tensorInvertibleIso_of_natDimSupp (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (G : X.Modules)
     (hG : SheafOfModules.IsCoherent G) (hG0 : natDimSupp G = 0) (M : X.Modules)
-    (hM : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 M) :
+    (hM : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M) :
     ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨X.presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (X.presheaf) (forget₂ CommRingCat RingCat)
-          (X.ringCatSheaf.2)⟩).obj (G)).obj (M)) :
+          (X.ringCatSheaf.property)⟩).obj (G)).obj (M)) :
       X.Modules) ≅ G := by
   have : G.IsCoherent := hG
-  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 M := hM
+  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M := hM
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have hdim : topologicalKrullDim (SheafOfModules.supp G) ≤ 0 := by
     by_cases hsupp : SheafOfModules.supp G = ∅
@@ -486,7 +486,7 @@ remaining hypothesis `hstep` is the source's own first-difference identity, whic
 from a regular meromorphic section of `𝓛_i` and its ideal of denominators. -/
 theorem exists_eulerPolynomial_twistedSheaf_of_hstep (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] {r : ℕ} (L : Fin r → X.Modules)
-    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 (L i)]
+    [∀ i, SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (L i)]
     (hstep : ∀ (G : X.Modules) (hG : SheafOfModules.IsCoherent G), natDimSupp G ≠ 0 →
       ∀ i : Fin r,
       ∃ (G₁ G₂ : X.Modules) (hG₁ : SheafOfModules.IsCoherent G₁)

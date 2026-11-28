@@ -115,8 +115,8 @@ public abbrev RightExactCoproductPreservingFunctor :=
 
 /-- A right exact functor out of right `A`-modules is additive. -/
 public instance (F : RightExactCoproductPreservingFunctor A B) : F.obj.Additive := by
-  let : HasZeroObject B := Preadditive.hasZeroObject_of_hasCoproduct B
-  exact rightExactFunctor_le_additiveFunctor (ModuleCat.{u} Aᵐᵒᵖ) B F.obj F.property.1
+  have : HasZeroObject B := Preadditive.hasZeroObject_of_hasCoproduct.{u} B
+  exact preservesFiniteColimits_le_additiveFunctor (ModuleCat.{u} Aᵐᵒᵖ) B F.obj F.property.1
 
 /-- The ring action encoded by an additive functor out of the one-object category of `A`. -/
 public def ringAction (G : SingleObj A ⥤+ B) :

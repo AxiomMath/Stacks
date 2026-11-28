@@ -42,6 +42,10 @@ This file sets up the comparison: it makes an `A`-module killed by `𝔪_A` a `k
 * [Stacks Project, Tag 08QQ](https://stacks.math.columbia.edu/tag/08QQ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory Deformation Deformation.Artin
@@ -80,7 +84,7 @@ variable {A} (I : ModuleCat.{u} A)
 /-- An `A`-module killed by `𝔪_A`, as a module over `A ⧸ 𝔪_A`. -/
 abbrev residueQuotientModule : Module (A ⧸ IsLocalRing.maximalIdeal A) I :=
   Module.IsTorsionBySet.module (R := A) (M := I) (I := IsLocalRing.maximalIdeal A)
-    fun i r => hI r.1 r.2 i
+    fun i r => hI r.val r.property i
 
 /-- **An `A`-module killed by `𝔪_A`, as a `k`-vector space**: `c : k` acts as any lift of `c`
 to `A`. -/
@@ -127,11 +131,6 @@ theorem obj_eq_specialFibre :
       algebraOver k B S hS (Spec.map (CommRingCat.ofHom (algebraMap Λ k)) ≫ iΛ)
         (contains_specialFibre x₀ hx₀) :=
   BigFppfOver.obj_injective_post_inclusion B S hS hx₀
-
--- The sheafification instances at `u + 1` on the model of
--- `StacksFrontier/AlgebraicGeometry/Spaces/AlgebraExtensionPushoutQcqs.lean` are tried first and
--- fail with a universe error instead of giving way to the instances at `u`.
-attribute [-instance] Space.modelHasSheafifyULift Space.modelWEqualsLocallyBijectiveULift
 
 variable (x₀ hx₀) in
 /-- **The obstruction groups of the deformations of `x₀` embed in those of `x₀`**: for every

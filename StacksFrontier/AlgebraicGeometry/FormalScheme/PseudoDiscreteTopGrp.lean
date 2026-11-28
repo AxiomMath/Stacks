@@ -96,12 +96,12 @@ theorem isTopologicalGroup_pseudoDiscreteTopologySet (F : X.Presheaf GrpCat.{u})
     (U : Opens X) :
     @IsTopologicalGroup (F.obj (op U)) (pseudoDiscreteTopologySet (groupSets F) U) _ := by
   refine isTopologicalGroup_iInf fun V => ?_
-  let : TopologicalSpace (F.obj (op V.1)) := ⊥
-  have : DiscreteTopology (F.obj (op V.1)) := ⟨rfl⟩
-  have : IsTopologicalGroup (F.obj (op V.1)) :=
+  let : TopologicalSpace (F.obj (op V.val)) := ⊥
+  have : DiscreteTopology (F.obj (op V.val)) := ⟨rfl⟩
+  have : IsTopologicalGroup (F.obj (op V.val)) :=
     { continuous_mul := continuous_of_discreteTopology
       continuous_inv := continuous_of_discreteTopology }
-  exact isTopologicalGroup_induced (F.map (homOfLE V.2.2).op).hom
+  exact isTopologicalGroup_induced (F.map (homOfLE V.property.2).op).hom
 
 /-- The sections of a presheaf of groups over `U`, as a topological group with the
 pseudo-discrete topology. -/
@@ -158,9 +158,9 @@ theorem continuous_app_of_isSheaf_topGrp (F : X.Presheaf GrpCat.{u})
     (η : F ⟶ G ⋙ TopGrp.forgetToGrpCat.{u}) (U : Opens X) :
     Continuous[pseudoDiscreteTopologySet (groupSets F) U, (G.obj (op U)).topologicalSpace]
       (η.app (op U)).hom := by
-  let cover : CompactOpenLE U → Opens X := fun V => V.1
+  let cover : CompactOpenLE U → Opens X := fun V => V.val
   have hle : ∀ W : OpensLeCover cover, W.obj ≤ U :=
-    fun W => W.property.choose_spec.trans W.property.choose.2.2
+    fun W => W.property.choose_spec.trans W.property.choose.property.2
   let leg : ∀ W : OpensLeCover cover, F.obj (op U) →* G.obj (op W.obj) := fun W =>
     (η.app (op W.obj)).hom.comp (F.map (homOfLE (hle W)).op).hom
   have hnat : ∀ {V W : Opens X} (hWV : W ≤ V) (hVU : V ≤ U),
@@ -175,20 +175,20 @@ theorem continuous_app_of_isSheaf_topGrp (F : X.Presheaf GrpCat.{u})
         (leg W) := by
     intro W
     let i := W.property.choose
-    have hWi : W.obj ≤ i.1 := W.property.choose_spec
-    have hfun : ⇑(leg W) = (G.map (homOfLE hWi).op) ∘ (η.app (op i.1)).hom ∘
-        (F.map (homOfLE i.2.2).op).hom := by
+    have hWi : W.obj ≤ i.val := W.property.choose_spec
+    have hfun : ⇑(leg W) = (G.map (homOfLE hWi).op) ∘ (η.app (op i.val)).hom ∘
+        (F.map (homOfLE i.property.2).op).hom := by
       funext s
-      exact congrArg (fun g => g.hom s) (hnat hWi i.2.2)
+      exact congrArg (fun g => g.hom s) (hnat hWi i.property.2)
     rw [hfun]
-    have h₁ := continuous_pseudoDiscreteTopologySet_restrict (groupSets F) i.2.1 i.2.2
-    have h₂ : Continuous[⊥, (G.obj (op i.1)).topologicalSpace] (η.app (op i.1)).hom :=
+    have h₁ := continuous_pseudoDiscreteTopologySet_restrict (groupSets F) i.property.1 i.property.2
+    have h₂ : Continuous[⊥, (G.obj (op i.val)).topologicalSpace] (η.app (op i.val)).hom :=
       continuous_bot
     exact @Continuous.comp _ _ _ (pseudoDiscreteTopologySet (groupSets F) U)
-      (G.obj (op i.1)).topologicalSpace (G.obj (op W.obj)).topologicalSpace _ _
+      (G.obj (op i.val)).topologicalSpace (G.obj (op W.obj)).topologicalSpace _ _
       (map_continuous (G.map (homOfLE hWi).op))
       (@Continuous.comp _ _ _ (pseudoDiscreteTopologySet (groupSets F) U) ⊥
-        (G.obj (op i.1)).topologicalSpace _ _ h₂ h₁)
+        (G.obj (op i.val)).topologicalSpace _ _ h₂ h₁)
   let c : Cone ((ObjectProperty.ι _ : OpensLeCover cover ⥤ Opens X).op ⋙ G) :=
     { pt := pseudoDiscreteGroupObj F U
       π :=
@@ -206,17 +206,17 @@ theorem continuous_app_of_isSheaf_topGrp (F : X.Presheaf GrpCat.{u})
     funext s
     refine TopCat.Sheaf.eq_of_locally_eq'
       (⟨G ⋙ TopGrp.forgetToGrpCat, hGr⟩ : TopCat.Sheaf GrpCat X) cover U
-      (fun V => homOfLE V.2.2) hsup _ _ fun V => ?_
-    let W : OpensLeCover cover := ⟨V.1, V, le_rfl⟩
+      (fun V => homOfLE V.property.2) hsup _ _ fun V => ?_
+    let W : OpensLeCover cover := ⟨V.val, V, le_rfl⟩
     have hfac : (G.map ((opensLeCoverCocone cover).ι.app W).op) ((lim.lift c) s) = leg W s :=
       congrArg (fun g => g s) (lim.fac c (op W))
-    have hL : ((G ⋙ TopGrp.forgetToGrpCat).map (homOfLE V.2.2).op).hom
+    have hL : ((G ⋙ TopGrp.forgetToGrpCat).map (homOfLE V.property.2).op).hom
         ((η.app (op U)).hom s) = leg W s :=
-      (congrArg (fun g => g.hom s) (η.naturality (homOfLE V.2.2).op)).symm
-    have hR : ((G ⋙ TopGrp.forgetToGrpCat).map (homOfLE V.2.2).op).hom
+      (congrArg (fun g => g.hom s) (η.naturality (homOfLE V.property.2).op)).symm
+    have hR : ((G ⋙ TopGrp.forgetToGrpCat).map (homOfLE V.property.2).op).hom
         ((G.map (homOfLE hsup).op) ((lim.lift c) s)) = leg W s :=
       (congrArg (fun g => g ((lim.lift c) s))
-        (G.map_comp (homOfLE hsup).op (homOfLE V.2.2).op)).symm.trans hfac
+        (G.map_comp (homOfLE hsup).op (homOfLE V.property.2).op)).symm.trans hfac
     exact hL.trans hR.symm
   rw [key]
   exact @Continuous.comp _ _ _ (pseudoDiscreteTopologySet (groupSets F) U)
@@ -319,10 +319,10 @@ theorem pseudoDiscreteTopologySet_eq_of_isPseudoDiscreteGroup {G : X.Presheaf To
   · exact continuous_id_iff_le.1
       (by exact continuous_app_of_isSheaf_topGrp _ hG (𝟙 (G ⋙ TopGrp.forgetToGrpCat.{u})) U)
   · refine le_iInf fun V => continuous_iff_le_induced.1 ?_
-    have hV := hpd V.1 V.2.1
+    have hV := hpd V.val V.property.1
     exact @Continuous.comp _ _ _ (G.obj (op U)).topologicalSpace
-      (G.obj (op V.1)).topologicalSpace ⊥ _ id (continuous_id_of_le hV.eq_bot.le)
-      (map_continuous (G.map (homOfLE V.2.2).op))
+      (G.obj (op V.val)).topologicalSpace ⊥ _ id (continuous_id_of_le hV.eq_bot.le)
+      (map_continuous (G.map (homOfLE V.property.2).op))
 
 /-- The isomorphism between a pseudo-discrete sheaf of topological groups and the
 pseudo-discretisation of its underlying sheaf of groups. -/

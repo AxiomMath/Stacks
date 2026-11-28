@@ -88,7 +88,7 @@ public theorem AddSubgroup.index_le_of_forall_finset {G : Type*} [AddGroup G] (C
       rw [AddSubgroup.relIndex, AddSubgroup.index] at hne
       exact Nat.finite_of_card_ne_zero hne
     let f : S → X ⧸ C.addSubgroupOf X := fun z =>
-      (⟨Quotient.out (z : G ⧸ C), hX _ (Finset.mem_image_of_mem _ z.2)⟩ : X)
+      (⟨Quotient.out (z : G ⧸ C), hX _ (Finset.mem_image_of_mem _ z.property)⟩ : X)
     have hf : Function.Injective f := by
       intro z w h
       have := QuotientAddGroup.eq.1 h
@@ -237,7 +237,7 @@ public theorem diag_mem_adeleLattice_iff {D : Place K →₀ ℤ} {κ : K} :
 public theorem exists_mem_adeleLattice (a : AdeleRing K) :
     ∃ D : Place K →₀ ℤ, 0 ≤ D ∧ a ∈ adeleLattice K D := by
   classical
-  have hfin : {v : Place K | a v ∉ v.integers}.Finite := a.2
+  have hfin : {v : Place K | a v ∉ v.integers}.Finite := a.property
   choose m hm using fun v : Place K => Place.exists_mem_ball (isDiscrete k v) (a v)
   let D : Place K →₀ ℤ := Finsupp.ofSupportFinite (fun v => if a v ∈ v.integers then 0
     else max 0 (-m v)) (hfin.subset fun v hv => by
@@ -279,7 +279,7 @@ public theorem relIndex_adeleLattice_single (D : Place K →₀ ℤ) (v : Place 
   have hm : -D' v = m := by rw [hD']; ring
   -- evaluation at `v`, into `ϖ^m O_v`
   let ev : adeleLattice K D' →+ v.ball m :=
-    { toFun := fun a => ⟨a.1 v, hm ▸ a.2 v⟩
+    { toFun := fun a => ⟨a.val v, hm ▸ a.property v⟩
       map_zero' := rfl
       map_add' := fun _ _ => rfl }
   let q : v.ball m →+ v.ball m ⧸ (v.ball (m + 1)).addSubgroupOf (v.ball m) :=
@@ -293,7 +293,7 @@ public theorem relIndex_adeleLattice_single (D : Place K →₀ ℤ) (v : Place 
       by_cases hw : w = v
       · subst hw
         rw [singleAdele_apply_self, hm]
-        exact y.2
+        exact y.property
       · rw [singleAdele_apply_ne hw]
         exact (w.ball _).zero_mem
     refine ⟨⟨_, hmem⟩, ?_⟩
@@ -305,14 +305,14 @@ public theorem relIndex_adeleLattice_single (D : Place K →₀ ℤ) (v : Place 
     rw [AddMonoidHom.mem_ker, AddSubgroup.mem_addSubgroupOf]
     change ((ev a : v.ball m) : v.ball m ⧸ (v.ball (m + 1)).addSubgroupOf (v.ball m)) = 0 ↔ _
     rw [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf, mem_adeleLattice]
-    change a.1 v ∈ v.ball (m + 1) ↔ _
+    change a.val v ∈ v.ball (m + 1) ↔ _
     have hm1 : m + 1 = -D v := by ring
     rw [hm1]
     refine ⟨fun h w => ?_, fun h => h v⟩
     by_cases hw : w = v
     · subst hw
       exact h
-    · have := a.2 w
+    · have := a.property w
       rwa [hDw w hw] at this
   rw [AddSubgroup.relIndex, ← hker, AddSubgroup.index_ker, AddMonoidHom.range_eq_top.2 hsurj,
     AddSubgroup.card_top, ← AddSubgroup.index_eq_card, ← AddSubgroup.relIndex,
@@ -393,9 +393,9 @@ public theorem finite_principal_inf_adeleLattice_zero :
   obtain ⟨κ, rfl⟩ := (mem_principal k).1 hxH
   refine ⟨κ, fun v => ?_, rfl⟩
   rcases (diag_mem_adeleLattice_iff k).1 hx with rfl | h
-  · exact v.1.zero_mem
+  · exact v.val.zero_mem
   · rcases eq_or_ne κ 0 with rfl | hκ
-    · exact v.1.zero_mem
+    · exact v.val.zero_mem
     · exact (Place.ord_nonneg_iff (isDiscrete k v) hκ).1 (by simpa using h v)
 
 /-- For `D ≤ D'`: `ℓ(D') = ℓ(D) · a` with `a · b = [A(D') : A(D)]`. -/
@@ -538,31 +538,31 @@ variable (K) in
 open scoped Classical in
 /-- The pole divisor of `t`: `v ↦ -ord_v t` at the places not containing `t`. -/
 public def poleDivisor : Place K →₀ ℤ :=
-  Finsupp.ofSupportFinite (fun v => if gen k K ∈ v.1 then 0 else -v.ord (gen k K)) (by
+  Finsupp.ofSupportFinite (fun v => if gen k K ∈ v.val then 0 else -v.ord (gen k K)) (by
     refine (finite_setOf_gen_notMem k).subset fun v hv => ?_
     by_contra h
     exact hv (ite_eq_left (not_not.1 h)))
 
-public theorem poleDivisor_apply_of_mem {v : Place K} (h : gen k K ∈ v.1) :
+public theorem poleDivisor_apply_of_mem {v : Place K} (h : gen k K ∈ v.val) :
     poleDivisor k K v = 0 := by
   simp [poleDivisor, Finsupp.ofSupportFinite_coe, h]
 
-public theorem poleDivisor_apply_of_notMem {v : Place K} (h : gen k K ∉ v.1) :
+public theorem poleDivisor_apply_of_notMem {v : Place K} (h : gen k K ∉ v.val) :
     poleDivisor k K v = -v.ord (gen k K) := by
   simp [poleDivisor, Finsupp.ofSupportFinite_coe, h]
 
-public theorem ord_gen_neg_of_notMem {v : Place K} (h : gen k K ∉ v.1) : v.ord (gen k K) < 0 := by
+public theorem ord_gen_neg_of_notMem {v : Place K} (h : gen k K ∉ v.val) : v.ord (gen k K) < 0 := by
   by_contra hle
   exact h ((Place.ord_nonneg_iff (isDiscrete k v) (gen_ne_zero k K)).1 (not_lt.1 hle))
 
-public theorem one_le_poleDivisor_of_notMem {v : Place K} (h : gen k K ∉ v.1) :
+public theorem one_le_poleDivisor_of_notMem {v : Place K} (h : gen k K ∉ v.val) :
     1 ≤ poleDivisor k K v := by
   rw [poleDivisor_apply_of_notMem k h]
   have := ord_gen_neg_of_notMem k h
   omega
 
 public theorem poleDivisor_nonneg : 0 ≤ poleDivisor k K := fun v => by
-  by_cases h : gen k K ∈ v.1
+  by_cases h : gen k K ∈ v.val
   · simp [poleDivisor_apply_of_mem k h]
   · exact (zero_lt_one.trans_le (one_le_poleDivisor_of_notMem k h)).le
 
@@ -586,9 +586,9 @@ public theorem divNorm_eq_prod_toNat {D : Place K →₀ ℤ} (hD : 0 ≤ D) :
 public theorem divNorm_poleDivisor_le :
     divNorm K (poleDivisor k K) ≤ (Nat.card k : ℚ) ^ degree k K := by
   rw [divNorm_eq_prod_toNat (poleDivisor_nonneg k)]
-  have hs : ∀ v ∈ (poleDivisor k K).support, (gen k K)⁻¹ ∈ v.1 := by
+  have hs : ∀ v ∈ (poleDivisor k K).support, (gen k K)⁻¹ ∈ v.val := by
     intro v hv
-    have h : gen k K ∉ v.1 := fun h => (Finsupp.mem_support_iff.1 hv)
+    have h : gen k K ∉ v.val := fun h => (Finsupp.mem_support_iff.1 hv)
       (poleDivisor_apply_of_mem k h)
     exact ((gen_notMem_iff k v).1 h).1
   have key := prod_resCard_pow_ord_le k (gen k K)⁻¹ (gen_inv_transcendental k K) X_ne_zero
@@ -597,7 +597,7 @@ public theorem divNorm_poleDivisor_le :
   have heq : ∀ v ∈ (poleDivisor k K).support, (poleDivisor k K v).toNat =
       (v.ord (gen k K)⁻¹).toNat := by
     intro v hv
-    have h : gen k K ∉ v.1 := fun h => (Finsupp.mem_support_iff.1 hv)
+    have h : gen k K ∉ v.val := fun h => (Finsupp.mem_support_iff.1 hv)
       (poleDivisor_apply_of_mem k h)
     rw [poleDivisor_apply_of_notMem k h, ord_gen_inv]
   rw [Finset.prod_congr rfl fun v hv => by rw [heq v hv]]
@@ -630,7 +630,7 @@ public theorem exists_ell_poleDivisor_lower_bound : ∃ c : ℕ, ∀ m : ℕ, c 
   refine ⟨c, fun m hm => ?_⟩
   set N := m - c + 1
   have hb0 : ∀ i, (b i : K) ≠ 0 := fun i h => b.ne_zero i (Subtype.ext h)
-  have hbord : ∀ i (v : Place K), t ∉ v.1 → -(c : ℤ) ≤ v.ord (b i : K) := by
+  have hbord : ∀ i (v : Place K), t ∉ v.val → -(c : ℤ) ≤ v.ord (b i : K) := by
     intro i v hv
     have hvS : v ∈ S := by simpa [S] using hv
     have : (-(v.ord (b i : K))).toNat ≤ c :=
@@ -656,8 +656,8 @@ public theorem exists_ell_poleDivisor_lower_bound : ∃ c : ℕ, ∀ m : ℕ, c 
     rw [Place.ord_mul v (mul_ne_zero hc0 ht0) (hb0 p.1), Place.ord_mul v hc0 ht0,
       ord_algebraMap k v hap, Place.ord_pow, zero_add]
     simp only [Finsupp.smul_apply, nsmul_eq_mul]
-    have hp2 : (p.2 : ℕ) + c ≤ m := by have := p.2.2; omega
-    by_cases ht : t ∈ v.1
+    have hp2 : (p.2 : ℕ) + c ≤ m := by have := p.2.isLt; omega
+    by_cases ht : t ∈ v.val
     · rw [poleDivisor_apply_of_mem k ht]
       have h1 := (Place.ord_nonneg_iff (isDiscrete k v) (gen_ne_zero k K)).2 ht
       have h2 := (Place.ord_nonneg_iff (isDiscrete k v) (hb0 p.1)).2
@@ -727,12 +727,12 @@ section RiemannInequality
 /-- For `D ≥ 0` there is a nonzero polynomial `f` with `ord_v f(t) ≥ D(v)` at every place
 containing `t`. -/
 public theorem exists_poly_ord_ge (D : Place K →₀ ℤ) :
-    ∃ f : k[X], f ≠ 0 ∧ ∀ v : Place K, gen k K ∈ v.1 → D v ≤ v.ord (aeval (gen k K) f) := by
+    ∃ f : k[X], f ≠ 0 ∧ ∀ v : Place K, gen k K ∈ v.val → D v ≤ v.ord (aeval (gen k K) f) := by
   classical
   set t := gen k K
   have hne : ∀ g : k[X], g ≠ 0 → aeval t g ≠ 0 :=
     fun g => aeval_ne_zero_of_transcendental (gen_transcendental k K)
-  set S := D.support.filter fun v => t ∈ v.1
+  set S := D.support.filter fun v => t ∈ v.val
   have hP : ∀ v ∈ S, ∃ P : k[X], P ≠ 0 ∧ 1 ≤ v.ord (aeval t P) := fun v hv =>
     exists_poly_ord_pos k (Finset.mem_filter.1 hv).2
   choose! P hP0 hP1 using hP
@@ -767,7 +767,7 @@ public theorem divNorm_principalDivisor_mul_le {f : k[X]} (hf : f ≠ 0) :
   classical
   set t := gen k K
   set Z := principalDivisor k K (aeval t f) + f.natDegree • poleDivisor k K
-  have hZv : ∀ v : Place K, Z v = if t ∈ v.1 then v.ord (aeval t f) else 0 := by
+  have hZv : ∀ v : Place K, Z v = if t ∈ v.val then v.ord (aeval t f) else 0 := by
     intro v
     simp only [Z, Finsupp.coe_add, Pi.add_apply, principalDivisor_apply, Finsupp.smul_apply,
       nsmul_eq_mul]
@@ -780,7 +780,7 @@ public theorem divNorm_principalDivisor_mul_le {f : k[X]} (hf : f ≠ 0) :
     split_ifs with ht
     · exact ord_aeval_nonneg k t ht (aeval_ne_zero_of_transcendental (gen_transcendental k K) hf)
     · exact le_rfl
-  have hs : ∀ v ∈ Z.support, t ∈ v.1 := by
+  have hs : ∀ v ∈ Z.support, t ∈ v.val := by
     intro v hv
     by_contra ht
     exact Finsupp.mem_support_iff.1 hv (by rw [hZv, ite_eq_right ht])
@@ -817,7 +817,7 @@ public theorem exists_divNorm_le_mul_ell :
     intro v
     simp only [E, Finsupp.coe_sub, Pi.sub_apply, principalDivisor_apply, Finsupp.smul_apply,
       nsmul_eq_mul]
-    by_cases ht : t ∈ v.1
+    by_cases ht : t ∈ v.val
     · rw [poleDivisor_apply_of_mem k ht, mul_zero]
       have := hf v ht
       omega

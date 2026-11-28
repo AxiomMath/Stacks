@@ -151,7 +151,7 @@ theorem finite_projective_ker {r : ℕ} (π : M₀ →ₗ[R] F) (hπ : Function.
   have hρid : ∀ n : LinearMap.ker π, ρ n = n := by
     intro n
     refine Subtype.ext ?_
-    have hn : π (n : M₀) = 0 := LinearMap.mem_ker.1 n.2
+    have hn : π (n : M₀) = 0 := LinearMap.mem_ker.1 n.property
     rw [hρ, LinearMap.codRestrict_apply, hθ, LinearMap.sub_apply, LinearMap.id_apply,
       LinearMap.comp_apply, hn, map_zero, sub_zero]
   refine ⟨Module.Finite.of_surjective ρ fun n => ⟨(n : M₀), hρid n⟩, ?_⟩
@@ -210,7 +210,7 @@ theorem injective_of_isLocalRing {r₁ r : ℕ} (α : M₁ →ₗ[R] M₀)
     LinearMap.codRestrict (LinearMap.ker π) α fun m => hex.le (LinearMap.mem_range_self α m)
   have hα'surj : Function.Surjective α' := by
     intro n
-    obtain ⟨m, hm⟩ := hex.ge n.2
+    obtain ⟨m, hm⟩ := hex.ge n.property
     exact ⟨m, Subtype.ext hm⟩
   set e : (LinearMap.ker π) ≃ₗ[R] M₁ := bK.equiv b (Equiv.refl (Fin r₁))
   have hcomp : Function.Injective (e.toLinearMap.comp α') :=

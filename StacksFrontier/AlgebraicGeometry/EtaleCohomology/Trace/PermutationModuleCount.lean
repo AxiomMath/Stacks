@@ -102,7 +102,7 @@ def permRepresentation : Representation (ZMod m) G (ULift.{u + 1} (Y → A → Z
     ext φ : 1
     apply ULift.ext
     funext y a
-    simp [Module.End.mul_apply, mul_smul]
+    simp [mul_apply_eq_comp, mul_smul]
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [Fintype Y] [Fintype A] in
 /-- The action on the permutation module: `(g φ)(y)(a) = φ(g⁻¹ y)(a)`. -/
@@ -121,7 +121,7 @@ theorem isContinuous_permRepresentation [Finite Y]
     { carrier := {g | permRepresentation m Y A g φ = φ}
       mul_mem' := fun {a b} ha hb => by
         change permRepresentation m Y A (a * b) φ = φ
-        rw [map_mul, Module.End.mul_apply, show permRepresentation m Y A b φ = φ from hb]
+        rw [map_mul, mul_apply_eq_comp, show permRepresentation m Y A b φ = φ from hb]
         exact ha
       one_mem' := by
         change permRepresentation m Y A 1 φ = φ
@@ -130,7 +130,7 @@ theorem isContinuous_permRepresentation [Finite Y]
       inv_mem' := fun {a} ha => by
         change permRepresentation m Y A a⁻¹ φ = φ
         conv_lhs => rw [← show permRepresentation m Y A a φ = φ from ha]
-        rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one]
+        rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one]
         rfl }
   let K : Subgroup G := ⨅ y : Y, MulAction.stabilizer G y
   have hK : IsOpen (K : Set G) := by

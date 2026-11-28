@@ -223,7 +223,7 @@ theorem topologicalKrullDim_scheme (a : K) : topologicalKrullDim (scheme a) = 1 
     refine le_trans ?_ (topologicalKrullDim_chart a k).le
     exact iInf_le_of_le ((PlaneCurveModel.chart (equation a) (isHomogeneous_equation a) k :
       Set (scheme a))) (iInf_le_of_le
-        (PlaneCurveModel.chart (equation a) (isHomogeneous_equation a) k).2 (iInf_le _ hk))
+        (PlaneCurveModel.chart (equation a) (isHomogeneous_equation a) k).is_open' (iInf_le _ hk))
   · rw [← topologicalKrullDim_chart a 0]
     exact topologicalKrullDim_subspace_le (scheme a) _
 
@@ -278,7 +278,7 @@ theorem nonempty_scheme (a : K) : Nonempty (scheme a) := by
   obtain ⟨x⟩ : Nonempty U.toScheme := Nonempty.map
     (PlaneCurveModel.isAffineOpen_chart (equation a) (isHomogeneous_equation a) 0).isoSpec.inv
     inferInstance
-  exact ⟨x.1⟩
+  exact ⟨x.val⟩
 
 /-- **`H⁰(Z, 𝒪_Z) = K`** for the conic `Z = V(T₁² + T₂² - aT₀²)`. -/
 theorem isIso_globalSections (a : K) :

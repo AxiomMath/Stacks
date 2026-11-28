@@ -306,7 +306,8 @@ theorem isPullback_fourierOffAntidiagonal :
   have h := (isPullback_SpecMap_of_isPushout _ _ _ _ (isPushout_fourierOffAntidiagonal k)).flip
   rw [fourierOffAntidiagonalι_comp_fourierTripleKernelMap]
   exact h.of_iso (asIso (pullback.snd (fourierTripleCoords k) _)).symm (Iso.refl _) (Iso.refl _)
-    (Iso.refl _) (by simp) (by simp [fourierOffAntidiagonalProj]) (by simp) (by simp)
+    (Iso.refl _) (by simp) (by simp [fourierOffAntidiagonalProj])
+    (by simp [affineLineStructureMap]) (by simp)
 
 /-- For `i = ![0, 2] i'`, the `i`-th coordinate of `Q_U` is the composite of
 `fourierOffAntidiagonalProj` with the `i'`-th coordinate of `W`. -/

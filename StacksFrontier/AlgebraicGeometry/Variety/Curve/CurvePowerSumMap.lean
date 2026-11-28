@@ -465,12 +465,12 @@ theorem schemePullbackClass_sumMapTuple (m : ℕ) {n : ℕ} (h : power C n ⟶ p
 
 /-- Slot `0` of a multilinear form on `Fin (m + 1)` as a linear map. -/
 abbrev slotZero {m : ℕ} {G : Type*} [AddCommGroup G]
-    (F : MultilinearMap ℤ (fun _ : Fin (m + 1) => G) ℤ) (rest : Fin m → G) : G →ₗ[ℤ] ℤ :=
+    (F : (Fin (m + 1) → G) →ₘₗ[ℤ] ℤ) (rest : Fin m → G) : G →ₗ[ℤ] ℤ :=
   F.toLinearMap (Fin.cons 0 rest) 0
 
 /-- `slotZero F rest a = F (a, rest)`. -/
 theorem slotZero_apply {m : ℕ} {G : Type*} [AddCommGroup G]
-    (F : MultilinearMap ℤ (fun _ : Fin (m + 1) => G) ℤ) (rest : Fin m → G) (a : G) :
+    (F : (Fin (m + 1) → G) →ₘₗ[ℤ] ℤ) (rest : Fin m → G) (a : G) :
     slotZero F rest a = F (Fin.cons a rest) := by
   rw [slotZero, MultilinearMap.toLinearMap_apply, Fin.update_cons_zero]
 

@@ -60,16 +60,11 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.GrothendieckTopology Op
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace CategoryTheory.ShortComplex
 
 variable {C D E : Type*} [Category* C] [Category* D] [Category* E]
   [Abelian C] [Abelian D] [Abelian E] (F : C ⥤ D) (G : D ⥤ E)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- An exact sequence stays exact under `F` followed by `G` when the composite is exact. -/
 private theorem exact_map_map_of_comp (hF : F.PreservesZeroMorphisms)
     (hG : G.PreservesZeroMorphisms) (hl : PreservesFiniteLimits (F ⋙ G))
@@ -77,8 +72,6 @@ private theorem exact_map_map_of_comp (hF : F.PreservesZeroMorphisms)
     ((σ.map F).map G).Exact :=
   hσ.map (F ⋙ G)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The image under `G` of `0 ⟶ F A ⟶ F B` is exact when `F ⋙ G` carries the monomorphism
 `A ⟶ B` to a monomorphism. -/
 private theorem exact_map_mk_zero_of_mono (_hF : F.PreservesZeroMorphisms)
@@ -95,10 +88,8 @@ namespace AlgebraicGeometry.Space
 open SimplicialSpacesEtaleSite ExtensionByZeroStalk
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (x : GeometricPoint B S hS X.1)
+  {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (x : GeometricPoint B S hS X.obj)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- Base change of algebraic spaces étale over `Y` along `f`, followed by the fibre functor of the
 universe-lifted point at `x`, is the fibre functor of the universe-lifted point at `f ∘ x`
 (Stacks 03G2, read on lifts of geometric points). -/
@@ -108,8 +99,6 @@ def spacesBaseChangeFiberIsoULiftSpacesEtaleModulePullbackFlatExact :
   (Functor.associator _ _ _).symm ≪≫
     Functor.isoWhiskerRight (spacesBaseChangeFiberIso B S hS f x) uliftFunctor.{u + 1}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The direct image along the spaces-étale morphism of `f` of the skyscraper at `x` is the
 skyscraper at `f ∘ x`, by reindexing the products along the fibre comparison. -/
 def spacesEtaleSkyscraperIsoSpacesEtaleModulePullbackFlatExact :
@@ -121,8 +110,6 @@ def spacesEtaleSkyscraperIsoSpacesEtaleModulePullbackFlatExact :
     (spacesBaseChange B S hS f).functor
     (spacesBaseChangeFiberIsoULiftSpacesEtaleModulePullbackFlatExact f x)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- **Stacks 04K2, part (4), on the spaces-étale sites at the universe of the modules.** The
 fibre at `x` of the inverse image of a sheaf of sets is its fibre at `f ∘ x`; it is the
 right-adjoint transpose of `spacesEtaleSkyscraperIsoSpacesEtaleModulePullbackFlatExact`. -/
@@ -137,8 +124,6 @@ def spacesEtaleInverseImageFiberIsoSpacesEtaleModulePullbackFlatExact :
       (sitePoint (geometricPointMap f.hom x)).skyscraperSheafAdjunction).symm
     (spacesEtaleSkyscraperIsoSpacesEtaleModulePullbackFlatExact f x)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The homomorphism `(𝒪_Y)_{f ∘ x} ⟶ (𝒪_X)_x` of structure-sheaf stalks along which the stalk of
 a pullback of modules extends scalars (Stacks 05V5), for the spaces-étale ringed topoi. -/
 abbrev spacesEtaleStalkPullbackRingMapSpacesEtaleModulePullbackFlatExact :=
@@ -146,8 +131,6 @@ abbrev spacesEtaleStalkPullbackRingMapSpacesEtaleModulePullbackFlatExact :=
     (sitePoint x) (sitePoint (geometricPointMap f.hom x))
     (spacesEtaleInverseImageFiberIsoSpacesEtaleModulePullbackFlatExact f x)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The sheaf of sets underlying the structure sheaf of the spaces-étale ringed topos. -/
 abbrev spacesEtaleStructureSetSheafSpacesEtaleModulePullbackFlatExact
     (Z : AlgebraicSpaces B S hS) :
@@ -155,15 +138,11 @@ abbrev spacesEtaleStructureSetSheafSpacesEtaleModulePullbackFlatExact
   (sheafCompose (SpacesEtale.topology B S hS Z) (forget RingCat.{u + 1})).obj
     (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedTopos B S hS Z).O)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The fibre at `x` of the sheaf of sets underlying the structure sheaf of `X`. -/
 abbrev spacesEtaleStructureSetFiberSpacesEtaleModulePullbackFlatExact :=
   ((sitePoint x).sheafFiber (A := Type (u + 1))).obj
     (spacesEtaleStructureSetSheafSpacesEtaleModulePullbackFlatExact X)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- Germ formation at `x`, as a map into the skyscraper with value the fibre. -/
 abbrev spacesEtaleStructureSetUnitSpacesEtaleModulePullbackFlatExact :
     spacesEtaleStructureSetSheafSpacesEtaleModulePullbackFlatExact X ⟶
@@ -173,8 +152,6 @@ abbrev spacesEtaleStructureSetUnitSpacesEtaleModulePullbackFlatExact :
     (spacesEtaleStructureSetSheafSpacesEtaleModulePullbackFlatExact X)
     (spacesEtaleStructureSetFiberSpacesEtaleModulePullbackFlatExact x) (𝟙 _)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- **The germ formula on sheaves of sets**: the fibre comparison followed by the fibre of the
 inverse-image structure map carries the germ of a section over `V` at a lift of `f ∘ x` to the
 germ of its image under the structure map at the corresponding lift of `x` into `V ×_Y X`. -/
@@ -233,30 +210,24 @@ theorem spacesEtaleStructureSetFiberMap_germ_spacesEtaleModulePullbackFlatExact
     ((spacesBaseChange B S hS f).functor.obj V)
     ((spacesBaseChangeFiberIsoULiftSpacesEtaleModulePullbackFlatExact f x).inv.app V v)) _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The small étale neighbourhoods of `x`, read as elements of the fibre functor of the
 universe-lifted spaces-étale point. -/
 def neighborhoodToSpacesPointElementsSpacesEtaleModulePullbackFlatExact :
     SmallEtaleNeighborhood x ⥤ (sitePoint x).fiber.Elements :=
-  (neighborhoodFiberElementsEquiv B S hS X.1 x).functor ⋙
+  (neighborhoodFiberElementsEquiv B S hS X.obj x).functor ⋙
     smallToSpacesFiberElements B S hS x ⋙
       Functor.Elements.ulift.{u + 1} (spacesGeometricFiber x)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The small étale neighbourhoods are initial among the lifts of `x` into the spaces-étale
 site. -/
 instance initial_neighborhoodToSpacesPointElements_spacesEtaleModulePullbackFlatExact :
     (neighborhoodToSpacesPointElementsSpacesEtaleModulePullbackFlatExact x).Initial := by
   have : (Functor.Elements.ulift.{u + 1} (spacesGeometricFiber x)).Initial :=
     inferInstanceAs (Functor.Elements.uliftEquiv.{u + 1} (spacesGeometricFiber x)).functor.Initial
-  exact inferInstanceAs (Functor.Initial ((neighborhoodFiberElementsEquiv B S hS X.1 x).functor ⋙
+  exact inferInstanceAs (Functor.Initial ((neighborhoodFiberElementsEquiv B S hS X.obj x).functor ⋙
     smallToSpacesFiberElements B S hS x ⋙
       Functor.Elements.ulift.{u + 1} (spacesGeometricFiber x)))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- A small étale neighbourhood is sent to the image of its chart, with the lifted point. -/
 theorem neighborhoodToSpacesPointElements_obj_spacesEtaleModulePullbackFlatExact
     (U : SmallEtaleNeighborhood x) :
@@ -264,58 +235,53 @@ theorem neighborhoodToSpacesPointElements_obj_spacesEtaleModulePullbackFlatExact
       (sitePoint x).fiber.elementsMk ((comparisonFunctor B S hS X).obj U.chart)
         (ULift.up ⟨U.point, U.point_comp⟩) := rfl
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The structure sheaf of the spaces-étale site along the small étale neighbourhoods is the
 universe lift of the structure sheaf of the small étale site. -/
 def neighborhoodStructureIsoSpacesEtaleModulePullbackFlatExact :
     (neighborhoodToSpacesPointElementsSpacesEtaleModulePullbackFlatExact x).op ⋙
         (Functor.Elements.π (sitePoint x).fiber).op ⋙
           (SpacesEtale.structureSheaf B S hS X).obj ≅
-      SmallEtaleNeighborhood.sections (x := x) (liftedStructurePresheaf B S hS X.1) :=
+      SmallEtaleNeighborhood.sections (x := x) (liftedStructurePresheaf B S hS X.obj) :=
   NatIso.ofComponents
     (fun U =>
-      globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X.1).obj U.unop.chart))
+      globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X.obj).obj U.unop.chart))
     (by
       intro U V g
       exact globalFunctionsSchemeSpaceIso_naturality B S hS
-        ((SmallEtale.toOver B S hS X.1).map g.unop.hom))
+        ((SmallEtale.toOver B S hS X.obj).map g.unop.hom))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The structure sheaf along the small étale neighbourhoods has a colimit. -/
-instance
+theorem
     hasColimit_neighborhoodToSpacesPointElements_structureSheaf_spacesEtaleModulePullbackFlatExact :
     HasColimit ((neighborhoodToSpacesPointElementsSpacesEtaleModulePullbackFlatExact x).op ⋙
     (Functor.Elements.π (sitePoint x).fiber).op ⋙ (SpacesEtale.structureSheaf B S hS X).obj) :=
   Functor.Final.comp_hasColimit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
+attribute [local instance]
+  hasColimit_neighborhoodToSpacesPointElements_structureSheaf_spacesEtaleModulePullbackFlatExact
+
 /-- **The stalk of the spaces-étale structure sheaf at a geometric point is the étale local
 ring** (Stacks 04KG). -/
 def spacesPointStalkRingIsoSpacesEtaleModulePullbackFlatExact :
     Stacks.ringFiber (sitePoint x) (SpacesEtale.structureSheaf B S hS X).obj ≅
-      etaleLocalRing B S hS X.1 x :=
+      etaleLocalRing B S hS X.obj x :=
   (Functor.Final.colimitIso
       (neighborhoodToSpacesPointElementsSpacesEtaleModulePullbackFlatExact x).op
       ((Functor.Elements.π (sitePoint x).fiber).op ⋙
         (SpacesEtale.structureSheaf B S hS X).obj)).symm ≪≫
     HasColimit.isoOfNatIso (neighborhoodStructureIsoSpacesEtaleModulePullbackFlatExact x)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The comparison with the étale local ring sends the germ of a transported regular function on
 a small étale neighbourhood to its germ in the étale local ring. -/
 theorem spacesPointStalkRingIso_germ_spacesEtaleModulePullbackFlatExact
-    (U : SmallEtaleNeighborhood x) (a : (structurePresheaf B S hS X.1).obj (op U.chart)) :
+    (U : SmallEtaleNeighborhood x) (a : (structurePresheaf B S hS X.obj).obj (op U.chart)) :
     (spacesPointStalkRingIsoSpacesEtaleModulePullbackFlatExact x).hom.hom
         ((sitePoint x).toPresheafFiber
           ((comparisonFunctor B S hS X).obj U.chart) (ULift.up ⟨U.point, U.point_comp⟩)
           (SpacesEtale.structureSheaf B S hS X).obj
-          ((globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X.1).obj U.chart)).inv
+          ((globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X.obj).obj U.chart)).inv
             (ULift.up a))) =
-      etaleLocalRingGerm B S hS X.1 x (op U) a := by
+      etaleLocalRingGerm B S hS X.obj x (op U) a := by
   have h1 := Functor.Final.ι_colimitIso_inv
     (neighborhoodToSpacesPointElementsSpacesEtaleModulePullbackFlatExact x).op
     ((Functor.Elements.π (sitePoint x).fiber).op ⋙ (SpacesEtale.structureSheaf B S hS X).obj)
@@ -326,25 +292,23 @@ theorem spacesPointStalkRingIso_germ_spacesEtaleModulePullbackFlatExact
         (SpacesEtale.structureSheaf B S hS X).obj)
         ((neighborhoodToSpacesPointElementsSpacesEtaleModulePullbackFlatExact x).op.obj (op U)) ≫
           (spacesPointStalkRingIsoSpacesEtaleModulePullbackFlatExact x).hom =
-      (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X.1).obj U.chart)).hom ≫
-        colimit.ι (SmallEtaleNeighborhood.sections (x := x) (liftedStructurePresheaf B S hS X.1))
+      (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X.obj).obj U.chart)).hom ≫
+        colimit.ι (SmallEtaleNeighborhood.sections (x := x) (liftedStructurePresheaf B S hS X.obj))
           (op U) :=
     (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) h1).trans h2)
   have key2 :
-      (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X.1).obj U.chart)).inv ≫
+      (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X.obj).obj U.chart)).inv ≫
       colimit.ι ((Functor.Elements.π (sitePoint x).fiber).op ⋙
         (SpacesEtale.structureSheaf B S hS X).obj)
         ((neighborhoodToSpacesPointElementsSpacesEtaleModulePullbackFlatExact x).op.obj (op U)) ≫
           (spacesPointStalkRingIsoSpacesEtaleModulePullbackFlatExact x).hom =
-      colimit.ι (SmallEtaleNeighborhood.sections (x := x) (liftedStructurePresheaf B S hS X.1))
+      colimit.ι (SmallEtaleNeighborhood.sections (x := x) (liftedStructurePresheaf B S hS X.obj))
         (op U) :=
     (congrArg (fun k => (globalFunctionsSchemeSpaceIso B S hS
-      ((SmallEtale.toOver B S hS X.1).obj U.chart)).inv ≫ k) key).trans
+      ((SmallEtale.toOver B S hS X.obj).obj U.chart)).inv ≫ k) key).trans
       (Iso.inv_hom_id_assoc _ _)
   exact ConcreteCategory.congr_hom key2 (ULift.up a)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 open Stacks.Sheaves.StalkPullback Stacks.Sheaves.StalkTransport in
 /-- **The homomorphism of structure-sheaf stalks on germs**: the germ at a lift of `f ∘ x̄`
 of a section over `V` goes to the germ, at the corresponding lift of `x̄` into `V ×_Y X`, of its
@@ -383,17 +347,13 @@ theorem spacesEtaleStalkPullbackRingMap_germ_spacesEtaleModulePullbackFlatExact
     ((spacesBaseChangeFiberIsoULiftSpacesEtaleModulePullbackFlatExact f x).inv.app V v)
     ((globalFunctionsPresheaf B S hS).map ((spacesBaseChange B S hS f).projection.app V).op s)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- The stalk of the spaces-étale structure sheaf at a geometric point is the étale local
 ring, as an isomorphism of rings. -/
 def spacesPointStalkRingEquivSpacesEtaleModulePullbackFlatExact :
     Stacks.ringFiber (sitePoint x) (SpacesEtale.structureSheaf B S hS X).obj ≃+*
-      etaleLocalRing B S hS X.1 x :=
+      etaleLocalRing B S hS X.obj x :=
   (spacesPointStalkRingIsoSpacesEtaleModulePullbackFlatExact x).commRingCatIsoToRingEquiv
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- Applying the universe lift of a ring homomorphism, as a morphism of `CommRingCat`, to a
 lifted element. -/
 private theorem ofHom_ulift_apply {R R' : Type u} [CommRing R] [CommRing R'] (r : R →+* R')
@@ -401,37 +361,34 @@ private theorem ofHom_ulift_apply {R R' : Type u} [CommRing R] [CommRing R'] (r 
     (CommRingCat.ofHom (r.ulift.{u + 1, u + 1, u, u})).hom (ULift.up a) = ULift.up (r a) :=
   rfl
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- Pulling back a regular function along a morphism of étale charts, read in the spaces-étale
 structure sheaf through the comparison of Stacks 03G1: a morphism between the images of two
 charts whose underlying morphism of presheaves is a Yoneda morphism pulls the transported
 function back to the transported pullback. -/
 theorem globalFunctionsSchemeSpaceIso_inv_apply_comparison_spacesEtaleModulePullbackFlatExact
-    {X' Y' : AlgebraicSpaces B S hS} {U : SmallEtale B S hS X'.1} {V : SmallEtale B S hS Y'.1}
+    {X' Y' : AlgebraicSpaces B S hS} {U : SmallEtale B S hS X'.obj} {V : SmallEtale B S hS Y'.obj}
     (g : U.obj.left ⟶ V.obj.left)
     (k : (SpacesEtale.toSpaces B S hS X').obj ((comparisonFunctor B S hS X').obj U) ⟶
       (SpacesEtale.toSpaces B S hS Y').obj ((comparisonFunctor B S hS Y').obj V))
-    (hk : k.hom = yoneda.map g) (s : (structurePresheaf B S hS Y'.1).obj (op V)) :
+    (hk : k.hom = yoneda.map g) (s : (structurePresheaf B S hS Y'.obj).obj (op V)) :
     (globalFunctionsPresheaf B S hS).map k.op
-        ((globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS Y'.1).obj V)).inv
+        ((globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS Y'.obj).obj V)).inv
           (ULift.up s)) =
-      (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X'.1).obj U)).inv
+      (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X'.obj).obj U)).inv
         (ULift.up (Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op s)) := by
   obtain rfl : k = (schemeSpaceFunctor B S hS).map g := ObjectProperty.hom_ext _ hk
-  have hm2 : (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS Y'.1).obj V)).inv ≫
+  have hm2 : (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS Y'.obj).obj V)).inv ≫
       (globalFunctionsPresheaf B S hS).map ((schemeSpaceFunctor B S hS).map g).op =
       CommRingCat.ofHom ((Scheme.Γ.map ((BigFppfOver.toScheme B S hS).map g).op).hom.ulift) ≫
-        (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X'.1).obj U)).inv := by
+        (globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X'.obj).obj U)).inv := by
     rw [Iso.eq_comp_inv, Category.assoc, globalFunctionsSchemeSpaceIso_naturality B S hS
-      (V := (SmallEtale.toOver B S hS X'.1).obj U) (W := (SmallEtale.toOver B S hS Y'.1).obj V) g,
+      (V := (SmallEtale.toOver B S hS X'.obj).obj U)
+          (W := (SmallEtale.toOver B S hS Y'.obj).obj V) g,
       Iso.inv_hom_id_assoc]
   have h := ConcreteCategory.congr_hom hm2 (ULift.up s)
   exact h.trans (congrArg (globalFunctionsSchemeSpaceIso B S hS
-    ((SmallEtale.toOver B S hS X'.1).obj U)).inv.hom (ofHom_ulift_apply _ s))
+    ((SmallEtale.toOver B S hS X'.obj).obj U)).inv.hom (ofHom_ulift_apply _ s))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- **The germ characterization**: transported to the étale local rings, the homomorphism of
 structure-sheaf stalks pulls germs back in every commuting diagram of pointed étale charts. -/
 theorem isEtaleLocalRingMap_spacesEtaleStalkPullbackRingMap_spacesEtaleModulePullbackFlatExact :
@@ -442,11 +399,11 @@ theorem isEtaleLocalRingMap_spacesEtaleStalkPullbackRingMap_spacesEtaleModulePul
           (geometricPointMap f.hom x)).symm.toRingHom) := by
   intro U V g hcomm hpoint
   refine RingHom.ext fun s => ?_
-  let d : ChartDiagram B S hS X.1 Y.1 f.hom := ⟨U.chart, V.chart, g, hcomm⟩
-  let θU := globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X.1).obj U.chart)
-  let θV := globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS Y.1).obj V.chart)
-  let p : GeometricFiber B S hS X.1 x U.chart := ⟨U.point, U.point_comp⟩
-  let q : GeometricFiber B S hS Y.1 (geometricPointMap f.hom x) V.chart := ⟨V.point, V.point_comp⟩
+  let d : ChartDiagram B S hS X.obj Y.obj f.hom := ⟨U.chart, V.chart, g, hcomm⟩
+  let θU := globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS X.obj).obj U.chart)
+  let θV := globalFunctionsSchemeSpaceIso B S hS ((SmallEtale.toOver B S hS Y.obj).obj V.chart)
+  let p : GeometricFiber B S hS X.obj x U.chart := ⟨U.point, U.point_comp⟩
+  let q : GeometricFiber B S hS Y.obj (geometricPointMap f.hom x) V.chart := ⟨V.point, V.point_comp⟩
   have e2 :=
     globalFunctionsSchemeSpaceIso_inv_apply_comparison_spacesEtaleModulePullbackFlatExact g
     ((SpacesEtale.toSpaces B S hS X).map (baseChangeArrowOfChartDiagram B S hS f d) ≫
@@ -479,7 +436,7 @@ theorem isEtaleLocalRingMap_spacesEtaleStalkPullbackRingMap_spacesEtaleModulePul
         ((comparisonFunctor B S hS Y).obj V.chart)).op (θV.inv (ULift.up s)))
   have hY' :
       (spacesPointStalkRingEquivSpacesEtaleModulePullbackFlatExact (geometricPointMap f.hom x)).symm
-      (etaleLocalRingGerm B S hS Y.1 (geometricPointMap f.hom x) (op V) s) =
+      (etaleLocalRingGerm B S hS Y.obj (geometricPointMap f.hom x) (op V) s) =
       (sitePoint (geometricPointMap f.hom x)).toPresheafFiber
         ((comparisonFunctor B S hS Y).obj V.chart) (ULift.up q)
         (SpacesEtale.structureSheaf B S hS Y).obj (θV.inv (ULift.up s)) :=
@@ -490,15 +447,13 @@ theorem isEtaleLocalRingMap_spacesEtaleStalkPullbackRingMap_spacesEtaleModulePul
       (spacesEtaleStalkPullbackRingMapSpacesEtaleModulePullbackFlatExact f x
         ((spacesPointStalkRingEquivSpacesEtaleModulePullbackFlatExact
             (geometricPointMap f.hom x)).symm
-          (etaleLocalRingGerm B S hS Y.1 (geometricPointMap f.hom x) (op V) s)))
+          (etaleLocalRingGerm B S hS Y.obj (geometricPointMap f.hom x) (op V) s)))
   rw [hY', hg, hfib, ← hw]
   exact congrArg (fun t => spacesPointStalkRingEquivSpacesEtaleModulePullbackFlatExact x
       ((sitePoint x).toPresheafFiber ((comparisonFunctor B S hS X).obj U.chart) (ULift.up p)
         (SpacesEtale.structureSheaf B S hS X).obj t))
     (e2.symm.trans e1)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- **The universe-lifted geometric points are a conservative family of points of the
 spaces-étale site.** A sieve through which every lift of every geometric point lifts contains a
 jointly point-surjective family, since every point of an algebraic space is the image of a
@@ -506,17 +461,17 @@ geometric point. -/
 theorem isConservativeFamilyOfPoints_sitePoint_spacesEtaleModulePullbackFlatExact
     (X : AlgebraicSpaces B S hS) :
     ObjectProperty.IsConservativeFamilyOfPoints
-      (ObjectProperty.ofObj (fun x : GeometricPoint B S hS X.1 => sitePoint x)) := by
+      (ObjectProperty.ofObj (fun x : GeometricPoint B S hS X.obj => sitePoint x)) := by
   apply ObjectProperty.IsConservativeFamilyOfPoints.mk'
   intro V R hR
   let E : PreZeroHypercover.{u + 1} V :=
     { I₀ := Σ W : SpacesEtale B S hS X, {g : W ⟶ V // R g}
       X i := i.1
-      f i := i.2.1 }
+      f i := i.2.val }
   have hcov : SpacesEtale.IsCovering B S hS X ⟨V, E⟩ := by
     intro z
     obtain ⟨p, hp⟩ := exists_geometricRepresentative B S hS
-      ((SpacesEtale.toSpaces B S hS X).obj V).1 z
+      ((SpacesEtale.toSpaces B S hS X).obj V).obj z
     let x := geometricPointMap ((SpacesEtale.inclusion B S hS X).obj V).hom.hom p
     let v : Lifts V x := ⟨p.val.value, rfl⟩
     obtain ⟨W, g, hg, w, hw⟩ := hR ⟨sitePoint x, ObjectProperty.ofObj_apply _ x⟩ (ULift.up v)
@@ -526,23 +481,21 @@ theorem isConservativeFamilyOfPoints_sitePoint_spacesEtaleModulePullbackFlatExac
     apply Subtype.ext
     dsimp only [geometricPointMap, liftGeometricPoint, FieldValuedPoint.map]
     congr 1
-    exact congrArg (fun t => t.down.1) hw
+    exact congrArg (fun t => t.down.val) hw
   refine GrothendieckTopology.superset_covering _ ?_
     (Precoverage.generate_mem_toGrothendieck
       ((SpacesEtale.mem_precoverage_iff B S hS X).2 ⟨E, rfl, hcov⟩))
   rintro W g ⟨Z, k, h, ⟨i⟩, rfl⟩
-  exact R.downward_closed i.2.2 k
+  exact R.downward_closed i.2.property k
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
 /-- **The homomorphism of structure-sheaf stalks of a flat morphism is flat**: transported to
 the étale local rings it is the homomorphism of Stacks 04NG, which that lemma shows is flat. -/
 theorem flat_spacesEtaleStalkPullbackRingMap_spacesEtaleModulePullbackFlatExact
     (hf : IsFlat B S hS f.hom) :
     (spacesEtaleStalkPullbackRingMapSpacesEtaleModulePullbackFlatExact f x).Flat := by
-  have heq := eq_etaleLocalRingMap X.2 f.hom x
+  have heq := eq_etaleLocalRingMap X.property f.hom x
     (isEtaleLocalRingMap_spacesEtaleStalkPullbackRingMap_spacesEtaleModulePullbackFlatExact f x)
-  have hcomp := flat_etaleLocalRingMap B S hS X.2 Y.2 f.hom hf x
+  have hcomp := flat_etaleLocalRingMap B S hS X.property Y.property f.hom hf x
   rw [← heq] at hcomp
   have hY : (spacesPointStalkRingEquivSpacesEtaleModulePullbackFlatExact
       (geometricPointMap f.hom x)).toRingHom.Flat :=
@@ -553,10 +506,6 @@ theorem flat_spacesEtaleStalkPullbackRingMap_spacesEtaleModulePullbackFlatExact
   refine RingHom.ext fun z => ?_
   simp
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
-set_option maxHeartbeats 1000000 in
--- composing the stalk functor with `ModuleCat.extendScalars` across universe levels is heavy
 /-- The pullback of modules along a flat morphism of the spaces-étale morphism, followed by the
 stalk at a geometric point of the source, preserves finite limits and finite colimits. -/
 private theorem preservesFiniteLimits_and_colimits_spacesEtale_pullbackModules_comp_stalk
@@ -590,10 +539,6 @@ private theorem preservesFiniteLimits_and_colimits_spacesEtale_pullbackModules_c
   exact ⟨@preservesFiniteLimits_of_natIso _ _ _ _ _ _ iso hl,
     @preservesFiniteColimits_of_natIso _ _ _ _ _ _ iso hc⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- this was a file-wide setting: instance search in this file is heavy
-set_option maxHeartbeats 1000000 in
--- elaborating short complexes of module sheaves on the spaces-étale site is heavy
 /-- **Pullback of modules on the spaces-étale sites along a flat morphism is exact.** For a flat
 morphism `f : X ⟶ Y` of algebraic spaces, `f^*` from `𝒪_Y`-modules to `𝒪_X`-modules on the
 spaces-étale sites preserves finite limits: exactness is checked on the stalks at the geometric
@@ -606,13 +551,13 @@ theorem
     RingedToposHom.pullbackModules_additive (spacesEtaleRingedToposHom f)
   have hzF : (spacesEtaleRingedToposHom f).toModulesHom.pullbackModules.PreservesZeroMorphisms :=
     Functor.preservesZeroMorphisms_of_additive _
-  have hz : ∀ x : GeometricPoint B S hS X.1, (Stacks.sheafModuleFiberOfCommRing (sitePoint x)
+  have hz : ∀ x : GeometricPoint B S hS X.obj, (Stacks.sheafModuleFiberOfCommRing (sitePoint x)
       (spacesEtaleRingedTopos B S hS X).O).PreservesZeroMorphisms := fun x =>
     Stacks.preservesZeroMorphisms_sheafModuleFiberOfCommRing
       (spacesEtaleRingedTopos B S hS X).O (sitePoint x)
   have key : ∀ τ : ShortComplex (SheafOfModules.{u + 1}
       (Stacks.SheafOfModules.Tensor.ringSheaf (spacesEtaleRingedTopos B S hS X).O)),
-      (∀ x : GeometricPoint B S hS X.1, (@ShortComplex.map _ _ _ _ _ _ τ
+      (∀ x : GeometricPoint B S hS X.obj, (@ShortComplex.map _ _ _ _ _ _ τ
         (Stacks.sheafModuleFiberOfCommRing (sitePoint x) (spacesEtaleRingedTopos B S hS X).O)
         (hz x)).Exact) → τ.Exact := fun τ h =>
     (Stacks.shortComplex_exact_iff_forall_exact_map_sheafModuleFiberOfCommRing

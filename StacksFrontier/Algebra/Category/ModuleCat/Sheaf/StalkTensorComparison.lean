@@ -435,11 +435,11 @@ lemma tensorObjGerm_tmul_congr {X Y : C} (u : Φ.fiber.obj X) (v : Φ.fiber.obj 
   obtain ⟨W, ⟨p, hp⟩, ⟨q, hq⟩, -⟩ :=
     IsCofilteredOrEmpty.cone_objs (Φ.fiber.elementsMk X u) (Φ.fiber.elementsMk Y v)
   -- move both pairs of factors to the common neighbourhood `W`
-  have ha' := moduleFiberGerm_restr_eq_of_eq p q u v W.2 hp hq a b ha
-  have hs' := moduleFiberGerm_restr_eq_of_eq p q u v W.2 hp hq s t hs
+  have ha' := moduleFiberGerm_restr_eq_of_eq p q u v W.val hp hq a b ha
+  have hs' := moduleFiberGerm_restr_eq_of_eq p q u v W.val hp hq s t hs
   -- refine once so that the `A`-sections agree, then again so that the `F`-sections do
-  obtain ⟨V₁, f₁, y₁, hy₁, hA⟩ := (moduleFiberGerm_eq_iff W.1 W.2 _ _).1 ha'
-  replace hs' := moduleFiberGerm_restr_eq_of_eq f₁ f₁ W.2 W.2 y₁ hy₁ hy₁ _ _ hs'
+  obtain ⟨V₁, f₁, y₁, hy₁, hA⟩ := (moduleFiberGerm_eq_iff W.obj W.val _ _).1 ha'
+  replace hs' := moduleFiberGerm_restr_eq_of_eq f₁ f₁ W.val W.val y₁ hy₁ hy₁ _ _ hs'
   obtain ⟨V₂, f₂, y₂, hy₂, hF⟩ := (moduleFiberGerm_eq_iff V₁ y₁ _ _).1 hs'
   -- the two restrictions to `V₂` of the two pure tensors now agree
   have comp_eq : ∀ (M : PresheafOfModules.{w} (ringPresheaf O)) (m : M.obj (op X))
@@ -463,9 +463,9 @@ lemma tensorObjGerm_tmul_congr {X Y : C} (u : Φ.fiber.obj X) (v : Φ.fiber.obj 
 
 /-- A germ of `A` and a germ of `F` are germs of sections over one common neighbourhood. -/
 lemma exists_tensorFiberRep (x : moduleFiber Φ O A) (y : moduleFiber Φ O F) :
-    ∃ P : Σ (P : Φ.fiber.Elements), A.obj (op P.1) × F.obj (op P.1),
-      moduleFiberGerm Φ O A P.1.1 P.1.2 P.2.1 = x ∧
-        moduleFiberGerm Φ O F P.1.1 P.1.2 P.2.2 = y := by
+    ∃ P : Σ (P : Φ.fiber.Elements), A.obj (op P.obj) × F.obj (op P.obj),
+      moduleFiberGerm Φ O A P.1.obj P.1.val P.2.1 = x ∧
+        moduleFiberGerm Φ O F P.1.obj P.1.val P.2.2 = y := by
   obtain ⟨X, u, a, s, -, ha, hs, -⟩ := exists_germ_families A F (fun _ : Fin 1 => x)
     (fun _ : Fin 1 => y) (fun i : Fin 0 => i.elim0)
   exact ⟨⟨Φ.fiber.elementsMk X u, a 0, s 0⟩, ha 0, hs 0⟩
@@ -476,8 +476,8 @@ over a common neighbourhood; `Stacks.tensorObjGerm_tmul_congr` is what makes thi
 the representatives chosen. -/
 noncomputable def tensorFiberBack (x : moduleFiber Φ O A) (y : moduleFiber Φ O F) :
     moduleFiber Φ O (tensorObj A F) :=
-  tensorObjGerm A F (exists_tensorFiberRep A F x y).choose.1.1
-    (exists_tensorFiberRep A F x y).choose.1.2
+  tensorObjGerm A F (exists_tensorFiberRep A F x y).choose.1.obj
+    (exists_tensorFiberRep A F x y).choose.1.val
     ((exists_tensorFiberRep A F x y).choose.2.1 ⊗ₜ (exists_tensorFiberRep A F x y).choose.2.2)
 
 /-- `Stacks.tensorFiberBack` sends the germs of `a` and `s` over a common neighbourhood to the

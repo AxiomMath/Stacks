@@ -112,7 +112,7 @@ private noncomputable def affineOpen_residueFieldEquiv {Y : Scheme.{u}}
 
 /-- An irreducible scheme has a nonempty affine open. -/
 private lemma exists_nonempty_affineOpen (Y : Scheme.{u}) [IrreducibleSpace Y] :
-    ∃ V : Y.Opens, V.1.Nonempty ∧ IsAffineOpen V := by
+    ∃ V : Y.Opens, V.carrier.Nonempty ∧ IsAffineOpen V := by
   obtain ⟨V, hV, hη, _⟩ :=
     exists_isAffineOpen_mem_and_subset (X := Y) (x := genericPoint Y) (U := ⊤) (by simp)
   exact ⟨V, ⟨_, hη⟩, hV⟩
@@ -482,27 +482,27 @@ private lemma geometricallyIrreducible_components_of_iso
     (h : ∀ Z : irreducibleComponents B,
       GeometricallyIrreducible
         ((Scheme.IdealSheafData.vanishingIdeal
-          ⟨Z.1, isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩).subschemeι ≫ g)) :
+          ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩).subschemeι ≫ g)) :
     ∀ Z : irreducibleComponents A,
       GeometricallyIrreducible
         ((Scheme.IdealSheafData.vanishingIdeal
-          ⟨Z.1, isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩).subschemeι ≫ f) := by
+          ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩).subschemeι ≫ f) := by
   intro Z
-  let ZB : irreducibleComponents B := ⟨e.hom '' Z.1,
+  let ZB : irreducibleComponents B := ⟨e.hom '' Z.val,
     image_mem_irreducibleComponents_of_isPreirreducible_fiber e.hom
       e.hom.continuous e.hom.homeomorph.isOpenMap
       (fun _ => (Set.subsingleton_singleton.preimage e.hom.homeomorph.injective).isPreirreducible)
-      e.hom.homeomorph.surjective Z.2⟩
+      e.hom.homeomorph.surjective Z.property⟩
   let I := Scheme.IdealSheafData.vanishingIdeal
-    ⟨Z.1, isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩
+    ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩
   let J := Scheme.IdealSheafData.vanishingIdeal
-    ⟨ZB.1, isClosed_of_mem_irreducibleComponents ZB.1 ZB.2⟩
+    ⟨ZB.val, isClosed_of_mem_irreducibleComponents ZB.val ZB.property⟩
   have hIJ : I.map e.hom = J := by
     dsimp only [I]
     rw [Scheme.IdealSheafData.map_vanishingIdeal]
     exact congrArg Scheme.IdealSheafData.vanishingIdeal
       (TopologicalSpace.Closeds.ext (by simpa [ZB] using
-        (isClosed_of_mem_irreducibleComponents ZB.1 ZB.2).closure_eq))
+        (isClosed_of_mem_irreducibleComponents ZB.val ZB.property).closure_eq))
   have hJI : J.map e.inv = I := by
     rw [← hIJ, ← Scheme.IdealSheafData.map_comp, e.hom_inv_id, Scheme.IdealSheafData.map_id]
   let t := Scheme.IdealSheafData.subschemeMap I J e.hom (le_of_eq hIJ.symm)
@@ -537,11 +537,11 @@ private lemma geometricallyIrreducible_components_of_arrow_iso
     (h : ∀ Z : irreducibleComponents B,
       GeometricallyIrreducible
         ((Scheme.IdealSheafData.vanishingIdeal
-          ⟨Z.1, isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩).subschemeι ≫ g)) :
+          ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩).subschemeι ≫ g)) :
     ∀ Z : irreducibleComponents A,
       GeometricallyIrreducible
         ((Scheme.IdealSheafData.vanishingIdeal
-          ⟨Z.1, isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩).subschemeι ≫ f) := by
+          ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩).subschemeι ≫ f) := by
   have : MorphismProperty.RespectsIso @GeometricallyIrreducible :=
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   apply geometricallyIrreducible_components_of_iso (Comma.leftIso e) f
@@ -574,7 +574,7 @@ scheme whose generic fibre has geometrically irreducible irreducible components.
 theorem exists_nonemptyOpen_finiteEtale_cover_geometricallyIrreducible_genericFiber
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IrreducibleSpace Y]
     [LocallyOfFiniteType f] [QuasiCompact f] :
-    ∃ (V : Y.Opens) (_ : V.1.Nonempty)
+    ∃ (V : Y.Opens) (_ : V.carrier.Nonempty)
       (Y' : Scheme.{u}) (g : Y' ⟶ V.toScheme)
       (_ : Surjective g) (_ : IsFinite g) (_ : Etale g)
       (_ : IrreducibleSpace Y') (_ : IsAffine Y'),
@@ -593,7 +593,7 @@ theorem exists_nonemptyOpen_finiteEtale_cover_geometricallyIrreducible_genericFi
           ∀ Z : irreducibleComponents (f'.fiber η),
             GeometricallyIrreducible
               ((Scheme.IdealSheafData.vanishingIdeal (X := f'.fiber η)
-                  ⟨Z.1, isClosed_of_mem_irreducibleComponents Z.1 Z.2⟩).subschemeι ≫
+                  ⟨Z.val, isClosed_of_mem_irreducibleComponents Z.val Z.property⟩).subschemeι ≫
                 f'.fiberToSpecResidueField η) := by
   obtain ⟨V₀, hV₀, hAffine₀⟩ := exists_nonempty_affineOpen Y
   let : Nonempty V₀.toScheme := ⟨⟨hV₀.some, hV₀.some_mem⟩⟩
@@ -726,10 +726,10 @@ theorem exists_nonemptyOpen_finiteEtale_cover_geometricallyIrreducible_genericFi
   obtain ⟨r, hr, hBetaleR⟩ := exists_base_basicOpen_etale p q hqEtale
   let V : Y.Opens := Y.basicOpen r
   have hVaff : IsAffineOpen V := hAffine₀.basicOpen r
-  have hVne : V.1.Nonempty := by
+  have hVne : V.carrier.Nonempty := by
     have hx : hAffine₀.primeIdealOf η₀ ∈ PrimeSpectrum.basicOpen r :=
       (PrimeSpectrum.mem_basicOpen _ _).mpr hr
-    change (Y.basicOpen r).1.Nonempty
+    change (Y.basicOpen r).carrier.Nonempty
     rw [← hAffine₀.fromSpec_image_basicOpen]
     exact ⟨_, ⟨_, hx, rfl⟩⟩
   let g₀ : Spec (.of B) ⟶ V₀.toScheme :=

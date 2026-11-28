@@ -84,7 +84,7 @@ theorem exists_formallySmoothNAdic_not_isReduced_tensorProduct :
   have : IsScalarTower A K (AdicCompletionFractionField A) :=
     isScalarTower_adicCompletionFractionField A K
   have hirr : Irreducible (X ^ 2 - C (algebraMap A K a)) :=
-    X_pow_sub_C_irreducible_of_prime Nat.prime_two hK
+    irreducible_X_pow_sub_C_of_prime Nat.prime_two hK
   have : Fact (Irreducible (X ^ 2 - C (algebraMap A K a))) := ⟨hirr⟩
   let pb := AdjoinRoot.powerBasis hirr.ne_zero
   have : Module.Finite K (AdjoinRoot (X ^ 2 - C (algebraMap A K a))) := pb.finite

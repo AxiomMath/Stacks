@@ -322,8 +322,6 @@ private theorem finite_of_square
   ((Space.isFinite_iff_representable B S hS morphism hX hY).mp hf).2.property
     targetMap sourceMap represented hsquare
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out otherwise
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_descendingFiniteMorphism {B : BigFppfSite.{u}}

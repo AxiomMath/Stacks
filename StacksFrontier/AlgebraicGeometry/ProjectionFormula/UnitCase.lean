@@ -104,8 +104,7 @@ written out.
 
 @[expose] public noncomputable section
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf TopCat.Presheaf.IsSheaf PresheafOfModules.tensorObj
+attribute [local implicit_reducible] PresheafOfModules.tensorObj
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace

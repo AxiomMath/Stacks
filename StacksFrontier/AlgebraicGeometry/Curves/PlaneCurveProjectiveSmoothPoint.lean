@@ -82,7 +82,7 @@ theorem dehomCoeff_ne_zero {R : Type u} [CommRing R] [IsDomain R] {n d : ℕ} (j
     Localization.mk_eq_mk_iff, Localization.r_iff_exists] at hval
   obtain ⟨c, hc⟩ := hval
   have hcne : (c : MvPolynomial (Fin (n + 1)) R) ≠ 0 := by
-    obtain ⟨t, ht⟩ := c.2
+    obtain ⟨t, ht⟩ := c.property
     rw [← ht]
     exact pow_ne_zero t (MvPolynomial.X_ne_zero j)
   have hcF : (c : MvPolynomial (Fin (n + 1)) R) * F = 0 := by simpa using hc.symm

@@ -115,7 +115,7 @@ theorem exists_lift_gluedRelation_of_kernelPair
     simp
   have hpts : ∀ e : F.obj E, e ∈ D ∨ e ∈ O := by
     intro e
-    obtain ⟨K, instK, hK, ρ, hρ⟩ := exists_fieldSpec_at_point B E.left.2 e
+    obtain ⟨K, instK, hK, ρ, hρ⟩ := exists_fieldSpec_at_point B E.left.property e
     let T : BigFppfOver B (⊤_ Scheme.{u}) hZ := Over.mk (⟨ρ ≫ E.hom.hom⟩ : B.obj hK ⟶ B.obj hZ)
     let ê : T ⟶ E := Over.homMk (⟨ρ⟩ : B.obj hK ⟶ E.left) (by ext; rfl)
     let p : FieldValuedPoint B (⊤_ Scheme.{u}) hZ X :=
@@ -138,7 +138,7 @@ theorem exists_lift_gluedRelation_of_kernelPair
           rw [Category.assoc]
           rfl
         rw [h1, ← hτ]
-        exact G.map τ.op q.value.2
+        exact G.map τ.op q.value.property
     rcases hcover (p.class B _ hZ X) with hu | hz
     · obtain ⟨T', σ, c, hc, hmem⟩ := key U hu
       obtain ⟨w, hw⟩ := hUfac T' (σ ≫ sE) hmem
@@ -167,7 +167,7 @@ theorem exists_lift_gluedRelation_of_kernelPair
       let o : Os ⟶ E := openSiteObjectHom B (⊤_ Scheme.{u}) hZ E O
       have hrange : Set.range (O.ι ≫ F.map sE) ⊆ Set.range (F.map ιW) := by
         rintro _ ⟨y, rfl⟩
-        exact y.2
+        exact y.property
       let w₁ : Os ⟶ W := hF.preimage (IsOpenImmersion.lift (F.map ιW) _ hrange)
       have hw₁ : w₁ ≫ ιW = o ≫ sE := by
         apply hF.map_injective

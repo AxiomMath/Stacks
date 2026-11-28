@@ -136,11 +136,13 @@ theorem homogeneousSectionTop_add {k : ℕ} (b b' : 𝒢 k) :
 
 /-- The section named by a product is the product of the sections. -/
 theorem homogeneousSectionTop_mul {i j : ℕ} (b : 𝒢 i) (b' : 𝒢 j) :
-    homogeneousSectionTop 𝒢 (⟨(b : B) * b', SetLike.mul_mem_graded b.2 b'.2⟩ : 𝒢 (i + j)) =
+    homogeneousSectionTop 𝒢 (⟨(b : B) * b', SetLike.mul_mem_graded b.property b'.property⟩ : 𝒢
+        (i + j)) =
       ((specSheafGradedAlgebra 𝒢).mul (i : ℤ) (j : ℤ)).app ⊤
         (homogeneousSectionTop 𝒢 b) (homogeneousSectionTop 𝒢 b') :=
   (Stacks.SpecGraded.castHom_homogeneousSection_mul (intExtend 𝒢) (i := (i : ℤ)) (j := (j : ℤ))
-    (m := ((i + j : ℕ) : ℤ)) rfl b b' ⟨(b : B) * b', SetLike.mul_mem_graded b.2 b'.2⟩ rfl
+    (m := ((i + j : ℕ) : ℤ)) rfl b b'
+        ⟨(b : B) * b', SetLike.mul_mem_graded b.property b'.property⟩ rfl
     (op ⊤)).symm
 
 /-- `B_k ⟶ Γ(Spec R, B̃_k)`, additively. -/
@@ -332,8 +334,8 @@ theorem mul_component (p : 𝒢 →+*ᵍ A'.grading ⊤) {m n : ℕ} (b : 𝒢 m
     ((p ((b : B) * b') : A'.sectionRing ⊤) (m + n)) =
       (A'.mul (m : ℤ) (n : ℤ)).app ⊤ ((p (b : B) : A'.sectionRing ⊤) m)
         ((p (b' : B) : A'.sectionRing ⊤) n) := by
-  obtain ⟨y, hy⟩ := p.map_mem b.2
-  obtain ⟨y', hy'⟩ := p.map_mem b'.2
+  obtain ⟨y, hy⟩ := p.map_mem b.property
+  obtain ⟨y', hy'⟩ := p.map_mem b'.property
   replace hy : DirectSum.of (A'.sectionPieces ⊤) m y = p (b : B) := hy
   replace hy' : DirectSum.of (A'.sectionPieces ⊤) n y' = p (b' : B) := hy'
   rw [map_mul, ← hy, ← hy', DirectSum.of_mul_of, DirectSum.of_eq_same, DirectSum.of_eq_same,
@@ -402,7 +404,7 @@ theorem chiApp_mul_pieceCmp (p : 𝒢 →+*ᵍ A'.grading ⊤)
       ((Stacks.SpecGraded.pieceCmp (intExtend 𝒢) ((m : ℤ) + (n : ℤ))).app (op Y) z))
       (Stacks.SpecGraded.mulSec_tmul (intExtend 𝒢) (op Y) (m : ℤ) (n : ℤ) s t b b')).trans ?_
     refine (chiApp_pieceCmp 𝒢 f A' p hp (m + n) Y (s * t)
-      ⟨(b : B) * b', SetLike.mul_mem_graded b.2 b'.2⟩).trans ?_
+      ⟨(b : B) * b', SetLike.mul_mem_graded b.property b'.property⟩).trans ?_
     rw [chiApp_pieceCmp 𝒢 f A' p hp m Y s b, chiApp_pieceCmp 𝒢 f A' p hp n Y t b',
       (A'.mul (m : ℤ) (n : ℤ)).map_smul_left, (A'.mul (m : ℤ) (n : ℤ)).map_smul_right,
       ← (A'.mul (m : ℤ) (n : ℤ)).naturality, ← mul_component, map_mul, mul_smul]

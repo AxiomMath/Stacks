@@ -94,7 +94,7 @@ theorem codimensionDegree_diag_mul_diag_eq_traceProj :
   have hγ := W.cycleClass_diagonal_eq_pushforward_one hA hB hC hX hP
   have hG := traceProj_pull_diag hA.perfectPairing hX
     (W.twCoord (prod X X) (2 * (d : ℤ)) d (W.cycleClass (prod X X) d
-      (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d))).2
+      (closedSubschemeClass (prod X X).obj.hom (diag X).hom.left d))).property
   rw [hG, hγ]
 
 end Trace
@@ -132,7 +132,8 @@ theorem mulMap_eq_toModule :
     | zero => simp
     | add v v' hv hv' => rw [TensorProduct.tmul_add, map_add, map_add, hv, hv']
     | @homogeneous q v =>
-      rw [LinearMap.comp_apply, LinearEquiv.coe_coe, bidegreeEquiv_tmul_of_mem X u.2 v.2,
+      rw [LinearMap.comp_apply, LinearEquiv.coe_coe,
+          bidegreeEquiv_tmul_of_mem X u.property v.property,
         DirectSum.toModule_lof]
       rfl
 
@@ -155,7 +156,8 @@ theorem traceProj_mulMapGrade_of_ne (pq : ℤ × ℤ) (hpq : pq.1 + pq.2 ≠ 2 *
     (t : W.grade X pq.1 ⊗[F] W.grade X pq.2) :
     W.traceProj X d hX (W.mulMapGrade X pq t) = 0 := by
   induction t using TensorProduct.inductionOn with
-  | tmul u v => exact W.traceProj_of_mem_ne X d hX (SetLike.GradedMul.mul_mem u.2 v.2) hpq
+  | tmul u v => exact W.traceProj_of_mem_ne X d hX (SetLike.GradedMul.mul_mem u.property
+      v.property) hpq
   | add t t' ht ht' => rw [map_add, map_add, ht, ht', add_zero]
 
 variable [CharZero F] (hA : W.PoincareDuality) (hB : W.Kunneth)

@@ -41,6 +41,9 @@ modules on the Zariski sites are those of `AlgebraicGeometry.Scheme.Modules`, so
 square is spelled as the lemma that proves it.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory

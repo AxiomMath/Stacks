@@ -40,16 +40,15 @@ The steps are:
 * [Stacks Project, Tag 0D0Y](https://stacks.math.columbia.edu/tag/0D0Y)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
-  AlgebraicGeometry.Space.modelHasSheafifyULift
-  AlgebraicGeometry.Space.modelWEqualsLocallyBijectiveULift
 
 namespace AlgebraicGeometry.Space
 
@@ -70,10 +69,10 @@ def modelCotangentHomologyZeroIso :
       (modelRingedToposHom g).fSharpInverseImage ≪≫
     (SheafOfModules.moduleOfDifferentialsOfSiteIsoOfEqComp.{u, u, u, u} _ _
       (sheafPushforwardContinuous_map_fSharpInverseImage (X := smallEtaleRingedTopos B S hS X)
-        (B := smallEtaleRingedTopos B S hS Y) (smallEtaleModelTopology B S hS X.1)
+        (B := smallEtaleRingedTopos B S hS Y) (smallEtaleModelTopology B S hS X.obj)
         (smallEtaleModelEquiv B S hS X) (smallEtaleRingedToposHom B S hS g))).symm ≪≫
     (Stacks.SheafOfModules.naiveCotangentComplexHomologyZeroIso.{u, u, u, u}
-      (smallEtaleModelTopology B S hS X.1) _ _ (modelBaseMap B S hS g)).symm ≪≫
+      (smallEtaleModelTopology B S hS X.obj) _ _ (modelBaseMap B S hS g)).symm ≪≫
     (smallEtaleModelModulesEquiv B S hS X).counitIso.symm.app _ ≪≫
     (smallEtaleModelModulesEquiv B S hS X).functor.mapIso
       (modelNaiveCotangentHomologyZeroIso B S hS g)

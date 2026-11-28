@@ -46,7 +46,7 @@ theorem presentationMorphism_isEquivalence_of_isSmooth_of_fiber_essSurj
     (hf : IsSmooth f)
     (h₀ : (fiberFunctor f (residueFieldObject Λ k)).EssSurj) :
     (presentationMorphism p U f.toFunctor f.w
-      (presentationGroupoid p U f.toFunctor f.w hp)).1.IsEquivalence :=
+      (presentationGroupoid p U f.toFunctor f.w hp)).val.IsEquivalence :=
   (presentationMorphism_isEquivalence_iff p U f.toFunctor f.w
       (presentationGroupoid p U f.toFunctor f.w hp) hp).2
     (essSurj_of_isSmooth_of_fiber_essSurj f hp hf h₀)

@@ -164,7 +164,7 @@ theorem hasEffectiveThickeningTowers_of_isEffectiveOnSquareZeroTowers
   have hFc : ∀ n : ℕᵒᵖ, B.Contains (Spec (F.obj n)) := by
     intro n
     have : IsAffine (VV.obj (Tn.obj n.unop)) := hTaff n.unop
-    have h : Scheme.size (VV.obj (Tn.obj n.unop)) < B.cutoff := (Tn.obj n.unop).left.2
+    have h : Scheme.size (VV.obj (Tn.obj n.unop)) < B.cutoff := (Tn.obj n.unop).left.property
     rw [Scheme.size_of_isAffine] at h
     change Scheme.size (Spec (F.obj n)) < B.cutoff
     rw [Scheme.size_Spec]
@@ -296,8 +296,8 @@ theorem isOpenVersality_of_isEffectiveOnSquareZeroTowers [IsLocallyNoetherian S]
       ∀ (x : 𝒳.val.obj) (hx : (𝒳.val.p ⋙ Over.post B.inclusion).obj x = U) (u₀ : U.left),
         IsFiniteTypePoint u₀ →
         IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u₀ x hx →
-        ∃ W : U.left.Opens, u₀ ∈ W.1 ∧
-          ∀ u ∈ W.1, IsFiniteTypePoint u →
+        ∃ W : U.left.Opens, u₀ ∈ W.carrier ∧
+          ∀ u ∈ W.carrier, IsFiniteTypePoint u →
             IsVersalAt U (𝒳.val.p ⋙ Over.post B.inclusion) u x hx :=
   isOpenVersality_of_hasLocalRetractions B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids hRS
     (hasLocalRetractions_of_hasRepresentableDiagonal B S hS 𝒳 hΔ

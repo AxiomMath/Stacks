@@ -102,10 +102,10 @@ theorem deRhamCohomologyPullback_apply {S' S : Scheme.{u}} (p : X ⟶ S) (p' : X
     (K' := AlgebraicGeometry.SheafOfModules.deRhamAbelianComplexPlus (deRhamAlgebras p')
       (AlgebraicGeometry.SheafOfModules.deRhamDifferential (deRhamAlgebras p')))
     (deRhamAbelianPushforwardMapPlus f p p' g hcomm)
-  rw [deRhamCohomologyPullback, deRhamDerivedSectionsPullback_eq]
+  simp only [deRhamCohomologyPullback, deRhamDerivedSectionsPullback_eq]
   refine (congrArg (fun φ => ((DerivedCategory.Plus.homologyFunctor AddCommGrpCat.{u} i).map
     φ).hom ξ) h).trans ?_
-  rw [Functor.map_comp]
+  simp only [Functor.map_comp]
   rfl
 
 /-- The bookkeeping of `sectionsUnit_comp_pushforwardPullback`, at variables. -/
@@ -143,14 +143,16 @@ theorem sectionsUnit_comp_pushforwardPullback
           (F.mapCochainComplexPlus.obj K)) ≫
       (sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
         ((DerivedCategory.Plus.quotientCompQhIso (AbelianSheaf X.toRingedSpace.carrier)).inv.app
-          (F.mapCochainComplexPlus.obj K)) = 𝟙 _ := by
-    rw [← Functor.map_comp, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id]
+          (F.mapCochainComplexPlus.obj K)) = 𝟙 _ :=
+    ((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map_comp _ _).symm.trans
+      ((congrArg (sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map
+        (Iso.hom_inv_id_app _ _)).trans (CategoryTheory.Functor.map_id _ _))
   have h₂ := (derivedSectionsPushforwardIso f).inv.naturality
     ((DerivedCategory.Plus.quotientCompQhIso (AbelianSheaf X'.toRingedSpace.carrier)).hom.app K)
   have h₃ := (Iso.comp_inv_eq ((derivedSectionsPushforwardIso f).app
     (DerivedCategory.Plus.Qh.obj qK))).2 hfac.symm
-  rw [pushforwardPullback, Functor.mapCochainComplexPlusDerivedUnit_app,
-    Functor.mapCochainComplexPlusDerivedUnit_app, Functor.mapCochainComplexPlusDerivedUnit_app]
+  unfold pushforwardPullback
+  simp only [Functor.mapCochainComplexPlusDerivedUnit_app]
   exact paste _ _ _ _ _ _ _ _ _ _ _
     (((sectionsFunctor X.toRingedSpace.carrier ⊤).rightDerivedFunctorPlus.map_comp _ _).trans
       (congrArg (_ ≫ ·)

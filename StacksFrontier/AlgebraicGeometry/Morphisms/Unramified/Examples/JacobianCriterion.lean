@@ -185,13 +185,13 @@ public theorem flatAt_of_square_jacobian (S : FullRankJacobianSystem R n n) :
   let p := (hV.primeIdealOf ⟨S.over S.point, hUV hxU⟩).asIdeal
   let q := (hU.primeIdealOf ⟨S.point, hxU⟩).asIdeal
   have hqp : q.LiesOver p :=
-    ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU).1).symm⟩
+    ⟨congr($(IsAffineOpen.comap_primeIdealOf_appLE V hV U hU hUV hxU).asIdeal).symm⟩
   let := Localization.AtPrime.algebraOfLiesOver p q
   exact show (S.over.stalkMap S.point).hom.Flat from
     (RingHom.Flat.respectsIso.arrow_mk_iso_iff
       (IsAffineOpen.arrowStalkMapIso S.over V hV U hU hUV hxU)).mpr
       (RingHom.Flat.localRingHom
-        ((RingHom.Etale.iff_flat_and_formallyUnramified.mp hEtale).1) q p hqp.1)
+        ((RingHom.Etale.iff_flat_and_formallyUnramified.mp hEtale).1) q p hqp.over)
 
 end FullRankJacobianSystem
 

@@ -82,9 +82,10 @@ namespace AlgebraicGeometry.RingedToposHom.TwoIso
 universe u
 
 attribute [local instance 10000] HasDerivedCategory.standard
-attribute [local instance] hasLeftDerivedFunctor_pullbackOnHomotopy
+attribute [local instance]
+  Stacks.Cohomology.DerivedPullbackOfToposHom.hasLeftDerivedFunctor_pullbackOnHomotopy
 
-variable {X' X Y' Y : RingedTopos.{u, u, u}}
+variable {X' X Y' Y : RingedSite.{u, u, u}}
   [X'.J.HasSheafCompose (forget RingCat.{u})] [X.J.HasSheafCompose (forget RingCat.{u})]
   [Y'.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -152,7 +153,7 @@ omit [HasSheafify X'.J (Type u)] in
 complex, is the class of the termwise counit. -/
 theorem
   _root_.Stacks.Cohomology.DerivedPushforward.pullbackAdjPushforwardMapHomotopy_counit_app_quotient
-    {Z W : RingedTopos.{u, u, u}}
+    {Z W : RingedSite.{u, u, u}}
     [Z.J.HasSheafCompose (forget RingCat.{u})] [W.J.HasSheafCompose (forget RingCat.{u})]
     [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [W.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

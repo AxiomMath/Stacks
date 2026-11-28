@@ -35,9 +35,6 @@ open Stacks.Cohomology.DerivedPullbackCompositionOfToposHom
 
 universe u
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 namespace Stacks.Homology
 
 variable {MA MA' Sp Sp' X0 X0' E E' : Type*} [Category* MA] [Category* MA'] [Category* Sp]
@@ -369,7 +366,6 @@ theorem pullback_mapHomotopyCategory_eqToHom {X Y : Scheme.{u}} {t₁ t₂ : X �
         (ComplexShape.up ℤ)).hom.app Q := by
   subst h
   simp [Stacks.Homology.mapHomotopyCategoryIso_hom_app_eq]
-  rfl
 
 end AlgebraicGeometry
 

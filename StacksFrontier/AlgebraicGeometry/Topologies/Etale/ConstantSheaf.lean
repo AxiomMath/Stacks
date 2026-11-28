@@ -79,7 +79,7 @@ private theorem openCoverOfIsOpenCover_f_mem {X : Scheme.{u}} {U : X → X.Opens
     (hU : TopologicalSpace.IsOpenCover (fun i : ULift.{u + 1, u} X => U i.down))
     (i : ULift.{u + 1, u} X) (y : (X.openCoverOfIsOpenCover _ hU).X i) :
     (X.openCoverOfIsOpenCover _ hU).f i y ∈ U i.down :=
-  y.2
+  y.property
 
 /-- Every open cover of the scheme underlying an object of the big étale site of `S` is
 refined by a covering family of that site. -/
@@ -220,7 +220,7 @@ public theorem bigEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : Scheme.
   have hU' := isOpenCover_comp_ulift_down hU
   let O : X.OpenCover.{u + 1} := X.openCoverOfIsOpenCover _ hU'
   let V : O.I₀ → B.Scheme := fun i =>
-    ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T.left.2⟩
+    ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T.left.property⟩
   let f : ∀ i, V i ⟶ T.left := fun i => ⟨O.f i⟩
   let W : O.I₀ → BigEtaleOver B S hS := fun i => Over.mk (f i ≫ T.hom)
   let a : ∀ i, W i ⟶ T := fun i => Over.homMk (f i) (by simp [W])
@@ -254,7 +254,7 @@ public theorem smallEtaleZariski_openCoverData (B : BigEtaleSite.{u}) (S : Schem
   have hU' := isOpenCover_comp_ulift_down hU
   let O : X.OpenCover.{u + 1} := X.openCoverOfIsOpenCover _ hU'
   let V : O.I₀ → B.Scheme := fun i =>
-    ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T'.left.2⟩
+    ⟨O.X i, Scheme.size_lt_of_isOpenImmersion (O.f i) T'.left.property⟩
   let hOmap : ∀ i, B.inclusion.obj (V i) ⟶ B.inclusion.obj T'.left := fun i => by
     change O.X i ⟶ X
     exact O.f i

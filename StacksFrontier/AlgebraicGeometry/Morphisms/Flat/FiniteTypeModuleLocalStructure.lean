@@ -70,7 +70,7 @@ private theorem exists_span_le_map_eq {R S : Type*} [CommRing R] [CommRing S]
   classical
   have hc : IsCompactElement (Ideal.map φ I) :=
     (Submodule.fg_iff_compact _).mp (Ideal.fg_of_isNoetherianRing _)
-  have hle : Ideal.map φ I ≤ ⨆ x : I, Ideal.span ({φ x.1} : Set S) := by
+  have hle : Ideal.map φ I ≤ ⨆ x : I, Ideal.span ({φ x.val} : Set S) := by
     rw [show Ideal.map φ I = Ideal.span (φ '' (I : Set R)) by
       rw [← Ideal.map_span φ (I : Set R)]; simp, Ideal.span_le]
     rintro y ⟨x, hx, rfl⟩
@@ -80,15 +80,15 @@ private theorem exists_span_le_map_eq {R S : Type*} [CommRing R] [CommRing S]
   have hsub : Ideal.span ((s.image Subtype.val : Finset R) : Set R) ≤ I :=
     Ideal.span_le.mpr fun x hx => by
       obtain ⟨y, _, rfl⟩ := Finset.mem_image.mp hx
-      exact y.2
+      exact y.property
   refine ⟨s.image Subtype.val, hsub, le_antisymm (Ideal.map_mono hsub) ?_⟩
   rw [Ideal.map_span]
   calc
-    Ideal.map φ I ≤ ⨆ x : I, ⨆ (_ : x ∈ s), Ideal.span ({φ x.1} : Set S) := hs
+    Ideal.map φ I ≤ ⨆ x : I, ⨆ (_ : x ∈ s), Ideal.span ({φ x.val} : Set S) := hs
     _ ≤ Ideal.span (φ '' ((s.image Subtype.val : Finset R) : Set R)) := by
       refine iSup_le fun x => iSup_le fun hx => Ideal.span_le.mpr ?_
       rintro _ rfl
-      exact Ideal.subset_span ⟨x.1, Finset.mem_image.mpr ⟨x, hx, rfl⟩, rfl⟩
+      exact Ideal.subset_span ⟨x.val, Finset.mem_image.mpr ⟨x, hx, rfl⟩, rfl⟩
 
 /-- Two ideals of `B` with the same image in the fibre `κ(p) ⊗_A B` are contained in exactly the
 same primes of `B` lying over `p`: such a prime is the contraction of a prime of the fibre, and
@@ -104,7 +104,7 @@ private theorem le_iff_of_map_includeRight_eq {A B : Type*} [CommRing A] [CommRi
   have hQ : ((PrimeSpectrum.preimageEquivFiber A B p ⟨q, hq⟩).asIdeal).comap
       (Algebra.TensorProduct.includeRight
         (R := A) (A := p.asIdeal.ResidueField) (B := B)).toRingHom = q.asIdeal :=
-    congrArg (fun r : (PrimeSpectrum.comap (algebraMap A B) ⁻¹' {p}) => r.1.asIdeal)
+    congrArg (fun r : (PrimeSpectrum.comap (algebraMap A B) ⁻¹' {p}) => r.val.asIdeal)
       ((PrimeSpectrum.preimageEquivFiber A B p).left_inv ⟨q, hq⟩)
   rw [← hQ, ← Ideal.map_le_iff_le_comap, ← Ideal.map_le_iff_le_comap, h]
 

@@ -113,7 +113,7 @@ theorem geometricallyIntegral_of_isVariety_of_smoothAt_rationalPoint
   have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType_of_quasiCompact f
   have : QuasiCompact j := inferInstance
   have : QuasiCompact fU := inferInstance
-  have hUdense : Dense (U : Set X) := U.2.dense ⟨s (genericPoint (Spec (.of k))), hxU⟩
+  have hUdense : Dense (U : Set X) := U.is_open'.dense ⟨s (genericPoint (Spec (.of k))), hxU⟩
   have : IsSchemeTheoreticallyDominant j := by
     rw [isSchemeTheoreticallyDominant_iff_isDominant, isDominant_iff]
     simpa [DenseRange, Scheme.Opens.range_ι, j] using hUdense
@@ -210,6 +210,6 @@ theorem geometricallyIntegral_toSpecΓ_of_isRegularLocalRing
           rw [hev]; rfl }
       (ConcreteCategory.bijective_of_isIso (X.Γevaluation x))).symm
   have : Algebra.IsSeparable A (X.residueField x) := Algebra.IsSeparable.of_algHom A _ e.toAlgHom
-  exact Algebra.IsSeparableExtension.of_isSeparable A _
+  exact Algebra.IsTranscendentalSeparable.of_isSeparable A _
 
 end AlgebraicGeometry

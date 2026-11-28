@@ -86,19 +86,8 @@ universe w u v r
 
 variable {C : Type u} [Category.{v} C] {O : Cᵒᵖ ⥤ RingCat.{r}}
 
-/-- The inclusion `QC(O) ⥤ D(O)` preserves direct sums, `QC(O)` being closed under them
-(Stacks 0GYW). Supplied explicitly: instance search times out finding it. -/
-private lemma qcι_preservesColimitsOfShape_discrete (bc : BaseChangeData.{w} O) (J : Type*)
-    [HasColimitsOfShape (Discrete J) (DMod.{w} O)] :
-    PreservesColimitsOfShape (Discrete J) (QCι.{w} bc) :=
-  preservesColimitOfShape_of_createsColimitsOfShape_and_hasColimitsOfShape _
-
-attribute [local instance] qcι_preservesColimitsOfShape_discrete
-
 /-! ### Stacks 0GYZ with the direct sums formed in `QC(O)` -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the coproducts in `QC bc` and their preservation by `QCι` is deep
 /-- **Stacks 0GYZ, with the direct sums of conclusion (2) formed in `QC(O)`.** There is a cardinal
 `κ` such that every nonzero cartesian object receives a nonzero morphism from a cartesian object
 of size at most `κ`, and every morphism `E ⟶ ⨁_n K_n` of `QC(O)` with `|E| ≤ κ` factors through a
@@ -108,7 +97,7 @@ summands.
 The source states conclusion (2) with the direct sums formed in `D(O)`, which is
 `exists_cardinal_small_nonzero_map_and_factorization`; the two agree because the inclusion
 `QC(O) ⥤ D(O)` creates countable direct sums, and this lemma transports the statement along the
-resulting isomorphism `qcι_sigma_iso`. -/
+resulting isomorphism `Limits.PreservesCoproduct.iso (QCι bc)`. -/
 theorem exists_cardinal_qc_nonzero_map_and_factorization (bc : BaseChangeData.{w} O)
     (hO : ∀ (V : Cᵒᵖ) (x y : O.obj V), x * y = y * x) :
     ∃ κ : Cardinal.{max u v r w},
@@ -133,7 +122,7 @@ theorem exists_cardinal_qc_nonzero_map_and_factorization (bc : BaseChangeData.{w
       (Limits.Sigma.map fun n => (QCι.{w} bc).map (f n)) ≫
         (PreservesCoproduct.iso (QCι.{w} bc) K).inv := by
     refine Limits.Sigma.hom_ext _ _ fun n => ?_
-    simp only [PreservesCoproduct.inv_hom, ι_comp_sigmaComparison_assoc,
+    simp only [PreservesCoproduct.iso_inv, ι_comp_sigmaComparison_assoc,
       ι_comp_sigmaComparison, Limits.Sigma.ι_map_assoc, ← Functor.map_comp,
       Limits.Sigma.ι_map]
   have hα : (QCι.{w} bc).map α =
@@ -215,8 +204,6 @@ variable {D : Type*} [Category.{max u v r w} D]
   [HasZeroObject D] [Preadditive D] [HasShift D ℤ]
   [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the triangulated and coproduct structures on `QC bc` is deep
 /-- **Stacks 0GZ0, assertion (3).** Let `C` be a category, regarded as a site with the chaotic
 topology, and let `O` be a presheaf of commutative rings on `C`. Every exact functor
 `F : QC(O) ⥤ D` of triangulated categories which transforms direct sums into direct sums has a
@@ -232,6 +219,7 @@ theorem exists_isTriangulated_rightAdjoint_of_preservesCoproducts (bc : BaseChan
     [∀ α : Type (max u v r w), PreservesColimitsOfShape (Discrete α) F] :
     ∃ (G : D ⥤ QC.{w} bc) (adj : F ⊣ G) (_ : G.CommShift ℤ), adj.IsTriangulated := by
   obtain ⟨ι, E, hE, hE'⟩ := exists_qc_generating_family.{w} bc hO
+  have := hasCoproducts_qc.{w} bc
   exact Pretriangulated.exists_isTriangulated_rightAdjoint_of_generating_of_factorsThroughSigma
     F E hE hE'
 

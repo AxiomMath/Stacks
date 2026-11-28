@@ -176,10 +176,10 @@ instance isLocalization_localizedSubring :
   rw [isLocalization_iff]
   refine ⟨fun s => ?_, fun z => ?_, fun {x y} h => ⟨1, ?_⟩⟩
   · refine isUnit_iff_exists_inv.mpr ⟨⟨((s : integralClosure A L) : L)⁻¹,
-      inv_coe_mem_localizedSubring q s.2⟩, Subtype.ext ?_⟩
+      inv_coe_mem_localizedSubring q s.property⟩, Subtype.ext ?_⟩
     change ((s : integralClosure A L) : L) * (((s : integralClosure A L) : L))⁻¹ = 1
-    exact mul_inv_cancel₀ (coe_ne_zero_of_notMem q s.2)
-  · obtain ⟨b, s, hs, hbs⟩ := z.2
+    exact mul_inv_cancel₀ (coe_ne_zero_of_notMem q s.property)
+  · obtain ⟨b, s, hs, hbs⟩ := z.property
     exact ⟨⟨b, ⟨s, hs⟩⟩, Subtype.ext hbs⟩
   · refine congrArg (fun z : integralClosure A L => ((1 : q.primeCompl) : _) * z) ?_
     exact Subtype.val_injective (congrArg (fun z : localizedSubring q => (z : L)) h)
@@ -281,7 +281,7 @@ omit [IsDomain A] [IsIntegrallyClosed A] in
 /-- The inertia subgroup at `q` stabilizes `q`. -/
 theorem inertia_smul_eq (q : Ideal (integralClosure A L)) [q.IsPrime]
     (σ : q.inertia Gal(L/K)) : (σ : Gal(L/K)) • q = q :=
-  MulAction.mem_stabilizer_iff.mp (q.inertia_le_stabilizer σ.2)
+  MulAction.mem_stabilizer_iff.mp (q.inertia_le_stabilizer σ.property)
 
 /-- **The inertia group acts on `B_q`**, by restriction of its action on `L`. -/
 noncomputable instance mulSemiringActionLocalizedSubring
@@ -309,10 +309,10 @@ and whose denominator lies outside `q`. -/
 theorem smul_sub_mem_maximalIdeal_localizedSubring (q : Ideal (integralClosure A L)) [q.IsPrime]
     (σ : q.inertia Gal(L/K)) (x : localizedSubring q) :
     σ • x - x ∈ maximalIdeal (localizedSubring q) := by
-  obtain ⟨b, s, hs, hbs⟩ := x.2
-  have hb : (σ : Gal(L/K)) • b - b ∈ q := Ideal.mem_inertia.mp σ.2 b
+  obtain ⟨b, s, hs, hbs⟩ := x.property
+  have hb : (σ : Gal(L/K)) • b - b ∈ q := Ideal.mem_inertia.mp σ.property b
   have hs' : s - (σ : Gal(L/K)) • s ∈ q := by
-    simpa using q.neg_mem (Ideal.mem_inertia.mp σ.2 s)
+    simpa using q.neg_mem (Ideal.mem_inertia.mp σ.property s)
   have hσbs : (σ : Gal(L/K)) (x : L) * (σ : Gal(L/K)) (s : L)
       = (σ : Gal(L/K)) (b : L) := by rw [← map_mul, hbs]
   refine mem_maximalIdeal_localizedSubring q
@@ -384,7 +384,7 @@ theorem isUnit_fixedToLocalized (q : Ideal (integralClosure A L)) [q.IsPrime]
     (t : (q.comap (inertiaFixedSubalgebra A K L q).val).primeCompl) :
     IsUnit (fixedToLocalized A K L q t) :=
   IsLocalization.map_units (M := q.primeCompl) (localizedSubring q)
-    ⟨((t : inertiaFixedSubalgebra A K L q) : integralClosure A L), t.2⟩
+    ⟨((t : inertiaFixedSubalgebra A K L q) : integralClosure A L), t.property⟩
 
 /-- **The canonical map `C_p → B_q`**, obtained from the inclusion `C → B_q` by inverting the
 elements outside `p = q ∩ C`. -/
@@ -418,7 +418,7 @@ theorem mem_inertiaInvariants_iff (q : Ideal (integralClosure A L)) [q.IsPrime]
     (x : localizedSubring q) :
     x ∈ inertiaInvariants A K L q ↔ ∀ σ ∈ q.inertia Gal(L/K), σ (x : L) = (x : L) :=
   ⟨fun hx σ hσ => congrArg (fun z : localizedSubring q => (z : L)) (hx ⟨σ, hσ⟩),
-    fun hx σ => Subtype.ext (hx σ σ.2)⟩
+    fun hx σ => Subtype.ext (hx σ σ.property)⟩
 
 omit [IsDomain A] [IsIntegrallyClosed A] in
 /-- **The image of `C_p` in `B_q` is exactly `(B_q)^I`.** The inclusion `⊆` is that `C` and its
@@ -428,7 +428,7 @@ theorem mem_range_localizationToLocalizedSubring (q : Ideal (integralClosure A L
     [q.IsPrime] (x : localizedSubring q) :
     x ∈ Set.range (localizationToLocalizedSubring A K L q)
       ↔ x ∈ inertiaInvariants A K L q := by
-  have hnum : ∃ b s : integralClosure A L, s ∉ q ∧ (x : L) * (s : L) = (b : L) := x.2
+  have hnum : ∃ b s : integralClosure A L, s ∉ q ∧ (x : L) * (s : L) = (b : L) := x.property
   have hcomm := exists_inertia_invariant_num_den A K L q (x : L)
   rw [mem_inertiaInvariants_iff]
   constructor
@@ -437,7 +437,7 @@ theorem mem_range_localizationToLocalizedSubring (q : Ideal (integralClosure A L
       IsLocalization.exists_mk'_eq (q.comap (inertiaFixedSubalgebra A K L q).val).primeCompl z
     rw [← hzt] at hz
     have hspec := (localizationToLocalizedSubring_mk'_spec A K L q c x t).mp hz
-    refine (hcomm.mpr ⟨c, (t : inertiaFixedSubalgebra A K L q), t.2, ?_⟩).2
+    refine (hcomm.mpr ⟨c, (t : inertiaFixedSubalgebra A K L q), t.property, ?_⟩).2
     have hval := congrArg (fun y : localizedSubring q => (y : L)) hspec
     push_cast [coe_fixedToLocalized] at hval
     linear_combination -hval
@@ -455,7 +455,7 @@ theorem fixedToLocalized_mem_inertiaInvariants (q : Ideal (integralClosure A L))
     fixedToLocalized A K L q c ∈ inertiaInvariants A K L q := by
   rw [mem_inertiaInvariants_iff]
   intro σ hσ
-  have hc := c.2 ⟨σ, hσ⟩
+  have hc := c.property ⟨σ, hσ⟩
   rw [coe_fixedToLocalized, ← coe_smul A K L σ]
   exact congrArg (fun z : integralClosure A L => (z : L)) hc
 
@@ -485,7 +485,7 @@ noncomputable def localizationEquivInertiaInvariants (q : Ideal (integralClosure
     ⟨fun _ _ h => localizationToLocalizedSubring_injective A K L q
         (congrArg (fun z : inertiaInvariants A K L q => (z : localizedSubring q)) h),
       fun y => by
-        obtain ⟨z, hz⟩ := (mem_range_localizationToLocalizedSubring A K L q _).mpr y.2
+        obtain ⟨z, hz⟩ := (mem_range_localizationToLocalizedSubring A K L q _).mpr y.property
         exact ⟨z, Subtype.ext hz⟩⟩
 
 omit [IsDomain A] [IsIntegrallyClosed A] in

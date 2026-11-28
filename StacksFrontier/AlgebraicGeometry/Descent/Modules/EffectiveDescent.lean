@@ -318,7 +318,7 @@ private theorem baseExtensionUnitMap_lTensor_bijective
         a ⊗ₜ[R] (show restrictModule R A D.module from
           (show D.module from (1 : A) ⊗ₜ[R] m)) := by
       change a ⊗ₜ[R] (show restrictModule R A D.module from
-          (baseExtensionUnitMap R A M m).1) =
+          (baseExtensionUnitMap R A M m).val) =
         a ⊗ₜ[R] (show restrictModule R A D.module from
           (show D.module from (1 : A) ⊗ₜ[R] m))
       congr 1
@@ -449,27 +449,27 @@ public theorem descentCounitLinearEquiv_tmul
     (h : Algebra.UniversallyInjective R A)
     (D : DescentData.{u, u, max u w} R A)
     (a : A) (m : invariantSubmodule R A D) :
-    descentCounitLinearEquiv R A h D (a ⊗ₜ[R] m) = a • (m.1 : D.module) := by
+    descentCounitLinearEquiv R A h D (a ⊗ₜ[R] m) = a • (m.val : D.module) := by
   have hs := descentComparisonLinearIso_spec R A h D (a ⊗ₜ[R] m)
   have hcmp₁ : DescentData.descentComparisonHom R A D
       (ULift.up (descentCounitLinearEquiv R A h D (a ⊗ₜ[R] m))) =
-      a ⊗ₜ[R] (m.1 : restrictModule R A D.module) := by
+      a ⊗ₜ[R] (m.val : restrictModule R A D.module) := by
     simpa [descentCounitLinearEquiv, tensorPushforwardComparison,
       LinearMap.lTensor_tmul] using hs
   have hmul : D.transitionRestrictScalars R A
-      (((a • (m.1 : D.module) : D.module) : restrictModule R A D.module) ⊗ₜ[R]
-        (1 : A)) = a ⊗ₜ[R] (m.1 : restrictModule R A D.module) := by
+      (((a • (m.val : D.module) : D.module) : restrictModule R A D.module) ⊗ₜ[R]
+        (1 : A)) = a ⊗ₜ[R] (m.val : restrictModule R A D.module) := by
     have hcmp := (tensorPushforwardComparison_tmul R A D a m).symm
     change D.transitionRestrictScalars R A
-      ((a • (m.1 : restrictModule R A D.module)) ⊗ₜ[R] (1 : A)) =
-        a ⊗ₜ[R] (m.1 : restrictModule R A D.module) at hcmp
+      ((a • (m.val : restrictModule R A D.module)) ⊗ₜ[R] (1 : A)) =
+        a ⊗ₜ[R] (m.val : restrictModule R A D.module) at hcmp
     convert hcmp using 1
-  let n : D.module := a • (m.1 : D.module)
+  let n : D.module := a • (m.val : D.module)
   have hcmp₂ : DescentData.descentComparisonHom R A D (ULift.up n) =
-      a ⊗ₜ[R] (m.1 : restrictModule R A D.module) := by
+      a ⊗ₜ[R] (m.val : restrictModule R A D.module) := by
     rw [DescentData.descentComparisonHom_apply R A D n]
     change D.transitionRestrictScalars R A
-      (((a • (m.1 : D.module) : D.module) : restrictModule R A D.module)
+      (((a • (m.val : D.module) : D.module) : restrictModule R A D.module)
         ⊗ₜ[R] (1 : A)) = _
     exact hmul
   exact congrArg ULift.down
@@ -535,39 +535,39 @@ private theorem descentCounitDataHom_comm
           baseExtension_transition_tmul_tmul R A ((pushforward R A).obj D) a b m]
       change D.transitionRestrictScalars R A
           ((restrictedScalarAction R A D.module a
-            (m.1 : restrictModule R A D.module)) ⊗ₜ[R] b) =
+            (m.val : restrictModule R A D.module)) ⊗ₜ[R] b) =
         a ⊗ₜ[R] (show restrictModule R A D.module from e (b ⊗ₜ[R] m))
       rw [descentCounitLinearEquiv_tmul R A h D b m]
       have hb : (show restrictModule R A D.module from
-          (b • (m.1 : D.module))) =
+          (b • (m.val : D.module))) =
           restrictedScalarAction R A D.module b
-            (m.1 : restrictModule R A D.module) :=
-        (restrictedScalarAction_apply R A D.module b (m.1 : restrictModule R A D.module)).symm
+            (m.val : restrictModule R A D.module) :=
+        (restrictedScalarAction_apply R A D.module b (m.val : restrictModule R A D.module)).symm
       rw [hb]
       change D.transitionRestrictScalars R A
           ((restrictedScalarAction R A D.module a
-            (m.1 : restrictModule R A D.module)) ⊗ₜ[R] b) =
+            (m.val : restrictModule R A D.module)) ⊗ₜ[R] b) =
         a ⊗ₜ[R] (restrictedScalarAction R A D.module b
-          (m.1 : restrictModule R A D.module))
+          (m.val : restrictModule R A D.module))
       calc
         D.transitionRestrictScalars R A
             ((restrictedScalarAction R A D.module a
-              (m.1 : restrictModule R A D.module)) ⊗ₜ[R] b) =
+              (m.val : restrictModule R A D.module)) ⊗ₜ[R] b) =
           D.transitionRestrictScalars R A
             ((a ⊗ₜ[R] b) •
-              ((m.1 : restrictModule R A D.module) ⊗ₜ[R] (1 : A))) := by
+              ((m.val : restrictModule R A D.module) ⊗ₜ[R] (1 : A))) := by
           congr 1
           simp
         _ = (a ⊗ₜ[R] b) •
             D.transitionRestrictScalars R A
-              ((m.1 : restrictModule R A D.module) ⊗ₜ[R] (1 : A)) :=
+              ((m.val : restrictModule R A D.module) ⊗ₜ[R] (1 : A)) :=
           map_smul D.transition (a ⊗ₜ[R] b) _
         _ = (a ⊗ₜ[R] b) •
-            ((1 : A) ⊗ₜ[R] (m.1 : restrictModule R A D.module)) :=
-          congrArg ((a ⊗ₜ[R] b) • ·) m.2
+            ((1 : A) ⊗ₜ[R] (m.val : restrictModule R A D.module)) :=
+          congrArg ((a ⊗ₜ[R] b) • ·) m.property
         _ = a ⊗ₜ[R]
             (restrictedScalarAction R A D.module b
-              (m.1 : restrictModule R A D.module)) := by
+              (m.val : restrictModule R A D.module)) := by
           rw [targetTensor_smul_tmul]
           simp
 

@@ -350,7 +350,7 @@ private lemma target_leftWedge_map
 private noncomputable def twoFormRightMul (p : ℕ) (omega : ⋀[B]^p Omega) :
     (⋀[B]^2 Omega) →ₗ[B] ⋀[B]^(p + 2) Omega :=
   { toFun := fun x => ⟨(x : ExteriorAlgebra B Omega) * (omega : ExteriorAlgebra B Omega), by
-      have hm := SetLike.mul_mem_graded x.2 omega.2
+      have hm := SetLike.mul_mem_graded x.property omega.property
       simpa [Nat.add_comm] using hm⟩
     map_add' := by
       intro x y

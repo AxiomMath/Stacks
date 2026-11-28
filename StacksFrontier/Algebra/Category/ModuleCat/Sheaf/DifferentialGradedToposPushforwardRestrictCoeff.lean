@@ -42,6 +42,11 @@ lemmas `prodComparison_inverseImageRingedToposHom`, `prodObjMk_inverseImageRinge
 * [Stacks Project, Tag 03EL](https://stacks.math.columbia.edu/tag/03EL)
 -/
 
+attribute [local instance]
+  Stacks.Sheaves.RingedToposModules.RingedToposHom.hasWeakSheafify_inverseImageRingedTopos
+attribute [local instance]
+  Stacks.Sheaves.RingedToposModules.RingedToposHom.wEqualsLocallyBijective_inverseImageRingedTopos
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CategoryTheory.Sheaf
@@ -57,28 +62,35 @@ namespace SheafOfModules.DifferentialGradedModule
 
 section Key
 
-variable {Y : AlgebraicGeometry.RingedTopos.{v₂, u₂, w}}
+variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
-  {X : AlgebraicGeometry.RingedTopos.{v₁, u₁, w}}
+  {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify X.J AddCommGrpCat.{w}]
   (f : Stacks.Sheaves.RingedToposModules.RingedToposHom X Y)
 
+omit [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
+    [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
+    [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
+    [X.J.WEqualsLocallyBijective AddCommGrpCat.{w}] in
 /-- Sheafification of sheaves of abelian groups on `(Sh(X), f⁻¹O_Y)` is that on `X`. -/
-instance hasSheafify_inverseImageRingedTopos_addCommGrpCat :
+theorem hasSheafify_inverseImageRingedTopos_addCommGrpCat :
     HasSheafify (inverseImageRingedTopos f).J AddCommGrpCat.{w} :=
   inferInstanceAs (HasSheafify X.J AddCommGrpCat.{w})
+
+attribute [local instance]
+  SheafOfModules.DifferentialGradedModule.hasSheafify_inverseImageRingedTopos_addCommGrpCat
 
 attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSheaf
 
 /-- A morphism out of a tensor product, followed by the canonical pairing, on a pair of local
 sections. -/
-theorem sectionsFunctor_map_tensorPairing_comp {X : AlgebraicGeometry.RingedTopos.{v₁, u₁, w}}
+theorem sectionsFunctor_map_tensorPairing_comp {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
     [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
@@ -139,7 +151,7 @@ omit [HasSheafify X.J AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}] in
 canonical pairing read through the product comparison, is the direct image of the morphism on
 the canonical pairing. -/
 theorem prodComparison_comp_tensorPairing_comp_map_μ_comp
-    {X : AlgebraicGeometry.RingedTopos.{v₁, u₁, w}}
+    {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
     [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
@@ -166,7 +178,7 @@ tensor product, on a pure tensor of local sections**: it is the direct image of 
 the canonical pairing, evaluated at any section of the direct image of the product lifting the
 two sections. -/
 theorem μ_comp_map_val_app_tensorSheafUnit
-    {X : AlgebraicGeometry.RingedTopos.{v₁, u₁, w}}
+    {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
     [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
@@ -206,7 +218,7 @@ theorem μ_comp_map_val_app_tensorSheafUnit
 
 /-- The tensorator of a direct image followed by the direct image of a morphism `m` out of a
 tensor product, on the pure tensor of two local sections, for a given lax structure. -/
-noncomputable def tensoratorApp {X : AlgebraicGeometry.RingedTopos.{v₁, u₁, w}}
+noncomputable def tensoratorApp {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
     [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
@@ -232,7 +244,7 @@ noncomputable def tensoratorApp {X : AlgebraicGeometry.RingedTopos.{v₁, u₁, 
 omit [HasSheafify X.J AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}] in
 /-- `tensoratorApp` is the direct image of the morphism on the canonical pairing, for the lax
 structure of Tag 03EL. -/
-theorem tensoratorApp_eq {X : AlgebraicGeometry.RingedTopos.{v₁, u₁, w}}
+theorem tensoratorApp_eq {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
     [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
     [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
     [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
@@ -480,14 +492,17 @@ theorem μ_comp_map_val_app_eq_of_eq
 
 end Key
 
+attribute [local instance]
+  SheafOfModules.DifferentialGradedModule.hasSheafify_inverseImageRingedTopos_addCommGrpCat
+
 section ToRingCat
 
-variable {Y : AlgebraicGeometry.RingedTopos.{v₂, u₂, w}}
+variable {Y : AlgebraicGeometry.RingedSite.{u₂, v₂, w}}
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [Y.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]
   [Y.J.WEqualsLocallyBijective AddCommGrpCat.{w}] [HasSheafify Y.J AddCommGrpCat.{w}]
-  {X : AlgebraicGeometry.RingedTopos.{v₁, u₁, w}}
+  {X : AlgebraicGeometry.RingedSite.{u₁, v₁, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget RingCat.{w})]
   [X.J.HasSheafCompose (CategoryTheory.forget AddCommGrpCat.{w})]

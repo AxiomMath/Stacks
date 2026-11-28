@@ -137,9 +137,7 @@ public theorem augmentation_natural {F G : X.Modules} (φ : F ⟶ G) :
           (e := e) (h := hzero),
         HomologicalComplex.extendSingleIso_hom_f e G 0 0 hzero, HomologicalComplex.comp_f,
         HomologicalComplex.extendSingleIso_hom_f e F 0 0 hzero]
-      simp only [Category.assoc, Iso.inv_hom_id_assoc]
-      simp [CochainComplex.single₀, HomologicalComplex.singleObjXSelf,
-        HomologicalComplex.singleObjXIsoOfEq, HomologicalComplex.single_map_f_self]
+      simp only [Category.assoc, Iso.inv_hom_id_assoc, HomologicalComplex.single_map_f_self]
     · exact (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 G n hn).eq_of_tgt _ _
   have hcomplex :
       HomologicalComplex.extendMap ((extendedAlternatingCechFunctor f).map φ)

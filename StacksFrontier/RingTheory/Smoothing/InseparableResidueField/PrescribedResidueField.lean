@@ -48,10 +48,10 @@ private theorem exists_basis_kaehlerDifferential_of_adjoin {k K : Type*} [Field 
   obtain ⟨t, b, wmap, hb⟩ := exists_basis_fin_range _ hspanD
   have hmem : ∀ j, ∃ a : R, a ∈ S ∧ g a = ((wmap j : K)) := by
     intro j
-    obtain ⟨a, haS, hae⟩ := (wmap j).2
+    obtain ⟨a, haS, hae⟩ := (wmap j).property
     exact ⟨a, Finset.mem_coe.mp haS, hae⟩
   choose lam hlamS hlameq using hmem
-  exact ⟨t, lam, fun j => ⟨(wmap j : K), hUG (wmap j).2⟩, b, hlamS,
+  exact ⟨t, lam, fun j => ⟨(wmap j : K), hUG (wmap j).property⟩, b, hlamS,
     fun j => (hlameq j).symm, hb⟩
 
 /-- The construction shared by the two theorems below: from a family `lam` of elements of `Λ` whose
@@ -120,7 +120,7 @@ private theorem exists_mvPolynomial_flat_localization_of_basis {k Λ : Type u} [
       IsUnit (algebraMap (MvPolynomial (Fin t) k) (Localization.AtPrime 𝔮) (y : _)) := by
     intro y
     refine notMem_maximalIdeal.mp fun hmem => ?_
-    exact Ideal.mem_primeCompl_iff.mp y.2 (Ideal.mem_comap.mpr hmem)
+    exact Ideal.mem_primeCompl_iff.mp y.property (Ideal.mem_comap.mpr hmem)
   let instA₀L : Algebra (Localization.AtPrime 𝔭') (Localization.AtPrime 𝔮) :=
     (IsLocalization.lift hunit').toAlgebra
   have hA₀L : (algebraMap (Localization.AtPrime 𝔭') (Localization.AtPrime 𝔮))
@@ -203,7 +203,7 @@ private theorem exists_mvPolynomial_flat_localization_of_basis {k Λ : Type u} [
       IsUnit (algebraMap (MvPolynomial (Fin (t + r)) k) (Localization.AtPrime 𝔮) (y : _)) := by
     intro y
     refine notMem_maximalIdeal.mp fun hmem => ?_
-    exact Ideal.mem_primeCompl_iff.mp y.2 ((hpmem _).mpr hmem)
+    exact Ideal.mem_primeCompl_iff.mp y.property ((hpmem _).mpr hmem)
   let instAL : Algebra (Localization.AtPrime 𝔭) (Localization.AtPrime 𝔮) :=
     (IsLocalization.lift hunit).toAlgebra
   have hAL : (algebraMap (Localization.AtPrime 𝔭) (Localization.AtPrime 𝔮))
@@ -279,7 +279,7 @@ private theorem exists_mvPolynomial_flat_localization_of_basis {k Λ : Type u} [
     induction i using Fin.addCases with
     | left j =>
       rw [hφX, Fin.append_left, ← hyF j]
-      exact (yF j).2
+      exact (yF j).property
     | right j =>
       rw [hφX, Fin.append_right, (residue_eq_zero_iff _).mpr
         ((IsLocalization.AtPrime.to_map_mem_maximal_iff _ 𝔮 (mu j)).mpr (hmuq j))]
@@ -417,7 +417,7 @@ theorem exists_mvPolynomial_flat_localization_of_intermediateField
     exact IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime 𝔮) 𝔮 (φ f)
   have hunitχ : ∀ s : 𝔭.primeCompl, IsUnit (χ.toRingHom (s : MvPolynomial (Fin m) k)) :=
     fun s => isUnit_iff_ne_zero.mpr fun h0 =>
-      Ideal.mem_primeCompl_iff.mp s.2 ((hkerχ _).mp h0)
+      Ideal.mem_primeCompl_iff.mp s.property ((hkerχ _).mp h0)
   set ι₀ : Localization.AtPrime 𝔭 →+* F := IsLocalization.lift hunitχ with hι₀def
   have hι₀ : ∀ f, ι₀ (algebraMap (MvPolynomial (Fin m) k) (Localization.AtPrime 𝔭) f)
       = χ f := fun f => IsLocalization.lift_eq hunitχ f

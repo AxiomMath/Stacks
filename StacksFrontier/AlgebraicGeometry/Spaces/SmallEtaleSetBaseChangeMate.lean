@@ -152,7 +152,7 @@ noncomputable def smallEtaleSetRestrictionSpacesIso {U V : AlgebraicSpaces B S h
 
 /-- The components of `AlgebraicGeometry.Space.smallEtaleDirectImageSpacesIso`. -/
 theorem smallEtaleDirectImageSpacesIso_hom_app {U V : AlgebraicSpaces B S hS} (h : U ⟶ V)
-    (Q : Sheaf (SmallEtale.topology B S hS U.1) (Type u)) :
+    (Q : Sheaf (SmallEtale.topology B S hS U.obj) (Type u)) :
     (smallEtaleDirectImageSpacesIso B S hS h).hom.app Q =
       (smallEtaleComparisonRestriction B S hS V).asEquivalence.unitIso.inv.app
         ((spacesSetBaseChange B S hS h).obj
@@ -161,7 +161,7 @@ theorem smallEtaleDirectImageSpacesIso_hom_app {U V : AlgebraicSpaces B S hS} (h
 
 /-- The components of `AlgebraicGeometry.Space.smallEtaleSetRestrictionSpacesIso`. -/
 theorem smallEtaleSetRestrictionSpacesIso_hom_app {U V : AlgebraicSpaces B S hS} (h : U ⟶ V)
-    (hh : IsEtale B S hS h.hom) (P : Sheaf (SmallEtale.topology B S hS V.1) (Type u)) :
+    (hh : IsEtale B S hS h.hom) (P : Sheaf (SmallEtale.topology B S hS V.obj) (Type u)) :
     (smallEtaleSetRestrictionSpacesIso B S hS h hh).hom.app P =
       (smallEtaleComparisonRestriction B S hS U).asEquivalence.unitIso.hom.app
           ((spacesEtaleSetRestriction B S hS h hh).obj
@@ -177,7 +177,7 @@ from the spaces-étale adjunction by conjugating with those equivalences, so thi
 `CategoryTheory.unit_conjugate_ofNatIsoLeft`. -/
 theorem smallEtaleSetRestrictionAdjunction_unit_spacesIso {U V : AlgebraicSpaces B S hS}
     (h : U ⟶ V) (hh : IsEtale B S hS h.hom)
-    (P : Sheaf (SmallEtale.topology B S hS V.1) (Type u)) :
+    (P : Sheaf (SmallEtale.topology B S hS V.obj) (Type u)) :
     (spacesEtalePostcompSheafAdjunction B S hS (Type u) h hh).unit.app
           ((smallEtaleComparisonRestriction B S hS V).asEquivalence.inverse.obj P) ≫
         (spacesSetBaseChange B S hS h).map
@@ -208,7 +208,7 @@ theorem smallEtaleDirectImageCompIso_def {X Y Z : AlgebraicSpaces B S hS} (a : X
 one.**  This is the naturality of the unit isomorphism of the comparison equivalence of
 Stacks 03G1 at the target. -/
 theorem smallEtaleDirectImageCompIso_spacesIso {X Y Z : AlgebraicSpaces B S hS} (a : X ⟶ Y)
-    (b : Y ⟶ Z) (P : Sheaf (SmallEtale.topology B S hS X.1) (Type u)) :
+    (b : Y ⟶ Z) (P : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) :
     (smallEtaleComparisonRestriction B S hS Z).asEquivalence.inverse.map
           ((smallEtaleDirectImageCompIso B S hS a b).hom.app P) ≫
         (smallEtaleDirectImageSpacesIso B S hS (a ≫ b)).hom.app P =
@@ -225,7 +225,7 @@ theorem smallEtaleDirectImageCompIso_spacesIso {X Y Z : AlgebraicSpaces B S hS} 
 /-- The comparison of `AlgebraicGeometry.Space.smallEtaleDirectImageSpacesIso` along an equality
 of morphisms. -/
 theorem smallEtaleDirectImageSpacesIso_eqToHom {X Z : AlgebraicSpaces B S hS} {k k' : X ⟶ Z}
-    (w : k = k') (P : Sheaf (SmallEtale.topology B S hS X.1) (Type u)) :
+    (w : k = k') (P : Sheaf (SmallEtale.topology B S hS X.obj) (Type u)) :
     (smallEtaleDirectImageSpacesIso B S hS k).hom.app P ≫
         (eqToHom (congrArg (fun m : X ⟶ Z =>
           (spacesBaseChange B S hS m).functor.sheafPushforwardContinuous (Type u)
@@ -251,7 +251,7 @@ This is the cube hypothesis along which
 `Stacks.CategoryTheory.isIso_mateEquiv_symm_of_reflectsIsomorphisms` carries the invertibility
 of the spaces-étale mate to the small étale sites. -/
 theorem smallSetPushforwardCompSquare_spacesIso (w : i ≫ f = f' ≫ g)
-    (N : Sheaf (SmallEtale.topology B S hS X'.1) (Type u)) :
+    (N : Sheaf (SmallEtale.topology B S hS X'.obj) (Type u)) :
     (smallEtaleDirectImageSpacesIso B S hS f).hom.app
           ((smallEtaleDirectImage B S hS i).obj N) ≫
         (spacesSetBaseChange B S hS f).map

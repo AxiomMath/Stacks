@@ -74,7 +74,7 @@ namespace Stacks.Cohomology.DerivedPushforward
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -92,7 +92,7 @@ theorem isLE_derivedPullbackOfToposHom_obj_boundednessOfToposHom
     (hE : E.IsLE n) : ((DerivedPullbackOfToposHom.derivedPullback f).obj E).IsLE n := by
   obtain ⟨K, hflat, hKLE, ⟨e⟩⟩ :=
     Stacks.Cohomology.DerivedPullbackOnRingedTopoi.exists_flatRepresentative_of_isLE
-      Y.toRingedSite E n hE
+      Y E n hE
   have hK : IsKFlat (Y := Y) ((HomotopyCategory.quotient _ (ComplexShape.up ℤ)).obj K) :=
     ⟨Stacks.SheafOfModules.kFlat_of_boundedAbove_of_flat Y.O K ⟨n, hKLE⟩ hflat, hflat⟩
   have hiso := DerivedPullbackOfToposHom.isIso_derivedPullbackComparison_app f
@@ -144,7 +144,7 @@ open Stacks.Cohomology.DerivedPushforward
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]

@@ -16,7 +16,7 @@ forgetful functor to types and appealing to the uniqueness of left adjoints — 
 identification natural, rather than a family of isomorphisms of abelian groups.
 
 The point of the identification is that the two constructions have genuinely different carriers:
-`AddCommGrpCat.free.obj X` is `FreeAbelianGroup X`, a quotient of a free monoid, whereas
+`AddCommGrpCat.free.obj X` is `FreeAddCommGroup X`, a quotient of a free monoid, whereas
 `ModuleCat.free (ULift ℤ) |>.obj X` is `X →₀ ULift ℤ`. The free *presheaf of modules*
 `PresheafOfModules.freeObj` is built on the second, while a free abelian presheaf is built on the
 first, and a projection formula relating a sheafified free abelian presheaf to a tensor product

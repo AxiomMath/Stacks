@@ -217,7 +217,7 @@ private theorem injective_localizedModuleMap_of_injective_under
     obtain ⟨v, hv⟩ := (localizedModule_mk_eq_zero_iff' ((t : S) • a)
       (1 : (q.under R).primeCompl)).mp (injective_iff_map_eq_zero _ |>.mp h _ hzero)
     refine (localizedModule_mk_eq_zero_iff' a s).mpr ⟨⟨algebraMap R S (v : R) * (t : S),
-      mul_mem (fun hmem => v.2 (Ideal.mem_comap.mpr hmem)) t.2⟩, ?_⟩
+      mul_mem (fun hmem => v.property (Ideal.mem_comap.mpr hmem)) t.property⟩, ?_⟩
     calc (algebraMap R S (v : R) * (t : S)) • a
         = algebraMap R S (v : R) • ((t : S) • a) := mul_smul _ _ _
       _ = (v : R) • ((t : S) • a) := algebraMap_smul S _ _
@@ -349,7 +349,7 @@ private theorem fromSpec_mem_of_surjective_on_base
   have hle := hy ((isAffineOpen_top X).primeIdealOf ⟨W.ι w, hmem⟩) (hcomap.trans hbase)
   refine (specializes_fromSpec_of_le (isAffineOpen_top X) hle).mem_open W.isOpen ?_
   rw [IsAffineOpen.fromSpec_primeIdealOf]
-  exact w.2
+  exact w.property
 
 
 /-- **Flatness of the localized sections at a point, from flatness over the base there.**  The

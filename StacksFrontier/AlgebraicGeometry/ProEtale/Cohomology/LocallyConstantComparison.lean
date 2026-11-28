@@ -104,10 +104,10 @@ theorem isFinitePresentationLocallyConstantModuleSheaf_of_cover [HasPullbacks C]
     IsFinitePresentationLocallyConstantModuleSheaf J Λ F := by
   intro U
   refine ⟨Σ V : C, {g : V ⟶ U // (Sieve.pullback (hT.from U) (Sieve.ofArrows X f)).arrows g},
-    fun p => p.1, fun p => p.2.1,
+    fun p => p.1, fun p => p.2.val,
     sieve_ofArrows_arrows_mem J _ (J.pullback_stable (hT.from U) hf), fun p => ?_⟩
-  have h1 : (Sieve.ofArrows X f).arrows (p.2.1 ≫ hT.from U) := p.2.2
-  rw [hT.hom_ext (p.2.1 ≫ hT.from U) (hT.from p.1)] at h1
+  have h1 : (Sieve.ofArrows X f).arrows (p.2.val ≫ hT.from U) := p.2.property
+  rw [hT.hom_ext (p.2.val ≫ hT.from U) (hT.from p.1)] at h1
   obtain ⟨i, h, -⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp h1
   obtain ⟨E, hE, ⟨c⟩⟩ := hc i
   exact ⟨E, hE, ⟨constantIsoOverPullbackOfMap J (ModuleCat.{max u v x} Λ) h F E c⟩⟩
@@ -416,9 +416,9 @@ theorem exists_covering_iso_constantSheaf_of_isAffine
     ((sheafToPresheaf _ _).mapIso e₀.symm) T (Uk k₀) hT
   refine X.smallEtaleTopology.superset_covering (fun W' g' hg' => ?_) hS'
   obtain ⟨s⟩ := hs' hg'
-  have : IsIso s.1 := s.2
+  have : IsIso s.val := s.property
   exact ⟨M k₀, inferInstance, ⟨(overPullbackConstantSheafIso Jp A _).app (M k₀) ≪≫
-    (asIso s.1).symm⟩⟩
+    (asIso s.val).symm⟩⟩
 
 /-- **A locally constant sheaf of finite presentation on `X_proétale` is étale locally constant.**
 Every object `U` of `X_étale` has an étale covering by objects over which `F` is constant with a

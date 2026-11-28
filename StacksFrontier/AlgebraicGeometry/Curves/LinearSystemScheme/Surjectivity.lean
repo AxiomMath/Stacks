@@ -123,7 +123,7 @@ theorem zeroScheme_zero {Y : Scheme.{u}} (M : Y.Modules)
     zeroScheme Y M 0 = ⊥ := by
   refine le_antisymm (fun U => ?_) bot_le
   refine le_trans (Scheme.IdealSheafData.ideal_ofIdeals_le _ U) ?_
-  change Ideal.span _ ≤ (⊥ : Ideal Γ(Y, U.1))
+  change Ideal.span _ ≤ (⊥ : Ideal Γ(Y, U.val))
   rw [Ideal.span_le]
   rintro a ⟨φ, rfl⟩
   rw [SetLike.mem_coe, Ideal.mem_bot, map_zero, map_zero]

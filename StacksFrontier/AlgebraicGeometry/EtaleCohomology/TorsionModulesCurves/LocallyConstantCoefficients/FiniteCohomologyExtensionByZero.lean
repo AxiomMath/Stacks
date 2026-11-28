@@ -257,7 +257,7 @@ theorem module_finite_cohomology_extensionByZero_of_isFiniteTypeLocallyConstant
     rfl
   have hN : IsZero ((etaleModuleRestriction.{u, r} Λ o).obj G) :=
     isZero_etaleModule_of_forall_isZero_sections Λ _ fun V =>
-      isZero_etaleModule_sections_of_isEmpty Λ _ V ⟨fun x => (V.hom.base x).2⟩
+      isZero_etaleModule_sections_of_isEmpty Λ _ V ⟨fun x => (V.hom.base x).property⟩
   have hu := isIso_etaleModuleInverseImageAdj_unit_app_of_isZero Λ i' o ho G hN
   let e : (etaleModuleExtensionByZero.{u, r} Λ j).obj G ≅
       (etaleModuleDirectImage.{u, r} Λ i).obj ((etaleModuleExtensionByZero.{u, r} Λ j').obj

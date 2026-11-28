@@ -45,7 +45,6 @@ namespace AlgebraicGeometry.Grassmannian
 attribute [local instance 10000] CategoryTheory.CategoryStruct.toQuiver
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.Hom
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules.pullback

@@ -79,10 +79,12 @@ theorem isDualizingComplex_of_isDualizingComplex_restrict {K : DerivedCategory X
     IsDualizingComplex K := by
   refine isDualizingComplex_of_hasDualizingModelOn_cover
     (ι := Σ i, {V : (U i).toScheme.Opens // IsAffineOpen V})
-    (fun a => (a.2.2.fromSpec ≫ (U a.1).ι).opensRange)
+    (fun a => (a.2.property.fromSpec ≫ (U a.1).ι).opensRange)
     (fun _ => isAffineOpen_opensRange _)
     (top_unique fun x _ => ?_)
-    (fun a => hasDualizingModelOn_opensRange_fromSpec_ι K (U a.1) a.2.1 a.2.2 (h a.1 a.2.1 a.2.2))
+    (fun a =>
+        hasDualizingModelOn_opensRange_fromSpec_ι K (U a.1) a.2.val a.2.property
+        (h a.1 a.2.val a.2.property))
   have hx : x ∈ ⨆ i, U i := hcov ▸ trivial
   obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
   let y : (U i).toScheme := ⟨x, hi⟩

@@ -90,34 +90,35 @@ theorem exists_hom_of_isMorSheaf (hmor : ∀ (U : 𝒮) (x y : r.Fiber U), IsMor
   let a : r.Fiber (r.obj A) := ⟨A, rfl⟩
   let b₀ : r.Fiber (r.obj B) := ⟨B, rfl⟩
   let b : r.Fiber (r.obj A) := pullbackFiber r b₀ u
-  let πb : b.1 ⟶ B := IsPreFibered.pullbackMap b₀.2 u
+  let πb : b.val ⟶ B := IsPreFibered.pullbackMap b₀.property u
   have hπb : r.IsStronglyCartesian u πb := isStronglyCartesian_pullbackMap_of_fiber b₀ u
   -- the value of the family at the chosen pullback morphism along a member `g` of `S`
-  have hΦg : ∀ ⦃V : 𝒮⦄ (g : V ⟶ r.obj A), r.IsHomLift g (IsPreFibered.pullbackMap a.2 g) :=
+  have hΦg : ∀ ⦃V : 𝒮⦄ (g : V ⟶ r.obj A), r.IsHomLift g (IsPreFibered.pullbackMap a.property g) :=
     fun V g => isHomLift_pullbackMap_of_fiber a g
   have hFg : ∀ ⦃V : 𝒮⦄ (g : V ⟶ r.obj A) (hg : S.arrows g),
       r.IsHomLift (g ≫ u)
-        (F (IsPreFibered.pullbackMap a.2 g)
-          (hmem g (IsPreFibered.pullbackMap a.2 g) (hΦg g) hg)) := by
+        (F (IsPreFibered.pullbackMap a.property g)
+          (hmem g (IsPreFibered.pullbackMap a.property g) (hΦg g) hg)) := by
     intro V g hg
     have := hΦg g
     refine IsHomLift.of_fac' r (g ≫ u) _
-      (IsHomLift.domain_eq r g (IsPreFibered.pullbackMap a.2 g)) rfl ?_
-    rw [hFbase, IsHomLift.fac' r g (IsPreFibered.pullbackMap a.2 g)]
+      (IsHomLift.domain_eq r g (IsPreFibered.pullbackMap a.property g)) rfl ?_
+    rw [hFbase, IsHomLift.fac' r g (IsPreFibered.pullbackMap a.property g)]
     simp
-  let σ : ∀ ⦃V : 𝒮⦄ (g : V ⟶ r.obj A) (hg : S.arrows g), (pullbackFiber r a g).1 ⟶ b.1 :=
+  let σ : ∀ ⦃V : 𝒮⦄ (g : V ⟶ r.obj A) (hg : S.arrows g), (pullbackFiber r a g).val ⟶ b.val :=
     fun V g hg =>
       have := hFg g hg
       IsStronglyCartesian.map r u πb (g := g) (f' := g ≫ u) rfl
-        (F (IsPreFibered.pullbackMap a.2 g) (hmem g (IsPreFibered.pullbackMap a.2 g) (hΦg g) hg))
+        (F (IsPreFibered.pullbackMap a.property g)
+            (hmem g (IsPreFibered.pullbackMap a.property g) (hΦg g) hg))
   have hσlift : ∀ ⦃V : 𝒮⦄ (g : V ⟶ r.obj A) (hg : S.arrows g), r.IsHomLift g (σ g hg) := by
     intro V g hg
     have := hFg g hg
     exact IsStronglyCartesian.map_isHomLift r u πb (g := g) (f' := g ≫ u) rfl _
   have hσfac : ∀ ⦃V : 𝒮⦄ (g : V ⟶ r.obj A) (hg : S.arrows g),
       σ g hg ≫ πb =
-        F (IsPreFibered.pullbackMap a.2 g)
-          (hmem g (IsPreFibered.pullbackMap a.2 g) (hΦg g) hg) := by
+        F (IsPreFibered.pullbackMap a.property g)
+          (hmem g (IsPreFibered.pullbackMap a.property g) (hΦg g) hg) := by
     intro V g hg
     have := hFg g hg
     exact IsStronglyCartesian.fac r u πb (g := g) (f' := g ≫ u) rfl _
@@ -125,7 +126,7 @@ theorem exists_hom_of_isMorSheaf (hmor : ∀ (U : 𝒮) (x y : r.Fiber U), IsMor
       (pullbackFiber r a g ⟶ pullbackFiber r b g) :=
     fun V g hg => (pullbackFiberHomEquiv (pullbackFiber r a g) b g).symm ⟨σ g hg, hσlift g hg⟩
   have hθfac : ∀ ⦃V : 𝒮⦄ (g : V ⟶ r.obj A) (hg : S.arrows g),
-      Fiber.fiberInclusion.map (θ g hg) ≫ IsPreFibered.pullbackMap b.2 g = σ g hg :=
+      Fiber.fiberInclusion.map (θ g hg) ≫ IsPreFibered.pullbackMap b.property g = σ g hg :=
     fun V g hg => pullbackFiberHomEquiv_symm_fac _ _ _ _
   obtain ⟨m, hm⟩ := exists_fiberHom_of_locally r (hmor _ a b) hS θ (by
     intro V W f hf γ c hc hc'
@@ -137,9 +138,9 @@ theorem exists_hom_of_isMorSheaf (hmor : ∀ (U : 𝒮) (x y : r.Fiber U), IsMor
     have hlift : r.IsHomLift (γ ≫ f)
         (Fiber.fiberInclusion.map ((pullbackFiberCompIso a f γ).inv ≫
           pullbackFiberHom (θ f hf) γ ≫ (pullbackFiberCompIso b f γ).hom) ≫
-          IsPreFibered.pullbackMap b.2 (γ ≫ f)) :=
+          IsPreFibered.pullbackMap b.property (γ ≫ f)) :=
       isHomLift_id_comp_explicit ((pullbackFiberCompIso a f γ).inv ≫
-        pullbackFiberHom (θ f hf) γ ≫ (pullbackFiberCompIso b f γ).hom).2
+        pullbackFiberHom (θ f hf) γ ≫ (pullbackFiberCompIso b f γ).hom).property
         (isHomLift_pullbackMap_of_fiber b _)
     have := hFg (γ ≫ f) hc'
     refine (IsStronglyCartesian.map_uniq r u πb (g := γ ≫ f) (f' := (γ ≫ f) ≫ u) rfl _ _
@@ -148,33 +149,34 @@ theorem exists_hom_of_isMorSheaf (hmor : ∀ (U : 𝒮) (x y : r.Fiber U), IsMor
       pullbackFiberHom_fac_assoc]
     rw [reassoc_of% hθfac f hf, hσfac f hf]
     have hmem' : S.arrows (r.map ((Fiber.fiberInclusion.map (pullbackFiberCompIso a f γ).inv ≫
-        IsPreFibered.pullbackMap (pullbackFiber r a f).2 γ) ≫ IsPreFibered.pullbackMap a.2 f)) := by
+        IsPreFibered.pullbackMap (pullbackFiber r a f).property γ) ≫
+            IsPreFibered.pullbackMap a.property f)) := by
       rw [Category.assoc, pullbackFiberCompIso_inv_fac]
-      exact hmem _ (IsPreFibered.pullbackMap a.2 (γ ≫ f)) (hΦg _) hc'
+      exact hmem _ (IsPreFibered.pullbackMap a.property (γ ≫ f)) (hΦg _) hc'
     rw [← Category.assoc, ← hFcomp _ _ _ hmem']
     refine hFcongr ?_ _ _
     rw [Category.assoc, pullbackFiberCompIso_inv_fac])
-  have hmlift : r.IsHomLift (𝟙 (r.obj A)) m.1 := m.2
-  refine ⟨m.1 ≫ πb, ?_, ?_⟩
-  · have h : r.IsHomLift u (m.1 ≫ πb) := isHomLift_id_comp_explicit m.2 hπb.toIsHomLift
-    rw [IsHomLift.fac' r u (m.1 ≫ πb)]
+  have hmlift : r.IsHomLift (𝟙 (r.obj A)) m.val := m.property
+  refine ⟨m.val ≫ πb, ?_, ?_⟩
+  · have h : r.IsHomLift u (m.val ≫ πb) := isHomLift_id_comp_explicit m.property hπb.toIsHomLift
+    rw [IsHomLift.fac' r u (m.val ≫ πb)]
     simp
   · intro W Φ hΦ
     have hκ := liftToPullback_fac a (r.map Φ) Φ (IsHomLift.map (p := r) Φ)
-    have key : IsPreFibered.pullbackMap a.2 (r.map Φ) ≫ m.1 ≫ πb =
-        F (IsPreFibered.pullbackMap a.2 (r.map Φ))
-          (hmem _ (IsPreFibered.pullbackMap a.2 (r.map Φ)) (hΦg _) hΦ) := by
+    have key : IsPreFibered.pullbackMap a.property (r.map Φ) ≫ m.val ≫ πb =
+        F (IsPreFibered.pullbackMap a.property (r.map Φ))
+          (hmem _ (IsPreFibered.pullbackMap a.property (r.map Φ)) (hΦg _) hΦ) := by
       rw [← hσfac _ hΦ, ← hθfac _ hΦ, ← hm _ hΦ, Category.assoc, pullbackFiberHom_fac_assoc]
       rfl
-    calc Φ ≫ m.1 ≫ πb
+    calc Φ ≫ m.val ≫ πb
         = (liftToPullback a (r.map Φ) Φ (IsHomLift.map (p := r) Φ) ≫
-            IsPreFibered.pullbackMap a.2 (r.map Φ)) ≫ m.1 ≫ πb := by rw [hκ]
+            IsPreFibered.pullbackMap a.property (r.map Φ)) ≫ m.val ≫ πb := by rw [hκ]
       _ = liftToPullback a (r.map Φ) Φ (IsHomLift.map (p := r) Φ) ≫
-            F (IsPreFibered.pullbackMap a.2 (r.map Φ))
-              (hmem _ (IsPreFibered.pullbackMap a.2 (r.map Φ)) (hΦg _) hΦ) := by
+            F (IsPreFibered.pullbackMap a.property (r.map Φ))
+              (hmem _ (IsPreFibered.pullbackMap a.property (r.map Φ)) (hΦg _) hΦ) := by
           rw [Category.assoc, key]
       _ = F (liftToPullback a (r.map Φ) Φ (IsHomLift.map (p := r) Φ) ≫
-            IsPreFibered.pullbackMap a.2 (r.map Φ)) (by rw [hκ]; exact hΦ) :=
+            IsPreFibered.pullbackMap a.property (r.map Φ)) (by rw [hκ]; exact hΦ) :=
           (hFcomp _ _ _ _).symm
       _ = F Φ hΦ := hFcongr hκ _ _
 
@@ -189,9 +191,9 @@ variable {𝒮 : Type u₁} [Category.{v₁} 𝒮] {𝒳 : Type u₂} [Category.
 `γ ≫ v` and `t ≫ a` given by name. -/
 theorem comp_transferHom_of_comp_eq {V W Z Z' : 𝒮} {f : V ⟶ T} (hf : R f) {g : W ⟶ T}
     (hg : R g) (u : Z ⟶ V) (v : Z ⟶ W) (h : u ≫ f = v ≫ g) (γ : Z' ⟶ Z) {ω ω' : 𝒳}
-    (a : ω ⟶ (D.obj f hf).1) (ha : r.IsHomLift u a) (t : ω' ⟶ ω) (ht : r.IsHomLift γ t)
+    (a : ω ⟶ (D.obj f hf).val) (ha : r.IsHomLift u a) (t : ω' ⟶ ω) (ht : r.IsHomLift γ t)
     (u' : Z' ⟶ V) (v' : Z' ⟶ W) (hu : γ ≫ u = u') (hv : γ ≫ v = v') (h' : u' ≫ f = v' ≫ g)
-    (b : ω' ⟶ (D.obj f hf).1) (hb : t ≫ a = b) (hbl : r.IsHomLift u' b) :
+    (b : ω' ⟶ (D.obj f hf).val) (hb : t ≫ a = b) (hbl : r.IsHomLift u' b) :
     t ≫ D.transferHom hf hg u v h a ha = D.transferHom hf hg u' v' h' b hbl := by
   subst hu hv hb
   exact D.comp_transferHom hf hg u v h γ a ha t ht h' hbl
@@ -326,23 +328,23 @@ lemma left_mem {B : Over U} {f : B ⟶ A} (hf : ((Sieve.overEquiv A).symm R').ar
 
 /-- The object of `sliceDatum` over a member `f` of `R'`. -/
 abbrev objQ ⦃V : 𝒞⦄ (f : V ⟶ A.left) (hf : R' f) : (p ⋙ Over.forget U).Fiber V :=
-  ⟨(D.obj (canon A f) (canon_mem hf)).1,
-    congrArg (fun B : Over U ↦ B.left) (D.obj (canon A f) (canon_mem hf)).2⟩
+  ⟨(D.obj (canon A f) (canon_mem hf)).val,
+    congrArg (fun B : Over U ↦ B.left) (D.obj (canon A f) (canon_mem hf)).property⟩
 
 /-- The chosen pullback morphism of `p ⋙ j_U` at an object of `sliceDatum`. -/
 abbrev πq ⦃V Z : 𝒞⦄ (f : V ⟶ A.left) (hf : R' f) (ε : Z ⟶ V) :
-    (pullbackFiber (p ⋙ Over.forget U) (objQ p D f hf) ε).1 ⟶
-      (D.obj (canon A f) (canon_mem hf)).1 :=
-  IsPreFibered.pullbackMap (objQ p D f hf).2 ε
+    (pullbackFiber (p ⋙ Over.forget U) (objQ p D f hf) ε).val ⟶
+      (D.obj (canon A f) (canon_mem hf)).val :=
+  IsPreFibered.pullbackMap (objQ p D f hf).property ε
 
 lemma isHomLift_πq ⦃V Z : 𝒞⦄ (f : V ⟶ A.left) (hf : R' f) (ε : Z ⟶ V) {h : Z ⟶ U}
     (k : Over.mk h ⟶ Over.mk (f ≫ A.hom)) (hk : k.left = ε) : p.IsHomLift k (πq p D f hf ε) := by
-  refine isHomLift_of_comp_forget_of_obj_eq p k _ (D.obj (canon A f) (canon_mem hf)).2 ?_
+  refine isHomLift_of_comp_forget_of_obj_eq p k _ (D.obj (canon A f) (canon_mem hf)).property ?_
   rw [hk]
   exact Functor.isHomLift_pullbackMap_of_fiber (objQ p D f hf) ε
 
 lemma obj_pullbackFiber ⦃V Z : 𝒞⦄ (f : V ⟶ A.left) (hf : R' f) (ε : Z ⟶ V) :
-    p.obj (pullbackFiber (p ⋙ Over.forget U) (objQ p D f hf) ε).1 = Over.mk (ε ≫ f ≫ A.hom) :=
+    p.obj (pullbackFiber (p ⋙ Over.forget U) (objQ p D f hf) ε).val = Over.mk (ε ≫ f ≫ A.hom) :=
   have := isHomLift_πq p D f hf ε (hat A f ε) rfl
   IsHomLift.domain_eq p (hat A f ε) (πq p D f hf ε)
 
@@ -350,8 +352,8 @@ lemma obj_pullbackFiber ⦃V Z : 𝒞⦄ (f : V ⟶ A.left) (hf : R' f) (ε : Z 
 morphism of `p ⋙ j_U` along the gluing isomorphism of `D`. -/
 def transfer ⦃V W Z : 𝒞⦄ ⦃f : V ⟶ A.left⦄ (hf : R' f) ⦃g : W ⟶ A.left⦄ (hg : R' g)
     (ε : Z ⟶ V) (ε' : Z ⟶ W) (heq : ε ≫ f = ε' ≫ g) :
-    (pullbackFiber (p ⋙ Over.forget U) (objQ p D f hf) ε).1 ⟶
-      (D.obj (canon A g) (canon_mem hg)).1 :=
+    (pullbackFiber (p ⋙ Over.forget U) (objQ p D f hf) ε).val ⟶
+      (D.obj (canon A g) (canon_mem hg)).val :=
   D.transferHom (canon_mem hf) (canon_mem hg) (hat A f ε) (hat' A f g ε ε' heq)
     (hat_comp_canon f g ε ε' heq) (πq p D f hf ε) (isHomLift_πq p D f hf ε _ rfl)
 
@@ -381,7 +383,7 @@ lemma descHom_fac ⦃V W Z : 𝒞⦄ ⦃f : V ⟶ A.left⦄ (hf : R' f) ⦃g : W
 for `p`, over the comparison `Over.homMk (𝟙 _)`. -/
 lemma isHomLift_fiber ⦃V Z : 𝒞⦄ (f : V ⟶ A.left) (hf : R' f) (ε : Z ⟶ V) {ω : 𝒮} {Y₀ : Over U}
     (k : Y₀ ⟶ Over.mk (ε ≫ f ≫ A.hom))
-    (t : ω ⟶ (pullbackFiber (p ⋙ Over.forget U) (objQ p D f hf) ε).1)
+    (t : ω ⟶ (pullbackFiber (p ⋙ Over.forget U) (objQ p D f hf) ε).val)
     (ht : (p ⋙ Over.forget U).IsHomLift k.left t) : p.IsHomLift k t :=
   isHomLift_of_comp_forget_of_obj_eq p k t (obj_pullbackFiber p D f hf ε) ht
 
@@ -398,7 +400,7 @@ lemma descHom_comp ⦃V W X Z : 𝒞⦄ ⦃f : V ⟶ A.left⦄ (hf : R' f) ⦃g 
   unfold transfer
   rw [D.comp_transferHom_of_comp_eq (canon_mem hg) (canon_mem hh) _ _ _ γ _ _ _
     (isHomLift_fiber p D g hg ε₂ γ (Fiber.fiberInclusion.map (descHom p D hf hg ε₁ ε₂ h₁₂))
-      (descHom p D hf hg ε₁ ε₂ h₁₂).2) (hat' A f g ε₁ ε₂ h₁₂)
+      (descHom p D hf hg ε₁ ε₂ h₁₂).property) (hat' A f g ε₁ ε₂ h₁₂)
     (hat' A f h ε₁ ε₃ h₁₃) (by ext; simp [γ]) (by ext; simp [γ]) (by ext; simpa using h₂₃) _
     (descHom_fac p D hf hg ε₁ ε₂ h₁₂)
     (D.isHomLift_transferHom (canon_mem hf) (canon_mem hg) _ _ _ _ _)]
@@ -445,7 +447,8 @@ def sliceDatum : Functor.SieveDescentDatum (p ⋙ Over.forget U) R' where
     unfold transfer
     have hγ : (p ⋙ Over.forget U).IsHomLift γ
         (Fiber.fiberInclusion.map (Functor.pullbackFiberCompIso (objQ p D f hf) ε γ).inv ≫
-          IsPreFibered.pullbackMap (pullbackFiber (p ⋙ Over.forget U) (objQ p D f hf) ε).2 γ) :=
+          IsPreFibered.pullbackMap
+              (pullbackFiber (p ⋙ Over.forget U) (objQ p D f hf) ε).property γ) :=
       Functor.isHomLift_id_comp_explicit (Subtype.prop _)
         (Functor.isHomLift_pullbackMap_of_fiber _ γ)
     refine Eq.trans (Category.assoc _ _ _).symm ?_
@@ -477,9 +480,9 @@ lemma id_comp_eq_ιOver_comp_canon {B : Over U} (f : B ⟶ A) :
 /-- The comparison in `𝒮` between the object of `D` over an arrow `f : B ⟶ A` and the object of `D`
 over the canonical arrow `Over.homMk f.left`: the transfer of the identity. -/
 def compHom {B : Over U} (f : B ⟶ A) (hf : ((Sieve.overEquiv A).symm R').arrows f) :
-    (D.obj f hf).1 ⟶ (D.obj (canon A f.left) (canon_mem (left_mem hf))).1 :=
+    (D.obj f hf).val ⟶ (D.obj (canon A f.left) (canon_mem (left_mem hf))).val :=
   D.transferHom hf (canon_mem (left_mem hf)) (𝟙 B) (ιOver f) (id_comp_eq_ιOver_comp_canon f) (𝟙 _)
-    (IsHomLift.id (D.obj f hf).2)
+    (IsHomLift.id (D.obj f hf).property)
 
 omit [(p ⋙ Over.forget U).IsFibered] in
 lemma isHomLift_compHom {B : Over U} (f : B ⟶ A) (hf : ((Sieve.overEquiv A).symm R').arrows f) :
@@ -488,23 +491,25 @@ lemma isHomLift_compHom {B : Over U} (f : B ⟶ A) (hf : ((Sieve.overEquiv A).sy
 
 instance isIso_compHom {B : Over U} (f : B ⟶ A) (hf : ((Sieve.overEquiv A).symm R').arrows f) :
     IsIso (compHom p D f hf) := by
-  have : IsIso (IsPreFibered.pullbackMap (D.obj f hf).2 (𝟙 B)) :=
+  have : IsIso (IsPreFibered.pullbackMap (D.obj f hf).property (𝟙 B)) :=
     have := Functor.isStronglyCartesian_pullbackMap_of_fiber (D.obj f hf) (𝟙 B)
     IsStronglyCartesian.isIso_of_base_isIso p (𝟙 B) _
   have : IsIso (Functor.liftToPullback (D.obj f hf) (𝟙 B) (𝟙 _)
-      (IsHomLift.id (D.obj f hf).2)) := by
-    have h := Functor.liftToPullback_fac (D.obj f hf) (𝟙 B) (𝟙 _) (IsHomLift.id (D.obj f hf).2)
+      (IsHomLift.id (D.obj f hf).property)) := by
+    have h := Functor.liftToPullback_fac (D.obj f hf) (𝟙 B) (𝟙 _) (IsHomLift.id
+        (D.obj f hf).property)
     have : IsIso (Functor.liftToPullback (D.obj f hf) (𝟙 B) (𝟙 _)
-        (IsHomLift.id (D.obj f hf).2) ≫ IsPreFibered.pullbackMap (D.obj f hf).2 (𝟙 B)) := by
+        (IsHomLift.id (D.obj f hf).property) ≫
+            IsPreFibered.pullbackMap (D.obj f hf).property (𝟙 B)) := by
       rw [h]
       infer_instance
-    exact IsIso.of_isIso_comp_right _ (IsPreFibered.pullbackMap (D.obj f hf).2 (𝟙 B))
+    exact IsIso.of_isIso_comp_right _ (IsPreFibered.pullbackMap (D.obj f hf).property (𝟙 B))
   have : IsIso (ιOver f) := by
     have : IsIso ((Over.forget U).map (ιOver f)) := by
       change IsIso (𝟙 _)
       infer_instance
     exact isIso_of_reflects_iso (ιOver f) (Over.forget U)
-  have : IsIso (IsPreFibered.pullbackMap (D.obj (canon A f.left) (canon_mem (left_mem hf))).2
+  have : IsIso (IsPreFibered.pullbackMap (D.obj (canon A f.left) (canon_mem (left_mem hf))).property
       (ιOver f)) :=
     have := Functor.isStronglyCartesian_pullbackMap_of_fiber
       (D.obj (canon A f.left) (canon_mem (left_mem hf))) (ιOver f)
@@ -523,7 +528,7 @@ theorem isEffective_of_isEffective_sliceDatum {J : GrothendieckTopology 𝒞}
     (hD : (sliceDatum p D).IsEffective) : D.IsEffective := by
   obtain ⟨x', ζ', hζc, hζg⟩ := hD
   obtain ⟨ζ, hζc, hζg⟩ : ∃ ζ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ A.left) (hf : R' f),
-      (D.obj (canon A f) (canon_mem hf)).1 ⟶ x'.1,
+      (D.obj (canon A f) (canon_mem hf)).val ⟶ x'.val,
       (∀ ⦃V : 𝒞⦄ (f : V ⟶ A.left) (hf : R' f), (p ⋙ Over.forget U).IsCartesian f (ζ f hf)) ∧
       ∀ ⦃V W Z : 𝒞⦄ ⦃f : V ⟶ A.left⦄ (hf : R' f) ⦃g : W ⟶ A.left⦄ (hg : R' g) (ε : Z ⟶ V)
         (ε' : Z ⟶ W) (heq : ε ≫ f = ε' ≫ g),
@@ -531,22 +536,23 @@ theorem isEffective_of_isEffective_sliceDatum {J : GrothendieckTopology 𝒞}
           πq p D f hf ε ≫ ζ f hf :=
     ⟨ζ', hζc, hζg⟩
   have hloc : ∀ ⦃V : 𝒞⦄ (f : V ⟶ A.left), R' f →
-      f ≫ eqToHom x'.2.symm ≫ (p.obj x'.1).hom = f ≫ A.hom := by
+      f ≫ eqToHom x'.property.symm ≫ (p.obj x'.val).hom = f ≫ A.hom := by
     intro V f hf
     have hl : (p ⋙ Over.forget U).IsHomLift f (ζ f hf) := (hζc f hf).toIsHomLift
-    let g : Over.mk ((f ≫ eqToHom x'.2.symm) ≫ (p.obj x'.1).hom) ⟶ p.obj x'.1 :=
-      Over.homMk (f ≫ eqToHom x'.2.symm) rfl
-    have e1 : p.obj (D.obj (canon A f) (canon_mem hf)).1 =
-        Over.mk ((f ≫ eqToHom x'.2.symm) ≫ (p.obj x'.1).hom) :=
+    let g : Over.mk ((f ≫ eqToHom x'.property.symm) ≫ (p.obj x'.val).hom) ⟶ p.obj x'.val :=
+      Over.homMk (f ≫ eqToHom x'.property.symm) rfl
+    have e1 : p.obj (D.obj (canon A f) (canon_mem hf)).val =
+        Over.mk ((f ≫ eqToHom x'.property.symm) ≫ (p.obj x'.val).hom) :=
       obj_eq_of_isHomLift_comp_forget p g (ζ f hf) rfl
-        (inferInstance : (p ⋙ Over.forget U).IsHomLift (f ≫ eqToHom x'.2.symm) (ζ f hf))
-    have e2 := hom_eq_eqToHom_comp ((D.obj (canon A f) (canon_mem hf)).2.symm.trans e1)
+        (inferInstance : (p ⋙ Over.forget U).IsHomLift (f ≫ eqToHom x'.property.symm) (ζ f hf))
+    have e2 := hom_eq_eqToHom_comp ((D.obj (canon A f) (canon_mem hf)).property.symm.trans e1)
     simpa using e2.symm
-  have hc : eqToHom x'.2.symm ≫ (p.obj x'.1).hom = A.hom :=
+  have hc : eqToHom x'.property.symm ≫ (p.obj x'.val).hom = A.hom :=
     (hU R' hR').isSeparatedFor.ext fun Y f hf ↦ by simpa using hloc f hf
-  have hxA : p.obj x'.1 = A :=
-    over_ext x'.2 (by rw [← hc, ← Category.assoc, eqToHom_trans, eqToHom_refl, Category.id_comp])
-  refine ⟨⟨x'.1, hxA⟩, fun B f hf ↦ compHom p D f hf ≫ ζ f.left (left_mem hf), ?_, ?_⟩
+  have hxA : p.obj x'.val = A :=
+    over_ext x'.property (by rw [← hc, ← Category.assoc, eqToHom_trans, eqToHom_refl,
+        Category.id_comp])
+  refine ⟨⟨x'.val, hxA⟩, fun B f hf ↦ compHom p D f hf ≫ ζ f.left (left_mem hf), ?_, ?_⟩
   · intro B f hf
     have := hζc f.left (left_mem hf)
     have := isHomLift_compHom p D f hf
@@ -560,7 +566,7 @@ theorem isEffective_of_isEffective_sliceDatum {J : GrothendieckTopology 𝒞}
     rw [ιOver_comp_canon] at h3
     infer_instance
   · intro B C Z f hf g hg ε ε' heq
-    have hπ : p.IsHomLift ε (IsPreFibered.pullbackMap (D.obj f hf).2 ε) :=
+    have hπ : p.IsHomLift ε (IsPreFibered.pullbackMap (D.obj f hf).property ε) :=
       Functor.isHomLift_pullbackMap_of_fiber _ ε
     have h₃ : ε ≫ f = (ε' ≫ ιOver g) ≫ canon A g.left := by
       rw [Category.assoc, ιOver_comp_canon, heq]
@@ -569,41 +575,42 @@ theorem isEffective_of_isEffective_sliceDatum {J : GrothendieckTopology 𝒞}
     have h₅ : (ε ≫ ιOver f) ≫ canon A f.left = (ε' ≫ ιOver g) ≫ canon A g.left := by
       rw [← h₃, ← h₄]
     have hL : Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
-        IsPreFibered.pullbackMap (D.obj g hg).2 ε' ≫ compHom p D g hg =
+        IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫ compHom p D g hg =
         D.transferHom hf (canon_mem (left_mem hg)) ε (ε' ≫ ιOver g) h₃
-          (IsPreFibered.pullbackMap (D.obj f hf).2 ε) hπ := by
+          (IsPreFibered.pullbackMap (D.obj f hf).property ε) hπ := by
       rw [← Category.assoc, ← D.transferHom_pullbackMap hf hg ε ε' heq]
       unfold compHom
       rw [D.comp_transferHom_of_comp_eq hg (canon_mem (left_mem hg)) (𝟙 C) (ιOver g)
         (id_comp_eq_ιOver_comp_canon g) ε'
-        (𝟙 _) (IsHomLift.id (D.obj g hg).2) _ (D.isHomLift_transferHom _ _ _ _ _ _ _) ε'
+        (𝟙 _) (IsHomLift.id (D.obj g hg).property) _ (D.isHomLift_transferHom _ _ _ _ _ _ _) ε'
         (ε' ≫ ιOver g) (Category.comp_id _) rfl (by rw [Category.assoc, ιOver_comp_canon]) _
         (Category.comp_id _) (D.isHomLift_transferHom _ _ _ _ _ _ _)]
       exact D.transferHom_transferHom hf hg (canon_mem (left_mem hg)) ε ε' (ε' ≫ ιOver g) heq _ h₃
         _ hπ
-    have hR : IsPreFibered.pullbackMap (D.obj f hf).2 ε ≫ compHom p D f hf =
+    have hR : IsPreFibered.pullbackMap (D.obj f hf).property ε ≫ compHom p D f hf =
         D.transferHom hf (canon_mem (left_mem hf)) ε (ε ≫ ιOver f) h₄
-          (IsPreFibered.pullbackMap (D.obj f hf).2 ε) hπ :=
+          (IsPreFibered.pullbackMap (D.obj f hf).property ε) hπ :=
       D.comp_transferHom_of_comp_eq hf (canon_mem (left_mem hf)) (𝟙 B) (ιOver f)
         (id_comp_eq_ιOver_comp_canon f) ε
-        (𝟙 _) (IsHomLift.id (D.obj f hf).2) _ hπ ε (ε ≫ ιOver f) (Category.comp_id _) rfl h₄ _
+        (𝟙 _) (IsHomLift.id (D.obj f hf).property) _ hπ ε (ε ≫
+            ιOver f) (Category.comp_id _) rfl h₄ _
         (Category.comp_id _) hπ
     have ha₀ : p.IsHomLift (ε ≫ ιOver f)
         (D.transferHom hf (canon_mem (left_mem hf)) ε (ε ≫ ιOver f) h₄
-          (IsPreFibered.pullbackMap (D.obj f hf).2 ε) hπ) :=
+          (IsPreFibered.pullbackMap (D.obj f hf).property ε) hπ) :=
       D.isHomLift_transferHom _ _ _ _ _ _ _
     have hT : D.transferHom hf (canon_mem (left_mem hg)) ε (ε' ≫ ιOver g) h₃
-        (IsPreFibered.pullbackMap (D.obj f hf).2 ε)
+        (IsPreFibered.pullbackMap (D.obj f hf).property ε)
         hπ = D.transferHom (canon_mem (left_mem hf)) (canon_mem (left_mem hg)) (ε ≫ ιOver f)
           (ε' ≫ ιOver g) h₅
           (D.transferHom hf (canon_mem (left_mem hf)) ε (ε ≫ ιOver f) h₄
-            (IsPreFibered.pullbackMap (D.obj f hf).2 ε) hπ)
+            (IsPreFibered.pullbackMap (D.obj f hf).property ε) hπ)
           ha₀ :=
       (D.transferHom_transferHom hf (canon_mem (left_mem hf)) (canon_mem (left_mem hg)) ε
         (ε ≫ ιOver f) (ε' ≫ ιOver g) h₄ h₅ h₃ _ hπ).symm
     have hqa : (p ⋙ Over.forget U).IsHomLift ε.left
         (D.transferHom hf (canon_mem (left_mem hf)) ε (ε ≫ ιOver f) h₄
-          (IsPreFibered.pullbackMap (D.obj f hf).2 ε) hπ) := by
+          (IsPreFibered.pullbackMap (D.obj f hf).property ε) hπ) := by
       have h := Functor.isHomLift_comp_forget p (ε ≫ ιOver f) _ ha₀
       have e1 : (Over.forget U).map (ε ≫ ιOver f) = ε.left := by simp
       rwa [e1] at h
@@ -618,7 +625,7 @@ theorem isEffective_of_isEffective_sliceDatum {J : GrothendieckTopology 𝒞}
         D.transferHom (canon_mem (left_mem hf)) (canon_mem (left_mem hg)) (ε ≫ ιOver f)
           (ε' ≫ ιOver g) h₅
           (D.transferHom hf (canon_mem (left_mem hf)) ε (ε ≫ ιOver f) h₄
-            (IsPreFibered.pullbackMap (D.obj f hf).2 ε) hπ)
+            (IsPreFibered.pullbackMap (D.obj f hf).property ε) hπ)
           ha₀ := D.comp_transferHom_of_comp_eq (canon_mem (left_mem hf)) (canon_mem (left_mem hg))
       (hat A f.left ε.left)
       (hat' A f.left g.left ε.left ε'.left heq') (hat_comp_canon _ _ _ _ heq') κ
@@ -627,9 +634,10 @@ theorem isEffective_of_isEffective_sliceDatum {J : GrothendieckTopology 𝒞}
       (ε' ≫ ιOver g) (by ext; simp [κ]) (by ext; simp [κ]) h₅ _ hcfac ha₀
     have hζ := hζg (left_mem hf) (left_mem hg) ε.left ε'.left heq'
     calc Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
-          IsPreFibered.pullbackMap (D.obj g hg).2 ε' ≫ compHom p D g hg ≫ ζ g.left (left_mem hg)
+          IsPreFibered.pullbackMap (D.obj g
+              hg).property ε' ≫ compHom p D g hg ≫ ζ g.left (left_mem hg)
         = (Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
-          IsPreFibered.pullbackMap (D.obj g hg).2 ε' ≫ compHom p D g hg) ≫
+          IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫ compHom p D g hg) ≫
           ζ g.left (left_mem hg) := by
           simp only [Category.assoc]
       _ = Functor.liftToPullback (objQ p D f.left (left_mem hf)) ε.left _ hqa ≫
@@ -640,7 +648,7 @@ theorem isEffective_of_isEffective_sliceDatum {J : GrothendieckTopology 𝒞}
       _ = (Functor.liftToPullback (objQ p D f.left (left_mem hf)) ε.left _ hqa ≫
           πq p D f.left (left_mem hf) ε.left) ≫ ζ f.left (left_mem hf) := by
           rw [hζ, Category.assoc]
-      _ = IsPreFibered.pullbackMap (D.obj f hf).2 ε ≫ compHom p D f hf ≫
+      _ = IsPreFibered.pullbackMap (D.obj f hf).property ε ≫ compHom p D f hf ≫
           ζ f.left (left_mem hf) := by
           rw [hcfac, ← hR, Category.assoc]
 

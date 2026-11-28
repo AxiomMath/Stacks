@@ -114,7 +114,7 @@ theorem injective_idealBaseChange_and_range [Module.Flat R A] (j : M →ₗ[R] P
     induction z using TensorProduct.inductionOn with
     | add z w hz hw => rw [map_add]; exact (denominatorIdeal j' x').add_mem hz hw
     | tmul a r =>
-      obtain ⟨m, hm⟩ := r.2
+      obtain ⟨m, hm⟩ := r.property
       refine ⟨cM (a ⊗ₜ[R] m), ?_⟩
       rw [idealBaseChange_tmul, hsq, LinearMap.lTensor_tmul,
         show j m = (r : R) • x from hm, ← TensorProduct.smul_tmul, hx,

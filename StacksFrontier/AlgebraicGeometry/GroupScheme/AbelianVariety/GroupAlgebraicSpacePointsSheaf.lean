@@ -93,8 +93,8 @@ isomorphism `φ : H ≅ H'`, a section of `H'` acts on a torsor under `H` as the
 is identified with. -/
 def AbelianTorsor.transportIso {H H' : Sheaf J AddCommGrpCat.{t}} (φ : H ≅ H')
     (F : AbelianTorsor H) : AbelianTorsor H' :=
-  ⟨F.1.transport (sectionEquivOfIso φ).symm,
-    PseudoTorsor.transport_isTorsor _ _ F.2⟩
+  ⟨F.val.transport (sectionEquivOfIso φ).symm,
+    PseudoTorsor.transport_isTorsor _ _ F.property⟩
 
 variable [HasSheafify J AddCommGrpCat.{t}] [HasExt.{w} (Sheaf J AddCommGrpCat.{t})]
 
@@ -106,8 +106,8 @@ theorem hMap_torsorIsoClassesEquivH1_transportIso {H H' : Sheaf J AddCommGrpCat.
     Sheaf.H.map φ.hom 1 (torsorIsoClassesEquivH1 H (Quotient.mk (torsorSetoid H) F)) =
       torsorIsoClassesEquivH1 H' (Quotient.mk (torsorSetoid H') (F.transportIso φ)) :=
   torsorIsoClassesEquivH1_naturality φ.hom F (F.transportIso φ) (𝟙 _) fun U h s => by
-    change F.1.act U (Multiplicative.ofAdd h) s =
-      F.1.act U (Multiplicative.ofAdd (φ.inv.hom.app U (φ.hom.hom.app U h))) s
+    change F.val.act U (Multiplicative.ofAdd h) s =
+      F.val.act U (Multiplicative.ofAdd (φ.inv.hom.app U (φ.hom.hom.app U h))) s
     rw [show φ.inv.hom.app U (φ.hom.hom.app U h) = h from
       congrArg (fun m : H ⟶ H => m.hom.app U h) φ.hom_inv_id]
 

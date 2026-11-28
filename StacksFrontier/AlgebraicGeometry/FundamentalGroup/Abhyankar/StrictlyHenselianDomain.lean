@@ -241,7 +241,7 @@ theorem exists_ringEquiv_of_isDomain
   let K := FractionRing A
   have hAK : Function.Injective (algebraMap A K) := IsFractionRing.injective A K
   have hOK : ∀ s : (Ideal.span {φ}).primeCompl, IsUnit (algebraMap A K s) := fun s ↦
-    isUnit_iff_ne_zero.mpr ((map_ne_zero_iff _ hAK).mpr fun h ↦ s.2 (h ▸ Ideal.zero_mem _))
+    isUnit_iff_ne_zero.mpr ((map_ne_zero_iff _ hAK).mpr fun h ↦ s.property (h ▸ Ideal.zero_mem _))
   let : Algebra O K := (IsLocalization.lift hOK).toAlgebra
   have : IsScalarTower A O K := IsScalarTower.of_algebraMap_eq fun a ↦
     (IsLocalization.lift_eq hOK a).symm
@@ -298,8 +298,8 @@ theorem exists_ringEquiv_of_isDomain
   have hξU : ξ ∉ Set.range
       (Scheme.Opens.ι (X := Spec (.of A)) (PrimeSpectrum.basicOpen φ)).base := by
     rintro ⟨y, hy⟩
-    have hy' : y.1 = ξ := hy
-    have h2 := y.2
+    have hy' : y.val = ξ := hy
+    have h2 := y.property
     rw [hy'] at h2
     exact h2 (Ideal.mem_span_singleton_self φ)
   have htame' := htame Z (by rwa [hZ])

@@ -69,8 +69,8 @@ theorem exists_finite_affine_family_of_mem_topology {A : BigFppfOver B S hS}
   obtain ⟨s, hs⟩ := isCompact_univ.elim_finite_subcover
     (fun x => Set.range ((BigFppfOver.toScheme B S hS).map (v x)).base) hopen
     (fun x _ => Set.mem_iUnion.2 ⟨x, hVmem x⟩)
-  refine ⟨{x // x ∈ s}, inferInstance, fun i => V i.1, fun i => v i.1, fun i => hVaff i.1,
-    fun i => hVR i.1, fun x => ?_⟩
+  refine ⟨{x // x ∈ s}, inferInstance, fun i => V i.val, fun i => v i.val, fun i => hVaff i.val,
+    fun i => hVR i.val, fun x => ?_⟩
   obtain ⟨i, hi, hx⟩ := Set.mem_iUnion₂.mp (hs (Set.mem_univ x))
   exact ⟨⟨i, hi⟩, hx⟩
 

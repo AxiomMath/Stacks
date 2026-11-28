@@ -314,14 +314,14 @@ private noncomputable def baseChangeTowerTo
   let F₂ := FiniteOpenFactorization.baseChange F A₂
   let e := dualizingModule.baseChangeTowerEquiv F A₁ A₂
   refine tensorEquivAlong (Algebra.TensorProduct.cancelBaseChange A A₁ A₂ A₂ B).toRingEquiv
-    h e.1 ?_
+    h e.val ?_
   intro b m
   induction m using dualizingModule.induction_on with
   | tmul φ c =>
-    change e.1 (b • dualizingModule.tmul F₁₂ φ c) =
+    change e.val (b • dualizingModule.tmul F₁₂ φ c) =
       (Algebra.TensorProduct.cancelBaseChange A A₁ A₂ A₂ B b) •
-        e.1 (dualizingModule.tmul F₁₂ φ c)
-    rw [dualizingModule.smul_tmul, e.2, e.2, dualizingModule.smul_tmul, map_mul]
+        e.val (dualizingModule.tmul F₁₂ φ c)
+    rw [dualizingModule.smul_tmul, e.property, e.property, dualizingModule.smul_tmul, map_mul]
   | add x y hx hy => simp only [smul_add, map_add, hx, hy]
 
 private theorem baseChangeTo_tower_bijective_iff
@@ -352,7 +352,7 @@ private theorem baseChangeTo_tower_bijective_iff
     | add x y hx hy => simp only [map_add, hx, hy]
     | tmul t m =>
       change t ⊗ₜ[A₂ ⊗[A] B]
-        (dualizingModule.baseChangeTowerEquiv F A₁ A₂).1
+        (dualizingModule.baseChangeTowerEquiv F A₁ A₂).val
           (dualizingModule.baseChange
             (FiniteOpenFactorization.baseChange F A₁) A₂
               (dualizingModule.baseChange F A₁ m)) = _

@@ -167,7 +167,7 @@ theorem higherDirectImageIsCoherent_of_overAffineBase
   refine isCoherent_higherDirectImage_of_cover f F i
     (fun U : S.affineOpens => (U : S.Opens)) (iSup_affineOpens_eq_top S) fun U => ?_
   have hp : IsProper (f ∣_ (U : S.Opens)) := inferInstance
-  exact haff _ _ _ U.2 inferInstance hp _
+  exact haff _ _ _ U.property inferInstance hp _
     (@Modules.isCoherent_restrict _ F hF (f ⁻¹ᵁ (U : S.Opens))) i
 
 /-- **[Stacks, Tag 02O5]'s first assertion is equivalent to its affine-base case.** The forward

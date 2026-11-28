@@ -165,7 +165,7 @@ variable (H : IsPullback r q fX fY)
   (σ : Z ⟶ X) (τ : Z ⟶ Y) (hσ : σ ≫ fX = 𝟙 _) (hτ : τ ≫ fY = 𝟙 _)
   (j₁ : Y ⟶ P) (hj₁r : j₁ ≫ r = fY ≫ σ) (hj₁q : j₁ ≫ q = 𝟙 Y)
   (j₂ : X ⟶ P) (hj₂r : j₂ ≫ r = 𝟙 X) (hj₂q : j₂ ≫ q = fX ≫ τ)
-  (L : P.Modules) [Stacks.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.2 L]
+  (L : P.Modules) [Stacks.SheafOfModules.IsInvertible P.presheaf P.ringCatSheaf.property L]
   (e₁ : Nonempty ((Scheme.Modules.pullback j₁).obj L ≅ Scheme.unitModule Y))
   (e₂ : Nonempty ((Scheme.Modules.pullback j₂).obj L ≅ Scheme.unitModule X))
 
@@ -304,8 +304,8 @@ theorem exists_isAffineOpen_trivial (z : Z)
   have hk : k ≫ gA = W.ι := IsOpenImmersion.lift_fac _ _ _
   have hall : k.base ⁻¹' Stacks.Ample.nonvanishingLocus LA s = Set.univ := by
     refine Set.eq_univ_of_forall fun y => hs _ ?_
-    obtain ⟨w, hwD, hw⟩ := y.2
-    have h1 : (pullback.snd (r ≫ fX) ι ≫ ι).base (k.base y) = (r ≫ fX).base y.1 := by
+    obtain ⟨w, hwD, hw⟩ := y.property
+    have h1 : (pullback.snd (r ≫ fX) ι ≫ ι).base (k.base y) = (r ≫ fX).base y.val := by
       rw [← pullback.condition, ← Scheme.Hom.comp_apply, ← Category.assoc, hk]
       rfl
     have hinj : w = (pullback.snd (r ≫ fX) ι).base (k.base y) :=
@@ -416,7 +416,7 @@ theorem forall_exists_isAffineOpen_trivial [ConnectedSpace Z] (z₀ : Z)
     exact ⟨U, hwU, hU⟩
   obtain ⟨U₀, hzU₀, -, hU₀⟩ := key z₀ hz₀
   have hW : W = Set.univ :=
-    (isClopen_iff.1 ⟨hclosed, hopen⟩).resolve_left (Set.nonempty_iff_ne_empty.1 ⟨z₀, U₀, hzU₀, hU₀⟩)
+    (isClopen_iff.1 ⟨hclosed, hopen⟩).resolve_left (Set.ne_empty_iff_nonempty.2 ⟨z₀, U₀, hzU₀, hU₀⟩)
   obtain ⟨U, hzU, hU⟩ : z ∈ W := hW ▸ Set.mem_univ z
   exact key z
     (nonempty_iso_unit_fibre_of_mem_closure H L z (subset_closure ⟨U, hzU, hU⟩))

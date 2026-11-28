@@ -239,12 +239,12 @@ lemma extendScalarsBilinearEquiv_naturality (F G : SheafOfModules.{w} (commRingS
           ((SheafOfModules.restrictScalars (commRingSheafMap J θ h₁ h₂)).obj N) //
       IsBilinearPairing (commRingSheaf J A₁ h₁) q }) :
     extendScalarsBilinearEquiv θ h₁ h₂ F G N'
-        ⟨q.1 ≫ (moduleSheafFunctor (commRingSheaf J A₁ h₁)).map
+        ⟨q.val ≫ (moduleSheafFunctor (commRingSheaf J A₁ h₁)).map
             ((SheafOfModules.restrictScalars (commRingSheafMap J θ h₁ h₂)).map k),
-          q.2.comp _⟩ =
-      ⟨(extendScalarsBilinearEquiv θ h₁ h₂ F G N q).1 ≫
+          q.property.comp _⟩ =
+      ⟨(extendScalarsBilinearEquiv θ h₁ h₂ F G N q).val ≫
           (moduleSheafFunctor (commRingSheaf J A₂ h₂)).map k,
-        (extendScalarsBilinearEquiv θ h₁ h₂ F G N q).2.comp k⟩ :=
+        (extendScalarsBilinearEquiv θ h₁ h₂ F G N q).property.comp k⟩ :=
   (congrArg (fun t ↦ (bilinearEquivTensorSheafHom (A := A₂) (hA := h₂)
         (F := (extendScalars J θ h₁ h₂).obj F) (G := (extendScalars J θ h₁ h₂).obj G)
         (N := N')).symm

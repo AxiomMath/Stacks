@@ -337,7 +337,7 @@ theorem cycleAssociatedToClosedSubscheme_eq_intersectionProductCycle_of_isCohenM
             ringKrullDim (Y.presheaf.stalk z ⧸ IdealSheafData.stalk W z) ∧
         (IdealSheafData.stalk V z ⊔ IdealSheafData.stalk W z).radical =
           IsLocalRing.maximalIdeal (Y.presheaf.stalk z)) :
-    (Stacks.Chow.cycleAssociatedToClosedSubscheme C f (V ⊔ W).subschemeι k).1 =
+    (Stacks.Chow.cycleAssociatedToClosedSubscheme C f (V ⊔ W).subschemeι k).val =
       intersectionProductCycle C f hY (subschemeStructureSheaf V) (subschemeStructureSheaf W)
         (isCoherent_subschemeStructureSheaf V) (isCoherent_subschemeStructureSheaf W) k hFk := by
   rw [Stacks.Chow.cycleAssociatedToClosedSubscheme_eq_cycleAssociatedToCoherentSheaf C f
@@ -371,7 +371,7 @@ theorem cycleAssociatedToClosedSubscheme_eq_intersectionProductCycle_of_tor_subs
             (Y.presheaf.stalk z ⧸ IdealSheafData.stalk V z))).obj
           (ModuleCat.of (Y.presheaf.stalk z)
             (Y.presheaf.stalk z ⧸ IdealSheafData.stalk W z)))) :
-    (Stacks.Chow.cycleAssociatedToClosedSubscheme C f (V ⊔ W).subschemeι k).1 =
+    (Stacks.Chow.cycleAssociatedToClosedSubscheme C f (V ⊔ W).subschemeι k).val =
       intersectionProductCycle C f hY (subschemeStructureSheaf V) (subschemeStructureSheaf W)
         (isCoherent_subschemeStructureSheaf V) (isCoherent_subschemeStructureSheaf W) k hFk := by
   rw [Stacks.Chow.cycleAssociatedToClosedSubscheme_eq_cycleAssociatedToCoherentSheaf C f
@@ -498,7 +498,7 @@ theorem cohenMacaulayIntersectionFormula
               (Y.presheaf.stalk z ⧸ IdealSheafData.stalk W z) =
             ((Module.length (Y.presheaf.stalk z)
               (Y.presheaf.stalk z ⧸ IdealSheafData.stalk (V ⊔ W) z)).toNat : ℚ)) ∧
-      (Stacks.Chow.cycleAssociatedToClosedSubscheme C f (V ⊔ W).subschemeι k).1 =
+      (Stacks.Chow.cycleAssociatedToClosedSubscheme C f (V ⊔ W).subschemeι k).val =
         intersectionProductCycle C f hY (subschemeStructureSheaf V) (subschemeStructureSheaf W)
           (isCoherent_subschemeStructureSheaf V) (isCoherent_subschemeStructureSheaf W) k hFk := by
   refine ⟨fun z hz hzV hzW => ?_,

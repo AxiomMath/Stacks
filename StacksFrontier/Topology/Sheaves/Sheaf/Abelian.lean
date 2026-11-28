@@ -1,6 +1,8 @@
 module
 
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.Algebra.Category.Grp.Limits
+public import Mathlib.Algebra.Homology.ShortComplex.Ab
 public import Mathlib.Topology.Sheaves.Abelian
 public import Mathlib.Topology.Sheaves.Forget
 public import StacksCore.Tactic.StacksAttribute
@@ -17,7 +19,9 @@ functor rather than on the underlying presheaf of sets. That the two agree — w
 makes the Stacks definition a definition of the same notion — is Mathlib's
 `TopCat.Presheaf.isSheaf_iff_isSheaf_comp`, at the forgetful functor from abelian groups to
 types, which preserves limits and reflects isomorphisms. The category `Ab(X)` is
-`TopCat.Sheaf AddCommGrpCat X` with `TopCat.instCategorySheaf`; Mathlib has neither a
+`TopCat.Sheaf AddCommGrpCat X`, an abbreviation for the category of sheaves on the site of opens
+of `X`, i.e. the full subcategory of presheaves satisfying the sheaf condition, with category
+structure `CategoryTheory.ObjectProperty.FullSubcategory.category`; Mathlib has neither a
 dedicated name nor the notation `Ab(X)`, so those two declarations are registered for the
 tag directly.
 -/
@@ -55,13 +59,13 @@ add_to_ega "0 3.1.4" TopCat.Sheaf
 
 /- The category structure on `Ab(X)`, i.e. the second half of Stacks 0070 (2): morphisms of
 abelian sheaves are morphisms of the underlying abelian presheaves. -/
-add_to_stacks 0070 "The category structure on `Ab(X) = TopCat.Sheaf AddCommGrpCat X`,
-  derived from the category of sheaves on the site of opens of `X`."
-  TopCat.instCategorySheaf
-add_to_sga "3 IV 4.3.1" "special case" TopCat.instCategorySheaf
-add_to_sga "4 II 6.1" "special case" TopCat.instCategorySheaf
-add_to_sga "4 IV 0.1" "special case" TopCat.instCategorySheaf
-add_to_sga "4 IV 2.1" "partial" TopCat.instCategorySheaf
+add_to_stacks 0070 "The category structure on `Ab(X) = TopCat.Sheaf AddCommGrpCat X`, that of
+  the category of sheaves on the site of opens of `X`: the full subcategory of abelian presheaves
+  satisfying the sheaf condition." CategoryTheory.ObjectProperty.FullSubcategory.category
+add_to_sga "3 IV 4.3.1" "special case" CategoryTheory.ObjectProperty.FullSubcategory.category
+add_to_sga "4 II 6.1" "special case" CategoryTheory.ObjectProperty.FullSubcategory.category
+add_to_sga "4 IV 0.1" "special case" CategoryTheory.ObjectProperty.FullSubcategory.category
+add_to_sga "4 IV 2.1" "partial" CategoryTheory.ObjectProperty.FullSubcategory.category
 
 namespace TopCat.Sheaf
 

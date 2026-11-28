@@ -131,8 +131,8 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 /-- Local sections `x ⊗ y` in equal summands of equal elements are equal. -/
 theorem tmul_congr (P : GradedModule.{t, max u v z, max u v z} A)
     (L : LeftGradedModule.{t, max u v z, max u v z} A) {n : ℤ} {p p' : TensorIndex n}
-    (hp : p = p') (X : Cᵒᵖ) {x : (P.piece p.1.1).val.obj X} {x' : (P.piece p'.1.1).val.obj X}
-    {y : (L.piece p.1.2).val.obj X} {y' : (L.piece p'.1.2).val.obj X} (hx : HEq x x')
+    (hp : p = p') (X : Cᵒᵖ) {x : (P.piece p.val.1).val.obj X} {x' : (P.piece p'.val.1).val.obj X}
+    {y : (L.piece p.val.2).val.obj X} {y' : (L.piece p'.val.2).val.obj X} (hx : HEq x x')
     (hy : HEq y y') : tmul P L n p X x y = tmul P L n p' X x' y' := by
   subst hp
   cases hx
@@ -142,10 +142,10 @@ theorem tmul_congr (P : GradedModule.{t, max u v z, max u v z} A)
 /-- Transport of the total degree of a local section `x ⊗ y`. -/
 theorem castHom_tmul (P : GradedModule.{t, max u v z, max u v z} A)
     (L : LeftGradedModule.{t, max u v z, max u v z} A) {n n' : ℤ} (h : n = n')
-    (p : TensorIndex n) (X : Cᵒᵖ) (x : (P.piece p.1.1).val.obj X)
-    (y : (L.piece p.1.2).val.obj X) :
+    (p : TensorIndex n) (X : Cᵒᵖ) (x : (P.piece p.val.1).val.obj X)
+    (y : (L.piece p.val.2).val.obj X) :
     castHom (fun k => gradedTensor P L k) h X (tmul P L n p X x y) =
-      tmul P L n' ⟨p.1, h ▸ p.2⟩ X x y := by
+      tmul P L n' ⟨p.val, h ▸ p.property⟩ X x y := by
   subst h
   rfl
 
@@ -155,16 +155,16 @@ variable {M M' M'' : GradedModule.{t, max u v z, max u v z} A}
 /-- The balanced family `(x, y) ↦ (h x) ⊗ y` attached to a homomorphism `h : M ⟶ M'`. -/
 def mapBalancedRight (h : M ⟶ M') : BalancedRight M N (gradedTensorRight M' N) where
   app n :=
-    { app := fun p => ((tmulBalanced M' N.toLeftGradedModule n).app p).compLeft (h.app p.1.1).val
+    { app := fun p => ((tmulBalanced M' N.toLeftGradedModule n).app p).compLeft (h.app p.val.1).val
       balanced := fun i X x a y => by
         change tmul M' N.toLeftGradedModule n (leftIndex i) X
-            ((h.app (i.1.1 + i.1.2.1)).val.app X (M.smul i.1.1 i.1.2.1 X x a)) y =
-          tmul M' N.toLeftGradedModule n (rightIndex i) X ((h.app i.1.1).val.app X x)
-            (N.toLeftGradedModule.smul i.1.2.1 i.1.2.2 X a y)
+            ((h.app (i.val.1 + i.val.2.1)).val.app X (M.smul i.val.1 i.val.2.1 X x a)) y =
+          tmul M' N.toLeftGradedModule n (rightIndex i) X ((h.app i.val.1).val.app X x)
+            (N.toLeftGradedModule.smul i.val.2.1 i.val.2.2 X a y)
         rw [h.map_smul]
         exact (tmulBalanced M' N.toLeftGradedModule n).balanced i X _ a y }
   map_smul n i p U x y b :=
-    (gradedTensorRight_smul_tmul M' N n i p U ((h.app p.1.1).val.app U x) y b).symm
+    (gradedTensorRight_smul_tmul M' N n i p U ((h.app p.val.1).val.app U x) y b).symm
 
 /-- **The homomorphism `M ⊗_A N ⟶ M' ⊗_A N` of right graded `B`-modules** induced by a
 homomorphism `h : M ⟶ M'` of right graded `A`-modules. -/
@@ -173,10 +173,10 @@ def gradedTensorRightHom (h : M ⟶ M') : gradedTensorRight M N ⟶ gradedTensor
 
 /-- `gradedTensorRightHom N h` sends `x ⊗ y` to `(h x) ⊗ y`. -/
 theorem gradedTensorRightHom_tmul (h : M ⟶ M') (n : ℤ) (p : TensorIndex n) (X : Cᵒᵖ)
-    (x : (M.piece p.1.1).val.obj X) (y : (N.toLeftGradedModule.piece p.1.2).val.obj X) :
+    (x : (M.piece p.val.1).val.obj X) (y : (N.toLeftGradedModule.piece p.val.2).val.obj X) :
     PresheafOfModules.Hom.app ((gradedTensorRightHom N h).app n).val X
         (tmul M N.toLeftGradedModule n p X x y) =
-      tmul M' N.toLeftGradedModule n p X ((h.app p.1.1).val.app X x) y :=
+      tmul M' N.toLeftGradedModule n p X ((h.app p.val.1).val.app X x) y :=
   (mapBalancedRight N h).descRight_tmul n p X x y
 
 /-- **The functor `- ⊗_A N : Mod(A) ⥤ Mod(B)`** of right graded modules, for a graded
@@ -206,33 +206,34 @@ def homOfDegreeBalancedRight {d : ℤ} (g : GradedHomOfDegree M M' d) :
     BalancedRight M N ((gradedTensorRight M' N).shift d) where
   app n :=
     { app := fun p => ((tmulBalanced M' N.toLeftGradedModule (n + d)).app
-          ⟨(p.1.1 + d, p.1.2), by have := p.2; omega⟩).compLeft
-        (g.app p.1.1 (p.1.1 + d) rfl).val
+          ⟨(p.val.1 + d, p.val.2), by have := p.property; omega⟩).compLeft
+        (g.app p.val.1 (p.val.1 + d) rfl).val
       balanced := fun i X x a y => by
-        change tmul M' N.toLeftGradedModule (n + d) ⟨(i.1.1 + i.1.2.1 + d, i.1.2.2), _⟩ X
-            ((g.app (i.1.1 + i.1.2.1) (i.1.1 + i.1.2.1 + d) rfl).val.app X
-              (M.smul i.1.1 i.1.2.1 X x a)) y =
-          tmul M' N.toLeftGradedModule (n + d) ⟨(i.1.1 + d, i.1.2.1 + i.1.2.2), _⟩ X
-            ((g.app i.1.1 (i.1.1 + d) rfl).val.app X x)
-            (N.toLeftGradedModule.smul i.1.2.1 i.1.2.2 X a y)
+        change tmul M' N.toLeftGradedModule (n + d) ⟨(i.val.1 + i.val.2.1 + d, i.val.2.2), _⟩ X
+            ((g.app (i.val.1 + i.val.2.1) (i.val.1 + i.val.2.1 + d) rfl).val.app X
+              (M.smul i.val.1 i.val.2.1 X x a)) y =
+          tmul M' N.toLeftGradedModule (n + d) ⟨(i.val.1 + d, i.val.2.1 + i.val.2.2), _⟩ X
+            ((g.app i.val.1 (i.val.1 + d) rfl).val.app X x)
+            (N.toLeftGradedModule.smul i.val.2.1 i.val.2.2 X a y)
         have hb := (tmulBalanced M' N.toLeftGradedModule (n + d)).balanced
-          ⟨(i.1.1 + d, i.1.2.1, i.1.2.2), by have := i.2; dsimp only at this ⊢; omega⟩ X
-          ((g.app i.1.1 (i.1.1 + d) rfl).val.app X x) a y
+          ⟨(i.val.1 + d, i.val.2.1, i.val.2.2),
+              by have := i.property; dsimp only at this ⊢; omega⟩ X
+          ((g.app i.val.1 (i.val.1 + d) rfl).val.app X x) a y
         refine Eq.trans ?_ hb
         refine tmul_congr M' N.toLeftGradedModule (Subtype.ext (by
-          change (i.1.1 + i.1.2.1 + d, i.1.2.2) = (i.1.1 + d + i.1.2.1, i.1.2.2)
+          change (i.val.1 + i.val.2.1 + d, i.val.2.2) = (i.val.1 + d + i.val.2.1, i.val.2.2)
           exact Prod.ext (by dsimp only; omega) rfl)) X ?_ HEq.rfl
-        refine (g.app_heq rfl (show i.1.1 + i.1.2.1 + d = i.1.1 + d + i.1.2.1 by
+        refine (g.app_heq rfl (show i.val.1 + i.val.2.1 + d = i.val.1 + d + i.val.2.1 by
           omega) rfl X HEq.rfl).trans ?_
-        exact heq_of_eq (g.map_mul i.1.1 (i.1.1 + d) rfl i.1.2.1 X x a) }
+        exact heq_of_eq (g.map_mul i.val.1 (i.val.1 + d) rfl i.val.2.1 X x a) }
   map_smul n i p U x y b := by
-    change tmul M' N.toLeftGradedModule (n + i + d) ⟨(p.1.1 + d, p.1.2 + i), _⟩ U
-        ((g.app p.1.1 (p.1.1 + d) rfl).val.app U x)
-        ((rightMulL N p.1.2 i).app U y b) =
+    change tmul M' N.toLeftGradedModule (n + i + d) ⟨(p.val.1 + d, p.val.2 + i), _⟩ U
+        ((g.app p.val.1 (p.val.1 + d) rfl).val.app U x)
+        ((rightMulL N p.val.2 i).app U y b) =
       castHom (gradedTensorRight M' N).piece (by omega : n + d + i = n + i + d) U
         ((gradedTensorRight M' N).smul (n + d) i U
-          (tmul M' N.toLeftGradedModule (n + d) ⟨(p.1.1 + d, p.1.2), _⟩ U
-            ((g.app p.1.1 (p.1.1 + d) rfl).val.app U x) y) b)
+          (tmul M' N.toLeftGradedModule (n + d) ⟨(p.val.1 + d, p.val.2), _⟩ U
+            ((g.app p.val.1 (p.val.1 + d) rfl).val.app U x) y) b)
     rw [gradedTensorRight_smul_tmul]
     refine Eq.trans ?_ (castHom_tmul M' N.toLeftGradedModule _ _ U _ _).symm
     exact tmul_congr M' N.toLeftGradedModule (Subtype.ext rfl) U HEq.rfl HEq.rfl
@@ -254,7 +255,7 @@ namespace Stacks.Sheaves.GradedModuleToposPullback
 open AlgebraicGeometry Stacks.Sheaves.RingedToposModules Stacks.Sheaves.GradedAlgebraInverseImage
 open Stacks.Sheaves.GradedModuleInverseImage SheafOfModules.RelativeTensor
 
-variable {X : RingedTopos.{v, u, max u v z}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, max u v z}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{max u v z} RingCat.{max u v z})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{max u v z})] [Y.J.HasSheafCompose (forget RingCat.{w'})]

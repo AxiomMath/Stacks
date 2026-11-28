@@ -145,8 +145,7 @@ twisted square is the statement of no tag, and this is a coherence internal to i
 
 @[expose] public noncomputable section
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf TopCat.Presheaf.IsSheaf PresheafOfModules.tensorObj
+attribute [local implicit_reducible] PresheafOfModules.tensorObj
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace

@@ -185,8 +185,6 @@ namespace AlgebraicGeometry.Stack
 attribute [local instance] hasSheafify_associatedTopology_of_category_succ
   wEqualsLocallyBijective_associatedTopology_of_category_succ
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 variable (B : BigFppfSite.{u}) (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
   (S : Scheme.{u}) (hS : B.Contains S)
 

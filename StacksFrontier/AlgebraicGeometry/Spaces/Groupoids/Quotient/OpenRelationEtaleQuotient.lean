@@ -648,7 +648,7 @@ U → U/R"]
 theorem quotientStackProjection_comp_quotientStackToQuotientSheaf :
     BasedFunctor.comp (quotientStackProjection G)
         (quotientStackToQuotientSheaf G hflat hlfp hopen) =
-      (associatedMap C S hS (Space.toQuotientSheaf (Space.groupoidPreRelation G))).1.hom :=
+      (associatedMap C S hS (Space.toQuotientSheaf (Space.groupoidPreRelation G))).val.hom :=
   quotientStackProjection_comp_quotientStackOfInvariant G
     (quotientSheafProjection G hflat hlfp hopen)
     (target_comp_quotientSheafProjection G hflat hlfp hopen)
@@ -677,7 +677,7 @@ that restriction. -/
 @[stacks 0DU1 "the comparison is compatible with the structural morphisms to the base"]
 theorem quotientStackToQuotientSheaf_comp_toBase :
     BasedFunctor.comp (quotientStackToQuotientSheaf G hflat hlfp hopen)
-        (associatedMap C S hS (quotientSheafToBaseSpace G hflat hlfp hopen).hom).1.hom =
+        (associatedMap C S hS (quotientSheafToBaseSpace G hflat hlfp hopen).hom).val.hom =
       quotientStackToBase G := by
   refine (quotientStackHomEquivInvariant G Y).injective (Subtype.ext ?_)
   change restrictedMorphism G _ = restrictedMorphism G _
@@ -692,7 +692,7 @@ theorem quotientStackToQuotientSheaf_unique
     (f : quotientStack G ⥤ᵇ
       (fibredCategory C S hS (quotientSheafSpace G hflat hlfp hopen).obj).val)
     (hf : BasedFunctor.comp (quotientStackProjection G) f =
-      (associatedMap C S hS (Space.toQuotientSheaf (Space.groupoidPreRelation G))).1.hom) :
+      (associatedMap C S hS (Space.toQuotientSheaf (Space.groupoidPreRelation G))).val.hom) :
     f = quotientStackToQuotientSheaf G hflat hlfp hopen := by
   refine (quotientStackHomEquivInvariant G (quotientSheafSpace G hflat hlfp hopen)).injective
     (Subtype.ext ?_)

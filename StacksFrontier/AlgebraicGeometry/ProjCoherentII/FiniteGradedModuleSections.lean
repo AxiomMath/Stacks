@@ -56,8 +56,7 @@ namespace Stacks.AlgebraicGeometry.ProjCoherentII
 
 universe u
 
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
   Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 variable {S M : Type u} {σ τ : Type u}
@@ -113,8 +112,8 @@ public theorem exists_forall_lt_eq_zero_of_moduleFinite [Module.Finite S M] :
         refine AddSubmonoid.sum_mem _ fun i _ => ?_
         rw [Finset.smul_sum]
         refine AddSubmonoid.sum_mem _ fun j hj => hhom ?_
-          (SetLike.GradedSMul.smul_mem (A := 𝒮) (B := 𝒨) (DirectSum.decompose 𝒮 c i).2
-            (DirectSum.decompose 𝒨 m j).2)
+          (SetLike.GradedSMul.smul_mem (A := 𝒮) (B := 𝒨) (DirectSum.decompose 𝒮 c i).property
+            (DirectSum.decompose 𝒨 m j).property)
         have := hsupp m hm j hj
         change k₀ ≤ (i : ℤ) + j
         omega }

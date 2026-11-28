@@ -194,9 +194,8 @@ instance isIso_exceptionalDerivedHom
   infer_instance
 
 -- The statements mix the `Modules` and `ModuleSheaves` spellings of the categories of modules,
--- which agree only at default transparency; these make them agree for unification.
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose SheafedSpace.sheaf
-  AlgebraicGeometry.RingedSpace.inverseImage in
+-- which agree only at default transparency; this makes them agree for unification.
+attribute [local implicit_reducible] AlgebraicGeometry.RingedSpace.inverseImage in
 /-- **The blowup triangle, from the three clauses of [Stacks, Tag 0FUU]**: if the canonical maps
 `Ω^•_{X/S} ⟶ b_*Ω^•_{X'/S}` and `Ω^•_{Z/S} ⟶ p_*Ω^•_{E/S}` are isomorphisms of complexes and
 `Rb_*` of `Ω^•_{X'/S} ⟶ j_*Ω^•_{E/S}` is invertible on cohomology sheaves in positive degrees,
@@ -300,8 +299,7 @@ def blowupShortComplex :
   (CommSq.mk (C := CochainComplex (ModuleSheaves (inverseImageBase f)) ℤ)
     (chain_comp_inclusionChain f i)).shortComplex
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose SheafedSpace.sheaf
-  AlgebraicGeometry.RingedSpace.inverseImage in
+attribute [local implicit_reducible] AlgebraicGeometry.RingedSpace.inverseImage in
 /-- **The blowup triangle, for a centre of arbitrary codimension**: if the sequence
 `0 ⟶ Ω^•_{X/S} ⟶ b_*Ω^•_{X'/S} ⊕ i_*Ω^•_{Z/S} ⟶ b_*j_*Ω^•_{E/S} ⟶ 0` of complexes is short exact
 and `Rb_*` of `Ω^•_{X'/S} ⟶ j_*Ω^•_{E/S}` is invertible on cohomology sheaves in positive degrees,

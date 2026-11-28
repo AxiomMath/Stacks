@@ -318,10 +318,11 @@ theorem componentMultiplicity_formalBranchComponent (D : VersalSituation.{u, w})
     (hG : IsGRing (D.S.presheaf.stalk s))
     (P : formalBranches D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩) :
     componentMultiplicity.{u, w} D.B D.S D.hS D.𝒳 D.hasLocallyNoetherianAtlas
-        (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P).1
-        (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P).2.1 =
-      ((formalBranchMultiplicity D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩ P.2).toNat : ℤ) :=
-  componentMultiplicity_closure_basePointMap D iΛ hiΛ x₀ hx₀ hfinite ξ hξ s hs hG Ry P.2 _
+        (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P).val
+        (formalBranchComponent D iΛ hiΛ x₀ hx₀ hfinite ξ hξ Ry P).property.1 =
+      ((formalBranchMultiplicity D iΛ hiΛ x₀ hx₀ hfinite ξ.base ⟨ξ, rfl, hξ⟩
+          P.property).toNat : ℤ) :=
+  componentMultiplicity_closure_basePointMap D iΛ hiΛ x₀ hx₀ hfinite ξ hξ s hs hG Ry P.property _
 
 end AlgebraicGeometry.Stack
 

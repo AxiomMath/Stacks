@@ -101,8 +101,8 @@ public lemma symPowZeroMap_apply (B : Type u) [CommRing B] (M : Type u) [AddComm
 public lemma symPowZeroMap_bijective (B : Type u) [CommRing B] (M : Type u) [AddCommGroup M]
     [Module B M] : Function.Bijective (symPowZeroMap B M) := by
   refine ⟨fun x y hxy => ?_, fun r => ?_⟩
-  · obtain ⟨a, ha⟩ := (mem_symmetricPower_zero_iff B M).mp x.2
-    obtain ⟨b, hb⟩ := (mem_symmetricPower_zero_iff B M).mp y.2
+  · obtain ⟨a, ha⟩ := (mem_symmetricPower_zero_iff B M).mp x.property
+    obtain ⟨b, hb⟩ := (mem_symmetricPower_zero_iff B M).mp y.property
     simp only [symPowZeroMap_apply, ← ha, ← hb, symAlgAug_algebraMap] at hxy
     exact Subtype.ext (by rw [← ha, ← hb, hxy])
   · exact ⟨⟨algebraMap B (SymmetricAlgebra B M) r,
@@ -245,7 +245,7 @@ public lemma simpKerι_comp_simpKerLiftExact {B : Type u} [CommRing B]
     {X₁ X₂ X₃ : SimplicialObject (ModuleCat.{u} B)} (u : X₁ ⟶ X₂) (v : X₂ ⟶ X₃)
     (huv : u ≫ v = 0) : simpKerι u ≫ simpKerLiftExact u v huv = 0 := by
   ext n : 2
-  exact LinearMap.ext fun x => Subtype.ext (LinearMap.mem_ker.mp x.2)
+  exact LinearMap.ext fun x => Subtype.ext (LinearMap.mem_ker.mp x.property)
 
 /-- **Dimension shifting along the kernel sequence of a degreewise exact pair.** If
 `u : X₁ ⟶ X₂` and `v : X₂ ⟶ X₃` are degreewise exact and the Moore complex of `X₁` is acyclic,
@@ -268,7 +268,7 @@ public def homologyIsoKerPair {B : Type u} [CommRing B]
     exact Subtype.ext (LinearMap.mem_ker.mp hx)
   · exact (LinearMap.ker (u.app Δ).hom).injective_subtype
   · intro y
-    obtain ⟨x, hx⟩ := (hex Δ _).mp (LinearMap.mem_ker.mp y.2)
+    obtain ⟨x, hx⟩ := (hex Δ _).mp (LinearMap.mem_ker.mp y.property)
     exact ⟨x, Subtype.ext hx⟩
 
 /-- **Dimension shifting along the kernel sequence of a degreewise surjection.** If
@@ -297,7 +297,7 @@ public def simpKerLiftIso {B : Type u} [CommRing B]
   NatIso.ofComponents
     (fun n => (LinearEquiv.ofBijective ((simpKerLiftExact u v huv).app n).hom
       ⟨fun x y hxy => hinj n (congrArg Subtype.val hxy), fun y => by
-        obtain ⟨x, hx⟩ := (hex n _).mp (LinearMap.mem_ker.mp y.2)
+        obtain ⟨x, hx⟩ := (hex n _).mp (LinearMap.mem_ker.mp y.property)
         exact ⟨x, Subtype.ext hx⟩⟩).toModuleIso)
     (fun θ => (simpKerLiftExact u v huv).naturality θ)
 

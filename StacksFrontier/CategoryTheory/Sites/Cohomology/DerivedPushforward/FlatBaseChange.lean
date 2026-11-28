@@ -73,7 +73,7 @@ universe v u v' u' v₁ u₁ v₂ u₂ v₃ u₃ v₄ u₄ w
 
 section Pullback
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -110,8 +110,8 @@ end Pullback
 
 section Square
 
-variable {C : RingedTopos.{v₁, u₁, w}} {C' : RingedTopos.{v₂, u₂, w}}
-  {D : RingedTopos.{v₃, u₃, w}} {D' : RingedTopos.{v₄, u₄, w}}
+variable {C : RingedSite.{u₁, v₁, w}} {C' : RingedSite.{u₂, v₂, w}}
+  {D : RingedSite.{u₃, v₃, w}} {D' : RingedSite.{u₄, v₄, w}}
   [C.J.HasSheafCompose (forget RingCat.{w})] [C'.J.HasSheafCompose (forget RingCat.{w})]
   [D.J.HasSheafCompose (forget RingCat.{w})] [D'.J.HasSheafCompose (forget RingCat.{w})]
   [C.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

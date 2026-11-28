@@ -152,7 +152,7 @@ theorem isRelativelyVeryAmple_of_cover (f : X ⟶ S) (M : X.Modules) [IsInvertib
     obtain ⟨W, hW, g, hg, x', hx', -⟩ := hcharts (Q.coveringOpen.ι x)
     refine ⟨W, A.componentEquiv W 1 ⟨g, hg⟩, ?_⟩
     rw [← hx']
-    exact (Q.nonvanishingOpenAt_affineDatum W 1 ⟨g, hg⟩).le x'.2
+    exact (Q.nonvanishingOpenAt_affineDatum W 1 ⟨g, hg⟩).le x'.property
   let r := X.topIso.inv ≫ (X.isoOfEq hcovQ).inv ≫ Q.globalMorphism (relativeProj A)
   refine Stacks.Tag01VMVeryAmple.isRelativelyVeryAmple_of_immersion f M E r inferInstance ?_
     (Stacks.VeryAmpleGlue.pullbackTwistOneIso Q hcovQ hgen)

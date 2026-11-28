@@ -67,6 +67,10 @@ morphisms in an abstract category.
 * [Stacks Project, Tag 0D6H](https://stacks.math.columbia.edu/tag/0D6H)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

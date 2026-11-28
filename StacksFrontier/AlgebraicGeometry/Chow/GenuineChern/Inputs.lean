@@ -88,14 +88,14 @@ def bundleTwistIsoOfRankOne
       (AlgebraicGeometry.RelativeProj.relativeProj
         (SymGraded.schemeSheafGradedAlgebra E (bundlePieces E))).scheme.presheaf
       (AlgebraicGeometry.RelativeProj.relativeProj
-        (SymGraded.schemeSheafGradedAlgebra E (bundlePieces E))).scheme.ringCatSheaf.2
+        (SymGraded.schemeSheafGradedAlgebra E (bundlePieces E))).scheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (AlgebraicGeometry.RelativeProj.relativeProj
         (SymGraded.schemeSheafGradedAlgebra E (bundlePieces E))).toBase).obj E) :=
     isInvertible_presheaf_modulePullback E _
   haveI := Stacks.ProjectiveBundleSplitting.isInvertible_tautologicalTwist E (bundlePieces E)
   haveI := isInvertible_presheaf_modulePullback E (bundleProj E)
   haveI : AlgebraicGeometry.SheafOfModules.IsInvertible (bundle E).presheaf
-      (bundle E).ringCatSheaf.2 (bundleTwist E) := isInvertible_bundleTwist E
+      (bundle E).ringCatSheaf.property (bundleTwist E) := isInvertible_bundleTwist E
   @asIso _ _ _ _ (Stacks.ProjectiveBundleSplitting.tautologicalMap E (bundlePieces E))
     (Stacks.AlgebraicGeometry.ProjTwistMono.isIso_of_epi_of_isInvertible _
       (Stacks.ProjectiveBundleSplitting.epi_tautologicalMap E (bundlePieces E)))

@@ -410,7 +410,7 @@ private theorem regIdeal_quotient_iff_fiber
     rw [← IsLocalRing.map_maximalIdeal_of_surjective (Ideal.Quotient.mk I)
       Ideal.Quotient.mk_surjective, Ideal.map_map, hcomp, Ideal.map_map]
   have : IsLocalHom (algebraMap (R ⧸ I) (S ⧸ IS)) :=
-    ((IsLocalRing.local_hom_TFAE _).out 3 1).mp <| by
+    ((IsLocalRing.local_hom_tfae _).out 3 1).mp <| by
       rw [hmax]
       exact map_mk_le_maximalIdeal_quotient IS K (IsLocalRing.map_maximalIdeal_le _)
   have : Module.Flat (R ⧸ I) (S ⧸ IS) := flat_quotient_base_change I
@@ -562,7 +562,7 @@ theorem isCompleteIntersectionCompleteLocalRing_adicCompletion_iff_of_flat
     rw [AdicCompletion.maximalIdeal_eq_map, Ideal.map_map, hfccomm,
       ← Ideal.map_map, AdicCompletion.maximalIdeal_eq_map]
     exact Ideal.map_mono (IsLocalRing.map_maximalIdeal_le (algebraMap A B))
-  have : IsLocalHom fc := ((IsLocalRing.local_hom_TFAE fc).out 3 1).mp hfcmax
+  have : IsLocalHom fc := ((IsLocalRing.local_hom_tfae fc).out 3 1).mp hfcmax
   obtain ⟨R, S, hRcomm, hRreg, hRcomplete, hScomm, hSreg, hScomplete, g, qA, qB,
       hqA, hqB, hg, hqAlocal, hqBlocal, hcomm, -, hflat, hfiber⟩ :=
     exists_powerSeries_presentation_of_isLocalHom fc

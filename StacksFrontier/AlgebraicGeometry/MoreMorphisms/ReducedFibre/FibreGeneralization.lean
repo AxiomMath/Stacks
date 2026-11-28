@@ -539,7 +539,7 @@ theorem isGeometricallyReducedAt_fiber_of_specializes {X Y : Scheme.{u}} (f : X 
   have : IsAffine V.toScheme := hV
   set w := f.fiberι y z with hw
   have hwy : f w = y := (f.range_fiberι y).le ⟨z, rfl⟩
-  have hwU : w ∈ U := hzx.mem_open U.2 hxU
+  have hwU : w ∈ U := hzx.mem_open U.is_open' hxU
   have hyV : y ∈ V := hwy ▸ hUV hwU
   let g := f.resLE V U hUV
   let e : U.toScheme ⟶ (f ⁻¹ᵁ V).toScheme := X.homOfLE hUV
@@ -549,7 +549,7 @@ theorem isGeometricallyReducedAt_fiber_of_specializes {X Y : Scheme.{u}} (f : X 
   let z₁ : (f ∣_ V).fiber yV := ((f ∣_ V).fiberHomeo yV).symm
     ⟨⟨w, hUV hwU⟩, Subtype.ext ((morphismRestrict_base_coe f V _).trans hwy)⟩
   let zU : g.fiber yV := (g.fiberHomeo yV).symm ⟨⟨w, hwU⟩, Subtype.ext <| by
-    change ((f ∣_ V) (X.homOfLE hUV ⟨w, hwU⟩)).1 = y
+    change ((f ∣_ V) (X.homOfLE hUV ⟨w, hwU⟩)).val = y
     rw [morphismRestrict_base_coe]
     exact (congrArg f (Scheme.homOfLE_apply hUV ⟨w, hwU⟩)).trans hwy⟩
   have hz₁ : f.fiberι (V.ι yV) z = (f ⁻¹ᵁ V).ι ((f ∣_ V).fiberι yV z₁) := by
@@ -573,7 +573,7 @@ theorem isGeometricallyReducedAt_fiber_of_specializes {X Y : Scheme.{u}} (f : X 
   -- the hypothesis on the restriction
   let vV : V.toScheme := ⟨f x, hxV⟩
   have hgu : g u = vV := Subtype.ext <| by
-    change ((f ∣_ V) (X.homOfLE hUV u)).1 = f x
+    change ((f ∣_ V) (X.homOfLE hUV u)).val = f x
     rw [morphismRestrict_base_coe]
     exact congrArg f (Scheme.homOfLE_apply hUV u)
   rw [hgu]

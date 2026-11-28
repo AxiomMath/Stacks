@@ -219,7 +219,7 @@ theorem exists_fiber_isCartesian_of_isPullback_toScheme
     (hpb : ∀ i, IsPullback (proj i) ((BigFppfOver.toScheme B S hS).map (c i)) w
       ((BigFppfOver.toScheme B S hS).map (g i))) :
     ∃ (a : (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).Fiber T)
-      (ζ : ∀ i, (⟨X i, Zo i, c i, hc i⟩ : FiniteCover B S hS d) ⟶ a.1),
+      (ζ : ∀ i, (⟨X i, Zo i, c i, hc i⟩ : FiniteCover B S hS d) ⟶ a.val),
       ∀ i, (finiteCoverProjection (B := B) (S := S) (hS := hS) (d := d)).IsCartesian
         (g i) (ζ i) := by
   obtain ⟨Wo, wo, pr, -, hwo, -, -, hsq⟩ :=

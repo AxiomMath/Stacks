@@ -129,7 +129,7 @@ private def swapPunctured (S : CoordinateAxesQuotientSetup.{u}) :
         have hm : ((puncturedCoordinateAxes S).ι x : coordinateAxes S) ∈
             ({origin S}ᶜ : Set (coordinateAxes S)) := by
           rw [← coe_puncturedCoordinateAxes S]
-          exact x.2
+          exact x.property
         simpa using hm
       change coordinateSwap S ((puncturedCoordinateAxes S).ι x) ∈
         (puncturedCoordinateAxes S : Set (coordinateAxes S))

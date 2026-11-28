@@ -128,9 +128,8 @@ open AlgebraicGeometry.RingedSpace.KFlatDerivedPullback (Modules)
 open Stacks.Cohomology.KFlatDerivedPullback (derivedPullback_commShift)
 open Stacks.Cohomology.DerivedAdjunctionOnRingedSpaces (derivedPullback)
 
-attribute [local implicit_reducible] structureSheafRing
-  StacksDraft.KFlat.modulePullback TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] structureSheafRing StacksDraft.KFlat.modulePullback
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 attribute [local instance] modulePullback_preservesAntidiagonalCoproducts
 

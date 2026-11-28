@@ -32,6 +32,13 @@ as soon as every `RΓ_A(X, E ⊗^L M)` with `E` perfect does, and the canonical 
 * [Stacks Project, Tag 0DIP](https://stacks.math.columbia.edu/tag/0DIP)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -40,11 +47,6 @@ open AlgebraicGeometry.GrothendieckExistence (limitBase baseAt)
 universe u
 
 namespace AlgebraicGeometry.Space
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -57,16 +59,16 @@ variable {D : SeparatedDerivedExistenceSystem.{u}}
 `RΓ_A(U, M|_U)` vanishes when every `RΓ_A(X, E ⊗^L M)` with `E` perfect does. -/
 theorem isZero_etaleSections_of_forall_isPerfect
     (hj : IsEtale D.B (limitBase D.system) D.containsLimitBase j.hom)
-    (hUqc : IsQuasiCompactSpace D.B (limitBase D.system) D.containsLimitBase U.1)
+    (hUqc : IsQuasiCompactSpace D.B (limitBase D.system) D.containsLimitBase U.obj)
     (hUqs : IsAbsolutelyQuasiSeparated D.B (limitBase D.system) D.containsLimitBase
-      D.B.contains_terminal U.1)
+      D.B.contains_terminal U.obj)
     (M : DerivedCategory (SheafOfModules.{u}
       (ringedToposStructureRingSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left)))
     (hM : QcohDerived D.B (limitBase D.system) D.containsLimitBase D.X.left M)
     (h : ∀ E : DerivedCategory (SheafOfModules.{u}
         (ringedToposStructureRingSheaf D.B (limitBase D.system) D.containsLimitBase D.X.left)),
-      (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.1
-        D.X.left.2).IsPerfect E →
+      (smallEtaleRingedSite D.B (limitBase D.system) D.containsLimitBase D.X.left.obj
+        D.X.left.property).IsPerfect E →
       IsZero ((representedAffineDerivedSections D.B (limitBase D.system) D.containsLimitBase
         (limitBaseObject D.system D.B D.containsLimitBase)).obj
           ((derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase D.X.hom).obj
@@ -104,9 +106,9 @@ theorem isIso_etaleSectionsBaseChangeMap_of_isIso
         D.X.left).FullSubcategory)
     (adj : (spaceQuasicoherentProp D.B (limitBase D.system) D.containsLimitBase D.X.left).ι ⊣ DQ)
     (hj : IsEtale D.B (limitBase D.system) D.containsLimitBase j.hom)
-    (hUqc : IsQuasiCompactSpace D.B (limitBase D.system) D.containsLimitBase U.1)
+    (hUqc : IsQuasiCompactSpace D.B (limitBase D.system) D.containsLimitBase U.obj)
     (hUqs : IsAbsolutelyQuasiSeparated D.B (limitBase D.system) D.containsLimitBase
-      D.B.contains_terminal U.1) (n : ℕ)
+      D.B.contains_terminal U.obj) (n : ℕ)
     (h0DIM : ∀ E : spaceDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left,
       spaceIsPerfect D.B (limitBase D.system) D.containsLimitBase D.X.left E →
       IsIso ((derivedModulePushforward D.B (limitBase D.system) D.containsLimitBase
@@ -131,9 +133,9 @@ along `Spec Aₙ ⟶ Spec A`, then `RΓ(Uₙ, -)` of `τₙ|_{Uₙ}`, with `τ�
 projection), is an isomorphism. -/
 theorem isIso_etaleSectionsBaseChangeMap (hpc : D.StageSectionsPseudoCoherent)
     (hj : IsEtale D.B (limitBase D.system) D.containsLimitBase j.hom)
-    (hUqc : IsQuasiCompactSpace D.B (limitBase D.system) D.containsLimitBase U.1)
+    (hUqc : IsQuasiCompactSpace D.B (limitBase D.system) D.containsLimitBase U.obj)
     (hUqs : IsAbsolutelyQuasiSeparated D.B (limitBase D.system) D.containsLimitBase
-      D.B.contains_terminal U.1) (n : ℕ) :
+      D.B.contains_terminal U.obj) (n : ℕ) :
     IsIso (D.etaleSectionsBaseChangeMap j D.coherator D.coheratorAdjunction n) :=
   isIso_etaleSectionsBaseChangeMap_of_isIso D.coherator D.coheratorAdjunction hj hUqc hUqs n
     (D.isIso_stageSections_map_tensor_coheratorLimitPullbackMap D.coherator
@@ -157,9 +159,9 @@ projection), is an isomorphism. -/
 theorem isIso_etaleSectionsBaseChangeMap (D : DerivedExistenceSystem.{u})
     {U : AlgebraicSpaces D.B (limitBase D.system) D.containsLimitBase} (j : U ⟶ D.X.left)
     (hj : IsEtale D.B (limitBase D.system) D.containsLimitBase j.hom)
-    (hUqc : IsQuasiCompactSpace D.B (limitBase D.system) D.containsLimitBase U.1)
+    (hUqc : IsQuasiCompactSpace D.B (limitBase D.system) D.containsLimitBase U.obj)
     (hUqs : IsAbsolutelyQuasiSeparated D.B (limitBase D.system) D.containsLimitBase
-      D.B.contains_terminal U.1) (n : ℕ) :
+      D.B.contains_terminal U.obj) (n : ℕ) :
     IsIso (D.toSeparated.etaleSectionsBaseChangeMap j D.toSeparated.coherator
       D.toSeparated.coheratorAdjunction n) :=
   D.toSeparated.isIso_etaleSectionsBaseChangeMap j D.stageSectionsPseudoCoherent hj hUqc hUqs n

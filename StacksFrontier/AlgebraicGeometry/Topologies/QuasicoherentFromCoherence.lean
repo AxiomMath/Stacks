@@ -590,7 +590,8 @@ instance isQuasicoherentOnSite_of_isCoherentOnSite (M : SheafOfModules.{w} R)
     [IsCoherentOnSite M] : M.IsQuasicoherentOnSite := by
   obtain ⟨K, Z, hZ, hpres⟩ := exists_coversTop_hasFiniteGlobalPresentation M
   rw [Stacks.SheafOfModules.isQuasicoherentOnSite_iff_exists_cover_hasGlobalPresentation]
-  refine ⟨{V : C // (M.over V).HasGlobalPresentation}, fun V => V.1, fun X => ?_, fun V => V.2⟩
+  refine ⟨{V : C // (M.over V).HasGlobalPresentation}, fun V => V.val, fun X => ?_,
+      fun V => V.property⟩
   refine J.superset_covering (fun Y f hf => ?_) (hZ X)
   rw [Sieve.mem_ofObjects_iff] at hf ⊢
   obtain ⟨k, ⟨g⟩⟩ := hf

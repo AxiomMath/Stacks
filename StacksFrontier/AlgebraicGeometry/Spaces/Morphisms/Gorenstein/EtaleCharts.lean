@@ -92,7 +92,7 @@ local instance (priority := high) hasPullback_presheaf_GorensteinEtaleCharts
 `g : h_V ⟶ Y` are Gorenstein algebraic spaces. -/
 abbrev HasGorensteinFibersOnChart (f : X ⟶ Y) (V : BigFppfOver B S hS)
     (g : yoneda.obj V ⟶ Y) : Prop :=
-  ∀ (v : V.left.1) (hv : B.Contains (Spec (.of (V.left.1.residueField v)))),
+  ∀ (v : V.left.obj) (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))),
     FiberHasEtaleLocalProperty B S hS f
       (fun T : Scheme.{u} => _root_.AlgebraicGeometry.IsGorenstein T)
       (chartResidueFieldPoint B S hS V g v hv)
@@ -196,13 +196,13 @@ private theorem exists_chart_hasGorensteinFibersOnChart_iff (hX : IsAlgebraicSpa
     exists_surjective_etale_atlas_over_chart B S hS hX hY f V g
   have key (P : ObjectProperty Scheme.{u}) [P.IsLocal Scheme.etalePrecoverage]
       (v : (BigFppfOver.toScheme B S hS).obj V)
-      (hv : B.Contains (Spec (.of (V.left.1.residueField v)))) :=
+      (hv : B.Contains (Spec (.of (V.left.obj.residueField v)))) :=
     hasEtaleLocalProperty_fiberAt_iff B S hS hX hY f V g U a h comm haSurjective haEtale P v hv
   refine ⟨U, a, h, comm, haSurjective, haEtale, fun v => ?_, ?_, ?_, ?_⟩
-  · exact (key _ v (B.residueField_spec_contains V.left.2 v)).mp
-      (hf V g hg v (B.residueField_spec_contains V.left.2 v))
-  · exact ⟨fun hchart v => (key _ v (B.residueField_spec_contains V.left.2 v)).mp
-      (hchart v (B.residueField_spec_contains V.left.2 v)),
+  · exact (key _ v (B.residueField_spec_contains V.left.property v)).mp
+      (hf V g hg v (B.residueField_spec_contains V.left.property v))
+  · exact ⟨fun hchart v => (key _ v (B.residueField_spec_contains V.left.property v)).mp
+      (hchart v (B.residueField_spec_contains V.left.property v)),
       fun hscheme v hv => (key _ v hv).mpr (hscheme v)⟩
   · exact chartSource_property B S hS (@Etale.{u}) Etale.etale_isStableUnderBaseChange.{u}
       etale_isStableUnderComposition.{u} f V g ((isEtale_iff_presheaf_of_yoneda B S hS g).mp hg)

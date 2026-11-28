@@ -311,7 +311,7 @@ public theorem eq_zero_of_schemePullbackClass_eq_zero_of_isOfFinAddOrder (A : Ty
     exact h0
   have htriv : Stacks.SheafOfModules.IsTrivial
       (puncturedClosedFibre A f).toScheme.presheaf
-      (puncturedClosedFibre A f).toScheme.ringCatSheaf.2
+      (puncturedClosedFibre A f).toScheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (puncturedClosedFibreRestriction A f)).obj L) :=
     (Stacks.AlgebraicGeometry.PicardBaseChange.classOf_eq_zero_iff_nonempty_iso_unit _ _).1 hpull
   obtain ⟨e⟩ := htriv

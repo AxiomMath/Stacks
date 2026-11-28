@@ -665,7 +665,7 @@ theorem functionFieldMap_mu_mem_of_leftInvariant
       rw [IsFractionRing.map, IsLocalization.map_eq, RingEquiv.symm_apply_eq]
       exact (pullbackFunctionFieldEquiv_mul k G.hom G.hom c (a : G.left.functionField)).symm
     rw [h]
-    exact R.mul_mem (h₁ c) (h₂ a a.2)
+    exact R.mul_mem (h₁ c) (h₂ a a.property)
 
 end Swap
 

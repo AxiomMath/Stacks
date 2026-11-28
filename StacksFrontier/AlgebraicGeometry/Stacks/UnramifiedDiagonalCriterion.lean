@@ -125,8 +125,6 @@ universe u v w
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` on presheaves over the big fppf site
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_UnramifiedDiagonalCriterion :
@@ -199,7 +197,7 @@ abbrev HasDiagonalDescentChart {𝒳 𝒴 : AlgebraicStacks.{u, w} B S hS} (f : 
     (a : algebraicSpaceStack.{u, w} B S hS U hU ⟶ 𝒳)
     (b : algebraicSpaceStack.{u, w} B S hS V hV ⟶ 𝒴)
     (h : U ⟶ V)
-    (η : (associatedMap B S hS h).1 ≫ b.hom ≅ a.hom ≫ f.hom),
+    (η : (associatedMap B S hS h).val ≫ b.hom ≅ a.hom ≫ f.hom),
       IsSurjective B S hS a ∧
       IsSurjectiveOnObjects B S hS (fibredCategory B S hS U).val.p 𝒳.val.val.p
         (CatFiberedInGroupoids.homFunctor a.hom) ∧

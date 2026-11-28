@@ -333,7 +333,7 @@ noncomputable def frobeniusColimitVectorBundlesPullback (f : X ⟶ Y)
   ObjectProperty.lift _
     (ObjectProperty.ι _ ⋙ _root_.SheafOfModules.pullback.{u}
       (frobeniusColimitStructureSheafHom p f hX hY))
-    (fun M => isFiniteLocallyFree_frobeniusColimitPullback p f hX hY M.1 M.2)
+    (fun M => isFiniteLocallyFree_frobeniusColimitPullback p f hX hY M.obj M.property)
 
 /-- Extension of scalars along a morphism **equal to** the identity of `colim_F 𝒪_X` is the
 identity functor. The morphism is a parameter and the equation is a hypothesis, so that a proof
@@ -547,7 +547,7 @@ noncomputable def frobeniusColimitVectorBundlesPullbackId (X : Scheme.{u}) (p : 
     frobeniusColimitVectorBundlesPullback p (𝟙 X) hX hX ≅
       𝟭 (frobeniusColimitVectorBundles X p hX) :=
   NatIso.ofComponents
-    (fun M => ObjectProperty.isoMk _ ((frobeniusColimitPullbackId X p hX).app M.1))
+    (fun M => ObjectProperty.isoMk _ ((frobeniusColimitPullbackId X p hX).app M.obj))
     (fun {_ _} φ => (ObjectProperty.ι _).map_injective
       ((frobeniusColimitPullbackId X p hX).hom.naturality φ.hom))
 
@@ -561,7 +561,7 @@ noncomputable def frobeniusColimitVectorBundlesPullbackComp (f : X ⟶ Y) (g : Y
       frobeniusColimitVectorBundlesPullback p (f ≫ g) hX hZ :=
   NatIso.ofComponents
     (fun M => ObjectProperty.isoMk _
-      ((frobeniusColimitPullbackComp p f g hX hY hZ).app M.1))
+      ((frobeniusColimitPullbackComp p f g hX hY hZ).app M.obj))
     (fun {_ _} φ => (ObjectProperty.ι _).map_injective
       ((frobeniusColimitPullbackComp p f g hX hY hZ).hom.naturality φ.hom))
 

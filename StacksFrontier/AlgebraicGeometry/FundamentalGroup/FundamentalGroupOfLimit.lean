@@ -138,9 +138,9 @@ theorem preconnectedSpace_of_isLimit {I : Type u} [Category.{u} I] [IsCofiltered
   have eVk : c.π.app k ⁻¹ᵁ Vk = V := by
     rw [← Scheme.Hom.comp_preimage, c.w b, eVj]
   have hUk : IsCompact (Uk : Set (D.obj k)) :=
-    QuasiCompact.isCompact_preimage (f := D.map a) _ Ui.2 hUi
+    QuasiCompact.isCompact_preimage (f := D.map a) _ Ui.is_open' hUi
   have hVk : IsCompact (Vk : Set (D.obj k)) :=
-    QuasiCompact.isCompact_preimage (f := D.map b) _ Vj.2 hVj
+    QuasiCompact.isCompact_preimage (f := D.map b) _ Vj.is_open' hVj
   have hcov : c.π.app k ⁻¹ᵁ (Uk ⊔ Vk) = ⊤ := by
     rw [Scheme.Hom.preimage_sup, eUk, eVk]
     ext x
@@ -151,7 +151,7 @@ theorem preconnectedSpace_of_isLimit {I : Type u} [Category.{u} I] [IsCofiltered
     exact (hx.2 hx.1).elim
   obtain ⟨l, d, hd⟩ := exists_map_eq_top D c hc (Uk ⊔ Vk) hcov
   obtain ⟨m, e, he⟩ := exists_map_preimage_le_map_preimage D c hc
-    (QuasiSeparatedSpace.inter_isCompact _ _ Uk.2 hUk Vk.2 hVk) hdis
+    (QuasiSeparatedSpace.inter_isCompact _ _ Uk.is_open' hUk Vk.is_open' hVk) hdis
   obtain ⟨n, p, q, hpq⟩ := IsCofiltered.cospan d e
   let r := p ≫ d
   let Un := D.map r ⁻¹ᵁ Uk
@@ -170,7 +170,7 @@ theorem preconnectedSpace_of_isLimit {I : Type u} [Category.{u} I] [IsCofiltered
     exact Scheme.Hom.preimage_mono (D.map q) he
   have H := (isPreconnected_iff_subset_of_disjoint.mp
     (isPreconnected_univ : _root_.IsPreconnected (Set.univ : Set (D.obj n))))
-    Un Vn Un.2 Vn.2 (by exact hcover.ge)
+    Un Vn Un.is_open' Vn.is_open' (by exact hcover.ge)
     (by simpa using Set.eq_empty_iff_forall_notMem.mpr (fun x hx ↦ hdisjoint hx))
   rcases H with H | H
   · right
@@ -263,14 +263,14 @@ private theorem finiteEtaleFiberProjection_naturality {X Y : Scheme.{u}} (f : X 
         ((finiteEtaleFiberFunctor x).map ((finiteEtaleBaseChange f).map g) p) =
       (finiteEtaleFiberFunctor (x.map f)).map g (finiteEtaleFiberProjection f x V p) := by
   apply Subtype.ext
-  change (p.1 ≫ ((finiteEtaleBaseChange f).map g).left) ≫ pullback.fst W.hom f
-      = (p.1 ≫ pullback.fst V.hom f) ≫ g.left
-  calc (p.1 ≫ ((finiteEtaleBaseChange f).map g).left) ≫ pullback.fst W.hom f
-      = p.1 ≫ ((finiteEtaleBaseChange f).map g).left ≫ pullback.fst W.hom f :=
+  change (p.val ≫ ((finiteEtaleBaseChange f).map g).left) ≫ pullback.fst W.hom f
+      = (p.val ≫ pullback.fst V.hom f) ≫ g.left
+  calc (p.val ≫ ((finiteEtaleBaseChange f).map g).left) ≫ pullback.fst W.hom f
+      = p.val ≫ ((finiteEtaleBaseChange f).map g).left ≫ pullback.fst W.hom f :=
         Category.assoc _ _ _
-    _ = p.1 ≫ pullback.fst V.hom f ≫ g.left :=
-        congrArg (p.1 ≫ ·) (finiteEtaleBaseChange_map_left_fst f g)
-    _ = (p.1 ≫ pullback.fst V.hom f) ≫ g.left := (Category.assoc _ _ _).symm
+    _ = p.val ≫ pullback.fst V.hom f ≫ g.left :=
+        congrArg (p.val ≫ ·) (finiteEtaleBaseChange_map_left_fst f g)
+    _ = (p.val ≫ pullback.fst V.hom f) ≫ g.left := (Category.assoc _ _ _).symm
 
 /-- The fibre projection of a base-changed finite étale cover is a bijection, stated for the
 projection rather than for the bijection
@@ -289,22 +289,22 @@ private theorem etaleFundamentalGroupMap_action {X Y : Scheme.{u}} [ConnectedSpa
     [ConnectedSpace Y] (f : X ⟶ Y) (x : GeometricPoint X) (σ : EtaleFundamentalGroup X x)
     (V : FiniteEtaleOver X) (W : FiniteEtaleOver Y) (g : V.left ⟶ W.left)
     (hg : g ≫ W.hom = V.hom ≫ f) (p : finiteEtaleFiber x V) :
-    ((σ.asIso.app V).hom p).1 ≫ g =
+    ((σ.asIso.app V).hom p).val ≫ g =
       (((etaleFundamentalGroupMap f x σ).asIso.app W).hom
-        ⟨p.1 ≫ g, by rw [Category.assoc, hg, ← Category.assoc, p.2]; rfl⟩).1 := by
+        ⟨p.val ≫ g, by rw [Category.assoc, hg, ← Category.assoc, p.property]; rfl⟩).val := by
   let k : V ⟶ (finiteEtaleBaseChange f).obj W :=
     MorphismProperty.Over.homMk (pullback.lift g V.hom hg) (pullback.lift_snd _ _ _) (by trivial)
   have hk : k.left ≫ pullback.fst W.hom f = g := pullback.lift_fst _ _ _
   have key : ∀ z : finiteEtaleFiber x V,
-      (finiteEtaleFiberProjection f x W ((finiteEtaleFiberFunctor x).map k z)).1 = z.1 ≫ g := by
+      (finiteEtaleFiberProjection f x W ((finiteEtaleFiberFunctor x).map k z)).val = z.val ≫ g := by
     intro z
-    change (z.1 ≫ k.left) ≫ pullback.fst W.hom f = z.1 ≫ g
-    exact (Category.assoc _ _ _).trans (congrArg (z.1 ≫ ·) hk)
+    change (z.val ≫ k.left) ≫ pullback.fst W.hom f = z.val ≫ g
+    exact (Category.assoc _ _ _).trans (congrArg (z.val ≫ ·) hk)
   have h := etaleFundamentalGroupMap_finiteEtaleFiberProjection f x W σ
     ((finiteEtaleFiberFunctor x).map k p)
   rw [aut_naturality_apply (finiteEtaleFiberFunctor x) σ k p] at h
   have hq : finiteEtaleFiberProjection f x W ((finiteEtaleFiberFunctor x).map k p)
-      = (⟨p.1 ≫ g, by rw [Category.assoc, hg, ← Category.assoc, p.2]; rfl⟩ :
+      = (⟨p.val ≫ g, by rw [Category.assoc, hg, ← Category.assoc, p.property]; rfl⟩ :
         finiteEtaleFiber (x.map f) W) := Subtype.ext (key p)
   rw [hq] at h
   exact (key ((σ.asIso.app V).hom p)).symm.trans (congrArg Subtype.val h)
@@ -317,11 +317,11 @@ private theorem etaleFundamentalGroupMap_action_of_heq {X Y : Scheme.{u}} [Conne
     (hτ : HEq (etaleFundamentalGroupMap f x σ) τ)
     (V : FiniteEtaleOver X) (W : FiniteEtaleOver Y) (g : V.left ⟶ W.left)
     (hg : g ≫ W.hom = V.hom ≫ f)
-    (p : finiteEtaleFiber x V) (q : finiteEtaleFiber y W) (hpq : HEq (p.1 ≫ g) q.1) :
-    HEq (((σ.asIso.app V).hom p).1 ≫ g) (((τ.asIso.app W).hom q).1) := by
+    (p : finiteEtaleFiber x V) (q : finiteEtaleFiber y W) (hpq : HEq (p.val ≫ g) q.val) :
+    HEq (((σ.asIso.app V).hom p).val ≫ g) (((τ.asIso.app W).hom q).val) := by
   subst y
   obtain rfl := eq_of_heq hτ
-  obtain rfl : q = ⟨p.1 ≫ g, by rw [Category.assoc, hg, ← Category.assoc, p.2]; rfl⟩ :=
+  obtain rfl : q = ⟨p.val ≫ g, by rw [Category.assoc, hg, ← Category.assoc, p.property]; rfl⟩ :=
     Subtype.ext (eq_of_heq hpq).symm
   exact heq_of_eq (etaleFundamentalGroupMap_action f x σ V W g hg p)
 
@@ -344,7 +344,7 @@ theorem etaleFundamentalGroupMap_triangle {X Y Z : Scheme.{u}} [ConnectedSpace X
   generalize hb : etaleFundamentalGroupMap (f ≫ g) x σ = b
   have he : ∀ (V : FiniteEtaleOver Z) (p : finiteEtaleFiber ((x.map f).map g) V)
       (q : finiteEtaleFiber (x.map (f ≫ g)) V),
-      HEq p.1 q.1 → HEq (((a.asIso.app V).hom p).1) (((b.asIso.app V).hom q).1) := by
+      HEq p.val q.val → HEq (((a.asIso.app V).hom p).val) (((b.asIso.app V).hom q).val) := by
     intro V p q hpq
     obtain ⟨r, hr⟩ := (finiteEtaleFiberProjection_bijective g (x.map f) V).2 p
     obtain ⟨s, hs⟩ := (finiteEtaleFiberProjection_bijective f x
@@ -360,35 +360,37 @@ theorem etaleFundamentalGroupMap_triangle {X Y Z : Scheme.{u}} [ConnectedSpace X
         rw [Category.assoc, pullback.condition, ← Category.assoc, pullback.condition,
           Category.assoc]) s
     change _ = (((etaleFundamentalGroupMap f x σ).asIso.app _).hom
-      (finiteEtaleFiberProjection f x _ s)).1 at h₁
+      (finiteEtaleFiberProjection f x _ s)).val at h₁
     change _ = (((etaleFundamentalGroupMap g (x.map f)
       (etaleFundamentalGroupMap f x σ)).asIso.app _).hom
-      (finiteEtaleFiberProjection g (x.map f) V r)).1 at h₂
+      (finiteEtaleFiberProjection g (x.map f) V r)).val at h₂
     rw [hs] at h₁
     rw [hr, ha] at h₂
-    have hs' : s.1 ≫ pullback.fst _ _ = r.1 := congrArg Subtype.val hs
-    have hr' : r.1 ≫ pullback.fst _ _ = p.1 := congrArg Subtype.val hr
-    have eqs : s.1 ≫ (pullback.fst ((finiteEtaleBaseChange g).obj V).hom f
-        ≫ pullback.fst V.hom g) = q.1 :=
+    have hs' : s.val ≫ pullback.fst _ _ = r.val := congrArg Subtype.val hs
+    have hr' : r.val ≫ pullback.fst _ _ = p.val := congrArg Subtype.val hr
+    have eqs : s.val ≫ (pullback.fst ((finiteEtaleBaseChange g).obj V).hom f
+        ≫ pullback.fst V.hom g) = q.val :=
       (Category.assoc _ _ _).symm.trans
         ((congrArg (· ≫ pullback.fst V.hom g) hs').trans (hr'.trans (eq_of_heq hpq)))
-    have eqsq : (⟨s.1 ≫ (pullback.fst ((finiteEtaleBaseChange g).obj V).hom f
-          ≫ pullback.fst V.hom g), by rw [eqs]; exact q.2⟩ :
+    have eqsq : (⟨s.val ≫ (pullback.fst ((finiteEtaleBaseChange g).obj V).hom f
+          ≫ pullback.fst V.hom g), by rw [eqs]; exact q.property⟩ :
         finiteEtaleFiber (x.map (f ≫ g)) V) = q := Subtype.ext eqs
     apply heq_of_eq
-    calc ((a.asIso.app V).hom p).1
-        = (((etaleFundamentalGroupMap f x σ).asIso.app ((finiteEtaleBaseChange g).obj V)).hom r).1
+    calc ((a.asIso.app V).hom p).val
+        = (((etaleFundamentalGroupMap f x σ).asIso.app ((finiteEtaleBaseChange g).obj V)).hom r).val
             ≫ pullback.fst V.hom g := h₂.symm
-      _ = (((σ.asIso.app ((finiteEtaleBaseChange f).obj ((finiteEtaleBaseChange g).obj V))).hom s).1
+      _ = (((σ.asIso.app
+          ((finiteEtaleBaseChange f).obj ((finiteEtaleBaseChange g).obj V))).hom s).val
             ≫ pullback.fst ((finiteEtaleBaseChange g).obj V).hom f) ≫ pullback.fst V.hom g :=
           congrArg (· ≫ pullback.fst V.hom g) h₁.symm
-      _ = ((σ.asIso.app ((finiteEtaleBaseChange f).obj ((finiteEtaleBaseChange g).obj V))).hom s).1
+      _ = ((σ.asIso.app
+          ((finiteEtaleBaseChange f).obj ((finiteEtaleBaseChange g).obj V))).hom s).val
             ≫ (pullback.fst ((finiteEtaleBaseChange g).obj V).hom f
               ≫ pullback.fst V.hom g) := Category.assoc _ _ _
       _ = _ := h₃
-      _ = (((etaleFundamentalGroupMap (f ≫ g) x σ).asIso.app V).hom q).1 :=
-          congrArg (fun t ↦ (((etaleFundamentalGroupMap (f ≫ g) x σ).asIso.app V).hom t).1) eqsq
-      _ = ((b.asIso.app V).hom q).1 := by rw [hb]
+      _ = (((etaleFundamentalGroupMap (f ≫ g) x σ).asIso.app V).hom q).val :=
+          congrArg (fun t ↦ (((etaleFundamentalGroupMap (f ≫ g) x σ).asIso.app V).hom t).val) eqsq
+      _ = ((b.asIso.app V).hom q).val := by rw [hb]
   clear ha hb
   cases hx
   apply heq_of_eq
@@ -494,7 +496,7 @@ theorem etaleFundamentalGroupToCompatibleFamily_coe_apply {I : Type u} [Category
     (D : I ⥤ Scheme.{u}) (c : Cone D) [ConnectedSpace c.pt] (i₀ : I)
     [hconn : ∀ j : Over i₀, ConnectedSpace (D.obj j.left)] (x : GeometricPoint c.pt)
     (σ : EtaleFundamentalGroup c.pt x) (j : Over i₀) :
-    (etaleFundamentalGroupToCompatibleFamily D c i₀ x σ).1 j =
+    (etaleFundamentalGroupToCompatibleFamily D c i₀ x σ).val j =
       @etaleFundamentalGroupMap c.pt (D.obj j.left) inferInstance (hconn j)
         (c.π.app j.left) x σ :=
   rfl
@@ -578,7 +580,7 @@ private theorem etaleFundamentalGroupToCompatibleFamily_injective_of_models {I :
     apply Iso.ext
     ext p
     apply (finiteEtaleFiberProjection_bijective (c.π.app i.left) x W).1
-    have hi := congrArg (fun a : compatibleFundamentalGroupSubgroup D c i₀ x ↦ a.1 i) h
+    have hi := congrArg (fun a : compatibleFundamentalGroupSubgroup D c i₀ x ↦ a.val i) h
     change etaleFundamentalGroupMap (c.π.app i.left) x σ =
       etaleFundamentalGroupMap (c.π.app i.left) x τ at hi
     exact (etaleFundamentalGroupMap_finiteEtaleFiberProjection (c.π.app i.left) x W σ p).trans
@@ -662,17 +664,17 @@ private theorem pullbackFiberAut_naturality_of_square {X A B : Scheme.{u}} [Conn
   have H := etaleFundamentalGroupMap_action_of_heq f (x.map a) (x.map b) hx σ τ hστ V W g hg
     (finiteEtaleFiberProjection a x V p)
     (finiteEtaleFiberProjection b x W ((finiteEtaleFiberFunctor x).map h p))
-    (heq_of_eq (show (p.1 ≫ pullback.fst V.hom a) ≫ g
-        = (p.1 ≫ h.left) ≫ pullback.fst W.hom b from
+    (heq_of_eq (show (p.val ≫ pullback.fst V.hom a) ≫ g
+        = (p.val ≫ h.left) ≫ pullback.fst W.hom b from
       (Category.assoc _ _ _).trans
-        ((congrArg (p.1 ≫ ·) hh.symm).trans (Category.assoc _ _ _).symm)))
+        ((congrArg (p.val ≫ ·) hh.symm).trans (Category.assoc _ _ _).symm)))
   rw [← eq_of_heq H]
   have hp := congrArg Subtype.val (pullbackFiberAut_projection a x σ V p)
-  change (((pullbackFiberAut a x σ V).asIso.hom p).1 ≫ pullback.fst V.hom a) = _ at hp
-  change _ = (((pullbackFiberAut a x σ V).asIso.hom p).1 ≫ h.left) ≫ pullback.fst W.hom b
+  change (((pullbackFiberAut a x σ V).asIso.hom p).val ≫ pullback.fst V.hom a) = _ at hp
+  change _ = (((pullbackFiberAut a x σ V).asIso.hom p).val ≫ h.left) ≫ pullback.fst W.hom b
   rw [← hp]
   exact (Category.assoc _ _ _).trans
-    ((congrArg (((pullbackFiberAut a x σ V).asIso.hom p).1 ≫ ·) hh.symm).trans
+    ((congrArg (((pullbackFiberAut a x σ V).asIso.hom p).val ≫ ·) hh.symm).trans
       (Category.assoc _ _ _).symm)
 
 /-- A commuting square of automorphisms can be transported across an isomorphism on one side and
@@ -791,8 +793,8 @@ private theorem etaleFundamentalGroupToCompatibleFamily_surjective_of_models {I 
         (f : (finiteEtaleBaseChange (c.π.app i.left)).obj V ⟶
           (finiteEtaleBaseChange (c.π.app j.left)).obj W),
         (finiteEtaleFiberFunctor x).map f ≫
-            (pullbackFiberAut (c.π.app j.left) x (σ.1 j) W).asIso.hom =
-          (pullbackFiberAut (c.π.app i.left) x (σ.1 i) V).asIso.hom ≫
+            (pullbackFiberAut (c.π.app j.left) x (σ.val j) W).asIso.hom =
+          (pullbackFiberAut (c.π.app i.left) x (σ.val i) V).asIso.hom ≫
             (finiteEtaleFiberFunctor x).map f) :
     Function.Surjective (etaleFundamentalGroupToCompatibleFamily D c i₀ x) := by
   intro σ
@@ -800,7 +802,7 @@ private theorem etaleFundamentalGroupToCompatibleFamily_surjective_of_models {I 
   have (i : Over i₀) : ConnectedSpace (E.obj i) := hconn i
   have : ConnectedSpace (c.whisker (Over.forget i₀)).pt := inferInstanceAs (ConnectedSpace c.pt)
   obtain ⟨τ, hτ⟩ := exists_etaleFundamentalGroup_of_compatible_stages_of_models E
-    (c.whisker (Over.forget i₀)) x σ.1 hmodel (hnat σ)
+    (c.whisker (Over.forget i₀)) x σ.val hmodel (hnat σ)
   refine ⟨τ, ?_⟩
   apply Subtype.ext
   funext i
@@ -827,7 +829,7 @@ private theorem etaleFundamentalGroup_homeomorph_of_bijective {I : Type u} [Cate
               {σ : ∀ j : Over i₀, EtaleFundamentalGroup (D.obj j.left) (x.map (c.π.app j.left)) //
                 CompatibleFundamentalGroupFamily D c i₀ x σ},
             ∀ (σ : EtaleFundamentalGroup c.pt x) (j : Over i₀),
-              (e σ).1 j =
+              (e σ).val j =
                 @etaleFundamentalGroupMap _ _ hX' (hconn j) (c.π.app j.left) x σ := by
   refine ⟨hX, ?_⟩
   let hGroup : Group {σ // CompatibleFundamentalGroupFamily D c i₀ x σ} :=
@@ -883,7 +885,7 @@ theorem etaleFundamentalGroup_homeomorph_compatibleFamilies {I : Type u} [Catego
               {σ : ∀ j : Over i₀, EtaleFundamentalGroup (D.obj j.left) (x.map (c.π.app j.left)) //
                 CompatibleFundamentalGroupFamily D c i₀ x σ},
             ∀ (σ : EtaleFundamentalGroup c.pt x) (j : Over i₀),
-              (e σ).1 j = @etaleFundamentalGroupMap _ _ hX (hconn j) (c.π.app j.left) x σ := by
+              (e σ).val j = @etaleFundamentalGroupMap _ _ hX (hconn j) (c.π.app j.left) x σ := by
   let hX : ConnectedSpace c.pt := connectedSpace_of_isLimit_of_connected_tail D c hc i₀ x
   let Φ := etaleFundamentalGroupToCompatibleFamily D c i₀ x
   have hsurj : Function.Surjective Φ := by
@@ -892,7 +894,7 @@ theorem etaleFundamentalGroup_homeomorph_compatibleFamilies {I : Type u} [Catego
       (fun σ i j V W f ↦
         pullbackFiberAut_naturality_between_stages (Over.forget i₀ ⋙ D) (c.whisker (Over.forget i₀))
           ((Functor.Initial.isLimitWhiskerEquiv (Over.forget i₀) c).symm hc)
-          x σ.1 σ.2 i j V W f)
+          x σ.val σ.property i j V W f)
   exact etaleFundamentalGroup_homeomorph_of_bijective D c i₀ x
     ⟨etaleFundamentalGroupToCompatibleFamily_injective D c hc i₀ x, hsurj⟩
 

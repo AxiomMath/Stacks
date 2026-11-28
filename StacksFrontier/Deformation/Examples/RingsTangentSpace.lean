@@ -99,7 +99,7 @@ public def kernelSMul (π : Q →ₐ[k] P)
     have hm : (a - b) * (x : Q) = 0 := by
       have hmem : (a - b) * (x : Q) ∈ RingHom.ker π.toRingHom ^ 2 := by
         rw [pow_two]
-        exact Ideal.mul_mem_mul h x.2
+        exact Ideal.mul_mem_mul h x.property
       rw [hI2] at hmem
       simpa using hmem
     refine Subtype.val_injective ?_
@@ -281,7 +281,7 @@ local instance : IsScalarTower k (TrivSqZeroExt k V) (P ⊗[k] V) :=
 
 private theorem coe_kerIdeal_fst (i : ↥(kerIdeal k V)) :
     (i : TrivSqZeroExt k V).fst = 0 := by
-  rw [(mem_kerIdeal_iff_inr k V (i : TrivSqZeroExt k V)).1 i.2, fst_inr]
+  rw [(mem_kerIdeal_iff_inr k V (i : TrivSqZeroExt k V)).1 i.property, fst_inr]
 
 private theorem coe_kerIdeal_smul_snd (a : TrivSqZeroExt k V) (i : ↥(kerIdeal k V)) :
     ((a • i : ↥(kerIdeal k V)) : TrivSqZeroExt k V).snd
@@ -344,7 +344,7 @@ private theorem firstOrderConormalHom_conormalCompare (hπa : IsFirstOrderReduct
     change firstOrderConormalHom π hπ (π q ⊗ₜ[k] (i : TrivSqZeroExt k V).snd)
       = (i : TrivSqZeroExt k V) • q
     rw [firstOrderConormalHom_tmul π hπ hker _ _ q rfl,
-      ← (mem_kerIdeal_iff_inr k V (i : TrivSqZeroExt k V)).1 i.2]
+      ← (mem_kerIdeal_iff_inr k V (i : TrivSqZeroExt k V)).1 i.property]
   | add z w hz hw => simp only [map_add, hz, hw]
 
 /-- **The kernel of a first-order flat deformation is `P ⊗[k] V`: injectivity.** This is where

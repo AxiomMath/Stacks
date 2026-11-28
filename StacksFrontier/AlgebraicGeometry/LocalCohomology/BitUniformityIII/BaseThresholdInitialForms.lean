@@ -157,7 +157,7 @@ theorem coe_eq_monomial_smul {n : ℕ} {y : reesAlgebra 𝔠} (hy : y ∈ reesGr
 
 /-- The coefficients of an element of the Rees algebra lie in the powers of the ideal. -/
 theorem coeff_mem_pow (y : reesAlgebra 𝔠) (n : ℕ) : ((y : C[X])).coeff n ∈ 𝔠 ^ n :=
-  (mem_reesAlgebra_iff 𝔠 _).1 y.2 n
+  (mem_reesAlgebra_iff 𝔠 _).1 y.property n
 
 /-- **Two fractions on the chart `D₊(b⁽¹⁾)` that agree have proportional numerators**: if
 `y / (b⁽¹⁾)ⁿ = y' / (b⁽¹⁾)ⁿ'` then `bᴹ⁺ⁿ' c = bᴹ⁺ⁿ c'` for some `M`, `c` and `c'` being the
@@ -175,7 +175,7 @@ theorem exists_pow_mul_coeff_eq {n n' : ℕ} {y y' : reesAlgebra 𝔠}
   simp only [Subalgebra.coe_mul, Subalgebra.coe_pow, coe_reesDegOne] at hc'
   rw [coe_eq_monomial_smul hy, coe_eq_monomial_smul hy', monomial_pow, monomial_pow,
     monomial_pow, monomial_mul_monomial, monomial_mul_monomial, monomial_mul_monomial,
-    monomial_mul_monomial, coeff_monomial, coeff_monomial, ite_eq_left (by ring),
+    monomial_mul_monomial, coeff_monomial_apply, coeff_monomial_apply, ite_eq_left (by ring),
     ite_eq_left (by ring)] at hc'
   rwa [pow_add, pow_add, mul_assoc, mul_assoc]
 
@@ -184,7 +184,7 @@ theorem coeff_reesDegOne_pow_mul {n k : ℕ} {y : reesAlgebra 𝔠} (hy : y ∈ 
     (((reesDegOne 𝔠 hb ^ k * y : reesAlgebra 𝔠) : C[X])).coeff (n + k) =
       b ^ k * ((y : C[X])).coeff n := by
   conv_lhs => rw [Subalgebra.coe_mul, Subalgebra.coe_pow, coe_reesDegOne,
-    coe_eq_monomial_smul hy, monomial_pow, monomial_mul_monomial, coeff_monomial,
+    coe_eq_monomial_smul hy, monomial_pow, monomial_mul_monomial, coeff_monomial_apply,
     ite_eq_left (by ring)]
 
 /-- Multiplying an element of degree `n` by `(b⁽¹⁾)ᵏ` gives an element of degree `n + k`. -/
@@ -341,7 +341,7 @@ theorem awayMk_mem_map_chartAwayMap_iff {n : ℕ} {y : reesAlgebra 𝔠}
           ext1
           simp [pow_add]
         · rw [Subalgebra.coe_mul, coe_eq_monomial_smul hw', coe_eq_monomial_smul hw,
-            monomial_mul_monomial, coeff_monomial, ite_eq_left rfl,
+            monomial_mul_monomial, coeff_monomial_apply, ite_eq_left rfl,
             show b ^ N * (((w' : C[X])).coeff m' * ((w : C[X])).coeff m) =
               ((w' : C[X])).coeff m' * (b ^ N * ((w : C[X])).coeff m) by ring,
             show m' + m + N + 1 = m' + (m + N + 1) by ring]
@@ -508,15 +508,16 @@ variable {π}
 /-- The degree-one elements `b⁽¹⁾`, `b ∈ 𝔠`, generate the Rees algebra over its degree-zero part,
 so their standard opens cover the blowup. -/
 theorem iSup_basicOpen_reesDegOne_eq_top :
-    ⨆ b : 𝔠, Proj.basicOpen (reesGrading 𝔠) (reesDegOne 𝔠 b.2) = ⊤ := by
-  refine Proj.iSup_basicOpen_eq_top' _ _ (fun b => ⟨1, reesDegOne_mem_reesGrading 𝔠 b.2⟩) ?_
-  have hrange : Set.range (fun b : 𝔠 => reesDegOne 𝔠 b.2) =
+    ⨆ b : 𝔠, Proj.basicOpen (reesGrading 𝔠) (reesDegOne 𝔠 b.property) = ⊤ := by
+  refine Proj.iSup_basicOpen_eq_top' _ _ (fun b => ⟨1, reesDegOne_mem_reesGrading 𝔠 b.property⟩) ?_
+  have hrange : Set.range (fun b : 𝔠 => reesDegOne 𝔠 b.property) =
       ((reesGrading 𝔠 1 : Submodule C (reesAlgebra 𝔠)) : Set (reesAlgebra 𝔠)) := by
     ext y
-    refine ⟨?_, fun hy => ⟨⟨((y : reesAlgebra 𝔠) : C[X]).coeff 1, by simpa [pow_one] using y.2 1⟩,
+    refine ⟨?_,
+        fun hy => ⟨⟨((y : reesAlgebra 𝔠) : C[X]).coeff 1, by simpa [pow_one] using y.property 1⟩,
       Subtype.ext (coe_eq_monomial 𝔠 hy).symm⟩⟩
     rintro ⟨b, rfl⟩
-    exact reesDegOne_mem_reesGrading 𝔠 b.2
+    exact reesDegOne_mem_reesGrading 𝔠 b.property
   rw [hrange]
   exact adjoin_reesGradingZero_reesGrading_one_eq_top 𝔠
 
@@ -525,23 +526,23 @@ theorem iSup_basicOpen_reesDegOne_eq_top :
 theorem ker_grImmersion (hπ : IsGrQuotient 𝔠 π) :
     (grImmersion π hπs).ker = thickeningIdeal 𝔠 1 := by
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top
-    (fun b : 𝔠 => ⟨Proj.basicOpen (reesGrading 𝔠) (reesDegOne 𝔠 b.2),
-      Proj.isAffineOpen_basicOpen _ _ (reesDegOne_mem_reesGrading 𝔠 b.2) one_pos⟩)
+    (fun b : 𝔠 => ⟨Proj.basicOpen (reesGrading 𝔠) (reesDegOne 𝔠 b.property),
+      Proj.isAffineOpen_basicOpen _ _ (reesDegOne_mem_reesGrading 𝔠 b.property) one_pos⟩)
     iSup_basicOpen_reesDegOne_eq_top fun b => ?_
   have hthick : thickeningIdeal 𝔠 1 = (Scheme.IdealSheafData.ofIdealTop
       (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of C)).inv.hom 𝔠)).comap (toSpec 𝔠) :=
     pow_one _
-  rw [hthick, ideal_comap_toSpec_basicOpen b.2 _ (map_ideal_ofIdealTop_map_eq 𝔠),
+  rw [hthick, ideal_comap_toSpec_basicOpen b.property _ (map_ideal_ofIdealTop_map_eq 𝔠),
     Scheme.Hom.ker_apply]
   have := Stacks.ProjQuotientChartIdeal.isIso_awayToSection
-    (reesDegOne_mem_reesGrading 𝔠 b.2) one_pos
+    (reesDegOne_mem_reesGrading 𝔠 b.property) one_pos
   have hbij := ConcreteCategory.bijective_of_isIso
-    (Proj.awayToSection (reesGrading 𝔠) (reesDegOne 𝔠 b.2))
+    (Proj.awayToSection (reesGrading 𝔠) (reesDegOne 𝔠 b.property))
   ext x
   obtain ⟨z, rfl⟩ := hbij.2 x
   refine (Stacks.ProjQuotientChartIdeal.awayToSection_mem_ker_app_projMap_iff π _
-    (reesDegOne_mem_reesGrading 𝔠 b.2) one_pos z).trans ?_
-  rw [ker_awayMap_eq_map_chartAwayMap hπ b.2]
+    (reesDegOne_mem_reesGrading 𝔠 b.property) one_pos z).trans ?_
+  rw [ker_awayMap_eq_map_chartAwayMap hπ b.property]
   refine Iff.trans ?_ (Ideal.mem_map_iff_of_surjective _ hbij.2).symm
   refine ⟨fun h => ⟨z, h, rfl⟩, ?_⟩
   rintro ⟨w, hw, hwz⟩
@@ -584,7 +585,7 @@ def grIdeal : HomogeneousIdeal (reesGrading 𝔠) where
     change (((DirectSum.decompose (reesGrading 𝔠) y i : reesGrading 𝔠 i) : reesAlgebra 𝔠) :
       C[X]).coeff n ∈ 𝔠 ^ (n + 1)
     have hdec : DirectSum.decompose (reesGrading 𝔠) y = reesDecompose 𝔠 y := rfl
-    rw [hdec, reesDecompose_apply, coe_reesComponent, coeff_monomial]
+    rw [hdec, reesDecompose_apply, coe_reesComponent, coeff_monomial_apply]
     split_ifs with h
     · subst h
       exact hy i
@@ -773,7 +774,7 @@ theorem grTwistIso_eq (q : ℕ) : grTwistIso hπs hπ q = kerTensorIso (grImmers
 theorem grTwistIso_thickeningSections (q : ℕ) (x : (𝔠 ^ q : Ideal C)) :
     ((grTwistIso hπs hπ q).hom.val.app (op ⊤)).hom (thickeningSections 𝔠 1 q x) =
       degreeSection 𝒢 q ⟨π (reesGradingEquivPow 𝔠 q x : reesAlgebra 𝔠),
-        π.map_mem (reesGradingEquivPow 𝔠 q x).2⟩ := by
+        π.map_mem (reesGradingEquivPow 𝔠 q x).property⟩ := by
   rw [grTwistIso_eq]
   exact (congrArg (fun t => ((kerTensorIso (grImmersion π hπs)
     (thickeningIdeal 𝔠 1) (ker_grImmersion hπs hπ) (blowupTwist 𝔠 q) (twistingSheaf 𝒢 (q : ℤ))
@@ -862,7 +863,7 @@ theorem bijective_cdivMod_iff (q : ℕ) :
     Function.Bijective (cdivMod 𝔠 0 q) ↔ Function.Bijective (degreeSection 𝒢 q) := by
   -- the class in `Gr_𝔠(C)_q`
   let ρ : (𝔠 ^ q : Ideal C) → 𝒢 q := fun x => ⟨π (reesGradingEquivPow 𝔠 q x : reesAlgebra 𝔠),
-    π.map_mem (reesGradingEquivPow 𝔠 q x).2⟩
+    π.map_mem (reesGradingEquivPow 𝔠 q x).property⟩
   have hρs : Function.Surjective ρ := by
     intro y
     obtain ⟨a, ha⟩ := Proj.gradedAddHom_surjective_of_surjective π hπs q y
@@ -870,8 +871,8 @@ theorem bijective_cdivMod_iff (q : ℕ) :
     exact ⟨x, ha⟩
   have hρ0 : ∀ x, ρ x = 0 ↔ (x : C) ∈ 𝔠 ^ (q + 1) := by
     intro x
-    have h := hπ q _ (reesGradingEquivPow 𝔠 q x).2
-    rw [coe_reesGradingEquivPow, Polynomial.coeff_monomial, ite_eq_left rfl] at h
+    have h := hπ q _ (reesGradingEquivPow 𝔠 q x).property
+    rw [coe_reesGradingEquivPow, Polynomial.coeff_monomial_apply, ite_eq_left rfl] at h
     rw [← h, Subtype.ext_iff]
     rfl
   -- the comparison of sections
@@ -981,8 +982,8 @@ include hx in
 theorem eval_mem_pow_of_isHomogeneous {p : MvPolynomial (Fin (d + 1)) R} {m : ℕ}
     (hp : p.IsHomogeneous m) : MvPolynomial.eval x p ∈ 𝔞 ^ m := by
   have h := coe_reesPresentation_apply 𝔞 x hx hp
-  have hc := (mem_reesAlgebra_iff 𝔞 _).1 (reesPresentation 𝔞 x hx p).2 m
-  rwa [h, Polynomial.coeff_monomial, ite_eq_left rfl] at hc
+  have hc := (mem_reesAlgebra_iff 𝔞 _).1 (reesPresentation 𝔞 x hx p).property m
+  rwa [h, Polynomial.coeff_monomial_apply, ite_eq_left rfl] at hc
 
 /-- The map `R[T₀, …, T_d] ⟶ Gr_𝔞(R ⧸ J)`, `Tⱼ ↦ x̄ⱼ` in degree one. -/
 abbrev grPresentation :
@@ -1005,7 +1006,7 @@ theorem grPresentation_eq_zero_iff {m : ℕ} {p : MvPolynomial (Fin (d + 1)) R}
   have hmem : reesPresentationQuot 𝔞 x hx J p ∈ reesGrading (𝔞.map (Ideal.Quotient.mk J)) m :=
     (reesPresentationQuot 𝔞 x hx J).map_mem ((MvPolynomial.mem_homogeneousSubmodule _ _).2 hp)
   refine (isGrQuotient_grQuotient _ m _ hmem).trans ?_
-  rw [coe_reesPresentationQuot_apply 𝔞 x hx J hp, Polynomial.coeff_monomial, ite_eq_left rfl,
+  rw [coe_reesPresentationQuot_apply 𝔞 x hx J hp, Polynomial.coeff_monomial_apply, ite_eq_left rfl,
     ← Ideal.map_pow, Ideal.mem_quotient_iff_mem_sup]
 
 /-- The homogeneous ideal of `R[T]` of the forms that vanish in `Gr_𝔞(R ⧸ J)`. -/

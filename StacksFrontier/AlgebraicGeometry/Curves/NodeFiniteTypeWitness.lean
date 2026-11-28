@@ -103,7 +103,7 @@ abbrev nodalPlaneAlgebra : Type u :=
 theorem isRelPrime_X_zero_X_one :
     IsRelPrime (MvPolynomial.X 0 : MvPolynomial (Fin 2) k) (MvPolynomial.X 1) := by
   rintro d ⟨e, he⟩ hd1
-  rcases (MvPolynomial.X_prime (i := (0 : Fin 2)) (R := k)).irreducible.isUnit_or_isUnit he with
+  rcases (MvPolynomial.prime_X (i := (0 : Fin 2)) (R := k)).irreducible.isUnit_or_isUnit he with
     hu | hu
   · exact hu
   · have hassoc : Associated d (MvPolynomial.X 0 : MvPolynomial (Fin 2) k) :=
@@ -114,9 +114,9 @@ theorem isRelPrime_X_zero_X_one :
 theorem isRadical_X_zero_mul_X_one :
     IsRadical ((MvPolynomial.X 0 : MvPolynomial (Fin 2) k) * MvPolynomial.X 1) :=
   fun _ _ hy => (isRelPrime_X_zero_X_one k).mul_dvd
-    ((MvPolynomial.X_prime (i := (0 : Fin 2)) (R := k)).dvd_of_dvd_pow
+    ((MvPolynomial.prime_X (i := (0 : Fin 2)) (R := k)).dvd_of_dvd_pow
       ((dvd_mul_right _ _).trans hy))
-    ((MvPolynomial.X_prime (i := (1 : Fin 2)) (R := k)).dvd_of_dvd_pow
+    ((MvPolynomial.prime_X (i := (1 : Fin 2)) (R := k)).dvd_of_dvd_pow
       ((dvd_mul_left _ _).trans hy))
 
 /-- **`k[x, y]/(xy)` is reduced.** -/
@@ -495,9 +495,9 @@ theorem not_isReduced_doubleLinePlaneLocalRing :
   rw [← hts, ← map_mul, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at hs
   obtain ⟨c, hc⟩ := hs
   have ht : t = MvPolynomial.X 0 * c :=
-    mul_right_cancel₀ (MvPolynomial.X_prime (i := (0 : Fin 2)) (R := k)).ne_zero
+    mul_right_cancel₀ (MvPolynomial.prime_X (i := (0 : Fin 2)) (R := k)).ne_zero
       (by linear_combination hc)
-  refine s.2 ?_
+  refine s.property ?_
   rw [← hts]
   exact RingHom.mem_ker.mpr (by simp [doubleLinePlaneEvalOrigin_mk, ht])
 

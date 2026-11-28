@@ -12,6 +12,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.CoproductAlgebraic
 public import StacksFrontier.AlgebraicGeometry.Spaces.EtaleChartCriterion
 public import StacksFrontier.AlgebraicGeometry.Spaces.QuotientAlgebraic
 public import StacksFrontier.AlgebraicGeometry.Spaces.SheafCoproduct
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Coproducts in the spaces-étale site of an algebraic space

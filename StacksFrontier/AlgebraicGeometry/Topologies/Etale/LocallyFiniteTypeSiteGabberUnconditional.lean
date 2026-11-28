@@ -42,8 +42,6 @@ open Stacks.Cohomology.CohomologicalDescent
 
 universe u
 
-attribute [local instance 5000] SheafOfModules.instAbelian
-
 namespace AlgebraicGeometry.Scheme.ZariskiRiemann
 
 /-- **Exposé XVIII-A, Corollary 1.2** (Gabber): for every `n`, the fraction field of a strictly
@@ -110,7 +108,7 @@ theorem localSerre (Λ : Type u) [CommRing Λ] [Finite Λ]
         (∀ V hV, ∃ d : ℕ, b.degreeBound V hV = d ∧
           ((liftedEquiv S).inverse.obj V).obj.hom.etaleCohomologyBound = d) ∧
         ∀ V hV (𝒰 : PreZeroHypercover.{u + 1} V),
-          (b.coverings V hV).cov 𝒰 ↔ IsQuasiCompactEtaleCovering 𝒰 :=
+          𝒰 ∈ (b.coverings V hV).cov ↔ IsQuasiCompactEtaleCovering 𝒰 :=
   localSerre_of_gabberVanishing Λ hS (gabberVanishing hS hn)
 
 end AlgebraicGeometry.Scheme.LocallyFiniteTypeEtale

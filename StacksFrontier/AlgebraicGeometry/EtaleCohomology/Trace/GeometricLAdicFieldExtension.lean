@@ -54,7 +54,7 @@ attribute [local instance] HasDerivedCategory.standard moduleCat_hasLimitsOfSize
 
 section Scheme
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   (k' : Type u) [Field k'] [Algebra k k'] [Module.Finite k k']
 
 /-- For a finite extension `k'` of `k`, the morphism `Spec k' ⟶ Spec k` is locally of finite
@@ -89,8 +89,8 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k)) (k' : Type u) [Field k'] [Algebra k k']
-  [Module.Finite k k'] [IsNoetherian X.1] [IsNoetherian (fieldExtensionScheme B X f k').1]
+  {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k)) (k' : Type u) [Field k'] [Algebra k k']
+  [Module.Finite k k'] [IsNoetherian X.obj] [IsNoetherian (fieldExtensionScheme B X f k').obj]
 
 /-- Two commutative squares paste to a commutative rectangle. -/
 private lemma square_paste {D : Type*} [Category* D] {P Q P' Q' R S : D} {a : P ⟶ Q}
@@ -157,11 +157,11 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ) [Fact ℓ.Prime]
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
   [∀ (n : ℕ) (T : B.Scheme), HasWeakSheafify (SmallEtale.topology B T.obj T.property)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-  {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k)) [LocallyOfFiniteType f]
+  {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k)) [LocallyOfFiniteType f]
   [QuasiCompact f] [IsSeparated f] (j : CompactificationOf (Over.mk f))
   (k' : Type u) [Field k'] [Fintype k'] [Algebra k k'] [Module.Finite k k']
   (kbar : Type u) [Field kbar] [Algebra k kbar] [Algebra k' kbar] [IsScalarTower k k' kbar]
-  [IsNoetherian X.1] [IsNoetherian (fieldExtensionScheme B X f k').1]
+  [IsNoetherian X.obj] [IsNoetherian (fieldExtensionScheme B X f k').obj]
   (F : LAdicSheaf.{u, u + 1} B X ℓ) (i : ℤ)
 
 /-- **`Hⁱ_c(X_{k̄}, Fₙ) ≅ Hⁱ_c(X'_{k̄}, (g⁻¹F)ₙ)`** at a finite level. -/

@@ -293,7 +293,7 @@ theorem exists_opens_support_chartDatum [IsSeparated f] (s : Spec (.of k) ⟶ X)
         obtain ⟨t₀, ht₀⟩ := hv₀
         change pr.base y ∈ V
         rw [← ht, Subsingleton.elim t t₀, ht₀]
-        exact v₀.2
+        exact v₀.property
       · right
         rw [Scheme.Opens.range_ι]
         exact hy, fun x hx => by
@@ -369,7 +369,7 @@ theorem rationalPointKummerClassNondivisible_of_kummerFlagPurity [IsAlgClosed kb
   have hy₀U : y₀ ∈ U := by
     change (pullback.fst f (specAlgebraMap k kbar)).base y₀ ∈ V
     rw [hy₀]
-    exact v₀.2
+    exact v₀.property
   have : IrreducibleSpace U.toScheme := Subtype.irreducibleSpace
     ((IrreducibleSpace.isIrreducible_univ _).2.subset_irreducible ⟨y₀, hy₀U⟩ U.isOpen
       subset_rfl (Set.subset_univ _))

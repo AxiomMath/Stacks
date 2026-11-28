@@ -141,11 +141,11 @@ theorem exists_quadruplePoint_eq {W : BigFppfOver B S hS} (w : W ⟶ X) {k : ℕ
         (Scheme.topIso _).inv ≫ F.classifyingMorphism (d.algebra X f)
           (clauseTwoTopClass ψ ((BigFppfOver.toScheme B S hS).map w) hk) ∧
       yoneda.map s' ≫ d.fibreToSpace X f = d.quadruplePoint ψ w hk := by
-  obtain ⟨z, hz1, hz2⟩ : ∃ z, d.quadruplePoint ψ w hk = ((d.pointEquivProjOver X f w).symm z).1 ∧
-      z.1 = (Scheme.topIso _).inv ≫ F.classifyingMorphism (d.algebra X f)
+  obtain ⟨z, hz1, hz2⟩ : ∃ z, d.quadruplePoint ψ w hk = ((d.pointEquivProjOver X f w).symm z).val ∧
+      z.val = (Scheme.topIso _).inv ≫ F.classifyingMorphism (d.algebra X f)
         (clauseTwoTopClass ψ ((BigFppfOver.toScheme B S hS).map w) hk) := ⟨_, rfl, rfl⟩
-  exact ⟨(d.pointEquivOver X f w ((d.pointEquivProjOver X f w).symm z)).1,
-    (d.pointEquivOver X f w ((d.pointEquivProjOver X f w).symm z)).2,
+  exact ⟨(d.pointEquivOver X f w ((d.pointEquivProjOver X f w).symm z)).val,
+    (d.pointEquivOver X f w ((d.pointEquivProjOver X f w).symm z)).property,
     (d.pointEquivProjOver_apply X f w ((d.pointEquivProjOver X f w).symm z)).symm.trans
       ((congrArg Subtype.val ((d.pointEquivProjOver X f w).apply_symm_apply z)).trans hz2),
     (d.map_pointEquivOver X f w ((d.pointEquivProjOver X f w).symm z)).trans hz1.symm⟩
@@ -267,7 +267,7 @@ end GradedAlgebraRestriction
 namespace RelativeProjSituation
 
 variable (s : RelativeProjSituation.{u, m}) {X : BigFppfOver s.site s.base s.containsBase}
-    {f : yoneda.obj X ⟶ s.space.1}
+    {f : yoneda.obj X ⟶ s.space.obj}
     {L : ((BigFppfOver.toScheme s.site s.base s.containsBase).obj X).Modules}
     [Stacks.Ample.IsInvertibleModule _ L]
     (ψ : Twisting (𝟙 ((BigFppfOver.toScheme s.site s.base s.containsBase).obj X))

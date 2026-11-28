@@ -302,9 +302,9 @@ open `U ⊆ X` correspond to the degree-`d` Hilbert families in `U` over `T`, wh
 are closed in `X ×_S T` (for instance for `X ⟶ S` separated). -/
 def supportedInEquiv [ClosedInAmbient X d U] (T : Over S) :
     {Z : HilbertFamily X T d // Z.SupportedIn U} ≃ HilbertFamily (restrictOver X U) T d where
-  toFun Z := Z.1.restrictOpen Z.2
+  toFun Z := Z.val.restrictOpen Z.property
   invFun Z := ⟨Z.extendOpen, Z.extendOpen_supportedIn⟩
-  left_inv Z := Subtype.ext (Z.1.extendOpen_restrictOpen Z.2)
+  left_inv Z := Subtype.ext (Z.val.extendOpen_restrictOpen Z.property)
   right_inv Z := Z.restrictOpen_extendOpen
 
 /-- The natural isomorphism between the subfunctor of the degree-`d` Hilbert functor of `X`
@@ -314,7 +314,7 @@ def supportedInIso [ClosedInAmbient X d U] :
     (supportedIn X d U).toFunctor ≅ hilbertFunctorOfRank (restrictOver X U) d :=
   NatIso.ofComponents (fun T => (supportedInEquiv (U := U) T.unop).toIso) fun g => by
     ext Z
-    exact HilbertFamily.restrictOpen_baseChange g.unop Z.1 Z.2
+    exact HilbertFamily.restrictOpen_baseChange g.unop Z.val Z.property
 
 /-- A scheme representing the degree-`d` Hilbert functor of an open `U ⊆ X` represents the
 subfunctor of families in `X` supported in `U`, when families in `U` are closed in `X ×_S T`,

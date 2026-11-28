@@ -108,7 +108,7 @@ theorem piecePresheaf_eq_zero_of_neg {n : ℤ} (hn : n < 0) (U : ((Spec R).Opens
   have hbot := gradedPiece_eq_bot_of_neg M hn
   induction t using TensorProduct.inductionOn with
   | tmul a z =>
-      have hz : z = 0 := Subtype.ext (Submodule.mem_bot R |>.mp (hbot ▸ z.2))
+      have hz : z = 0 := Subtype.ext (Submodule.mem_bot R |>.mp (hbot ▸ z.property))
       rw [hz]
       exact TensorProduct.tmul_zero _ a
   | add t t' ht ht' =>

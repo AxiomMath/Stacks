@@ -68,6 +68,27 @@ Not registered: derived base change over `X` and over the finite schemes over it
 * [Stacks Project, Tag 06YY](https://stacks.math.columbia.edu/tag/06YY)
 -/
 
+attribute [local instance]
+  Stacks.Cohomology.CoefficientChange.additive_pullbackTopos_coefficientChange
+attribute [local instance]
+  Stacks.Cohomology.hasLeftDerivedFunctor_pullbackOnHomotopy_coefficientChange
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.additive_coefficientHom_pushforwardTopos
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.hasMapBifunctor_sheafTensor
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.preservesFiniteColimits_coefficientHom_pushforwardTopos
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.preservesFiniteLimits_coefficientHom_pushforwardTopos
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullbackCommShift
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pullback_isTriangulated
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.pushforwardCommShift
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_additive
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.sheafTensor_obj_additive
+
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

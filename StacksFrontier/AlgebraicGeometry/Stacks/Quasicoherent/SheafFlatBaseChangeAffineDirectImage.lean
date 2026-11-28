@@ -55,10 +55,6 @@ No `@[stacks]` attribute is claimed: this is an input of the proof of Stacks 077
 
 open CategoryTheory CategoryTheory.Limits Opposite Stacks.PresheafOfModules
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 namespace AlgebraicGeometry.Stack
 
 universe u w

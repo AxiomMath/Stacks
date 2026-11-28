@@ -491,7 +491,7 @@ theorem exists_away_cohomologyBaseChange [IsNoetherianRing A] [IsProper f] [F.Is
         exact congrArg Subtype.val (alternatingCochainBaseChangeₗ_sectionsToAlternatingₗ f U F hUW
           g' U' (Equiv.refl I) hU'eq φ f' hbase s)
       · ext s
-        exact (cochainBaseChange_cechD g' U U' (Equiv.refl I) F hU'eq 0 s.1).symm
+        exact (cochainBaseChange_cechD g' U U' (Equiv.refl I) F hU'eq 0 s.val).symm
     set α := algebraMap A (Localization.Away g)
     let N := (ModuleCat.extendScalars.{u, u, u} α).obj (ModuleCat.of A Γ(F, ⊤))
     let LC := ((ModuleCat.extendScalars.{u, u, u} α).mapHomologicalComplex

@@ -236,7 +236,7 @@ public noncomputable abbrev dualEvaluation (N : X.Modules) :
     (Stacks.ProjectionFormula.tensorRightInvertible X N).obj
         (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf N) ⟶
       SheafOfModules.unit X.ringCatSheaf :=
-  Stacks.SheafOfModules.evaluation X.presheaf X.ringCatSheaf.2 N
+  Stacks.SheafOfModules.evaluation X.presheaf X.ringCatSheaf.property N
 
 /-- `dualEvaluation` on a local pure tensor. -/
 public theorem dualEvaluation_tensorSheafUnit (N : X.Modules) (U : X.Opensᵒᵖ)
@@ -244,7 +244,7 @@ public theorem dualEvaluation_tensorSheafUnit (N : X.Modules) (U : X.Opensᵒᵖ
     (dualEvaluation N).val.app U
         ((PresheafOfModules.tensorSheafUnit (Stacks.AlgebraicGeometry.ReflexiveModules.dualSheaf N)
           N).app U (φ ⊗ₜ x)) = (φ.app (op (Over.mk (𝟙 U.unop)))).hom x :=
-  Stacks.SheafOfModules.evaluation_tensorPt X.presheaf X.ringCatSheaf.2 N U φ x
+  Stacks.SheafOfModules.evaluation_tensorPt X.presheaf X.ringCatSheaf.property N U φ x
 
 /-- **The evaluation pairing is dinatural**: for `u : N' ⟶ N`, pairing `u^∨ φ` with a section
 `x` of `N'` is pairing `φ` with `u x`. -/
@@ -280,12 +280,12 @@ public theorem dualEvaluation_dualMap {N N' : X.Modules} (u : N' ⟶ N) :
 
 /-- `isoDualSheaf_of_tensor_iso_unit` is characterized by the evaluation pairing. -/
 public theorem isoDualSheaf_of_tensor_iso_unit_evaluation (N R : X.Modules)
-    [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 N]
+    [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N]
     (t : (Stacks.ProjectionFormula.tensorRightInvertible X N).obj R ≅ SheafOfModules.unit _) :
     (Stacks.ProjectionFormula.tensorRightInvertible X N).map
         (isoDualSheaf_of_tensor_iso_unit N R t).hom ≫ dualEvaluation N = t.hom := by
   have hI : IsIso (dualEvaluation N) :=
-    Stacks.SheafOfModules.Invertible.isIso_evaluation X.presheaf X.ringCatSheaf.2 N
+    Stacks.SheafOfModules.Invertible.isIso_evaluation X.presheaf X.ringCatSheaf.property N
   exact (congrArg (· ≫ dualEvaluation N) ((Stacks.ProjectionFormula.tensorRightInvertible X
     N).map_preimage _)).trans ((Category.assoc _ _ _).trans
       ((congrArg (t.hom ≫ ·) (@asIso _ _ _ _ _ hI).inv_hom_id).trans (Category.comp_id _)))
@@ -294,8 +294,8 @@ public theorem isoDualSheaf_of_tensor_iso_unit_evaluation (N R : X.Modules)
 compatible with the trivializations `R ⊗ N ≅ 𝒪` and `R' ⊗ N' ≅ 𝒪`, the identifications
 `R ≅ N^∨` and `R' ≅ N'^∨` correspond under `b` and the dual of `a⁻¹`. -/
 public theorem isoDualSheaf_of_tensor_iso_unit_naturality {N N' R R' : X.Modules}
-    [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 N]
-    [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 N']
+    [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N]
+    [Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property N']
     (a : N ≅ N') (b : R ⟶ R')
     (t : (Stacks.ProjectionFormula.tensorRightInvertible X N).obj R ≅ SheafOfModules.unit _)
     (t' : (Stacks.ProjectionFormula.tensorRightInvertible X N').obj R' ≅ SheafOfModules.unit _)
@@ -304,7 +304,7 @@ public theorem isoDualSheaf_of_tensor_iso_unit_naturality {N N' R R' : X.Modules
         Stacks.AlgebraicGeometry.ReflexiveModules.dualMap a.inv =
       b ≫ (isoDualSheaf_of_tensor_iso_unit N' R' t').hom := by
   have hI : IsIso (dualEvaluation N') :=
-    Stacks.SheafOfModules.Invertible.isIso_evaluation X.presheaf X.ringCatSheaf.2 N'
+    Stacks.SheafOfModules.Invertible.isIso_evaluation X.presheaf X.ringCatSheaf.property N'
   apply (Stacks.ProjectionFormula.tensorRightInvertible X N').map_injective
   refine (Iso.cancel_iso_hom_right _ _ (@asIso _ _ _ _ (dualEvaluation N') hI)).mp ?_
   have hP := isoDualSheaf_of_tensor_iso_unit_evaluation N R t

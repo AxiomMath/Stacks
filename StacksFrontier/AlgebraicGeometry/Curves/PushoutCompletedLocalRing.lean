@@ -89,7 +89,7 @@ private noncomputable def primeSpectrumPiFieldEquivFin
         have hp : p = closedPoint (K i) := by
           apply PrimeSpectrum.ext
           have hpb : p.asIdeal = ⊥ :=
-            (p.asIdeal.eq_bot_or_top).resolve_right p.2.ne_top
+            (p.asIdeal.eq_bot_or_top).resolve_right p.isPrime.ne_top
           change p.asIdeal = IsLocalRing.maximalIdeal (K i)
           rw [hpb, IsLocalRing.maximalIdeal_eq_bot]
         subst p
@@ -119,7 +119,7 @@ private lemma adicCompletionMap_isLocalHom
     (f : A →+* B) [IsLocalHom f] :
     IsLocalHom (adicCompletionMap f (IsLocalRing.maximalIdeal A)
       (IsLocalRing.maximalIdeal B) (IsLocalRing.map_maximalIdeal_le f)) := by
-  apply ((IsLocalRing.local_hom_TFAE _).out 1 3).mpr
+  apply ((IsLocalRing.local_hom_tfae _).out 1 3).mpr
   rw [AdicCompletion.maximalIdeal_eq_map, Ideal.map_map,
     adicCompletionMap_comp_algebraMap, ← Ideal.map_map,
     AdicCompletion.maximalIdeal_eq_map]
@@ -936,7 +936,7 @@ public theorem exists_pushoutCompletedLocalRing_isPullback
       (fun f ↦ eqToHom (congrArg (fun U ↦ Γ(s.Y, U)) hVyTop) ≫ f) htop
   let pW : Ideal R := (hW.primeIdealOf ⟨x, hxW⟩).asIdeal
   have hqYbot : (hVy.primeIdealOf ⟨y, hyVy⟩).asIdeal = ⊥ :=
-    have := (hVy.primeIdealOf ⟨y, hyVy⟩).2
+    have := (hVy.primeIdealOf ⟨y, hyVy⟩).isPrime
     eq_bot_of_ringEquiv_field eB.commRingCatIsoToRingEquiv _
   let p : Ideal R := RingHom.ker β
   have hpW : pW = p := by
@@ -984,14 +984,14 @@ public theorem exists_pushoutCompletedLocalRing_isPullback
         exact hrβ
       rw [← hrα]
       exact Ideal.mem_map_of_mem α hrp
-  have hδker_le (q : p.primesOver A) : RingHom.ker δ ≤ q.1 := by
+  have hδker_le (q : p.primesOver A) : RingHom.ker δ ≤ q.val := by
     rw [← hmapαp, Ideal.map_le_iff_le_comap]
-    exact le_of_eq q.2.2.over
+    exact le_of_eq q.property.2.over
   let primesEquiv : p.primesOver A ≃ PrimeSpectrum C :=
-    { toFun := fun q ↦ ⟨Ideal.map δ q.1,
+    { toFun := fun q ↦ ⟨Ideal.map δ q.val,
         Ideal.map_isPrime_of_surjective hδsurj (hδker_le q)⟩
       invFun := fun q ↦ ⟨Ideal.comap δ q.asIdeal, by
-        let : q.asIdeal.IsPrime := q.2
+        let : q.asIdeal.IsPrime := q.isPrime
         have hγq : Ideal.comap γ q.asIdeal = ⊥ :=
           eq_bot_of_ringEquiv_field eB.commRingCatIsoToRingEquiv _
         refine ⟨Ideal.comap_isPrime δ q.asIdeal, ⟨?_⟩⟩
@@ -1003,7 +1003,7 @@ public theorem exists_pushoutCompletedLocalRing_isPullback
       left_inv := by
         intro q
         apply Subtype.ext
-        change Ideal.comap δ (Ideal.map δ q.1) = q.1
+        change Ideal.comap δ (Ideal.map δ q.val) = q.val
         rw [Ideal.comap_map_of_surjective δ hδsurj]
         rw [show Ideal.comap δ (⊥ : Ideal C) = RingHom.ker δ by rfl,
           sup_eq_left.mpr (hδker_le q)]
@@ -1051,18 +1051,18 @@ public theorem exists_pushoutCompletedLocalRing_isPullback
         exact hpoint
       simpa only [PrimeSpectrum.comap_asIdeal] using
         congrArg (fun q : PrimeSpectrum R ↦ q.asIdeal) hpoint'
-    let : (qX i).IsPrime := (hVx.primeIdealOf ⟨x' i, hxVx i⟩).2
+    let : (qX i).IsPrime := (hVx.primeIdealOf ⟨x' i, hxVx i⟩).isPrime
     change (qX i).IsPrime ∧ (qX i).LiesOver p
     refine ⟨inferInstance, ?_⟩
     rw [Ideal.liesOver_iff]
     change p = (qX i).comap α
     rw [← hpW, hcomap]
-  let xq : p.primesOver A → s.X := fun q ↦ hVx.fromSpec ⟨q.1, q.2.1⟩
+  let xq : p.primesOver A → s.X := fun q ↦ hVx.fromSpec ⟨q.val, q.property.1⟩
   have hxqV (q : p.primesOver A) : xq q ∈ Vx := by
-    have hmem : (⟨q.1, q.2.1⟩ : PrimeSpectrum A) ∈ hVx.fromSpec ⁻¹ᵁ Vx := by
+    have hmem : (⟨q.val, q.property.1⟩ : PrimeSpectrum A) ∈ hVx.fromSpec ⁻¹ᵁ Vx := by
       rw [hVx.fromSpec_preimage_self]
       trivial
-    change hVx.fromSpec ⟨q.1, q.2.1⟩ ∈ Vx
+    change hVx.fromSpec ⟨q.val, q.property.1⟩ ∈ Vx
     exact hmem
   let : ∀ q : p.primesOver A, Algebra A (s.X.presheaf.stalk (xq q)) := fun q ↦
     (s.X.presheaf.germ Vx (xq q) (hxqV q)).hom.toAlgebra
@@ -1071,21 +1071,21 @@ public theorem exists_pushoutCompletedLocalRing_isPullback
   have : ∀ q : p.primesOver A, IsScalarTower R A (s.X.presheaf.stalk (xq q)) := fun q ↦
     IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
   have hlocq (q : p.primesOver A) :
-      IsLocalization.AtPrime (s.X.presheaf.stalk (xq q)) q.1 := by
+      IsLocalization.AtPrime (s.X.presheaf.stalk (xq q)) q.val := by
     have h := hVx.isLocalization_stalk ⟨xq q, hxqV q⟩
-    have hq : hVx.primeIdealOf ⟨xq q, hxqV q⟩ = ⟨q.1, q.2.1⟩ := by
-      have hsub : (⟨xq q, hxqV q⟩ : Vx) = hVx.isoSpec.inv ⟨q.1, q.2.1⟩ := by
+    have hq : hVx.primeIdealOf ⟨xq q, hxqV q⟩ = ⟨q.val, q.property.1⟩ := by
+      have hsub : (⟨xq q, hxqV q⟩ : Vx) = hVx.isoSpec.inv ⟨q.val, q.property.1⟩ := by
         apply Subtype.ext
         rfl
-      change hVx.isoSpec.hom ⟨xq q, hxqV q⟩ = ⟨q.1, q.2.1⟩
+      change hVx.isoSpec.hom ⟨xq q, hxqV q⟩ = ⟨q.val, q.property.1⟩
       rw [hsub]
-      exact congrArg (fun f : Spec (.of A) ⟶ Spec (.of A) => f ⟨q.1, q.2.1⟩)
+      exact congrArg (fun f : Spec (.of A) ⟶ Spec (.of A) => f ⟨q.val, q.property.1⟩)
         hVx.isoSpec.inv_hom_id
     simpa [hq] using h
   let : ∀ q : p.primesOver A, IsLocalization.AtPrime
-      (s.X.presheaf.stalk (xq q)) q.1 := hlocq
+      (s.X.presheaf.stalk (xq q)) q.val := hlocq
   let : ∀ q : p.primesOver A, IsNoetherianRing (s.X.presheaf.stalk (xq q)) := fun q =>
-    IsLocalization.isNoetherianRing q.1.primeCompl (s.X.presheaf.stalk (xq q)) inferInstance
+    IsLocalization.isNoetherianRing q.val.primeCompl (s.X.presheaf.stalk (xq q)) inferInstance
   let : Algebra R ((pushoutScheme s).presheaf.stalk x) :=
     (pushoutScheme s).presheaf.algebra_section_stalk ⟨x, hxW⟩
   have hlocx : IsLocalization.AtPrime ((pushoutScheme s).presheaf.stalk x) p := by

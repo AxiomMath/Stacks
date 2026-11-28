@@ -110,7 +110,7 @@ theorem elemLiftClassEquiv_infLiftClassEquiv
     (M : SiteModule D B) (t : (Dx.functor.obj M : Type u)) :
     (elemLiftClassEquiv (autPresheaf p hx) (𝟙 _)
         (squareZeroArrow D B (Spec (.of A)) hA toSD₀ hD M)
-        (infLiftClassEquiv p hp hx toSD₀ s hs hx' φ' Dx M t)).1 =
+        (infLiftClassEquiv p hp hx toSD₀ s hs hx' φ' Dx M t)).val =
       infIsomSec p hp hx toSD₀ s hs hx' φ' M (Dx.autEquiv M t) := by
   simp [infLiftClassEquiv]
 

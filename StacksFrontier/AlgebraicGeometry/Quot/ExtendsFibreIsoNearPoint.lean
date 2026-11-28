@@ -63,11 +63,11 @@ local notation "𝒯" => BigFppfOver.toScheme B integerBase hZ
 variable (B hZ) in
 /-- The residue field `Spec κ(s) ⟶ Q` of a point `s` of a scheme of the site, as a field-valued
 point of the algebraic space represented by `Q`. -/
-def residueFieldValuedPoint (Q : BigFppfOver B integerBase hZ) (s : Q.left.1) :
+def residueFieldValuedPoint (Q : BigFppfOver B integerBase hZ) (s : Q.left.obj) :
     Space.FieldValuedPoint B integerBase hZ (schemeSpace Q).obj where
-  carrier := Q.left.1.residueField s
+  carrier := Q.left.obj.residueField s
   contained := B.residueField_spec_contains Q.left.property s
-  toBase := Q.left.1.fromSpecResidueField s ≫ Q.hom.1
+  toBase := Q.left.obj.fromSpecResidueField s ≫ Q.hom.hom
   value := Space.residueFieldMap B integerBase hZ Q s _
 
 /-- A presentation of a fibre by a cartesian square of algebraic spaces is one of presheaves. -/
@@ -94,7 +94,7 @@ def ExtendsFibreIsoNearPoint : Prop :=
     (c₁ : X.total ⟶ Y₁.total) (c₂ : X.total ⟶ Y₂.total)
     (hc₁ : c₁ ≫ Y₁.toBase ≫ eqToHom (congrArg schemeSpace hb₁) = X.toBase)
     (hc₂ : c₂ ≫ Y₂.toBase ≫ eqToHom (congrArg schemeSpace hb₂) = X.toBase)
-    (s : X.base.left.1) (VX V₁ V₂ : BigFppfOver B integerBase hZ)
+    (s : X.base.left.obj) (VX V₁ V₂ : BigFppfOver B integerBase hZ)
     (vX : VX ⟶ (residueFieldValuedPoint B hZ X.base s).siteObject)
     (v₁ : V₁ ⟶ (residueFieldValuedPoint B hZ X.base s).siteObject)
     (v₂ : V₂ ⟶ (residueFieldValuedPoint B hZ X.base s).siteObject)

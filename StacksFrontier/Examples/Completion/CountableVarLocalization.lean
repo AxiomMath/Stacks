@@ -296,7 +296,7 @@ private lemma seriesTruncation_sub_mem_pow (T : CountableVarLocalization)
     seriesTruncation T f j hf - seriesTruncation T f i hf ∈ T.m ^ i := by
   apply (MvPolynomial.mem_pow_idealOfVars_iff' i _).2
   intro I hI
-  rw [MvPolynomial.coeff_sub, coeff_seriesTruncation, coeff_seriesTruncation]
+  rw [AddMonoidAlgebra.coeff_sub_apply, coeff_seriesTruncation, coeff_seriesTruncation]
   simp [hI, hI.trans_le hij]
 
 private lemma coeff_eq_of_mk_eq (T : CountableVarLocalization) (N : ℕ) {a b : T.P}
@@ -307,7 +307,7 @@ private lemma coeff_eq_of_mk_eq (T : CountableVarLocalization) (N : ℕ) {a b : 
   have hdif : a - b ∈ T.m ^ N := by
     simpa [smul_eq_mul, Ideal.mul_top] using (Ideal.Quotient.eq (I := T.m ^ N • ⊤)).mp h
   have hz := (MvPolynomial.mem_pow_idealOfVars_iff' N _).mp hdif I hI
-  rwa [MvPolynomial.coeff_sub, sub_eq_zero] at hz
+  rwa [AddMonoidAlgebra.coeff_sub_apply, sub_eq_zero] at hz
 
 private lemma coeff_out_mk (T : CountableVarLocalization) (n : ℕ) (p : T.P)
     (I : ℕ →₀ ℕ) (hI : Finsupp.degree I < n) :
@@ -379,7 +379,7 @@ theorem existsUnique_series_of_degreewise_finite (T : CountableVarLocalization)
       Quotient.out ((T.completionEquiv.val t).val n) ∈ T.m ^ n := by
     apply (MvPolynomial.mem_pow_idealOfVars_iff' n _).2
     intro J hJ
-    rw [MvPolynomial.coeff_sub, ← coeff_series_eq_coeff_out T s n J hJ,
+    rw [AddMonoidAlgebra.coeff_sub_apply, ← coeff_series_eq_coeff_out T s n J hJ,
       ← coeff_series_eq_coeff_out T t n J hJ, hseries, sub_self]
   simpa [smul_eq_mul, Ideal.mul_top] using hmemPow
 

@@ -121,16 +121,16 @@ theorem isEffectiveCartierDivisor_comap_imageι_comp {Z T S : Scheme.{u}} (j : Z
   let U' : S.affineOpens := ⟨U, hU⟩
   let V' : T.affineOpens := ⟨V, hV⟩
   let W : j.image.affineOpens := ⟨j.imageι ⁻¹ᵁ V, hV.preimage j.imageι⟩
-  have hWU : W.1 ≤ (j.imageι ≫ g) ⁻¹ᵁ U := fun y hy ↦ hVU hy
+  have hWU : W.val ≤ (j.imageι ≫ g) ⁻¹ᵁ U := fun y hy ↦ hVU hy
   let a := ((j.imageι ≫ g).appLE U' W hWU).hom t
   have hgen : (D.comap (j.imageι ≫ g)).ideal W = Ideal.span {a} := by
     rw [Stacks.IdealSheaf.ideal_comap_appLE D (j.imageι ≫ g) U' W hWU,
       Stacks.Divisors.ideal_eq_quotient_of_chart D U hU (Ideal.span {t}) e he,
       Ideal.map_span, Set.image_singleton]
-  have hpre : j.toImage ⁻¹ᵁ W.1 = j ⁻¹ᵁ V := by
+  have hpre : j.toImage ⁻¹ᵁ W.val = j ⁻¹ᵁ V := by
     change j.toImage ⁻¹ᵁ (j.imageι ⁻¹ᵁ V) = _
     rw [← Scheme.Hom.comp_preimage, Scheme.Hom.toImage_imageι]
-  let VZ : Z.affineOpens := ⟨j.toImage ⁻¹ᵁ W.1, by rw [hpre]; exact hV.preimage j⟩
+  let VZ : Z.affineOpens := ⟨j.toImage ⁻¹ᵁ W.val, by rw [hpre]; exact hV.preimage j⟩
   have hunit : IsUnit ((j.toImage.app W).hom a) := by
     refine Ideal.span_singleton_eq_top.mp ?_
     have h := Stacks.IdealSheaf.ideal_comap_appLE (D.comap (j.imageι ≫ g)) j.toImage W VZ le_rfl
@@ -143,8 +143,8 @@ theorem isEffectiveCartierDivisor_comap_imageι_comp {Z T S : Scheme.{u}} (j : Z
       fun b c hbc ↦ hinj (hunit.isRegular.right ?_)⟩ <;>
     simpa only [map_mul] using congrArg (j.toImage.app W).hom hbc
   obtain ⟨e', he'⟩ := Stacks.Divisors.exists_quotient_chart_of_ideal_span
-    (D.comap (j.imageι ≫ g)) W.1 W.2 a hgen
-  exact ⟨W.1, W.2, hxV, a, ha, e', he'⟩
+    (D.comap (j.imageι ≫ g)) W.val W.property a hgen
+  exact ⟨W.val, W.property, hxV, a, ha, e', he'⟩
 
 section StrictTransform
 

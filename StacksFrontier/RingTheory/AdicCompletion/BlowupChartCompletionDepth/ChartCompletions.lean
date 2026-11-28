@@ -105,10 +105,10 @@ theorem isLocalization_atPrime_comap_of_pow_mul {R T₀ L : Type*} [CommRing R] 
     intro u m s hs n
     rw [map_mul, ← hs, ← mul_assoc, ← map_mul, ← pow_add, map_pow]
     exact fun h => (‹P.IsPrime›.mem_or_mem h).elim
-      (fun h' => hf (‹P.IsPrime›.mem_of_pow_mem _ h')) u.2
+      (fun h' => hf (‹P.IsPrime›.mem_of_pow_mem _ h')) u.property
   refine ⟨fun s => ?_, fun z => ?_, fun {r₁ r₂} hr => ?_⟩
   · rw [IsScalarTower.algebraMap_apply R T₀ L]
-    exact IsLocalization.map_units L (⟨algebraMap R T₀ s, s.2⟩ : P.primeCompl)
+    exact IsLocalization.map_units L (⟨algebraMap R T₀ s, s.property⟩ : P.primeCompl)
   · obtain ⟨⟨t, u⟩, htu⟩ := IsLocalization.surj P.primeCompl z
     obtain ⟨n, r, hr⟩ := h₁ t
     obtain ⟨m, s, hs⟩ := h₁ u
@@ -141,7 +141,7 @@ theorem isAlgebraic_of_pow_mul {R T₀ : Type*} [CommRing R] [CommRing T₀] [Al
   refine ⟨fun t => ?_⟩
   obtain ⟨n, r, hr⟩ := h₁ t
   refine ⟨Polynomial.C (f ^ n) * Polynomial.X - Polynomial.C r, fun h0 => ?_, ?_⟩
-  · have := congrArg (Polynomial.coeff · 1) h0
+  · have := congrArg (fun p : Polynomial R => p.coeff 1) h0
     simp only [Polynomial.coeff_sub, Polynomial.coeff_C_mul_X, Polynomial.coeff_C,
       Polynomial.coeff_zero, one_ne_zero, ite_false, sub_zero, ite_true] at this
     exact pow_ne_zero n hf this

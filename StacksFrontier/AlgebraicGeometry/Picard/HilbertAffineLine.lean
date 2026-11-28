@@ -374,7 +374,7 @@ theorem exists_isAffineOpen_mem (Y : Scheme.{u}) (y : Y) :
 theorem exists_isAffineOpen_mem_le (Y : Scheme.{u}) (U : Y.Opens) (y : Y) (hy : y ∈ U) :
     ∃ V : Y.Opens, IsAffineOpen V ∧ y ∈ V ∧ V ≤ U := by
   obtain ⟨_, ⟨V, hV, rfl⟩, hyV, hVU⟩ :=
-    Y.isBasis_affineOpens.exists_subset_of_mem_open hy U.2
+    Y.isBasis_affineOpens.exists_subset_of_mem_open hy U.is_open'
   exact ⟨V, hV, hyV, hVU⟩
 
 /-- **The Hilbert scheme of `d` points on the affine line is affine `d`-space.** A closed

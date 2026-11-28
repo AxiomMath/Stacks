@@ -191,18 +191,18 @@ theorem pushforwardConormalMap_conormalMapOfSquare_sectionsH1Comparison (X : C�
           (sectionsSquare_pushforward J₀ J F A B A₀ B₀ ψ β a a₀ hsq X) z) := by
   let := algebraSections J₀ A₀ B₀ a₀ X
   let := algebraSections J A B a (op (F.obj X.unop))
-  obtain ⟨g, hg⟩ := Extension.Cotangent.mk_surjective z.1
+  obtain ⟨g, hg⟩ := Extension.Cotangent.mk_surjective z.val
   rw [sectionsH1Comparison_apply.{v₀, u₀, w, max u v z} J₀ A₀ B₀ a₀ X z g hg.symm]
   rw [sectionsH1Comparison_apply.{v, u, w, max u₀ v₀ z} J A B a (op (F.obj X.unop)) _
     ⟨selfRingHomOfSquare (R' := ToType (A.obj.obj (op (F.obj X.unop))))
-        (S' := ToType (B.obj.obj (op (F.obj X.unop)))) (ψ.hom.app X).hom (β.hom.app X).hom g.1,
+        (S' := ToType (B.obj.obj (op (F.obj X.unop)))) (ψ.hom.app X).hom (β.hom.app X).hom g.val,
       selfRingHomOfSquare_mem_ker (R' := ToType (A.obj.obj (op (F.obj X.unop))))
         (S' := ToType (B.obj.obj (op (F.obj X.unop)))) _ _
         (sectionsSquare_pushforward J₀ J F A B A₀ B₀ ψ β a a₀ hsq X) g⟩
     (by
       change cotangentMapOfSquare (R' := ToType (A.obj.obj (op (F.obj X.unop))))
         (S' := ToType (B.obj.obj (op (F.obj X.unop)))) (ψ.hom.app X).hom (β.hom.app X).hom
-        (sectionsSquare_pushforward J₀ J F A B A₀ B₀ ψ β a a₀ hsq X) z.1 = _
+        (sectionsSquare_pushforward J₀ J F A B A₀ B₀ ψ β a a₀ hsq X) z.val = _
       rw [← hg]
       exact cotangentMapOfSquare_mk (R' := ToType (A.obj.obj (op (F.obj X.unop))))
         (S' := ToType (B.obj.obj (op (F.obj X.unop)))) (ψ.hom.app X).hom (β.hom.app X).hom
@@ -211,7 +211,7 @@ theorem pushforwardConormalMap_conormalMapOfSquare_sectionsH1Comparison (X : C�
     (conormalSheafMapOfSquare_conormalClass _ _ _ _ _ _ _ _ _ _ _ _ _ _ X _)).trans ?_
   refine (pushforwardConormalMap_conormalClass.{v₀, u₀, v, u, w, z} J₀ J F A B a X _).trans ?_
   congr 2
-  exact pushforwardFreeAlgebraMap_freeAlgebraSectionsMap J₀ J F A B A₀ B₀ ψ β X g.1
+  exact pushforwardFreeAlgebraMap_freeAlgebraSectionsMap J₀ J F A B A₀ B₀ ψ β X g.val
 
 /-- The chain map `NL_{B₀/A₀} ⟶ F_*NL_{B/A}` of a square is, in each degree, the map of the square
 followed by the map of the pushforward. -/

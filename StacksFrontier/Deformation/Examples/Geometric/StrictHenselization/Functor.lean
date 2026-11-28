@@ -624,7 +624,7 @@ private theorem fiberStrictMap_isPushout
     isPushout_of_nilpotent_specialization hC hD (deformationBaseMap_surjective Y) hnil
   convert ((CommRingCat.isPushout_iff_isPushout (R := A) (R' := B)
     (S := C) (S' := D)).mpr hpo).flip using 1
-  all_goals rfl
+  rfl
 
 /-- The value of the strict henselization functor on a morphism of deformations. -/
 private noncomputable def fiberStrictHom

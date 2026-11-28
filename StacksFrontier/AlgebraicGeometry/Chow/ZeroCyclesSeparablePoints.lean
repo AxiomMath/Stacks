@@ -201,7 +201,7 @@ private theorem mk_mem_of_forall_mem_support (k : Type u) [Field k] {X : Scheme.
     (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [CompactSpace X]
     (β : CycleGroup (fieldChowSituation k) p 0)
     (S : AddSubgroup (chowGroup (fieldChowSituation k) p 0))
-    (h : ∀ y : X, β.1 y ≠ 0 →
+    (h : ∀ y : X, β.val y ≠ 0 →
       QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) p 0)
         (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
           (integralComponentAt y).subschemeι 0) ∈ S) :
@@ -219,7 +219,7 @@ points. -/
 theorem mk_mem_closure_separablePointClasses (k : Type u) [Field k] {X : Scheme.{u}}
     (p : X ⟶ (fieldChowSituation k).S) [LocallyOfFiniteType p] [CompactSpace X]
     (β : CycleGroup (fieldChowSituation k) p 0)
-    (hβ : ∀ y : X, β.1 y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) :
+    (hβ : ∀ y : X, β.val y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) :
     QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) p 0) β ∈
       AddSubgroup.closure (separablePointClasses k p) :=
   mk_mem_of_forall_mem_support k p β _ fun y hy ↦
@@ -239,8 +239,8 @@ def SeparablePointComplementaryCycles (k : Type u) [Field k] : Prop :=
   ∀ {X : Scheme.{u}} (p : X ⟶ (fieldChowSituation k).S) [Smooth p] [IsProper p],
     IsProjectiveMorphism p → ∀ x : X, IsClosed ({x} : Set X) →
       ∃ Z Z' : CycleGroup (fieldChowSituation k) p 0,
-        (∀ y : X, Z.1 y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) ∧
-        (∀ y : X, Z'.1 y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) ∧
+        (∀ y : X, Z.val y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) ∧
+        (∀ y : X, Z'.val y ≠ 0 → IsClosed ({y} : Set X) ∧ HasSeparableResidueField k p y) ∧
         QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) p 0)
               (cycleAssociatedToClosedSubscheme (fieldChowSituation k) p
                 (integralComponentAt x).subschemeι 0) +
@@ -285,7 +285,8 @@ theorem mem_closure_separablePointClasses (k : Type u) [Field k] {X : Scheme.{u}
     rw [show QuotientAddGroup.mk β =
       QuotientAddGroup.mk' (rationalEquivalences (fieldChowSituation k) p 0) β from rfl]
     refine mk_mem_of_forall_mem_support k p β _ fun y hy ↦ ?_
-    have hdim := (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation k) p 0 β.1).mp β.2 y
+    have hdim :=
+        (mem_cyclesOfDimension_iff_forall_point (fieldChowSituation k) p 0 β.val).mp β.property y
       hy
     obtain ⟨Z, Z', hZ, hZ', heq⟩ :=
       h0FH5 p hproj y (isClosed_singleton_of_relativeDimension_eq_zero k p hdim)

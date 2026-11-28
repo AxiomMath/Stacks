@@ -118,25 +118,26 @@ theorem irreducibleSpace_fiber_genericPoint_of_isOpenImmersion {T Xt U Z : Schem
       refine closure_minimal (s := P ∩ Set.range j.base) (fun z hz => hA z hz.1 hz.2)
         isClosed_closure ?_
       by_contra hcl
-      set W : Set P := {p | p.1 ∉ closure (P ∩ Set.range j.base)}
-      have hWo : IsOpen W := isClosed_closure.isOpen_compl.preimage continuous_subtype_val
+      set W : Set P := {p | p.val ∉ closure (P ∩ Set.range j.base)}
+      have hWo : IsOpen W := isClosed_closure.isOpen_compl.preimage continuous_subtypeVal
       have hyW : (⟨y, hy⟩ : P) ∈ W := hcl
-      have hWsub : ∀ p ∈ W, p.1 ∈ i.base '' ((i ≫ π).base ⁻¹' {η}) := by
+      have hWsub : ∀ p ∈ W, p.val ∈ i.base '' ((i ≫ π).base ⁻¹' {η}) := by
         intro p hp
-        have hpj : p.1 ∉ Set.range j.base := fun h => hp (subset_closure ⟨p.2, h⟩)
+        have hpj : p.val ∉ Set.range j.base := fun h => hp (subset_closure ⟨p.property, h⟩)
         rw [← Set.mem_compl_iff, ← hZ] at hpj
         obtain ⟨z, hz⟩ := hpj
         refine ⟨z, ?_, hz⟩
         change π (i z) = η
         rw [hz]
-        exact p.2
+        exact p.property
       have hWd : DiscreteTopology W := by
         have : DiscreteTopology (i.base '' ((i ≫ π).base ⁻¹' {η})) := hdisc.to_subtype
-        let f : W → (i.base '' ((i ≫ π).base ⁻¹' {η})) := fun w => ⟨w.1.1, hWsub w.1 w.2⟩
+        let f : W → (i.base '' ((i ≫ π).base ⁻¹' {η})) := fun w =>
+          ⟨w.val.val, hWsub w.val w.property⟩
         have hf : IsEmbedding f := by
           rw [← IsEmbedding.subtypeVal.of_comp_iff]
           exact (IsEmbedding.subtypeVal.comp IsEmbedding.subtypeVal :
-            IsEmbedding (fun w : W => (w.1.1 : Xt)))
+            IsEmbedding (fun w : W => (w.val.val : Xt)))
         exact hf.discreteTopology
       have h₁ : topologicalKrullDimAt P ⟨y, hy⟩ = ((1 : ℕ) : WithBot ℕ∞) := by
         have h := fiberDimensionAt_eq_of_smoothOfRelativeDimension π 1 y

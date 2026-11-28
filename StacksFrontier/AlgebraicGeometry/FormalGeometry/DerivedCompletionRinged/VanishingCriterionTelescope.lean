@@ -119,11 +119,6 @@ variable (X : RingedSite.{u, u, u})
 
 attribute [local instance] linearCatCenterRingSheaf
 
-/- `Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian` is a second, definitionally
-equal but syntactically different, `Abelian` instance on these sheaves of modules; letting it
-into the derived categories here makes unification unfold both to compare them. -/
-attribute [-instance] Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
-
 section Derived
 
 attribute [local instance] HasDerivedCategory.standard
@@ -239,7 +234,7 @@ abbrev awayTelescopeComplex :
     (HomologicalComplex.single
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) (ComplexShape.up ℤ) 0)
 
-omit [HasWeakSheafify X.J CommRingCat] [HasSheafify X.J AddCommGrpCat] in
+omit [HasWeakSheafify X.J CommRingCat] in
 /-- The telescope short complex, read in degree zero, is short exact. -/
 theorem awayTelescopeComplex_shortExact : (awayTelescopeComplex X h).ShortExact :=
   (awayTelescope_shortExact X h).map_of_exact _
@@ -361,7 +356,6 @@ def isLimitFanDerivedSheafHomAwaySigma :
           (DerivedCategory.Q.map (freeComplexι X (ULift.{u} ℕ) (ULift.up n))).op ≫
         (derivedStructureSheafHomIso X K).hom) = _
   rw [← Category.assoc, ← Functor.map_comp, ← op_comp, ← Functor.map_comp, hι]
-  rfl
 
 omit [HasWeakSheafify X.J CommRingCat] [HasSheafify X.J AddCommGrpCat]
   [X.J.WEqualsLocallyBijective AddCommGrpCat] in
@@ -511,7 +505,7 @@ lemma derivedSheafHom_awaySequence_map_comp_awaySequenceStructureSheafHomIso (n 
   rw [awaySequence_map_succ]
   exact derivedSheafHom_awaySmulUnit_comp_derivedStructureSheafHomIso X h K
 
-omit [HasWeakSheafify X.J CommRingCat] [HasSheafify X.J AddCommGrpCat] in
+omit [HasWeakSheafify X.J CommRingCat] in
 /-- **The telescope differential read by derived internal Hom into `K` on the `n`-th summand**:
 the `n`-th inclusion minus the `n + 1`-st inclusion composed with the transition map. This is
 the identity `e_n ↦ e_n - f e_{n + 1}` carried through the three additive functors

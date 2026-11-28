@@ -95,12 +95,13 @@ theorem map_norm_pow_length_eq_prod_norm_pow_length_localization
       ∏ r : Stacks.Length.tensorSupport A A' π,
         letI := Stacks.Length.isLocalHom_algebraMap_tensorSupport
           (isFiniteLength_quotient_localization_of_finite hdim q hπ) r
-        Algebra.norm (ResidueField A') (residue (Localization.AtPrime r.1.asIdeal)
-            (algebraMap (A' ⊗[A] Localization.AtPrime q.asIdeal) (Localization.AtPrime r.1.asIdeal)
+        Algebra.norm (ResidueField A') (residue (Localization.AtPrime r.val.asIdeal)
+            (algebraMap (A' ⊗[A] Localization.AtPrime q.asIdeal)
+                (Localization.AtPrime r.val.asIdeal)
               (Algebra.TensorProduct.includeRight (u : Localization.AtPrime q.asIdeal)))) ^
-          (Module.length (Localization.AtPrime r.1.asIdeal) (Localization.AtPrime r.1.asIdeal ⧸
+          (Module.length (Localization.AtPrime r.val.asIdeal) (Localization.AtPrime r.val.asIdeal ⧸
             Ideal.span {(algebraMap (A' ⊗[A] Localization.AtPrime q.asIdeal)
-              (Localization.AtPrime r.1.asIdeal)
+              (Localization.AtPrime r.val.asIdeal)
                 (Algebra.TensorProduct.includeRight π))})).toNat := by
   have := Stacks.Length.isLocalHom_algebraMap_localization (A := A) q
   have := Stacks.Length.finite_residueField A q

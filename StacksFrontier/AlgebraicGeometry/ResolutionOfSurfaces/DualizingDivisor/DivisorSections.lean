@@ -211,7 +211,7 @@ theorem sections_eq_smul_idealInclusion (hdim : ringKrullDim A = 2) {X : Scheme.
       simp only [TopologicalSpace.Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
       intro hx
       obtain ⟨v⟩ := nonempty_preimage_puncturedSpectrum hdim f hf
-      obtain ⟨z, hz⟩ := nonempty_preirreducible_inter W.isOpen V.isOpen ⟨x, hx⟩ ⟨v.1, v.2⟩
+      obtain ⟨z, hz⟩ := nonempty_preirreducible_inter W.isOpen V.isOpen ⟨x, hx⟩ ⟨v.val, v.property⟩
       exact hne ⟨⟨z, hz⟩⟩
     have := subsingleton_presheaf_obj_of_eq_bot W hW
     exact Subsingleton.elim (α := Γ(X, W)) _ _

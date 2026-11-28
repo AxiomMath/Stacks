@@ -874,7 +874,7 @@ theorem adjoin_range_affineBlowupFraction_eq_top {x : Fin 3 → A}
   rw [← Algebra.adjoin_image, Algebra.map_top, Subalgebra.range_val, ← Set.range_comp]
   refine le_antisymm (Algebra.adjoin_le ?_) (Algebra.adjoin_le ?_)
   · rintro _ ⟨i, rfl⟩
-    exact (affineBlowupFraction (maximalIdeal A) (x j) S (hxm i)).2
+    exact (affineBlowupFraction (maximalIdeal A) (x j) S (hxm i)).property
   · rintro z ⟨y, hy, rfl⟩
     have hcf : ∀ i, algebraMap A S (x j) *
         ((affineBlowupFraction (maximalIdeal A) (x j) S (hxm i) : _) : S) =

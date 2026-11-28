@@ -57,43 +57,37 @@ section Restriction
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of sheaves of sets on the small étale sites exceeds the
--- default budget
 /-- **Restriction of global sections along a morphism of algebraic spaces.** For `i : X ⟶ Y`
 and a sheaf of sets `ℱ` on `Y_étale`, the map `Γ(Y, ℱ) ⟶ Γ(Y, i_* i⁻¹ ℱ) = Γ(X, i⁻¹ ℱ)` induced
 by the unit of the adjunction `i⁻¹ ⊣ i_*`, natural in `ℱ`. -/
 def globalSectionsRestriction {X Y : AlgebraicSpaces B S hS} (i : X ⟶ Y) :
-    Sheaf.Γ (SmallEtale.topology B S hS Y.1) (Type (u + 1)) ⟶
+    Sheaf.Γ (SmallEtale.topology B S hS Y.obj) (Type (u + 1)) ⟶
       (smallToposMorphism B S hS i).inverseImage ⋙
-        Sheaf.Γ (SmallEtale.topology B S hS X.1) (Type (u + 1)) :=
+        Sheaf.Γ (SmallEtale.topology B S hS X.obj) (Type (u + 1)) :=
   letI := (smallToposMorphism B S hS i).preservesFiniteLimits
   (Functor.leftUnitor _).inv ≫
     Functor.whiskerRight (smallToposMorphism B S hS i).adj.unit
-      (Sheaf.Γ (SmallEtale.topology B S hS Y.1) (Type (u + 1))) ≫
+      (Sheaf.Γ (SmallEtale.topology B S hS Y.obj) (Type (u + 1))) ≫
     (Functor.associator _ _ _).hom ≫
     Functor.whiskerLeft (smallToposMorphism B S hS i).inverseImage
       (Stacks.Sites.globalSectionsIsoOfAdjunctionOfPreservesTerminal.{u, u + 1}
         (smallToposMorphism B S hS i).adj).hom
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of sheaves of sets on the small étale sites exceeds the
--- default budget
 /-- Every natural transformation `Γ(Y, -) ⟶ Γ(X, i⁻¹ -)` is restriction of global sections: the
 inverse image carries the final sheaf to a final sheaf, whose global sections are a single
 point, and global sections are corepresented by the final sheaf. -/
 theorem eq_globalSectionsRestriction {X Y : AlgebraicSpaces B S hS} (i : X ⟶ Y)
-    (α : Sheaf.Γ (SmallEtale.topology B S hS Y.1) (Type (u + 1)) ⟶
+    (α : Sheaf.Γ (SmallEtale.topology B S hS Y.obj) (Type (u + 1)) ⟶
       (smallToposMorphism B S hS i).inverseImage ⋙
-        Sheaf.Γ (SmallEtale.topology B S hS X.1) (Type (u + 1))) :
+        Sheaf.Γ (SmallEtale.topology B S hS X.obj) (Type (u + 1))) :
     α = globalSectionsRestriction B S hS i := by
   let := (smallToposMorphism B S hS i).preservesFiniteLimits
-  refine Stacks.EtaleCohomology.natTrans_Γ_ext.{u + 1} (SmallEtale.topology B S hS Y.1)
-    (SmallEtale.topology B S hS X.1) (smallToposMorphism B S hS i).inverseImage ?_ _ _
+  refine Stacks.EtaleCohomology.natTrans_Γ_ext.{u + 1} (SmallEtale.topology B S hS Y.obj)
+    (SmallEtale.topology B S hS X.obj) (smallToposMorphism B S hS i).inverseImage ?_ _ _
   have hT := (Stacks.Sites.isTerminalConstantSheafPUnit.{u, u + 1}
-    (SmallEtale.topology B S hS Y.1)).isTerminalObj (smallToposMorphism B S hS i).inverseImage
+    (SmallEtale.topology B S hS Y.obj)).isTerminalObj (smallToposMorphism B S hS i).inverseImage
   refine ⟨fun x y ↦
-    (Sheaf.ΓObjEquivHom (SmallEtale.topology B S hS X.1) _ PUnit.{u + 2}).injective ?_⟩
+    (Sheaf.ΓObjEquivHom (SmallEtale.topology B S hS X.obj) _ PUnit.{u + 2}).injective ?_⟩
   exact hT.hom_ext _ _
 
 end Restriction
@@ -121,9 +115,6 @@ abbrev closedFibreProjection :
   ObjectProperty.homMk (pullback.snd f.hom
     (schemeSpaceMap (quotientSpecOverHom A I hA)).hom)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of sheaves of sets on the small étale sites exceeds the
--- default budget
 /-- **Global sections of a proper algebraic space over a henselian pair are those of its closed
 fibre**, as an isomorphism of functors `Γ(X, -) ≅ Γ(X₀, i⁻¹ -)` on sheaves of sets on
 `X_étale`. It is the composite of the identification of global sections of `f_* ℱ` with those of
@@ -132,9 +123,9 @@ fibre**, as an isomorphism of functors `Γ(X, -) ≅ Γ(X₀, i⁻¹ -)` on shea
 `f₀,* i⁻¹ ℱ` with those of `i⁻¹ ℱ`. -/
 def globalSectionsClosedFibreIso (hI : HenselianPair A I)
     (hf : IsProper B (Spec (.of A)) hA f.hom) :
-    Sheaf.Γ (SmallEtale.topology B (Spec (.of A)) hA X.1) (Type (u + 1)) ≅
+    Sheaf.Γ (SmallEtale.topology B (Spec (.of A)) hA X.obj) (Type (u + 1)) ≅
       (smallToposMorphism B (Spec (.of A)) hA (closedFibreInclusion A I hA X f)).inverseImage ⋙
-        Sheaf.Γ (SmallEtale.topology B (Spec (.of A)) hA (closedFibre A I hA X f).1)
+        Sheaf.Γ (SmallEtale.topology B (Spec (.of A)) hA (closedFibre A I hA X f).obj)
           (Type (u + 1)) :=
   letI := (smallToposMorphism B (Spec (.of A)) hA f).preservesFiniteLimits
   letI := (smallToposMorphism B (Spec (.of A)) hA
@@ -158,9 +149,6 @@ def globalSectionsClosedFibreIso (hI : HenselianPair A I)
       (Stacks.Sites.globalSectionsIsoOfAdjunctionOfPreservesTerminal.{u, u + 1}
         (smallToposMorphism B (Spec (.of A)) hA (closedFibreProjection A I hA X f)).adj)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of sheaves of sets on the small étale sites exceeds the
--- default budget
 /-- **[Stacks, Tag 0DFY].** Let `(A, I)` be a henselian pair, let `X` be an algebraic space over
 `A` whose structure morphism `f : X ⟶ Spec A` is proper, and let `i : X₀ ⟶ X` be the inclusion of
 `X₀ = X ×_{Spec A} Spec (A ⧸ I)`. For every sheaf of sets `ℱ` on `X_étale`,

@@ -74,8 +74,7 @@ theorem ιTruncPlus_truncLEπ (p : ℤ) :
   by_cases hn : n = p
   · subst hn
     rw [ιStupidTruncGE_f K.obj n n le_rfl, stupidTruncGEπ_f, stupidTruncLEι_f, Category.assoc,
-      Iso.inv_hom_id_assoc, πStupidTrunc_f K.obj (embeddingUpIntLE n) (i := (n - n).toNat)
-        (by change n - ((n - n).toNat : ℤ) = n; omega)]
+      Iso.inv_hom_id_assoc, πStupidTruncLE_f_of_le K.obj n n le_rfl]
   · by_cases hlt : n < p
     · exact (CochainComplex.isZero_of_isStrictlyGE (K.obj.stupidTrunc (embeddingUpIntGE p)) p n
         hlt).eq_of_src _ _

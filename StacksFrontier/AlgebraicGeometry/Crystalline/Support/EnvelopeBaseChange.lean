@@ -163,7 +163,7 @@ public theorem dividedPowerEnvelope_tensor_equiv_quotient
     (D : DividedPowerEnvelope B (RingHom.id B) J hJ)
     (B' : Type v) [CommRing B'] [Algebra B B'] :
     letI : Algebra B D.object := D.algebraMap.toRingHom.toAlgebra
-    let ψ := (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).1
+    let ψ := (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).val
     let F := setIndexedDividedPowerPolynomialAlgebra B T
     let F' := setIndexedDividedPowerPolynomialAlgebra B' T
     let baseChange : F →+* F' :=
@@ -177,7 +177,7 @@ public theorem dividedPowerEnvelope_tensor_equiv_quotient
   classical
   let : Algebra B D.object := D.algebraMap.toRingHom.toAlgebra
   let surj := surjectiveDividedPowerPolynomialMap B T J hJ f hf D
-  let ψ := surj.1
+  let ψ := surj.val
   let F := setIndexedDividedPowerPolynomialAlgebra B T
   let F' := setIndexedDividedPowerPolynomialAlgebra B' T
   let baseChange : F →+* F' :=

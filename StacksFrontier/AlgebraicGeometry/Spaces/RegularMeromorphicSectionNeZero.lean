@@ -119,11 +119,11 @@ theorem isRegularMeromorphicSection_iff_ne_zero
       exact (hlinV r₁).trans (hr.trans (hlinV r₂).symm)
     rw [hsa]
     intro V r₁ r₂ hr
-    have hr' : (r₁ * a.1 (op V)) • t.eval (op V) = (r₂ * a.1 (op V)) • t.eval (op V) := by
-      have : (a • t).eval (op V) = a.1 (op V) • t.eval (op V) := rfl
+    have hr' : (r₁ * a.val (op V)) • t.eval (op V) = (r₂ * a.val (op V)) • t.eval (op V) := by
+      have : (a • t).eval (op V) = a.val (op V) • t.eval (op V) := rfl
       rw [mul_smul, mul_smul, ← this]
       exact hr
-    have hzV : a.1 (op V) * z.1 (op V) = 1 := congrFun (congrArg Subtype.val hz) (op V)
+    have hzV : a.val (op V) * z.val (op V) = 1 := congrFun (congrArg Subtype.val hz) (op V)
     exact (IsUnit.of_mul_eq_one _ hzV).mul_left_inj.1 (ht V hr')
 
 end AlgebraicGeometry.Space

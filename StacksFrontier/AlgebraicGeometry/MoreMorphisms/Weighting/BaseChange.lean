@@ -142,7 +142,7 @@ private theorem range_resLE_eq_preimage_range
   · rintro ⟨x, hx⟩
     have hxW : f x ∈ W := by
       rw [← hi, Scheme.Hom.comp_apply, hx]
-      exact c.2
+      exact c.property
     exact ⟨⟨x, hxW⟩, Subtype.ext ((hmap _).trans hx)⟩
 
 private theorem exists_iso_of_finite_open_immersions_agree_near_fiber
@@ -175,7 +175,7 @@ private theorem exists_iso_of_finite_open_immersions_agree_near_fiber
   have hrange₀ : Set.range i₀ = Set.range j₀ := by
     rw [range_resLE_eq_preimage_range f k i hi W, range_resLE_eq_preimage_range g k j hj W]
     ext c
-    exact hrange (C₀.ι c) c.2
+    exact hrange (C₀.ι c) c.property
   have : IsOpenImmersion i₀ := by
     dsimp [i₀, Scheme.Hom.resLE]
     infer_instance
@@ -583,7 +583,7 @@ private theorem locallyConstant_weightedFiberSum_of_finite_open_chart
   have hdisj' : ∀ i j, i ≠ j → Disjoint (D i : Set P) (D j : Set P) :=
     fun i j hij ↦ hdisj (Set.mem_univ i) (Set.mem_univ j) hij
   have hcover' : ∀ p : P, ∃ i, p ∈ D i := fun p ↦
-    Set.mem_iUnion.mp (show p ∈ ⋃ i, (D i).1 by rw [hcover]; trivial)
+    Set.mem_iUnion.mp (show p ∈ ⋃ i, (D i).carrier by rw [hcover]; trivial)
   have : IsFinite πP := by dsimp [πP]; infer_instance
   have hpartition := separableDegreeWeightedFiberSum_eq_sum_opens
     πP wP D hdisj' hcover' (fun t ↦ πP.finite_preimage_singleton t)

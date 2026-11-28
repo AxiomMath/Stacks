@@ -44,6 +44,9 @@ modules, and induces an isomorphism of Picard groups `Pic(h_U) ≅ Pic(T)`, natu
 * [Stacks Project, Tag 03DX](https://stacks.math.columbia.edu/tag/03DX)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory
@@ -60,7 +63,7 @@ small étale site of `T`, transported along the identification of the two small 
 On quasi-coherent modules it is `AlgebraicGeometry.Space.representedModuleFunctor`. -/
 abbrev schemeSpaceModule (U : BigFppfOver B S hS) :
     ((BigFppfOver.toScheme B S hS).obj U).Modules ⥤
-      Modules.{u, u} B S hS (schemeSpace U).1 (schemeSpace U).2 :=
+      Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property :=
   _root_.AlgebraicGeometry.SmallEtale.associatedModule (associatedBigEtaleSite B)
       ((BigFppfOver.toScheme B S hS).obj U) U.left.property ⋙
     (representedSmallEtaleModuleEquivalence B S hS U).functor
@@ -93,7 +96,7 @@ theorem isQuasicoherent_of_isInvertible_schemeSpace (U : BigFppfOver B S hS)
 
 /-- **Every invertible module on `h_U` is the comparison of an invertible `𝒪_T`-module.** -/
 theorem exists_schemeSpaceModule_obj_iso (U : BigFppfOver B S hS)
-    (M : Modules.{u, u} B S hS (schemeSpace U).1 (schemeSpace U).2)
+    (M : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property)
     (hM : IsInvertibleModule (schemeSpace U) M) :
     ∃ (L : ((BigFppfOver.toScheme B S hS).obj U).Modules)
       (_ : Stacks.SheafOfModules.IsInvertible
@@ -173,8 +176,8 @@ def schemeSpacePicardHom (U : BigFppfOver B S hS) :
     have := hLa
     have := hNa
     have hLNa := Stacks.SheafOfModules.isInvertible_tensorSheaf
-      (structureSheaf B S hS (schemeSpace U).1 (schemeSpace U).2).obj
-      (structureRingPresheaf_isSheaf B S hS (schemeSpace U).1 (schemeSpace U).2)
+      (structureSheaf B S hS (schemeSpace U).obj (schemeSpace U).property).obj
+      (structureRingPresheaf_isSheaf B S hS (schemeSpace U).obj (schemeSpace U).property)
       ((schemeSpaceModule U).obj L) ((schemeSpaceModule U).obj N)
     refine (congrArg (schemeSpacePicardFun U)
       (Stacks.SheafOfModules.picardClass_tensorSheaf _ _ L N hL hN hLN)).trans ?_
@@ -253,7 +256,7 @@ theorem picardGroupSchemeSpaceEquiv_picardClass (U : BigFppfOver B S hS)
     (L : ((BigFppfOver.toScheme B S hS).obj U).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
       ((BigFppfOver.toScheme B S hS).obj U).presheaf
-      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf.2 L)
+      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf.property L)
     (hLa : IsInvertibleModule (schemeSpace U) ((schemeSpaceModule U).obj L)) :
     picardGroupSchemeSpaceEquiv U (picardClass (schemeSpace U) ((schemeSpaceModule U).obj L) hLa) =
       Stacks.WeilCohomology.picardClassOf _ L hL :=
@@ -268,7 +271,7 @@ theorem picardGroupSchemeSpaceEquiv_picardClass_representedModuleFunctor
       ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf).FullSubcategory)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
       ((BigFppfOver.toScheme B S hS).obj U).presheaf
-      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf.2 L.obj)
+      ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf.property L.obj)
     (hLa : IsInvertibleModule (schemeSpace U) ((representedModuleFunctor B S hS U).obj L)) :
     picardGroupSchemeSpaceEquiv U
         (picardClass (schemeSpace U) ((representedModuleFunctor B S hS U).obj L) hLa) =
@@ -312,7 +315,7 @@ theorem picardGroupSchemeSpaceEquiv_picardPullback {U V : BigFppfOver B S hS} (g
 /-- **The image in `Pic(T)` of the class of an invertible module `M` on `h_U` vanishes exactly
 when `M` is isomorphic to the structure sheaf.** -/
 theorem picardGroupSchemeSpaceEquiv_picardClass_eq_zero_iff (U : BigFppfOver B S hS)
-    (M : Modules.{u, u} B S hS (schemeSpace U).1 (schemeSpace U).2)
+    (M : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property)
     (hM : IsInvertibleModule (schemeSpace U) M) :
     picardGroupSchemeSpaceEquiv U (picardClass (schemeSpace U) M hM) = 0 ↔
       Nonempty (M ≅ SheafOfModules.unit _) := by
@@ -322,7 +325,7 @@ theorem picardGroupSchemeSpaceEquiv_picardClass_eq_zero_iff (U : BigFppfOver B S
 /-- The vanishing criterion at the spelling `AlgebraicGeometry.SheafOfModules.IsTrivial` of
 triviality. -/
 theorem picardGroupSchemeSpaceEquiv_picardClass_eq_zero_iff_isTrivial (U : BigFppfOver B S hS)
-    (M : Modules.{u, u} B S hS (schemeSpace U).1 (schemeSpace U).2)
+    (M : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property)
     (hM : IsInvertibleModule (schemeSpace U) M) :
     picardGroupSchemeSpaceEquiv U (picardClass (schemeSpace U) M hM) = 0 ↔
       AlgebraicGeometry.SheafOfModules.IsTrivial (structureCommRings B S hS (schemeSpace U))
@@ -343,12 +346,12 @@ search does not find the zero morphism, `Scheme.Modules` being a definition rath
 abbreviation. -/
 theorem exists_picardClassOf_eq_picardGroupSchemeSpaceEquiv_of_ne_zero
     (U : BigFppfOver B S hS)
-    (M : Modules.{u, u} B S hS (schemeSpace U).1 (schemeSpace U).2)
+    (M : Modules.{u, u} B S hS (schemeSpace U).obj (schemeSpace U).property)
     (hM : IsInvertibleModule (schemeSpace U) M) (s : SheafOfModules.unit _ ⟶ M) (hs : s ≠ 0) :
     ∃ (L : ((BigFppfOver.toScheme B S hS).obj U).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible
         ((BigFppfOver.toScheme B S hS).obj U).presheaf
-        ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf.2 L),
+        ((BigFppfOver.toScheme B S hS).obj U).ringCatSheaf.property L),
       Stacks.WeilCohomology.picardClassOf _ L hL =
           picardGroupSchemeSpaceEquiv U (picardClass (schemeSpace U) M hM) ∧
         ∃ t : @id ((BigFppfOver.toScheme B S hS).obj U).Modules
@@ -368,7 +371,7 @@ theorem exists_picardClassOf_eq_picardGroupSchemeSpaceEquiv_of_ne_zero
     Functor.preservesZeroMorphisms_of_full _
   let ι : (representedModuleFunctor B S hS U).obj O' ≅ SheafOfModules.unit
       (Stacks.SheafOfModules.Tensor.ringSheaf
-        (smallEtaleRingedSite B S hS (schemeSpace U).1 (schemeSpace U).2).O) :=
+        (smallEtaleRingedSite B S hS (schemeSpace U).obj (schemeSpace U).property).O) :=
     representedAssociatedModuleUnitIso B S hS U
   let φ : (representedModuleFunctor B S hS U).obj O' ⟶ (representedModuleFunctor B S hS U).obj L' :=
     ι.hom ≫ s ≫ e.inv

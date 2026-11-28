@@ -82,7 +82,7 @@ theorem exists_fieldValuedPoint_of_isFieldObject
   have hk' : B.Contains (Spec (.of k)) := by
     change (Spec (CommRingCat.of k)).size < B.cutoff
     rw [← Scheme.size_congr ι]
-    exact V.left.2
+    exact V.left.property
   let gS : (Spec (CommRingCat.of k)) ⟶ S := ι.inv ≫ V.hom.hom
   let W : BigFppfOver B S hS := Over.mk (⟨gS⟩ : B.obj hk' ⟶ B.obj hS)
   let g : W ⟶ V := Over.homMk (⟨ι.inv⟩ : B.obj hk' ⟶ V.left) (by ext; rfl)

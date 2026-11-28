@@ -201,7 +201,7 @@ theorem codimensionToRationalChow_eq_rationalIncludePart
   · rw [codimensionChowGroup_apply_eq_zero_of_ne hX p α hd', TensorProduct.tmul_zero, map_zero,
       map_zero]
   · have : IsEmpty (dimPart X.obj.hom d).toScheme :=
-      ⟨fun y => hd ((mem_nonemptyDimParts k X.obj.hom).2 ⟨y.1, y.2⟩)⟩
+      ⟨fun y => hd ((mem_nonemptyDimParts k X.obj.hom).2 ⟨y.val, y.property⟩)⟩
     have := subsingleton_chowGroup_of_isEmpty (fieldChowSituation k) (partBase X.obj.hom d)
       ((d : ℤ) - p)
     rw [Subsingleton.elim (α d) 0, TensorProduct.tmul_zero, map_zero, map_zero]

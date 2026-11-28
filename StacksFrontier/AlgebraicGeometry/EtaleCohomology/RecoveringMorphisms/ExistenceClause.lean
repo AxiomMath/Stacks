@@ -186,8 +186,8 @@ the target, with no hypothesis beyond the morphism and the open.  It rests on a 
 generalization.  `AlgebraicGeometry.RingedToposHom.localized` in
 `StacksFrontier/CategoryTheory/Sites/Modules/Localization/RingedToposMorphismLocalization.lean` is
 exactly the restriction wanted — the localization of an abstract morphism of ringed topoi at a
-sheaf of the target, with its structure map — and it is needed beyond `RingedTopos.{u, u, u}`,
-since `RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)` is a `RingedTopos.{u, u + 1, u}`:
+sheaf of the target, with its structure map — and it is needed beyond `RingedSite.{u, u, u}`,
+since `RingedSite.toRingedTopos (smallEtaleRingedSite B S hS)` is a `RingedSite.{u + 1, u, u}`:
 the objects of the small étale site are of `Type (u + 1)` and its morphisms and the sections of
 its structure sheaf are of `Type u`.  The restriction to one universe is *not* forced by Stacks
 0791: `CategoryTheory.Presheaf.IsSheaf.exists_sheafEquivalence_costructuredArrow_yoneda` in
@@ -197,7 +197,7 @@ universe be the morphism universe, which holds here.  Nor is it forced by Stacks
 `MorphismOfTopoi.over` in
 `StacksFrontier/CategoryTheory/Sites/SliceTopos/OverPushforward.lean` has the two topoi at wholly
 independent universes.  What does force it is the *direct image* of the localization:
-`AlgebraicGeometry.RingedTopos.localizationToposMorphism` takes
+`AlgebraicGeometry.RingedSite.localizationToposMorphism` takes
 `(elementProjection X F).sheafPushforwardCocontinuous`, and with the site of elements of `Type
 (u + 1)` and sheaves of `Type u` the instance
 `∀ G, (elementProjection X F).op.HasPointwiseRightKanExtension G` is not available — the right
@@ -212,9 +212,9 @@ sections into a `v`-small family over a `v`-small model of the site, after which
 `CategoryTheory.hasSheafComposeEssentiallySmallSite` the four `HasSheafCompose` instances that
 `u = v` otherwise got for free from
 `CategoryTheory.hasSheafCompose_of_preservesLimitsOfSize`.  With `[EssentiallySmall.{v} X.C]`
-assumed from `AlgebraicGeometry.RingedTopos.localizationToposMorphism` onwards, the whole tower
-elaborates at `X Y : RingedTopos.{v, u, v}` with the localizations at
-`RingedTopos.{v, max u v, v}`, and `g.localized G` type-checks for a `g` between two small étale
+assumed from `AlgebraicGeometry.RingedSite.localizationToposMorphism` onwards, the whole tower
+elaborates at `X Y : RingedSite.{u, v, v}` with the localizations at
+`RingedSite.{max u v, v, v}`, and `g.localized G` type-checks for a `g` between two small étale
 ringed topoi and any sheaf `G` on the target, the smallness hypothesis being discharged by the
 instance `AlgebraicGeometry.SmallEtale.essentiallySmall`.
 
@@ -222,13 +222,13 @@ The *elaboration cost of that generalization downstream* falls on one module.  M
 universe a second parameter makes the localization's own object universe the level expression
 `max u v`, so a consumer that applies these declarations at a single
 universe has to solve `max ?u ?v =?= u` instead of matching a parameter, and `isDefEq` falls back
-to unfolding `AlgebraicGeometry.RingedTopos.localizedRingedTopos`.  One module of
+to unfolding `AlgebraicGeometry.RingedSite.localizedRingedTopos`.  One module of
 `StacksFrontier/CategoryTheory/Sites/Modules/Localization/` is large enough for that to exceed the
 heartbeat limit:
 `StacksFrontier/CategoryTheory/Sites/Modules/Localization/RepresentableRelocalization.lean`, whose
 statements iterate the localization — they localize a localization — and already cost some 55,000
 reducible unfoldings apiece.  Its repair is to pin the universes explicitly at the consumer,
-`RingedTopos.localizedRingedTopos.{u, u} X.ringedTopos F` in place of
+`RingedSite.localizedRingedTopos.{u, u} X.ringedTopos F` in place of
 `X.ringedTopos.localizedRingedTopos F`, which leaves the unifier nothing to solve.  That is what the
 file does, and its own universe note records it.  No heartbeat limit is raised anywhere in the
 directory, and no option is changed there either.
@@ -270,13 +270,13 @@ The composite does not need
 `AlgebraicGeometry.RingedSite.representableLocalizationEquivalence` of
 `StacksFrontier/CategoryTheory/Sites/Modules/Localization/RepresentableLocalization.lean`, which
 carries the slice site `(X_ét)/U` to the site of elements of `h_U^#` on which
-`AlgebraicGeometry.RingedTopos.localizedRingedTopos` is built and is stated for
+`AlgebraicGeometry.RingedSite.localizedRingedTopos` is built and is stated for
 `X : RingedSite.{u, u, u}`, whereas `AlgebraicGeometry.smallEtaleRingedSite` is a
 `RingedSite.{u + 1, u, u}`.  That declaration is the *bundling* of two steps that are
 separately universe-free — `CategoryTheory.OverShriek.sheafEquivalence` (Stacks 00Y1) in
 `StacksFrontier/CategoryTheory/Sites/Localization/SheavesOverRepresentable.lean`, stated for
 `C : Type u` with `Category.{v} C` and sheaves of `Type v`, so with its object universe free, and
-`AlgebraicGeometry.RingedTopos.localizationEquivalence`, already at `RingedTopos.{v, u, v}` —
+`AlgebraicGeometry.RingedSite.localizationEquivalence`, already at `RingedSite.{u, v, v}` —
 and composing those two directly gives the step at the universes of the small étale ringed topos.
 
 The generalization of the bundled form is a different matter, and it is **blocked** in the
@@ -350,7 +350,7 @@ are recorded in that module's notes.
 
 That identification is carried from the representable spelling `⟨yoneda.obj U, _⟩` of the sheaf
 to the *sheafification* spelling — the one Stacks 04IF's half localizes at — by
-`AlgebraicGeometry.RingedTopos.localizedRingedToposHomOfIso` in
+`AlgebraicGeometry.RingedSite.localizedRingedToposHomOfIso` in
 `StacksFrontier/CategoryTheory/Sites/Modules/Localization/SliceEquivalence.lean`, which moves a
 localization along an isomorphism of sheaves as a morphism of **ringed** topoi.  It is built like
 the identification itself: `CategoryTheory.CostructuredArrow.mapIso` is a functor of sites over
@@ -462,7 +462,7 @@ instantiated at the universe `u` of the sections of
 `AlgebraicGeometry.smallEtaleRingedSite`, a `RingedSite.{u + 1, u, u}`.  Nothing is transported:
 `CategoryTheory.IsSubterminal` is a condition in the sheaf category and the representability
 conclusion is about the same sheaf, and the two sides are the same category, because
-`AlgebraicGeometry.RingedTopos.Topos` of that ringed site *is*
+`AlgebraicGeometry.RingedSite.Topos` of that ringed site *is*
 `CategoryTheory.Sheaf (SmallEtale.topology B S hS) (Type u)`. -/
 @[stacks 04HV "the case of a subterminal object of the topos of
   `AlgebraicGeometry.smallEtaleRingedSite`, whose sections are of `Type u`; this is

@@ -245,7 +245,7 @@ theorem constantTensorAction_comp_completedConstantSheafResidueMap :
       intro z
       induction z using Submodule.Quotient.induction_on with
       | _ b =>
-        exact (Submodule.Quotient.mk_eq_zero _).2 (Ideal.mul_mem_right b I m.2))) U _
+        exact (Submodule.Quotient.mk_eq_zero _).2 (Ideal.mul_mem_right b I m.property))) U _
 
 end Right
 

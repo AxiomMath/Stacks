@@ -77,7 +77,7 @@ theorem fiberRank_eq_one_of_mem_sectionIsomorphismOpen {z : X}
 theorem genericPoint_mem_sectionIsomorphismOpen
     [hU : Nonempty (AlgebraicGeometry.sectionIsomorphismOpen X F s).toScheme] :
     genericPoint X ∈ AlgebraicGeometry.sectionIsomorphismOpen X F s :=
-  genericPoint_mem_of_mem _ hU.some.2
+  genericPoint_mem_of_mem _ hU.some.property
 
 /-- If the isomorphism locus of `s` is nonempty, the fibre rank of `ℱ` at the generic point is
 one. -/

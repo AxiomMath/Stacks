@@ -132,6 +132,9 @@ pinning the instances once, as local instances, is what lets the rest elaborate.
 * [Stacks Project, Tag 0BKZ](https://stacks.math.columbia.edu/tag/0BKZ)
 -/
 
+attribute [local instance] AlgebraicGeometry.RingedSite.tensorWEqualsLocallyBijective
+attribute [local instance] Stacks.Sites.FibredCategory.hasSheafify_addCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -145,8 +148,6 @@ attribute [local instance] SmallEtale.isGrothendieckAbelian_sheaf_succ
 
 variable (B : BigEtaleSite.{u}) (X : Scheme.{u}) (hX : B.Contains X)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search on the category of sheaves on the small étale site needs the larger budget
 /-- Global sections of abelian sheaves on the small étale site form an additive functor: it is a
 right adjoint, so it preserves binary products. -/
 local instance additive_Γ_smallEtaleSite
@@ -369,12 +370,6 @@ local instance preservesFiniteColimits_smallEtaleModulesToAbelianSheaf_functor :
     PreservesFiniteColimits (smallEtaleModulesToAbelianSheaf B X hX).asEquivalence.functor :=
   inferInstanceAs (PreservesFiniteColimits (smallEtaleModulesToAbelianSheaf B X hX))
 
-/-- The functor `smallEtaleModulesToAbelianSheaf` preserves injective objects. -/
-local instance preservesInjectiveObjects_smallEtaleModulesToAbelianSheaf :
-    (smallEtaleModulesToAbelianSheaf B X hX).PreservesInjectiveObjects :=
-  Functor.preservesInjectiveObjects_of_adjunction_of_preservesMonomorphisms
-    (smallEtaleModulesToAbelianSheaf B X hX).asEquivalence.symm.toAdjunction
-
 /-- The functor induced by `smallEtaleModulesToAbelianSheaf` on derived categories is an
 equivalence. -/
 local instance isEquivalence_mapDerivedCategory_smallEtaleModulesToAbelianSheaf :
@@ -399,7 +394,7 @@ public theorem isZero_rightDerived_evaluation_of_supportSheaf_subset_closedPoint
     (M : SheafOfModules.{u + 1} (smallEtaleIntegerRingSheaf B X hX))
     (hM : supportSheaf B X hX ((smallEtaleModulesToAbelianSheaf B X hX).obj M) ⊆
       {x : X | IsClosed ({x} : Set X)})
-    (V : SmallEtale B X hX) (hV : CompactSpace V.obj.left.1) (p : ℕ) (hp : 0 < p) :
+    (V : SmallEtale B X hX) (hV : CompactSpace V.obj.left.obj) (p : ℕ) (hp : 0 < p) :
     IsZero (((SheafOfModules.evaluation (smallEtaleIntegerRingSheaf B X hX)
       (Opposite.op V)).rightDerived p).obj M) := by
   have hstar : IsZero ((((sheafSections (SmallEtale.topology B X hX)

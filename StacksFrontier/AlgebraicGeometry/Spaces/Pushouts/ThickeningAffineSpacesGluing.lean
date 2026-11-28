@@ -851,9 +851,9 @@ theorem exists_etaleChartCube_gluingData_of_isThickening_of_isAffineHom
     ∃ (U₁ U₁' V₁ G₁ : BigFppfOver B S hS) (G : AlgebraicSpaces B S hS)
       (aG : T.obj.right.left ⟶ G) (bG : T.obj.left.left ⟶ G) (k : U₁ ⟶ U₁') (g : U₁ ⟶ V₁)
       (aG₁ : U₁' ⟶ G₁) (bG₁ : V₁ ⟶ G₁)
-      (p : yoneda.obj U₁ ⟶ (pullback T.obj.right.hom i).1)
-      (p' : yoneda.obj U₁' ⟶ T.obj.right.left.1)
-      (q : yoneda.obj V₁ ⟶ T.obj.left.left.1) (r : yoneda.obj G₁ ⟶ G.1),
+      (p : yoneda.obj U₁ ⟶ (pullback T.obj.right.hom i).obj)
+      (p' : yoneda.obj U₁' ⟶ T.obj.right.left.obj)
+      (q : yoneda.obj V₁ ⟶ T.obj.left.left.obj) (r : yoneda.obj G₁ ⟶ G.obj),
       IsPushout (pullback.fst T.obj.right.hom i)
         (CategoryTheory.PushoutGluing.sourceMap i f T) aG bG ∧
       IsPushout ((BigFppfOver.toScheme B S hS).map k) ((BigFppfOver.toScheme B S hS).map g)

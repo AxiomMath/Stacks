@@ -95,7 +95,7 @@ theorem exactAt_regularModule_toCochainComplex (E : DifferentialGradedAlgebra.{u
     have h' := congrArg Subtype.val hx
     simp only [HomologicalComplex.shortComplexFunctor'_obj_g, toCochainComplex_d] at h'
     exact h'
-  obtain ⟨b, hb, hdb⟩ := h x x.2 hx'
+  obtain ⟨b, hb, hdb⟩ := h x x.property hx'
   refine ⟨⟨b, hb⟩, Subtype.ext ?_⟩
   simp only [HomologicalComplex.shortComplexFunctor'_obj_f, toCochainComplex_d]
   exact hdb
@@ -227,7 +227,7 @@ theorem quasiIso_toCochainMap_regradedAugmentationHom
     · rw [ShortComplex.moduleCat_exact_iff]
       intro (x : cohomologicalGrade 𝒜 0) hx
       have hεx : ε (x : A) = 0 := congrArg Subtype.val hx
-      obtain ⟨b, hb, hdb⟩ := hzero x ((hgr 0 x).1 x.2) hεx
+      obtain ⟨b, hb, hdb⟩ := hzero x ((hgr 0 x).1 x.property) hεx
       refine ⟨⟨b, (hgr 1 b).2 hb⟩, Subtype.ext ?_⟩
       have hd' : (regularModule (regradedDifferentialGradedAlgebra 𝒜 d)).toCochainComplex.d
           (-1) 0 = ModuleCat.ofHom

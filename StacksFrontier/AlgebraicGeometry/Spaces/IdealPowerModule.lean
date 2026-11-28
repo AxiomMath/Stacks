@@ -329,13 +329,6 @@ namespace AlgebraicGeometry.Space
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (hF : IsAlgebraicSpace B S hS F)
 
-/-- The small étale ringed site of an algebraic space composes the sheaf condition with the
-forgetful functor from commutative rings to rings, as every ringed site does. -/
-instance hasSheafCompose_forget₂_ringCat_smallEtaleRingedSite :
-    (smallEtaleRingedSite B S hS F hF).J.HasSheafCompose
-      (forget₂ CommRingCat.{u} RingCat.{u}) :=
-  (smallEtaleRingedSite B S hS F hF).hasSheafCompose_forget₂_ringCat
-
 /-- Sheaves of ideals `I ⊆ 𝒪_F` on an algebraic space: submodules with local membership of the
 structure sheaf read as a module over itself. -/
 abbrev IdealSheaves :=

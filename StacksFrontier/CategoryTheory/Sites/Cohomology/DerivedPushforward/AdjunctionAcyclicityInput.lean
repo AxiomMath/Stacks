@@ -91,9 +91,9 @@ Tag 07A6 itself does not have.
 
 *The universe narrowing is inherited, not chosen here.*
 `Stacks.Cohomology.DerivedPullbackPushforwardAdjunction` states its results for
-`X Y : AlgebraicGeometry.RingedTopos.{w, w, w}`, with the two topoi's site universes collapsed
+`X Y : AlgebraicGeometry.RingedSite.{w, w, w}`, with the two topoi's site universes collapsed
 onto one, although `AlgebraicGeometry.RingedToposSiteHom` keeps them independent.  Tag 0G7E is
-pinned at the same `RingedTopos.{u, u, u}` and records three independent forcings of it.  This
+pinned at the same `RingedSite.{u, u, u}` and records three independent forcings of it.  This
 file consumes both and follows them; it takes no decision.
 
 ## References
@@ -113,7 +113,7 @@ universe w
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedTopos.{w, w, w}}
+variable {X Y : RingedSite.{w, w, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [HasSheafify X.J AddCommGrpCat.{w}]

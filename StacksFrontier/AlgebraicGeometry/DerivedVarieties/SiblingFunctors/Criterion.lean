@@ -509,7 +509,6 @@ private noncomputable def boundedTailComplexDifferential
     have ebase : T₀.obj₃ ≅
         (boundedTailObj C lo hi (p + 1) hlo hhi hlow)⟦(1 : ℤ)⟧ := by
       dsimp [T₀]
-      rw [Triangle.rotate_obj₃]
       rfl
     have heq : iterShift k ((boundedTailObj C lo hi (p + 1) hlo hhi hlow)⟦(1 : ℤ)⟧) =
         iterShift (revShift i.castSucc)

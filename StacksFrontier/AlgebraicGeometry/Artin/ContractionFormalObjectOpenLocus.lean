@@ -267,7 +267,7 @@ theorem pointsMap_notMem_T'_of_isProper {R : Type u} [CommRing R] [IsNoetherianR
     obtain ⟨p, rfl⟩ := Quot.exists_rep w
     have h1 := Space.range_pointsMap_yonedaEquiv_symm B S hS
       (Space.FieldValuedPoint.map B S hS _ O.ι p)
-    exact p.value.2 (h1.symm.subset (Set.mem_singleton _))
+    exact p.value.property (h1.symm.subset (Set.mem_singleton _))
   let a : PrimeSpectrum R := Space.pointsEquivScheme B S hS Vo v
   have hva : (Space.pointsEquivScheme B S hS Vo).symm (a : Spec (.of R)) = v :=
     (Space.pointsEquivScheme B S hS Vo).symm_apply_apply v

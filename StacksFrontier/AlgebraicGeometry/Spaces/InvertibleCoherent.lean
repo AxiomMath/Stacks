@@ -175,6 +175,10 @@ tag is not claimed, the five numbered conditions not being proved here.
 * [Stacks Project, Tag 0B8N](https://stacks.math.columbia.edu/tag/0B8N)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits Opposite SheafOfModules
@@ -365,7 +369,7 @@ theorem isFiniteType_of_cover_isRetractOfFiniteFree (M : SheafOfModules.{m} R)
         ∀ i : I, IsRetractOfFiniteFree (R.over (V i)) (M.over (V i))) :
     PresheafOfModules.IsFiniteType J M.val := by
   refine ⟨{A : C // IsRetractOfFiniteFree (R.over A) (M.over A)}, Subtype.val, ?_,
-    fun A => exists_generates_of_isRetractOfFiniteFree_over A.2⟩
+    fun A => exists_generates_of_isRetractOfFiniteFree_over A.property⟩
   intro Z
   obtain ⟨I, V, f, hcov, hret⟩ := h Z
   refine J.superset_covering ?_ hcov

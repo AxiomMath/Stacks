@@ -151,9 +151,8 @@ private theorem finiteType_of_isPushout_of_isArtinianRing
     (hk : Function.Surjective (algebraMap R k)) (hP : Algebra.FiniteType k P) :
     Algebra.FiniteType R S := by
   have hI : IsNilpotent (RingHom.ker (algebraMap R k)) := by
-    rw [IsLocalRing.ker_eq_maximalIdeal _ hk, ← IsLocalRing.ringJacobson_eq_maximalIdeal R,
-      ← Ideal.jacobson_bot]
-    exact IsArtinianRing.isNilpotent_jacobson_bot
+    rw [IsLocalRing.ker_eq_maximalIdeal _ hk, ← IsLocalRing.ringJacobson_eq_maximalIdeal R]
+    exact IsArtinianRing.isNilpotent_jacobson R
   have hRk : Algebra.FiniteType R k :=
     (inferInstance : Algebra.FiniteType R R).of_surjective (IsScalarTower.toAlgHom R R k) hk
   exact finiteType_of_surjective_of_nilpotent_extended_ideal (IsScalarTower.toAlgHom R S P)

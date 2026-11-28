@@ -140,7 +140,7 @@ private lemma apply_constCoeffHom {ι : D →+* K} (hι : Function.Injective ι)
     (f : constCoeffSubring ι) : ι (constCoeffHom hι f) = constantCoeff (f : K⟦X⟧) :=
   congrArg Subtype.val ((RingEquiv.ofBijective ι.rangeRestrict
       ⟨fun _ _ h => hι (congrArg Subtype.val h), ι.rangeRestrict_surjective⟩).apply_symm_apply
-    ⟨constantCoeff (f : K⟦X⟧), f.2⟩)
+    ⟨constantCoeff (f : K⟦X⟧), f.property⟩)
 
 private lemma constCoeffHom_eq_zero_iff {ι : D →+* K} (hι : Function.Injective ι)
     (f : constCoeffSubring ι) : constCoeffHom hι f = 0 ↔ constantCoeff (f : K⟦X⟧) = 0 := by
@@ -383,7 +383,7 @@ private def submonoidC : Submonoid (ringC k) :=
 
 private lemma isLocalization_ringB : IsLocalization (submonoidC k) (ringB k) := by
   rw [isLocalization_iff]
-  refine ⟨fun y => y.2, fun z => ?_, fun {x y} h =>
+  refine ⟨fun y => y.property, fun z => ?_, fun {x y} h =>
     ⟨1, by rw [Subring.inclusion_injective (ringC_le_ringB k) h]⟩⟩
   obtain ⟨⟨p, s⟩, hps⟩ := IsLocalization.surj (originIdeal k).primeCompl (constCoeffB k z)
   have hmem : (z : PowerSeries (fractionField k)) *

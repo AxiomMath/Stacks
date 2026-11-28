@@ -156,8 +156,8 @@ public theorem isBasis_consecutiveChart (hL : Stacks.Ample.IsAmple X L) :
   obtain ⟨t, ht⟩ := Opens.mem_iSup.mp hxt
   obtain ⟨t', ht'⟩ := Opens.mem_iSup.mp hxt'
   let ch : ConsecutiveChart L :=
-    ⟨a.1.deg + d, (mul a.1.val t' : powSections L (a.1.deg + (d + 1))), mul a.1.val t⟩
-  have hnv : ch.nv = nvOpen L a.1.val ⊓ nvOpen L t' ⊓ (nvOpen L a.1.val ⊓ nvOpen L t) := by
+    ⟨a.val.deg + d, (mul a.val.val t' : powSections L (a.val.deg + (d + 1))), mul a.val.val t⟩
+  have hnv : ch.nv = nvOpen L a.val.val ⊓ nvOpen L t' ⊓ (nvOpen L a.val.val ⊓ nvOpen L t) := by
     simp only [ConsecutiveChart.nv, ConsecutiveChart.prod, ch,
       Stacks.SectionRingChartMap.nvOpen_mul]
   refine ⟨ch.nv, ⟨ch, rfl⟩, ?_, ?_⟩

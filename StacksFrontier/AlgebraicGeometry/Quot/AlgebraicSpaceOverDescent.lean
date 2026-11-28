@@ -134,7 +134,7 @@ section that the morphism is. -/
 theorem testPoint_mk_comp {U V : BigFppfOver B S hS} (g : V ⟶ U)
     (h : (schemeSpaceFunctor B S hS).obj U ⟶ Y) :
     testPoint (CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ h)) =
-      Y.1.map g.op (testPoint (CostructuredArrow.mk h)) :=
+      Y.obj.map g.op (testPoint (CostructuredArrow.mk h)) :=
   (testPoint_naturality (CostructuredArrow.homMk
     (f := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map g ≫ h))
     (f' := CostructuredArrow.mk h) g rfl)).symm
@@ -150,19 +150,19 @@ theorem overTotalToValue_self {U : BigFppfOver B S hS} (a : OverTotal R U) :
 theorem isSheaf_overTotalPresheaf (hR : Presheaf.IsSheaf (SchemesOver.topology Y) R) :
     Presheaf.IsSheaf (BigFppfOver.topology B S hS) (overTotalPresheaf R) := by
   rw [isSheaf_iff_isSheaf_of_type]
-  have hY := (isSheaf_iff_isSheaf_of_type _ _).1 Y.2.isSheaf
+  have hY := (isSheaf_iff_isSheaf_of_type _ _).1 Y.property.isSheaf
   have hR' := (isSheaf_iff_isSheaf_of_type _ _).1 hR
   intro U Sv hSv x hx
   -- The first components glue in `Y`.
-  let y : Presieve.FamilyOfElements Y.1 Sv.arrows := fun _ f hf ↦
+  let y : Presieve.FamilyOfElements Y.obj Sv.arrows := fun _ f hf ↦
     testPoint (CostructuredArrow.mk (x f hf).1)
   have hy : y.Compatible := by
     intro V₁ V₂ W g₁ g₂ f₁ f₂ h₁ h₂ hg
     have := congrArg Sigma.fst (hx g₁ g₂ h₁ h₂ hg)
     change (schemeSpaceFunctor B S hS).map g₁ ≫ (x f₁ h₁).1 =
       (schemeSpaceFunctor B S hS).map g₂ ≫ (x f₂ h₂).1 at this
-    change Y.1.map g₁.op (testPoint (CostructuredArrow.mk (x f₁ h₁).1)) =
-      Y.1.map g₂.op (testPoint (CostructuredArrow.mk (x f₂ h₂).1))
+    change Y.obj.map g₁.op (testPoint (CostructuredArrow.mk (x f₁ h₁).1)) =
+      Y.obj.map g₂.op (testPoint (CostructuredArrow.mk (x f₂ h₂).1))
     rw [← testPoint_mk_comp, ← testPoint_mk_comp, this]
   obtain ⟨yU, hyU, hyuniq⟩ := hY Sv hSv y hy
   let h : (schemeSpaceFunctor B S hS).obj U ⟶ Y := ObjectProperty.homMk (yonedaEquiv.symm yU)
@@ -208,7 +208,7 @@ theorem isSheaf_overTotalPresheaf (hR : Presheaf.IsSheaf (SchemesOver.topology Y
       ((congrArg (R.map k.op) (overTotalToValue_self R ⟨h, r⟩)).trans (hr k hf))
   · have h1 : a.1 = h := by
       refine eq_hom_of_testPoint_mk_eq (T := T) a.1 ((hyuniq _ fun V f hf ↦ ?_).trans htest.symm)
-      change Y.1.map f.op (testPoint (CostructuredArrow.mk a.1)) =
+      change Y.obj.map f.op (testPoint (CostructuredArrow.mk a.1)) =
         testPoint (CostructuredArrow.mk (x f hf).1)
       rw [← testPoint_mk_comp, ← ha f hf]
       rfl
@@ -224,23 +224,23 @@ section Points
 variable {H : AlgebraicSpaces B S hS} (p : H ⟶ Y)
 
 /-- The morphism from a scheme to `Y` given by the image of a section of `H` under `p`. -/
-def pointBase {U : BigFppfOver B S hS} (x : H.1.obj (op U)) :
+def pointBase {U : BigFppfOver B S hS} (x : H.obj.obj (op U)) :
     (schemeSpaceFunctor B S hS).obj U ⟶ Y :=
   ObjectProperty.homMk (yonedaEquiv.symm (p.hom.app (op U) x))
 
 /-- The section of `Y` that `pointBase p x` is, is `p(x)`. -/
-theorem testPoint_mk_pointBase {U : BigFppfOver B S hS} (x : H.1.obj (op U)) :
+theorem testPoint_mk_pointBase {U : BigFppfOver B S hS} (x : H.obj.obj (op U)) :
     testPoint (CostructuredArrow.mk (pointBase p x)) = p.hom.app (op U) x :=
   yonedaEquiv.apply_symm_apply _
 
 /-- A section of `H` is a point of `H` over `Y` at the test scheme it determines. -/
-def toPointsOver {U : BigFppfOver B S hS} (x : H.1.obj (op U)) :
+def toPointsOver {U : BigFppfOver B S hS} (x : H.obj.obj (op U)) :
     spacePointsOverObj p (CostructuredArrow.mk (pointBase p x)) :=
   ⟨x, (testPoint_mk_pointBase p x).symm⟩
 
 /-- `pointBase` is natural in the scheme. -/
-theorem pointBase_map {U V : BigFppfOver B S hS} (f : V ⟶ U) (x : H.1.obj (op U)) :
-    pointBase p (H.1.map f.op x) = (schemeSpaceFunctor B S hS).map f ≫ pointBase p x :=
+theorem pointBase_map {U V : BigFppfOver B S hS} (f : V ⟶ U) (x : H.obj.obj (op U)) :
+    pointBase p (H.obj.map f.op x) = (schemeSpaceFunctor B S hS).map f ≫ pointBase p x :=
   eq_hom_of_testPoint_mk_eq (T := CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map f ≫
     pointBase p x)) _ (by
       rw [testPoint_mk_pointBase, testPoint_mk_comp, testPoint_mk_pointBase,
@@ -264,7 +264,7 @@ structure morphisms, have the same image under `c`. -/
 theorem heq_hom_app_of_eq {U : BigFppfOver B S hS}
     {h₁ h₂ : (schemeSpaceFunctor B S hS).obj U ⟶ Y}
     (e : h₁ = h₂) (y₁ : spacePointsOverObj p (CostructuredArrow.mk h₁))
-    (y₂ : spacePointsOverObj p (CostructuredArrow.mk h₂)) (hy : y₁.1 = y₂.1) :
+    (y₂ : spacePointsOverObj p (CostructuredArrow.mk h₂)) (hy : y₁.val = y₂.val) :
     c.hom.app (op (CostructuredArrow.mk h₁)) ⟨y₁⟩ ≍
       c.hom.app (op (CostructuredArrow.mk h₂)) ⟨y₂⟩ := by
   subst e
@@ -274,19 +274,20 @@ theorem heq_hom_app_of_eq {U : BigFppfOver B S hS}
 /-- **An algebraic space over `Y` is a model of the total presheaf of its functor of points.**
 For `R` isomorphic to the points of `p : H ⟶ Y` over `Y`, a section `x` of `H` over `U` gives the
 pair `(p(x), x)` of a morphism `U ⟶ Y` and a section of `R` over it. -/
-def pointsModelEquiv (U : BigFppfOver B S hS) : ULift.{u + 1} (H.1.obj (op U)) ≃ OverTotal R U where
+def pointsModelEquiv (U : BigFppfOver B S hS) : ULift.{u + 1} (H.obj.obj
+    (op U)) ≃ OverTotal R U where
   toFun x := ⟨pointBase p x.down,
     c.hom.app (op (CostructuredArrow.mk (pointBase p x.down))) ⟨toPointsOver p x.down⟩⟩
-  invFun a := ⟨(c.inv.app (op (CostructuredArrow.mk a.1)) a.2).down.1⟩
+  invFun a := ⟨(c.inv.app (op (CostructuredArrow.mk a.1)) a.2).down.val⟩
   left_inv x := by
     obtain ⟨x⟩ := x
     exact congrArg (fun z : ULift.{u + 1}
-        (spacePointsOverObj p (CostructuredArrow.mk (pointBase p x))) ↦ ULift.up z.down.1)
+        (spacePointsOverObj p (CostructuredArrow.mk (pointBase p x))) ↦ ULift.up z.down.val)
       (iso_inv_app_hom_app_apply c _ _)
   right_inv a := by
     obtain ⟨h, r⟩ := a
-    have hz := (c.inv.app (op (CostructuredArrow.mk h)) r).down.2
-    have e : pointBase p (c.inv.app (op (CostructuredArrow.mk h)) r).down.1 = h :=
+    have hz := (c.inv.app (op (CostructuredArrow.mk h)) r).down.property
+    have e : pointBase p (c.inv.app (op (CostructuredArrow.mk h)) r).down.val = h :=
       eq_hom_of_testPoint_mk_eq (T := CostructuredArrow.mk h) _
         ((testPoint_mk_pointBase p _).trans hz)
     refine Sigma.ext e ((heq_hom_app_of_eq p c e _ _ rfl).trans (heq_of_eq ?_))
@@ -294,23 +295,23 @@ def pointsModelEquiv (U : BigFppfOver B S hS) : ULift.{u + 1} (H.1.obj (op U)) �
 
 /-- Read at a test scheme `T`, the pair attached to a point `y` of `H` over `T` is `c(y)`. -/
 theorem overTotalToValue_pointsModelEquiv (T : SchemesOver Y) (y : spacePointsOverObj p T)
-    (hy : (pointsModelEquiv p c T.left ⟨y.1⟩).1 = T.hom) :
-    overTotalToValue R T (pointsModelEquiv p c T.left ⟨y.1⟩) hy = c.hom.app (op T) ⟨y⟩ := by
+    (hy : (pointsModelEquiv p c T.left ⟨y.val⟩).1 = T.hom) :
+    overTotalToValue R T (pointsModelEquiv p c T.left ⟨y.val⟩) hy = c.hom.app (op T) ⟨y⟩ := by
   refine (NatTrans.naturality_apply c.hom _ _).symm.trans (congrArg _ ?_)
   exact ULift.ext (Subtype.ext (by
-    change H.1.map (𝟙 (op T.left)) y.1 = y.1
-    exact H.1.map_id_apply _ y.1))
+    change H.obj.map (𝟙 (op T.left)) y.val = y.val
+    exact H.obj.map_id_apply _ y.val))
 
 /-- The model of the total presheaf is natural. -/
 theorem pointsModelEquiv_naturality {U V : BigFppfOver B S hS} (f : V ⟶ U)
-    (x : H.1.obj (op U)) :
-    pointsModelEquiv p c V ⟨H.1.map f.op x⟩ = overTotalMap R f (pointsModelEquiv p c U ⟨x⟩) := by
+    (x : H.obj.obj (op U)) :
+    pointsModelEquiv p c V ⟨H.obj.map f.op x⟩ = overTotalMap R f (pointsModelEquiv p c U ⟨x⟩) := by
   let T : SchemesOver Y :=
     CostructuredArrow.mk ((schemeSpaceFunctor B S hS).map f ≫ pointBase p x)
-  have hy : p.hom.app (op T.left) (H.1.map f.op x) = testPoint T := by
+  have hy : p.hom.app (op T.left) (H.obj.map f.op x) = testPoint T := by
     rw [← testPoint_mk_pointBase, pointBase_map]
-  let y : spacePointsOverObj p T := ⟨H.1.map f.op x, hy⟩
-  have h1 : (pointsModelEquiv p c T.left ⟨y.1⟩).1 = T.hom := pointBase_map p f x
+  let y : spacePointsOverObj p T := ⟨H.obj.map f.op x, hy⟩
+  have h1 : (pointsModelEquiv p c T.left ⟨y.val⟩).1 = T.hom := pointBase_map p f x
   have key := overTotalToValue_pointsModelEquiv p c T y h1
   let g : T ⟶ CostructuredArrow.mk (pointBase p x) := CostructuredArrow.homMk f rfl
   have key2 := overTotalToValue_overTotalMap R g (pointsModelEquiv p c U ⟨x⟩) rfl rfl
@@ -340,8 +341,8 @@ point `ξ' : V ⟶ Y'` with `ξ ∘ j = g ∘ ξ'`: `V` is an étale atlas of `U
 argument of Stacks 04S1 with the covering kept to one member. -/
 theorem exists_generate_singleton_mem_lift (hflat : IsFlat B S hS g.hom)
     (hlfp : IsLocallyOfFinitePresentation B S hS g.hom) (hsurj : IsSurjective B S hS g.hom)
-    (U : BigFppfOver B S hS) (ξ : yoneda.obj U ⟶ Y.1) :
-    ∃ (V : BigFppfOver B S hS) (j : V ⟶ U) (ξ' : yoneda.obj V ⟶ Y'.1),
+    (U : BigFppfOver B S hS) (ξ : yoneda.obj U ⟶ Y.obj) :
+    ∃ (V : BigFppfOver B S hS) (j : V ⟶ U) (ξ' : yoneda.obj V ⟶ Y'.obj),
       Sieve.generate (Presieve.singleton j) ∈ BigFppfOver.topology B S hS U ∧
         yoneda.map j ≫ ξ = ξ' ≫ g.hom := by
   classical
@@ -349,13 +350,14 @@ theorem exists_generate_singleton_mem_lift (hflat : IsFlat B S hS g.hom)
   let Tscheme := BigFppfOver.toScheme B S hS
   let a := g.hom
   have ha : IsRepresentableByAlgebraicSpaces B S hS a :=
-    isRepresentableByAlgebraicSpaces_of_isAlgebraicSpace B S hS Y'.2 Y.2 a
+    isRepresentableByAlgebraicSpaces_of_isAlgebraicSpace B S hS Y'.property Y.property a
   have hflatP : HasProperty B S hS (flatProperty B S hS) a ha :=
-    hasProperty_of_space_hom' (flatProperty B S hS) Y'.2 Y.2 a hflat
+    hasProperty_of_space_hom' (flatProperty B S hS) Y'.property Y.property a hflat
   have hlfpP : HasProperty B S hS (locallyOfFinitePresentationProperty B S hS) a ha :=
-    hasProperty_of_space_hom' (locallyOfFinitePresentationProperty B S hS) Y'.2 Y.2 a hlfp
+    hasProperty_of_space_hom' (locallyOfFinitePresentationProperty B S
+        hS) Y'.property Y.property a hlfp
   have hsurjP : HasProperty B S hS (surjectiveMorphismProperty B S hS) a ha :=
-    hasProperty_of_space_hom' (surjectiveMorphismProperty B S hS) Y'.2 Y.2 a hsurj
+    hasProperty_of_space_hom' (surjectiveMorphismProperty B S hS) Y'.property Y.property a hsurj
   let p := pullback.fst ξ a
   have hP : IsAlgebraicSpace B S hS (pullback ξ a) := ha U ξ
   obtain ⟨V, φ, hφs, hφe⟩ := hP.exists_atlas
@@ -534,8 +536,8 @@ theorem isAlgebraicSpaceOver_of_map (hflat : IsFlat B S hS g.hom)
     rw [isSheaf_iff_isSheaf_of_type] at hP ⊢
     exact (Presieve.isSheaf_comp_uliftFunctor_iff _).1 (Presieve.isSheaf_iso _ eP.symm hP)
   -- The chart `H' ⟶ F` and the morphism `F ⟶ Y`.
-  let q : F ⟶ Y.1 := modelToBase F e he
-  let χ : H'.1 ⟶ F :=
+  let q : F ⟶ Y.obj := modelToBase F e he
+  let χ : H'.obj ⟶ F :=
     { app := fun U ↦ ↾fun x ↦ (e U.unop).symm
         (overTotalBaseMap g (pointsModelEquiv p' c U.unop ⟨x⟩))
       naturality := fun {U V} f ↦ by
@@ -546,7 +548,7 @@ theorem isAlgebraicSpaceOver_of_map (hflat : IsFlat B S hS g.hom)
         refine (overTotalBaseMap_naturality g f.unop _).trans ?_
         exact (congrArg (overTotalMap R f.unop) (Equiv.apply_symm_apply _ _)).symm.trans
           (he f.unop _).symm }
-  have hχ : ∀ (U : BigFppfOver B S hS) (x : H'.1.obj (op U)),
+  have hχ : ∀ (U : BigFppfOver B S hS) (x : H'.obj.obj (op U)),
       e U (χ.app (op U) x) = overTotalBaseMap g (pointsModelEquiv p' c U ⟨x⟩) :=
     fun U x ↦ Equiv.apply_symm_apply _ _
   have htg : ∀ {U : BigFppfOver B S hS} (h' : (schemeSpaceFunctor B S hS).obj U ⟶ Y'),
@@ -593,14 +595,15 @@ theorem isAlgebraicSpaceOver_of_map (hflat : IsFlat B S hS g.hom)
   -- Stacks 04S6: the chart is a base change of `g`, so `F` is an algebraic space.
   have hrep : IsRepresentableByAlgebraicSpaces B S hS χ :=
     isRepresentableByAlgebraicSpaces_of_isPullback B S hS p'.hom χ g.hom q hsq.flip
-      (isRepresentableByAlgebraicSpaces_of_isAlgebraicSpace B S hS Y'.2 Y.2 g.hom)
+      (isRepresentableByAlgebraicSpaces_of_isAlgebraicSpace B S hS Y'.property Y.property g.hom)
   have hP : ∀ (P : MorphismProperty (AlgebraicSpaces B S hS)) [P.IsStableUnderBaseChange],
-      P (ObjectProperty.homMk g.hom : (⟨Y'.1, Y'.2⟩ : AlgebraicSpaces B S hS) ⟶ ⟨Y.1, Y.2⟩) →
+      P (ObjectProperty.homMk g.hom : (⟨Y'.obj, Y'.property⟩ : AlgebraicSpaces B S hS) ⟶
+          ⟨Y.obj, Y.property⟩) →
         HasProperty B S hS P χ hrep := fun P _ hg ↦
     hasProperty_of_isPullback B S hS P p'.hom χ g.hom q hsq.flip _
-      (hasProperty_of_space_hom' P Y'.2 Y.2 g.hom hg)
+      (hasProperty_of_space_hom' P Y'.property Y.property g.hom hg)
   have hFalg : IsAlgebraicSpace B S hS F :=
-    isBootstrapAlgebraicSpaceAlongFlatSurjection B S hS χ hFsheaf H'.2 hrep
+    isBootstrapAlgebraicSpaceAlongFlatSurjection B S hS χ hFsheaf H'.property hrep
       (hP _ hsurj) (hP _ hflat) (hP _ hlfp)
   exact isAlgebraicSpaceOver_of_model e he hFalg
 

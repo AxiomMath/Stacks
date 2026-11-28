@@ -206,7 +206,7 @@ public theorem homologyEulerChar_eq_eulerChar {k : Type u} [Field k]
       ← finsum_add_distrib ((hwh.union hwdp).subset (Function.support_add _ _)) hwd]
     exact finsum_congr hsignedpoint
   have hshift : (∑ᶠ i : ℤ, wdp i) = -(∑ᶠ i : ℤ, wd i) :=
-    (finsum_congr fun i => by simp [wdp, dp, dr, sg, finrank_range_sc_f_eq C i]).trans
+    (finsum_congr fun i => by simp only [wdp, dp, dr, sg, finrank_range_sc_f_eq C i]).trans
       (finsum_negOnePow_mul_sub_one fun i => (dr i : ℤ))
   rw [hshift] at hsum
   have hEuler : (∑ᶠ i : ℤ, wh i) = ∑ᶠ i : ℤ, wc i := by omega

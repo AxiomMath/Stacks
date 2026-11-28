@@ -20,17 +20,17 @@ are the inputs of `Deformation.ModuleDeformation.CopowerQuotientLift.difference_
 * `AlgebraicGeometry.Space.QuotSituation.sqμ_comp_sqTransferQ`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePullback_preservesEpimorphisms
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
 
 attribute [local instance 2000] CategoryTheory.instHasWeakSheafifyOfHasSheafify
 attribute [local instance 6000] IsIso.epi_of_iso IsIso.mono_of_iso
-attribute [local instance 5000] SheafOfModules.instAbelian
 attribute [local instance 5000] Abelian.has_kernels Abelian.has_cokernels
 attribute [-instance] CategoryTheory.IsGrothendieckAbelian.hasExt
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -60,7 +60,7 @@ variable (D : QuotSituation B S hS)
   (ι : ∀ T : BigFppfOver B S hS, (schemeSpaceFunctor B S hS).obj T ⟶ D.Y)
   [hY : ∀ T : BigFppfOver B S hS, Subsingleton ((schemeSpaceFunctor B S hS).obj T ⟶ D.Y)]
   {k : Type u} [Field k] (toS : Spec (.of k) ⟶ S) (hk : B.Contains (Spec (.of k)))
-  (hF : IsFlatOver B S hS D.X.2 D.f.hom D.F)
+  (hF : IsFlatOver B S hS D.X.property D.f.hom D.F)
   {V W : FGModuleCat.{u} k} (f : V ⟶ W)
 
 /-- The comparison `(X_{k[f]})^*F_{k[V]} ⟶ F_{k[W]}`. -/

@@ -56,7 +56,7 @@ attribute [local instance] modulesMonoidalCategory
 /-- **The tautological surjection `π^*ℒ ⟶ 𝒪_P(1)` of the projective bundle of an invertible
 module is an isomorphism**, a surjection of invertible modules. -/
 theorem isIso_projectiveBundleTautological {B : BigFppfSite.{u}} {S : Scheme.{u}}
-    {hS : B.Contains S} {Z : AlgebraicSpaces B S hS} (L : Modules.{u, u} B S hS Z.1 Z.2)
+    {hS : B.Contains S} {Z : AlgebraicSpaces B S hS} (L : Modules.{u, u} B S hS Z.obj Z.property)
     [L.IsQuasicoherentOnSite] (hfree : SheafOfModules.IsFiniteLocallyFreeOnSite L)
     (hL : IsInvertibleModule Z L) : IsIso (projectiveBundleTautological L hfree).hom :=
   @isIso_of_epi_of_isInvertibleModule _ _ _ _ _ _

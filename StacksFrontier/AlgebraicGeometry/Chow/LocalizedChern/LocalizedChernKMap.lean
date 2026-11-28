@@ -118,20 +118,20 @@ def unitGroupOfMulTriangle.elem (X : D) : unitGroupOfMulTriangle hc hu :=
 triangles**, with values units, written additively: `[X] ↦ c(X)`. It is well defined since the
 relation `[Y] - [X] - [Z]` of a distinguished triangle goes to `c(Y) (c(X) c(Z))⁻¹ = 1`. -/
 def addHomOfMulTriangle : K0 D →+ Additive (unitGroupOfMulTriangle hc hu) :=
-  QuotientAddGroup.lift _ (FreeAbelianGroup.lift fun X ↦
+  QuotientAddGroup.lift _ (FreeAddCommGroup.lift fun X ↦
       Additive.ofMul (unitGroupOfMulTriangle.elem hc hu X)) fun x hx ↦ by
     refine (AddSubgroup.closure_le _).2 ?_ hx
     rintro _ ⟨T, hT, rfl⟩
-    change (FreeAbelianGroup.lift fun X ↦ Additive.ofMul (unitGroupOfMulTriangle.elem hc hu X))
-      (FreeAbelianGroup.of T.obj₂ - FreeAbelianGroup.of T.obj₁ - FreeAbelianGroup.of T.obj₃) = 0
-    rw [map_sub, map_sub, FreeAbelianGroup.lift_apply_of, FreeAbelianGroup.lift_apply_of,
-      FreeAbelianGroup.lift_apply_of, sub_sub]
+    change (FreeAddCommGroup.lift fun X ↦ Additive.ofMul (unitGroupOfMulTriangle.elem hc hu X))
+      (FreeAddCommGroup.of T.obj₂ - FreeAddCommGroup.of T.obj₁ - FreeAddCommGroup.of T.obj₃) = 0
+    rw [map_sub, map_sub, FreeAddCommGroup.lift_apply_of, FreeAddCommGroup.lift_apply_of,
+      FreeAddCommGroup.lift_apply_of, sub_sub]
     exact sub_eq_zero_of_eq (congrArg Additive.ofMul (Subtype.ext (Units.ext (hc T hT))))
 
 /-- The homomorphism `CategoryTheory.Pretriangulated.K0.addHomOfMulTriangle` on a class. -/
 theorem addHomOfMulTriangle_cls (X : D) :
     addHomOfMulTriangle hc hu (cls X) = Additive.ofMul (unitGroupOfMulTriangle.elem hc hu X) :=
-  FreeAbelianGroup.lift_apply_of _ _
+  FreeAddCommGroup.lift_apply_of _ _
 
 /-- **The monoid homomorphism `K₀(D) ⟶ M` of a function `c` multiplicative along distinguished
 triangles, with values units**: the homomorphism from `K₀(D)`, written multiplicatively, with
@@ -144,7 +144,7 @@ def monoidHomOfMulTriangle : Multiplicative (K0 D) →* M :=
 /-- The value on a class: `[X] ↦ c(X)`. -/
 theorem monoidHomOfMulTriangle_cls (X : D) :
     monoidHomOfMulTriangle hc hu (Multiplicative.ofAdd (cls X)) = c X := by
-  change ((addHomOfMulTriangle hc hu (cls X)).toMul : unitGroupOfMulTriangle hc hu).1.1 = c X
+  change ((addHomOfMulTriangle hc hu (cls X)).toMul : unitGroupOfMulTriangle hc hu).val.val = c X
   rw [addHomOfMulTriangle_cls]
   rfl
 
@@ -175,7 +175,7 @@ theorem monoidHom_ext {φ ψ : Multiplicative (K0 D) →* M}
   refine MonoidHom.ext fun x ↦ ?_
   induction x using Multiplicative.rec with | ofAdd x => ?_
   induction x using QuotientAddGroup.induction_on with | H w => ?_
-  induction w using FreeAbelianGroup.induction_on with
+  induction w using FreeAddCommGroup.induction_on with
   | zero => exact (map_one φ).trans (map_one ψ).symm
   | of X => exact h X
   | neg X _ =>
@@ -204,7 +204,7 @@ attribute [local instance 10000] HasDerivedCategory.standard
 (2) of Situation 0GUJ holds for data whose object is a perfect object supported on the closed
 subscheme. -/
 theorem LocalizedChernData.isZeroOnComplement_of_supportedPerfect (D : LocalizedChernData.{u})
-    (E : supportedPerfectDerivedCategory D.i) (h : D.E = E.1) : D.IsZeroOnComplement := by
+    (E : supportedPerfectDerivedCategory D.i) (h : D.E = E.obj) : D.IsZeroOnComplement := by
   unfold LocalizedChernData.IsZeroOnComplement
   rw [h]
   exact supportedPerfect_isZero_derivedPullback_compl D.i E

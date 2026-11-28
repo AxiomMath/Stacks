@@ -139,7 +139,7 @@ public theorem isOpen_setOf_agree (c c' : EtaleChart W φ) :
     ext y
     refine ⟨fun ⟨hy, h⟩ ↦ ⟨⟨y, hy⟩, h, rfl⟩, ?_⟩
     rintro ⟨z, hz, rfl⟩
-    exact ⟨z.2, hz⟩
+    exact ⟨z.property, hz⟩
   rw [hset]
   exact (c.dom ⊓ c'.dom).ι.isOpenEmbedding.isOpenMap _ (isOpen_setOf_pairAgree _ _ _)
 

@@ -253,14 +253,14 @@ theorem isFiniteLocallyFreeOnSite_of_finite_projective_sections
   rw [SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isColimit]
   intro U
   refine ⟨Σ V : SmallEtale B S hS F, {f : V ⟶ U // P U f},
-    fun i => i.1, fun i => i.2.1, ?_, fun i => ?_⟩
+    fun i => i.1, fun i => i.2.val, ?_, fun i => ?_⟩
   · refine GrothendieckTopology.superset_covering _ ?_ (hcov U)
     rintro T k ⟨V, m, v, hV, rfl⟩
     exact Sieve.downward_closed _ (Sieve.ofArrows_mk
       (fun i : Σ V : SmallEtale B S hS F, {f : V ⟶ U // P U f} => i.1)
-      (fun i => i.2.1) ⟨V, ⟨v, hV⟩⟩) m
-  · obtain ⟨r, ⟨b⟩⟩ := i.2.2.2
-    exact ⟨r, exists_isColimitCofan_of_basis B S hS F hF G hG i.1 i.2.2.1 b⟩
+      (fun i => i.2.val) ⟨V, ⟨v, hV⟩⟩) m
+  · obtain ⟨r, ⟨b⟩⟩ := i.2.property.2
+    exact ⟨r, exists_isColimitCofan_of_basis B S hS F hF G hG i.1 i.2.property.1 b⟩
 
 end AlgebraicGeometry.Space
 

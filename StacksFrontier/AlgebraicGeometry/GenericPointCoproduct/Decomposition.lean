@@ -92,7 +92,8 @@ theorem nonempty_coproductIso_product_genericPointStalkModule (X : Scheme.{u})
     have _ := preservesLimit_discrete_restrictFunctor (V : X.Opens)
       (fun η : genericPoints X ↦ genericPointStalkModule X η)
     refine isIso_map_coproductToProduct_of_finite _ _ (Set.Finite.subset
-      (Set.finite_coe_iff.mp (finite_genericPoints_subtype X (hfin (V : X.Opens) V.2.isCompact)))
+      ((Set.finite_coe_iff (s := {η : genericPoints X | η.val ∈ (V : X.Opens)})).mp
+        (finite_genericPoints_subtype X (hfin (V : X.Opens) V.property.isCompact)))
       fun η hη ↦ ?_)
     by_contra hmem
     exact hη (isZero_restrict_genericPointStalkModule (V : X.Opens) η hmem)
@@ -144,8 +145,8 @@ example (X : Scheme.{u}) [IsReduced X]
               ((presheafToSheaf (Opens.grothendieckTopology X) CommRingCat.{u}).obj
                 X.presheaf.totalQuotientPresheaf))) ≅
       ∐ fun η : genericPoints X ↦
-        (Scheme.Modules.pushforward (X.fromSpecStalk η.1)).obj
-          (SheafOfModules.unit (Spec (X.presheaf.stalk η.1)).ringCatSheaf)) :=
+        (Scheme.Modules.pushforward (X.fromSpecStalk η.val)).obj
+          (SheafOfModules.unit (Spec (X.presheaf.stalk η.val)).ringCatSheaf)) :=
   meromorphicFunctions_iso_coproduct_genericPointStalks X hfinite
 
 /-- The direct-sum clause of Stacks Tag 0EMH as stated above, in the binder order of the
@@ -169,8 +170,8 @@ example (X : Scheme.{u}) [IsLocallyNoetherian X]
               ((presheafToSheaf (Opens.grothendieckTopology X) CommRingCat.{u}).obj
                 X.presheaf.totalQuotientPresheaf))) ≅
       ∐ fun η : genericPoints X ↦
-        (Scheme.Modules.pushforward (X.fromSpecStalk η.1)).obj
-          (SheafOfModules.unit (Spec (X.presheaf.stalk η.1)).ringCatSheaf)) :=
+        (Scheme.Modules.pushforward (X.fromSpecStalk η.val)).obj
+          (SheafOfModules.unit (Spec (X.presheaf.stalk η.val)).ringCatSheaf)) :=
   meromorphicFunctions_iso_coproduct_of_noEmbeddedPoints X hX
 
 /-- The absence-of-embedded-points hypothesis of the statement, inlined, is the library's

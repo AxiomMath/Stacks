@@ -240,9 +240,9 @@ variable {X : Scheme.{u}} {F : X.Modules} [F.IsQuasicoherent] {T : Scheme.{u}} {
 carried by `σ ≫ b`**, for `b : 𝐏(F') ⟶ 𝐏(F)` the base-change morphism along `f`. -/
 theorem projectiveBundleSectionsEquiv_eq_overQuotient
     (σ : {σ : T ⟶ projectiveBundle T F' // σ ≫ projectiveBundleToBase T F' = 𝟙 T})
-    (hσ : (σ.1 ≫ projectiveBundleBaseChange f F F' hF) ≫ projectiveBundleToBase X F = f) :
+    (hσ : (σ.val ≫ projectiveBundleBaseChange f F F' hF) ≫ projectiveBundleToBase X F = f) :
     projectiveBundleSectionsEquiv σ = Quotient.mk (Stacks.Divisors.invertibleQuotientSetoid T F')
-      ((tautologicalDatum F).overQuotient F' hF (σ.1 ≫ projectiveBundleBaseChange f F F' hF)
+      ((tautologicalDatum F).overQuotient F' hF (σ.val ≫ projectiveBundleBaseChange f F F' hF)
         hσ) := by
   have hS : ((tautologicalDatum F).baseChange f F F' hF).sectionsMap =
       (tautologicalDatum F').sectionsMap :=
@@ -252,12 +252,12 @@ theorem projectiveBundleSectionsEquiv_eq_overQuotient
   rw [projectiveBundleSectionsEquiv_apply]
   change _ = _
   rw [show Quotient.mk (Stacks.Divisors.invertibleQuotientSetoid T F')
-      ((tautologicalDatum F').pullbackQuotient σ.1 σ.2) =
+      ((tautologicalDatum F').pullbackQuotient σ.val σ.property) =
         (tautologicalDatum F').sectionsMap σ from rfl, ← hS]
   refine Quotient.sound ((Stacks.Divisors.invertibleQuotientSetoid T F').symm ?_)
   exact TautologicalDatum.overQuotient_comp_projectiveBundleBaseChange f F F' hF
     (tautologicalDatum F) (Category.id_comp f) F' ((Scheme.Modules.pullbackId T).app F').symm hF
-    (pullbackId_inv_map_pullbackComp_id f hF) σ.1 σ.2 hσ
+    (pullbackId_inv_map_pullbackComp_id f hF) σ.val σ.property hσ
 
 /-- **A morphism into `𝐏(F)` over `X` is determined by the invertible quotient it carries**
 (Tag 01O4, uniqueness): it is the base change of the section of `𝐏(F') ⟶ T` it induces through
@@ -269,11 +269,12 @@ theorem eq_of_overQuotient_isEquivalent (h₁ h₂ : T ⟶ projectiveBundle X F)
   have key : ∀ (k : {k : T ⟶ projectiveBundle X F // k ≫ projectiveBundleToBase X F = f}),
       projectiveBundleSectionsEquiv (overMorphismEquivSection F' hF k) =
         Quotient.mk (Stacks.Divisors.invertibleQuotientSetoid T F')
-          ((tautologicalDatum F).overQuotient F' hF k.1 k.2) := by
+          ((tautologicalDatum F).overQuotient F' hF k.val k.property) := by
     intro k
-    have e : (overMorphismEquivSection F' hF k).1 ≫ projectiveBundleBaseChange f F F' hF = k.1 :=
+    have e :
+        (overMorphismEquivSection F' hF k).val ≫ projectiveBundleBaseChange f F F' hF = k.val :=
       congrArg Subtype.val ((overMorphismEquivSection F' hF).left_inv k)
-    refine (projectiveBundleSectionsEquiv_eq_overQuotient F' hF _ (e ▸ k.2)).trans
+    refine (projectiveBundleSectionsEquiv_eq_overQuotient F' hF _ (e ▸ k.property)).trans
       (Quotient.sound ?_)
     exact TautologicalDatum.overQuotient_isEquivalent_of_eq _ F' hF e _ _
   have h := (key ⟨h₁, hh₁⟩).trans ((Quotient.sound H).trans (key ⟨h₂, hh₂⟩).symm)

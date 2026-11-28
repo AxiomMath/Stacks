@@ -155,8 +155,8 @@ private lemma intLength_homology_euler (R : Type u) [Ring R]
     have hzero : Subsingleton (LinearMap.range
         (0 : K.X i ⟶ K.X (σ i)).hom) := by
       refine ⟨fun a b => Subtype.ext ?_⟩
-      obtain ⟨a', ha⟩ := a.2
-      obtain ⟨b', hb⟩ := b.2
+      obtain ⟨a', ha⟩ := a.property
+      obtain ⟨b', hb⟩ := b.property
       exact ha.symm.trans hb
     simp only [Module.length_eq_zero, ENat.toNat_zero, Nat.cast_zero,
       mul_zero, ne_eq, not_true_eq_false] at hi
@@ -645,18 +645,18 @@ private lemma intLength_spectralSequence_abutment_of_iso (R : Type u) [CommRing 
 private lemma intLength_derivedTensor_spectralSequence_left (R : Type u) [CommRing R]
     (K L : DerivedCategory.Minus (ModuleCat.{u} R))
     (t : Finset (ℤ × ℤ))
-    (hf : ∀ i : ℤ × ℤ, Module.length R (derivedTensorHomology R K.1
+    (hf : ∀ i : ℤ × ℤ, Module.length R (derivedTensorHomology R K.obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
-        ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj L.1)) i.1) ≠ ⊤)
-    (ht : ∀ i : ℤ × ℤ, i ∉ t → IsZero (derivedTensorHomology R K.1
+        ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj L.obj)) i.1) ≠ ⊤)
+    (ht : ∀ i : ℤ × ℤ, i ∉ t → IsZero (derivedTensorHomology R K.obj
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
-        ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj L.1)) i.1)) :
+        ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj L.obj)) i.1)) :
     (∑ᶠ i : ℤ × ℤ, ((i.1 + i.2).negOnePow : ℤ) *
-      ((Module.length R (derivedTensorHomology R K.1
+      ((Module.length R (derivedTensorHomology R K.obj
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
-          ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj L.1)) i.1)).toNat : ℤ)) =
+          ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj L.obj)) i.1)).toNat : ℤ)) =
       ∑ᶠ n : ℤ, (n.negOnePow : ℤ) *
-        ((Module.length R (derivedTensorHomology R K.1 L.1 n)).toNat : ℤ) := by
+        ((Module.length R (derivedTensorHomology R K.obj L.obj n)).toNat : ℤ) := by
   obtain ⟨P, Q, bP, bQ, hP, hPproj, hQ, hQproj, hPflat, hQflat, eK, eL,
     E, E', first, second, first', second', abutment, firstOrdinary, secondOrdinary,
     firstDerived, secondDerived, hcompat⟩ := exists_derived_tensor_spectral_sequences R K L
@@ -672,16 +672,17 @@ private lemma intLength_derivedTensor_spectralSequence_right (R : Type u) [CommR
     (t : Finset (ℤ × ℤ))
     (hf : ∀ i : ℤ × ℤ, Module.length R (derivedTensorHomology R
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
-        ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj K.1)) L.1 i.1) ≠ ⊤)
+        ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj K.obj)) L.obj i.1) ≠ ⊤)
     (ht : ∀ i : ℤ × ℤ, i ∉ t → IsZero (derivedTensorHomology R
       ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
-        ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj K.1)) L.1 i.1)) :
+        ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj K.obj)) L.obj i.1)) :
     (∑ᶠ i : ℤ × ℤ, ((i.1 + i.2).negOnePow : ℤ) *
       ((Module.length R (derivedTensorHomology R
         ((DerivedCategory.singleFunctor (ModuleCat.{u} R) 0).obj
-          ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj K.1)) L.1 i.1)).toNat : ℤ)) =
+          ((DerivedCategory.homologyFunctor (ModuleCat.{u} R) i.2).obj K.obj)) L.obj
+              i.1)).toNat : ℤ)) =
       ∑ᶠ n : ℤ, (n.negOnePow : ℤ) *
-        ((Module.length R (derivedTensorHomology R K.1 L.1 n)).toNat : ℤ) := by
+        ((Module.length R (derivedTensorHomology R K.obj L.obj n)).toNat : ℤ) := by
   obtain ⟨P, Q, bP, bQ, hP, hPproj, hQ, hQproj, hPflat, hQflat, eK, eL,
     E, E', first, second, first', second', abutment, firstOrdinary, secondOrdinary,
     firstDerived, secondDerived, hcompat⟩ := exists_derived_tensor_spectral_sequences R K L

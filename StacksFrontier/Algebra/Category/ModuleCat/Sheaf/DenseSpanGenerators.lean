@@ -118,7 +118,7 @@ theorem mk_span_obj_le (A : Gens c K) {ν : Cardinal.{t}} (hν : ℵ₀ ≤ ν) 
   refine mk_span_le _ hν (hR i) ?_
   let D := Σ (i' : ι), Σ (_ : {s : (K.X n).val.obj (op (c i')) // ⟨n, i', s⟩ ∈ A}),
     (c i ⟶ c i')
-  let F : D → (K.X n).val.obj (op (c i)) := fun d => (K.X n).val.map d.2.2.op d.2.1.1
+  let F : D → (K.X n).val.obj (op (c i)) := fun d => (K.X n).val.map d.2.2.op d.2.1.val
   have hsub : genSet A n (op (c i)) ⊆ Set.range F := by
     intro x hx
     obtain ⟨i', s, f, hs, rfl⟩ := mem_genSet_iff.1 hx
@@ -126,10 +126,10 @@ theorem mk_span_obj_le (A : Gens c K) {ν : Cardinal.{t}} (hν : ℵ₀ ≤ ν) 
   refine mk_le_of_subset_range hsub ?_
   refine mk_sigma_le_of_le hν hι (fun i' => mk_sigma_le_of_le hν ?_ (fun _ => hHom i i'))
   refine (Cardinal.mk_le_of_injective (f := fun s : {s : (K.X n).val.obj (op (c i')) //
-    ⟨n, i', s⟩ ∈ A} => (⟨⟨n, i', s.1⟩, s.2⟩ : A)) ?_).trans hA
+    ⟨n, i', s⟩ ∈ A} => (⟨⟨n, i', s.val⟩, s.property⟩ : A)) ?_).trans hA
   intro s s' h
   apply Subtype.ext
-  simpa using congrArg (fun g : A => g.1) h
+  simpa using congrArg (fun g : A => g.val) h
 
 /-- The generators together with all their differentials and all the zero sections. -/
 def dClosure (A : Gens c K) : Gens c K :=
@@ -164,7 +164,7 @@ by `ν` when the family is. -/
 theorem mk_dClosure_le (A : Gens c K) {ν : Cardinal.{t}} (hν : ℵ₀ ≤ ν) (hA : #A ≤ ν)
     (hι : #ι ≤ ν) : #(dClosure A) ≤ ν := by
   let D : A × ULift.{t} ℤ → GenType c K := fun p =>
-    ⟨p.2.down, p.1.1.2.1, (K.d p.1.1.1 p.2.down).val.app _ p.1.1.2.2⟩
+    ⟨p.2.down, p.1.val.2.1, (K.d p.1.val.1 p.2.down).val.app _ p.1.val.2.2⟩
   let Z : ULift.{t} ℤ × ι → GenType c K := fun p => ⟨p.1.down, p.2, 0⟩
   have hsub : dClosure A ⊆ A ∪ Set.range D ∪ Set.range Z := by
     rintro ⟨n, i, x⟩ hx
@@ -188,7 +188,7 @@ structure BoundaryIndex (A : Gens c K) where
   sec : (span A (deg + 1)).obj (op (c idx))
   /-- The section is a boundary. -/
   exists_d_eq : ∃ t : (K.X deg).val.obj (op (c idx)),
-    (K.d deg (deg + 1)).val.app (op (c idx)) t = sec.1
+    (K.d deg (deg + 1)).val.app (op (c idx)) t = sec.val
 
 /-- **A chosen primitive of every section of the span, over an object of the family, which is a
 boundary in `K`.** -/
@@ -320,7 +320,7 @@ theorem mk_seq_le (A₀ : Gens c K) (hA₀ : #A₀ ≤ ν) : ∀ k, #(seq A₀ k
 include hν hι hHom hR in
 /-- **The enlargement is bounded by `ν`.** -/
 theorem mk_enlargement_le (A₀ : Gens c K) (hA₀ : #A₀ ≤ ν) : #(enlargement A₀) ≤ ν := by
-  let F : (Σ k : ULift.{t} ℕ, seq A₀ k.down) → GenType c K := fun p => p.2.1
+  let F : (Σ k : ULift.{t} ℕ, seq A₀ k.down) → GenType c K := fun p => p.2.val
   refine mk_le_of_subset_range (F := F) ?_ (mk_sigma_le_of_le hν ?_ fun k =>
     mk_seq_le hν hι hHom hR A₀ hA₀ _)
   · intro g hg

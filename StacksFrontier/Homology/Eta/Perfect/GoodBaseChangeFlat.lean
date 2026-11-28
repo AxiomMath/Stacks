@@ -96,7 +96,7 @@ theorem bijective_psiTermMap_of_flat (f : A) [Module.Flat A B] {M N : Type u}
         (Submodule.baseChange B (fetaTerm f d i)) := by
     rw [← span_image_etaBCPsi f M (fetaTerm f d i),
       ← fetaTerm_baseChange_eq_span_image f d i]
-    exact y.2
+    exact y.property
   obtain ⟨z, hz, hzy⟩ := hy
   obtain ⟨x, hx⟩ := Submodule.toBaseChange_surjective' B (fetaTerm f d i) hz
   have hx' : LinearMap.baseChange B (fetaTerm f d i).subtype x = z := hx

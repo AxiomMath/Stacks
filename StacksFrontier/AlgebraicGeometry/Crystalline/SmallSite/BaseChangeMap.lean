@@ -175,6 +175,14 @@ No part of [Stacks, Tag 07MU] is stated here, and 07MU is not tagged.  Neither i
 * [Stacks Project, Tag 07KL](https://stacks.math.columbia.edu/tag/07KL)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -261,7 +269,8 @@ extended to the bounded below derived categories by
 below exists. -/
 instance smallChangeBaseModulePullback_preservesFiniteColimits :
     PreservesFiniteColimits (smallChangeBaseModulePullback S S' f g h) :=
-  (SheafOfModules.exactFunctor_pushforward_of_isCocontinuous (smallChangeBase S S' f g h)
+  (SheafOfModules.exactFunctor_pushforward_of_isCocontinuous.{_, _, _, _, _, u + 1}
+    (smallChangeBase S S' f g h)
     (smallChangeBaseStructureHom S S' f g h)).2
 
 end Pullback

@@ -139,6 +139,10 @@ for derived pullback and Situation 0D67 for restriction functors), and of
 * [Stacks Project, Lemma 20.47.2 (Tag 08DR)](https://stacks.math.columbia.edu/tag/08DR)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

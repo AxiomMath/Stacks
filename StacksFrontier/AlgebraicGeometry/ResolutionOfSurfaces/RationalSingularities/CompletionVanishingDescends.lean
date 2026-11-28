@@ -267,8 +267,8 @@ theorem completionVanishingDescends (A : Type u) [CommRing A] [IsLocalRing A]
   have hVint : IsIntegral (b ⁻¹ᵁ U').toScheme := isIntegral_of_isOpenImmersion (b ∣_ U')
   have hVint' : IsIntegral (c ⁻¹ᵁ W).toScheme := hVeq ▸ hVint
   have : Nonempty U.toScheme := hUne.to_subtype
-  have hWne : (W : Set X).Nonempty := ⟨((inv (f ∣_ U)) (Classical.arbitrary _)).1,
-    ((inv (f ∣_ U)) (Classical.arbitrary _)).2⟩
+  have hWne : (W : Set X).Nonempty := ⟨((inv (f ∣_ U)) (Classical.arbitrary _)).val,
+    ((inv (f ∣_ U)) (Classical.arbitrary _)).property⟩
   have : IsDominant W.ι := AlgebraicGeometry.Opens.isDominant_ι (W.isOpen.dense hWne)
   have : IsSchemeTheoreticallyDominant W.ι := .of_isDominant W.ι
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
@@ -295,7 +295,7 @@ theorem completionVanishingDescends (A : Type u) [CommRing A] [IsLocalRing A]
       change genericPoint Z ∈ ((b ⁻¹ᵁ U' : Z.Opens) : Set Z)
       rw [(genericPoint_spec Z).mem_open_set_iff (b ⁻¹ᵁ U').isOpen, Set.univ_inter]
       obtain ⟨v⟩ := (inferInstance : Nonempty (b ⁻¹ᵁ U').toScheme)
-      exact ⟨v.1, v.2⟩
+      exact ⟨v.val, v.property⟩
     · rw [genericPoints_eq_singleton, Set.mem_singleton_iff] at hy
       subst hy
       exact hgenU'

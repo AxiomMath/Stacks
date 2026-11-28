@@ -97,7 +97,7 @@ theorem not_moduleFinite_sections_of_isAssociatedPoint [IsLocallyNoetherian X]
       v ∈ Λ ↔ ∀ a ∈ p, X.presheaf.map (homOfLE hSV).op a • v = 0 := by
     intro v
     rw [hΛdef, Submodule.mem_torsionBySet_iff]
-    exact ⟨fun h a ha => h ⟨a, ha⟩, fun h a => h a.1 a.2⟩
+    exact ⟨fun h a ha => h ⟨a, ha⟩, fun h a => h a.val a.property⟩
   have hmΛ : m ∈ Λ := (hmemΛ m).mpr hmkill
   have hdiv : ∀ w ∈ Λ, ∃ w' ∈ Λ, ∃ g : Γ(X, V₀), g ∉ q ∧ s • w' = g • w := by
     intro w hw

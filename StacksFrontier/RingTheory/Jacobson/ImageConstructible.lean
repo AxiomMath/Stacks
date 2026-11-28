@@ -191,7 +191,7 @@ theorem mem_comap_image_iff_closure_singleton_subset_closure (ξ : PrimeSpectrum
     rw [mem_closure_iff]
     intro U hU hwU
     obtain ⟨⟨v, hvξ⟩, hvU, hvO⟩ := hDdense.inter_open_nonempty _
-      (hU.preimage continuous_subtype_val) ⟨⟨w, hw⟩, hwU⟩
+      (hU.preimage continuous_subtypeVal) ⟨⟨w, hw⟩, hwU⟩
     have hLlc : IsLocallyClosed ((O ∩ U) ∩ closure {ξ}) :=
       ⟨O ∩ U, closure {ξ}, hO.inter hU, isClosed_closure, rfl⟩
     obtain ⟨z, ⟨⟨hzO, hzU⟩, hzξ⟩, hzc⟩ :=

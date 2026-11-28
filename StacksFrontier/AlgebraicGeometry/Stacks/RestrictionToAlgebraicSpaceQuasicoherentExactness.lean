@@ -32,6 +32,11 @@ faithful, so it reflects the limits and colimits that `a` produces.
 * [Stacks Project, Tag 06WN](https://stacks.math.columbia.edu/tag/06WN)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.quasicoherentSheaves_isWeakSerreClass_schemeUniverse
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -39,8 +44,6 @@ open CategoryTheory CategoryTheory.Limits
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
 
 universe u w
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (𝒳 : AlgebraicStacks.{u, w} B S hS)

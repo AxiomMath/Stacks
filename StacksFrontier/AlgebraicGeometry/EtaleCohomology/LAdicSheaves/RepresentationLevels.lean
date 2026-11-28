@@ -213,7 +213,7 @@ public def levelULiftRepresentation (k : ℕ) :
       exact ULift.ext (by simp)
     map_mul' := fun g h => by
       ext x : 1
-      exact ULift.ext (by simp [Module.End.mul_apply]) }
+      exact ULift.ext (by simp [mul_apply_eq_comp]) }
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] in
 /-- On underlying vectors, the lifted level representation acts as the level representation. -/

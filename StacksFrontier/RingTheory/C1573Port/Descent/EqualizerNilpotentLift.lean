@@ -193,7 +193,7 @@ def map (φ : R →+* R') {I : Ideal R} {I' : Ideal R'} (h : I.map φ ≤ I') (k
     AdicGradedPiece I k →ₛₗ[φ] AdicGradedPiece I' k :=
   Submodule.mapQ _ _
     { toFun := fun x ↦ ⟨φ x, Ideal.pow_right_mono h k (by
-        rw [← Ideal.map_pow]; exact Ideal.mem_map_of_mem φ x.2)⟩
+        rw [← Ideal.map_pow]; exact Ideal.mem_map_of_mem φ x.property)⟩
       map_add' := fun x y ↦ Subtype.ext (map_add φ _ _)
       map_smul' := fun r x ↦ Subtype.ext (map_mul φ _ _) }
     (fun x hx ↦ by
@@ -740,7 +740,7 @@ theorem mem_range_ε_iff {k : ℕ} (w : D') : w ∈ LinearMap.range (E.ε k) ↔
     | add z z' h h' => rw [map_add]; exact add_mem h h'
     | tmul d y =>
       rw [ε_tmul]
-      exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ y.2)
+      exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ y.property)
   · intro hw
     change w ∈ Ideal.span (algebraMap C' D' '' ↑(E.I ^ k)) at hw
     induction hw using Submodule.span_induction with
@@ -777,7 +777,7 @@ def r₀ (k : ℕ) : D' ⊗[C'] ↥(E.I ^ k) →+ B ⊗[A] E.P₁ k :=
   TensorProduct.liftAddHom
     (AddMonoidHom.mk'
       (fun d ↦ AddMonoidHom.mk'
-        (fun y ↦ E.act k (E.τ (E.σ d)) (1 ⊗ₜ AdicGradedPiece.mk E.I y.1 y.2))
+        (fun y ↦ E.act k (E.τ (E.σ d)) (1 ⊗ₜ AdicGradedPiece.mk E.I y.val y.property))
         fun y y' ↦ by
           rw [← map_add, ← TensorProduct.tmul_add]
           rfl)
@@ -788,13 +788,13 @@ def r₀ (k : ℕ) : D' ⊗[C'] ↥(E.I ^ k) →+ B ⊗[A] E.P₁ k :=
       simp only [AddMonoidHom.mk'_apply]
       have h : E.σ (algebraMap C' D' c) = E.q₀₁ (E.ρ c) := congr($(E.σ_comp_p₀₁) c)
       have h' : E.τ (E.q₀₁ (E.ρ c)) = 1 ⊗ₜ E.ρ c := congr($(E.τ_comp_q₀₁) (E.ρ c))
-      rw [Algebra.smul_def, map_mul, map_mul, mul_comm, map_mul, Module.End.mul_apply, h, h',
+      rw [Algebra.smul_def, map_mul, map_mul, mul_comm, map_mul, mul_apply_eq_comp, h, h',
         act_tmul_tmul, mul_one, ρ_smul, AdicGradedPiece.smul_mk]
       rfl
 
 /-- The map `r₀` sends `d ⊗ y` to `τ(σ d) • (1 ⊗ [y])`. -/
 theorem r₀_tmul {k : ℕ} (d : D') (y : ↥(E.I ^ k)) :
-    E.r₀ k (d ⊗ₜ y) = E.act k (E.τ (E.σ d)) (1 ⊗ₜ AdicGradedPiece.mk E.I y.1 y.2) := rfl
+    E.r₀ k (d ⊗ₜ y) = E.act k (E.τ (E.σ d)) (1 ⊗ₜ AdicGradedPiece.mk E.I y.val y.property) := rfl
 
 /-- The map `r₀` is semilinear along `τ ∘ σ : D' → B ⊗[A] C`. -/
 theorem r₀_smul {k : ℕ} (d : D') (z : D' ⊗[C'] ↥(E.I ^ k)) :
@@ -802,7 +802,7 @@ theorem r₀_smul {k : ℕ} (d : D') (z : D' ⊗[C'] ↥(E.I ^ k)) :
   induction z with
   | add z z' h h' => rw [smul_add, map_add, h, h', map_add, map_add]
   | tmul d' y => rw [TensorProduct.smul_tmul', r₀_tmul, r₀_tmul, smul_eq_mul, map_mul, map_mul,
-      map_mul, Module.End.mul_apply]
+      map_mul, mul_apply_eq_comp]
 
 /-- The image of `ε` is `JD'^k`. -/
 theorem range_ε (k : ℕ) : LinearMap.range (E.ε k) = E.K ^ k :=

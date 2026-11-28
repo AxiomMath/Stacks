@@ -173,7 +173,7 @@ private theorem affineOrigin_isMaximal (k : Type u) [Field k] (n : ℕ) :
 private theorem affineOrigin_specializes_eq (k : Type u) [Field k] (n : ℕ)
     {y : Spec (.of (MvPolynomial (Fin n) k))} (h : affineOrigin k n ⤳ y) :
     y = affineOrigin k n :=
-  PrimeSpectrum.ext ((affineOrigin_isMaximal k n).eq_of_le y.2.ne_top
+  PrimeSpectrum.ext ((affineOrigin_isMaximal k n).eq_of_le y.isPrime.ne_top
     ((PrimeSpectrum.le_iff_specializes _ _).2 h)).symm
 
 private theorem mem_punctured_of_ne_origin (k : Type u) [Field k] (n : ℕ)
@@ -193,7 +193,7 @@ private theorem mem_punctured_of_ne_origin (k : Type u) [Field k] (n : ℕ)
     exact hxi
   rw [← affineOrigin_ideal_eq_span k n] at hspan
   have heq : (affineOrigin k n).asIdeal = x.asIdeal :=
-    (affineOrigin_isMaximal k n).eq_of_le x.2.ne_top hspan
+    (affineOrigin_isMaximal k n).eq_of_le x.isPrime.ne_top hspan
   exact hne (PrimeSpectrum.ext heq.symm)
 
 private lemma chart_origins_agree_on_punctured (k : Type u) [Field k] (n : ℕ)

@@ -101,7 +101,6 @@ theorem augComplex_natural :
   refine hg.trans ?_
   simp [CochainComplex.single₀, HomologicalComplex.single_map_f_self,
     HomologicalComplex.singleObjXSelf, HomologicalComplex.singleObjXIsoOfEq, eqToIso]
-  rfl
 
 /-- The extension of a single complex in degree `0` is natural. -/
 theorem extendSingleIso_natural :
@@ -121,8 +120,11 @@ theorem extendSingleIso_natural :
       HomologicalComplex.extendSingleIso_hom_f e G 0 0 hzero, HomologicalComplex.comp_f,
       HomologicalComplex.extendSingleIso_hom_f e F 0 0 hzero]
     simp only [Category.assoc, Iso.inv_hom_id_assoc]
-    simp [CochainComplex.single₀, HomologicalComplex.singleObjXSelf,
-      HomologicalComplex.singleObjXIsoOfEq, HomologicalComplex.single_map_f_self]
+    simp only [CochainComplex.single₀, CochainComplex.single₀_obj_zero,
+      HomologicalComplex.single_map_f_self, HomologicalComplex.singleObjXSelf,
+      HomologicalComplex.singleObjXIsoOfEq, eqToIso_refl, Iso.refl_hom, Iso.refl_inv,
+      Category.comp_id, Category.id_comp, Iso.cancel_iso_hom_left]
+    exact (Category.id_comp _).symm
   · exact (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℤ) 0 G n hn).eq_of_tgt _ _
 
 include hg in

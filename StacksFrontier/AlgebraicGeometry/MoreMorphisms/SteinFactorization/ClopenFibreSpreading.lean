@@ -87,7 +87,7 @@ lemma preimage_toNormalization_subset_or_subset (f : X ⟶ S) [IsProper f] [IsLo
     intro z hz
     rw [Set.mem_preimage, Set.mem_singleton_iff] at hz
     change f z = s
-    rw [← toNormalization_fromNormalization f, Scheme.Hom.comp_apply, hz, hy]
+    rw [← Scheme.Hom.toNormalization_fromNormalization f, Scheme.Hom.comp_apply, hz, hy]
   exact isPreconnected_iff_subset_of_disjoint_closed.mp
     (f.toNormalization.isConnected_preimage_singleton y).isPreconnected P Q hP hQ
     (hsub.trans hcover)
@@ -108,7 +108,7 @@ theorem exists_etaleNeighborhood_isClopen_of_isProper (f : X ⟶ S) [IsProper f]
   classical
   let g := f.toNormalization
   let π := f.fromNormalization
-  have hgπ : g ≫ π = f := toNormalization_fromNormalization f
+  have hgπ : g ≫ π = f := Scheme.Hom.toNormalization_fromNormalization f
   have : IsFinite π := isFinite_fromNormalization f
   obtain ⟨n, x, hxinj, hxr⟩ := (π.finite_preimage_singleton s).fin_param
   have hx : ∀ i, π (x i) = s := fun i => hxr.subset (Set.mem_range_self i)

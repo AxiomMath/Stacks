@@ -85,7 +85,7 @@ open AlgebraicGeometry.ProjectiveSpectrum.Proj
 universe u v' u' w'
 
 attribute [local instance] SheafOfModules.hasDerivedCategory
-attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules TopCat.Sheaf sheafCompose
+attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
 
 namespace Stacks.AlgebraicGeometry.ProjAndSpec
 
@@ -351,7 +351,6 @@ open Stacks.AlgebraicGeometry.ProjAndSpec (puncturedConeFunction puncturedConeSm
 
 attribute [local instance] ProjectiveSpectrum.isPrime
 attribute [local implicit_reducible] PresheafOfModules.presheaf SheafOfModules.toSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable {A σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ℕ → σ)
   [GradedRing 𝒜] {f : A}
@@ -457,32 +456,33 @@ theorem puncturedTwistHom_twistMulLeftInt_positiveBasicOpen (p : PositiveElem �
   have hA := ConcreteCategory.congr_hom (puncturedTwistHom_app 𝒜 ((k : ℤ) + m) p)
     ((twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)
   have hB := ConcreteCategory.congr_hom (puncturedTwistHom_app 𝒜 m p) y
-  have hC := puncturedConeTwistApp_apply 𝒜 ((k : ℤ) + m) (Classical.choose p.2)
-    (Classical.choose_spec p.2).2 (Classical.choose_spec p.2).1
+  have hC := puncturedConeTwistApp_apply 𝒜 ((k : ℤ) + m) (Classical.choose p.property)
+    (Classical.choose_spec p.property).2 (Classical.choose_spec p.property).1
     ((twistMulLeftInt 𝒜 ⟨a, ha⟩ m).val.app _ y)
-  have hD := puncturedConeTwistApp_apply 𝒜 m (Classical.choose p.2)
-    (Classical.choose_spec p.2).2 (Classical.choose_spec p.2).1 y
-  have hE := puncturedConeTwistAwayHom_twistMulLeftInt 𝒜 (Classical.choose p.2)
-    (Classical.choose_spec p.2).2 (Classical.choose_spec p.2).1 a ha m y
-  have hF := ConcreteCategory.congr_hom (puncturedConeFunction_restrict 𝒜 (Classical.choose p.2)
-    (Classical.choose_spec p.2).2 (Classical.choose_spec p.2).1) a
+  have hD := puncturedConeTwistApp_apply 𝒜 m (Classical.choose p.property)
+    (Classical.choose_spec p.property).2 (Classical.choose_spec p.property).1 y
+  have hE := puncturedConeTwistAwayHom_twistMulLeftInt 𝒜 (Classical.choose p.property)
+    (Classical.choose_spec p.property).2 (Classical.choose_spec p.property).1 a ha m y
+  have hF :=
+      ConcreteCategory.congr_hom (puncturedConeFunction_restrict 𝒜 (Classical.choose p.property)
+    (Classical.choose_spec p.property).2 (Classical.choose_spec p.property).1) a
   simp only [CategoryTheory.comp_apply] at hF
-  have hM : ∀ X Z : HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 p.1),
-      (puncturedChartRestrict 𝒜 (Classical.choose p.2) (Classical.choose_spec p.2).2
-          (Classical.choose_spec p.2).1).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.1)).hom (X * Z)) =
-      (puncturedChartRestrict 𝒜 (Classical.choose p.2) (Classical.choose_spec p.2).2
-          (Classical.choose_spec p.2).1).hom
-          ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.1)).hom X) *
-        (puncturedChartRestrict 𝒜 (Classical.choose p.2) (Classical.choose_spec p.2).2
-          (Classical.choose_spec p.2).1).hom
-          ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.1)).hom Z) := by
+  have hM : ∀ X Z : HomogeneousLocalization.Away (grading 𝒜) (sigmaMulPsi 𝒜 p.val),
+      (puncturedChartRestrict 𝒜 (Classical.choose p.property) (Classical.choose_spec p.property).2
+          (Classical.choose_spec p.property).1).hom
+        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom (X * Z)) =
+      (puncturedChartRestrict 𝒜 (Classical.choose p.property) (Classical.choose_spec p.property).2
+          (Classical.choose_spec p.property).1).hom
+          ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom X) *
+        (puncturedChartRestrict 𝒜 (Classical.choose p.property) (Classical.choose_spec p.property).2
+          (Classical.choose_spec p.property).1).hom
+          ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom Z) := by
     intro X Z
     rw [map_mul, map_mul]
   exact hA.trans (hC.trans ((congrArg (fun z =>
-      (puncturedChartRestrict 𝒜 (Classical.choose p.2) (Classical.choose_spec p.2).2
-          (Classical.choose_spec p.2).1).hom
-        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.1)).hom z)) hE).trans
+      (puncturedChartRestrict 𝒜 (Classical.choose p.property) (Classical.choose_spec p.property).2
+          (Classical.choose_spec p.property).1).hom
+        ((AlgebraicGeometry.Proj.awayToSection (grading 𝒜) (sigmaMulPsi 𝒜 p.val)).hom z)) hE).trans
     ((hM _ _).trans (congrArg₂ (· * ·) hF.symm (hD.symm.trans hB.symm)))))
 
 /-- **The punctured degreewise inclusion carries multiplication by a homogeneous `a ∈ A_k` to
@@ -535,13 +535,10 @@ inclusion of `𝒪_P(m)`. -/
 theorem ι_puncturedConeStructureCoproductIso_inv (m : ℤ) :
     Sigma.ι (fun m : ℤ => twistingSheaf 𝒜 m) m ≫ (puncturedConeStructureCoproductIso 𝒜).inv =
       puncturedTwistHom 𝒜 m := by
-  have h : (puncturedConeStructureCoproductIso 𝒜).inv =
-      (Stacks.sheafifyDirectSumIso fun m : ℤ => twistingSheaf 𝒜 m).inv ≫
-        Stacks.sheafifyHomOfPresheafHom (puncturedTwistDirectSumHom 𝒜) := rfl
   have h' : puncturedTwistDirectSumHom 𝒜 =
       Stacks.directSumDesc (fun m : ℤ => (twistingSheaf 𝒜 m).val)
         fun m => (puncturedTwistHom 𝒜 m).val := rfl
-  rw [h, h']
+  rw [puncturedConeStructureCoproductIso_inv, h']
   exact Stacks.ι_sheafifyDirectSumIso_inv_comp_sheafifyHomOfPresheafHom
     (fun m : ℤ => twistingSheaf 𝒜 m) (fun m => puncturedTwistHom 𝒜 m) m
 
@@ -628,7 +625,7 @@ def twistSumSmul (F : (AlgebraicGeometry.Proj 𝒜).Modules) (a : A) :
           (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
             (ProjectiveSpectrum.Proj.structureSheaf 𝒜)).obj F).map
             (twistMulLeftInt 𝒜
-              ⟨(DirectSum.decompose 𝒜 a k : A), (DirectSum.decompose 𝒜 a k).2⟩ m))))
+              ⟨(DirectSum.decompose 𝒜 a k : A), (DirectSum.decompose 𝒜 a k).property⟩ m))))
 
 open Classical in
 /-- **The `A`-module structures on the two sides of `RΓ(U, 𝓕_U) = ⨁_m RΓ(P, 𝓕(m))` agree.** For
@@ -660,6 +657,6 @@ theorem derivedPushforwardPuncturedConeIsoTruncation_hom_smul_all
     twistSumSmul, Preadditive.comp_sum]
   exact Finset.sum_congr rfl fun k _ =>
     derivedPushforwardPuncturedConeIsoTruncation_hom_smul 𝒜 F
-      (DirectSum.decompose 𝒜 a k : A) (DirectSum.decompose 𝒜 a k).2
+      (DirectSum.decompose 𝒜 a k : A) (DirectSum.decompose 𝒜 a k).property
 
 end Stacks.AlgebraicGeometry.ProjAndSpec

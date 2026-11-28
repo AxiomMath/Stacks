@@ -71,13 +71,13 @@ generate a covering sieve of `W`.**  This is the covering used by
 theorem SmallEtale.ofArrows_openChart_affineOpens_mem (W : SmallEtale B S hS F) :
     Sieve.ofArrows
         (fun O : ULift.{u + 1} ((chartScheme W).affineOpens) =>
-          openChart B S hS F W O.down.1)
-        (fun O => openChartInclusion B S hS F W O.down.1) ∈
+          openChart B S hS F W O.down.val)
+        (fun O => openChartInclusion B S hS F W O.down.val) ∈
       SmallEtale.topology B S hS F W := by
   set E : PreZeroHypercover.{u + 1} W :=
     { I₀ := ULift.{u + 1} ((chartScheme W).affineOpens)
-      X := fun O => openChart B S hS F W O.down.1
-      f := fun O => openChartInclusion B S hS F W O.down.1 }
+      X := fun O => openChart B S hS F W O.down.val
+      f := fun O => openChartInclusion B S hS F W O.down.val }
   have hcov : IsEtaleCovering
       (⟨(SmallEtale.toSchemes B S hS F).obj W, E.map (SmallEtale.toSchemes B S hS F)⟩ :
         Covering B.Schemes) := by
@@ -98,7 +98,7 @@ theorem SmallEtale.ofArrows_openChart_affineOpens_mem (W : SmallEtale B S hS F) 
       rw [heq]
       exact hy
     · intro O
-      exact etale_toScheme_toOver_map B S hS F (openChartInclusion B S hS F W O.down.1)
+      exact etale_toScheme_toOver_map B S hS F (openChartInclusion B S hS F W O.down.val)
   have hpre : E.presieve₀ ∈ SmallEtale.precoverage B S hS F W := by
     rw [SmallEtale.precoverage_eq_comap, Precoverage.mem_comap_iff,
       ← PreZeroHypercover.presieve₀_map]
@@ -109,8 +109,8 @@ theorem SmallEtale.ofArrows_openChart_affineOpens_mem (W : SmallEtale B S hS F) 
 theorem isAffine_chartScheme_openChart (W : SmallEtale B S hS F)
     (O : (chartScheme W).affineOpens) :
     IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
-      (openChart B S hS F W O.1)) :=
-  O.2
+      (openChart B S hS F W O.val)) :=
+  O.property
 
 variable (hF : IsAlgebraicSpace B S hS F)
 
@@ -226,31 +226,31 @@ theorem hasFiniteGlobalGenerators_over_of_moduleFinite
   refine Stacks.SheafOfModules.hasFiniteGlobalGenerators_over_of_locally_span G C g ?_
   intro V p y
   refine ⟨Sieve.ofArrows
-      (fun O : ULift.{u + 1} ((chartScheme V).affineOpens) => openChart B S hS F V O.down.1)
-      (fun O => openChartInclusion B S hS F V O.down.1),
+      (fun O : ULift.{u + 1} ((chartScheme V).affineOpens) => openChart B S hS F V O.down.val)
+      (fun O => openChartInclusion B S hS F V O.down.val),
     SmallEtale.ofArrows_openChart_affineOpens_mem B S hS F V, ?_⟩
   intro D k hk
   obtain ⟨O, h, hkh⟩ := (Sieve.mem_ofArrows_iff _ _ _).1 hk
   have hPaff : IsAffine ((SmallEtale.toOver B S hS F ⋙ BigFppfOver.toScheme B S hS).obj
-      (openChart B S hS F V O.down.1)) := isAffine_chartScheme_openChart B S hS F V O.down
-  have hspan : Submodule.span (chartRing B S hS F hF (openChart B S hS F V O.down.1))
+      (openChart B S hS F V O.down.val)) := isAffine_chartScheme_openChart B S hS F V O.down
+  have hspan : Submodule.span (chartRing B S hS F hF (openChart B S hS F V O.down.val))
       (Set.range fun i => chartRestrictLinear G
-        (openChartInclusion B S hS F V O.down.1 ≫ p) (g i)) = ⊤ :=
+        (openChartInclusion B S hS F V O.down.val ≫ p) (g i)) = ⊤ :=
     span_chartRestrictLinear_eq_top_of_surjective_sectionsBaseChange B S hS F hF G _
-      (hG C (openChart B S hS F V O.down.1) hC hPaff _).surjective g hg
-  have hmem : chartRestrictLinear G (openChartInclusion B S hS F V O.down.1) y ∈
-      Submodule.span (chartRing B S hS F hF (openChart B S hS F V O.down.1))
+      (hG C (openChart B S hS F V O.down.val) hC hPaff _).surjective g hg
+  have hmem : chartRestrictLinear G (openChartInclusion B S hS F V O.down.val) y ∈
+      Submodule.span (chartRing B S hS F hF (openChart B S hS F V O.down.val))
         (Set.range fun i => chartRestrictLinear G
-          (openChartInclusion B S hS F V O.down.1 ≫ p) (g i)) := by
+          (openChartInclusion B S hS F V O.down.val ≫ p) (g i)) := by
     rw [hspan]; exact Submodule.mem_top
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).1 hmem
-  have hcomp : h ≫ (openChartInclusion B S hS F V O.down.1 ≫ p) = k ≫ p := by
+  have hcomp : h ≫ (openChartInclusion B S hS F V O.down.val ≫ p) = k ≫ p := by
     rw [hkh]
     exact (Category.assoc _ _ _).symm
   refine ⟨fun i => chartRestrict (hF := hF) h (c i), ?_⟩
   have hkey : chartRestrictLinear G h
         (∑ i, c i • chartRestrictLinear G
-          (openChartInclusion B S hS F V O.down.1 ≫ p) (g i))
+          (openChartInclusion B S hS F V O.down.val ≫ p) (g i))
       = ∑ i, chartRestrict (hF := hF) h (c i) • chartRestrictLinear G (k ≫ p) (g i) := by
     rw [map_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -276,8 +276,8 @@ theorem isFiniteTypeOnSite_of_forall_affine_moduleFinite
         Module.Finite (chartRing B S hS F hF C) (G.val.obj (op C))) :
     SheafOfModules.IsFiniteTypeOnSite G := by
   refine ⟨fun U => ⟨ULift.{u + 1} ((chartScheme U).affineOpens),
-    fun O => openChart B S hS F U O.down.1,
-    fun O => openChartInclusion B S hS F U O.down.1,
+    fun O => openChart B S hS F U O.down.val,
+    fun O => openChartInclusion B S hS F U O.down.val,
     SmallEtale.ofArrows_openChart_affineOpens_mem B S hS F U, fun O => ?_⟩⟩
   exact hasFiniteGlobalGenerators_over_of_moduleFinite B S hS F hF G hG _
     (isAffine_chartScheme_openChart B S hS F U O.down)

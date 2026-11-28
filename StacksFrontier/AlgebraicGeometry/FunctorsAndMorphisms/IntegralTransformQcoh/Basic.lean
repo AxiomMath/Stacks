@@ -543,7 +543,7 @@ private theorem schemePushforward_preservesCoproducts
     apply TopCat.Sheaf.isIso_iff_isIso_basis hBasis
     intro U
     let V : X.Opens := f ⁻¹ᵁ (U : Y.Opens)
-    have hV : IsCompact (V : Set X) := f.isCompact_preimage U.2.isCompact
+    have hV : IsCompact (V : Set X) := f.isCompact_preimage U.property.isCompact
     let evX := SheafOfModules.evaluation X.ringCatSheaf (op V)
     let evY := SheafOfModules.evaluation Y.ringCatSheaf (op (U : Y.Opens))
     let forgetX := CategoryTheory.forget₂
@@ -561,7 +561,7 @@ private theorem schemePushforward_preservesCoproducts
     have : PreservesColimitsOfShape (Discrete I) (evX ⋙ forgetX) := inferInstance
     have : PreservesColimitsOfShape (Discrete I) evY :=
       Stacks.SheafOfModules.preservesCoproducts_evaluation_of_isCompact Y.ringCatSheaf U
-        U.2.isCompact
+        U.property.isCompact
     have : PreservesColimitsOfShape (Discrete I) forgetY := inferInstance
     have : PreservesColimitsOfShape (Discrete I) evalAfterPush := by
       change PreservesColimitsOfShape (Discrete I) (evY ⋙ forgetY)

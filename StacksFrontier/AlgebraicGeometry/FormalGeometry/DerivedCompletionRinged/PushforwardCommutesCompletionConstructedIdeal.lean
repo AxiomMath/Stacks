@@ -152,11 +152,8 @@ variable {X Y : RingedSite.{u, u, u}} (f : RingedSite.Hom X Y)
 of sheaves of rings `𝒪 ⟶ f_*𝒪'`, so this is its naturality, written on sections. -/
 theorem fSharpSection_map {V W : Y.C} (g : V ⟶ W) (s : Y.O.obj.obj (op W)) :
     fSharpSection f V ((Y.O.obj.map g.op).hom s) =
-      (X.O.obj.map (f.u.map g).op).hom (fSharpSection f W s) := by
-  have h := congrArg (fun k ↦ (ConcreteCategory.hom k) s)
-    (f.toRingedToposSiteHom.fSharpRing.hom.naturality g.op)
-  simp only at h
-  exact h
+      (X.O.obj.map (f.u.map g).op).hom (fSharpSection f W s) :=
+  NatTrans.naturality_apply f.toRingedToposSiteHom.fSharpRing.hom g.op s
 
 variable (I' : SheafOfModules.Submodule
     (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))))

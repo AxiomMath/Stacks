@@ -107,11 +107,14 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- Sheaves of modules on the small étale ringed topos of an algebraic space form a Grothendieck
 abelian category at the universe of the structure rings, in the spelling the derived direct
 image of a morphism of ringed topoi asks for. -/
-instance isGrothendieckAbelian_smallEtaleRingedToposModules (X : AlgebraicSpaces B S hS) :
+theorem isGrothendieckAbelian_smallEtaleRingedToposModules (X : AlgebraicSpaces B S hS) :
     IsGrothendieckAbelian.{u}
       (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf
         (smallEtaleRingedTopos B S hS X).O)) :=
-  isGrothendieckAbelian_modules B S hS X.1 X.2
+  isGrothendieckAbelian_modules B S hS X.obj X.property
+
+attribute [local instance]
+  AlgebraicGeometry.Space.isGrothendieckAbelian_smallEtaleRingedToposModules
 
 variable {X Y Z X' Y' : AlgebraicSpaces B S hS}
 

@@ -107,12 +107,6 @@ namespace AlgebraicGeometry.SmallEtale
 
 variable (B : BigEtaleSite.{u}) (T : Scheme.{u}) (hT : B.Contains T)
 
-/-- The modules on the small étale site of a scheme form an abelian category; stated with the
-universes pinned, which instance search does not find unaided. -/
-instance abelian_sheafOfModules_structureSheaf :
-    Abelian (SheafOfModules.{u} (structureSheaf B T hT)) :=
-  SheafOfModules.instAbelian _
-
 /-- The modules on the small étale site of a scheme have enough injectives, the category being
 Grothendieck abelian; stated with the universes pinned, which instance search does not find. -/
 instance enoughInjectives_sheafOfModules_structureSheaf :
@@ -181,16 +175,23 @@ variable (A : Type u) [CommRing A] (B : BigFppfSite.{u}) (hA : B.Contains (Spec 
 
 /-- The modules on the small étale site of a represented algebraic space form an abelian
 category; stated with the universes pinned, which instance search does not find unaided. -/
-instance abelian_sheafOfModules_representedStructureRingSheaf :
+@[instance_reducible]
+def abelian_sheafOfModules_representedStructureRingSheaf :
     Abelian (SheafOfModules.{u} (representedStructureRingSheaf B (Spec (.of A)) hA U)) :=
   SheafOfModules.instAbelian _
 
+attribute [local instance]
+  AlgebraicGeometry.Space.abelian_sheafOfModules_representedStructureRingSheaf
+
 /-- The modules on the small étale site of a represented algebraic space have enough
 injectives. -/
-instance enoughInjectives_sheafOfModules_representedStructureRingSheaf :
+theorem enoughInjectives_sheafOfModules_representedStructureRingSheaf :
     EnoughInjectives (SheafOfModules.{u} (representedStructureRingSheaf B (Spec (.of A)) hA U)) :=
   enoughInjectives_modules B (Spec (.of A)) hA (yoneda.obj U)
     (AlgebraicGeometry.isAlgebraicSpace_yoneda B (Spec (.of A)) hA U)
+
+attribute [local instance]
+  AlgebraicGeometry.Space.enoughInjectives_sheafOfModules_representedStructureRingSheaf
 
 /-- The structure morphism `T ⟶ Spec A` of the scheme `T` underlying an object `U` of the big
 fppf site over `Spec A`. -/
@@ -418,8 +419,7 @@ def representedCohomologyAssociatedModuleIso
             ((BigFppfOver.toScheme B (Spec (.of A)) hA).obj U).ringCatSheaf (op ⊤)).rightDerived
               n).obj F)) := by
   let _ : Abelian (SheafOfModules.{u} (representedSchemeStructureSheaf B (Spec (.of A)) hA U)) :=
-    _root_.AlgebraicGeometry.SmallEtale.abelian_sheafOfModules_structureSheaf
-      (associatedBigEtaleSite B) _ U.left.property
+    _root_.SheafOfModules.instAbelian _
   have : EnoughInjectives (SheafOfModules.{u} (representedSchemeStructureSheaf B (Spec
       (.of A)) hA U)) :=
     _root_.AlgebraicGeometry.SmallEtale.enoughInjectives_sheafOfModules_structureSheaf

@@ -164,8 +164,8 @@ lemma bijective_smul (J : Ideal B) (t : B) {W : DerivedCategory (ModuleCat.{u} B
     (LinearMap.exact_subtype_mkQ _) (Submodule.injective_subtype _) (Submodule.mkQ_surjective _)
   have hker : ∀ j ∈ J ⊔ Ideal.span {t}, ∀ n : S₁.X₁, j • n = 0 := by
     refine kill _ (fun j hj n => Subtype.ext ?_) (fun n => Subtype.ext ?_)
-    · exact hM j hj n.1
-    · have h := congrArg Subtype.val (LinearMap.mem_ker.mp n.2)
+    · exact hM j hj n.val
+    · have h := congrArg Subtype.val (LinearMap.mem_ker.mp n.property)
       exact h
   have hcok : ∀ j ∈ J ⊔ Ideal.span {t}, ∀ n : S₂.X₃, j • n = 0 := by
     refine kill _ (fun j hj n => ?_) (fun n => ?_)

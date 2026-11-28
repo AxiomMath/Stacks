@@ -62,8 +62,8 @@ end Stacks.Cech.Hypercohomology
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf AlgebraicGeometry.SheafOfModules.deRhamComplexPlus
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
+  AlgebraicGeometry.SheafOfModules.deRhamComplexPlus
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
 

@@ -332,8 +332,8 @@ def localizationTriangleDataOfSectionsIso
         ((cechRestriction.{v} f).app M)
           ((DerivedCategory.singleFunctorCompHomologyFunctorIso
             (ModuleCat.{max u v} R) 0).inv.app M m)) =
-        ⟨fun x ↦ LocalizedModule.mk m (1 : x.1.asIdeal.primeCompl),
-          fun x ↦ ⟨_, x.2, 𝟙 _, m, 1, fun y ↦ ⟨by simp [Ideal.IsPrime.one_notMem], rfl⟩⟩⟩) :
+        ⟨fun x ↦ LocalizedModule.mk m (1 : x.val.asIdeal.primeCompl),
+          fun x ↦ ⟨_, x.property, 𝟙 _, m, 1, fun y ↦ ⟨by simp [Ideal.IsPrime.one_notMem], rfl⟩⟩⟩) :
     LocalizationTriangleData.{u, max u v} R I hI where
   complement := cechComplementFunctor.{v} f
   restriction := cechRestriction.{v} f

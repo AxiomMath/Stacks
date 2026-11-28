@@ -195,17 +195,15 @@ open Stacks.NonvanishingOpen (nonvanishingOpen)
 open Stacks.TensorPowers (natTensorPow)
 open Stacks.AlgebraicGeometry.TwistRigidity (degreeSectionOn)
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
+attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 variable {σ : Type u} {A : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   {𝒜 : ℕ → σ} [GradedRing 𝒜]
 
 /-- A point of `D₊(p q)` does not contain `q`. -/
 theorem right_notMem_of_mem_basicOpen {p q : A} (w : AlgebraicGeometry.Proj.basicOpen 𝒜 (p * q)) :
-    q ∉ w.1.asHomogeneousIdeal := fun hq =>
-  w.2 (w.1.asHomogeneousIdeal.toIdeal.mul_mem_left p hq)
+    q ∉ w.val.asHomogeneousIdeal := fun hq =>
+  w.property (w.val.asHomogeneousIdeal.toIdeal.mul_mem_left p hq)
 
 /-- **The section `p / q` of `𝒪(1)` over `D₊(p q)`**, for `p` homogeneous of degree `k + 1` and
 `q` of degree `k`. -/
@@ -276,7 +274,7 @@ theorem localMul_pushTheta_quotientSection {k : ℕ} {p q : A} (hp : p ∈ 𝒜 
   refine Eq.trans ?_ (h3.symm.trans (pushTheta_degreeSectionOn ψ (k + 1) hp _))
   exact congrArg (fun z => Stacks.TensorPowerDivision.localMul L z
     ((pushTheta 𝒜 ψ 1).app (AlgebraicGeometry.Proj.basicOpen 𝒜 (p * q)) (quotientSection hp hq)))
-    (pushTheta_degreeSectionOn ψ k hq _).symm
+    (pushTheta_degreeSectionOn ψ k hq (AlgebraicGeometry.Proj.basicOpen 𝒜 (p * q))).symm
 
 /-- The restriction of a tensor power of `L` to `U(ψ)` is invertible. -/
 instance isInvertibleModule_laurentPiece (n : ℤ) :
@@ -417,9 +415,9 @@ theorem comap_glued_mem_ratioLocus {Y : Scheme.{u}} (M : Y.Modules)
         AlgebraicGeometry.Proj.basicOpen ℬ x := by
     intro n c hn hc
     refine ⟨φ'.gradedAddHom n ⟨_, Stacks.ExternalGrading.of_mem_summand n c⟩, (φ'.gradedAddHom n
-      ⟨_, Stacks.ExternalGrading.of_mem_summand n c⟩).2, ?_⟩
+      ⟨_, Stacks.ExternalGrading.of_mem_summand n c⟩).property, ?_⟩
     rw [(comap φ (canonicalSections M)).preimage_basicOpen_glued
-      (φ'.gradedAddHom n ⟨_, Stacks.ExternalGrading.of_mem_summand n c⟩).2 hn]
+      (φ'.gradedAddHom n ⟨_, Stacks.ExternalGrading.of_mem_summand n c⟩).property hn]
     have h1 : (comap φ (canonicalSections M)).toFun n
         (φ'.gradedAddHom n ⟨_, Stacks.ExternalGrading.of_mem_summand n c⟩) =
         (canonicalSections M).toFun n ⟨_, Stacks.ExternalGrading.of_mem_summand n c⟩ :=
@@ -489,9 +487,9 @@ theorem isIso_theta_one_directImagePowerMap (hL : IsRelativelyAmple f L) :
       ((directImagePowerMap f L).affineDatumInclusion V)
       ((directImagePowerMap f L).affineDatumInclusion_ι V) 1
     have h0 : IsIso ((Stacks.AlgebraicGeometry.ProjChartGradedThetaBuild.theta
-        ((directImageAlgebra f L).grading V.1)
-          ((directImagePowerMap f L).affineDatum V.1)).app 1) :=
-      isIso_theta_one _ (affineDatum_glued_mem_ratioLocus f L hL V.2)
+        ((directImageAlgebra f L).grading V.val)
+          ((directImagePowerMap f L).affineDatum V.val)).app 1) :=
+      isIso_theta_one _ (affineDatum_glued_mem_ratioLocus f L hL V.property)
     have h3 : IsIso ((Scheme.Modules.pullback
         ((directImagePowerMap f L).affineDatumInclusion V)).map
         ((directImagePowerMap f L).theta.app 1)) :=

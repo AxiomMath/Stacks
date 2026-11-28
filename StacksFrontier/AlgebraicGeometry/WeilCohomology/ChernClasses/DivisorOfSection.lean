@@ -90,7 +90,7 @@ effective Cartier divisor `D ≠ ⊤` with `[𝒪_X(D)] = [ℒ]` in `Pic(X)`, na
 section. -/
 theorem exists_isEffectiveCartierDivisor_picardClassOf_eq {X : Scheme.{u}} [IsIntegral X]
     (ℒ : X.Modules)
-    (hℒ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 ℒ)
+    (hℒ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property ℒ)
     (s : Γ(ℒ, ⊤)) (hs : s ≠ 0)
     (hnt : ¬ Nonempty (ℒ ≅ _root_.SheafOfModules.unit X.ringCatSheaf)) :
     ∃ (D : X.IdealSheafData) (_ : IsEffectiveCartierDivisor D), D ≠ ⊤ ∧
@@ -109,7 +109,7 @@ and `D = ⊤ ↔ ℒ ≅ 𝒪_X`. For nontrivial `ℒ` it is the zero scheme of 
 the empty divisor. -/
 theorem exists_isEffectiveCartierDivisor_picardClassOf_eq_and_eq_top_iff {X : Scheme.{u}}
     [IsIntegral X] (ℒ : X.Modules)
-    (hℒ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 ℒ)
+    (hℒ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property ℒ)
     (s : Γ(ℒ, ⊤)) (hs : s ≠ 0) :
     ∃ (D : X.IdealSheafData) (_ : IsEffectiveCartierDivisor D),
       (D = ⊤ ↔ Nonempty (ℒ ≅ _root_.SheafOfModules.unit X.ringCatSheaf)) ∧

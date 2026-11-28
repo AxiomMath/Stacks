@@ -213,8 +213,6 @@ section Absolute
 open AlgebraicGeometry.ProjectiveSpectrum.Proj Stacks.AlgebraicGeometry.ProjTwistSections
 open Stacks.AlgebraicGeometry.RelativeProjTwists
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable {R : Type u} {σ : Type u} [CommRing R] [SetLike σ R] [AddSubgroupClass σ R]
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
@@ -244,8 +242,9 @@ theorem eqToHom_absoluteTwistProduct_degreeSection {k : ℕ} (a : 𝒮 k) (d e :
   apply Subtype.ext
   funext x
   refine (Stacks.AlgebraicGeometry.TwistRigidity.absoluteTwistProduct_apply 𝒮 d k W c _ x).trans
-    ((congrArg (c.1 x * ·) (ProjTwistSections.degreeSection_apply 𝒮 k a ⟨x.1, trivial⟩)).trans ?_)
-  exact mul_mk_eq_map_mulLeft (a : R) (c.1 x)
+    ((congrArg (c.val x * ·)
+        (ProjTwistSections.degreeSection_apply 𝒮 k a ⟨x.val, trivial⟩)).trans ?_)
+  exact mul_mk_eq_map_mulLeft (a : R) (c.val x)
 
 end Absolute
 

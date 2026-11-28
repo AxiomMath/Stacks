@@ -199,7 +199,7 @@ private theorem exists_action_matching_finite_family (G : Type u) [Group G]
     apply continuous_induced_rng.mpr
     have hs : Continuous (fun p : G × O => p.1 • (p.2 : ESmall.obj)) :=
       ContinuousSMul.continuous_smul.comp
-        (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+        (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
     change Continuous (fun p : G × O => (↑(p.1 • p.2) : ESmall.obj))
     exact hs
   have hOdisc : DiscreteTopology O := Finite.instDiscreteTopology
@@ -217,31 +217,31 @@ private theorem exists_action_matching_finite_family (G : Type u) [Group G]
   obtain ⟨γ⟩ := γ
   let xO : O := ⟨x', MulAction.mem_orbit_self _⟩
   let e₁ : ∀ i, Q' ⟶ X i := fun i => ObjectProperty.homMk {
-    hom := FintypeCat.homMk (fun y : O => e y.1 i)
+    hom := FintypeCat.homMk (fun y : O => e y.val i)
     comm := fun g => by
       ext y
-      change e (g • y.1) i = g • e y.1 i
+      change e (g • y.val) i = g • e y.val i
       rw [he_smul]
       rw [Pi.smul_apply] }
   let yO : O := ConcreteCategory.hom (γ.hom.app Q') xO
-  obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.mp yO.2
+  obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.mp yO.property
   refine ⟨g, fun i => ?_⟩
   have hnat := NatTrans.naturality_apply (γ.hom) (e₁ i) xO
   have hmapx : ((forget (ContAction FintypeCat.{u} G)).map (e₁ i)) xO = x i := by
     change ConcreteCategory.hom ((e₁ i).hom.hom) xO = x i
-    change e xO.1 i = x i
+    change e xO.val i = x i
     simp [xO, x']
   have hmapy : ((forget (ContAction FintypeCat.{u} G)).map (e₁ i))
-      ((γ.hom.app Q') xO) = e yO.1 i := by
-    change ConcreteCategory.hom ((e₁ i).hom.hom) ((γ.hom.app Q') xO) = e yO.1 i
-    change e (((γ.hom.app Q') xO).1) i = e yO.1 i
+      ((γ.hom.app Q') xO) = e yO.val i := by
+    change ConcreteCategory.hom ((e₁ i).hom.hom) ((γ.hom.app Q') xO) = e yO.val i
+    change e (((γ.hom.app Q') xO).val) i = e yO.val i
     rfl
   rw [hmapx, hmapy] at hnat
-  change ConcreteCategory.hom ((γ.hom).app (X i)) (x i) = e yO.1 i at hnat
-  have htuple : g • (fun j => x j) = e yO.1 := by
+  change ConcreteCategory.hom ((γ.hom).app (X i)) (x i) = e yO.val i at hnat
+  have htuple : g • (fun j => x j) = e yO.val := by
     have h := congrArg e hg
     simpa [x', he_smul] using h
-  have hcoord : (g • (fun j => x j)) i = e yO.1 i :=
+  have hcoord : (g • (fun j => x j)) i = e yO.val i :=
     congrArg (fun z : E => z i) htuple
   calc
     ConcreteCategory.hom ((X i).obj.ρ g).asHom (x i) = g • x i := rfl

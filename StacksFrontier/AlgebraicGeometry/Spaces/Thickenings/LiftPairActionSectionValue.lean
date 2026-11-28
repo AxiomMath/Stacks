@@ -104,7 +104,7 @@ universe u
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
-  {X' Y' Bb : AlgebraicSpaces B S hS} {G : Subfunctor X'.1}
+  {X' Y' Bb : AlgebraicSpaces B S hS} {G : Subfunctor X'.obj}
   (hG : IsThickening B S hS X' G) (b' : X' ⟶ Y') (q : Y' ⟶ Bb)
 
 /-! ### The transpose of the morphism attached to a derivation -/
@@ -138,7 +138,7 @@ This is the characterising equation of the universal property of [Stacks Project
 theorem definingIdealHomOfDerivation_transpose_app_d
     (D : PresheafOfModulesOfCommRing.Derivation' (liftDifferenceCoefficients B S hS ⟨G, hG.1⟩
       (liftPairSecondSharp B S hS b')) (liftPairBaseMap B S hS b' q).hom)
-    (W : (SmallEtale B S hS Y'.1)ᵒᵖ) (t : (structureRingSheaf B S hS Y').obj.obj W) :
+    (W : (SmallEtale B S hS Y'.obj)ᵒᵖ) (t : (structureRingSheaf B S hS Y').obj.obj W) :
     (((etaleSourceAdjEquiv B S hS b' q
             (definingIdealSheaf B S hS X' ⟨G, hG.1⟩).toSheafOfModules
             (definingIdealHomOfDerivation B S hS hG b' q D)).val).app W).hom
@@ -165,7 +165,7 @@ theorem eq_definingIdealHomOfDerivation_of_transpose_app_d
       (liftPairSecondSharp B S hS b')) (liftPairBaseMap B S hS b' q).hom)
     (ψ : (modulePullback B S hS b').obj (sheafOfDifferentials B S hS q) ⟶
       (definingIdealSheaf B S hS X' ⟨G, hG.1⟩).toSheafOfModules)
-    (h : ∀ (W : (SmallEtale B S hS Y'.1)ᵒᵖ) (t : (structureRingSheaf B S hS Y').obj.obj W),
+    (h : ∀ (W : (SmallEtale B S hS Y'.obj)ᵒᵖ) (t : (structureRingSheaf B S hS Y').obj.obj W),
       (((etaleSourceAdjEquiv B S hS b' q
             (definingIdealSheaf B S hS X' ⟨G, hG.1⟩).toSheafOfModules ψ).val).app W).hom
           ((universalDerivation B S hS q).d t) =
@@ -189,7 +189,7 @@ theorem liftPairActionSectionOfDerivation_eq_of_transpose_app_d
       (liftPairSecondSharp B S hS b')) (liftPairBaseMap B S hS b' q).hom)
     (ψ : (modulePullback B S hS b').obj (sheafOfDifferentials B S hS q) ⟶
       (definingIdealSheaf B S hS X' ⟨G, hG.1⟩).toSheafOfModules)
-    (h : ∀ (W : (SmallEtale B S hS Y'.1)ᵒᵖ) (t : (structureRingSheaf B S hS Y').obj.obj W),
+    (h : ∀ (W : (SmallEtale B S hS Y'.obj)ᵒᵖ) (t : (structureRingSheaf B S hS Y').obj.obj W),
       (((etaleSourceAdjEquiv B S hS b' q
             (definingIdealSheaf B S hS X' ⟨G, hG.1⟩).toSheafOfModules ψ).val).app W).hom
           ((universalDerivation B S hS q).d t) =
@@ -214,7 +214,7 @@ theorem liftPairGlobalSectionOfDerivation_eq_of_transpose_app_d
       (liftPairSecondSharp B S hS b')) (liftPairBaseMap B S hS b' q).hom)
     (ψ : (modulePullback B S hS b').obj (sheafOfDifferentials B S hS q) ⟶
       (definingIdealSheaf B S hS X' ⟨G, hG.1⟩).toSheafOfModules)
-    (h : ∀ (W : (SmallEtale B S hS Y'.1)ᵒᵖ) (t : (structureRingSheaf B S hS Y').obj.obj W),
+    (h : ∀ (W : (SmallEtale B S hS Y'.obj)ᵒᵖ) (t : (structureRingSheaf B S hS Y').obj.obj W),
       (((etaleSourceAdjEquiv B S hS b' q
             (definingIdealSheaf B S hS X' ⟨G, hG.1⟩).toSheafOfModules ψ).val).app W).hom
           ((universalDerivation B S hS q).d t) =

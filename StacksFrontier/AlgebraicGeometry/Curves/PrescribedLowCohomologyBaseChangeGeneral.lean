@@ -166,9 +166,9 @@ theorem isRationalPoint_of_isSeparable [IsSepClosed k] (x : X)
 smooth over a separably closed field are dense. -/
 @[ega "IV 17.15.10" "special case", sga "6 X 7.18.2" "(a), special case"]
 theorem dense_isRationalPoint_of_isSepClosed [IsSepClosed k] [Smooth f] :
-    Dense {x : X | IsClosed ({x} : Set X) ∧ IsRationalPoint f x} :=
-  (dense_closedPoints_with_finite_separable_residueField_of_smooth f).mono
-    fun x hx => ⟨hx.1, isRationalPoint_of_isSeparable f x hx.2.2⟩
+    Dense {x : X | IsClosed ({x} : Set X) ∧ IsRationalPoint f x} := by
+  refine (dense_closedPoints_with_finite_separable_residueField_of_smooth f).mono ?_
+  exact fun x hx => ⟨hx.1, isRationalPoint_of_isSeparable f x hx.2.2⟩
 
 /-- **A nonempty scheme smooth over a separably closed field has a rational point**, given as a
 section of its structure morphism through a closed point. This is the first sentence of the

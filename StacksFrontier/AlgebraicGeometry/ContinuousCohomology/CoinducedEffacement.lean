@@ -95,12 +95,12 @@ lemma isContinuous_coindRep (M : Stacks.Injectives.ContinuousModule.{u, v, w} R 
     { carrier := {g | coindRep R V M g f = f}
       one_mem' := by simp
       mul_mem' := fun {a b} ha hb ↦ by
-        simp only [Set.mem_ofPred_eq, map_mul, Module.End.mul_apply] at ha hb ⊢
+        simp only [Set.mem_ofPred_eq, map_mul, mul_apply_eq_comp] at ha hb ⊢
         rw [hb, ha]
       inv_mem' := fun {a} ha ↦ by
         simp only [Set.mem_ofPred_eq] at ha ⊢
         conv_lhs => rw [← ha]
-        rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply] }
+        rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one, one_apply_eq_self] }
   change IsOpen (S : Set G)
   let W : Set G := ⋂ x : G ⧸ (V : Subgroup G),
     ({g : G | g • x = x} ∩ {g : G | (M.obj.obj.ρ g).asHom.hom (f x) = f x})
@@ -124,9 +124,9 @@ def coindObj (M : Stacks.Injectives.ContinuousModule.{u, v, max u v w} R G) :
 def coindMap {M N : Stacks.Injectives.ContinuousModule.{u, v, max u v w} R G} (φ : M ⟶ N) :
     coindObj R V M ⟶ coindObj R V N :=
   (Stacks.GroupCohomology.homEquiv R G _ _).symm
-    ⟨LinearMap.compLeft ((Stacks.GroupCohomology.homEquiv R G M N φ).1) _, fun g f ↦ by
+    ⟨LinearMap.compLeft ((Stacks.GroupCohomology.homEquiv R G M N φ).val) _, fun g f ↦ by
       funext x
-      exact (Stacks.GroupCohomology.homEquiv R G M N φ).2 g (f (g⁻¹ • x))⟩
+      exact (Stacks.GroupCohomology.homEquiv R G M N φ).property g (f (g⁻¹ • x))⟩
 
 /-- The map `Coind_V M → Coind_V N` induced by `φ` is composition with `φ`. -/
 @[simp]
@@ -306,7 +306,7 @@ lemma exists_map_coindUnit_eq_zero_one
     eqToIso (Stacks.DerivedIndexing.rightDerivedDeltaFunctorOfEnoughInjectives_functor _ 0) ≪≫
       (continuousModuleRingInvariants.{u, v, max u v w} R G).rightDerivedZeroIsoSelf
   let q0 := e0.hom.app _ q
-  obtain ⟨x, hx⟩ := (epi_iff_surjective R S.g).1 hS.epi_g q0.1
+  obtain ⟨x, hx⟩ := (epi_iff_surjective R S.g).1 hS.epi_g q0.val
   let V : OpenSubgroup G :=
     { carrier := {g | (S.X₂.obj.obj.ρ g).asHom.hom x = x}
       one_mem' := by simp
@@ -346,15 +346,15 @@ lemma exists_map_coindUnit_eq_zero_one
     funext z
     induction z using QuotientGroup.induction_on with
     | H y =>
-      change S.g.hom.hom.hom.hom (f y) = q0.1
+      change S.g.hom.hom.hom.hom (f y) = q0.val
       rw [hf]
       have hcomm := ConcreteCategory.congr_hom (S.g.hom.hom.comm y) x
       change S.g.hom.hom.hom.hom
           ((S.X₂.obj.obj.ρ y).asHom.hom x) =
         (S.X₃.obj.obj.ρ y).asHom.hom
           (S.g.hom.hom.hom.hom x) at hcomm
-      rw [hcomm, show S.g.hom.hom.hom.hom x = q0.1 from hx]
-      exact q0.2 y
+      rw [hcomm, show S.g.hom.hom.hom.hom x = q0.val from hx]
+      exact q0.property y
   have hT := coind_shortExact.{u, v, w} R V hS
   have hnat := (invariantsDelta.{u, v, w} R (G := G)).δ_naturality hS hT
     (toCoindSeq R V S) 0

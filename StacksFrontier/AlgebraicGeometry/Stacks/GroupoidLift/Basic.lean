@@ -496,32 +496,34 @@ theorem trans_spec (r : G.arr.obj C) (ℓ : P →ₐ[A'] C'.obj)
 source; it does not depend on `ℓ₀` (`transDer_eq`). -/
 noncomputable def transDer (r : G.arr.obj C) (ℓ₀ : P →ₐ[A'] C'.obj)
     (h₀ : e.q.hom.hom.comp ℓ₀ = G.src r) : Der e (G.src r) →ₗ[C'.obj] Mod G e (G.tgt r) where
-  toFun D := mkMod ((trans hG r (addLift D.1 D.2 ℓ₀ h₀) (addLift_reduce _ _ _ _)).toLinearMap -
+  toFun D := mkMod ((trans hG r (addLift D.val D.property ℓ₀ h₀)
+      (addLift_reduce _ _ _ _)).toLinearMap -
     (trans hG r ℓ₀ h₀).toLinearMap)
     (sub_mem_Der (trans_spec hG r ℓ₀ h₀).reduce_tgt (trans_spec hG r _ _).reduce_tgt)
   map_add' D E := by
     rw [← Submodule.Quotient.mk_add, Submodule.Quotient.eq]
-    have r₂ := (addLift_reduce D.1 D.2 ℓ₀ h₀).trans h₀.symm
-    have r₃ := (addLift_reduce E.1 E.2 ℓ₀ h₀).trans h₀.symm
-    have r₄ := (addLift_reduce (D + E).1 (D + E).2 ℓ₀ h₀).trans h₀.symm
+    have r₂ := (addLift_reduce D.val D.property ℓ₀ h₀).trans h₀.symm
+    have r₃ := (addLift_reduce E.val E.property ℓ₀ h₀).trans h₀.symm
+    have r₄ := (addLift_reduce (D + E).val (D + E).property ℓ₀ h₀).trans h₀.symm
     have h := tr_relation hκ hG 1 r r₂ r₃ r₄
       (fun x ↦ by simp only [addLift_apply, Submodule.coe_add, LinearMap.add_apply]; ring)
-      (trans_spec hG r ℓ₀ h₀) (trans_spec hG r _ (addLift_reduce D.1 D.2 ℓ₀ h₀))
-      (trans_spec hG r _ (addLift_reduce E.1 E.2 ℓ₀ h₀))
-      (trans_spec hG r _ (addLift_reduce (D + E).1 (D + E).2 ℓ₀ h₀))
+      (trans_spec hG r ℓ₀ h₀) (trans_spec hG r _ (addLift_reduce D.val D.property ℓ₀ h₀))
+      (trans_spec hG r _ (addLift_reduce E.val E.property ℓ₀ h₀))
+      (trans_spec hG r _ (addLift_reduce (D + E).val (D + E).property ℓ₀ h₀))
     change _ ∈ S G e (G.tgt r)
     convert h using 1
     simp only [map_sub, map_add, Submodule.subtype_apply, one_smul]
     abel
   map_smul' c D := by
     rw [RingHom.id_apply, ← Submodule.Quotient.mk_smul, Submodule.Quotient.eq]
-    have r₂ := (addLift_reduce D.1 D.2 ℓ₀ h₀).trans h₀.symm
-    have r₄ := (addLift_reduce (c • D).1 (c • D).2 ℓ₀ h₀).trans h₀.symm
+    have r₂ := (addLift_reduce D.val D.property ℓ₀ h₀).trans h₀.symm
+    have r₄ := (addLift_reduce (c • D).val (c • D).property ℓ₀ h₀).trans h₀.symm
     have h := tr_relation hκ hG c r r₂ rfl r₄
       (fun x ↦ by
         simp only [addLift_apply, Submodule.coe_smul, LinearMap.smul_apply, smul_eq_mul]; ring)
-      (trans_spec hG r ℓ₀ h₀) (trans_spec hG r _ (addLift_reduce D.1 D.2 ℓ₀ h₀))
-      (trans_spec hG r ℓ₀ h₀) (trans_spec hG r _ (addLift_reduce (c • D).1 (c • D).2 ℓ₀ h₀))
+      (trans_spec hG r ℓ₀ h₀) (trans_spec hG r _ (addLift_reduce D.val D.property ℓ₀ h₀))
+      (trans_spec hG r ℓ₀ h₀) (trans_spec hG r _
+          (addLift_reduce (c • D).val (c • D).property ℓ₀ h₀))
     change _ ∈ S G e (G.tgt r)
     convert h using 1
     simp only [map_sub, map_smul, Submodule.subtype_apply]
@@ -573,7 +575,7 @@ theorem transDer_eq_zero_of_mem (r : G.arr.obj C) (ℓ₀ : P →ₐ[A'] C'.obj)
 noncomputable def transMod (r : G.arr.obj C) (ℓ₀ : P →ₐ[A'] C'.obj)
     (h₀ : e.q.hom.hom.comp ℓ₀ = G.src r) : Mod G e (G.src r) →ₗ[C'.obj] Mod G e (G.tgt r) :=
   Submodule.liftQ _ (transDer hκ hG r ℓ₀ h₀) fun D hD ↦
-    transDer_eq_zero_of_mem hκ hG r ℓ₀ h₀ hD D.2
+    transDer_eq_zero_of_mem hκ hG r ℓ₀ h₀ hD D.property
 
 /-- The value of `transMod` on the class of a derivation. -/
 theorem transMod_mk (r : G.arr.obj C) (ℓ₀ : P →ₐ[A'] C'.obj)

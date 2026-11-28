@@ -99,8 +99,8 @@ public theorem exact_compactSupportSheafCohomology_openClosed [Finite k]
   have hS' := hS.map_of_exact (HomologicalComplex.single (EtaleModules.{u, 0} Λ X)
     (ComplexShape.up ℤ) 0)
   exact exact_homology_compactSupportFrobeniusFunctor_map Λ f j kbar hS'
-    ((sheafSingleComplex Λ).obj _).2 ((sheafSingleComplex Λ).obj _).2
-    ((sheafSingleComplex Λ).obj _).2 i
+    ((sheafSingleComplex Λ).obj _).property ((sheafSingleComplex Λ).obj _).property
+    ((sheafSingleComplex Λ).obj _).property i
 
 section Tower
 

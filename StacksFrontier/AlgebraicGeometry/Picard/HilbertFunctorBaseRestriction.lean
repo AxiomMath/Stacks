@@ -267,14 +267,16 @@ def overOpenRepresentableBy {H : Over V.toScheme}
   homEquiv {T} :=
     { toFun a := ⟨familyLiftEquiv T (range_subset_of_hom a)
         (hH.homEquiv (homLiftEquiv T (range_subset_of_hom a) a)), range_subset_of_hom a⟩
-      invFun Z := (homLiftEquiv T Z.2).symm (hH.homEquiv.symm ((familyLiftEquiv T Z.2).symm Z.1))
+      invFun Z := (homLiftEquiv T Z.property).symm (hH.homEquiv.symm
+          ((familyLiftEquiv T Z.property).symm Z.val))
       left_inv a := by
         have h := range_subset_of_hom a
         exact (congrArg (homLiftEquiv T h).symm ((congrArg hH.homEquiv.symm
           ((familyLiftEquiv T h).symm_apply_apply _)).trans
             (hH.homEquiv.symm_apply_apply _))).trans ((homLiftEquiv T h).symm_apply_apply a)
-      right_inv Z := Subtype.ext ((congrArg (familyLiftEquiv T Z.2)
-        (hH.homEquiv.apply_symm_apply _)).trans ((familyLiftEquiv T Z.2).apply_symm_apply _)) }
+      right_inv Z := Subtype.ext ((congrArg (familyLiftEquiv T Z.property)
+        (hH.homEquiv.apply_symm_apply _)).trans
+          ((familyLiftEquiv T Z.property).apply_symm_apply _)) }
   homEquiv_comp {T' T} f a := by
     refine Subtype.ext ?_
     have e₁ := homLiftEquiv_comp f a (range_subset_of_hom (f ≫ a)) (range_subset_of_hom a)

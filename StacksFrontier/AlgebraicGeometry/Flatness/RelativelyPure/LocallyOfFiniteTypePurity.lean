@@ -252,7 +252,7 @@ theorem eq_closedPoint_of_specHenselizationToBase_apply_eq
     rw [← IsLocalRing.IsHenselization.map_maximalIdeal (R := R)
       (L := IsLocalRing.ResidueField R) (Rh := Rh), Ideal.map_le_iff_le_comap]
     exact (congrArg PrimeSpectrum.asIdeal hz').ge
-  exact PrimeSpectrum.ext (le_antisymm (IsLocalRing.le_maximalIdeal y.2.1) hmax)
+  exact PrimeSpectrum.ext (le_antisymm (IsLocalRing.le_maximalIdeal y.isPrime.ne_top') hmax)
 
 /-! ### The equivalence of conditions (3) and (4) -/
 

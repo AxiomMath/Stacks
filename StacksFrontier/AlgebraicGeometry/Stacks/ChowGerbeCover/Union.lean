@@ -261,7 +261,7 @@ theorem HasSectionCoverOverPoints.iUnion_of_finite {I : Type u} [Finite I]
     rintro i T _ ⟨w, rfl⟩
     change ((ιs i).hom ≫ π ≫ q₀).app T ((Zi i).ι.app T w) ∈ W.obj T
     rw [hfac' i]
-    exact w.2
+    exact w.property
   let m : ∀ i, (Zi i).toFunctor ⟶ Z.toFunctor := fun i => Z.lift _ (hmemZ i)
   have hm : ∀ i, m i ≫ Z.ι = (Zi i).ι ≫ (ιs i).hom := fun i => Z.lift_ι _ (hmemZ i)
   have : ∀ i, Mono (m i) := fun i => by
@@ -302,7 +302,7 @@ theorem HasSectionCoverOverPoints.iUnion_of_finite {I : Type u} [Finite I]
       rw [← hfac' i]
       change (π ≫ q₀).app (op V) ((ιs i).hom.app (op V) w) ∈ W.obj (op V)
       rw [hw]
-      exact (Z.toFunctor.map g.op z).2
+      exact (Z.toFunctor.map g.op z).property
     exact ⟨i, ⟨w, hwZ⟩, Subtype.ext hw⟩
   have hdisj : ∀ i j, i ≠ j → ∀ {T : BigFppfOver B S hS} (z : Z.toFunctor.obj (op T)),
       z ∈ (U i).obj (op T) → z ∈ (U j).obj (op T) →

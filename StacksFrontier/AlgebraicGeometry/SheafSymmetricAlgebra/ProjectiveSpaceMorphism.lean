@@ -637,14 +637,14 @@ instance isIso_projectiveBundleToProjectiveSpace :
   refine Stacks.AlgebraicGeometry.ProjBaseChange.isIso_of_isPullback_cover
     (projectiveBundleToProjectiveSpace n)
     (fun U : X.affineOpens => pullback.fst (terminal.from X)
-      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ⁻¹ᵁ (U.1 : X.Opens))
-    ?_ _ (fun U => chartBaseMap n U.1 U.2)
-    (fun U => isOpenImmersion_chartBaseMap n U.1 U.2) (fun U => ?_)
-    _ (fun U => (freeProjectiveBundle (X := X) n).chart U.1 U.2)
-    (fun U => chartCompare n U.1) (fun U => isPullback_chart_comparison n U.1 U.2)
+      (terminal.from (AlgebraicGeometry.projectiveSpaceAtUniverse.{u} n)) ⁻¹ᵁ (U.val : X.Opens))
+    ?_ _ (fun U => chartBaseMap n U.val U.property)
+    (fun U => isOpenImmersion_chartBaseMap n U.val U.property) (fun U => ?_)
+    _ (fun U => (freeProjectiveBundle (X := X) n).chart U.val U.property)
+    (fun U => chartCompare n U.val) (fun U => isPullback_chart_comparison n U.val U.property)
     (fun U => inferInstance)
   · rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top, Scheme.Hom.preimage_top]
-  · rw [← opensRange_chartBaseMap n U.1 U.2]
+  · rw [← opensRange_chartBaseMap n U.val U.property]
     rfl
 
 /-! ### Tag 01OE -/

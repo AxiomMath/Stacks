@@ -83,7 +83,7 @@ def isTerminalIdAffineOver (Y : AlgebraicSpaces B S hS) :
 /-- A morphism of algebra sheaves out of `𝒪_Y`, viewed as an algebra over itself, is the
 structure map of its target. -/
 theorem unitAlgebra_hom_right {Y : AlgebraicSpaces B S hS}
-    {A : AlgebraSheaf.{u, u} B S hS Y.1 Y.2} (m : unitAlgebra B S hS Y ⟶ A) :
+    {A : AlgebraSheaf.{u, u} B S hS Y.obj Y.property} (m : unitAlgebra B S hS Y ⟶ A) :
     m.right = A.hom := by
   ext U r
   exact m.comm U r
@@ -132,7 +132,7 @@ theorem underlyingModule_pushforwardAlgebra (f : Y ⟶ X) :
     (pushforwardAlgebra B S hS (Over.mk f)).underlyingModule =
       (modulePushforward B S hS f).obj (SheafOfModules.unit (structureRingSheaf B S hS Y)) :=
   congrArg
-    (fun G : Modules.{u, u} B S hS Y.1 Y.2 ⥤ Modules.{u, u} B S hS X.1 X.2 =>
+    (fun G : Modules.{u, u} B S hS Y.obj Y.property ⥤ Modules.{u, u} B S hS X.obj X.property =>
       G.obj (SheafOfModules.unit (structureRingSheaf B S hS Y)))
     (pushforwardModules_eq_modulePushforward B S hS f)
 
@@ -143,7 +143,7 @@ a direct image preserves quasi-coherence of modules; the form with Stacks 03M9 s
 theorem isQuasicoherent_pushforwardAlgebra (f : Y ⟶ X)
     (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
     (h03M9 : IsQuasiCompact B S hS f.hom → IsQuasiSeparated B S hS f.hom →
-      ∀ F : Modules.{u, u} B S hS Y.1 Y.2, F.IsQuasicoherentOnSite →
+      ∀ F : Modules.{u, u} B S hS Y.obj Y.property, F.IsQuasicoherentOnSite →
         ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite) :
     (pushforwardAlgebra B S hS (Over.mk f)).IsQuasicoherent := by
   have h := h03M9 hfqc hfqs _
@@ -181,7 +181,7 @@ theorem isAffineHom_relativeSpecDirectImage (f : Y ⟶ X)
 variable (f : Y ⟶ X) (hfqc : IsQuasiCompact B S hS f.hom)
     (hfqs : IsQuasiSeparated B S hS f.hom)
     (h03M9 : IsQuasiCompact B S hS f.hom → IsQuasiSeparated B S hS f.hom →
-      ∀ F : Modules.{u, u} B S hS Y.1 Y.2, F.IsQuasicoherentOnSite →
+      ∀ F : Modules.{u, u} B S hS Y.obj Y.property, F.IsQuasicoherentOnSite →
         ((modulePushforward B S hS f).obj F).IsQuasicoherentOnSite)
 
 /-- The relative spectrum `\underline{Spec}_X(f_* 𝒪_Y)` of the direct-image algebra of a

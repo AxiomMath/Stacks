@@ -276,7 +276,6 @@ private lemma singleFunctorCompHomologyFunctorIso_inv_app
   simp [DerivedCategory.singleFunctorCompHomologyFunctorIso,
     DerivedCategory.singleFunctorsPostcompQIso,
     CochainComplex.singleFunctor, CochainComplex.singleFunctors]
-  rfl
 
 /-- Every map from a projective object into the cohomology of an object of the derived category
 is induced by a morphism out of the single-term complex. -/

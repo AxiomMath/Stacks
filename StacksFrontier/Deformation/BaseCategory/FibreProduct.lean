@@ -80,14 +80,14 @@ noncomputable def pullbackToResidueField (f₁ : A₁ ⟶ A) (f₂ : A₂ ⟶ A)
 /-- The canonical map to `k` is computed through the residue field of the first factor. -/
 private theorem pullbackToResidueField_apply_fst (f₁ : A₁ ⟶ A) (f₂ : A₂ ⟶ A)
     (x : AlgHom.pullback f₁.hom f₂.hom) :
-    pullbackToResidueField f₁ f₂ x = A₁.residueEquiv (residue A₁ x.1.1) :=
-  f₁.residue_comm x.1.1
+    pullbackToResidueField f₁ f₂ x = A₁.residueEquiv (residue A₁ x.val.1) :=
+  f₁.residue_comm x.val.1
 
 /-- The canonical map to `k` is computed through the residue field of the second factor. -/
 private theorem pullbackToResidueField_apply_snd (f₁ : A₁ ⟶ A) (f₂ : A₂ ⟶ A)
     (x : AlgHom.pullback f₁.hom f₂.hom) :
-    pullbackToResidueField f₁ f₂ x = A₂.residueEquiv (residue A₂ x.1.2) := by
-  rw [← f₂.residue_comm, ← show f₁.hom x.1.1 = f₂.hom x.1.2 from x.property]
+    pullbackToResidueField f₁ f₂ x = A₂.residueEquiv (residue A₂ x.val.2) := by
+  rw [← f₂.residue_comm, ← show f₁.hom x.val.1 = f₂.hom x.val.2 from x.property]
   rfl
 
 private theorem isArtinian_of_surjective_residue {R B : Type*}
@@ -215,10 +215,10 @@ theorem maximalIdeal_pullback (f₁ : A₁ ⟶ A) (f₂ : A₂ ⟶ A) :
     AlgHom.isLocalRing_pullback f₁.hom f₂.hom
   ext x
   rw [mem_maximalIdeal]
-  change (¬ IsUnit x) ↔ x.1.1 ∈ maximalIdeal A₁ ∧ x.1.2 ∈ maximalIdeal A₂
+  change (¬ IsUnit x) ↔ x.val.1 ∈ maximalIdeal A₁ ∧ x.val.2 ∈ maximalIdeal A₂
   rw [AlgHom.isUnit_pullback_mk_iff f₁.hom f₂.hom x.property]
   simp only [not_and_or, mem_maximalIdeal]
-  have hx : f₁.hom x.1.1 = f₂.hom x.1.2 := x.property
+  have hx : f₁.hom x.val.1 = f₂.hom x.val.2 := x.property
   constructor
   · rintro (h | h)
     · refine ⟨h, fun h₂ ↦ h (isUnit_of_map_unit f₁.hom _ ?_)⟩
@@ -236,7 +236,7 @@ theorem ker_pullbackToResidueField (f₁ : A₁ ⟶ A) (f₂ : A₂ ⟶ A) :
         (AlgHom.pullback f₁.hom f₂.hom).val.toRingHom =
       RingHom.ker (pullbackToResidueField f₁ f₂) := by
   ext x
-  change (x.1.1 ∈ maximalIdeal A₁ ∧ x.1.2 ∈ maximalIdeal A₂) ↔
+  change (x.val.1 ∈ maximalIdeal A₁ ∧ x.val.2 ∈ maximalIdeal A₂) ↔
     pullbackToResidueField f₁ f₂ x = 0
   rw [← residue_eq_zero_iff (R := A₁), ← residue_eq_zero_iff (R := A₂),
     pullbackToResidueField_apply_fst, map_eq_zero_iff _ A₁.residueEquiv.injective]
@@ -403,7 +403,7 @@ theorem isConcretePullback_of_pullbackToResidueField_surjective
         infer_instance
       residue_comm x :=
         (pullbackToResidueField_apply_snd f₁ f₂ x).symm.trans (DFunLike.congr_fun he x).symm }
-  have hcomm : p₁ ≫ f₁ = p₂ ≫ f₂ := by ext x; exact x.2
+  have hcomm : p₁ ≫ f₁ = p₂ ≫ f₂ := by ext x; exact x.property
   let cone : PullbackCone f₁ f₂ := PullbackCone.mk p₁ p₂ hcomm
   have hlimit : IsLimit cone := by
     refine PullbackCone.IsLimit.mk hcomm ?_ ?_ ?_ ?_

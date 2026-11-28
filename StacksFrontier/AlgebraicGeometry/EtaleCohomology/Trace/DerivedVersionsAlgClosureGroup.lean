@@ -60,10 +60,11 @@ theorem etaleFundamentalGroupMap_app_fst_of_comm {X X' S S' : Scheme.{u}} [Conne
     (γ' : EtaleFundamentalGroup X' x') (V : FiniteEtaleOver S)
     (q : finiteEtaleFiber ((x'.map g).map f) V)
     (q' : finiteEtaleFiber (x'.map f') ((finiteEtaleBaseChange s).obj V))
-    (hq : q'.1 ≫ pullback.fst V.hom s = q.1) :
+    (hq : q'.val ≫ pullback.fst V.hom s = q.val) :
     (((etaleFundamentalGroupMap f (x'.map g) (etaleFundamentalGroupMap g x' γ')).asIso.app V).hom
-        q).1 =
-      (((etaleFundamentalGroupMap f' x' γ').asIso.app ((finiteEtaleBaseChange s).obj V)).hom q').1 ≫
+        q).val =
+      (((etaleFundamentalGroupMap f' x' γ').asIso.app ((finiteEtaleBaseChange s).obj V)).hom
+          q').val ≫
         pullback.fst V.hom s := by
   let W := (finiteEtaleBaseChange f).obj V
   let W' := (finiteEtaleBaseChange s).obj V
@@ -96,46 +97,46 @@ theorem etaleFundamentalGroupMap_app_fst_of_comm {X X' S S' : Scheme.{u}} [Conne
   let r₀ := (finiteEtaleFiberProjectionEquiv g x' W).symm
     ((finiteEtaleFiberProjectionEquiv f (x'.map g) V).symm q)
   let r₁ := (finiteEtaleFiberProjectionEquiv f' x' W').symm q'
-  have hr₀₁ : r₀.1 ≫ pullback.fst W.hom g =
-      ((finiteEtaleFiberProjectionEquiv f (x'.map g) V).symm q).1 :=
+  have hr₀₁ : r₀.val ≫ pullback.fst W.hom g =
+      ((finiteEtaleFiberProjectionEquiv f (x'.map g) V).symm q).val :=
     pullback.lift_fst _ _ _
-  have hr₀₂ : r₀.1 ≫ pullback.snd W.hom g = x'.hom := pullback.lift_snd _ _ _
-  have hq₁ : ((finiteEtaleFiberProjectionEquiv f (x'.map g) V).symm q).1 ≫ pullback.fst V.hom f =
-      q.1 := pullback.lift_fst _ _ _
+  have hr₀₂ : r₀.val ≫ pullback.snd W.hom g = x'.hom := pullback.lift_snd _ _ _
+  have hq₁ : ((finiteEtaleFiberProjectionEquiv f (x'.map g) V).symm q).val ≫ pullback.fst V.hom f =
+      q.val := pullback.lift_fst _ _ _
   have hr : (finiteEtaleFiberFunctor x').map c r₀ = r₁ := by
     apply (finiteEtaleFiberProjectionEquiv f' x' W').injective
     rw [Equiv.apply_symm_apply]
     apply Subtype.ext
-    change (r₀.1 ≫ cl) ≫ pullback.fst W'.hom f' = q'.1
+    change (r₀.val ≫ cl) ≫ pullback.fst W'.hom f' = q'.val
     refine pullback.hom_ext ?_ ?_
-    · calc ((r₀.1 ≫ cl) ≫ pullback.fst W'.hom f') ≫ pullback.fst V.hom s
-          = r₀.1 ≫ (cl ≫ pullback.fst W'.hom f' ≫ pullback.fst V.hom s) :=
+    · calc ((r₀.val ≫ cl) ≫ pullback.fst W'.hom f') ≫ pullback.fst V.hom s
+          = r₀.val ≫ (cl ≫ pullback.fst W'.hom f' ≫ pullback.fst V.hom s) :=
             (Category.assoc _ _ _).trans (Category.assoc _ _ _)
-        _ = r₀.1 ≫ (pullback.fst W.hom g ≫ pullback.fst V.hom f) := congrArg (r₀.1 ≫ ·) hcl
-        _ = (r₀.1 ≫ pullback.fst W.hom g) ≫ pullback.fst V.hom f := (Category.assoc _ _ _).symm
-        _ = q.1 := (congrArg (· ≫ pullback.fst V.hom f) hr₀₁).trans hq₁
-        _ = q'.1 ≫ pullback.fst V.hom s := hq.symm
-    · calc ((r₀.1 ≫ cl) ≫ pullback.fst W'.hom f') ≫ W'.hom
-          = r₀.1 ≫ (cl ≫ pullback.fst W'.hom f' ≫ W'.hom) :=
+        _ = r₀.val ≫ (pullback.fst W.hom g ≫ pullback.fst V.hom f) := congrArg (r₀.val ≫ ·) hcl
+        _ = (r₀.val ≫ pullback.fst W.hom g) ≫ pullback.fst V.hom f := (Category.assoc _ _ _).symm
+        _ = q.val := (congrArg (· ≫ pullback.fst V.hom f) hr₀₁).trans hq₁
+        _ = q'.val ≫ pullback.fst V.hom s := hq.symm
+    · calc ((r₀.val ≫ cl) ≫ pullback.fst W'.hom f') ≫ W'.hom
+          = r₀.val ≫ (cl ≫ pullback.fst W'.hom f' ≫ W'.hom) :=
             (Category.assoc _ _ _).trans (Category.assoc _ _ _)
-        _ = r₀.1 ≫ (pullback.snd W.hom g ≫ f') := congrArg (r₀.1 ≫ ·) hcl'
-        _ = (r₀.1 ≫ pullback.snd W.hom g) ≫ f' := (Category.assoc _ _ _).symm
+        _ = r₀.val ≫ (pullback.snd W.hom g ≫ f') := congrArg (r₀.val ≫ ·) hcl'
+        _ = (r₀.val ≫ pullback.snd W.hom g) ≫ f' := (Category.assoc _ _ _).symm
         _ = x'.hom ≫ f' := congrArg (· ≫ f') hr₀₂
-        _ = q'.1 ≫ W'.hom := q'.2.symm
+        _ = q'.val ≫ W'.hom := q'.property.symm
   have hnat : (finiteEtaleFiberFunctor x').map c ((γ'.asIso.app _).hom r₀) =
       (γ'.asIso.app _).hom ((finiteEtaleFiberFunctor x').map c r₀) :=
     (congrArg (fun k ↦ k r₀) (γ'.asIso.hom.naturality c)).symm
   calc (((etaleFundamentalGroupMap f (x'.map g) (etaleFundamentalGroupMap g x' γ')).asIso.app V).hom
-        q).1
-      = (((γ'.asIso.app _).hom r₀).1 ≫ pullback.fst W.hom g) ≫ pullback.fst V.hom f := rfl
-    _ = ((γ'.asIso.app _).hom r₀).1 ≫ cl ≫ pullback.fst W'.hom f' ≫ pullback.fst V.hom s :=
-      (Category.assoc _ _ _).trans (congrArg (((γ'.asIso.app _).hom r₀).1 ≫ ·) hcl.symm)
-    _ = ((finiteEtaleFiberFunctor x').map c ((γ'.asIso.app _).hom r₀)).1 ≫
+        q).val
+      = (((γ'.asIso.app _).hom r₀).val ≫ pullback.fst W.hom g) ≫ pullback.fst V.hom f := rfl
+    _ = ((γ'.asIso.app _).hom r₀).val ≫ cl ≫ pullback.fst W'.hom f' ≫ pullback.fst V.hom s :=
+      (Category.assoc _ _ _).trans (congrArg (((γ'.asIso.app _).hom r₀).val ≫ ·) hcl.symm)
+    _ = ((finiteEtaleFiberFunctor x').map c ((γ'.asIso.app _).hom r₀)).val ≫
           pullback.fst W'.hom f' ≫ pullback.fst V.hom s := (Category.assoc _ _ _).symm
-    _ = ((γ'.asIso.app _).hom r₁).1 ≫ pullback.fst W'.hom f' ≫ pullback.fst V.hom s :=
-      congrArg (fun z ↦ z.1 ≫ pullback.fst W'.hom f' ≫ pullback.fst V.hom s)
+    _ = ((γ'.asIso.app _).hom r₁).val ≫ pullback.fst W'.hom f' ≫ pullback.fst V.hom s :=
+      congrArg (fun z ↦ z.val ≫ pullback.fst W'.hom f' ≫ pullback.fst V.hom s)
         (hnat.trans (congrArg _ hr))
-    _ = (((etaleFundamentalGroupMap f' x' γ').asIso.app W').hom q').1 ≫ pullback.fst V.hom s :=
+    _ = (((etaleFundamentalGroupMap f' x' γ').asIso.app W').hom q').val ≫ pullback.fst V.hom s :=
       (Category.assoc _ _ _).symm
 
 /-- The same, with the base point `x = (residue field of x', h₀)` of `X` equal to `g(x')`. -/
@@ -146,12 +147,13 @@ theorem etaleFundamentalGroupMap_app_fst_of_comm_of_eq {X X' S S' : Scheme.{u}}
     (hx : x'.map g = GeometricPoint.mk x'.residueField h₀) (γ' : EtaleFundamentalGroup X' x')
     (V : FiniteEtaleOver S) (q : finiteEtaleFiber ((GeometricPoint.mk x'.residueField h₀).map f) V)
     (q' : finiteEtaleFiber (x'.map f') ((finiteEtaleBaseChange s).obj V))
-    (hq : q'.1 ≫ pullback.fst V.hom s = q.1) :
+    (hq : q'.val ≫ pullback.fst V.hom s = q.val) :
     (((etaleFundamentalGroupMap f (GeometricPoint.mk x'.residueField h₀)
         ((ContinuousMonoidHom.toContinuousMonoidHom
           (etaleFundamentalGroupContinuousMulEquivOfEq hx)).comp
-          (etaleFundamentalGroupMap g x') γ')).asIso.app V).hom q).1 =
-      (((etaleFundamentalGroupMap f' x' γ').asIso.app ((finiteEtaleBaseChange s).obj V)).hom q').1 ≫
+          (etaleFundamentalGroupMap g x') γ')).asIso.app V).hom q).val =
+      (((etaleFundamentalGroupMap f' x' γ').asIso.app ((finiteEtaleBaseChange s).obj V)).hom
+          q').val ≫
         pullback.fst V.hom s := by
   subst h
   exact etaleFundamentalGroupMap_app_fst_of_comm f g f' s w x' γ' V q q' hq
@@ -176,7 +178,7 @@ def finiteSeparableExtensionCover : FiniteEtaleOver (Spec (.of k)) :=
 
 end Cover
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K] (y : GeometricPoint (fieldBaseChange (Over.mk f) K))
 
@@ -197,11 +199,11 @@ def perfectClosureModelFundamentalGroupEquiv :
     letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
       (perfectClosureModelHom B X f K)
     letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-    EtaleFundamentalGroup (perfectClosureModel B X f K).1
+    EtaleFundamentalGroup (perfectClosureModel B X f K).obj
         ((perfectClosureModelPoint B X f K y).map
           (fieldBaseChangeObjProj B (perfectClosureModel B X f K) (perfectClosureModelHom B X f K)
             K (contains_fieldBaseChange_of_isCurve B _ _ K)).hom) ≃ₜ*
-      EtaleFundamentalGroup X.1
+      EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom) :=
   letI := connectedSpace_of_isCurve B X f
@@ -210,14 +212,14 @@ def perfectClosureModelFundamentalGroupEquiv :
     (perfectClosureModelHom B X f K)
   letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
   (fundamentalGroupContinuousMulEquivOfUniversalHomeomorphism
-      (perfectClosureModelProj B X f K).hom _).1.trans
+      (perfectClosureModelProj B X f K).hom _).val.trans
     (etaleFundamentalGroupContinuousMulEquivOfEq (perfectClosureModelPoint_map_map B X f K y))
 
 theorem perfectClosureModelFundamentalGroupEquiv_apply
     (γ' : letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
               (perfectClosureModelHom B X f K)
           letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-          EtaleFundamentalGroup (perfectClosureModel B X f K).1
+          EtaleFundamentalGroup (perfectClosureModel B X f K).obj
         ((perfectClosureModelPoint B X f K y).map
           (fieldBaseChangeObjProj B (perfectClosureModel B X f K) (perfectClosureModelHom B X f K)
             K (contains_fieldBaseChange_of_isCurve B _ _ K)).hom)) :
@@ -230,11 +232,11 @@ theorem perfectClosureModelFundamentalGroupEquiv_apply
   let := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
   change etaleFundamentalGroupContinuousMulEquivOfEq (perfectClosureModelPoint_map_map B X f K y)
       ((fundamentalGroupContinuousMulEquivOfUniversalHomeomorphism
-        (perfectClosureModelProj B X f K).hom _).1 γ') =
+        (perfectClosureModelProj B X f K).hom _).val γ') =
     etaleFundamentalGroupContinuousMulEquivOfEq (perfectClosureModelPoint_map_map B X f K y)
       (etaleFundamentalGroupMap (perfectClosureModelProj B X f K).hom _ γ')
   rw [(fundamentalGroupContinuousMulEquivOfUniversalHomeomorphism
-    (perfectClosureModelProj B X f K).hom _).2]
+    (perfectClosureModelProj B X f K).hom _).property]
 
 /-- `η̄' ⟶ X'_{k̄} ⟶ X' ⟶ X` is `η̄ ⟶ X_{k̄} ⟶ X`. -/
 theorem perfectClosureModelPoint_hom_comp :
@@ -272,7 +274,7 @@ theorem perfectClosureModel_spec_comp_eq (L : IntermediateField k K) [FiniteDime
     (γ' : letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
               (perfectClosureModelHom B X f K)
           letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-          EtaleFundamentalGroup (perfectClosureModel B X f K).1
+          EtaleFundamentalGroup (perfectClosureModel B X f K).obj
         ((perfectClosureModelPoint B X f K y).map
           (fieldBaseChangeObjProj B (perfectClosureModel B X f K) (perfectClosureModelHom B X f K)
             K (contains_fieldBaseChange_of_isCurve B _ _ K)).hom)) :
@@ -370,7 +372,7 @@ theorem perfectClosureAlgEquiv_geometricGaloisProjection
     (γ' : letI := connectedSpace_of_isCurve B (perfectClosureModel B X f K)
               (perfectClosureModelHom B X f K)
           letI := connectedSpace_fieldBaseChange (perfectClosureModelHom B X f K) K
-          EtaleFundamentalGroup (perfectClosureModel B X f K).1
+          EtaleFundamentalGroup (perfectClosureModel B X f K).obj
         ((perfectClosureModelPoint B X f K y).map
           (fieldBaseChangeObjProj B (perfectClosureModel B X f K) (perfectClosureModelHom B X f K)
             K (contains_fieldBaseChange_of_isCurve B _ _ K)).hom)) :
@@ -392,7 +394,7 @@ theorem perfectClosureAlgEquiv_geometricGaloisProjection
   let L := k⟮(a : K)⟯
   have : FiniteDimensional k L :=
     adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (R := k) (a : K))
-  have : Algebra.IsSeparable k L := (isSeparable_adjoin_simple_iff_isSeparable k K).mpr a.2
+  have : Algebra.IsSeparable k L := (isSeparable_adjoin_simple_iff_isSeparable k K).mpr a.property
   obtain ⟨ζr, hζr⟩ := Spec.map_surjective (geometricPointToSpec B X f K y)
   have h := perfectClosureModel_spec_comp_eq B X f K y L γ'
   rw [← hζr] at h
@@ -408,14 +410,14 @@ under the kernel of the projection `π₁(X, η̄) ⟶ Aut(k̄/k)` of `X` over `
 def geometricGaloisDerivedInvariantsOfAlgClosure :
     letI := connectedSpace_of_isCurve B X f
     letI := connectedSpace_fieldBaseChange f K
-    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+    FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom)) ⥤
       DerivedCategory.Plus (GaloisModules Λ k K) :=
   letI := connectedSpace_of_isCurve B X f
   letI := connectedSpace_fieldBaseChange f K
   haveI : IsAlgClosed K := IsAlgClosure.isAlgClosed k
-  finiteTypeContinuousModuleι.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+  finiteTypeContinuousModuleι.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
       (y.map (fieldBaseChangeObjProj B X f K
         (contains_fieldBaseChange_of_isCurve B X f K)).hom)) ⋙
     DerivedCategory.Plus.singleFunctor _ 0 ⋙

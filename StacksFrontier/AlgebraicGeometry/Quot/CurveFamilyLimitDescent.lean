@@ -56,7 +56,7 @@ theorem exists_hom_to_stage_of_isLimit (G : CurveFamily B hZ)
         (BigAffineFppf.inclusion B integerBase hZ).map (c.π.app i) ≫ eqToHom hGi.symm := by
   have hlim := C1590Private.isLimitPreserving_curvesFiberedCategory B hZ
   let : (curvesFiberedCategory B hZ).val.p.IsFibered :=
-    (curvesFiberedCategory B hZ).2.isFibered
+    (curvesFiberedCategory B hZ).property.isFibered
   have := hlim I D c hc
   obtain ⟨i, ⟨Gi, hGi⟩, δ, hδ⟩ := Deformation.Artin.descentObj_of_essSurj
     (curvesFiberedCategory B hZ).val.p (D ⋙ BigAffineFppf.inclusion B integerBase hZ)

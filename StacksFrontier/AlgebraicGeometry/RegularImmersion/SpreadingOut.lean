@@ -301,7 +301,7 @@ private lemma exists_notMem_smul_eq_zero {B : Type*} [CommRing B] (q : Ideal B) 
   have h0 : algebraMap B (Localization.AtPrime q) k = 0 :=
     hreg (by simp only [smul_eq_mul, mul_zero, ← map_mul, hhk, map_zero])
   obtain ⟨u, hu⟩ := (IsLocalization.map_eq_zero_iff q.primeCompl _ _).mp h0
-  exact ⟨u, u.2, hu⟩
+  exact ⟨u, u.property, hu⟩
 
 /-- If `h` kills the elements of a finitely generated kernel and each element killed by `h` is
 killed by an element of a submonoid `S`, then a single element of `S` kills all of them. -/

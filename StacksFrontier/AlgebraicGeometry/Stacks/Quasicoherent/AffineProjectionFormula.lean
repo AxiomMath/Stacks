@@ -71,9 +71,6 @@ of `M` along an arrow between objects over affine schemes, bijective by quasi-co
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 /-- Additive maps out of a tensor product agreeing on pure tensors are equal. -/
@@ -345,7 +342,6 @@ theorem projectionLeg_map {y' : 𝒳.val.val.obj} (k : op y ⟶ op y')
   exact (projectionLeg_tmul M j _ _).trans ((congrArg₂ (· • ·) h1 h2).trans
     (projectionLeg_tmul M _ m s).symm)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The projection legs are semilinear along restriction of functions along the leg. -/
 theorem projectionLeg_smul
     (j : StructuredArrow (op y) (CatFiberedInGroupoids.homFunctor g.hom).op)

@@ -31,13 +31,17 @@ sheaves are of finite presentation (`AlgebraicGeometry.RingedSite.coherentDerive
 * [Stacks Project, Tag 07UA](https://stacks.math.columbia.edu/tag/07UA)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 namespace Stacks.SheafOfModules
 
@@ -56,12 +60,6 @@ theorem reindexBackSharp_triangle :
   rw [Category.id_comp, ← R.obj.map_comp, ← R.obj.map_id]
   congr 1
   simp [← op_comp]
-
-/-- The structure map of the inverse transport is invertible. -/
-instance isIso_reindexBackSharp : IsIso (reindexBackSharp (J' := J') e R) := by
-  have : IsIso ((sheafToPresheaf _ _).map (reindexBackSharp (J' := J') e R)) :=
-    (Functor.isoWhiskerRight (NatIso.op e.counitIso) R.obj).isIso_hom
-  exact isIso_of_fully_faithful (sheafToPresheaf _ _) _
 
 /-- **Finite presentation is invariant under `reindexEquivalence`.** -/
 theorem isFinitePresentation_reindexEquivalence_functor_obj_iff

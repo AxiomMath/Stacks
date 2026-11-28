@@ -99,7 +99,8 @@ private theorem comap_ne_closedPoint
     (f : A →+* B) (hmax : Ideal.map f (maximalIdeal A) = maximalIdeal B)
     (p : PrimeSpectrum B) (hp : p ≠ closedPoint B) :
     PrimeSpectrum.comap f p ≠ closedPoint A := by
-  refine fun h ↦ hp (PrimeSpectrum.ext (le_antisymm (IsLocalRing.le_maximalIdeal p.2.1) ?_))
+  refine fun h ↦ hp (PrimeSpectrum.ext
+      (le_antisymm (IsLocalRing.le_maximalIdeal p.isPrime.ne_top') ?_))
   change maximalIdeal B ≤ p.asIdeal
   rw [← hmax, Ideal.map_le_iff_le_comap]
   exact le_of_eq (congrArg PrimeSpectrum.asIdeal h).symm

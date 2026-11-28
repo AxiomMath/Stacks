@@ -166,7 +166,7 @@ which the simplicial ringed topoi of Stacks 0D72 live. -/
 
 section DerivedPushforwardOfModules
 
-variable (X Y : RingedTopos.{u, u, u})
+variable (X Y : RingedSite.{u, u, u})
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -443,11 +443,15 @@ theorem isIso_derivedComponentPushforwardModulesUnit_app_componentPullback
     (inferInstance : PreservesFiniteLimits (SheafOfModules.toSheaf.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.componentRingedTopos O n).J))
             (C.situation.componentRingedTopos O n).O)))
-    (Stacks.SheafOfModules.instPreservesFiniteColimitsToSheaf _)
+    (Stacks.SheafOfModules.instPreservesFiniteColimitsToSheaf
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C.situation.componentRingedTopos O n).J))
+        (C.situation.componentRingedTopos O n).O))
     (inferInstance : PreservesFiniteLimits (SheafOfModules.toSheaf.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C'.situation.componentRingedTopos O' n).J))
             (C'.situation.componentRingedTopos O' n).O)))
-    (Stacks.SheafOfModules.instPreservesFiniteColimitsToSheaf _)
+    (Stacks.SheafOfModules.instPreservesFiniteColimitsToSheaf
+      ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C'.situation.componentRingedTopos O' n).J))
+        (C'.situation.componentRingedTopos O' n).O))
     (inferInstance : (SheafOfModules.toSheaf.{u}
         ((Stacks.SheafOfModules.Tensor.ringSheaf (J := (C'.situation.componentRingedTopos O' n).J))
       (C'.situation.componentRingedTopos O' n).O)).ReflectsIsomorphisms)

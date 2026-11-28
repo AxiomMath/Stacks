@@ -69,7 +69,7 @@ theorem factor_through_coproduct_of_field
     cases h : (sigmaMk Y).symm (g y) with
     | mk j y' =>
       have hj : j = i := (show q y = j by simp [q, h]).symm.trans
-        (PreconnectedSpace.constant (inferInstance : PreconnectedSpace (Spec (.of L))) hq)
+        (hq.isConst_of_preconnectedSpace _ _)
       have hy : (sigmaMk Y) ⟨j, y'⟩ = g y := by
         simpa [h] using (sigmaMk Y).apply_symm_apply (g y)
       subst j

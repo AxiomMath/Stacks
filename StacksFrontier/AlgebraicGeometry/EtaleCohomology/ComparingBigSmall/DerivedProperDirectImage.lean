@@ -57,6 +57,11 @@ Stacks 0DDJ: for `f` finite it is an isomorphism on the whole unbounded derived 
 * [Stacks Project, Tag 03QP](https://stacks.math.columbia.edu/tag/03QP)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Functor
@@ -66,10 +71,6 @@ open Stacks.Cohomology.ZModSheaf (zmodRingSheaf)
 universe u v w₁ w₂ w₃ w₄
 
 namespace AlgebraicGeometry
-
--- The site-modules `Abelian` instance is stated in a `max` universe; on the `ℤ/nℤ`-module sheaves
--- of the small étale site it leaves a universe metavariable unsolved.
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 variable (B : BigEtaleSite.{u})
 
@@ -354,6 +355,17 @@ private instance toEtaleSiteRestriction_additive (X : B.Scheme) :
       AddCommGrpCat.{u + 1} (SmallEtale.topology B X.obj X.property)
       X.obj.smallEtaleTopology).Additive where
   map_add := by intros; rfl
+
+/-- The comparison of the bounded small étale site with Mathlib's, on abelian sheaves, preserves
+zero morphisms, being full. Instance search times out before it reaches
+`Functor.preservesZeroMorphisms_of_full`: the goal `HasZeroObject (Sheaf _ _)` of
+`preservesZeroMorphisms_of_preserves_initial_object` (a sheaf category is now a full subcategory of
+presheaves) runs through the `ObjectProperty.ContainsZero` instances. The public statements below
+need the instance, so it is public. -/
+instance sheafEquiv_functor_preservesZeroMorphisms (X : B.Scheme) :
+    (SmallEtale.sheafEquiv B X.obj X.property
+      AddCommGrpCat.{u + 1}).functor.PreservesZeroMorphisms :=
+  Functor.preservesZeroMorphisms_of_full _
 
 /-- The comparison of the bounded small étale site with Mathlib's, on abelian sheaves, is
 additive. -/

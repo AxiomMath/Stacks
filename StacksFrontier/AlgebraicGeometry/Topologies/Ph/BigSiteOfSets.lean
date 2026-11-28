@@ -230,9 +230,10 @@ public theorem objects_of_mem_S₀ {X : Scheme.{u}} (hX : X ∈ B.S₀) : B.obje
 
 /-- A member of `Cov₀`, regarded as a family of morphisms of the underlying category. -/
 public def liftCov₀ (𝒰 : B.Cov₀) : Covering.{u + 1, u, u} B.Schemes :=
-  ⟨⟨𝒰.1.1, B.objects_of_mem_S₀ (B.mem_S₀_of_mem_Cov₀ _ 𝒰.2).1⟩,
-    ⟨𝒰.1.2.I₀, fun i => ⟨𝒰.1.2.X i, B.objects_of_mem_S₀ ((B.mem_S₀_of_mem_Cov₀ _ 𝒰.2).2 i)⟩,
-      fun i => ObjectProperty.homMk (𝒰.1.2.f i)⟩⟩
+  ⟨⟨𝒰.val.1, B.objects_of_mem_S₀ (B.mem_S₀_of_mem_Cov₀ _ 𝒰.property).1⟩,
+    ⟨𝒰.val.2.I₀,
+        fun i => ⟨𝒰.val.2.X i, B.objects_of_mem_S₀ ((B.mem_S₀_of_mem_Cov₀ _ 𝒰.property).2 i)⟩,
+      fun i => ObjectProperty.homMk (𝒰.val.2.f i)⟩⟩
 
 /-- The coverings generating the coverings of a big ph site: the members of `Cov₀`, and for each
 ph covering of the underlying category the covering indexed by its set of arrows. -/
@@ -266,7 +267,7 @@ public theorem isPHCoveringIn_of_mem_Cov {𝒰 : Covering.{u + 1, u, u} B.Scheme
     (h : 𝒰 ∈ B.Cov) : IsPHCoveringIn B.objects 𝒰 := by
   refine Covering.closure_induction _ ?_ isPHCoveringIn_of_closureStep h
   rintro 𝒰 (⟨𝒱, rfl⟩ | ⟨𝒱, h𝒱, rfl⟩)
-  · exact B.isPHCovering_of_mem_Cov₀ _ 𝒱.2
+  · exact B.isPHCovering_of_mem_Cov₀ _ 𝒱.property
   · exact h𝒱.of_combEquiv (Covering.combEquiv_ofArrows 𝒱)
 
 /-- **Stacks 000X (1).** Every member of `Cov₀` is a covering of the big ph site. -/

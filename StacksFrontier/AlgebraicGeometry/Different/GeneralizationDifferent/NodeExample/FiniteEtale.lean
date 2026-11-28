@@ -254,9 +254,9 @@ lemma node_coordinate_syzygy (a b : nodeRing k)
         rw [hrel]
       _ = MvPolynomial.X 0 * (r * MvPolynomial.X 1 - p) := by ring
   have hp : MvPolynomial.X 1 ∣ p :=
-    (MvPolynomial.X_prime.dvd_mul.mp hdivp).resolve_right (not_X_dvd_X (by decide))
+    (MvPolynomial.prime_X.dvd_mul.mp hdivp).resolve_right (not_X_dvd_X (by decide))
   have hq : MvPolynomial.X 0 ∣ q :=
-    (MvPolynomial.X_prime.dvd_mul.mp hdivq).resolve_right (not_X_dvd_X (by decide))
+    (MvPolynomial.prime_X.dvd_mul.mp hdivq).resolve_right (not_X_dvd_X (by decide))
   obtain ⟨c, rfl⟩ := hp
   obtain ⟨d, rfl⟩ := hq
   refine ⟨Ideal.Quotient.mk I c, Ideal.Quotient.mk I d, ?_, ?_⟩
@@ -585,20 +585,20 @@ lemma nodal_pow_sum_regular {k σ : Type*} [Field k]
     intro h
     have hpow : (MvPolynomial.X i : MvPolynomial σ k) ∣ (MvPolynomial.X j) ^ m :=
       (dvd_add_right (dvd_pow_self _ (Nat.ne_of_gt hn))).mp h
-    exact not_X_dvd_X hij (MvPolynomial.X_prime.dvd_of_dvd_pow hpow)
+    exact not_X_dvd_X hij (MvPolynomial.prime_X.dvd_of_dvd_pow hpow)
   have hnotj : ¬ (MvPolynomial.X j : MvPolynomial σ k) ∣
       (MvPolynomial.X i) ^ n + (MvPolynomial.X j) ^ m := by
     intro h
     have hpow : (MvPolynomial.X j : MvPolynomial σ k) ∣ (MvPolynomial.X i) ^ n :=
       (dvd_add_left (dvd_pow_self _ (Nat.ne_of_gt hm))).mp h
-    exact not_X_dvd_X hij.symm (MvPolynomial.X_prime.dvd_of_dvd_pow hpow)
+    exact not_X_dvd_X hij.symm (MvPolynomial.prime_X.dvd_of_dvd_pow hpow)
   have hip : MvPolynomial.X i ∣ p :=
-    (MvPolynomial.X_prime.dvd_mul.mp ((dvd_mul_right _ _).trans hdiv)).resolve_right hnoti
+    (MvPolynomial.prime_X.dvd_mul.mp ((dvd_mul_right _ _).trans hdiv)).resolve_right hnoti
   have hjp : MvPolynomial.X j ∣ p :=
-    (MvPolynomial.X_prime.dvd_mul.mp ((dvd_mul_left _ _).trans hdiv)).resolve_right hnotj
+    (MvPolynomial.prime_X.dvd_mul.mp ((dvd_mul_left _ _).trans hdiv)).resolve_right hnotj
   obtain ⟨q, rfl⟩ := hip
   have hjq : MvPolynomial.X j ∣ q :=
-    (MvPolynomial.X_prime.dvd_mul.mp hjp).resolve_left (not_X_dvd_X hij.symm)
+    (MvPolynomial.prime_X.dvd_mul.mp hjp).resolve_left (not_X_dvd_X hij.symm)
   obtain ⟨r, rfl⟩ := hjq
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton.mpr ⟨r, by ring⟩)
 

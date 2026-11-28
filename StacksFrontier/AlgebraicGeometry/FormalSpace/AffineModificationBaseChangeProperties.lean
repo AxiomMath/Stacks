@@ -212,7 +212,7 @@ theorem mem_fpqcPrecoverage_completionAwayCover (ht : Ideal.span (Set.range t) =
         fun j ↦ (BigFppfOver.toScheme B S hS).map (completionAwayCoverHom I hA s t j.down)⟩
     change E.presieve₀ ∈ _
     rw [Scheme.presieve₀_mem_qcPrecoverage_iff]
-    refine ⟨fun {U} hU ↦ .of_finite_of_isSpectralMap (fun j ↦ ?_) (fun x _ ↦ hsurj x) U.2
+    refine ⟨fun {U} hU ↦ .of_finite_of_isSpectralMap (fun j ↦ ?_) (fun x _ ↦ hsurj x) U.is_open'
       hU.isCompact⟩
     rcases j with ⟨_ | j⟩
     · exact (Spec.map (CommRingCat.ofHom (algebraMap A (AdicCompletion I A)))).isSpectralMap

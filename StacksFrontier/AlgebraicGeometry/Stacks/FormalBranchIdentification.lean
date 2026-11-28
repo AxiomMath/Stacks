@@ -205,20 +205,20 @@ theorem coe_formalBranchesEquiv_apply (a : ξ ⟶ ξ')
 theorem formalBranchesEquiv_eq (a b : ξ ⟶ ξ') :
     formalBranchesEquiv D iΛ hiΛ x₀ hx₀ hfinite hξ hξ' a =
       formalBranchesEquiv D iΛ hiΛ x₀ hx₀ hfinite hξ hξ' b :=
-  Equiv.ext fun p => Subtype.ext (map_eq_map_of_hom D iΛ hiΛ x₀ hx₀ hfinite hξ a b p.2)
+  Equiv.ext fun p => Subtype.ext (map_eq_map_of_hom D iΛ hiΛ x₀ hx₀ hfinite hξ a b p.property)
 
 /-- **The identification of the formal branches of a versal ring with themselves is the
 identity.** -/
 theorem formalBranchesEquiv_refl (a : ξ ⟶ ξ) :
     formalBranchesEquiv D iΛ hiΛ x₀ hx₀ hfinite hξ hξ a = Equiv.refl _ :=
-  Equiv.ext fun p => Subtype.ext (map_eq_self_of_endo D iΛ hiΛ x₀ hx₀ hfinite hξ a p.2)
+  Equiv.ext fun p => Subtype.ext (map_eq_self_of_endo D iΛ hiΛ x₀ hx₀ hfinite hξ a p.property)
 
 /-- **The identifications of formal branches compose.** -/
 theorem formalBranchesEquiv_trans (a : ξ ⟶ ξ') (b : ξ' ⟶ ξ'') :
     (formalBranchesEquiv D iΛ hiΛ x₀ hx₀ hfinite hξ hξ' a).trans
         (formalBranchesEquiv D iΛ hiΛ x₀ hx₀ hfinite hξ' hξ'' b) =
       formalBranchesEquiv D iΛ hiΛ x₀ hx₀ hfinite hξ hξ'' (a ≫ b) :=
-  Equiv.ext fun p => Subtype.ext (map_comp_base D iΛ x₀ hx₀ a b p.1).symm
+  Equiv.ext fun p => Subtype.ext (map_comp_base D iΛ x₀ hx₀ a b p.val).symm
 
 omit [Module.Finite Λ k] in
 include hξ in

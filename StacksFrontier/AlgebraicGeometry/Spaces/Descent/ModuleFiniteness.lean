@@ -176,7 +176,7 @@ theorem fpqc_of_yoneda_refinements {V : BigFppfOver B S hS} (W : PreZeroHypercov
     constructor
     intro O hO
     have hm : B.Contains O.toScheme :=
-      (Scheme.size_coe_opens_le (F.obj V) O).trans_lt V.left.2
+      (Scheme.size_coe_opens_le (F.obj V) O).trans_lt V.left.property
     let m : B.obj hm ⟶ V.left := B.inclusion.preimage O.ι
     let T : BigAffineFppf B S hS := ⟨Over.mk (m ≫ V.hom), hO⟩
     let t : A.obj T ⟶ V := Over.homMk m rfl
@@ -200,7 +200,7 @@ theorem fpqc_of_yoneda_refinements {V : BigFppfOver B S hS} (W : PreZeroHypercov
         Set.mem_univ, true_and]
       constructor
       · rintro ⟨j, y, rfl⟩
-        exact (R'.f j y).2
+        exact (R'.f j y).property
       · intro hx
         obtain ⟨j, y, hy⟩ := hsurj ⟨x, hx⟩
         exact ⟨j, y, congrArg Subtype.val hy⟩

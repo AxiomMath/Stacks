@@ -761,7 +761,7 @@ theorem exists_glue_out {x : CurveFamily B hZ} (hx : x.base = X.base)
       (factorX (φ j) (wOvl Xi φ i j) _ (snd_comp_ovl Xi φ i j)).totalMap ≫ n j) :
     ∃ c : X.total ⟶ x.total, c.hom ≫ yonedaToBase x ≫ yoneda.map (eqToHom hx) = yonedaToBase X ∧
       ∀ i, (φ i).totalMap ≫ c = n i := by
-  have hglue := exists_hom_of_local X.total.2 x.total.2 (yonedaToBase X)
+  have hglue := exists_hom_of_local X.total.property x.total.property (yonedaToBase X)
     (yonedaToBase x ≫ yoneda.map (eqToHom hx)) (fun i => (Xi i).base) (fun i => (φ i).baseMap)
     hcov (fun i => toPiece Xi φ i ≫ (n i).hom) (fun i => by
       rw [Category.assoc, hn, ← Category.assoc, toPiece_toBase, pullback.condition])

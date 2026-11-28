@@ -251,7 +251,7 @@ theorem adjunctionTensorMap_unitObj_comp_reductionMapGen :
       (Scheme.Modules.pushforward p).map
         (tensorSheafUnitLeftIso X.toRingedSpace ((Scheme.Modules.pullback p).obj F)).hom ≫
       (Scheme.Modules.pushforward p).map (reductionMapGen p (β ≫ p) F β rfl) :=
-  Stacks.SheafOfModules.Tensor.sheafification_hom_ext
+  Stacks.SheafOfModules.Tensor.sheafification_hom_ext.{u, u, u, u}
     (PresheafOfModules.tensorObj_hom_ext fun V x y =>
     (adjunctionTensorMap_structureUnitHom_val_app p β F V x y).trans
       ((congrArg (fun z => PresheafOfModules.Hom.app ((Scheme.Modules.pushforward p).map
@@ -433,7 +433,7 @@ theorem adjunctionTensorMap_comp_eq (G : X'.Modules) :
           ((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor
                   ⟨X'.toRingedSpace.presheaf, X'.toRingedSpace.IsSheaf⟩)).obj
               (G, (Scheme.Modules.pullback (β ≫ p)).obj F)) :=
-  Stacks.SheafOfModules.Tensor.sheafification_hom_ext
+  Stacks.SheafOfModules.Tensor.sheafification_hom_ext.{u, u, u, u}
     (PresheafOfModules.tensorObj_hom_ext fun V x y =>
     (adjunctionTensorMap_pushforwardComp_val_app p β F G V x y).trans
       (adjunctionTensorMap_comp_val_app' p β F G V x y).symm)

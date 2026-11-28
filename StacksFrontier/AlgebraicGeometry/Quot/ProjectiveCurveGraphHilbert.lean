@@ -37,8 +37,6 @@ of `ℙᴺ_U ⟶ U`, and shows that `j` followed by `ℙᴺ_T ⟶ ℙᴺ_U` is `
 
 open CategoryTheory CategoryTheory.Limits
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 attribute [local implicit_reducible] AlgebraicGeometry.schemeSpace
 
 universe u

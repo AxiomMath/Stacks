@@ -491,7 +491,7 @@ theorem exists_away_koszul_description {R S : Type u} [CommRing R] [CommRing S] 
   refine ⟨g, hg, f', himage, ?_, ?_, ?_⟩
   · have hweak : RingTheory.Sequence.IsWeaklyRegular
         (Localization.Away g) (List.ofFn f') := by
-      have h := hreg₀.1.of_flat_of_isBaseChange
+      have h := hreg₀.toIsWeaklyRegular.of_flat_of_isBaseChange
         (IsBaseChange.linearMap (Localization.Away g₀) (Localization.Away g))
       have hlist : List.map (algebraMap (Localization.Away g₀) (Localization.Away g))
           (List.ofFn f₀) = List.ofFn f' := by
@@ -509,7 +509,7 @@ theorem exists_away_koszul_description {R S : Type u} [CommRing R] [CommRing S] 
       exact congrArg Ideal.span (congrArg Set.range (funext fun i => himage i))
     have htopC : Ideal.span (Set.range f) = ⊤ := by
       rw [← hmap, htopIdeal, Ideal.map_top]
-    apply hf.2
+    apply hf.top_ne_smul
     rw [← Ideal.ofList_ofFn] at htopC
     simpa using htopC.symm
   · let I : Ideal (Localization.Away g₀) := Ideal.span (Set.range f₀)

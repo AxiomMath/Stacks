@@ -58,7 +58,7 @@ variable (S : AlgebraizationSituation.{u})
 /-- The restriction of a member of `I` to an affine open of `U` is a section of `I 𝒪_U`. -/
 theorem restrictTop_scalarMap_mem_idealOnOpen {f : S.A} (hf : f ∈ S.I)
     (V : S.U.toScheme.affineOpens) :
-    restrictTop (scalarMap S f) V.1 ∈ (idealOnOpen S).ideal V := by
+    restrictTop (scalarMap S f) V.val ∈ (idealOnOpen S).ideal V := by
   simpa only [pow_one] using scalarMap_restrict_mem_idealOnOpen_pow S V 1 (by simpa using hf)
 
 /-- The canonical map `ι_n : F_n ⟶ F_{n+1}`: multiplication by `f` on `F_{n+1}`, read through the

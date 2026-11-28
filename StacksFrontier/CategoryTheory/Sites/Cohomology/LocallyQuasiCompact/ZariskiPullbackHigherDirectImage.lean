@@ -52,6 +52,11 @@ source of `R^i f_{Zar,*}` merely to be written down — carries no instance bind
 * [Stacks Project, Tag 005O](https://stacks.math.columbia.edu/tag/005O)
 -/
 
+/- The coefficients of this file sit at `max (u + 1) v`, above the universes of the sites, where
+Mathlib's plus construction does not reach: sheafification there is
+`Stacks.SheafOfModules.coefficientSheafification`, installed as a local instance. -/
+attribute [local instance high] Stacks.SheafOfModules.coefficientSheafification
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -131,7 +136,7 @@ theorem zariskiPullbackClass_rightDerived_sliceDirectImage
   let R := sliceDirectImage S f AddCommGrpCat.{max (u + 1) v}
   have : IsIso (properDerivedImageComparison.{u, w, v} S f) :=
     properDerivedImageComparison_isIso.{u, w, v} S f
-      (S.stacksIsProperMap_of_properMorphisms f hf)
+      (S.isSeparatedMap_and_isProperMap_of_properMorphisms f hf)
   let M := (DerivedCategory.Plus.singleFunctor
     (Sheaf (Opens.grothendieckTopology X.obj) AddCommGrpCat.{max (u + 1) v}) 0).obj G₀
   let c : PY.rightDerivedFunctorPlus.obj (T.rightDerivedFunctorPlus.obj M) ≅

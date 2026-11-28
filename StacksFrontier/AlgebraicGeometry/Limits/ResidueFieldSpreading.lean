@@ -780,10 +780,10 @@ theorem exists_stage_forall_isoAlong {I : Type u} [Preorder I] [IsDirected I (·
     (fun z _ => Set.mem_iUnion.mpr ⟨z.ofTopology, hyC z.ofTopology⟩)
   obtain ⟨k₀, hk₀⟩ := IsCofiltered.inf_objs_exists (σ.image k)
   let m : ∀ y ∈ σ, k₀ ⟶ k y := fun y hy => (hk₀ (Finset.mem_image_of_mem k hy)).some
-  let E : Set (D.obj k₀.left) := ⋃ y ∈ σ.attach, D.map (m y.1 y.2).left ⁻¹' C y.1
+  let E : Set (D.obj k₀.left) := ⋃ y ∈ σ.attach, D.map (m y.val y.property).left ⁻¹' C y.val
   have hE : IsLocallyConstructible E :=
     IsLocallyConstructible.biUnion σ.attach.finite_toSet fun y _ =>
-      isLocallyConstructible_preimage _ (hCl y.1)
+      isLocallyConstructible_preimage _ (hCl y.val)
   have hlim : Set.range (c.π.app k₀.left) ⊆ E := by
     rintro _ ⟨x, rfl⟩
     obtain ⟨y, hy, hxy⟩ := Set.mem_iUnion₂.mp (hσ (Set.mem_univ (WithTopology.toTopology _ x)))

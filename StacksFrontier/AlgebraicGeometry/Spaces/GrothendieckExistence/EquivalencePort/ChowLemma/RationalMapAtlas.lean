@@ -427,16 +427,16 @@ end Section
 /-- **A closed subspace whose inverse image on a surjective chart is a closed subscheme
 avoids every set of points lying, on the chart, outside the support of that subscheme.** -/
 theorem C1573.disjoint_subspacePointSet_of_preimage_eq (X : AlgebraicSpaces B S hS)
-    {V : BigFppfOver B S hS} {φ : yoneda.obj V ⟶ X.1} (hφ : IsSurjective B S hS φ)
-    (Z : ClosedSubspaces B S hS X.1) (J : ((BigFppfOver.toScheme B S hS).obj V).IdealSheafData)
-    (hZ : Z.1.preimage φ = subschemePoints B S hS (Subobject.mk J.subschemeι))
-    (T : Set (points B S hS X.1))
+    {V : BigFppfOver B S hS} {φ : yoneda.obj V ⟶ X.obj} (hφ : IsSurjective B S hS φ)
+    (Z : ClosedSubspaces B S hS X.obj) (J : ((BigFppfOver.toScheme B S hS).obj V).IdealSheafData)
+    (hZ : Z.val.preimage φ = subschemePoints B S hS (Subobject.mk J.subschemeι))
+    (T : Set (points B S hS X.obj))
     (hT : ∀ v ∈ atlasPointSet B S hS φ T, v ∉ J.support) :
-    Disjoint T (subspacePointSet B S hS X.1 Z.1) := by
+    Disjoint T (subspacePointSet B S hS X.obj Z.val) := by
   rw [Set.disjoint_left]
   rintro x hxT hxZ
   obtain ⟨y, rfl⟩ := hφ x
-  have hy : y ∈ subspacePointSet B S hS (yoneda.obj V) (Z.1.preimage φ) := by
+  have hy : y ∈ subspacePointSet B S hS (yoneda.obj V) (Z.val.preimage φ) := by
     rwa [subspacePointSet_preimage]
   have himm : _root_.AlgebraicGeometry.IsImmersion (Subobject.mk J.subschemeι).arrow := by
     rw [← Subobject.underlyingIso_hom_comp_eq_mk]

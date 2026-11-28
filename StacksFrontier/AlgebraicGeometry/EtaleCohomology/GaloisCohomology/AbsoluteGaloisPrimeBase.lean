@@ -107,7 +107,7 @@ def addEquivTrivialModArtinSchreierKer : ↥(artinSchreier Ω p).ker ≃+ Trivia
     (Subtype.ext (by simp))
     (fun a ↦ by
       obtain ⟨k, hk⟩ :=
-        exists_nsmul_eq_one_of_artinSchreier_eq_zero p (a : Ω) (AddMonoidHom.mem_ker.1 a.2)
+        exists_nsmul_eq_one_of_artinSchreier_eq_zero p (a : Ω) (AddMonoidHom.mem_ker.1 a.property)
       exact ⟨k, Subtype.ext (by simpa using hk)⟩)
 
 end ArtinSchreierKernel

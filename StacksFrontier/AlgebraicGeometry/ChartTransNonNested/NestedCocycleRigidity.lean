@@ -160,8 +160,7 @@ open Stacks.AlgebraicGeometry.RelativeProj
 
 namespace Stacks.AlgebraicGeometry.ChartTransRelativeProj
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
-attribute [local instance_reducible] ProjectiveSpectrum.top
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 
 universe u
 
@@ -322,7 +321,7 @@ public theorem isComposite_of_rigidity
     (hx : ∀ (k : ℕ) (cc : ℬ k),
       (a (k : ℤ)).app (f ''ᵁ ⊤) ((f.image_mono le_top).trans himg) (x k cc) =
         (ImmersionCounit.counitIso f (twistingSheaf 𝒜 (k : ℤ))).inv.val.app (op ⊤)
-          (degreeSection 𝒜 k ⟨ψ cc, ψ.map_mem cc.2⟩))
+          (degreeSection 𝒜 k ⟨ψ cc, ψ.map_mem cc.property⟩))
     (hcoc : ∀ (k : ℕ) (cc : ℬ k),
       (c (k : ℤ)).app (f ''ᵁ ⊤) ((f.image_mono le_top).trans himg)
           ((b (k : ℤ)).app (f ''ᵁ ⊤) (((f.image_mono le_top).trans himg).trans hW) (x k cc)) =

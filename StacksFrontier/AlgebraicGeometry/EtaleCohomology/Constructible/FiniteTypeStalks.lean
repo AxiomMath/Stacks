@@ -84,7 +84,7 @@ public theorem isFG_etaleStalk_of_isConstructibleModuleSheaf
     (F : Sheaf (SmallEtale.topology B X.obj X.property) (ModuleCat.{max (u + 1) r} Λ))
     (hF : IsConstructibleModuleSheaf B X Λ F) (t : GeometricPoint X.obj) :
     ModuleCat.isFG Λ (etaleStalk B X.obj X.property t F.obj) := by
-  obtain ⟨U, hU⟩ : ∃ U : X.obj.affineOpens, t.hom default ∈ (U.1 : Set X.obj) := by
+  obtain ⟨U, hU⟩ : ∃ U : X.obj.affineOpens, t.hom default ∈ (U.val : Set X.obj) := by
     have h : t.hom default ∈ (⊤ : X.obj.Opens) := trivial
     rw [← iSup_affineOpens_eq_top X.obj] at h
     obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.mp h
@@ -104,7 +104,7 @@ public theorem isFG_etaleStalk_of_isConstructibleModuleSheaf
   have hfg := isFG_etaleStalk_of_isFiniteTypeLocallyConstantModuleSheaf B (s.piece i).obj
     (s.piece i).property Λ _ (hs i) t'
   refine isFG_of_iso.{u, r} Λ ?_ hfg
-  let : HasProducts.{u} (ModuleCat.{max (u + 1) r} Λ) := fun _ => ModuleCat.hasLimitsOfShape
+  let : HasProducts.{u} (ModuleCat.{max (u + 1) r} Λ) := ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
   exact (smallEtalePullbackSheafFiberIso B (s.inclusion i) t'
       (ModuleCat.{max (u + 1) r} Λ)).app F ≪≫
     (etaleStalkPresheafFunctorIsoOfEqBase B X.obj X.property hbase

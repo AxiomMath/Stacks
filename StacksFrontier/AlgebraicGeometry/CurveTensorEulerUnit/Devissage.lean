@@ -127,7 +127,7 @@ theorem topologicalKrullDim_le_zero_of_isClosed_of_ne_univ {X : Type*} [Topologi
   let : OrderTop (IrreducibleCloseds X) :=
     { top := ⟨Set.univ, IrreducibleSpace.isIrreducible_univ X, isClosed_univ⟩
       le_top := fun _ => Set.subset_univ _ }
-  let g := IrreducibleCloseds.map (Subtype.val : Z → X) continuous_subtype_val
+  let g := IrreducibleCloseds.map (Subtype.val : Z → X) continuous_subtypeVal
   have hg : StrictMono g :=
     IrreducibleCloseds.map_strictMono_of_isInducing Topology.IsInducing.subtypeVal
   have hne' (W : IrreducibleCloseds Z) : g W ≠ ⊤ := by
@@ -169,7 +169,7 @@ theorem eulerCharacteristic_tensorSheaf_add_of_shortExact_of_finiteDimensional [
     SheafOfModules.isCoherent_of_isFiniteLocallyFreeOfRank_of_isCurve k f E n
   have hfl :=
     @Stacks.InvertibleLocallyFree.finiteLocallyFree_isFiniteLocallyFree_of_isFiniteLocallyFreeOfRank
-      _ _ _ X.presheaf X.ringCatSheaf.2 _ _ E n (by assumption)
+      _ _ _ X.presheaf X.ringCatSheaf.property _ _ E n (by assumption)
   have hflat : Stacks.SheafOfModules.IsFlat
       (C := TopologicalSpace.Opens X.toTopCat)
       (J := Opens.grothendieckTopology X.toTopCat) (O := X.sheaf) E :=

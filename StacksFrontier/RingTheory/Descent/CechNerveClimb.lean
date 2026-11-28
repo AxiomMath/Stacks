@@ -398,7 +398,7 @@ theorem isNerveReduction_bot_of_span_singleton (p₁ p₂ : B →ₐ[R] C) (δ :
     (RingHom.mem_ker.1 hμB) πC hsC hkC'.le πD hC₁ hC₂ hD₁₂ hD₁₃ hD₂₃ a₁
   -- the ring of invariant functions and its map to `A₁`
   let A : Subalgebra R B := AlgHom.equalizer p₁ p₂
-  have hAeq : ∀ a : A, p₁ a = p₂ a := fun a => a.2
+  have hAeq : ∀ a : A, p₁ a = p₂ a := fun a => a.property
   have hinj₁ : Function.Injective (algebraMap A₁ B₁) := FaithfulSMul.algebraMap_injective A₁ B₁
   have hrange : ∀ a : A, πB a ∈ Set.range (algebraMap A₁ B₁) := fun a => by
     refine (Algebra.IsEffective.of_faithfullyFlat A₁ B₁ (πB a)).1 ?_

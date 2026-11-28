@@ -118,17 +118,17 @@ private theorem finiteStratification_stratum_isLocallyClosed
     {X : Type*} [TopologicalSpace X] (𝒮 : FiniteStratification X)
     (j : 𝒮.ι) : IsLocallyClosed (𝒮.S j) := by
   classical
-  let lower : Set X := ⋃ i : {i : 𝒮.ι // i < j}, 𝒮.S i.1
+  let lower : Set X := ⋃ i : {i : 𝒮.ι // i < j}, 𝒮.S i.val
   have hlower_closed : IsClosed lower := by
     apply closure_subset_iff_isClosed.mp
     intro x hx
-    change x ∈ closure (⋃ i : {i : 𝒮.ι // i < j}, 𝒮.S i.1) at hx
+    change x ∈ closure (⋃ i : {i : 𝒮.ι // i < j}, 𝒮.S i.val) at hx
     rw [closure_iUnion_of_finite] at hx
     obtain ⟨i, hx⟩ := Set.mem_iUnion.mp hx
-    have hx' := 𝒮.closure_subset i.1 hx
+    have hx' := 𝒮.closure_subset i.val hx
     obtain ⟨k, hx'⟩ := Set.mem_iUnion.mp hx'
     obtain ⟨hki, hx'⟩ := Set.mem_iUnion.mp hx'
-    exact Set.mem_iUnion.mpr ⟨⟨k, lt_of_le_of_lt hki i.2⟩, hx'⟩
+    exact Set.mem_iUnion.mpr ⟨⟨k, lt_of_le_of_lt hki i.property⟩, hx'⟩
   have hEq : 𝒮.S j = closure (𝒮.S j) \ lower := by
     ext x
     constructor
@@ -136,7 +136,7 @@ private theorem finiteStratification_stratum_isLocallyClosed
       refine ⟨subset_closure hx, ?_⟩
       intro hxlower
       obtain ⟨i, hxi⟩ := Set.mem_iUnion.mp hxlower
-      exact (Set.disjoint_left.mp (𝒮.disjoint (ne_of_lt i.2))) hxi hx
+      exact (Set.disjoint_left.mp (𝒮.disjoint (ne_of_lt i.property))) hxi hx
     · intro hx
       have hx' := 𝒮.closure_subset j hx.1
       obtain ⟨i, hx'⟩ := Set.mem_iUnion.mp hx'
@@ -301,9 +301,9 @@ private lemma exists_thickening_onto_open_range {Y X : Scheme.{u}}
   have : IsClosedImmersion h := isClosedImmersion_of_comp_eq h U.ι hh
   refine ⟨h, ⟨inferInstance, ?_⟩, hh⟩
   intro x
-  obtain ⟨y, hy⟩ := x.2
+  obtain ⟨y, hy⟩ := x.property
   refine ⟨y, U.ι.isOpenEmbedding.injective ?_⟩
-  change (h ≫ U.ι) y = x.1
+  change (h ≫ U.ι) y = x.val
   rw [hh]
   exact hy
 
@@ -323,7 +323,7 @@ private lemma isClopen_of_finite_closed_partition {A : Type*} [TopologicalSpace 
   classical
   refine ⟨hclosed j, ?_⟩
   rw [← isClosed_compl_iff]
-  have hc : (S j)ᶜ = ⋃ k : {k : J // k ≠ j}, S k.1 := by
+  have hc : (S j)ᶜ = ⋃ k : {k : J // k ≠ j}, S k.val := by
     ext x
     constructor
     · intro hx
@@ -331,9 +331,9 @@ private lemma isClopen_of_finite_closed_partition {A : Type*} [TopologicalSpace 
       exact Set.mem_iUnion.mpr ⟨⟨k, fun h => hx (h ▸ hk)⟩, hk⟩
     · intro hx hj
       obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hx
-      exact Set.disjoint_left.mp (hdisj k.2) hk hj
+      exact Set.disjoint_left.mp (hdisj k.property) hk hj
   rw [hc]
-  exact isClosed_iUnion_of_finite (fun k => hclosed k.1)
+  exact isClosed_iUnion_of_finite (fun k => hclosed k.val)
 
 private lemma exists_iso_coproduct_of_disjoint_closed_sections
     {X Y : Scheme.{u}} [IsReduced Y] (f : Y ⟶ X) {n : ℕ}
@@ -373,8 +373,8 @@ private lemma exists_iso_coproduct_of_closed_sections_eq_or_disjoint
   let E := Set.range s
   let : Fintype E := (Set.finite_range s).fintype
   let a : E ≃ Fin (Fintype.card E) := Fintype.equivFin E
-  let t : Fin (Fintype.card E) → (X ⟶ Y) := fun i => (a.symm i).1
-  have ht (i) : ∃ j, s j = t i := (a.symm i).2
+  let t : Fin (Fintype.card E) → (X ⟶ Y) := fun i => (a.symm i).val
+  have ht (i) : ∃ j, s j = t i := (a.symm i).property
   have : ∀ i, IsClosedImmersion (t i) := by
     intro i
     obtain ⟨j, hj⟩ := ht i
@@ -446,8 +446,8 @@ private lemma exists_iso_coproduct_of_selected_closed_sections
       e.hom ≫ Sigma.desc (fun _ : Fin m => 𝟙 X) = i ≫ p := by
   classical
   let J := {j : Fin n // Set.range (s j) ⊆ Set.range i}
-  have hlift (j : J) : ∃ t : X ⟶ Y, t ≫ i = s j.1 :=
-    exists_lift_of_range_subset_of_isReduced i (s j.1) j.2
+  have hlift (j : J) : ∃ t : X ⟶ Y, t ≫ i = s j.val :=
+    exists_lift_of_range_subset_of_isReduced i (s j.val) j.property
   choose t ht using hlift
   have htclosed (j : J) : IsClosedImmersion (t j) := isClosedImmersion_of_comp_eq (t j) i (ht j)
   let a : J ≃ Fin (Fintype.card J) := Fintype.equivFin J
@@ -458,14 +458,14 @@ private lemma exists_iso_coproduct_of_selected_closed_sections
     dsimp [t']
     rw [← Category.assoc, ht, hs]
   · intro j k
-    rcases hdisj (a.symm j).1 (a.symm k).1 with h | h
+    rcases hdisj (a.symm j).val (a.symm k).val with h | h
     · left
       apply (cancel_mono i).mp
       dsimp [t']
       rw [ht, ht]
       exact sections_eq_of_range_subset_of_isReduced p _ _ (hs _) (hs _) h.subset
     · right
-      have hmem (j : J) (x : X) : i (t j x) ∈ Set.range (s j.1) := ⟨x, by rw [← ht]; rfl⟩
+      have hmem (j : J) (x : X) : i (t j x) ∈ Set.range (s j.val) := ⟨x, by rw [← ht]; rfl⟩
       apply Set.disjoint_left.mpr
       rintro y ⟨x, rfl⟩ ⟨z, hz⟩
       exact Set.disjoint_left.mp h (hmem _ x) (hz ▸ hmem _ z)
@@ -1239,46 +1239,46 @@ private lemma exists_affine_partition_isFinite_over_closed
     have hi : Set.range i = C := by
       rw [Scheme.IdealSheafData.range_subschemeι]
       exact Scheme.IdealSheafData.coe_support_vanishingIdeal C
-    obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hC
+    obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.mp hC
     obtain ⟨z, hz⟩ := hi.symm ▸ hx
     let η := genericPoints.ofComponent
       ⟨irreducibleComponent z, irreducibleComponent_mem_irreducibleComponents z⟩
     let fZ := pullback.snd f i
     obtain ⟨V, hη, hV⟩ :=
       (finite_preimage_singleton_iff_exists_affine_open_isFinite_restrict
-        fZ η.1 η.2).mp (fZ.finite_preimage_singleton η.1)
-    let W : Scheme.{u} := V.1.toScheme
-    let w : W ⟶ X := V.1.ι ≫ i
-    have : IsAffine W := V.2
-    have : IsReduced W := isReduced_of_isOpenImmersion V.1.ι
+        fZ η.val η.property).mp (fZ.finite_preimage_singleton η.val)
+    let W : Scheme.{u} := V.val.toScheme
+    let w : W ⟶ X := V.val.ι ≫ i
+    have : IsAffine W := V.property
+    have : IsReduced W := isReduced_of_isOpenImmersion V.val.ι
     have : IsImmersion w := by dsimp [w, i]; infer_instance
     have hw : IsFinite (pullback.snd f w) := by
-      have : IsFinite (fZ ∣_ V.1) := hV
-      have : IsFinite (pullback.snd fZ V.1.ι) :=
-        isFinite_pullback_snd_of_isFinite_restrict fZ V.1
-      let e := pullbackLeftPullbackSndIso f i V.1.ι
+      have : IsFinite (fZ ∣_ V.val) := hV
+      have : IsFinite (pullback.snd fZ V.val.ι) :=
+        isFinite_pullback_snd_of_isFinite_restrict fZ V.val
+      let e := pullbackLeftPullbackSndIso f i V.val.ι
       rw [← MorphismProperty.cancel_left_of_respectsIso (P := @IsFinite) e.hom]
-      change IsFinite ((pullbackLeftPullbackSndIso f i V.1.ι).hom ≫ _)
+      change IsFinite ((pullbackLeftPullbackSndIso f i V.val.ι).hom ≫ _)
       rw [pullbackLeftPullbackSndIso_hom_snd]
       infer_instance
     let D : TopologicalSpace.Closeds X :=
-      ⟨i '' (V.1 : Set Z)ᶜ, i.isClosedEmbedding.isClosedMap _ V.1.isOpen.isClosed_compl⟩
+      ⟨i '' (V.val : Set Z)ᶜ, i.isClosedEmbedding.isClosedMap _ V.val.isOpen.isClosed_compl⟩
     have hDC : D ≤ C := by
       rintro _ ⟨z, hz, rfl⟩
       change i z ∈ (C : Set X)
       rw [← hi]
       exact ⟨z, rfl⟩
-    have hDi : i η.1 ∉ D := by
+    have hDi : i η.val ∉ D := by
       rintro ⟨z, hz, heq⟩
-      have heq' : z = η.1 := i.isClosedEmbedding.injective heq
+      have heq' : z = η.val := i.isClosedEmbedding.injective heq
       exact hz (heq' ▸ hη)
     have hlt : D < C := lt_of_le_of_ne hDC (by
       intro h
       apply hDi
       rw [h]
-      change i η.1 ∈ (C : Set X)
+      change i η.val ∈ (C : Set X)
       rw [← hi]
-      exact ⟨η.1, rfl⟩)
+      exact ⟨η.val, rfl⟩)
     obtain ⟨J, hJ, T, t, ht, hd, hc⟩ := ih D hlt
     let := hJ
     have hdisj : ∀ j, Disjoint (Set.range w) (Set.range (t j)) := by
@@ -1289,8 +1289,8 @@ private lemma exists_affine_partition_isFinite_over_closed
         rw [← hc]
         exact Set.mem_iUnion.mpr ⟨j, b, hb⟩
       obtain ⟨c, hcV, hcy⟩ := hyD
-      have hac : (V.1.ι a : Z) = c := i.isClosedEmbedding.injective (ha.trans hcy.symm)
-      exact hcV (hac ▸ a.2)
+      have hac : (V.val.ι a : Z) = c := i.isClosedEmbedding.injective (ha.trans hcy.symm)
+      exact hcV (hac ▸ a.property)
     let T' : Option J → Scheme.{u} := fun j => j.elim W T
     let t' : ∀ j, T' j ⟶ X := fun j => Option.rec w t j
     refine ⟨Option J, inferInstance, T', t', ?_, ?_, ?_⟩
@@ -1318,7 +1318,7 @@ private lemma exists_affine_partition_isFinite_over_closed
         cases j with
         | none =>
           rw [← hi]
-          exact ⟨V.1.ι z, hz⟩
+          exact ⟨V.val.ι z, hz⟩
         | some j =>
           apply hDC
           change y ∈ (D : Set X)
@@ -1327,7 +1327,7 @@ private lemma exists_affine_partition_isFinite_over_closed
       · intro hy
         rw [← hi] at hy
         obtain ⟨z, hz⟩ := hy
-        by_cases hzV : z ∈ V.1
+        by_cases hzV : z ∈ V.val
         · exact Set.mem_iUnion.mpr ⟨none, ⟨z, hzV⟩, hz⟩
         · have hyD : y ∈ (D : Set X) := ⟨z, hzV, hz⟩
           rw [← hc] at hyD
@@ -1339,7 +1339,7 @@ private lemma isClosedImmersion_sigmaι {J : Type} (T : J → Scheme.{u}) (j : J
   apply IsClosedImmersion.of_isPreimmersion
   rw [← isOpen_compl_iff]
   have hc : (Set.range (Sigma.ι T j))ᶜ =
-      ⋃ k : {k : J // k ≠ j}, Set.range (Sigma.ι T k.1) := by
+      ⋃ k : {k : J // k ≠ j}, Set.range (Sigma.ι T k.val) := by
     ext x
     constructor
     · intro hx
@@ -1351,10 +1351,10 @@ private lemma isClosedImmersion_sigmaι {J : Type} (T : J → Scheme.{u}) (j : J
       exact Set.mem_iUnion.mpr ⟨⟨k, hkj⟩, y, hy⟩
     · rintro hx ⟨y, hy⟩
       obtain ⟨k, z, hz⟩ := Set.mem_iUnion.mp hx
-      have h := (sigmaι_eq_iff T k.1 j z y).mp (hz.trans hy.symm)
-      exact k.2 (congrArg Sigma.fst h)
+      have h := (sigmaι_eq_iff T k.val j z y).mp (hz.trans hy.symm)
+      exact k.property (congrArg Sigma.fst h)
   rw [hc]
-  exact isOpen_iUnion (fun k => (Sigma.ι T k.1).isOpenEmbedding.isOpen_range)
+  exact isOpen_iUnion (fun k => (Sigma.ι T k.val).isOpenEmbedding.isOpen_range)
 
 private lemma exists_affine_partition_isFinite_family
     {X : Scheme.{u}} [IsAffine X] [IsNoetherian X]

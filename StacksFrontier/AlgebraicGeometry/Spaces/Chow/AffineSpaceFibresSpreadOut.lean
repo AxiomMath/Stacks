@@ -95,7 +95,7 @@ private theorem isOpenImmersion_yoneda_map_opensObjectι_comp
 cofiltered system of objects of the site, each an open subscheme of `T`. -/
 def affineNhdsSystem : AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T) t ⥤
     BigFppfOver B S hS where
-  obj W := opensObject B S hS T W.obj.1
+  obj W := opensObject B S hS T W.obj.val
   map f := GradedAlgebraRestriction.opensObjectHomOfLE T (leOfHom ((affineOpenNhds _ t).ι.map f))
   map_id W := BigFppfOver.map_toScheme_injective B S hS (by
     simp only [CategoryTheory.Functor.map_id, toScheme_map_opensObjectHomOfLE, Scheme.homOfLE_rfl]
@@ -108,21 +108,21 @@ def affineNhdsSystem : AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T) t �
 neighbourhood `W` of `t`. -/
 def residueFieldToOpen (W : AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T) t) :
     Spec (((BigFppfOver.toScheme B S hS).obj T).residueField t) ⟶
-      Scheme.Opens.toScheme (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.1 :=
+      Scheme.Opens.toScheme (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val :=
   AlgebraicGeometry.IsOpenImmersion.lift
-    (Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.1)
+    (Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val)
     (((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField t) (by
       intro z hz
       have hz' : z ∈ ({t} : Set ((BigFppfOver.toScheme B S hS).obj T)) :=
         (Scheme.range_fromSpecResidueField (X := (BigFppfOver.toScheme B S hS).obj T) t) ▸ hz
       rw [Set.mem_singleton_iff.1 hz']
-      exact ⟨⟨t, W.obj.2⟩, rfl⟩)
+      exact ⟨⟨t, W.obj.property⟩, rfl⟩)
 
 /-- The factorisation `AlgebraicGeometry.Space.residueFieldToOpen` composed with the inclusion of
 `W` is `Spec κ(t) ⟶ T`. -/
 theorem residueFieldToOpen_ι (W : AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T) t) :
     residueFieldToOpen B S hS T t W ≫
-        Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.1 =
+        Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val =
       ((BigFppfOver.toScheme B S hS).obj T).fromSpecResidueField t :=
   AlgebraicGeometry.IsOpenImmersion.lift_fac _ _ _
 
@@ -153,12 +153,12 @@ theorem toScheme_map_residueToAffineNhds
 open neighbourhood is the canonical morphism `Spec κ(t) ⟶ T`. -/
 private theorem residueToAffineNhds_comp_opensObjectι
     (W : AffineOpenNhds ((BigFppfOver.toScheme B S hS).obj T) t) :
-    residueToAffineNhds B S hS T t W ≫ opensObjectι B S hS T W.obj.1 =
+    residueToAffineNhds B S hS T t W ≫ opensObjectι B S hS T W.obj.val =
       (schemePointRepresentative B S hS T t).siteHom :=
   BigFppfOver.map_toScheme_injective B S hS
     (((BigFppfOver.toScheme B S hS).map_comp _ _).trans
       ((congrArg₂ (· ≫ ·) (toScheme_map_residueToAffineNhds B S hS T t W)
-          (toScheme_map_opensObjectι B S hS T W.obj.1)).trans
+          (toScheme_map_opensObjectι B S hS T W.obj.val)).trans
         ((residueFieldToOpen_ι B S hS T t W).trans
           (toScheme_map_siteHom_schemePointRepresentative B S hS T t).symm)))
 
@@ -170,7 +170,7 @@ theorem residueToAffineNhds_comp_map
       residueToAffineNhds B S hS T t W' := by
   refine BigFppfOver.map_toScheme_injective B S hS ?_
   refine ((BigFppfOver.toScheme B S hS).map_comp _ _).trans ?_
-  refine (cancel_mono (Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W'.obj.1)).1 ?_
+  refine (cancel_mono (Scheme.Opens.ι (X := (BigFppfOver.toScheme B S hS).obj T) W'.obj.val)).1 ?_
   exact (Category.assoc _ _ _).trans ((congrArg _ (Scheme.homOfLE_ι _
     (leOfHom ((affineOpenNhds _ t).ι.map e)))).trans
     ((residueFieldToOpen_ι B S hS T t W).trans (residueFieldToOpen_ι B S hS T t W').symm))
@@ -207,7 +207,7 @@ def isLimitToSchemeResidueCone
       fun W => ?_)
   exact (Iso.eq_inv_comp (asIso (Spec.map (((BigFppfOver.toScheme B S hS).obj T).residue t)))).2
     ((cancel_mono (Scheme.Opens.ι
-    (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.1)).1 (((Category.assoc _ _ _).trans
+    (X := (BigFppfOver.toScheme B S hS).obj T) W.obj.val)).1 (((Category.assoc _ _ _).trans
       (congrArg (Spec.map (((BigFppfOver.toScheme B S hS).obj T).residue t) ≫ ·)
         (Scheme.Opens.fromSpecStalkOfMem_ι _ _ _))).trans
       (residueFieldToOpen_ι B S hS T t W).symm))
@@ -243,7 +243,7 @@ theorem isFinitePresentationColimit_residueCone
         ((affineOpenNhdsDiagram ((BigFppfOver.toScheme B S hS).obj T) t).obj W)))
   · refine (Cardinal.mk_le_of_injective (f := fun W : AffineOpenNhds
         ((BigFppfOver.toScheme B S hS).obj T) t =>
-      (⟨W.obj.1, W.property⟩ : ((BigFppfOver.toScheme B S hS).obj T).affineOpens))
+      (⟨W.obj.val, W.property⟩ : ((BigFppfOver.toScheme B S hS).obj T).affineOpens))
       fun W W' h => ?_).trans_lt
       (((BigFppfOver.toScheme B S hS).obj T).mk_affineOpens_le_size.trans_lt T.left.property)
     obtain ⟨⟨V, hV⟩, hA⟩ := W
@@ -605,7 +605,7 @@ private theorem exists_isPullback_isAffineSpaceBundle_of_baseChange_iso
     BigFppfOver.affineSpaceProj D.site D.base D.base_mem r _,
     isOpenImmersion_comp D.site D.base D.base_mem _ _ hιe hj₀,
     ⟨_, Set.mem_range_self ((schemePointsHomeomorph D.site D.base D.base_mem
-      ((affineNhdsSystem D.site D.base D.base_mem T t).obj jj)).symm ⟨t, jj.obj.2⟩)⟩,
+      ((affineNhdsSystem D.site D.base D.base_mem T t).obj jj)).symm ⟨t, jj.obj.property⟩)⟩,
     hjX, inferInstanceAs (LocallyOfFiniteType (𝔸(ULift.{u} (Fin r);
       (BigFppfOver.toScheme D.site D.base D.base_mem).obj
         ((affineNhdsSystem D.site D.base D.base_mem T t).obj jj)) ↘ _)),
@@ -645,7 +645,7 @@ theorem exists_isPullback_isAffineSpaceBundle_of_isIntegralSpace
     ⟨⟨⊤, Set.mem_univ t⟩, isAffineOpen_top _⟩
   obtain ⟨j₀, hj₀def⟩ :
       ∃ j₀ : yoneda.obj ((affineNhdsSystem D.site D.base D.base_mem T t).obj i₀) ⟶ Y,
-      j₀ = yoneda.map (opensObjectι D.site D.base D.base_mem T i₀.obj.1) ≫ j := ⟨_, rfl⟩
+      j₀ = yoneda.map (opensObjectι D.site D.base D.base_mem T i₀.obj.val) ≫ j := ⟨_, rfl⟩
   have hj₀ : IsOpenImmersion D.site D.base D.base_mem j₀ := by
     rw [hj₀def]
     exact isOpenImmersion_yoneda_map_opensObjectι_comp D.site D.base D.base_mem T _ hj

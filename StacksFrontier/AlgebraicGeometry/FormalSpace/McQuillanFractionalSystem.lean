@@ -345,7 +345,7 @@ theorem shift_zero (i : I) : shift Sy K i 0 (fun _ => le_refl _) = LinearMap.id 
   split_ifs with hc
   · rfl
   · by_contra h
-    exact hc (box_of_mem_M Sy K m.2 (Ne.symm h))
+    exact hc (box_of_mem_M Sy K m.property (Ne.symm h))
 
 /-- The shift by `a + b` is the composite of the shifts by `a` and by `b`. -/
 theorem shift_add (i : I) {a b : I →₀ ℚ} (ha : Nonneg a) (hb : Nonneg b) :
@@ -358,7 +358,7 @@ theorem shift_add (i : I) {a b : I →₀ ℚ} (ha : Nonneg a) (hb : Nonneg b) :
   · rw [sub_sub, add_comm a b]
   · by_contra h
     refine hca fun l => ?_
-    have h1 := (box_of_mem_M Sy K m.2 h l).1
+    have h1 := (box_of_mem_M Sy K m.property h l).1
     simp only [Finsupp.sub_apply, Finsupp.add_apply] at h1 ⊢
     constructor <;> linarith [(hc l).2, ha l, hb l]
   · rfl
@@ -458,14 +458,14 @@ theorem shift_eq_zero_of_mem_gens {i : I} {a : G I} (ha : a ∈ gens i) (m : M S
   rw [shift_apply_coe, shiftAmb_apply, Submodule.coe_zero, Finsupp.zero_apply]
   split_ifs with hc
   · by_contra h
-    have hb := box_of_mem_M Sy K m.2 h
+    have hb := box_of_mem_M Sy K m.property h
     rcases ha with ⟨l, hl⟩ | ⟨l, hil, hl⟩
     · have h1 := (hb l).1
       have h2 := (hc l).2
       have h3 : (1 : ℚ) ≤ a l := by exact_mod_cast hl
       simp only [Finsupp.sub_apply, toRat_apply] at h1
       linarith
-    · have hmem := m.2 (c - toRat a)
+    · have hmem := m.property (c - toRat a)
       have hl' : l ∈ (c - toRat a).support := by
         rw [Finsupp.mem_support_iff, Finsupp.sub_apply, toRat_apply]
         have h2 := (hc l).2
@@ -616,7 +616,7 @@ theorem surjective_Mmap {i j : I} (h : j ≤ i) : Function.Surjective (Mmap Sy K
   intro n
   have hlift : ∀ c, ∃ v ∈ W Sy K i c, q Sy K h v = (n : (I →₀ ℚ) →₀ V Sy K j) c := by
     intro c
-    have h1 := n.2 c
+    have h1 := n.property c
     rw [← map_W Sy K h] at h1
     exact h1
   choose pre hpre hqpre using hlift
@@ -661,7 +661,7 @@ theorem Mmap_eq_zero_iff {i j : I} (h : j ≤ i) (m : M Sy K i) :
           Finsupp.single c ((m : (I →₀ ℚ) →₀ V Sy K i) c) ∧
           t ∈ (RingHom.ker (Amap K h)) • (⊤ : Submodule (A K i) (M Sy K i)) := by
       intro c hc
-      have hb := box_of_mem_M Sy K m.2 hc
+      have hb := box_of_mem_M Sy K m.property hc
       set v := (m : (I →₀ ℚ) →₀ V Sy K i) c with hv
       have hcj := hb j
       let ε : ℚ≥0 := ⟨(1 + c j) / 2, by linarith [hcj.1]⟩
@@ -694,7 +694,7 @@ theorem Mmap_eq_zero_iff {i j : I} (h : j ≤ i) (m : M Sy K i) :
         · rw [ite_eq_right hlj] at hl
           exact Finset.mem_insert_of_mem (Finsupp.mem_support_iff.mpr hl)
       have hvU : v ∈ U Sy K i c.support := by
-        have := m.2 c
+        have := m.property c
         rwa [W_of_box Sy K hb] at this
       have hvU' : v ∈ U Sy K i c'.support :=
         U_anti Sy K hsupp (mem_U_insert Sy K h hvU (hq c))

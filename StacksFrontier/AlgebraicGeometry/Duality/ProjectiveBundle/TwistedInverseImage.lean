@@ -434,9 +434,9 @@ theorem isIso_dualizingComparison :
       ((Scheme.Modules.restrictFunctor (V : S.Opens).ι).obj (det E n) ≅
         SheafOfModules.unit (V : S.Opens).toScheme.ringCatSheaf)
   refine QcqsGeneration.isIso_of_isIso_derivedRestrict _
-    (fun i : I => polyChart E hqc i.1.2 i.2.1) (fun x => ?_) (fun i => ?_)
+    (fun i : I => polyChart E hqc i.1.property i.2.1) (fun x => ?_) (fun i => ?_)
   · obtain ⟨V, hyV, ⟨b⟩, ⟨eL⟩⟩ := exists_trivializing_affineOpen E hfree (proj E hqc x)
-    have hV : IsAffineOpen (V : S.Opens) := V.2
+    have hV : IsAffineOpen (V : S.Opens) := V.property
     have sq := isPullback_polyChart E hqc hV b
     have hx : x ∈ Set.range (pullback.fst (proj E hqc) (hV.isoSpec.inv ≫ (V : S.Opens).ι)) := by
       rw [Scheme.Pullback.range_fst]
@@ -452,7 +452,7 @@ theorem isIso_dualizingComparison :
     change (polyChart E hqc hV b) (sq.isoPullback.inv w) = _
     exact (Scheme.Hom.comp_apply _ _ w).symm.trans
       (congrArg (fun φ => φ w) sq.isoPullback_inv_fst)
-  · have := isIso_restrict_dualizingComparison E hqc D hfree i.1.2 i.2.1 i.2.2
+  · have := isIso_restrict_dualizingComparison E hqc D hfree i.1.property i.2.1 i.2.2
     exact Functor.map_isIso (ObjectProperty.ι _)
       ((OpenImmersion.restrictedDerivedRestrict _).map (dualizingComparison E hqc D hfree))
 

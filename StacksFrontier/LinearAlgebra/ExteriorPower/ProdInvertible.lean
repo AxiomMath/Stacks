@@ -111,7 +111,7 @@ bidegrees `(k + 1, 0)` and `(k, 1)` vanishes, `L` being invertible. -/
 theorem subsingleton_prodSummand [Module.Invertible R L] (k : ℕ)
     (i : {pq : ℕ × ℕ // pq.1 + pq.2 = k + 1})
     (h0 : i ≠ ⟨(k + 1, 0), rfl⟩) (h1 : i ≠ ⟨(k, 1), rfl⟩) :
-    Subsingleton (TensorProduct R (⋀[R]^i.1.1 M) (⋀[R]^i.1.2 L)) := by
+    Subsingleton (TensorProduct R (⋀[R]^i.val.1 M) (⋀[R]^i.val.2 L)) := by
   obtain ⟨⟨p, q⟩, hpq⟩ := i
   have hpq' : p + q = k + 1 := hpq
   by_cases hq0 : q = 0
@@ -130,7 +130,7 @@ theorem subsingleton_prodSummand [Module.Invertible R L] (k : ℕ)
 theorem prodSummand_ne (k : ℕ) :
     (⟨(k + 1, 0), rfl⟩ : {pq : ℕ × ℕ // pq.1 + pq.2 = k + 1}) ≠ ⟨(k, 1), rfl⟩ := by
   intro h
-  have h2 := congrArg (fun x : {pq : ℕ × ℕ // pq.1 + pq.2 = k + 1} => x.1.2) h
+  have h2 := congrArg (fun x : {pq : ℕ × ℕ // pq.1 + pq.2 = k + 1} => x.val.2) h
   exact absurd h2 Nat.zero_ne_one
 
 /-- **The exterior powers of a product with an invertible module.** For an invertible
@@ -141,7 +141,7 @@ noncomputable def prodEquivOfInvertible [Module.Invertible R L] (k : ℕ) :
   prodEquivDirectSum (R := R) (M := M) (N := L) (k + 1) ≪≫ₗ
     DirectSum.linearEquivProdOfSubsingleton (R := R)
       (fun pq : {pq : ℕ × ℕ // pq.1 + pq.2 = k + 1} =>
-        TensorProduct R (⋀[R]^pq.1.1 M) (⋀[R]^pq.1.2 L))
+        TensorProduct R (⋀[R]^pq.val.1 M) (⋀[R]^pq.val.2 L))
       ⟨(k + 1, 0), rfl⟩ ⟨(k, 1), rfl⟩ (prodSummand_ne k)
       (fun i h0 h1 => subsingleton_prodSummand (M := M) (L := L) k i h0 h1) ≪≫ₗ
     LinearEquiv.prodCongr

@@ -53,7 +53,7 @@ through which the image of `ξ` is formed. `Lf^*` is
 map `Lf^*NL_{𝒪_ℬ/𝒪_{ℬ'}} ⟶ NL_{𝒪/𝒪_{ℬ'}}`
 (`Deformation.ToposThickening.LiftingMorphismDerived.restrictExtClass`), and the image of `ξ` is
 `Deformation.ToposThickening.LiftingMorphismDerived.pullbackExtClass`. All ringed topoi are
-`RingedTopos.{u, u, u}`, as **Stacks 0GQ5** (applied to `t`, with source `(Sh(ℬ), 𝒪_ℬ)`) requires.
+`RingedSite.{u, u, u}`, as **Stacks 0GQ5** (applied to `t`, with source `(Sh(ℬ), 𝒪_ℬ)`) requires.
 
 ## References
 
@@ -66,7 +66,7 @@ map `Lf^*NL_{𝒪_ℬ/𝒪_{ℬ'}} ⟶ NL_{𝒪/𝒪_{ℬ'}}`
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPullback (pullbackCommRingSheafFunctorId)
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 open Deformation.ToposThickening.InverseImageExtension (invImage baseIso invIdeal invKernelIncl
@@ -118,7 +118,7 @@ theorem sectionwiseLift_comp (i : N ⟶ P) (a : M ⟶ P)
 
 end SectionwiseLift
 
-variable {X B : RingedTopos.{u, u, u}}
+variable {X B : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})]
   [B.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -297,7 +297,7 @@ def toCompatibleHom (P : S.CompatibleFirstOrderThickening) :
     rfl
   proj_comm := P.baseMap_reduction
   kernel_comm := fun U s => by
-    obtain ⟨x, hx, -⟩ := S.idealUniversal U s.1 s.2
+    obtain ⟨x, hx, -⟩ := S.idealUniversal U s.val s.property
     have hs : s = S.idealKernelSection U x := Subtype.ext hx.symm
     subst hs
     refine (P.baseMap_ideal U x).trans ?_
@@ -392,7 +392,7 @@ def compatibleHomOfIso {Q₁ Q₂ : S.compProblem.CompatibleFirstOrderThickening
     have hp : h.hom ≫ Q₁.reduction = _ := h.proj_comm
     exact (Category.assoc _ _ _).trans ((congrArg (h.hom ≫ ·) e.reduction_comm).trans hp)
   kernel_comm := fun U s => by
-    change e.hom.hom.hom.app U (h.hom.hom.app U s.1) = _
+    change e.hom.hom.hom.app U (h.hom.hom.app U s.val) = _
     rw [h.kernel_comm U s]
     exact e.kernel_comm U _
 
@@ -421,7 +421,7 @@ omit [X.J.HasSheafCompose (forget AddCommGrpCat)] [B.J.HasSheafCompose (forget A
   [HasWeakSheafify X.J AddCommGrpCat] [X.J.WEqualsLocallyBijective AddCommGrpCat] in
 /-- The class of a solution goes to the class of its underlying extension. -/
 theorem classesEquivCompClasses_mk (P : S.CompatibleFirstOrderThickening) :
-    (S.classesEquivCompClasses (Quotient.mk _ P)).1 =
+    (S.classesEquivCompClasses (Quotient.mk _ P)).val =
       Quotient.mk (CompatibleFirstOrderThickening.isomorphicSetoid _) (S.toCompSolution P) :=
   rfl
 
@@ -502,7 +502,7 @@ the element of `Ext¹_𝒪(NL_{𝒪/𝒪_{ℬ'}}, 𝒢)` that **Stacks 0GQ5** fo
 read as a square-zero extension of `(t ∘ f)⁻¹𝒪_{ℬ'}`-algebras. -/
 @[stacks 0GQ9]
 theorem solutionClassesEquivDerivedExtFibre_mk (P : S.CompatibleFirstOrderThickening) :
-    (S.solutionClassesEquivDerivedExtFibre (Quotient.mk _ P)).1 =
+    (S.solutionClassesEquivDerivedExtFibre (Quotient.mk _ P)).val =
       squareZeroExtensionClassesEquiv S.compBase S.G
         (Quotient.mk (CompatibleFirstOrderThickening.isomorphicSetoid _) (S.toCompSolution P)) :=
   rfl

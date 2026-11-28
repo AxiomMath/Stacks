@@ -96,7 +96,7 @@ theorem exists_covering_subspaceOfOpens {W : BigFppfOver B S hS} {I : Type*}
     rw [comp_mem_subspaceOfOpens_iff]
     intro y
     rw [Functor.map_comp, Scheme.Hom.comp_apply, Space.openSubHom_toScheme]
-    exact ((BigFppfOver.toScheme B S hS).map g y).2
+    exact ((BigFppfOver.toScheme B S hS).map g y).property
 
 /-- **The restriction of an étale 1-morphism representable by algebraic spaces to an open
 substack of its source is étale.** Both the inclusion of the open substack and the 1-morphism are

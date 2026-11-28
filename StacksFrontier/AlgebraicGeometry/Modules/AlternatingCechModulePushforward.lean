@@ -118,7 +118,8 @@ def alternatingCochainPushforward (p : ℕ)
     (s : CechCochains.alternatingSubgroup U
       (pushforwardModule g M).presheaf p) :
     CechCochains.alternatingSubgroup U' M.presheaf p :=
-  ⟨cochainPushforward g U U' hU' M p s.1, cochainPushforward_isAlternating g U U' hU' M p s.1 s.2⟩
+  ⟨cochainPushforward g U U' hU' M p s.val,
+      cochainPushforward_isAlternating g U U' hU' M p s.val s.property⟩
 
 end Stacks.Cech
 

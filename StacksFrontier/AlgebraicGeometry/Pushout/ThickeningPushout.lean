@@ -177,7 +177,7 @@ theorem isNilpotent_of_mem_ker_pullbackFst {A A' B : Type u} [CommRing A] [CommR
     [CommRing B] (q : B →+* A) (p : A' →+* A) (hp : ∀ a ∈ RingHom.ker p, IsNilpotent a)
     {x : q.pullback p} (hx : x ∈ RingHom.ker (q.pullbackFst p)) : IsNilpotent x := by
   have hx1 : (x : B × A').1 = 0 := hx
-  have hmem := x.2
+  have hmem := x.property
   simp only [RingHom.mem_eqLocus, RingHom.coe_comp, Function.comp_apply, RingHom.coe_fst,
     RingHom.coe_snd] at hmem
   have hx2 : (x : B × A').2 ∈ RingHom.ker p := by

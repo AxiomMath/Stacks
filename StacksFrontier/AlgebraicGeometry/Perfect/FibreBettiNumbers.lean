@@ -186,9 +186,9 @@ in `StacksFrontier/AlgebraicGeometry/Perfect/FibreBettiNumbersCohomologyBaseChan
 public theorem upperSemicontinuous_fibreBetti {X S : Scheme.{u}} (f : X ⟶ S) (F : X.Modules)
     (h : CohomologyAndBaseChange f F) (i : ℤ)
     (hloc : ∀ U : S.affineOpens, UpperSemicontinuous
-      (DerivedFibreBetti.derivedFiberBetti U.1.toScheme
-        ((derivedPullback U.1.ι.toLRSHom.toShHom).obj (totalDirectImage f F))
-        (DerivedFibreBetti.isPseudoCoherent_derivedPullback U.1.ι (totalDirectImage f F)
+      (DerivedFibreBetti.derivedFiberBetti U.val.toScheme
+        ((derivedPullback U.val.ι.toLRSHom.toShHom).obj (totalDirectImage f F))
+        (DerivedFibreBetti.isPseudoCoherent_derivedPullback U.val.ι (totalDirectImage f F)
           h.isPseudoCoherent) i)) :
     UpperSemicontinuous (fibreBetti f F i) := by
   rw [h.fibreBetti_eq i]
@@ -196,7 +196,7 @@ public theorem upperSemicontinuous_fibreBetti {X S : Scheme.{u}} (f : X ⟶ S) (
     (totalDirectImage f F) h.isPseudoCoherent i fun s => ?_
   obtain ⟨U, hsU⟩ := TopologicalSpace.Opens.mem_iSup.mp
     ((iSup_affineOpens_eq_top S).ge (Set.mem_univ s))
-  exact ⟨U.1.toScheme, U.1.ι, inferInstance, ⟨s, hsU⟩, rfl, hloc U⟩
+  exact ⟨U.val.toScheme, U.val.ι, inferInstance, ⟨s, hsU⟩, rfl, hloc U⟩
 
 end AlgebraicGeometry.FibreBetti
 

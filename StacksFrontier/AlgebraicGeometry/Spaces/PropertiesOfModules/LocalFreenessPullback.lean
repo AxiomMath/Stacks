@@ -50,6 +50,11 @@ modules on the chart schemes (Stacks 05VG) is involved, so no quasi-coherence is
 * [Stacks Project, Tag 05VR](https://stacks.math.columbia.edu/tag/05VR)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -65,23 +70,23 @@ If a property `P` of étale charts of `Z` passes to charts over one and holds on
 family covering the final object of the small étale site of `Z`, then every point of `|Z|` lies in
 the image of an étale chart satisfying `P`. -/
 theorem exists_chart_mem_range_of_coversTop (Z : AlgebraicSpaces B S hS)
-    (P : SmallEtale B S hS Z.1 → Prop)
-    (hPhom : ∀ {V V' : SmallEtale B S hS Z.1}, (V' ⟶ V) → P V → P V')
-    {I : Type*} (Y : I → SmallEtale B S hS Z.1)
-    (hY : (SmallEtale.topology B S hS Z.1).CoversTop Y) (hP : ∀ i, P (Y i))
-    (x : points B S hS Z.1) :
-    ∃ V : SmallEtale B S hS Z.1, P V ∧
+    (P : SmallEtale B S hS Z.obj → Prop)
+    (hPhom : ∀ {V V' : SmallEtale B S hS Z.obj}, (V' ⟶ V) → P V → P V')
+    {I : Type*} (Y : I → SmallEtale B S hS Z.obj)
+    (hY : (SmallEtale.topology B S hS Z.obj).CoversTop Y) (hP : ∀ i, P (Y i))
+    (x : points B S hS Z.obj) :
+    ∃ V : SmallEtale B S hS Z.obj, P V ∧
       x ∈ Set.range (pointsMap B S hS
-        (yoneda.obj ((SmallEtale.toOver B S hS Z.1).obj V)) V.1.hom) := by
-  obtain ⟨U, p, hp⟩ := exists_chart_point B S hS Z.1 Z.2 x
-  obtain ⟨W, g, hg, q, hq⟩ := SmallEtale.exists_mem_arrows_pointsMap_eq B S hS Z.1 (hY U) p
+        (yoneda.obj ((SmallEtale.toOver B S hS Z.obj).obj V)) V.obj.hom) := by
+  obtain ⟨U, p, hp⟩ := exists_chart_point B S hS Z.obj Z.property x
+  obtain ⟨W, g, hg, q, hq⟩ := SmallEtale.exists_mem_arrows_pointsMap_eq B S hS Z.obj (hY U) p
   obtain ⟨i, ⟨k⟩⟩ := hg
   refine ⟨W, hPhom k (hP i), q, ?_⟩
-  have hW : yoneda.map ((SmallEtale.toOver B S hS Z.1).map g) ≫ U.obj.hom = W.obj.hom :=
+  have hW : yoneda.map ((SmallEtale.toOver B S hS Z.obj).map g) ≫ U.obj.hom = W.obj.hom :=
     CostructuredArrow.w g.hom
   have h₁ := congrFun (pointsMap_comp B S hS
-    (yoneda.obj ((SmallEtale.toOver B S hS Z.1).obj W))
-    (yoneda.map ((SmallEtale.toOver B S hS Z.1).map g)) U.obj.hom) q
+    (yoneda.obj ((SmallEtale.toOver B S hS Z.obj).obj W))
+    (yoneda.map ((SmallEtale.toOver B S hS Z.obj).map g)) U.obj.hom) q
   simp only [Function.comp_apply] at h₁
   rw [hW] at h₁
   rw [h₁, hq]
@@ -92,13 +97,13 @@ theorem exists_chart_mem_range_of_coversTop (Z : AlgebraicSpaces B S hS)
 inverse image along the structure morphism of the chart space of `V` is; this is the comparison of
 Stacks 04M0, along which restriction changes no sections. -/
 theorem isFreeModule_modulePullback_chartToSpace_iff (Z : AlgebraicSpaces B S hS)
-    (N : Modules.{u, u} B S hS Z.1 Z.2) (V : SmallEtale B S hS Z.1) :
+    (N : Modules.{u, u} B S hS Z.obj Z.property) (V : SmallEtale B S hS Z.obj) :
     IsFreeModule B S hS (chartSpace B S hS Z V)
         ((modulePullback B S hS (chartToSpace B S hS Z V)).obj N) ↔
       SheafOfModules.IsFree (R := (structureRingSheaf B S hS Z).over V) (N.over V) := by
-  have h₂ : (SmallEtale.chartLocalizationEquivalence B S hS Z.1 V).inverse.IsContinuous
-      ((SmallEtale.topology B S hS Z.1).over V)
-      (SmallEtale.topology B S hS (chartSpace B S hS Z V).1) :=
+  have h₂ : (SmallEtale.chartLocalizationEquivalence B S hS Z.obj V).inverse.IsContinuous
+      ((SmallEtale.topology B S hS Z.obj).over V)
+      (SmallEtale.topology B S hS (chartSpace B S hS Z V).obj) :=
     @Functor.IsDenseSubsite.instIsContinuous _ _ _ _ _ _ _
       (isDenseSubsite_chartLocalizationEquivalence_inverse B S hS Z V)
   have e : (chartSmallEtaleRestrictionFunctor Z V).obj (N.over V) ≅
@@ -109,18 +114,18 @@ theorem isFreeModule_modulePullback_chartToSpace_iff (Z : AlgebraicSpaces B S hS
   constructor
   · rintro ⟨I, h⟩
     exact ⟨I, @Stacks.SheafOfModules.exists_isColimitCofan_of_reindex _ _ _ _
-      ((SmallEtale.topology B S hS Z.1).over V)
-      (SmallEtale.topology B S hS (chartSpace B S hS Z V).1)
-      (SmallEtale.chartLocalizationEquivalence B S hS Z.1 V)
+      ((SmallEtale.topology B S hS Z.obj).over V)
+      (SmallEtale.topology B S hS (chartSpace B S hS Z V).obj)
+      (SmallEtale.chartLocalizationEquivalence B S hS Z.obj V)
       (isContinuous_chartLocalization_chartSpace B S hS Z V) h₂
       ((structureRingSheaf B S hS Z).over V) (N.over V) _
       (Stacks.SheafOfModules.exists_isColimitCofan_of_iso e.symm h)⟩
   · rintro ⟨I, h⟩
     exact ⟨I, Stacks.SheafOfModules.exists_isColimitCofan_of_iso e
       (@Stacks.SheafOfModules.exists_isColimitCofan_reindex _ _ _ _
-        ((SmallEtale.topology B S hS Z.1).over V)
-        (SmallEtale.topology B S hS (chartSpace B S hS Z V).1)
-        (SmallEtale.chartLocalizationEquivalence B S hS Z.1 V)
+        ((SmallEtale.topology B S hS Z.obj).over V)
+        (SmallEtale.topology B S hS (chartSpace B S hS Z V).obj)
+        (SmallEtale.chartLocalizationEquivalence B S hS Z.obj V)
         (isContinuous_chartLocalization_chartSpace B S hS Z V) h₂
         ((structureRingSheaf B S hS Z).over V) (N.over V) _ h)⟩
 
@@ -131,24 +136,24 @@ the morphism of small étale ringed topoi of `f`, consequence (1) of Stacks 05VR
 @[stacks 05VR "consequences (1) and (2), property 'locally free': for a morphism f of algebraic \
 spaces, in particular an étale one, the pullback f^*𝓕 of a locally free module is locally free"]
 theorem isLocallyFreeOnSite_modulePullback {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y)
-    (N : Modules.{u, u} B S hS Y.1 Y.2) (hN : N.IsLocallyFreeOnSite) :
+    (N : Modules.{u, u} B S hS Y.obj Y.property) (hN : N.IsLocallyFreeOnSite) :
     ((modulePullback B S hS f).obj N).IsLocallyFreeOnSite := by
   obtain ⟨I, V, hV, hfree⟩ := (Stacks.SheafOfModules.isLocallyFreeOnSite_iff_exists_cover_isFree
-    (smallEtaleRingedSite B S hS Y.1 Y.2) N).1 hN
-  let P : SmallEtale B S hS Y.1 → Prop := fun V =>
+    (smallEtaleRingedSite B S hS Y.obj Y.property) N).1 hN
+  let P : SmallEtale B S hS Y.obj → Prop := fun V =>
     SheafOfModules.IsFree (R := (structureRingSheaf B S hS Y).over V) (N.over V)
-  have hPhom : ∀ {V V' : SmallEtale B S hS Y.1}, (V' ⟶ V) → P V → P V' := fun φ hV =>
+  have hPhom : ∀ {V V' : SmallEtale B S hS Y.obj}, (V' ⟶ V) → P V → P V' := fun φ hV =>
     Stacks.SheafOfModules.isFree_over_of_le N φ hV
   have hPcov := exists_chart_mem_range_of_coversTop B S hS Y P hPhom V hV hfree
   refine (Stacks.SheafOfModules.isLocallyFreeOnSite_iff_exists_cover_isFree
-    (smallEtaleRingedSite B S hS X.1 X.2) ((modulePullback B S hS f).obj N)).2
-    ⟨{W : SmallEtale B S hS X.1 // HasAffineChartDiagramWith B S hS f P W}, Subtype.val,
+    (smallEtaleRingedSite B S hS X.obj X.property) ((modulePullback B S hS f).obj N)).2
+    ⟨{W : SmallEtale B S hS X.obj // HasAffineChartDiagramWith B S hS f P W}, Subtype.val,
       fun U => mem_topology_of_hasAffineChartDiagramWith B S hS P f hPhom hPcov U _
         fun {W} _ hW => ⟨⟨W, hW⟩, ⟨𝟙 W⟩⟩, fun i => ?_⟩
-  obtain ⟨-, W, q, hq, -, hPW⟩ := i.2
+  obtain ⟨-, W, q, hq, -, hPW⟩ := i.property
   have hW := (isFreeModule_modulePullback_chartToSpace_iff B S hS Y N W).2 hPW
   have hq' := isFreeModule_modulePullback B S hS (chartSpaceMapOver B S hS q) _ hW
-  refine (isFreeModule_modulePullback_chartToSpace_iff B S hS X _ i.1).1 ?_
+  refine (isFreeModule_modulePullback_chartToSpace_iff B S hS X _ i.val).1 ?_
   exact SheafOfModules.IsFree.of_iso
     ((modulePullbackCommSquareIso B S hS
       (chartSpaceMapOver_comp_chartToSpace B S hS f q hq)).app N) hq'
@@ -158,13 +163,13 @@ The restriction of an `𝒪_Z`-module to the slice of the small étale site at a
 generated by global sections exactly when its inverse image along the structure morphism of the
 chart space of `V` is; this is the comparison of Stacks 04M0. -/
 theorem nonempty_generatingSections_modulePullback_chartToSpace_iff (Z : AlgebraicSpaces B S hS)
-    (N : Modules.{u, u} B S hS Z.1 Z.2) (V : SmallEtale B S hS Z.1) :
+    (N : Modules.{u, u} B S hS Z.obj Z.property) (V : SmallEtale B S hS Z.obj) :
     Nonempty ((modulePullback B S hS (chartToSpace B S hS Z V)).obj N).GeneratingSections ↔
       Nonempty (SheafOfModules.GeneratingSections
         (R := (structureRingSheaf B S hS Z).over V) (N.over V)) := by
-  have h₂ : (SmallEtale.chartLocalizationEquivalence B S hS Z.1 V).inverse.IsContinuous
-      ((SmallEtale.topology B S hS Z.1).over V)
-      (SmallEtale.topology B S hS (chartSpace B S hS Z V).1) :=
+  have h₂ : (SmallEtale.chartLocalizationEquivalence B S hS Z.obj V).inverse.IsContinuous
+      ((SmallEtale.topology B S hS Z.obj).over V)
+      (SmallEtale.topology B S hS (chartSpace B S hS Z V).obj) :=
     @Functor.IsDenseSubsite.instIsContinuous _ _ _ _ _ _ _
       (isDenseSubsite_chartLocalizationEquivalence_inverse B S hS Z V)
   have e : (chartSmallEtaleRestrictionFunctor Z V).obj (N.over V) ≅
@@ -175,17 +180,17 @@ theorem nonempty_generatingSections_modulePullback_chartToSpace_iff (Z : Algebra
   constructor
   · rintro ⟨σ⟩
     exact ⟨@Stacks.SheafOfModules.generatingSectionsOfReindex _ _ _ _
-      ((SmallEtale.topology B S hS Z.1).over V)
-      (SmallEtale.topology B S hS (chartSpace B S hS Z V).1)
-      (SmallEtale.chartLocalizationEquivalence B S hS Z.1 V)
+      ((SmallEtale.topology B S hS Z.obj).over V)
+      (SmallEtale.topology B S hS (chartSpace B S hS Z V).obj)
+      (SmallEtale.chartLocalizationEquivalence B S hS Z.obj V)
       (isContinuous_chartLocalization_chartSpace B S hS Z V) h₂
       ((structureRingSheaf B S hS Z).over V) _ _ _ _ (N.over V)
       (SheafOfModules.GeneratingSections.equivOfIso e.symm σ)⟩
   · rintro ⟨σ⟩
     let E := @Stacks.SheafOfModules.reindexEquivalence _ _ _ _
-      ((SmallEtale.topology B S hS Z.1).over V)
-      (SmallEtale.topology B S hS (chartSpace B S hS Z V).1)
-      (SmallEtale.chartLocalizationEquivalence B S hS Z.1 V)
+      ((SmallEtale.topology B S hS Z.obj).over V)
+      (SmallEtale.topology B S hS (chartSpace B S hS Z V).obj)
+      (SmallEtale.chartLocalizationEquivalence B S hS Z.obj V)
       (isContinuous_chartLocalization_chartSpace B S hS Z V) h₂
       ((structureRingSheaf B S hS Z).over V)
     have : PreservesColimitsOfSize.{u, u} (chartSmallEtaleRestrictionFunctor Z V) :=
@@ -205,29 +210,31 @@ locally generated by sections.  This is that clause of Stacks 03DO along the mor
 f of algebraic spaces, in particular an étale one, the pullback f^*𝓕 of a module locally generated \
 by sections is locally generated by sections"]
 theorem isLocallyGeneratedBySectionsOnSite_modulePullback {X Y : AlgebraicSpaces B S hS}
-    (f : X ⟶ Y) (N : Modules.{u, u} B S hS Y.1 Y.2) (hN : N.IsLocallyGeneratedBySectionsOnSite) :
+    (f : X ⟶
+        Y) (N : Modules.{u, u} B S hS Y.obj
+        Y.property) (hN : N.IsLocallyGeneratedBySectionsOnSite) :
     ((modulePullback B S hS f).obj N).IsLocallyGeneratedBySectionsOnSite := by
   obtain ⟨I, V, hV, hgen⟩ :=
     (Stacks.SheafOfModules.isLocallyGeneratedBySectionsOnSite_iff_exists_cover_generatingSections
-      (smallEtaleRingedSite B S hS Y.1 Y.2) N).1 hN
-  let P : SmallEtale B S hS Y.1 → Prop := fun V =>
+      (smallEtaleRingedSite B S hS Y.obj Y.property) N).1 hN
+  let P : SmallEtale B S hS Y.obj → Prop := fun V =>
     Nonempty (SheafOfModules.GeneratingSections (R := (structureRingSheaf B S hS Y).over V)
       (N.over V))
-  have hPhom : ∀ {V V' : SmallEtale B S hS Y.1}, (V' ⟶ V) → P V → P V' := fun φ ⟨σ⟩ =>
+  have hPhom : ∀ {V V' : SmallEtale B S hS Y.obj}, (V' ⟶ V) → P V → P V' := fun φ ⟨σ⟩ =>
     ⟨Stacks.SheafOfModules.generatingSectionsOverMap N φ σ⟩
   have hPcov := exists_chart_mem_range_of_coversTop B S hS Y P hPhom V hV hgen
   refine
     (Stacks.SheafOfModules.isLocallyGeneratedBySectionsOnSite_iff_exists_cover_generatingSections
-      (smallEtaleRingedSite B S hS X.1 X.2) ((modulePullback B S hS f).obj N)).2
-      ⟨{W : SmallEtale B S hS X.1 // HasAffineChartDiagramWith B S hS f P W}, Subtype.val,
+      (smallEtaleRingedSite B S hS X.obj X.property) ((modulePullback B S hS f).obj N)).2
+      ⟨{W : SmallEtale B S hS X.obj // HasAffineChartDiagramWith B S hS f P W}, Subtype.val,
         fun U => mem_topology_of_hasAffineChartDiagramWith B S hS P f hPhom hPcov U _
           fun {W} _ hW => ⟨⟨W, hW⟩, ⟨𝟙 W⟩⟩, fun i => ?_⟩
-  obtain ⟨-, W, q, hq, -, hPW⟩ := i.2
+  obtain ⟨-, W, q, hq, -, hPW⟩ := i.property
   have hσ : ((modulePullback B S hS (chartToSpace B S hS Y W)).obj N).IsGeneratedByGlobalSections :=
     (nonempty_generatingSections_modulePullback_chartToSpace_iff B S hS Y N W).2 hPW
   have hσ' := C1764Prereq.isGeneratedByGlobalSections_modulePullback
     (chartSpaceMapOver B S hS q) hσ
-  refine (nonempty_generatingSections_modulePullback_chartToSpace_iff B S hS X _ i.1).1 ?_
+  refine (nonempty_generatingSections_modulePullback_chartToSpace_iff B S hS X _ i.val).1 ?_
   obtain ⟨τ⟩ := hσ'
   exact ⟨SheafOfModules.GeneratingSections.equivOfIso
     ((modulePullbackCommSquareIso B S hS

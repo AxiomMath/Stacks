@@ -222,7 +222,7 @@ theorem isIso_reductionMap_of_smul_id_eq_zero
     ShortComplex.mk (ModuleCat.ofHom I.subtype)
       (show ModuleCat.of Λ Λ ⟶ (ModuleCat.restrictScalars (Ideal.Quotient.mk I)).obj
         (ModuleCat.of (Λ ⧸ I) (Λ ⧸ I)) from ModuleCat.ofHom (Ideal.Quotient.mkₐ Λ I).toLinearMap)
-      (by ext x; exact Ideal.Quotient.eq_zero_iff_mem.2 x.2)
+      (by ext x; exact Ideal.Quotient.eq_zero_iff_mem.2 x.property)
   have hS : S.Exact := by
     rw [ShortComplex.moduleCat_exact_iff]
     intro x hx
@@ -1025,7 +1025,7 @@ theorem exists_iso_completedConstantSheaf_of_reduction_iso {U : Scheme.{u}}
   let c := constantSheaf (Scheme.ProEt.topology U) (ModuleCat.{max (u + 1) w} Λ)
   let Q := quotientConstantSheaf U Λ I
   let T := Scheme.ProEt.mk (𝟙 U)
-  have hT : Module.IsTorsionBySet Λ Mbar I := fun x a => hMbar a a.2 x
+  have hT : Module.IsTorsionBySet Λ Mbar I := fun x a => hMbar a a.property x
   let : Module (Λ ⧸ I) Mbar := hT.module
   have : IsScalarTower Λ (Λ ⧸ I) Mbar := hT.isScalarTower
   have hflat : Module.Flat (Λ ⧸ I) Mbar :=

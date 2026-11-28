@@ -32,7 +32,7 @@ theorem: a local isomorphism `A → B` is a finitely presentable object of the c
 `A`-algebras.
 
 That hypothesis is proved in two steps. First, `A → B` is of finite presentation, which is
-`RingHom.IsLocalIso.finitePresentation`. Second, finite presentation of an algebra is finite
+`Algebra.IsLocalIso.finitePresentation`. Second, finite presentation of an algebra is finite
 presentability of the corresponding object of the category of algebras over the source
 (`CommRingCat.isFinitelyPresentable_under`, Lemma 00QO).
 
@@ -67,9 +67,9 @@ theorem localIso_isFinitelyPresentable (A : Type u) [CommRing A] :
     CommAlgCat.localIso.{u, max u v} A ≤
       ObjectProperty.isFinitelyPresentable.{max u v} (CommAlgCat.{max u v} A) := by
   intro X hX
+  have : Algebra.IsLocalIso A (X : Type max u v) := hX
   have hA : (algebraMap A (X : Type max u v)).FinitePresentation :=
-    RingHom.IsLocalIso.finitePresentation (RingHom.isLocalIso_algebraMap.mpr
-      (hX : Algebra.IsLocalIso A (X : Type max u v)))
+    RingHom.finitePresentation_algebraMap.mpr Algebra.IsLocalIso.finitePresentation
   let E := StacksDraft.commAlgChangeScalarsEquivalence.{u, max u v, max u v}
     (ULift.ringEquiv : ULift.{v} A ≃+* A).symm
   let E' := E.trans (commAlgCatEquivUnder (CommRingCat.of (ULift.{v} A)))

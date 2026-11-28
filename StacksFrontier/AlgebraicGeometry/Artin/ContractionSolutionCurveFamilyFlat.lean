@@ -124,7 +124,7 @@ theorem flat_stalkMap_of_not_mem_T
     rintro _ ⟨z, rfl⟩
     obtain ⟨y, rfl⟩ := (Space.schemePointsHomeomorph B S hS V').symm.surjective z
     rw [Space.pointsMap_comp, Function.comp_apply, Space.schemePointsHomeomorph_symm_naturality]
-    exact y.2
+    exact y.property
   obtain ⟨g, hg⟩ := (Space.factorsThrough_openSubspace_iff_points B S hS s.isAlgebraicSpace_X
     (isAlgebraicSpace_yoneda B S hS V') s.U s.isOpenSubspace_U (yoneda.map i ≫ a)).2 hrange
   let k' : yoneda.obj V' ⟶ yoneda.obj Zo := g ≫ s.isoU.inv ≫ c.U'.ι ≫ eZ.hom

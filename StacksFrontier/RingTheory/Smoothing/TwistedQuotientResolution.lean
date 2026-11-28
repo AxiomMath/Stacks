@@ -185,7 +185,7 @@ theorem isUnit_toLocQuot (q J : Ideal Λ) [q.IsPrime]
     IsUnit (toLocQuot q J (y : Λ)) := by
   have hy : Ideal.Quotient.mk J (y : Λ) ∈ (Ideal.map (Ideal.Quotient.mk J) q).primeCompl := by
     intro hmem
-    refine y.2 ?_
+    refine y.property ?_
     have hc : (y : Λ) ∈
       Ideal.comap (Ideal.Quotient.mk J) (Ideal.map (Ideal.Quotient.mk J) q) := hmem
     rwa [comap_map_quotient q J hJq] at hc

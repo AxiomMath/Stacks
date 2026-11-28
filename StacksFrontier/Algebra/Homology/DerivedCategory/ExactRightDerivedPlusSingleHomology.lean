@@ -143,7 +143,6 @@ theorem singleFunctorCompHomologyFunctorIso_inv_app (C : Type*) [Category* C] [A
           ((CochainComplex.singleFunctor C 0).obj X) := by
   simp [DerivedCategory.singleFunctorCompHomologyFunctorIso,
     DerivedCategory.singleFunctorsPostcompQIso, HomologicalComplex.homologyFunctorSingleIso]
-  rfl
 
 /-- The rearrangement behind `singleFunctorCompHomologyFunctorIso_inv_comp_derivedHomologyIso`,
 stated on variables. -/

@@ -292,7 +292,7 @@ theorem isLocallyInjective_completionMap_toQuotientSheaf
     obtain ⟨⟨a⟩, ha⟩ := x₁
     obtain ⟨⟨b⟩, hb⟩ := x₂
     have hab : (Space.toQuotientSheaf j).app V a = (Space.toQuotientSheaf j).app V b :=
-      congrArg (fun z => z.1.down) hx
+      congrArg (fun z => z.val.down) hx
     obtain ⟨E, hE, hrel⟩ :=
       (Space.toQuotientSheaf_eq_iff_locally_related j hj V.unop a b).1 hab
     have h1 : Space.HasImageIn B S hS X T V.unop (U.hom.app V a) := by

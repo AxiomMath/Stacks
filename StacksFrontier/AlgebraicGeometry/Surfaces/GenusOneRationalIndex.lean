@@ -171,7 +171,7 @@ theorem longIntersection_le_four (f : LongFamily) (n : ℕ) (i j : Fin n) :
   unfold longIntersection
   split_ifs with h
   · cases f <;> simp only [longWeight] <;> (try split_ifs) <;> norm_num
-  · cases f <;> simp only [longEdge] <;> (try split_ifs) <;> norm_num
+  · cases f <;> simp only [longEdge] <;> split_ifs <;> norm_num
 
 /-- Pairs `i < j` all of whose positive entries join consecutive indices number at most
 `n - 1`. -/

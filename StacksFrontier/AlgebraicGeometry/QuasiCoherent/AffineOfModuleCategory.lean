@@ -91,10 +91,9 @@ attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
   AlgebraicGeometry.Scheme.residueField
   Stacks.SheafOfModules.TensorSheafification.structureSheaf
   Stacks.SheafOfModules.TensorSheafification.sheafify
-  PresheafOfModules.sheafificationAdjunction CategoryTheory.Abelian.extFunctorObj
+  PresheafOfModules.sheafificationAdjunction
   AlgebraicGeometry.Scheme.Modules.overEquiv AlgebraicGeometry.Scheme.Modules.fromTildeΓ
-  AlgebraicGeometry.Scheme.Modules.restrictFunctor CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf
+  AlgebraicGeometry.Scheme.Modules.restrictFunctor
 
 attribute [local implicit_reducible] SheafOfModules.GeneratingSections.ofEpi in
 /-- **A finitely presented module whose stalks at the closed points are free of rank `r` is
@@ -112,7 +111,7 @@ theorem isFiniteLocallyFreeOfRank_of_closedPoint_stalks
   classical
   let I := {x : X // IsClosed ({x} : Set X)}
   choose U hx he using fun x : I =>
-    Stacks.SheafOfModules.exists_iso_free_over_of_stalk_iso_free M hM x.1 r (h x.1 x.2)
+    Stacks.SheafOfModules.exists_iso_free_over_of_stalk_iso_free M hM x.val r (h x.val x.property)
   let e (i : I) := (he i).some
   have hU : (Opens.grothendieckTopology X).CoversTop U := by
     rw [Opens.coversTop_iff, IsOpenCover, eq_top_iff]
@@ -142,7 +141,6 @@ theorem isFiniteLocallyFreeOfRank_of_closedPoint_stalks
 private alias isFiniteLocallyFreeOfRank_of_closed_stalks :=
     isFiniteLocallyFreeOfRank_of_closedPoint_stalks
 
-attribute [local implicit_reducible] TopCat.Sheaf
 
 private theorem endomorphism_map_surjective_of_projective_of_epi_unit
     {C D : Type*} [Category* C] [Category* D]
@@ -603,7 +601,7 @@ private lemma isQuasicoherent_of_affine_restrict (X : Scheme.{u}) (M : X.Modules
     (h : ∀ U : X.Opens, IsAffineOpen U → (M.restrict U.ι).IsQuasicoherent) :
     M.IsQuasicoherent :=
   Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_of_restrict_affineOpens M
-    fun V ↦ h V V.2
+    fun V ↦ h V V.property
 
 private alias preservesFiniteLimits_restrictFunctor :=
     Stacks.AffineTilde.preservesFiniteLimits_restrictFunctor

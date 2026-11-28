@@ -91,9 +91,9 @@ public theorem awayToSection_degreeZeroRingMap (f g : S)
   apply Subtype.ext
   funext p
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom]
-  change HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr p.2)
+  change HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr p.property)
       (degreeZeroRingMap 𝒜 f g hf hg hfg z) =
-    HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr (hfg p.2)) z
+    HomogeneousLocalization.mapId 𝒜 (Submonoid.powers_le.mpr (hfg p.property)) z
   apply HomogeneousLocalization.val_injective
   rw [val_mapId, val_mapId, val_degreeZeroRingMap, map_localizedRingMap]
 

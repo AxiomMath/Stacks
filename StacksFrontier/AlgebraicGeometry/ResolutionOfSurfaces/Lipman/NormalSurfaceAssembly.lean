@@ -148,7 +148,7 @@ theorem isModification_of_normalizedBlowUpSeq (A : Type u) [CommRing A] [IsLocal
     [IsNormalDomain A] (hN : IsNagataRing A) (hdim : ringKrullDim A = 2) {Y : Scheme.{u}}
     {f : Y ⟶ Spec (.of A)} (hseq : NormalizedBlowUpSeq (Spec (.of A)) Y f) :
     IsModification f ∧ IsNormal Y ∧ IsNoetherian Y ∧ topologicalKrullDim Y = 2 := by
-  have : IsNoetherianRing A := hN.1
+  have : IsNoetherianRing A := hN.isNoetherianRing
   have : IsNormal (Spec (.of A)) :=
     isNormal_spec_of_isNormalRing (IsNormalRing.of_isIntegrallyClosed A)
   have : IsLocallyNoetherian (Spec (.of A)) := isLocallyNoetherian_Spec.mpr inferInstance

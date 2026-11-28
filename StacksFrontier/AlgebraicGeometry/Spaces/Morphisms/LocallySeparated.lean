@@ -3,6 +3,7 @@ module
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.Morphisms
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Permanence of local separatedness

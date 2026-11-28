@@ -394,6 +394,7 @@ theorem sheaf_comp_app_apply_congr {A B C D : TopCat.Sheaf AddCommGrpCat.{max uX
   (app_comp_apply f.hom g.hom V x).symm.trans
     ((sheaf_hom_app_apply_congr X h V x).trans (app_comp_apply f'.hom g'.hom V x))
 
+omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat.{max uX v}] in
 /-- Sections of a vanishing composite of morphisms of abelian sheaves. -/
 theorem sheaf_comp_app_apply_eq_zero {A B C : TopCat.Sheaf AddCommGrpCat.{max uX v} X}
     (f : A ⟶ B) (g : B ⟶ C) (hfg : f ≫ g = 0) (V : Opens X)
@@ -455,7 +456,7 @@ theorem d_app_eq_zero_of_restr (U : Opens X) (hUi : U = ⨆ i, Ui i)
 theorem cechD_push_ι (J : InjectiveResolution H) (z : CechCochains.cocycles1 Ui H.presheaf) :
     CechCochains.cechD Ui (J.cocomplex.X 0).presheaf 1 (push Ui (J.ι.f 0).hom 1 z.val) = 0 :=
   cechD_push Ui (J.ι.f 0).hom 1 z.val
-    ((CechCochains.mem_cocycles1_iff Ui H.presheaf z.val).mp z.2)
+    ((CechCochains.mem_cocycles1_iff Ui H.presheaf z.val).mp z.property)
 
 /-- **Existence of an injective-resolution representative.**  In every injective resolution,
 every Čech one-cocycle is the coboundary of a zero-cochain of the degree-zero term, and the

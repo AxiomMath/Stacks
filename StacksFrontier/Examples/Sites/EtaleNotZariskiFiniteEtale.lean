@@ -96,9 +96,9 @@ theorem residueFieldMap_bijective_of_isAlgClosed {T S : Scheme.{u}} (φ : T ⟶ 
 /-- In a Noetherian local ring, `𝔪 ≤ 𝔪 ^ 2` forces `𝔪 = 0` (Nakayama). -/
 theorem maximalIdeal_eq_bot_of_le_sq (R : Type*) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
     (h : maximalIdeal R ≤ maximalIdeal R ^ 2) : maximalIdeal R = ⊥ :=
-  Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal R) (maximalIdeal R)
+  Submodule.eq_bot_of_le_smul_of_le_jacobson (maximalIdeal R) (maximalIdeal R)
     (IsNoetherian.noetherian _) (by rwa [sq, ← Ideal.smul_eq_mul] at h)
-    (jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge
+    (ringJacobson_eq_maximalIdeal R).ge
 
 /-- **A morphism étale over the base cannot pass through a ramified point.** Let `g : Y ⟶ X` and
 `h : T ⟶ Y` be morphisms with `h ≫ g` étale and `T` locally Noetherian. If at the point `h t` the
@@ -487,11 +487,11 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
   have hjmem : ∀ c : (φ ⁻¹ᵁ V).toScheme,
       pullback.fst g (q ≫ p) (((φ ⁻¹ᵁ V).ι ≫ PO.ι) c) ∈ U := by
     intro c
-    have hc : φ ((φ ⁻¹ᵁ V).ι c) ∈ V := c.2
+    have hc : φ ((φ ⁻¹ᵁ V).ι c) ∈ V := c.property
     change pullback.fst g (q ≫ p) (PO.ι ((φ ⁻¹ᵁ V).ι c)) ∈ (U : Set Y)
     rw [hU]
     intro hcy
-    exact hc ⟨_, ⟨((φ ⁻¹ᵁ V).ι c).2, hcy⟩, rfl⟩
+    exact hc ⟨_, ⟨((φ ⁻¹ᵁ V).ι c).property, hcy⟩, rfl⟩
   have : Etale (((φ ⁻¹ᵁ V).ι ≫ PO.ι) ≫ pullback.snd g (q ≫ p)) :=
     etale_comp_snd_of_mem g U (q ≫ p) _ hjmem
   have : Etale ((φ ∣_ V) ≫ V.ι) := by
@@ -505,20 +505,20 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
     exact hw'V
   let xV : (φ ⁻¹ᵁ V).toScheme := ⟨⟨v', hv'P⟩, hv'V⟩
   have hφVx : V.ι ((φ ∣_ V) xV) = w' := by
-    change ((φ ∣_ V) xV).1 = w'
+    change ((φ ∣_ V) xV).val = w'
     rw [morphismRestrict_base_coe]
     exact hv'
   have hfiber : (φ ∣_ V) ⁻¹' {(φ ∣_ V) xV} = {xV} := by
     ext c
     simp only [Set.mem_preimage, Set.mem_singleton_iff]
     refine ⟨fun hc => ?_, fun hc => hc ▸ rfl⟩
-    have h1 : pullback.snd g (q ≫ p) c.1.1 = w' := by
+    have h1 : pullback.snd g (q ≫ p) c.val.val = w' := by
       have := congrArg V.ι hc
       rw [hφVx] at this
-      change ((φ ∣_ V) c).1 = w' at this
+      change ((φ ∣_ V) c).val = w' at this
       rw [morphismRestrict_base_coe] at this
       exact this
-    have h2 := huniq _ c.1.2 h1
+    have h2 := huniq _ c.val.property h1
     exact Subtype.ext (Subtype.ext h2)
   -- the residue field extension at that point is trivial
   have hxV : (V.ι ≫ q ≫ p) ((φ ∣_ V) xV) = x := by
@@ -554,7 +554,7 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
     rw [Scheme.Hom.isIso_iff_finrank_eq]
     funext c
     rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ (isPullback_morphismRestrict φ C).flip]
-    exact hC1 _ c.2
+    exact hC1 _ c.property
   -- the induced map from the component to `Y ×_X W`
   have hpb := isPullback_map_snd g p q
   set Φ := pullback.map g (q ≫ p) g p (𝟙 Y) q (𝟙 X) (by simp) (by simp)
@@ -583,7 +583,7 @@ theorem false_of_isClopen_piece (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [Eta
     ext z
     constructor
     · rintro ⟨c, rfl⟩
-      refine ⟨PO.ι ((φ ⁻¹ᵁ C).ι (inv (φ ∣_ C) c)), (((φ ⁻¹ᵁ C).ι (inv (φ ∣_ C) c))).2, ?_⟩
+      refine ⟨PO.ι ((φ ⁻¹ᵁ C).ι (inv (φ ∣_ C) c)), (((φ ⁻¹ᵁ C).ι (inv (φ ∣_ C) c))).property, ?_⟩
       simp only [hσdef, Scheme.Hom.comp_apply]
     · rintro ⟨c, hcP, rfl⟩
       let c' : (φ ⁻¹ᵁ C).toScheme := ⟨⟨c, hcP⟩, hPE hcP⟩
@@ -790,7 +790,7 @@ theorem false_of_lift (hU : (U : Set Y) = {y}ᶜ) (hgy : g y = x) [FormallyUnram
   have hclosed : IsClosed (Set.range σ) := σ.isClosedEmbedding.isClosed_range
   have hmem : ∀ c, pullback.fst g p (σ c) ∈ U := fun c => by
     rw [← Scheme.Hom.comp_apply, hσf, Scheme.Hom.comp_apply]
-    exact (s c).2
+    exact (s c).property
   have hopen := isOpen_range_of_mem g U p (𝟙 W) σ hσ hmem
   have hσw : pullback.snd g p (σ w) = w := by
     rw [← Scheme.Hom.comp_apply, hσ]

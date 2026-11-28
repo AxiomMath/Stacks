@@ -150,7 +150,7 @@ ideal of `A`. -/
 theorem isLocalHom_algebraMap_localizationAtPrime {A : Type*} [CommRing A] [IsLocalRing A]
     {B : Type*} [CommRing B] [Algebra A B] [Algebra.IsIntegral A B] (q : Ideal B) [q.IsMaximal] :
     IsLocalHom (algebraMap A (Localization.AtPrime q)) := by
-  apply ((local_hom_TFAE (algebraMap A (Localization.AtPrime q))).out 5 1).mp
+  apply ((local_hom_tfae (algebraMap A (Localization.AtPrime q))).out 5 1).mp
   rw [IsScalarTower.algebraMap_eq A B (Localization.AtPrime q), ← Ideal.comap_comap]
   change ((maximalIdeal (Localization.AtPrime q)).under B).comap (algebraMap A B) = _
   rw [IsLocalization.AtPrime.under_maximalIdeal _ q]

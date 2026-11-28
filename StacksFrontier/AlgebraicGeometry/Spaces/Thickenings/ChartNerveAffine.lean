@@ -203,7 +203,7 @@ theorem isAffineSpace_of_chart_tensor {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u
   have := hsu
   have hAcontains : B.Contains (Spec (CommRingCat.of A₁)) :=
     Scheme.size_lt_of_flat_of_surjective_of_isStrongPrelimit B.cutoff_isStrongPrelimit π.left
-      U.left.2
+      U.left.property
   obtain ⟨m, e', -, -⟩ := exists_iso_yoneda_of_isPullback B S hS hF f t s hR hsurj hetale
     (U' := Over.mk (⟨g⟩ : B.obj hAcontains ⟶ B.obj hS)) π hfl hlfp hsu hpb
   exact ⟨_, inferInstanceAs (IsAffine (Spec (CommRingCat.of A₁))), ⟨e'⟩⟩

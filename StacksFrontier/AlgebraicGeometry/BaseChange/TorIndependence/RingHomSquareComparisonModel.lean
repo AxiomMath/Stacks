@@ -286,7 +286,7 @@ abbrev ringHomSquareComparisonLS :
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u, u, u}
       g).isLeftDerived
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u, u, u}
-      h).isLeftDerived).2.1
+      h).isLeftDerived).2.val
 
 /-- The counit compatibility of Stacks 065Z at the locally small model. -/
 theorem ringHomSquareComparisonLS_app_comp_counit (P : CochainComplex (ModuleCat.{u} A) ℤ) :
@@ -334,8 +334,8 @@ theorem totalDerivedExtensionScalarsModelIso_hom_app_comparison'
 theorem ringHomSquareComparisonData_fst :
     (ringHomSquareComparisonData f g h i sq).1 = (ringHomSquareComparisonLSData f g h i sq).1 :=
   NatTrans.ext (funext fun M => ModuleCat.ExtendScalars.hom_ext fun m =>
-    ((ringHomSquareComparisonData f g h i sq).2.2.1 M 1 m).trans
-      ((ringHomSquareComparisonLSData f g h i sq).2.2.1 M 1 m).symm)
+    ((ringHomSquareComparisonData f g h i sq).2.property.1 M 1 m).trans
+      ((ringHomSquareComparisonLSData f g h i sq).2.property.1 M 1 m).symm)
 
 /-- **Stacks 065Z at the two models.** -/
 theorem ringHomSquareComparison_model

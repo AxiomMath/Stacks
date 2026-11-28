@@ -113,8 +113,8 @@ theorem appLE_map_chartFraction {s : A} {i : ℕ} (hs : s ∈ 𝒜 i) (n : ℕ) 
     (hle : Proj.basicOpen ℬ (f s) ≤ Proj.map f hf ⁻¹ᵁ Proj.basicOpen 𝒜 s) :
     ((Proj.map f hf).appLE (Proj.basicOpen 𝒜 s) (Proj.basicOpen ℬ (f s)) hle).hom
         (chartFraction 𝒜 hs n b) =
-      chartFraction ℬ (f.map_mem hs) n ⟨f b, f.map_mem b.2⟩ := by
-  have h := congrArg (fun φ => φ.hom (Away.mk 𝒜 hs n (b : A) b.2))
+      chartFraction ℬ (f.map_mem hs) n ⟨f b, f.map_mem b.property⟩ := by
+  have h := congrArg (fun φ => φ.hom (Away.mk 𝒜 hs n (b : A) b.property))
     (Proj.awayToSection_comp_appLE f hf hs)
   simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom,
     Away.map_mk] at h

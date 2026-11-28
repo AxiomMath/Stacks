@@ -117,8 +117,6 @@ attribute [local instance] MorphismProperty.IsStableUnderBaseChange.respectsIso
   MorphismProperty.relative_isMultiplicative
   CategoryTheory.Functor.map_isIso
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site times out by default
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_Effectivity (B : BigFppfSite.{u}) (S : Scheme.{u})

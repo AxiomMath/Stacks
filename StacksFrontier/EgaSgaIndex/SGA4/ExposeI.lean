@@ -17,6 +17,9 @@ import Mathlib.CategoryTheory.CofilteredSystem
 import Mathlib.CategoryTheory.EquivalenceRelation
 import Mathlib.CategoryTheory.FiberedCategory.Fibered
 import Mathlib.CategoryTheory.Filtered.OfColimitCommutesFiniteLimit
+import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtCoyoneda
+import Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda
+import Mathlib.CategoryTheory.Functor.KanExtension.DenseIff
 import Mathlib.CategoryTheory.Functor.ReflectsIso.Limits
 import Mathlib.CategoryTheory.Functor.TypeValuedFlat
 import Mathlib.CategoryTheory.Generator.Abelian
@@ -47,6 +50,7 @@ import Mathlib.Order.Ideal
 import Mathlib.Order.KonigLemma
 import Mathlib.RingTheory.Artinian.Defs
 import Mathlib.SetTheory.ZFC.Class
+import Mathlib.SetTheory.ZFC.Ordinal
 import Mathlib.Topology.Sheaves.Limits
 import Std.Data.Iterators.Lemmas.Equivalence.HetT
 import StacksCore.Tactic.EgaSgaAttribute
@@ -212,8 +216,8 @@ add_to_sga "4 I 2.4.1" CategoryTheory.Limits.PreservesFiniteColimits
 add_to_sga "4 I 2.4.1" CategoryTheory.Limits.PreservesFiniteLimits
 add_to_sga "4 I 2.4.1" CategoryTheory.RightExactFunctor
 add_to_sga "4 I 2.4.1" CategoryTheory.exactFunctor
-add_to_sga "4 I 2.4.1" CategoryTheory.leftExactFunctor
-add_to_sga "4 I 2.4.1" CategoryTheory.rightExactFunctor
+add_to_sga "4 I 2.4.1" CategoryTheory.ObjectProperty.preservesFiniteLimits
+add_to_sga "4 I 2.4.1" CategoryTheory.ObjectProperty.preservesFiniteColimits
 add_to_sga "4 I 2.4.2" CategoryTheory.Limits.HasTerminal
 add_to_sga "4 I 2.4.2" CategoryTheory.Limits.IsTerminal
 add_to_sga "4 I 2.4.2" "more general" CategoryTheory.Limits.isLimitEquivIsTerminalOfIsEmpty
@@ -345,12 +349,13 @@ add_to_sga "4 I 3.3" CategoryTheory.MorphismProperty.HasFactorization
 add_to_sga "4 I 3.3" CategoryTheory.coyonedaFunctor_preservesLimits
 add_to_sga "4 I 3.3" CategoryTheory.yonedaFunctor_preservesLimits
 add_to_sga "4 I 3.3" "more general" instPreservesLimitsOfShapeSheafTypeYoneda
-add_to_sga "4 I 3.4" CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaFlip
-add_to_sga "4 I 3.4" CategoryTheory.Functor.Elements.isColimitCoconeπOpCompShrinkYonedaFlip
-add_to_sga "4 I 3.4" CategoryTheory.Presheaf.coconeOfRepresentable
-add_to_sga "4 I 3.4" CategoryTheory.Presheaf.colimitOfRepresentable
-add_to_sga "4 I 3.4" CategoryTheory.Presheaf.isColimitTautologicalCocone
-add_to_sga "4 I 3.4" CategoryTheory.Presheaf.isColimitTautologicalCocone'
+add_to_sga "4 I 3.4" CategoryTheory.Functor.Elements.isColimitShrinkCoyonedaCocone
+add_to_sga "4 I 3.4" CategoryTheory.Functor.Elements.isColimitShrinkYonedaCocone
+add_to_sga "4 I 3.4" CategoryTheory.Functor.Elements.isColimitUliftYonedaCocone
+add_to_sga "4 I 3.4" CategoryTheory.Functor.Elements.shrinkCoyonedaCocone
+add_to_sga "4 I 3.4" CategoryTheory.Functor.Elements.uliftYonedaCocone
+add_to_sga "4 I 3.4" CategoryTheory.denseAtUliftYoneda
+add_to_sga "4 I 3.4" CategoryTheory.denseAtYoneda
 add_to_sga "4 I 3.4.0" "more general" CategoryTheory.CostructuredArrow
 add_to_sga "4 I 4.1" CategoryTheory.Sieve.mk
 add_to_sga "4 I 4.2" CategoryTheory.Sieve.functorInclusion
@@ -410,16 +415,14 @@ add_to_sga "4 I 5.4" "more general"
 add_to_sga "4 I 5.4" "more general"
   CategoryTheory.Functor.instPreservesLimitsOfShapeOfIsRightAdjoint
 add_to_sga "4 I 5.4" "more general" CategoryTheory.Functor.instPreservesLimitsOfSizeOfIsRightAdjoint
-add_to_sga "4 I 5.4" "Clause 3"
-  CategoryTheory.Presheaf.instIsIsoFunctorLeftKanExtensionUnitOppositeTypeUliftYoneda
+add_to_sga "4 I 5.4" "Clause 3" CategoryTheory.Presheaf.isIso_of_isLeftKanExtension
 add_to_sga "4 I 5.4" "Clause 3"
   CategoryTheory.Presheaf.instIsLeftKanExtensionOppositeObjFunctorTypeYonedaYonedaMap
+add_to_sga "4 I 5.4" "Clause 3"
+  CategoryTheory.Presheaf.instIsLeftKanExtensionOppositeObjFunctorTypeUliftYonedaUliftYonedaMap
 open CategoryTheory in
 add_to_sga "4 I 5.4" "Clause 3"
-  Presheaf.instUniqueHomLeftExtensionOppositeOpObjFunctorTypeUliftYonedaMkUliftYonedaMap
-add_to_sga "4 I 5.4" "Clause 3"
-  CategoryTheory.Presheaf.instUniqueHomLeftExtensionOppositeOpObjFunctorTypeYonedaMkYonedaMap
-add_to_sga "4 I 5.4" "Clause 3" CategoryTheory.Presheaf.isExtensionAlongULiftYoneda
+  Presheaf.instUniqueHomLeftExtensionOppositeOpObjFunctorTypeShrinkYonedaMkShrinkYonedaMap
 add_to_sga "4 I 5.4" "more general" CategoryTheory.Presheaf.isLeftKanExtension_along_uliftYoneda_iff
 add_to_sga "4 I 5.4" "more general" CategoryTheory.Presheaf.preservesColimitsOfSize_leftKanExtension
 add_to_sga "4 I 5.4" "more general"
@@ -449,7 +452,7 @@ add_to_sga "4 I 5.8.2" "special case" AddCommGrpCat.free
 add_to_sga "4 I 5.8.2" "special case" AddMonCat.adj
 add_to_sga "4 I 5.8.2" "special case" AddMonCat.free
 add_to_sga "4 I 5.8.2" "special case" AlgCat.free
-add_to_sga "4 I 5.8.2" "partial" FreeAbelianGroup
+add_to_sga "4 I 5.8.2" "partial" FreeAddCommGroup
 add_to_sga "4 I 5.8.2" "partial" FreeGroup
 add_to_sga "4 I 5.8.2" "special case" GrpCat.adj
 add_to_sga "4 I 5.8.2" "Groups, special case" GrpCat.free
@@ -495,7 +498,7 @@ add_to_sga "4 I 6.2" "(v), special case"
   CategoryTheory.Limits.reflectsColimit_of_reflectsIsomorphisms
 add_to_sga "4 I 6.2" "(v), special case" CategoryTheory.Limits.reflectsLimit_of_reflectsIsomorphisms
 add_to_sga "4 I 6.2" "(i), special case"
-  CategoryTheory.MorphismProperty.faithful_overPullback_of_isomorphisms_descendAlong
+  CategoryTheory.MorphismProperty.faithful_overPullback_of_isomorphisms_descendsAlong
 add_to_sga "4 I 6.2" "(ii), special case"
   CategoryTheory.MorphismProperty.functorCategory_epimorphisms
 add_to_sga "4 I 6.2" "(ii), special case"
@@ -627,19 +630,20 @@ add_to_sga "4 I 8.2.7" CategoryTheory.ObjectProperty.isoClosure
 add_to_sga "4 I 8.3.1" CategoryTheory.Limits.PreservesFiniteLimits
 add_to_sga "4 I 8.3.1" "special case" CategoryTheory.Limits.isIndObject_iff_preservesFiniteLimits
 add_to_sga "4 I 8.3.1" CategoryTheory.instPreservesFiniteColimitsIndYoneda
-add_to_sga "4 I 8.3.1" CategoryTheory.leftExactFunctor
+add_to_sga "4 I 8.3.1" CategoryTheory.ObjectProperty.preservesFiniteLimits
 add_to_sga "4 I 8.3.2" "partial"
-  CategoryTheory.CategoryOfElements.costructuredArrowULiftYonedaEquivalenceFunctorCompProjIso
-add_to_sga "4 I 8.3.2" CategoryTheory.CategoryOfElements.π
+  CategoryTheory.Functor.Elements.costructuredArrowULiftYonedaEquivalenceFunctorCompProjIso
+add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements.π
 add_to_sga "4 I 8.3.2" CategoryTheory.CostructuredArrow.proj
 add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements
-add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements.coconeπOpCompShrinkYonedaFlip
-add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements.isColimitCoconeπOpCompShrinkYonedaFlip
-add_to_sga "4 I 8.3.2" CategoryTheory.Presheaf.coconeOfRepresentable
-add_to_sga "4 I 8.3.2" CategoryTheory.Presheaf.colimitOfRepresentable
-add_to_sga "4 I 8.3.2" CategoryTheory.Presheaf.functorToRepresentables
-add_to_sga "4 I 8.3.2" CategoryTheory.Presheaf.isColimitTautologicalCocone
-add_to_sga "4 I 8.3.2" CategoryTheory.Presheaf.isColimitTautologicalCocone'
+add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements.isColimitShrinkCoyonedaCocone
+add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements.isColimitShrinkYonedaCocone
+add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements.isColimitUliftYonedaCocone
+add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements.shrinkCoyonedaCocone
+add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements.shrinkYonedaCocone
+add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements.uliftYonedaCocone
+add_to_sga "4 I 8.3.2" CategoryTheory.denseAtUliftYoneda
+add_to_sga "4 I 8.3.2" CategoryTheory.denseAtYoneda
 add_to_sga "4 I 8.3.2" "more general" CategoryTheory.Pseudofunctor.Grothendieck.forget
 add_to_sga "4 I 8.3.2" CategoryTheory.Functor.Elements.instCategory
 add_to_sga "4 I 8.3.2" "partial" CategoryTheory.yonedaEquiv
@@ -666,7 +670,7 @@ add_to_sga "4 I 8.3.4" CategoryTheory.Limits.IndObjectPresentation
 add_to_sga "4 I 8.3.4" CategoryTheory.Limits.IsIndObject
 add_to_sga "4 I 8.3.4" CategoryTheory.Limits.PreservesFiniteLimits
 add_to_sga "4 I 8.3.4" "special case" CategoryTheory.Limits.isIndObject_iff_preservesFiniteLimits
-add_to_sga "4 I 8.3.4" CategoryTheory.leftExactFunctor
+add_to_sga "4 I 8.3.4" CategoryTheory.ObjectProperty.preservesFiniteLimits
 add_to_sga "4 I 8.4" "partial" CategoryTheory.Cat.chosenTerminalIsTerminal
 add_to_sga "4 I 8.4" CategoryTheory.Functor.const
 add_to_sga "4 I 8.4" CategoryTheory.Ind.yoneda
@@ -857,10 +861,10 @@ add_to_sga "4 I 8.10" "Faithfulness clause of L"
   CategoryTheory.instFaithfulIndFunctorOppositeTypeInclusion
 add_to_sga "4 I 8.10" "Fullness clause of L" CategoryTheory.instFullIndFunctorOppositeTypeInclusion
 add_to_sga "4 I 8.10" "Fullness clause of c" CategoryTheory.instFullIndYoneda
-add_to_sga "4 I 8.10.10" CategoryTheory.CategoryOfElements.structuredArrowEquivalence
-add_to_sga "4 I 8.10.10" CategoryTheory.CategoryOfElements.π
+add_to_sga "4 I 8.10.10" CategoryTheory.Functor.Elements.structuredArrowEquivalence
+add_to_sga "4 I 8.10.10" CategoryTheory.Functor.Elements.π
 add_to_sga "4 I 8.10.10" CategoryTheory.Functor.Elements
-add_to_sga "4 I 8.10.10" CategoryTheory.Functor.Elements.isColimitCoconeπOpCompShrinkYonedaFlip
+add_to_sga "4 I 8.10.10" CategoryTheory.Functor.Elements.isColimitShrinkCoyonedaCocone
 add_to_sga "4 I 8.10.10" "more general" CategoryTheory.StructuredArrow
 add_to_sga "4 I 8.10.10" "more general" CategoryTheory.StructuredArrow.proj
 add_to_sga "4 I 8.10.10" CategoryTheory.Functor.Elements.instCategory
@@ -1012,8 +1016,8 @@ add_to_sga "4 I App.Lemma3" exists_seq_forall_proj_of_forall_finite
 add_to_sga "4 I App.Lemma3" "more general" nonempty_sections_of_finite_cofiltered_system
 add_to_sga "4 I App.Lemma3" "more general" nonempty_sections_of_finite_cofiltered_system.init
 add_to_sga "4 I App.Lemma3" "more general" nonempty_sections_of_finite_inverse_system
-add_to_sga "4 I App.Proposition12" "more general" Class.mem_asymm
-add_to_sga "4 I App.Proposition12" "more general" Class.mem_irrefl
+add_to_sga "4 I App.Proposition12" "more general" ZFClass.cmem_asymm
+add_to_sga "4 I App.Proposition12" "more general" ZFClass.cmem_irrefl
 add_to_sga "4 I App.Proposition12" "more general" PSet.mem_asymm
 add_to_sga "4 I App.Proposition12" "more general" PSet.mem_irrefl
 add_to_sga "4 I App.Proposition12" "more general" ZFSet.mem_asymm

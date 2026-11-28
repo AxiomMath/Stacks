@@ -105,7 +105,7 @@ unrelated, and nothing downstream needs them. -/
 theorem exists_componentSections [X.IsSeparated] (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (L : ∀ C : irreducibleComponents (X : Type u), (componentScheme X C).Modules)
       (_ : ∀ C, AlgebraicGeometry.SheafOfModules.IsInvertible
-            (componentScheme X C).presheaf (componentScheme X C).ringCatSheaf.2 (L C))
+            (componentScheme X C).presheaf (componentScheme X C).ringCatSheaf.property (L C))
       (s : ∀ C, (L C).sections),
       (∀ C, IsAffineOpen (nonvanishingOpen (X := (componentScheme X C).toRingedSpace)
           (L C) (s C))) ∧
@@ -114,7 +114,7 @@ theorem exists_componentSections [X.IsSeparated] (hdim : topologicalKrullDim (X 
           (nonvanishingOpen (X := (componentScheme X C).toRingedSpace) (L C) (s C) : Set _)) := by
   classical
   choose L₀ hL₀ hample₀ using fun C : irreducibleComponents (X : Type u) =>
-    StacksTag09NX.exists_isAmple_subscheme_vanishingIdeal_irreducibleComponent X C.2 hdim
+    StacksTag09NX.exists_isAmple_subscheme_vanishingIdeal_irreducibleComponent X C.property hdim
   have hinst : ∀ C, AlgebraicGeometry.SheafOfModules.IsInvertible
       (componentScheme X C).toRingedSpace.presheaf
       (structureSheafRing (componentScheme X C).toRingedSpace).property (L₀ C) := hL₀
@@ -138,11 +138,11 @@ with `(Z_C)_{s C}`, which is what the affineness step needs. -/
 theorem exists_glued_invertible_section [AlgebraicGeometry.IsReduced X] [X.IsSeparated]
     (hdim : topologicalKrullDim (X : Type u) ≤ 1) :
     ∃ (M : X.Modules)
-      (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 M)
+      (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M)
       (t : M.sections)
       (L : ∀ C : irreducibleComponents (X : Type u), (componentScheme X C).Modules)
       (_ : ∀ C, AlgebraicGeometry.SheafOfModules.IsInvertible
-            (componentScheme X C).presheaf (componentScheme X C).ringCatSheaf.2 (L C))
+            (componentScheme X C).presheaf (componentScheme X C).ringCatSheaf.property (L C))
       (s : ∀ C, (L C).sections),
       (∀ C, IsAffineOpen (nonvanishingOpen (X := (componentScheme X C).toRingedSpace)
           (L C) (s C))) ∧

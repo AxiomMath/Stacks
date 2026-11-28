@@ -91,9 +91,9 @@ This is the identity `K_V · 𝒜(U) = K_U` of the proof of [Stacks Project, Tag
 inclusion `K_U ≤ K_V · 𝒜(U)` is
 `AlgebraicGeometry.Space.SquareZeroExtension.ker_le_map_ker_app_of_isAffine`; the reverse one
 holds over every pair of charts, being the naturality of the reduction on sections. -/
-theorem ker_app_eq_map_ker_app_of_isAffine {U V : SmallEtale B S hS X.1} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj V)))
+theorem ker_app_eq_map_ker_app_of_isAffine {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
+    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
     [Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U))]
     (halg : algebraMap (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) = (E.A.obj.map h.op).hom) :
     RingHom.ker (E.π.hom.app (op U)).hom =
@@ -113,9 +113,9 @@ The two surjective parallel edges are the reductions `𝒜(V) ⟶ 𝒪_X(V)` and
 (`AlgebraicGeometry.Space.SquareZeroExtension.surjective_π_app_of_isAffine`), and the kernel
 identity is `…ker_app_eq_map_ker_app_of_isAffine`; the square is then
 `AlgebraicGeometry.FormalSpace.CartesianColimit.isPushout_of_surjective_of_ker_eq`. -/
-theorem isPushout_π_app_of_isAffine {U V : SmallEtale B S hS X.1} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj V)))
+theorem isPushout_π_app_of_isAffine {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
+    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
     [Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U))]
     (halg : algebraMap (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) = (E.A.obj.map h.op).hom) :
     IsPushout (E.π.hom.app (op V)) (E.A.obj.map h.op)
@@ -134,9 +134,9 @@ This is the pullback compatibility a gluing datum owes: the chart `U` sits insid
 as the base change of the way `V` sits inside `Spec(𝒜(V))`.  It is
 `AlgebraicGeometry.Space.SquareZeroExtension.isPushout_π_app_of_isAffine` read through
 `AlgebraicGeometry.isPullback_SpecMap_of_isPushout`. -/
-theorem isPullback_reductionChartSpec_app_of_isAffine {U V : SmallEtale B S hS X.1} (h : U ⟶ V)
-    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj U)))
-    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj V)))
+theorem isPullback_reductionChartSpec_app_of_isAffine {U V : SmallEtale B S hS X.obj} (h : U ⟶ V)
+    (hU : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj U)))
+    (hV : IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj V)))
     [Algebra (E.A.obj.obj (op V)) (E.A.obj.obj (op U))]
     (halg : algebraMap (E.A.obj.obj (op V)) (E.A.obj.obj (op U)) = (E.A.obj.map h.op).hom) :
     IsPullback ((structureSheafChartSpec B S hS X).map h)

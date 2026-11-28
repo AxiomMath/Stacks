@@ -290,7 +290,7 @@ theorem commute_rationalChowCap_tmul {p q : ℤ} (c : chowCohomologyComponent C 
     (r r' : ℚ) :
     Commute (rationalChowCap C G sX p (r ⊗ₜ[ℤ] c)) (rationalChowCap C G sX q (r' ⊗ₜ[ℤ] d)) := by
   refine rationalChowHomology_linearMap_ext C sX fun k s α => ?_
-  rw [Module.End.mul_apply, Module.End.mul_apply, rationalChowCap_of_tmul, rationalChowCap_of_tmul,
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, rationalChowCap_of_tmul, rationalChowCap_of_tmul,
     rationalChowCap_of_tmul, rationalChowCap_of_tmul, show r * (r' * s) = r' * (r * s) by ring]
   exact of_tmul_eq_of_tmul_of_heq C sX (by ring) _ (h k α)
 
@@ -398,7 +398,7 @@ theorem commute_totalRationalChowCap (c d : fullRationalChowCohomology C G sX)
             (DirectSum.lof ℚ ℤ (fun j : ℤ => ℚ ⊗[ℤ] chowGroup C sX j) k t)) := by
     intro e e' q
     rw [rationalChowCap_lof, totalRationalChowCap_lof]
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, Module.End.mul_apply, Module.End.mul_apply,
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, mul_apply_eq_comp, mul_apply_eq_comp,
     totalRationalChowCap_lof, totalRationalChowCap_lof, map_sum, map_sum,
     Finset.sum_congr rfl fun q _ => key c d q, Finset.sum_congr rfl fun p _ => key d c p]
   refine (Finset.sum_comm' fun q p => ?_).trans (Finset.sum_congr rfl fun p _ =>
@@ -417,12 +417,12 @@ theorem commute_rationalChowCap_totalRationalChowCap (lo : ℤ)
   have hb : BddBelow (Set.range (relativeDimension C.dimensionFunction sX)) :=
     ⟨lo, Set.forall_mem_range.2 hlo⟩
   refine DirectSum.linearMap_ext ℚ fun k => LinearMap.ext fun t => ?_
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, Module.End.mul_apply, Module.End.mul_apply,
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, mul_apply_eq_comp, mul_apply_eq_comp,
     totalRationalChowCap_lof, map_sum, rationalChowCap_lof C G sX p y k t,
     totalRationalChowCap_lof_eq_sum_of_bddBelow C G sX hb d (k - p) _
       (Finset.range (capIndexBound C sX k + 1)), ← rationalChowCap_lof C G sX p y k t]
   · exact Finset.sum_congr rfl fun q _ => by
-      rw [← Module.End.mul_apply, (h q).eq, Module.End.mul_apply]
+      rw [← mul_apply_eq_comp, (h q).eq, mul_apply_eq_comp]
   · intro q x hx
     exact mem_range_capIndexBound_succ C sX hb x k q (by omega)
 
@@ -683,7 +683,7 @@ theorem chernCharacterCap_classOf_of_iso_unit :
       powerSumOfFiniteLocallyFree_eq_zero_of_iso_unit C sX M e hp, TotalChowClass.zero_apply,
       TensorProduct.tmul_zero]
   refine DirectSum.linearMap_ext ℚ fun k => LinearMap.ext fun t => ?_
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, Module.End.one_apply, chernCharacterCap_lof,
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, one_apply_eq_self, chernCharacterCap_lof,
     Finset.sum_eq_single 0 (fun p _ hp' => by rw [hp p hp', map_zero, LinearMap.zero_apply])
       (fun h => absurd (Finset.mem_range.2 (Nat.succ_pos _)) h), h0]
   induction t using TensorProduct.inductionOn with

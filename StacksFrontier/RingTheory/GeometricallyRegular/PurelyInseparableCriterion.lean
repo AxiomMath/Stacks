@@ -51,8 +51,6 @@ corresponding localized polynomial ring, with regular closed fibre.
 
 section
 
-set_option maxRecDepth 4096
-
 open scoped TensorProduct
 open Algebra KaehlerDifferential TensorProduct
 
@@ -69,7 +67,7 @@ private lemma isRegularLocalRing_of_first_root_baseChange
       IsRegularRing (A ⊗[k] L)) : IsRegularLocalRing A := by
   have : IsRegularRing (A ⊗[k] (⊥ : IntermediateField k (PerfectClosure k p))) :=
     h ⊥ inferInstance fun x ↦ by
-      obtain ⟨a, ha⟩ := IntermediateField.mem_bot.mp x.2
+      obtain ⟨a, ha⟩ := IntermediateField.mem_bot.mp x.property
       exact ⟨a ^ p, by rw [map_pow, ha]⟩
   have : IsRegularRing A := IsRegularRing.of_ringEquiv
     ((Algebra.TensorProduct.congr (AlgEquiv.refl (R := k) (A₁ := A))
@@ -177,12 +175,12 @@ end Naturality
 private lemma subsingleton_h1Cotangent_of_perfectField
     (R T : Type*) [Field R] [PerfectField R] [Field T] [Algebra R T] :
     Subsingleton (H1Cotangent R T) := by
-  have hsep : Algebra.IsSeparableExtension R T :=
+  have hsep : Algebra.IsTranscendentalSeparable R T :=
     ⟨fun L _ ↦ by
       obtain ⟨s, hs, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField R L
       exact ⟨⟨s, hs, hsep⟩⟩⟩
   exact
-    ((Algebra.isSeparableExtension_of_charZero_and_tfae R T).2.out 1 5).mp hsep
+    ((Algebra.isTranscendentalSeparable_of_charZero_and_tfae R T).2.out 1 5).mp hsep
 
 private lemma h1Cotangent_map_injective_iff_of_perfectField
     (R S A T : Type*) [Field R] [PerfectField R] [CommRing S] [CommRing A] [Field T]
@@ -686,10 +684,6 @@ private lemma injective_delta_baseChange_of_regular_tensorProduct
   change Module.finrank L (H1Cotangent k L) = Module.finrank T (T ⊗[B] H1Cotangent A B) at hHrank
   omega
 
-set_option maxHeartbeats 1000000 in
--- The `hcomm` square below elaborates a four-fold base-change composite, which exceeds the
--- default heartbeat budget.
-set_option backward.isDefEq.respectTransparency false in
 open IsLocalRing in
 private lemma eq_zero_of_mapBaseChange_eq_zero_of_regular_tensorProduct
     (R k A L : Type*) [Field R] [PerfectField R] [Field k] [CommRing A] [Field L]
@@ -775,7 +769,7 @@ private lemma exists_finite_first_root_extension
   have hfin : FiniteDimensional k L := IntermediateField.finiteDimensional_adjoin (by
     rintro _ ⟨a, ha, rfl⟩
     exact IsIntegral.of_pow (Fact.out : p.Prime).pos (hb a ▸ isIntegral_algebraMap))
-  refine ⟨L, hfin, fun x ↦ hle x.2, fun a ha ↦ ?_⟩
+  refine ⟨L, hfin, fun x ↦ hle x.property, fun a ha ↦ ?_⟩
   exact ⟨⟨b a, IntermediateField.subset_adjoin k _ ⟨a, ha, rfl⟩⟩, Subtype.val_injective (hb a)⟩
 
 private lemma isPurelyInseparable_of_first_root_extension
@@ -794,8 +788,6 @@ private lemma isPurelyInseparable_of_first_root_extension
 set_option maxHeartbeats 1500000 in
 -- The proof builds a tower of tensor-product base changes over the residue field of `A ⊗[k] L`,
 -- whose elaboration exceeds the default heartbeat budget.
-set_option synthInstance.maxHeartbeats 100000 in
-set_option backward.isDefEq.respectTransparency false in
 open IsLocalRing in
 private lemma injective_mapBaseChange_of_first_root_baseChange
     (p : ℕ) [Fact p.Prime] (k : Type u) (A : Type v)

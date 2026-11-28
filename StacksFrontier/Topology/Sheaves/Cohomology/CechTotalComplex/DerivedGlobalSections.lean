@@ -152,10 +152,10 @@ noncomputable def globalSectionsHomotopyBridgeIso
           ((abelianGlobalSections X R).mapHomotopyCategoryPlus.obj
             ((HomotopyCategory.Plus.quotient (SheafOfModules.{u} R)).obj K)) ≅
         (HomotopyCategory.quotient AddCommGrpCat.{u} (up ℤ)).obj
-          (((abelianGlobalSections X R).mapHomologicalComplex (up ℤ)).obj K.1)
+          (((abelianGlobalSections X R).mapHomologicalComplex (up ℤ)).obj K.obj)
     exact ((abelianGlobalSections X R).mapHomotopyCategory (up ℤ)).mapIso
         ((HomotopyCategory.Plus.quotientCompιIso (SheafOfModules.{u} R)).app K) ≪≫
-      ((abelianGlobalSections X R).mapHomotopyCategoryFactors (up ℤ)).app K.1
+      ((abelianGlobalSections X R).mapHomotopyCategoryFactors (up ℤ)).app K.obj
   · intro K L f
     cat_disch
 
@@ -226,7 +226,7 @@ theorem globalSectionsToCechDerived_refinement
   funext K
   have h := NatTrans.congr_app
     (globalSectionsToCech_refinement_map X U V t e)
-    ((underlyingPresheafComplexFunctor X R).obj K.1)
+    ((underlyingPresheafComplexFunctor X R).obj K.obj)
   exact (DerivedCategory.Q.map_comp _ _).symm.trans (congrArg DerivedCategory.Q.map h)
 
 /-- A functorial comparison from the total Čech complex to derived global sections,
@@ -264,11 +264,11 @@ theorem isIso_globalSectionsToCechDerived_of_injective
     (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) {I : Type u}
     (U : I → Opens X) (hU : ⊤ = iSup U)
     (L : CochainComplex.Plus (SheafOfModules.{u} R))
-    (hL : ∀ n : ℤ, Injective (L.1.X n)) :
+    (hL : ∀ n : ℤ, Injective (L.obj.X n)) :
     IsIso ((globalSectionsToCechDerived X R U).app L) := by
-  have := quasiIso_globalSectionsToCech_of_injective X U hU L.1 L.2 hL
+  have := quasiIso_globalSectionsToCech_of_injective X U hU L.obj L.property hL
   change IsIso (DerivedCategory.Q.map
-    ((globalSectionsToCech X U).app ((underlyingPresheafComplexFunctor X R).obj L.1)))
+    ((globalSectionsToCech X U).app ((underlyingPresheafComplexFunctor X R).obj L.obj)))
   infer_instance
 
 /-- Derived global sections invert quasi-isomorphisms of bounded below complexes. -/
@@ -294,7 +294,7 @@ theorem CechToDerivedGlobalSectionsSystem.map_eq_of_injective_resolution
     (U : I → Opens X) (hU : ⊤ = iSup U)
     {K L : CochainComplex.Plus (SheafOfModules.{u} R)}
     (f : K ⟶ L) [QuasiIso f.hom]
-    (hL : ∀ n : ℤ, Injective (L.1.X n)) :
+    (hL : ∀ n : ℤ, Injective (L.obj.X n)) :
     letI := isIso_globalSectionsToCechDerived_of_injective X R U hU L hL
     (S.map U hU).app K =
       (cechDerivedFunctor X R U).map f ≫

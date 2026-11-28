@@ -89,10 +89,10 @@ public noncomputable def canonicalFieldBaseChangeEquiv :
         (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hAk p
         (((Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
-            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).1
+            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).val
         (((Functor.chosenPullbacks p).pullbackFunctor
           (algebraOverMapOfRingHom (algebraMap A k) B S hS toS
-            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).2
+            (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl)).obj ⟨x, hx⟩).property
         (⟨ModuleCat.of k k, hkk⟩ : SiteModule k B) :=
   baseChangeLiftClassesEquiv (algebraMap A k) B S hS toS
     (Spec.map (CommRingCat.ofHom (algebraMap A k)) ≫ toS) hA hAk rfl

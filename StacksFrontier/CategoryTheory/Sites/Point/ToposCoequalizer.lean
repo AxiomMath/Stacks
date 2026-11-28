@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.CategoryTheory.Limits.Shapes.SplitCoequalizer
+public import Mathlib.CategoryTheory.Limits.Shapes.SplitEqualizer
 public import Mathlib.CategoryTheory.Sites.Point.Presheaf
 public import StacksFrontier.CategoryTheory.Sites.Point.Topos
 

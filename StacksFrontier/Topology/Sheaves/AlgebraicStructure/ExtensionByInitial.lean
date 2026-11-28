@@ -89,7 +89,7 @@ noncomputable def sheafifyAdjunction :
   Adjunction.mkOfHomEquiv
     { homEquiv := fun P Q =>
         { toFun := fun e => (Opens.grothendieckTopology X).toSheafify P ≫ e.hom
-          invFun := fun e => ⟨(Opens.grothendieckTopology X).sheafifyLift e Q.2⟩
+          invFun := fun e => ⟨(Opens.grothendieckTopology X).sheafifyLift e Q.property⟩
           left_inv := fun _ => Sheaf.hom_ext
             ((Opens.grothendieckTopology X).sheafifyLift_unique _ _ _ rfl).symm
           right_inv := fun _ => (Opens.grothendieckTopology X).toSheafify_sheafifyLift _ _ }
@@ -212,7 +212,7 @@ noncomputable def isInitialStalkExtendByInitial (F : TopCat.Presheaf S.C (sp U))
     HasFilteredColimitsOfSize.HasColimitsOfShape (OpenNhds x)ᵒᵖ
   have hD : ∀ V : (OpenNhds x)ᵒᵖ,
       IsInitial (((OpenNhds.inclusion x).op ⋙ extendByInitial U F).obj V) := fun V =>
-    isInitial_obj U F fun hle => hx (hle V.unop.2)
+    isInitial_obj U F fun hle => hx (hle V.unop.property)
   change IsInitial (colimit ((OpenNhds.inclusion x).op ⋙ extendByInitial U F))
   exact IsInitial.ofUniqueHom
     (fun Y => colimit.desc _
@@ -224,13 +224,13 @@ noncomputable def isInitialStalkExtendByInitial (F : TopCat.Presheaf S.C (sp U))
 /-- The stalk of `j_{p!}𝓕` at a point `y ∈ U` is the stalk of `𝓕` at `y`: the open
 neighbourhoods of `y` contained in `U` are cofinal, and on them `j_{p!}𝓕` is `𝓕`. -/
 noncomputable def stalkExtendByInitialIso (F : TopCat.Presheaf S.C (sp U)) (y : sp U) :
-    (CategoryStalk.stalkFunctor S.C y.1).obj (extendByInitial U F) ≅
+    (CategoryStalk.stalkFunctor S.C y.val).obj (extendByInitial U F) ≅
       (CategoryStalk.stalkFunctor S.C y).obj F := by
-  haveI : HasColimitsOfShape (OpenNhds y.1)ᵒᵖ S.C :=
-    HasFilteredColimitsOfSize.HasColimitsOfShape (OpenNhds y.1)ᵒᵖ
-  haveI : (nhdsLift' X U y.1 y.2).op.Final := Functor.final_op_of_initial _
-  exact (Functor.Final.colimitIso (nhdsLift' X U y.1 y.2).op
-      ((OpenNhds.inclusion y.1).op ⋙ extendByInitial U F)).symm ≪≫
+  haveI : HasColimitsOfShape (OpenNhds y.val)ᵒᵖ S.C :=
+    HasFilteredColimitsOfSize.HasColimitsOfShape (OpenNhds y.val)ᵒᵖ
+  haveI : (nhdsLift' X U y.val y.property).op.Final := Functor.final_op_of_initial _
+  exact (Functor.Final.colimitIso (nhdsLift' X U y.val y.property).op
+      ((OpenNhds.inclusion y.val).op ⋙ extendByInitial U F)).symm ≪≫
     (CategoryStalk.stalkFunctor S.C y).mapIso (restrictExtendIso U F)
 
 /-- **Stacks 00A6 (3), points outside `U`.** For a sheaf `𝓕` of algebraic structures on `U`

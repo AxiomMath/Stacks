@@ -152,7 +152,7 @@ def invariantsInclusion (φ : Γ' →ₜ* Γ) :
         finiteTypeContinuousModuleToRes R (ContinuousMonoidHom.id Γ') ⋙
           continuousModuleRingInvariants.{0, w, w} R Γ' where
   app _ := ModuleCat.ofHom
-    { toFun := fun x ↦ ⟨x.1, fun g ↦ x.2 (φ g)⟩
+    { toFun := fun x ↦ ⟨x.val, fun g ↦ x.property (φ g)⟩
       map_add' := fun _ _ ↦ rfl
       map_smul' := fun _ _ ↦ rfl }
   naturality _ _ _ := rfl
@@ -240,11 +240,11 @@ omit [Finite R] [IsTopologicalGroup Γ] [CompactSpace Γ] [IsTopologicalGroup Γ
 theorem bijective_invariantsInclusion_app (φ : Γ' →ₜ* Γ) (hφ : Function.Surjective φ)
     (X : FiniteTypeContinuousModule.{0, w, w} R Γ) :
     Function.Bijective ((invariantsInclusion R φ).app X) := by
-  refine ⟨fun x y hxy ↦ ?_, fun y ↦ ⟨⟨y.1, fun g ↦ ?_⟩, rfl⟩⟩
+  refine ⟨fun x y hxy ↦ ?_, fun y ↦ ⟨⟨y.val, fun g ↦ ?_⟩, rfl⟩⟩
   · have h := congrArg Subtype.val hxy
     exact Subtype.ext h
   obtain ⟨g', rfl⟩ := hφ g
-  exact y.2 g'
+  exact y.property g'
 
 omit [TotallyDisconnectedSpace Γ] in
 /-- For `φ` surjective, inflation is bijective in degree zero. -/

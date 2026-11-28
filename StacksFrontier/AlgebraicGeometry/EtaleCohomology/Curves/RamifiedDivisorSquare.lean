@@ -130,14 +130,14 @@ variable {X Y : Scheme.{u}} (π : X ⟶ Y)
 
 /-- **The closed points of `X` above a closed point `y` of `Y`, as a `Finset`**, given that each
 such fibre is finite. -/
-def closedPointFibreFinset (hfin : ∀ y : closedPoints Y, (π.base ⁻¹' {y.1}).Finite)
+def closedPointFibreFinset (hfin : ∀ y : closedPoints Y, (π.base ⁻¹' {y.val}).Finite)
     (y : closedPoints Y) : Finset ↥(closedPoints X) :=
   ((hfin y).preimage Subtype.val_injective.injOn).toFinset
 
 /-- **The finite family above `y` consists of the closed points of `X` over `y`, all of them.** -/
-theorem mem_closedPointFibreFinset (hfin : ∀ y : closedPoints Y, (π.base ⁻¹' {y.1}).Finite)
+theorem mem_closedPointFibreFinset (hfin : ∀ y : closedPoints Y, (π.base ⁻¹' {y.val}).Finite)
     (y : closedPoints Y) (x : closedPoints X) :
-    x ∈ closedPointFibreFinset π hfin y ↔ π.base x.1 = y.1 :=
+    x ∈ closedPointFibreFinset π hfin y ↔ π.base x.val = y.val :=
   Set.Finite.mem_toFinset _
 
 /-- **The fibre of a quasi-compact morphism locally of finite type over a point that is not the
@@ -334,18 +334,18 @@ theorem sheafHomEval_apply
 `y` of `Y` to the sections of the skyscraper at a closed point `x` above it, over the base change
 of the étale `Y`-scheme. -/
 def ramifiedSummandMap (U : Y.Etale) (x : closedPoints X) (y : closedPoints Y)
-    (hxy : π.base x.1 = y.1) :
+    (hxy : π.base x.val = y.val) :
     (closedPointSkyscraper.{u, v} Y y).obj.obj (op U) →+
       (closedPointSkyscraper.{u, v} X x).obj.obj (op ((smallEtaleBaseChange π).obj U)) :=
   ((eqToHom (by rw [closedPointSkyscraper, hxy]) ≫
-    integerSkyscraperDirectImageMap.{u, v} π x.1).hom.app (op U)).hom
+    integerSkyscraperDirectImageMap.{u, v} π x.val).hom.app (op U)).hom
 
 omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] [AlgebraicGeometry.IsIntegral Y] [IsNormal Y]
   [Flat π] in
 /-- **The weighted third component on sections of a summand** is the summand map scaled by the
 local multiplicity, followed by the inclusion of the summand at `x`. -/
 theorem weightedIntegerSkyscraperDirectImageMap_app (U : Y.Etale) (x : closedPoints X)
-    (y : closedPoints Y) (hxy : π.base x.1 = y.1) (e : ℤ)
+    (y : closedPoints Y) (hxy : π.base x.val = y.val) (e : ℤ)
     (t : ToType ((closedPointSkyscraper.{u, v} Y y).obj.obj (op U))) :
     ((weightedIntegerSkyscraperDirectImageMap.{u, v} π x y hxy e).hom.app (op U)).hom t =
       e • ((closedPointDivisorSheaf.ι.{u, v} X x).hom.app
@@ -358,7 +358,7 @@ theorem weightedIntegerSkyscraperDirectImageMap_app (U : Y.Etale) (x : closedPoi
 `y` of `Y` contributes, at each closed point `x` of the finite family above `y`, the local
 multiplicity at `x` times the summand map. -/
 def ramifiedDirectImageDirectSum (U : Y.Etale) (F : closedPoints Y → Finset ↥(closedPoints X))
-    (hF : ∀ (y : closedPoints Y) (x : closedPoints X), x ∈ F y → π.base x.1 = y.1) :
+    (hF : ∀ (y : closedPoints Y) (x : closedPoints X), x ∈ F y → π.base x.val = y.val) :
     DirectSum ↥(closedPoints Y)
         (fun y : closedPoints Y ↦ (closedPointSkyscraper.{u, v} Y y).obj.obj (op U)) →+
       DirectSum ↥(closedPoints X)
@@ -367,8 +367,9 @@ def ramifiedDirectImageDirectSum (U : Y.Etale) (F : closedPoints Y → Finset �
   letI : DecidableEq ↥(closedPoints X) := Classical.decEq _
   letI : DecidableEq ↥(closedPoints Y) := Classical.decEq _
   DirectSum.toAddMonoid fun y => ∑ x ∈ (F y).attach,
-    (DirectSum.of _ x.1).comp
-      ((π.ramificationLength x.1.1 : ℤ) • ramifiedSummandMap.{u, v} π U x.1 y (hF y x.1 x.2))
+    (DirectSum.of _ x.val).comp
+      ((π.ramificationLength x.val.val : ℤ) •
+          ramifiedSummandMap.{u, v} π U x.val y (hF y x.val x.property))
 
 omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] [AlgebraicGeometry.IsIntegral Y] [IsNormal Y]
   [Flat π] in
@@ -376,7 +377,7 @@ omit [AlgebraicGeometry.IsIntegral X] [IsNormal X] [AlgebraicGeometry.IsIntegral
 summands.** -/
 theorem ramifiedClosedPointDivisorDirectImageMap_app_sheafSectionOfDirectSum (U : Y.Etale)
     (F : closedPoints Y → Finset ↥(closedPoints X))
-    (hF : ∀ (y : closedPoints Y) (x : closedPoints X), x ∈ F y → π.base x.1 = y.1)
+    (hF : ∀ (y : closedPoints Y) (x : closedPoints X), x ∈ F y → π.base x.val = y.val)
     (f : DirectSum ↥(closedPoints Y)
       fun y : closedPoints Y ↦ (closedPointSkyscraper.{u, v} Y y).obj.obj (op U)) :
     ((ramifiedClosedPointDivisorDirectImageMap.{u, v} π F hF).hom.app (op U)).hom
@@ -400,13 +401,13 @@ theorem ramifiedClosedPointDivisorDirectImageMap_app_sheafSectionOfDirectSum (U 
           (closedPointDivisorSheaf.ι.{u, v} Y y ≫
             ramifiedClosedPointDivisorDirectImageMap.{u, v} π F hF) =
         ∑ x ∈ (F y).attach, sheafHomEval.{u, v} U t
-          (weightedIntegerSkyscraperDirectImageMap.{u, v} π x.1 y (hF y x.1 x.2)
-            (π.ramificationLength x.1.1)) := by
+          (weightedIntegerSkyscraperDirectImageMap.{u, v} π x.val y (hF y x.val x.property)
+            (π.ramificationLength x.val.val)) := by
       rw [ι_ramifiedClosedPointDivisorDirectImageMap, map_sum]
     have r1 : ramifiedDirectImageDirectSum.{u, v} π U F hF (DirectSum.of _ y t) =
-        ∑ x ∈ (F y).attach, DirectSum.of _ x.1
-          ((π.ramificationLength x.1.1 : ℤ) •
-            ramifiedSummandMap.{u, v} π U x.1 y (hF y x.1 x.2) t) := by
+        ∑ x ∈ (F y).attach, DirectSum.of _ x.val
+          ((π.ramificationLength x.val.val : ℤ) •
+            ramifiedSummandMap.{u, v} π U x.val y (hF y x.val x.property) t) := by
       rw [ramifiedDirectImageDirectSum, DirectSum.toAddMonoid_of,
         AddMonoidHom.finsetSum_apply]
       exact Finset.sum_congr rfl fun x _ => rfl

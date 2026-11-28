@@ -127,10 +127,10 @@ global sections: a compatible family of sections is determined by its value over
 theorem subsingleton_sections_of_subsingleton_top {X : Scheme.{u}} (M : X.Modules)
     (h : Subsingleton (M.val.obj (op ⊤))) : Subsingleton M.sections := by
   refine ⟨fun s t => Subtype.ext (funext fun U => ?_)⟩
-  have hs := s.2 (homOfLE (le_top : U.unop ≤ ⊤)).op
-  have ht := t.2 (homOfLE (le_top : U.unop ≤ ⊤)).op
+  have hs := s.property (homOfLE (le_top : U.unop ≤ ⊤)).op
+  have ht := t.property (homOfLE (le_top : U.unop ≤ ⊤)).op
   rw [← hs, ← ht]
-  exact congrArg _ (h.elim (s.1 (op ⊤)) (t.1 (op ⊤)))
+  exact congrArg _ (h.elim (s.val (op ⊤)) (t.val (op ⊤)))
 
 /-! ### The comparison `𝒪_X ⟶ g_*𝒪_{X'}` of abelian sheaves -/
 

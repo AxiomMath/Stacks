@@ -202,7 +202,7 @@ theorem ofFamily_mem {T : Scheme.{u}} (t : T ⟶ quotGrassmannian.{u} n r P)
   obtain ⟨hflat, hhil⟩ := (exists_lift_hilbertLocusHom_iff t).1 ht
   obtain ⟨c, -⟩ := exists_quotient_ofFamily_iso t
   have : (quotient (ofFamily t)).IsFinitePresentation :=
-    Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso c.symm inferInstance
+    Stacks.SheafOfModules.Intrinsic.isFinitePresentation_of_iso.{u, u, u} c.symm inferInstance
   refine ⟨⟨inferInstance, (isFlatOver_iff_of_iso _ c).2 (isFlatOver_twist _ _ _ hflat)⟩,
     (hasFibreHilbertPolynomial_iff _).2 fun t' d => ?_⟩
   rw [fibreHilbert_eq_of_iso c t', fibreHilbert_twist]
@@ -264,12 +264,12 @@ def hilbertLocusEquiv
     (hp : quotRank.{u} n r P ≤ freeRank.{u} n r (regularityIndex.{u} n r P))
     (T : Scheme.{u}) :
     hilbertFamilies n r P T ≃ (T ⟶ (hilbertLocus.{u} n r P).toScheme) where
-  toFun K := toHilbertLocus hp K.2
+  toFun K := toHilbertLocus hp K.property
   invFun w := ⟨ofFamily (w ≫ hilbertLocusHom.{u} n r P), ofFamily_mem _ ⟨w, rfl⟩⟩
   left_inv K := Subtype.ext (by
-    change ofFamily (toHilbertLocus hp K.2 ≫ hilbertLocusHom.{u} n r P) = K.1
+    change ofFamily (toHilbertLocus hp K.property ≫ hilbertLocusHom.{u} n r P) = K.val
     rw [toHilbertLocus_comp]
-    exact ofFamily_toGrassmannian hp K.2)
+    exact ofFamily_toGrassmannian hp K.property)
   right_inv w := (cancel_mono (hilbertLocusHom.{u} n r P)).1 (by
     rw [toHilbertLocus_comp]
     exact toGrassmannian_ofFamily hp _ ⟨w, rfl⟩)
@@ -285,8 +285,8 @@ def hilbertFunctorIso
     (fun {T T'} g => by
       ext K
       refine ULift.ext ((cancel_mono (hilbertLocusHom.{u} n r P)).1 ?_)
-      change toHilbertLocus hp (baseChange_mem_hilbertFamilies g.unop K.2) ≫ _ =
-        (g.unop ≫ toHilbertLocus hp K.2) ≫ _
+      change toHilbertLocus hp (baseChange_mem_hilbertFamilies g.unop K.property) ≫ _ =
+        (g.unop ≫ toHilbertLocus hp K.property) ≫ _
       rw [toHilbertLocus_comp, Category.assoc, toHilbertLocus_comp, comp_toGrassmannian])
 
 end AlgebraicGeometry.ProjectiveQuot

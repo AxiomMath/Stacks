@@ -124,7 +124,7 @@ theorem nonempty_iso_of_forall_sectionOfObj_eq {𝒲 : AlgebraicStacks.{u, w} B 
           (StacksRepresentableCFG.EquivalenceOver.refl qY) _ hh)
       exact congrArg ULift.up (hkh x)
     obtain ⟨i⟩ := Functor.exists_iso_of_isoClassMk_eq hcl
-    exact ⟨i.hom.1, i.hom.2⟩
+    exact ⟨i.hom.val, i.hom.property⟩
   have : qY.IsFiberedInSetoids :=
     StacksRepresentableCFG.isFiberedInSetoids_of_equivalenceOver
       (StacksRepresentableCFG.EquivalenceOver.refl qY)

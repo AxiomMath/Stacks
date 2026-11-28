@@ -107,8 +107,6 @@ namespace AlgebraicGeometry.Space
 variable {site : BigFppfSite.{u}} {S : Scheme.{u}} {hS : site.Contains S}
   {B : AlgebraicSpaces site S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_SetTheoreticEquivalenceCriterion :
@@ -119,8 +117,6 @@ local instance (priority := high) hasPullback_presheaf_SetTheoreticEquivalenceCr
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for discrete limits of presheaves on the big fppf site is deep
 /-- Small discrete limits of presheaves on the big fppf site (instance search times out without
 this shortcut). -/
 local instance (priority := high)
@@ -494,16 +490,16 @@ private theorem geometricRel_of_setTheoreticRel_of_isRadicial {R' U' : Over B.ob
   let T : BigFppfOver site S hS := fieldObject (hS := hS) k hk b
   let A : Over B.obj := Over.mk (yonedaEquiv.symm β)
   have hsec : ∀ v : {v : U'.left.obj (Opposite.op T) // U'.hom.app (Opposite.op T) v = β},
-      yonedaEquiv.symm v.1 ≫ U'.hom = A.hom := by
+      yonedaEquiv.symm v.val ≫ U'.hom = A.hom := by
     intro v
-    change yonedaEquiv.symm v.1 ≫ U'.hom = yonedaEquiv.symm β
+    change yonedaEquiv.symm v.val ≫ U'.hom = yonedaEquiv.symm β
     rw [yonedaEquiv_symm_naturality_right, v.property]
-  let mx : A ⟶ U' := Over.homMk (yonedaEquiv.symm x.1) (hsec x)
-  let my : A ⟶ U' := Over.homMk (yonedaEquiv.symm y.1) (hsec y)
+  let mx : A ⟶ U' := Over.homMk (yonedaEquiv.symm x.val) (hsec x)
+  let my : A ⟶ U' := Over.homMk (yonedaEquiv.symm y.val) (hsec y)
   let g : yoneda.obj T ⟶ (U' ⨯ U' : Over B.obj).left := (prod.lift my mx).left
-  have gfst : g ≫ (prod.fst : U' ⨯ U' ⟶ U').left = yonedaEquiv.symm y.1 :=
+  have gfst : g ≫ (prod.fst : U' ⨯ U' ⟶ U').left = yonedaEquiv.symm y.val :=
     congrArg (fun e : A ⟶ U' ↦ e.left) (prod.lift_fst my mx)
-  have gsnd : g ≫ (prod.snd : U' ⨯ U' ⟶ U').left = yonedaEquiv.symm x.1 :=
+  have gsnd : g ≫ (prod.snd : U' ⨯ U' ⟶ U').left = yonedaEquiv.symm x.val :=
     congrArg (fun e : A ⟶ U' ↦ e.left) (prod.lift_snd my mx)
   have hfst : j.left ≫ (prod.fst : U' ⨯ U' ⟶ U').left = j.target.left := rfl
   have hsnd : j.left ≫ (prod.snd : U' ⨯ U' ⟶ U').left = j.source.left := rfl

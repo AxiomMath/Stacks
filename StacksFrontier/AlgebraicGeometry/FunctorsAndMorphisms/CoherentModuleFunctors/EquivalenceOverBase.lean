@@ -109,16 +109,16 @@ lemma tensorRight_linear (Y : Over (Spec (.of R))) (L : Y.left.Modules) :
     (F := (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.left.sheaf).obj L)
     (G := (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.left.sheaf).flip.obj L)
     (Stacks.SheafOfModules.TensorPower.tensorLeftIsoTensorRight Y.left.presheaf
-      Y.left.ringCatSheaf.2 L)
+      Y.left.ringCatSheaf.property L)
 
 /-- Tensoring on the right by an invertible module sheaf is an equivalence, hence faithful. -/
 instance tensorRightFunctor_isEquivalence {Y : Scheme.{u}} (L : Y.Modules)
-    [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L] :
+    [Stacks.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L] :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} Y.sheaf).flip.obj
       (L))).IsEquivalence :=
   (Stacks.SheafOfModules.TensorPower.isEquivalence_tensorRightFunctor_iff Y.presheaf
-    Y.ringCatSheaf.2 L).mpr
-      (Stacks.SheafOfModules.tensorLeftFunctor_isEquivalence Y.presheaf Y.ringCatSheaf.2 L)
+    Y.ringCatSheaf.property L).mpr
+      (Stacks.SheafOfModules.tensorLeftFunctor_isEquivalence Y.presheaf Y.ringCatSheaf.property L)
 
 /-- Multiplication by a base scalar is the scalar action on the identity. -/
 lemma smul_id_eq_baseScalar (X : Over (Spec (.of R))) (r : R)
@@ -138,7 +138,7 @@ lemma pullback_baseScalar_unit_of_linear {X Y : Over (Spec (.of R))}
     [IsNoetherian X.left]
     (F : CoherentModules X.left.ringCatSheaf ⥤ CoherentModules Y.left.ringCatSheaf)
     (f : Y.left ≅ X.left) (L : Y.left.Modules)
-    (hL : Stacks.SheafOfModules.IsInvertible Y.left.presheaf Y.left.ringCatSheaf.2 L)
+    (hL : Stacks.SheafOfModules.IsInvertible Y.left.presheaf Y.left.ringCatSheaf.property L)
     (θ : coherentToModules X.left ⋙ pullbackTensor f.hom L ≅ F ⋙ coherentToModules Y.left)
     (hF : letI : Linear R (SheafOfModules.{u} X.left.ringCatSheaf) := modulesLinear R X
       letI : Linear R (SheafOfModules.{u} Y.left.ringCatSheaf) := modulesLinear R Y
@@ -155,7 +155,7 @@ lemma pullback_baseScalar_unit_of_linear {X Y : Over (Spec (.of R))}
       (Stacks.SheafOfModules.Tensor.ringSheaf Y.left.sheaf)) :=
     Linear.ofRingMorphism (baseRingToCenter R Y)
   have : F.Linear R := hF
-  have : Stacks.SheafOfModules.IsInvertible Y.left.presheaf Y.left.ringCatSheaf.2 L := hL
+  have : Stacks.SheafOfModules.IsInvertible Y.left.presheaf Y.left.ringCatSheaf.property L := hL
   have : (coherentToModules X.left).Linear R := coherentToModules_linear R X
   have : (coherentToModules Y.left).Linear R := coherentToModules_linear R Y
   set P := Scheme.Modules.pullback f.hom with hP
@@ -188,7 +188,7 @@ that scalar under the ring map induced by the structure morphism. -/
 lemma baseRingToSections_top (X : Over (Spec (.of R))) (r : R) :
     baseRingToSections R X (Opposite.op (⊤ : X.left.Opens)) r =
       (X.hom.appTop).hom ((Scheme.ΓSpecIso (.of R)).inv.hom r) := by
-  simp [baseRingToSections, ringCatSheaf_map_leTop X.left]
+  simp only [baseRingToSections, ringCatSheaf_map_leTop X.left]
   rfl
 
 /-- **The refinement of Tag 0GPK asserted by Tag 0GPL.** If the inverse image along an
@@ -286,7 +286,7 @@ theorem exists_iso_pullbackTensor_over_base (X Y : Over (Spec (.of R)))
     letI : Linear R (SheafOfModules.{u} Y.left.ringCatSheaf) := modulesLinear R Y
     F.Linear R →
       ∃ (f : Y.left ≅ X.left) (L : Y.left.Modules),
-        Stacks.SheafOfModules.IsInvertible Y.left.presheaf Y.left.ringCatSheaf.2 L ∧
+        Stacks.SheafOfModules.IsInvertible Y.left.presheaf Y.left.ringCatSheaf.property L ∧
         Nonempty (coherentToModules X.left ⋙ pullbackTensor f.hom L ≅
           F ⋙ coherentToModules Y.left) ∧
         f.hom ≫ X.hom = Y.hom := by

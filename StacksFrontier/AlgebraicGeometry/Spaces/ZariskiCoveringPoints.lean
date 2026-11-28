@@ -8,6 +8,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.OpenSubspaceCorrespondence
 public import StacksFrontier.AlgebraicGeometry.Spaces.Representable.Bootstrap.SheafFromSubsheaves
 public import StacksFrontier.AlgebraicGeometry.Spaces.SmallZariskiSite
 public import StacksFrontier.AlgebraicGeometry.Spaces.SubspacePreimage
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Zariski coverings and coverings of the point space (Stacks 03BZ)
@@ -465,15 +466,15 @@ theorem isCovering_iff_iSup_openSubspacesOrderIso
         openSubspacesOrderIso B S hS F hF E.1 := by
   let : TopologicalSpace (points B S hS F) :=
     pointTopology B S hS F
-  let G : Subfunctor F := E.1.1
-  have hG : IsAlgebraicSpace B S hS G.toFunctor := E.1.2.1
-  let W (i : E.2.I₀) : Subfunctor F := (E.2.X i).1
+  let G : Subfunctor F := E.1.val
+  have hG : IsAlgebraicSpace B S hS G.toFunctor := E.1.property.1
+  let W (i : E.2.I₀) : Subfunctor F := (E.2.X i).val
   have hle (i : E.2.I₀) : W i ≤ G := (E.2.f i).le
   let V (i : E.2.I₀) : Subfunctor G.toFunctor := (W i).preimage G.ι
   have hV (i : E.2.I₀) : IsOpenSubspace B S hS (V i) := by
     rw [show V i = Subfunctor.range (Subfunctor.homOfLe (hle i)) from
       preimage_eq_range_homOfLe (hle i)]
-    exact isOpenSubspace_of_le B S hS (W i) G (E.2.X i).2
+    exact isOpenSubspace_of_le B S hS (W i) G (E.2.X i).property
       (hle i)
   let gmap := pointsMap B S hS G.toFunctor G.ι
   let umap (i : E.2.I₀) :=
@@ -491,7 +492,7 @@ theorem isCovering_iff_iSup_openSubspacesOrderIso
       OpenSubspaces.IsCovering B S hS F E ↔
         (⋃ i, Set.range (vmap i)) = Set.univ := by
     change IsZariskiCover B S hS E.2.I₀
-        (fun i => (E.2.X i).1.preimage E.1.1.ι) ↔ _
+        (fun i => (E.2.X i).val.preimage E.1.val.ι) ↔ _
     simpa [G, V] using
       (isZariskiCover_iff_iUnion_points B S hS G.toFunctor hG E.2.I₀ V hV)
   have hpoints_iff :
@@ -533,7 +534,7 @@ theorem isCovering_iff_iSup_openSubspacesOrderIso
         obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hp
         obtain ⟨q, hq⟩ := Set.mem_range.mp hi
         obtain ⟨v, -, hv₂⟩ := exists_point_of_isPullback_presheaf B S hS
-          (hV i).1 (E.2.X i).2.1 hG hF (Subfunctor.isPullback_preimage G.ι (W i)) q p hq
+          (hV i).1 (E.2.X i).property.1 hG hF (Subfunctor.isPullback_preimage G.ι (W i)) q p hq
         exact Set.mem_iUnion.mpr ⟨i, Set.mem_range.mpr ⟨v, hv₂⟩⟩
   let e := openSubspacesOrderIso B S hS F hF
   have he_i (i : E.2.I₀) : (e (E.2.X i) : Set (points B S hS F)) =

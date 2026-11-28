@@ -405,14 +405,14 @@ def atlasHomEquiv {T T' : BigFppfOver C S hS} (m : T' ⟶ T) :
     G.SitePoint T' ≃ {φ : (atlasFunctor.{u, w} G hG).obj (atlasObj T') ⟶
       (atlasFunctor.{u, w} G hG).obj (atlasObj T) // (stackProj.{u, w} G hG).IsHomLift m φ} where
   toFun g := ⟨atlasHom.{u, w} G hG m g, isHomLift_atlasHom.{u, w} G hG m g⟩
-  invFun φ := atlasHomInv.{u, w} G hG φ.1
+  invFun φ := atlasHomInv.{u, w} G hG φ.val
   left_inv g := atlasHomInv_atlasHom.{u, w} G hG m g
-  right_inv φ := Subtype.ext (atlasHom_atlasHomInv.{u, w} G hG m φ.1 φ.2)
+  right_inv φ := Subtype.ext (atlasHom_atlasHomInv.{u, w} G hG m φ.val φ.property)
 
 /-- The value of `atlasHomEquiv m` at a point. -/
 @[simp]
 theorem atlasHomEquiv_apply {T T' : BigFppfOver C S hS} (m : T' ⟶ T) (g : G.SitePoint T') :
-    (atlasHomEquiv.{u, w} G hG m g).1 = atlasHom.{u, w} G hG m g :=
+    (atlasHomEquiv.{u, w} G hG m g).val = atlasHom.{u, w} G hG m g :=
   rfl
 
 /-- **Composition of morphisms between trivial torsors**: the composite of the morphism over

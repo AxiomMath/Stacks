@@ -91,6 +91,9 @@ first cohomology of the small étale site exists.
 * [Stacks Project, Tag 03MV](https://stacks.math.columbia.edu/tag/03MV)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.CohomologyVanishingSituation.instCommRingGlobalFunctions
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -110,9 +113,9 @@ variable (T : CohomologyVanishingSituation.{u, u})
 /-- `X` viewed over `Spec ℤ` is quasi-separated. -/
 theorem isAbsolutelyQuasiSeparated_spaceOverIntegers :
     IsAbsolutelyQuasiSeparated T.site (⊤_ Scheme.{u}) T.containsTerminal T.containsTerminal
-      T.spaceOverIntegers.1 :=
+      T.spaceOverIntegers.obj :=
   isAbsolutelyQuasiSeparated_viewOverIntegers T.site T.base T.containsBase T.containsTerminal
-    T.space.1 T.quasiSeparated
+    T.space.obj T.quasiSeparated
 
 variable (V : BigFppfOver T.site (⊤_ Scheme.{u}) T.containsTerminal)
     [IsAffine ((BigFppfOver.toScheme T.site (⊤_ Scheme.{u}) T.containsTerminal).obj V)]

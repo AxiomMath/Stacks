@@ -476,7 +476,11 @@ theorem sliceExtendXIso_deRhamPairing {X S : Scheme.{u}} (p : X ⟶ S) (a b : �
         ((((deRhamPairing p).μ a b (a + b) rfl).app V).hom (x ⊗ₜ y)) =
       sliceMul p a b (a + b) rfl V (((sliceExtendXIso p a).hom.app V).hom x)
         (((sliceExtendXIso p b).hom.app V).hom y) := by
-  rw [sliceMul_apply, Iso.hom_inv_id_app_apply, Iso.hom_inv_id_app_apply]
+  have ha : ((sliceExtendXIso p a).inv.app V).hom (((sliceExtendXIso p a).hom.app V).hom x) = x :=
+    congrArg (fun f => f.hom x) ((sliceExtendXIso p a).hom_inv_id_app V)
+  have hb : ((sliceExtendXIso p b).inv.app V).hom (((sliceExtendXIso p b).hom.app V).hom y) = y :=
+    congrArg (fun f => f.hom y) ((sliceExtendXIso p b).hom_inv_id_app V)
+  simp only [sliceMul_apply, ha, hb]
   rfl
 
 variable {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) [IsAffine Y] [IsAffine S] [Smooth f]

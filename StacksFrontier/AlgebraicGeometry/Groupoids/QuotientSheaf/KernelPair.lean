@@ -66,8 +66,8 @@ theorem isPullback_toQuotientPresheaf_self (F : C ⥤ Over S) {R U : Over S}
     have hbije : Function.Bijective ct.toPullbackObj := by
       constructor
       · intro x y hxy
-        have h1 : tt.app T' x = tt.app T' y := congrArg (fun p => p.1.1) hxy
-        have h2 : ss.app T' x = ss.app T' y := congrArg (fun p => p.1.2) hxy
+        have h1 : tt.app T' x = tt.app T' y := congrArg (fun p => p.val.1) hxy
+        have h2 : ss.app T' x = ss.app T' y := congrArg (fun p => p.val.2) hxy
         refine (cancel_mono j).mp (prod.hom_ext ?_ ?_)
         · exact (Category.assoc x j prod.fst).trans
             (h1.trans (Category.assoc y j prod.fst).symm)
@@ -81,7 +81,7 @@ theorem isPullback_toQuotientPresheaf_self (F : C ⥤ Over S) {R U : Over S}
           simpa [tt, targetMap, points] using hrt
         · change ss.app T' r = b
           simpa [ss, sourceMap, points] using hrs
-    have hct : IsLimit ct := (PullbackCone.isLimitEquivBijective ct).2 hbije
+    have hct : IsLimit ct := (PullbackCone.isLimitEquivBijective ct).invFun hbije
     exact (IsLimit.equivOfNatIsoOfIso (cospanCompIso ((evaluation Cᵒᵖ (Type u)).obj T') q q)
       (((evaluation Cᵒᵖ (Type u)).obj T').mapCone c) ct
       (WalkingCospan.ext (Iso.refl _) (by

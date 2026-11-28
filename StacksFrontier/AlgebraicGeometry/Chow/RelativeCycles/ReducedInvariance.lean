@@ -149,7 +149,7 @@ def relativeCyclesAddEquivReduction :
 `S_red ⟶ S`, read on the underlying families of cycles on fibres. -/
 @[simp]
 theorem relativeCyclesAddEquivReduction_coe (α : ↥(relativeCycles f r)) :
-    (relativeCyclesAddEquivReduction f r α).1 = baseChangeFamily f S.reductionι r α.1 :=
+    (relativeCyclesAddEquivReduction f r α).val = baseChangeFamily f S.reductionι r α.val :=
   relativeCyclesAddEquivOfUniversalHomeomorphism_coe f S.reductionι
     (fun _ => inferInstance) r α
 
@@ -166,26 +166,26 @@ representable: it takes the same value on `S'` and on `S'_red`. -/
 def effectiveRelativeCyclesAddEquivReduction :
     ↥(effectiveRelativeCycles f r) ≃+
       ↥(effectiveRelativeCycles (pullback.snd f S.reductionι) r) where
-  toFun α := ⟨relativeCyclesAddEquivReduction f r α.1, by
+  toFun α := ⟨relativeCyclesAddEquivReduction f r α.val, by
     rw [mem_effectiveRelativeCycles, relativeCyclesAddEquivReduction_coe]
-    exact isEffectiveFamily_baseChangeFamily f S.reductionι r α.1.1 α.2⟩
-  invFun β := ⟨(relativeCyclesAddEquivReduction f r).symm β.1, by
+    exact isEffectiveFamily_baseChangeFamily f S.reductionι r α.val.val α.property⟩
+  invFun β := ⟨(relativeCyclesAddEquivReduction f r).symm β.val, by
     rw [mem_effectiveRelativeCycles]
     refine (isEffectiveFamily_iff_baseChangeFamily f S.reductionι r _).mpr ?_
     rw [← relativeCyclesAddEquivReduction_coe f r,
       (relativeCyclesAddEquivReduction f r).apply_symm_apply]
-    exact β.2⟩
-  left_inv α := Subtype.ext ((relativeCyclesAddEquivReduction f r).symm_apply_apply α.1)
-  right_inv β := Subtype.ext ((relativeCyclesAddEquivReduction f r).apply_symm_apply β.1)
-  map_add' α β := Subtype.ext (map_add (relativeCyclesAddEquivReduction f r) α.1 β.1)
+    exact β.property⟩
+  left_inv α := Subtype.ext ((relativeCyclesAddEquivReduction f r).symm_apply_apply α.val)
+  right_inv β := Subtype.ext ((relativeCyclesAddEquivReduction f r).apply_symm_apply β.val)
+  map_add' α β := Subtype.ext (map_add (relativeCyclesAddEquivReduction f r) α.val β.val)
 
 /-- The equivalence of `Stacks.Chow.effectiveRelativeCyclesAddEquivReduction` is base change
 along `S_red ⟶ S`, read on the underlying families of cycles on fibres. -/
 @[simp]
 theorem effectiveRelativeCyclesAddEquivReduction_coe (α : ↥(effectiveRelativeCycles f r)) :
-    (effectiveRelativeCyclesAddEquivReduction f r α).1.1 =
-      baseChangeFamily f S.reductionι r α.1.1 :=
-  relativeCyclesAddEquivReduction_coe f r α.1
+    (effectiveRelativeCyclesAddEquivReduction f r α).val.val =
+      baseChangeFamily f S.reductionι r α.val.val :=
+  relativeCyclesAddEquivReduction_coe f r α.val
 
 end Stacks.Chow
 

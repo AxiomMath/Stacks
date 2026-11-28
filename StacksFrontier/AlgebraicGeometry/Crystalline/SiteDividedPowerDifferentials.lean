@@ -147,7 +147,7 @@ def dpDescLinear {M : ModuleCat.{v} B} (D : M.Derivation f)
       change (D : _root_.Derivation A B M).liftKaehlerDifferential
         (dividedPowerDifferentialRelation hJ x n) = 0
       simp only [dividedPowerDifferentialRelation, map_sub, map_smul, hdA]
-      rw [hD n x x.2, sub_self])
+      rw [hD n x x.property, sub_self])
 
 /-- The descended map sends `dpd hJ b` to `D.d b`. -/
 theorem dpDescLinear_d {M : ModuleCat.{v} B} (D : M.Derivation f)

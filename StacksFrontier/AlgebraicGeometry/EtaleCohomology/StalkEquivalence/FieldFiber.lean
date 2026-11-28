@@ -162,12 +162,12 @@ theorem exists_finite_separable_factorization (U : SmallEtale B (Spec (.of K)) h
       j ≫ toResiduePoint B K hK sbar U =
         Spec.map (CommRingCat.ofHom (algebraMap
           ((Spec (CommRingCat.of K)).residueField (sbar.hom default)) E)) ∧
-      ∃ g : Spec (.of ↥(GeometricPoint.separableClosure sbar)) ⟶ Spec (.of E), y.1 = g ≫ j := by
+      ∃ g : Spec (.of ↥(GeometricPoint.separableClosure sbar)) ⟶ Spec (.of E), y.val = g ≫ j := by
   classical
   obtain ⟨I, E, hEf, hEa, hEfin, hEsep, e, hinv⟩ :=
     exists_sigma_spec_iso_toResiduePoint B K hK sbar U
   obtain ⟨i, g, hg⟩ := exists_factorization_spec_sigma (fun i ↦ Spec (.of (E i)))
-    ↥(GeometricPoint.separableClosure sbar) e y.1
+    ↥(GeometricPoint.separableClosure sbar) e y.val
   refine ⟨E i, hEf i, hEa i, hEfin i, hEsep i,
     Sigma.ι (fun i ↦ Spec (.of (E i))) i ≫ e.inv, inferInstance, ?_, g, hg⟩
   rw [Category.assoc, hinv, Sigma.ι_comp_desc]
@@ -190,11 +190,11 @@ theorem isOpen_stabilizer_galoisFiberAction (U : SmallEtale B (Spec (.of K)) hK)
       Spec.map (CommRingCat.ofHom (algebraMap
         ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
         ↥(GeometricPoint.separableClosure sbar))) := by
-    have h2 : y.1 ≫ toResiduePoint B K hK sbar U =
+    have h2 : y.val ≫ toResiduePoint B K hK sbar U =
         Spec.map (CommRingCat.ofHom (algebraMap
           ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
           ↥(GeometricPoint.separableClosure sbar))) := by
-      rw [toResiduePoint, ← Category.assoc, y.2]
+      rw [toResiduePoint, ← Category.assoc, y.property]
       exact sepClosureOver_comp_residuePointIso_inv K sbar
     rwa [hgy, Category.assoc, hover] at h2
   have hset : {σ : GeometricPoint.absoluteGaloisGroup sbar |
@@ -234,7 +234,7 @@ theorem specMap_algebraMap_comp_residuePointIso :
 point.** -/
 theorem exists_geometricPointFiber_base_eq (U : SmallEtale B (Spec (.of K)) hK)
     (x : (SmallEtale.toScheme B (Spec (.of K)) hK).obj U) :
-    ∃ p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U, p.1.base default = x := by
+    ∃ p : (geometricPointFiber B (Spec (.of K)) hK sbar).obj U, p.val.base default = x := by
   classical
   obtain ⟨I, E, hEf, hEa, hEfin, hEsep, e, hinv⟩ :=
     exists_sigma_spec_iso_toResiduePoint B K hK sbar U
@@ -293,28 +293,28 @@ theorem exists_transitive_refinement (U : SmallEtale B (Spec (.of K)) hK)
   let f : V ⟶ U := Stacks.EtaleCohomology.mkHom B hK (V := V) (W := U) j rfl
   have hfj : (SmallEtale.toScheme B (Spec (.of K)) hK).map f = j := rfl
   have hbase : ∀ z : (sepClosureFiber B (Spec (.of K)) hK sbar).obj V,
-      z.1 ≫ Spec.map (CommRingCat.ofHom (algebraMap
+      z.val ≫ Spec.map (CommRingCat.ofHom (algebraMap
           ((Spec (CommRingCat.of K)).residueField (sbar.hom default)) E)) =
         Spec.map (CommRingCat.ofHom (algebraMap
           ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
           ↥(GeometricPoint.separableClosure sbar))) := by
     intro z
-    have hzj : (z.1 ≫ j) ≫ B.inclusion.map U.obj.hom =
-        GeometricPoint.sepClosureOver sbar := (Category.assoc _ _ _).trans z.2
-    exact (congrArg (fun w ↦ z.1 ≫ w) hover).symm.trans
-      ((Category.assoc z.1 j (toResiduePoint B K hK sbar U)).symm.trans
-        ((Category.assoc (z.1 ≫ j) (B.inclusion.map U.obj.hom)
+    have hzj : (z.val ≫ j) ≫ B.inclusion.map U.obj.hom =
+        GeometricPoint.sepClosureOver sbar := (Category.assoc _ _ _).trans z.property
+    exact (congrArg (fun w ↦ z.val ≫ w) hover).symm.trans
+      ((Category.assoc z.val j (toResiduePoint B K hK sbar U)).symm.trans
+        ((Category.assoc (z.val ≫ j) (B.inclusion.map U.obj.hom)
             (residuePointIso K sbar).inv).symm.trans
           ((congrArg (fun w ↦ w ≫ (residuePointIso K sbar).inv) hzj).trans
             (sepClosureOver_comp_residuePointIso_inv K sbar))))
   have hq2 : g ≫ B.inclusion.map V.obj.hom = GeometricPoint.sepClosureOver sbar := by
     rw [hVhom, ← Category.assoc, ← hgy]
-    exact y.2
+    exact y.property
   let q' : (sepClosureFiber B (Spec (.of K)) hK sbar).obj V := ⟨g, hq2⟩
   refine ⟨V, f, geometricPointFiberSepClosureEquiv B K hK sbar V q', ?_, ?_⟩
   · rw [geometricPointFiberSepClosureEquiv_map, ← hpy]
     refine congrArg _ (Subtype.ext ?_)
-    change g ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map f = y.1
+    change g ≫ (SmallEtale.toScheme B (Spec (.of K)) hK).map f = y.val
     rw [hfj, hgy]
   · intro r
     let r' := (geometricPointFiberSepClosureEquiv B K hK sbar V).symm r
@@ -324,12 +324,12 @@ theorem exists_transitive_refinement (U : SmallEtale B (Spec (.of K)) hK)
       ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
       ↥(GeometricPoint.separableClosure sbar) E
       (specMapOverFieldEquiv _ _ E ⟨g, hbase q'⟩)
-      (specMapOverFieldEquiv _ _ E ⟨r'.1, hbase r'⟩)
+      (specMapOverFieldEquiv _ _ E ⟨r'.val, hbase r'⟩)
     refine ⟨σ, ?_⟩
     have hpre := specMapOverFieldEquiv_precomp
       ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
       ↥(GeometricPoint.separableClosure sbar) E σ ⟨g, hbase q'⟩
-    have hval : Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ g = r'.1 :=
+    have hval : Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ g = r'.val :=
       congrArg Subtype.val ((specMapOverFieldEquiv
         ((Spec (CommRingCat.of K)).residueField (sbar.hom default))
         ↥(GeometricPoint.separableClosure sbar) E).injective (hpre.trans hσ))

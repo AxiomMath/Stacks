@@ -323,14 +323,12 @@ def conormalSheafRestrictionIso :
   letI : HasSheafify J AddCommGrpCat.{max w u v u₀ v₀ z} :=
     GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max w u v u₀ v₀ z, v, u} J
   letI : J.WEqualsLocallyBijective AddCommGrpCat.{max w u v u₀ v₀ z} :=
-    GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{v, _, u, _,
-      max w u v u₀ v₀ z} J
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max w u v u₀ v₀ z} J
   letI : HasSheafify J₀ AddCommGrpCat.{max w u v u₀ v₀ z} :=
     GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max w u v u₀ v₀ z, v₀,
       u₀} J₀
   letI : J₀.WEqualsLocallyBijective AddCommGrpCat.{max w u v u₀ v₀ z} :=
-    GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{v₀, _, u₀, _,
-      max w u v u₀ v₀ z} J₀
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u₀, v₀, max w u v u₀ v₀ z} J₀
   ((sheafifyAlongRestrictionIso.{w, max w u v u₀ v₀ z} J₀ J G
       (quotientToRingSheaf J A B φ)).app
     ((liftModules.{v, u, w, max u₀ v₀ z} _).obj (conormalPresheaf φ.hom))).symm
@@ -349,14 +347,12 @@ def tensorDifferentialsSheafRestrictionIso :
   letI : HasSheafify J AddCommGrpCat.{max w u v u₀ v₀ z} :=
     GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max w u v u₀ v₀ z, v, u} J
   letI : J.WEqualsLocallyBijective AddCommGrpCat.{max w u v u₀ v₀ z} :=
-    GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{v, _, u, _,
-      max w u v u₀ v₀ z} J
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max w u v u₀ v₀ z} J
   letI : HasSheafify J₀ AddCommGrpCat.{max w u v u₀ v₀ z} :=
     GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max w u v u₀ v₀ z, v₀,
       u₀} J₀
   letI : J₀.WEqualsLocallyBijective AddCommGrpCat.{max w u v u₀ v₀ z} :=
-    GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{v₀, _, u₀, _,
-      max w u v u₀ v₀ z} J₀
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u₀, v₀, max w u v u₀ v₀ z} J₀
   ((sheafifyAlongRestrictionIso.{w, max w u v u₀ v₀ z} J₀ J G
       (quotientToRingSheaf J A B φ)).app
     ((liftModules.{v, u, w, max u₀ v₀ z} _).obj (tensorPresheaf φ.hom a.hom))).symm
@@ -379,14 +375,12 @@ theorem conormalSheafRestrictionIso_hom_comp_conormalSequence_f :
   let : HasSheafify J AddCommGrpCat.{max w u v u₀ v₀ z} :=
     GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max w u v u₀ v₀ z, v, u} J
   let : J.WEqualsLocallyBijective AddCommGrpCat.{max w u v u₀ v₀ z} :=
-    GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{v, _, u, _,
-      max w u v u₀ v₀ z} J
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max w u v u₀ v₀ z} J
   let : HasSheafify J₀ AddCommGrpCat.{max w u v u₀ v₀ z} :=
     GrothendieckTopology.hasSheafify_addCommGrpCat_of_essentiallySmall.{max w u v u₀ v₀ z, v₀,
       u₀} J₀
   let : J₀.WEqualsLocallyBijective AddCommGrpCat.{max w u v u₀ v₀ z} :=
-    GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall.{v₀, _, u₀, _,
-      max w u v u₀ v₀ z} J₀
+    Stacks.SheafOfModules.coefficientLocallyBijective.{u₀, v₀, max w u v u₀ v₀ z} J₀
   have e₁ : (conormalSequence.{v, u, w, max u₀ v₀ z} J R A B a φ).f =
       (PresheafOfModules.sheafification.{max w u v u₀ v₀ z} (quotientToRingSheaf J A B φ)).map
         ((liftModules.{v, u, w, max u₀ v₀ z} _).map (conormalToTensor φ.hom a.hom)) := rfl

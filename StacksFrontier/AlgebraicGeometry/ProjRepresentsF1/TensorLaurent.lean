@@ -85,10 +85,9 @@ namespace Stacks.AlgebraicGeometry.ProjRepresentsF1
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable {T : Scheme.{u}} (L : T.Modules)
-  [hL : Stacks.SheafOfModules.IsInvertible T.presheaf T.ringCatSheaf.2 L]
+  [hL : Stacks.SheafOfModules.IsInvertible T.presheaf T.ringCatSheaf.property L]
 
 /-! ### The Laurent algebra, through a line-bundle situation -/
 
@@ -100,7 +99,7 @@ def laurentSituation : Stacks.LineBundle.Situation.{u} where
   f := 𝟙 T
   L := L
   invertible := (Stacks.InvertiblePullback.stacksIsInvertible_iff_algebraicGeometryIsInvertible
-    T.presheaf T.ringCatSheaf.2 L).mp hL
+    T.presheaf T.ringCatSheaf.property L).mp hL
 
 /-- **The Laurent algebra of Section 01NS is the Laurent algebra of the line-bundle situation**,
 with no transport: both are

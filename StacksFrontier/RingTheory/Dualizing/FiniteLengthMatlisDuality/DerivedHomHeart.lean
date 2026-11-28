@@ -202,9 +202,8 @@ private lemma finiteLength_annihilated_by_maximalIdeal_power
       (IsLocalRing.maximalIdeal A ^ (n + 1)) • ⊤ at hs
     simpa [N, pow_succ, smul_smul, mul_comm] using hs.le
   have hNbot : N = ⊥ :=
-    Submodule.eq_bot_of_le_smul_of_le_jacobson_bot
-      (IsLocalRing.maximalIdeal A) N hNfg hNle (by
-        rw [IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal A) bot_ne_top])
+    Submodule.eq_bot_of_le_smul_of_le_jacobson
+      (IsLocalRing.maximalIdeal A) N hNfg hNle (IsLocalRing.ringJacobson_eq_maximalIdeal A).ge
   refine ⟨n, ?_⟩
   rw [← Submodule.annihilator_top]
   exact Submodule.le_annihilator_iff.mpr hNbot
@@ -223,7 +222,7 @@ private lemma finiteLength_supportDim_le_zero
     have hmle : IsLocalRing.maximalIdeal A ≤ p.asIdeal :=
       Ideal.IsPrime.le_of_pow_le hpow
     have hpeq : p.asIdeal = IsLocalRing.maximalIdeal A :=
-      le_antisymm (IsLocalRing.le_maximalIdeal p.2.ne_top) hmle
+      le_antisymm (IsLocalRing.le_maximalIdeal p.isPrime.ne_top) hmle
     exact Set.mem_singleton_iff.mpr (PrimeSpectrum.ext hpeq)
   by_cases htriv : Subsingleton M
   · rw [Module.supportDim_eq_bot_of_subsingleton]
@@ -321,7 +320,7 @@ lemma supportDim_le_of_support_subset
   change Order.krullDim (Module.support A M) ≤
     Order.krullDim (Module.support A N)
   exact Order.krullDim_le_of_strictMono
-    (fun p : Module.support A M => ⟨p.1, h p.2⟩) fun _ _ => id
+    (fun p : Module.support A M => ⟨p.val, h p.property⟩) fun _ _ => id
 
 private lemma finiteLength_ext_of_finiteLength
     (A : Type u) [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
@@ -798,13 +797,13 @@ private lemma finiteLength_over_artinian_quotient
     let hT : Module.IsTorsionBySet A M
       ((I : Ideal A) : Set A) := by
       intro x a
-      exact Module.mem_annihilator.mp (hI a.2) x
+      exact Module.mem_annihilator.mp (hI a.property) x
     letI := hT.module
     IsFiniteLength (A ⧸ I) M := by
   let hT : Module.IsTorsionBySet A M
     ((I : Ideal A) : Set A) := by
     intro x a
-    exact Module.mem_annihilator.mp (hI a.2) x
+    exact Module.mem_annihilator.mp (hI a.property) x
   let := hT.module
   let : IsScalarTower A (A ⧸ I) M := hT.isScalarTower
   let : IsNoetherian A M := isNoetherian_of_isFiniteLength hM

@@ -89,7 +89,7 @@ namespace Stacks.Chow
 
 open Stacks.Divisors
 
-attribute [local instance] Stacks.Divisors.PrimeDivisor.integral
+attribute [local instance] AlgebraicGeometry.PrimeDivisor.integral
 
 /-! ### The ratio of a meromorphic section to a local generator -/
 
@@ -345,7 +345,7 @@ public theorem weilDivisorL_apply_eq_zero_of_notMem (Z : PrimeDivisor X)
     orderOfVanishing_eq (isTrivializedNear_of_isInvertible L Z.genericPoint)
       (ℱ.isCoordinateAt_one_of_notMem Z hZ).1,
     ← map_one (algebraMap (X.presheaf.stalk Z.genericPoint) X.functionField)]
-  exact Scheme.ord_algebraMap_of_isUnit Z.coheight_genericPoint isUnit_one
+  exact Scheme.ord_algebraMap_eq_zero_of_isUnit isUnit_one
 
 /-- **`div_N(t)` is supported on the family**, as in
 `Stacks.Chow.KeyFormulaSituation.weilDivisorL_apply_eq_zero_of_notMem`. -/
@@ -356,7 +356,7 @@ public theorem weilDivisorN_apply_eq_zero_of_notMem (Z : PrimeDivisor X)
     orderOfVanishing_eq (isTrivializedNear_of_isInvertible N Z.genericPoint)
       (ℱ.isCoordinateAt_one_of_notMem Z hZ).2,
     ← map_one (algebraMap (X.presheaf.stalk Z.genericPoint) X.functionField)]
-  exact Scheme.ord_algebraMap_of_isUnit Z.coheight_genericPoint isUnit_one
+  exact Scheme.ord_algebraMap_eq_zero_of_isUnit isUnit_one
 
 /-! ### The restrictions `s_i|_{Z_i}` and `t_i|_{Z_i}` -/
 

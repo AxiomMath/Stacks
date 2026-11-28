@@ -104,12 +104,13 @@ theorem lsBiderivation_sum_contract
   | empty => simp [lsBiderivation_zero]
   | insert p S hp ih =>
     rw [Finset.sum_insert hp, Finset.sum_insert hp, lsBiderivation_add, ih, map_add, map_add,
-      lsBiderivation_contract_mul _ _ _ p.2.2, idealTensorMap_tmul, kerTensorRelation_comm]
+      lsBiderivation_contract_mul _ _ _ p.2.property, idealTensorMap_tmul, kerTensorRelation_comm]
     congr 1
-    obtain ⟨u, hu⟩ := exists_relationMap_eq P _ (P.lsSection_mem_ker p.2.2)
+    obtain ⟨u, hu⟩ := exists_relationMap_eq P _ (P.lsSection_mem_ker p.2.property)
     rw [kerTensorRelation_tmul P _ _ u hu]
-    refine ker_smul_eq_of_freeQuotientRelationMap_eq P (P.lsSection_mem_ker p.1.2) ?_
-    rw [freeQuotientRelationMap_lsBiderivation_contract _ _ p.2.2, freeQuotientRelationMap_mk, hu]
+    refine ker_smul_eq_of_freeQuotientRelationMap_eq P (P.lsSection_mem_ker p.1.property) ?_
+    rw [freeQuotientRelationMap_lsBiderivation_contract _ _ p.2.property,
+        freeQuotientRelationMap_mk, hu]
     rfl
 
 /-! ### `λ ∘ (d₀ - d₁ + d₂)` kills `J₂²` -/
@@ -433,8 +434,8 @@ theorem exists_cycle_of_relation (r : T →₀ P.Ring) (hr : relationMap P r = 0
     rw [hz]
     refine Ideal.sum_mem _ fun p _ => ?_
     rw [pow_two]
-    exact Ideal.mul_mem_mul (CommAlgCat.standardResolutionContract_mem A _ 0 _ p.1.2)
-      (CommAlgCat.standardResolutionContract_mem A _ 0 _ p.2.2)
+    exact Ideal.mul_mem_mul (CommAlgCat.standardResolutionContract_mem A _ 0 _ p.1.property)
+      (CommAlgCat.standardResolutionContract_mem A _ 0 _ p.2.property)
   have hδ : (𝒫).left.δ (0 : Fin 2) z - (𝒫).left.δ (1 : Fin 2) z = 0 := by
     have h0 : (𝒫).left.δ (0 : Fin 2) z = idealTensorMul _ ξ' := by
       rw [hS, map_sum, hz, map_sum]
@@ -444,7 +445,7 @@ theorem exists_cycle_of_relation (r : T →₀ P.Ring) (hr : relationMap P r = 0
     have h1 : (𝒫).left.δ (1 : Fin 2) z = 0 := by
       rw [hz, map_sum]
       refine Finset.sum_eq_zero fun p _ => ?_
-      rw [map_mul, CommAlgCat.δ_one_standardResolutionContract_zero A _ _ p.2.2, mul_zero]
+      rw [map_mul, CommAlgCat.δ_one_standardResolutionContract_zero A _ _ p.2.property, mul_zero]
     rw [h0, h1, hξ', sub_zero]
   obtain ⟨g, hg⟩ := CommAlgCat.standardResolution_exists_of_delta_sub_delta_eq_zero A _ z hδ
   have hgz : CommAlgCat.faceSumTwo A _ g = z := hg
@@ -522,7 +523,7 @@ theorem lsSurj_negTwo (y : (lichtenbaumSchlessingerComplex P).complex.X (-2))
     simp only [TensorProduct.finsuppScalarRight_apply_tmul_apply, Algebra.smul_def, mul_one,
       map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
     exact this
-  obtain ⟨g, hg, hgz, hgl⟩ := P.exists_cycle_of_relation r (LinearMap.mem_ker.1 r.2) hrI
+  obtain ⟨g, hg, hgz, hgl⟩ := P.exists_cycle_of_relation r (LinearMap.mem_ker.1 r.property) hrI
   refine ⟨uliftUp.{u, v, w} (A := A) (B := B) (-2)
     ((CommAlgCat.cotangentComplex_degreeIso A (CommAlgCat.of A B) 2).inv ((τ 2) g)), ?_, ?_⟩
   · apply ULift.ext

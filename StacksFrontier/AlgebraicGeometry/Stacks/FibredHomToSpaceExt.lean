@@ -95,7 +95,7 @@ theorem hom_ext_of_atlas_charts
     rw [Sieve.ofArrows_eq_pullback_of_isPullback π fun i => IsPullback.of_hasPullback r (π i)]
     exact (BigFppfOver.topology B S hS).pullback_stable r hcover
   refine Space.hom_ext_of_cover B S hS hW _ _ _ hc fun i => ?_
-  obtain ⟨y, m, hm⟩ := 𝒳.2.exists_lift (pullback.fst r (π i) ≫ p) x rfl
+  obtain ⟨y, m, hm⟩ := 𝒳.property.exists_lift (pullback.fst r (π i) ≫ p) x rfl
   have hd := IsHomLift.domain_eq 𝒳.val.p (pullback.fst r (π i) ≫ p) m
   have hmap : 𝒳.val.p.map m = eqToHom hd ≫ (pullback.fst r (π i) ≫ p) := by
     simpa using IsHomLift.fac' 𝒳.val.p (pullback.fst r (π i) ≫ p) m

@@ -375,7 +375,7 @@ private theorem ideal_comap_pow_of_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶
   simp only [Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion,
     Scheme.IdealSheafData.ideal_pow, Pi.pow_apply]
   let e := (f.appIso U).commRingCatIsoToRingEquiv
-  let J := I.ideal ⟨f ''ᵁ U, U.2.image_of_isOpenImmersion f⟩
+  let J := I.ideal ⟨f ''ᵁ U, U.property.image_of_isOpenImmersion f⟩
   change (J ^ n).comap e.symm.toRingHom = J.comap e.symm.toRingHom ^ n
   calc
     (J ^ n).comap e.symm.toRingHom = (J ^ n).map e.toRingHom :=

@@ -189,7 +189,7 @@ public theorem heckeOperatorGL_top {Λ : Type w} [AddCommMonoid Λ]
       exact le_antisymm ((Submodule.toAddSubgroup_le _ _).1 (AddSubgroup.relIndex_eq_one.1 h1)) h₂
     · rw [h₁ w hw, hout w hw]
   rw [heckeOperatorGL, finsum_eq_single _ ⟨L₀, hnb⟩ fun L' hL' =>
-    absurd (Subtype.ext (huniq L'.1 L'.2)) hL']
+    absurd (Subtype.ext (huniq L'.val L'.property)) hL']
   have hrep := latticeRep_smul_standard k L₀
   have hstab : x * s * latticeRep L₀ ∈
       MulAction.stabilizer (GL (Fin n) (AdeleRing K)) (AdelicLattice.standard K n) := by

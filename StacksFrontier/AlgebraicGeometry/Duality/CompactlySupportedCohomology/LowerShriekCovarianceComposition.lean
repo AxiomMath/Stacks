@@ -41,6 +41,9 @@ compactification `X` of `U` over `X`, and the map `Ri_!(K|_U) ⟶ K` is the one 
 * [Stacks Project, Tag 0G4Y](https://stacks.math.columbia.edu/tag/0G4Y)
 -/
 
+attribute [local instance] AlgebraicGeometry.faithful_boundedCoherentToPlusCoh
+attribute [local instance] AlgebraicGeometry.full_boundedCoherentToPlusCoh
+
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(𝒪_X)` for a scheme.

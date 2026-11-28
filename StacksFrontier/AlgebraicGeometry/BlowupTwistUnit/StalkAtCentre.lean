@@ -64,7 +64,7 @@ theorem notMem_of_surjective_of_isLocalizedModule {A : Type u} [CommRing A]
   have e3 : k ((s : A) - a * t) = 0 := by rw [map_sub, ← e2, e1, sub_self]
   obtain ⟨s', hs'⟩ := (IsLocalizedModule.eq_zero_iff q.primeCompl k).mp e3
   rw [Submonoid.smul_def, smul_eq_mul, mul_sub, sub_eq_zero] at hs'
-  have hns : (s' : A) * (s : A) ∈ q.primeCompl := mul_mem s'.2 s.2
+  have hns : (s' : A) * (s : A) ∈ q.primeCompl := mul_mem s'.property s.property
   exact hns (by rw [hs']; exact q.mul_mem_left _ (q.mul_mem_left _ ht))
 
 /-! ### Primes of the local ring and points specializing to the point -/

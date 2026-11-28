@@ -100,7 +100,7 @@ public theorem isFlat_overFunctor_moduleSheafOverConstantCoefficients
   let P := ObjectProperty.ofObj (fun x : ↥X.obj =>
     (geometricSitePoint B X (.ofPoint X.obj x)).ulift.{max (u + 1) r})
   have hP : P.IsConservativeFamilyOfPoints :=
-    isConservativeFamilyOfPoints_uliftGeometricSitePoint.{u, max (u + 1) r, r} B X
+    isConservativeFamilyOfPoints_uliftGeometricSitePoint.{u, r} B X
   have : (SmallEtale.topology B X.obj X.property).WEqualsLocallyBijective
       (Type (max (u + 1) r)) :=
     GrothendieckTopology.wEqualsLocallyBijective_type _

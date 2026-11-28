@@ -114,8 +114,8 @@ private lemma exists_fg_le_zeroLocus_eq {R : Type u} [CommRing R] (I : Ideal R)
       PrimeSpectrum.zeroLocus (J : Set R) = PrimeSpectrum.zeroLocus (I : Set R) := by
   classical
   obtain ⟨s, hs⟩ := hI.elim_finite_subcover
-    (fun a : I ↦ (PrimeSpectrum.basicOpen a.1 : Set (PrimeSpectrum R)))
-    (fun a ↦ (PrimeSpectrum.basicOpen a.1).isOpen) (by
+    (fun a : I ↦ (PrimeSpectrum.basicOpen a.val : Set (PrimeSpectrum R)))
+    (fun a ↦ (PrimeSpectrum.basicOpen a.val).isOpen) (by
       intro p hp
       simp only [Set.mem_compl_iff, PrimeSpectrum.mem_zeroLocus,
         SetLike.coe_subset_coe] at hp

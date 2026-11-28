@@ -239,8 +239,6 @@ namespace Stacks.DeRhamSmooth
 
 open Stacks.DeRhamDirectImage Stacks.Cohomology.HigherDirectImage CochainComplex.HomComplex
 
-attribute [-instance] Stacks.Cohomology.SpectralLimit.hasSheafifyOpensMax
-
 /-- Two morphisms of cochains respecting a filtration which are equal act equally on the graded
 pieces. -/
 theorem actionGr_congr {C D : Type*} [Category C] [Abelian C] [Category D] [Abelian D]

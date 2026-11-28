@@ -370,8 +370,8 @@ theorem finite_quotient_span_of_finite_image [IsTopologicalGroup π]
   obtain ⟨k₀, hk₀⟩ : ∃ k₀, maximalIdeal S ^ k₀ ≤ Ideal.span {t} := by
     have : IsLocalRing (R ⧸ J) := isLocalRing_quotient_of_le J hJm
     have : IsArtinianRing (R ⧸ J) := IsArtinianRing.of_finite (R ⧸ J) (R ⧸ J)
-    obtain ⟨k, hk⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := R ⧸ J)
-    rw [Ideal.jacobson_bot, ringJacobson_eq_maximalIdeal] at hk
+    obtain ⟨k, hk⟩ := IsArtinianRing.isNilpotent_jacobson (R ⧸ J)
+    rw [ringJacobson_eq_maximalIdeal] at hk
     refine ⟨k, ?_⟩
     rw [← IsLocalRing.map_maximalIdeal_of_surjective mk Ideal.Quotient.mk_surjective,
       ← Ideal.map_pow, Ideal.map_le_iff_le_comap, hspanJ]

@@ -116,7 +116,7 @@ theorem isIsoStalksOver_torsionSectionSheafHom_kummerDivisorSection_standard :
       simpa only [Category.id_comp, Set.mem_preimage] using this
   set t' := (π ≫ affineLineBaseMap k pW).appTop (coordinate k) with ht'def
   have hloc := isLocalEquation_of_isPullback_origin k i V (π ≫ affineLineBaseMap k pW) ψ hpb
-  have hO : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ V := fun p _ => p.2
+  have hO : (⊤ : V.toScheme.Opens) ≤ V.ι ⁻¹ᵁ V := fun p _ => p.property
   have happ := appLE_ι_topIso_hom V hO t'
   have hNY : IsUnit ((N : ℕ) : Γ(pullback j V.ι, ⊤)) :=
     isUnit_natCast_globalSections_of_over (pullback.snd j V.ι ≫ V.ι ≫ g ≫ pW) hN

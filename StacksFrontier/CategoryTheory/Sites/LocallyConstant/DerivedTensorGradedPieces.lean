@@ -183,7 +183,7 @@ def kerShortComplex {a : ℕ} {M : ModuleCat.{s} Λ} (π : (Fin a → (Λ ⧸ I)
   X₃ := M
   f := ModuleCat.ofHom (LinearMap.ker π).subtype
   g := ModuleCat.ofHom π
-  zero := ModuleCat.hom_ext (LinearMap.ext fun x => x.2)
+  zero := ModuleCat.hom_ext (LinearMap.ext fun x => x.property)
 
 /-- **The sequence `0 ⟶ ker π ⟶ (Fin a → Λ/I) ⟶ M ⟶ 0` is short exact** when `π` is
 surjective. -/
@@ -204,7 +204,7 @@ theorem smul_eq_zero_idealPowSuccQuot (n : ℕ) (r : Λ) (hr : r ∈ I)
   have hval : ((r • y : ↥(I ^ n)) : Λ) = (y : Λ) * r := by
     simp [mul_comm]
   rw [pow_succ, hval]
-  exact Ideal.mul_mem_mul y.2 hr
+  exact Ideal.mul_mem_mul y.property hr
 
 end Algebra
 
@@ -361,7 +361,7 @@ theorem exists_approx_derivedTensorConstant
       exact Ideal.mul_mem_right c I hr
     have hZkill : ∀ r ∈ I, ∀ x : (kerShortComplex Λ I π).X₁, r • x = 0 := by
       change ∀ r ∈ I, ∀ x : ModuleCat.of Λ (LinearMap.ker π), r • x = 0
-      exact fun r hr x => Subtype.ext (hambient r hr x.1)
+      exact fun r hr x => Subtype.ext (hambient r hr x.val)
     obtain ⟨XZ, CZ, fZ, gZ, hZ, hdistZ, hXZ, hCZ⟩ := ih _ hZfg hZkill
     obtain ⟨v, wmap, δ, hdistSES⟩ := exists_distTriang_derivedTensorConstant_of_shortExact
       J Λ T K (kerShortComplex Λ I π) (shortExact_kerShortComplex Λ I π hπ)

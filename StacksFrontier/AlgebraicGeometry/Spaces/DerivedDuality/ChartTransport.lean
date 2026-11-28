@@ -37,8 +37,7 @@ namespace Stacks.SheafOfModules.ModelFinitePresentation
 
 universe w u₁ v₁ u₂ v₂
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  CategoryTheory.Functor.sheafPushforwardContinuous
+attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
 
 /-- The pushforward of the structure sheaf along an invertible structure map is the structure
 sheaf. -/
@@ -154,8 +153,7 @@ omit [HasSheafify X.J AddCommGrpCat.{u}]
 theorem siteEquivModulesEquiv_functor :
     (siteEquivModulesEquiv eqv φ).functor = SheafOfModules.pushforward.{u} φ := rfl
 
-attribute [local implicit_reducible] CategoryTheory.sheafCompose
-  CategoryTheory.Functor.sheafPushforwardContinuous
+attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
 
 /-- The inverse structure map of an equivalence of ringed sites with invertible structure map is
 invertible. -/

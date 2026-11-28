@@ -101,10 +101,6 @@ open Stacks.AlgebraicGeometry.ComponentDegrees
 
 universe u
 
--- Sheafification on the opens of a space is the instance of the small site here; the instance for
--- enlarged coefficients would make the abelian structures built from it differ by unfolding.
-attribute [-instance] Stacks.Cohomology.SpectralLimit.hasSheafifyOpensMax
-
 namespace AlgebraicGeometry
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} (f : X ⟶ Spec (.of k))
@@ -312,16 +308,16 @@ theorem nonempty_pullback_zeroScheme_iso_unit_of_isRegularSection [IsProper f]
       ((zeroScheme X L (s.eval (op ⊤))).subscheme : Type u) :=
     discreteTopology_of_isProper_of_topologicalKrullDim_le_zero k
       ((zeroScheme X L (s.eval (op ⊤))).subschemeι ≫ f) hdim0
-  have hLpre : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L := hL
+  have hLpre : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L := hL
   have hpull : SheafOfModules.IsInvertible
       (zeroScheme X L (s.eval (op ⊤))).subscheme.presheaf
-      (zeroScheme X L (s.eval (op ⊤))).subscheme.ringCatSheaf.2
+      (zeroScheme X L (s.eval (op ⊤))).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L) :=
     Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback
       (zeroScheme X L (s.eval (op ⊤))).subschemeι L hLpre
   have hpull' : Stacks.SheafOfModules.IsInvertible
       (zeroScheme X L (s.eval (op ⊤))).subscheme.presheaf
-      (zeroScheme X L (s.eval (op ⊤))).subscheme.ringCatSheaf.2
+      (zeroScheme X L (s.eval (op ⊤))).subscheme.ringCatSheaf.property
       ((Scheme.Modules.pullback (zeroScheme X L (s.eval (op ⊤))).subschemeι).obj L) :=
     Stacks.InvertibleBridge.stacksIsInvertible_of_algebraicGeometryIsInvertible
   exact Stacks.SheafOfModules.nonempty_iso_unit_of_discreteTopology
@@ -393,7 +389,7 @@ theorem supportSet_zeroScheme_eq_empty_of_invertibleCurveDegree_nonpos [IsProper
     (hs : s.eval (op ⊤) ≠ 0) (hdeg : @invertibleCurveDegree k _ X f _ hdim L hL ≤ 0) :
     (zeroScheme X L (s.eval (op ⊤))).supportSet = ∅ := by
   by_contra hne
-  obtain ⟨x, hx⟩ := Set.nonempty_iff_ne_empty.mpr hne
+  obtain ⟨x, hx⟩ := Set.ne_empty_iff_nonempty.mp hne
   have hrange : x ∈ Set.range (zeroScheme X L (s.eval (op ⊤))).subschemeι := by
     rw [Scheme.IdealSheafData.range_subschemeι]; exact hx
   obtain ⟨z, -⟩ := hrange
@@ -519,8 +515,8 @@ theorem globalSectionsMulNegOne_ne_zero [IsIntegral X] (L : X.Modules)
       Stacks.SheafOfModules.Invertible.mulNegOneIso_toSheafify X.presheaf
         X.ringCatSheaf.property L (op ⊤) _ _]
     exact hzero
-  have hSV : s.eval (op V) = (L.val.map hi.op).hom (s.eval (op ⊤)) := by
-    simp [PresheafOfModules.sections.eval]
+  have hSV : s.eval (op V) = (L.val.map hi.op).hom (s.eval (op ⊤)) :=
+    (PresheafOfModules.sections_property s hi.op).symm
   have hres := Stacks.SheafOfModules.tensorPairing_res ψ hi (s.eval (op ⊤)) (t.eval (op ⊤))
   rw [htop, map_zero] at hres
   have h0 : tensorPairing ψ V (s.eval (op V))

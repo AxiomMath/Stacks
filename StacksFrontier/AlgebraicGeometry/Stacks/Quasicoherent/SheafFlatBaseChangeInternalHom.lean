@@ -43,6 +43,8 @@ global section of `SheafHom(𝒪[p], 𝒪[p])`.
 * [Stacks Project, Tag 0764](https://stacks.math.columbia.edu/tag/0764)
 -/
 
+attribute [local instance] AlgebraicGeometry.Stack.AlgebraicStacks.essentiallySmall_ringedSite
+
 @[expose] public section
 
 open CategoryTheory

@@ -91,7 +91,7 @@ public def geometricPointOfEtalePointLift (V : SmallEtale B X hX)
 /-- The tautological lift hits the point it was built from. -/
 public theorem geometricPointOfEtalePointLift_base (V : SmallEtale B X hX)
     (x : (SmallEtale.toScheme B X hX).obj V) :
-    (geometricPointOfEtalePointLift B X hX V x).1 default = x :=
+    (geometricPointOfEtalePointLift B X hX V x).val default = x :=
   GeometricPoint.ofPoint_liesOver _ x
 
 variable {F G : Sheaf (SmallEtale.topology B X hX) AddCommGrpCat.{v}}
@@ -107,7 +107,7 @@ private theorem mem_range_of_lift {V W : SmallEtale B X hX}
     (q : (GeometricPoint.ofPoint ((SmallEtale.toScheme B X hX).obj V) x).source ⟶
       (SmallEtale.toScheme B X hX).obj W)
     (hq : q ≫ (SmallEtale.toScheme B X hX).map f =
-      (geometricPointOfEtalePointLift B X hX V x).1) :
+      (geometricPointOfEtalePointLift B X hX V x).val) :
     x ∈ Set.range (B.inclusion.map f.hom.left) := by
   refine ⟨q default, .trans ?_ (geometricPointOfEtalePointLift_base B X hX V x)⟩
   rw [← hq]; rfl
@@ -147,10 +147,10 @@ public theorem isLocallySurjective_of_surjective_etaleStalkMap [UnivLE.{u, v}] (
   refine ⟨Y, f ≫ r.hom, ⟨F.obj.map (f ≫ l.hom).op c, ?_⟩, ?_⟩
   · rwa [NatTrans.naturality_apply, op_comp, op_comp, G.obj.map_comp, G.obj.map_comp,
       ConcreteCategory.comp_apply, ConcreteCategory.comp_apply]
-  · have h1 : y'.1 ≫ (SmallEtale.toScheme B X hX).map f = Z.val.1 := congrArg Subtype.val hy'
-    have h2 : Z.val.1 ≫ (SmallEtale.toScheme B X hX).map r.hom = p.1 :=
+  · have h1 : y'.val ≫ (SmallEtale.toScheme B X hX).map f = Z.val.val := congrArg Subtype.val hy'
+    have h2 : Z.val.val ≫ (SmallEtale.toScheme B X hX).map r.hom = p.val :=
       congrArg Subtype.val r.map_val
-    refine mem_range_of_lift B X hX (f ≫ r.hom) x y'.1 ?_
+    refine mem_range_of_lift B X hX (f ≫ r.hom) x y'.val ?_
     rw [Functor.map_comp]
     exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) h1).trans h2)
 
@@ -176,7 +176,7 @@ public theorem isLocallyInjective_of_injective_etaleStalkMap [UnivLE.{u, v}] (α
     rw [Φ.toPresheafFiber_naturality_apply α.hom, Φ.toPresheafFiber_naturality_apply α.hom]
     exact congrArg (Φ.toPresheafFiber V p G.obj) ha
   obtain ⟨Y, f, y', hy', heq⟩ := (Φ.toPresheafFiber_eq_iff' V p a₁ a₂).1 hgerm
-  exact ⟨Y, f, heq, mem_range_of_lift B X hX f x y'.1 (congrArg Subtype.val hy')⟩
+  exact ⟨Y, f, heq, mem_range_of_lift B X hX f x y'.val (congrArg Subtype.val hy')⟩
 
 /-- **Stacks 03PU**, the isomorphism case for abelian sheaves. A morphism of abelian sheaves on
 the small étale site of `X` whose induced map on the stalk at every geometric point of `X` is an

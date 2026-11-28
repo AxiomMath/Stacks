@@ -431,7 +431,7 @@ private theorem nonempty_torsorCohomologyClassification (X : TopCat.{u})
       refine Iff.trans (Iff.symm hinjV.eq_iff) ?_
       rw [hd, hqres]
       exact hgfiber V a
-    let gi : (toCategoricalTorsor X H F).1.presheaf ⟶
+    let gi : (toCategoricalTorsor X H F).val.presheaf ⟶
         (J.cocomplex.X 0).obj ⋙ forget AddCommGrpCat.{max u v} := {
       app := fun U => ↾(fun t => g.app U.unop t.down)
       naturality := by

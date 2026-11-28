@@ -110,7 +110,7 @@ private theorem ringOfSpec_mk_X_zero_eq_zero {Y : Scheme}
     (hsq : u' ≫ Spec.map (CommRingCat.ofHom (HomogeneousLocalization.Away.map φE (zA 1))) =
       v' ≫ Spec.map (CommRingCat.ofHom (HomogeneousLocalization.Away.map φC₁ (zA 1))))
     (h0 : (MvPolynomial.X 0 : MvPolynomial (Fin (1 + 1)) κ) ∈ lineGrading κ (1 • 1)) :
-    ringOfSpec u' (HomogeneousLocalization.Away.mk (lineGrading κ) (φE.2 (zA_mem 1)) 1
+    ringOfSpec u' (HomogeneousLocalization.Away.mk (lineGrading κ) (φE.map_mem (zA_mem 1)) 1
       (MvPolynomial.X 0) h0) = 0 := by
   have hzA0 : zA 0 ∈ grading (1 • 1) := by
     rw [smul_eq_mul, mul_one]
@@ -123,7 +123,7 @@ private theorem ringOfSpec_mk_X_zero_eq_zero {Y : Scheme}
     simp only [φC₁_zA]
     exact Localization.mk_zero _
   have hTE : HomogeneousLocalization.Away.map φE (zA 1) T =
-      HomogeneousLocalization.Away.mk (lineGrading κ) (φE.2 (zA_mem 1)) 1 (MvPolynomial.X 0)
+      HomogeneousLocalization.Away.mk (lineGrading κ) (φE.map_mem (zA_mem 1)) 1 (MvPolynomial.X 0)
         h0 := by
     rw [HomogeneousLocalization.Away.map_mk, HomogeneousLocalization.ext_iff_val,
       HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.Away.val_mk]
@@ -143,7 +143,8 @@ private theorem finrank_le_of_chart {Y : Scheme} (g : Y ⟶ Spec (.of k))
     (hsq : u' ≫ Spec.map (CommRingCat.ofHom (HomogeneousLocalization.Away.map φE (zA 1))) =
       v' ≫ Spec.map (CommRingCat.ofHom (HomogeneousLocalization.Away.map φC₁ (zA 1))))
     (hg : g ≫ Spec.map (CommRingCat.ofHom (algebraMap R k)) =
-      u' ≫ Proj.awayι (lineGrading κ) (φE (zA 1)) (φE.2 (zA_mem 1)) Nat.one_pos ≫ jE ≫ X_to_R) :
+      u' ≫ Proj.awayι (lineGrading κ) (φE (zA 1)) (φE.map_mem (zA_mem 1)) Nat.one_pos ≫ jE ≫
+          X_to_R) :
     Module.finrank k (cohomologyOverField k g (SheafOfModules.unit Y.ringCatSheaf) 0) ≤ 2 := by
   have hX1 : φE (zA 1) = MvPolynomial.X 1 := by
     rw [φE_zA]
@@ -161,7 +162,7 @@ private theorem finrank_le_of_chart {Y : Scheme} (g : Y ⟶ Spec (.of k))
       (algebraMap κ (lineGrading κ 0))
   have hge : g = u' ≫ Spec.map (CommRingCat.ofHom (coeffE.comp (algebraMap k κ))) := by
     rw [← cancel_mono (Spec.map (CommRingCat.ofHom (algebraMap R k))), hg, jE_comp_X_to_R,
-      reassoc_of% (awayι_comp_P1toSpec _ hX1 (φE.2 (zA_mem 1)))]
+      reassoc_of% (awayι_comp_P1toSpec _ hX1 (φE.map_mem (zA_mem 1)))]
     simp only [coeffE, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
   have hφ : ((Scheme.ΓSpecIso (.of k)).inv ≫ g.appLE ⊤ ⊤ (by simp)).hom =
       (ringOfSpec u').comp (coeffE.comp (algebraMap k κ)) := by
@@ -185,7 +186,7 @@ private theorem finrank_le_of_chart {Y : Scheme} (g : Y ⟶ Spec (.of k))
   have hLsurj : Function.Surjective L := by
     intro z
     obtain ⟨y, rfl⟩ := hsurj z
-    obtain ⟨c, hc⟩ := exists_coeff_of_eq_zero _ hX1 (φE.2 (zA_mem 1)) h0 (ringOfSpec u')
+    obtain ⟨c, hc⟩ := exists_coeff_of_eq_zero _ hX1 (φE.map_mem (zA_mem 1)) h0 (ringOfSpec u')
       (ringOfSpec_mk_X_zero_eq_zero u' v' hsq h0) y
     exact ⟨c, hc.symm⟩
   have hfin : Module.Finite k κ := Module.finite_of_finrank_pos (by rw [finrank_κ]; norm_num)
@@ -228,8 +229,8 @@ theorem finrank_meet_le {I I' : XR.IdealSheafData} (hI : I = jE.ker) (hI' : I' =
       v w ∈ Proj.basicOpen (lineGrading k) (φC₁ (zA 1)) := fun w =>
     mem_basicOpen_of_jE_eq_jC₁ (u w) (v w)
       (by rw [← Scheme.Hom.comp_apply, huv, Scheme.Hom.comp_apply])
-  let ιE := Proj.awayι (lineGrading κ) (φE (zA 1)) (φE.2 (zA_mem 1)) Nat.one_pos
-  let ιC := Proj.awayι (lineGrading k) (φC₁ (zA 1)) (φC₁.2 (zA_mem 1)) Nat.one_pos
+  let ιE := Proj.awayι (lineGrading κ) (φE (zA 1)) (φE.map_mem (zA_mem 1)) Nat.one_pos
+  let ιC := Proj.awayι (lineGrading k) (φC₁ (zA 1)) (φC₁.map_mem (zA_mem 1)) Nat.one_pos
   let ιX := Proj.awayι grading (zA 1) (zA_mem 1) Nat.one_pos
   obtain ⟨u', hu'⟩ := exists_comp_eq_of_forall_mem_opensRange ιE u fun w => by
     rw [Proj.opensRange_awayι]

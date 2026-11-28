@@ -82,7 +82,7 @@ theorem final_cofinalSequenceIndex {I : Ideal A} (J : ℕ → Ideal A)
     (hJ : IsCofinalVanishingSequence A (PrimeSpectrum.zeroLocus (I : Set A)) J) :
     (cofinalSequenceIndex J hJ).Final := by
   refine Monotone.final_functor_iff _ |>.mpr fun L => ?_
-  obtain ⟨n, hn⟩ := hJ.2.2 L.down.1 (PrimeSpectrum.zeroLocus_eq_iff.mpr L.down.2)
+  obtain ⟨n, hn⟩ := hJ.2.2 L.down.val (PrimeSpectrum.zeroLocus_eq_iff.mpr L.down.property)
   exact ⟨ULift.up n, hn⟩
 
 /-- The diagram of quotient spectra of a cofinal sequence is the restriction of the diagram of
@@ -130,12 +130,12 @@ theorem le_of_comp_supportStageToAffine (I : Ideal A) {K L : SupportIdeal I}
     (g : (BigAffineFppf.inclusion B S hS).obj (supportStage B S hS hA f I L) ⟶
       (BigAffineFppf.inclusion B S hS).obj (supportStage B S hS hA f I K))
     (hg : g ≫ supportStageToAffine B S hS hA f I K = supportStageToAffine B S hS hA f I L) :
-    K.1 ≤ L.1 := by
+    K.val ≤ L.val := by
   have h := congrArg (BigFppfOver.toScheme B S hS).map hg
   rw [Functor.map_comp] at h
-  let φ : Spec (.of (A ⧸ L.1)) ⟶ Spec (.of (A ⧸ K.1)) := (BigFppfOver.toScheme B S hS).map g
-  change φ ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.1)) =
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L.1)) at h
+  let φ : Spec (.of (A ⧸ L.val)) ⟶ Spec (.of (A ⧸ K.val)) := (BigFppfOver.toScheme B S hS).map g
+  change φ ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk K.val)) =
+    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk L.val)) at h
   rw [← Spec.map_preimage φ, ← Spec.map_comp] at h
   have hr := Spec.map_injective h
   intro a ha
@@ -152,7 +152,7 @@ theorem le_of_comp_colimit_ι (I : Ideal A) {K L : SupportIndex I}
         ((BigAffineFppf.inclusion B S hS).map g) ≫
           colimit.ι (supportSheafDiagram B S hS hA f I) K =
         colimit.ι (supportSheafDiagram B S hS hA f I) L) :
-    K.down.1 ≤ L.down.1 := by
+    K.down.val ≤ L.down.val := by
   have h := congrArg (· ≫ colimit.desc _ (supportAffineCocone B S hS hA f I)) hg
   simp only [Category.assoc, colimit.ι_desc] at h
   change _ ≫ (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map
@@ -221,17 +221,17 @@ theorem exists_isCofinalVanishingSequence_of_isCountablyIndexed (I : Ideal A)
       colimit.ι (supportSheafDiagram B S hS hA f I) L ≫ c.inv := fun L =>
     exists_factor_to_affine_stage B S hS _ ℕ D hD e _
       (colimit.ι (supportSheafDiagram B S hS hA f I) L ≫ c.inv)
-  have hcof : ∀ L : SupportIndex I, ∃ m, (K m).down.1 ≤ L.down.1 := by
+  have hcof : ∀ L : SupportIndex I, ∃ m, (K m).down.val ≤ L.down.val := by
     intro L
     obtain ⟨m, h, hh⟩ := hB L
     refine ⟨m, le_of_comp_colimit_ι B S hS hA f I (h ≫ k m) ?_⟩
     rw [← cancel_mono c.inv, Functor.map_comp, Functor.map_comp]
     simp only [Category.assoc]
     rw [hk m, hh]
-  have hzero : ∀ n, PrimeSpectrum.zeroLocus ((K n).down.1 : Set A) =
+  have hzero : ∀ n, PrimeSpectrum.zeroLocus ((K n).down.val : Set A) =
       PrimeSpectrum.zeroLocus (I : Set A) := fun n =>
-    PrimeSpectrum.zeroLocus_eq_iff.mpr (K n).down.2
-  refine ⟨partialInfIdeal fun n => (K n).down.1, partialInfIdeal_succ_le _,
+    PrimeSpectrum.zeroLocus_eq_iff.mpr (K n).down.property
+  refine ⟨partialInfIdeal fun n => (K n).down.val, partialInfIdeal_succ_le _,
     zeroLocus_partialInfIdeal _ hzero, fun L hL => ?_⟩
   obtain ⟨m, hm⟩ := hcof (ULift.up (OrderDual.toDual ⟨L, PrimeSpectrum.zeroLocus_eq_iff.mp hL⟩))
   exact ⟨m, (partialInfIdeal_le _ m).trans hm⟩

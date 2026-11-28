@@ -165,7 +165,7 @@ theorem exists_point_isSeparable_of_etale
   let algΛ : Algebra Λ L := ((algebraMap l L).comp (algebraMap Λ l)).toAlgebra
   have : IsScalarTower Λ l L := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   have : Algebra.IsSeparable l L := hsep
-  have hL : B.Contains (Spec (.of L)) := B.residueField_spec_contains Pb.left.2 p
+  have hL : B.Contains (Spec (.of L)) := B.residueField_spec_contains Pb.left.property p
   let jp : B.obj hL ⟶ Pb.left := B.inclusion.preimage (X.fromSpecResidueField p)
   have hjp : B.inclusion.map jp = X.fromSpecResidueField p := B.inclusion.map_preimage _
   let PL : BigFppfOver B S hS := Over.mk (jp ≫ Pb.hom)

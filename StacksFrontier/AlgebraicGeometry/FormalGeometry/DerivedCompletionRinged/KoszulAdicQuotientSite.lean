@@ -376,7 +376,7 @@ has one element, `CategoryTheory.AlternatingCech.eq_topIdx`, so this is an isomo
 inverse `AlgebraicGeometry.RingedSite.koszulTopTermInj`. -/
 def koszulTopTermProj : (koszulPowerComplexOn X f M n).X (koszulTopDeg r) ⟶ M :=
   Pi.π (fun S : AlternatingCech.Idx r (koszulTopDeg r) =>
-    (koszulPowerFunctorOn X f M n).obj S.1) (AlternatingCech.topIdx r)
+    (koszulPowerFunctorOn X f M n).obj S.val) (AlternatingCech.topIdx r)
 
 /-- The inverse of `AlgebraicGeometry.RingedSite.koszulTopTermProj`: the lift all of whose
 components are the identity. -/
@@ -479,7 +479,7 @@ theorem map_f_koszulTopDeg_comp_koszulTopTermProj {m k : ℕ} (hkm : k ≤ m) :
   refine (AlternatingCech.mapX_comp_pi (koszulPowerTransDownOn X f M hkm)
     (AlternatingCech.topIdx r)).trans ?_
   rw [koszulPowerTransDownOn_app,
-    show koszulScalarOn X f (AlternatingCech.downExp m k (AlternatingCech.topIdx r).1) M =
+    show koszulScalarOn X f (AlternatingCech.downExp m k (AlternatingCech.topIdx r).val) M =
         koszulScalarOn X f 0 M from
       koszulScalarOn_congr X f (fun i => by simp [AlternatingCech.downExp]) M,
     koszulScalarOn_zero]

@@ -163,12 +163,12 @@ public theorem mono_stalkFunctor_map_of_nhds_basis {X : TopCat.{u}} (x : X)
     Types.FilteredColimit.jointly_surjective_of_isColimit₂
       (isColimitOfPreserves (forget AddCommGrpCat.{u}) (colimit.isColimit D)) a b
   have hmap : colimit.ι D j ≫ (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map f =
-      f.app (Opposite.op j.unop.1) ≫ colimit.ι E j := by
+      f.app (Opposite.op j.unop.val) ≫ colimit.ι E j := by
     change colimit.ι D j ≫ colim.map (restrict.map f) =
       (restrict.map f).app j ≫ colimit.ι E j
     exact colimit.ι_map (restrict.map f) j
-  have hG : (colimit.ι E j) ((f.app (Opposite.op j.unop.1)) s) =
-      (colimit.ι E j) ((f.app (Opposite.op j.unop.1)) t) := by
+  have hG : (colimit.ι E j) ((f.app (Opposite.op j.unop.val)) s) =
+      (colimit.ι E j) ((f.app (Opposite.op j.unop.val)) t) := by
     change ((colimit.ι D j ≫
         (TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x).map f) s) =
       ((colimit.ι D j ≫
@@ -176,11 +176,11 @@ public theorem mono_stalkFunctor_map_of_nhds_basis {X : TopCat.{u}} (x : X)
     rw [hmap] at hab
     convert hab using 1 <;> rfl
   obtain ⟨k, g, heq⟩ :=
-    ((colimit.isColimit E).eq_iff' ((f.app (Opposite.op j.unop.1)) s)
-      ((f.app (Opposite.op j.unop.1)) t)).mp hG
-  let W : Opens X := k.unop.1
-  have hxW : x ∈ W := k.unop.2
-  obtain ⟨V, hV𝔘, hVW⟩ := hbasis.mem_iff.mp (W.2.mem_nhds hxW)
+    ((colimit.isColimit E).eq_iff' ((f.app (Opposite.op j.unop.val)) s)
+      ((f.app (Opposite.op j.unop.val)) t)).mp hG
+  let W : Opens X := k.unop.val
+  have hxW : x ∈ W := k.unop.property
+  obtain ⟨V, hV𝔘, hVW⟩ := hbasis.mem_iff.mp (W.is_open'.mem_nhds hxW)
   have hxV : x ∈ V := mem_of_mem_nhds (hbasis.mem_of_mem hV𝔘)
   let g' : (⟨V, hxV⟩ : OpenNhds x) ⟶ ⟨W, hxW⟩ := homOfLE hVW
   let α := restrict.map f

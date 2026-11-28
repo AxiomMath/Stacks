@@ -444,7 +444,8 @@ noncomputable def lineHomeomorph :
     (Space.schemePointsHomeomorph C S hS _)
 
 /-- The zero locus of the coordinate of `𝔸¹_S`. -/
-def zeroLocus : Set (underlyingScheme C S hS (Space.additiveGroupSiteObject C S hS)) :=
+noncomputable def zeroLocus :
+    Set (underlyingScheme C S hS (Space.additiveGroupSiteObject C S hS)) :=
   ((underlyingScheme C S hS (Space.additiveGroupSiteObject C S hS)).basicOpen
     (coordinate C S hS) : Set _)ᶜ
 

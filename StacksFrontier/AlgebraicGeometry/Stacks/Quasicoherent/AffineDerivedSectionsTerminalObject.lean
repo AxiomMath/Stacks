@@ -57,6 +57,10 @@ then carries the base change property from `N` to `K`.
 * [Stacks Project, Tag 0H0X](https://stacks.math.columbia.edu/tag/0H0X)
 -/
 
+attribute [local instance] AlgebraicGeometry.Stack.FlatFppf.additive_affineFppfModuleRestrictionSucc
+attribute [local instance]
+  AlgebraicGeometry.Stack.FlatFppf.isEquivalence_affineFppfDerivedRestrictionSucc
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -70,10 +74,6 @@ namespace AlgebraicGeometry.Stack.FlatFppf
 
 attribute [local instance] hasSheafify_fppfAssociatedTopology_succ
   wEqualsLocallyBijective_fppfAssociatedTopology_succ
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
 
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 

@@ -28,6 +28,13 @@ coefficients of `1` vanish in positive degree, so `∇ 1 = 0`; and by the Leibni
 * `...SmallSite.pairConnection_unit_pairUnitEquiv` — `∇ (r · 1) = 1 ⊗ d r`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry Simplicial

@@ -127,8 +127,8 @@ theorem PrimeDivisor.exists_schematic_neighborhood
       subspacePointSet B S hS X (schematicLocus B S hS X)).Nonempty) :
     ∃ U : ElementaryEtaleNeighborhood B S hS X hX (Z.genericPoint B S hS X),
       IsOpenImmersion B S hS U.toSpace ∧
-      AlgebraicGeometry.IsIntegral U.scheme.left.1 ∧
-      IsLocallyNoetherian U.scheme.left.1 ∧
+      AlgebraicGeometry.IsIntegral U.scheme.left.obj ∧
+      IsLocallyNoetherian U.scheme.left.obj ∧
       coheight U.point = 1 := by
   classical
   have _ : IrreducibleSpace (points B S hS X) := hInt.2.2

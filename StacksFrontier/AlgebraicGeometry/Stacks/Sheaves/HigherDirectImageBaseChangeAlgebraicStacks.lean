@@ -893,9 +893,9 @@ noncomputable def moduleHigherDirectImageBaseChangeIsoOfHasEqualizers
   let : PreservesFiniteLimits Pf' := inferInstance
   -- Acyclicity is phrased through derived categories; any models serve, and these are local.
   letI := HasDerivedCategory.standard
-    (SheafOfModules (ringStructureSheafCore B S hS pX' hX' τ hτ))
+    (SheafOfModules.{max (u + 1) a} (ringStructureSheafCore B S hS pX' hX' τ hτ))
   letI := HasDerivedCategory.standard
-    (SheafOfModules (ringStructureSheafCore B S hS p𝒴' h𝒴' τ hτ))
+    (SheafOfModules.{max (u + 1) a} (ringStructureSheafCore B S hS p𝒴' h𝒴' τ hτ))
   have hac : ∀ I, Injective I → Pf'.rightAcyclic (Qg'.obj I) := fun I hI => by
     let := hI
     refine (Stacks.RightDerivedComp.rightAcyclic_iff_acyclic Pf' (Qg'.obj I)).2 fun m hm => ?_
@@ -1018,6 +1018,20 @@ naturally in F"]
 noncomputable def moduleHigherDirectImageBaseChangeIso {𝒳 𝒴 𝒴' : AlgebraicStacks.{u, w} B S hS}
     (f : 𝒳 ⟶ 𝒴) (g : 𝒴' ⟶ 𝒴) (τ : GrothendieckTopology B.Schemes) (hτ : τ ≤ B.topology)
     (n : ℕ) :
+    haveI : (associatedTopology B S hS 𝒴.val.val.p τ).WEqualsLocallyBijective
+        AddCommGrpCat.{max (u + 1) a} :=
+      wEqualsLocallyBijective_associatedTopology_of_essentiallySmall B S hS _ τ
+    haveI : (associatedTopology B S hS 𝒴'.val.val.p τ).WEqualsLocallyBijective
+        AddCommGrpCat.{max (u + 1) a} :=
+      wEqualsLocallyBijective_associatedTopology_of_essentiallySmall B S hS _ τ
+    haveI : (associatedTopology B S hS 𝒳.val.val.p τ).WEqualsLocallyBijective
+        AddCommGrpCat.{max (u + 1) a} :=
+      wEqualsLocallyBijective_associatedTopology_of_essentiallySmall B S hS _ τ
+    haveI : (associatedTopology B S hS (TwoFibreProductOver.structureFunctor 𝒳.val.val.p
+        𝒴'.val.val.p 𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
+        (CatFiberedInGroupoids.homFunctor g.hom)) τ).WEqualsLocallyBijective
+        AddCommGrpCat.{max (u + 1) a} :=
+      wEqualsLocallyBijective_associatedTopology_of_essentiallySmall B S hS _ τ
     (moduleSheafPushforward.{u, u + 1, u, max (u + 1) a} B S hS 𝒳.val.val.p 𝒴.val.val.p
           𝒳.val.property 𝒴.val.property (CatFiberedInGroupoids.homFunctor f.hom)
           (CatFiberedInGroupoids.homFunctor_comp_p f.hom) τ hτ).rightDerived n ⋙
@@ -1043,6 +1057,20 @@ noncomputable def moduleHigherDirectImageBaseChangeIso {𝒳 𝒴 𝒴' : Algebr
           (TwoFibreProductOver.snd 𝒳.val.val.p 𝒴'.val.val.p 𝒴.val.val.p
             (CatFiberedInGroupoids.homFunctor f.hom) (CatFiberedInGroupoids.homFunctor g.hom))
           TwoFibreProductOver.snd_comp_eq τ hτ).rightDerived n :=
+  haveI : (associatedTopology B S hS 𝒴.val.val.p τ).WEqualsLocallyBijective
+      AddCommGrpCat.{max (u + 1) a} :=
+    wEqualsLocallyBijective_associatedTopology_of_essentiallySmall B S hS _ τ
+  haveI : (associatedTopology B S hS 𝒴'.val.val.p τ).WEqualsLocallyBijective
+      AddCommGrpCat.{max (u + 1) a} :=
+    wEqualsLocallyBijective_associatedTopology_of_essentiallySmall B S hS _ τ
+  haveI : (associatedTopology B S hS 𝒳.val.val.p τ).WEqualsLocallyBijective
+      AddCommGrpCat.{max (u + 1) a} :=
+    wEqualsLocallyBijective_associatedTopology_of_essentiallySmall B S hS _ τ
+  haveI : (associatedTopology B S hS (TwoFibreProductOver.structureFunctor 𝒳.val.val.p
+      𝒴'.val.val.p 𝒴.val.val.p (CatFiberedInGroupoids.homFunctor f.hom)
+      (CatFiberedInGroupoids.homFunctor g.hom)) τ).WEqualsLocallyBijective
+      AddCommGrpCat.{max (u + 1) a} :=
+    wEqualsLocallyBijective_associatedTopology_of_essentiallySmall B S hS _ τ
   letI := hasEqualizers_twoFibreProductOver B S hS f g
   moduleHigherDirectImageBaseChangeIsoOfHasEqualizers B S hS _ _ _ _ _ τ hτ 𝒳.val.property
     𝒴'.val.property 𝒴.val.property (CatFiberedInGroupoids.homFunctor_comp_p f.hom)

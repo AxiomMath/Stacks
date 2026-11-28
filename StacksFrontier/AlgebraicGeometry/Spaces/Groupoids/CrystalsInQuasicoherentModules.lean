@@ -481,7 +481,7 @@ theorem mk_affineOpens_le_cardinalBound (D : SchemeSystem.{u}) (i : D.I) :
 /-- The cardinal attached to a system of schemes dominates the cardinality of the sections of
 the structure sheaf of each of its schemes over each affine open. -/
 theorem mk_sections_le_cardinalBound (D : SchemeSystem.{u}) (i : D.I)
-    (U : (D.X i).affineOpens) : #Γ(D.X i, U.1) ≤ cardinalBound D :=
+    (U : (D.X i).affineOpens) : #Γ(D.X i, U.val) ≤ cardinalBound D :=
   ((D.X i).mk_sections_le_size U).trans (size_le_cardinalBound D i)
 
 /-! ### Directedness -/
@@ -497,8 +497,9 @@ theorem isFiltered_cardinalGeneratedSubcrystal_of_aleph0_le {D : SchemeSystem.{u
     (M : Crystal D) {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) :
     IsFiltered (CardinalGeneratedSubcrystal M κ) where
   cocone_objs N N' :=
-    ⟨⟨N.1.join N'.1, Subcrystal.isCardinalGenerated_join hκ N.2 N'.2⟩,
-      homOfLE (Subcrystal.le_join_left N.1 N'.1), homOfLE (Subcrystal.le_join_right N.1 N'.1),
+    ⟨⟨N.val.join N'.val, Subcrystal.isCardinalGenerated_join hκ N.property N'.property⟩,
+      homOfLE (Subcrystal.le_join_left N.val N'.val),
+          homOfLE (Subcrystal.le_join_right N.val N'.val),
       trivial⟩
   cocone_maps _ N' _ _ := ⟨N', 𝟙 N', Subsingleton.elim _ _⟩
   nonempty := ⟨⟨⊥, Subcrystal.isCardinalGenerated_bot _⟩⟩

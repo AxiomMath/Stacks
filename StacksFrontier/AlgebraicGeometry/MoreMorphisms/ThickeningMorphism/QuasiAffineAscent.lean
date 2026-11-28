@@ -221,21 +221,21 @@ theorem exists_finite_affine_basicOpen_cover (Y : Scheme.{u}) [Scheme.IsQuasiAff
       (∀ i j, IsAffineOpen (A i ⊓ A j)) ∧ ⨆ i, A i = ⊤ := by
   classical
   have hcov : (Set.univ : Set Y) ⊆
-      ⋃ j : {f : Γ(Y, ⊤) // IsAffineOpen (Y.basicOpen f)}, (Y.basicOpen j.1 : Set Y) := by
+      ⋃ j : {f : Γ(Y, ⊤) // IsAffineOpen (Y.basicOpen f)}, (Y.basicOpen j.val : Set Y) := by
     intro y _
     obtain ⟨f, hf, hyf⟩ := exists_isAffineOpen_basicOpen_mem Y y
     exact Set.mem_iUnion.mpr ⟨⟨f, hf⟩, hyf⟩
   obtain ⟨S, hS⟩ := (isCompact_univ (X := Y)).elim_finite_subcover
-    (fun j : {f : Γ(Y, ⊤) // IsAffineOpen (Y.basicOpen f)} => (Y.basicOpen j.1 : Set Y))
-    (fun j => (Y.basicOpen j.1).isOpen) hcov
+    (fun j : {f : Γ(Y, ⊤) // IsAffineOpen (Y.basicOpen f)} => (Y.basicOpen j.val : Set Y))
+    (fun j => (Y.basicOpen j.val).isOpen) hcov
   refine ⟨{j : {f : Γ(Y, ⊤) // IsAffineOpen (Y.basicOpen f)} // j ∈ S}, inferInstance,
-    fun j => Y.basicOpen j.1.1, fun j => j.1.2, ?_, ?_⟩
+    fun j => Y.basicOpen j.val.val, fun j => j.val.property, ?_, ?_⟩
   · intro i j
-    have h1 : Y.basicOpen i.1.1 ⊓ Y.basicOpen j.1.1
-        = Y.basicOpen ((j.1.1 : Γ(Y, ⊤)) |_ (Y.basicOpen i.1.1)) := by
+    have h1 : Y.basicOpen i.val.val ⊓ Y.basicOpen j.val.val
+        = Y.basicOpen ((j.val.val : Γ(Y, ⊤)) |_ (Y.basicOpen i.val.val)) := by
       rw [TopCat.Presheaf.restrictOpen, TopCat.Presheaf.restrict, Scheme.basicOpen_res]
     rw [h1]
-    exact i.1.2.basicOpen _
+    exact i.val.property.basicOpen _
   · refine TopologicalSpace.Opens.ext (Set.eq_univ_of_univ_subset ?_)
     refine hS.trans ?_
     simp only [TopologicalSpace.Opens.coe_iSup]
@@ -246,7 +246,7 @@ theorem exists_finite_affine_basicOpen_cover (Y : Scheme.{u}) [Scheme.IsQuasiAff
 /-- `AlgebraicGeometry.exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isCompact` with the
 nonvanishing locus presented by an equation, so that no open has to be rewritten inside a type. -/
 theorem exists_pow_mul_eq_zero_of_res_eq_zero {X : Scheme.{u}} {U V : X.Opens}
-    (hU : IsCompact U.1) (x f : Γ(X, U)) (hVU : V ≤ U) (hV : V = X.basicOpen f)
+    (hU : IsCompact U.carrier) (x f : Γ(X, U)) (hVU : V ≤ U) (hV : V = X.basicOpen f)
     (H : x |_ V = 0) : ∃ n : ℕ, f ^ n * x = 0 := by
   subst hV
   exact exists_pow_mul_eq_zero_of_res_basicOpen_eq_zero_of_isCompact X hU x f H
@@ -514,7 +514,7 @@ theorem isFiniteOrderThickening_of_isThickening {X X' : Scheme.{u}} {i : X ⟶ X
     IsFiniteOrderThickening i := by
   have hfg : ∀ U : X'.affineOpens, (i.ker.ideal U).FG := by
     intro U
-    have _ : IsNoetherianRing Γ(X', U.1) := IsLocallyNoetherian.component_noetherian U
+    have _ : IsNoetherianRing Γ(X', U.val) := IsLocallyNoetherian.component_noetherian U
     exact IsNoetherian.noetherian _
   exact ⟨hi.1, exists_pow_eq_bot_of_fg_of_support_eq_top hfg hi.support_ker_eq_top⟩
 

@@ -205,7 +205,7 @@ theorem exists_eq_or_factor {Y : BigFppfOver B S hS} (a b : Y ⟶ V)
   · set O : ((F).obj Y).Opens := (F).map c ⁻¹ᵁ ((F).map E.Δ).opensRange
     have H : Set.range (O.ι ≫ (F).map c) ⊆ Set.range ((F).map E.Δ) := by
       rintro _ ⟨z, rfl⟩
-      exact z.2
+      exact z.property
     refine ⟨O, hy, Or.inl ?_⟩
     rw [← hcs, ← hct, ← Category.assoc, ← Category.assoc,
       ← IsOpenImmersion.lift_fac ((F).map E.Δ) (O.ι ≫ (F).map c) H, Category.assoc,
@@ -213,14 +213,14 @@ theorem exists_eq_or_factor {Y : BigFppfOver B S hS} (a b : Y ⟶ V)
   · set O : ((F).obj Y).Opens := (F).map c ⁻¹ᵁ ((F).map E.s ⁻¹ᵁ ((F).map E.j).opensRange)
     have Ha : Set.range (O.ι ≫ (F).map a) ⊆ Set.range ((F).map E.j) := by
       rintro _ ⟨z, rfl⟩
-      have hz := z.2
+      have hz := z.property
       change (F).map E.s ((F).map c (O.ι z)) ∈ Set.range ((F).map E.j) at hz
       change ((F).map a) (O.ι z) ∈ _
       rw [← hcs]
       exact hz
     have Hb : Set.range (O.ι ≫ (F).map b) ⊆ Set.range ((F).map E.j) := by
       rintro _ ⟨z, rfl⟩
-      have hz := z.2
+      have hz := z.property
       change (F).map E.s ((F).map c (O.ι z)) ∈ Set.range ((F).map E.j) at hz
       change ((F).map b) (O.ι z) ∈ _
       rw [← hct]

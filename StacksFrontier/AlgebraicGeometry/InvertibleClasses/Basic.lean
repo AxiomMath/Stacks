@@ -106,7 +106,7 @@ Tag 0B8M, which `Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFr
 proves for `Stacks.SheafOfModules.IsInvertible`, transported along
 `Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry`. -/
 instance (priority := 100) isFiniteLocallyFreeOfRank_one_of_isInvertible (X : Scheme.{u})
-    (L : X.Modules) [hL : IsInvertible X.presheaf X.ringCatSheaf.2 L] :
+    (L : X.Modules) [hL : IsInvertible X.presheaf X.ringCatSheaf.property L] :
     IsFiniteLocallyFreeOfRank.{u, u, u} L 1 :=
   (Stacks.SheafOfModules.Scheme.isInvertible_iff_isFiniteLocallyFreeOfRank_one X L).1
     ((Stacks.SheafOfModules.isInvertible_iff_algebraicGeometry X.toRingedSpace.presheaf
@@ -118,7 +118,7 @@ rank one, hence finite locally free, hence of finite presentation by
 (4) ⟹ (1) of Tag 05P2. This is the hypothesis Tag 01CE places on the factor it tensors a
 coherent module by. -/
 instance (priority := 100) isFinitePresentation_of_isInvertible (X : Scheme.{u}) (L : X.Modules)
-    [IsInvertible X.presheaf X.ringCatSheaf.2 L] : L.IsFinitePresentation :=
+    [IsInvertible X.presheaf X.ringCatSheaf.property L] : L.IsFinitePresentation :=
   have h := IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
   have := (Stacks.FiniteLocallyFree.isFiniteLocallyFree_iff_algebraicGeometry L).2 h
   Stacks.FiniteLocallyFree.isFinitePresentation L
@@ -133,7 +133,7 @@ freeness, the comparison
 `AlgebraicGeometry.invertibleCurveDegree_eq_curveDegree` applies to every invertible sheaf. -/
 theorem invertibleCurveDegree_eq_curveDegree_one (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     invertibleCurveDegree k f hdim L = curveDegree k f hdim L 1 :=
   invertibleCurveDegree_eq_curveDegree k f hdim L
 
@@ -144,10 +144,10 @@ sheaf has degree zero (`AlgebraicGeometry.invertibleCurveDegree_unit_eq_zero`, w
 require. -/
 theorem invertibleCurveDegree_eq_zero_of_iso_unit (k : Type u) [Field k] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (e : L ≅ SheafOfModules.unit X.ringCatSheaf) :
     invertibleCurveDegree k f hdim L = 0 :=
-  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2
+  have : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property
       (SheafOfModules.unit X.ringCatSheaf) :=
     Stacks.SheafOfModules.isInvertible_unit _ _
   (invertibleCurveDegree_eq_of_iso k f hdim e).trans (sub_self _)

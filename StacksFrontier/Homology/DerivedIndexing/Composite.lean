@@ -520,15 +520,12 @@ theorem extendResolutionComparison_f_zero (X : C) :
 the augmentation of the resolution of `P X`, is `P` applied to the augmentation of the
 resolution of `X`. -/
 private lemma ι_f_zero_comp_extendResolutionComparison_f_zero (X : C) :
-    ((injectiveResolution (P.obj X)).ι.f 0 ≫
-        ((injectiveResolution (P.obj X)).cochainComplexXIso 0 0 (by simp)).inv) ≫
-      (((injectiveResolution (P.obj X)).cochainComplexXIso 0 0 (by simp)).hom ≫
+    (injectiveResolution (P.obj X)).ι.f 0 ≫
         (Stacks.Cohomology.RightDerivedEdge.resolutionComparison P X).f 0 ≫
-          P.map ((injectiveResolution X).cochainComplexXIso 0 0 (by simp)).inv) =
+          P.map ((injectiveResolution X).cochainComplexXIso 0 0 (by simp)).inv =
     P.map ((injectiveResolution X).ι.f 0 ≫
       ((injectiveResolution X).cochainComplexXIso 0 0 (by simp)).inv) := by
-  rw [Category.assoc, Iso.inv_hom_id_assoc, P.map_comp,
-    ← Stacks.Cohomology.RightDerivedEdge.ι_f_zero_comp_resolutionComparison P X]
+  rw [P.map_comp, ← Stacks.Cohomology.RightDerivedEdge.ι_f_zero_comp_resolutionComparison P X]
   exact (Category.assoc _ _ _).symm
 
 /-- As morphisms out of the single complex on `P X`, the augmentation of the chosen extended

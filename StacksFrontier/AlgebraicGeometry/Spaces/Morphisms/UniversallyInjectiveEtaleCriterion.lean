@@ -58,8 +58,6 @@ attribute [local instance] pointTopology
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site times out at the default limit
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_UniversallyInjectiveEtaleCriterion :
@@ -70,8 +68,6 @@ local instance (priority := high) hasPullback_presheaf_UniversallyInjectiveEtale
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks in the big fppf site times out at the default limit
 /-- Pullbacks in the big fppf site (instance search times out without this shortcut). -/
 local instance hasPullbacks_site_UniversallyInjectiveEtaleCriterion :
     HasPullbacks (BigFppfOver B S hS) := inferInstance
@@ -209,7 +205,7 @@ private theorem isLocallyQuasiFinite_snd_fieldFibre_of_etale_tests
     fun x _ => ?_
   have hsub : Subsingleton ↥(pointsMap B S hS X f ⁻¹' {pointsMap B S hS X f x}) :=
     ⟨fun a b => Subtype.ext (injective_pointsMap_of_etale_tests B S hS f hinj
-      (a.2.trans b.2.symm))⟩
+      (a.property.trans b.property.symm))⟩
   exact (isIsolatedPoint_fibre_iff_isQuasiFiniteAt B S hS hX hY f hf
     (isDecentSpace_yoneda B S hS U) (pointsMap B S hS X f x) ⟨x, rfl⟩).mp (by
       change IsOpen _

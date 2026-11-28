@@ -117,13 +117,13 @@ attribute [local instance] abelianModulesSheafTensor monoidalModules symmetricMo
   monoidalPreadditiveModules monoidalClosedModules hasTensorModules monoidalComplexes
   modulePullback_preservesAntidiagonalCoproducts liftMonoidal CochainComplex.symmetricCategory
 
--- `TopCat.Sheaf` and `TopCat.Presheaf.IsSheaf` join the list because the canonical tensor
+-- `TopCat.Sheaf` and `TopCat.Presheaf.IsSheaf` have to unfold here because the canonical tensor
 -- product's ring sheaf is `Stacks.SheafOfModules.Tensor.ringSheaf Z.sheaf`, whose argument has
 -- type `TopCat.Sheaf CommRingCat Z.carrier` while `ringSheaf` asks for a
 -- `CategoryTheory.Sheaf (Opens.grothendieckTopology Z.carrier) CommRingCat`.  The two are the
--- same type, but only once `TopCat.Sheaf` is unfolded, so without the attribute the statements
+-- same type, but only once `TopCat.Sheaf` is unfolded, so without that the statements
 -- here are ill-typed at `implicit` transparency and `rw` reports that it did not find a pattern
--- the goal visibly contains.
+-- the goal visibly contains.  Mathlib makes both abbreviations, so neither is listed.
 --
 -- `structureSheafRing` is deliberately *not* in the list.  It is globally
 -- `@[instance_reducible]`, a status that already unfolds at `implicit` transparency, so naming
@@ -131,9 +131,8 @@ attribute [local instance] abelianModulesSheafTensor monoidalModules symmetricMo
 -- here would move it off `instances` transparency and hide it from typeclass *search* -- the
 -- one thing its own declaration site asks for, the instances on `SheafOfModules R` being found
 -- only while `R` reduces to a closed term.
-attribute [local implicit_reducible]
-  StacksDraft.KFlat.modulePullback CategoryTheory.sheafCompose AlgebraicGeometry.SheafedSpace.sheaf
-  TopCat.Sheaf TopCat.Presheaf.IsSheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
+  Stacks.SheafOfModules.Tensor.ringSheaf
 
 /-- The image of a three-fold composite under a functor.  It is used below on `DerivedCategory.Q`
 applied to a coherence of complexes, where splitting the composite inside the proof would cost
@@ -1208,8 +1207,7 @@ attribute [local instance] abelianModulesSheafTensor monoidalModules symmetricMo
 -- it is globally `@[instance_reducible]`, so it already unfolds at `implicit` transparency, and
 -- raising it to `[implicit_reducible]` would only take it off `instances` transparency and out
 -- of typeclass search.
-attribute [local implicit_reducible]
-  StacksDraft.KFlat.modulePullback TopCat.Sheaf TopCat.Presheaf.IsSheaf
+attribute [local implicit_reducible] StacksDraft.KFlat.modulePullback
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 section Triple

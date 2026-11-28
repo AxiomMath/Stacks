@@ -117,10 +117,10 @@ public theorem ker_eq_bot_of_isZero_immersionConormalSheaf (i : Z ⟶ X) [IsClos
     (hsq : i.ker ^ 2 = ⊥) (h : IsZero (Stacks.Thickenings.immersionConormalSheaf i)) :
     i.ker = ⊥ := by
   refine Scheme.IdealSheafData.ext (funext fun U => ?_)
-  obtain ⟨I, e, he⟩ := exists_affineModel i U.1 U.2
+  obtain ⟨I, e, he⟩ := exists_affineModel i U.val U.property
   have hI : i.ker.ideal U = I := by
-    rw [i.ker_apply U, ← Scheme.Hom.appLE_preimage_self i U.1]
-    exact ker_appLE_eq_of_affineModel i U.1 U.2 I e he
+    rw [i.ker_apply U, ← Scheme.Hom.appLE_preimage_self i U.val]
+    exact ker_appLE_eq_of_affineModel i U.val U.property I e he
   have hI2 : I ^ 2 = ⊥ := by
     rw [← hI]
     simpa using congrArg (fun J : X.IdealSheafData => J.ideal U) hsq
@@ -129,9 +129,9 @@ public theorem ker_eq_bot_of_isZero_immersionConormalSheaf (i : Z ⟶ X) [IsClos
     have : (modulePushforward i.toLRSHom.toShHom).IsRightAdjoint :=
       modulePushforward_isRightAdjoint _
     exact Functor.map_isZero _ h
-  have hcot : IsZero (ModuleCat.of Γ(X, U.1) I.Cotangent) :=
-    IsZero.of_iso (isZero_val_obj hpush U.1)
-      (affineConormalIsoCotangent i U.1 U.2 I e he).symm
+  have hcot : IsZero (ModuleCat.of Γ(X, U.val) I.Cotangent) :=
+    IsZero.of_iso (isZero_val_obj hpush U.val)
+      (affineConormalIsoCotangent i U.val U.property I e he).symm
   have hsub : Subsingleton I.Cotangent := ModuleCat.isZero_iff_subsingleton.mp hcot
   rw [hI, Scheme.IdealSheafData.ideal_bot]
   refine eq_bot_iff.mpr fun x hx => ?_

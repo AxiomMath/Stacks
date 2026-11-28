@@ -123,10 +123,10 @@ theorem evalHomotopyCochain_v_of_ne (p q : ℤ) (hpq : p + 0 = q) (hp : p ≠ 0)
 components of the two evaluations differ by `δ` of the homotopy. -/
 theorem evalConeHomotopy_fst :
     (Cochain.ofHom (evalCone A B E s)).comp
-        (CochainComplex.mappingCone.fst (conormalToCotangentComplex A B)).1 (zero_add 1) =
+        (CochainComplex.mappingCone.fst (conormalToCotangentComplex A B)).val (zero_add 1) =
       -δ 0 1 (evalHomotopyCochain A B E s t) +
         (Cochain.ofHom (evalCone A B E t)).comp
-          (CochainComplex.mappingCone.fst (conormalToCotangentComplex A B)).1 (zero_add 1) := by
+          (CochainComplex.mappingCone.fst (conormalToCotangentComplex A B)).val (zero_add 1) := by
   refine Cochain.ext _ _ (fun p q hpq => ?_)
   by_cases hp : p = -1
   · obtain rfl := hp

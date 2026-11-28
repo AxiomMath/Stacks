@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.Coeff
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.RingTheory.GradedAlgebra.Examples.WeightedPolynomial
@@ -85,19 +86,6 @@ lemma monomial_fin3_eq {k : Type*} [CommSemiring k] (d : Fin 3 →₀ ℕ) (c : 
   simp
   ring
 
-/-- A monomial in two variables, written out as a product of powers. -/
-lemma monomial_fin2_eq {k : Type*} [CommSemiring k] (d : Fin 2 →₀ ℕ) (c : k) :
-    MvPolynomial.monomial d c = MvPolynomial.C c *
-      MvPolynomial.X 0 ^ d 0 * MvPolynomial.X 1 ^ d 1 := by
-  have hd : d = Finsupp.single 0 (d 0) + Finsupp.single 1 (d 1) := by
-    ext i
-    fin_cases i <;> simp
-  rw [MvPolynomial.monomial_eq, hd,
-    Finsupp.prod_add_index' (fun _ => by simp) (fun _ _ _ => by simp [pow_add]),
-    Finsupp.prod_single_index (by simp), Finsupp.prod_single_index (by simp)]
-  simp
-  ring
-
 /-- The toric map `X₀ ↦ X₀³`, `X₁ ↦ X₀X₁`, `X₂ ↦ X₁³` into the polynomial algebra on two
 variables; it kills the relation `X₀X₂ - X₁³`. -/
 def toricMap (k : Type u) [CommRing k] :
@@ -163,7 +151,7 @@ lemma exponentImage_injective_of_canonical {d e : Fin 3 →₀ ℕ}
 vector `exponentImage d` and the same coefficient. -/
 lemma toricMap_monomial (k : Type u) [CommRing k] (d : Fin 3 →₀ ℕ) (c : k) :
     toricMap k (MvPolynomial.monomial d c) = MvPolynomial.monomial (exponentImage d) c := by
-  rw [monomial_fin3_eq, monomial_fin2_eq]
+  rw [monomial_fin3_eq, MvPolynomial.monomial_fin_two]
   simp [toricMap, MvPolynomial.aeval_X]
   simp [exponentImage, Finsupp.add_apply, ← pow_mul, mul_pow]
   ring_nf
@@ -501,7 +489,7 @@ lemma evalAtZOne_monomial (E : WeightedPolynomialSituation) (d : Fin 3 →₀ �
     (c : E.k) :
     evalAtZOne E (MvPolynomial.monomial d c) =
       MvPolynomial.monomial (exponentPair d) c := by
-  rw [monomial_fin3_eq, monomial_fin2_eq]
+  rw [monomial_fin3_eq, MvPolynomial.monomial_fin_two]
   simp [evalAtZOne, exponentPair, MvPolynomial.aeval_X, Finsupp.add_apply]
 
 /-- A weighted homogeneous polynomial killed by evaluation at `z = 1` is zero: its

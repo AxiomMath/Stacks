@@ -305,7 +305,7 @@ theorem isAlgebraicResidue_of_mem_closedPoints_of_size_lt
   have hcard : Cardinal.mk Γ(X, (W : X.Opens)) < Cardinal.mk K :=
     (X.mk_sections_le_size W).trans_lt hK
   have h := (isAlgebraicResidue_iff_of_comp_eq _ _ j hj y).mp
-    (isAlgebraicResidue_pullback_opens f W.2 hcard y hyclosed)
+    (isAlgebraicResidue_pullback_opens f W.property hcard y hyclosed)
   rwa [hjy] at h
 
 /-- **Stacks Project, Tag 0479.** For every scheme over a field, after extending the field to one

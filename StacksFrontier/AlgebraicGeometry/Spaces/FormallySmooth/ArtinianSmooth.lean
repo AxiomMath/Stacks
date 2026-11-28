@@ -180,8 +180,8 @@ theorem exists_isLift_of_isSmooth_of_spec
     exact hβ)
   -- the Galois cover of `R` with residue field `K`
   have hnil : IsNilpotent (maximalIdeal R) := by
-    rw [← IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
-    exact IsArtinianRing.isNilpotent_jacobson_bot
+    rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
+    exact IsArtinianRing.isNilpotent_jacobson R
   let A := Stacks.ArtinianGaloisLift.Lift R K
   let ρ := Stacks.ArtinianGaloisLift.galoisAction hnil K
   have hGal := Stacks.ArtinianGaloisLift.bijective_galoisTensorPi hnil K
@@ -327,7 +327,7 @@ theorem exists_isLift_of_isSmooth_of_isSpecArtinianLocal
   have hR : B.Contains (Spec (.of R)) := by
     change (Spec R).size < B.cutoff
     rw [← Scheme.size_congr e₀]
-    exact T'.left.2
+    exact T'.left.property
   let s : Spec (.of R) ⟶ S := e₀.inv ≫ B.inclusion.map T'.hom
   let Φ : galoisBaseObj B S hS hR s ≅ T' :=
     { hom := Over.homMk (ObjectProperty.homMk e₀.inv) rfl

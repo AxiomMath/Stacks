@@ -124,7 +124,7 @@ theorem eq_zero_of_mem_cocycles₁_of_eqOn
 /-- Evaluation of continuous cocycles on a finite subset of the group. -/
 def cocycles₁Eval (V : Stacks.Injectives.ContinuousModule.{u, v, w} k G) (S : Finset G) :
     cocycles₁ k G V →ₗ[k] (S → V.obj.obj.V) where
-  toFun f s := f.1 s
+  toFun f s := f.val s
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
@@ -135,7 +135,8 @@ theorem finite_cocycles₁ (V : Stacks.Injectives.ContinuousModule.{u, v, w} k G
     (hS : Dense ((Subgroup.closure (S : Set G) : Subgroup G) : Set G)) :
     Module.Finite k (cocycles₁ k G V) := by
   refine Module.Finite.of_injective (cocycles₁Eval V S) fun f g h => Subtype.ext <|
-    sub_eq_zero.mp <| eq_zero_of_mem_cocycles₁_of_eqOn hS (sub_mem f.2 g.2) fun s hs =>
+    sub_eq_zero.mp <|
+        eq_zero_of_mem_cocycles₁_of_eqOn hS (sub_mem f.property g.property) fun s hs =>
       sub_eq_zero.mpr (congrFun h ⟨s, hs⟩)
 
 end Cocycles
@@ -150,30 +151,30 @@ def cocyclesExtensionAction : Action (ModuleCat.{max u v w} k) G where
   V := ModuleCat.of k (V.obj.obj.V × cocycles₁.{u, v, max u v w} k G V)
   ρ :=
     { toFun g := End.of <| ModuleCat.ofHom
-        { toFun p := (rep k G V g p.1 + p.2.1 g, p.2)
+        { toFun p := (rep k G V g p.1 + p.2.val g, p.2)
           map_add' p q := by
             refine Prod.ext ?_ rfl
-            change rep k G V g (p.1 + q.1) + (p.2 + q.2 : cocycles₁.{u, v, max u v w} k G V).1 g
-              = rep k G V g p.1 + p.2.1 g + (rep k G V g q.1 + q.2.1 g)
+            change rep k G V g (p.1 + q.1) + (p.2 + q.2 : cocycles₁.{u, v, max u v w} k G V).val g
+              = rep k G V g p.1 + p.2.val g + (rep k G V g q.1 + q.2.val g)
             rw [map_add]
             simp only [Submodule.coe_add, Pi.add_apply]
             abel
           map_smul' c p := by
             refine Prod.ext ?_ rfl
-            change rep k G V g (c • p.1) + (c • p.2 : cocycles₁.{u, v, max u v w} k G V).1 g
-              = c • (rep k G V g p.1 + p.2.1 g)
+            change rep k G V g (c • p.1) + (c • p.2 : cocycles₁.{u, v, max u v w} k G V).val g
+              = c • (rep k G V g p.1 + p.2.val g)
             rw [map_smul]
             simp only [Submodule.coe_smul, Pi.smul_apply, smul_add] }
       map_one' := by
         refine End.ext <| ModuleCat.hom_ext (LinearMap.ext fun p => Prod.ext ?_ rfl)
-        change rep k G V 1 p.1 + p.2.1 1 = p.1
+        change rep k G V 1 p.1 + p.2.val 1 = p.1
         rw [show rep k G V 1 = LinearMap.id from map_one _, LinearMap.id_apply,
-          apply_one_eq_zero_of_mem_cocycles₁ p.2.2, add_zero]
+          apply_one_eq_zero_of_mem_cocycles₁ p.2.property, add_zero]
       map_mul' g h := by
         refine End.ext <| ModuleCat.hom_ext (LinearMap.ext fun p => Prod.ext ?_ rfl)
-        change rep k G V (g * h) p.1 + p.2.1 (g * h)
-          = rep k G V g (rep k G V h p.1 + p.2.1 h) + p.2.1 g
-        rw [map_mul, Module.End.mul_eq_comp, LinearMap.comp_apply, p.2.2.1 g h, map_add]
+        change rep k G V (g * h) p.1 + p.2.val (g * h)
+          = rep k G V g (rep k G V h p.1 + p.2.val h) + p.2.val g
+        rw [map_mul, Module.End.mul_eq_comp, LinearMap.comp_apply, p.2.property.1 g h, map_add]
         abel }
 
 /-- The extension `0 → V → V × Z¹(G, V) → Z¹(G, V) → 0` of continuous discrete `k`-`G`-modules,
@@ -184,7 +185,7 @@ def cocyclesExtension : Stacks.Injectives.ContinuousModule.{u, v, max u v w} k G
       rw [continuous_prod_of_discrete_right]
       rintro ⟨x, f⟩
       exact IsLocallyConstant.continuous
-        (((isLocallyConstant_rep k G V x).comp₂ f.2.2 (· + ·)).comp
+        (((isLocallyConstant_rep k G V x).comp₂ f.property.2 (· + ·)).comp
           (fun y => (y, f)))⟩, ⟨rfl⟩⟩
 
 /-- The module `Z¹(G, V)` of continuous cocycles with the trivial action of `G`. -/
@@ -202,7 +203,7 @@ def cocyclesExtensionι : V ⟶ cocyclesExtension.{u, v, w} V :=
           map_add' x y := Prod.ext rfl (by simp)
           map_smul' c x := Prod.ext rfl (by simp) }
       comm := fun g => ModuleCat.hom_ext (LinearMap.ext fun x => Prod.ext (by
-        change rep k G V g x = rep k G V g x + (0 : cocycles₁.{u, v, max u v w} k G V).1 g
+        change rep k G V g x = rep k G V g x + (0 : cocycles₁.{u, v, max u v w} k G V).val g
         simp) rfl) })
 
 /-- The projection of `cocyclesExtension` onto the trivially acting module of cocycles. -/

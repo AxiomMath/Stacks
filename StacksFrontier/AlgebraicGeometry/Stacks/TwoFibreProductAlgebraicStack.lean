@@ -290,7 +290,7 @@ private lemma exists_descentCocone_of_isEffective (hd : d.IsEffective) :
       (∀ i, p.IsHomLift (f i) (a i)) ∧
       ∀ i j, d.φ i j ≫ (d.xrji i j).hom ≫ a j = (d.xrij i j).hom ≫ a i := by
   obtain ⟨x, hx, xr, ψ, hψ, hi, hc⟩ := hd
-  have hψl (i : I) : p.IsHomLift (𝟙 (V i)) (ψ i) := (Functor.fibreHomMk (hψ i)).2
+  have hψl (i : I) : p.IsHomLift (𝟙 (V i)) (ψ i) := (Functor.fibreHomMk (hψ i)).property
   let (i : I) := hi i
   let a (i : I) := inv (ψ i) ≫ (xr i).hom
   have ha (i : I) : p.IsHomLift (f i) (a i) := by
@@ -345,7 +345,7 @@ private lemma compTo_restrictionOfHomLift_eq (hp : p.IsFiberedInGroupoids) {x : 
         (restrictionOfHomLift hp (d.hx j) hx (a j) (ha j))
         (restrictionOfHomLift hp (d.xrij i j).hpt hx _ hal) =
         d.φ i j ≫ (d.xrji i j).hom := by
-  have hφ : p.IsHomLift (𝟙 (Vij i j)) (d.φ i j) := (Functor.fibreHomMk (d.φ_fibreHom i j)).2
+  have hφ : p.IsHomLift (𝟙 (Vij i j)) (d.φ i j) := (Functor.fibreHomMk (d.φ_fibreHom i j)).property
   have := (d.xrji i j).isHomLift_hom
   exact ⟨compTo_eq hp _ _ _ _ _ _ (d.xrij i j).isHomLift_hom rfl,
     compTo_eq hp _ _ _ _ _ _
@@ -487,7 +487,7 @@ private lemma productDescent_isEffective
       hx := hx
       hy := hy
       iso := asIso θ
-      vertical := (Functor.fibreHomMk hθ.1).2 }
+      vertical := (Functor.fibreHomMk hθ.1).property }
   let c (i : I) : d.x i ⟶ z := TwoFibreProductOver.Hom.mk' (a i) (b i) (by
     have := ha i
     have := hb i
@@ -586,7 +586,7 @@ private lemma productIsom_isSheafFor {U : C} (x y : TwoFibreProductOver pX pY pZ
     have h₁ := isHomLift_id_iso_hom P hP
     have h₂ : pZ.IsHomLift (𝟙 W) (G.map h.b) :=
       (Functor.fibreHomMk (map_fibreHom G hG _ _ _
-        (map_fibreHom πY hsndY hP hQ h hh))).2
+        (map_fibreHom πY hsndY hP hQ h hh))).property
     infer_instance
   let ψ i : (xZ i).pt ⟶ (yZ i).pt := (xr i).pt.iso.hom ≫ G.map (φ i).b
   have hψ : ∀ i, Functor.FibreHom pZ (xZ i).pt (yZ i).pt (xZ i).hpt (yZ i).hpt (ψ i) :=
@@ -642,9 +642,9 @@ private lemma productIsom_isSheafFor {U : C} (x y : TwoFibreProductOver pX pY pZ
   have hgXiso' : IsIso gX := hgXiso
   have hgYiso' : IsIso gY := hgYiso
   have hfibX : pZ.IsHomLift (𝟙 U) (F.map gX) :=
-    (Functor.fibreHomMk (map_fibreHom F hF _ _ gX hgXfib)).2
+    (Functor.fibreHomMk (map_fibreHom F hF _ _ gX hgXfib)).property
   have hfibY : pZ.IsHomLift (𝟙 U) (G.map gY) :=
-    (Functor.fibreHomMk (map_fibreHom G hG _ _ gY hgYfib)).2
+    (Functor.fibreHomMk (map_fibreHom G hG _ _ gY hgYfib)).property
   have hxv := isHomLift_id_iso_hom x hx
   have hyv := isHomLift_id_iso_hom y hy
   have hcand₁ : pZ.IsHomLift (𝟙 U) (F.map gX ≫ y.iso.hom) := by infer_instance
@@ -669,8 +669,8 @@ private lemma productIsom_isSheafFor {U : C} (x y : TwoFibreProductOver pX pY pZ
       change G.map ((xr i).hom.b ≫ gY) = G.map ((φ i).b ≫ (yr i).hom.b) at h₁
       rw [← Category.assoc, h₂, Category.assoc, ← G.map_comp, h₁, G.map_comp, Category.assoc]
   -- the glued morphism
-  have h₁ : pX.IsHomLift (𝟙 U) gX := (Functor.fibreHomMk hgXfib).2
-  have h₂ : pY.IsHomLift (𝟙 U) gY := (Functor.fibreHomMk hgYfib).2
+  have h₁ : pX.IsHomLift (𝟙 U) gX := (Functor.fibreHomMk hgXfib).property
+  have h₂ : pY.IsHomLift (𝟙 U) gY := (Functor.fibreHomMk hgYfib).property
   have hbase : eqToHom x.hy.symm ≫ pY.map gY ≫ eqToHom y.hy =
       eqToHom x.hx.symm ≫ pX.map gX ≫ eqToHom y.hx := by
     rw [IsHomLift.fac' pX (𝟙 U) gX, IsHomLift.fac' pY (𝟙 U) gY]
@@ -821,12 +821,12 @@ private noncomputable def eqPullbackIsoPullback
     {C : Type*} [Category C] {A B D : Cᵒᵖ ⥤ Type u}
     (f : A ⟶ D) (g : B ⟶ D) : Presheaf.eqPullback f g ≅ pullback f g := by
   let a : Presheaf.eqPullback f g ⟶ A :=
-    { app := fun _ => ↾fun t => t.1.1 }
+    { app := fun _ => ↾fun t => t.val.1 }
   let b : Presheaf.eqPullback f g ⟶ B :=
-    { app := fun _ => ↾fun t => t.1.2 }
+    { app := fun _ => ↾fun t => t.val.2 }
   have h : a ≫ f = b ≫ g := by
     ext X t
-    exact t.2
+    exact t.property
   let L : ∀ s : PullbackCone f g, s.pt ⟶ Presheaf.eqPullback f g := fun s =>
     { app := fun X => ↾fun t => ⟨(s.fst.app X t, s.snd.app X t),
         congrArg (fun k => k.app X t) s.condition⟩
@@ -851,7 +851,7 @@ private lemma isSheaf_of_iteratedSlice
     (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     (U : BigFppfOver B S hS)
     (Q : (Over U)ᵒᵖ ⥤ Type u)
-    (h : Presheaf.IsSheaf (BigFppfOver.topology B U.left.1 U.left.2)
+    (h : Presheaf.IsSheaf (BigFppfOver.topology B U.left.obj U.left.property)
       ((Over.iteratedSliceBackward U).op ⋙ Q)) :
     Presheaf.IsSheaf ((BigFppfOver.topology B S hS).over U)
       Q := by
@@ -882,7 +882,7 @@ private lemma isAlgebraicSpace_morPresheaf
     (hX : HasRepresentableDiagonal B S hS X)
     (U : BigFppfOver B S hS) (x y : X.val.p.Fiber U) :
     letI := X.isFiberedInGroupoids.isFibered
-    IsAlgebraicSpace B U.left.1 U.left.2
+    IsAlgebraicSpace B U.left.obj U.left.property
       ((Over.iteratedSliceBackward U).op ⋙ X.val.p.morPresheaf x y) := by
   let := X.isFiberedInGroupoids.isFibered
   obtain ⟨F, hF, ⟨e⟩⟩ :=
@@ -890,7 +890,7 @@ private lemma isAlgebraicSpace_morPresheaf
       B S hS X).mp hX U x y
   let e' := uliftPresheafIso F ≪≫ e ≪≫
     (uliftPresheafIso ((Over.iteratedSliceBackward U).op ⋙ X.val.p.isomPresheaf x y)).symm
-  exact Space.isAlgebraicSpace_of_iso B U.left.1 U.left.2
+  exact Space.isAlgebraicSpace_of_iso B U.left.obj U.left.property
     (e' ≪≫ Functor.isoWhiskerLeft (Over.iteratedSliceBackward U).op
       (AlgebraicGeometry.Stack.isomPresheafIsoMorPresheaf X.val.p X.isFiberedInGroupoids x y)) hF
 
@@ -927,12 +927,12 @@ private lemma hasRepresentableDiagonal_twoFibreProduct
   have hC := isAlgebraicSpace_morPresheaf B S hS Z hZ U
     ((Functor.fiberFunctorOfCompEq f.w U).obj (TwoFibreProductOver.fibFst x))
     ((Functor.fiberFunctorOfCompEq f.w U).obj (TwoFibreProductOver.fibFst y))
-  have hPB := AlgebraicGeometry.isAlgebraicSpace_pullback B U.left.1 U.left.2 a b hA hB hC
-  have hEq := Space.isAlgebraicSpace_of_iso B U.left.1 U.left.2
+  have hPB := AlgebraicGeometry.isAlgebraicSpace_pullback B U.left.obj U.left.property a b hA hB hC
+  have hEq := Space.isAlgebraicSpace_of_iso B U.left.obj U.left.property
     (eqPullbackIsoPullback a b).symm hPB
-  have hMor := Space.isAlgebraicSpace_of_iso B U.left.1 U.left.2
+  have hMor := Space.isAlgebraicSpace_of_iso B U.left.obj U.left.property
     (Functor.isoWhiskerLeft H (TwoFibreProductOver.morPresheafEqPullbackIso hf hg x y)).symm hEq
-  have hIso := Space.isAlgebraicSpace_of_iso B U.left.1 U.left.2
+  have hIso := Space.isAlgebraicSpace_of_iso B U.left.obj U.left.property
     (Functor.isoWhiskerLeft H
       (AlgebraicGeometry.Stack.isomPresheafIsoMorPresheaf P.val.p P.isFiberedInGroupoids x
         y)).symm hMor
@@ -1201,34 +1201,34 @@ theorem relativeProperty_of_forall_nonempty_equivalenceOver_fst
     {𝒳 𝒳' 𝒴 : CatFiberedInGroupoids.{u, v₁, u + 1, w₁} (BigFppfOver B S hS)}
     (f : 𝒳 ⟶ 𝒴) (f' : 𝒳' ⟶ 𝒴)
     (e : ∀ (V : BigFppfOver B S hS)
-      (y : BigFppfOver B V.left.1 V.left.2 ⥤ 𝒴.val.obj), y ⋙ 𝒴.val.p = Over.map V.hom →
+      (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.obj), y ⋙ 𝒴.val.p = Over.map V.hom →
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (TwoFibreProductOver.fst (Over.map V.hom) 𝒳'.val.p 𝒴.val.p y
           (CatFiberedInGroupoids.homFunctor f'))
         (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
           (CatFiberedInGroupoids.homFunctor f))))
     (hP : ∀ (V : BigFppfOver B S hS)
-      (y : BigFppfOver B V.left.1 V.left.2 ⥤ 𝒴.val.obj)
+      (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.obj)
       (_hy : y ⋙ 𝒴.val.p = Over.map V.hom)
-      (G : (BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
-      (hG : IsAlgebraicSpace B V.left.1 V.left.2 G),
+      (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
+      (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (TwoFibreProductOver.fst (Over.map V.hom) 𝒳.val.p 𝒴.val.p y
           (CatFiberedInGroupoids.homFunctor f))
         (presheafOfCategories (G ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS V
-        ((spacesOverSmallerBaseFunctor B V.left.1 S V.left.2 hS V.hom).obj ⟨G, hG⟩))) :
+        ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩))) :
     ∀ (V : BigFppfOver B S hS)
-      (y : BigFppfOver B V.left.1 V.left.2 ⥤ 𝒴.val.obj)
+      (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒴.val.obj)
       (_hy : y ⋙ 𝒴.val.p = Over.map V.hom)
-      (G : (BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
-      (hG : IsAlgebraicSpace B V.left.1 V.left.2 G),
+      (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
+      (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (TwoFibreProductOver.fst (Over.map V.hom) 𝒳'.val.p 𝒴.val.p y
           (CatFiberedInGroupoids.homFunctor f'))
         (presheafOfCategories (G ⋙ typeToCat)).p) →
       P (algebraicSpaceMap B S hS V
-        ((spacesOverSmallerBaseFunctor B V.left.1 S V.left.2 hS V.hom).obj ⟨G, hG⟩)) := by
+        ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)) := by
   intro V y hy G hG hE
   obtain ⟨E⟩ := e V y hy
   exact hP V y hy G hG (hE.map fun k => E.symm.trans k)
@@ -1256,30 +1256,31 @@ theorem exists_schemePresentation_of_isRepresentableByAlgebraicSpace
     (h𝒰 : IsRepresentableByAlgebraicSpace B S hS 𝒰)
     (hp : IsRepresentableByAlgebraicSpaces B S hS p.hom)
     (hprops : ∀ (V : BigFppfOver B S hS)
-      (y : BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj)
+      (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
       (_hy : y ⋙ 𝒳.val.p = Over.map V.hom)
-      (G : (BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
-      (hG : IsAlgebraicSpace B V.left.1 V.left.2 G),
+      (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
+      (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (TwoFibreProductOver.fst (Over.map V.hom) 𝒰.val.p 𝒳.val.p y
           (CatFiberedInGroupoids.homFunctor p))
         (presheafOfCategories (G ⋙ typeToCat)).p) →
       (let g := (algebraicSpaceMap B S hS V
-        ((spacesOverSmallerBaseFunctor B V.left.1 S V.left.2 hS V.hom).obj ⟨G, hG⟩)).hom
+        ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj ⟨G, hG⟩)).hom
        Space.IsSurjective B S hS g ∧ Space.IsSmooth B S hS g)) :
     ∃ (W : BigFppfOver B S hS) (k : (schemeFibredCategory B S hS W).val ⥤ᵇ 𝒳.val),
       IsRepresentableByAlgebraicSpaces B S hS k ∧
         ∀ (V : BigFppfOver B S hS)
-          (y : BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj)
+          (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj)
           (_hy : y ⋙ 𝒳.val.p = Over.map V.hom)
-          (G : (BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u)
-          (hG : IsAlgebraicSpace B V.left.1 V.left.2 G),
+          (G : (BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u)
+          (hG : IsAlgebraicSpace B V.left.obj V.left.property G),
           Nonempty (StacksRepresentableCFG.EquivalenceOver
             (TwoFibreProductOver.fst (Over.map V.hom)
               (schemeFibredCategory B S hS W).val.p 𝒳.val.p y k.toFunctor)
             (presheafOfCategories (G ⋙ typeToCat)).p) →
           (let g := (algebraicSpaceMap B S hS V
-            ((spacesOverSmallerBaseFunctor B V.left.1 S V.left.2 hS V.hom).obj ⟨G, hG⟩)).hom
+            ((spacesOverSmallerBaseFunctor B V.left.obj S V.left.property hS V.hom).obj
+                ⟨G, hG⟩)).hom
            Space.IsSurjective B S hS g ∧ Space.IsSmooth B S hS g) := by
   obtain ⟨F, hF, ⟨eF⟩⟩ := h𝒰
   obtain ⟨hFfib, hFstack, hFdiag, hFatlas⟩ :=
@@ -1291,7 +1292,7 @@ theorem exists_schemePresentation_of_isRepresentableByAlgebraicSpace
   have hd : Functor.IsEquivalence d.hom.toFunctor := eF.isEquivalence_inv_functor
   let q : fibredCategory B S hS F ⟶ 𝒳 := d ≫ p
   have he : ∀ (V : BigFppfOver B S hS)
-      (y : BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj), y ⋙ 𝒳.val.p = Over.map V.hom →
+      (y : BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj), y ⋙ 𝒳.val.p = Over.map V.hom →
       Nonempty (StacksRepresentableCFG.EquivalenceOver
         (TwoFibreProductOver.fst (Over.map V.hom) (fibredCategory B S hS F).val.p 𝒳.val.p y
           (CatFiberedInGroupoids.homFunctor q))

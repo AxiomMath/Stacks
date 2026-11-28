@@ -16,6 +16,10 @@ and `U ⊆ Y` an open. Restriction `H^d(Y, G) ⟶ H^d(U, G|_U)` is surjective ([
 clause (2)) and `k`-linear, so if `H^d(Y, G)` is finite-dimensional so is `H^d(U, G|_U)`.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace

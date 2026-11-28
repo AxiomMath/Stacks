@@ -84,12 +84,12 @@ private lemma mono_cokernelMap_of_exact_of_mono
     {D : Type*} [Category D] [Abelian D]
     {S T : ShortComplex D} (φ : S ⟶ T)
     (hS : S.Exact) [Mono T.f] [Mono φ.τ₃] :
-    Mono (cokernel.map φ.τ₁ φ.τ₂ S.f T.f φ.comm₁₂) := by
+    Mono (cokernel.map φ.τ₁ φ.τ₂ S.f T.f φ.comm₁₂.symm) := by
   apply Preadditive.mono_of_cancel_zero
   intro W z hz
   obtain ⟨W₁, e₁, he₁, x, hx⟩ :=
     (epi_iff_surjective_up_to_refinements (cokernel.π φ.τ₁)).mp inferInstance z
-  have hm : cokernel.π φ.τ₁ ≫ cokernel.map φ.τ₁ φ.τ₂ S.f T.f φ.comm₁₂ =
+  have hm : cokernel.π φ.τ₁ ≫ cokernel.map φ.τ₁ φ.τ₂ S.f T.f φ.comm₁₂.symm =
       T.f ≫ cokernel.π φ.τ₂ := cokernel.π_desc _ _ _
   have hx₀ : (x ≫ T.f) ≫ cokernel.π φ.τ₂ = 0 := by
     rw [Category.assoc, ← hm, ← Category.assoc, ← hx,
@@ -128,10 +128,10 @@ private lemma mono_of_mono_cokernelMap
     (hP : IsColimit (CokernelCofork.ofπ p hp))
     (hP' : IsColimit (CokernelCofork.ofπ p' hp'))
     (comm : p ≫ h = b ≫ p')
-    [Mono (cokernel.map l l' a b w)] : Mono h := by
+    [Mono (cokernel.map l l' a b w.symm)] : Mono h := by
   let e := (cokernelIsCokernel l).coconePointUniqueUpToIso hP
   let e' := (cokernelIsCokernel l').coconePointUniqueUpToIso hP'
-  let m := cokernel.map l l' a b w
+  let m := cokernel.map l l' a b w.symm
   have he : cokernel.π l ≫ e.hom = p :=
     IsColimit.comp_coconePointUniqueUpToIso_hom (cokernelIsCokernel l) hP
       WalkingParallelPair.one
@@ -154,7 +154,7 @@ private lemma mono_of_cokernel_diagram_of_isPullback
     (hP : IsColimit (CokernelCofork.ofπ p hp))
     (hP' : IsColimit (CokernelCofork.ofπ p' hp'))
     (comm : p ≫ h = b ≫ p') : Mono h :=
-  have : Mono (cokernel.map l l' a b hsq.w.symm) :=
+  have : Mono (cokernel.map l l' a b hsq.w) :=
     Abelian.mono_cokernel_map_of_isPullback hsq.flip
   mono_of_mono_cokernelMap hsq.w.symm p p' h hp hp' hP hP' comm
 
@@ -284,8 +284,8 @@ lemma tensorRight_additive
     (O : Sheaf J CommRingCat.{w})
     (G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
     (((Stacks.SheafOfModules.Tensor.sheafTensor.{u, v, w, w, w} O).flip.obj G)).Additive := by
-  apply rightExactFunctor_le_additiveFunctor _ _ _
-  exact (rightExactFunctor_iff _).mpr (tensorRight_preservesFiniteColimits O G)
+  apply preservesFiniteColimits_le_additiveFunctor _ _ _
+  exact (ObjectProperty.preservesFiniteColimits_iff _).mpr (tensorRight_preservesFiniteColimits O G)
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- Tensoring on the left with a sheaf of `O`-modules is an additive functor. -/
@@ -294,8 +294,8 @@ lemma tensorLeft_additive
     (G : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)) :
     ((Stacks.SheafOfModules.Tensor.sheafTensor (J := J) (O)).obj G).Additive := by
   have := tensorLeft_preservesColimits O G
-  apply rightExactFunctor_le_additiveFunctor _ _ _
-  exact (rightExactFunctor_iff _).mpr inferInstance
+  apply preservesFiniteColimits_le_additiveFunctor _ _ _
+  exact (ObjectProperty.preservesFiniteColimits_iff _).mpr inferInstance
 
 attribute [local instance] tensorRight_preservesFiniteColimits
   tensorRight_additive tensorLeft_additive
@@ -1177,7 +1177,7 @@ private lemma annihilatorCokernelMap_mono
     Mono (cokernel.map (annihilatorSheafInclusion f I i G)
       (annihilatorSheafInclusion f I i H)
       (annihilatorSheafMap f I i α) α
-      (annihilatorSheafMap_comp_inclusion f I i α).symm) :=
+      (annihilatorSheafMap_comp_inclusion f I i α)) :=
   Abelian.mono_cokernel_map_of_isPullback (annihilatorSheaf_isPullback f I i α).flip
 
 private noncomputable def multiplicationPresheafMap_to_annihilator
@@ -1339,7 +1339,7 @@ private lemma reduction_kernel_map_mono
     (hS : S.ShortExact) (hmono : Mono (multiplicationMap f I S.X₃ i)) :
     Mono (cokernel.map (multiplicationMap f I S.X₁ i)
       (multiplicationMap f I S.X₂ i) (tensorSecondSheafMap f S.f) S.f
-      (multiplicationMap_natural f I i S.f)) := by
+      (multiplicationMap_natural f I i S.f).symm) := by
   let T := (Stacks.SheafOfModules.Tensor.sheafTensor (J := J) (O')).obj
     ((SheafOfModules.restrictScalars (ringMap f)).obj I)
   have := tensorLeft_preservesColimits O' ((SheafOfModules.restrictScalars (ringMap f)).obj I)
@@ -1497,29 +1497,29 @@ private noncomputable def reductionIsoChangeOfRings
   let hη := multiplicationMap_comp_restrictScalars f I G i hi_zero _ eta
   let a := (CokernelCofork.IsColimit.desc' hq eta hη)
   let b := (adj.homEquiv G F).symm q
-  have ha : q ≫ a.1 = eta := a.2
+  have ha : q ≫ a.val = eta := a.property
   have hb : eta ≫ (SheafOfModules.restrictScalars (ringMap f)).map b = q :=
     (adj.homEquiv G F).apply_symm_apply q
-  refine ⟨ff.preimage a.1, b, ?_, ?_⟩
+  refine ⟨ff.preimage a.val, b, ?_, ?_⟩
   · apply ff.map_injective
-    rw [(SheafOfModules.restrictScalars (ringMap f)).map_comp (ff.preimage a.1) b,
-      ff.map_preimage a.1, (SheafOfModules.restrictScalars (ringMap f)).map_id F]
+    rw [(SheafOfModules.restrictScalars (ringMap f)).map_comp (ff.preimage a.val) b,
+      ff.map_preimage a.val, (SheafOfModules.restrictScalars (ringMap f)).map_id F]
     apply Cofork.IsColimit.hom_ext hq
-    change q ≫ (a.1 ≫ (SheafOfModules.restrictScalars (ringMap f)).map b) = q ≫ 𝟙 _
-    exact (Category.assoc q a.1 ((SheafOfModules.restrictScalars (ringMap f)).map b)).symm.trans
+    change q ≫ (a.val ≫ (SheafOfModules.restrictScalars (ringMap f)).map b) = q ≫ 𝟙 _
+    exact (Category.assoc q a.val ((SheafOfModules.restrictScalars (ringMap f)).map b)).symm.trans
       (((congrArg (fun morphism => morphism ≫
         (SheafOfModules.restrictScalars (ringMap f)).map b) ha).trans hb).trans
           (Category.comp_id q).symm)
   · apply (adj.homEquiv G _).injective
     change eta ≫ (SheafOfModules.restrictScalars (ringMap f)).map
-      (b ≫ ff.preimage a.1) = eta ≫
+      (b ≫ ff.preimage a.val) = eta ≫
       (SheafOfModules.restrictScalars (ringMap f)).map (𝟙 _)
-    rw [(SheafOfModules.restrictScalars (ringMap f)).map_comp b (ff.preimage a.1),
-      ff.map_preimage a.1,
+    rw [(SheafOfModules.restrictScalars (ringMap f)).map_comp b (ff.preimage a.val),
+      ff.map_preimage a.val,
       (SheafOfModules.restrictScalars (ringMap f)).map_id
         ((Stacks.FlatChangeOfRings.extendScalars f).obj G)]
-    exact (Category.assoc eta ((SheafOfModules.restrictScalars (ringMap f)).map b) a.1).symm.trans
-      ((congrArg (fun morphism => morphism ≫ a.1) hb).trans
+    exact (Category.assoc eta ((SheafOfModules.restrictScalars (ringMap f)).map b) a.val).symm.trans
+      ((congrArg (fun morphism => morphism ≫ a.val) hb).trans
         (ha.trans (Category.comp_id eta).symm))
 
 /-- The morphism of presheaves of `O'`-modules `B ⊗[O'] G ⟶ B ⊗[O] F` sending `b ⊗ x` to
@@ -2046,7 +2046,7 @@ private lemma annihilatorSheafInclusion_smul_zero
       change G.val.map (𝟙 (Opposite.op V)) y.val = y.val
       simp only [PresheafOfModules.map_id, ModuleCat.restrictScalarsId'_inv_app,
         ModuleCat.restrictScalarsId'App_inv_apply]
-      all_goals exact rfl
+      exact rfl
     exact (congrArg (fun z => cb • z) hm.symm).trans hprop'
   exact (congrArg (fun z => cg • z) hkey).trans
     ((congrArg (fun t => t • y.val) hcc).trans h0)
@@ -2415,7 +2415,7 @@ private lemma tensorRight_map_mono_of_flat_cokernel
   have : Mono S.f := hS.mono_f
   have : Mono (S.map P).f := flat_tensor_preserves_mono O Q hQ S.f
   have : Mono φ.τ₃ := flat_tensorLeft_preserves_mono O S.X₃ hF k
-  have : Mono (cokernel.map φ.τ₁ φ.τ₂ (S.map K).f (S.map P).f φ.comm₁₂) :=
+  have : Mono (cokernel.map φ.τ₁ φ.τ₂ (S.map K).f (S.map P).f φ.comm₁₂.symm) :=
     mono_cokernelMap_of_exact_of_mono φ
       (hS.exact.map_of_epi_of_preservesCokernel K hS.epi_g inferInstance)
   exact mono_of_mono_cokernelMap φ.comm₁₂ (b.app S.X₁) (b.app S.X₂) (T.map S.f)
@@ -2499,7 +2499,7 @@ private noncomputable def changeOfRings_unit_isCokernel
       ((restrictScalarsFullyFaithful f hf).map_preimage
         (X := F) (Y := (Stacks.FlatChangeOfRings.extendScalars f).obj G) _)).trans ?_
     exact (CokernelCofork.IsColimit.desc' hq (adj.unit.app G)
-      (multiplicationMap_comp_restrictScalars f I G i hi_zero _ _)).2
+      (multiplicationMap_comp_restrictScalars f I G i hi_zero _ _)).property
   exact IsColimit.ofIsoColimit hq (Cofork.ext (R.mapIso e) he)
 
 /-- Given a commutative square `q ≫ k = g ≫ r`, if `reductionTensorMap f B G F q` and the
@@ -2560,7 +2560,7 @@ private lemma tensorLeft_map_mono_of_reduction_flat
     multiplicationMap_comp_restrictScalars f I G i hi_zero (E.obj G) (η.app G)
   have : Mono (cokernel.map (multiplicationMap f I S.X₁ i)
       (multiplicationMap f I S.X₂ i) (tensorSecondSheafMap f S.f) S.f
-      (multiplicationMap_natural f I i S.f)) :=
+      (multiplicationMap_natural f I i S.f).symm) :=
     reduction_kernel_map_mono f I i S hS hm
   have : Mono (R.map (E.map S.f)) :=
     mono_of_mono_cokernelMap (multiplicationMap_natural f I i S.f)

@@ -187,7 +187,7 @@ theorem isFractionRing_multicross :
     ⟨fun y ↦ ?_, fun z ↦ ?_, fun {x y} h ↦ ⟨1, by rw [algebraMap_multicross_injective h]⟩⟩
   · refine Pi.isUnit_iff.2 fun i ↦ ?_
     rw [algebraMap_multicross_apply]
-    refine isUnit_iff_ne_zero.2 fun h0 ↦ ne_zero_apply_of_mem_nonZeroDivisors y.2 i ?_
+    refine isUnit_iff_ne_zero.2 fun h0 ↦ ne_zero_apply_of_mem_nonZeroDivisors y.property i ?_
     exact FaithfulSMul.algebraMap_injective (PowerSeries k) (FractionRing (PowerSeries k))
       (by rw [h0, map_zero])
   · choose w hw using fun i ↦ IsLocalization.surj (nonZeroDivisors (PowerSeries k)) (z i)
@@ -394,7 +394,7 @@ theorem mem_range_algebraMap_multicross_iff {x : Fin 2 → PowerSeries k} :
       x ∈ multicross k 2 := by
   constructor
   · rintro ⟨y, rfl⟩
-    exact y.2
+    exact y.property
   · exact fun hx ↦ ⟨⟨x, hx⟩, rfl⟩
 
 /-- **The image of the two-branch multicross ring is a coatom in the lattice of submodules of

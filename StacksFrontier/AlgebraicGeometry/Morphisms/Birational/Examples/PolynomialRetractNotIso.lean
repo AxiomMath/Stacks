@@ -129,9 +129,9 @@ theorem not_isIso_restrict_specMap_retractionMap
   let q : PrimeSpectrum (baseRing k) :=
     ⟨RingHom.ker (MvPolynomial.eval (fun _ : Unit => α)), RingHom.ker_isPrime _⟩
   let x : f ⁻¹ᵁ U := ⟨q, hpU⟩
-  let p_isPrime : p.asIdeal.IsPrime := p.2
-  let q_isPrime : q.asIdeal.IsPrime := q.2
-  have hIsoStalk : IsIso (f.stalkMap x.1) :=
+  let p_isPrime : p.asIdeal.IsPrime := p.isPrime
+  let q_isPrime : q.asIdeal.IsPrime := q.isPrime
+  have hIsoStalk : IsIso (f.stalkMap x.val) :=
     (CategoryTheory.Arrow.isIso_iff_isIso_of_isIso
       (AlgebraicGeometry.morphismRestrictStalkMap f U x).hom).mp
         (((AlgebraicGeometry.isIso_iff_isIso_stalkMap (f ∣_ U)).mp hIso).2 x)

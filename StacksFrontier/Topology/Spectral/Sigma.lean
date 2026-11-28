@@ -26,7 +26,7 @@ theorem quasiSeparatedSpace_sigma {ι : Type*} (X : ι → Type*) [∀ i, Topolo
     QuasiSeparatedSpace (Σ i, X i) := by
   refine QuasiSeparatedSpace.of_isTopologicalBasis
     (b := fun p : Σ i, { U : Set (X i) // IsOpen U ∧ IsCompact U } ↦
-      (Sigma.mk p.1 '' p.2.1 : Set (Σ i, X i))) ?_ ?_
+      (Sigma.mk p.1 '' p.2.val : Set (Σ i, X i))) ?_ ?_
   · convert IsTopologicalBasis.sigma fun i ↦ PrespectralSpace.isTopologicalBasis (X := X i)
       using 1
     ext W

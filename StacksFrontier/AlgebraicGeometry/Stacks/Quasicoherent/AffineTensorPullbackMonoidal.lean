@@ -56,9 +56,6 @@ constructions to `F` seen as a functor out of (I).
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
 open scoped TensorProduct ChangeOfRings
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry.Stack

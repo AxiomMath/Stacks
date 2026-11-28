@@ -16,6 +16,10 @@ for the wedge product in `D(𝒪_X)` and for its shift.
 * `AlgebraicGeometry.Scheme.Hom.mulSheaf_smulHom_left`: the sheaf-level statement.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open scoped Stacks.StandardDerivedModel Stacks.Topology.SheafTensorAdditiveOnOpens
@@ -107,8 +111,6 @@ abbrev formsInDegreeZeroSMul (g : Γ(X, ⊤)) (a : ℤ) :
     (Stacks.Cohomology.InvertibleDerived.smulHom (X := X.toRingedSpace) g
       (relativeDifferentialForms f a)))
 
-set_option maxHeartbeats 800000 in
--- long term-mode chain of `congrArg`/`Category.assoc` rewrites through the derived tensor product
 /-- **The wedge product in `D(𝒪_X)` is linear over `Γ(X, 𝒪_X)` in its first factor.** -/
 theorem formsDerivedWedge_smul_left (g : Γ(X, ⊤)) (a b : ℤ) :
     ((derivedTensorProductFunctor X.sheaf).map (f.formsInDegreeZeroSMul g a)).app

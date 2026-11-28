@@ -32,6 +32,10 @@ object `F ⊕ F[1]` is the restriction of a perfect complex on `X`. Both are ded
 * [Stacks Project, Tag 08DD](https://stacks.math.columbia.edu/tag/08DD)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace

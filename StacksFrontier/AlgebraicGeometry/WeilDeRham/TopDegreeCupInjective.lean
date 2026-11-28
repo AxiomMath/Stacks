@@ -75,6 +75,10 @@ formula is restated at its witnesses `cupEdgeLeft` and `cupEdgeRight`, with the 
 * [Stacks Project, Tag 0FLQ](https://stacks.math.columbia.edu/tag/0FLQ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
@@ -290,12 +294,8 @@ theorem pullbackSections_eq_zero_of_homology_map_tensor_eq_zero (a : X ⟶ S) (�
       (kunnethGlobalMapCanonical a a q p g hq hp K O))).2 w
   subst hd
   -- naturality in the second variable and the Künneth map at `(K, K)`
-  have hnat : ((tensorBase S).obj ((sectionsOverBase a).obj K)).map ((sectionsOverBase a).map t) ≫
-      kunnethGlobalMapCanonical a a q p g hq hp K K =
-      kunnethGlobalMapCanonical a a q p g hq hp K O ≫
-        (sectionsOverBase g).map (((derivedTensorProductFunctor W.sheaf).obj
-          ((derivedPullback q).obj K)).map ((derivedPullback p).map t)) :=
-    kunnethGlobalMap_naturality_right a a q p g hq hp (globalCupProductCanonical S) K t
+  have hnat := kunnethGlobalMap_naturality_right a a q p g hq hp (globalCupProductCanonical S) K t
+  simp only [← kunnethGlobalMapCanonical_eq] at hnat
   have h₂ := map_hom_eq_zero_of_comp _ _ _ _ hκK hnat ((map_comp_hom_apply _ _ _ d).trans hw)
   -- the vanishing
   have hex := exists_comp_pullbackSections_section_eq_id a σ hσ O OS _ e ea E
@@ -378,8 +378,7 @@ open Stacks.DerivedTensor.RingedSite (canonicalDerivedTensorProduct)
 open _root_.Stacks.DerivedCategory _root_.AlgebraicGeometry.DerivedCategory
   _root_.CategoryTheory.DerivedCategory
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
   Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat
@@ -543,8 +542,7 @@ section Forms
 open AlgebraicGeometry.Scheme.Hom
 open Stacks.DeRham.CohomologicalGysin Stacks.DeRham.GysinCupHodge
 
-attribute [local implicit_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
   Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat

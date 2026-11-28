@@ -52,7 +52,7 @@ universe v u w
 
 namespace Stacks.SheafOfModules
 
-attribute [local implicit_reducible] PresheafOfModules.tensorBifunctor CategoryTheory.sheafCompose
+attribute [local implicit_reducible] PresheafOfModules.tensorBifunctor
 
 /-! ### Sheafification and tensor bifunctors -/
 

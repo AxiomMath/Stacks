@@ -74,7 +74,7 @@ namespace Deformation.ToposThickening
 open AlgebraicGeometry RingedToposExtensionProblem
 open Stacks.Sheaves.ToposPushforward (inverseImageCommRingFunctor)
 
-variable {X : RingedTopos.{w₁, v₁, u}} {B₁ B₂ : RingedTopos.{v', u', u}}
+variable {X : RingedSite.{v₁, w₁, u}} {B₁ B₂ : RingedSite.{u', v', u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [B₁.J.HasSheafCompose (forget RingCat.{u})]
   [B₂.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -189,7 +189,7 @@ noncomputable def modelInverseImageRingIsoOfCompIso :
       (inverseImageCommRingFunctor.{u, u, u, u, u, u + 1}
         (modelRingedToposHom g).toToposHom).obj (smallEtaleRingedTopos B S hS Y).O :=
   Deformation.ToposThickening.siteTransportInverseImageRingIso
-    (X := smallEtaleRingedTopos B S hS X) (smallEtaleModelTopology B S hS X.1)
+    (X := smallEtaleRingedTopos B S hS X) (smallEtaleModelTopology B S hS X.obj)
     (smallEtaleModelEquiv B S hS X)
     (smallEtaleRingedToposHom B S hS (g ≫ ρ.hom)) (smallEtaleRingedToposHom B S hS g)
     (inverseImageRingIsoOfCompIso g ρ)
@@ -200,7 +200,7 @@ theorem modelInverseImageRingIsoOfCompIso_hom_fSharpInverseImage :
     (modelInverseImageRingIsoOfCompIso g ρ).hom ≫ (modelRingedToposHom g).fSharpInverseImage =
       (modelRingedToposHom (g ≫ ρ.hom)).fSharpInverseImage :=
   Deformation.ToposThickening.siteTransportInverseImageRingIso_hom_fSharpInverseImage
-    (X := smallEtaleRingedTopos B S hS X) (smallEtaleModelTopology B S hS X.1)
+    (X := smallEtaleRingedTopos B S hS X) (smallEtaleModelTopology B S hS X.obj)
     (smallEtaleModelEquiv B S hS X) (smallEtaleRingedToposHom B S hS (g ≫ ρ.hom))
     (smallEtaleRingedToposHom B S hS g) (inverseImageRingIsoOfCompIso g ρ)
     (inverseImageRingIsoOfCompIso_hom_fSharpInverseImage g ρ)
@@ -268,8 +268,9 @@ theorem shortExact_map_modelTensorFunctor_chartBaseRingHom
   have : (modelTensorFunctor (chartBaseRingHom x hx)).IsLeftAdjoint := adj.isLeftAdjoint
   have := hSq.mono_f
   have := hSq.epi_g
-  have hcov : ∀ W, ∃ (I : Type u) (Vi : I → SmallModel.{u} (SmallEtale B S hS x.obj.obj.left.1))
-      (g : ∀ i, Vi i ⟶ W), Sieve.ofArrows Vi g ∈ smallEtaleModelTopology B S hS x.obj.obj.left.1 W ∧
+  have hcov : ∀ W, ∃ (I : Type u) (Vi : I → SmallModel.{u} (SmallEtale B S hS x.obj.obj.left.obj))
+      (g : ∀ i,
+          Vi i ⟶ W), Sieve.ofArrows Vi g ∈ smallEtaleModelTopology B S hS x.obj.obj.left.obj W ∧
         ∀ i, let := baseRingSectionAlgebra (chartBaseRingHom x hx) (Opposite.op (Vi i));
           Module.Flat A ((smallEtaleModelStructureSheaf B S hS x.obj.obj.left).obj.obj
             (Opposite.op (Vi i))) := by

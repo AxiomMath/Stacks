@@ -214,7 +214,7 @@ theorem isIso_powerTorsionCounit_app_of_isIPowerTorsion (M : ModuleCat.{max u v}
     intro m
     obtain ⟨n, -, hn⟩ := hM m
     rw [Ideal.primaryComponent_mem]
-    exact ⟨n, (Submodule.mem_torsionBySet_iff _ _).mpr fun a ↦ hn a.1 a.2⟩
+    exact ⟨n, (Submodule.mem_torsionBySet_iff _ _).mpr fun a ↦ hn a.val a.property⟩
   refine ⟨⟨ModuleCat.ofHom ((LinearMap.id (R := A) (M := M)).codRestrict _ hmem), ?_, ?_⟩⟩
   · ext x
     rfl

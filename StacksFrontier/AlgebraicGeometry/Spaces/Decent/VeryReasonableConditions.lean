@@ -8,6 +8,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.MapDescent
 public import StacksFrontier.AlgebraicGeometry.Spaces.Reasonable
 public import StacksFrontier.AlgebraicGeometry.Spaces.ZariskiCover
 public import StacksFrontier.CategoryTheory.Sites.Representable.CoproductYonedaRefinement
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Very reasonableness is Zariski local

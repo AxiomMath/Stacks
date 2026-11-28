@@ -367,7 +367,7 @@ theorem nonempty_iso_of_iso_finiteEtaleBaseChange_morphismRestrict {S X : Scheme
   have : CompactSpace O.toScheme := isCompact_iff_compactSpace.mp hOc
   have : IsNoetherian O.toScheme := {}
   have : QuasiSeparated (O.ι ≫ f) := QuasiSeparated.of_quasiSeparatedSpace _
-  have : Nonempty O := ⟨⟨f.fiberι (genericPoint S) hne.some.1, hne.some.2⟩⟩
+  have : Nonempty O := ⟨⟨f.fiberι (genericPoint S) hne.some.val, hne.some.property⟩⟩
   have := irreducibleSpace_opens_of_nonempty O
   have hFib := isPullback_fiberι_morphismRestrict f O
   let kinv : (O.ι ≫ f).fiber (genericPoint S) ⟶ (f.fiberι (genericPoint S) ⁻¹ᵁ O).toScheme :=
@@ -423,22 +423,22 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_quasiCompact_cas
   have : IrreducibleSpace X := by
     -- a connected locally Noetherian normal scheme is irreducible (Tag 033M on affine opens)
     refine Topology.irreducibleSpace_of_connectedSpace_of_forall_exists_isIrreducible fun x ↦ ?_
-    obtain ⟨V, hxV⟩ : ∃ V : X.affineOpens, x ∈ V.1 := by
+    obtain ⟨V, hxV⟩ : ∃ V : X.affineOpens, x ∈ V.val := by
       rw [← TopologicalSpace.Opens.mem_iSup, iSup_affineOpens_eq_top]
       trivial
-    have : IsAffine V.1.toScheme := V.2
-    have : IsNoetherian V.1.toScheme := ⟨⟩
-    have : IsNormal V.1.toScheme := inferInstance
+    have : IsAffine V.val.toScheme := V.property
+    have : IsNoetherian V.val.toScheme := ⟨⟩
+    have : IsNormal V.val.toScheme := inferInstance
     obtain ⟨ι, _, W, _, hint, ⟨e⟩⟩ :=
-      (isNormal_iff_exists_iso_finite_coproduct_integral_normal V.1.toScheme).mp inferInstance
+      (isNormal_iff_exists_iso_finite_coproduct_integral_normal V.val.toScheme).mp inferInstance
     obtain ⟨⟨i, w⟩, hw⟩ := (sigmaMk W).surjective (e.hom ⟨x, hxV⟩)
     rw [sigmaMk_mk] at hw
-    let j : W i ⟶ X := Sigma.ι W i ≫ e.inv ≫ V.1.ι
+    let j : W i ⟶ X := Sigma.ι W i ≫ e.inv ≫ V.val.ι
     have := hint i
     refine ⟨Set.range j, j.isOpenEmbedding.isOpen_range, ⟨w, ?_⟩, ?_⟩
-    · change V.1.ι (e.inv (Sigma.ι W i w)) = x
+    · change V.val.ι (e.inv (Sigma.ι W i w)) = x
       rw [hw]
-      change (e.hom ≫ e.inv ≫ V.1.ι) ⟨x, hxV⟩ = x
+      change (e.hom ≫ e.inv ≫ V.val.ι) ⟨x, hxV⟩ = x
       rw [e.hom_inv_id_assoc]
       rfl
     · rw [← Set.image_univ]
@@ -500,7 +500,7 @@ theorem exists_finiteEtaleGaloisCover_extending_genericFiber_of_quasiCompact_cas
       exact ⟨Functor.FullyFaithful.ofFullyFaithful _⟩
     · have := irreducibleSpace_opens_of_nonempty W
       obtain ⟨y, hy₀, hyW⟩ := (IrreducibleSpace.isIrreducible_univ X).2 O₀ W O₀.isOpen W.isOpen
-        ⟨_, trivial, hO₀ ⟨genericPoint S, rfl⟩⟩ ⟨hW.some.1, trivial, hW.some.2⟩
+        ⟨_, trivial, hO₀ ⟨genericPoint S, rfl⟩⟩ ⟨hW.some.val, trivial, hW.some.property⟩
       have : Nonempty (FiniteEtaleGluing.part O₀ W) := ⟨⟨⟨y, hyW.2⟩, hyW.1⟩⟩
       exact nonempty_fullyFaithful_finiteEtaleBaseChange_opensι W.toScheme
         isGeometricallyUnibranch_of_isNormal _

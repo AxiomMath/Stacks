@@ -272,8 +272,8 @@ theorem IsGorensteinLocalRing.le_two_of_length_quotient_pow_succ_of_infinite
   -- `C` is Artinian, so `ℓ(C) = e`
   have : IsArtinianRing C :=
     isArtinianRing_iff_krullDimLE_zero.mpr (Ring.krullDimLE_iff.mpr (by simp [hdimC']))
-  obtain ⟨K, hK⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := C)
-  rw [jacobson_eq_maximalIdeal ⊥ bot_ne_top] at hK
+  obtain ⟨K, hK⟩ := IsArtinianRing.isNilpotent_jacobson C
+  rw [ringJacobson_eq_maximalIdeal] at hK
   have hlenC : Module.length C C = (e : ℕ∞) := by
     let n := max (max (N₁ + 1) N₂) K
     have hz : maximalIdeal C ^ (n + 1) = ⊥ := by

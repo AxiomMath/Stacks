@@ -132,13 +132,13 @@ public theorem hasProperSupport_pushforward_opens_of_image_supp_subset {X S : Sc
     HasProperSupport p ((Scheme.Modules.pushforward U.ι).obj N) := by
   have : ((Scheme.Modules.pushforward U.ι).obj N).IsCoherent :=
     Stacks.AlgebraicGeometry.CoherentPushforward.isCoherent_pushforward_of_supp_subset
-      U T T.2 hTU N hN
+      U T T.isClosed' hTU N hN
   have : ((Scheme.Modules.pushforward U.ι).obj N).IsFiniteType :=
     _root_.SheafOfModules.IsCoherent.isFiniteType
       (M := (Scheme.Modules.pushforward U.ι).obj N)
   exact ⟨⟨_root_.SheafOfModules.supp ((Scheme.Modules.pushforward U.ι).obj N),
     _root_.SheafOfModules.isClosed_supp _⟩, rfl, isProperOver_of_le p
-    (supp_pushforward_subset_of_isClosed U (T : Set X) T.2 N hN) hT⟩
+    (supp_pushforward_subset_of_isClosed U (T : Set X) T.isClosed' N hN) hT⟩
 
 /-- On an affine scheme, if `K ^ k` kills `𝒪 / K ^ (k + 1)`, then `K(X) ^ k ≤ K(X) ^ (k + 1)`
 for the ideal `K(X)` of global functions: `r • 1 = 0` in the quotient for `r ∈ K(X) ^ k`, and the
@@ -262,7 +262,7 @@ public theorem isProperOver_doubledClosedPointFirstClosedPoint :
       rw [hi z]
   have hclosed : IsClosed (Set.range q) := by
     rw [hrange]
-    exact (doubledClosedPointFirstClosedPoint k).2
+    exact (doubledClosedPointFirstClosedPoint k).isClosed'
   have : IsClosedImmersion q := .of_isPreimmersion q hclosed
   have hqf : q ≫ (doubledClosedPoint k).proj = i := by
     simp only [q, Category.assoc, (doubledClosedPoint k).chart_comp_proj, Category.comp_id]
@@ -360,7 +360,8 @@ public theorem isCoherentAdicSystem_doubledClosedPointFormalSystem :
       ((doubledClosedPointChartCompletion k).obj ⋙
         Scheme.Modules.pushforward (doubledClosedPointFirstChart k).ι) :=
   isCoherentAdicSystem_pushforward_opens_of_image_supp_subset _ _ _
-    (doubledClosedPointChartCompletion k).property _ (doubledClosedPointFirstClosedPoint k).2
+    (doubledClosedPointChartCompletion k).property _ (doubledClosedPointFirstClosedPoint
+        k).isClosed'
     (doubledClosedPointFirstClosedPoint_subset k)
     (image_supp_doubledClosedPointChartCompletion_subset k)
 
@@ -393,7 +394,7 @@ public theorem chart_false_closedPoint_notMem_supp_of_iso
   have e0 := ((ObjectProperty.ι _).mapIso ((ObjectProperty.ι _).mapIso e)).app (op 0)
   have h2 := (_root_.SheafOfModules.supp_eq_of_iso e0).subset h1
   exact doubledClosedPoint_chart_false_ne k _
-    (supp_pushforward_subset_of_isClosed _ _ (doubledClosedPointFirstClosedPoint k).2 _
+    (supp_pushforward_subset_of_isClosed _ _ (doubledClosedPointFirstClosedPoint k).isClosed' _
       (image_supp_doubledClosedPointChartCompletion_subset k) h2)
 
 /-- A closed subset of the doubled closed point avoiding the second copy of the closed point lies

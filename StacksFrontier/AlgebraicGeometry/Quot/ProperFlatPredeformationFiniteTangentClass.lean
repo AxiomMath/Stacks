@@ -92,19 +92,20 @@ def tangentFiberClass {V : FGModuleCat.{u} k}
     (x : (predeformationBased B S hS iΛ x₀ hx₀).p.Fiber
       ((squareZeroExtensionArtinian Λ k).obj V)) :
     (tangentExtFunctor B S hS iΛ x₀ hx₀).obj V :=
-  deformationTangentClass B S hS V x.1 x.2
+  deformationTangentClass B S hS V x.val x.property
 
 /-- A morphism of points of the fibres of `𝓕` lying over `k[g]` lies over `k[g]` read on
 the algebras of the two deformations. -/
 theorem fiber_ringHom_eq {V W : FGModuleCat.{u} k}
     (x : (predeformationBased B S hS iΛ x₀ hx₀).p.Fiber ((squareZeroExtensionArtinian Λ k).obj V))
     (y : (predeformationBased B S hS iΛ x₀ hx₀).p.Fiber ((squareZeroExtensionArtinian Λ k).obj W))
-    (g : V ⟶ W) (φ : x.1 ⟶ y.1)
+    (g : V ⟶ W) (φ : x.val ⟶ y.val)
     [(predeformationBased B S hS iΛ x₀ hx₀).p.IsHomLift ((squareZeroExtensionArtinian Λ k).map g)
       φ] :
     (φ : DeformationMorphism iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) x₀
-      hx₀ x.1 y.1).ringHom =
-      eqToHom x.2 ≫ (artinianSquareZeroExtensionFunctor Λ k).map g ≫ eqToHom y.2.symm :=
+      hx₀ x.val y.val).ringHom =
+      eqToHom x.property ≫ (artinianSquareZeroExtensionFunctor Λ
+          k).map g ≫ eqToHom y.property.symm :=
   IsHomLift.fac' (predeformationBased B S hS iΛ x₀ hx₀).p
     ((squareZeroExtensionArtinian Λ k).map g) φ
 
@@ -113,11 +114,12 @@ the target is the class of the source pushed along `𝒪_{X₀} ⊗ g`. -/
 theorem tangentFiberClass_map {V W : FGModuleCat.{u} k}
     (x : (predeformationBased B S hS iΛ x₀ hx₀).p.Fiber ((squareZeroExtensionArtinian Λ k).obj V))
     (y : (predeformationBased B S hS iΛ x₀ hx₀).p.Fiber ((squareZeroExtensionArtinian Λ k).obj W))
-    (g : V ⟶ W) (φ : x.1 ⟶ y.1)
+    (g : V ⟶ W) (φ : x.val ⟶ y.val)
     [(predeformationBased B S hS iΛ x₀ hx₀).p.IsHomLift ((squareZeroExtensionArtinian Λ k).map g)
       φ] :
     tangentFiberClass y = (tangentExtFunctor B S hS iΛ x₀ hx₀).map g (tangentFiberClass x) :=
-  deformationTangentClass_map B S hS φ V W x.2 y.2 g (fiber_ringHom_eq B S hS iΛ x₀ hx₀ x y g φ)
+  deformationTangentClass_map B S hS φ V W x.property y.property g (fiber_ringHom_eq B S hS iΛ x₀
+      hx₀ x y g φ)
 
 /-- The class of a point of a fibre over `k[V]` only depends on its isomorphism class. -/
 theorem tangentFiberClass_congr (V : FGModuleCat.{u} k)
@@ -127,9 +129,9 @@ theorem tangentFiberClass_congr (V : FGModuleCat.{u} k)
     tangentFiberClass x = tangentFiberClass x' := by
   obtain ⟨e⟩ := h
   have : (predeformationBased B S hS iΛ x₀ hx₀).p.IsHomLift
-      ((squareZeroExtensionArtinian Λ k).map (𝟙 V)) e.hom.1 := by
-    rw [CategoryTheory.Functor.map_id]; exact e.hom.2
-  refine Eq.trans ?_ (tangentFiberClass_map B S hS iΛ x₀ hx₀ x x' (𝟙 V) e.hom.1).symm
+      ((squareZeroExtensionArtinian Λ k).map (𝟙 V)) e.hom.val := by
+    rw [CategoryTheory.Functor.map_id]; exact e.hom.property
+  refine Eq.trans ?_ (tangentFiberClass_map B S hS iΛ x₀ hx₀ x x' (𝟙 V) e.hom.val).symm
   rw [CategoryTheory.Functor.map_id]
   rfl
 
@@ -164,7 +166,8 @@ theorem tangentExtClassAt_naturality {V W : FGModuleCat.{u} k} (g : V ⟶ W)
       (tangentExtFunctor B S hS iΛ x₀ hx₀).map g (tangentExtClassAt B S hS iΛ x₀ hx₀ h𝓕 V z) := by
   obtain ⟨x, rfl⟩ := classOf_surjective (predeformationBased B S hS iΛ x₀ hx₀) h𝓕
     ((squareZeroExtensionArtinian Λ k).obj V) z
-  obtain ⟨y₀, φ, hφ⟩ := exists_pushforward h𝓕 ((squareZeroExtensionArtinian Λ k).map g) x.1 x.2
+  obtain ⟨y₀, φ, hφ⟩ := exists_pushforward h𝓕 ((squareZeroExtensionArtinian Λ k).map
+      g) x.val x.property
   let : (predeformationBased B S hS iΛ x₀ hx₀).p.IsHomLift
       ((squareZeroExtensionArtinian Λ k).map g) φ := hφ
   let y : (predeformationBased B S hS iΛ x₀ hx₀).p.Fiber

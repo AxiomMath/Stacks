@@ -132,11 +132,11 @@ theorem not_isRepresentable_sInf_of_isChain (hT : B.Contains (⊤_ Scheme.{u}))
   obtain ⟨W₀, hW₀⟩ := hne
   have : IsDirected ((↥c)ᵒᵈ) (· ≤ ·) := by
     refine ⟨fun i j => ?_⟩
-    rcases htotal _ (OrderDual.ofDual i).2 _ (OrderDual.ofDual j).2 with h | h
+    rcases htotal _ (OrderDual.ofDual i).property _ (OrderDual.ofDual j).property with h | h
     · exact ⟨i, le_rfl, h⟩
     · exact ⟨j, h, le_rfl⟩
-  set Z : (↥c)ᵒᵈ → Subfunctor X := fun i => (OrderDual.ofDual i).1
-  have hmem : ∀ i : (↥c)ᵒᵈ, Z i ∈ c := fun i => (OrderDual.ofDual i).2
+  set Z : (↥c)ᵒᵈ → Subfunctor X := fun i => (OrderDual.ofDual i).val
+  have hmem : ∀ i : (↥c)ᵒᵈ, Z i ∈ c := fun i => (OrderDual.ofDual i).property
   have hanti : ∀ ⦃i j : (↥c)ᵒᵈ⦄, i ≤ j → Z j ≤ Z i := fun _ _ h => h
   have hle : ∀ i, sInf c ≤ Z i := fun i => sInf_le (hmem i)
   have hge : (⨅ i, Z i) ≤ sInf c :=

@@ -334,7 +334,7 @@ theorem opensRange_restrictToLargerLimit :
   exact congrArg (fun m ↦ m ⁻¹ᵁ V₀) (D.restrictToAmbientLimit_comp_limitToFixedStage U₀ hU₀)
 
 /-- The inclusions `Vᵢ ⟶ Uᵢ` are compatible with the transition morphisms. -/
-theorem restrictToLarger_transition {i j : D.LaterIndex} (hij : i.1 ≤ j.1) :
+theorem restrictToLarger_transition {i j : D.LaterIndex} (hij : i.val ≤ j.val) :
     (D.restrict V₀ hV₀).transition hij ≫ D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU i =
       D.restrictToLarger U₀ hU₀ V₀ hV₀ hVU j ≫ (D.restrict U₀ hU₀).transition hij := by
   apply pullback.hom_ext
@@ -365,7 +365,7 @@ theorem restrictToLarger_projection (i : D.LaterIndex) :
     rw [Category.assoc, D.restrictToLarger_comp_snd U₀ hU₀ V₀ hV₀ hVU i, Category.assoc,
       show (D.restrict U₀ hU₀).projection i ≫ pullback.snd (U₀.ι ≫ D.X₀.hom) (D.baseMap i) =
           pullback.snd (U₀.ι ≫ D.X₀.hom) (D.descent.limitCone.π.app (op D.descent.base)) ≫
-            D.descent.limitCone.π.app (op i.1) from pullback.lift_snd _ _ _,
+            D.descent.limitCone.π.app (op i.val) from pullback.lift_snd _ _ _,
       ← Category.assoc, D.restrictToLargerLimit_comp_snd U₀ hU₀ V₀ hV₀ hVU]
     exact pullback.lift_snd _ _ _
 
@@ -477,7 +477,7 @@ def homRestrictToSmallerLimit
 
 /-- Restriction to a smaller quasi-compact open is a map of systems of derived morphism sets. It
 commutes with the transition maps of the two restricted situations. -/
-theorem homTransition_homRestrictToSmaller {i j : D.LaterIndex} (hij : i.1 ≤ j.1)
+theorem homTransition_homRestrictToSmaller {i j : D.LaterIndex} (hij : i.val ≤ j.val)
     (φ : (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj
           ((derivedPullback U₀.ι.toLRSHom.toShHom).obj K₀) ⟶
         (derivedPullback ((D.restrict U₀ hU₀).toFixedStage i).toLRSHom.toShHom).obj

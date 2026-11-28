@@ -320,11 +320,11 @@ private noncomputable def envelopeDifferentialsBaseChangeEquiv
   let pOver : IdealPair.HomOver (IdealPair.Hom.ofRingHom (algebraMap A B) hJ)
       (IdealPair.Hom.ofDPMorphism a) := ⟨pPair, hpOver⟩
   let qData := (E.homEquiv C a).symm pOver
-  let q : DividedPowers.DPMorphism D.dividedPowers C.dividedPowers := qData.1
+  let q : DividedPowers.DPMorphism D.dividedPowers C.dividedPowers := qData.val
   have hqB : q.toRingHom.comp E.algebraMap.toRingHom = p := by
     have hh := E.homEquiv_apply C a qData
-    have hval : (E.homEquiv C a qData).1 = pPair := by
-      change ((E.homEquiv C a) ((E.homEquiv C a).symm pOver)).1 = pPair
+    have hval : (E.homEquiv C a qData).val = pPair := by
+      change ((E.homEquiv C a) ((E.homEquiv C a).symm pOver)).val = pPair
       exact congrArg Subtype.val (Equiv.apply_symm_apply (E.homEquiv C a) pOver)
     have hpairs :
         IdealPair.Hom.comp (IdealPair.Hom.ofDPMorphism q) E.algebraMap = pPair :=
@@ -353,7 +353,7 @@ private noncomputable def envelopeDifferentialsBaseChangeEquiv
   let prDP := DividedPowers.DPMorphism.mk' hpr
   let qpr := prDP.comp q
   have hqprA : qpr.comp E.structureMap = E.structureMap := by
-    have hqA := congrArg DividedPowers.DPMorphism.toRingHom qData.2
+    have hqA := congrArg DividedPowers.DPMorphism.toRingHom qData.property
     change q.toRingHom.comp E.structureMap.toRingHom = a.toRingHom at hqA
     apply DividedPowers.DPMorphism.ext
     ext x
@@ -375,7 +375,7 @@ private noncomputable def envelopeDifferentialsBaseChangeEquiv
     change pr (q.toRingHom x) = x
     exact congrArg (fun g : D →+* D => g x) hqfst
   have hqA : q.toRingHom.comp E.structureMap.toRingHom = a.toRingHom := by
-    have h := congrArg DividedPowers.DPMorphism.toRingHom qData.2
+    have h := congrArg DividedPowers.DPMorphism.toRingHom qData.property
     change q.toRingHom.comp E.structureMap.toRingHom = a.toRingHom at h
     exact h
   let dQ : DividedPowerDerivation A D E.structureMap.toRingHom M := {
@@ -700,7 +700,7 @@ public noncomputable abbrev completedTensorPowerDividedPowerRing (n : ℕ) :
       (completedTensorPowerDifferential s f hf n).1)
     (DividedPowers.completedDividedPowers (tensorPowerEnvelope s f n).object.ideal
       (tensorPowerEnvelope s f n).object.dividedPowers s.p
-      (completedTensorPowerDifferential s f hf n).1).1
+      (completedTensorPowerDifferential s f hf n).1).val
 
 /-- The universal derivation `d : D(n) → Ω_{D(n)}`, a divided power `A`-derivation of the
 divided power ring `(D(n), J̄(n), γ̄(n))`. -/
@@ -708,7 +708,7 @@ public noncomputable def tensorPowerDerivation (n : ℕ) :
     DividedPowerDerivation (s.A : Type u) (completedTensorPowerDividedPowerRing s f hf n)
       (algebraMap (s.A : Type u) (pAdicCompletedTensorPowerEnvelope s f hf n))
       (completedTensorPowerDifferentials s f n) :=
-  (completedTensorPowerDifferential s f hf n).2.1
+  (completedTensorPowerDifferential s f hf n).2.val
 
 /-- The cosimplicial ring `D(0), D(1), D(2), …` of `p`-adically completed divided power
 envelopes of a polynomial presentation of `C`, whose structure maps are induced by the
@@ -786,7 +786,7 @@ private noncomputable def tensorPowerDifferentialsToTensor (n : ℕ) :
   let : Algebra (s.A : Type u) env.object := env.structureMap.toRingHom.toAlgebra
   let : Algebra B env.object := env.algebraMap.toRingHom.toAlgebra
   simpa [B, env, tensorPowerEnvelope] using
-    (envelopeDifferentialsBaseChangeEquiv s.A _ _ env).1
+    (envelopeDifferentialsBaseChangeEquiv s.A _ _ env).val
 
 /-- The divided power differentials of the divided power envelope of `J(n)` are free on the
 differentials of the variables `x_i(e)` of the `(n + 1)`-fold tensor power. -/
@@ -817,7 +817,7 @@ public lemma tensorPowerDifferentialsBasis_apply (n : ℕ) (k : Fin (n + 1) × �
   apply (tensorPowerDifferentialsToTensor s f n).injective
   simp only [tensorPowerDifferentialsBasis, Module.Basis.map_apply, Module.Basis.baseChange_apply,
     KaehlerDifferential.mvPolynomialBasis_apply, LinearEquiv.apply_symm_apply]
-  exact ((envelopeDifferentialsBaseChangeEquiv s.A _ _ env).2 (MvPolynomial.X k)).symm
+  exact ((envelopeDifferentialsBaseChangeEquiv s.A _ _ env).property (MvPolynomial.X k)).symm
 
 end Basis
 
@@ -881,7 +881,7 @@ private lemma tensorPowerDerivation_variable (n : ℕ) (k : Fin (n + 1) × ι) :
     tensorPowerDerivation s f hf n (tensorPowerEnvelopeMap s f hf n (MvPolynomial.X k)) =
       completedGenerator s f n k := by
   rw [completedGenerator, tensorPowerDifferentialsBasis_apply]
-  exact (completedTensorPowerDifferential s f hf n).2.2 _
+  exact (completedTensorPowerDifferential s f hf n).2.property _
 
 /-- The component of the contracting homotopy on `Ω_{D(n)}`, the completion of the component on
 the divided power differentials of the envelope of `J(n)`. -/

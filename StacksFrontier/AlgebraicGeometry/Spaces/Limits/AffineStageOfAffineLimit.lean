@@ -53,7 +53,7 @@ section Stage
 variable (Y : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
   {V : BigFppfOver B (⊤_ Scheme.{u}) B.contains_terminal}
   [IsAffine ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V)]
-  {φ : yoneda.obj V ⟶ Y.1}
+  {φ : yoneda.obj V ⟶ Y.obj}
   (he : (MorphismProperty.presheaf (MorphismProperty.inverseImage
     (@Etale.{u} : MorphismProperty Scheme.{u})
     (BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal))) φ)
@@ -66,7 +66,7 @@ variable (Y : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
 `Γ(V)`, and let `P` be an étale `A'`-algebra with surjective spectrum map. Suppose
 `α : A' → C ⧸ K_Z` and `ψ : P → C ⧸ K_Z` agree on `A'`, and that
 `(C ⧸ K_Z) ⊗_{A'} P → E ⧸ K_Z E`, `c ⊗ p ↦ s̄ c · t̄ (ψ p)`, is bijective. Then `Z` is affine. -/
-theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_terminal Y.1}
+theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_terminal Y.obj}
     (D : ClosedChartData Y he hts Z) {A' P : Type u} [CommRing A'] [CommRing P] [Algebra A' P]
     [Algebra.Etale A' P] (hsurjP : Function.Surjective (PrimeSpectrum.comap (algebraMap A' P)))
     (hA' : #A' ≤ #Γ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).obj V, ⊤))
@@ -83,7 +83,7 @@ theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_ter
           ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map s).appTop.hom
           ((BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal).map t).appTop.hom
           (chartIdealAt B _ _ Y he Z) (map_chartIdealAt_eq Y he hts Z)).comp ψ) h)) :
-    IsAffineSpace B _ B.contains_terminal Z.1.toFunctor := by
+    IsAffineSpace B _ B.contains_terminal Z.val.toFunctor := by
   let Gm := BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal
   have hV' := D.isAffine_V'
   have hR' := D.isAffine_R'
@@ -92,7 +92,7 @@ theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_ter
   let ψV : P →+* Γ(X, ⊤) := D.eV.symm.toRingHom.comp ψ
   -- the spectra of `A'` and `P` are objects of the site
   have hA'c : B.Contains (Spec (CommRingCat.of A')) := by
-    refine lt_of_le_of_lt ?_ (show (Gm.obj V).size < B.cutoff from V.left.2)
+    refine lt_of_le_of_lt ?_ (show (Gm.obj V).size < B.cutoff from V.left.property)
     rw [Scheme.size_Spec, Scheme.size_of_isAffine (Gm.obj V)]
     exact max_le_max le_rfl hA'
   have hPc : B.Contains (Spec (CommRingCat.of P)) :=
@@ -173,7 +173,8 @@ theorem isAffineSpace_of_closedChartData {Z : ClosedSubspaces B _ B.contains_ter
       (fun a => RingEquiv.apply_symm_apply _ _) D.eR _ _ _ _ (fun x => D.eR_s x) hτ h h' hb
   have hiso := isIso_lift_of_bijective (Gm.map D.s'') (Gm.map D.t'')
     (CommRingCat.ofHom αV) (CommRingCat.ofHom ψV) hψV hst' ⟨h', hbV⟩
-  exact isAffineSpace_of_isIso_lift Z.2.1 D.f D.t'' D.s'' D.isPullback D.surj D.etale π a b hab
+  exact isAffineSpace_of_isIso_lift Z.property.1 D.f D.t'' D.s'' D.isPullback D.surj D.etale π a
+    b hab
     hsa hV' (inferInstanceAs (IsAffine (Spec _))) (inferInstanceAs (IsAffine (Spec _))) hiso
 
 /-- **Stacks 07SQ for a directed system of closed subspaces, over the terminal base.** Let `Y` be
@@ -182,12 +183,13 @@ subspaces of `Y`. If the intersection `⋂ Zᵢ`, which is the limit of the fami
 some `Zᵢ` beyond any given index is affine. No bound on the index is needed. -/
 theorem exists_isAffineSpace_of_closedSubspaces_terminal
     (Y : AlgebraicSpaces B (⊤_ Scheme.{u}) B.contains_terminal)
-    (hYqc : IsQuasiCompactSpace B _ B.contains_terminal Y.1)
-    (hYsep : IsAbsolutelySeparated B _ B.contains_terminal B.contains_terminal Y.1)
+    (hYqc : IsQuasiCompactSpace B _ B.contains_terminal Y.obj)
+    (hYsep : IsAbsolutelySeparated B _ B.contains_terminal B.contains_terminal Y.obj)
     {ι : Type u} [Preorder ι] [IsDirected ι (· ≤ ·)] (i₀ : ι)
-    (Z : ι → ClosedSubspaces B _ B.contains_terminal Y.1) (hZ : ∀ ⦃i j⦄, i ≤ j → (Z j).1 ≤ (Z i).1)
-    (haff : IsAffineSpace B _ B.contains_terminal (⨅ i, (Z i).1).toFunctor) :
-    ∃ i, i₀ ≤ i ∧ IsAffineSpace B _ B.contains_terminal (Z i).1.toFunctor := by
+    (Z : ι → ClosedSubspaces B _ B.contains_terminal Y.obj) (hZ : ∀ ⦃i j⦄,
+        i ≤ j → (Z j).val ≤ (Z i).val)
+    (haff : IsAffineSpace B _ B.contains_terminal (⨅ i, (Z i).val).toFunctor) :
+    ∃ i, i₀ ≤ i ∧ IsAffineSpace B _ B.contains_terminal (Z i).val.toFunctor := by
   have : Nonempty ι := ⟨i₀⟩
   let Gm := BigFppfOver.toScheme B (⊤_ Scheme.{u}) B.contains_terminal
   obtain ⟨V, R, φ, t, s, _, _, hsurj, het, hR⟩ :=
@@ -197,10 +199,10 @@ theorem exists_isAffineSpace_of_closedSubspaces_terminal
     definingIdealAt_antitone B _ _ Y (Z j) (Z i) (hZ hij) _
   have hinv : ∀ i, (K i).map (Gm.map t).appTop.hom = (K i).map (Gm.map s).appTop.hom :=
     fun i => map_chartIdealAt_eq Y het hR.w (Z i)
-  have hcl : IsClosedSubspace B _ B.contains_terminal (⨅ i, (Z i).1) :=
-    isClosedSubspace_sInf B _ _ Y.2 (Set.range fun i => (Z i).1)
-      (Set.forall_mem_range.2 fun i => (Z i).2)
-  let Zinf : ClosedSubspaces B _ B.contains_terminal Y.1 := ⟨⨅ i, (Z i).1, hcl⟩
+  have hcl : IsClosedSubspace B _ B.contains_terminal (⨅ i, (Z i).val) :=
+    isClosedSubspace_sInf B _ _ Y.property (Set.range fun i => (Z i).val)
+      (Set.forall_mem_range.2 fun i => (Z i).property)
+  let Zinf : ClosedSubspaces B _ B.contains_terminal Y.obj := ⟨⨅ i, (Z i).val, hcl⟩
   have hKinf : chartIdealAt B _ _ Y het Zinf = ⨆ i, K i :=
     le_antisymm (chartIdealAt_iInf_le Y het Z hcl)
       (iSup_le fun i => definingIdealAt_antitone B _ _ Y Zinf (Z i) (iInf_le _ i) _)

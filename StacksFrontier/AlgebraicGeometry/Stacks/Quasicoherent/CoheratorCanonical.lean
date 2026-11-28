@@ -65,9 +65,6 @@ the canonical one, together with the properties of `LQCoh^fbc(𝒪_𝒳)` they c
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonoidalCategory
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
@@ -346,8 +343,6 @@ section Stacks0GQL
 
 variable (E : BigEtaleSite.{u}) (h : E.cutoff = B.cutoff)
 
-set_option synthInstance.maxHeartbeats 200000 in
--- instance search for the `kernel` of a map in `Mod(𝒪_𝒳)` in the statement
 /-- **Stacks 0GQL, part (3), the kernel in `Mod(𝒪_𝒳)`.** For a map `φ : 𝓕 ⟶ 𝓖` of quasi-coherent
 modules on an algebraic stack, the kernel of `φ` computed in `Mod(𝒪_𝒳)` lies in
 `LQCoh^fbc(𝒪_𝒳)`, `LQCoh^fbc(𝒪_𝒳)` being a weak Serre subcategory containing `QCoh(𝒪_𝒳)`

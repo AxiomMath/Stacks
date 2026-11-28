@@ -120,6 +120,10 @@ private theorem cechEvalFamily_exact
     exactFunctor (Cᵒᵖ ⥤ ModuleCat.{max w uM} R)
       (Discrete E.I ⥤ ModuleCat.{max w uM} R)
       (cechEvalFamily.{u, v, w, uR, max w uM} R E) :=
+  -- Instance search for `HasLimits (ModuleCat.{max w uM} R)` can go through Mathlib's helper
+  -- instance `HasLimitsOfSize.{v, v} (ModuleCat.{max v w} R)` and leave its second universe
+  -- unassigned, which the kernel then rejects; name the instance at the right universe.
+  have : HasLimits (ModuleCat.{max w uM} R) := ModuleCat.hasLimits
   exactFunctor_of_evaluation _ fun i =>
     ⟨inferInstanceAs (PreservesFiniteLimits
         ((evaluation Cᵒᵖ (ModuleCat.{max w uM} R)).obj (op (E.obj i.as)))),

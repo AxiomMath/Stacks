@@ -76,7 +76,7 @@ of Stacks 0G7E and to the `CyclesIsFlat` input: all three are theorems of the tr
 `Stacks.Sheaves.DerivedPullback.KFlatPullback.cyclesIsFlat`) and are supplied here rather than
 carried.
 
-*The universe narrowing, inherited.* Both ringed topoi are taken at `RingedTopos.{u, u, u}`: the
+*The universe narrowing, inherited.* Both ringed topoi are taken at `RingedSite.{u, u, u}`: the
 object, morphism and section universes agree, and the site is small. This is **not** chosen
 here. The derived tensor product of Stacks 06YU is available only at those universes, a
 narrowing `Stacks.DerivedTensor.RingedSite.exists_derivedTensorProduct` records as coming down
@@ -161,7 +161,7 @@ section Localization
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (Y : RingedTopos.{u, u, u})
+variable (Y : RingedSite.{u, u, u})
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 
@@ -255,7 +255,7 @@ section Models
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

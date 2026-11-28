@@ -129,7 +129,6 @@ open Stacks.Sheaves.RingedPoint (sheafRestrictScalarsCompIsoId)
 open Stacks.SimplicialModules (projectionTopology simplicialCommRingSheaf
   simplicialCommRingSheafMap associatedCommRingPresheaf fibreInclusion projection)
 
-attribute [local instance_reducible] CategoryTheory.sheafCompose
 
 universe u
 

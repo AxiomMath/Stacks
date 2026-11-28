@@ -165,7 +165,7 @@ variable {iΛ T₀ e₀}
 /-- The underlying scheme of a test datum is contained in the site. -/
 theorem TestDatum.contains {V : FGModuleCat.{u} k} (d : TestDatum iΛ T₀ e₀ V) :
     B.Contains (Spec (.of (TrivSqZeroExt k V))) :=
-  d.eS ▸ d.T.left.2
+  d.eS ▸ d.T.left.property
 
 /-- The inclusion `k[V] ⟶ k[V] ⊗_k l`. -/
 abbrev includeHom (V : FGModuleCat.{u} k) :
@@ -354,13 +354,13 @@ theorem subsingleton_spec_squareZero (V : FGModuleCat.{u} k) :
     intro p
     have hmax : (RingHom.ker (TrivSqZeroExt.fstHom k k V).toRingHom).IsMaximal :=
       RingHom.ker_isMaximal_of_surjective _ TrivSqZeroExt.fst_surjective
-    refine (hmax.eq_of_le p.2.ne_top fun x hx => ?_).symm
+    refine (hmax.eq_of_le p.isPrime.ne_top fun x hx => ?_).symm
     have hx0 : x = TrivSqZeroExt.inr x.snd := by
       ext
       · exact hx
       · rfl
     have hsq : x * x = 0 := by rw [hx0, TrivSqZeroExt.inr_mul_inr]
-    exact (p.2.mem_or_mem (hsq ▸ p.asIdeal.zero_mem)).elim id id
+    exact (p.isPrime.mem_or_mem (hsq ▸ p.asIdeal.zero_mem)).elim id id
   exact ⟨fun p q => PrimeSpectrum.ext ((key p).trans (key q).symm)⟩
 
 variable {iΛ T₀ e₀}

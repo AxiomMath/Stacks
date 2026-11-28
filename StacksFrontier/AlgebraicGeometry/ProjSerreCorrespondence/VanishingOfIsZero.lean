@@ -114,7 +114,7 @@ theorem forall_eq_zero_of_isZero_of_lcm_dvd [IsNoetherianRing S] [Module.Finite 
   set y : ι → M := fun j => ((DirectSum.decompose 𝒨 (j.1 : M) (j.2 : ℤ) : 𝒨 (j.2 : ℤ)) : M)
     with hy_def
   set c : ι → ℤ := fun j => (j.2 : ℤ) with hc_def
-  have hy : ∀ j : ι, y j ∈ 𝒨 (c j) := fun j => (DirectSum.decompose 𝒨 (j.1 : M) (j.2 : ℤ)).2
+  have hy : ∀ j : ι, y j ∈ 𝒨 (c j) := fun j => (DirectSum.decompose 𝒨 (j.1 : M) (j.2 : ℤ)).property
   have hmemV : ∀ v ∈ s, v ∈ Stacks.Veronese.veroneseSubmodule 𝒜 ℳ d := by
     intro v hv
     rw [← hs]
@@ -122,10 +122,10 @@ theorem forall_eq_zero_of_isZero_of_lcm_dvd [IsNoetherianRing S] [Module.Finite 
   have hcdvd : ∀ j : ι, (d : ℤ) ∣ c j := by
     intro j
     by_contra hk
-    refine DFinsupp.mem_support_iff.mp j.2.2 (Subtype.ext ?_)
+    refine DFinsupp.mem_support_iff.mp j.2.property (Subtype.ext ?_)
     rw [ZeroMemClass.coe_zero]
     exact dvd_of_mem_support_of_mem_veroneseSubmodule 𝒜 𝒨 d
-      (hmemV (j.1 : M) j.1.2) hk
+      (hmemV (j.1 : M) j.1.property) hk
   have htor : ∀ (i : Fin r) (j : ι), ∃ N : ℕ, f i ^ N • y j = 0 := fun i j =>
     exists_pow_smul_eq_zero_of_isZero_of_dvd 𝒜 𝒨 hzero (hdeg i) (hfdeg i)
       (dvd_trans (Int.natCast_dvd_natCast.mpr (hdegdvd i)) (hcdvd j)) (hy j)

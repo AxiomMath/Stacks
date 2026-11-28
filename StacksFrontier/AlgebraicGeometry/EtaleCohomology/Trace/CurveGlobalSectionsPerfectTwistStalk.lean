@@ -23,6 +23,10 @@ is how the proof of [Stacks, Tag 03TV] checks the exactness of the twist complex
 * [Stacks Project, Tag 03TV](https://stacks.math.columbia.edu/tag/03TV)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

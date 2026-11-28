@@ -132,7 +132,7 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
   have hunit : ∀ s : P.asIdeal.primeCompl,
       IsUnit (((algebraMap B₀ B).comp φ) s) := fun s =>
     IsLocalization.map_units (M := Submonoid.map φ P.asIdeal.primeCompl) B
-      ⟨φ s.1, ⟨s.1, s.2, rfl⟩⟩
+      ⟨φ s.val, ⟨s.val, s.property, rfl⟩⟩
   let φAB : A →+* B := IsLocalization.lift (M := P.asIdeal.primeCompl)
     (g := (algebraMap B₀ B).comp φ) hunit
   let _ : Algebra A B := φAB.toAlgebra
@@ -154,7 +154,7 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
       {q : PrimeSpectrum B₀ // Disjoint (S₀ : Set B₀) q.asIdeal} :=
     IsLocalization.primeSpectrumOrderIso S₀ B
   have hQmap (v : MaximalSpectrum B) :
-      ((eLoc v.toPrimeSpectrum).1.asIdeal).map (algebraMap B₀ B) = v.asIdeal := by
+      ((eLoc v.toPrimeSpectrum).val.asIdeal).map (algebraMap B₀ B) = v.asIdeal := by
     change (Ideal.under B₀ v.asIdeal).map (algebraMap B₀ B) = v.asIdeal
     exact IsLocalization.map_under S₀ B v.asIdeal
   have hQdisj (Q : PrimeSpectrum B₀) (hQP : Q.comap φ = P) :
@@ -197,7 +197,7 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
   let _ : Ring.KrullDimLE 1 A := AlgebraicGeometry.krullDimLE_of_coheight_le hy.le
   have hpreimageW : Nonempty (g ⁻¹ᵁ W) := by
     obtain ⟨z, hzW, hzRange⟩ :=
-      g.denseRange.inter_open_nonempty W W.2 ⟨yW, yW.property⟩
+      g.denseRange.inter_open_nonempty W W.is_open' ⟨yW, yW.property⟩
     obtain ⟨x, rfl⟩ := hzRange
     exact ⟨⟨x, hzW⟩⟩
   let _ : Nonempty W := ⟨yW⟩
@@ -222,11 +222,11 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
     IsLocalRing.eq_maximalIdeal
       (Ideal.isMaximal_under_of_isIntegral_of_isMaximal (R := A) v.asIdeal)
   have hQcontract (v : MaximalSpectrum B) :
-      (eLoc v.toPrimeSpectrum).1.comap φ = P := by
-    let Q := (eLoc v.toPrimeSpectrum).1
+      (eLoc v.toPrimeSpectrum).val.comap φ = P := by
+    let Q := (eLoc v.toPrimeSpectrum).val
     have hunder : v.asIdeal.under B₀ = Q.asIdeal := by
       have h := IsLocalization.under_map_of_isPrime_disjoint S₀ B
-        Q.isPrime (eLoc v.toPrimeSpectrum).2
+        Q.isPrime (eLoc v.toPrimeSpectrum).property
       rw [hQmap v] at h
       exact h.symm
     have hPcontract : (IsLocalRing.maximalIdeal A).under A₀ = P.asIdeal :=
@@ -254,21 +254,21 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
         MaximalSpectrum.ext (congrArg PrimeSpectrum.asIdeal (congrArg Subtype.val h))
   have hU : IsAffineOpen (g ⁻¹ᵁ W) := hW.preimage g
   let x₀ : g ⁻¹ᵁ W := Classical.choice hpreimageW
-  let _ : Algebra B₀ (X.presheaf.stalk x₀.1) :=
+  let _ : Algebra B₀ (X.presheaf.stalk x₀.val) :=
     TopCat.Presheaf.algebra_section_stalk X.presheaf x₀
-  let _ : IsScalarTower B₀ (X.presheaf.stalk x₀.1) X.functionField :=
+  let _ : IsScalarTower B₀ (X.presheaf.stalk x₀.val) X.functionField :=
     AlgebraicGeometry.functionField_isScalarTower X (g ⁻¹ᵁ W) x₀
   have hB₀L (b : B₀) :
       algebraMap B₀ X.functionField b = (X.germToFunctionField (g ⁻¹ᵁ W)).hom b := by
     calc
       algebraMap B₀ X.functionField b =
-          algebraMap (X.presheaf.stalk x₀.1) X.functionField
-            (algebraMap B₀ (X.presheaf.stalk x₀.1) b) :=
-        IsScalarTower.algebraMap_apply (R := B₀) (S := X.presheaf.stalk x₀.1)
+          algebraMap (X.presheaf.stalk x₀.val) X.functionField
+            (algebraMap B₀ (X.presheaf.stalk x₀.val) b) :=
+        IsScalarTower.algebraMap_apply (R := B₀) (S := X.presheaf.stalk x₀.val)
           (A := X.functionField) b
       _ = (X.germToFunctionField (g ⁻¹ᵁ W)).hom b := by
-        change algebraMap (X.presheaf.stalk x₀.1) X.functionField
-          (X.presheaf.germ (g ⁻¹ᵁ W) x₀.1 x₀.2 b) = _
+        change algebraMap (X.presheaf.stalk x₀.val) X.functionField
+          (X.presheaf.germ (g ⁻¹ᵁ W) x₀.val x₀.property b) = _
         exact Scheme.algebraMap_germ_eq_germToFunctionField
           (X := X) (U := g ⁻¹ᵁ W) (x := x₀) x₀.property b
   let _ : IsFractionRing A Y.functionField := inferInstance
@@ -365,9 +365,9 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
     IsFractionRing.isFractionRing_of_isDomain_of_isLocalization
       v.asIdeal.primeCompl (Localization.AtPrime v.asIdeal) X.functionField
   let fiberPoint : {x : X // g.base x = y} → g ⁻¹ᵁ W := fun x =>
-    ⟨x.1, by
-      change g.base x.1 ∈ W
-      rw [x.2]
+    ⟨x.val, by
+      change g.base x.val ∈ W
+      rw [x.property]
       exact hyW⟩
   let fiberPrime : {x : X // g.base x = y} → PrimeSpectrum B₀ :=
     fun x => hU.primeIdealOf (fiberPoint x)
@@ -375,19 +375,19 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
     let Q : PrimeSpectrum B₀ := fiberPrime x
     have hQP : Q.comap φ = P := by
       have h := AlgebraicGeometry.IsAffineOpen.comap_primeIdealOf_appLE
-        (f := g) (x := (fiberPoint x).1) W hW (g ⁻¹ᵁ W) hU le_rfl
+        (f := g) (x := (fiberPoint x).val) W hW (g ⁻¹ᵁ W) hU le_rfl
           (fiberPoint x).property
-      have hpoint : (⟨g.base (fiberPoint x).1,
-          (show g.base (fiberPoint x).1 ∈ W from (fiberPoint x).property)⟩ : W) = yW :=
-        Subtype.ext x.2
+      have hpoint : (⟨g.base (fiberPoint x).val,
+          (show g.base (fiberPoint x).val ∈ W from (fiberPoint x).property)⟩ : W) = yW :=
+        Subtype.ext x.property
       have h' : (fiberPrime x).comap φ =
-          hW.primeIdealOf ⟨g.base (fiberPoint x).1, (fiberPoint x).property⟩ := by
+          hW.primeIdealOf ⟨g.base (fiberPoint x).val, (fiberPoint x).property⟩ := by
         simpa only [fiberPrime, Scheme.Hom.appLE_eq_app] using h
       change (fiberPrime x).comap φ = P
       rw [h', hpoint]
     exact ⟨(eLoc.symm ⟨Q, hQdisj Q hQP⟩).asIdeal, hfiberMax Q hQP⟩
   let specPoint : MaximalSpectrum B → Spec B₀ :=
-    fun v => (eLoc v.toPrimeSpectrum).1
+    fun v => (eLoc v.toPrimeSpectrum).val
   let hfiberFromMax : MaximalSpectrum B → {x : X // g.base x = y} := fun v => by
     let Q : Spec B₀ := specPoint v
     have hQP : Q.comap φ = P := hQcontract v
@@ -400,16 +400,16 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
     let zW : g ⁻¹ᵁ W := hU.isoSpec.inv Q
     have hmap := AlgebraicGeometry.IsAffineOpen.SpecMap_appLE_fromSpec
       (f := g) hW hU le_rfl
-    have hgz : g.base zW.1 = y := by
+    have hgz : g.base zW.val = y := by
       have hb := congrArg (fun f : Scheme.Hom _ _ => f.base) hmap
       have hpt := congrArg (fun f => f Q) hb
       change hW.fromSpec (Spec.map (g.appLE W (g ⁻¹ᵁ W) le_rfl) Q) =
         g.base (hU.fromSpec Q) at hpt
       calc
-        g.base zW.1 = hW.fromSpec (Spec.map (g.appLE W (g ⁻¹ᵁ W) le_rfl) Q) := hpt.symm
+        g.base zW.val = hW.fromSpec (Spec.map (g.appLE W (g ⁻¹ᵁ W) le_rfl) Q) := hpt.symm
         _ = hW.fromSpec P := congrArg hW.fromSpec hSpecMap
         _ = y := by simpa only [P] using hW.fromSpec_primeIdealOf yW
-    exact ⟨zW.1, hgz⟩
+    exact ⟨zW.val, hgz⟩
   have hmaxToPrime (q : PrimeSpectrum B) (hq : q.asIdeal.IsMaximal) :
       (⟨q.asIdeal, hq⟩ : MaximalSpectrum B).toPrimeSpectrum = q := by
     apply PrimeSpectrum.ext
@@ -420,7 +420,7 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
     dsimp only [hfiberFromMax, hfiberToMax]
     unfold specPoint
     rw [hmaxToPrime, eLoc.apply_symm_apply]
-    change hU.fromSpec (fiberPrime x) = x.1
+    change hU.fromSpec (fiberPrime x) = x.val
     dsimp [fiberPrime]
     rw [hU.fromSpec_primeIdealOf]
   let xWof : MaximalSpectrum B → ↥(g ⁻¹ᵁ W) := fun v => hU.isoSpec.inv (specPoint v)
@@ -431,7 +431,7 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
   have hfiberRight (v : MaximalSpectrum B) :
       hfiberToMax (hfiberFromMax v) = v := by
     apply MaximalSpectrum.ext
-    have hQ : fiberPrime (hfiberFromMax v) = (eLoc v.toPrimeSpectrum).1 :=
+    have hQ : fiberPrime (hfiberFromMax v) = (eLoc v.toPrimeSpectrum).val :=
       hQpoint v
     have hspec :
         (⟨fiberPrime (hfiberFromMax v),
@@ -449,30 +449,30 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
             exact hQcontract v)⟩).asIdeal = v.asIdeal
     rw [hloc, eLoc.symm_apply_apply]
     rfl
-  let _ : ∀ v : MaximalSpectrum B, Algebra B₀ (X.presheaf.stalk (xWof v).1) := fun v =>
+  let _ : ∀ v : MaximalSpectrum B, Algebra B₀ (X.presheaf.stalk (xWof v).val) := fun v =>
     TopCat.Presheaf.algebra_section_stalk X.presheaf (xWof v)
   let _ : ∀ v : MaximalSpectrum B,
-      IsLocalization.AtPrime (X.presheaf.stalk (xWof v).1) (specPoint v).asIdeal := fun v => by
+      IsLocalization.AtPrime (X.presheaf.stalk (xWof v).val) (specPoint v).asIdeal := fun v => by
     simpa only [hQpoint v] using hU.isLocalization_stalk (xWof v)
   let _ : ∀ v : MaximalSpectrum B,
       IsLocalization.AtPrime (Localization.AtPrime v.asIdeal) (specPoint v).asIdeal := fun v =>
     IsLocalization.isLocalization_atPrime_localization_atPrime S₀ v.asIdeal
   let _ : ∀ v : MaximalSpectrum B,
-      IsScalarTower B₀ (X.presheaf.stalk (xWof v).1) X.functionField := fun v =>
+      IsScalarTower B₀ (X.presheaf.stalk (xWof v).val) X.functionField := fun v =>
     AlgebraicGeometry.functionField_isScalarTower X (g ⁻¹ᵁ W) (xWof v)
   let eBof : ∀ v : MaximalSpectrum B,
-      Localization.AtPrime v.asIdeal ≃ₐ[B₀] X.presheaf.stalk (xWof v).1 := fun v =>
+      Localization.AtPrime v.asIdeal ≃ₐ[B₀] X.presheaf.stalk (xWof v).val := fun v =>
     IsLocalization.algEquiv (specPoint v).asIdeal.primeCompl _ _
   have hlocalOrder (v : MaximalSpectrum B)
-      (hcoh : Order.coheight (hfiberFromMax v).1 = 1) :
+      (hcoh : Order.coheight (hfiberFromMax v).val = 1) :
       ordInt (Localization.AtPrime v.asIdeal) f hf =
-        Scheme.ord f (hfiberFromMax v).1 := by
+        Scheme.ord f (hfiberFromMax v).val := by
     let xW : g ⁻¹ᵁ W := xWof v
-    let Sx := X.presheaf.stalk xW.1
+    let Sx := X.presheaf.stalk xW.val
     let eB : Localization.AtPrime v.asIdeal ≃ₐ[B₀] Sx := eBof v
     let eL : X.functionField ≃+* X.functionField :=
       IsFractionRing.ringEquivOfRingEquiv eB.toRingEquiv
-    have hcohW : Order.coheight xW.1 = 1 := hcoh
+    have hcohW : Order.coheight xW.val = 1 := hcoh
     let _ : Ring.KrullDimLE 1 Sx := AlgebraicGeometry.krullDimLE_of_coheight_le hcohW.le
     have hB₀loc (b : B₀) :
         algebraMap B₀ (Localization.AtPrime v.asIdeal) b =
@@ -511,10 +511,10 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
     calc
       ordInt (Localization.AtPrime v.asIdeal) f hf = ordInt Sx f hf := by
         simpa only [heL, RingEquiv.refl_apply] using hOrdInt
-      _ = Scheme.ord f xW.1 := (ord_eq_ordInt xW.1 hcohW f hf).symm
-      _ = Scheme.ord f (hfiberFromMax v).1 := rfl
+      _ = Scheme.ord f xW.val := (ord_eq_ordInt xW.val hcohW f hf).symm
+      _ = Scheme.ord f (hfiberFromMax v).val := rfl
   have hcoheightFiber (v : MaximalSpectrum B) :
-      Order.coheight (hfiberFromMax v).1 = 1 := hfibercoh _ (hfiberFromMax v).2
+      Order.coheight (hfiberFromMax v).val = 1 := hfibercoh _ (hfiberFromMax v).property
   have hglobalOrder : Scheme.ord (Algebra.norm Y.functionField f) y =
       ordInt A (Algebra.norm Y.functionField f) (Algebra.norm_ne_zero_iff.mpr hf) :=
     ord_eq_ordInt y hy _ _
@@ -522,16 +522,16 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
       v.asIdeal.LiesOver (IsLocalRing.maximalIdeal A) := ⟨(hcomap v).symm⟩
   have hresDegree (v : MaximalSpectrum B) :
       Module.finrank (A ⧸ IsLocalRing.maximalIdeal A) (B ⧸ v.asIdeal) =
-        g.residueDegree (hfiberFromMax v).1 := by
+        g.residueDegree (hfiberFromMax v).val := by
     let _ := hliesOver v
     let xW : g ⁻¹ᵁ W := xWof v
-    let Sx := X.presheaf.stalk xW.1
-    have hgy : g.base xW.1 = y := (hfiberFromMax v).2
+    let Sx := X.presheaf.stalk xW.val
+    have hgy : g.base xW.val = y := (hfiberFromMax v).property
     let Rv := Localization.AtPrime v.asIdeal
     let eB : Rv ≃ₐ[B₀] Sx := eBof v
     let _ : Algebra A Rv := Algebra.compHom Rv (algebraMap A B)
     let gMap : A →+* Sx :=
-      (eqToHom (congrArg Y.presheaf.stalk hgy.symm) ≫ g.stalkMap xW.1).hom
+      (eqToHom (congrArg Y.presheaf.stalk hgy.symm) ≫ g.stalkMap xW.val).hom
     have hAmap : eB.toRingEquiv.toRingHom.comp (algebraMap A Rv) = gMap := by
       apply IsLocalization.ringHom_ext (P.asIdeal.primeCompl)
       ext a
@@ -544,58 +544,58 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
           have hcast :
               (eqToHom (congrArg Y.presheaf.stalk hgy.symm)).hom
                   ((Y.presheaf.germ W y hyW).hom a) =
-                (Y.presheaf.germ W (g.base xW.1) xW.property).hom a := by
+                (Y.presheaf.germ W (g.base xW.val) xW.property).hom a := by
             simpa using RingHom.congr_fun (stalk_eqToHom_comp_germ Y hgy.symm W hyW) a
-          have hgerm := Scheme.Hom.germ_stalkMap_apply (f := g) W xW.1 xW.property a
+          have hgerm := Scheme.Hom.germ_stalkMap_apply (f := g) W xW.val xW.property a
           calc
             algebraMap B₀ Sx (φ a) =
-                g.stalkMap xW.1
-                  ((Y.presheaf.germ W (g.base xW.1) xW.property).hom a) := by
-              change (X.presheaf.germ (g ⁻¹ᵁ W) xW.1 xW.property).hom ((g.app W).hom a) = _
+                g.stalkMap xW.val
+                  ((Y.presheaf.germ W (g.base xW.val) xW.property).hom a) := by
+              change (X.presheaf.germ (g ⁻¹ᵁ W) xW.val xW.property).hom ((g.app W).hom a) = _
               exact hgerm.symm
             _ = gMap (algebraMap A₀ A a) := by
-              change g.stalkMap xW.1
-                  ((Y.presheaf.germ W (g.base xW.1) xW.property).hom a) =
-                g.stalkMap xW.1
+              change g.stalkMap xW.val
+                  ((Y.presheaf.germ W (g.base xW.val) xW.property).hom a) =
+                g.stalkMap xW.val
                   ((eqToHom (congrArg Y.presheaf.stalk hgy.symm)).hom
                     ((Y.presheaf.germ W y hyW).hom a))
-              exact congrArg (g.stalkMap xW.1) hcast.symm
-    let eK : A ⧸ IsLocalRing.maximalIdeal A ≃+* Y.residueField (g.base xW.1) :=
+              exact congrArg (g.stalkMap xW.val) hcast.symm
+    let eK : A ⧸ IsLocalRing.maximalIdeal A ≃+* Y.residueField (g.base xW.val) :=
       (eqToIso (congrArg Y.residueField hgy.symm)).commRingCatIsoToRingEquiv
-    let eL : B ⧸ v.asIdeal ≃+* X.residueField xW.1 :=
+    let eL : B ⧸ v.asIdeal ≃+* X.residueField xW.val :=
       (IsLocalization.AtPrime.equivQuotMaximalIdeal v.asIdeal Rv).toRingEquiv.trans
         (IsLocalRing.ResidueField.mapEquiv eB.toRingEquiv)
-    let _ : Algebra (Y.residueField (g.base xW.1)) (X.residueField xW.1) :=
-      (g.residueFieldMap xW.1).hom.toAlgebra
+    let _ : Algebra (Y.residueField (g.base xW.val)) (X.residueField xW.val) :=
+      (g.residueFieldMap xW.val).hom.toAlgebra
     have hcompat :
-        (algebraMap (Y.residueField (g.base xW.1)) (X.residueField xW.1)).comp eK.toRingHom =
+        (algebraMap (Y.residueField (g.base xW.val)) (X.residueField xW.val)).comp eK.toRingHom =
         eL.toRingHom.comp
           (algebraMap (A ⧸ IsLocalRing.maximalIdeal A) (B ⧸ v.asIdeal)) := by
       apply RingHom.ext
       intro z
       obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective z
       have heK : eK (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A) a) =
-          (Y.residue (g.base xW.1)).hom
+          (Y.residue (g.base xW.val)).hom
             ((eqToHom (congrArg Y.presheaf.stalk hgy.symm)).hom a) :=
         RingHom.congr_fun (residueField_eqToHom_comp_residue Y hgy.symm) a
       have heL (b : B) : eL (Ideal.Quotient.mk v.asIdeal b) =
-          (X.residue xW.1).hom (eB (algebraMap B Rv b)) :=
+          (X.residue xW.val).hom (eB (algebraMap B Rv b)) :=
         congrArg (IsLocalRing.ResidueField.mapEquiv eB.toRingEquiv)
           (IsLocalization.AtPrime.equivQuotMaximalIdeal_apply_mk v.asIdeal Rv b)
-      change (g.residueFieldMap xW.1).hom
+      change (g.residueFieldMap xW.val).hom
           (eK (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A) a)) =
         eL (algebraMap (A ⧸ IsLocalRing.maximalIdeal A) (B ⧸ v.asIdeal)
           (Ideal.Quotient.mk (IsLocalRing.maximalIdeal A) a))
       rw [heK, Ideal.Quotient.algebraMap_mk_of_liesOver, heL]
       have hres := congrArg (fun k => k.hom
           ((eqToHom (congrArg Y.presheaf.stalk hgy.symm)).hom a))
-        (Scheme.residue_residueFieldMap g xW.1)
-      change (g.residueFieldMap xW.1).hom
-          ((Y.residue (g.base xW.1)).hom
+        (Scheme.residue_residueFieldMap g xW.val)
+      change (g.residueFieldMap xW.val).hom
+          ((Y.residue (g.base xW.val)).hom
             ((eqToHom (congrArg Y.presheaf.stalk hgy.symm)).hom a)) =
-        (X.residue xW.1).hom (gMap a) at hres
+        (X.residue xW.val).hom (gMap a) at hres
       rw [hres]
-      exact congrArg (X.residue xW.1).hom (RingHom.congr_fun hAmap a).symm
+      exact congrArg (X.residue xW.val).hom (RingHom.congr_fun hAmap a).symm
     simpa only [Scheme.Hom.residueDegree] using
       (Algebra.finrank_eq_of_equiv_equiv eK eL hcompat)
   rw [hglobalOrder]
@@ -608,17 +608,17 @@ theorem finsum_ord_mul_residueDegree_of_isFinite {X Y : Scheme.{u}} [IsIntegral 
       Scheme.ord f x * (g.residueDegree x : ℤ)) = _
   rw [← finsum_set_coe_eq_finsum_mem]
   change (∑ᶠ x : {x : X // g.base x = y},
-    Scheme.ord f x.1 * (g.residueDegree x.1 : ℤ)) = _
+    Scheme.ord f x.val * (g.residueDegree x.val : ℤ)) = _
   calc
-    _ = ∑ᶠ v : MaximalSpectrum B, Scheme.ord f (hfiberFromMax v).1 *
-        (g.residueDegree (hfiberFromMax v).1 : ℤ) :=
+    _ = ∑ᶠ v : MaximalSpectrum B, Scheme.ord f (hfiberFromMax v).val *
+        (g.residueDegree (hfiberFromMax v).val : ℤ) :=
       (finsum_comp_equiv efiber).symm
     _ = _ := by
       rw [finsum_eq_sum_of_fintype]
       refine Finset.sum_congr rfl fun v _ => ?_
       let _ := hliesOver v
-      rw [hlocalOrder v (hcoheightFiber v), mul_comm, ← hresDegree v]
-      simp
+      rw [hlocalOrder v (hcoheightFiber v), mul_comm, ← hresDegree v,
+        Ideal.inertiaDeg_eq_of_isMaximal (IsLocalRing.maximalIdeal A) v.asIdeal]
 
 /-! ### The coefficient at a point of codimension one -/
 
@@ -679,7 +679,7 @@ theorem finsum_ord_mul_residueDegree_of_coheight_eq_one {X Y : Scheme.{u}} [IsIn
     hf (RingHom.injective (dominantFunctionFieldMap iX) (by simpa only [map_zero] using hz0))
   have hyVcoh : Order.coheight yV = 1 := by
     rwa [← AlgebraicGeometry.coheight_eq_of_isOpenImmersion iY]
-  have hbase (x : (p ⁻¹ᵁ V).toScheme) : (g.base x).1 = p.base (iX.base x) :=
+  have hbase (x : (p ⁻¹ᵁ V).toScheme) : (g.base x).val = p.base (iX.base x) :=
     AlgebraicGeometry.morphismRestrict_base_coe p V x
   have hfibiff (x : (p ⁻¹ᵁ V).toScheme) : g.base x = yV ↔ p.base (iX.base x) = y := by
     refine ⟨fun hx => ?_, fun hx => ?_⟩
@@ -726,27 +726,27 @@ theorem finsum_ord_mul_residueDegree_of_coheight_eq_one {X Y : Scheme.{u}} [IsIn
       ∑ᶠ x ∈ g.base ⁻¹' {yV},
         (p ⁻¹ᵁ V).toScheme.ord z x * (g.residueDegree x : ℤ) := by
     let e : {x : (p ⁻¹ᵁ V).toScheme // g.base x = yV} ≃ {x : X // p.base x = y} :=
-      { toFun := fun x => ⟨iX.base x.1, (hfibiff x.1).mp x.2⟩
-        invFun := fun x => ⟨⟨x.1, by
-            change p.base x.1 ∈ V
-            rw [x.2]
+      { toFun := fun x => ⟨iX.base x.val, (hfibiff x.val).mp x.property⟩
+        invFun := fun x => ⟨⟨x.val, by
+            change p.base x.val ∈ V
+            rw [x.property]
             exact hyV⟩,
-          (hfibiff _).mpr x.2⟩
+          (hfibiff _).mpr x.property⟩
         left_inv := fun x => Subtype.ext (Subtype.ext rfl)
         right_inv := fun x => Subtype.ext rfl }
     change (∑ᶠ x ∈ {x : X | p.base x = y}, X.ord f x * (p.residueDegree x : ℤ)) =
       ∑ᶠ x ∈ {x : (p ⁻¹ᵁ V).toScheme | g.base x = yV},
         (p ⁻¹ᵁ V).toScheme.ord z x * (g.residueDegree x : ℤ)
     rw [← finsum_set_coe_eq_finsum_mem, ← finsum_set_coe_eq_finsum_mem]
-    change (∑ᶠ x : {x : X // p.base x = y}, X.ord f x.1 * (p.residueDegree x.1 : ℤ)) =
+    change (∑ᶠ x : {x : X // p.base x = y}, X.ord f x.val * (p.residueDegree x.val : ℤ)) =
       ∑ᶠ x : {x : (p ⁻¹ᵁ V).toScheme // g.base x = yV},
-        (p ⁻¹ᵁ V).toScheme.ord z x.1 * (g.residueDegree x.1 : ℤ)
+        (p ⁻¹ᵁ V).toScheme.ord z x.val * (g.residueDegree x.val : ℤ)
     rw [← finsum_comp_equiv e]
     refine finsum_congr fun x => ?_
-    rw [show (p ⁻¹ᵁ V).toScheme.ord z x.1 = X.ord f (iX.base x.1) from
-        ord_dominantFunctionFieldMap_of_isOpenImmersion iX f x.1,
-      show g.residueDegree x.1 = p.residueDegree (iX.base x.1) from
-        residueDegree_morphismRestrict p V x.1]
+    rw [show (p ⁻¹ᵁ V).toScheme.ord z x.val = X.ord f (iX.base x.val) from
+        ord_dominantFunctionFieldMap_of_isOpenImmersion iX f x.val,
+      show g.residueDegree x.val = p.residueDegree (iX.base x.val) from
+        residueDegree_morphismRestrict p V x.val]
     rfl
   rw [hsum, hcore, hnorm]
 

@@ -138,7 +138,7 @@ theorem exists_affineSpace_chartPoint
   let n : Type u := ↥s
   let X : Scheme.{u} := B.inclusion.obj V.left
   have hA : B.Contains (AffineSpace n X) :=
-    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (AffineSpace n X ↘ X) V.left.2
+    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact (AffineSpace n X ↘ X) V.left.property
   let pr : B.obj hA ⟶ V.left := ObjectProperty.homMk (AffineSpace n X ↘ X)
   let V' : BigFppfOver B S hS := Over.mk (pr ≫ V.hom)
   let P : V' ⟶ V := Over.homMk pr rfl

@@ -368,7 +368,7 @@ theorem codimensionGysin_openImmersion_point {d : ℕ} (hd : RelativeDimension s
   by_cases he' : e' = e
   swap
   · have : IsEmpty (dimPartPiece sV sX j e e').toScheme :=
-      ⟨fun y ↦ he' (eq_of_mem_dimPart sX hd y.2)⟩
+      ⟨fun y ↦ he' (eq_of_mem_dimPart sX hd y.property)⟩
     exact (subsingleton_chowGroup_of_isEmpty _ _ _).elim _ _
   subst he'
   exact dimPartPieceGysin_openImmersion_point sX sV j hj hd x hx
@@ -398,7 +398,7 @@ theorem codimensionGysin_openImmersion_point_eq_zero {d : ℕ} (hd : RelativeDim
   by_cases he' : e' = e
   swap
   · have : IsEmpty (dimPartPiece sV sX j e e').toScheme :=
-      ⟨fun y ↦ he' (eq_of_mem_dimPart sX hd y.2)⟩
+      ⟨fun y ↦ he' (eq_of_mem_dimPart sX hd y.property)⟩
     exact (subsingleton_chowGroup_of_isEmpty _ _ _).elim _ _
   subst he'
   rw [dimPartPieceGysin_openImmersion_point_eq_zero sX sV j hj hd x hx hxV]
@@ -453,7 +453,7 @@ theorem codimensionGysin_clopen_pointChowClass_of_not_mem
     fun z hz ↦ hxU z ?_
   obtain ⟨y, hy⟩ := hz
   rw [← hy]
-  exact y.2
+  exact y.property
 
 end Stacks.WeilDeRham
 

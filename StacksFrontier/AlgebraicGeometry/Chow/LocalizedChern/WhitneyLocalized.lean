@@ -407,14 +407,6 @@ end Fst
 
 section MappingCone
 
-variable (D : LocalizedChernData.{u}) {P₁ P₃ : CochainComplex D.X.Modules ℤ}
-  (hP₁ : IsLocallyBoundedFiniteLocallyFree P₁) (hP₃ : IsLocallyBoundedFiniteLocallyFree P₃)
-  (φ : P₃ ⟶ P₁) {E₁ E₂ E₃ : DerivedCategory D.X.Modules}
-  (i₁ : DerivedCategory.Q.obj P₁ ≅ E₁)
-  (i₂ : DerivedCategory.Q.obj (CochainComplex.mappingCone φ) ≅ E₂)
-  (i₃ : DerivedCategory.Q.obj ((shiftFunctor (CochainComplex D.X.Modules ℤ) (1 : ℤ)).obj P₃) ≅ E₃)
-
-include hP₁ hP₃ φ i₁ i₂ i₃ in
 /-- **The components of degree `≥ r` of the identity of Stacks 0FBD, for a mapping cone, from the
 direct sum.** Let `φ : P₃ ⟶ P₁` be a map of locally bounded complexes of finite locally free
 `𝒪_X`-modules and let `E₁ ≅ P₁`, `E₂ ≅ C(φ)`, `E₃ ≅ P₃[1]`, with `E₁|_{X ∖ Z}`, `E₃|_{X ∖ Z}`
@@ -423,7 +415,15 @@ finite locally free of rank `< p₁`, `< p₃` in degree `0`, and `p₁ + p₃ �
 component of `c⁽ʳ⁾(Z ⟶ X, E₂)` is that of the product: `c_n(Z ⟶ X, E₂) = c_n(Z ⟶ X, E₁ ⊕ E₃)`
 by the deformation of `C(φ)` to `C(0) ≅ E₁ ⊕ E₃` over `𝐀¹_X`
 (`Stacks.Chow.LocalizedChernData.localizedChern_mappingCone_eq`). -/
-theorem totalLocalizedChern_snd_of_mappingCone {p₁ p₃ r : ℕ} (hr : p₁ + p₃ ≤ r + 1)
+theorem totalLocalizedChern_snd_of_mappingCone (D : LocalizedChernData.{u})
+    {P₁ P₃ : CochainComplex D.X.Modules ℤ}
+    (hP₁ : IsLocallyBoundedFiniteLocallyFree P₁) (hP₃ : IsLocallyBoundedFiniteLocallyFree P₃)
+    (φ : P₃ ⟶ P₁) {E₁ E₂ E₃ : DerivedCategory D.X.Modules}
+    (i₁ : DerivedCategory.Q.obj P₁ ≅ E₁)
+    (i₂ : DerivedCategory.Q.obj (CochainComplex.mappingCone φ) ≅ E₂)
+    (i₃ : DerivedCategory.Q.obj ((shiftFunctor (CochainComplex D.X.Modules ℤ) (1 : ℤ)).obj P₃) ≅
+      E₃)
+    {p₁ p₃ r : ℕ} (hr : p₁ + p₃ ≤ r + 1)
     (h₁ : Cohomology.PerfectComplexes.IsPerfect (X := D.X.toRingedSpace) E₁)
     (h₂ : Cohomology.PerfectComplexes.IsPerfect (X := D.X.toRingedSpace) E₂)
     (h₃ : Cohomology.PerfectComplexes.IsPerfect (X := D.X.toRingedSpace) E₃)
@@ -473,9 +473,9 @@ theorem totalLocalizedChern_snd_of_mappingCone {p₁ p₃ r : ℕ} (hr : p₁ + 
         (totalLocalizedChern (D := D.withObject E₃ p₃ h₃ r₃) d₃
           (D.isFiniteLocallyFreeOfRankLTOnComplement_withObject r₃))).2 n := by
   refine Eq.trans ?_ (congrArg (fun x => x.2 n) hsum)
-  have hq : (D.withObject E₂ r h₂ r₂).p ≤ n.1.toNat := by
-    have := n.2
-    change r ≤ n.1.toNat
+  have hq : (D.withObject E₂ r h₂ r₂).p ≤ n.val.toNat := by
+    have := n.property
+    change r ≤ n.val.toNat
     omega
   obtain ⟨M₁, hM₁, ⟨e₁⟩⟩ := r₁
   obtain ⟨M₃, hM₃, ⟨e₃⟩⟩ := r₃
@@ -502,18 +502,17 @@ theorem totalLocalizedChern_snd_of_mappingCone {p₁ p₃ r : ℕ} (hr : p₁ + 
       D.i.isClosedEmbedding.isClosed_range.isOpen_compl⟩ : D.X.Opens).isOpenEmbedding)).mapIso
         i₃ ≪≫ e₃⟩⟩
   have hp : p₁ + p₃ ≤ D₂.p + 1 := by
-    have := n.2
-    change p₁ + p₃ ≤ n.1.toNat + 1
+    have := n.property
+    change p₁ + p₃ ≤ n.val.toNat + 1
     omega
   let e₀ : (E₁ ⊞ E₃ : DerivedCategory D.X.Modules) ≅
       DerivedCategory.Q.obj (CochainComplex.mappingCone (C := D.X.Modules) (0 : P₃ ⟶ P₁)) :=
     biprod.mapIso i₁.symm i₃.symm ≪≫ (nonempty_mappingCone_zero_iso_biprod P₃ P₁).some.symm
   exact congrArg (bivariantClassDegreeCongr D.base (gysinSystemOfInvertible D.base) (D.i ≫ D.a)
-    D.a D.i rfl (Int.toNat_of_nonneg (le_trans (Int.natCast_nonneg r) n.2)))
+    D.a D.i rfl (Int.toNat_of_nonneg (le_trans (Int.natCast_nonneg r) n.property)))
     (localizedChern_mappingCone_eq (D := D₂) hP₁ hP₃ φ y₁ y₃ hp i₂.symm
       (E₁ ⊞ E₃ : DerivedCategory D.X.Modules) e₀ d₂ d₀)
 
-include hP₁ hP₃ φ i₁ i₂ i₃ in
 /-- **Stacks 0FBE for a mapping cone, from the direct sum.** Let `φ : P₃ ⟶ P₁` be a map of locally
 bounded complexes of finite locally free `𝒪_X`-modules and let `E₁ ≅ P₁`, `E₂ ≅ C(φ)`,
 `E₃ ≅ P₃[1]`, with `E₁|_{X ∖ Z}` and `E₃|_{X ∖ Z}` zero. If
@@ -521,7 +520,14 @@ bounded complexes of finite locally free `𝒪_X`-modules and let `E₁ ≅ P₁
 `P_q(Z ⟶ X, E₂) = P_q(Z ⟶ X, E₁) + P_q(Z ⟶ X, E₃)`: by the deformation of `C(φ)` to
 `C(0) ≅ E₁ ⊕ E₃` over `𝐀¹_X` (`Stacks.Chow.LocalizedChernData.localizedPowerSum_mappingCone_eq`),
 `P_q(Z ⟶ X, E₂) = P_q(Z ⟶ X, E₁ ⊕ E₃)`. -/
-theorem localizedPowerSum_of_mappingCone
+theorem localizedPowerSum_of_mappingCone (D : LocalizedChernData.{u})
+    {P₁ P₃ : CochainComplex D.X.Modules ℤ}
+    (hP₁ : IsLocallyBoundedFiniteLocallyFree P₁) (hP₃ : IsLocallyBoundedFiniteLocallyFree P₃)
+    (φ : P₃ ⟶ P₁) {E₁ E₂ E₃ : DerivedCategory D.X.Modules}
+    (i₁ : DerivedCategory.Q.obj P₁ ≅ E₁)
+    (i₂ : DerivedCategory.Q.obj (CochainComplex.mappingCone φ) ≅ E₂)
+    (i₃ : DerivedCategory.Q.obj ((shiftFunctor (CochainComplex D.X.Modules ℤ) (1 : ℤ)).obj P₃) ≅
+      E₃)
     (h₁ : Cohomology.PerfectComplexes.IsPerfect (X := D.X.toRingedSpace) E₁)
     (h₂ : Cohomology.PerfectComplexes.IsPerfect (X := D.X.toRingedSpace) E₂)
     (h₃ : Cohomology.PerfectComplexes.IsPerfect (X := D.X.toRingedSpace) E₃)
@@ -619,9 +625,9 @@ private theorem perfect_finiteness_iso_biprod_graphObject
     (exists_isLocallyBoundedFiniteLocallyFree_graphObject D.a E₁ h₁ c₁)
     (exists_isLocallyBoundedFiniteLocallyFree_graphObject D.a E₃ h₃ c₃)
   exact ⟨isPerfect_of_iso_biprod (Iso.refl _)
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _
+      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
         (isPerfect_graphObject D.base D.a E₁ h₁))
-      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _
+      (RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _
         (isPerfect_graphObject D.base D.a E₃ h₃)),
     Or.inr (Or.inr (Or.inl ⟨P, hP, ⟨eP.symm⟩⟩)),
     nonempty_derivedPullback_biprod_iso E₁ E₃ _ _ _ _
@@ -902,11 +908,11 @@ theorem totalLocalizedChern_triangle_eq_cutoffMul {r : ℕ} (hr : p₁ + p₃ �
   let D' := D.pullback f
   let F := schemeDerivedPullback f
   have hY₁ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₁) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _ h₁
+    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₁
   have hY₂ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₂) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _ h₂
+    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₂
   have hY₃ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₃) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _ h₃
+    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₃
   have rY₁ : (∃ M : OXMod.{u, u, u} (D'.X.toRingedSpace.restrict (⟨(Set.range D'.i.base)ᶜ,
       D'.i.isClosedEmbedding.isClosed_range.isOpen_compl⟩ : D'.X.Opens).isOpenEmbedding),
       IsFiniteLocallyFreeOfRankLT M p₁ ∧
@@ -1075,11 +1081,11 @@ theorem localizedPowerSum_triangle
   let D' := D.pullback f
   let F := schemeDerivedPullback f
   have hY₁ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₁) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _ h₁
+    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₁
   have hY₂ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₂) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _ h₂
+    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₂
   have hY₃ : Cohomology.PerfectComplexes.IsPerfect (X := D'.X.toRingedSpace) (F.obj E₃) :=
-    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback _ _ h₃
+    RingedSpace.KFlatDerivedPullback.isPerfect_derivedPullback.{u} _ _ h₃
   have zY₁ : IsZero ((derivedPullback (D'.X.toRingedSpace.ofRestrict (⟨(Set.range D'.i.base)ᶜ,
       D'.i.isClosedEmbedding.isClosed_range.isOpen_compl⟩ : D'.X.Opens).isOpenEmbedding)).obj
         (F.obj E₁)) :=

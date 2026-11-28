@@ -200,7 +200,7 @@ private theorem formalFibersHaveAt_of_essFiniteType_local
   let C := Localization.AtPrime q.asIdeal
   have : Module.Flat S C := Module.Flat.trans S B C
   have : IsLocalHom (algebraMap S C) := by
-    apply ((IsLocalRing.local_hom_TFAE _).out 5 1).mp
+    apply ((IsLocalRing.local_hom_tfae _).out 5 1).mp
     rw [IsScalarTower.algebraMap_eq S B C, ← Ideal.comap_comap]
     have hmax : (maximalIdeal C).comap (algebraMap B C) = q.asIdeal :=
       IsLocalization.AtPrime.under_maximalIdeal C q.asIdeal

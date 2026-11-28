@@ -97,10 +97,6 @@ namespace Stacks.TwistPullbackRatio
 variable {S : Type u} [CommRing S] {σ : Type w} [SetLike σ S] [AddSubgroupClass σ S]
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
-
 /-- Let `p` and `q` be degree-one elements of a graded ring and let `g` be a morphism into
 `Proj 𝒮` whose preimage of the standard open `D₊(q)` is everything. Then the pullback along `g` of
 the degree-one section of `p` is the value of the chart homomorphism of `g` at the fraction `p/q`

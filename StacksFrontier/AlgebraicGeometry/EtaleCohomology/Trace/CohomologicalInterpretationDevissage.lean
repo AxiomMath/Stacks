@@ -99,7 +99,7 @@ theorem compactSupportCharSeriesInverts_lFunction_of_stages
     rw [lFunctionOfFiniteProjectiveStalks_eq_prod_stageLFunction B X Λ F hfin hproj f Φ,
       ← Fin.prod_univ_eq_prod_range]
     refine Finset.prod_congr rfl fun i _ => ?_
-    simp only [L, dite_eq_left i.2]
+    simp only [L, dite_eq_left i.isLt]
   rw [hL]
   refine compactSupportCharSeriesInverts_of_closedFiltration Λ kbar p q hcard f Φ _ L
     (fun i hi J' => ?_) J

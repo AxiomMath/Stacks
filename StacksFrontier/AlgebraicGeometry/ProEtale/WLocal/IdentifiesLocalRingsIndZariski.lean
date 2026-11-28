@@ -175,7 +175,9 @@ theorem isIndZariski_of_wLocalMap_identifiesLocalRings
     { p : XU × TU // fLift.hom p.1 = gLift.hom p.2 }
   let plainPullback :=
     { p : XU × TU // S.componentMap.hom p.1 = S.toConnectedComponents.hom p.2 }
-  let unlift : liftPullback ≃ₜ plainPullback := Homeomorph.setCongr (by
+  let unlift : liftPullback ≃ₜ plainPullback := Homeomorph.setCongr
+      (s := {p : XU × TU | fLift.hom p.1 = gLift.hom p.2})
+      (t := {p : XU × TU | S.componentMap.hom p.1 = S.toConnectedComponents.hom p.2}) (by
     ext p
     change ULift.up (ConnectedComponents.mk p.1.down) = ULift.up (fCT p.2.down) ↔
       ConnectedComponents.mk p.1 = eCC.symm (ULift.up (fCT p.2.down))
@@ -196,7 +198,7 @@ theorem isIndZariski_of_wLocalMap_identifiesLocalRings
     calc
       _ = pullback.fst fLift gLift (hpull.isoPullback.hom p) := by
         change ((TopCat.pullbackIsoProdSubtype fLift gLift).hom
-          (hpull.isoPullback.hom p)).1.1 = _
+          (hpull.isoPullback.hom p)).val.1 = _
         rw [TopCat.pullbackIsoProdSubtype_hom_apply]
       _ = ULift.up (PrimeSpectrum.comap (algebraMap A C) p) := hfst
   have heC_toT (p : PrimeSpectrum C) :
@@ -210,7 +212,7 @@ theorem isIndZariski_of_wLocalMap_identifiesLocalRings
     calc
       _ = pullback.snd fLift gLift (hpull.isoPullback.hom p) := by
         change ((TopCat.pullbackIsoProdSubtype fLift gLift).hom
-          (hpull.isoPullback.hom p)).1.2 = _
+          (hpull.isoPullback.hom p)).val.2 = _
         rw [TopCat.pullbackIsoProdSubtype_hom_apply]
       _ = ULift.up (gT p) := hsnd
   let B' := ULift.{u} B

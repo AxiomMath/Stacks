@@ -197,7 +197,7 @@ theorem exists_bigFppfOver_Spec_of_injective_appTop
     rw [← Scheme.size_of_isAffine ((BigFppfOver.toScheme B S hS).obj v)]
     exact self_le_power _ one_le_aleph0
   have hsize : (Spec C).size < B.cutoff :=
-    Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit C v.left.2 hmk
+    Scheme.size_Spec_lt_of_mk_le B.aleph0_lt_cutoff B.cutoff_isStrongPrelimit C v.left.property hmk
   exact ⟨Over.mk (Y := (⟨Spec C, hsize⟩ : B.Schemes))
       (ObjectProperty.homMk ((Spec.map k ≫
         ((BigFppfOver.toScheme B S hS).obj a).isoSpec.inv) ≫ a.hom.hom)),

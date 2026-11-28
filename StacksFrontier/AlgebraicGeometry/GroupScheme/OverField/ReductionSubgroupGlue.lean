@@ -89,7 +89,7 @@ lemma exists_isAffineOpen_preimage_le {X Y : Scheme.{u}} (i : Y ⟶ X) [IsClosed
     [Surjective i] (W : Y.Opens) {y : Y} (hy : y ∈ W) :
     ∃ U : X.Opens, IsAffineOpen U ∧ i y ∈ U ∧ i ⁻¹ᵁ U ≤ W := by
   have hi := isHomeomorph_of_isClosedImmersion_of_surjective i
-  let W' : X.Opens := ⟨i '' W, hi.isOpenMap _ W.2⟩
+  let W' : X.Opens := ⟨i '' W, hi.isOpenMap _ W.is_open'⟩
   obtain ⟨U, hU, hyU, hUW⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens)
     (show i y ∈ W' from ⟨y, hy, rfl⟩)
   refine ⟨U, hU, hyU, fun z hz => ?_⟩
@@ -133,7 +133,7 @@ lemma exists_rationalPoint_mem_of_surjective {Ω : Type u} [Field Ω]
   let i := L.ι.hom.hom.left
   have hi := isHomeomorph_of_isClosedImmersion_of_surjective i
   obtain ⟨_, ⟨⟨w, hw, rfl⟩, hx⟩⟩ := nonempty_inter_closedPoints (hW.image i)
-    (hi.isOpenMap _ W.2).isLocallyClosed
+    (hi.isOpenMap _ W.is_open').isLocallyClosed
   obtain ⟨p, hp⟩ := hrat _ hx
   have : IsReduced (𝟙_ (Over (Spec (.of Ω)))).left := inferInstanceAs (IsReduced (Spec (.of Ω)))
   obtain ⟨q, hq⟩ := exists_lift_of_isClosedImmersion_of_surjective' i p.left

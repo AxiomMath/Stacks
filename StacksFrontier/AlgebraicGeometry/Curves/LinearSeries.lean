@@ -84,7 +84,7 @@ structure LinearSeries (k : Type u) [Field k] {X : Scheme.{u}}
   /-- The underlying sheaf of the linear series. -/
   L : X.Modules
   /-- The underlying sheaf is invertible. -/
-  isInvertible : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L
+  isInvertible : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L
   /-- The underlying sheaf has degree `d`. -/
   degree_eq : (letI := isInvertible; invertibleCurveDegree k f hdim L) = (d : ℤ)
   /-- The chosen space of global sections. -/
@@ -224,7 +224,7 @@ private lemma LinearSeries.finrank_cohomologyOverField_zero_le_succ
   have hunit : ∀ n, FiniteDimensional k
       (cohomologyOverField k f (SheafOfModules.unit X.ringCatSheaf) n) :=
     forall_finiteDimensional_cohomologyOverField_unit k f
-  have hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 series.L :=
+  have hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property series.L :=
     series.isInvertible
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : series.L.IsCoherent :=
@@ -525,8 +525,8 @@ private lemma exists_comp_eq_of_surjective_cohomologyOverFieldMap {k : Type u} [
 /-- A module on a scheme whose restriction to the open subscheme `⊤` is trivial is trivial. -/
 private lemma isTrivial_of_isTrivial_restrict_top (X : Scheme.{u}) (F : X.Modules)
     (hF : Stacks.SheafOfModules.IsTrivial (⊤ : X.Opens).toScheme.presheaf
-      (⊤ : X.Opens).toScheme.ringCatSheaf.2 (F.restrict (Scheme.Opens.ι (⊤ : X.Opens)))) :
-    Stacks.SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.2 F := by
+      (⊤ : X.Opens).toScheme.ringCatSheaf.property (F.restrict (Scheme.Opens.ι (⊤ : X.Opens)))) :
+    Stacks.SheafOfModules.IsTrivial X.presheaf X.ringCatSheaf.property F := by
   obtain ⟨e⟩ := hF
   let g := (Scheme.topIso X).symm
   let eF := (Scheme.Modules.pullback g.hom).mapIso
@@ -542,7 +542,7 @@ private lemma isTrivial_of_isTrivial_restrict_top (X : Scheme.{u}) (F : X.Module
 /-- An invertible module on a scheme finite over a field is isomorphic to the structure sheaf. -/
 private lemma nonempty_iso_unit_of_isFinite_over_field {k : Type u} [Field k] {Z : Scheme.{u}}
     (p : Z ⟶ Spec (.of k)) [IsFinite p] (F : Z.Modules)
-    (hF : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.2 F) :
+    (hF : Stacks.SheafOfModules.IsInvertible Z.presheaf Z.ringCatSheaf.property F) :
     Nonempty (F ≅ SheafOfModules.unit Z.ringCatSheaf) := by
   obtain ⟨V, hyV, hV⟩ := @Stacks.Divisors.exists_isTrivial_restrict_preimage_of_isFinite
     Z (Spec (.of k)) p inferInstance F hF (default : Spec (.of k))
@@ -710,7 +710,7 @@ theorem genus_eq_zero_of_linearSeries_dimension_eq_degree {k : Type u} [Field k]
   have hamp : Stacks.Ample.IsInvertibleModule X series.L := series.isInvertible
   have hL' : SheafOfModules.IsInvertible X.sheaf.obj X.ringCatSheaf.property series.L :=
     series.isInvertible
-  have hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 series.L :=
+  have hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property series.L :=
     series.isInvertible
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : series.L.IsCoherent :=
@@ -723,7 +723,7 @@ theorem genus_eq_zero_of_linearSeries_dimension_eq_degree {k : Type u} [Field k]
   have hsurjL := hsurj (by omega)
   have hfinD : IsFinite ((zeroScheme X series.L (s.eval (op ⊤))).subschemeι ≫ f) :=
     isFinite_zeroScheme_of_eval_top_ne_zero k f hdim series.L s hs
-  have hLs : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 series.L :=
+  have hLs : Stacks.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property series.L :=
     Stacks.SheafOfModules.IsInvertible.ofAlgebraicGeometry _ _ _ hL'
   have hinvD := Stacks.Modules.isInvertible_pullback
     (zeroScheme X series.L (s.eval (op ⊤))).subschemeι series.L
@@ -783,7 +783,7 @@ theorem nonempty_linearSeries_zero_zero {k : Type u} [Field k] {X : Scheme.{u}}
     (hdim : topologicalKrullDim X ≤ 1) :
     Nonempty (LinearSeries k f hdim 0 0) :=
   ⟨{ L := SheafOfModules.unit X.ringCatSheaf
-     isInvertible := SheafOfModules.isInvertible_unit X.presheaf X.ringCatSheaf.2
+     isInvertible := SheafOfModules.isInvertible_unit X.presheaf X.ringCatSheaf.property
      degree_eq := by simpa using invertibleCurveDegree_unit_eq_zero k f hdim
      V := ⊤
      finrank_eq := by

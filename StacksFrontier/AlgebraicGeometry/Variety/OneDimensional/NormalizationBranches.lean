@@ -95,7 +95,7 @@ public theorem numberOfBranches_eq_encard_normalizationFiber
   let B := integralClosure A (FractionRing (A ⧸ nilradical A))
   obtain ⟨fiberEquiv, _⟩ := normalizationFiberEquivMaximalSpectrum X hX x
   let eMax : MaximalSpectrum B ≃ {m : Ideal B // m.IsMaximal} :=
-    ⟨fun m => ⟨m.asIdeal, m.isMaximal⟩, fun m => ⟨m.1, m.2⟩, fun _ => rfl, fun _ => rfl⟩
+    ⟨fun m => ⟨m.asIdeal, m.isMaximal⟩, fun m => ⟨m.val, m.property⟩, fun _ => rfl, fun _ => rfl⟩
   calc
     AlgebraicGeometry.numberOfBranches X x = _root_.numberOfBranches A Ah.carrier := by
       rw [AlgebraicGeometry.numberOfBranches_eq_numberOfBranchesOfLocalRing]

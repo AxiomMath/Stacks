@@ -412,10 +412,16 @@ theorem restrictPerfectEssentiallySurjective_of_le :
       (Scheme.forgetToRingedSpace.mapIso (D.limitSpecIso W₀ V₀ hV₀ hVW hW₀)).symm).app E
   have := Scheme.Hom.isClosedUnderIsomorphisms_isPerfectRelativeTo
     (D.restrictToBasePreimageLimit W₀ V₀ hV₀ hVW)
-    (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _)
+    (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+      (RingedSpace.inverseImage
+        (D.descent.limitCone.π.app (op D.descent.base) ⁻¹ᵁ W₀).toScheme.toRingedSpace
+        (D.restrictToBasePreimageLimit W₀ V₀ hV₀ hVW).base))
   have hE' := (Scheme.Hom.isPerfectRelativeTo_arrowIso_iff _ _ φ E').1
     ((Scheme.Hom.isPerfectRelativeTo (D.restrictToBasePreimageLimit W₀ V₀ hV₀ hVW)
-      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily _)).prop_of_iso eE.symm h1)
+      (RingedSpace.canonicalCertifiedDerivedSheafTensoringFamily
+        (RingedSpace.inverseImage
+          (D.descent.limitCone.π.app (op D.descent.base) ⁻¹ᵁ W₀).toScheme.toRingedSpace
+          (D.restrictToBasePreimageLimit W₀ V₀ hV₀ hVW).base))).prop_of_iso eE.symm h1)
   obtain ⟨i, Ei', hEi', ⟨eEi'⟩⟩ := AffinePerfectDescent.exists_isPerfectRelativeTo_stage
     (D.baseRingAlgDiagram W₀) (D.baseRingAlgCocone W₀) hc Γ(V₀.toScheme, ⊤) E' hE'
   have : IsAffine ((D.restrict V₀ hV₀.isCompact).schemeAt i) :=

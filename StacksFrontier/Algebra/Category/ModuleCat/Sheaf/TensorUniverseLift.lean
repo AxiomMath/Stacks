@@ -73,7 +73,7 @@ namespace Stacks.SheafOfModules.CoherentLift
 
 universe u v w
 
-attribute [local implicit_reducible] liftRingedSite CategoryTheory.sheafCompose
+attribute [local implicit_reducible] liftRingedSite
   PresheafOfModules.tensorObj liftModule
 
 /-- A ring equivalence and its inverse form an inverse pair of ring homomorphisms. -/

@@ -43,7 +43,7 @@ sheaves of sets, where the two columns have the same direct images.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor pushforwardModuleFunctor)
 open Stacks.Sheaves.RingedToposModules.RingedToposHom (pullbackModules)
 
@@ -53,7 +53,7 @@ namespace Deformation.ToposThickening
 
 namespace FirstOrderThickening
 
-variable {B : RingedTopos.{vB, uB, wB}} {B' : RingedTopos.{vB', uB', wB'}}
+variable {B : RingedSite.{uB, vB, wB}} {B' : RingedSite.{uB', vB', wB'}}
   [B.J.HasSheafCompose (forget RingCat.{wB})] [B'.J.HasSheafCompose (forget RingCat.{wB'})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{wB} RingCat.{wB})]
   [B'.J.HasSheafCompose (forget₂ CommRingCat.{wB'} RingCat.{wB'})]
@@ -80,7 +80,7 @@ end FirstOrderThickening
 
 namespace MorphismOfFirstOrderThickenings
 
-variable {B : RingedTopos.{vB, uB, wB}} {B' : RingedTopos.{vB', uB', wB'}}
+variable {B : RingedSite.{uB, vB, wB}} {B' : RingedSite.{uB', vB', wB'}}
   [B.J.HasSheafCompose (forget RingCat.{wB})] [B'.J.HasSheafCompose (forget RingCat.{wB'})]
   [B.J.HasSheafCompose (forget₂ CommRingCat.{wB} RingCat.{wB})]
   [B'.J.HasSheafCompose (forget₂ CommRingCat.{wB'} RingCat.{wB'})]
@@ -213,8 +213,8 @@ end Generic
 
 section Transpose
 
-variable {X : RingedTopos.{v, u, w}} {B : RingedTopos.{vB, uB, wB}}
-  {B' : RingedTopos.{vB', uB', wB'}}
+variable {X : RingedSite.{u, v, w}} {B : RingedSite.{uB, vB, wB}}
+  {B' : RingedSite.{uB', vB', wB'}}
   [X.J.HasSheafCompose (forget RingCat.{w})]
   [B.J.HasSheafCompose (forget RingCat.{wB})] [B'.J.HasSheafCompose (forget RingCat.{wB'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -342,8 +342,8 @@ end Transpose
 
 section Column
 
-variable {X : RingedTopos.{v, u, w}} {X' : RingedTopos.{v₂, u₂, w}}
-  {S : RingedTopos.{vB, uB, wB}} {S' : RingedTopos.{vB', uB', wB'}}
+variable {X : RingedSite.{u, v, w}} {X' : RingedSite.{u₂, v₂, w}}
+  {S : RingedSite.{uB, vB, wB}} {S' : RingedSite.{uB', vB', wB'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [X'.J.HasSheafCompose (forget RingCat.{w})]
   [S.J.HasSheafCompose (forget RingCat.{wB})] [S'.J.HasSheafCompose (forget RingCat.{wB'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -508,7 +508,7 @@ namespace MorphismOfFirstOrderThickenings
 
 section IdealSheaves
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v₂, u₂, wB}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u₂, v₂, wB}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{wB})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{wB} RingCat.{wB})]
@@ -585,7 +585,7 @@ end MorphismOfFirstOrderThickenings
 
 section FSharpRing
 
-variable {Y : RingedTopos.{v₂, u₂, w}} {B' : RingedTopos.{vB', uB', wB'}}
+variable {Y : RingedSite.{u₂, v₂, w}} {B' : RingedSite.{uB', vB', wB'}}
   [Y.J.HasSheafCompose (forget RingCat.{w})] [B'.J.HasSheafCompose (forget RingCat.{wB'})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [B'.J.HasSheafCompose (forget₂ CommRingCat.{wB'} RingCat.{wB'})]
@@ -606,8 +606,8 @@ end FSharpRing
 
 section OverThickened
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v₂, u₂, w}}
-  {B : RingedTopos.{vB, uB, wB}} {B' : RingedTopos.{vB', uB', wB'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u₂, v₂, w}}
+  {B : RingedSite.{uB, vB, wB}} {B' : RingedSite.{uB', vB', wB'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [B.J.HasSheafCompose (forget RingCat.{wB})] [B'.J.HasSheafCompose (forget RingCat.{wB'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
@@ -635,8 +635,8 @@ end OverThickened
 
 section TwoColumns
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v₂, u₂, w}}
-  {B : RingedTopos.{vB, uB, wB}} {B' : RingedTopos.{vB', uB', wB'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u₂, v₂, w}}
+  {B : RingedSite.{uB, vB, wB}} {B' : RingedSite.{uB', vB', wB'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [B.J.HasSheafCompose (forget RingCat.{wB})] [B'.J.HasSheafCompose (forget RingCat.{wB'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

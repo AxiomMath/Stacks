@@ -48,11 +48,11 @@ theorem isQuasicoherent_spec_of_isLocalizedModule_of_isBasis {R : CommRingCat.{u
       Scheme.Modules.toOpen_fromTildeΓ_app]
     simpa using IsIso.id _
   refine TopCat.Sheaf.isIso_iff_isIso_basis (φ := φ) hs fun a => ?_
-  refine ModuleCat.isIso_of_isLocalizedModule_comp (isLocalizing_tilde _ a.1) ?_
+  refine ModuleCat.isIso_of_isLocalizedModule_comp (isLocalizing_tilde _ a.val) ?_
   rw [φ.hom.naturality]
-  have : IsLocalizedModule (Submonoid.powers a.1)
-      ((modulesSpecToSheaf.obj M).obj.map (PrimeSpectrum.basicOpen a.1).leTop.op).hom :=
-    h a.1 _ a.2 rfl
+  have : IsLocalizedModule (Submonoid.powers a.val)
+      ((modulesSpecToSheaf.obj M).obj.map (PrimeSpectrum.basicOpen a.val).leTop.op).hom :=
+    h a.val _ a.property rfl
   exact IsLocalizedModule.of_linearEquiv_right _ _ (asIso (φ.hom.app (op ⊤))).toLinearEquiv
 
 section Basis
@@ -144,14 +144,14 @@ variable {Y : Scheme.{u}} {I : Y.AffineChartIndex} (S : ChartModuleSystem I)
 
 /-- The restriction of sections of the glued sheaf from a chart to a refinement `V e = D(a)` is
 the localization away from `a`. -/
-theorem isLocalizedModule_restrictₗ {e c : I.ι} (h : I.Refines e c) (a : Γ(Y, (I.V c).1))
-    (ha : (I.V e).1 = Y.basicOpen a) :
+theorem isLocalizedModule_restrictₗ {e c : I.ι} (h : I.Refines e c) (a : Γ(Y, (I.V c).val))
+    (ha : (I.V e).val = Y.basicOpen a) :
     letI := moduleOfLE S.sheaf (I.le_of_refines h)
     IsLocalizedModule.Away a (restrictₗ S.sheaf (I.le_of_refines h)) := by
   let := moduleOfLE S.sheaf (I.le_of_refines h)
-  let : Module Γ(Y, (I.V c).1) (S.M e) := Module.compHom _ (I.res h)
+  let : Module Γ(Y, (I.V c).val) (S.M e) := Module.compHom _ (I.res h)
   have := S.isLocalizedModule_ρ h a ha
-  let σe : S.M e ≃ₗ[Γ(Y, (I.V c).1)] Γ(S.sheaf, (I.V e).1) :=
+  let σe : S.M e ≃ₗ[Γ(Y, (I.V c).val)] Γ(S.sheaf, (I.V e).val) :=
     { (S.sectionsEquiv e).symm with
       map_smul' := fun r x => (S.sectionsEquiv e).symm.map_smul (I.res h r) x }
   have heq : restrictₗ S.sheaf (I.le_of_refines h) ∘ₗ (S.sectionsEquiv c).symm.toLinearMap =
@@ -164,8 +164,9 @@ theorem isLocalizedModule_restrictₗ {e c : I.ι} (h : I.Refines e c) (a : Γ(Y
     σe heq.symm).mp inferInstance
 
 /-- `isLocalizedModule_restrictₗ`, for an open equal to the refinement. -/
-theorem isLocalizedModule_restrictₗ_of_eq {e c : I.ι} (h : I.Refines e c) (a : Γ(Y, (I.V c).1))
-    {W : Y.Opens} (hW : W ≤ (I.V c).1) (hWe : W = (I.V e).1) (ha : (I.V e).1 = Y.basicOpen a) :
+theorem isLocalizedModule_restrictₗ_of_eq {e c : I.ι} (h : I.Refines e c) (a : Γ(Y, (I.V c).val))
+    {W : Y.Opens} (hW : W ≤ (I.V c).val) (hWe : W = (I.V e).val)
+        (ha : (I.V e).val = Y.basicOpen a) :
     letI := moduleOfLE S.sheaf hW
     IsLocalizedModule.Away a (restrictₗ S.sheaf hW) := by
   subst hWe
@@ -177,7 +178,7 @@ localizations of the sections over `V c`. -/
 instance isQuasicoherent_sheaf : S.sheaf.IsQuasicoherent := by
   refine isQuasicoherent_of_forall_exists_basis S.sheaf fun x => ?_
   obtain ⟨c, hc⟩ := I.exists_mem x
-  refine ⟨(I.V c).1, (I.V c).2, hc, {a | ∃ e, I.Refines e c ∧ (I.V e).1 = Y.basicOpen a},
+  refine ⟨(I.V c).val, (I.V c).property, hc, {a | ∃ e, I.Refines e c ∧ (I.V e).val = Y.basicOpen a},
     fun y hy W hyW => ?_, fun a ⟨e, he, ha⟩ => ?_⟩
   · obtain ⟨e, he, hye, heW⟩ := I.exists_refines_le hy hyW
     obtain ⟨a, ha⟩ := I.exists_eq_basicOpen he

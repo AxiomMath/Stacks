@@ -132,7 +132,7 @@ theorem homologyMap_smul_id (P : CochainComplex (ModuleCat.{u} A) ℤ) (n : ℤ)
   rw [HomologicalComplex.homologyMap]
   have h : (HomologicalComplex.shortComplexFunctor (ModuleCat A) (.up ℤ) n).map (f • 𝟙 P) =
       f • 𝟙 ((HomologicalComplex.shortComplexFunctor (ModuleCat A) (.up ℤ) n).obj P) := by
-    ext <;> simp <;> rfl
+    ext <;> simp
   rw [h, ShortComplex.homologyMap_smul, ShortComplex.homologyMap_id]
   rfl
 
@@ -254,12 +254,12 @@ def homologyEtaEquivHeta (N : CochainComplex (ModuleCat.{u} A) ℤ)
     rw [EtaComplex.etaObject_d]
     rfl
   let e : LinearMap.ker S.g.hom ≃ₗ[A] Zeta (toFTFComplex N htf) j :=
-    { toFun z := ⟨z.1.1, z.1.2, LinearMap.mem_ker.mpr
-        ((EtaComplex.etaDifferential_val f N (j + 1) z.1).symm.trans
-          (congrArg Subtype.val ((hg z.1).symm.trans (LinearMap.mem_ker.mp z.2))))⟩
-      invFun w := ⟨⟨w.1, w.2.1⟩, LinearMap.mem_ker.mpr ((hg ⟨w.1, w.2.1⟩).trans
-        (Subtype.ext ((EtaComplex.etaDifferential_val f N (j + 1) ⟨w.1, w.2.1⟩).trans
-          (LinearMap.mem_ker.mp w.2.2))))⟩
+    { toFun z := ⟨z.val.val, z.val.property, LinearMap.mem_ker.mpr
+        ((EtaComplex.etaDifferential_val f N (j + 1) z.val).symm.trans
+          (congrArg Subtype.val ((hg z.val).symm.trans (LinearMap.mem_ker.mp z.property))))⟩
+      invFun w := ⟨⟨w.val, w.property.1⟩, LinearMap.mem_ker.mpr ((hg ⟨w.val, w.property.1⟩).trans
+        (Subtype.ext ((EtaComplex.etaDifferential_val f N (j + 1) ⟨w.val, w.property.1⟩).trans
+          (LinearMap.mem_ker.mp w.property.2))))⟩
       left_inv _ := rfl
       right_inv _ := rfl
       map_add' _ _ := rfl
@@ -271,7 +271,7 @@ def homologyEtaEquivHeta (N : CochainComplex (ModuleCat.{u} A) ℤ)
     Submodule.mem_comap, Submodule.subtype_apply]
   constructor
   · rintro ⟨_, ⟨y, rfl⟩, rfl⟩
-    exact ⟨y.1, y.2, (EtaComplex.etaDifferential_val f N j y).symm.trans
+    exact ⟨y.val, y.property, (EtaComplex.etaDifferential_val f N j y).symm.trans
       (congrArg Subtype.val (hf y).symm)⟩
   · rintro ⟨y, hy, hyw⟩
     refine ⟨e.symm w, ⟨⟨y, hy⟩, Subtype.ext (Subtype.ext ?_)⟩, e.apply_symm_apply w⟩

@@ -245,7 +245,7 @@ private lemma conjugationEquiv_apply {S : Scheme.{u}} {G H : GroupoidScheme S}
         (i.evaluation T).map (kernelPairArrow H q hq y y' hy) := by
   simp only [conjugationEquiv, Iso.homCongr_apply, kernelPairIso, Functor.mapIso_hom,
     Functor.mapIso_inv, Groupoid.isoEquivHom_symm_apply_hom,
-    Groupoid.isoEquivHom_symm_apply_inv, ← Groupoid.inv_eq_inv]
+    Groupoid.isoEquivHom_symm_apply_inv]
 
 private noncomputable def conjugateArrow {S : Scheme.{u}} {G H : GroupoidScheme S}
     (i : GroupoidScheme.Hom H G) {Q : Over S} (q : H.objects ⟶ Q)

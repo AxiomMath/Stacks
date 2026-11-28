@@ -340,7 +340,7 @@ of `R ⊗_{A'} R'`. -/
 theorem tmul_mem_sqIdeal (m : M D.C R.R) (b : R'.R) :
     Alg.tmul (m : R.R) b ∈ sqIdeal D.C (Alg.tensor R R').R := by
   rw [← incl₂_mul_incl₁]
-  exact Ideal.mul_mem_left _ _ (mem_sqIdeal_of_mem D.C (incl₁ R') m.2)
+  exact Ideal.mul_mem_left _ _ (mem_sqIdeal_of_mem D.C (incl₁ R') m.property)
 
 /-- The comparison `CR ⊗_{A'} R' → C(R ⊗_{A'} R')`. -/
 noncomputable def kappaA : M D.C R.R ⊗[D.A] R'.R →ₗ[D.A] M D.C (Alg.tensor R R').R :=

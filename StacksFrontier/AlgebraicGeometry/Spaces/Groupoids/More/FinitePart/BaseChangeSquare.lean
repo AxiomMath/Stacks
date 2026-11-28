@@ -4,6 +4,7 @@ public import Mathlib.CategoryTheory.Limits.Types.Pullbacks
 public import Mathlib.CategoryTheory.Subfunctor.Image
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.More.FinitePart.Presheaf
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The finite part of a base change

@@ -321,7 +321,7 @@ theorem nonempty_restrict_derivedPullback_upperShriek_iso
       (Scheme.Modules.restrictFunctor U'.ι).mapDerivedCategory.obj
         ((upperShriek f' j').obj ((quasiCoherentDerivedPullback' g.left).obj E)).obj) := by
   -- A tilde model `ω` of `E` on `V`.
-  obtain ⟨ω, hωV⟩ := exists_nonempty_iso_tilde_of_isQuasicoherent (K := E.obj) hV E.2
+  obtain ⟨ω, hωV⟩ := exists_nonempty_iso_tilde_of_isQuasicoherent (K := E.obj) hV E.property
   have hωT : IsTildeModelOnAnyModel E.obj V hV ω := hωV
   obtain ⟨sV⟩ := nonempty_derivedPullback_fromSpec_iso hV E.obj ω
     ((isTildeModelOn_iff_nonempty hV E.obj ω).1 hωT).some

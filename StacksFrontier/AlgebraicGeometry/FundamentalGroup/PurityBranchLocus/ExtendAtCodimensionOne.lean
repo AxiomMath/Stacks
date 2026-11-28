@@ -4,7 +4,7 @@ public import Mathlib.RingTheory.Etale.Field
 public import Mathlib.RingTheory.Etale.Pi
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.Smooth.Fiber
-public import StacksFrontier.AlgebraicGeometry.Chow.FirstChernClass.PrimeDivisor
+public import StacksFrontier.AlgebraicGeometry.Divisors.WeilDivisorClass.GenericPoint
 public import StacksFrontier.AlgebraicGeometry.FundamentalGroup.FiniteEtaleRestriction
 public import StacksFrontier.AlgebraicGeometry.FundamentalGroup.NormalLocalExactSequence
 public import StacksFrontier.AlgebraicGeometry.FundamentalGroup.TameRamification.CodimensionOnePullback
@@ -50,7 +50,7 @@ which is `A[1/π]`, and the restricted cover with a finite étale `K`-algebra `C
 identifies that field with the residue field of its image point
 (`AlgebraicGeometry.exists_ringEquiv_residueField_of_isPreimmersion`); this is exactly the
 presentation of a field factor in `Stacks.FundamentalGroup.IsFieldFactorAt`, at the prime divisor
-with generic point `x` (`Stacks.Divisors.PrimeDivisor.ofCoheightOne`). The hypothesis then says
+with generic point `x` (`AlgebraicGeometry.PrimeDivisor.ofCoheightOne`). The hypothesis then says
 each factor is unramified over `A`, so the integral closure of `A` in each factor is finite étale
 over `A`; the integral closure `B` of `A` in `C` is the product of those, and `C` is its generic
 fibre, being a localization of `B`. The cover is `Spec B`.
@@ -289,7 +289,7 @@ theorem exists_fromSpecStalk_mem_of_dense {X : Scheme.{u}} [IsLocallyNoetherian 
       (hxC (subset_closure (Set.mem_singleton x)))
   have hξU : (genericPoints.ofComponent (α := X) ⟨C, hC⟩ : X) ∈ U :=
     scheme_genericPoints_mem_dense_open X U.isOpen hdense'
-      (genericPoints.ofComponent (α := X) ⟨C, hC⟩).2
+      (genericPoints.ofComponent (α := X) ⟨C, hC⟩).property
   obtain ⟨q, hq⟩ : (genericPoints.ofComponent (α := X) ⟨C, hC⟩ : X) ∈
       Set.range (X.fromSpecStalk x) := by
     rwa [Scheme.range_fromSpecStalk]
@@ -316,7 +316,7 @@ theorem exists_iso_preimage_fromSpecStalk_of_isLocalizationAway
     intro p
     by_cases hp : p.asIdeal = ⊥
     · exact Or.inl hp
-    · have := p.2
+    · have := p.isPrime
       exact Or.inr (PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal
         (_root_.IsPrime.to_maximal_ideal hp)))
   obtain ⟨q, hqU⟩ := exists_fromSpecStalk_mem_of_dense hdense' x
@@ -453,11 +453,8 @@ theorem exists_finiteEtale_extension_stalk_of_isUnramifiedInCodimensionOne
   have hcoh : Order.coheight x = 1 := by
     rw [ringKrullDim_stalk_eq_coheight] at hdim
     exact_mod_cast hdim
-  obtain ⟨Z, rfl⟩ : ∃ Z : StacksDraft.AlgebraicGeometry.Divisors.PrimeDivisorWeilGroup.PrimeDivisor
-      X, Z.genericPoint = x :=
-    ⟨⟨Stacks.Chow.integralComponentAt x, Stacks.Chow.isIntegral_integralComponentAt x,
-      (Stacks.Divisors.PrimeDivisor.ofCoheightOne x hcoh).codimension_one⟩,
-      Stacks.Divisors.PrimeDivisor.genericPoint_ofCoheightOne x hcoh⟩
+  obtain ⟨Z, rfl⟩ : ∃ Z : PrimeDivisor X, Z.genericPoint = x :=
+    ⟨PrimeDivisor.ofCoheightOne x hcoh, PrimeDivisor.genericPoint_ofCoheightOne x hcoh⟩
   exact exists_finiteEtale_extension_stalk_of_forall_fieldFactorAt U hdense f _
     (hunr Z (by rwa [Scheme.Opens.range_ι])) hxU hdim
 

@@ -70,7 +70,7 @@ adjunction unit of `p`, then compare the direct and inverse images of the compos
 with those of `p` and `f` by the coherences of Stacks 03G2, part (3). -/
 public noncomputable def smallToposDescentMap {P Y X : AlgebraicSpaces B S hS}
     (p : P ⟶ Y) (f : Y ⟶ X)
-    (F : Sheaf (SmallEtale.topology B S hS X.1) (Type (u + 1))) :
+    (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type (u + 1))) :
     (smallToposMorphism B S hS f).pushforward.obj
         ((smallToposMorphism B S hS f).inverseImage.obj F) ⟶
       (smallToposMorphism B S hS (p ≫ f)).pushforward.obj
@@ -91,7 +91,7 @@ Applied to the two projections `p₁, p₂ : Y ×_X Y ⟶ Y` of a self-intersect
 @[stacks 0DFX "the unit equalizes the two restrictions"]
 theorem unit_comp_smallToposDescentMap {P Y X : AlgebraicSpaces B S hS}
     (p : P ⟶ Y) (f : Y ⟶ X)
-    (F : Sheaf (SmallEtale.topology B S hS X.1) (Type (u + 1))) :
+    (F : Sheaf (SmallEtale.topology B S hS X.obj) (Type (u + 1))) :
     (smallToposMorphism B S hS f).adj.unit.app F ≫ smallToposDescentMap B S hS p f F =
       (smallToposMorphism B S hS (p ≫ f)).adj.unit.app F := by
   let mp := smallToposMorphism B S hS p
@@ -145,7 +145,7 @@ the transpose of the map, pushed along `p⁻¹` and conjugated by the inverse-im
 Stacks 03G2, part (3). -/
 theorem homEquiv_symm_comp_smallToposDescentMap {P Y X : AlgebraicSpaces B S hS}
     (p : P ⟶ Y) (f : Y ⟶ X)
-    (F G : Sheaf (SmallEtale.topology B S hS X.1) (Type (u + 1)))
+    (F G : Sheaf (SmallEtale.topology B S hS X.obj) (Type (u + 1)))
     (k : G ⟶ (smallToposMorphism B S hS f).pushforward.obj
       ((smallToposMorphism B S hS f).inverseImage.obj F)) :
     ((smallToposMorphism B S hS (p ≫ f)).adj.homEquiv G

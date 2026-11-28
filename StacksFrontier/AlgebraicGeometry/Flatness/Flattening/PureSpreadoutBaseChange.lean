@@ -112,7 +112,7 @@ variable (Y : FinitelyPresentedLocalizedModuleSituation.{v₁, v₂, v₃, v₄}
 /-- Every power of an element of the multiplicative subset is a unit in the localization. -/
 theorem isUnit_algebraMap_powers {t : Y.B} (ht : t ∈ Y.S) (y : Submonoid.powers t) :
     IsUnit (algebraMap Y.B Y.Bₛ (y : Y.B)) :=
-  IsLocalization.map_units Y.Bₛ (⟨(y : Y.B), Submonoid.powers_le.2 ht y.2⟩ : Y.S)
+  IsLocalization.map_units Y.Bₛ (⟨(y : Y.B), Submonoid.powers_le.2 ht y.property⟩ : Y.S)
 
 variable {t : Y.B} (C : Type v₂) [CommRing C] [Algebra Y.B C] [IsLocalization.Away t C]
 
@@ -170,7 +170,7 @@ theorem nonempty_of_isLocalizedModule_away [IsLocalRing Y.A] (ht : t ∈ Y.S)
     rfl
   have hunits : ∀ x : Submonoid.powers t,
       IsUnit ((algebraMap Y.B (Module.End Y.B Y.N)) (x : Y.B)) := fun x =>
-    IsLocalizedModule.map_units φ ⟨(x : Y.B), Submonoid.powers_le.2 ht x.2⟩
+    IsLocalizedModule.map_units φ ⟨(x : Y.B), Submonoid.powers_le.2 ht x.property⟩
   let g₀ := IsLocalizedModule.lift (Submonoid.powers t) f φ hunits
   have hg₀ : g₀ ∘ₗ f = φ := IsLocalizedModule.lift_comp (Submonoid.powers t) f φ hunits
   let g := LinearMap.extendScalarsOfIsLocalization (Submonoid.powers t) C g₀

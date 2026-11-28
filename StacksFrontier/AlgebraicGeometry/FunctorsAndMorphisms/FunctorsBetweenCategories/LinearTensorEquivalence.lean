@@ -76,7 +76,7 @@ private lemma imageAction_algebraMap
     imageAction A B F M (algebraMap R A r) =
       algebraMap B (Module.End B (F.obj M)) (algebraMap R B r) := by
   let : F.Additive :=
-    rightExactFunctor_le_additiveFunctor (ModuleCat.{u} A) (ModuleCat.{u} B)
+    preservesFiniteColimits_le_additiveFunctor (ModuleCat.{u} A) (ModuleCat.{u} B)
       F (show PreservesFiniteColimits F from inferInstance)
   apply LinearMap.ext
   intro x

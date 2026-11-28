@@ -309,17 +309,17 @@ private theorem restrictedPolynomialTopology_eq_adic
   have hnhds : @nhds P t₁ 0 = @nhds P t₂ 0 := by
     let b : RingSubgroupsBasis
         (fun U : {U : Ideal R // IsOpen (U : Set R)} ↦
-          (U.1.map (MvPolynomial.C : R →+* P)).toAddSubgroup) := by
+          (U.val.map (MvPolynomial.C : R →+* P)).toAddSubgroup) := by
       apply RingSubgroupsBasis.of_comm
       · intro U V
-        exact ⟨⟨U.1 ⊓ V.1, U.2.inter V.2⟩,
+        exact ⟨⟨U.val ⊓ V.val, U.property.inter V.property⟩,
           le_inf (Ideal.map_mono inf_le_left) (Ideal.map_mono inf_le_right)⟩
       · intro U
         refine ⟨U, ?_⟩
         rintro _ ⟨x, hx, y, hy, rfl⟩
         exact Ideal.mul_mem_left _ _ hy
       · intro x U
-        exact ⟨U, fun y hy => (U.1.map (MvPolynomial.C : R →+* P)).mul_mem_left x hy⟩
+        exact ⟨U, fun y hy => (U.val.map (MvPolynomial.C : R →+* P)).mul_mem_left x hy⟩
     let : Nonempty {U : Ideal R // IsOpen (U : Set R)} := ⟨⟨⊤, isOpen_univ⟩⟩
     have hb := b.hasBasis_nhds_zero
     have hc := J.hasBasis_nhds_zero_adic
@@ -328,7 +328,7 @@ private theorem restrictedPolynomialTopology_eq_adic
     constructor
     · rintro ⟨U, -, hUs⟩
       obtain ⟨n, -, hn⟩ := hIadic.hasBasis_nhds_zero.mem_iff.mp
-        (U.2.mem_nhds U.1.zero_mem)
+        (U.property.mem_nhds U.val.zero_mem)
       refine ⟨n, trivial, ?_⟩
       exact Set.Subset.trans (by rw [← hmap n]; exact Ideal.map_mono hn) hUs
     · rintro ⟨n, -, hns⟩
@@ -691,9 +691,9 @@ private theorem restrictedPresentation_iff_completed_of_ideal
     let : UniformSpace C := pkg.uniformStruct
     let d := restrictedPolynomialCompletionData I hI.1 hIadic (Fin n)
     let E := d.1
-    let U := d.2.1.1
-    let hEU := d.2.1.2
-    let hpoly := d.2.2
+    let U := d.2.val.val
+    let hEU := d.2.val.property
+    let hpoly := d.2.property
     let H := uniformEquivHomeomorph U
       (RestrictedPowerSeries.polynomialCompletionLimitTopology I (Fin n))
       (polynomialCompletionPkgTopology_eq I (Fin n))

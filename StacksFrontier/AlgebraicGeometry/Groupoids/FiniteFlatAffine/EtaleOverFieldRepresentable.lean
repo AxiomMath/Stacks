@@ -8,6 +8,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.Special
 public import StacksFrontier.AlgebraicGeometry.Spaces.QuotientSheafAlgebraicGlueing
 public import StacksFrontier.AlgebraicGeometry.Spaces.QuotientSheafFppfOpenImmersion
 public import StacksFrontier.AlgebraicGeometry.Spaces.RepresentableOpenSubspace
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # An algebraic space étale over the spectrum of a field is a scheme

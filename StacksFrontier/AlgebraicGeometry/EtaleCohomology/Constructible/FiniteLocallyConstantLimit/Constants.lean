@@ -305,19 +305,19 @@ public theorem exists_finite_affine_le_sieve (S : B.Scheme) [CompactSpace S.obj]
     smallEtaleStagesCoveringsRefine_affine_of_isLimit B Dg c S.property hc
       (fun _ => by dsimp [Dg]; infer_instance) (fun _ => ‹_›) (fun _ => ‹_›) PUnit.unit
       (Σ W : SmallEtale B S.obj S.property, {f : W ⟶ SmallEtale.final B S.obj S.property // R f})
-      (fun k => k.1) (fun k => k.2.1)
+      (fun k => k.1) (fun k => k.2.val)
       ((SmallEtale.topology B S.obj S.property).superset_covering
         (fun W f hf => Sieve.ofArrows_mk _ (fun k : (Σ W : SmallEtale B S.obj S.property,
-          {f : W ⟶ SmallEtale.final B S.obj S.property // R f}) => k.2.1) ⟨W, f, hf⟩) hR)
+          {f : W ⟶ SmallEtale.final B S.obj S.property // R f}) => k.2.val) ⟨W, f, hf⟩) hR)
   refine ⟨K, hK, W, ?_, hWaff, fun k => ?_⟩
   · have e : g = fun k => T.from (W k) := funext fun k => T.hom_ext _ _
     subst e
     exact hcov
   · obtain ⟨m, ⟨d⟩⟩ := href k
-    have hd : ((smallEtaleBaseChange_idIso B S).inv.app (W k) ≫ d) ≫ m.2.1 = T.from (W k) :=
+    have hd : ((smallEtaleBaseChange_idIso B S).inv.app (W k) ≫ d) ≫ m.2.val = T.from (W k) :=
       T.hom_ext _ _
     rw [← hd]
-    exact R.downward_closed m.2.2 _
+    exact R.downward_closed m.2.property _
 
 end Refine
 
@@ -538,7 +538,7 @@ public theorem exists_stage_eq_or_isEmpty (hc : IsLimit c)
       (memberCone B Dg c hX i W) (memberConeIsLimit B Dg c hX i W hc)
       (memberSystem_isAffineHom haff) (memberSystem_compactSpace haff ‹_›)
       (memberSystem_quasiSeparatedSpace haff ‹_›) he ⟨i, le_rfl⟩
-    exact ⟨j.1, j.2, Or.inr fun j' h hjj' => hj' ⟨j', h⟩ hjj'⟩
+    exact ⟨j.val, j.property, Or.inr fun j' h hjj' => hj' ⟨j', h⟩ hjj'⟩
 
 /-- **Morphisms of constant sheaves at a stage which agree at the limit agree at a later stage**,
 for a coefficient category in which morphisms of constant sheaves with source satisfying `P` are

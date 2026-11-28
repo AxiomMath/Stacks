@@ -280,7 +280,7 @@ theorem exists_flat_surjective_chart_of_isFlat
       (ℬ := fibredCategory B S hS (yoneda.obj U)) (𝒞 := fibredCategory B S hS G) T (yoneda.obj U) G
       (StacksRepresentableCFG.EquivalenceOver.refl _)
       (StacksRepresentableCFG.EquivalenceOver.refl _)
-      (StacksRepresentableCFG.EquivalenceOver.refl _) (associatedMap B S hS t).1 cf.hom
+      (StacksRepresentableCFG.EquivalenceOver.refl _) (associatedMap B S hS t).val cf.hom
     rwa [representingMap_associatedMap B S hS T (yoneda.obj U) t] at e1
 
 /-- If `φ` holds on every étale chart and `h_m = φ ≫ i⁻¹`, then `P` holds for the morphism of

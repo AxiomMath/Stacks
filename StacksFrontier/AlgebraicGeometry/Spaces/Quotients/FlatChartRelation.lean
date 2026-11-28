@@ -158,11 +158,6 @@ private theorem flat_and_locallyOfFinitePresentation_of_yoneda_map_eq
 
 variable {Z : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {R U : Over Z}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance searches for pullbacks in `Over Z` exceed the default limit
-set_option maxHeartbeats 1600000 in
--- long proof building an iterated fibre product of presheaves over the big fppf site,
--- with instance searches for pullbacks in `Over Z`
 /-- The restriction of an equivalence relation of algebraic spaces with flat, locally finitely
 presented target and source along a chart `a : h_{U₀} ⟶ U` from a representable presheaf is
 represented by an object of the site, with flat and locally finitely presented target and

@@ -148,12 +148,12 @@ local instance (priority := 3000) preservesFiniteColimits_galoisModulesUnderlyin
 
 section PointChange
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (g : Y ⟶ X) [ConnectedSpace X.1]
-  [ConnectedSpace Y.1] (Λ : Type) [Ring Λ] [Finite Λ] (y₀ : GeometricPoint Y.1)
+variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (g : Y ⟶ X) [ConnectedSpace X.obj]
+  [ConnectedSpace Y.obj] (Λ : Type) [Ring Λ] [Finite Λ] (y₀ : GeometricPoint Y.obj)
 
 /-- **Tag 0DV6 with the base point of `X` moved along an equality**: the sheaf on `Y` attached to
 the restriction of `ρ` along `π₁(Y, y₀) ⟶ π₁(X, g(y₀)) = π₁(X, x)` is `g⁻¹ ℱ_ρ`. -/
-def representationSheafPullbackIsoOfEq {x : GeometricPoint X.1} (h : y₀.map g.hom = x) :
+def representationSheafPullbackIsoOfEq {x : GeometricPoint X.obj} (h : y₀.map g.hom = x) :
     finiteTypeContinuousModuleRes.{0, u + 1, u + 1} Λ
         ((ContinuousMonoidHom.toContinuousMonoidHom
           (etaleFundamentalGroupContinuousMulEquivOfEq h)).comp
@@ -165,7 +165,7 @@ def representationSheafPullbackIsoOfEq {x : GeometricPoint X.1} (h : y₀.map g.
 
 end PointChange
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (K : Type u) [Field K] [Algebra k K]
   [IsAlgClosure k K] (y : GeometricPoint (fieldBaseChange (Over.mk f) K)) (Λ : Type) [Ring Λ]
   [Finite Λ]
@@ -200,7 +200,7 @@ image of the degree-zero complex of `ℱ_ρ`. -/
 def perfectClosureModelSingleIso
     (M : letI := connectedSpace_of_isCurve B X f
       letI := connectedSpace_fieldBaseChange f K
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom))) :
     letI := connectedSpace_of_isCurve B X f
@@ -238,7 +238,7 @@ compactification `j : X ⟶ X̄` of `X` over `k`. -/
 def perfectClosureCompactSupportForgetIso (j : CompactificationOf (Over.mk f))
     (M : letI := connectedSpace_of_isCurve B X f
       letI := connectedSpace_fieldBaseChange f K
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom))) :
     letI := connectedSpace_of_isCurve B X f
@@ -287,7 +287,7 @@ forgetting the Galois action, is `RΓ(X_{k̄}, ℱ_ρ|_{X_{k̄}})` for the origi
 def perfectClosureGaloisDerivedSectionsForgetIso
     (M : letI := connectedSpace_of_isCurve B X f
       letI := connectedSpace_fieldBaseChange f K
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f K
           (contains_fieldBaseChange_of_isCurve B X f K)).hom))) :
     letI := connectedSpace_of_isCurve B X f

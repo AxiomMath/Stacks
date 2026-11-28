@@ -77,14 +77,14 @@ private theorem hasImageIn_of_completionSheaf_restrictions {V : BigFppfOver B S 
       presheafSection B S hS (F := yoneda.obj V) (ι n ≫ φ) (hφ n)) :
     Space.HasImageIn B S hS (yoneda.obj V) Z T φ := by
   let e' := Space.completionSheafIsoSubfunctor B S hS (isAlgebraicSpace_yoneda B S hS V).isSheaf Z
-  have hres : ∀ n, ι n ≫ (e'.hom.app (op T) aT).1.down = ι n ≫ φ := fun n => by
+  have hres : ∀ n, ι n ≫ (e'.hom.app (op T) aT).val.down = ι n ≫ φ := fun n => by
     have h1 := e'.hom.naturality_apply (ι n).op aT
     have h2 : e'.hom.app (op (Wn n)) (presheafSection B S hS (F := yoneda.obj V) (ι n ≫ φ)
         (hφ n)) = ⟨ULift.up (ι n ≫ φ), hφ n⟩ :=
       congrArg (fun ψ => ψ.app (op (Wn n)) ⟨ULift.up (ι n ≫ φ), hφ n⟩) e'.inv_hom_id
     rw [haT n, h2] at h1
-    exact (congrArg (fun t => t.1.down) h1).symm
-  exact huniq _ hres ▸ (e'.hom.app (op T) aT).2
+    exact (congrArg (fun t => t.val.down) h1).symm
+  exact huniq _ hres ▸ (e'.hom.app (op T) aT).property
 
 /-- **Image in `Z` detected through an adic morphism.** Let `x̂ : V_{/Z} ⟶ W` be adic, and let
 `T` carry a tower `W_n ⟶ T` along which sections of algebraic spaces are determined by, and

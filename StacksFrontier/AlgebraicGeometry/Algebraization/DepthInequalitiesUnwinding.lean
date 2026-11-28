@@ -108,7 +108,7 @@ private theorem coheight_closure_le_height {Y : Scheme.{u}} (z w : Y)
   let r : LTSeries Y := ⟨q.length, fun i => ((q i : (closure ({z} : Set Y) : Set Y)) : Y),
     fun i => q.step i⟩
   have hlast : r.last ≤ z :=
-    Scheme.le_iff_specializes.mpr (specializes_iff_mem_closure.mpr q.last.2)
+    Scheme.le_iff_specializes.mpr (specializes_iff_mem_closure.mpr q.last.property)
   exact Order.length_le_height hlast
 
 /-! ### The distance to `Z` at a point of dimension-one closure -/

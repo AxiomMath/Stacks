@@ -318,9 +318,9 @@ private theorem formallySmoothNAdic_of_mapped_uniformizer_and_separable
     [Algebra D C] [IsExtension D C]
     (π : D) (hπ : Irreducible π)
     (hmax : IsLocalRing.maximalIdeal C = Ideal.span {algebraMap D C π})
-    (hsep : Algebra.IsSeparableExtension (ResidueField D) (ResidueField C)) :
+    (hsep : Algebra.IsTranscendentalSeparable (ResidueField D) (ResidueField C)) :
     RingHom.FormallySmoothNAdic.{max uA₁ uB₁} (algebraMap D C) (IsLocalRing.maximalIdeal C) := by
-  apply (formallySmooth_iff_weaklyUnramified_and_isSeparableExtension D C).mpr
+  apply (formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable D C).mpr
   refine ⟨?_, hsep⟩
   change ramificationIndex D C = 1
   apply ((ramificationIndex_characterization D C).2.2.1 1 le_rfl ?_).symm
@@ -472,11 +472,12 @@ theorem formallySmooth_localizations_after_finite_fraction_field_extension
         algebraMap A₁ B₁ a := by
       apply eBred.injective
       simpa [g] using (hBredRight a).symm
-    have hsepAB := (formallySmooth_iff_weaklyUnramified_and_isSeparableExtension A B).mp hformal
-    let : Algebra.IsSeparableExtension (IsLocalRing.ResidueField A)
+    have hsepAB :=
+      (formallySmooth_iff_weaklyUnramified_and_isTranscendentalSeparable A B).mp hformal
+    let : Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField A)
         (IsLocalRing.ResidueField B) := hsepAB.2
     have hsurj := residueTensorMap_surjective A B A₁ B₁ D C q.primeCompl g hg hgleft hgright
-    have hsep : Algebra.IsSeparableExtension (IsLocalRing.ResidueField D)
+    have hsep : Algebra.IsTranscendentalSeparable (IsLocalRing.ResidueField D)
         (IsLocalRing.ResidueField C) :=
       separable_of_surjective_from_tensor _ _ _ _ (residueTensorMap A B D C) hsurj
     have hprincipal : ∃ π : D, Irreducible π ∧ IsLocalRing.maximalIdeal C =

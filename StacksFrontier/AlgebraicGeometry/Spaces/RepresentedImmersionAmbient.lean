@@ -129,7 +129,7 @@ theorem range_pointsMap_ι_immersionAmbient_yoneda_map (j : R ⟶ V)
         (immersionAmbient B S hS (isAlgebraicSpace_yoneda B S hS V)
             (isAlgebraicSpace_yoneda B S hS R) (yoneda.map j)
             ((BigFppfOver.presheaf_inverseImage_yoneda_map_iff B S hS
-              (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) j).2 hj)).1
+              (@AlgebraicGeometry.IsImmersion.{u} : MorphismProperty Scheme.{u}) j).2 hj)).obj
         (boundaryComplement B S hS (yoneda.obj V)
           (Set.range (pointsMap B S hS (yoneda.obj R) (yoneda.map j)))).ι) =
       schemePointsHomeomorph B S hS V ⁻¹'

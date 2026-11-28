@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.GroupSpaces.ActionInSite
 public import StacksFrontier.AlgebraicGeometry.Spaces.Topologies.SpacesEtaleSite
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The action over an algebraic space, read on the acted-on presheaf

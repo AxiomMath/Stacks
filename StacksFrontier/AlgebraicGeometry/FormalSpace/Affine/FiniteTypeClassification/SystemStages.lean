@@ -46,13 +46,13 @@ theorem contains_spec_systemStage
   let T := Q.diagram.obj K
   have hT : B.Contains ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).obj T) := by
     change _ < B.cutoff
-    exact T.1.left.property
-  have hbase : (Spec (CommRingCat.of (A ⧸ K.1))).size < B.cutoff := by
+    exact T.obj.left.property
+  have hbase : (Spec (CommRingCat.of (A ⧸ K.val))).size < B.cutoff := by
     rw [← Scheme.size_congr (Q.quotientIso K)]
     exact hT
-  let : Algebra (A ⧸ K.1) (P.B.obj (Opposite.op i)) :=
+  let : Algebra (A ⧸ K.val) (P.B.obj (Opposite.op i)) :=
     (P.algebraMap i).toAlgebra
-  have hft : Algebra.FiniteType (A ⧸ K.1) (P.B.obj (Opposite.op i)) :=
+  have hft : Algebra.FiniteType (A ⧸ K.val) (P.B.obj (Opposite.op i)) :=
     RingHom.finiteType_algebraMap.mp (P.finiteType i)
   exact Scheme.size_Spec_lt_of_finiteType B.aleph0_lt_cutoff
     B.cutoff_isStrongPrelimit _ _ hbase
@@ -119,14 +119,14 @@ theorem quotientPresentation_transition_inv
     (Q : WeakIdealColimitPresentation B S hS A X)
     {K L : WeakIdeals A} (f : K ⟶ L) :
     Spec.map (CommRingCat.ofHom
-        (Ideal.Quotient.factor (show L.1 ≤ K.1 from leOfHom f))) ≫
+        (Ideal.Quotient.factor (show L.val ≤ K.val from leOfHom f))) ≫
       (Q.quotientIso L).inv =
         (Q.quotientIso K).inv ≫
           (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (Q.diagram.map f) := by
   apply (cancel_mono (Q.quotientIso L).hom).1
   calc
     _ = Spec.map (CommRingCat.ofHom
-        (Ideal.Quotient.factor (show L.1 ≤ K.1 from leOfHom f))) := by simp
+        (Ideal.Quotient.factor (show L.val ≤ K.val from leOfHom f))) := by simp
     _ = (Q.quotientIso K).inv ≫
         ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (Q.diagram.map f) ≫
           (Q.quotientIso L).hom) := by
@@ -143,7 +143,8 @@ theorem quotientPresentation_isThickening
     Stacks.Thickenings.IsThickening ((AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map
       (Q.diagram.map f)) := by
   let q := Spec.map (CommRingCat.ofHom (Ideal.Quotient.factor f.le))
-  have hq : Stacks.Thickenings.IsThickening q := quotient_specMap_isThickening K.2 L.2 f.le
+  have hq : Stacks.Thickenings.IsThickening q :=
+    quotient_specMap_isThickening K.property L.property f.le
   have : IsClosedImmersion q := hq.1
   have : Surjective q := ⟨hq.2⟩
   have he : (AlgebraicGeometry.BigAffineFppf.toScheme B S hS).map (Q.diagram.map f) =

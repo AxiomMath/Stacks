@@ -371,10 +371,6 @@ end PullbackSections
 
 section Res
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
-
 /-- **On the standard chart `D₊(Tᵢ)` the coordinate section `Tⱼ` of `𝒪(1)` is the degree-zero
 fraction `Tⱼ/Tᵢ` times the coordinate section `Tᵢ`.**
 
@@ -391,26 +387,26 @@ theorem coordGlobalSection_res_eq (n : ℕ) (i j : Fin (n + 1)) :
           (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n)
             (MvPolynomial.X i)))).op (coordGlobalSection.{u} n i) := by
   refine Subtype.ext (funext fun x => ?_)
-  have hx := x.1.isPrime
+  have hx := x.val.isPrime
   have hk : ∀ k : Fin (n + 1), ((twistingSheafAtUniverse.{u} n).presheaf.map
         (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n)
-          (MvPolynomial.X i)))).op (coordGlobalSection.{u} n k)).1 x =
+          (MvPolynomial.X i)))).op (coordGlobalSection.{u} n k)).val x =
       Localization.mk (MvPolynomial.X k : coordRing.{u} n) 1 := fun k =>
     degreeSection_apply (coordGrading.{u} n) 1 ⟨MvPolynomial.X k, X_mem_coordGrading_one k⟩ _
   have hR : ((AlgebraicGeometry.Proj.awayToSection (coordGrading.{u} n)
             (MvPolynomial.X i)).hom (coordFrac.{u} i j) •
         (twistingSheafAtUniverse.{u} n).presheaf.map
           (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n)
-            (MvPolynomial.X i)))).op (coordGlobalSection.{u} n i)).1 x =
+            (MvPolynomial.X i)))).op (coordGlobalSection.{u} n i)).val x =
       HomogeneousLocalization.val
           (((AlgebraicGeometry.Proj.awayToSection (coordGrading.{u} n)
-            (MvPolynomial.X i)).hom (coordFrac.{u} i j)).1 x) *
+            (MvPolynomial.X i)).hom (coordFrac.{u} i j)).val x) *
         ((twistingSheafAtUniverse.{u} n).presheaf.map
           (homOfLE (le_top (a := AlgebraicGeometry.Proj.basicOpen (coordGrading.{u} n)
-            (MvPolynomial.X i)))).op (coordGlobalSection.{u} n i)).1 x := rfl
+            (MvPolynomial.X i)))).op (coordGlobalSection.{u} n i)).val x := rfl
   have hval : HomogeneousLocalization.val
       (((AlgebraicGeometry.Proj.awayToSection (coordGrading.{u} n)
-        (MvPolynomial.X i)).hom (coordFrac.{u} i j)).1 x) =
+        (MvPolynomial.X i)).hom (coordFrac.{u} i j)).val x) =
       Localization.mk (MvPolynomial.X j : coordRing.{u} n)
         ⟨(MvPolynomial.X i : coordRing.{u} n) ^ 1, _⟩ := rfl
   rw [hk j, hR, hval, hk i, Localization.mk_mul]
@@ -427,14 +423,14 @@ theorem appLE_comp_topIso_inv {X Z : Scheme.{u}} (g : X ⟶ Z) (U : X.Opens) (D 
     (e : U ≤ g ⁻¹ᵁ D) :
     g.appLE D U e ≫ U.topIso.inv =
       (U.ι ≫ g).appLE D ⊤
-        (le_trans (Stacks.AlgebraicGeometry.ProjTwistMono.preimage_self_eq_top U).ge
+        (le_trans U.ι_preimage_self.ge
           ((Opens.map U.ι.base).map (homOfLE e)).le) := by
-  have hι : U.ι.appLE U ⊤ (Stacks.AlgebraicGeometry.ProjTwistMono.preimage_self_eq_top U).ge =
+  have hι : U.ι.appLE U ⊤ U.ι_preimage_self.ge =
       U.topIso.inv := by
     rw [Scheme.Opens.ι_appLE]; rfl
   rw [← hι]
   exact Scheme.Hom.appLE_comp_appLE U.ι g D U ⊤ e
-    (Stacks.AlgebraicGeometry.ProjTwistMono.preimage_self_eq_top U).ge
+    U.ι_preimage_self.ge
 
 /-- Two morphisms that are equal have the same effect on sections over an open. -/
 theorem appLE_congr_hom {X Z : Scheme.{u}} {f f' : X ⟶ Z} (h : f = f') (D : Z.Opens)

@@ -110,7 +110,7 @@ theorem nonempty_iso_unit_preimage_of_baseMap (L : (pullback π h).Modules) {W :
   let U := (pullback.snd π h) ⁻¹ᵁ t.opensRange
   have hr : Set.range (U.ι ≫ pullback.snd π h) ⊆ Set.range t := by
     rintro _ ⟨p, rfl⟩
-    exact p.2
+    exact p.property
   let j : (U : Scheme.{u}) ⟶ pullback π c :=
     pullback.lift (U.ι ≫ pullback.fst π h) (IsOpenImmersion.lift t (U.ι ≫ pullback.snd π h) hr)
       (by
@@ -244,7 +244,7 @@ theorem mem_trivialLocus_of_basicOpen [IsOpenImmersion ψ] (𝔭 : PrimeSpectrum
     have hb : b ≫ qR f g R = pullback.snd _ _ ≫ D.ι := by
       simp only [b, baseMap, pullback.map, pullback.lift_snd]
     rw [hb, Scheme.Hom.comp_apply]
-    exact (pullback.snd (pullback.fst f g ≫ f) (t ≫ h) p).2
+    exact (pullback.snd (pullback.fst f g ≫ f) (t ≫ h) p).property
   refine nonempty_iso_unit_of_fac (IsOpenImmersion.lift _ b hrange) _ _ ?_ L
     (nonempty_iso_unit_of_pullback_pullback _ _ _ rfl L hL)
   rw [← Category.assoc, IsOpenImmersion.lift_fac]

@@ -371,7 +371,7 @@ theorem localCohomologyWithSupportIn_map_eq_zero_of_local_of_dimension_le
     · have hempty : nonminimalPrimes T = ∅ := by
         by_contra hne
         have hlt := nonminimalDim_nonminimalPrimes_lt T hTne
-          (Set.nonempty_iff_ne_empty.mpr hne) hdim
+          (Set.ne_empty_iff_nonempty.mp hne) hdim
         omega
       apply ModuleCat.hom_ext
       ext x

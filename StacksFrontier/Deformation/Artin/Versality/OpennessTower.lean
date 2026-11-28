@@ -330,19 +330,20 @@ theorem exists_tower (hRS : SatisfiesRSStar B S hS 𝒳.val.p 𝒳.isFiberedInGr
   obtain ⟨x0, hx0, t0, ht0⟩ := exists_stageZero_object B S hS 𝒳 iΛ hR₀ x P hx (hRn 0)
   let s0 : St 0 := ⟨⟨x0, t0⟩, hx0, ht0⟩
   -- the glueing step
-  have hnext : ∀ n (s : St n), ∃ (s' : St (n + 1)) (st : s.1.1 ⟶ s'.1.1) (sz : (P n).z ⟶ s'.1.1),
+  have hnext : ∀ n (s : St n),
+      ∃ (s' : St (n + 1)) (st : s.val.1 ⟶ s'.val.1) (sz : (P n).z ⟶ s'.val.1),
       IsTowerStepLift P n (hRn n) (hRn (n + 1)) st ∧
-      s'.1.2 = s.1.2 ≫ st ∧ IsTowerLastLift P n (hRn (n + 1)) sz ∧
-      (P n).a ≫ s'.1.2 = (P n).i ≫ sz := by
+      s'.val.2 = s.val.2 ≫ st ∧ IsTowerLastLift P n (hRn (n + 1)) sz ∧
+      (P n).a ≫ s'.val.2 = (P n).i ≫ sz := by
     intro n s
     obtain ⟨e, he, st, sz, hst, hfx, hsz, hcomm⟩ :=
-      exists_tower_step B S hS 𝒳 iΛ hR₀ x P hRS hRn n s.2.1 s.1.2 s.2.2
-    exact ⟨⟨⟨e, s.1.2 ≫ st⟩, he, hfx⟩, st, sz, hst, rfl, hsz, hcomm⟩
+      exists_tower_step B S hS 𝒳 iΛ hR₀ x P hRS hRn n s.property.1 s.val.2 s.property.2
+    exact ⟨⟨⟨e, s.val.2 ≫ st⟩, he, hfx⟩, st, sz, hst, rfl, hsz, hcomm⟩
   choose nxt st sz h1 h2 h3 h4 using hnext
   let stages : ∀ n, St n := fun n => Nat.rec (motive := St) s0 (fun n s => nxt n s) n
-  refine ⟨fun n => (stages n).1.1, fun n => (stages n).2.1, fun n => st n (stages n),
-    fun n => (stages n).1.2, fun n => sz n (stages n), fun n => h1 n (stages n),
-    fun n => (stages n).2.2, fun n => h2 n (stages n), fun n => h3 n (stages n),
+  refine ⟨fun n => (stages n).val.1, fun n => (stages n).property.1, fun n => st n (stages n),
+    fun n => (stages n).val.2, fun n => sz n (stages n), fun n => h1 n (stages n),
+    fun n => (stages n).property.2, fun n => h2 n (stages n), fun n => h3 n (stages n),
     fun n => h4 n (stages n)⟩
 
 end Tower

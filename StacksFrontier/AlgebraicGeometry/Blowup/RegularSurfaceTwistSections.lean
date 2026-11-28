@@ -133,9 +133,7 @@ section Twist
 variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S]
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
+attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 /-- **`𝒪(-1)` is the dual of `𝒪(1)` on `Proj 𝒮`**, for `𝒮` generated in degree one: it is a
 tensor inverse of `𝒪(1)` by `AlgebraicGeometry.ProjectiveSpectrum.Proj.twistNegTensorIsoUnit` at
@@ -166,9 +164,7 @@ open Stacks.LocalCohomology.UniformityIII (ambientSections)
 
 section IdealSheaf
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-  Stacks.SheafOfModules.TensorSheafification.structureSheaf
-attribute [local instance_reducible] ProjectiveSpectrum.top
+attribute [local implicit_reducible] Stacks.SheafOfModules.TensorSheafification.structureSheaf
 
 variable (A : Type u) [CommRing A] [IsRegularLocalRing A] (hdim : ringKrullDim A = 2)
   (x : Fin 2 → A) (hx : ∀ i, x i ∈ maximalIdeal A)
@@ -187,9 +183,9 @@ theorem relation_maximalIdeal_ne_zero :
     rw [hspan, Ideal.span_eq_bot]
     rintro r ⟨i, rfl⟩
     fin_cases i
-    · simpa [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, MvPolynomial.coeff_sub,
+    · simpa [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, AddMonoidAlgebra.coeff_sub_apply,
         Finsupp.single_eq_single_iff] using hco 1
-    · simpa [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, MvPolynomial.coeff_sub,
+    · simpa [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, AddMonoidAlgebra.coeff_sub_apply,
         Finsupp.single_eq_single_iff] using hco 0
   exact (by norm_num : (2 : WithBot ℕ∞) ≠ 0)
     (hdim.symm.trans (ringKrullDim_eq_zero_of_isField

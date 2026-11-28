@@ -184,13 +184,13 @@ theorem smallEtalePullbackStalkIsoTypeU_inv_germ
     (F : Sheaf (SmallEtale.topology B Y.obj Y.property) (Type u))
     (V : (geometricPointFiber B Y.obj Y.property (x.map (B.inclusion.map a))).Elements) :
     (geometricPointSitePoint B Y.obj Y.property (x.map (B.inclusion.map a))).toPresheafFiber
-        V.1 V.2 F.obj ≫ (smallEtalePullbackStalkIsoTypeU B a x).inv.app F =
+        V.obj V.val F.obj ≫ (smallEtalePullbackStalkIsoTypeU B a x).inv.app F =
       (((smallEtaleBaseChange B a).sheafAdjunctionContinuous (Type u)
           (SmallEtale.topology B Y.obj Y.property)
-          (SmallEtale.topology B X.obj X.property)).unit.app F).hom.app (op V.1) ≫
+          (SmallEtale.topology B X.obj X.property)).unit.app F).hom.app (op V.obj) ≫
         (geometricPointSitePoint B X.obj X.property x).toPresheafFiber
-          ((smallEtaleBaseChange B a).obj V.1)
-          ((geometricPointFiberBaseChangeIso B a x).hom.app V.1 V.2)
+          ((smallEtaleBaseChange B a).obj V.obj)
+          ((geometricPointFiberBaseChangeIso B a x).hom.app V.obj V.val)
           ((smallEtaleRingedSiteHom B a).inverseImage.obj F).obj := by
   let J := SmallEtale.topology B Y.obj Y.property
   let K := SmallEtale.topology B X.obj X.property
@@ -212,13 +212,13 @@ theorem smallEtalePullbackStalkIsoTypeU_inv_germ
     hasColimitsOfShape_of_finallySmall _ _
   let eStalk := CategoryOfElements.sheafColimIsoOfNatIso' (A := Type u) J eFiber
   let eComap := q.sheafFiberComapIso v hcover (Type u)
-  change p.toPresheafFiber V.1 V.2 F.obj ≫ (eComap.symm ≪≫ eStalk.symm).inv.app F = _
-  calc p.toPresheafFiber V.1 V.2 F.obj ≫ (eComap.symm ≪≫ eStalk.symm).inv.app F
-      = (p.toPresheafFiber V.1 V.2 F.obj ≫ eStalk.hom.app F) ≫ eComap.hom.app F :=
+  change p.toPresheafFiber V.obj V.val F.obj ≫ (eComap.symm ≪≫ eStalk.symm).inv.app F = _
+  calc p.toPresheafFiber V.obj V.val F.obj ≫ (eComap.symm ≪≫ eStalk.symm).inv.app F
+      = (p.toPresheafFiber V.obj V.val F.obj ≫ eStalk.hom.app F) ≫ eComap.hom.app F :=
         (Category.assoc _ _ _).symm
     _ = _ := (congrArg (fun k ↦ k ≫ eComap.hom.app F)
       (CategoryOfElements.ι_sheafColimIsoOfNatIso'_hom (A := Type u) J eFiber F V)).trans
-      (Point.toSheafFiber_sheafFiberComapIso_hom q v hcover F V.1 (eFiber.hom.app V.1 V.2))
+      (Point.toSheafFiber_sheafFiberComapIso_hom q v hcover F V.obj (eFiber.hom.app V.obj V.val))
 
 /-- The germ formula for the stalk comparison, read on elements. -/
 theorem smallEtalePullbackStalkIsoTypeU_inv_germ_apply
@@ -397,7 +397,7 @@ theorem fSharpSet_app_unit_app (U : SmallEtale B Y.obj Y.property)
 map of sheaves of commutative rings. -/
 theorem forgetRingMap_fSharpRingMap_app_unit_app (U : SmallEtale B Y.obj Y.property)
     (t : (SmallEtale.structureSheaf B Y.obj Y.property).obj.obj (op U)) :
-    (RingedTopos.forgetRingMap (smallEtaleRingedSiteHom B a).fSharpRingMap).hom.app
+    (RingedSite.forgetRingMap (smallEtaleRingedSiteHom B a).fSharpRingMap).hom.app
         (op ((smallEtaleBaseChange B a).obj U))
         ((((smallEtaleBaseChange B a).sheafAdjunctionContinuous (Type u)
             (SmallEtale.topology B Y.obj Y.property)
@@ -431,7 +431,7 @@ theorem etaleStalkCmp_fSharpSet
           (X := (smallEtaleRingedSiteHom B a).inverseImage.obj
             (SmallEtale.structureSheaf B Y.obj Y.property).ringSheaf)
           (Y := (SmallEtale.structureSheaf B X.obj X.property).ringSheaf)
-          (RingedTopos.forgetRingMap (smallEtaleRingedSiteHom B a).fSharpRingMap)
+          (RingedSite.forgetRingMap (smallEtaleRingedSiteHom B a).fSharpRingMap)
           ((smallEtalePullbackStalkIsoTypeU B a x).inv.app
             (SmallEtale.structureSheaf B Y.obj Y.property).ringSheaf b)) =
       (etaleLocalRingMap B a x).hom
@@ -444,7 +444,7 @@ theorem etaleStalkCmp_fSharpSet
     (F := (smallEtaleRingedSiteHom B a).inverseImage.obj
       (SmallEtale.structureSheaf B Y.obj Y.property).ringSheaf)
     (G := (SmallEtale.structureSheaf B X.obj X.property).ringSheaf)
-    (RingedTopos.forgetRingMap (smallEtaleRingedSiteHom B a).fSharpRingMap)
+    (RingedSite.forgetRingMap (smallEtaleRingedSiteHom B a).fSharpRingMap)
     ((smallEtaleBaseChange B a).obj U)
     ((geometricPointFiberBaseChangeIso B a x).hom.app U z)
     ((((smallEtaleBaseChange B a).sheafAdjunctionContinuous (Type u)
@@ -500,7 +500,7 @@ theorem isUnit_hom_app_of_isUnit_fSharp
       (X := (smallEtaleRingedSiteHom B a).inverseImage.obj
         (SmallEtale.structureSheaf B Y.obj Y.property).ringSheaf)
       (Y := (SmallEtale.structureSheaf B X.obj X.property).ringSheaf)
-      (RingedTopos.forgetRingMap (smallEtaleRingedSiteHom B a).fSharpRingMap) c)) :
+      (RingedSite.forgetRingMap (smallEtaleRingedSiteHom B a).fSharpRingMap) c)) :
     IsUnit ((smallEtalePullbackStalkIsoTypeU B a x).hom.app
       (SmallEtale.structureSheaf B Y.obj Y.property).ringSheaf c) := by
   have h1 : IsUnit ((etaleLocalRingMap B a x).hom
@@ -519,11 +519,11 @@ theorem isUnit_hom_app_of_isUnit_fSharp
 /-- The comparison of Stacks 04KR is compatible with the two inclusions of units subsheaves. -/
 theorem unitsComparison_hom_comp_unitsι :
     (smallEtaleRingedSiteHom B a).unitsComparison.hom ≫
-      RingedTopos.unitsι (inverseImageRingedTopos (smallEtaleRingedSite B X.obj X.property).C
+      RingedSite.unitsι (inverseImageRingedTopos (smallEtaleRingedSite B X.obj X.property).C
         (smallEtaleRingedSite B X.obj X.property).J
         (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property))
         (smallEtaleRingedSiteHom B a).toposHom) =
-      (smallEtaleRingedSiteHom B a).inverseImage.map (RingedTopos.unitsι
+      (smallEtaleRingedSiteHom B a).inverseImage.map (RingedSite.unitsι
         (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property))) := by
   rw [← RingedSite.HomGeneral.unitsComparison_inv_comp (smallEtaleRingedSiteHom B a)]
   exact Iso.hom_inv_id_assoc _ _
@@ -536,23 +536,23 @@ theorem map_unitsι_map_unitsComparison
         (SmallEtale.structureSheaf B Y.obj Y.property).ringSheaf))
     (w : ((geometricPointSitePoint B Y.obj Y.property
         (x.map (B.inclusion.map a))).sheafFiber (A := Type u)).obj
-      (RingedTopos.units
+      (RingedSite.units
         (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property))))
     (hw : ((geometricPointSitePoint B Y.obj Y.property
         (x.map (B.inclusion.map a))).sheafFiber (A := Type u)).map
-        (RingedTopos.unitsι
+        (RingedSite.unitsι
           (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property))) w =
       (smallEtalePullbackStalkIsoTypeU B a x).hom.app
         (SmallEtale.structureSheaf B Y.obj Y.property).ringSheaf c) :
     ((geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u)).map
-        (RingedTopos.unitsι (inverseImageRingedTopos
+        (RingedSite.unitsι (inverseImageRingedTopos
           (smallEtaleRingedSite B X.obj X.property).C
           (smallEtaleRingedSite B X.obj X.property).J
           (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property))
           (smallEtaleRingedSiteHom B a).toposHom))
         (((geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u)).map
           ((smallEtaleRingedSiteHom B a).unitsComparison.hom)
-          ((smallEtalePullbackStalkIsoTypeU B a x).inv.app (RingedTopos.units
+          ((smallEtalePullbackStalkIsoTypeU B a x).inv.app (RingedSite.units
             (RingedSite.toRingedTopos
               (smallEtaleRingedSite B Y.obj Y.property))) w)) = c := by
   refine Eq.trans
@@ -560,30 +560,30 @@ theorem map_unitsι_map_unitsComparison
       _ _ _).symm ?_
   refine Eq.trans (congrArg (fun k ↦
     ((geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u)).map k
-      ((smallEtalePullbackStalkIsoTypeU B a x).inv.app (RingedTopos.units
+      ((smallEtalePullbackStalkIsoTypeU B a x).inv.app (RingedSite.units
         (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property))) w))
     (unitsComparison_hom_comp_unitsι B a)) ?_
   refine Eq.trans ?_ (smallEtalePullbackStalkIsoTypeU_inv_hom_app B a x c)
   refine Eq.trans ?_ (congrArg ((smallEtalePullbackStalkIsoTypeU B a x).inv.app
     (SmallEtale.structureSheaf B Y.obj Y.property).ringSheaf) hw)
   exact (ConcreteCategory.congr_hom
-    ((smallEtalePullbackStalkIsoTypeU B a x).inv.naturality (RingedTopos.unitsι
+    ((smallEtalePullbackStalkIsoTypeU B a x).inv.naturality (RingedSite.unitsι
       (RingedSite.toRingedTopos (smallEtaleRingedSite B Y.obj Y.property)))) w).symm
 
 /-- **Condition (3) of Stacks 04H9 for the small étale ringed-site morphism of a morphism of
 schemes.** At a geometric point `x̄` of `X` the stalk of the structure map `a⁻¹𝒪_Y ⟶ 𝒪_X`
 reflects units: it is the map of étale local rings `(𝒪_Y)_ȳ ⟶ (𝒪_X)_x̄`, which is local. -/
 theorem reflectsUnitsObj_fSharpRingMap :
-    RingedTopos.ReflectsUnitsObj
+    RingedSite.ReflectsUnitsObj
       ((geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u))
       (smallEtaleRingedSiteHom B a).fSharpRingMap := by
   intro c hc
-  have hc₀ := (RingedTopos.isUnit_iff_exists_map_unitsIncl
-    (RingedTopos.ofStructureSheaf (SmallEtale.topology B X.obj X.property)
+  have hc₀ := (RingedSite.isUnit_iff_exists_map_unitsIncl
+    (RingedSite.ofStructureSheaf (SmallEtale.topology B X.obj X.property)
       (SmallEtale.commRingStructureSheaf B X.obj X.property))
     ((geometricPointSitePoint B X.obj X.property x).sheafFiber (A := Type u)) _).2 hc
-  obtain ⟨w, hw⟩ := (RingedTopos.isUnit_iff_exists_map_unitsIncl
-    (RingedTopos.ofStructureSheaf (SmallEtale.topology B Y.obj Y.property)
+  obtain ⟨w, hw⟩ := (RingedSite.isUnit_iff_exists_map_unitsIncl
+    (RingedSite.ofStructureSheaf (SmallEtale.topology B Y.obj Y.property)
       (SmallEtale.commRingStructureSheaf B Y.obj Y.property))
     ((geometricPointSitePoint B Y.obj Y.property
       (x.map (B.inclusion.map a))).sheafFiber (A := Type u)) _).1

@@ -187,7 +187,8 @@ theorem transportedForms_pullback {X' : Scheme.{u}} (f : X' ⟶ X) {U : X.Opens}
         p).toLinearEquiv.symm_apply_apply ω
   rw [hinv] at h0
   unfold transportedForms
-  refine (congrArg (KaehlerDifferential.formsTransport _ _ eE hE p) h0).trans ?_
+  refine (congrArg (KaehlerDifferential.formsTransport _ _ eE hE p)
+    ((AlgebraicGeometry.DeRhamKatzOdaCech.formsEquiv_apply (f ≫ q) hU' p _).trans h0)).trans ?_
   exact KaehlerDifferential.formsTransport_formsMap _ _ (f.app U)
     (Stacks.AlgebraicGeometry.AffineOpenDeRham.appLE_comp_app_eq_appLE f q (f ≫ q)
       (Stacks.AlgebraicGeometry.SectionsBaseChange.le_preimage_top q U)

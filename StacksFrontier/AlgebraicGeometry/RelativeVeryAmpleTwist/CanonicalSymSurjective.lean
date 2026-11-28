@@ -120,9 +120,9 @@ public theorem isClosedImmersion_relativeMapHom_of_affineSections
     (hψ : EventuallySurjectiveOnAffineSections ψ) :
     IsClosedImmersion (Tag07ZGMorphism.relativeMapHom ψ) :=
   Tag07ZGMorphism.of_forall_chart ψ (P := @IsClosedImmersion) fun V =>
-    RelativeProjChain.isClosedImmersion_mapHom_of_eventually_surjective (A.grading V.1)
-      (B.grading V.1) (ψ.sectionHom V.1)
-      (eventually_surjective_gradedAddHom_of_affineSections ψ hψ V.2)
+    RelativeProjChain.isClosedImmersion_mapHom_of_eventually_surjective (A.grading V.val)
+      (B.grading V.val) (ψ.sectionHom V.val)
+      (eventually_surjective_gradedAddHom_of_affineSections ψ hψ V.property)
 
 end Stacks.AlgebraicGeometry.RelativeProjMapDomain
 

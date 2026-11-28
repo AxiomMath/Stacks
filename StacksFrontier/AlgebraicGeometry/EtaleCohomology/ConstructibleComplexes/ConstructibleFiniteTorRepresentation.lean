@@ -308,8 +308,8 @@ theorem exists_uniform_hasTorAmplitude_derivedRestriction [CompactSpace X.obj]
     obtain ⟨P⟩ := IsCofiltered.nonempty (C := Ψ.fiber.Elements)
     obtain ⟨V, -, y, a, b, -, hab⟩ :=
       exists_hasTorAmplitude_derivedRestriction_of_point T E hE Ψ P.val
-    refine ⟨V, a, b, ⟨y.down.1 default, ?_⟩, hab⟩
-    have h := congrArg (fun g => g default) y.down.2
+    refine ⟨V, a, b, ⟨y.down.val default, ?_⟩, hab⟩
+    have h := congrArg (fun g => g default) y.down.property
     simp only [Scheme.Hom.comp_apply] at h
     exact h.trans (GeometricPoint.ofPoint_liesOver X.obj x)
   choose V a b hx hab using key
@@ -368,7 +368,7 @@ theorem isZero_of_isZero_uliftGeometricSitePoint_sheafFiber
     (h : ∀ x : X.obj, IsZero (((geometricSitePoint B X (.ofPoint X.obj x)).ulift.{max (u + 1) r}
       ).sheafFiber (A := ModuleCat.{max (u + 1) r} Λ) |>.obj F)) :
     IsZero F := by
-  have hP := isConservativeFamilyOfPoints_uliftGeometricSitePoint.{u, max (u + 1) r, r} B X
+  have hP := isConservativeFamilyOfPoints_uliftGeometricSitePoint.{u, r} B X
   let : PreservesFilteredColimits (forget (ModuleCat.{max (u + 1) r} Λ)) :=
     comp_preservesFilteredColimits
       (forget₂ (ModuleCat.{max (u + 1) r} Λ) AddCommGrpCat) (forget AddCommGrpCat)

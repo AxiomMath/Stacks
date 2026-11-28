@@ -151,13 +151,13 @@ theorem range_ofRestrict_comp_eq :
   ext y
   constructor
   · rintro ⟨x, rfl⟩
-    refine ⟨⟨e.hom.hom.base x.1, ?_⟩, rfl⟩
-    change e.inv.hom.base (e.hom.hom.base x.1) ∈ U
+    refine ⟨⟨e.hom.hom.base x.val, ?_⟩, rfl⟩
+    change e.inv.hom.base (e.hom.hom.base x.val) ∈ U
     rw [inv_base_hom_base]
-    exact x.2
+    exact x.property
   · rintro ⟨z, rfl⟩
-    refine ⟨⟨e.inv.hom.base z.1, z.2⟩, ?_⟩
-    change e.hom.hom.base (e.inv.hom.base z.1) = z.1
+    refine ⟨⟨e.inv.hom.base z.val, z.property⟩, ?_⟩
+    change e.hom.hom.base (e.inv.hom.base z.val) = z.val
     rw [hom_base_inv_base]
 
 /-- **`X|_U ≅ Y|_{e(U)}`** for an isomorphism `e : X ≅ Y` of ringed spaces and an open `U` of

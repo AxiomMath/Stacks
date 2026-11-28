@@ -195,7 +195,7 @@ theorem baseChange_comp
     (A₂ : Type y) [CommRing A₂] [Algebra A A₂] [Algebra A₁ A₂]
     [IsScalarTower A A₁ A₂]
     (ω : dualizingModule F) :
-    (baseChangeTowerEquiv F A₁ A₂).1
+    (baseChangeTowerEquiv F A₁ A₂).val
         (dualizingModule.baseChange
           (FiniteOpenFactorization.baseChange F A₁) A₂
           (dualizingModule.baseChange F A₁ ω)) =
@@ -237,7 +237,7 @@ theorem baseChange_comp
     Module.compHom _ (algebraMap B (A₂ ⊗[A] B))
   induction ω using TensorProduct.inductionOn with
   | tmul f b =>
-    change (baseChangeTowerEquiv F A₁ A₂).1
+    change (baseChangeTowerEquiv F A₁ A₂).val
         (dualizingModule.baseChange
           (FiniteOpenFactorization.baseChange F A₁) A₂
           (dualizingModule.baseChange F A₁
@@ -270,13 +270,13 @@ theorem baseChange_comp
             (cM'.symm z)) = (f.baseChange A₂) z
       rw [hcancel]
     calc
-      (baseChangeTowerEquiv F A₁ A₂).1
+      (baseChangeTowerEquiv F A₁ A₂).val
           (dualizingModule.tmul Fiter
             ((f.baseChange A₁).baseChange A₂) (1 ⊗ₜ[A₁] (1 ⊗ₜ[A] b))) =
         dualizingModule.tmul Fdirect
           (((f.baseChange A₁).baseChange A₂).comp cM'.symm.toLinearMap)
           (cB (1 ⊗ₜ[A₁] (1 ⊗ₜ[A] b))) :=
-        (baseChangeTowerEquiv F A₁ A₂).2
+        (baseChangeTowerEquiv F A₁ A₂).property
           ((f.baseChange A₁).baseChange A₂) (1 ⊗ₜ[A₁] (1 ⊗ₜ[A] b))
       _ = dualizingModule.tmul Fdirect (f.baseChange A₂) (1 ⊗ₜ[A] b) := by
         rw [hdual]
@@ -285,27 +285,27 @@ theorem baseChange_comp
     change dualizingModule F at x
     change dualizingModule F at y
     calc
-      (baseChangeTowerEquiv F A₁ A₂).1
+      (baseChangeTowerEquiv F A₁ A₂).val
           (dualizingModule.baseChange F₁ A₂
             (dualizingModule.baseChange F A₁ (x + y))) =
-        (baseChangeTowerEquiv F A₁ A₂).1
+        (baseChangeTowerEquiv F A₁ A₂).val
           (dualizingModule.baseChange F₁ A₂
             (dualizingModule.baseChange F A₁ x +
               dualizingModule.baseChange F A₁ y)) := by
           rw [(dualizingModule.baseChange F A₁).map_add x y]
-      _ = (baseChangeTowerEquiv F A₁ A₂).1
+      _ = (baseChangeTowerEquiv F A₁ A₂).val
           (dualizingModule.baseChange F₁ A₂
             (dualizingModule.baseChange F A₁ x) +
               dualizingModule.baseChange F₁ A₂
                 (dualizingModule.baseChange F A₁ y)) := by
           rw [(dualizingModule.baseChange F₁ A₂).map_add]
-      _ = (baseChangeTowerEquiv F A₁ A₂).1
+      _ = (baseChangeTowerEquiv F A₁ A₂).val
           (dualizingModule.baseChange F₁ A₂
             (dualizingModule.baseChange F A₁ x)) +
-            (baseChangeTowerEquiv F A₁ A₂).1
+            (baseChangeTowerEquiv F A₁ A₂).val
               (dualizingModule.baseChange F₁ A₂
                 (dualizingModule.baseChange F A₁ y)) :=
-          (baseChangeTowerEquiv F A₁ A₂).1.map_add _ _
+          (baseChangeTowerEquiv F A₁ A₂).val.map_add _ _
       _ = dualizingModule.baseChange F A₂ x +
             dualizingModule.baseChange F A₂ y := by rw [hx, hy]
       _ = dualizingModule.baseChange F A₂ (x + y) :=

@@ -96,13 +96,13 @@ cofiltered system `Vⱼ` with affine transition morphisms, and let `W ⊆ X` be 
 that, for every point `v : T ⟶ V` with `f ∘ v ∈ W`, every composite `T ⟶ Vⱼ` kills the
 nilpotent functions on affine opens of `Vⱼ`. Then `W` is contained in every thickening `G` of
 `X`. -/
-theorem le_of_isThickening_of_isLimit {X : AlgebraicSpaces B S hS} {G : Subfunctor X.1}
-    (hG : IsThickening B S hS X G) (W : Subfunctor X.1)
+theorem le_of_isThickening_of_isLimit {X : AlgebraicSpaces B S hS} {G : Subfunctor X.obj}
+    (hG : IsThickening B S hS X G) (W : Subfunctor X.obj)
     {J : Type u} [Category.{u} J] [IsCofiltered J] (Vs : J ⥤ BigFppfOver B S hS)
     [∀ {i j : J} (g : i ⟶ j),
       _root_.AlgebraicGeometry.IsAffineHom ((BigFppfOver.toScheme B S hS).map (Vs.map g))]
     (cV : Cone Vs) (hV : IsLimit ((BigFppfOver.toScheme B S hS).mapCone cV))
-    (f : yoneda.obj cV.pt ⟶ X.1)
+    (f : yoneda.obj cV.pt ⟶ X.obj)
     (hfS : (MorphismProperty.presheaf (MorphismProperty.inverseImage
       (@Surjective.{u} : MorphismProperty Scheme.{u}) (BigFppfOver.toScheme B S hS))) f)
     (hfE : (MorphismProperty.presheaf (MorphismProperty.inverseImage
@@ -170,7 +170,7 @@ theorem le_of_isThickening_of_isLimit {X : AlgebraicSpaces B S hS} {G : Subfunct
     have h : f.app (op T) (l' ≫ c) = G.ι.app (op T) (i.app (op T) l') :=
       (congrFun (congrArg (fun φ => φ.app (op T)) hij.w) l').symm
     rw [← hl', h]
-    exact (i.app (op T) l').2
+    exact (i.app (op T) l').property
   -- descend along the locally surjective chart
   have hfLocal : Presheaf.IsLocallySurjective J' f := by
     have hfFppf : (MorphismProperty.presheaf (MorphismProperty.inverseImage
@@ -181,7 +181,7 @@ theorem le_of_isThickening_of_isLimit {X : AlgebraicSpaces B S hS} {G : Subfunct
       exact ⟨inferInstance, inferInstance, hfS.2 k b c' hbc⟩
     exact isLocallySurjective_of_representable_flat_locallyOfFinitePresentation_surjective
       B S hS (F := ⟨yoneda.obj cV.pt, (isAlgebraicSpace_yoneda B S hS cV.pt).isSheaf⟩)
-      (G := ⟨X.1, X.2.isSheaf⟩) ⟨f⟩ hfFppf
+      (G := ⟨X.obj, X.property.isSheaf⟩) ⟨f⟩ hfFppf
   let p : (W.preimage f).toFunctor ⟶ W.toFunctor := W.fromPreimage f
   have hpLocal : Presheaf.IsLocallySurjective J' p := by
     refine ⟨fun {U} w => J'.superset_covering ?_ (hfLocal.imageSieve_mem (W.ι.app (op U) w))⟩
@@ -189,18 +189,18 @@ theorem le_of_isThickening_of_isLimit {X : AlgebraicSpaces B S hS} {G : Subfunct
     refine ⟨⟨v, ?_⟩, ?_⟩
     · change f.app _ v ∈ W.obj _
       rw [hv]
-      exact (W.toFunctor.map a.op w).2
+      exact (W.toFunctor.map a.op w).property
     · exact Subtype.ext hv
   have hg : Subfunctor.range (p ≫ W.ι) ≤ G := by
     rintro ⟨T⟩ _ ⟨⟨v, hv⟩, rfl⟩
     exact hmem T v hv
   obtain ⟨g', hg'⟩ := factorThroughSubfunctor_of_locallySurjective G W.ι p hpLocal
-    ((isSheaf_iff_isSheaf_of_type J' X.1).1 X.2.isSheaf)
+    ((isSheaf_iff_isSheaf_of_type J' X.obj).1 X.property.isSheaf)
     ((isSheaf_iff_isSheaf_of_type J' G.toFunctor).1 hG.1.1.isSheaf)
     (Subfunctor.lift (p ≫ W.ι) hg) (Subfunctor.lift_ι _ _)
   intro T w hw
-  have h3 : (g'.app T ⟨w, hw⟩).1 = w := congrFun (congrArg (fun φ => φ.app T) hg') ⟨w, hw⟩
-  exact h3 ▸ (g'.app T ⟨w, hw⟩).2
+  have h3 : (g'.app T ⟨w, hw⟩).val = w := congrFun (congrArg (fun φ => φ.app T) hg') ⟨w, hw⟩
+  exact h3 ▸ (g'.app T ⟨w, hw⟩).property
 
 end AlgebraicGeometry.Space
 

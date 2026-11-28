@@ -55,6 +55,8 @@ This file
 * [Stacks Project, Tag 0F1J](https://stacks.math.columbia.edu/tag/0F1J)
 -/
 
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.etaleToSheaf_zmod_full
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

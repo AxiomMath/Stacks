@@ -788,14 +788,14 @@ private theorem closedImmersion_of_closed_of_openCover
     ⟨(q '' (a i)ᶜ)ᶜ, (hq _ (ha i).isClosed_compl).isOpen_compl⟩
   let D (i : I) := (openSubspacesOrderIso B S hS G hG).symm (O i)
   have hD (i : I) : Set.range
-      (pointsMap B S hS (D i).1.toFunctor (D i).1.ι) = (O i).1 := by
+      (pointsMap B S hS (D i).val.toFunctor (D i).val.ι) = (O i).carrier := by
     rw [← AlgebraicGeometry.Space.openSubspacesOrderIso_apply]
-    exact congrArg (fun T => T.1)
+    exact congrArg (fun T => T.carrier)
       ((openSubspacesOrderIso B S hS G hG).apply_symm_apply (O i))
   have hcover : AlgebraicGeometry.Space.IsEtaleCovering B S hS
-      (fun i => (D i).1.toFunctor) (fun i => (D i).1.ι) := by
-    refine ⟨hG, fun i => (D i).2.1, fun i =>
-      isEtale_of_isOpenImmersion B S hS (D i).2.2, ?_⟩
+      (fun i => (D i).val.toFunctor) (fun i => (D i).val.ι) := by
+    refine ⟨hG, fun i => (D i).property.1, fun i =>
+      isEtale_of_isOpenImmersion B S hS (D i).property.2, ?_⟩
     apply Set.eq_univ_iff_forall.mpr
     intro y
     by_cases hy : y ∈ Set.range q
@@ -812,17 +812,17 @@ private theorem closedImmersion_of_closed_of_openCover
       exact fun ⟨x, _, hx⟩ => hy ⟨x, hx⟩
   apply closedImmersion_of_etaleCovering B S hS hF hG m _ _ hcover
   intro i
-  let t := (D i).1.ι
+  let t := (D i).val.ι
   let P := pullback m t
-  have hP := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS m t hF (D i).2.1 hG
+  have hP := AlgebraicGeometry.isAlgebraicSpace_pullback B S hS m t hF (D i).property.1 hG
   let p : P ⟶ F := pullback.fst m t
-  let s : P ⟶ (D i).1.toFunctor := pullback.snd m t
+  let s : P ⟶ (D i).val.toFunctor := pullback.snd m t
   have hpm : p ≫ m = s ≫ t := pullback.condition
   have hsubset : Set.range (pointsMap B S hS P p) ⊆ a i := by
     rintro _ ⟨x, rfl⟩
-    have hx : q (pointsMap B S hS P p x) ∈ (O i).1 := by
+    have hx : q (pointsMap B S hS P p x) ∈ (O i).carrier := by
       rw [show q (pointsMap B S hS P p x) =
-        pointsMap B S hS (D i).1.toFunctor t
+        pointsMap B S hS (D i).val.toFunctor t
           (pointsMap B S hS P s x) from by
             dsimp [q]; rw [pointsMap_comp_eq, hpm, ← pointsMap_comp_eq]]
       rw [← hD]
@@ -850,11 +850,11 @@ private theorem closedImmersion_of_closed_of_openCover
   have hs : IsImmersion B S hS s :=
     MorphismProperty.of_isPullback sq (hi i)
   apply (AlgebraicGeometry.Space.isClosedImmersion_iff_isClosed_range_pointsMap
-    B S hS (D i).2.1 s hs).2
-  let : TopologicalSpace (AlgebraicGeometry.Space.points B S hS (D i).1.toFunctor) :=
+    B S hS (D i).property.1 s hs).2
+  let : TopologicalSpace (AlgebraicGeometry.Space.points B S hS (D i).val.toFunctor) :=
     pointTopology B S hS _
   have hrange : Set.range (pointsMap B S hS P s) =
-      pointsMap B S hS (D i).1.toFunctor t ⁻¹' Set.range q := by
+      pointsMap B S hS (D i).val.toFunctor t ⁻¹' Set.range q := by
     ext y
     constructor
     · rintro ⟨x, rfl⟩
@@ -866,7 +866,7 @@ private theorem closedImmersion_of_closed_of_openCover
       exact ⟨z, hz⟩
   rw [hrange]
   exact hq.isClosed_range.preimage
-    ((pointTopologyFamily B S hS).continuous (D i).2.1 hG t)
+    ((pointTopologyFamily B S hS).continuous (D i).property.1 hG t)
 
 attribute [local simp] pullback.lift_fst pullback.lift_snd
   pullback.lift_fst_assoc pullback.lift_snd_assoc

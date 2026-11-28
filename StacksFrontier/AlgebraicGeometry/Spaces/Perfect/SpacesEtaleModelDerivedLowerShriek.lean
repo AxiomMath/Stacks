@@ -39,6 +39,13 @@ along the stages of a limit in the proof of Stacks 09RI.
   base change for derived extension by zero along a cartesian square.
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
+attribute [local instance]
+  AlgebraicGeometry.Space.preservesFiniteColimits_spacesEtaleModelLowerShriek
+attribute [local instance] AlgebraicGeometry.Space.preservesFiniteLimits_spacesEtaleModelLowerShriek
+attribute [local instance] AlgebraicGeometry.Space.spacesEtaleModelLowerShriek_additive
+
 @[expose] public noncomputable section
 
 universe u

@@ -86,8 +86,6 @@ attribute [local instance] pointTopology
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 private instance hasPullbacks_presheaf_affineElementaryEtale :
@@ -102,28 +100,29 @@ private instance (priority := high) hasPullback_presheaf_affineElementaryEtale
 
 /-- The field-valued point of a represented presheaf given by the residue field at a point of
 the representing scheme. Its class is `AlgebraicGeometry.Space.presheafPoint`, by definition. -/
-private def residueFieldPoint (U : BigFppfOver B S hS) (u : U.left.1)
-    (hu : B.Contains (Spec (.of (U.left.1.residueField u)))) :
+private def residueFieldPoint (U : BigFppfOver B S hS) (u : U.left.obj)
+    (hu : B.Contains (Spec (.of (U.left.obj.residueField u)))) :
     FieldValuedPoint B S hS (yoneda.obj U) :=
-  ⟨U.left.1.residueField u, hu, U.left.1.fromSpecResidueField u ≫ U.hom.1,
+  ⟨U.left.obj.residueField u, hu, U.left.obj.fromSpecResidueField u ≫ U.hom.hom,
     residueFieldMap B S hS U u hu⟩
 
-private theorem class_residueFieldPoint (U : BigFppfOver B S hS) (u : U.left.1)
-    (hu : B.Contains (Spec (.of (U.left.1.residueField u)))) :
+private theorem class_residueFieldPoint (U : BigFppfOver B S hS) (u : U.left.obj)
+    (hu : B.Contains (Spec (.of (U.left.obj.residueField u)))) :
     (residueFieldPoint B S hS U u hu).class B S hS (yoneda.obj U) =
       presheafPoint B S hS U u hu := rfl
 
-private theorem pointsToScheme_residueFieldPoint (U : BigFppfOver B S hS) (u : U.left.1)
-    (hu : B.Contains (Spec (.of (U.left.1.residueField u)))) :
+private theorem pointsToScheme_residueFieldPoint (U : BigFppfOver B S hS) (u : U.left.obj)
+    (hu : B.Contains (Spec (.of (U.left.obj.residueField u)))) :
     pointsToScheme B S hS U
         ((residueFieldPoint B S hS U u hu).class B S hS (yoneda.obj U)) = u := by
-  change U.left.1.fromSpecResidueField u (IsLocalRing.closedPoint _) = u
+  change U.left.obj.fromSpecResidueField u (IsLocalRing.closedPoint _) = u
   exact Scheme.fromSpecResidueField_apply u _
 
 /-- The morphism of a residue-field point pushed along `α` is the residue-field map followed
 by `α`. -/
 private theorem fieldMorphism_map_residueFieldPoint {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-    (U : BigFppfOver B S hS) (u : U.left.1) (hu : B.Contains (Spec (.of (U.left.1.residueField u))))
+    (U : BigFppfOver B S hS) (u : U.left.obj) (hu : B.Contains
+        (Spec (.of (U.left.obj.residueField u))))
     (α : yoneda.obj U ⟶ X) :
     fieldMorphism B S hS X (FieldValuedPoint.map B S hS (yoneda.obj U) α
       (residueFieldPoint B S hS U u hu)) = yoneda.map (residueFieldMap B S hS U u hu) ≫ α := by
@@ -299,10 +298,10 @@ private theorem exists_bijective_residueFieldHom_of_elementaryEtaleNeighborhood
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hDecent : IsDecentSpace B S hS X) (x : points B S hS X)
     (E : ElementaryEtaleNeighborhood B S hS X hX x) :
-    ∃ φ : residueField B S hS X hDecent x →+* E.scheme.left.1.residueField E.point,
+    ∃ φ : residueField B S hS X hDecent x →+* E.scheme.left.obj.residueField E.point,
       Function.Bijective φ ∧
         ∃ g : residueFieldObject B S hS E.scheme E.point E.residueField_contained ⟶
-            (residueFieldRepresentative B S hS X hDecent x).1.siteObject B S hS X,
+            (residueFieldRepresentative B S hS X hDecent x).val.siteObject B S hS X,
           B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ) ∧
             yoneda.map g ≫ residueFieldMorphism B S hS X hDecent x =
               yoneda.map (residueFieldMap B S hS E.scheme E.point
@@ -422,14 +421,14 @@ theorem exists_affine_elementaryEtaleNeighborhood
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hDecent : IsDecentSpace B S hS X) (x : points B S hS X) :
     ∃ E : ElementaryEtaleNeighborhood B S hS X hX x,
-      IsAffine E.scheme.left.1 ∧
+      IsAffine E.scheme.left.obj ∧
       (∀ y : points B S hS (yoneda.obj E.scheme),
         pointsMap B S hS (yoneda.obj E.scheme) E.toSpace y = x →
           y = presheafPoint B S hS E.scheme E.point E.residueField_contained) ∧
-      ∃ φ : residueField B S hS X hDecent x →+* E.scheme.left.1.residueField E.point,
+      ∃ φ : residueField B S hS X hDecent x →+* E.scheme.left.obj.residueField E.point,
         Function.Bijective φ ∧
           ∃ g : residueFieldObject B S hS E.scheme E.point E.residueField_contained ⟶
-              (residueFieldRepresentative B S hS X hDecent x).1.siteObject B S hS X,
+              (residueFieldRepresentative B S hS X hDecent x).val.siteObject B S hS X,
             B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ) ∧
               yoneda.map g ≫ residueFieldMorphism B S hS X hDecent x =
                 yoneda.map (residueFieldMap B S hS E.scheme E.point
@@ -487,9 +486,9 @@ theorem exists_affine_elementaryEtaleNeighborhood
     mono_of_mono (fieldMorphism B S hS (yoneda.obj V) qV) (f ≫ U.ι ≫ G.ι)
   -- An affine open of the chart around the image point.
   obtain ⟨W, j, hAff, hjOpen, w₀, hw₀⟩ :
-      ∃ (W : BigFppfOver B S hS) (j : W ⟶ V), IsAffine W.left.1 ∧
+      ∃ (W : BigFppfOver B S hS) (j : W ⟶ V), IsAffine W.left.obj ∧
         IsOpenImmersion B S hS (yoneda.map j) ∧
-        ∃ w₀ : W.left.1, (BigFppfOver.toScheme B S hS).map j w₀ =
+        ∃ w₀ : W.left.obj, (BigFppfOver.toScheme B S hS).map j w₀ =
           pointsToScheme B S hS V (qV.class B S hS (yoneda.obj V)) := by
     set vPt := pointsToScheme B S hS V (qV.class B S hS (yoneda.obj V)) with hvPtDef
     set cover := ((BigFppfOver.toScheme B S hS).obj V).affineOpenCover with hcoverDef
@@ -514,8 +513,8 @@ theorem exists_affine_elementaryEtaleNeighborhood
     · rw [hja]
       exact hc₀
   have hjMono : Mono (yoneda.map j) := mono_of_presheaf_isOpenImmersion hjOpen
-  have huContained : B.Contains (Spec (.of (W.left.1.residueField w₀))) :=
-    Scheme.size_lt_of_mono_quasiCompact (W.left.1.fromSpecResidueField w₀) W.left.property
+  have huContained : B.Contains (Spec (.of (W.left.obj.residueField w₀))) :=
+    Scheme.size_lt_of_mono_quasiCompact (W.left.obj.fromSpecResidueField w₀) W.left.property
   have hEtaleX : IsEtale B S hS (yoneda.map j ≫ f ≫ U.ι ≫ G.ι) :=
     isEtale_comp B S hS
       (isEtale_of_presheaf_etale B S hS (presheaf_etale_of_isOpenImmersion B S hS hjOpen))
@@ -613,14 +612,14 @@ theorem exists_affine_elementaryEtaleNeighborhood'
     {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hX : IsAlgebraicSpace B S hS X)
     (hDecent : IsDecentSpace B S hS X) (x : points B S hS X) :
     ∃ E : ElementaryEtaleNeighborhood B S hS X hX x,
-      IsAffine E.scheme.left.1 ∧
+      IsAffine E.scheme.left.obj ∧
       (∀ y : points B S hS (yoneda.obj E.scheme),
         pointsMap B S hS (yoneda.obj E.scheme) E.toSpace y = x →
           y = presheafPoint B S hS E.scheme E.point E.residueField_contained) ∧
-      ∃ φ : residueField B S hS X hDecent x →+* E.scheme.left.1.residueField E.point,
+      ∃ φ : residueField B S hS X hDecent x →+* E.scheme.left.obj.residueField E.point,
         Function.Bijective φ ∧
           ∃ g : residueFieldObject B S hS E.scheme E.point E.residueField_contained ⟶
-              (residueFieldRepresentative B S hS X hDecent x).1.siteObject B S hS X,
+              (residueFieldRepresentative B S hS X hDecent x).val.siteObject B S hS X,
             B.inclusion.map g.left = Spec.map (CommRingCat.ofHom φ) ∧
               yoneda.map g ≫ residueFieldMorphism B S hS X hDecent x =
                 yoneda.map (residueFieldMap B S hS E.scheme E.point

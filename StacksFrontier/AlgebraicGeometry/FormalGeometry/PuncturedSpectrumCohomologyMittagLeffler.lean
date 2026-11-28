@@ -340,7 +340,7 @@ theorem isArtinian_homology_puncturedSpectrumDerivedSections [IsNoetherianRing A
   set V := Stacks.Divisors.puncturedSpectrum A with hVdef
   have hV : V = zeroLocusCompl (A := CommRingCat.of A) (IsLocalRing.maximalIdeal A) :=
     TopologicalSpace.Opens.ext (congrArg compl zeroLocus_maximalIdeal.symm)
-  have hcpt : IsCompact V.1 := by
+  have hcpt : IsCompact V.carrier := by
     rw [hV]
     exact isCompact_zeroLocusCompl _
   -- [Stacks, Tag 0BK0] part (1): the coherent module is `M̃|_U` for a finite `M`.

@@ -150,8 +150,6 @@ attribute [local instance] pointTopology
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` for presheaves on the big fppf site needs a deep instance search
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_RegularAlterationImpliedProperties :
@@ -268,8 +266,8 @@ private theorem module_finite_integralClosure_of_finite_isIntegrallyClosed
   have he : Function.Injective e := RingHom.injective e
   let Bcl := integralClosure A K
   let eA : K →ₐ[A] L := { toRingHom := e, commutes' := fun a => by simp [e] }
-  have hmemb (b : Bcl) : ∃ c : C, algebraMap C L c = e b.1 := by
-    have hb : _root_.IsIntegral A (e b.1) := _root_.IsIntegral.map eA b.2
+  have hmemb (b : Bcl) : ∃ c : C, algebraMap C L c = e b.val := by
+    have hb : _root_.IsIntegral A (e b.val) := _root_.IsIntegral.map eA b.property
     exact (isIntegrallyClosed_iff L).mp (inferInstance : IsIntegrallyClosed C)
       (_root_.IsIntegral.tower_top hb)
   choose g hg using hmemb

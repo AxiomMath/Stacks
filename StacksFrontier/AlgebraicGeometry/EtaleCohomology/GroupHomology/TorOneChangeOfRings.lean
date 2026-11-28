@@ -361,7 +361,7 @@ theorem leftDerivedδ_trivialTorOneMk (x : augmentationIdealModule (ULift.{w} Λ
 def augmentationIdealMap :
     augmentationIdealModule (ULift.{w} Λ) G →+ augmentationIdealModule (ULift.{w} Λ) Q where
   toFun x := ⟨map (π : G →* Q) π.continuous x,
-    (augmentation_map _ _ (x : CompletedGroupAlgebra (ULift.{w} Λ) G)).trans x.2⟩
+    (augmentation_map _ _ (x : CompletedGroupAlgebra (ULift.{w} Λ) G)).trans x.property⟩
   map_zero' := Subtype.ext (map_zero _)
   map_add' x y := Subtype.ext (map_add _ (x : CompletedGroupAlgebra (ULift.{w} Λ) G) y)
 

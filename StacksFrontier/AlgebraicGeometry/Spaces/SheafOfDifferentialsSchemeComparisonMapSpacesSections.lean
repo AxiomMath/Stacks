@@ -216,7 +216,7 @@ inferred form is what the Zariski-side module records as dying at `whnf`.
 Elaboration cost: 3,162 heartbeats. -/
 theorem app_homEquiv_representedAssociatedModuleAdjunction (C : BigFppfOver B S hS)
     (M : ((BigFppfOver.toScheme B S hS).obj C).Modules)
-    {N : Modules.{u, u} B S hS (schemeSpace C).1 (schemeSpace C).2}
+    {N : Modules.{u, u} B S hS (schemeSpace C).obj (schemeSpace C).property}
     (h : (representedAssociatedModule B S hS C (schemeSpace C).property).obj M ⟶ N)
     (P : ((BigFppfOver.toScheme B S hS).obj C).Opens) (y : Γ(M, P)) :
     ((representedAssociatedModuleAdjunction B S hS C).homEquiv M N h).app P y =
@@ -245,7 +245,7 @@ the spelling the previous link leaves its right-hand side in; the bridge between
 
 Elaboration cost: 89,241 heartbeats. -/
 theorem representedRestrictModule_map_app_apply (C : BigFppfOver B S hS)
-    {N N' : Modules.{u, u} B S hS (schemeSpace C).1 (schemeSpace C).2} (h : N ⟶ N')
+    {N N' : Modules.{u, u} B S hS (schemeSpace C).obj (schemeSpace C).property} (h : N ⟶ N')
     (P : ((BigFppfOver.toScheme B S hS).obj C).Opens)
     (z : Γ(((representedModuleSiteEquivalence B S hS C).inverse ⋙
       _root_.AlgebraicGeometry.SmallEtale.restrictModule (associatedBigEtaleSite B)

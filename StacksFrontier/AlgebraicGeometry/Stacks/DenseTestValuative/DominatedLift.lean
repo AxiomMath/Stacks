@@ -63,7 +63,7 @@ theorem mem_of_map_mem_range_of_isLocalHom {K : Type*} [Field K] (A : Subring K)
   obtain ⟨r, hr⟩ := ht
   rcases ValuationRing.isInteger_or_isInteger A t with ⟨a, ha⟩ | ⟨a, ha⟩
   · rw [← ha]
-    exact a.2
+    exact a.property
   · by_cases ht0 : t = 0
     · rw [ht0]
       exact A.zero_mem
@@ -85,7 +85,7 @@ theorem mem_of_map_mem_range_of_isLocalHom {K : Type*} [Field K] (A : Subring K)
       exact hvv
     have htv : t = ((v⁻¹ : Aˣ) : A) := (inv_mul_eq_one₀ ht0).mp h2
     rw [htv]
-    exact ((v⁻¹ : Aˣ) : A).2
+    exact ((v⁻¹ : Aˣ) : A).property
 
 /-- **A dotted arrow over a dominating valuation ring descends** to the canonical square at a
 residue field. Let `b : Z ⟶ V`, let `A ⊂ κ(η)` be a valuation ring with fraction field `κ(η)`,

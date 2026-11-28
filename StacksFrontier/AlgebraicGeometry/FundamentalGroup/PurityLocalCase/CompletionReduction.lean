@@ -316,7 +316,8 @@ private lemma preimage_puncturedSpectrum_specMap_algebraMap (A : Type u) [CommRi
     rw [AdicCompletion.maximalIdeal_eq_map, Ideal.map_le_iff_le_comap]
     exact h'.ge
   exact PrimeSpectrum.ext
-    (((maximalIdeal.isMaximal (AdicCompletion (maximalIdeal A) A)).eq_of_le x.2.ne_top hle).symm)
+    (((maximalIdeal.isMaximal (AdicCompletion (maximalIdeal A) A)).eq_of_le x.isPrime.ne_top
+        hle).symm)
 
 /-- An open whose formation as a preimage is known sits in a cartesian square: the restriction of
 `g` to the preimage of `V` exhibits that preimage as the base change of `V`. -/

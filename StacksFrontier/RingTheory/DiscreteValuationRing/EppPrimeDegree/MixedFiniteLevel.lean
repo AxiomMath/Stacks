@@ -583,12 +583,12 @@ private theorem mixedFiniteNumeratorUpToSolvable
       let algST : Algebra S T := (mapIntegralClosureOfTower B C E FF).toRingHom.toAlgebra
       let : Algebra S T := algST
       let hSTFFTower : IsScalarTower S T FF := IsScalarTower.of_algebraMap_eq fun x => by
-        change algebraMap E FF x.1 = algebraMap E FF x.1
+        change algebraMap E FF x.val = algebraMap E FF x.val
         rfl
       let towerSTFFExact : @IsScalarTower S T FF algST.toSMul
           (inferInstance : Algebra T FF).toSMul algSFF.toSMul := hSTFFTower
       have hSTFF (x : S) : algebraMap S FF x = algebraMap T FF (algebraMap S T x) := by
-        change algebraMap E FF x.1 = algebraMap E FF x.1
+        change algebraMap E FF x.val = algebraMap E FF x.val
         rfl
       have hRTFF (r : R) : algebraMap R FF r = algebraMap T FF (algebraMap R T r) :=
         IsScalarTower.algebraMap_apply R T FF r

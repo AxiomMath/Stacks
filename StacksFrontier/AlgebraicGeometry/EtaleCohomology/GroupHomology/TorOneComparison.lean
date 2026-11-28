@@ -392,7 +392,7 @@ abbrev torOneTrivialMk : augmentationIdealModule (ULift.{w} Λ) G →+ torOneTri
 omit [Finite Λ] [CompactSpace G] in
 /-- `G ⧸ U` acts trivially on the descent of `Λ`. -/
 theorem descendU_trivial_ρ (U : TrivialSubgroup Λ (trivialFiniteTypeModule Λ G))
-    (q : G ⧸ (U.1 : Subgroup G)) : (descendU U).obj.obj.obj.ρ q = 1 := by
+    (q : G ⧸ (U.val : Subgroup G)) : (descendU U).obj.obj.obj.ρ q = 1 := by
   induction q using QuotientGroup.induction_on with
   | H g => exact trivialFiniteTypeModule_ρ Λ G g
 
@@ -410,7 +410,7 @@ def trivialSubgroupOf (U : OpenNormalSubgroup G) :
 
 /-- `Tor₁^{Λ[[G/U]]}(Λ, Λ) = I_U / I_U²` at a finite level: the class of `c ∈ I_U`. -/
 abbrev torOneLevelMk (U : TrivialSubgroup Λ (trivialFiniteTypeModule Λ G)) :
-    augmentationIdealModule (ULift.{w} Λ) (G ⧸ (U.1 : Subgroup G)) →+
+    augmentationIdealModule (ULift.{w} Λ) (G ⧸ (U.val : Subgroup G)) →+
       (torDiagram Λ (trivialFiniteTypeModule Λ G) 1).obj U :=
   trivialTorOneMk (ContinuousMonoidHom.id _) (descendU U) (trivialGenerator Λ G)
     (bijective_smul_descendU U) (descendU_trivial_ρ U)
@@ -419,25 +419,25 @@ abbrev torOneLevelMk (U : TrivialSubgroup Λ (trivialFiniteTypeModule Λ G)) :
 `Λ[[G]] → Λ[G/U]` (`completedTorChangeOfRings`). -/
 def torOneLeg (U : TrivialSubgroup Λ (trivialFiniteTypeModule Λ G)) :
     torOneTrivial Λ G ⟶ (torDiagram Λ (trivialFiniteTypeModule Λ G) 1).obj U :=
-  ((completedTorChangeOfRings (Λ := Λ) (quotientMk U.1)).app 1).app (descendU U)
+  ((completedTorChangeOfRings (Λ := Λ) (quotientMk U.val)).app 1).app (descendU U)
 
 /-- **The change of rings `Tor₁^{Λ[[G]]}(Λ, Λ) → Tor₁^{Λ[G/U]}(Λ, Λ)` is `I/I² → I_U/I_U²`**:
 it sends the class of `x ∈ I` to the class of its image in `Λ[[G/U]] = Λ[G/U]`. -/
 theorem torOneLeg_torOneTrivialMk (U : TrivialSubgroup Λ (trivialFiniteTypeModule Λ G))
     (x : augmentationIdealModule (ULift.{w} Λ) G) :
     (torOneLeg U).hom (torOneTrivialMk x) =
-      torOneLevelMk U (augmentationIdealMap (quotientMk U.1) x) := by
-  have hp : trivialProjection (quotientMk U.1) (descendU U) (trivialGenerator Λ G)
+      torOneLevelMk U (augmentationIdealMap (quotientMk U.val) x) := by
+  have hp : trivialProjection (quotientMk U.val) (descendU U) (trivialGenerator Λ G)
       (bijective_smul_descendU U) = trivialAugmentationHom Λ G :=
     ModuleCat.hom_ext (LinearMap.ext fun a =>
-      (trivialProjection_apply (quotientMk U.1) (descendU U) (trivialGenerator Λ G)
+      (trivialProjection_apply (quotientMk U.val) (descendU U) (trivialGenerator Λ G)
         (bijective_smul_descendU U) (descendU_trivial_ρ U) a).trans
         (trivialAugmentationHom_apply a).symm)
-  have hmk : torOneTrivialMk (Λ := Λ) (G := G) = trivialTorOneMk (quotientMk U.1) (descendU U)
+  have hmk : torOneTrivialMk (Λ := Λ) (G := G) = trivialTorOneMk (quotientMk U.val) (descendU U)
       (trivialGenerator Λ G) (bijective_smul_descendU U) (descendU_trivial_ρ U) :=
     (torOneMk_congr _ _ _ hp.symm _ _)
   rw [hmk]
-  exact app_one_trivialTorOneMk (quotientMk U.1) (descendU U) (trivialGenerator Λ G)
+  exact app_one_trivialTorOneMk (quotientMk U.val) (descendU U) (trivialGenerator Λ G)
     (bijective_smul_descendU U) (descendU_trivial_ρ U) _
     (isCoinvariantsProjection_completedTorChangeOfRings _) x
 
@@ -451,33 +451,35 @@ theorem augmentationIdealMap_quotientMap_augmentationIdealMap {U V : OpenNormalS
 
 /-- **The transition maps of the completed `Tor` diagram are `I_V/I_V² → I_U/I_U²`.** -/
 theorem torDiagram_map_torOneLevelMk {V U : TrivialSubgroup Λ (trivialFiniteTypeModule Λ G)}
-    (f : V ⟶ U) (c : augmentationIdealModule (ULift.{w} Λ) (G ⧸ (V.1 : Subgroup G))) :
+    (f : V ⟶ U) (c : augmentationIdealModule (ULift.{w} Λ) (G ⧸ (V.val : Subgroup G))) :
     ((torDiagram Λ (trivialFiniteTypeModule Λ G) 1).map f).hom (torOneLevelMk V c) =
-      torOneLevelMk U (augmentationIdealMap (quotientMap (show V.1 ≤ U.1 from leOfHom f)) c) := by
+      torOneLevelMk U (augmentationIdealMap
+          (quotientMap (show V.val ≤ U.val from leOfHom f)) c) := by
   have hu : trivialProjection (ContinuousMonoidHom.id _) (descendU V) (trivialGenerator Λ G)
         (bijective_smul_descendU V) ≫
         (resCompleted (ContinuousMonoidHom.id _)).map
           (descendTransition Λ (trivialFiniteTypeModule Λ G) (leOfHom f)) =
-      trivialProjection (quotientMap (show V.1 ≤ U.1 from leOfHom f)) (descendU U)
+      trivialProjection (quotientMap (show V.val ≤ U.val from leOfHom f)) (descendU U)
         (trivialGenerator Λ G) (bijective_smul_descendU U) :=
     ModuleCat.hom_ext (LinearMap.ext fun a =>
       (congrArg ((resCompleted (ContinuousMonoidHom.id _)).map
           (descendTransition Λ (trivialFiniteTypeModule Λ G) (leOfHom f))).hom
         (trivialProjection_apply _ (descendU V) _ (bijective_smul_descendU V)
           (descendU_trivial_ρ V) a)).trans
-      (trivialProjection_apply (quotientMap (show V.1 ≤ U.1 from leOfHom f)) (descendU U) _
+      (trivialProjection_apply (quotientMap (show V.val ≤ U.val from leOfHom f)) (descendU U) _
         (bijective_smul_descendU U) (descendU_trivial_ρ U) a).symm)
   have h1 := leftDerived_map_torOneMk _
     (trivialProjection_surjective (ContinuousMonoidHom.id _) (descendU V) (trivialGenerator Λ G)
       (bijective_smul_descendU V) (descendU_trivial_ρ V))
     (ker_trivialProjection (ContinuousMonoidHom.id _) (descendU V) (trivialGenerator Λ G)
       (bijective_smul_descendU V) (descendU_trivial_ρ V))
-    (trivialProjection_surjective (quotientMap (show V.1 ≤ U.1 from leOfHom f)) (descendU U)
+    (trivialProjection_surjective (quotientMap (show V.val ≤ U.val from leOfHom f)) (descendU U)
       (trivialGenerator Λ G) (bijective_smul_descendU U) (descendU_trivial_ρ U))
-    (ker_trivialProjection (quotientMap (show V.1 ≤ U.1 from leOfHom f)) (descendU U)
+    (ker_trivialProjection (quotientMap (show V.val ≤ U.val from leOfHom f)) (descendU U)
       (trivialGenerator Λ G) (bijective_smul_descendU U) (descendU_trivial_ρ U)) _ hu c
   rw [torDiagram_map]
-  exact (congrArg (((torChangeOfRings Λ (quotientMap (show V.1 ≤ U.1 from leOfHom f))).app 1).app
+  exact (congrArg
+      (((torChangeOfRings Λ (quotientMap (show V.val ≤ U.val from leOfHom f))).app 1).app
     (descendU U)).hom h1).trans
     (torChangeOfRings_app_one_trivialTorOneMk Λ _ (descendU U) (trivialGenerator Λ G)
       (bijective_smul_descendU U) (descendU_trivial_ρ U) c)
@@ -497,7 +499,7 @@ def torOneCone : Cone (torDiagram Λ (trivialFiniteTypeModule Λ G) 1) where
           ker_trivialAugmentationHom t
         exact (torOneLeg_torOneTrivialMk U x).trans
           ((congrArg (torOneLevelMk U) (augmentationIdealMap_quotientMap_augmentationIdealMap
-            (show V.1 ≤ U.1 from leOfHom f) x)).symm.trans
+            (show V.val ≤ U.val from leOfHom f) x)).symm.trans
             ((torDiagram_map_torOneLevelMk f _).symm.trans
               (congrArg ((torDiagram Λ _ 1).map f).hom (torOneLeg_torOneTrivialMk V x).symm))) }
 
@@ -520,10 +522,10 @@ theorem torOneLeg_torOneTrivialMk_eq_zero_iff
     (U : TrivialSubgroup Λ (trivialFiniteTypeModule Λ G))
     (x : augmentationIdealModule (ULift.{w} Λ) G) :
     (torOneLeg U).hom (torOneTrivialMk x) = 0 ↔
-      eval U.1 (x : CompletedGroupAlgebra (ULift.{w} Λ) G) ∈
-        finiteAugmentationIdealSq (ULift.{w} Λ) (G ⧸ (U.1 : Subgroup G)) := by
+      eval U.val (x : CompletedGroupAlgebra (ULift.{w} Λ) G) ∈
+        finiteAugmentationIdealSq (ULift.{w} Λ) (G ⧸ (U.val : Subgroup G)) := by
   rw [torOneLeg_torOneTrivialMk]
-  exact (torOneMk_eq_zero_iff _ _ _ _).trans (map_quotientMk_mem_augmentationIdealSq_iff U.1 _)
+  exact (torOneMk_eq_zero_iff _ _ _ _).trans (map_quotientMk_mem_augmentationIdealSq_iff U.val _)
 
 /-- **`Tor₁^{Λ[[G]]}(Λ, Λ) → lim_U Tor₁^{Λ[G/U]}(Λ, Λ)` is injective** for `G` topologically
 finitely generated: `I²` is closed in `Λ[[G]]`. -/
@@ -553,13 +555,13 @@ theorem torOneLimitMap_surjective : Function.Surjective (torOneLimitMap Λ G).ho
       (trivialGenerator Λ G) (bijective_smul_descendU U) (descendU_trivial_ρ U))
       (ker_trivialProjection _ (descendU U) (trivialGenerator Λ G) (bijective_smul_descendU U)
         (descendU_trivial_ρ U)) ((limit.π (torDiagram Λ (trivialFiniteTypeModule Λ G) 1) U).hom z)
-    obtain ⟨y, hy⟩ := exists_map_quotientMk_eq U.1
-      (c : CompletedGroupAlgebra (ULift.{w} Λ) (G ⧸ (U.1 : Subgroup G)))
+    obtain ⟨y, hy⟩ := exists_map_quotientMk_eq U.val
+      (c : CompletedGroupAlgebra (ULift.{w} Λ) (G ⧸ (U.val : Subgroup G)))
     have hy0 : y ∈ RingHom.ker
         (augmentation : CompletedGroupAlgebra (ULift.{w} Λ) G →+* ULift.{w} Λ) :=
-      (augmentation_map _ _ y).symm.trans ((congrArg augmentation hy).trans c.2)
+      (augmentation_map _ _ y).symm.trans ((congrArg augmentation hy).trans c.property)
     refine ⟨⟨y, hy0⟩, ?_⟩
-    have e : augmentationIdealMap (quotientMk U.1) ⟨y, hy0⟩ = c := Subtype.ext hy
+    have e : augmentationIdealMap (quotientMk U.val) ⟨y, hy0⟩ = c := Subtype.ext hy
     exact (torOneLeg_torOneTrivialMk U _).trans ((congrArg (torOneLevelMk U) e).trans hc)
   choose y hy using hrep
   have hcompat : ∀ ⦃U V : OpenNormalSubgroup G⦄ (h : U ≤ V),
@@ -586,12 +588,12 @@ theorem torOneLimitMap_surjective : Function.Surjective (torOneLimitMap Λ G).ho
     exact e5
   obtain ⟨x, hx0, hx⟩ := exists_mem_ker_augmentation_eval_sub_mem
     (fun U => eval U (y (trivialSubgroupOf U) : CompletedGroupAlgebra (ULift.{w} Λ) G))
-    (fun U => (augmentation_eq U _).symm.trans (y (trivialSubgroupOf U)).2) hcompat
+    (fun U => (augmentation_eq U _).symm.trans (y (trivialSubgroupOf U)).property) hcompat
   refine ⟨torOneTrivialMk ⟨x, hx0⟩, Concrete.limit_ext _ _ _ fun U => ?_⟩
   refine (torOneLimitMap_π U _).trans ((sub_eq_zero.1 ?_).trans (hy U))
   refine ((map_sub _ _ _).symm.trans (congrArg (torOneLeg U).hom (map_sub _ _ _).symm)).trans ?_
   refine (torOneLeg_torOneTrivialMk_eq_zero_iff U _).2 ?_
-  have := hx U.1
+  have := hx U.val
   rw [← map_sub] at this
   exact this
 
@@ -670,7 +672,7 @@ theorem not_injective_torOneLimitMap_piZMod :
     refine (torOneLimitMap_π U _).trans (((torOneLeg_torOneTrivialMk_eq_zero_iff U x).2 ?_).trans
       ((torOneLimitMap_π U 0).trans (map_zero _)).symm)
     exact map_mem_sq_ker_of_map_mem_ker (MonoidAlgebra.mapRingHom _ φ)
-      (fun z hz => by rw [finiteAugmentation_mapRingHom, hz, map_zero]) (hfU U.1)
+      (fun z hz => by rw [finiteAugmentation_mapRingHom, hz, map_zero]) (hfU U.val)
   exact hx (hinj hz)
 
 end Counterexample

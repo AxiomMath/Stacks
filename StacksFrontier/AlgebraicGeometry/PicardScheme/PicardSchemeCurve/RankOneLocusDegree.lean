@@ -125,7 +125,7 @@ theorem finrank_globalSections_zeroScheme_eq_genus (K : Type u) [Field K] {Y : S
   let s : L.sections := Stacks.Divisors.sectionsOfTop L t
   have hs : s.eval (op ⊤) = t := Stacks.Divisors.sectionsOfTop_eval_top L t
   have hreg := isRegularSection_of_eval_top_ne_zero L s (hs ▸ ht)
-  have : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L := hLinv
+  have : SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L := hLinv
   have hdeg := invertibleCurveDegree_eq_finrank_cohomologyOverField_zero_unit_zeroScheme K p hdim
     L s hreg
   rw [hs, finrank_cohomologyOverField_zero_unit_eq_finrank_globalSections K

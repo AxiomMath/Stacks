@@ -352,7 +352,7 @@ theorem exists_affineOpen_denominator
   refine ⟨V₃, hV₃₁.trans (hV₁.trans inf_le_left), hxV₃, hV₃aff,
     ⟨(triv i).some.comp (homOfLE (hV₃₁.trans (hV₁.trans inf_le_right)))⟩, b, ?_, a • t₃, ?_⟩
   · rw [← AlgebraicGeometry.submonoidPresheafOfStalk_obj_eq_nonZeroDivisors X V₃ hV₃aff, ← hb]
-    exact b₀.2
+    exact b₀.property
   · rw [sectionMap_app X L s V₃ b c hc]
     exact hpush.symm
 

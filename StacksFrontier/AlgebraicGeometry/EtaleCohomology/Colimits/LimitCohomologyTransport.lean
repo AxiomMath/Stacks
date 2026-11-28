@@ -451,9 +451,8 @@ theorem denseCohomologyIso_conj_succ (V : C) (hT : IsTerminal (ι.obj V))
   refine conj_trans_trans_symm _ _ _ _ _ _ _ _ ?_
   simp only [Iso.app_inv, Iso.app_hom]
   rw [reassoc_of% key]
-  simp only [Iso.inv_hom_id_assoc]
-  exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (Iso.inv_hom_id _)).trans
-    (Category.comp_id _))
+  simp only [Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id]
+  rfl
 
 omit [v.IsContinuous J J'] in
 /-- **Restriction on étale cohomology, read on dense subsites, in degree zero**: after the

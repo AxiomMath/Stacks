@@ -162,7 +162,7 @@ theorem hasResolutionProperty_relocalize_iff :
       (isFiniteTypeOnSite_relocalizeModulesEquivalence_iff B hT hS g X hX _).1
         (Stacks.SheafOfModules.FiniteTypeTransport.isFiniteTypeOnSite_of_iso
           ((relocalizeModulesEquivalence B hT hS g X hX).unitIso.app N.obj) hNft)
-    obtain ⟨E, hE, f, hf⟩ := hΛ.1
+    obtain ⟨E, hE, f, hf⟩ := hΛ.exists_finiteLocallyFree_quotient
       (⟨(relocalizeModulesEquivalence B hT hS g X hX).functor.obj N.obj, hqc⟩ :
         QuasicoherentSheaves.{u, u} B S hS ((OverShriek.relocalizePresheafFunctor g).obj X)
           (isAlgebraicSpace_relocalize' B hT hS g X hX))
@@ -173,7 +173,7 @@ theorem hasResolutionProperty_relocalize_iff :
   · have hft : SheafOfModules.IsFiniteTypeOnSite
         ((relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M.obj) :=
       (isFiniteTypeOnSite_relocalizeModulesEquivalence_iff B hT hS g X hX M.obj).2 hMft
-    obtain ⟨E, hE, f, hf⟩ := hXres.1
+    obtain ⟨E, hE, f, hf⟩ := hXres.exists_finiteLocallyFree_quotient
       (⟨(relocalizeModulesEquivalence B hT hS g X hX).inverse.obj M.obj,
         (isQuasicoherentOnSite_relocalizeModulesEquivalence_iff B hT hS g X hX M.obj).2
           M.property⟩ : QuasicoherentSheaves.{u, u} B T hT X hX)

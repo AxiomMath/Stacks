@@ -81,7 +81,7 @@ theorem isFlatOverInDimensionsGE_of_isZero {X S : Scheme.{u}} (f : X ⟶ S)
     (n : ℕ) : IsFlatOverInDimensionsGE f F n := by
   intro s
   have : IsEmpty ↥{y : f.fiber s | ¬ IsFlatOverAt f.toLRSHom.toShHom F (f.fiberι s y)} :=
-    ⟨fun y ↦ y.2 (isFlatOver_of_isZero f F hF _)⟩
+    ⟨fun y ↦ y.property (isFlatOver_of_isZero f F hF _)⟩
   rw [(topologicalKrullDim_eq_bot_iff_isEmpty _).mpr inferInstance]
   exact WithBot.bot_lt_coe _
 
@@ -372,7 +372,7 @@ theorem exists_open_of_charts (E : FlatDimensionSituation.{u}) [IsAffine E.S]
   rintro x hx ⟨t, ht⟩
   have hxV : E.f x ∈ V₀ := by
     rw [← ht]
-    exact hVV₀ (T.hom t).2
+    exact hVV₀ (T.hom t).property
   exact Set.mem_iUnion.mp (hV₀ x hx hxV)
 
 /-- **The key case of Stacks 05UG**: if `F` is flat in dimensions

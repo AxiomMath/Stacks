@@ -112,7 +112,7 @@ private noncomputable def preimageStageConeIsLimit [IsCofiltered J] (E : J ⥤ S
 /-- Restricting a morphism to opens of its source and target does not move the underlying
 points. -/
 private lemma val_resLE_apply {X Y : Scheme.{u}} (f : X ⟶ Y) {S : Y.Opens} {T : X.Opens}
-    (e : T ≤ f ⁻¹ᵁ S) (x : T.toScheme) : ((f.resLE S T e) x).1 = f x.1 := by
+    (e : T ≤ f ⁻¹ᵁ S) (x : T.toScheme) : ((f.resLE S T e) x).val = f x.val := by
   have h := congrArg (fun q : T.toScheme ⟶ Y => q x) (Scheme.Hom.resLE_comp_ι f e)
   simp only [Scheme.Hom.comp_apply] at h
   exact h
@@ -120,9 +120,9 @@ private lemma val_resLE_apply {X Y : Scheme.{u}} (f : X ⟶ Y) {S : Y.Opens} {T 
 /-- A point of the restricted source lies in an open of the restricted target exactly when its
 image under the unrestricted morphism does. -/
 private lemma mem_resLE_apply_iff {X Y : Scheme.{u}} (f : X ⟶ Y) {S : Y.Opens} {T : X.Opens}
-    (e : T ≤ f ⁻¹ᵁ S) (x : T.toScheme) (hx : f x.1 ∈ S) (W : S.toScheme.Opens) :
-    (f.resLE S T e) x ∈ W ↔ (⟨f x.1, hx⟩ : S.toScheme) ∈ W := by
-  rw [show (f.resLE S T e) x = (⟨f x.1, hx⟩ : S.toScheme) from
+    (e : T ≤ f ⁻¹ᵁ S) (x : T.toScheme) (hx : f x.val ∈ S) (W : S.toScheme.Opens) :
+    (f.resLE S T e) x ∈ W ↔ (⟨f x.val, hx⟩ : S.toScheme) ∈ W := by
+  rw [show (f.resLE S T e) x = (⟨f x.val, hx⟩ : S.toScheme) from
     Subtype.ext (val_resLE_apply f e x)]
   exact Iff.rfl
 
@@ -142,9 +142,9 @@ private lemma exists_isAffine_preimage [IsCofiltered J] [EssentiallySmall.{u} J]
   have (j : Over j₀) : CompactSpace (E'.obj j) := by
     dsimp [E', preimageStageDiagram]
     exact isCompact_iff_compactSpace.mp <| QuasiCompact.isCompact_preimage
-      (f := E.map j.hom) _ U.2 hU
+      (f := E.map j.hom) _ U.is_open' hU
   have (j : Over j₀) : QuasiSeparatedSpace (E'.obj j) :=
-    (isQuasiSeparated_iff_quasiSeparatedSpace _ (E.map j.hom ⁻¹ᵁ U).2).mp
+    (isQuasiSeparated_iff_quasiSeparatedSpace _ (E.map j.hom ⁻¹ᵁ U).is_open').mp
       (.of_quasiSeparatedSpace _)
   have : ∀ {j k : Over j₀} (g : j ⟶ k), IsAffineHom (E'.map g) := by
     intro j k g
@@ -154,8 +154,8 @@ private lemma exists_isAffine_preimage [IsCofiltered J] [EssentiallySmall.{u} J]
       (E.map g.left)).preimage_of_isOpenImmersion (E.map j.hom ⁻¹ᵁ U).ι ?_
     · ext x
       change _ ∈ V ↔ _
-      refine ⟨fun hx ↦ ⟨⟨(E.map g.left).base x.1, ?_⟩, ?_, rfl⟩, ?_⟩
-      · exact (preimage_map_left_preimage_map_hom E U g).ge x.2
+      refine ⟨fun hx ↦ ⟨⟨(E.map g.left).base x.val, ?_⟩, ?_, rfl⟩, ?_⟩
+      · exact (preimage_map_left_preimage_map_hom E U g).ge x.property
       · exact (mem_resLE_apply_iff (E.map g.left) _ x _ V).mp hx
       · rintro ⟨⟨_, hU⟩, hV, rfl⟩
         exact (mem_resLE_apply_iff (E.map g.left) _ x hU V).mpr hV

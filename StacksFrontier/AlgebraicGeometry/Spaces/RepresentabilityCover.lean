@@ -305,17 +305,17 @@ theorem exists_charts_sheafify_iSup {F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
       (m := ((⨆ j, X j).sheafify (BigFppfOver.topology B S hS)).ι) ?_
     rw [hfL i]
     exact MorphismProperty.RespectsIso.precomp _ (w i).hom (X i).ι (hXopen i)
-  · refine ⟨fun {W} s => (BigFppfOver.topology B S hS).superset_covering ?_ s.2⟩
+  · refine ⟨fun {W} s => (BigFppfOver.topology B S hS).superset_covering ?_ s.property⟩
     intro W' h hh
     simp only [Subfunctor.sieveOfSection_apply, Subfunctor.iSup_obj, Set.mem_iUnion] at hh
     obtain ⟨i, hi⟩ := hh
-    obtain ⟨v, hv⟩ : ∃ v : (X i).toFunctor.obj (op W'), v.1 = F.map h.op s.1 :=
-      ⟨⟨F.map h.op s.1, hi⟩, rfl⟩
+    obtain ⟨v, hv⟩ : ∃ v : (X i).toFunctor.obj (op W'), v.val = F.map h.op s.val :=
+      ⟨⟨F.map h.op s.val, hi⟩, rfl⟩
     obtain ⟨t, ht⟩ : ∃ t : (yoneda.obj (T i)).obj (op W'), (w i).hom.app (op W') t = v :=
       ⟨(w i).inv.app (op W') v, by simp⟩
     refine ⟨(Sigma.ι (fun j => yoneda.obj (T j)) i).app (op W') t, Subtype.ext ?_⟩
     rw [← NatTrans.comp_app_apply, Sigma.ι_comp_desc]
-    have h2 : (((f i).app (op W') t).1 : F.obj (op W')) =
+    have h2 : (((f i).app (op W') t).val : F.obj (op W')) =
         ((w i).hom ≫ (X i).ι).app (op W') t := by
       rw [← hfL i]
       rfl

@@ -73,6 +73,14 @@ truncations and the derived colimit — is read at the given model directly.
 * [Stacks Project, Tag 0CRK](https://stacks.math.columbia.edu/tag/0CRK)
 -/
 
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated StacksDraft.DerivedModel
@@ -83,8 +91,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (hZ : B.Contains (⊤_ Scheme.{u}))
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 attribute [local instance] pointTopology smallEtaleRingedSite_hasSheafify
   smallEtaleRingedSite_wEqualsLocallyBijective smallEtaleRingedSite_hasSheafify_over
@@ -111,18 +117,18 @@ whole space `T = |X|` admissible in Stacks 08HJ. -/
 theorem isQuasiCompact_ι_openSubspacesOrderIso_symm_compl_univ :
     IsQuasiCompact B S hS
       ((openSubspacesOrderIso B S hS X hX).symm
-        ⟨(Set.univ : Set (points B S hS X))ᶜ, isClosed_univ.isOpen_compl⟩).1.ι := by
+        ⟨(Set.univ : Set (points B S hS X))ᶜ, isClosed_univ.isOpen_compl⟩).val.ι := by
   intro Z hZ' _ g
   set U := (openSubspacesOrderIso B S hS X hX).symm
     ⟨(Set.univ : Set (points B S hS X))ᶜ, isClosed_univ.isOpen_compl⟩ with hU
-  have hP := isAlgebraicSpace_pullback B S hS g U.1.ι hZ' U.2.1 hX
+  have hP := isAlgebraicSpace_pullback B S hS g U.val.ι hZ' U.property.1 hX
   refine isQuasiCompactSpace_of_compactSpace_points B S hS hP ?_
-  have : IsEmpty (points B S hS (pullback g U.1.ι)) := ⟨fun p => by
-    have hr : Set.range (pointsMap B S hS U.1.toFunctor U.1.ι) =
+  have : IsEmpty (points B S hS (pullback g U.val.ι)) := ⟨fun p => by
+    have hr : Set.range (pointsMap B S hS U.val.toFunctor U.val.ι) =
         (Set.univ : Set (points B S hS X))ᶜ :=
       range_openSubspacesOrderIso_symm B S hS X hX Set.univ isClosed_univ
-    have hmem : pointsMap B S hS _ U.1.ι (pointsMap B S hS _ (pullback.snd g U.1.ι) p) ∈
-        Set.range (pointsMap B S hS _ U.1.ι) := ⟨_, rfl⟩
+    have hmem : pointsMap B S hS _ U.val.ι (pointsMap B S hS _ (pullback.snd g U.val.ι) p) ∈
+        Set.range (pointsMap B S hS _ U.val.ι) := ⟨_, rfl⟩
     rw [hr] at hmem
     exact hmem (Set.mem_univ _)⟩
   infer_instance

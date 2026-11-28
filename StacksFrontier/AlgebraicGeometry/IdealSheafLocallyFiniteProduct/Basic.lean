@@ -58,7 +58,7 @@ variable {ι : Type*} (F : ι → X.IdealSheafData)
 
 /-- The finite set of members of a locally finite family whose support meets an affine open. -/
 def supportMeets (U : X.affineOpens) : Finset ι :=
-  (hF.finite_nonempty_inter_compact U.2.isCompact).toFinset
+  (hF.finite_nonempty_inter_compact U.property.isCompact).toFinset
 
 /-- Membership in `supportMeets`: the support of the member meets the affine open. -/
 theorem mem_supportMeets {U : X.affineOpens} {i : ι} :

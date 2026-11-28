@@ -240,7 +240,7 @@ theorem liftingObstruction_eq_zero_iff (P : NaiveCotangentTwoTerm single) (G : M
   · rintro ⟨θ, hθ⟩
     exact ⟨e.symm ⟨θ, hθ⟩⟩
   · rintro ⟨p⟩
-    exact ⟨(e p).1, (e p).2⟩
+    exact ⟨(e p).val, (e p).property⟩
 
 end Obstruction
 
@@ -259,18 +259,19 @@ variable (P : NaiveCotangentTwoTerm single) (G : M) (ξ : P.conormal ⟶ G) {Lif
 `Ω_{X₁/S₁} = H⁰(NL(α)) ⟶ 𝒢₂`: the corresponding factorization of `ξ` through `Ω` is changed by
 the composite `Ω ⟶ H⁰(NL(α)) ⟶ 𝒢₂`. -/
 noncomputable def liftTranslate (a : cokernel P.d ⟶ G) (p : Lift) : Lift :=
-  e.symm ⟨(e p).1 + cokernel.π P.d ≫ a, by
-    rw [Preadditive.comp_add, (e p).2, ← Category.assoc, cokernel.condition, Limits.zero_comp,
+  e.symm ⟨(e p).val + cokernel.π P.d ≫ a, by
+    rw [Preadditive.comp_add, (e p).property, ← Category.assoc, cokernel.condition,
+      Limits.zero_comp,
       add_zero]⟩
 
 /-- The formula determining `liftTranslate`. -/
 theorem liftTranslate_eq (a : cokernel P.d ⟶ G) (p : Lift) :
-    (e (liftTranslate P G ξ e a p)).1 = (e p).1 + cokernel.π P.d ≫ a := by
+    (e (liftTranslate P G ξ e a p)).val = (e p).val + cokernel.π P.d ≫ a := by
   rw [liftTranslate, Equiv.apply_symm_apply]
 
 /-- `liftTranslate a p = q` exactly when the factorization of `q` is that of `p` plus `π ≫ a`. -/
 private theorem liftTranslate_eq_iff (a : cokernel P.d ⟶ G) (p q : Lift) :
-    liftTranslate P G ξ e a p = q ↔ (e q).1 = (e p).1 + cokernel.π P.d ≫ a := by
+    liftTranslate P G ξ e a p = q ↔ (e q).val = (e p).val + cokernel.π P.d ≫ a := by
   rw [← e.injective.eq_iff, Subtype.ext_iff, liftTranslate_eq, eq_comm]
 
 /-- The zero homomorphism acts trivially (formal step of clause (2) of Stacks 08U8). -/
@@ -289,8 +290,8 @@ theorem liftTranslate_add (a b : cokernel P.d ⟶ G) (p : Lift) :
 one homomorphism `H⁰(NL(α)) ⟶ 𝒢₂` (formal step of clause (2) of Stacks 08U8). -/
 theorem existsUnique_liftTranslate (p q : Lift) :
     ∃! a : cokernel P.d ⟶ G, liftTranslate P G ξ e a p = q := by
-  refine ⟨cokernel.desc P.d ((e q).1 - (e p).1) ?_, ?_, ?_⟩
-  · rw [Preadditive.comp_sub, (e q).2, (e p).2, sub_self]
+  refine ⟨cokernel.desc P.d ((e q).val - (e p).val) ?_, ?_, ?_⟩
+  · rw [Preadditive.comp_sub, (e q).property, (e p).property, sub_self]
   · simp only [liftTranslate_eq_iff, cokernel.π_desc]
     abel
   · intro a ha

@@ -132,7 +132,7 @@ lemma isCompl_ranges_coprod_desc {X Y B : Scheme.{u}}
     have he : (coprod.inl : X ⟶ X ⨿ Y) x = (coprod.inr : Y ⟶ X ⨿ Y) y := by
       apply (coprod.desc f g).isOpenEmbedding.injective
       simpa only [← Scheme.Hom.comp_apply, coprod.inl_desc, coprod.inr_desc] using hy.symm
-    exact Set.disjoint_iff_forall_ne.mp (isCompl_range_inl_inr X Y).1
+    exact Set.disjoint_iff_forall_ne.mp (isCompl_range_inl_inr X Y).disjoint
       ⟨x, rfl⟩ ⟨y, rfl⟩ he
   · rw [codisjoint_iff]
     apply Set.eq_univ_of_forall
@@ -533,7 +533,8 @@ lemma range_restrict_over {S : Scheme.{u}} {X Y : Over S}
   ext y
   constructor
   · rintro ⟨x, rfl⟩
-    exact ⟨⟨x.1, rfl⟩, by change Y.hom (j.left x.1) ∈ V; rw [over_hom_left_apply]; exact x.2⟩
+    exact ⟨⟨x.val, rfl⟩,
+        by change Y.hom (j.left x.val) ∈ V; rw [over_hom_left_apply]; exact x.property⟩
   · rintro ⟨⟨x, rfl⟩, hx⟩
     exact ⟨⟨x, by simpa [over_hom_left_apply] using hx⟩, rfl⟩
 
@@ -766,7 +767,7 @@ def restrictStablePieces
     have hw : D'.hom w ∈ V := by
       rw [← (pullback.fst (jR' ≫ G.source) (jR' ≫ G.target)).w,
         Scheme.Hom.comp_apply]
-      exact ((pullback.fst (jR' ≫ G.source) (jR' ≫ G.target)).left w).2
+      exact ((pullback.fst (jR' ≫ G.source) (jR' ≫ G.target)).left w).property
     have haw : D.hom (a.left w) ∈ V := by
       simpa only [← Scheme.Hom.comp_apply, a.w] using hw
     refine ⟨?_, ?_⟩

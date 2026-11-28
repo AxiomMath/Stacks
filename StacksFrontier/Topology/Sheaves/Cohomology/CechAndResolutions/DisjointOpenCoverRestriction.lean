@@ -236,7 +236,7 @@ theorem exists_restriction_map_eq (M N : SheafOfModules.{u} (structureSheafRing 
     ModuleCat.hom_ext (LinearMap.ext fun a => ?_))⟩
   have hW : (imageFunctor (U r)).obj W.unop ≤ U r := by
     rintro x ⟨y, -, rfl⟩
-    exact y.2
+    exact y.property
   exact (congrArg (fun φ => φ.hom a) (hψ r _ hW)).trans
     (congrFun (localApp_congr (h r) (imageFunctor_obj_preimage hW) rfl) a)
 

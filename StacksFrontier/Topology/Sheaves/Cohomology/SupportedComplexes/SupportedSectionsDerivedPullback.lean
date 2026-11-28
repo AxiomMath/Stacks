@@ -208,8 +208,8 @@ theorem isClosed_closedSubsetPreimage (hZ : IsClosed Z) :
 
 /-- The continuous map `Z' ⟶ Z` underlying the restriction of `f`. -/
 def closedSubsetRestrictionBase : TopCat.of (closedSubsetPreimage f Z) ⟶ TopCat.of Z :=
-  TopCat.ofHom ⟨fun z' => ⟨f.hom.base z'.1, z'.2⟩,
-    Continuous.subtype_mk (f.hom.base.hom.continuous.comp continuous_subtype_val) _⟩
+  TopCat.ofHom ⟨fun z' => ⟨f.hom.base z'.val, z'.property⟩,
+    Continuous.subtype_mk (f.hom.base.hom.continuous.comp continuous_subtypeVal) _⟩
 
 /-- The structure-sheaf datum of the restriction of `f`: the one of the composite `i' ≫ f`, read
 through the strict functoriality `i_*(f|_{Z'})_* = (i' ≫ f)_*` of pushforward of sheaves. -/
@@ -304,7 +304,7 @@ theorem isZero_modulePullback_closedSubsetInclusion_of_stalk_isZero
   refine IsZero.of_iso ?_ ((Stacks.RingedSpace.stalkModulePullbackFunctorIso
     (closedSubsetInclusion Y W) w).app N)
   exact Functor.map_isZero (Stacks.RingedSpace.stalkBaseChange (closedSubsetInclusion Y W) w)
-    (hN _ w.2)
+    (hN _ w.property)
 
 /-- Conversely, if a sheaf of `𝒪_Y`-modules restricts to zero on `(W, 𝒪_Y|_W)` then all its
 stalks on `W` vanish: the restriction has stalk the base change of the stalk, and base change

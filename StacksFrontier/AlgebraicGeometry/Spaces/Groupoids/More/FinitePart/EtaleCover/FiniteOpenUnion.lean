@@ -403,7 +403,7 @@ theorem exists_lift_of_subsingleton_of_mem_range
 
 private theorem cardinal_mk_scheme_le_power_size (X : Scheme.{u}) :
     Cardinal.mk X ≤ 2 ^ X.size := by
-  let g : X → Set X.affineOpens := fun x ↦ {U | x ∈ U.1}
+  let g : X → Set X.affineOpens := fun x ↦ {U | x ∈ U.val}
   have hg : Function.Injective g := by
     intro x y h
     apply X.isBasis_affineOpens.eq_iff.mpr

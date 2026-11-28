@@ -219,7 +219,7 @@ abbrev sqrtPolynomial : Polynomial imperfectRatFunc.{u} := Polynomial.X ^ 2 - Po
 
 /-- The polynomial `T² - t` is irreducible over `𝔽₂(t)`. -/
 theorem irreducible_sqrtPolynomial : Irreducible sqrtPolynomial.{u} :=
-  X_pow_sub_C_irreducible_of_prime Nat.prime_two sq_ne_X_imperfectRatFunc
+  irreducible_X_pow_sub_C_of_prime Nat.prime_two sq_ne_X_imperfectRatFunc
 
 /-- The irreducibility of `T² - t` over `𝔽₂(t)`, as a `Fact`. -/
 instance fact_irreducible_sqrtPolynomial : Fact (Irreducible sqrtPolynomial.{u}) :=
@@ -259,13 +259,13 @@ theorem not_formallySmooth_polynomial_sqrtExtension :
       ((Polynomial.aeval (R := sqrtExtension.{u}) (0 : sqrtExtension.{u})).restrictScalars
         imperfectRatFunc.{u})
       (AlgHom.ext fun x ↦ by simp)
-  have : Algebra.IsSeparableExtension imperfectRatFunc.{u} sqrtExtension.{u} :=
-    (Algebra.FormallySmooth.iff_isSeparableExtension _ _).1 this
+  have : Algebra.IsTranscendentalSeparable imperfectRatFunc.{u} sqrtExtension.{u} :=
+    (Algebra.FormallySmooth.iff_isTranscendentalSeparable _ _).1 this
   have : Algebra.IsAlgebraic imperfectRatFunc.{u} sqrtExtension.{u} :=
     Algebra.IsIntegral.isAlgebraic
   exact not_isSeparable_sqrtExtension
-    (Stacks.AlgebraicGeometry.ProperSectionsGeom.isSeparable_of_isSeparableExtension_of_isAlgebraic
-      _ _)
+    ((Algebra.isSeparable_iff_isTranscendentalSeparable_and_isAlgebraic _ _).mpr
+      ⟨inferInstance, inferInstance⟩)
 
 /-- The affine line over `𝔽₂(√t)`, as a scheme over `𝔽₂(t)`. -/
 abbrev sqrtAffineLine : Scheme.{u} := Spec (.of (Polynomial sqrtExtension.{u}))

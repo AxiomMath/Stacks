@@ -63,7 +63,6 @@ theorem degreeOver_pos_of_isCurve {X Y : Scheme.{u}} (pX : X ⟶ Spec (.of k))
   rw [functionFieldMap_eq_dominantFunctionFieldMap f] at hfin
   exact degreeOver_pos f hfin
 
-set_option backward.isDefEq.respectTransparency false in
 /-- **A morphism of degree one between normal proper curves over a field is an isomorphism.**
 Degree one makes the extension of function fields an isomorphism, and a morphism of normal
 proper curves is determined by, and exists for, every map of function fields ([Stacks, Tag

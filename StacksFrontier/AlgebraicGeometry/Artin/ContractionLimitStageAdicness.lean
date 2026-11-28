@@ -65,7 +65,7 @@ theorem exists_stage_res_mem_pow {k : Over k₀}
       obtain ⟨k', f, t, ht⟩ := exists_stage_appTop_eq_below hκ k (a i)
       exact ⟨k', f, t, ht⟩)
   choose t ht using fun i => hf₁ i (Finset.mem_univ i)
-  choose y hy hyg using fun i => (g i).2
+  choose y hy hyg using fun i => (g i).property
   have hzero : resL κ k₁ (res D f₁ e - ∑ i, t i * res D f₁ (y i)) = 0 := by
     rw [map_sub, map_sum, resL_res, ← hsum, sub_eq_zero]
     refine Finset.sum_congr rfl fun i _ => ?_

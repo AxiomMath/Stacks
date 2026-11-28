@@ -130,7 +130,6 @@ def IsPushoutSquare (_comm : h.comp f = i.comp g) : Prop :=
   letI : Algebra R U := (h.comp f).toAlgebra
   ∃ (_hs : IsScalarTower R S U) (_ht : IsScalarTower R T U), Algebra.IsPushout R T S U
 
-set_option backward.isDefEq.respectTransparency false in
 noncomputable def pushoutBaseChangeIso (hp : IsPushoutSquare f g h i comm)
     (M : ModuleCat.{max w uR uS uT uU} S) :
     (ModuleCat.restrictScalars i).obj ((ModuleCat.extendScalars h).obj M) ≅
@@ -149,7 +148,6 @@ noncomputable def pushoutBaseChangeIso (hp : IsPushoutSquare f g h i comm)
   letI : IsScalarTower R S M := IsScalarTower.of_algebraMap_smul (fun _ _ => rfl)
   exact (Algebra.IsPushout.cancelBaseChange R T S U M).toModuleIso
 
-set_option backward.isDefEq.respectTransparency false in
 lemma pushoutBaseChangeIso_inv_tmul (hp : IsPushoutSquare f g h i comm)
     (M : ModuleCat.{max w uR uS uT uU} S) (t : T) (m : M) :
     (pushoutBaseChangeIso f g h i comm hp M).inv (t ⊗ₜ[R,g] m) =
@@ -448,7 +446,6 @@ public noncomputable def toRelativePullback :
     change s.DtoC (s.toD x) = s.C'toC (s.toC' x)
     simp [DtoC, C'toC, toD, toC'])
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The canonical map is surjective, as asserted in the footnote of Tag 08KK (Tag 08IG). -/
 public theorem toRelativePullback_surjective : Function.Surjective s.toRelativePullback := by
   let : Algebra base.fibreProduct D' := s.toD'.toAlgebra
@@ -526,19 +523,16 @@ public noncomputable abbrev BaseCompatibleModules : Type (max v uB uA' uA + 1) :
   CategoricalPullback (ModuleCat.extendScalars.{_, _, max v uB uA' uA} toBase)
     (ModuleCat.extendScalars.{_, _, max v uB uA' uA} surjection)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The upper face on the `B` side commutes. -/
 public theorem DtoC_BtoD : s.DtoC.comp s.BtoD = s.AtoC.comp toBase := by
   ext b
   simp [DtoC, BtoD, AtoC]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The upper face on the `A'` side commutes. -/
 public theorem C'toC_A'toC' : s.C'toC.comp s.A'toC' = s.AtoC.comp surjection := by
   ext a
   simp [C'toC, A'toC', AtoC]
 
-set_option backward.isDefEq.respectTransparency false in
 public theorem fstPushout : IsPushoutSquare s.BtoD toBase s.DtoC s.AtoC s.DtoC_BtoD := by
   let : Algebra base.fibreProduct D' := s.toD'.toAlgebra
   let : Algebra base.fibreProduct B := (toB (base := base)).toAlgebra
@@ -546,7 +540,6 @@ public theorem fstPushout : IsPushoutSquare s.BtoD toBase s.DtoC s.AtoC s.DtoC_B
   exact tensorMapPushout (S := D') ({ toBase with commutes' := fun _ => rfl } : B
     →ₐ[base.fibreProduct] A)
 
-set_option backward.isDefEq.respectTransparency false in
 public theorem sndPushout : IsPushoutSquare s.A'toC' surjection s.C'toC s.AtoC s.C'toC_A'toC' := by
   let : Algebra base.fibreProduct D' := s.toD'.toAlgebra
   let : Algebra base.fibreProduct A' := (toA' (base := base)).toAlgebra
@@ -621,7 +614,6 @@ public noncomputable def restrictCompatibleModules :
         erw [s.restrictionSndIso.{uA, uA', uB, uD', v}.hom.naturality f.snd]
         rfl }
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The lower face on the `B` side commutes. -/
 public theorem toD_toD' : s.toD.comp s.toD' = s.BtoD.comp (toB (base := base)) := by
   let : Algebra base.fibreProduct D' := s.toD'.toAlgebra
@@ -629,7 +621,6 @@ public theorem toD_toD' : s.toD.comp s.toD' = s.BtoD.comp (toB (base := base)) :
   ext r
   exact Algebra.TensorProduct.tmul_one_eq_one_tmul r
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The lower face on the `A'` side commutes. -/
 public theorem toC'_toD' : s.toC'.comp s.toD' = s.A'toC'.comp (toA' (base := base)) := by
   let : Algebra base.fibreProduct D' := s.toD'.toAlgebra
@@ -659,8 +650,6 @@ public noncomputable def extensionRestrictionSndIso :
 
 section
 
-set_option maxHeartbeats 1000000 in
--- was section-wide; the statement elaborates tensor base change over `base.fibreProduct`
 /-- The first component of inverse base change sends `b ⊗ l` to `(1 ⊗ b) ⊗ l`. -/
 public theorem extensionRestrictionFstIso_inv_tmul
     (L : ModuleCat.{max v uA uA' uB uD'} D') (b : B) (l : L) :
@@ -671,8 +660,6 @@ public theorem extensionRestrictionFstIso_inv_tmul
   exact tensorBaseChange_inv_tmul.{_, _, _, max v uA uA' uB uD'}
     (R := base.fibreProduct) (S := D') (T := B) L b l
 
-set_option maxHeartbeats 1000000 in
--- was section-wide; the statement elaborates tensor base change over `base.fibreProduct`
 /-- The second component of inverse base change sends `a' ⊗ l` to `(1 ⊗ a') ⊗ l`. -/
 public theorem extensionRestrictionSndIso_inv_tmul
     (L : ModuleCat.{max v uA uA' uB uD'} D') (a : A') (l : L) :
@@ -710,8 +697,66 @@ public theorem extensionOfScalarsToTensorProductPullback_iso_one_tmul
           A)).obj L).iso
       rfl
 
-set_option maxHeartbeats 1000000 in
--- was section-wide; the statement elaborates tensor base change over `base.fibreProduct`
+/-- `restrictionSquare_coherence` for any six component maps with the pure-tensor values of the
+canonical ones. The maps are variables here, so the kernel compares their arguments instead of
+evaluating the canonical maps on `1 ⊗ (1 ⊗ l)`. -/
+private theorem restrictionSquare_coherence_of_tmul
+    (L : ModuleCat.{max v uA uA' uB uD'} D')
+    (f : type_of% (s.extensionRestrictionFstIso.{uA, uA', uB, uD', v}.inv.app L))
+    (g : type_of% (s.extensionRestrictionSndIso.{uA, uA', uB, uD', v}.inv.app L))
+    (a : type_of% (s.restrictionFstIso.{uA, uA', uB, uD', v}.inv.app
+      ((ModuleCat.extendScalars s.toD).obj L)))
+    (b : type_of% (s.restrictionSndIso.{uA, uA', uB, uD', v}.hom.app
+      ((ModuleCat.extendScalars s.toC').obj L)))
+    (i : type_of% (letI : Algebra base.fibreProduct D' := s.toD'.toAlgebra
+      letI : Algebra base.fibreProduct B := (toB (base := base)).toAlgebra
+      letI : Algebra base.fibreProduct A' := (toA' (base := base)).toAlgebra
+      letI : Algebra base.fibreProduct A := (toA (base := base)).toAlgebra
+      ((extensionOfScalarsToTensorProductPullback.{_, _, _, _, _, v} (D' := D')
+        ({ toBase with commutes' := fun _ => rfl } : B →ₐ[base.fibreProduct] A)
+        ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct]
+          A)).obj L).iso.hom))
+    (j : type_of% ((extensionOfScalarsToPullback.{max v uD'}
+      (toB (base := base)) (toA' (base := base)) toBase surjection
+      (RingHom.pullback_comm_sq toBase surjection)).obj
+        ((ModuleCat.restrictScalars s.toD').obj L)).iso.hom)
+    (hf : ∀ (b : B) (l : L), f (b ⊗ₜ[base.fibreProduct,toB] l) = s.BtoD b ⊗ₜ[D',s.toD] l)
+    (hg : ∀ (a : A') (l : L), g (a ⊗ₜ[base.fibreProduct,toA'] l) = s.A'toC' a ⊗ₜ[D',s.toC'] l)
+    (ha : ∀ (x : A) (n : (ModuleCat.extendScalars s.toD).obj L),
+      a (x ⊗ₜ[B,toBase] n) = s.AtoC x ⊗ₜ[s.D,s.DtoC] n)
+    (hi : ∀ l : L,
+      letI : Algebra base.fibreProduct D' := s.toD'.toAlgebra
+      letI : Algebra base.fibreProduct B := (toB (base := base)).toAlgebra
+      letI : Algebra base.fibreProduct A' := (toA' (base := base)).toAlgebra
+      letI : Algebra base.fibreProduct A := (toA (base := base)).toAlgebra
+      i ((1 : s.C) ⊗ₜ[s.D,s.DtoC] ((1 : s.D) ⊗ₜ[D',s.toD] l)) =
+        (1 : s.C) ⊗ₜ[s.C',s.C'toC] ((1 : s.C') ⊗ₜ[D',s.toC'] l))
+    (hj : ∀ m : (ModuleCat.restrictScalars s.toD').obj L,
+      j ((1 : A) ⊗ₜ[B,toBase] ((1 : B) ⊗ₜ[base.fibreProduct,toB] m)) =
+        (1 : A) ⊗ₜ[A',surjection] ((1 : A') ⊗ₜ[base.fibreProduct,toA'] m))
+    (hb : ∀ m : (ModuleCat.extendScalars s.toC').obj L,
+      b ((1 : s.C) ⊗ₜ[s.C',s.C'toC] m) = (1 : A) ⊗ₜ[A',surjection]
+        (show (ModuleCat.restrictScalars s.A'toC').obj ((ModuleCat.extendScalars s.toC').obj L)
+          from m)) :
+    (ModuleCat.extendScalars toBase).map f ≫ (a ≫ (ModuleCat.restrictScalars s.AtoC).map i ≫ b) =
+      j ≫ (ModuleCat.extendScalars surjection).map g := by
+  apply extendScalars_twice_hom_ext.{_, _, _, max v uD'}
+    (toB (base := base)) toBase
+    ((ModuleCat.restrictScalars s.toD').obj L)
+  intro l
+  have hf' := hf 1 l
+  have hg' := hg 1 l
+  have ha' := ha 1 ((s.toD 1) ⊗ₜ[D',s.toD] l)
+  have hi' := hi l
+  have hj' := hj l
+  have hb' := hb ((s.toC' 1) ⊗ₜ[D',s.toC'] l)
+  simp only [map_one] at hf' hg' ha' hb'
+  change b (i (a ((1 : A) ⊗ₜ[B,toBase] (f ((1 : B) ⊗ₜ[base.fibreProduct,toB] l))))) =
+    (ModuleCat.extendScalars surjection).map g
+      (j ((1 : A) ⊗ₜ[B,toBase] ((1 : B) ⊗ₜ[base.fibreProduct,toB] l)))
+  rw [hf', ha', hi', hj', ModuleCat.ExtendScalars.map_tmul, hg']
+  exact hb'
+
 /-- The component base-change maps respect the gluing isomorphisms. -/
 public theorem restrictionSquare_coherence
     (L : ModuleCat.{max v uA uA' uB uD'} D') :
@@ -735,51 +780,18 @@ public theorem restrictionSquare_coherence
           (RingHom.pullback_comm_sq toBase surjection)).obj
         ((ModuleCat.restrictScalars s.toD').obj L)).iso.hom ≫
       (ModuleCat.extendScalars surjection).map
-        (s.extensionRestrictionSndIso.{uA, uA', uB, uD', v}.inv.app L) := by
-  apply extendScalars_twice_hom_ext.{_, _, _, max v uD'}
-    (toB (base := base)) toBase
-    ((ModuleCat.restrictScalars s.toD').obj L)
-  intro l
-  let LB := (ModuleCat.extendScalars s.toD).obj L
-  let LA := (ModuleCat.extendScalars s.toC').obj L
-  let f := s.extensionRestrictionFstIso.{uA, uA', uB, uD', v}.inv.app L
-  let g := s.extensionRestrictionSndIso.{uA, uA', uB, uD', v}.inv.app L
-  let a := s.restrictionFstIso.{uA, uA', uB, uD', v}.inv.app LB
-  let b := s.restrictionSndIso.{uA, uA', uB, uD', v}.hom.app LA
-  let i :=
-    letI : Algebra base.fibreProduct D' := s.toD'.toAlgebra
-    letI : Algebra base.fibreProduct B := (toB (base := base)).toAlgebra
-    letI : Algebra base.fibreProduct A' := (toA' (base := base)).toAlgebra
-    letI : Algebra base.fibreProduct A := (toA (base := base)).toAlgebra
-    ((extensionOfScalarsToTensorProductPullback.{_, _, _, _, _, v} (D' := D')
-      ({ toBase with commutes' := fun _ => rfl } : B →ₐ[base.fibreProduct] A)
-      ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct] A)).obj
-        L).iso.hom
-  let j := ((extensionOfScalarsToPullback.{max v uD'}
+        (s.extensionRestrictionSndIso.{uA, uA', uB, uD', v}.inv.app L) :=
+  s.restrictionSquare_coherence_of_tmul L _ _ _ _ _ _
+    (s.extensionRestrictionFstIso_inv_tmul L) (s.extensionRestrictionSndIso_inv_tmul L)
+    (s.restrictionFstIso_inv_tmul _) (s.extensionOfScalarsToTensorProductPullback_iso_one_tmul L)
+    (extension_iso_one_tmul.{_, _, _, _, max v uD'}
       (toB (base := base)) (toA' (base := base)) toBase surjection
-      (RingHom.pullback_comm_sq toBase surjection)).obj ((ModuleCat.restrictScalars s.toD').obj
-        L)).iso.hom
-  have hf := s.extensionRestrictionFstIso_inv_tmul.{uA, uA', uB, uD', v} L 1 l
-  have hg := s.extensionRestrictionSndIso_inv_tmul.{uA, uA', uB, uD', v} L 1 l
-  have ha := s.restrictionFstIso_inv_tmul.{uA, uA', uB, uD', v}
-    LB 1 ((s.toD 1) ⊗ₜ[D',s.toD] l)
-  have hi := s.extensionOfScalarsToTensorProductPullback_iso_one_tmul.{uA, uA', uB, uD', v} L l
-  have hj := extension_iso_one_tmul.{_, _, _, _, max v uD'}
-    (toB (base := base)) (toA' (base := base)) toBase surjection
-    (RingHom.pullback_comm_sq toBase surjection)
-    ((ModuleCat.restrictScalars s.toD').obj L) l
-  have hb := pushoutBaseChange_hom_one_tmul.{_, _, _, _, max v uA uA' uB uD'}
-    s.A'toC' surjection s.C'toC s.AtoC s.C'toC_A'toC' (sndPushout s) LA
-    ((s.toC' 1) ⊗ₜ[D',s.toC'] l)
-  simp only [map_one] at hf hg ha hb
-  change b (i (a ((1 : A) ⊗ₜ[B,toBase] (f ((1 : B) ⊗ₜ[base.fibreProduct,toB] l))))) =
-    (ModuleCat.extendScalars surjection).map g
-      (j ((1 : A) ⊗ₜ[B,toBase] ((1 : B) ⊗ₜ[base.fibreProduct,toB] l)))
-  rw [hf, ha, hi, hj, ModuleCat.ExtendScalars.map_tmul, hg]
-  exact hb
+      (RingHom.pullback_comm_sq toBase surjection) _)
+    (fun m => by
+      rw [restrictionSndIso]
+      exact pushoutBaseChange_hom_one_tmul.{_, _, _, _, max v uA uA' uB uD'}
+        s.A'toC' surjection s.C'toC s.AtoC s.C'toC_A'toC' (sndPushout s) _ m)
 
-set_option maxHeartbeats 1000000 in
--- was section-wide; the statement elaborates tensor base change over `base.fibreProduct`
 /-- The canonical natural isomorphism expressing commutativity of the functor square
 in Tag 08KK. -/
 public noncomputable def restrictionSquareIso :
@@ -805,8 +817,6 @@ public noncomputable def restrictionSquareIso :
     · exact s.extensionRestrictionFstIso.{uA, uA', uB, uD', v}.inv.naturality f
     · exact s.extensionRestrictionSndIso.{uA, uA', uB, uD', v}.inv.naturality f
 
-set_option maxHeartbeats 1000000 in
--- was section-wide; the statement elaborates tensor base change over `base.fibreProduct`
 /-- Pure-tensor law for the first inverse component of the displayed functor square. -/
 public theorem restrictionSquareIso_inv_fst_tmul
     (L : ModuleCat.{max v uA uA' uB uD'} D') (b : B) (l : L) :
@@ -814,8 +824,6 @@ public theorem restrictionSquareIso_inv_fst_tmul
       s.BtoD b ⊗ₜ[D',s.toD] l :=
   s.extensionRestrictionFstIso_inv_tmul.{uA, uA', uB, uD', v} L b l
 
-set_option maxHeartbeats 1000000 in
--- was section-wide; the statement elaborates tensor base change over `base.fibreProduct`
 /-- Pure-tensor law for the second inverse component of the displayed functor square. -/
 public theorem restrictionSquareIso_inv_snd_tmul
     (L : ModuleCat.{max v uA uA' uB uD'} D') (a : A') (l : L) :
@@ -1082,10 +1090,10 @@ public theorem relativeCompatiblePairsRightAdjoint_counit_isIso
            ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct] A))
              ⊣ F),
       (∀ (L : ModuleCat.{u} D') (X) (h : L ⟶ F.obj X) (l : L),
-          (e X (h l)).1.1 =
+          (e X (h l)).val.1 =
               ((adj.homEquiv L X).symm h).fst
                 ((1 : s.D) ⊗ₜ[D',s.toD] l) ∧
-            (e X (h l)).1.2 =
+            (e X (h l)).val.2 =
               ((adj.homEquiv L X).symm h).snd
                 ((1 : s.C') ⊗ₜ[D',s.toC'] l)) ∧
         IsIso adj.counit := by

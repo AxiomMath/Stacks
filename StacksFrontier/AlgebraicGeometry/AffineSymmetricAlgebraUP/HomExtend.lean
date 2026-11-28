@@ -88,7 +88,7 @@ theorem existsUnique_extendVal {X : Cᵒᵖ} (t : T.obj X) :
   set Sv := Presheaf.imageSieve ψ t with hSv
   have hSmem : Sv ∈ J X.unop := Presheaf.imageSieve_mem J ψ t
   have hStype : Presheaf.IsSheaf J (S.presheaf ⋙ forget AddCommGrpCat.{a}) :=
-    ((sheafCompose J (forget AddCommGrpCat.{a})).obj ⟨S.presheaf, hS⟩).2
+    ((sheafCompose J (forget AddCommGrpCat.{a})).obj ⟨S.presheaf, hS⟩).property
   choose x hx using fun (Y : C) (f : Y ⟶ X.unop) (hf : Sv f) => imageSieve_apply w t f hf
   have hfam : Presieve.FamilyOfElements.Compatible
       (P := S.presheaf ⋙ forget AddCommGrpCat.{a}) (R := Sv.arrows)

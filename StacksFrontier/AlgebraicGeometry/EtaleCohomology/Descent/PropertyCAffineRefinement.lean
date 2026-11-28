@@ -54,7 +54,7 @@ for a coproduct inclusion and which cannot be used from outside that file; the p
 Tag 04DW there should be refactored onto this one.
 
 Openness of the image of an étale morphism is used through
-`AlgebraicGeometry.universallyOpen_of_flat_of_locallyOfFinitePresentation`, Stacks 01UA.
+`AlgebraicGeometry.UniversallyOpen.of_flat`, Stacks 01UA.
 
 ## References
 
@@ -254,18 +254,18 @@ theorem exists_isAffine_etale_surjective_of_hasPropertyC {X Y : Scheme.{u}} (f :
       infer_instance
     exact Etale.of_comp (f := h) (g := g)
   obtain ⟨s, hs⟩ := exists_finset_affineCover_forall_mem_range f v h h.isOpenMap
-  let W : ↥(s : Finset V.affineCover.I₀) → Scheme.{u} := fun i => V.affineCover.X i.1
-  let wi : ∀ i, W i ⟶ Y := fun i => V.affineCover.f i.1 ≫ v
+  let W : ↥(s : Finset V.affineCover.I₀) → Scheme.{u} := fun i => V.affineCover.X i.val
+  let wi : ∀ i, W i ⟶ Y := fun i => V.affineCover.f i.val ≫ v
   let : IsZariskiLocalAtSource (@Etale.{u}) :=
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := @RingHom.Etale)
   have : ∀ i, IsAffine (W i) := fun i => inferInstance
   refine ⟨∐ W, Sigma.desc wi,
     IsZariskiLocalAtSource.sigmaDesc (P := @Etale.{u}) (fun i => inferInstance), inferInstance,
     exists_surjective_sigmaDesc_of_forall_mem_range f g W wi
-      (fun i => pullbackMapOfComp f (V.affineCover.f i.1) (v := v) rfl ≫ h)
+      (fun i => pullbackMapOfComp f (V.affineCover.f i.val) (v := v) rfl ≫ h)
       (fun i => ?_) (fun u => ?_)⟩
   · rw [Category.assoc, hhcomm]
-    exact pullbackMapOfComp_fst f (V.affineCover.f i.1) rfl
+    exact pullbackMapOfComp_fst f (V.affineCover.f i.val) rfl
   · obtain ⟨i, hi, hu⟩ := hs u
     exact ⟨⟨i, hi⟩, hu⟩
 

@@ -434,7 +434,7 @@ theorem exists_isAmple_of_morphismNormMap (f : X ⟶ Y) [IsFinite f] (N : Morphi
     (normInvertible f N (tensorPowModule X L (n y : ℤ)))
     (normGlobalSection f N (tensorPowModule X L (n y : ℤ)) (s y)) with hU
   obtain ⟨T, hT⟩ := isCompact_univ.elim_finite_subcover (fun y : Y => (U y : Set Y))
-    (fun y => (U y).2) fun z _ =>
+    (fun y => (U y).is_open') fun z _ =>
       Set.mem_iUnion.mpr ⟨z, (mem_nonvanishingLocus_normGlobalSection_iff f N _ (s z) z).mpr
         (hfib z)⟩
   -- One common degree for the finitely many sections that are needed.
@@ -470,7 +470,7 @@ theorem exists_isAmple_of_hasNormOfDegree (f : X ⟶ Y) [IsFinite f] (L : X.Modu
     ∃ (M : Y.Modules) (hM : IsInvertibleModule Y M), @Stacks.Ample.IsAmple Y M hM := by
   obtain ⟨N⟩ := hN
   exact exists_isAmple_of_morphismNormMap f N.toMorphismNormMap
-    (surjective_of_hasNormOfDegree f hd N).1 L hL
+    (surjective_of_hasNormOfDegree f hd N).surj L hL
 
 /-- **Stacks Project, Tag 0BD4, case (1).** A finite locally free, finite surjective morphism
 descends the existence of an ample invertible module. The canonical determinant norm of

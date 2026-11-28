@@ -376,8 +376,9 @@ theorem bijective_galoisRestriction [Module.FaithfullyFlat R A] [Algebra.FiniteP
         rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, ← op_comp,
           ← op_comp, hp]
     exact (ht x₁ rfl).trans (ht x₂ (congrArg Subtype.val hx).symm).symm
-  · obtain ⟨t, ht, -⟩ := existsUnique_map_galoisCoverMap B S hS hR hA s hF y.1
-      fun p₁ p₂ hp ↦ map_galoisCover_eq_of_forall_fixed ρ B S hS hR hA s h hF y.1 y.2 p₁ p₂ hp
+  · obtain ⟨t, ht, -⟩ := existsUnique_map_galoisCoverMap B S hS hR hA s hF y.val
+      fun p₁ p₂ hp ↦
+        map_galoisCover_eq_of_forall_fixed ρ B S hS hR hA s h hF y.val y.property p₁ p₂ hp
     exact ⟨t, Subtype.ext ht⟩
 
 end AlgebraicGeometry

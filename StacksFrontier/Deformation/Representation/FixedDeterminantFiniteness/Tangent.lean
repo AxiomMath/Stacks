@@ -329,7 +329,7 @@ theorem finite_quotient_sq_sup_span [IsTopologicalGroup π]
       hcont N (hconj (n + n) _)
     have hzero := hvanish (μ k₁ - μ k₂) fun g hg => by
       rw [deviationFunctional_sub, sub_eq_zero]; exact heq g hg
-    have h1 := hzero _ (b (ε k₁)).2
+    have h1 := hzero _ (b (ε k₁)).property
     have e1 : ∀ k, μ k (b (ε k₁) : T) = b.coord (ε k) (b (ε k₁)) := fun k => by
       rw [← hμ k]; rfl
     rw [LinearMap.sub_apply, e1, e1, sub_eq_zero, Module.Basis.coord_apply,

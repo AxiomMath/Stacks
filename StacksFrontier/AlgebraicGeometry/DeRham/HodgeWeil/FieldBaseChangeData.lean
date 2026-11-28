@@ -157,14 +157,14 @@ private theorem hodgeAlgebraBaseChange_of (n : ℤ) (x : hodgePiece (formsAlgebr
 /-- On a class of `H^q(X, Ω^p_{X/k})` the base change map is the base change map
 `Stacks.HodgeWeil.hodgeBaseChange` of that summand. -/
 theorem hodgeAlgebraBaseChange_of_of (n : ℤ) (i : HodgeBidegreeInt n)
-    (x : hodgeCohomologyComponent (formsAlgebras X.obj.hom) i.1.1 (i.1.2 : ℤ)) :
+    (x : hodgeCohomologyComponent (formsAlgebras X.obj.hom) i.val.1 (i.val.2 : ℤ)) :
     hodgeAlgebraBaseChange K X (DirectSum.of (hodgePiece (formsAlgebras X.obj.hom)) n
         (DirectSum.of (fun i : HodgeBidegreeInt n => (hodgeCohomologyComponent
-          (formsAlgebras X.obj.hom) i.1.1 (i.1.2 : ℤ) : Type u)) i x)) =
+          (formsAlgebras X.obj.hom) i.val.1 (i.val.2 : ℤ) : Type u)) i x)) =
       DirectSum.of (hodgePiece (formsAlgebras ((fieldBaseChange k K).obj X).obj.hom)) n
         (DirectSum.of (fun i : HodgeBidegreeInt n => (hodgeCohomologyComponent
-          (formsAlgebras ((fieldBaseChange k K).obj X).obj.hom) i.1.1 (i.1.2 : ℤ) : Type u)) i
-          (hodgeBaseChange K X i.1.1 (i.1.2 : ℤ) x)) :=
+          (formsAlgebras ((fieldBaseChange k K).obj X).obj.hom) i.val.1 (i.val.2 : ℤ) : Type u)) i
+          (hodgeBaseChange K X i.val.1 (i.val.2 : ℤ) x)) :=
   (hodgeAlgebraBaseChange_of K X n _).trans
   (congrArg (DirectSum.of (hodgePiece (formsAlgebras ((fieldBaseChange k K).obj X).obj.hom)) n)
     (hodgePiecePullback_of (fieldBaseChangeProj X) ((fieldBaseChange k K).obj X).obj.hom
@@ -216,8 +216,8 @@ theorem bijective_hodgeAlgebraBaseChangeLinear_of_bijective
     Function.Bijective (hodgeAlgebraBaseChangeLinear K X) :=
   bijective_of_tmul_of_of
     (fun n (i : HodgeBidegreeInt n) =>
-      (hodgeBaseChangeLinear K X i.1.1 (i.1.2 : ℤ)).toAddMonoidHom)
-    (fun _ i => h i.1.1 (i.1.2 : ℤ)) (hodgeAlgebraBaseChangeLinear K X).toAddMonoidHom
+      (hodgeBaseChangeLinear K X i.val.1 (i.val.2 : ℤ)).toAddMonoidHom)
+    (fun _ i => h i.val.1 (i.val.2 : ℤ)) (hodgeAlgebraBaseChangeLinear K X).toAddMonoidHom
     (fun c n i x => by
       change hodgeAlgebraBaseChangeLinear K X (c ⊗ₜ _) = _
       rw [hodgeAlgebraBaseChangeLinear_tmul, hodgeAlgebraBaseChange_of_of]
@@ -310,7 +310,7 @@ theorem hodgeAlgebraBaseChange_hodgePullbackOf {Y : (SmoothProjectiveScheme k).F
 `(pr, Spec K ⟶ Spec k)`). -/
 theorem hodgeAlgebraBaseChange_hodgeFirstChernClassPiece (L : ((toScheme k).obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-      ((toScheme k).obj X).ringCatSheaf.2 L) :
+      ((toScheme k).obj X).ringCatSheaf.property L) :
     hodgeAlgebraBaseChange K X (DirectSum.of (hodgePiece (formsAlgebras X.obj.hom)) 2
         (hodgeFirstChernClassPiece X (picardClassOf _ L hL))) =
       DirectSum.of (hodgePiece (formsAlgebras ((fieldBaseChange k K).obj X).obj.hom)) 2
@@ -323,7 +323,7 @@ theorem hodgeAlgebraBaseChange_hodgeFirstChernClassPiece (L : ((toScheme k).obj 
       X.obj.hom (specStructure k K) (fieldBaseChangeProj_comp_hom X) 2 bidegreeOneOne
       (hodgeFirstChernClassModule X.obj.hom (picardClassOf _ L hL))).trans
     (congrArg (DirectSum.of (fun i : HodgeBidegreeInt 2 => (hodgeCohomologyComponent
-        (formsAlgebras ((fieldBaseChange k K).obj X).obj.hom) i.1.1 (i.1.2 : ℤ) : Type u))
+        (formsAlgebras ((fieldBaseChange k K).obj X).obj.hom) i.val.1 (i.val.2 : ℤ) : Type u))
         bidegreeOneOne)
       (hodgePullback_hodgeFirstChernClassModule_picardClassOf (fieldBaseChangeProj X)
         ((fieldBaseChange k K).obj X).obj.hom X.obj.hom (specStructure k K)
@@ -337,7 +337,7 @@ theorem twistEquiv_hodgeFirstChernClassTw
       Function.Bijective (hodgeBaseChangeLinear K X p q))
     (L : ((toScheme k).obj X).Modules)
     (hL : AlgebraicGeometry.SheafOfModules.IsInvertible ((toScheme k).obj X).presheaf
-      ((toScheme k).obj X).ringCatSheaf.2 L) :
+      ((toScheme k).obj X).ringCatSheaf.property L) :
     twistEquiv (hodgeFirstChernClassData k) (hodgeFirstChernClassData K)
         (TensorProduct.AlgebraTensorModule.rid k K K)
         (fun X => hodgeAlgebraBaseChangeAlgEquivOfBijective K X (hbij X)) X 1

@@ -766,8 +766,8 @@ private theorem quasiFinite_of_fiberDimension_le_zero
       exact hψC ▸ hψ.comp hC
     exact hg (hUq (Ideal.subset_span hgU))
   refine RingHom.QuasiFinite.ofLocalizationSpanTarget (algebraMap R S) U hU fun g ↦ ?_
-  rw [← IsScalarTower.algebraMap_eq R S (Localization.Away g.1)]
-  exact g.2
+  rw [← IsScalarTower.algebraMap_eq R S (Localization.Away g.val)]
+  exact g.property
 
 private theorem exists_quasiFinite_mvPolynomial_zero_of_fiberDimension_le
     {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
@@ -871,7 +871,7 @@ private theorem exists_fiberDimension_aeval_le_away_of_domain
   obtain ⟨a, ha⟩ := exists_fiberDimension_aeval_le_of_field d hdimF
   obtain ⟨⟨b, m⟩, hb⟩ :=
     IsLocalization.surj ((nonZeroDivisors R).map (algebraMap R S)) a
-  obtain ⟨r, hr, hmr⟩ := m.2
+  obtain ⟨r, hr, hmr⟩ := m.property
   have hrK : IsUnit (algebraMap R K r) := IsLocalization.map_units K ⟨r, hr⟩
   have hscaled := (fiberDimension_aeval_smul_le_iff d a (algebraMap R K r) hrK).mpr ha
   have heq : algebraMap R K r • a = algebraMap S F b := by

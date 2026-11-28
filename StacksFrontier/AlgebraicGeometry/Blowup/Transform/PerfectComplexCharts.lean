@@ -120,7 +120,7 @@ theorem exists_basicOpen_free_baseChange {V : X.Opens} (hV : IsAffineOpen V) {x 
     have : Module.Free (Localization.AtPrime p) (LocalizedModule p.primeCompl (M i₀)) :=
       Module.free_of_flat_of_isLocalRing
     obtain ⟨r, hr, hfree⟩ := Module.exists_free_baseChange_away p (M i₀)
-    have hxr : x ∈ X.basicOpen r := (hV.mem_basicOpen_iff_notMem_primeIdealOf r hx).2 hr
+    have hxr : x ∈ X.basicOpen r := (hV.mem_basicOpen_iff_notMem_primeIdealOf ⟨x, hx⟩ r).2 hr
     refine ⟨g * r, by rw [Scheme.basicOpen_mul]; exact ⟨hxg, hxr⟩, ?_⟩
     intro i hi
     -- freeness over `D(h)` passes to `D(g r)` whenever `D(g r) ≤ D(h)`
@@ -147,7 +147,7 @@ namespace AlgebraicGeometry.ComplexAndDivisorSituation
 
 /-- The situation of a perfect object with the empty divisor. -/
 abbrev ofPerfect (X : Scheme.{u}) (E : DerivedCategory (OXMod.{u, u} X.toRingedSpace))
-    (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect E) :
+    (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect (X := X.toRingedSpace) E) :
     ComplexAndDivisorSituation.{u, u + 1} where
   X := X
   D := ⊤
@@ -172,19 +172,19 @@ an affine open `V` of `X`, a perfect object `E` of `D(𝒪_X)` is the sheaf, tra
 `V ≅ Spec Γ(X, V)`, of a perfect object of `D(Γ(X, V))` (Stacks 06Z0 and 08EB). -/
 theorem exists_isPerfect_presentation
     (hE : Stacks.Cohomology.PerfectComplexes.IsPerfect.{u, u, u + 1} E) (V : X.affineOpens) :
-    ∃ ω : DerivedCategory (ModuleCat.{u} Γ(X, V.1)), StacksDraft.Perfect.IsPerfect ω ∧
-      Nonempty ((Scheme.Modules.restrictFunctor V.1.ι).mapDerivedCategory.obj E ≅
-        (tilde.functor Γ(X, V.1) ⋙
-          Scheme.Modules.restrictFunctor V.2.isoSpec.hom).mapDerivedCategory.obj ω) := by
-  obtain ⟨ω, ⟨e⟩⟩ := Stacks.Duality.exists_nonempty_iso_tilde_of_isQuasicoherent (K := E) V.2
+    ∃ ω : DerivedCategory (ModuleCat.{u} Γ(X, V.val)), StacksDraft.Perfect.IsPerfect ω ∧
+      Nonempty ((Scheme.Modules.restrictFunctor V.val.ι).mapDerivedCategory.obj E ≅
+        (tilde.functor Γ(X, V.val) ⋙
+          Scheme.Modules.restrictFunctor V.property.isoSpec.hom).mapDerivedCategory.obj ω) := by
+  obtain ⟨ω, ⟨e⟩⟩ := Stacks.Duality.exists_nonempty_iso_tilde_of_isQuasicoherent (K := E) V.property
     (PerfectApproximation.isQuasicoherent_homology_of_isPerfect _ E hE)
   refine ⟨ω, (isPerfect_tilde_iff ω).1 ?_, ⟨e⟩⟩
   exact Stacks.Cohomology.PerfectComplexTriangles.isPerfect_of_iso
-    (X := (Spec Γ(X, V.1)).toRingedSpace)
-    ((Scheme.Modules.restrictFunctor V.2.isoSpec.inv).mapDerivedCategory.mapIso e ≪≫
-      (Stacks.AffineTilde.tildeIsoSpecCancelIso V.2).app ω)
-    (isPerfect_restrictFunctor_mapDerivedCategory V.2.isoSpec.inv
-      (isPerfect_restrictFunctor_mapDerivedCategory V.1.ι hE))
+    (X := (Spec Γ(X, V.val)).toRingedSpace)
+    ((Scheme.Modules.restrictFunctor V.property.isoSpec.inv).mapDerivedCategory.mapIso e ≪≫
+      (Stacks.AffineTilde.tildeIsoSpecCancelIso V.property).app ω)
+    (isPerfect_restrictFunctor_mapDerivedCategory V.property.isoSpec.inv
+      (isPerfect_restrictFunctor_mapDerivedCategory V.val.ι hE))
 
 /-- **Every point of a scheme lies in an affine chart of a perfect object.** For a perfect object
 `E` of `D(𝒪_X)`, a point `x` and an open neighbourhood `W` of `x`, there is an affine open
@@ -234,7 +234,7 @@ theorem exists_affineChart_ofPerfect
       by_contra fun hni => hi (ModuleCat.isZero_iff_subsingleton.mp (hzero i hni))
   obtain ⟨B⟩ := Stacks.Eta.BasisPresentation.exists_of_free hfree' hfin' hsupp
   let U : X.affineOpens := X.affineBasicOpen (U := ⟨V, hV⟩) g
-  let T := tilde.functor Γ(X, U.1) ⋙ Scheme.Modules.restrictFunctor U.2.isoSpec.hom
+  let T := tilde.functor Γ(X, U.val) ⋙ Scheme.Modules.restrictFunctor U.property.isoSpec.hom
   let E₀ := DerivedCategory.Q.objPreimage E
   let e₀ : DerivedCategory.Q.obj E₀ ≅ E := DerivedCategory.Q.objObjPreimageIso E
   refine ⟨{ U := U
@@ -243,8 +243,8 @@ theorem exists_affineChart_ofPerfect
             divisor_ideal := by simp [Scheme.IdealSheafData.ideal_top]
             complex := B.toBoundedComplex
             represents := ⟨E₀, ⟨e₀⟩, ⟨?_⟩⟩ }, hxg, (X.basicOpen_le g).trans hVW⟩
-  exact ((Scheme.Modules.restrictFunctor U.1.ι).mapDerivedCategoryFactors.app E₀).symm ≪≫
-    (Scheme.Modules.restrictFunctor U.1.ι).mapDerivedCategory.mapIso e₀ ≪≫ e₁ ≪≫
+  exact ((Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategoryFactors.app E₀).symm ≪≫
+    (Scheme.Modules.restrictFunctor U.val.ι).mapDerivedCategory.mapIso e₀ ≪≫ e₁ ≪≫
     T.mapDerivedCategory.mapIso (F.mapDerivedCategory.mapIso eP ≪≫
       F.mapDerivedCategoryFactors.app P ≪≫ DerivedCategory.Q.mapIso B.iso) ≪≫
     T.mapDerivedCategoryFactors.app B.toBoundedComplex.toCochainComplex
@@ -267,7 +267,7 @@ theorem AffineChart.map_fittingMinorIdeal_eq {S : ComplexAndDivisorSituation.{u,
       C'.complex.fittingMinorIdeal i k := by
   rw [BoundedComplex.map_fittingMinorIdeal]
   exact BoundedComplex.fittingMinorIdeal_eq_of_derivedIso _ _
-    (Stacks.Duality.nonempty_iso_of_nonempty_iso_tilde C'.U.2
+    (Stacks.Duality.nonempty_iso_of_nonempty_iso_tilde C'.U.property
       (AffineChart.representsDerivedIso (C.restrict C'.U hle))
       (AffineChart.representsDerivedIso C')) i k
 

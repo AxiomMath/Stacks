@@ -48,9 +48,10 @@ additivity on the symmetric algebra of two copies, and conclude with Stacks 06V5
 resulting transformation is a morphism of module-valued functors. Stacks 06V7 observes that only
 the two properties named above are used, which is the form proved here.
 
-Everything is stated at the single-universe diagonal `ModuleValuedFunctor.{u, u} A`. That is the
-generality at which the inputs exist: the weight-space decomposition of Stacks 06UZ and the
-lifting criterion of Stacks 06V5 are proved in
+Everything is stated at the single-universe diagonal
+`PresheafOfModules.{u} (algebraRingDiagram.{u} A)`. That is the generality at which the inputs
+exist: the weight-space decomposition of Stacks 06UZ and the lifting criterion of Stacks 06V5 are
+proved in
 `StacksFrontier.Algebra.Module.Adequate.Laurent` for `AdequateFunctor.Laurent.ModuleValuedFunctor`,
 which is itself pinned to one universe. An argument through vanishing of
 `Ext^1(L, F)` would give independent universes, but it needs the Ext-vanishing of Stacks 06ZG,
@@ -256,7 +257,7 @@ private lemma moduleExtension06V7_range_weightSpace (A B N : Type u)
       change (LaurentPolynomial.T (d : ℤ) : LaurentPolynomial B) •
           (Laurent.constantLaurentMap A B (x : B) ⊗ₜ[A] n) =
         Laurent.gradedLaurentMap A B 𝒜 (x : B) ⊗ₜ[A] n
-      rw [hg x.1 x.2, TensorProduct.smul_tmul', mul_comm, smul_eq_mul]
+      rw [hg x.val x.property, TensorProduct.smul_tmul', mul_comm, smul_eq_mul]
       rfl
   | add w w' hw hw' =>
       simp only [map_add, smul_add]
@@ -1548,7 +1549,7 @@ commutes with flat base change and has a direct weight-one coproduct decompositi
 @[stacks 06V7 "splitting under flat base change and weight-one decomposition"]
 public lemma exists_retraction_of_shortExact_of_baseChange_weightOne
     {A : Type u} [CommRing A]
-    {F E L : ModuleValuedFunctor.{u, u} A}
+    {F E L : PresheafOfModules.{u} (algebraRingDiagram.{u} A)}
     (i : F ⟶ E) (p : E ⟶ L) (hip : i ≫ p = 0)
     (hS : (ShortComplex.mk i p hip).ShortExact)
     (hflat : Laurent.PreservesFlatBaseChange A F)
@@ -1572,7 +1573,7 @@ Stacks 06UW, and its weight-one part decomposes by Stacks 06UZ, which are the on
 properties of the kernel the splitting uses. -/
 @[stacks 06V7 "splitting of extensions"]
 public lemma exists_retraction_of_shortExact {A : Type u} [CommRing A]
-    {F E L : ModuleValuedFunctor.{u, u} A}
+    {F E L : PresheafOfModules.{u} (algebraRingDiagram.{u} A)}
     (i : F ⟶ E) (p : E ⟶ L) (hip : i ≫ p = 0)
     (hS : (ShortComplex.mk i p hip).ShortExact)
     (hF : AdequateFunctor.IsAdequate (𝟭 _) F)
@@ -1598,7 +1599,7 @@ module-valued functors on `Alg_A`, where `M` is the functor `B ↦ B ⊗[A] M` o
 and `L` is linearly adequate. Then `G` is adequate. -/
 @[stacks 06V6]
 public lemma isAdequate_of_moduleExtension_shortExact {A : Type u} [CommRing A]
-    (M : ModuleCat.{u} A) (G L : ModuleValuedFunctor.{u, u} A)
+    (M : ModuleCat.{u} A) (G L : PresheafOfModules.{u} (algebraRingDiagram.{u} A))
     (i : moduleExtension.{u, u} A M ⟶ G) (p : G ⟶ L) (hip : i ≫ p = 0)
     (hS : (ShortComplex.mk i p hip).ShortExact)
     (hL : AdequateFunctor.IsLinearlyAdequate (𝟭 _) L) :

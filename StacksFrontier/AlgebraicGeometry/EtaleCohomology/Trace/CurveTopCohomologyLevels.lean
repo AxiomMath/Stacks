@@ -42,17 +42,17 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 variable [∀ (n : ℕ) (S T : B.Scheme) (g : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B g).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.1 S.property)
-    (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+    (SmallEtale.topology B S.obj S.property)
+    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.1 X.property)
+  (SmallEtale.topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.1] [Fact ℓ.Prime]
+variable [IsNoetherian X.obj] [Fact ℓ.Prime]
 
-variable {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
   (p q : ℕ) [Fact p.Prime] [CharP k p] (hcard : Fintype.card k = p ^ q)
@@ -173,10 +173,10 @@ end Quotient
 
 section Representation
 
-variable [ConnectedSpace X.1] (x : GeometricPoint X.1) {r : ℕ}
-  (τ : EtaleFundamentalGroup X.1 x →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ)
-  [CompactSpace (EtaleFundamentalGroup X.1 x)]
-  (H : Subgroup (EtaleFundamentalGroup X.1 x)) [H.Normal] (φ : EtaleFundamentalGroup X.1 x)
+variable [ConnectedSpace X.obj] (x : GeometricPoint X.obj) {r : ℕ}
+  (τ : EtaleFundamentalGroup X.obj x →* GL (Fin r) ℚ_[ℓ]) (hτ : Continuous τ)
+  [CompactSpace (EtaleFundamentalGroup X.obj x)]
+  (H : Subgroup (EtaleFundamentalGroup X.obj x)) [H.Normal] (φ : EtaleFundamentalGroup X.obj x)
 
 omit [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f] in
 /-- **A level isomorphism with the level coinvariants is one with the quotient of
@@ -237,15 +237,15 @@ theorem ker_map_eq_of_levelIsoSet (M : ModuleCat.{u + 1} ℤ_[ℓ]) [Module.Fini
     rw [Submodule.smul_le]
     intro c hc s _
     rw [LinearMap.mem_ker, map_smul]
-    apply e₀.1.injective
+    apply e₀.val.injective
     rw [map_smul, map_zero]
-    obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective _ (e₀.1 (t s))
+    obtain ⟨y, hy⟩ := Submodule.Quotient.mk_surjective _ (e₀.val (t s))
     rw [← hy]
     exact (Submodule.Quotient.mk_eq_zero _).2 (Submodule.smul_mem_smul hc Submodule.mem_top)
   refine le_antisymm ?_ hkill
   have := finite_padicQuotientTower_obj (M := M)
-  have : Finite (S.obj (op (n + 1))) := Finite.of_equiv _ e₁.1.symm.toEquiv
-  have : Finite (S.obj (op n)) := Finite.of_equiv _ e₀.1.symm.toEquiv
+  have : Finite (S.obj (op (n + 1))) := Finite.of_equiv _ e₁.val.symm.toEquiv
+  have : Finite (S.obj (op n)) := Finite.of_equiv _ e₀.val.symm.toEquiv
   let tbar := (I • (⊤ : Submodule ℤ_[ℓ] (S.obj (op (n + 1))))).liftQ t hkill
   have hsurjbar : Function.Surjective tbar := fun y => by
     obtain ⟨s, rfl⟩ := hsurj n y
@@ -255,7 +255,7 @@ theorem ker_map_eq_of_levelIsoSet (M : ModuleCat.{u + 1} ℤ_[ℓ]) [Module.Fini
     have h₁ : Nat.card (S.obj (op (n + 1)) ⧸ I • (⊤ : Submodule ℤ_[ℓ] (S.obj (op (n + 1))))) =
         Nat.card (((padicQuotientTower M).obj (op (n + 1))) ⧸
           I • (⊤ : Submodule ℤ_[ℓ] ((padicQuotientTower M).obj (op (n + 1))))) := by
-      refine Nat.card_congr (Submodule.Quotient.equiv _ _ e₁.1 ?_).toEquiv
+      refine Nat.card_congr (Submodule.Quotient.equiv _ _ e₁.val ?_).toEquiv
       rw [Submodule.map_smul'', Submodule.map_top, LinearEquiv.range]
     have h₂ : Nat.card (((padicQuotientTower M).obj (op (n + 1))) ⧸
           I • (⊤ : Submodule ℤ_[ℓ] ((padicQuotientTower M).obj (op (n + 1))))) =
@@ -266,7 +266,7 @@ theorem ker_map_eq_of_levelIsoSet (M : ModuleCat.{u + 1} ℤ_[ℓ]) [Module.Fini
       obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ z
       exact ⟨Submodule.Quotient.mk y, rfl⟩
     rw [h₁, h₂]
-    exact Nat.card_congr e₀.1.symm.toEquiv
+    exact Nat.card_congr e₀.val.symm.toEquiv
   have hinj : Function.Injective tbar := by
     have : Finite (S.obj (op (n + 1)) ⧸ I • (⊤ : Submodule ℤ_[ℓ] (S.obj (op (n + 1))))) :=
       Finite.of_surjective _ (Submodule.Quotient.mk_surjective _)

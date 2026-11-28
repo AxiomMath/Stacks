@@ -96,7 +96,7 @@ theorem coherentSheafCycle_structureSheafAt [DecidableEq X] (C : ChowSituation.{
   apply Function.locallyFinsuppWithin.ext
   intro z
   have hval : coherentSheafCycle C f (structureSheafAt x) r hb z =
-      (cycleAssociatedToClosedSubscheme C f (integralComponentAt x).subschemeι r).1 z := by
+      (cycleAssociatedToClosedSubscheme C f (integralComponentAt x).subschemeι r).val z := by
     rw [h02QY]; rfl
   rw [hval]
   rcases eq_or_ne z x with heq | hz

@@ -155,7 +155,7 @@ theorem isIso_genericFiberMap
         (W : (pullback pY (Spec.map (CommRingCat.ofHom (algebraMap S.R S.K)))).Opens))
       (iSup_affineOpens_eq_top _) fun W ↦
         (MorphismProperty.isomorphisms.iff _).mpr
-          ((isIso_morphismRestrict_iff_isIso_app _ W.2).mpr (happ W)))
+          ((isIso_morphismRestrict_iff_isIso_app _ W.property).mpr (happ W)))
 
 end Stacks.Models.RegularProperModelSituation
 

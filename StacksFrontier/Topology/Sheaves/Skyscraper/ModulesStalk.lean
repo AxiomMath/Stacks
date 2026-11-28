@@ -45,8 +45,8 @@ noncomputable def skyscraperAbStalkCoconeOfSpecializes {y : X} (h : z ⤳ y) (V 
   pt := V
   ι :=
     { app := fun U => AddCommGrpCat.ofHom
-        (AddMonoidHom.mk' (fun g : PLift (z ∈ U.unop.1) → V =>
-          g ⟨h.mem_open U.unop.1.isOpen U.unop.2⟩) (fun _ _ => rfl))
+        (AddMonoidHom.mk' (fun g : PLift (z ∈ U.unop.val) → V =>
+          g ⟨h.mem_open U.unop.val.isOpen U.unop.property⟩) (fun _ _ => rfl))
       naturality := fun _ _ _ => rfl }
 
 /-- For `z ⤳ y`, evaluation of a germ at `y` of the skyscraper presheaf at `z`. -/

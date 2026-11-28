@@ -79,7 +79,7 @@ theorem not_X_dvd_fermat (i : Fin 3) :
 theorem isRelPrime_fermat_monomial :
     IsRelPrime (X 0 ^ 3 + X 1 ^ 3 + X 2 ^ 3 : MvPolynomial (Fin 3) k) (X 0 * X 1 * X 2) := by
   have h : ∀ i : Fin 3, IsRelPrime (X 0 ^ 3 + X 1 ^ 3 + X 2 ^ 3 : MvPolynomial (Fin 3) k) (X i) :=
-    fun i => ((MvPolynomial.X_prime (R := k) (i := i)).irreducible.isRelPrime_iff_not_dvd.mpr
+    fun i => ((MvPolynomial.prime_X (R := k) (i := i)).irreducible.isRelPrime_iff_not_dvd.mpr
       (not_X_dvd_fermat k i)).symm
   exact ((h 0).mul_right (h 1)).mul_right (h 2)
 
@@ -119,7 +119,7 @@ theorem nonempty_cubicSurface : Nonempty (cubicSurface k) := by
   have hdvd : cubicEquation k ∣ MvPolynomial.X 0 := Ideal.mem_span_singleton.mp
     (Ideal.Quotient.eq_zero_iff_mem.mp (Ideal.mem_bot.mp (HomogeneousIdeal.mem_iff.mpr hmem)))
   obtain ⟨q, hq⟩ := ((prime_cubicEquation k).irreducible.associated_of_dvd
-    (MvPolynomial.X_prime (R := Polynomial k) (i := 0)).irreducible hdvd).symm.dvd
+    (MvPolynomial.prime_X (R := Polynomial k) (i := 0)).irreducible hdvd).symm.dvd
   have hev := congrArg (MvPolynomial.eval (![0, 0, 1] : Fin 3 → Polynomial k)) hq
   simp [cubicEquation] at hev
 

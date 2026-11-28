@@ -64,6 +64,10 @@ transitivity `M ⊗_𝒫 ε_*𝒩 ≅ ε_*((M ⊗_𝒫 π^{-1}ℬ) ⊗_{π^{-1}�
 * [Stacks Project, Tag 03CZ](https://stacks.math.columbia.edu/tag/03CZ), extension of scalars.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated

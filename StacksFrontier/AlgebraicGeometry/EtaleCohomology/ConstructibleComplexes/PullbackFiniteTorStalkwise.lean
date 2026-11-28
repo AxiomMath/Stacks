@@ -274,7 +274,7 @@ public theorem pullbackPreservesLocallyFiniteTorDimension
       Stacks.SheafOfModules.DerivedTensorProduct.{u + 1, u, max (u + 1) w r, d}
         ((constantCoefficientRingedSite.{u, max (u + 1) w, r} B X Λ).over U)) :
     PullbackPreservesLocallyFiniteTorDimension.{u, w, r, d} B f Λ T T' := by
-  let : HasProducts.{u} (ModuleCat.{max (u + 1) w} Λ) := fun _ => ModuleCat.hasLimitsOfShape
+  let : HasProducts.{u} (ModuleCat.{max (u + 1) w} Λ) := ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
   let : LocallySmall.{max (u + 1) w r} (SmallEtale B X.obj X.property) :=
     ⟨fun _ _ => small_max.{max (u + 1) w r} _⟩
   let : LocallySmall.{max (u + 1) w r} (SmallEtale B Y.obj Y.property) :=
@@ -286,7 +286,7 @@ public theorem pullbackPreservesLocallyFiniteTorDimension
         (geometricSitePoint B X (.ofPoint X.obj z)).ulift.{max (u + 1) w r})).FullSubcategory,
       Φ.obj.fiber.obj V)
     (fun V ψ => ψ.1.obj.over ψ.2)
-    (fun V => isConservativeFamilyOfPoints_uliftGeometricSitePoint_over.{u, max (u + 1) w, r}
+    (fun V => isConservativeFamilyOfPoints_uliftGeometricSitePoint_over.{u, max w r}
       B X V) ?_
   intro U'
   obtain ⟨S₀, hS₀, hbound⟩ := hK (SmallEtale.final B Y.obj Y.property)

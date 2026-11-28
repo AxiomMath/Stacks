@@ -255,7 +255,8 @@ theorem subbundleEmbeddingRestrict_pushforward_flatPullback_eq_topChernCap (U : 
     k α
   have hψ0 := relativeDimension_of_isOpenImmersion ψ.hom
   have hr := relativeDimension_dualVectorBundleRestrict N U (r' + e)
-  have hm : ∀ t : V, (V.ι ≫ dualVectorBundleToBase N).base t ∈ rankLocus E e := fun t ↦ hE t.2
+  have hm : ∀ t : V, (V.ι ≫ dualVectorBundleToBase N).base t ∈ rankLocus E e :=
+    fun t ↦ hE t.property
   let eE : (Scheme.Modules.pullback (V.ι ≫ dualVectorBundleToBase N)).obj E ≅
       (Scheme.Modules.pullback ψ.hom).obj
         ((Scheme.Modules.pullback q).obj ((Scheme.Modules.pullback U.ι).obj E)) :=

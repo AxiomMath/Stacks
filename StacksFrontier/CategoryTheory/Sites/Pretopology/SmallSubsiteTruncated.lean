@@ -64,9 +64,9 @@ form a small type: such a covering is a target, an index type in `𝒯`, and a f
 morphisms over it. -/
 lemma small_covering_index_mem (𝒯 : Set (Type (max u v w))) [Small.{max u v w} 𝒯] :
     Small.{max u v w} {𝒰 : Covering.{u, v, max u v w} C // 𝒰.2.I₀ ∈ 𝒯} := by
-  let F : (Σ (U : C) (t : 𝒯) (X : t.1 → C), ∀ i, X i ⟶ U) →
+  let F : (Σ (U : C) (t : 𝒯) (X : t.val → C), ∀ i, X i ⟶ U) →
       {𝒰 : Covering.{u, v, max u v w} C // 𝒰.2.I₀ ∈ 𝒯} :=
-    fun p => ⟨⟨p.1, ⟨p.2.1.1, p.2.2.1, p.2.2.2⟩⟩, p.2.1.2⟩
+    fun p => ⟨⟨p.1, ⟨p.2.1.val, p.2.2.1, p.2.2.2⟩⟩, p.2.1.property⟩
   refine small_of_surjective (f := F) ?_
   rintro ⟨⟨U, ⟨I, X, g⟩⟩, h⟩
   exact ⟨⟨U, ⟨I, h⟩, X, g⟩, rfl⟩
@@ -78,7 +78,7 @@ theorem small_covTrunc (IsCov : Covering.{u, v, max u v w} C → Prop)
     Small.{max u v w} {𝒰 // CovTrunc IsCov κ 𝒯 𝒰} := by
   have := small_covering_index_mem (C := C) 𝒯
   exact small_of_injective (f := fun 𝒰 : {𝒰 // CovTrunc IsCov κ 𝒯 𝒰} =>
-    (⟨𝒰.1, 𝒰.2.2⟩ : {𝒰 : Covering C // 𝒰.2.I₀ ∈ 𝒯})) fun a b h => Subtype.ext (by
+    (⟨𝒰.val, 𝒰.property.2⟩ : {𝒰 : Covering C // 𝒰.2.I₀ ∈ 𝒯})) fun a b h => Subtype.ext (by
       simpa using congrArg Subtype.val h)
 
 end Trunc
@@ -106,8 +106,8 @@ lemma mk_sigma_le_of_le (hK : ℵ₀ ≤ #K) {A : Type w} (hA : #A ≤ #K) {B : 
     _ = #K := mul_eq_self hK
 
 /-- A chosen embedding into `K` of a type of cardinality at most `#K`. -/
-noncomputable def embK (A : {X : Type w // #X ≤ #K}) : A.1 ↪ K :=
-  Classical.choice (Cardinal.le_def _ _ |>.mp A.2)
+noncomputable def embK (A : {X : Type w // #X ≤ #K}) : A.val ↪ K :=
+  Classical.choice (Cardinal.le_def _ _ |>.mp A.property)
 
 /-- The type decoded from a code, with its cardinality bound `#K`. A `Σ`-code `sigma a b` decodes
 to `Σ x : El a, El (b (embK (El a) x))`. -/
@@ -116,28 +116,29 @@ noncomputable def El (hK : ℵ₀ ≤ #K) (hT : ∀ j, #(T j) ≤ #K) :
   | base j => ⟨T j, hT j⟩
   | unit => ⟨PUnit, mk_punit.trans_le (one_le_aleph0.trans hK)⟩
   | sigma a b =>
-    ⟨Σ x : (El hK hT a).1, (El hK hT (b (embK (El hK hT a) x))).1,
-      mk_sigma_le_of_le hK (El hK hT a).2 fun x => (El hK hT (b (embK (El hK hT a) x))).2⟩
+    ⟨Σ x : (El hK hT a).val, (El hK hT (b (embK (El hK hT a) x))).val,
+      mk_sigma_le_of_le hK (El hK hT a).property fun x =>
+          (El hK hT (b (embK (El hK hT a) x))).property⟩
 
 variable {T}
 
 /-- The collection of decoded types is closed under `Σ`-types: a family of decoded types over a
 decoded type has a decoded `Σ`-type. -/
 lemma sigma_mem_range (hK : ℵ₀ ≤ #K) (hT : ∀ j, #(T j) ≤ #K) {A : Type w}
-    (hA : A ∈ Set.range fun c => (El T hK hT c).1) {B : A → Type w}
-    (hB : ∀ x, B x ∈ Set.range fun c => (El T hK hT c).1) :
-    (Σ x, B x) ∈ Set.range fun c => (El T hK hT c).1 := by
+    (hA : A ∈ Set.range fun c => (El T hK hT c).val) {B : A → Type w}
+    (hB : ∀ x, B x ∈ Set.range fun c => (El T hK hT c).val) :
+    (Σ x, B x) ∈ Set.range fun c => (El T hK hT c).val := by
   classical
   obtain ⟨a, rfl⟩ := hA
   choose c hc using hB
-  obtain rfl : B = fun x => (El T hK hT (c x)).1 := funext fun x => (hc x).symm
+  obtain rfl : B = fun x => (El T hK hT (c x)).val := funext fun x => (hc x).symm
   let e := embK (El T hK hT a)
   let b : K → IdxCode K ι := fun k => if h : ∃ x, e x = k then c h.choose else unit
   have hb : ∀ x, b (e x) = c x := fun x => by
     have h : ∃ y, e y = e x := ⟨x, rfl⟩
     simp only [b, dite_eq_left h, e.injective h.choose_spec]
   refine ⟨sigma a b, ?_⟩
-  change (Σ x : (El T hK hT a).1, (El T hK hT (b (e x))).1) = _
+  change (Σ x : (El T hK hT a).val, (El T hK hT (b (e x))).val) = _
   simp only [hb]
 
 end IdxCode
@@ -175,19 +176,19 @@ theorem exists_covTrunc_isSite
   obtain ⟨hIso, hComp, hBC⟩ := hSite
   -- One representative per value of the combinatorial invariant `arrowSet`.
   let Cls := {c : Σ U : C, Set (Σ V : C, V ⟶ U) // ∃ 𝒰 : Covering C, IsCov 𝒰 ∧ arrowSet 𝒰 = c}
-  let rep : Cls → Covering C := fun c => c.2.choose
+  let rep : Cls → Covering C := fun c => c.property.choose
   -- The coverings whose index types seed `𝒯`.
   let 𝒮 : Set (Covering C) := Cov₀ ∪ Set.range rep
   have : Small.{max u v w} 𝒮 := small_union _ _
-  let T : Shrink.{max u v w} 𝒮 → Type (max u v w) := fun j => ((equivShrink 𝒮).symm j).1.2.I₀
+  let T : Shrink.{max u v w} 𝒮 → Type (max u v w) := fun j => ((equivShrink 𝒮).symm j).val.2.I₀
   have hT𝒮 : ∀ 𝒰 (h : 𝒰 ∈ 𝒮), T (equivShrink 𝒮 ⟨𝒰, h⟩) = 𝒰.2.I₀ := fun 𝒰 h =>
-    congrArg (fun x : 𝒮 => x.1.2.I₀) ((equivShrink 𝒮).symm_apply_apply ⟨𝒰, h⟩)
+    congrArg (fun x : 𝒮 => x.val.2.I₀) ((equivShrink 𝒮).symm_apply_apply ⟨𝒰, h⟩)
   let κ : Cardinal.{max u v w} := ℵ₀ ⊔ sum fun j => #(T j)
   let K : Type (max u v w) := κ.out
   have hKκ : #K = κ := mk_out κ
   have hK : ℵ₀ ≤ #K := by rw [hKκ]; exact le_sup_left
   have hT : ∀ j, #(T j) ≤ #K := fun j => by rw [hKκ]; exact (le_sum _ j).trans le_sup_right
-  let 𝒯 : Set (Type (max u v w)) := Set.range fun c => (IdxCode.El T hK hT c).1
+  let 𝒯 : Set (Type (max u v w)) := Set.range fun c => (IdxCode.El T hK hT c).val
   have h𝒯 : Small.{max u v w} 𝒯 := small_range _
   have h𝒮 : ∀ 𝒰 ∈ 𝒮, IsCov 𝒰 → CovTrunc IsCov κ 𝒯 𝒰 := fun 𝒰 h hcov =>
     ⟨⟨hcov, by rw [← hT𝒮 𝒰 h, ← hKκ]; exact hT _⟩, ⟨.base (equivShrink 𝒮 ⟨𝒰, h⟩), hT𝒮 𝒰 h⟩⟩
@@ -203,6 +204,6 @@ theorem exists_covTrunc_isSite
     obtain ⟨P, π₁, π₂, hpb, hcov⟩ := covBounded_baseChangeCond_univ hBC 𝒰 h𝒰.1 V g
     exact ⟨P, π₁, π₂, hpb, hcov, h𝒰.2⟩
   · let c : Cls := ⟨arrowSet 𝒰, 𝒰, h𝒰, rfl⟩
-    obtain ⟨hcov, heq⟩ := c.2.choose_spec
+    obtain ⟨hcov, heq⟩ := c.property.choose_spec
     exact ⟨rep c, h𝒮 _ (Or.inr ⟨c, rfl⟩) hcov,
       (combEquiv_of_arrowSet_eq (rep c) 𝒰 heq).symm⟩

@@ -280,7 +280,7 @@ public def firstOrderExtension [Module.Flat (TrivSqZeroExt k V) Q]
           (congrArg Subtype.val h),
         fun y ↦ by
           obtain ⟨x, hx⟩ := exists_firstOrderConormalHom_eq π hπa hπ hker
-            (RingHom.mem_ker.1 y.2)
+            (RingHom.mem_ker.1 y.property)
           exact ⟨x, Subtype.ext hx⟩⟩
   dsimp only [algebraExtensionProblem]
   exact
@@ -292,7 +292,7 @@ public def firstOrderExtension [Module.Flat (TrivSqZeroExt k V) Q]
       kernelEquiv := e
       map_I := by
         intro i
-        have h : i = 0 := Subtype.ext i.2
+        have h : i = 0 := Subtype.ext i.property
         rw [h]
         simp only [map_zero, Submodule.coe_zero] }
 

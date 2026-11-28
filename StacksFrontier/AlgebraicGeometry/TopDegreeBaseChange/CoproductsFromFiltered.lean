@@ -79,7 +79,7 @@ noncomputable abbrev totalι [HasCoproduct f] (s : Finset (Discrete α)) :
 summand. -/
 theorem subι_comp_liftToFinsetObj_map {s s' : Finset (Discrete α)} (h : s ⟶ s') (x : ↥s) :
     subι f s x ≫ (liftToFinsetObj (Discrete.functor f)).map h =
-      subι f s' ⟨x.1, h.down.down x.2⟩ := by
+      subι f s' ⟨x.val, h.down.down x.property⟩ := by
   simp [liftToFinsetObj, subι]
 
 /-- The injection of a summand into a finite sub-coproduct, followed by the leg of the cocone,

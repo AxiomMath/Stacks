@@ -56,7 +56,7 @@ presentation, then `Hom(F, G)` is an algebraic space affine and of finite presen
 theorem isAffineFinitePresentationAlgebraicSpaceOverBase_of_isFinitePresentation
     (s : HomSituation B S hS)
     (hf : IsFinitePresentation B S hS s.f.hom) (hF : s.F.IsFinitePresentationOnSite)
-    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B S hS s.X.2 s.f.hom s.G)
+    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hproper : HasProperSupportOver s.f s.G) :
     s.IsAffineFinitePresentationAlgebraicSpaceOverBase (modulePushforwardCoherence B S hS) :=
   isAffineFinitePresentationAlgebraicSpaceOverBase_of_stages_of_isFinitePresentation
@@ -78,7 +78,7 @@ of the site. -/
 theorem isAffineAlgebraicSpaceOverBase_of_isFinitePresentation
     (s : HomSituation B S hS)
     (hf : IsFinitePresentation B S hS s.f.hom)
-    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B S hS s.X.2 s.f.hom s.G)
+    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hproper : HasProperSupportOver s.f s.G)
     (hF : ∃ μ < B.cutoff, IsEtaleLocallyGeneratedBelow B S hS μ s.F) :
     s.IsAffineAlgebraicSpaceOverBase (modulePushforwardCoherence B S hS) :=
@@ -103,7 +103,7 @@ quasi-coherent F), and affine of finite presentation over B for F of finite pres
 theorem isAffineAlgebraicSpaceOverBase_and_finitePresentation
     (s : HomSituation B S hS)
     (hf : IsFinitePresentation B S hS s.f.hom)
-    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B S hS s.X.2 s.f.hom s.G)
+    (hG : s.G.IsFinitePresentationOnSite) (hflat : IsFlatOver B S hS s.X.property s.f.hom s.G)
     (hproper : HasProperSupportOver s.f s.G) :
     ((∃ μ < B.cutoff, IsEtaleLocallyGeneratedBelow B S hS μ s.F) →
         s.IsAffineAlgebraicSpaceOverBase (modulePushforwardCoherence B S hS)) ∧

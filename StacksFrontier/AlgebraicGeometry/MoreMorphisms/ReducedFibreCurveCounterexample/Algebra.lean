@@ -170,7 +170,7 @@ theorem algebraMap_notMem_maximalIdeal_pow {A : Type u} [CommRing A] [IsDedekind
   have hle : q.ramificationIdx A * q.inertiaDeg A ≤ Module.finrank K L := by
     rw [← hsum]
     exact Finset.single_le_sum (f := fun q' : (q.under A).primesOver (integralClosure A L) ↦
-      q'.1.ramificationIdx A * q'.1.inertiaDeg A) (fun _ _ ↦ Nat.zero_le _)
+      q'.val.ramificationIdx A * q'.val.inertiaDeg A) (fun _ _ ↦ Nat.zero_le _)
       (Finset.mem_univ ⟨q, inferInstance, ⟨rfl⟩⟩)
   have : q.ramificationIdx A ≤ Module.finrank K L :=
     le_trans (Nat.le_mul_of_pos_right _ (Ideal.inertiaDeg_pos q A)) hle

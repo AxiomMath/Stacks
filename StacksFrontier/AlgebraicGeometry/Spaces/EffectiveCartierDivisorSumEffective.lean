@@ -310,45 +310,45 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (X : Algebra
 
 /-- The étale chart of `X` on which `AlgebraicGeometry.Space.sumClosedSubspaces` is formed, as
 an object of the small étale site. -/
-abbrev sumAtlasChart : SmallEtale B S hS X.1 :=
+abbrev sumAtlasChart : SmallEtale B S hS X.obj :=
   ⟨CostructuredArrow.mk (atlasHom B S hS X), atlasHom_etale B S hS X⟩
 
 /-- The chart `AlgebraicGeometry.Space.sumAtlasChart` is surjective on points. -/
-theorem sumAtlasChart_isSurjective : IsSurjective B S hS (sumAtlasChart B S hS X).1.hom :=
-  (presheafSurjective_iff_isSurjective_yoneda B S hS X.1 X.2 _
+theorem sumAtlasChart_isSurjective : IsSurjective B S hS (sumAtlasChart B S hS X).obj.hom :=
+  (presheafSurjective_iff_isSurjective_yoneda B S hS X.obj X.property _
     (atlasHom B S hS X)).1 (atlasHom_surjective B S hS X)
 
 /-- **A sieve containing every affine chart over a fixed surjective chart is covering.** Every
 étale chart `U` of `X` is covered by the single chart `U ×_X Uc`, which lies over `Uc`, and that
 chart is in turn covered by affine charts over it; an affine chart over `U ×_X Uc` lies over
 both `U` and `Uc`. -/
-theorem sieve_mem_of_forall_isAffine_hom (Uc : SmallEtale B S hS X.1)
-    (hsurj : IsSurjective B S hS Uc.1.hom) (U : SmallEtale B S hS X.1)
+theorem sieve_mem_of_forall_isAffine_hom (Uc : SmallEtale B S hS X.obj)
+    (hsurj : IsSurjective B S hS Uc.obj.hom) (U : SmallEtale B S hS X.obj)
     (T : Sieve U)
-    (h : ∀ A : SmallEtale B S hS X.1,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj A)) →
+    (h : ∀ A : SmallEtale B S hS X.obj,
+      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
       (A ⟶ Uc) → ∀ k : A ⟶ U, T k) :
-    T ∈ SmallEtale.topology B S hS X.1 U := by
-  have : (AffineEtale.inclusion B S hS X.1).IsCoverDense
-      (SmallEtale.topology B S hS X.1) :=
-    (AffineEtale.inclusion_isSpecialCocontinuous B S hS X.1 X.2).2.isCoverDense'
-  refine (SmallEtale.topology B S hS X.1).transitive
-    (SmallEtale.coversTop_of_isSurjective B S hS X.1 X.2 Uc hsurj U) _ ?_
+    T ∈ SmallEtale.topology B S hS X.obj U := by
+  have : (AffineEtale.inclusion B S hS X.obj).IsCoverDense
+      (SmallEtale.topology B S hS X.obj) :=
+    (AffineEtale.inclusion_isSpecialCocontinuous B S hS X.obj X.property).2.isCoverDense'
+  refine (SmallEtale.topology B S hS X.obj).transitive
+    (SmallEtale.coversTop_of_isSurjective B S hS X.obj X.property Uc hsurj U) _ ?_
   rintro Y f ⟨i, ⟨m⟩⟩
-  refine (SmallEtale.topology B S hS X.1).superset_covering ?_
-    ((AffineEtale.inclusion B S hS X.1).is_cover_of_isCoverDense
-      (SmallEtale.topology B S hS X.1) Y)
+  refine (SmallEtale.topology B S hS X.obj).superset_covering ?_
+    ((AffineEtale.inclusion B S hS X.obj).is_cover_of_isCoverDense
+      (SmallEtale.topology B S hS X.obj) Y)
   rintro Z g ⟨A, l, k, ⟨rfl⟩⟩
   change T ((l ≫ k) ≫ f)
   simpa only [Category.assoc] using T.downward_closed (h _ A.property (k ≫ m) (k ≫ f)) l
 
 /-- **Sections of `𝒪_X` are determined on the affine charts lying over a fixed surjective
 chart.** -/
-theorem structureSection_ext_of_forall_isAffine_hom (Uc : SmallEtale B S hS X.1)
-    (hsurj : IsSurjective B S hS Uc.1.hom) (U : (SmallEtale B S hS X.1)ᵒᵖ)
+theorem structureSection_ext_of_forall_isAffine_hom (Uc : SmallEtale B S hS X.obj)
+    (hsurj : IsSurjective B S hS Uc.obj.hom) (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (s t : ToType ((structureRingSheaf B S hS X).obj.obj U))
-    (h : ∀ A : SmallEtale B S hS X.1,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj A)) →
+    (h : ∀ A : SmallEtale B S hS X.obj,
+      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
       (A ⟶ Uc) → ∀ k : A ⟶ U.unop,
         ((structureRingSheaf B S hS X).obj.map k.op).hom s =
           ((structureRingSheaf B S hS X).obj.map k.op).hom t) :
@@ -368,13 +368,13 @@ theorem structureSection_ext_of_forall_isAffine_hom (Uc : SmallEtale B S hS X.1)
 
 /-- **Membership in a sheaf of ideals of `𝒪_X` is checked on the affine charts lying over a
 fixed surjective chart.** -/
-theorem mem_structureSubmodule_of_forall_isAffine_hom (Uc : SmallEtale B S hS X.1)
-    (hsurj : IsSurjective B S hS Uc.1.hom)
+theorem mem_structureSubmodule_of_forall_isAffine_hom (Uc : SmallEtale B S hS X.obj)
+    (hsurj : IsSurjective B S hS Uc.obj.hom)
     (N : (SheafOfModules.unit (structureRingSheaf B S hS X)).Submodule)
-    (U : (SmallEtale B S hS X.1)ᵒᵖ)
+    (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (s : ToType ((structureRingSheaf B S hS X).obj.obj U))
-    (h : ∀ A : SmallEtale B S hS X.1,
-      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.1).obj A)) →
+    (h : ∀ A : SmallEtale B S hS X.obj,
+      IsAffine ((BigFppfOver.toScheme B S hS).obj ((SmallEtale.toOver B S hS X.obj).obj A)) →
       (A ⟶ Uc) → ∀ k : A ⟶ U.unop,
         ((structureRingSheaf B S hS X).obj.map k.op).hom s ∈ N.obj (op A)) :
     s ∈ N.obj U :=
@@ -387,13 +387,13 @@ section Multiplication
 /-- A local section of the structure sheaf of `X`, regarded as a module over itself: the module
 of sections of `𝒪_X` and its spelling through `AlgebraicGeometry.Space.modulePresheaf` have the
 same carrier and differ only in how they are indexed. -/
-def unitSectionOf {U : (SmallEtale B S hS X.1)ᵒᵖ}
+def unitSectionOf {U : (SmallEtale B S hS X.obj)ᵒᵖ}
     (z : (modulePresheaf B S hS X (SheafOfModules.unit (structureRingSheaf B S hS X))).obj U) :
     ToType ((structureRingSheaf B S hS X).obj.obj U) := z
 
 /-- `AlgebraicGeometry.Space.unitSectionOf` sends the zero section to zero. -/
 @[simp]
-theorem unitSectionOf_zero {U : (SmallEtale B S hS X.1)ᵒᵖ} :
+theorem unitSectionOf_zero {U : (SmallEtale B S hS X.obj)ᵒᵖ} :
     unitSectionOf B S hS X
       (0 : (modulePresheaf B S hS X
         (SheafOfModules.unit (structureRingSheaf B S hS X))).obj U) = 0 :=
@@ -401,7 +401,7 @@ theorem unitSectionOf_zero {U : (SmallEtale B S hS X.1)ᵒᵖ} :
 
 /-- `AlgebraicGeometry.Space.unitSectionOf` is additive. -/
 @[simp]
-theorem unitSectionOf_add {U : (SmallEtale B S hS X.1)ᵒᵖ}
+theorem unitSectionOf_add {U : (SmallEtale B S hS X.obj)ᵒᵖ}
     (z z' : (modulePresheaf B S hS X
       (SheafOfModules.unit (structureRingSheaf B S hS X))).obj U) :
     unitSectionOf B S hS X (z + z') =
@@ -409,11 +409,11 @@ theorem unitSectionOf_add {U : (SmallEtale B S hS X.1)ᵒᵖ}
   rfl
 
 /-- The ring of sections of `𝒪_X` over an étale chart is commutative. -/
-theorem unitSection_mul_comm {U : (SmallEtale B S hS X.1)ᵒᵖ}
+theorem unitSection_mul_comm {U : (SmallEtale B S hS X.obj)ᵒᵖ}
     (a b : ToType ((structureRingSheaf B S hS X).obj.obj U)) : a * b = b * a :=
   mul_comm (G := ToType ((structureCommRings B S hS X).obj U)) a b
 
-variable (D₁ D₂ : ClosedSubspaces B S hS X.1)
+variable (D₁ D₂ : ClosedSubspaces B S hS X.obj)
 
 /-- The multiplication `𝓘_{D₁} ⊗_{𝒪_X} 𝓘_{D₂} ⟶ 𝒪_X` of the defining ideal sheaves of two
 closed subspaces, at the level of presheaves of `𝒪_X`-modules: tensor the inclusion of
@@ -431,7 +431,7 @@ def idealMulPresheafHom :
 
 /-- The presheaf-level multiplication of defining ideal sheaves sends a pure tensor of local
 sections to their product. -/
-theorem idealMulPresheafHom_app_tmul (U : (SmallEtale B S hS X.1)ᵒᵖ)
+theorem idealMulPresheafHom_app_tmul (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     {a b : ToType ((structureRingSheaf B S hS X).obj.obj U)}
     (ha : a ∈ definingIdealAt B S hS X D₁ U) (hb : b ∈ definingIdealAt B S hS X D₂ U) :
     (show ToType ((structureRingSheaf B S hS X).obj.obj U) from
@@ -444,7 +444,7 @@ theorem idealMulPresheafHom_app_tmul (U : (SmallEtale B S hS X.1)ᵒᵖ)
 /-- **The product of the defining ideals of `D₁` and `D₂` lies in the defining ideal of their
 sum.** On an affine chart over the chart on which the sum is formed the two agree, and both
 membership and the formula are local on the small étale site. -/
-theorem mul_mem_definingIdealAt_sumClosedSubspaces (U : (SmallEtale B S hS X.1)ᵒᵖ)
+theorem mul_mem_definingIdealAt_sumClosedSubspaces (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     {a b : ToType ((structureRingSheaf B S hS X).obj.obj U)}
     (ha : a ∈ definingIdealAt B S hS X D₁ U) (hb : b ∈ definingIdealAt B S hS X D₂ U) :
     a * b ∈ definingIdealAt B S hS X (sumClosedSubspaces B S hS X D₁ D₂) U := by
@@ -452,7 +452,7 @@ theorem mul_mem_definingIdealAt_sumClosedSubspaces (U : (SmallEtale B S hS X.1)�
     (sumAtlasChart_isSurjective B S hS X)
     (definingIdealSheaf B S hS X (sumClosedSubspaces B S hS X D₁ D₂)) U _
     fun A hA m k => ?_
-  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.1.left) := hA
+  have : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
   rw [definingIdealSheaf_obj, definingIdealAt_sumClosedSubspaces_of_isAffine B S hS X D₁ D₂ A m,
     map_mul]
   exact Ideal.mul_mem_mul (definingIdealAt_map B S hS X D₁ k.op a ha)
@@ -460,7 +460,7 @@ theorem mul_mem_definingIdealAt_sumClosedSubspaces (U : (SmallEtale B S hS X.1)�
 
 /-- Every local section in the image of the presheaf-level multiplication lies in the defining
 ideal of the sum. -/
-theorem idealMulPresheafHom_mem (U : (SmallEtale B S hS X.1)ᵒᵖ)
+theorem idealMulPresheafHom_mem (U : (SmallEtale B S hS X.obj)ᵒᵖ)
     (z : (modulePresheaf B S hS X (idealSheafOfModules B S hS X D₁) ⊗
       modulePresheaf B S hS X (idealSheafOfModules B S hS X D₂)).obj U) :
     unitSectionOf B S hS X (((idealMulPresheafHom B S hS X D₁ D₂).app U).hom z) ∈
@@ -469,7 +469,7 @@ theorem idealMulPresheafHom_mem (U : (SmallEtale B S hS X.1)ᵒᵖ)
       (((idealMulPresheafHom B S hS X D₁ D₂).app U).hom z) ∈
       definingIdealAt B S hS X (sumClosedSubspaces B S hS X D₁ D₂) U) z
     (fun x y => ?_) (fun w w' hw hw' => ?_)
-  · exact mul_mem_definingIdealAt_sumClosedSubspaces B S hS X D₁ D₂ U x.2 y.2
+  · exact mul_mem_definingIdealAt_sumClosedSubspaces B S hS X D₁ D₂ U x.property y.property
   · exact cast (congrArg
       (fun v => unitSectionOf B S hS X v ∈
         definingIdealAt B S hS X (sumClosedSubspaces B S hS X D₁ D₂) U)
@@ -551,7 +551,7 @@ theorem toSheafify_comp_tensorProductLeftUnitor
 
 section Comparison
 
-variable (D₁ D₂ : ClosedSubspaces B S hS X.1)
+variable (D₁ D₂ : ClosedSubspaces B S hS X.obj)
 
 /-- Restricting `AlgebraicGeometry.Space.definingIdealTensorMul` along the unit of sheafification
 gives the presheaf-level multiplication of the two defining ideal sheaves. -/
@@ -649,7 +649,7 @@ theorem monoRange_definingIdealTensorMul (hD₂ : IsEffectiveCartierDivisor B S 
     (sumIdealHom_comp_ι B S hS X D₁ D₂)) ?_
   refine structureSubmodule_le_of_forall_isAffine_hom B S hS X (sumAtlasChart B S hS X)
     (sumAtlasChart_isSurjective B S hS X) _ _ fun A hA mA => ?_
-  have hAff : IsAffine ((BigFppfOver.toScheme B S hS).obj A.1.left) := hA
+  have hAff : IsAffine ((BigFppfOver.toScheme B S hS).obj A.obj.left) := hA
   refine le_of_eq_of_le
     (definingIdealAt_sumClosedSubspaces_of_isAffine B S hS X D₁ D₂ A mA) ?_
   refine Ideal.mul_le.2 fun a ha b hb => ?_

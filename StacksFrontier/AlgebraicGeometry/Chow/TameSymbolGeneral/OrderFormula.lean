@@ -91,10 +91,10 @@ theorem isIntegral_of_forall_normalizationOrd_eq_zero {y : Fˣ}
     obtain ⟨⟨a, s⟩, hs⟩ := IsLocalization.mk'_surjective m.asIdeal.primeCompl
       (u : Localization.AtPrime m.asIdeal)
     have := isScalarTower_localization A F m.asIdeal
-    refine ⟨a, s, s.2, ?_⟩
+    refine ⟨a, s, s.property, ?_⟩
     have hs0 : algebraMap ↥(integralClosure A F) F (s : ↥(integralClosure A F)) ≠ 0 :=
       (map_ne_zero_iff _ (IsFractionRing.injective _ F)).mpr
-        (fun h ↦ s.2 (h ▸ m.asIdeal.zero_mem))
+        (fun h ↦ s.property (h ▸ m.asIdeal.zero_mem))
     have h := congrArg (algebraMap (Localization.AtPrime m.asIdeal) F)
       (IsLocalization.mk'_spec (Localization.AtPrime m.asIdeal) a s)
     rw [map_mul, ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply] at h
@@ -102,7 +102,7 @@ theorem isIntegral_of_forall_normalizationOrd_eq_zero {y : Fˣ}
     exact h
   obtain ⟨b, hb⟩ := Algebra.mem_bot.mp hmem
   rw [← hb]
-  exact b.2
+  exact b.property
 
 /-- **`ord_A` as a combination of the valuations of the normalization**:
 `ord_A(x) = ∑_𝔪 ord_A(t_𝔪) · v_𝔪(x)`. -/

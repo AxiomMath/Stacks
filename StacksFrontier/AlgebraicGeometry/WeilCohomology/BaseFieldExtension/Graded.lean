@@ -59,7 +59,7 @@ theorem baseChange_decompose (v : V) (n : ℤ) :
   classical
   conv_rhs => rw [← sum_support_decompose 𝒱 v, tmul_sum, map_sum]
   rw [coe_decompose_sum_of_mem 𝒲 _ (fun m => ψ (1 ⊗ₜ (decompose 𝒱 v m : V)))
-    (fun m => hψ m _ (decompose 𝒱 v m).2) n]
+    (fun m => hψ m _ (decompose 𝒱 v m).property) n]
   split_ifs with h
   · rfl
   · rw [DFinsupp.notMem_support_iff.mp h, Submodule.coe_zero, tmul_zero, map_zero]
@@ -75,7 +75,7 @@ theorem mem_iff_baseChange_mem (v : V) (n : ℤ) : v ∈ 𝒱 n ↔ ψ (1 ⊗ₜ
   rw [← sum_support_decompose 𝒱 v]
   refine Submodule.sum_mem _ fun m _ => ?_
   by_cases hm : m = n
-  · subst hm; exact (decompose 𝒱 v m).2
+  · subst hm; exact (decompose 𝒱 v m).property
   · rw [key m hm]; exact zero_mem _
 
 /-- The restriction `F' ⊗_F V_n → W_n` of a graded isomorphism `F' ⊗_F V ≅ W`. -/
@@ -86,7 +86,7 @@ def baseChangeGradeMap (n : ℤ) : F' ⊗[F] 𝒱 n →ₗ[F'] 𝒲 n :=
       simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
         LinearMap.baseChange_tmul, Submodule.coe_subtype]
       rw [tmul_eq_smul_one_tmul, map_smul]
-      exact Submodule.smul_mem _ _ (hψ n v v.2)
+      exact Submodule.smul_mem _ _ (hψ n v v.property)
     | add x y hx hy =>
       simp only [map_add] at hx hy ⊢
       exact add_mem hx hy
@@ -123,7 +123,7 @@ theorem bijective_baseChangeGradeMap (n : ℤ) : Bijective (baseChangeGradeMap �
         rfl
       | add z z' hz hz' => rw [map_add, map_add, map_add, hz, hz', map_add, decompose_add]; rfl
     change ψ _ = _
-    rw [key, hx, decompose_of_mem_same 𝒲 y.2]
+    rw [key, hx, decompose_of_mem_same 𝒲 y.property]
 
 /-- **A graded isomorphism `F' ⊗_F V ≅ W` restricts to `F' ⊗_F V_n ≅ W_n`.** -/
 def baseChangeGradeEquiv (n : ℤ) : F' ⊗[F] 𝒱 n ≃ₗ[F'] 𝒲 n :=

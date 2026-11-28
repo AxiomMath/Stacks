@@ -66,7 +66,7 @@ germ. -/
 theorem localRingAtEquivStalk_algebraMap_section (X : Over (Spec (.of k))) {U : X.left.Opens}
     (hU : IsAffineOpen U) (x : U) (r : Γ(X.left, U)) :
     localRingAtEquivStalk X hU x (algebraMap Γ(X.left, U) (localRingAt (hU.primeIdealOf x)) r) =
-      X.left.presheaf.germ U x x.2 r := by
+      X.left.presheaf.germ U x x.property r := by
   let : Algebra Γ(X.left, U) (X.left.presheaf.stalk (x : X.left)) :=
     TopCat.Presheaf.algebra_section_stalk X.left.presheaf x
   have := hU.isLocalization_stalk x
@@ -90,9 +90,10 @@ theorem localRingAtEquivStalk_algebraMap (X : Over (Spec (.of k))) {U : X.left.O
   let := stalkAlgebraOver X (x : X.left)
   rw [IsScalarTower.algebraMap_apply k Γ(X.left, U) (localRingAt (hU.primeIdealOf x)),
     localRingAtEquivStalk_algebraMap_section]
-  change X.left.presheaf.germ U x x.2 ((X.hom.appLE ⊤ U _) ((Scheme.ΓSpecIso (.of k)).inv a)) =
+  change X.left.presheaf.germ U x x.property ((X.hom.appLE ⊤ U _)
+      ((Scheme.ΓSpecIso (.of k)).inv a)) =
     (X.hom.stalkMap x) (StructureSheaf.toStalk k (X.hom.base x) a)
-  exact germ_appLE_apply X.hom ⊤ U _ _ x.2 _
+  exact germ_appLE_apply X.hom ⊤ U _ _ x.property _
 
 section Chart
 
@@ -111,7 +112,7 @@ noncomputable abbrev chartDeformation (Y : SchemeDeformationCategory (Λ := Λ) 
 /-- The point of a deformation corresponding to `x` lies in the open corresponding to `U`. -/
 theorem specialMap_mem_restrictedOpen (Y : SchemeDeformationCategory (Λ := Λ) (k := k) X) :
     Y.specialMap (x : X.left) ∈ restrictedOpen Y U :=
-  ⟨x, x.2, rfl⟩
+  ⟨x, x.property, rfl⟩
 
 /-- The germ map from the sections of the chart deformation to the local ring of the
 deformation at `x`. -/
@@ -154,7 +155,7 @@ theorem chartStalkMap_apply (Y : SchemeDeformationCategory (Λ := Λ) (k := k) X
 theorem stalkMap_chartStalkMap (Y : SchemeDeformationCategory (Λ := Λ) (k := k) X)
     (t : Γ((restrictedOpen Y U).toScheme, ⊤)) :
     Y.specialMap.stalkMap (x : X.left) (chartStalkMap X hU x Y t) =
-      X.left.presheaf.germ U x x.2 ((chartDeformation X hU Y).hom.map.hom t) := by
+      X.left.presheaf.germ U x x.property ((chartDeformation X hU Y).hom.map.hom t) := by
   rw [chartStalkMap_apply, chartDeformation_special_apply, germ_appLE_apply]
 
 include hU in
@@ -208,7 +209,7 @@ theorem isLocalization_chartStalkMap (Y : SchemeDeformationCategory (Λ := Λ) (
       (Y.scheme.presheaf.stalk (Y.specialMap (x : X.left))) (h𝒰.primeIdealOf y).asIdeal
       ((restrictedOpen Y U).topIso.hom t)
     refine h1.symm.trans (Iff.trans ?_ h2)
-    change IsUnit (X.left.presheaf.germ U x x.2 ((chartDeformation X hU Y).hom.map.hom t)) ↔
+    change IsUnit (X.left.presheaf.germ U x x.property ((chartDeformation X hU Y).hom.map.hom t)) ↔
       IsUnit (Y.scheme.presheaf.germ (restrictedOpen Y U) _ (specialMap_mem_restrictedOpen X x Y)
         ((restrictedOpen Y U).topIso.hom t))
     rw [← chartStalkMap_apply X hU x Y t]

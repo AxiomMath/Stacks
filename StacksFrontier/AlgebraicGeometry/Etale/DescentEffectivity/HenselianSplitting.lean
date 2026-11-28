@@ -69,7 +69,7 @@ private lemma exists_isIdempotentElem_lift_of_henselianPair
       InducesBijectionOnIdempotents (I.map (algebraMap A C)) :=
     ((henselianPair_tfae.{u, u} A I).out 1 4).mp hI
   obtain ⟨b, hb⟩ := (hall B).2 ⟨e, he⟩
-  exact ⟨b.1, b.2, congrArg Subtype.val hb⟩
+  exact ⟨b.val, b.property, congrArg Subtype.val hb⟩
 
 /-- A nonempty closed subset of an affine scheme contains a closed point, and the prime of a
 closed point contains every ideal contained in the Jacobson radical. -/
@@ -85,7 +85,7 @@ private lemma exists_isMaximal_mem_of_isClosed
     obtain ⟨x, hx⟩ := hne
     rw [hK] at hx
     have hx' : x.asIdeal = ⊤ := by simpa [PrimeSpectrum.zeroLocus] using hx
-    exact x.2.ne_top hx'
+    exact x.isPrime.ne_top hx'
   obtain ⟨m, hm, hKm⟩ := (Ideal.ne_top_iff_exists_maximal).mp hKne
   have : m.IsMaximal := hm
   refine ⟨m, hm, ?_, hJ.trans (Ring.jacobson_le_of_isMaximal m)⟩
@@ -226,7 +226,7 @@ lemma exists_coprod_isOpenImmersion_isFinite_etale_and_isEmpty_closedFiber
       exact Ideal.map_le_iff_le_comap.mpr
         (hIA.trans (Ring.jacobson_le_of_isMaximal (m.comap (algebraMap A B))))
     obtain ⟨m, hm, hp, hJm⟩ := exists_isMaximal_mem_of_isClosed s hsClosed
-      (Set.nonempty_iff_ne_empty.mpr hne) (I.map (algebraMap A B)) hJ
+      (Set.ne_empty_iff_nonempty.mp hne) (I.map (algebraMap A B)) hJ
     have : m.IsMaximal := hm
     let p : Spec (.of B) := ⟨m, hm.isPrime⟩
     have hbp : b ∉ m := by simpa [p] using (PrimeSpectrum.mem_basicOpen b p).mp hp.1
@@ -238,7 +238,7 @@ lemma exists_coprod_isOpenImmersion_isFinite_etale_and_isEmpty_closedFiber
       PrimeSpectrum.comap ρ ⟨⊥, inferInstance⟩
     let qRaw : PrimeSpectrum (TensorProduct A B (A ⧸ I)) :=
       PrimeSpectrum.comap qEquiv.symm.toRingHom qbar
-    let q : Spec (.of (TensorProduct A B (A ⧸ I))) := ⟨qRaw.asIdeal, qRaw.2⟩
+    let q : Spec (.of (TensorProduct A B (A ⧸ I))) := ⟨qRaw.asIdeal, qRaw.isPrime⟩
     have hqD₀ : q ∈ D₀ := by
       change e₀ ∉ q.asIdeal
       change eMod ∉ qbar.asIdeal
@@ -303,15 +303,15 @@ lemma exists_coprod_isOpenImmersion_isFinite_etale_and_isEmpty_closedFiber
     ext x
     constructor
     · rintro ⟨u, rfl⟩
-      refine ⟨⟨j u.1, ?_⟩, rfl⟩
-      have huD : k u.1 ∈ D_b := u.2
-      change T.isoSpec.hom (j u.1) ∈ D_b
+      refine ⟨⟨j u.val, ?_⟩, rfl⟩
+      have huD : k u.val ∈ D_b := u.property
+      change T.isoSpec.hom (j u.val) ∈ D_b
       simpa only [k, Scheme.Hom.comp_apply] using huD
     · rintro ⟨x, rfl⟩
-      have hxD : T.isoSpec.hom x.1 ∈ D_b := x.2
-      obtain ⟨u, hu⟩ := hDsubset (T.isoSpec.hom x.1) hxD
-      have hu' : k u = T.isoSpec.hom x.1 := by simpa using hu
-      have hju : j u = x.1 := T.isoSpec.hom.injective hu'
+      have hxD : T.isoSpec.hom x.val ∈ D_b := x.property
+      obtain ⟨u, hu⟩ := hDsubset (T.isoSpec.hom x.val) hxD
+      have hu' : k u = T.isoSpec.hom x.val := by simpa using hu
+      have hju : j u = x.val := T.isoSpec.hom.injective hu'
       refine ⟨⟨u, ?_⟩, hju⟩
       change k u ∈ D_b
       rw [hu']

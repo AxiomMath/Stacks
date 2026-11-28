@@ -695,7 +695,7 @@ def stabilizerActionOverPairs {S : Scheme.{u}} (G : GroupoidScheme S) :
 /-- The canonical action of the base-changed stabilizer on the arrows over the pair scheme. -/
 instance {S : Scheme.{u}} (G : GroupoidScheme S) :
     ModObj (stabilizerOverPairs G) (arrowsOverPairs G) :=
-  (stabilizerActionOverPairs G).1
+  (stabilizerActionOverPairs G).val
 
 /-- In a groupoid, two parallel arrows differ by a unique endomorphism of their target. -/
 private lemma evaluation_existsUnique_comp {S : Scheme.{u}} (G : GroupoidScheme S)
@@ -755,7 +755,7 @@ theorem stabilizerActionOverPairs_pseudoTorsor {S : Scheme.{u}}
     simpa only [hloopPoint] using h
   have hact : pairPoint • x = y := by
     apply arrowPoint_injective G
-    rw [Hom.smul_def, (stabilizerActionOverPairs G).2 T pairPoint x, hpairPoint]
+    rw [Hom.smul_def, (stabilizerActionOverPairs G).property T pairPoint x, hpairPoint]
     apply arrowOverTargetHom_injective G
     rw [stabilizer_smul_arrow]
     exact hcompose
@@ -764,7 +764,7 @@ theorem stabilizerActionOverPairs_pseudoTorsor {S : Scheme.{u}}
   have hcomposeG : G.compose (stabilizerArrowHom G (stabilizerPoint G g)) fx
       (stabilizerArrowHom_arrowOverTarget_composable G (stabilizerPoint G g)
         (arrowPoint G x)) = fy := by
-    have hp := (stabilizerActionOverPairs G).2 T g x
+    have hp := (stabilizerActionOverPairs G).property T g x
     change arrowPoint G (g • x) = _ at hp
     rw [hg] at hp
     have h := congrArg (arrowOverTargetHom G) hp.symm

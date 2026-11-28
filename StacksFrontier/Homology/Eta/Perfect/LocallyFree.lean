@@ -255,12 +255,12 @@ private noncomputable def etaKerEquiv {A U V : Type*} [CommRing A]
   let e : fetaTerm f d i →ₗ[A] fpowSub f U i × fpowSub f V (i + 1) :=
     LinearMap.prod
       (LinearMap.codRestrict (fpowSub f U i) (fetaTerm f d i).subtype
-        (fun x => x.2.1))
+        (fun x => x.property.1))
       (LinearMap.codRestrict (fpowSub f V (i + 1))
-        ((fLoc f d).comp (fetaTerm f d i).subtype) (fun x => x.2.2))
+        ((fLoc f d).comp (fetaTerm f d i).subtype) (fun x => x.property.2))
   have he : ∀ x, e x ∈ LinearMap.ker (boundary f d i) := by
     intro x
-    change fLoc f d x.1 - fLoc f d x.1 = 0
+    change fLoc f d x.val - fLoc f d x.val = 0
     exact sub_self _
   let e' := LinearMap.codRestrict (LinearMap.ker (boundary f d i)) e he
   have hinj : Function.Injective e' := fun x y h => Subtype.ext <|
@@ -269,17 +269,17 @@ private noncomputable def etaKerEquiv {A U V : Type*} [CommRing A]
   have hsurj : Function.Surjective e' := by
     intro p
     let x : fetaTerm f d i :=
-      ⟨(p.1.1 : Loc f U), p.1.1.2, by
-        have hp : fLoc f d (p.1.1 : Loc f U) - (p.1.2 : Loc f V) = 0 := p.2
-        change fLoc f d (p.1.1 : Loc f U) ∈ fpowSub f V (i + 1)
+      ⟨(p.val.1 : Loc f U), p.val.1.property, by
+        have hp : fLoc f d (p.val.1 : Loc f U) - (p.val.2 : Loc f V) = 0 := p.property
+        change fLoc f d (p.val.1 : Loc f U) ∈ fpowSub f V (i + 1)
         rw [sub_eq_zero.mp hp]
-        exact p.1.2.2⟩
+        exact p.val.2.property⟩
     refine ⟨x, ?_⟩
     apply Subtype.ext
     apply Prod.ext
     · exact Subtype.ext rfl
     · apply Subtype.ext
-      have hp : fLoc f d (p.1.1 : Loc f U) - (p.1.2 : Loc f V) = 0 := p.2
+      have hp : fLoc f d (p.val.1 : Loc f U) - (p.val.2 : Loc f V) = 0 := p.property
       exact sub_eq_zero.mp hp
   exact LinearEquiv.ofBijective e' ⟨hinj, hsurj⟩
 
@@ -308,7 +308,7 @@ private noncomputable def fpowSubEquiv
   have heinj : Function.Injective e := fun x y hxy =>
     hinj (fUnit_zpow_smul_injective i (congrArg Subtype.val hxy))
   have hesurj : Function.Surjective e := fun x =>
-    (mem_fpowSub.mp x.2).imp fun _ hm => Subtype.ext hm
+    (mem_fpowSub.mp x.property).imp fun _ hm => Subtype.ext hm
   exact LinearEquiv.ofBijective e ⟨heinj, hesurj⟩
 
 
@@ -357,8 +357,8 @@ private theorem etaTerm_retraction_of_minorIdeal_isPrincipal
     let P := fpowSub f (Fin m → A) i
     let Q := fpowSub f (Fin n → A) (i + 1)
     let inclusion : E →ₗ[A] P × Q := LinearMap.prod
-      (LinearMap.codRestrict P E.subtype (fun x => x.2.1))
-      (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.2.2))
+      (LinearMap.codRestrict P E.subtype (fun x => x.property.1))
+      (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.property.2))
     ∃ retraction : P × Q →ₗ[A] E,
       retraction.comp inclusion = LinearMap.id := by
   classical
@@ -418,8 +418,8 @@ private theorem etaTerm_retraction_of_minorIdeal_isPrincipal
   change eE.symm (r (eW.symm _)) = x
   have he : eW.symm
       (LinearMap.prod
-        (LinearMap.codRestrict P E.subtype (fun x => x.2.1))
-        (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.2.2)) x) =
+        (LinearMap.codRestrict P E.subtype (fun x => x.property.1))
+        (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.property.2)) x) =
       (eE x : W) := rfl
   have hx : r (eE x) = eE x := LinearMap.congr_fun hr (eE x)
   rw [he, hx]
@@ -448,8 +448,8 @@ public theorem etaTerm_finite_projective_and_split_of_idealI_isPrincipal
     let P := fpowSub f (Fin (C.rank i) → A) i
     let Q := fpowSub f (Fin (C.rank (i + 1)) → A) (i + 1)
     let inclusion : E →ₗ[A] P × Q := LinearMap.prod
-      (LinearMap.codRestrict P E.subtype (fun x => x.2.1))
-      (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.2.2))
+      (LinearMap.codRestrict P E.subtype (fun x => x.property.1))
+      (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.property.2))
     (∃ hfin : Module.Finite A E,
       letI := hfin
       ∃ hproj : Module.Projective A E,
@@ -464,8 +464,8 @@ public theorem etaTerm_finite_projective_and_split_of_idealI_isPrincipal
   let P := fpowSub f U i
   let Q := fpowSub f V (i + 1)
   let inclusion : E →ₗ[A] P × Q := LinearMap.prod
-    (LinearMap.codRestrict P E.subtype (fun x => x.2.1))
-    (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.2.2))
+    (LinearMap.codRestrict P E.subtype (fun x => x.property.1))
+    (LinearMap.codRestrict Q ((fLoc f d).comp E.subtype) (fun x => x.property.2))
   have hU : Function.Injective (toLoc f U) := toLoc_injective_of_isSMulRegular hf.isSMulRegular
   have hV : Function.Injective (toLoc f V) := toLoc_injective_of_isSMulRegular hf.isSMulRegular
   let eP := fpowSubEquiv f i hU
@@ -481,7 +481,7 @@ public theorem etaTerm_finite_projective_and_split_of_idealI_isPrincipal
   refine ⟨⟨hfin, hproj, ?_⟩, r, hr⟩
   have hP : Module.rankAtStalk (R := A) P = Module.rankAtStalk (R := A) U :=
     (Module.rankAtStalk_eq_of_equiv eP).symm
-  let upper : E →ₗ[A] P := LinearMap.codRestrict P E.subtype (fun x => x.2.1)
+  let upper : E →ₗ[A] P := LinearMap.codRestrict P E.subtype (fun x => x.property.1)
   have hu : Function.Injective upper := fun x y h =>
     Subtype.ext (congrArg (fun z : P => (z : Loc f U)) h)
   have hmem (x : U) : fpowMap f U (i + 1) x ∈ E := by
@@ -543,7 +543,7 @@ private lemma baseChange_ker_of_split
     rw [← LinearMap.baseChange_comp, hr, LinearMap.baseChange_id]
   have hzero : (h.baseChange B).comp (j.baseChange B) = 0 := by
     rw [← LinearMap.baseChange_comp]
-    have hj : h.comp j = 0 := by ext x; exact x.2
+    have hj : h.comp j = 0 := by ext x; exact x.property
     rw [hj, LinearMap.baseChange_zero]
   change LinearMap.range (j.baseChange B) = _
   apply le_antisymm
@@ -571,9 +571,9 @@ private lemma graph_ker_split
     (hN : IsSMulRegular N f) (d : M →ₗ[A] N) (i : ℤ)
     (r : fpowSub f M i × fpowSub f N (i + 1) →ₗ[A] fetaTerm f d i)
     (hr : r.comp (LinearMap.prod
-      (LinearMap.codRestrict (fpowSub f M i) (fetaTerm f d i).subtype (fun x => x.2.1))
+      (LinearMap.codRestrict (fpowSub f M i) (fetaTerm f d i).subtype (fun x => x.property.1))
       (LinearMap.codRestrict (fpowSub f N (i + 1))
-        ((fLoc f d).comp (fetaTerm f d i).subtype) (fun x => x.2.2))) = LinearMap.id) :
+        ((fLoc f d).comp (fetaTerm f d i).subtype) (fun x => x.property.2))) = LinearMap.id) :
     ∃ s : M × N →ₗ[A] LinearMap.ker (graphMap f d),
       s.comp (LinearMap.ker (graphMap f d)).subtype = LinearMap.id := by
   let e := LinearEquiv.ofBijective (graphToEta f d i)
@@ -581,17 +581,17 @@ private lemma graph_ker_split
   let p := (fpowEquiv f hM i).prodCongr (fpowEquiv f hN (i + 1))
   refine ⟨e.symm.toLinearMap.comp (r.comp p.toLinearMap), ?_⟩
   refine LinearMap.ext fun x => e.injective ?_
-  change e (e.symm (r (p x.1))) = e x
+  change e (e.symm (r (p x.val))) = e x
   rw [e.apply_symm_apply]
-  have he : p x.1 =
-      (⟨(e x : Loc f M), (e x).2.1⟩,
-       ⟨fLoc f d (e x : Loc f M), (e x).2.2⟩) := by
+  have he : p x.val =
+      (⟨(e x : Loc f M), (e x).property.1⟩,
+       ⟨fLoc f d (e x : Loc f M), (e x).property.2⟩) := by
     apply Prod.ext
     · exact Subtype.ext rfl
     · apply Subtype.ext
-      change fpowMap f N (i + 1) x.1.2 = fLoc f d (fpowMap f M i x.1.1)
+      change fpowMap f N (i + 1) x.val.2 = fLoc f d (fpowMap f M i x.val.1)
       rw [fpowMap_succ]
-      have hx : d x.1.1 = f • x.1.2 := sub_eq_zero.mp x.2
+      have hx : d x.val.1 = f • x.val.2 := sub_eq_zero.mp x.property
       simp only [fpowMap_apply, fLoc_zpow_smul, fLoc_toLoc, hx]
   rw [he]
   exact LinearMap.congr_fun hr (e x)
@@ -602,7 +602,7 @@ private lemma baseChange_map
     (p : Submodule A X) (l : X →ₗ[A] Y) :
     Submodule.baseChange B (p.map l) = (p.baseChange B).map (l.baseChange B) := by
   let t : p →ₗ[A] p.map l := (l.comp p.subtype).codRestrict _
-    (fun x => Submodule.mem_map_of_mem x.2)
+    (fun x => Submodule.mem_map_of_mem x.property)
   have ht : Function.Surjective t := by
     rintro ⟨y, x, hx, hxy⟩
     exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩
@@ -622,9 +622,9 @@ private lemma fetaTerm_eq_map_graph
   constructor
   · intro hx
     obtain ⟨y, hy⟩ := graphToEta_surjective f hN d i ⟨x, hx⟩
-    exact ⟨y.1, y.2, congrArg Subtype.val hy⟩
+    exact ⟨y.val, y.property, congrArg Subtype.val hy⟩
   · rintro ⟨y, hy, rfl⟩
-    exact (graphToEta f d i ⟨y, hy⟩).2
+    exact (graphToEta f d i ⟨y, hy⟩).property
 
 private lemma ambientMap_fpowMap
     {A B M P : Type*} [CommRing A] [CommRing B] [Algebra A B]
@@ -925,10 +925,10 @@ theorem surjective_etaTermBaseChangeMap (C : BoundedComplex A) (f : A) (hf : IsR
     (hg : IsRegular (algebraMap A B f)) (hI : ∀ i : ℤ, (idealI C f i).IsPrincipal) (i : ℤ) :
     Function.Surjective (etaTermBaseChangeMap C f hf hg hI i) := by
   intro y
-  have hy : y.1 ∈ Submodule.map (ambientBaseChangeMap (B := B) C f i)
+  have hy : y.val ∈ Submodule.map (ambientBaseChangeMap (B := B) C f i)
       (Submodule.baseChange B (fetaTerm f (C.d i).mulVecLin i)) := by
     rw [map_ambientBaseChangeMap_baseChange_fetaTerm C f hf hg hI i]
-    exact y.2
+    exact y.property
   obtain ⟨z, hz, hzy⟩ := hy
   obtain ⟨x, rfl⟩ := hz
   exact ⟨x, Subtype.ext hzy⟩
@@ -971,7 +971,7 @@ theorem injective_etaTermBaseChangeMap (C : BoundedComplex A) (f : A) (hf : IsRe
       LinearMap.baseChange B (graphMap f d) (LinearMap.baseChange B K.subtype z) = 0 := by
     intro z
     rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp,
-      show (graphMap f d).comp K.subtype = 0 from LinearMap.ext fun w => w.2,
+      show (graphMap f d).comp K.subtype = 0 from LinearMap.ext fun w => w.property,
       LinearMap.baseChange_zero, LinearMap.zero_apply]
   -- the first component of the base-changed graph inclusion is injective
   have hfst : ∀ z w : B ⊗[A] K,
@@ -1140,7 +1140,7 @@ theorem isIso_pullbackComparison_extendScalars_mulVecLin (φ : A →+* B) (C : B
   let b : ModuleCat.of A N ⟶ ModuleCat.of A N := ModuleCat.ofHom (f • LinearMap.id)
   have hw : CategoryTheory.CategoryStruct.comp p a =
       CategoryTheory.CategoryStruct.comp q b :=
-    ModuleCat.hom_ext (LinearMap.ext fun x => sub_eq_zero.mp x.2)
+    ModuleCat.hom_ext (LinearMap.ext fun x => sub_eq_zero.mp x.property)
   have hP : CategoryTheory.IsPullback p q a b := by
     apply CategoryTheory.IsPullback.of_map (CategoryTheory.forget (ModuleCat A)) hw
     rw [CategoryTheory.Limits.Types.isPullback_iff]

@@ -82,7 +82,7 @@ theorem kummerPolyMap_injective {n} (hn : 0 < n) : Function.Injective (kummerPol
 
 /-- `1 / X^m = (X⁻¹)^m` in `F[X]_X`. -/
 theorem mk'_one_X_pow (m : ℕ) (s : Submonoid.powers (X : F[X])) (hs : (s : F[X]) = X ^ m) :
-    IsLocalization.mk' (Ring F) (1 : F[X]) s = ((isUnit_coord F).unit⁻¹ : (Ring F)ˣ).1 ^ m := by
+    IsLocalization.mk' (Ring F) (1 : F[X]) s = ((isUnit_coord F).unit⁻¹ : (Ring F)ˣ).val ^ m := by
   rw [IsLocalization.mk'_eq_iff_eq_mul, map_one, hs, map_pow, ← mul_pow,
     Units.inv_mul_of_eq (IsUnit.unit_spec _), one_pow]
 
@@ -139,19 +139,19 @@ theorem adjoin_coord_basis_eq_top (hn : 0 < n) :
       refine Subalgebra.mul_mem _ ?_ (Subalgebra.pow_mem _ hcoord _)
       have h := hconst a
       rwa [IsScalarTower.algebraMap_apply F F[X] (Ring F), ← Polynomial.C_eq_algebraMap] at h
-  have hinv : ((isUnit_coord F).unit⁻¹ : (Ring F)ˣ).1 ∈ S := by
+  have hinv : ((isUnit_coord F).unit⁻¹ : (Ring F)ˣ).val ∈ S := by
     have hx : coord F * (coord F ^ (n - 1) *
         kummerMap k F n (IsLocalization.Away.invSelf (X : k[X]))) = 1 := by
       rw [← mul_assoc, ← pow_succ', Nat.sub_add_cancel hn, ← kummerMap_coord k F n, ← map_mul,
         coord, IsLocalization.Away.mul_invSelf, map_one]
-    have h : ((isUnit_coord F).unit⁻¹ : (Ring F)ˣ).1 = coord F ^ (n - 1) *
+    have h : ((isUnit_coord F).unit⁻¹ : (Ring F)ˣ).val = coord F ^ (n - 1) *
         algebraMap (Ring k) (Ring F) (IsLocalization.Away.invSelf (X : k[X])) :=
       Units.inv_eq_of_mul_eq_one_right (by rwa [IsUnit.unit_spec])
     rw [h]
     exact Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hcoord _) (Subalgebra.algebraMap_mem _ _)
   refine eq_top_iff.mpr fun z _ ↦ ?_
   obtain ⟨p, s, rfl⟩ := IsLocalization.exists_mk'_eq (Submonoid.powers (X : F[X])) z
-  obtain ⟨m, hm⟩ := s.2
+  obtain ⟨m, hm⟩ := s.property
   rw [IsLocalization.mk'_eq_mul_mk'_one, mk'_one_X_pow F m s hm.symm]
   exact Subalgebra.mul_mem _ (hpoly p) (Subalgebra.pow_mem _ hinv _)
 
@@ -231,7 +231,7 @@ theorem kummerMap_formallyUnramified [Algebra.IsSeparable k F] (hn : IsUnit (n :
   have hD : D = 0 := by
     apply Derivation.ext_of_adjoin_eq_top _ (adjoin_coord_basis_eq_top k F n hn0)
     rintro x (hx | ⟨i, rfl⟩)
-    · rw [Set.mem_singleton_iff.mp hx, Derivation.zero_apply]
+    · rw [Set.mem_singleton_iff.mp hx, zero_apply]
       have h1 : D (coord F ^ n) = 0 := by
         rw [← kummerMap_coord k F n]
         exact D.map_algebraMap _
@@ -241,7 +241,7 @@ theorem kummerMap_formallyUnramified [Algebra.IsSeparable k F] (hn : IsUnit (n :
         have := hn.map (algebraMap k (Ring F))
         rwa [map_natCast] at this
       exact (hu.smul_eq_zero).mp h1
-    · rw [Derivation.zero_apply]
+    · rw [zero_apply]
       set a := Module.finBasis k F i
       have h1 : D (aeval (algebraMap F (Ring F) a)
           ((minpoly k a).map (algebraMap k (Ring k)))) = 0 := by
@@ -255,7 +255,7 @@ theorem kummerMap_formallyUnramified [Algebra.IsSeparable k F] (hn : IsUnit (n :
     rw [← KaehlerDifferential.span_range_derivation (Ring k) (Ring F), Submodule.span_eq_bot]
     rintro _ ⟨y, rfl⟩
     change D y = 0
-    rw [hD, Derivation.zero_apply]
+    rw [hD, zero_apply]
   exact (Submodule.subsingleton_iff (Ring F)).mp (subsingleton_of_bot_eq_top htop.symm)
 
 /-- The ring `k[x]_x` is a Dedekind domain. -/

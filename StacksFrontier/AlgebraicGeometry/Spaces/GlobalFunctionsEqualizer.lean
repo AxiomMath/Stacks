@@ -237,8 +237,6 @@ theorem presheaf_etale_chartRelocalizeRestrict
     MorphismProperty.IsStableUnderBaseChange.respectsIso
   presheaf_chartRelocalizeRestrict_of_respectsIso B g p _ hpe
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the pullbacks in the over category and of presheaves is slow
 /-- The base change of the kernel pair of a chart is the kernel pair of the base-changed chart. -/
 theorem isPullback_chartRelocalizeRestrict (r₁ r₂ : R ⟶ U)
     (hR : IsPullback (yoneda.map r₁) (yoneda.map r₂) p p) :

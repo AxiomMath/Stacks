@@ -267,7 +267,7 @@ theorem mem_weilDivisor_comp_primeDivisorRestrictEquiv [IsLocallyNoetherian X]
     quasiCompact_iff_forall_isAffineOpen.mp inferInstance V (isAffineOpen_opensRange _)
   have hlf : LocallyFinite
       (fun W : PrimeDivisor U.toScheme => if D W = 0 then ∅ else W.support) := hD
-  refine ⟨V, V.2, X.affineCover.covers x, ?_⟩
+  refine ⟨V, V.is_open', X.affineCover.covers x, ?_⟩
   refine Set.Finite.of_finite_image (f := primeDivisorRestrictEquiv U hU)
     ((hlf.finite_nonempty_inter_compact hK).subset ?_)
     (primeDivisorRestrictEquiv U hU).injective.injOn
@@ -283,9 +283,9 @@ family on them is locally finite on one exactly when it is locally finite on the
 def weilDivisorRestrictEquiv [IsLocallyNoetherian X] :
     WeilDivisor X ≃+ WeilDivisor U.toScheme where
   toFun D := ⟨fun W => D.val ((primeDivisorRestrictEquiv U hU).symm W),
-    mem_weilDivisor_comp_primeDivisorRestrictEquiv_symm U hU D.2⟩
+    mem_weilDivisor_comp_primeDivisorRestrictEquiv_symm U hU D.property⟩
   invFun D := ⟨fun Z => D.val (primeDivisorRestrictEquiv U hU Z),
-    mem_weilDivisor_comp_primeDivisorRestrictEquiv U hU D.2⟩
+    mem_weilDivisor_comp_primeDivisorRestrictEquiv U hU D.property⟩
   left_inv D := Subtype.ext (funext fun Z =>
     congrArg D.val ((primeDivisorRestrictEquiv U hU).symm_apply_apply Z))
   right_inv D := Subtype.ext (funext fun W =>

@@ -147,17 +147,17 @@ pushforward of `W` to `S`; the underlying morphism of schemes is unchanged. -/
 def finiteEtaleComposeFiberInclusion (hf : finiteEtale f) (t : GeometricPoint T)
     (W : FiniteEtaleOver T) (g : (finiteEtaleFiberFunctor t).obj W) :
     (finiteEtaleFiberFunctor (t.map f)).obj ((finiteEtaleCompose hf).obj W) :=
-  ⟨g.1, by
-    change g.1 ≫ W.hom ≫ f = t.hom ≫ f
-    rw [← Category.assoc, g.2]⟩
+  ⟨g.val, by
+    change g.val ≫ W.hom ≫ f = t.hom ≫ f
+    rw [← Category.assoc, g.property]⟩
 
 /-- The geometric fibre of the terminal finite étale cover has at most one point: a lift of `t`
 to `T` itself is `t`. -/
 theorem subsingleton_finiteEtaleFiber_finiteEtaleOverTerminal (t : GeometricPoint T) :
     Subsingleton ((finiteEtaleFiberFunctor t).obj (finiteEtaleOverTerminal T)) := by
   refine ⟨fun a b ↦ Subtype.ext ?_⟩
-  have ha : a.1 ≫ 𝟙 (finiteEtaleOverTerminal T).left = t.hom := a.2
-  have hb : b.1 ≫ 𝟙 (finiteEtaleOverTerminal T).left = t.hom := b.2
+  have ha : a.val ≫ 𝟙 (finiteEtaleOverTerminal T).left = t.hom := a.property
+  have hb : b.val ≫ 𝟙 (finiteEtaleOverTerminal T).left = t.hom := b.property
   rw [Category.comp_id] at ha hb
   rw [ha, hb]
 
@@ -185,14 +185,14 @@ theorem comp_finiteEtaleComposeFiberInclusion_of_mem_stabilizer
     (hσ : σ • finiteEtaleOverSourcePoint hf t = finiteEtaleOverSourcePoint hf t)
     (W : FiniteEtaleOver T) (g : (finiteEtaleFiberFunctor t).obj W) :
     ((σ.asIso.app ((finiteEtaleCompose hf).obj W)).hom
-        (finiteEtaleComposeFiberInclusion hf t W g)).1 ≫ W.hom = t.hom := by
+        (finiteEtaleComposeFiberInclusion hf t W g)).val ≫ W.hom = t.hom := by
   have hσ' : ConcreteCategory.hom (σ.asIso.hom.app (finiteEtaleOverSource hf))
       (finiteEtaleOverSourcePoint hf t) = finiteEtaleOverSourcePoint hf t := hσ
   have h := app_map_apply σ (finiteEtaleOverSourceProj hf W)
     (finiteEtaleComposeFiberInclusion hf t W g)
   have hpt : ConcreteCategory.hom ((finiteEtaleFiberFunctor (t.map f)).map
         (finiteEtaleOverSourceProj hf W)) (finiteEtaleComposeFiberInclusion hf t W g)
-      = finiteEtaleOverSourcePoint hf t := Subtype.ext g.2
+      = finiteEtaleOverSourcePoint hf t := Subtype.ext g.property
   rw [hpt, hσ'] at h
   exact (congrArg Subtype.val h).symm
 
@@ -204,8 +204,8 @@ def finiteEtaleFiberRestrict
     (W : FiniteEtaleOver T) (g : (finiteEtaleFiberFunctor t).obj W) :
     (finiteEtaleFiberFunctor t).obj W :=
   ⟨(((σ : EtaleFundamentalGroup S (t.map f)).asIso.app ((finiteEtaleCompose hf).obj W)).hom
-      (finiteEtaleComposeFiberInclusion hf t W g)).1,
-    comp_finiteEtaleComposeFiberInclusion_of_mem_stabilizer hf t _ σ.2 W g⟩
+      (finiteEtaleComposeFiberInclusion hf t W g)).val,
+    comp_finiteEtaleComposeFiberInclusion_of_mem_stabilizer hf t _ σ.property W g⟩
 
 /-- The restricted actions of an element of the stabilizer and of its inverse are inverse. -/
 theorem finiteEtaleFiberRestrict_inv_finiteEtaleFiberRestrict
@@ -219,7 +219,7 @@ theorem finiteEtaleFiberRestrict_inv_finiteEtaleFiberRestrict
           (finiteEtaleComposeFiberInclusion hf t W g) := Subtype.ext rfl
   change (((σ⁻¹ : EtaleFundamentalGroup S (t.map f)).asIso.app
       ((finiteEtaleCompose hf).obj W)).hom
-      (finiteEtaleComposeFiberInclusion hf t W (finiteEtaleFiberRestrict hf t σ W g))).1 = g.1
+      (finiteEtaleComposeFiberInclusion hf t W (finiteEtaleFiberRestrict hf t σ W g))).val = g.val
   rw [hinc]
   have hinv : ((σ⁻¹ : EtaleFundamentalGroup S (t.map f)).asIso.app
       ((finiteEtaleCompose hf).obj W)).hom
@@ -250,10 +250,10 @@ theorem finiteEtaleFiberRestrict_naturality
   have h2 : (((σ : EtaleFundamentalGroup S (t.map f)).asIso.app
         ((finiteEtaleCompose hf).obj W')).hom
         (finiteEtaleComposeFiberInclusion hf t W'
-          ((finiteEtaleFiberFunctor t).map φ g))).1
+          ((finiteEtaleFiberFunctor t).map φ g))).val
       = (((σ : EtaleFundamentalGroup S (t.map f)).asIso.app
           ((finiteEtaleCompose hf).obj W)).hom
-          (finiteEtaleComposeFiberInclusion hf t W g)).1 ≫ φ.left :=
+          (finiteEtaleComposeFiberInclusion hf t W g)).val ≫ φ.left :=
     congrArg Subtype.val h
   exact h2
 

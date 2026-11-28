@@ -469,10 +469,10 @@ theorem finite_setOf_mem_supp_pointTestQcoh {X Y : Scheme.{u}} [IsLocallyNoether
   let e : Fin (N + 1) ↪ _ := Fin.valEmbedding.trans (Set.Infinite.natEmbedding _ hinf)
   let x : Fin (N + 1) → X := fun i => (e i : X)
   have hxinj : Function.Injective x := Subtype.val_injective.comp e.injective
-  have hx (i : Fin (N + 1)) : IsClosed {x i} := (e i).2.1
+  have hx (i : Fin (N + 1)) : IsClosed {x i} := (e i).property.1
   let A : Fin (N + 1) → Y.Modules := fun i => (T.obj (pointTestQcoh (x i))).obj
   have hle := hN (N + 1) (fun i => (A i).presheaf.stalk y)
-    (fun i => (SheafOfModules.mem_supp_iff_nontrivial_stalk _ y).mp (e i).2.2)
+    (fun i => (SheafOfModules.mem_supp_iff_nontrivial_stalk _ y).mp (e i).property.2)
     (fun i => stalkLinearMap (T.obj O).obj (T.obj (pointTestQcoh (x i))).obj
       (T.map (toPointTestQcoh (x i))).hom y)
     (exists_stalkLinearMap_eq_of_epi T (fun i => toPointTestQcoh (x i))

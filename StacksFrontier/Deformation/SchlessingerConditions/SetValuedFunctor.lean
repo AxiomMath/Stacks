@@ -74,7 +74,7 @@ def fibreProductComparison {C : Type u₁} [Category.{v₁} C] (F : C ⥤ Type t
 theorem fibreProductComparison_val {C : Type u₁} [Category.{v₁} C] (F : C ⥤ Type t)
     {A₁₂ A₁ A₂ A : C} (g₁ : A₁₂ ⟶ A₁) (g₂ : A₁₂ ⟶ A₂) (f₁ : A₁ ⟶ A) (f₂ : A₂ ⟶ A)
     (hw : g₂ ≫ f₂ = g₁ ≫ f₁) (a : F.obj A₁₂) :
-    (fibreProductComparison F g₁ g₂ f₁ f₂ hw a).1 = (F.map g₁ a, F.map g₂ a) :=
+    (fibreProductComparison F g₁ g₂ f₁ f₂ hw a).val = (F.map g₁ a, F.map g₂ a) :=
   rfl
 
 /-- The first projection of a completion in a category of elements carries the transported
@@ -83,7 +83,7 @@ private theorem PullbackCompletion.map_apex_fst {C : Type u₁} [Category.{v₁}
     {x₁ x₂ x : F.Elements} {f₁ : x₁ ⟶ x} {f₂ : x₂ ⟶ x} {A₁₂ : C}
     {g₁ : A₁₂ ⟶ (Functor.Elements.π F).obj x₁} {g₂ : A₁₂ ⟶ (Functor.Elements.π F).obj x₂}
     (P : PullbackCompletion (Functor.Elements.π F) f₁ f₂ g₁ g₂) :
-    F.map g₁ (F.map (eqToHom P.apex_eq) P.apex.2) = x₁.2 := by
+    F.map g₁ (F.map (eqToHom P.apex_eq) P.apex.val) = x₁.val := by
   have hP : P.toFirst.hom = eqToHom P.apex_eq ≫ g₁ := P.map_toFirst
   rw [← Functor.map_comp_apply, ← hP]
   exact P.toFirst.map_val
@@ -94,7 +94,7 @@ private theorem PullbackCompletion.map_apex_snd {C : Type u₁} [Category.{v₁}
     {x₁ x₂ x : F.Elements} {f₁ : x₁ ⟶ x} {f₂ : x₂ ⟶ x} {A₁₂ : C}
     {g₁ : A₁₂ ⟶ (Functor.Elements.π F).obj x₁} {g₂ : A₁₂ ⟶ (Functor.Elements.π F).obj x₂}
     (P : PullbackCompletion (Functor.Elements.π F) f₁ f₂ g₁ g₂) :
-    F.map g₂ (F.map (eqToHom P.apex_eq) P.apex.2) = x₂.2 := by
+    F.map g₂ (F.map (eqToHom P.apex_eq) P.apex.val) = x₂.val := by
   have hP : P.toSecond.hom = eqToHom P.apex_eq ≫ g₂ := P.map_toSecond
   rw [← Functor.map_comp_apply, ← hP]
   exact P.toSecond.map_val
@@ -105,7 +105,7 @@ private def PullbackCompletion.ofElement {C : Type u₁} [Category.{v₁} C] {F 
     {x₁ x₂ x : F.Elements} (f₁ : x₁ ⟶ x) (f₂ : x₂ ⟶ x) {A₁₂ : C}
     (g₁ : A₁₂ ⟶ (Functor.Elements.π F).obj x₁) (g₂ : A₁₂ ⟶ (Functor.Elements.π F).obj x₂)
     (hw : g₂ ≫ (Functor.Elements.π F).map f₂ = g₁ ≫ (Functor.Elements.π F).map f₁)
-    (a : F.obj A₁₂) (h₁ : F.map g₁ a = x₁.2) (h₂ : F.map g₂ a = x₂.2) :
+    (a : F.obj A₁₂) (h₁ : F.map g₁ a = x₁.val) (h₂ : F.map g₂ a = x₂.val) :
     PullbackCompletion (Functor.Elements.π F) f₁ f₂ g₁ g₂ :=
   ⟨F.elementsMk A₁₂ a, rfl, Functor.Elements.homMk (y := x₁) g₁ h₁,
     Functor.Elements.homMk (y := x₂) g₂ h₂, Functor.Elements.hom_ext hw, by simp, by simp⟩
@@ -128,11 +128,12 @@ theorem schlessingerConditionS1_elements_iff
       (Functor.Elements.homMk (x := F.elementsMk A₁ a₁) (y := F.elementsMk A (F.map f₁ a₁)) f₁ rfl)
       (Functor.Elements.homMk (x := F.elementsMk A₂ a₂)
         (y := F.elementsMk A (F.map f₁ a₁)) f₂ hq.symm) hf g₁ g₂ hPB
-    exact ⟨F.map (eqToHom P.apex_eq) P.apex.2, Subtype.ext (Prod.ext P.map_apex_fst P.map_apex_snd)⟩
+    exact ⟨F.map (eqToHom P.apex_eq) P.apex.val,
+        Subtype.ext (Prod.ext P.map_apex_fst P.map_apex_snd)⟩
   · intro x₁ x₂ x u₁ u₂ hf A₁₂ g₁ g₂ hPB
     obtain ⟨a, ha⟩ := h u₁.hom u₂.hom hf g₁ g₂ hPB
-      ⟨(x₁.2, x₂.2), u₁.map_val.trans u₂.map_val.symm⟩
-    exact ⟨.ofElement u₁ u₂ g₁ g₂ hPB.w a (congrArg (·.1.1) ha) (congrArg (·.1.2) ha)⟩
+      ⟨(x₁.val, x₂.val), u₁.map_val.trans u₂.map_val.symm⟩
+    exact ⟨.ofElement u₁ u₂ g₁ g₂ hPB.w a (congrArg (·.val.1) ha) (congrArg (·.val.2) ha)⟩
 
 /-- For the category of elements of `F : 𝒞_Λ ⥤ Type t`, Schlessinger's condition (S2) says
 that the map `F(A ×_k k[ε]) → F(A) ×_{F(k)} F(k[ε])` is bijective. -/
@@ -147,8 +148,8 @@ theorem schlessingerConditionS2_elements_iff
   constructor
   · intro hS2 A A₀ Aε B d e hdual g gε hPB
     refine ⟨fun b b' hbb => ?_, fun ⟨⟨a, aε⟩, hq⟩ => ?_⟩
-    · have hg : F.map g b' = F.map g b := (congrArg (·.1.1) hbb).symm
-      have hgε : F.map gε b' = F.map gε b := (congrArg (·.1.2) hbb).symm
+    · have hg : F.map g b' = F.map g b := (congrArg (·.val.1) hbb).symm
+      have hgε : F.map gε b' = F.map gε b := (congrArg (·.val.2) hbb).symm
       have hw : F.map e (F.map gε b) = F.map d (F.map g b) := by
         rw [← Functor.map_comp_apply, ← Functor.map_comp_apply, hPB.w]
       obtain ⟨β, -, hmap⟩ := hS2.comparison
@@ -171,18 +172,18 @@ theorem schlessingerConditionS2_elements_iff
         (Functor.Elements.homMk (x := F.elementsMk A a) (y := F.elementsMk A₀ (F.map d a)) d rfl)
         (Functor.Elements.homMk (x := F.elementsMk Aε aε) (y := F.elementsMk A₀ (F.map d a)) e
           hq.symm) hdual g gε hPB
-      exact ⟨F.map (eqToHom P.apex_eq) P.apex.2,
+      exact ⟨F.map (eqToHom P.apex_eq) P.apex.val,
         Subtype.ext (Prod.ext P.map_apex_fst P.map_apex_snd)⟩
   · intro h
     refine ⟨?_, ?_⟩
     · intro x xε x₀ ud ue hdual B g gε hPB
       obtain ⟨a, ha⟩ := (h ud.hom ue.hom hdual g gε hPB).2
-        ⟨(x.2, xε.2), ud.map_val.trans ue.map_val.symm⟩
-      exact ⟨.ofElement ud ue g gε hPB.w a (congrArg (·.1.1) ha) (congrArg (·.1.2) ha)⟩
+        ⟨(x.val, xε.val), ud.map_val.trans ue.map_val.symm⟩
+      exact ⟨.ofElement ud ue g gε hPB.w a (congrArg (·.val.1) ha) (congrArg (·.val.2) ha)⟩
     · intro x xε x₀ ud ue hdual B g gε hPB P Q
       have hPv : P.toFirst.hom = eqToHom P.apex_eq ≫ g := P.map_toFirst
       have hQv : Q.toFirst.hom = eqToHom Q.apex_eq ≫ g := Q.map_toFirst
-      have hbb : F.map (eqToHom P.apex_eq) P.apex.2 = F.map (eqToHom Q.apex_eq) Q.apex.2 :=
+      have hbb : F.map (eqToHom P.apex_eq) P.apex.val = F.map (eqToHom Q.apex_eq) Q.apex.val :=
         (h ud.hom ue.hom hdual g gε hPB).1 (Subtype.ext (Prod.ext
           (P.map_apex_fst.trans Q.map_apex_fst.symm)
           (P.map_apex_snd.trans Q.map_apex_snd.symm)))

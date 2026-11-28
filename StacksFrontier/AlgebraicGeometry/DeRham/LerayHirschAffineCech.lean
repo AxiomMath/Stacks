@@ -54,7 +54,7 @@ theorem cupMap_injF (i : I) (N : ℤ) (b : ℕ) (hb : (n i : ℤ) + b = N)
   · intro j _ hji
     refine Finset.sum_eq_zero fun b' _ => ?_
     rw [ShiftedSum.injF_apply_ne gR n hji]
-    exact mulTot_zero_form D EP b'.1 b'.2 (x j)
+    exact mulTot_zero_form D EP b'.val b'.property (x j)
 
 end Stacks.KatzOda.Cech
 

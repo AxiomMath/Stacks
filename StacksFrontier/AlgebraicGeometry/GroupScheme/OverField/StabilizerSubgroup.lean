@@ -177,7 +177,8 @@ theorem RightStabilises.mul [GeometricallyIrreducible G.hom]
   have hfib : ∀ t : T.left, ∃ a ∈ L', (snd G T).left a = t := by
     intro t
     obtain ⟨a, ha⟩ := (surjective_rightStabilizerLocus (h * h') hne).surj t
-    exact exists_mem_inf_of_snd_eq t ⟨_, a.2, ha⟩ (exists_rightTranslate_mem_of_snd_eq h hne t)
+    exact exists_mem_inf_of_snd_eq t ⟨_, a.property,
+        ha⟩ (exists_rightTranslate_mem_of_snd_eq h hne t)
   refine injective_res_of_forall_exists_mem hU hC hL'L (rightStabilizerLocus_le_fst _ U) hfib ?_
   simp only [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
   exact e₁.trans e₂

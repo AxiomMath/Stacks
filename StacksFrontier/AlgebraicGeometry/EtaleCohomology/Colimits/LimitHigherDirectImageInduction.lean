@@ -45,6 +45,10 @@ degree `p` to degree `p + 1`, given that `R^{p+1}g_*𝒢 = 0`.
 * [Stacks Project, Tag 0EXZ](https://stacks.math.columbia.edu/tag/0EXZ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

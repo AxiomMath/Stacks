@@ -244,6 +244,13 @@ same reason.
 * [Stacks Project, Tag 02KG](https://stacks.math.columbia.edu/tag/02KG)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
@@ -278,7 +285,7 @@ theorem isCocontinuous_opensMap_of_isClosedImmersion {X Y : Scheme.{u}} (f : X �
   intro x hx
   obtain ⟨y, rfl⟩ := hsurj x
   obtain ⟨Z, i, hZ, hyZ⟩ := hS y hx
-  obtain ⟨V₁, hV₁open, hV₁⟩ := f.isClosedEmbedding.isInducing.isOpen_iff.mp Z.2
+  obtain ⟨V₁, hV₁open, hV₁⟩ := f.isClosedEmbedding.isInducing.isOpen_iff.mp Z.is_open'
   have hpre : (Opens.map f.base).obj (W ⊓ ⟨V₁, hV₁open⟩) ≤ Z :=
     fun z hz ↦ hV₁.le (show f.base z ∈ V₁ from hz.2)
   exact ⟨W ⊓ ⟨V₁, hV₁open⟩, homOfLE inf_le_left,

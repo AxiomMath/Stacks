@@ -110,12 +110,12 @@ variable {k : Type u} [Field k] {F : Type w} [Field F] (𝔇 : FirstChernClassDa
 theorem bijective_pull_grade_of_iso {X Y : (SmoothProjectiveScheme k).FullSubcategory}
     (e : X ≅ Y) (n : ℤ) :
     Bijective fun a : 𝔇.grade Y n =>
-      (⟨𝔇.pull e.hom a, 𝔇.pull_grade e.hom n a.1 a.2⟩ : 𝔇.grade X n) := by
+      (⟨𝔇.pull e.hom a, 𝔇.pull_grade e.hom n a.val a.property⟩ : 𝔇.grade X n) := by
   have hcomp : ∀ {X Y : (SmoothProjectiveScheme k).FullSubcategory} {f : X ⟶ Y}
       {g : Y ⟶ X}, f ≫ g = 𝟙 X → ∀ a : 𝔇.H X, 𝔇.pull f (𝔇.pull g a) = a := fun h a => by
     rw [← AlgHom.comp_apply, ← 𝔇.pull_comp, h, 𝔇.pull_id]
     rfl
-  refine ⟨fun a b hab => Subtype.ext ?_, fun b => ⟨⟨𝔇.pull e.inv b, 𝔇.pull_grade _ n _ b.2⟩,
+  refine ⟨fun a b hab => Subtype.ext ?_, fun b => ⟨⟨𝔇.pull e.inv b, 𝔇.pull_grade _ n _ b.property⟩,
     Subtype.ext (hcomp e.hom_inv_id b)⟩⟩
   simpa only [comp_apply, hcomp e.inv_hom_id] using
     congrArg (𝔇.pull e.inv ∘ Subtype.val) hab
@@ -145,12 +145,13 @@ theorem globalSectionsAxiom (h : 𝔇'.GlobalSectionsAxiom) : 𝔇.GlobalSection
     LinearMap.restrict (𝔇.pull (toSpecGlobalSections X)).toLinearMap
       fun a ha => 𝔇.pull_grade _ 0 a ha
   let g' : 𝔇'.grade ((baseChange k k').obj S) 0 → 𝔇'.grade X' 0 := fun a =>
-    ⟨𝔇'.pull ((baseChange k k').map (toSpecGlobalSections X)) a, 𝔇'.pull_grade _ 0 a.1 a.2⟩
+    ⟨𝔇'.pull ((baseChange k k').map (toSpecGlobalSections X)) a, 𝔇'.pull_grade _ 0 a.val a.property⟩
   have hg' : Bijective g' := by
     have : g' = (fun a : 𝔇'.grade (specGlobalSections X') 0 =>
-        (⟨𝔇'.pull (toSpecGlobalSections X') a, 𝔇'.pull_grade _ 0 a.1 a.2⟩ : 𝔇'.grade X' 0)) ∘
+        (⟨𝔇'.pull (toSpecGlobalSections X') a, 𝔇'.pull_grade _ 0 a.val a.property⟩ :
+          𝔇'.grade X' 0)) ∘
         fun a : 𝔇'.grade ((baseChange k k').obj S) 0 =>
-          (⟨𝔇'.pull e.hom a, 𝔇'.pull_grade e.hom 0 a.1 a.2⟩ : 𝔇'.grade _ 0) := by
+          (⟨𝔇'.pull e.hom a, 𝔇'.pull_grade e.hom 0 a.val a.property⟩ : 𝔇'.grade _ 0) := by
       funext a
       refine Subtype.ext ?_
       simp only [g', Function.comp_apply,

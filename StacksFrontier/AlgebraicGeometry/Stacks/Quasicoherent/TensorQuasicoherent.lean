@@ -527,21 +527,21 @@ theorem isQuasicoherentOnSite_tensorSheaf
     have hScov : Sieve.ofArrows V₁ g₁ ⊓ Sieve.ofArrows V₂ g₂ ∈ J W :=
       J.intersection_covering hc₁ hc₂
     refine ⟨{a : Over W // (Sieve.ofArrows V₁ g₁ ⊓ Sieve.ofArrows V₂ g₂).arrows a.hom},
-      fun a ↦ a.1.left, fun a ↦ a.1.hom, ?_, ?_⟩
+      fun a ↦ a.val.left, fun a ↦ a.val.hom, ?_, ?_⟩
     · have hEq : Sieve.ofArrows
           (fun a : {a : Over W //
-            (Sieve.ofArrows V₁ g₁ ⊓ Sieve.ofArrows V₂ g₂).arrows a.hom} ↦ a.1.left)
-          (fun a ↦ a.1.hom) = Sieve.ofArrows V₁ g₁ ⊓ Sieve.ofArrows V₂ g₂ := by
+            (Sieve.ofArrows V₁ g₁ ⊓ Sieve.ofArrows V₂ g₂).arrows a.hom} ↦ a.val.left)
+          (fun a ↦ a.val.hom) = Sieve.ofArrows V₁ g₁ ⊓ Sieve.ofArrows V₂ g₂ := by
         refine le_antisymm (fun Y f hf ↦ ?_) (fun Y f hf ↦ ?_)
         · rw [Sieve.mem_ofArrows_iff] at hf
           obtain ⟨a, b, rfl⟩ := hf
-          exact (Sieve.ofArrows V₁ g₁ ⊓ Sieve.ofArrows V₂ g₂).downward_closed a.2 b
+          exact (Sieve.ofArrows V₁ g₁ ⊓ Sieve.ofArrows V₂ g₂).downward_closed a.property b
         · rw [Sieve.mem_ofArrows_iff]
           exact ⟨⟨Over.mk f, hf⟩, 𝟙 Y, by simp⟩
       rw [hEq]
       exact hScov
     · intro a
-      obtain ⟨ha₁, ha₂⟩ := a.2
+      obtain ⟨ha₁, ha₂⟩ := a.property
       rw [Sieve.mem_ofArrows_iff] at ha₁ ha₂
       obtain ⟨i, b₁, -⟩ := ha₁
       obtain ⟨j, b₂, -⟩ := ha₂

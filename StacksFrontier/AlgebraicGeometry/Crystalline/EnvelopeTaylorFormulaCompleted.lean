@@ -34,6 +34,13 @@ for `E` with the Taylor operators `θ_K` and `δ_i = θ_{e_i}`.  This file carri
 * [Stacks Project, Tag 07L5](https://stacks.math.columbia.edu/tag/07L5)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 namespace Crystalline
@@ -139,7 +146,7 @@ theorem envelopeCompletionFormsDifferential_algebraMap (r : A) :
   have h : dividedPowerDifferential (A := (A : Type u)) (envelopeCompletion E p hp).dividedPowers
       (algebraMap (A : Type u) (envelopeCompletion E p hp) r) = 0 := by
     rw [dividedPowerDifferential, Derivation.map_algebraMap, map_zero]
-  rw [h, map_zero, map_zero]
+  rw [h, LinearEquiv.map_zero, map_zero]
 
 omit [Fintype ι] in
 /-- **The divided power chain rule for `d`**: `d(γ_n x) = γ_{n-1}(x) d x` for `x` in the divided

@@ -63,9 +63,9 @@ theorem inverseImageSquare_of_heq
     {σP : P.fiber ⟶
       ((Space.modulesPseudofunctor B integerBase (hZ B)).map sP.op.toLoc).toFunctor.obj Y.fiber}
     {X' Y' Z' : AlgebraicSpaces B integerBase (hZ B)} {q' : Z' ⟶ Y'} {f' : Y' ⟶ X'} {k' : Z' ⟶ X'}
-    {hk' : q' ≫ f' = k'} {L' : Space.Modules.{u, u} B integerBase (hZ B) X'.1 X'.2}
-    {MY' : Space.Modules.{u, u} B integerBase (hZ B) Y'.1 Y'.2}
-    {MZ' : Space.Modules.{u, u} B integerBase (hZ B) Z'.1 Z'.2}
+    {hk' : q' ≫ f' = k'} {L' : Space.Modules.{u, u} B integerBase (hZ B) X'.obj X'.property}
+    {MY' : Space.Modules.{u, u} B integerBase (hZ B) Y'.obj Y'.property}
+    {MZ' : Space.Modules.{u, u} B integerBase (hZ B) Z'.obj Z'.property}
     {σY' : MY' ⟶ (Space.modulePullback B integerBase (hZ B) f').obj L'}
     {σZ' : MZ' ⟶ (Space.modulePullback B integerBase (hZ B) k').obj L'}
     {κ' : MZ' ⟶ (Space.modulePullback B integerBase (hZ B) q').obj MY'}

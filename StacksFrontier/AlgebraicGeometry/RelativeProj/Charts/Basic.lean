@@ -207,7 +207,7 @@ private theorem projIrrSpan (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
         ((s.algebra.piece (d : ℤ)).val.map (homOfLE h).op b) ∈ Ideal.span T := by
     intro b
     exact Ideal.subset_span ⟨DirectSum.of (s.sectionPieces V) d b,
-      Set.mem_biUnion hd ⟨b, rfl⟩, gradedSectionRestriction_of s U V h d b⟩
+      Set.mem_iUnion₂_of_mem hd ⟨b, rfl⟩, gradedSectionRestriction_of s U V h d b⟩
   have hspan : a ∈ Submodule.span (s.base.ringCatSheaf.obj.obj (op U))
       (Set.range fun b : s.sectionPieces V d =>
         ((s.algebra.piece (d : ℤ)).val.map (homOfLE h).op) b) :=
@@ -262,7 +262,7 @@ public noncomputable def projInclusionToOpen (hU : IsAffineOpen U) :
 graded section rings indexed by the affine opens of the base. -/
 public theorem projInclusionToOpen_eq (hU : IsAffineOpen U) :
     projInclusionToOpen s U hU =
-      chartToOpen (fun W : s.base.affineOpens => s.sectionRingGrading W.1) ⟨U, hU⟩
+      chartToOpen (fun W : s.base.affineOpens => s.sectionRingGrading W.val) ⟨U, hU⟩
         (sectionRingZeroMap s U) := rfl
 
 /-- Restricting homogeneous sections along the identity is the identity. -/
@@ -306,16 +306,16 @@ of charts is an open immersion, and that its image is the preimage of the smalle
 Everything else a `Stacks.RelativeProj.Data` asks for is supplied by the results above. -/
 public noncomputable def localData
     (hoi : ∀ {W W' : s.base.affineOpens} (hWW' : W ≤ W'),
-      IsOpenImmersion (projInclusionMap s W.1 W'.1 hWW' W.2 W'.2))
+      IsOpenImmersion (projInclusionMap s W.val W'.val hWW' W.property W'.property))
     (hor : ∀ {W W' : s.base.affineOpens} (hWW' : W ≤ W'),
-      projInclusionToOpen s W'.1 W'.2 ⁻¹ᵁ (s.base.homOfLE hWW').opensRange =
-        (projInclusionMap s W.1 W'.1 hWW' W.2 W'.2).opensRange) :
-    Data (fun W : s.base.affineOpens => s.sectionRingGrading W.1) where
-  base W := sectionRingZeroMap s W.1
+      projInclusionToOpen s W'.val W'.property ⁻¹ᵁ (s.base.homOfLE hWW').opensRange =
+        (projInclusionMap s W.val W'.val hWW' W.property W'.property).opensRange) :
+    Data (fun W : s.base.affineOpens => s.sectionRingGrading W.val) where
+  base W := sectionRingZeroMap s W.val
   restrict hWW' := gradedSectionRestriction s _ _ hWW'
   irrelevant_le {W W'} hWW' :=
-    irrelevant_le_map_gradedSectionRestriction s W.1 W'.1 hWW' W.2 W'.2
-  restrict_id W := gradedSectionRestriction_id s W.1
+    irrelevant_le_map_gradedSectionRestriction s W.val W'.val hWW' W.property W'.property
+  restrict_id W := gradedSectionRestriction_id s W.val
   restrict_comp hWW' hW'W'' := gradedSectionRestriction_comp s _ _ _ hWW' hW'W''
   base_restrict hWW' := sectionRingZeroMap_restrict s _ _ hWW'
   isOpenImmersion_map hWW' := hoi hWW'
@@ -326,10 +326,10 @@ comparison morphism that are still open. This is the cartesian square of Tag 01N
 `@[stacks]` attribute because its hypotheses are exactly the unproved part of that tag. -/
 public theorem projInclusion_isPullback_of
     (hoi : ∀ {W W' : s.base.affineOpens} (hWW' : W ≤ W'),
-      IsOpenImmersion (projInclusionMap s W.1 W'.1 hWW' W.2 W'.2))
+      IsOpenImmersion (projInclusionMap s W.val W'.val hWW' W.property W'.property))
     (hor : ∀ {W W' : s.base.affineOpens} (hWW' : W ≤ W'),
-      projInclusionToOpen s W'.1 W'.2 ⁻¹ᵁ (s.base.homOfLE hWW').opensRange =
-        (projInclusionMap s W.1 W'.1 hWW' W.2 W'.2).opensRange)
+      projInclusionToOpen s W'.val W'.property ⁻¹ᵁ (s.base.homOfLE hWW').opensRange =
+        (projInclusionMap s W.val W'.val hWW' W.property W'.property).opensRange)
     (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
     CategoryTheory.IsPullback (projInclusionMap s U V h hU hV) (projInclusionToOpen s U hU)
       (projInclusionToOpen s V hV) (s.base.homOfLE h) :=

@@ -290,7 +290,7 @@ private theorem map_minimalPrime_le_map_C
   have hmzero : (algebraMap R Rₚ x) ^ m = 0 := by simpa using hm
   obtain ⟨s, hs⟩ := (IsLocalization.map_eq_zero_iff p.primeCompl Rₚ (x ^ m)).mp (by
     simpa only [map_pow] using hmzero)
-  have hsnotp : (s : R) ∉ p := s.2
+  have hsnotp : (s : R) ∉ p := s.property
   let q : R →+* R ⧸ p := Ideal.Quotient.mk p
   let g : MvPowerSeries (Fin n) R →+* MvPowerSeries (Fin n) (R ⧸ p) :=
     MvPowerSeries.map (σ := Fin n) q
@@ -306,7 +306,7 @@ private theorem map_minimalPrime_le_map_C
     have : q s = 0 := hc
     exact hsnotp ((Ideal.Quotient.eq_zero_iff_mem).mp this)
   have hmul : g (h s) * g (h x) ^ m = 0 := by
-    have hrel : s.1 * x ^ m = 0 := hs
+    have hrel : s.val * x ^ m = 0 := hs
     have hmap := congrArg (fun z : R => g (h z)) hrel
     simpa [map_mul, map_pow, g, q] using hmap
   have hpow : g (h x) ^ m = 0 := (mul_eq_zero.mp hmul).resolve_left hgs

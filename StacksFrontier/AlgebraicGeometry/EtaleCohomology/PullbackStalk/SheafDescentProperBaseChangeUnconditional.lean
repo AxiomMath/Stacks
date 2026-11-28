@@ -191,9 +191,9 @@ public theorem smallEtaleSheafDescentFunctor_isEquivalence_of_isIso_smallEtaleBa
     (smallEtaleSheafDescentFunctorGeneral B f).IsEquivalence := by
   rw [isEquivalence_smallEtaleSheafDescentFunctor_iff_general]
   have : HasEqualizers ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.obj (.mk (.op Y))) :=
-    inferInstanceAs (HasEqualizers (Sheaf (SmallEtale.topology B Y.1 Y.property) (Type (u + 1))))
+    inferInstanceAs (HasEqualizers (Sheaf (SmallEtale.topology B Y.obj Y.property) (Type (u + 1))))
   have : HasEqualizers ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.obj (.mk (.op X))) :=
-    inferInstanceAs (HasEqualizers (Sheaf (SmallEtale.topology B X.1 X.property) (Type (u + 1))))
+    inferInstanceAs (HasEqualizers (Sheaf (SmallEtale.topology B X.obj X.property) (Type (u + 1))))
   have : PreservesFiniteLimits
       ((smallEtaleSheafPullbackSystemGeneral B).pseudofunctor.map f.op.toLoc).toFunctor := by
     have : RepresentablyFlat (smallEtaleBaseChange B f) := flat_of_preservesFiniteLimits _

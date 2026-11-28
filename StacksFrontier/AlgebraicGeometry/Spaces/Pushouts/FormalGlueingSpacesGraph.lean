@@ -112,10 +112,10 @@ private theorem exists_lift_comma {E A₀ Bb₀ T₀ : Type*} [Category E] [Cate
   have hQR := (isLimitMapConeBinaryFanEquiv (Q ⋙ R) p₁ p₂) (isLimitOfPreserves (Q ⋙ R) hZ)
   obtain ⟨wl, hwl₁, hwl₂⟩ : ∃ wl : G.left ⟶ P.obj Z,
       wl ≫ P.map p₁ = ul ∧ wl ≫ P.map p₂ = vl :=
-    ⟨_, (BinaryFan.IsLimit.lift' hP ul vl).2⟩
+    ⟨_, (BinaryFan.IsLimit.lift' hP ul vl).property⟩
   obtain ⟨wr, hwr₁, hwr₂⟩ : ∃ wr : G.right ⟶ Q.obj Z,
       wr ≫ Q.map p₁ = ur ∧ wr ≫ Q.map p₂ = vr :=
-    ⟨_, (BinaryFan.IsLimit.lift' hQ ur vr).2⟩
+    ⟨_, (BinaryFan.IsLimit.lift' hQ ur vr).property⟩
   have key : ∀ {A' : E} (p : Z ⟶ A') (l : G.left ⟶ P.obj A') (r : G.right ⟶ Q.obj A'),
       L.map l ≫ α.app A' = G.hom ≫ R.map r → wl ≫ P.map p = l → wr ≫ Q.map p = r →
         (L.map wl ≫ α.app Z) ≫ R.map (Q.map p) = (G.hom ≫ R.map wr) ≫ R.map (Q.map p) := by
@@ -166,8 +166,6 @@ private instance (priority := high) hasPullback_presheaf_formalGlueingSpacesGrap
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for pullbacks in the presheaf category on the big fppf site
 /-- Pullbacks of presheaves on the big fppf site over `S`. -/
 private instance hasPullbacks_presheaf_formalGlueingSpacesGraph :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance

@@ -493,14 +493,14 @@ theorem isLocallyQuasiCoherent_of_isQuasicoherentOnSite
   choose V hxV hV using exists_hasGlobalPresentation_restrictOpen M hM
   intro A
   refine ⟨(Thickening.moduleRestrictionSheaf M A).isSheaf, ⟨fun W ↦ ?_⟩⟩
-  refine ⟨↥W, fun i ↦ V A i.1 ⊓ W, fun _ ↦ homOfLE inf_le_right, ?_, fun i ↦ ?_⟩
+  refine ⟨↥W, fun i ↦ V A i.val ⊓ W, fun _ ↦ homOfLE inf_le_right, ?_, fun i ↦ ?_⟩
   · intro x hx
     exact ⟨V A x ⊓ W, homOfLE inf_le_right,
-      Sieve.ofArrows_mk (fun i : ↥W ↦ V A i.1 ⊓ W) (fun _ ↦ homOfLE inf_le_right) ⟨x, hx⟩,
+      Sieve.ofArrows_mk (fun i : ↥W ↦ V A i.val ⊓ W) (fun _ ↦ homOfLE inf_le_right) ⟨x, hx⟩,
       ⟨hxV A x, hx⟩⟩
   · exact hasGlobalPresentation_moduleRestrictionSheaf_over M A _
       (Stacks.SheafOfModules.GlobalPresentationTransport.hasGlobalPresentation_overMap M
-        (A.restrictOpenLE (inf_le_left : V A i.1 ⊓ W ≤ V A i.1)) (hV A i.1))
+        (A.restrictOpenLE (inf_le_left : V A i.val ⊓ W ≤ V A i.val)) (hV A i.val))
 
 end Crystalline.GlobalCrystallineSituation
 

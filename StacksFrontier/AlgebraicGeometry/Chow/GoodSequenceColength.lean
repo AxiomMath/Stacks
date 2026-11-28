@@ -283,7 +283,7 @@ public theorem isFiniteLength_quotient_range_of_prime_filtrations
         obtain ⟨u, hu⟩ := LocalizedModule.mk_eq.mp hz
         refine ⟨(u : R) * s, ?_, ?_⟩
         · rw [hpq]
-          exact q.primeCompl.mul_mem u.2 s.2
+          exact q.primeCompl.mul_mem u.property s.property
         · rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]
           refine ⟨(u : R) • m, ?_⟩
           rw [map_smul, mul_smul]
@@ -361,11 +361,11 @@ public theorem exists_symbol_scalar_length_quotient_range_eq_order
     isFiniteLength_localized_of_span_eq_top q y hy hyf
   have hspanN : Submodule.span (Localization.AtPrime q)
       (Set.range (⟨_, hadmy⟩ : AdmissibleSequence (Localization.AtPrime q)
-        (LocalizedModule q.primeCompl N)).1) = ⊤ :=
+        (LocalizedModule q.primeCompl N)).val) = ⊤ :=
     span_localized_mk_cast_eq_top hlen q.primeCompl y hy
   have hspanφ : Submodule.span (Localization.AtPrime q)
       (Set.range (⟨_, hadmφ⟩ : AdmissibleSequence (Localization.AtPrime q)
-        (LocalizedModule q.primeCompl N)).1) = ⊤ :=
+        (LocalizedModule q.primeCompl N)).val) = ⊤ :=
     span_localized_map_mk_cast_eq_top hlen q.primeCompl x hx φ hbij.2
   have hmem := (span_symbol_eq_top hfinN
     (⟨_, hadmy⟩ : AdmissibleSequence (Localization.AtPrime q)

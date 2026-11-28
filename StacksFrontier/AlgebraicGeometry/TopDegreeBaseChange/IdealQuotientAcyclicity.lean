@@ -227,7 +227,7 @@ and on `Spec A` the basic open of `a` is the set of primes avoiding it. -/
 theorem exists_mem_baseMaximalIdeal_mem_basicOpen {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
     {x : (X : Type u)} (hx : f.base x ≠ IsLocalRing.closedPoint A) :
     ∃ a ∈ baseMaximalIdeal f, x ∈ X.basicOpen a := by
-  have _ : (f.base x).asIdeal.IsPrime := (f.base x).2
+  have _ : (f.base x).asIdeal.IsPrime := (f.base x).isPrime
   have hlt : (f.base x).asIdeal < IsLocalRing.maximalIdeal A :=
     lt_of_le_of_ne (IsLocalRing.le_maximalIdeal_of_isPrime _) fun h => hx (PrimeSpectrum.ext h)
   obtain ⟨a, ham, hax⟩ := IsConcreteLE.exists_of_lt hlt

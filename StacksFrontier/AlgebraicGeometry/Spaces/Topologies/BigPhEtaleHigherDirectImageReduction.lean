@@ -84,7 +84,7 @@ categories. -/
 abbrev phToBigEtaleAbelianPushforward (X : P.Spaces) :
     Sheaf (BigPHSpaceOver.topology P X) AddCommGrpCat.{u + 1} ⥤
       Sheaf (E.bigEtaleTopology (etaleSpace P E h X)) AddCommGrpCat.{u + 1} :=
-  (Over.postEquiv (canonicalSpaceEquivalence P E h).1 (X := X)).inverse.sheafPushforwardContinuous
+  (Over.postEquiv (canonicalSpaceEquivalence P E h).val (X := X)).inverse.sheafPushforwardContinuous
     AddCommGrpCat.{u + 1} (E.bigEtaleTopology (etaleSpace P E h X)) (BigPHSpaceOver.topology P X)
 
 /-- `a_X⁻¹` on abelian sheaves: the abelian inverse image of Stacks 04JC attached to `a_X`. -/
@@ -96,9 +96,6 @@ abbrev phToSmallEtaleAbelianInverseImage (X : P.Spaces) :
 
 /-! ### Over a scheme -/
 
-set_option maxHeartbeats 1600000 in
--- elaborating the sheaf pushforwards and right derived functors over the ph and étale slices
-set_option synthInstance.maxHeartbeats 400000 in
 /-- **The change of topology over a scheme, through the scheme slices.** For a scheme `U` of the
 big ph site of schemes of `P`, the higher direct images of `ε_U` on the slices of algebraic
 spaces vanish on a sheaf `M` as soon as those of the change of topology on the slice of schemes
@@ -131,8 +128,6 @@ theorem isZero_rightDerived_phToBigEtaleAbelianPushforward_of_schemeSlice (U : P
           (NatIso.op (schemeSliceToEtaleSpaceSliceCompIso P E h U)).symm))
   exact Stacks.Cohomology.isZero_rightDerived_obj_of_commSquare _ _ R T e M i hz
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search over sheaf categories of the big ph, big étale and small étale slice sites
 /-- **`a⁻¹` over a scheme, through the scheme slices.** Let `σ` be a functor from the small étale
 site of a scheme `U` of the big ph site of schemes of `P` to the spaces-étale site of the algebraic
 space represented by `U`, restriction along which is an equivalence, and which is compatible with
@@ -152,7 +147,7 @@ def phToSmallEtaleAbelianInverseImageSchemeSliceIso (U : P.Schemes)
         (etaleSpace P E h (P.schemeToSpace.obj U)))).IsEquivalence]
     (ι : σ ⋙ Space.SpacesEtale.inclusion E.fppfSite S E.fppf_mem
           (etaleSpace P E h (P.schemeToSpace.obj U)) ⋙
-          (Over.postEquiv (canonicalSpaceEquivalence P E h).1
+          (Over.postEquiv (canonicalSpaceEquivalence P E h).val
             (X := P.schemeToSpace.obj U)).inverse ≅
         SmallEtale.inclusion (phAssociatedBigEtaleSite P.schemeSite) U.left.obj U.left.property ⋙
           schemeSliceToSpaceSlice P U) :
@@ -307,7 +302,7 @@ def rightDerivedPhToBigEtaleOverMapIso {X Y : P.Spaces} (g : Y ⟶ X)
     (((fullyFaithfulSheafToPresheaf _ _).whiskeringRight _).preimageIso
       (Functor.isoWhiskerLeft (sheafToPresheaf (BigPHSpaceOver.topology P X) AddCommGrpCat.{u + 1})
         ((Functor.whiskeringLeft _ _ AddCommGrpCat.{u + 1}).mapIso
-          (NatIso.op (overMapPostEquivInverseIso (canonicalSpaceEquivalence P E h).1 g)).symm)))
+          (NatIso.op (overMapPostEquivInverseIso (canonicalSpaceEquivalence P E h).val g)).symm)))
     M i
 
 /-! ### The reduction -/
@@ -332,7 +327,7 @@ theorem isZero_rightDerived_phToBigEtale_abelianInverseImage_of_schemes (X : P.S
     (i : ℕ) (hi : 0 < i) :
     IsZero (((phToBigEtaleAbelianPushforward P E h X).rightDerived i).obj
       ((phToSmallEtaleAbelianInverseImage P E h X).obj ℱ)) := by
-  let G := (canonicalSpaceEquivalence P E h).1
+  let G := (canonicalSpaceEquivalence P E h).val
   refine Stacks.Cohomology.isZero_sheafOver_of_isZero_sections_overImage
     (schemeToEtaleSpace P E h) E.topology (etaleSpace P E h X) _ fun U f ↦ ?_
   obtain ⟨g, rfl⟩ : ∃ g : P.schemeToSpace.obj U ⟶ X, G.functor.map g = f :=

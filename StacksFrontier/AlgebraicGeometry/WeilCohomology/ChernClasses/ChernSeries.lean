@@ -96,11 +96,11 @@ def UnitalCentralSeries (R : Type v) [Ring R] : Type v :=
 namespace UnitalCentralSeries
 
 /-- The underlying power series over the centre. -/
-def val (a : UnitalCentralSeries R) : PowerSeries (Subring.center R) := a.1
+def val (a : UnitalCentralSeries R) : PowerSeries (Subring.center R) := Subtype.val a
 
 /-- Its constant term is `1`. -/
 theorem constantCoeff_val (a : UnitalCentralSeries R) :
-    PowerSeries.constantCoeff a.val = 1 := a.2
+    PowerSeries.constantCoeff a.val = 1 := a.property
 
 /-- Two unital central series with the same underlying power series are equal. -/
 theorem val_injective : Function.Injective (val : UnitalCentralSeries R → _) :=
@@ -165,7 +165,7 @@ def coeff (a : UnitalCentralSeries R) (n : ℕ) : R :=
 
 /-- Every component of a unital central series is central in `R`. -/
 theorem coeff_mem_center (a : UnitalCentralSeries R) (n : ℕ) :
-    a.coeff n ∈ Subring.center R := (PowerSeries.coeff n a.val).2
+    a.coeff n ∈ Subring.center R := (PowerSeries.coeff n a.val).property
 
 /-- The constant term is `1`. -/
 @[simp] theorem coeff_zero (a : UnitalCentralSeries R) : a.coeff 0 = 1 := by
@@ -217,7 +217,7 @@ theorem coeff_inv_mem (G : ℕ → AddSubgroup R) (hone : (1 : R) ∈ G 0)
     (a : UnitalCentralSeries R) (ha : ∀ n, a.coeff n ∈ G n) (n : ℕ) :
     (a⁻¹).coeff n ∈ G n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     cases n with
     | zero =>
         rw [coeff_zero]
@@ -254,7 +254,7 @@ private theorem kZero_induction {X : Scheme.{u}} {P : VectorBundleKZero X → Pr
     (hadd : ∀ a b, P a → P b → P (a + b)) (a : VectorBundleKZero X) : P a := by
   induction a using QuotientAddGroup.induction_on with
   | H z =>
-    induction z using FreeAbelianGroup.induction_on with
+    induction z using FreeAddCommGroup.induction_on with
     | zero => exact h0
     | of M => exact hof M
     | neg M => exact hneg M

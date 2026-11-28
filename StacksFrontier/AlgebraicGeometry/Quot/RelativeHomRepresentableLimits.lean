@@ -104,8 +104,8 @@ def overPointsEquivalenceObjIso (W : Over Y.obj) (hW : IsAlgebraicSpace B S hS W
       spacePointsOver (H := ⟨W.left, hW⟩) (ObjectProperty.homMk W.hom) :=
   NatIso.ofComponents
     (fun _ => Equiv.toIso
-      { toFun := fun x => ⟨x.1, x.2.app⟩
-        invFun := fun x => ⟨x.1, ⟨x.2⟩⟩
+      { toFun := fun x => ⟨x.val, x.property.app⟩
+        invFun := fun x => ⟨x.val, ⟨x.property⟩⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl })
     (fun _ => rfl)

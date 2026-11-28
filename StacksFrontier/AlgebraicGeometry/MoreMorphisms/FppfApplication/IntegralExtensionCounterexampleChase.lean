@@ -34,7 +34,7 @@ lemma range_ι_comp_psi_subset (Ω : Sch.{u}.Opens) :
     rw [← Scheme.Hom.comp_apply, psi_comp_toSch]
   change toSch.{u} (psi.{u} ((toSch.{u} ⁻¹ᵁ Ω).ι y)) ∈ Ω
   rw [this]
-  exact y.2
+  exact y.property
 
 /-- The scaling endomorphism `psi`, restricted to the part of `Aff` over an open of the base. -/
 def psiRes (Ω : Sch.{u}.Opens) :

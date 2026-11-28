@@ -145,7 +145,7 @@ theorem exists_gen_of_iso_splitObj {G : Mod Y.O} (s : GlobalSection Y) (hs : s *
     (ψ : G ≅ splitObj (C := Mod Y.O) (smulHom s (SheafOfModules.unit _))) (T : Y.C) :
     ∃ t : G.val.obj (op T), ∀ ⦃W : Y.C⦄ (g : W ⟶ T),
       Function.Bijective fun c : {a : (Y.O.obj.obj (op W) : Type u) // s.val (op W) * a = a} =>
-        ringSec c.1 • (G.val.map g.op t : G.val.obj (op W)) := by
+        ringSec c.val • (G.val.map g.op t : G.val.obj (op W)) := by
   let p := smulHom s (SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))
   have hp : p ≫ p = p := by
     change smulHom s _ ≫ smulHom s _ = smulHom s _
@@ -183,9 +183,9 @@ theorem exists_gen_of_iso_splitObj {G : Mod Y.O} (s : GlobalSection Y) (hs : s *
     change (ψ.inv ≫ ψ.hom).val.app (op W) a = (ψ.inv ≫ ψ.hom).val.app (op W) b at this
     rwa [Iso.inv_hom_id] at this
   refine ⟨fun a b h => Subtype.ext ?_, fun x => ?_⟩
-  · have := congrArg (ι.val.app (op W)) (hinv _ _ ((key a.1).symm.trans (h.trans (key b.1))))
+  · have := congrArg (ι.val.app (op W)) (hinv _ _ ((key a.val).symm.trans (h.trans (key b.val))))
     rw [hιπ, hιπ] at this
-    exact a.2.symm.trans ((congrArg ofUnitSec this).trans b.2)
+    exact a.property.symm.trans ((congrArg ofUnitSec this).trans b.property)
   · let x' := ψ.hom.val.app (op W) x
     refine ⟨⟨ofUnitSec (ι.val.app (op W) x'), congrArg ofUnitSec (hιs x')⟩, ?_⟩
     refine (key _).trans ?_

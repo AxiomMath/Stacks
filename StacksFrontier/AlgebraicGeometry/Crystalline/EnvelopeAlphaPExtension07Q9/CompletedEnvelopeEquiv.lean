@@ -51,6 +51,13 @@ means, `D` modulo its divided power ideal being `C`.
 * [Stacks Project, Tag 07KD](https://stacks.math.columbia.edu/tag/07KD)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 noncomputable section
@@ -291,11 +298,19 @@ public theorem alphaPEnvelopeToPrime_algebraMap (x : MvPolynomial κ' s.A) :
       alphaPPolynomialMap s g e lam x :=
   DividedPowerEnvelope.liftDP_algebraMap _ _ _ _ _ _ x
 
-/-- **The map of completions `D' → (D[z]⟨ξ⟩/(ξ - (z^p - λ)))^∧`**. -/
+/-- **The map of completions `D' → (D[z]⟨ξ⟩/(ξ - (z^p - λ)))^∧`**.
+
+The two ring structures are passed explicitly, as the ones the divided power rings carry; the
+structure on `D[z]⟨ξ⟩/⋯` is then the one in the type of `alphaPEnvelopeToPrime`. Left to instance
+search, the structure on `D[z]⟨ξ⟩/⋯` is found through the carrier of `D` unfolded to an adic
+completion, and identifying it with the one in the type of `alphaPEnvelopeToPrime` (through the
+ring structures of the polynomial ring over `D⟨ξ⟩`) exhausts the heartbeat budget. -/
 public def alphaPCompletedEnvelopeToPrime :
     DPMorphism (envelopeCompletedDPRing (alphaPSituation s c) g').dividedPowers
       (alphaPCompletedPrimeDPRing s g lam).dividedPowers :=
-  DPMorphism.mk' (adicCompletionRingMap_isDPMorphism _ _ s.p _ _
+  DPMorphism.mk' (@adicCompletionRingMap_isDPMorphism _ _
+    (polynomialDividedPowerEnvelope (alphaPSituation s c) g').object.commRing
+    (primeDPRing (envelopeCompletedDPRing s g) s.p lam s.p_ne_zero).commRing _ _ _ _ s.p _ _
     (alphaPEnvelopeToPrime hg hnone hsome hct hlam))
 
 /-- The map `D' → (D[z]⟨ξ⟩/⋯)^∧` is the completion of the map `E' → D[z]⟨ξ⟩/⋯`. -/
@@ -593,6 +608,81 @@ public theorem alphaPCompletedPrimeToEnvelope_comp
       rfl)
   exact RingHom.congr_fun h y
 
+/-- The comparison applied to `z^p - λ`, computed factor by factor. -/
+private theorem alphaPCompletedEnvelopeToPrime_root_pow_sub_eq :
+    alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
+        (alphaPCompletedRoot s c g' e ^ s.p - alphaPCompletedEnvelopeMap hsome lam) =
+      alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam (alphaPCompletedRoot s c g' e) ^ s.p -
+        alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
+          (alphaPCompletedEnvelopeMap hsome lam) := by
+  have hm := map_sub (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).toRingHom
+    (alphaPCompletedRoot s c g' e ^ s.p) (alphaPCompletedEnvelopeMap hsome lam)
+  have hp := map_pow (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).toRingHom
+    (alphaPCompletedRoot s c g' e) s.p
+  simp only [DPMorphism.toRingHom_apply] at hm hp
+  rw [hm, hp]
+
+/-- The comparison sends `z^p - λ` to the class of `ξ`. The two steps are separate lemmas so that
+each is checked within its own heartbeat budget. -/
+private theorem alphaPCompletedEnvelopeToPrime_root_pow_sub :
+    alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
+        (alphaPCompletedRoot s c g' e ^ s.p - alphaPCompletedEnvelopeMap hsome lam) =
+      AdicCompletion.of _ _ (xiElt (envelopeCompletedDPRing s g) s.p lam 1 0) := by
+  rw [alphaPCompletedEnvelopeToPrime_root_pow_sub_eq, alphaPCompletedEnvelopeToPrime_root,
+    alphaPCompletedEnvelopeToPrime_envelopeMap, xiElt_one_zero_eq]
+  simp only [AdicCompletion.of_eq_algebraMap, map_sub, map_pow]
+
+/-- The comparison composed with the map `D⟨ξ⟩ → D'` agrees with `D → D' → (⋯)^∧` on `D` and
+sends `ξ` to the class of `ξ`: the first of the two divided power morphisms out of `D⟨ξ⟩` that
+`alphaPCompletedEnvelopeToPrime_xiToCompleted` identifies. -/
+private theorem alphaPCompletedEnvelopeToPrime_comp_xiToCompleted_spec :
+    ((DPMorphism.mk'
+      (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).isDPMorphism).comp
+      (xiToCompleted hnone hsome hct hlam)).comp
+        (setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
+      (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).comp
+        (alphaPCompletedEnvelopeMap hsome) ∧
+      ∀ i : Unit, ((DPMorphism.mk'
+        (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).isDPMorphism).comp
+        (xiToCompleted hnone hsome hct hlam)) (dividedPowerPolynomialVariable _ i) =
+        AdicCompletion.of _ _ (xiElt (envelopeCompletedDPRing s g) s.p lam 1 0) := by
+  refine ⟨?_, fun _ => ?_⟩
+  · apply DPMorphism.ext
+    funext d
+    change alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
+      (xiToCompleted hnone hsome hct hlam (algebraMap _ _ d)) = _
+    rw [xiToCompleted_algebraMap]
+    rfl
+  · change alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
+      (xiToCompleted hnone hsome hct hlam (xi _)) = _
+    rw [(xiToCompleted_spec hnone hsome hct hlam).2, alphaPCompletedEnvelopeToPrime_root_pow_sub]
+
+/-- The inclusion `D⟨ξ⟩ → D[z]⟨ξ⟩/⋯` followed by the completion map agrees with
+`D → D' → (⋯)^∧` on `D` and sends `ξ` to the class of `ξ`: the second of the two divided power
+morphisms out of `D⟨ξ⟩` that `alphaPCompletedEnvelopeToPrime_xiToCompleted` identifies. -/
+private theorem alphaPPrimeCompletionDP_comp_spec :
+    ((alphaPPrimeCompletionDP s g lam).comp
+      ((DPMorphism.mk' (isDPMorphism_relationQuotientMk _ s.p lam s.p_ne_zero)).comp
+        (DPMorphism.mk' (isDPMorphism_C_polynomialDividedPowerRing
+          (xiDPRing (envelopeCompletedDPRing s g)))))).comp
+        (setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
+      (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).comp
+        (alphaPCompletedEnvelopeMap hsome) ∧
+      ∀ i : Unit, ((alphaPPrimeCompletionDP s g lam).comp
+      ((DPMorphism.mk' (isDPMorphism_relationQuotientMk _ s.p lam s.p_ne_zero)).comp
+        (DPMorphism.mk' (isDPMorphism_C_polynomialDividedPowerRing
+          (xiDPRing (envelopeCompletedDPRing s g)))))) (dividedPowerPolynomialVariable _ i) =
+        AdicCompletion.of _ _ (xiElt (envelopeCompletedDPRing s g) s.p lam 1 0) := by
+  refine ⟨?_, fun _ => ?_⟩
+  · apply DPMorphism.ext
+    funext d
+    change _ = alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
+      (alphaPCompletedEnvelopeMap hsome d)
+    rw [alphaPCompletedEnvelopeToPrime_envelopeMap]
+    rfl
+  · rw [xiElt_one_zero_eq_mk]
+    rfl
+
 /-- The comparison on `D⟨ξ⟩ ⊆ D[z]⟨ξ⟩/⋯`: `D⟨ξ⟩ → D' → (⋯)^∧` is the inclusion followed by the
 completion map. -/
 public theorem alphaPCompletedEnvelopeToPrime_xiToCompleted
@@ -608,63 +698,10 @@ public theorem alphaPCompletedEnvelopeToPrime_xiToCompleted
     (envelopeCompletedDPRing s g) Unit (alphaPCompletedPrimeDPRing s g lam)
     ((alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).comp
       (alphaPCompletedEnvelopeMap hsome)) (fun _ => ⟨_, hmem⟩)
-  have hroot : alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
-      (alphaPCompletedRoot s c g' e ^ s.p - alphaPCompletedEnvelopeMap hsome lam) =
-      AdicCompletion.of _ _ (xiElt (envelopeCompletedDPRing s g) s.p lam 1 0) := by
-    have hm := map_sub (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).toRingHom
-      (alphaPCompletedRoot s c g' e ^ s.p) (alphaPCompletedEnvelopeMap hsome lam)
-    have hp := map_pow (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).toRingHom
-      (alphaPCompletedRoot s c g' e) s.p
-    simp only [DPMorphism.toRingHom_apply] at hm hp
-    rw [hm, hp, alphaPCompletedEnvelopeToPrime_root, alphaPCompletedEnvelopeToPrime_envelopeMap,
-      xiElt_one_zero, xi_eq, IsScalarTower.algebraMap_apply (envelopeCompletedDPRing s g)
-        (XiAlg (envelopeCompletedDPRing s g)) (primeRing (envelopeCompletedDPRing s g) s.p lam),
-      AdjoinRoot.algebraMap_eq]
-    simp only [AdicCompletion.of_eq_algebraMap, map_sub, map_pow]
-  have h1 : ((DPMorphism.mk'
-      (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).isDPMorphism).comp
-      (xiToCompleted hnone hsome hct hlam)).comp
-        (setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
-      (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).comp
-        (alphaPCompletedEnvelopeMap hsome) ∧
-      ∀ i : Unit, ((DPMorphism.mk'
-        (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).isDPMorphism).comp
-        (xiToCompleted hnone hsome hct hlam)) (dividedPowerPolynomialVariable _ i) =
-        AdicCompletion.of _ _ (xiElt (envelopeCompletedDPRing s g) s.p lam 1 0) := by
-    refine ⟨?_, fun _ => ?_⟩
-    · apply DPMorphism.ext
-      funext d
-      change alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
-        (xiToCompleted hnone hsome hct hlam (algebraMap _ _ d)) = _
-      rw [xiToCompleted_algebraMap]
-      rfl
-    · change alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
-        (xiToCompleted hnone hsome hct hlam (xi _)) = _
-      rw [(xiToCompleted_spec hnone hsome hct hlam).2, hroot]
-  have h2 : ((alphaPPrimeCompletionDP s g lam).comp
-      ((DPMorphism.mk' (isDPMorphism_relationQuotientMk _ s.p lam s.p_ne_zero)).comp
-        (DPMorphism.mk' (isDPMorphism_C_polynomialDividedPowerRing
-          (xiDPRing (envelopeCompletedDPRing s g)))))).comp
-        (setIndexedDividedPowerPolynomialCoefficientDPMorphism _ Unit) =
-      (alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam).comp
-        (alphaPCompletedEnvelopeMap hsome) ∧
-      ∀ i : Unit, ((alphaPPrimeCompletionDP s g lam).comp
-      ((DPMorphism.mk' (isDPMorphism_relationQuotientMk _ s.p lam s.p_ne_zero)).comp
-        (DPMorphism.mk' (isDPMorphism_C_polynomialDividedPowerRing
-          (xiDPRing (envelopeCompletedDPRing s g)))))) (dividedPowerPolynomialVariable _ i) =
-        AdicCompletion.of _ _ (xiElt (envelopeCompletedDPRing s g) s.p lam 1 0) := by
-    refine ⟨?_, fun _ => ?_⟩
-    · apply DPMorphism.ext
-      funext d
-      change _ = alphaPCompletedEnvelopeToPrime hg hnone hsome hct hlam
-        (alphaPCompletedEnvelopeMap hsome d)
-      rw [alphaPCompletedEnvelopeToPrime_envelopeMap]
-      rfl
-    · rw [xiElt_one_zero_eq_mk]
-      rfl
-  have h := hU.unique h1 h2
-  have := congrArg (fun q : DPMorphism _ _ => q y) h
-  exact this
+  have h := hU.unique
+    (alphaPCompletedEnvelopeToPrime_comp_xiToCompleted_spec hg hnone hsome hct hlam)
+    (alphaPPrimeCompletionDP_comp_spec hg hnone hsome hct hlam)
+  exact congrArg (fun q : DPMorphism _ _ => q y) h
 
 /-- **The comparison is a left inverse of the completed map back.** -/
 public theorem alphaPCompletedEnvelopeToPrime_comp

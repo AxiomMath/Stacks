@@ -117,7 +117,7 @@ unfolds at the `instances` transparency a `rw` matches at, and a goal mentioning
 type-correct there. They are made `implicit_reducible` for this file, as the files upstream of it
 already do for the same crossing.
 -/
-attribute [local implicit_reducible] AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible]
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 universe u

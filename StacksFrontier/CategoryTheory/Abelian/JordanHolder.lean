@@ -60,7 +60,7 @@ lemma covBy_of_simple_cokernel_ofLE {A B : Subobject X} (h : A ≤ B)
   · have hf := (comp_cokernel_π_eq_zero_iff (ofLE A B h) (ofLE_arrow h) u).1 hu
     rw [ofLE_arrow] at hf
     exact hAZ.not_ge (le_of_factors hf)
-  · have : Epi (u ≫ π) := epi_of_nonzero_to_simple hu
+  · have : Epi (u ≫ π) := epi_of_ne_zero_to_simple hu
     obtain ⟨T, w, _, z, hz⟩ := surjective_up_to_refinements_of_epi (u ≫ π) π
     have h1 : (w - z ≫ u) ≫ π = 0 := by
       rw [Preadditive.sub_comp, hz, Category.assoc, sub_self]
@@ -136,24 +136,24 @@ theorem jordan_holder (a : ℕ → Subobject X) (n : ℕ) (ha : ∀ i, i < n →
     (hb0 : b 0 = ⊥) (hbm : b m = ⊤)
     (hsb : ∀ j (hj : j < m), Simple (cokernel (ofLE _ _ (hb j hj)))) :
     n = m ∧ ∃ σ : Fin n ≃ Fin m, ∀ i : Fin n,
-      Nonempty (cokernel (ofLE _ _ (ha i i.2)) ≅ cokernel (ofLE _ _ (hb (σ i) (σ i).2))) := by
+      Nonempty (cokernel (ofLE _ _ (ha i i.isLt)) ≅ cokernel (ofLE _ _ (hb (σ i) (σ i).isLt))) := by
   let s : CompositionSeries (Subobject X) :=
     { length := n
       toFun := fun i => a i
       step := fun i => by
-        have := hsa i i.2
-        exact covBy_of_simple_cokernel_ofLE (A := a i) (B := a (i + 1)) (ha i i.2) }
+        have := hsa i i.isLt
+        exact covBy_of_simple_cokernel_ofLE (A := a i) (B := a (i + 1)) (ha i i.isLt) }
   let t : CompositionSeries (Subobject X) :=
     { length := m
       toFun := fun j => b j
       step := fun j => by
-        have := hsb j j.2
-        exact covBy_of_simple_cokernel_ofLE (A := b j) (B := b (j + 1)) (hb j j.2) }
+        have := hsb j j.isLt
+        exact covBy_of_simple_cokernel_ofLE (A := b j) (B := b (j + 1)) (hb j j.isLt) }
   obtain ⟨σ, hσ⟩ := CompositionSeries.jordan_holder s t
     (show a 0 = b 0 by rw [ha0, hb0]) (show a n = b m by rw [han, hbm])
   refine ⟨by simpa using Fintype.card_congr σ, σ, fun i => ?_⟩
   obtain ⟨e⟩ := nonempty_iso_of_jordanHolderLatticeIso (hσ i)
-  exact ⟨cokernelOfLEIsoOfEq _ _ rfl (_root_.sup_eq_right.2 (ha i i.2)).symm ≪≫ e ≪≫
-    cokernelOfLEIsoOfEq _ _ rfl (_root_.sup_eq_right.2 (hb _ (σ i).2))⟩
+  exact ⟨cokernelOfLEIsoOfEq _ _ rfl (_root_.sup_eq_right.2 (ha i i.isLt)).symm ≪≫ e ≪≫
+    cokernelOfLEIsoOfEq _ _ rfl (_root_.sup_eq_right.2 (hb _ (σ i).isLt))⟩
 
 end CategoryTheory.Subobject

@@ -173,7 +173,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (Zs : AlgebraicSpaces B S hS) (hdec : IsDecentSpace B S hS Zs.obj) (z : points B S hS Zs.obj)
   (hz : IsClosed ({z} : Set (points B S hS Zs.obj)))
   (E : ElementaryEtaleNeighborhood B S hS Zs.obj Zs.property z)
-  (hEaff : IsAffine E.scheme.left.1)
+  (hEaff : IsAffine E.scheme.left.obj)
   (hEu : ∀ y : points B S hS (yoneda.obj E.scheme),
     pointsMap B S hS (yoneda.obj E.scheme) E.toSpace y = z →
       y = presheafPoint B S hS E.scheme E.point E.residueField_contained)

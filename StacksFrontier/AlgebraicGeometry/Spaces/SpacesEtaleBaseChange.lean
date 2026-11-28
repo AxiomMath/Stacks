@@ -100,14 +100,14 @@ variable {X : AlgebraicSpaces B S hS}
 /-- An object of the spaces-étale site of `X` whose structure morphism is an isomorphism is a
 terminal object: every object has exactly one morphism to it, namely its own structure
 morphism followed by the inverse. -/
-noncomputable def isTerminal_of_isIso (U : SpacesEtale B S hS X) (hU : IsIso U.1.hom) :
+noncomputable def isTerminal_of_isIso (U : SpacesEtale B S hS X) (hU : IsIso U.obj.hom) :
     IsTerminal U :=
   letI := hU
   IsTerminal.ofUniqueHom
-    (fun A ↦ ObjectProperty.homMk (Over.homMk (A.1.hom ≫ inv U.1.hom) (by simp)))
+    (fun A ↦ ObjectProperty.homMk (Over.homMk (A.obj.hom ≫ inv U.obj.hom) (by simp)))
     (fun A m ↦ by
       refine ObjectProperty.hom_ext _ (Over.OverMorphism.ext ?_)
-      rw [← Category.comp_id m.hom.left, ← IsIso.hom_inv_id U.1.hom, ← Category.assoc,
+      rw [← Category.comp_id m.hom.left, ← IsIso.hom_inv_id U.obj.hom, ← Category.assoc,
         Over.w m.hom]
       rfl)
 
@@ -137,7 +137,7 @@ structure SpacesBaseChange {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) where
   projection : functor ⋙ SpacesEtale.toSpaces B S hS X ⟶ SpacesEtale.toSpaces B S hS Y
   /-- The projection exhibits the base-changed object as a fibre product. -/
   isPullback (V : SpacesEtale B S hS Y) :
-    IsPullback (projection.app V) (functor.obj V).1.hom V.1.hom f
+    IsPullback (projection.app V) (functor.obj V).obj.hom V.obj.hom f
 
 /-- A base change along `f` of an object étale over `Y` is étale over `X`, by Stacks 03FU. -/
 theorem isEtaleOver_overPullback {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) (V : Over Y)
@@ -154,9 +154,9 @@ noncomputable def spacesBaseChange {X Y : AlgebraicSpaces B S hS} (f : X ⟶ Y) 
   functor := (IsEtaleOver B S hS X).lift (SpacesEtale.inclusion B S hS Y ⋙ Over.pullback f)
     (fun V ↦ isEtaleOver_overPullback B S hS f _ V.property)
   projection :=
-    { app := fun V ↦ pullback.fst V.1.hom f
+    { app := fun V ↦ pullback.fst V.obj.hom f
       naturality := fun _ _ _ ↦ by simp }
-  isPullback V := IsPullback.of_hasPullback V.1.hom f
+  isPullback V := IsPullback.of_hasPullback V.obj.hom f
 
 /-! ### Base change is a morphism of sites -/
 
@@ -251,7 +251,7 @@ theorem spacesBaseChange_comp_projection {X Y Z : AlgebraicSpaces B S hS} (f : X
         (spacesBaseChange B S hS g).projection.app V := by
   have h := CategoryTheory.conjugateEquiv_counit
     ((Over.mapPullbackAdj f).comp (Over.mapPullbackAdj g))
-    (Over.mapPullbackAdj (f ≫ g)) (Over.mapComp f g).hom V.1
+    (Over.mapPullbackAdj (f ≫ g)) (Over.mapComp f g).hom V.obj
   refine ObjectProperty.hom_ext _ ?_
   simp [spacesBaseChange_comp, spacesBaseChange, SpacesEtale.toSpaces,
     SpacesEtale.inclusion, Over.pullbackComp,

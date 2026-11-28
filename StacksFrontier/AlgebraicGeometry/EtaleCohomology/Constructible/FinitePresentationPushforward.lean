@@ -89,7 +89,7 @@ variable (B : BigEtaleSite.{u})
 private theorem isConstructibleSetSheaf_pushforward_of_isFinite_of_isAffine {T S : B.Scheme}
     (p : T ⟶ S) [IsFinite (B.inclusion.map p)] [IsAffine (B.inclusion.obj S)]
     (hfp : FinitePresentation (B.inclusion.map p))
-    (F : Sheaf (SmallEtale.topology B T.1 T.property) (Type (u + 1)))
+    (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B T F) :
     IsConstructibleSetSheaf B S ((B.smallPushforward p (Type (u + 1))).obj F) := by
   have : IsAffine (B.inclusion.obj T) := isAffine_of_isAffineHom (B.inclusion.map p)
@@ -152,7 +152,7 @@ registration. -/
   sga "4 XIV 1.5" "special case"]
 public theorem isConstructibleSetSheaf_pushforward_of_isFinite {T S : B.Scheme} (p : T ⟶ S)
     [IsFinite (B.inclusion.map p)] (hfp : FinitePresentation (B.inclusion.map p))
-    (F : Sheaf (SmallEtale.topology B T.1 T.property) (Type (u + 1)))
+    (F : Sheaf (SmallEtale.topology B T.obj T.property) (Type (u + 1)))
     (hF : IsConstructibleSetSheaf B T F) :
     IsConstructibleSetSheaf B S ((B.smallPushforward p (Type (u + 1))).obj F) := by
   classical
@@ -163,10 +163,10 @@ public theorem isConstructibleSetSheaf_pushforward_of_isFinite {T S : B.Scheme} 
     Scheme.size_lt_of_isOpenImmersion ((B.inclusion.obj S).affineOpenCover.openCover.f i)
       S.property
   let W : (B.inclusion.obj S).affineOpenCover.openCover.I₀ →
-      SmallEtale B S.1 S.property := fun i =>
+      SmallEtale B S.obj S.property := fun i =>
     ⟨Over.mk (ObjectProperty.homMk
       ((B.inclusion.obj S).affineOpenCover.openCover.f i) :
-        B.obj _ (hUc i) ⟶ B.obj S.1 S.property), by
+        B.obj _ (hUc i) ⟶ B.obj S.obj S.property), by
       have := hUopen i
       change Etale ((B.inclusion.obj S).affineOpenCover.openCover.f i)
       infer_instance⟩

@@ -72,8 +72,6 @@ universe u
 namespace Stacks.ProjCoherentDegreeOne
 
 attribute [local instance] MvPolynomial.gradedAlgebra
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable {A : Type u} {σ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜] [IsNoetherianRing (𝒜 0)] {m : ℕ} (x : Fin (m + 1 + 1) → A)
@@ -85,7 +83,7 @@ abbrev polyGrading (k : ℕ) : ℕ → Submodule (𝒜 0) (MvPolynomial (Fin (k 
 
 /-- The evaluation map `A₀[T₀, …, Tₙ] → A`, `Tⱼ ↦ xⱼ`, as a homomorphism of graded rings. -/
 abbrev evalHom : polyGrading 𝒜 (m + 1) →+*ᵍ 𝒜 :=
-  polyGradedHom 𝒜 (R := (𝒜 0)) (fun r => r.2) x hx
+  polyGradedHom 𝒜 (R := (𝒜 0)) (fun r => r.property) x hx
 
 include hgen
 

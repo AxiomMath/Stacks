@@ -127,7 +127,7 @@ public abbrev ringDerivedBaseChangeComparison
     (IsScalarTower.algebraMap_eq R A A').symm.trans (IsScalarTower.algebraMap_eq R R' A')
   let τ := (@derivedBaseChangeComparison.{u, u, u, u, u, w, w, w, w} R A R' A' _ _ _ _ _ _ _ _
     (algebraMap R A) (algebraMap R R') (algebraMap A A') (algebraMap R' A') sq
-    Tg.functor Th.functor Tg.comparison Th.comparison Tg.isLeftDerived Th.isLeftDerived).2.1
+    Tg.functor Th.functor Tg.comparison Th.comparison Tg.isLeftDerived Th.isLeftDerived).2.val
   τ.app K ≫ (ModuleCat.restrictScalars (algebraMap R' A')).mapDerivedCategory.map φ
 
 /-- The degree-`n` reading of `ringDerivedBaseChangeComparison`: the unique `A'`-linear map

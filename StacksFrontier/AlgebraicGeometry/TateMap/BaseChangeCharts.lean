@@ -73,13 +73,15 @@ four maps, such that `Γ(Y', V')` is a chart base change of `Γ(X, U) → Γ(Y, 
 theorem exists_chartBaseChange {X Y X' Y' : Scheme.{u}} {f : Y ⟶ X} {f' : Y' ⟶ X'}
     (sq : OpenBaseChangeSquare f f') (y' : Y') :
     ∃ (U : X.affineOpens) (V : Y.affineOpens) (U' : X'.affineOpens) (V' : Y'.affineOpens)
-      (hVU : V.1 ≤ f ⁻¹ᵁ U.1) (hU'U : U'.1 ≤ sq.base ⁻¹ᵁ U.1) (hV'U' : V'.1 ≤ f' ⁻¹ᵁ U'.1)
-      (hV'V : V'.1 ≤ sq.cover ⁻¹ᵁ V.1), y' ∈ V'.1 ∧
-      letI : Algebra Γ(X, U.1) Γ(Y, V.1) := (f.appLE U.1 V.1 hVU).hom.toAlgebra
-      letI : Algebra Γ(X, U.1) Γ(X', U'.1) := (sq.base.appLE U.1 U'.1 hU'U).hom.toAlgebra
-      letI : Algebra Γ(X', U'.1) Γ(Y', V'.1) := (f'.appLE U'.1 V'.1 hV'U').hom.toAlgebra
-      letI : Algebra Γ(Y, V.1) Γ(Y', V'.1) := (sq.cover.appLE V.1 V'.1 hV'V).hom.toAlgebra
-      Nonempty (Stacks.TateMap.ChartBaseChange Γ(X, U.1) Γ(Y, V.1) Γ(X', U'.1) Γ(Y', V'.1)) := by
+      (hVU : V.val ≤ f ⁻¹ᵁ U.val) (hU'U : U'.val ≤ sq.base ⁻¹ᵁ U.val) (hV'U' : V'.val ≤
+          f' ⁻¹ᵁ U'.val)
+      (hV'V : V'.val ≤ sq.cover ⁻¹ᵁ V.val), y' ∈ V'.val ∧
+      letI : Algebra Γ(X, U.val) Γ(Y, V.val) := (f.appLE U.val V.val hVU).hom.toAlgebra
+      letI : Algebra Γ(X, U.val) Γ(X', U'.val) := (sq.base.appLE U.val U'.val hU'U).hom.toAlgebra
+      letI : Algebra Γ(X', U'.val) Γ(Y', V'.val) := (f'.appLE U'.val V'.val hV'U').hom.toAlgebra
+      letI : Algebra Γ(Y, V.val) Γ(Y', V'.val) := (sq.cover.appLE V.val V'.val hV'V).hom.toAlgebra
+      Nonempty (Stacks.TateMap.ChartBaseChange Γ(X, U.val) Γ(Y, V.val) Γ(X', U'.val)
+          Γ(Y', V'.val)) := by
   have := sq.isOpenImmersion
   set ι := pullback.lift f' sq.cover sq.w.symm with hι
   have H : IsPullback (pullback.snd sq.base f) (pullback.fst sq.base f) f sq.base :=

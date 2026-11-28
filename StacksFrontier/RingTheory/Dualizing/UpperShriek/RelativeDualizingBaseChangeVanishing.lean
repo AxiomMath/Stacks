@@ -733,7 +733,7 @@ theorem isZero_homology_totalDerivedExtensionScalars_upperShriekFunctor_of_lt
         u + 1} R P R' P' _ _ _ _ _ _ _ _ (algebraMap R P) (algebraMap R R')
       (algebraMap P P') (algebraMap R' P')
       ((IsScalarTower.algebraMap_eq R P P').symm.trans (IsScalarTower.algebraMap_eq R R' P'))
-      Tg.functor DP.functor Tg.comparison DP.comparison Tg.isLeftDerived DP.isLeftDerived).2.1
+      Tg.functor DP.functor Tg.comparison DP.comparison Tg.isLeftDerived DP.isLeftDerived).2.val
   have : IsIso cmp :=
     @RingTheory.TorIndependence.derivedBaseChangeComparison_isIso_of_torIndependent.{u, u, u, u,
         u, u + 1, u + 1, u + 1, u + 1} R P R' P' _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hTor

@@ -119,7 +119,8 @@ theorem isFiniteTypeLocallyConstant_rightDerivedConstantUnit_of_isUnit
       (rightDerivedConstantUnit f q (ZMod ℓ)) := by
   have h := isFiniteLocallyConstant_rightDerived_constantSheaf_of_isUnit f hdim ℓ q hℓ
   have : ∀ U : S.Etale, HasWeakSheafify (S.smallEtaleTopology.over U) AddCommGrpCat.{u + 1} :=
-    fun U => (Stacks.ModuleSheaf.hasSheafify_addCommGrpCat.{u + 1} (S.smallEtaleTopology.over U)).1
+    fun U => (Stacks.ModuleSheaf.hasSheafify_addCommGrpCat.{u + 1}
+      (S.smallEtaleTopology.over U)).isRightAdjoint
   have : ∀ U : S.Etale, (S.smallEtaleTopology.over U).PreservesSheafification
       (forget₂ (ModuleCat.{u + 1} (ZMod ℓ)) AddCommGrpCat.{u + 1}) := fun U =>
     Stacks.ModuleSheaf.preservesSheafification_forget₂.{u + 1} (ZMod ℓ) _

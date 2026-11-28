@@ -283,6 +283,8 @@ private theorem exists_mem_adjoin_of_separable_family
   have : Algebra.IsAlgebraic A U :=
     IntermediateField.isAlgebraic_adjoin_simple (hz i).isIntegral
   have : IsScalarTower A U E := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
+  have : FaithfulSMul A U :=
+    (faithfulSMul_iff_algebraMap_injective A U).mpr (algebraMap A U).injective
   have hjU : Transcendental U (t j) :=
     (Algebra.IsAlgebraic.transcendental_iff A U).mp (hind i j hij)
   have hj : Transcendental L (t j) := hjU
@@ -304,13 +306,15 @@ private theorem exists_mem_adjoin_of_separable_family
     · intro a ha
       rcases Set.mem_insert_iff.mp ha with rfl | ha
       · exact hLM hti
-      · exact Set.mem_singleton_iff.mp ha ▸ htj
+      · obtain rfl := Set.mem_singleton_iff.mp ha
+        exact htj
   have hsup : (IntermediateField.adjoin S {z i}).toSubfield ≤ M.toSubfield := by
     apply IntermediateField.adjoin_le_subfield
     · rintro a ⟨b, rfl⟩
       exact hSM b.property
     · intro a ha
-      exact Set.mem_singleton_iff.mp ha ▸ hLM hLi
+      obtain rfl := Set.mem_singleton_iff.mp ha
+      exact hLM hLi
   apply hsup
   rw [heq]
   exact IntermediateField.mem_adjoin_simple_self S (z j)

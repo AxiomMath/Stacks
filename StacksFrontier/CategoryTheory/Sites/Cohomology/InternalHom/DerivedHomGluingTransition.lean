@@ -190,7 +190,6 @@ theorem sectionsIso_sectionComplexRes_ofHom {U Z : X.C} (a : Z ⟶ U)
   rw [Cochain.ofHom_v]
   exact h1.symm
 
-omit [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **Restricting a local class corresponds to restricting the morphism.** Under Stacks 0A94 over
 `U` and over `Z`, the restriction along `a : Z ⟶ U` of a degree-zero class of sections over `U`
 of `SheafHom(L, I)` is the restriction along `a` of the corresponding morphism of `D(𝒪_U)`. -/
@@ -291,8 +290,6 @@ theorem isGE_sheafHomComplex_kFlatModel_kInjectiveModel
         (DerivedCategory.Q.obj (kInjectiveModel X L))) ≪≫
       derivedSheafHomComparison X _ _) 0
 
-omit [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
-  [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- **Morphisms of `D(𝒪)` are determined locally when `R𝓗om(K, L)` is in `D^{≥ 0}`.** Two
 morphisms `K ⟶ L` with the same restrictions to the members of a family covering the site are
 equal (compare Stacks 0D66 for ringed spaces). -/
@@ -325,9 +322,6 @@ theorem eq_of_mapDerivedCategory_overFunctor_map_eq
   simpa using key
 
 omit [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
-  [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
-  [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
   [∀ (K₁ K₂ : HomologicalComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u,
@@ -349,9 +343,6 @@ theorem restrictComplexDerivedMap_eq_restrictQMap
         (SheafOfModules.overFunctor.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O) U) d := rfl
 
 omit [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
-  [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [∀ U : X.C, HasSheafify (X.J.over U) AddCommGrpCat.{u}]
-  [∀ U : X.C, (X.J.over U).WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
   [∀ (K₁ K₂ : HomologicalComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u,
@@ -374,7 +365,6 @@ theorem restrictComplexDerivedMap_inv_hom
     Stacks.DerivedCategoryComparisons.restrictQMap_id]
 
 omit [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
-  [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
   [∀ (K₁ K₂ : HomologicalComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u,
@@ -400,7 +390,6 @@ theorem restrictComplexDerivedMapAlong_eq_transportQMap {U Z : X.C} (a : Z ⟶ U
   rfl
 
 omit [EnoughInjectives (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))]
-  [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
   [∀ (K₁ K₂ : HomologicalComplex (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf.{u, u,

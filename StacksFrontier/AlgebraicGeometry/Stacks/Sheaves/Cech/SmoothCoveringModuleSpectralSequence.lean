@@ -94,10 +94,6 @@ any other such structure definitionally.
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 namespace AlgebraicGeometry.Stack
 
 universe u t
@@ -302,7 +298,7 @@ theorem exists_fppfSingletonLift_of_isFlat
     (BigFppfOver.baseOverTopology B S hS .fppf) α
     (𝒳.val.isFiberedInGroupoids.isStronglyCartesian α) _ hα
     (mem_topology_of_family B S hS (I := PUnit.{u + 2}) (fun _ => T) (fun _ => m)
-      (fun _ => hm) (fun _ => hm') (fun t => ⟨PUnit.unit, hm''.1 t⟩)) ?_
+      (fun _ => hm) (fun _ => hm') (fun t => ⟨PUnit.unit, hm''.surj t⟩)) ?_
   rintro W u ⟨W', k, -, ⟨i⟩, rfl⟩
   exact ⟨k, rfl⟩
 

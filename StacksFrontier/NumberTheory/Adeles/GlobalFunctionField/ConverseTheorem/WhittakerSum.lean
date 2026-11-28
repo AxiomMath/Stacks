@@ -357,7 +357,7 @@ private theorem injective_mulShift_inv_diag (hψ1 : ψ ≠ 1) :
         ψ (diag k K (((ξ'⁻¹ : Kˣ) : K) * d⁻¹) * a) := by
       rw [← AddChar.map_sub_eq_div, ← sub_mul, ← map_sub, ← sub_mul, mul_inv_cancel₀ hd, map_one,
         one_mul]
-    rw [key, this, div_self (hne _), AddChar.one_apply]
+    rw [key, this, div_self (hne _), one_apply]
 
 /-- Expansion of `f(x n(z))` as a finite sum over any `S` containing the support. -/
 private theorem whittakerSum_mul_upperRightHom_eq_sum
@@ -449,7 +449,7 @@ public theorem singleAdele_mem_adeleLattice {v : Place K} {l : v.integers} (hl :
   · rw [singleAdele_apply_self, Place.mem_ball, Valuation.map_neg, map_inv₀, map_mul,
       valued_eq_one_of_isUnit hl, one_mul,
       Place.valued_eq_unifVal_zpow_ordC hv (idele_apply_ne_zero y w), ← idelDiv_apply k y w,
-      zpow_neg]
+      _root_.zpow_neg]
   · rw [singleAdele_apply_ne hw]
     exact (w.ball _).zero_mem
 
@@ -494,7 +494,7 @@ public theorem sum_erase_singleAdele_eq_neg_one {v : Place K} {q : ℕ} {π : v.
       have he : w.unifVal ^ (-(D w - 1)) = w.unifVal * (w.unifVal ^ D w)⁻¹ := by
         rw [neg_sub, zpow_sub₀ (Place.unifVal_ne_zero hv), zpow_one, div_eq_mul_inv]
       rw [he]
-      have hs1 : Valued.v (s : w.completion) ≤ 1 := s.2
+      have hs1 : Valued.v (s : w.completion) ≤ 1 := s.property
       have := mul_le_of_le_one_left' (a := w.unifVal) hs1
       gcongr
     · rw [singleAdele_apply_ne hw]
@@ -617,7 +617,8 @@ public theorem heckeOperator_whittakerModel_diagGL
       change Valued.v ((lam i : v.completion)⁻¹) ≤ 1
       rw [map_inv₀, hval, inv_one]
     obtain ⟨κ, hκ⟩ := exists_mapO_eq_localGL (swapGL (π : v.completion) (hl0 i hi'))
-      (isIntMat_swapGL (hl0 i hi') π.2 hlinv) (isIntMat_swapGL_inv (hl0 i hi') π.2 (lam i).2)
+      (isIntMat_swapGL (hl0 i hi') π.property hlinv) (isIntMat_swapGL_inv (hl0 i hi') π.property
+          (lam i).property)
     rw [mul_diagGL_of_isLocalMatrixAt_coset_of_ne_zero hπ0 (hl0 i hi') (hd.coset i) y, ← hκ,
       whittakerModel_mapO_mul k hω hc, whittakerModel_mul_upperRightHom k hω hc, hW,
       idelDiv_mul, idelDiv_localIdele k, ordC_neg_inv_mul_mul k hπ hu, Finsupp.single_neg,

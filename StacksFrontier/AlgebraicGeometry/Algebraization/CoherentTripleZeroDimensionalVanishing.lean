@@ -92,7 +92,7 @@ public theorem mem_asIdeal_morphismRestrict_closedImmersion
     (y : (puncturedClosedFibre A f).toScheme) :
     f ∈ (show (Stacks.Divisors.puncturedSpectrum A).toScheme from
       (morphismRestrict (closedImmersion A f)
-        (Stacks.Divisors.puncturedSpectrum A)).base y).1.asIdeal := by
+        (Stacks.Divisors.puncturedSpectrum A)).base y).val.asIdeal := by
   have h : (Stacks.Divisors.puncturedSpectrum A).ι.base
       ((morphismRestrict (closedImmersion A f) (Stacks.Divisors.puncturedSpectrum A)).base y) =
       (closedImmersion A f).base ((puncturedClosedFibre A f).ι.base y) := by
@@ -101,7 +101,7 @@ public theorem mem_asIdeal_morphismRestrict_closedImmersion
   simp only at h
   rw [show (show (Stacks.Divisors.puncturedSpectrum A).toScheme from
       (morphismRestrict (closedImmersion A f)
-        (Stacks.Divisors.puncturedSpectrum A)).base y).1 = _ from h]
+        (Stacks.Divisors.puncturedSpectrum A)).base y).val = _ from h]
   change (Ideal.Quotient.mk (Ideal.span {f})) f ∈
     ((puncturedClosedFibre A f).ι.base y).asIdeal
   rw [Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self f)]
@@ -115,7 +115,7 @@ public theorem CoherentTriple.notMem_asIdeal_of_mem_supp_of_topologicalKrullDim_
     (T : CoherentTriple A f)
     (hdim : topologicalKrullDim ↥(SheafOfModules.supp T.F) ≤ ((0 : ℕ) : WithBot ℕ∞))
     {x : (Stacks.Divisors.puncturedSpectrum A).toScheme} (hx : x ∈ SheafOfModules.supp T.F) :
-    f ∉ x.1.asIdeal := by
+    f ∉ x.val.asIdeal := by
   have : IsLocallyNoetherian (Stacks.Divisors.puncturedSpectrum A).toScheme :=
     isLocallyNoetherian_of_isOpenImmersion (Stacks.Divisors.puncturedSpectrum A).ι
   have := T.coherent_F

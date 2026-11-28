@@ -321,15 +321,15 @@ private theorem exists_standardFppf_refinement_local (B : BigFppfSite.{u})
     simpa [β', PreZeroHypercover.map] using hβ i
   let I := Set.range α'
   let : Finite I := Finite.of_surjective (fun i : P.I₀ ↦ (⟨α' i, ⟨i, rfl⟩⟩ : I))
-    fun i ↦ ⟨i.2.choose, Subtype.ext i.2.choose_spec⟩
+    fun i ↦ ⟨i.property.choose, Subtype.ext i.property.choose_spec⟩
   let Q : PreZeroHypercover T :=
     { I₀ := I
-      X := fun i ↦ W.X i.1
-      f := fun i ↦ W.f i.1 }
+      X := fun i ↦ W.X i.val
+      f := fun i ↦ W.f i.val }
   have hQaff : ∀ i, IsAffine (B.inclusion.obj (Q.X i)) := by
     intro i
-    obtain ⟨e, _⟩ := hβ' i.1
-    let : IsAffine (P.X (β' i.1)) := hPaff _
+    obtain ⟨e, _⟩ := hβ' i.val
+    let : IsAffine (P.X (β' i.val)) := hPaff _
     exact .of_isIso e.hom
   have hWprops := (Scheme.presieve₀_mem_precoverage_iff
       (W.map B.inclusion)).mp (by
@@ -338,10 +338,10 @@ private theorem exists_standardFppf_refinement_local (B : BigFppfSite.{u})
   have hQstandard : IsStandardFppfCovering
       (fun i ↦ B.inclusion.obj (Q.X i)) (fun i ↦ B.inclusion.map (Q.f i)) := by
     refine IsStandardFppfCovering.mk inferInstance inferInstance hQaff ?_ ?_ ?_
-    · exact fun i ↦ (hWprops.2 i.1).1
+    · exact fun i ↦ (hWprops.2 i.val).1
     · intro i
       let : IsAffine (B.inclusion.obj (Q.X i)) := hQaff i
-      refine ⟨(hWprops.2 i.1).2, ?_, ?_⟩ <;> infer_instance
+      refine ⟨(hWprops.2 i.val).2, ?_, ?_⟩ <;> infer_instance
     · apply Set.eq_univ_iff_forall.mpr
       intro x
       obtain ⟨i, y, hy⟩ :=
@@ -349,7 +349,7 @@ private theorem exists_standardFppf_refinement_local (B : BigFppfSite.{u})
       obtain ⟨e, he⟩ := hα' i
       let j : I := ⟨α' i, ⟨i, rfl⟩⟩
       refine Set.mem_iUnion.mpr ⟨j, Set.mem_range.mpr ⟨e.hom y, ?_⟩⟩
-      change (B.inclusion.map (W.f j.1)) (e.hom y) = x
+      change (B.inclusion.map (W.f j.val)) (e.hom y) = x
       rw [← Scheme.Hom.comp_apply, he]
       exact hy
   have hQfp : IsFppfCovering ⟨T, Q⟩ := by
@@ -359,14 +359,14 @@ private theorem exists_standardFppf_refinement_local (B : BigFppfSite.{u})
         ⟨fun x ↦ Set.mem_iUnion.mp (Set.eq_univ_iff_forall.mp hQstandard.jointly_surjective x),
           fun i ↦ ⟨hQstandard.flat i, (hQstandard.finite_presentation i).1⟩⟩
   have hQcard : Cardinal.mk Q.I₀ ≤ B.coveringBound :=
-    (Cardinal.mk_le_of_injective (f := fun i : Q.I₀ => (i.1 : W.I₀))
+    (Cardinal.mk_le_of_injective (f := fun i : Q.I₀ => (i.val : W.I₀))
       Subtype.val_injective).trans hW.2
   have hQcover : B.IsCovering ⟨T, Q⟩ := ⟨hQfp, hQcard⟩
   have hQle : Q.presieve₀ ≤ R := by
     rw [Presieve.ofArrows_le_iff]
     intro i
-    obtain ⟨e, he⟩ := hβ' i.1
-    let k := β' i.1
+    obtain ⟨e, he⟩ := hβ' i.val
+    let k := β' i.val
     let gB : Q.X i ⟶ E.X (φ.s₀ k) :=
       B.inclusion.preimage (e.hom ≫ φ.h₀ k)
     have hmapg : B.inclusion.map gB = e.hom ≫ φ.h₀ k := B.inclusion.map_preimage _
@@ -396,11 +396,11 @@ private theorem exists_standard_refinement_over
   let : IsAffine (B.inclusion.obj X.left) := by
     change IsAffine ((BigFppfOver.toScheme B S hS).obj X)
     infer_instance
-  have hU : (Sieve.overEquiv X) U.1 ∈ B.topology X.left :=
-    (CategoryTheory.GrothendieckTopology.mem_over_iff _ U.1).mp U.2
+  have hU : (Sieve.overEquiv X) U.val ∈ B.topology X.left :=
+    (CategoryTheory.GrothendieckTopology.mem_over_iff _ U.val).mp U.property
   obtain ⟨V, hV, hVstd, hVU⟩ :=
     exists_standardFppf_refinement_local B hU
-  exact ⟨V, hV, hVstd, fun i ↦ (Sieve.overEquiv_iff U.1 (V.f i)).mp (hVU _ _ ⟨i⟩)⟩
+  exact ⟨V, hV, hVstd, fun i ↦ (Sieve.overEquiv_iff U.val (V.f i)).mp (hVU _ _ ⟨i⟩)⟩
 
 
 
@@ -546,7 +546,7 @@ private theorem finite_cover_descends
       exact Over.w p)
   have ha : a ≫ (Over.homMk (Q.f k) : Over.mk (Q.f k ≫ c.pt.hom) ⟶ c.pt) = p :=
     Over.OverMorphism.ext hgB
-  simpa only [ha] using R.1.downward_closed (hQR k) a
+  simpa only [ha] using R.val.downward_closed (hQR k) a
 
 /-- The base change of a family generating a covering sieve again generates one. -/
 theorem pullback_cover_mem

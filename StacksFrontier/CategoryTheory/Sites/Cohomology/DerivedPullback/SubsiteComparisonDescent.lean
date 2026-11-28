@@ -53,6 +53,11 @@ the arrows of `Sm` over the `t i`, it is cartesian along the image of every arro
 * [Stacks Project, Tag 0H0K](https://stacks.math.columbia.edu/tag/0H0K)
 -/
 
+attribute [local instance]
+  Stacks.Cohomology.FullyFaithfulSubsite.preservesFiniteColimits_pushforwardTopos
+attribute [local instance]
+  Stacks.Cohomology.FullyFaithfulSubsite.preservesFiniteLimits_pushforwardTopos
+
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.

@@ -538,18 +538,18 @@ theorem secondAdamsValue_distinguished (T : Triangle P.FullSubcategory)
 It is well defined because the value is additive along distinguished triangles
 (`Stacks.SecondAdamsPerfect.secondAdamsValue_distinguished`). -/
 def secondAdams : K0 P.FullSubcategory →+ K0 P.FullSubcategory :=
-  QuotientAddGroup.lift _ (FreeAbelianGroup.lift (secondAdamsValue A hres P)) fun x hx => by
+  QuotientAddGroup.lift _ (FreeAddCommGroup.lift (secondAdamsValue A hres P)) fun x hx => by
     refine (AddSubgroup.closure_le
-      (K := (FreeAbelianGroup.lift (secondAdamsValue A hres P)).ker)).2 ?_ hx
+      (K := (FreeAddCommGroup.lift (secondAdamsValue A hres P)).ker)).2 ?_ hx
     rintro _ ⟨T, hT, rfl⟩
-    rw [SetLike.mem_coe, AddMonoidHom.mem_ker, map_sub, map_sub, FreeAbelianGroup.lift_apply_of,
-      FreeAbelianGroup.lift_apply_of, FreeAbelianGroup.lift_apply_of,
+    rw [SetLike.mem_coe, AddMonoidHom.mem_ker, map_sub, map_sub, FreeAddCommGroup.lift_apply_of,
+      FreeAddCommGroup.lift_apply_of, FreeAddCommGroup.lift_apply_of,
       secondAdamsValue_distinguished A hres P hsum htensor T hT, sub_sub, sub_self]
 
 /-- `ψ²` sends the class of an object to its value. -/
 theorem secondAdams_cls (L : P.FullSubcategory) :
     secondAdams A hres P hsum htensor (K0.cls L) = secondAdamsValue A hres P L :=
-  FreeAbelianGroup.lift_apply_of _ _
+  FreeAddCommGroup.lift_apply_of _ _
 
 end Monoidal
 

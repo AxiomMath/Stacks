@@ -64,7 +64,7 @@ variable {C : Type u₁} [Category.{v₁} C]
 
 /-- Morphisms of the opposite of the category of elements with the same base map are equal. -/
 private theorem elements_op_hom_ext {G : Cᵒᵖ ⥤ Type w} {x y : G.Elementsᵒᵖ} {f g : x ⟶ y}
-    (h : f.unop.1 = g.unop.1) : f = g :=
+    (h : f.unop.hom = g.unop.hom) : f = g :=
   Quiver.Hom.unop_inj (Functor.Elements.hom_ext h)
 
 /-- **The opposite of the category of elements of a presheaf of sets is fibred in groupoids**
@@ -83,10 +83,10 @@ theorem isFiberedInGroupoids_elements_leftOp (G : Cᵒᵖ ⥤ Type w) :
         (Functor.Elements.homMk (x := G.elementsMk (op U') t)
           (y := G.elementsMk (op V) (G.map f.op t)) f.op rfl).op⟩
   unique_lift {x y z} φ ψ f hf := by
-    have hz : G.map f.op y.unop.2 = z.unop.2 := by
-      rw [← φ.unop.2, ← ψ.unop.2]
-      change G.map f.op (G.map φ.unop.1 x.unop.2) = G.map ψ.unop.1 x.unop.2
-      have e : φ.unop.1 ≫ f.op = ψ.unop.1 := Quiver.Hom.unop_inj hf
+    have hz : G.map f.op y.unop.val = z.unop.val := by
+      rw [← φ.unop.map_val, ← ψ.unop.map_val]
+      change G.map f.op (G.map φ.unop.hom x.unop.val) = G.map ψ.unop.hom x.unop.val
+      have e : φ.unop.hom ≫ f.op = ψ.unop.hom := Quiver.Hom.unop_inj hf
       rw [← Functor.map_comp_apply, e]
     refine ⟨(Functor.Elements.homMk (x := y.unop) (y := z.unop) f.op hz).op, ⟨rfl, ?_⟩, ?_⟩
     · exact elements_op_hom_ext (Quiver.Hom.unop_inj hf)
@@ -127,20 +127,20 @@ theorem elementsFiberMk_eq_of_isHomLift {V U : BigFppfOver B S hS} (f : V ⟶ U)
   obtain ⟨@⟨⟨V'⟩, s⟩⟩ := x
   change V' = V at hx
   subst hx
-  have hb : m.unop.1 = f.op := by
+  have hb : m.unop.hom = f.op := by
     have h := IsHomLift.fac' (Functor.Elements.π G).leftOp f m
     simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at h
     exact Quiver.Hom.unop_inj h
   obtain rfl : G.map f.op t = s := by
     rw [← hb]
-    exact m.unop.2
+    exact m.unop.map_val
   rfl
 
 /-- A morphism of a fibre of the category of elements of `G` lies over the identity. -/
 theorem val_unop_fiberInclusion_map {V : BigFppfOver B S hS}
     {z z' : (Functor.Elements.π G).leftOp.Fiber V} (φ : z ⟶ z') :
-    (Fiber.fiberInclusion.map φ).unop.1 =
-      (eqToHom z.2 ≫ eqToHom z'.2.symm).op := by
+    (Fiber.fiberInclusion.map φ).unop.hom =
+      (eqToHom z.property ≫ eqToHom z'.property.symm).op := by
   have h := IsHomLift.fac' (Functor.Elements.π G).leftOp (𝟙 V) (Fiber.fiberInclusion.map φ)
   rw [Category.id_comp] at h
   exact Quiver.Hom.unop_inj h
@@ -149,8 +149,9 @@ theorem val_unop_fiberInclusion_map {V : BigFppfOver B S hS}
 morphism exactly when the elements are equal. -/
 theorem eq_of_elementsFiber_hom {V : BigFppfOver B S hS} {t t' : G.obj (op V)}
     (φ : elementsFiberMk t ⟶ elementsFiberMk t') : t = t' := by
-  have hm : G.map (Fiber.fiberInclusion.map φ).unop.1 t' = t := (Fiber.fiberInclusion.map φ).unop.2
-  have h₁ : (Fiber.fiberInclusion.map φ).unop.1 = (𝟙 (op V) : op V ⟶ op V) := by
+  have hm : G.map (Fiber.fiberInclusion.map φ).unop.hom t' = t :=
+    (Fiber.fiberInclusion.map φ).unop.map_val
+  have h₁ : (Fiber.fiberInclusion.map φ).unop.hom = (𝟙 (op V) : op V ⟶ op V) := by
     rw [val_unop_fiberInclusion_map φ]
     simp only [eqToHom_refl, Category.comp_id, op_id]
     rfl
@@ -170,7 +171,7 @@ theorem elements_pullbackFunctor_obj_eq
     (c : (Functor.Elements.π G).leftOp.ChoiceOfPullbacks)
     {V U : BigFppfOver B S hS} (f : V ⟶ U) (t : G.obj (op U)) :
     (c.pullbackFunctor f).obj (elementsFiberMk t) = elementsFiberMk (G.map f.op t) :=
-  elementsFiberMk_eq_of_isHomLift f t ((c.pullbackFunctor f).obj (elementsFiberMk t)).2
+  elementsFiberMk_eq_of_isHomLift f t ((c.pullbackFunctor f).obj (elementsFiberMk t)).property
     (c.map f (elementsFiberMk t)) (c.isStronglyCartesian f (elementsFiberMk t)).toIsHomLift
 
 /-- A morphism between pullbacks of elements in a fibre of the category of elements of `G`
@@ -252,16 +253,16 @@ abbrev RanSections (V : BigFppfOver B S hS) : Type (max w (u + 1)) :=
 of compatible families of elements of `F` over the locally Noetherian objects mapping to `V`. -/
 def bigSiteRan : (BigFppfOver B S hS)ᵒᵖ ⥤ Type (max w (u + 1)) where
   obj V := RanSections F V.unop
-  map {V V'} h := ↾fun s => ⟨fun U f => s.1 U (f ≫ h.unop), fun U U' g f => by
-    rw [s.2]
-    exact congrArg (s.1 U') (Category.assoc _ _ _).symm⟩
+  map {V V'} h := ↾fun s => ⟨fun U f => s.val U (f ≫ h.unop), fun U U' g f => by
+    rw [s.property]
+    exact congrArg (s.val U') (Category.assoc _ _ _).symm⟩
   map_id V := by
     ext s U f
-    change s.1 U (f ≫ 𝟙 _) = s.1 U f
+    change s.val U (f ≫ 𝟙 _) = s.val U f
     rw [Category.comp_id]
   map_comp h h' := by
     ext s U f
-    change s.1 U (f ≫ (h ≫ h').unop) = s.1 U ((f ≫ h'.unop) ≫ h.unop)
+    change s.val U (f ≫ (h ≫ h').unop) = s.val U ((f ≫ h'.unop) ≫ h.unop)
     rw [unop_comp, Category.assoc]
 
 variable {F}
@@ -275,19 +276,19 @@ def ranSectionOf {U₀ : LocallyNoetherianOver B S hS} (t : F.obj (op U₀)) :
 
 /-- The family attached to `t ∈ F(U₀)` takes the value `t` at the identity of `U₀`. -/
 theorem ranSectionOf_val_id {U₀ : LocallyNoetherianOver B S hS} (t : F.obj (op U₀)) :
-    (ranSectionOf t).1 U₀ (𝟙 _) = t := by
+    (ranSectionOf t).val U₀ (𝟙 _) = t := by
   change F.map (𝟙 U₀).op t = t
   simp
 
 /-- A compatible family over a locally Noetherian object is the family of its value at the
 identity. -/
 theorem ranSectionOf_val_id_eq {U₀ : LocallyNoetherianOver B S hS}
-    (s : (bigSiteRan F).obj (op U₀.obj)) : ranSectionOf (s.1 U₀ (𝟙 _)) = s := by
+    (s : (bigSiteRan F).obj (op U₀.obj)) : ranSectionOf (s.val U₀ (𝟙 _)) = s := by
   apply Subtype.ext
   funext U f
-  change F.map (ObjectProperty.homMk f : U ⟶ U₀).op (s.1 U₀ (𝟙 _)) = s.1 U f
-  rw [s.2]
-  change s.1 U (f ≫ 𝟙 _) = s.1 U f
+  change F.map (ObjectProperty.homMk f : U ⟶ U₀).op (s.val U₀ (𝟙 _)) = s.val U f
+  rw [s.property]
+  change s.val U (f ≫ 𝟙 _) = s.val U f
   rw [Category.comp_id]
 
 /-- The family attached to an element is compatible with restriction along a morphism of
@@ -351,9 +352,9 @@ variable (F)
 extension.** -/
 def elementsToBigSiteRan : F.Elementsᵒᵖ ⥤ (bigSiteRan F).Elementsᵒᵖ :=
   (show F.Elements ⥤ (bigSiteRan F).Elements from
-    { obj := fun x => (bigSiteRan F).elementsMk (op x.1.unop.obj) (ranSectionOf x.2)
-      map := fun {x _} f => ⟨f.1.unop.hom.op,
-        (ranSectionOf_map f.1.unop x.2).trans (congrArg ranSectionOf f.2)⟩
+    { obj := fun x => (bigSiteRan F).elementsMk (op x.obj.unop.obj) (ranSectionOf x.val)
+      map := fun {x _} f => ⟨f.hom.unop.hom.op,
+        (ranSectionOf_map f.hom.unop x.val).trans (congrArg ranSectionOf f.map_val)⟩
       map_id := fun _ => rfl
       map_comp := fun _ _ => rfl }).op
 
@@ -369,7 +370,7 @@ instance : (elementsToBigSiteRan F).Faithful :=
     apply Functor.Elements.hom_ext
     apply Quiver.Hom.unop_inj
     apply ObjectProperty.hom_ext
-    exact congrArg (fun k => k.unop.1.unop) h⟩
+    exact congrArg (fun k => k.unop.hom.unop) h⟩
 
 /-- The comparison `elementsToBigSiteRan F` is full: a morphism of the extension between objects
 of the image comes from a morphism of the category of elements of `F`. -/
@@ -377,17 +378,17 @@ instance : (elementsToBigSiteRan F).Full :=
   ⟨fun {x y} g => by
     obtain ⟨@⟨⟨X₀⟩, x₀⟩⟩ := x
     obtain ⟨@⟨⟨Y₀⟩, y₀⟩⟩ := y
-    let g₀ : X₀ ⟶ Y₀ := ObjectProperty.homMk g.unop.1.unop
+    let g₀ : X₀ ⟶ Y₀ := ObjectProperty.homMk g.unop.hom.unop
     exact ⟨Quiver.Hom.op ⟨g₀.op,
-      ranSectionOf_injective ((ranSectionOf_map g₀ y₀).symm.trans g.unop.2)⟩, rfl⟩⟩
+      ranSectionOf_injective ((ranSectionOf_map g₀ y₀).symm.trans g.unop.map_val)⟩, rfl⟩⟩
 
 /-- **The comparison reaches every object over a locally Noetherian scheme.** -/
 theorem elementsToBigSiteRan_surjective (y' : (bigSiteRan F).Elementsᵒᵖ)
     (hy' : IsLocallyNoetherian ((bigElementsToOver (bigSiteRan F)).obj y').left) :
     ∃ y : F.Elementsᵒᵖ, (elementsToBigSiteRan F).obj y = y' := by
   obtain ⟨@⟨⟨T⟩, s⟩⟩ := y'
-  refine ⟨op (F.elementsMk (op ⟨T, hy'⟩) (s.1 ⟨T, hy'⟩ (𝟙 _))), ?_⟩
-  change op ((bigSiteRan F).elementsMk (op T) (ranSectionOf (s.1 ⟨T, hy'⟩ (𝟙 _)))) =
+  refine ⟨op (F.elementsMk (op ⟨T, hy'⟩) (s.val ⟨T, hy'⟩ (𝟙 _))), ?_⟩
+  change op ((bigSiteRan F).elementsMk (op T) (ranSectionOf (s.val ⟨T, hy'⟩ (𝟙 _)))) =
     op ((bigSiteRan F).elementsMk (op T) s)
   rw [ranSectionOf_val_id_eq (U₀ := ⟨T, hy'⟩) s]
 

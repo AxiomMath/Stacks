@@ -62,8 +62,8 @@ public theorem isOpenImmersion_comp_of_isImmersion_of_subset_range {P X : Scheme
     IsOpenImmersion ((f ⁻¹ᵁ O).ι ≫ f) := by
   have hsurj : Surjective (f ∣_ O) := by
     refine ⟨fun y => ?_⟩
-    obtain ⟨p, hp⟩ := hO y.2
-    refine ⟨⟨p, show f.base p ∈ O from hp ▸ y.2⟩, ?_⟩
+    obtain ⟨p, hp⟩ := hO y.property
+    refine ⟨⟨p, show f.base p ∈ O from hp ▸ y.property⟩, ?_⟩
     apply O.ι.isOpenEmbedding.injective
     change (f ∣_ O ≫ O.ι).base _ = O.ι.base y
     rw [morphismRestrict_ι]
@@ -160,11 +160,11 @@ public theorem exists_etale_affine_constant_of_isFiniteTypeLocallyConstant (O : 
     ∃ (V : SmallEtale B O.obj O.property) (E : ModuleCat.{u + 1} Λ),
       IsAffine ((SmallEtale.toScheme B O.obj O.property).obj V) ∧
       x ∈ Set.range (B.inclusion.map V.obj.hom).base ∧ ModuleCat.isFG Λ E ∧
-      Nonempty ((constantSheaf (SmallEtale.topology B V.obj.left.1 V.obj.left.property)
+      Nonempty ((constantSheaf (SmallEtale.topology B V.obj.left.obj V.obj.left.property)
           (ModuleCat.{u + 1} Λ)).obj E ≅
         ((smallEtaleBaseChange B V.obj.hom).sheafPullback (ModuleCat.{u + 1} Λ)
           (SmallEtale.topology B O.obj O.property)
-          (SmallEtale.topology B V.obj.left.1 V.obj.left.property)).obj H) := by
+          (SmallEtale.topology B V.obj.left.obj V.obj.left.property)).obj H) := by
   obtain ⟨I, V, f, hcov, hc⟩ := hH (SmallEtale.final B O.obj O.property)
   obtain ⟨W₁, g₁, hg₁, w, hw⟩ :=
     SmallEtale.exists_mem_arrows_mem_range B O.obj O.property hcov

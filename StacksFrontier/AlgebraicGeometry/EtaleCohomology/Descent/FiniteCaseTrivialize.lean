@@ -283,7 +283,7 @@ theorem exists_notMem_mem_radical_span_of_forall_notMem {A' F : Type*} [CommRing
     rintro ⟨u, hu, heq⟩
     have hr : r ∈ u.asIdeal := hu (Ideal.mem_span_singleton_self r)
     have : u.asIdeal.LiesOver p' := ⟨(congrArg PrimeSpectrum.asIdeal heq).symm⟩
-    exact h u.asIdeal u.2 this hr
+    exact h u.asIdeal u.isPrime this hr
   obtain ⟨-, ⟨a, rfl⟩, ha, hsub⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hmem
       hclosed.isOpen_compl
@@ -596,7 +596,7 @@ theorem surjective_comap_awayMap_of_basicOpen_subset {F D : Type*} [CommRing F] 
         Set.range (PrimeSpectrum.comap (algebraMap F (Localization.Away w))) := ⟨q₁, rfl⟩
     rwa [PrimeSpectrum.localization_away_comap_range (Localization.Away w) w] at hr
   have hzu : z ∉ (PrimeSpectrum.comap (algebraMap F (Localization.Away w)) q₁).asIdeal :=
-    fun hmem => q₁.2.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hunit)
+    fun hmem => q₁.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hunit)
   obtain ⟨q, hq⟩ := hsub hzu
   have hwq : algebraMap F D w ∉ q.asIdeal := by
     intro hmem

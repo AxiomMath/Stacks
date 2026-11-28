@@ -157,7 +157,7 @@ public theorem essImage_completionFunctor_of_isAdicComplete (X : Scheme.{u}) [Is
     @asIso _ _ _ _ (adj.counit.app (F.obj.obj (op n)))
       (@isIso_affineTildeAdjunction_counit_app X _ (F.obj.obj (op n)) (hFq n))
   let c : ∀ n : ℕ, ((completionFunctor X J).obj G).obj.obj (op n) ≅ F.obj.obj (op n) := fun n =>
-    eqToIso (completionFunctor_obj X J G n) ≪≫ (q n).1 ≪≫ cn n
+    eqToIso (completionFunctor_obj X J G n) ≪≫ (q n).val ≪≫ cn n
   have hobj : ∀ n : ℕ, ((completionFunctor X J).obj G).obj.obj (op n) =
       Stacks.Algebraization.idealPowerQuotient J (n + 1) G.obj := completionFunctor_obj X J G
   have hinner : ∀ n : ℕ, completionProjection X J G n ≫ eqToHom (hobj n) =
@@ -170,9 +170,9 @@ public theorem essImage_completionFunctor_of_isAdicComplete (X : Scheme.{u}) [Is
       (affineTilde X).map (π n) ≫ (cn n).hom := by
     intro n
     refine Eq.trans (Category.assoc _ _ _).symm ?_
-    refine Eq.trans (congrArg (fun k => k ≫ ((q n).1.hom ≫ (cn n).hom)) (hinner n)) ?_
+    refine Eq.trans (congrArg (fun k => k ≫ ((q n).val.hom ≫ (cn n).hom)) (hinner n)) ?_
     refine Eq.trans (Category.assoc _ _ _).symm ?_
-    exact congrArg (fun k => k ≫ (cn n).hom) (q n).2
+    exact congrArg (fun k => k ≫ (cn n).hom) (q n).property
   have hqnat : ∀ {i j : ℕᵒᵖ} (g : i ⟶ j),
       ((affineTilde X).map (π i.unop) ≫ (cn i.unop).hom) ≫ F.obj.map g =
         (affineTilde X).map (π j.unop) ≫ (cn j.unop).hom := by

@@ -578,8 +578,8 @@ private abbrev EtaleUnderPresentation (A : CommRingCat.{u}) :=
 
 private noncomputable abbrev etaleUnderOfPresentation (A : CommRingCat.{u})
     (p : EtaleUnderPresentation A) : EtaleUnderCat A :=
-  ⟨Under.mk (CommRingCat.ofHom (algebraMap A (MvPolynomial (Fin p.1) A ⧸ p.2.1))),
-    p.2.2⟩
+  ⟨Under.mk (CommRingCat.ofHom (algebraMap A (MvPolynomial (Fin p.1) A ⧸ p.2.val))),
+    p.2.property⟩
 
 private lemma etaleUnder_exists_presentation {A : CommRingCat.{u}} (X : EtaleUnderCat A) :
     ∃ p : EtaleUnderPresentation A, Nonempty (etaleUnderOfPresentation A p ≅ X) := by
@@ -644,14 +644,14 @@ private lemma mk_indEtaleUnder_le {A D : CommRingCat.{u}} (f : A ⟶ D)
     (hC : Cardinal.mk ((Under.pushout f).obj C.obj).right ≤ μ) :
     Cardinal.mk C.obj.right ≤ 2 ^ μ := by
   have hQ (p : EtaleUnderPresentation A) : #(etaleUnderOfPresentation A p).obj.right ≤ μ :=
-    (mk_le_of_algebra_finiteType A (MvPolynomial (Fin p.1) A ⧸ p.2.1)).trans
+    (mk_le_of_algebra_finiteType A (MvPolynomial (Fin p.1) A ⧸ p.2.val)).trans
       (max_le hμ hA)
   have hPQ (p : EtaleUnderPresentation A) :
       #((Under.pushout f).obj (etaleUnderOfPresentation A p).obj).right ≤ μ := by
     let X := (Under.pushout f).obj (etaleUnderOfPresentation A p).obj
     let := X.hom.hom.toAlgebra
     have : Algebra.Etale D X.right :=
-      CommRingCat.etale.pushout_inr (etaleUnderOfPresentation A p).obj.hom f p.2.2
+      CommRingCat.etale.pushout_inr (etaleUnderOfPresentation A p).obj.hom f p.2.property
     exact (mk_le_of_algebra_finiteType D X.right).trans (max_le hμ hD)
   have hhom (p : EtaleUnderPresentation A) :
       #((etaleUnderOfPresentation A p).obj ⟶ C.obj) ≤ 2 ^ μ := by
@@ -1548,15 +1548,15 @@ private lemma proetale_cover_of_open {X : Scheme.{u}} {I : Type w}
 
 /-- An affine open of a scheme in a chosen big pro-étale site, as an object of that site. -/
 def affineOpenObj (U : S.obj.affineOpens) : B.Scheme :=
-  ⟨U.1.toScheme, (Scheme.size_coe_opens_le S.obj U.1).trans_lt S.property⟩
+  ⟨U.val.toScheme, (Scheme.size_coe_opens_le S.obj U.val).trans_lt S.property⟩
 
 /-- The open immersion of an affine open into the ambient object of the chosen big site. -/
 def affineOpenMap (U : S.obj.affineOpens) : affineOpenObj B S U ⟶ S :=
-  ObjectProperty.homMk U.1.ι
+  ObjectProperty.homMk U.val.ι
 
 /-- The scheme underlying an affine open is affine. -/
 theorem affineOpenObj_isAffine (U : S.obj.affineOpens) :
-    IsAffine (affineOpenObj B S U).obj := U.2
+    IsAffine (affineOpenObj B S U).obj := U.property
 
 /-- The affine opens of the ambient object of the chosen big site cover it. -/
 theorem exists_mem_range_affineOpenMap (x : S.obj) :
@@ -1568,7 +1568,7 @@ theorem exists_mem_range_affineOpenMap (x : S.obj) :
 /-- The open immersion of an affine open is an open immersion of underlying schemes. -/
 private lemma isOpenImmersion_map_affineOpenMap (U : S.obj.affineOpens) :
     IsOpenImmersion (B.inclusion.map (affineOpenMap B S U)) :=
-  inferInstanceAs (IsOpenImmersion U.1.ι)
+  inferInstanceAs (IsOpenImmersion U.val.ι)
 
 /-- Base change of an affine open immersion along `f` is an open immersion. -/
 private lemma isOpenImmersion_map_pullback_snd_affineOpenMap (U : S.obj.affineOpens) :

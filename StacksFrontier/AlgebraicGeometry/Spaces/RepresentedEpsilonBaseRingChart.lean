@@ -33,6 +33,9 @@ Zariski opens `Z ⊆ f_0^{-1}W`, against the unit of `f⁻¹ ⊣ f_*` on the cha
   and étale halves of the comparison.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonCharts
+attribute [local instance] AlgebraicGeometry.Space.isContinuous_representedEpsilonChartsBaseChange
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -91,9 +94,9 @@ chart `X ×_Y V` through `AlgebraicGeometry.Space.chartComparison`, is the compo
 chart diagram of the base-changed chart. -/
 theorem chartComparison_fMapEquivPushforwardHom_ringUniverse (f : X ⟶ Y)
     (hf : yoneda.relativelyRepresentable f.hom)
-    (P : Sheaf (SmallEtale.topology B S hS X.1) (Type u₀))
-    (Q : Sheaf (SmallEtale.topology B S hS Y.1) (Type u₀))
-    (ξ : FMap B S hS X.1 Y.1 f.hom P.obj Q.obj) (V : SmallEtale B S hS Y.1)
+    (P : Sheaf (SmallEtale.topology B S hS X.obj) (Type u₀))
+    (Q : Sheaf (SmallEtale.topology B S hS Y.obj) (Type u₀))
+    (ξ : FMap B S hS X.obj Y.obj f.hom P.obj Q.obj) (V : SmallEtale B S hS Y.obj)
     (s : Q.obj.obj (op V)) :
     letI := isContinuous_smallBaseChange B S hS f hf
     ((chartComparison B S hS f hf).hom.app P).hom.app (op V)
@@ -138,7 +141,7 @@ theorem fMapEquivPushforwardHom_ringUniverse_inverseImageUnitFMap (f : X ⟶ Y) 
 /-- **The unit of `f⁻¹ ⊣ f_*` read through the chart comparison is the unit on charts** at the
 chart diagram of the base-changed chart, for a representable `f`. -/
 theorem chartComparison_inverseImageUnit (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.1)
+    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj)
     (s : ((smallEtaleRingedTopos B S hS Y).forgetRing.obj
       (smallEtaleRingedTopos B S hS Y).O).obj.obj (op V)) :
     letI := isContinuous_smallBaseChange B S hS f hf
@@ -161,7 +164,7 @@ theorem chartComparison_inverseImageUnit (f : X ⟶ Y)
 
 /-- The unit on charts as a ring homomorphism acts as the unit on charts. -/
 theorem inverseImageChartUnitRingHom_apply (f : X ⟶ Y)
-    (d : ChartDiagram B S hS X.1 Y.1 f.hom)
+    (d : ChartDiagram B S hS X.obj Y.obj f.hom)
     (s : ToType ((smallEtaleRingedTopos B S hS Y).O.obj.obj (op d.V))) :
     inverseImageChartUnitRingHom B S hS f d s = (inverseImageUnitFMap B S hS f).app d s :=
   rfl
@@ -169,7 +172,7 @@ theorem inverseImageChartUnitRingHom_apply (f : X ⟶ Y)
 /-- `AlgebraicGeometry.Space.chartComparison_inverseImageUnit` with the sheaf of sets underlying
 `f⁻¹𝒪_Y` written as the inverse image of the sheaf of sets underlying `𝒪_Y`. -/
 theorem chartComparison_inverseImage_unit (f : X ⟶ Y)
-    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.1)
+    (hf : yoneda.relativelyRepresentable f.hom) (V : SmallEtale B S hS Y.obj)
     (s : ((smallEtaleRingedTopos B S hS Y).forgetRing.obj
       (smallEtaleRingedTopos B S hS Y).O).obj.obj (op V)) :
     letI := isContinuous_smallBaseChange B S hS f hf
@@ -187,9 +190,9 @@ theorem chartComparison_inverseImage_unit (f : X ⟶ Y)
 variable {f : X ⟶ Y}
 
 /-- An `f`-map at a precomposed chart diagram is restriction of its value at the diagram. -/
-theorem FMap.app_precomp {P : (SmallEtale B S hS X.1)ᵒᵖ ⥤ Type*}
-    {Q : (SmallEtale B S hS Y.1)ᵒᵖ ⥤ Type*} (ξ : FMap B S hS X.1 Y.1 f.hom P Q)
-    (d : ChartDiagram B S hS X.1 Y.1 f.hom) {U' : SmallEtale B S hS X.1} (k : U' ⟶ d.U)
+theorem FMap.app_precomp {P : (SmallEtale B S hS X.obj)ᵒᵖ ⥤ Type*}
+    {Q : (SmallEtale B S hS Y.obj)ᵒᵖ ⥤ Type*} (ξ : FMap B S hS X.obj Y.obj f.hom P Q)
+    (d : ChartDiagram B S hS X.obj Y.obj f.hom) {U' : SmallEtale B S hS X.obj} (k : U' ⟶ d.U)
     (s : Q.obj (op d.V)) :
     ξ.app (d.precomp B S hS k) s = P.map k.op (ξ.app d s) :=
   (congrArg (ξ.app (d.precomp B S hS k)) (Q.map_id_apply _ s).symm).trans
@@ -253,8 +256,8 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {U V : BigFp
 
 section General
 
-variable {A' : RingedTopos.{v₁', u₁', w'}} {B' : RingedTopos.{v₂', u₂', w'}}
-  {C' : RingedTopos.{v₃', u₃', w'}} {D' : RingedTopos.{v₄', u₄', w'}}
+variable {A' : RingedSite.{u₁', v₁', w'}} {B' : RingedSite.{u₂', v₂', w'}}
+  {C' : RingedSite.{u₃', v₃', w'}} {D' : RingedSite.{u₄', v₄', w'}}
   [A'.J.HasSheafCompose (forget RingCat.{w'})] [B'.J.HasSheafCompose (forget RingCat.{w'})]
   [C'.J.HasSheafCompose (forget RingCat.{w'})] [D'.J.HasSheafCompose (forget RingCat.{w'})]
   [A'.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -570,8 +573,8 @@ Stacks 08GH as a morphism into the base-changed chart `W ×_Y X`, followed by it
 `W`. -/
 noncomputable abbrev representedEpsilonChartDiagram
     (hZW : Z ≤ (BigFppfOver.toScheme B S hS).map φ ⁻¹ᵁ W) :
-    ChartDiagram B S hS (representedAlgebraicSpace B S hS U).1
-      (representedAlgebraicSpace B S hS V).1 (representedSpaceMap B S hS φ).hom :=
+    ChartDiagram B S hS (representedAlgebraicSpace B S hS U).obj
+      (representedAlgebraicSpace B S hS V).obj (representedSpaceMap B S hS φ).hom :=
   (chartDiagramOfIndex B S hS (representedSpaceMap B S hS φ)
       ((representedEpsilonFunctor B S hS V).obj W)
       (smallBaseChangeIndex B S hS (representedSpaceMap B S hS φ)

@@ -124,7 +124,7 @@ theorem exists_addEquiv_ker_toBaseChangePushforward_pointsSheaf [IsAffine S]
           (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op T')).hom.ker)
         (k : Fin g),
         ((θ T' (f ≫ t) ⟨_, ha'⟩ k : _) : (BigFppfOver.additiveGroupSheaf S B hS).obj.obj (op T')) =
-          ((BigFppfOver.additiveGroupSheaf S B hS).obj.map f.op).hom (θ T t ⟨a, ha⟩ k).1 := by
+          ((BigFppfOver.additiveGroupSheaf S B hS).obj.map f.op).hom (θ T t ⟨a, ha⟩ k).val := by
   obtain ⟨s₀, hs₀⟩ := Scheme.exists_forall_specializes_of_isLocalRing S
   have hy := GrpObj.specializes_unitSection G s₀ hs₀
   let : Algebra Γ(S, ⊤) (G.left.presheaf.stalk ((GrpObj.unitSection G).base s₀)) :=
@@ -170,32 +170,32 @@ theorem exists_addEquiv_ker_toBaseChangePushforward_pointsSheaf [IsAffine S]
       ∀ a k, (((e a k : (BigFppfOver.additiveGroupSheaf S B hS).obj.obj (op T)) :
           Γ(((Over.post B.inclusion).obj T).left, ⊤))) =
         Scheme.Hom.stalkDiff ((Over.post B.inclusion).obj T).hom (GrpObj.unitSection G) _ hy
-          (pointsSheafHom B hS G hG a.1).left
+          (pointsSheafHom B hS G hG a.val).left
           (GrpObj.specializes_of_comp_eq_one G s₀ hs₀ _ (hthick T t).1
-            ((mem_ker_pointsSheaf_iff B hS hZ z G hG T a.1).1 a.2)) (v k) := by
+            ((mem_ker_pointsSheaf_iff B hS hZ z G hG T a.val).1 a.property)) (v k) := by
     intro T t
     obtain ⟨hi, h2⟩ := hthick T t
     have hker : ∀ a : (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app
         (op T)).hom.ker, (Over.post B.inclusion).map (Sheaf.baseChangeFst z T) ≫
-          pointsSheafHom B hS G hG a.1 = 1 :=
-      fun a ↦ (mem_ker_pointsSheaf_iff B hS hZ z G hG T a.1).1 a.2
+          pointsSheafHom B hS G hG a.val = 1 :=
+      fun a ↦ (mem_ker_pointsSheaf_iff B hS hZ z G hG T a.val).1 a.property
     let φ : (((pointsSheaf B S hS G hG).toBaseChangePushforward z).hom.app (op T)).hom.ker →+
         (Fin g → (((BigFppfOver.additiveGroupSheaf S B hS).toBaseChangePushforward z).hom.app
           (op T)).hom.ker) :=
       AddMonoidHom.mk' (fun a k ↦ ⟨(Scheme.Hom.stalkDiff ((Over.post B.inclusion).obj T).hom
-            (GrpObj.unitSection G) _ hy (pointsSheafHom B hS G hG a.1).left
+            (GrpObj.unitSection G) _ hy (pointsSheafHom B hS G hG a.val).left
             (GrpObj.specializes_of_comp_eq_one G s₀ hs₀ _ hi (hker a)) (v k) :
               (BigFppfOver.additiveGroupSheaf S B hS).obj.obj (op T)),
           (mem_ker_additiveGroupSheaf_iff B hS hZ z T _).2
             (Scheme.Hom.appTop_stalkDiff _ _ _ hy _ _ _
               (GrpObj.left_comp_eq_of_comp_eq_one G _ (hker a)) _)⟩)
         (fun a b ↦ funext fun k ↦ Subtype.ext (by
-          exact congrFun (GrpObj.stalkDiff_mul G s₀ hs₀ _ hi h2 (pointsSheafHom B hS G hG a.1)
-            (pointsSheafHom B hS G hG b.1) (hker a) (hker b)) (v k)))
+          exact congrFun (GrpObj.stalkDiff_mul G s₀ hs₀ _ hi h2 (pointsSheafHom B hS G hG a.val)
+            (pointsSheafHom B hS G hG b.val) (hker a) (hker b)) (v k)))
     have hinj : Function.Injective φ := fun a b hab ↦ by
       apply Subtype.ext
       exact GrpObj.eq_of_stalkDiff_coordinates_eq G s₀ hs₀ _ hi halg ε hε v h2
-        (fun M _ _ ↦ (hv M).1) (pointsSheafHom B hS G hG a.1) (pointsSheafHom B hS G hG b.1)
+        (fun M _ _ ↦ (hv M).1) (pointsSheafHom B hS G hG a.val) (pointsSheafHom B hS G hG b.val)
         (hker a) (hker b) (fun k ↦ congrArg (fun m ↦ ((m k :
           (BigFppfOver.additiveGroupSheaf S B hS).obj.obj (op T)) :
             Γ(((Over.post B.inclusion).obj T).left, ⊤))) hab)
@@ -204,7 +204,7 @@ theorem exists_addEquiv_ker_toBaseChangePushforward_pointsSheaf [IsAffine S]
         (fun M _ _ ↦ (hv M).2)
         (fun k ↦ ((m k : (BigFppfOver.additiveGroupSheaf S B hS).obj.obj (op T)) :
           Γ(((Over.post B.inclusion).obj T).left, ⊤)))
-        (fun k ↦ (mem_ker_additiveGroupSheaf_iff B hS hZ z T _).1 (m k).2)
+        (fun k ↦ (mem_ker_additiveGroupSheaf_iff B hS hZ z T _).1 (m k).property)
       refine ⟨⟨pointsSheafSection B hS G hG c, (mem_ker_pointsSheaf_iff B hS hZ z G hG T _).2 hc⟩,
         funext fun k ↦ Subtype.ext ?_⟩
       exact hck k

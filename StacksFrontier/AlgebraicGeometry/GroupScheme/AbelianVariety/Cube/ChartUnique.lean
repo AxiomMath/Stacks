@@ -54,7 +54,7 @@ theorem normSec_unique (h : ChartHyp hV U N)
     exact iSup_le fun i => le_iSup_of_le (fun _ => i) (le_iInf fun _ => le_rfl)
   exact sec_ext (chartModule N V) (fun j : Fin 1 → ι × ι => CechCochains.inter (chartCover U V) j)
     ⊤ (fun _ => le_top) hcov' _ 0 fun j =>
-      (congrArg (fun c : CX hV U N 0 => c.1 j) hc).trans (map_zero _).symm
+      (congrArg (fun c : CX hV U N 0 => c.val j) hc).trans (map_zero _).symm
 
 variable [IsAlgClosed k] [LocallyOfFiniteType A.hom] [Smooth A.hom]
 

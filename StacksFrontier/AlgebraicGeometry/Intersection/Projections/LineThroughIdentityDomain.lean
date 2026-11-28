@@ -112,9 +112,9 @@ public theorem exists_linearFunctionalPoint_mem_of_isClosed
   obtain ⟨p, hpZ, hpc⟩ :=
     nonempty_inter_closedPoints_of_isClosed (projectiveSpaceOfModule k V) hZ hZc
   obtain ⟨q, hq⟩ := closedPointOfDual_surjective k V ⟨p, mem_closedPoints_iff.mp hpc⟩
-  refine ⟨q.rep, q.rep_nonzero, ?_⟩
-  have hp : linearFunctionalPoint k V q.rep q.rep_nonzero = p := by
-    rw [← closedPointOfDual_mk k V q.rep q.rep_nonzero, Projectivization.mk_rep, hq]
+  refine ⟨q.rep, q.rep_ne_zero, ?_⟩
+  have hp : linearFunctionalPoint k V q.rep q.rep_ne_zero = p := by
+    rw [← closedPointOfDual_mk k V q.rep q.rep_ne_zero, Projectivization.mk_rep, hq]
   rw [hp]
   exact hpZ
 

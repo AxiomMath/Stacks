@@ -103,13 +103,13 @@ def fiberPresheaf : (Opens Z)ᵒᵖ ⥤ CommRingCat.{u} where
   map h := CommRingCat.ofHom (((sqZeroPresheaf O E).map h).hom.restrict _ _
     fun _ hx => map_mem_fiberSubring δ p h hx)
   map_id V := CommRingCat.hom_ext (RingHom.ext fun x => Subtype.ext
-    (congrArg (fun g => g.hom x.1) ((sqZeroPresheaf O E).map_id V)))
+    (congrArg (fun g => g.hom x.val) ((sqZeroPresheaf O E).map_id V)))
   map_comp h h' := CommRingCat.hom_ext (RingHom.ext fun x => Subtype.ext
-    (congrArg (fun g => g.hom x.1) ((sqZeroPresheaf O E).map_comp h h')))
+    (congrArg (fun g => g.hom x.val) ((sqZeroPresheaf O E).map_comp h h')))
 
 /-- A section of `fiberPresheaf` restricts as its underlying section of `O ⋉ E`. -/
 theorem fiberPresheaf_map_val {V V' : (Opens Z)ᵒᵖ} (h : V ⟶ V') (x : (fiberPresheaf δ p).obj V) :
-    (((fiberPresheaf δ p).map h).hom x).1 = ((sqZeroPresheaf O E).map h).hom x.1 :=
+    (((fiberPresheaf δ p).map h).hom x).val = ((sqZeroPresheaf O E).map h).hom x.val :=
   rfl
 
 /-- **The fibre product `O ×_Ω E` is a sheaf.** A compatible family glues in the sheaf `O ⋉ E`,
@@ -118,10 +118,10 @@ which agree on a cover. -/
 theorem fiberPresheaf_isSheaf : TopCat.Presheaf.IsSheaf (fiberPresheaf δ p) := by
   rw [TopCat.Presheaf.isSheaf_iff_isSheafUniqueGluing]
   intro ι W sf hsf
-  have hsf' : TopCat.Presheaf.IsCompatible (sqZeroPresheaf O E) W (fun i => (sf i).1) :=
+  have hsf' : TopCat.Presheaf.IsCompatible (sqZeroPresheaf O E) W (fun i => (sf i).val) :=
     fun i j => congrArg Subtype.val (hsf i j)
   obtain ⟨s, hs, huniq⟩ :=
-    (sqZeroPresheaf_isSheaf O E).isSheafUniqueGluing W (fun i => (sf i).1) hsf'
+    (sqZeroPresheaf_isSheaf O E).isSheafUniqueGluing W (fun i => (sf i).val) hsf'
   have hmem : δ.d s.fst = (p.val.app _).hom s.snd := by
     refine TopCat.Presheaf.IsSheaf.section_ext Ω.isSheaf ?_
     intro x hx
@@ -133,13 +133,13 @@ theorem fiberPresheaf_isSheaf : TopCat.Presheaf.IsSheaf (fiberPresheaf δ p) := 
     rw [sqZeroPresheaf_map_fst] at hfst
     rw [sqZeroPresheaf_map_snd, sectionRestrict_apply] at hsnd
     have h2 := PresheafOfModules.naturality_apply p.val (homOfLE (le_iSup W i)).op s.snd
-    have h3 : δ.d (sf i).1.fst = (p.val.app _).hom (sf i).1.snd := (sf i).2
+    have h3 : δ.d (sf i).val.fst = (p.val.app _).hom (sf i).val.snd := (sf i).property
     refine h1.symm.trans ?_
     refine (congrArg δ.d hfst).trans ?_
     refine h3.trans ?_
     exact (congrArg (p.val.app _).hom hsnd.symm).trans h2
   exact ⟨⟨s, hmem⟩, fun i => Subtype.ext (hs i),
-    fun t ht => Subtype.ext (huniq t.1 fun i => congrArg Subtype.val (ht i))⟩
+    fun t ht => Subtype.ext (huniq t.val fun i => congrArg Subtype.val (ht i))⟩
 
 /-- The fibre product `O ×_Ω E` of `δ` and `p`, as a sheaf of commutative rings. -/
 def fiberSheaf : TopCat.Sheaf CommRingCat.{u} Z :=
@@ -152,11 +152,11 @@ def fiberFst : fiberSheaf δ p ⟶ O :=
         ((TrivSqZeroExt.fstHom ↥(O.obj.obj V) ↥(O.obj.obj V) ↥(E.val.obj V)).toRingHom.comp
           (fiberSubring δ p V).subtype)
       naturality := fun _ _ h => CommRingCat.hom_ext (RingHom.ext fun x =>
-        sqZeroPresheaf_map_fst O E h x.1) }
+        sqZeroPresheaf_map_fst O E h x.val) }
 
 /-- The first projection takes a section to its first component. -/
 theorem fiberFst_app_apply (V : (Opens Z)ᵒᵖ) (x : (fiberSheaf δ p).obj.obj V) :
-    ((fiberFst δ p).hom.app V).hom x = x.1.fst :=
+    ((fiberFst δ p).hom.app V).hom x = x.val.fst :=
   rfl
 
 end Generic
@@ -271,14 +271,14 @@ theorem isLocallySurjective_fiberFst [Epi p] :
 /-- Multiplication in `𝒪_X ×_Ω 𝓔`, read on second components: the Leibniz rule
 `(a, e) (b, e') = (a b, a e' + b e)`. -/
 theorem extensionSheaf_mul_snd (V : (Opens X)ᵒᵖ) (a b : (extensionSheaf f p).presheaf.obj V) :
-    (a * b).1.snd = a.1.fst • b.1.snd + b.1.fst • a.1.snd :=
-  TrivSqZeroExt.snd_mul a.1 b.1
+    (a * b).val.snd = a.val.fst • b.val.snd + b.val.fst • a.val.snd :=
+  TrivSqZeroExt.snd_mul a.val b.val
 
 /-- Restriction in `𝒪_X ×_Ω 𝓔`, read on second components. -/
 theorem extensionSheaf_map_snd {V V' : (Opens X)ᵒᵖ} (g : V ⟶ V')
     (a : (extensionSheaf f p).presheaf.obj V) :
-    (((extensionSheaf f p).presheaf.map g).hom a).1.snd = E.val.map g a.1.snd :=
-  sqZeroPresheaf_map_snd X.sheaf E g a.1
+    (((extensionSheaf f p).presheaf.map g).hom a).val.snd = E.val.map g a.val.snd :=
+  sqZeroPresheaf_map_snd X.sheaf E g a.val
 
 /-- The kernel inclusion commutes with restriction. -/
 theorem extensionKernelInclusion_naturality (w : j ≫ p = 0) {U V : (Opens X)ᵒᵖ} (g : U ⟶ V)
@@ -287,9 +287,9 @@ theorem extensionKernelInclusion_naturality (w : j ≫ p = 0) {U V : (Opens X)�
       (extensionSheaf f p).presheaf.map g (extensionKernelInclusion w U x) := by
   refine Subtype.ext (TrivSqZeroExt.ext ?_ ?_)
   · exact (map_zero (X.sheaf.obj.map g).hom).symm.trans
-      (sqZeroPresheaf_map_fst X.sheaf E g (extensionKernelInclusion w U x).1).symm
+      (sqZeroPresheaf_map_fst X.sheaf E g (extensionKernelInclusion w U x).val).symm
   · exact (PresheafOfModules.naturality_apply j.val g x).trans
-      (sqZeroPresheaf_map_snd X.sheaf E g (extensionKernelInclusion w U x).1).symm
+      (sqZeroPresheaf_map_snd X.sheaf E g (extensionKernelInclusion w U x).val).symm
 
 /-- The image of a section of `𝓜` under the kernel inclusion has vanishing first component. -/
 theorem extensionKernelInclusion_mem_kernel (w : j ≫ p = 0) (U : (Opens X)ᵒᵖ) (x : M.val.obj U) :
@@ -303,12 +303,12 @@ theorem extensionKernelInclusion_exact (w : j ≫ p = 0) (hT : (ShortComplex.mk 
     (U : (Opens X)ᵒᵖ) (a : (extensionSheaf f p).presheaf.obj U)
     (ha : ((fiberFst (Scheme.Hom.universalRelativeDerivation f) p).hom.app U).hom a = 0) :
     ∃! x, extensionKernelInclusion w U x = a := by
-  have ha' : a.1.fst = 0 := ha
-  have hpa : (p.val.app U).hom a.1.snd = 0 := by
-    rw [← a.2, ha', map_zero]
-  obtain ⟨m, hm, huniq⟩ := existsUnique_app_eq_of_shortExact hT U a.1.snd hpa
+  have ha' : a.val.fst = 0 := ha
+  have hpa : (p.val.app U).hom a.val.snd = 0 := by
+    rw [← a.property, ha', map_zero]
+  obtain ⟨m, hm, huniq⟩ := existsUnique_app_eq_of_shortExact hT U a.val.snd hpa
   refine ⟨m, Subtype.ext (TrivSqZeroExt.ext ha'.symm hm), fun m' hm' => huniq m' ?_⟩
-  exact congrArg (fun z : (extensionSheaf f p).presheaf.obj U => z.1.snd) hm'
+  exact congrArg (fun z : (extensionSheaf f p).presheaf.obj U => z.val.snd) hm'
 
 /-- The module structure of `𝓜` is multiplication by local lifts. -/
 theorem extensionKernelInclusion_smul (w : j ≫ p = 0) (U : (Opens X)ᵒᵖ)
@@ -319,14 +319,13 @@ theorem extensionKernelInclusion_smul (w : j ≫ p = 0) (U : (Opens X)ᵒᵖ)
           x) =
       a * extensionKernelInclusion w U x := by
   refine Subtype.ext (TrivSqZeroExt.ext ?_ ?_)
-  · change (0 : ↥(X.sheaf.obj.obj U)) = (a.1 * TrivSqZeroExt.inr ((j.val.app U).hom x)).fst
+  · change (0 : ↥(X.sheaf.obj.obj U)) = (a.val * TrivSqZeroExt.inr ((j.val.app U).hom x)).fst
     rw [TrivSqZeroExt.fst_mul, TrivSqZeroExt.fst_inr, mul_zero]
-  · change (j.val.app U).hom (((M.val.obj U).smul a.1.fst).asHom.hom x) =
-      (a.1 * TrivSqZeroExt.inr ((j.val.app U).hom x)).snd
-    refine ((j.val.app U).hom.map_smul a.1.fst x).trans ?_
+  · change (j.val.app U).hom (((M.val.obj U).smul a.val.fst).asHom.hom x) =
+      (a.val * TrivSqZeroExt.inr ((j.val.app U).hom x)).snd
+    refine ((j.val.app U).hom.map_smul a.val.fst x).trans ?_
     rw [TrivSqZeroExt.snd_mul, TrivSqZeroExt.fst_inr, TrivSqZeroExt.snd_inr, MulOpposite.op_zero,
       zero_smul, add_zero]
-    rfl
 
 /-- The kernel of the first projection has square zero. -/
 theorem extensionKernelInclusion_square_zero (w : j ≫ p = 0) (U : (Opens X)ᵒᵖ)

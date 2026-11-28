@@ -61,8 +61,8 @@ lemma fiberFunctor_map_surjective (hG : IsFibredEquivalenceOver p q G) {V : 𝒞
       (fiberFunctorOfCompEq hG.isFibredOneMorphism.comp_eq V).obj b) :
     ∃ φ : a ⟶ b, (fiberFunctorOfCompEq hG.isFibredOneMorphism.comp_eq V).map φ = ψ := by
   have := hG.isEquivalence
-  let u : G.obj a.1 ⟶ G.obj b.1 := Fiber.fiberInclusion.map ψ
-  have hu : q.IsHomLift (𝟙 V) u := ψ.2
+  let u : G.obj a.val ⟶ G.obj b.val := Fiber.fiberInclusion.map ψ
+  have hu : q.IsHomLift (𝟙 V) u := ψ.property
   have hψ : q.IsHomLift (𝟙 V) (G.map (G.preimage u)) := by
     rw [G.map_preimage]
     exact hu

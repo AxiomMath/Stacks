@@ -324,10 +324,10 @@ def trilinearEquivPresheafTensorHom :
     { p : (moduleSheaf (commRingSheaf J O hO) A ⨯ moduleSheaf (commRingSheaf J O hO) B) ⨯
         moduleSheaf (commRingSheaf J O hO) D ⟶ moduleSheaf (commRingSheaf J O hO) N //
       IsTrilinearPairing (commRingSheaf J O hO) p } ≃ ((A.val ⊗ B.val) ⊗ D.val ⟶ N.val) where
-  toFun p := tensorHomOfPairing₃ p.2
+  toFun p := tensorHomOfPairing₃ p.property
   invFun t := ⟨pairingOfTensorHom₃ t, isTrilinearPairing_pairingOfTensorHom₃ t⟩
   left_inv p := Subtype.ext (pairing₃_ext _ fun U a b c ↦
-    pairingApp₃_pairingOfTensorHom₃ (tensorHomOfPairing₃ p.2) U a b c)
+    pairingApp₃_pairingOfTensorHom₃ (tensorHomOfPairing₃ p.property) U a b c)
   right_inv t := PresheafOfModules.hom_ext fun U ↦
     ModuleCat.MonoidalCategory.tensor_ext₃' fun a b c ↦
       pairingApp₃_pairingOfTensorHom₃ t U a b c

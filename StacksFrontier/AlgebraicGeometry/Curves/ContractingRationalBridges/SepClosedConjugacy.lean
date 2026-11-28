@@ -106,9 +106,9 @@ the spelling `vanishingIdeal (Closeds.closure _)` used by the degree files. -/
 theorem componentIdealSheafData_eq_vanishingIdeal_closure {X : Scheme.{u}}
     (Z : irreducibleComponents X) :
     Stacks.AffineNoProperComponent.componentIdealSheafData Z =
-      vanishingIdeal (Closeds.closure Z.1) :=
+      vanishingIdeal (Closeds.closure Z.val) :=
   congrArg vanishingIdeal
-    (Closeds.ext ((isClosed_of_mem_irreducibleComponents Z.1 Z.2).closure_eq).symm)
+    (Closeds.ext ((isClosed_of_mem_irreducibleComponents Z.val Z.property).closure_eq).symm)
 
 /-- The base change along a field extension of a scheme locally of finite type, equidimensional of
 dimension one, is again equidimensional: the local dimension of the base change at a point is the

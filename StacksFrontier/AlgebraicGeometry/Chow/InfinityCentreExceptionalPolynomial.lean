@@ -86,7 +86,8 @@ theorem infinityChartGradedInv_classOfPow_mem (n : ℕ) (f : ↥(infinityChartId
   refine sum_mem fun j hj => ?_
   have hjn : j ≤ n := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
   have h := Stacks.PolynomialGrading.monomial_mem_grading (j := j)
-    (classOfPow_mem_grading I (n - j) ⟨(f : Polynomial A).coeff j, coeff_mem_pow_sub I f.2 j⟩)
+    (classOfPow_mem_grading I (n - j)
+        ⟨(f : Polynomial A).coeff j, coeff_mem_pow_sub I f.property j⟩)
   rwa [Nat.sub_add_cancel hjn] at h
 
 end Algebra
@@ -111,7 +112,7 @@ abbrev conormalPolynomialProjToBase : conormalPolynomialProj i ⟶ Z :=
 variable (U : X.affineOpens)
 
 /-- The affine open `Z ∩ U` of `Z`. -/
-abbrev centreSite : Z.AffineZariskiSite := ⟨i ⁻¹ᵁ U.1, isAffineOpen_centrePreimage i U⟩
+abbrev centreSite : Z.AffineZariskiSite := ⟨i ⁻¹ᵁ U.val, isAffineOpen_centrePreimage i U⟩
 
 /-! ### The graded ring of the chart of `E` over `U` -/
 
@@ -134,7 +135,7 @@ theorem centreChartToGraded_mem {n : ℕ} {x : centreChartRing i U}
     centreChartToGraded i U x ∈
       Stacks.PolynomialGrading.grading
         (AssociatedGraded.grading (Stacks.Conormal.chartIdeal i U)) n := by
-  change x ∈ (centreReesGrading i U n).baseChange Γ(Z, i ⁻¹ᵁ U.1) at hx
+  change x ∈ (centreReesGrading i U n).baseChange Γ(Z, i ⁻¹ᵁ U.val) at hx
   rw [Submodule.baseChange_eq_span] at hx
   induction hx using Submodule.span_induction with
   | mem y hy =>
@@ -145,7 +146,7 @@ theorem centreChartToGraded_mem {n : ℕ} {x : centreChartRing i U}
   | zero => rw [map_zero]; exact zero_mem _
   | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
   | smul s x _ hx =>
-    obtain ⟨r, rfl⟩ := Scheme.Hom.app_surjective i U.1 U.2 s
+    obtain ⟨r, rfl⟩ := Scheme.Hom.app_surjective i U.val U.property s
     rw [Algebra.smul_def, map_mul, centreChartToGraded_algebraMap]
     have h := SetLike.mul_mem_graded (Stacks.PolynomialGrading.C_mem_grading
       (show Stacks.Blowup.gradeZeroRingHom _ r ∈
@@ -165,7 +166,7 @@ def centreChartGradedToGraded :
 `Gr_I(A) ≅ Γ(Z ∩ U, 𝒞_{Z/X,*})` on coefficients. -/
 def polynomialChartRingEquiv :
     centreChartRing i U ≃+*
-      Polynomial ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.1)) :=
+      Polynomial ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.val)) :=
   (centreChartToGradedEquiv i U).trans
     (Polynomial.mapEquiv (Stacks.Conormal.gradedSectionRingEquiv i U inferInstance))
 
@@ -225,10 +226,10 @@ instance isIso_polynomialChartProjInv : IsIso (polynomialChartProjInv i U) :=
     (polynomialChartGradedInv_comp_hom i U) (polynomialChartGradedHom_comp_inv i U)
 
 /-- The identification of the charts on scalars: `s ↦ s` in degree zero. -/
-theorem polynomialChartRingEquiv_algebraMap (s : Γ(Z, i ⁻¹ᵁ U.1)) :
-    polynomialChartRingEquiv i U (algebraMap Γ(Z, i ⁻¹ᵁ U.1) (centreChartRing i U) s) =
-      Polynomial.C ((Stacks.Conormal.conormalSheafGradedAlgebra i).strHom (i ⁻¹ᵁ U.1) s) := by
-  obtain ⟨r, rfl⟩ := Scheme.Hom.app_surjective i U.1 U.2 s
+theorem polynomialChartRingEquiv_algebraMap (s : Γ(Z, i ⁻¹ᵁ U.val)) :
+    polynomialChartRingEquiv i U (algebraMap Γ(Z, i ⁻¹ᵁ U.val) (centreChartRing i U) s) =
+      Polynomial.C ((Stacks.Conormal.conormalSheafGradedAlgebra i).strHom (i ⁻¹ᵁ U.val) s) := by
+  obtain ⟨r, rfl⟩ := Scheme.Hom.app_surjective i U.val U.property s
   rw [polynomialChartRingEquiv_apply, centreChartToGraded_algebraMap, Polynomial.map_C]
   exact congrArg Polynomial.C (Stacks.Conormal.gradedSectionRingHom_gradeZero i U _ r)
 
@@ -259,21 +260,22 @@ def polynomialGluingChart :
 /-- `Proj B_U ≅ Proj Γ(Z ∩ U, 𝒞_{Z/X,*})[S]` lies over `U`. -/
 theorem polynomialChartProjInv_toOpen :
     polynomialChartProjInv i U ≫ (conormalPolynomialAlgebra i).toOpen (centreSite i U) ≫
-        (i ∣_ U.1) = exceptionalProjChartToOpen i U := by
+        (i ∣_ U.val) = exceptionalProjChartToOpen i U := by
   change polynomialChartProjInv i U ≫ (Proj.toSpecZero _ ≫
       Spec.map ((conormalPolynomialAlgebra i).strZero (centreSite i U)) ≫
-        (isAffineOpen_centrePreimage i U).isoSpec.inv) ≫ (i ∣_ U.1) =
-    centreChartToSpec i U ≫ (isAffineOpen_centrePreimage i U).isoSpec.inv ≫ (i ∣_ U.1)
+        (isAffineOpen_centrePreimage i U).isoSpec.inv) ≫ (i ∣_ U.val) =
+    centreChartToSpec i U ≫ (isAffineOpen_centrePreimage i U).isoSpec.inv ≫ (i ∣_ U.val)
   rw [← polynomialChartProjInv_toSpecZero i U]
   simp only [Category.assoc]
 
 /-- **The chart of `Proj_Z(𝒞_{Z/X,*}[S])` over `Z ∩ U` is the part of it over `U`**, with source
 the chart `Proj B_U` of `E`. -/
 theorem isPullback_polynomialGluingChart :
-    IsPullback (exceptionalProjChartToOpen i U) (polynomialGluingChart i U) U.1.ι
+    IsPullback (exceptionalProjChartToOpen i U) (polynomialGluingChart i U) U.val.ι
       (conormalPolynomialProjToBase i ≫ i) := by
   have h1 := (Stacks.AlgebraicGeometry.RelativeProjGlue.isPullback_chart
-    (conormalPolynomialAlgebra i) (centreSite i U)).paste_horiz (isPullback_morphismRestrict i U.1)
+    (conormalPolynomialAlgebra i) (centreSite i U)).paste_horiz
+      (isPullback_morphismRestrict i U.val)
   refine IsPullback.of_iso h1 (asIso (polynomialChartProjInv i U)).symm (Iso.refl _)
     (Iso.refl _) (Iso.refl _) ?_ ?_ (by simp) ?_
   · simp only [Iso.refl_hom, Category.comp_id, Iso.symm_hom, asIso_inv, IsIso.eq_inv_comp]
@@ -285,7 +287,7 @@ theorem isPullback_polynomialGluingChart :
 variable {U} {V : X.affineOpens}
 
 /-- `Γ(X, U)[s] ≅ Γ(𝐏¹_X, V)` carries `x ∈ Iⁿ` into `𝒥ⁿ`. -/
-theorem infinityChartSectionsEquiv_C_mem_pow {n : ℕ} {x : Γ(X, U.1)}
+theorem infinityChartSectionsEquiv_C_mem_pow {n : ℕ} {x : Γ(X, U.val)}
     (hx : x ∈ Stacks.Conormal.chartIdeal i U ^ n) :
     infinityChartSectionsEquiv U (Polynomial.C x) ∈
       (infinityCentreIdeal i.ker).ideal (infinityChartAffineOpen U) ^ n := by
@@ -293,9 +295,9 @@ theorem infinityChartSectionsEquiv_C_mem_pow {n : ℕ} {x : Γ(X, U.1)}
   exact Ideal.mem_map_of_mem _ (C_mem_pow_infinityChartIdeal hx)
 
 /-- `B_U ⟶ Gr_I(A)[T]` on `1 ⊗ x tⁿ`, `x ∈ Iⁿ`. -/
-theorem centreChartToGraded_tmul_C_pow (n : ℕ) {x : Γ(X, U.1)}
+theorem centreChartToGraded_tmul_C_pow (n : ℕ) {x : Γ(X, U.val)}
     (hx : x ∈ Stacks.Conormal.chartIdeal i U ^ n) :
-    centreChartToGraded i U ((1 : Γ(Z, i ⁻¹ᵁ U.1)) ⊗ₜ
+    centreChartToGraded i U ((1 : Γ(Z, i ⁻¹ᵁ U.val)) ⊗ₜ
         (⟨Polynomial.monomial n (infinityChartSectionsEquiv U (Polynomial.C x)),
           reesAlgebra.monomial_mem.mpr (infinityChartSectionsEquiv_C_mem_pow i hx)⟩ :
           reesAlgebra ((infinityCentreIdeal i.ker).ideal (infinityChartAffineOpen U)))) =
@@ -306,9 +308,9 @@ theorem centreChartToGraded_tmul_C_pow (n : ℕ) {x : Γ(X, U.1)}
 
 /-- `B_U ≅ Γ(Z ∩ U, 𝒞_{Z/X,*})[S]` on `1 ⊗ x tⁿ`, `x ∈ Iⁿ`: it is the constant polynomial on
 the homogeneous section of degree `n` that `x` names. -/
-theorem polynomialChartRingEquiv_tmul_C_pow (n : ℕ) {x : Γ(X, U.1)}
+theorem polynomialChartRingEquiv_tmul_C_pow (n : ℕ) {x : Γ(X, U.val)}
     (hx : x ∈ Stacks.Conormal.chartIdeal i U ^ n) :
-    polynomialChartRingEquiv i U ((1 : Γ(Z, i ⁻¹ᵁ U.1)) ⊗ₜ
+    polynomialChartRingEquiv i U ((1 : Γ(Z, i ⁻¹ᵁ U.val)) ⊗ₜ
         (⟨Polynomial.monomial n (infinityChartSectionsEquiv U (Polynomial.C x)),
           reesAlgebra.monomial_mem.mpr (infinityChartSectionsEquiv_C_mem_pow i hx)⟩ :
           reesAlgebra ((infinityCentreIdeal i.ker).ideal (infinityChartAffineOpen U)))) =
@@ -318,22 +320,22 @@ theorem polynomialChartRingEquiv_tmul_C_pow (n : ℕ) {x : Γ(X, U.1)}
 
 /-- `B_U ≅ Γ(Z ∩ U, 𝒞_{Z/X,*})[S]` on `1 ⊗ s t`: it is the variable `S`. -/
 theorem polynomialChartRingEquiv_tmul_X :
-    polynomialChartRingEquiv i U ((1 : Γ(Z, i ⁻¹ᵁ U.1)) ⊗ₜ
+    polynomialChartRingEquiv i U ((1 : Γ(Z, i ⁻¹ᵁ U.val)) ⊗ₜ
         Stacks.Blowup.reesDegOne _ (infinityChartSectionsEquiv_X_mem i U)) = Polynomial.X := by
   rw [polynomialChartRingEquiv_apply, centreChartToGraded_tmul_X, Polynomial.map_X]
 
 omit [IsClosedImmersion i] in
 /-- The restriction of the graded rings of the charts of `E` on `1 ⊗ j tⁿ`. -/
-theorem centreChartRestrict_tmul_monomial (h : V.1 ≤ U.1) (n : ℕ)
-    {j : Γ(relativeProjectiveLine X, (infinityChartAffineOpen U).1)}
-    {j' : Γ(relativeProjectiveLine X, (infinityChartAffineOpen V).1)}
+theorem centreChartRestrict_tmul_monomial (h : V.val ≤ U.val) (n : ℕ)
+    {j : Γ(relativeProjectiveLine X, (infinityChartAffineOpen U).val)}
+    {j' : Γ(relativeProjectiveLine X, (infinityChartAffineOpen V).val)}
     (hj : j ∈ (infinityCentreIdeal i.ker).ideal (infinityChartAffineOpen U) ^ n)
     (hj' : j' ∈ (infinityCentreIdeal i.ker).ideal (infinityChartAffineOpen V) ^ n)
     (hjj : (lineChartRestrict h).hom j = j') :
-    centreChartRestrict i h ((1 : Γ(Z, i ⁻¹ᵁ U.1)) ⊗ₜ
+    centreChartRestrict i h ((1 : Γ(Z, i ⁻¹ᵁ U.val)) ⊗ₜ
         (⟨Polynomial.monomial n j, reesAlgebra.monomial_mem.mpr hj⟩ :
           reesAlgebra ((infinityCentreIdeal i.ker).ideal (infinityChartAffineOpen U)))) =
-      (1 : Γ(Z, i ⁻¹ᵁ V.1)) ⊗ₜ
+      (1 : Γ(Z, i ⁻¹ᵁ V.val)) ⊗ₜ
         (⟨Polynomial.monomial n j', reesAlgebra.monomial_mem.mpr hj'⟩ :
           reesAlgebra ((infinityCentreIdeal i.ker).ideal (infinityChartAffineOpen V))) := by
   change centreChartRestrictRingHom i h _ = _
@@ -347,7 +349,7 @@ theorem centreChartRestrict_tmul_monomial (h : V.1 ≤ U.1) (n : ℕ)
 
 /-- The identification of the charts is compatible with restriction, on the constants
 `C x`, `x ∈ Iⁿ`. -/
-theorem centreChartRestrict_polynomialChartGradedHom_C (h : V.1 ≤ U.1) (n : ℕ) {x : Γ(X, U.1)}
+theorem centreChartRestrict_polynomialChartGradedHom_C (h : V.val ≤ U.val) (n : ℕ) {x : Γ(X, U.val)}
     (hx : x ∈ Stacks.Conormal.chartIdeal i U ^ n) :
     centreChartRestrict i h (polynomialChartGradedHom i U (Polynomial.C
         (Stacks.Conormal.gradedSectionRingHom i U inferInstance (classOfPow _ n ⟨x, hx⟩)))) =
@@ -373,24 +375,24 @@ theorem centreChartRestrict_polynomialChartGradedHom_C (h : V.1 ≤ U.1) (n : �
     ((lineChartRestrict_infinityChartSectionsEquiv U h _).trans (by rw [Polynomial.map_C]))
 
 /-- The identification of the charts is compatible with restriction, on the variable `S`. -/
-theorem centreChartRestrict_polynomialChartGradedHom_X (h : V.1 ≤ U.1) :
+theorem centreChartRestrict_polynomialChartGradedHom_X (h : V.val ≤ U.val) :
     centreChartRestrict i h (polynomialChartGradedHom i U (Polynomial.X :
-        Polynomial ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.1)))) =
+        Polynomial ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.val)))) =
       polynomialChartGradedHom i V ((conormalPolynomialAlgebra i).res (U := centreSite i V)
           (V := centreSite i U) (i.preimage_mono h)
         (Polynomial.X : Polynomial
-          ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.1)))) := by
+          ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.val)))) := by
   have h1 : (polynomialChartRingEquiv i U).symm Polynomial.X =
-      (1 : Γ(Z, i ⁻¹ᵁ U.1)) ⊗ₜ
+      (1 : Γ(Z, i ⁻¹ᵁ U.val)) ⊗ₜ
         Stacks.Blowup.reesDegOne _ (infinityChartSectionsEquiv_X_mem i U) :=
     (RingEquiv.symm_apply_eq _).2 (polynomialChartRingEquiv_tmul_X i (U := U)).symm
   have h2 : (polynomialChartRingEquiv i V).symm Polynomial.X =
-      (1 : Γ(Z, i ⁻¹ᵁ V.1)) ⊗ₜ
+      (1 : Γ(Z, i ⁻¹ᵁ V.val)) ⊗ₜ
         Stacks.Blowup.reesDegOne _ (infinityChartSectionsEquiv_X_mem i V) :=
     (RingEquiv.symm_apply_eq _).2 (polynomialChartRingEquiv_tmul_X i (U := V)).symm
   have h3 : (conormalPolynomialAlgebra i).res (U := centreSite i V) (V := centreSite i U)
       (i.preimage_mono h) (Polynomial.X :
-        Polynomial ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.1))) =
+        Polynomial ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.val))) =
       Polynomial.X :=
     Polynomial.map_X _
   rw [h3, polynomialChartGradedHom_apply, polynomialChartGradedHom_apply, h1, h2]
@@ -398,15 +400,15 @@ theorem centreChartRestrict_polynomialChartGradedHom_X (h : V.1 ≤ U.1) :
     ((lineChartRestrict_infinityChartSectionsEquiv U h _).trans (by rw [Polynomial.map_X]))
 
 /-- **The identification of the charts is compatible with restriction.** -/
-theorem centreChartRestrict_comp_polynomialChartGradedHom (h : V.1 ≤ U.1) :
+theorem centreChartRestrict_comp_polynomialChartGradedHom (h : V.val ≤ U.val) :
     (centreChartRestrict i h).comp (polynomialChartGradedHom i U) =
       (polynomialChartGradedHom i V).comp
         ((conormalPolynomialAlgebra i).res (U := centreSite i V) (V := centreSite i U)
           (i.preimage_mono h)) := by
-  let f : Polynomial ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.1)) →+*
+  let f : Polynomial ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.val)) →+*
       centreChartRing i V :=
     (centreChartRestrict i h).toRingHom.comp (polynomialChartGradedHom i U).toRingHom
-  let g : Polynomial ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.1)) →+*
+  let g : Polynomial ((Stacks.Conormal.conormalSheafGradedAlgebra i).sectionRing (i ⁻¹ᵁ U.val)) →+*
       centreChartRing i V :=
     (polynomialChartGradedHom i V).toRingHom.comp
       ((conormalPolynomialAlgebra i).res (U := centreSite i V) (V := centreSite i U)
@@ -420,13 +422,13 @@ theorem centreChartRestrict_comp_polynomialChartGradedHom (h : V.1 ≤ U.1) :
     | of n y =>
       induction y using Submodule.Quotient.induction_on with
       | _ a =>
-        exact centreChartRestrict_polynomialChartGradedHom_C i h n (x := (a : Γ(X, U.1)))
-          (by simpa using a.2)
+        exact centreChartRestrict_polynomialChartGradedHom_C i h n (x := (a : Γ(X, U.val)))
+          (by simpa using a.property)
   exact GradedRingHom.ext fun p => RingHom.congr_fun key p
 
 /-- The irrelevant-ideal hypothesis of `Proj.map` for the restriction maps of
 `𝒞_{Z/X,*}[S]`. -/
-theorem irrelevant_le_map_conormalPolynomialAlgebra_res (h : V.1 ≤ U.1) :
+theorem irrelevant_le_map_conormalPolynomialAlgebra_res (h : V.val ≤ U.val) :
     HomogeneousIdeal.irrelevant ((conormalPolynomialAlgebra i).grading (centreSite i V)) ≤
       (HomogeneousIdeal.irrelevant
         ((conormalPolynomialAlgebra i).grading (centreSite i U))).map
@@ -438,7 +440,7 @@ theorem irrelevant_le_map_conormalPolynomialAlgebra_res (h : V.1 ≤ U.1) :
 
 /-- The identifications `Proj B_U ≅ Proj Γ(Z ∩ U, 𝒞_{Z/X,*})[S]` are compatible with
 restriction. -/
-theorem exceptionalProjChartRestrict_polynomialChartProjInv (h : V.1 ≤ U.1) :
+theorem exceptionalProjChartRestrict_polynomialChartProjInv (h : V.val ≤ U.val) :
     exceptionalProjChartRestrict i h ≫ polynomialChartProjInv i U =
       polynomialChartProjInv i V ≫
         Proj.map ((conormalPolynomialAlgebra i).res (U := centreSite i V) (V := centreSite i U)
@@ -449,7 +451,7 @@ theorem exceptionalProjChartRestrict_polynomialChartProjInv (h : V.1 ≤ U.1) :
 
 /-- The charts of `Proj_Z(𝒞_{Z/X,*}[S])` with sources the charts of `E` are compatible with
 restriction. -/
-theorem exceptionalProjChartRestrict_polynomialGluingChart (h : V.1 ≤ U.1) :
+theorem exceptionalProjChartRestrict_polynomialGluingChart (h : V.val ≤ U.val) :
     exceptionalProjChartRestrict i h ≫ polynomialGluingChart i U = polynomialGluingChart i V := by
   have hdom := Stacks.AlgebraicGeometry.RelativeProjGeneral.mapDomain_res_eq_top_of_le_opens
     (conormalPolynomialAlgebra i) (U := centreSite i V) (V := centreSite i U) (i.preimage_mono h)

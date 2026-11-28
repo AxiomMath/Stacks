@@ -76,6 +76,13 @@ section rings to be `D/(p)^{N + e}`, and it remains a carried field of
 * [Stacks Project, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory Opposite AlgebraicGeometry
@@ -95,8 +102,8 @@ instance instSMulLevelSectionsLimit (F : QuasiCoherentCrystal S) :
     SMul ↥(levelRingLimit S T) ↥(levelSectionsLimit S T F) where
   smul a s := ⟨a.val • s.val, fun {e e'} h ↦ by
     change F.obj.val.map (T.map h).op (a.val e' • s.val e') = a.val e • s.val e
-    rw [PresheafOfModules.map_smul, s.2 h]
-    exact congrArg (· • s.val e) (a.2 h)⟩
+    rw [PresheafOfModules.map_smul, s.property h]
+    exact congrArg (· • s.val e) (a.property h)⟩
 
 /-- The action of the limit ring on the limit of the level sections is computed level by level. -/
 @[simp] theorem levelSectionsLimit_smul_val {F : QuasiCoherentCrystal S}
@@ -128,7 +135,7 @@ def levelSectionsLimitMap {F G : QuasiCoherentCrystal S} (psi : F ⟶ G) :
           (op (T.obj e'))).hom (s.val e')) =
       (PresheafOfModules.Hom.app ((quasiCoherentCrystalι S).map psi).val
         (op (T.obj e))).hom (s.val e)
-    conv_rhs => rw [← s.2 h]
+    conv_rhs => rw [← s.property h]
     exact (PresheafOfModules.naturality_apply ((quasiCoherentCrystalι S).map psi).val
       (T.map h).op (s.val e')).symm⟩
   map_add' s t := Subtype.ext (funext fun e ↦ map_add _ _ _)

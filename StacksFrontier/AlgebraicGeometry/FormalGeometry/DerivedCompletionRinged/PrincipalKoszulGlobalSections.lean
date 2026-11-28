@@ -270,7 +270,7 @@ sheaves of `𝒪`-modules.** A compatible family of local sections acts on every
 naturally in the sheaf, and that assignment is a ring homomorphism. -/
 def sectionsRingHom : RingCat.sectionsSubring (ringSheaf X.O).obj →+*
     CatCenter (SheafOfModules.{u} (ringSheaf X.O)) where
-  toFun s := Stacks.SheafOfModules.globalSectionToEnd (ringSheaf X.O) ⟨s.1, s.2⟩
+  toFun s := Stacks.SheafOfModules.globalSectionToEnd (ringSheaf X.O) ⟨s.val, s.property⟩
   map_one' := by
     ext M U x
     change (1 : (ringSheaf X.O).obj.obj U) • x = x
@@ -278,7 +278,7 @@ def sectionsRingHom : RingCat.sectionsSubring (ringSheaf X.O).obj →+*
   map_mul' a b := by
     ext M U x
     rw [CatCenter.mul_app]
-    change (a.1 U * b.1 U) • x = b.1 U • a.1 U • x
+    change (a.val U * b.val U) • x = b.val U • a.val U • x
     rw [mul_comm', mul_smul]
   map_zero' := by
     ext M U x
@@ -286,7 +286,7 @@ def sectionsRingHom : RingCat.sectionsSubring (ringSheaf X.O).obj →+*
     rw [zero_smul]
   map_add' a b := by
     ext M U x
-    change (a.1 U + b.1 U) • x = a.1 U • x + b.1 U • x
+    change (a.val U + b.val U) • x = a.val U • x + b.val U • x
     rw [add_smul]
 
 variable (A : Type u) [CommRing A] (ρ : A →+* RingCat.sectionsSubring (ringSheaf X.O).obj)

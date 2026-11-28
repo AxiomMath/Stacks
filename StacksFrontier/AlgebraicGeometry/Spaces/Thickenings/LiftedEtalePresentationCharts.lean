@@ -238,10 +238,10 @@ with `E` an algebraic space and the same base change `h_U` to `G`. Then `h_V ≅
 compatibly with the two maps from `h_U`. This is the full faithfulness half of Stacks 05ZH, in
 the form of `AlgebraicGeometry.Space.existsUnique_hom_presheaf_of_isThickening`. -/
 theorem exists_iso_of_isPullback_of_isThickening {X : AlgebraicSpaces B S hS}
-    {G : Subfunctor X.1} (hG : IsThickening B S hS X G) {V U : BigFppfOver B S hS}
-    {φ : yoneda.obj V ⟶ X.1} (hφ : IsEtale B S hS φ) (ιU : U ⟶ V)
+    {G : Subfunctor X.obj} (hG : IsThickening B S hS X G) {V U : BigFppfOver B S hS}
+    {φ : yoneda.obj V ⟶ X.obj} (hφ : IsEtale B S hS φ) (ιU : U ⟶ V)
     (q : yoneda.obj U ⟶ G.toFunctor) (sqU : IsPullback (yoneda.map ιU) q φ G.ι)
-    {E : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hE : IsAlgebraicSpace B S hS E) {w : E ⟶ X.1}
+    {E : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} (hE : IsAlgebraicSpace B S hS E) {w : E ⟶ X.obj}
     (hw : IsEtale B S hS w) (d : yoneda.obj U ⟶ E) (sqE : IsPullback d q w G.ι) :
     ∃ i : yoneda.obj V ≅ E, i.hom ≫ w = φ ∧ yoneda.map ιU ≫ i.hom = d := by
   let f := IsThickening.inclusion B S hS hG
@@ -285,8 +285,8 @@ theorem ker_appTop_le_nilradical_of_surjective {X Y : Scheme.{u}} [IsAffine X] [
 /-- The base change to the chart `V` of the inclusion of a thickening `G ⊂ X` is a surjective
 morphism of schemes. -/
 theorem surjective_of_isPullback_of_isThickening {X : AlgebraicSpaces B S hS}
-    {G : Subfunctor X.1} (hG : IsThickening B S hS X G) {V U : BigFppfOver B S hS}
-    {φ : yoneda.obj V ⟶ X.1} (ιU : U ⟶ V) (q : yoneda.obj U ⟶ G.toFunctor)
+    {G : Subfunctor X.obj} (hG : IsThickening B S hS X G) {V U : BigFppfOver B S hS}
+    {φ : yoneda.obj V ⟶ X.obj} (ιU : U ⟶ V) (q : yoneda.obj U ⟶ G.toFunctor)
     (sqU : IsPullback (yoneda.map ιU) q φ G.ι) :
     Surjective ((BigFppfOver.toScheme B S hS).map ιU) := by
   let W : AlgebraicSpaces B S hS := ⟨yoneda.obj U, isAlgebraicSpace_yoneda B S hS U⟩

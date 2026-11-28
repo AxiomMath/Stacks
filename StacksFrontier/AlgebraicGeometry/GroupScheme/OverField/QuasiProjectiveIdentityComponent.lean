@@ -119,12 +119,13 @@ theorem exists_rationalPoint_connectedComponents_mk [IsAlgClosed k]
   obtain ⟨y, hyC, hyc⟩ := nonempty_inter_closedPoints ⟨x, mem_connectedComponent⟩
     (isOpen_connectedComponent (x := x)).isLocallyClosed
   let q := (pointEquivClosedPoint G.X.hom).symm ⟨y, hyc⟩
-  refine ⟨Over.homMk q.1 q.2, ?_⟩
+  refine ⟨Over.homMk q.val q.property, ?_⟩
   have hbot : (⊥ : PrimeSpectrum k) = IsLocalRing.closedPoint k := Subsingleton.elim _ _
-  have hqy : q.1 (IsLocalRing.closedPoint k) = y := by
+  have hqy : q.val (IsLocalRing.closedPoint k) = y := by
     simpa [q, pointEquivClosedPoint] using
       congrArg Subtype.val ((pointEquivClosedPoint G.X.hom).apply_symm_apply ⟨y, hyc⟩)
-  change _root_.ConnectedComponents.mk (q.1 (⊥ : PrimeSpectrum k)) = _root_.ConnectedComponents.mk x
+  change _root_.ConnectedComponents.mk (q.val
+      (⊥ : PrimeSpectrum k)) = _root_.ConnectedComponents.mk x
   rw [hbot, hqy]
   exact _root_.ConnectedComponents.coe_eq_coe'.mpr hyC
 

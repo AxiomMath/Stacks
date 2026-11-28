@@ -1447,7 +1447,7 @@ private theorem associatedMorphism_mapIsomorphismClasses_classOf
     (α : (restrictedCoyoneda ξ.base).Elements) :
     mapIsomorphismClasses
         (categoryOfElements_projection_isCofibered (restrictedCoyoneda ξ.base)) hp
-        M.toBasedFunctor α.1
+        M.toBasedFunctor α.obj
         (classOf (BasedCategory.ofFunctor
           (Functor.Elements.π (restrictedCoyoneda ξ.base)))
           (categoryOfElements_projection_isCofibered (restrictedCoyoneda ξ.base))

@@ -373,13 +373,13 @@ private lemma shrinkGrMap_quasiIso
         Limits.cokernel.map (eC.functor.map stepF) (eC.functor.map stepG)
           (eC.functor.map (f.natTrans.app (op (p + 1))))
           (eC.functor.map (f.natTrans.app (op p)))
-          (by rw [← eC.functor.map_comp, hstep, eC.functor.map_comp]) =
+          (by rw [← eC.functor.map_comp, ← hstep, eC.functor.map_comp]) =
       eC.functor.map (Limits.cokernel.map stepF stepG
-        (f.natTrans.app (op (p + 1))) (f.natTrans.app (op p)) hstep) ≫
+        (f.natTrans.app (op (p + 1))) (f.natTrans.app (op p)) hstep.symm) ≫
         (Limits.PreservesCokernel.iso eC.functor stepG).hom
-    exact Limits.preserves_cokernel_iso_comp_cokernel_map
-      eC.functor stepF stepG (f.natTrans.app (op (p + 1))) (f.natTrans.app (op p))
-      hstep
+    exact Limits.preservesCokernelIso_comp_cokernelMap
+      eC.functor stepG stepF (f.natTrans.app (op p)) (f.natTrans.app (op (p + 1)))
+      hstep.symm
   let : QuasiIso m := hf p
   let : QuasiIso mE :=
     HomologicalComplex.quasiIso_map_of_preservesHomology m e.functor

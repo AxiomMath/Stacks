@@ -370,7 +370,7 @@ theorem isCoherent_sigma_of_locally_eventually_isZero {Y : Scheme.{u}} (A : ℕ 
     (∐ A).IsCoherent := by
   refine Modules.isCoherent_of_restrict (∐ A) (fun V : Y.affineOpens => (V : Y.Opens))
     (iSup_affineOpens_eq_top Y) fun V => ?_
-  obtain ⟨N, hN⟩ := hzero (V : Y.Opens) V.2
+  obtain ⟨N, hN⟩ := hzero (V : Y.Opens) V.property
   let R := Scheme.Modules.restrictFunctor (V : Y.Opens).ι
   have hiso : R.obj (∐ A) ≅ ∐ fun i => R.obj (A i) :=
     preservesColimitIso R (Discrete.functor A) ≪≫

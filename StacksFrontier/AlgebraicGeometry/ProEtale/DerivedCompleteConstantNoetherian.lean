@@ -99,6 +99,14 @@ is finitely generated; those hypotheses are dropped.
 * [Stacks Project, Tag 090L](https://stacks.math.columbia.edu/tag/090L)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance] AlgebraicGeometry.RingedSite.additive_constantModuleFunctor
+attribute [local instance]
+  AlgebraicGeometry.RingedSite.preservesFiniteColimits_constantModuleFunctor
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite

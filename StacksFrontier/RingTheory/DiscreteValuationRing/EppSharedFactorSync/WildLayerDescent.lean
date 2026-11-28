@@ -191,19 +191,19 @@ theorem exists_sharedExtension_factorSolutions_of_prepared_wild_or_isWeaklyUnram
   let : ∀ i, IsScalarTower (Bi i) (integralClosure B (E i)) (E i) := instTowerU
   obtain ⟨ K₂, hK₂field, hK₂alg, hK₂algR, hK₂tower, hK₂fin, hK₂gal, htot, rank, hdeg, hsol ⟩ :=
     exists_shared_orbitExtension_forall_isWeakSolution_of_prepared_wild_laurent
-      R K₁ (fun i : {i : Fin nf // Wild i} => Bi i.1)
-      (fun i : {i : Fin nf // Wild i} => integralClosure B (E i.1))
-      (fun i : {i : Fin nf // Wild i} => Li i.1) (fun i : {i : Fin nf // Wild i} => E i.1)
-      p hp (fun i => hweakBi i.1) pi hpi (fun i => xi i.1) (fun i => zz i.1)
-      (fun i => hz i.1 i.2) (fun i => hgen i.1 i.2)
-      (fun i => pole i.1) (fun i => hpole i.1 i.2)
-      (fun i => lift i.1) (fun i => hlift i.1 i.2)
-      (fun i => liftMod i.1) (fun i => hliftMod i.1 i.2)
-      (fun i => coeff i.1) (fun i => bb i.1) (fun i => hexp i.1 i.2)
-      (fun i => J i.1) (fun i => hJ i.1 i.2) (fun i => hJn i.1 i.2)
-      (fun i => depth i.1) (fun i => wildRoot i.1)
-      (fun i => hwildPow i.1 i.2) (fun i => hwildTerminal i.1 i.2)
-      (fun i => htame i.1 i.2) (fun i => hsep i.1 i.2)
+      R K₁ (fun i : {i : Fin nf // Wild i} => Bi i.val)
+      (fun i : {i : Fin nf // Wild i} => integralClosure B (E i.val))
+      (fun i : {i : Fin nf // Wild i} => Li i.val) (fun i : {i : Fin nf // Wild i} => E i.val)
+      p hp (fun i => hweakBi i.val) pi hpi (fun i => xi i.val) (fun i => zz i.val)
+      (fun i => hz i.val i.property) (fun i => hgen i.val i.property)
+      (fun i => pole i.val) (fun i => hpole i.val i.property)
+      (fun i => lift i.val) (fun i => hlift i.val i.property)
+      (fun i => liftMod i.val) (fun i => hliftMod i.val i.property)
+      (fun i => coeff i.val) (fun i => bb i.val) (fun i => hexp i.val i.property)
+      (fun i => J i.val) (fun i => hJ i.val i.property) (fun i => hJn i.val i.property)
+      (fun i => depth i.val) (fun i => wildRoot i.val)
+      (fun i => hwildPow i.val i.property) (fun i => hwildTerminal i.val i.property)
+      (fun i => htame i.val i.property) (fun i => hsep i.val i.property)
   let := hK₂field
   let := hK₂alg
   let := hK₂algR

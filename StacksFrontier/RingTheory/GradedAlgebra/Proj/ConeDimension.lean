@@ -97,7 +97,7 @@ theorem exists_isPrime_homogeneousCore_eq (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 
     congr 1
     ext x
     simp only [Set.mem_image, Set.mem_preimage, SetLike.mem_coe]
-    constructor <;> rintro ⟨y, hy, rfl⟩ <;> obtain ⟨d, hd⟩ := y.2
+    constructor <;> rintro ⟨y, hy, rfl⟩ <;> obtain ⟨d, hd⟩ := y.property
     exacts [⟨y, (hmem hd).1 hy, rfl⟩, ⟨y, (hmem hd).2 hy, rfl⟩]
   have hgp' : g ∉ p' := fun h => hgp ((hmem hg).1 h)
   have hdiff : c ^ 2 - g ∈ p' := by
@@ -174,7 +174,7 @@ theorem ringKrullDim_quotient_conePrime_le [Algebra.FiniteType k A] {d : ℕ} (_
           rw [GradedRing.projZeroRingHom_apply, DirectSum.decompose_of_mem_same 𝒜 (hk r)]) }
     refine Algebra.FiniteType.of_surjective φ fun a => ⟨a, Subtype.ext ?_⟩
     change GradedRing.projZeroRingHom 𝒜 a = a
-    rw [GradedRing.projZeroRingHom_apply, DirectSum.decompose_of_mem_same 𝒜 a.2]
+    rw [GradedRing.projZeroRingHom_apply, DirectSum.decompose_of_mem_same 𝒜 a.property]
   have : IsScalarTower k (𝒜 0) (Away 𝒜 g) := IsScalarTower.of_algebraMap_eq fun _ => rfl
   have : Algebra.FiniteType k (Away 𝒜 g) :=
     Algebra.FiniteType.trans (S := 𝒜 0) inferInstance inferInstance

@@ -122,7 +122,7 @@ namespace AlgebraicGeometry.RingedToposHom
 
 universe v₁ u₁ w₁ v₂ u₂ w₂
 
-variable {A : RingedTopos.{v₁, u₁, w₁}} {Bt : RingedTopos.{v₂, u₂, w₂}}
+variable {A : RingedSite.{u₁, v₁, w₁}} {Bt : RingedSite.{u₂, v₂, w₂}}
   [A.J.HasSheafCompose (forget RingCat.{w₁})]
   [Bt.J.HasSheafCompose (forget RingCat.{w₂})]
   [A.J.HasSheafCompose (forget₂ CommRingCat.{w₁} RingCat.{w₁})]
@@ -252,7 +252,7 @@ with `cr` factored as `p ≫ q ≫ s` and `cl` as `hinv ≫ m` for a retraction 
 
 It is stated abstractly on purpose.  In the concrete situation the sheaf of rings `𝒪_{Y₀}` is
 reached through two different spellings of the Zariski topology of `Y₀` — through
-`AlgebraicGeometry.RingedTopos.J` on one side and through
+`AlgebraicGeometry.RingedSite.J` on one side and through
 `TopologicalSpace.Opens.grothendieckTopology` on the other — so the composites are not
 type-correct at the transparency `rewrite` works at and no rewriting can be done in the goal.  The
 implementation notes of

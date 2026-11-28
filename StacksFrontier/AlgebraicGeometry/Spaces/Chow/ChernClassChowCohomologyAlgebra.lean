@@ -445,7 +445,8 @@ theorem capSub_gysin (c : ChowCohomologyClass D sX hX p) {Y : D.Ambient} (g : Y 
     (hY : D.IsGood (g ≫ sX)) (M : Modules.{u, u} D.site D.base D.base_mem Y hY.1)
     (t : M.sections) (hM : IsInvertibleSheaf D (g ≫ sX) hY M) (k : ℤ)
     (α : chowGroupCanonical.{u + 1} D (g ≫ sX) hY (k + 1)) :
-    c.capSub ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g) (isGood_vanishingLocus D (g ≫ sX) hY M t)
+    c.capSub ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫
+        g) (isGood_vanishingLocus D (g ≫ sX) hY M t)
         k (sectionGysinChowGroupMap D (g ≫ sX) hY M t hM k α) =
       sectionGysinChowGroupMap D (g ≫ sX) hY M t hM (k - p)
         (ProjectiveBundleRelation.degreeCast

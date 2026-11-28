@@ -85,7 +85,7 @@ variable (𝒜 ℬ)
 def degreewiseMap {φ : A →ₐ[F] B} (hφ : ∀ n, ∀ a ∈ 𝒜 n, φ a ∈ ℬ n) {ξ : B} (hξ : ξ ∈ ℬ 2)
     (r : ℕ) (n : ℤ) (a : ∀ i : Fin r, 𝒜 (n - 2 * ((i : ℕ) : ℤ))) : ℬ n :=
   ⟨∑ i : Fin r, ξ ^ (i : ℕ) * φ (a i),
-    Submodule.sum_mem _ fun i _ => pow_mul_mem hφ hξ n i (a i).2⟩
+    Submodule.sum_mem _ fun i _ => pow_mul_mem hφ hξ n i (a i).property⟩
 
 omit [_root_.GradedAlgebra 𝒜] in
 /-- The value of `Stacks.WeilDeRham.degreewiseMap` at `(a_i)`, read in `B`, is `∑ ξ^i φ(a_i)`. -/

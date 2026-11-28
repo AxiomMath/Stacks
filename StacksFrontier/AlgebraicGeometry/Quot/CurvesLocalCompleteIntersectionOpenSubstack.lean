@@ -109,7 +109,7 @@ theorem curvesLci_property_iff
 family has a local complete intersection structure morphism: the condition (a) ⇔ (b) of both
 parts of Stacks 0DZV. -/
 theorem factorsThrough_curvesLci_iff (S : BigFppfOver B integerBase hZ)
-    (z : BigFppfOver B S.left.1 S.left.2 ⥤
+    (z : BigFppfOver B S.left.obj S.left.property ⥤
       (curvesAlgebraicStack B hZ
         (curvesFiberedCategory_isAlgebraicStack.{u, w} B hZ)).val.val.obj)
     (hz : z ⋙ (curvesAlgebraicStack B hZ
@@ -142,7 +142,7 @@ equivalent:
 * (c) `X → S` is syntomic. -/
 @[stacks 0DZV "part (1), on the open substack Curves^{lci} of the algebraic stack of curves"]
 theorem factorsThrough_curvesLci_tfae (S : BigFppfOver B integerBase hZ)
-    (z : BigFppfOver B S.left.1 S.left.2 ⥤
+    (z : BigFppfOver B S.left.obj S.left.property ⥤
       (curvesAlgebraicStack B hZ
         (curvesFiberedCategory_isAlgebraicStack.{u, w} B hZ)).val.val.obj)
     (hz : z ⋙ (curvesAlgebraicStack B hZ
@@ -174,7 +174,7 @@ theorem factorsThrough_curvesLci_over_field_iff
     (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
     (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
     (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
-    (z : BigFppfOver B W.left.1 W.left.2 ⥤
+    (z : BigFppfOver B W.left.obj W.left.property ⥤
       (curvesAlgebraicStack B hZ
         (curvesFiberedCategory_isAlgebraicStack.{u, w} B hZ)).val.val.obj)
     (hz : z ⋙ (curvesAlgebraicStack B hZ
@@ -211,7 +211,7 @@ theorem exists_openSubstack_curvesLci :
     ∃ U : Stack.OpenSubstack
         (curvesAlgebraicStack B hZ (curvesFiberedCategory_isAlgebraicStack.{u, w} B hZ)),
       (∀ (S : BigFppfOver B integerBase hZ)
-        (z : BigFppfOver B S.left.1 S.left.2 ⥤
+        (z : BigFppfOver B S.left.obj S.left.property ⥤
           (curvesAlgebraicStack B hZ
             (curvesFiberedCategory_isAlgebraicStack.{u, w} B hZ)).val.val.obj)
         (hz : z ⋙ (curvesAlgebraicStack B hZ
@@ -231,7 +231,7 @@ theorem exists_openSubstack_curvesLci :
         (hW : (BigFppfOver.toScheme B integerBase hZ).obj W = Spec (.of k))
         (hproper : IsProper ((BigFppfOver.toScheme B integerBase hZ).map g))
         (hdim : topologicalKrullDim ((BigFppfOver.toScheme B integerBase hZ).obj T) ≤ 1)
-        (z : BigFppfOver B W.left.1 W.left.2 ⥤
+        (z : BigFppfOver B W.left.obj W.left.property ⥤
           (curvesAlgebraicStack B hZ
             (curvesFiberedCategory_isAlgebraicStack.{u, w} B hZ)).val.val.obj)
         (hz : z ⋙ (curvesAlgebraicStack B hZ

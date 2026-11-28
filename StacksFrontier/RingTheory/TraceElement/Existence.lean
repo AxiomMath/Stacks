@@ -118,7 +118,7 @@ theorem isTraceElement_of_dualFamily (F : FiniteOpenFactorization.{u, v, w} A B)
         (Algebra.lmul F₁.middle C ((e ((1 : A₁) ⊗ₜ[A] b i)).1 * c))) :=
       Finset.sum_congr rfl fun i _ =>
         (finiteFactorRestriction F A₁ C D e (by intro; rfl) hfinite inferInstance
-          inferInstance inferInstance).2 _ _ _
+          inferInstance inferInstance).property _ _ _
     _ = _ := finiteProjectiveTrace_lmul_eq_sum_of_tower (A := A₁) (R := F₁.middle)
       (fun i => (f i).baseChange A₁) (fun i => (e ((1 : A₁) ⊗ₜ[A] b i)).1) hc c
 

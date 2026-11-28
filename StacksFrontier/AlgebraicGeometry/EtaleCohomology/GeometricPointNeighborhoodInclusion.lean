@@ -40,7 +40,7 @@ big étale site is an étale neighborhood of `s` in the sense of the point
 public def geometricPointNeighborhoodInclusion : (geometricPointFiber B S hS s).Elements ⥤
     (Scheme.pointSmallEtale s.hom).fiber.Elements where
   obj U := .mk (obj := MorphismProperty.Over.mk _ (B.inclusion.map U.obj.obj.hom) U.obj.property)
-    (Over.homMk U.val.1 U.val.2)
+    (Over.homMk U.val.val U.val.property)
   map {U V} f := Functor.Elements.homMk
     (MorphismProperty.Over.homMk ((SmallEtale.toScheme B S hS).map f.hom)
       (SmallEtale.toScheme_map_comp B S hS f.hom) (by trivial))
@@ -57,7 +57,7 @@ public instance : (geometricPointNeighborhoodInclusion B S hS s).Full :=
 /-- Every étale neighborhood of `s` has an affine refinement inside the chosen size cutoff. -/
 public theorem exists_isAffine_geometricPointNeighborhoodInclusion
     (U : (Scheme.pointSmallEtale s.hom).fiber.Elements) :
-    ∃ V, IsAffine ((SmallEtale.toScheme B S hS).obj V.1) ∧
+    ∃ V, IsAffine ((SmallEtale.toScheme B S hS).obj V.obj) ∧
       Nonempty ((geometricPointNeighborhoodInclusion B S hS s).obj V ⟶ U) :=
   exists_neighborhood_refinement B S hS s U
 

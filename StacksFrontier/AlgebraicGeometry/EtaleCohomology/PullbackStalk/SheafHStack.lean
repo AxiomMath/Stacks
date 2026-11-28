@@ -186,7 +186,7 @@ public theorem etaleSheafPseudofunctor_isEquivalence_of_zariski {X : BigHOver B 
   rw [Scheme.presieve₀_mem_precoverage_iff] at hEz
   obtain ⟨hsurj, hopen⟩ := hEz
   let X' := (toBigEtaleSite B E hBE S hS).obj X
-  let V : Ez.I₀ → SmallEtale E X'.1 X'.property := fun k ↦
+  let V : Ez.I₀ → SmallEtale E X'.obj X'.property := fun k ↦
     ⟨Over.mk ((toBigEtaleSite B E hBE S hS).map (Ez.f k)), by
       have : IsOpenImmersion (E.inclusion.map ((toBigEtaleSite B E hBE S hS).map (Ez.f k))) :=
         hopen k

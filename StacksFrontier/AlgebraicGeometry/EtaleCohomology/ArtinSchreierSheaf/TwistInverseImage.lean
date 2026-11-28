@@ -49,19 +49,19 @@ universe u
 
 namespace Stacks.EtaleCohomology
 
-variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.1]
-  [ConnectedSpace Y.1] {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
+variable (B : BigEtaleSite.{u}) {X Y : B.Scheme} (f : Y ⟶ X) [ConnectedSpace X.obj]
+  [ConnectedSpace Y.obj] {ℓ : ℕ} [Fact ℓ.Prime] {r : ℕ}
   [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
       (SmallEtale.topology B S.obj S.property)
       (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
-  [IsNoetherian X.1] [IsNoetherian Y.1]
-  (y : GeometricPoint Y.1)
-  (ρ : EtaleFundamentalGroup X.1 (y.map f.hom) →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
+  [IsNoetherian X.obj] [IsNoetherian Y.obj]
+  (y : GeometricPoint Y.obj)
+  (ρ : EtaleFundamentalGroup X.obj (y.map f.hom) →* GL (Fin r) ℤ_[ℓ]) (hρ : Continuous ρ)
   {O : Type} [CommRing O] [Algebra ℤ_[ℓ] O] (μ : O →+* Matrix (Fin r) (Fin r) ℤ_[ℓ])
   (hμ : ∀ o g, μ o * (ρ g).val = (ρ g).val * μ o)
-  (ρ' : EtaleFundamentalGroup Y.1 y →* GL (Fin r) ℤ_[ℓ]) (hρ' : Continuous ρ')
+  (ρ' : EtaleFundamentalGroup Y.obj y →* GL (Fin r) ℤ_[ℓ]) (hρ' : Continuous ρ')
   (hμ' : ∀ o g, μ o * (ρ' g).val = (ρ' g).val * μ o)
   (h : ρ.comp (etaleFundamentalGroupMap f.hom y).toMonoidHom = ρ')
 
@@ -146,7 +146,7 @@ variable (y : GeometricPoint (Spec (.of A')))
   (p₀ : (finiteEtaleFiberFunctor (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom)))).obj
     (cover k A g))
   (p₀' : (finiteEtaleFiberFunctor y).obj (cover k A' (φ g)))
-  (ρ : EtaleFundamentalGroup (specObject A B hX).1
+  (ρ : EtaleFundamentalGroup (specObject A B hX).obj
     (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom))) →* GL (Fin r) O)
   (hρ : Continuous (restrictScalarsRepresentation B (specObject A B hX)
     (y.map (Spec.map (CommRingCat.ofHom φ.toRingHom))) b ρ))
@@ -178,8 +178,8 @@ public theorem restrictScalarsRepresentation_artinSchreierTwist_comp :
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
     ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
       (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-      (SmallEtale.topology B S.1 S.property)
-      (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
+      (SmallEtale.topology B S.obj S.property)
+      (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
   [IsNoetherian (Spec (.of A))] [IsNoetherian (Spec (.of A'))]
 
 /-- **The inverse image of `ℱ_ρ ⊗ L_ψ(g)` along `Spec A' → Spec A` is `ℱ_{ρ ∘ φ_*} ⊗ L_ψ(φ(g))`**
@@ -247,7 +247,7 @@ variable {A₀ : Type u} [CommRing A₀] [Algebra k A₀] (x : A₀)
 with `g = x·t`. -/
 public def fourierFamilySheaf (z : GeometricPoint (Spec (.of (Polynomial A₀))))
     (p₀ : (finiteEtaleFiberFunctor z).obj (cover k (Polynomial A₀) (Polynomial.C x * Polynomial.X)))
-    (ρ : EtaleFundamentalGroup (specObject A₀ B hU).1
+    (ρ : EtaleFundamentalGroup (specObject A₀ B hU).obj
       (z.map (Spec.map (CommRingCat.ofHom
         (IsScalarTower.toAlgHom k A₀ (Polynomial A₀)).toRingHom))) →* GL (Fin r) O)
     (hρ : Continuous (restrictScalarsRepresentation B (specObject A₀ B hU)

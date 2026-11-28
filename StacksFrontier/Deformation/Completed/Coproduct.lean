@@ -327,7 +327,7 @@ private noncomputable def binaryCoproductInclude {Λ : Type u} {k : Type w} [Com
     C ⟶ binaryCoproductObject A B := by
   let f := (binaryCoproductObjectι A B).comp i
   refine ⟨f, ?_, ?_⟩
-  · apply ((IsLocalRing.local_hom_TFAE f.toRingHom).out 3 1).mp
+  · apply ((IsLocalRing.local_hom_tfae f.toRingHom).out 3 1).mp
     rw [binaryCoproductObject_maximalIdeal]
     calc
       (IsLocalRing.maximalIdeal C).map f.toRingHom =
@@ -440,7 +440,7 @@ private noncomputable def binaryCoproductDesc {Λ : Type u} {k : Type w} [CommRi
       (IsScalarTower.toAlgHom Λ T (AdicCompletion I T)) = F
     exact extendAlgHom_comp_algebraMap I (IsLocalRing.maximalIdeal D) F hIJ
   have hlocal : IsLocalHom H.toRingHom := by
-    apply ((IsLocalRing.local_hom_TFAE H.toRingHom).out 3 1).mp
+    apply ((IsLocalRing.local_hom_tfae H.toRingHom).out 3 1).mp
     calc
       (IsLocalRing.maximalIdeal (binaryCoproductObject A B)).map H.toRingHom =
           I.map (H.toRingHom.comp (binaryCoproductObjectι A B).toRingHom) := by

@@ -523,7 +523,7 @@ theorem hasFiniteTorDimensionCanonical_stalk {X S : Scheme.{u}} (f : X ⟶ S) [P
   obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open
     (Set.mem_univ (f.base x)) isOpen_univ
   obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUV⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
-    hxV (f ⁻¹ᵁ V).2
+    hxV (f ⁻¹ᵁ V).is_open'
   obtain ⟨a, b, hamp⟩ := exists_hasTorAmplitudeCanonical_stalk_of_affineOpen f U hU V hV hUV
   exact (hasFiniteTorDimensionCanonical_iff_exists_hasTorAmplitudeCanonical
     (S.presheaf.stalk (f.base x)) _).mpr ⟨a, b, hamp x hxU⟩

@@ -58,8 +58,9 @@ namespace Stacks.DeRham.CohomologicalGysin
 
 universe u
 
-attribute [local instance] Stacks.Topology.RingedSpaceSheafifyOpens.opensHasSheafifyAddCommGrpCat
-  Stacks.Topology.RingedSpaceSheafifyOpens.opensWEqualsLocallyBijectiveAddCommGrpCat
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 attribute [local instance] moduleSheavesHasDerivedCategory
 
@@ -139,7 +140,7 @@ theorem finrank_globalSections_pushforwardRelativeForms_zero [IsIso (i ≫ π)] 
     exact mul_one (ψ c)
   have he : e ≠ 0 := fun h0 =>
     one_ne_zero (ha.1 (show a 1 = a 0 from h0.trans (map_zero eθ.inv.hom).symm))
-  refine (finrank_eq_one_iff_of_nonzero' e he).2 fun w => ?_
+  refine (finrank_eq_one_iff_of_ne_zero' e he).2 fun w => ?_
   obtain ⟨r, hr⟩ := ha.2 w
   obtain ⟨c, rfl⟩ := hψ.2 r
   exact ⟨c, (hsmul c).trans hr⟩

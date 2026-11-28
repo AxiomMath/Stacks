@@ -85,7 +85,7 @@ public theorem isRigEtale_canonicalMap [IsLinearTopology (CompletionOver f) (Com
   refine ⟨hcont, hft, I, hI, isRigEtaleOver_of_isRigEtale _ hft I hI ?_⟩
   refine (isRigEtale_iff_exists_annihilator_cohomology _ Q).mpr ⟨0, ?_, ?_⟩
   · refine fun a _ ↦ Module.mem_annihilator.mpr fun z ↦ ?_
-    have hz : z.1 = 0 := hQ.1 ((LinearMap.mem_ker.mp z.2).trans (map_zero _).symm)
+    have hz : z.val = 0 := hQ.1 ((LinearMap.mem_ker.mp z.property).trans (map_zero _).symm)
     exact Subtype.ext (by simp [hz])
   · refine fun a _ ↦ Module.mem_annihilator.mpr fun z ↦ ?_
     obtain ⟨y, rfl⟩ := Submodule.mkQ_surjective _ z
@@ -145,8 +145,8 @@ public theorem isRigEtale_iff_isRigSmooth_and_annihilator (B : AdicFiniteTypeAlg
     · refine Ideal.map_le_iff_le_comap.mpr fun a ha ↦ Module.mem_annihilator.mpr fun z ↦ ?_
       obtain ⟨h, hh⟩ := hb a (Ideal.pow_le_pow_right (Nat.le_add_right b c) ha)
       refine Subtype.ext ?_
-      have hz := LinearMap.congr_fun hh z.1
-      rw [LinearMap.comp_apply, LinearMap.mem_ker.mp z.2, map_zero] at hz
+      have hz := LinearMap.congr_fun hh z.val
+      rw [LinearMap.comp_apply, LinearMap.mem_ker.mp z.property, map_zero] at hz
       simpa using hz.symm
     · exact (Ideal.map_mono (Ideal.pow_le_pow_right (Nat.le_add_left c b))).trans hc
 
@@ -260,7 +260,8 @@ public theorem exists_annihilator_tensor_h0_of_bijective_outer
   obtain ⟨c, -, hc⟩ := (isRigEtale_iff_exists_annihilator_cohomology total Pt).mp htotal
   obtain ⟨δ, -, -, hexδ, -, -⟩ := P.exists_sixTerm_exact_combined s ψ hψ KB KC F hFc hFp
   have hδ : ∀ z, δ z = 0 := fun z ↦ by
-    rw [show z = 0 from Subtype.ext (hbij.1 ((LinearMap.mem_ker.mp z.2).trans (map_zero _).symm)),
+    rw [show z = 0 from
+        Subtype.ext (hbij.1 ((LinearMap.mem_ker.mp z.property).trans (map_zero _).symm)),
       map_zero]
   let inl := NaiveCotangent.chainMapInl _
     (P.combinedDifferential_comp_innerCotangentMap s ψ hψ KB KC)

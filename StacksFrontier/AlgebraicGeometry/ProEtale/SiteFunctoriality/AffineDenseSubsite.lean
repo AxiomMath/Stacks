@@ -149,7 +149,7 @@ private theorem quasiCompactCover_affineCover {P : MorphismProperty Scheme.{u}}
   have : Finite V.cover.I₀ := ‹Finite V.I₀›
   exact ⟨fun {U} hU => IsCompactOpenCovered.of_finite_of_isSpectralMap
     (fun i => (V.cover.f i).isSpectralMap) (fun x _ => ⟨V.idx x, V.covers x⟩)
-    U.2 hU.isCompact⟩
+    U.is_open' hU.isCompact⟩
 
 /-- A pro-étale covering of an affine small object is refined by a standard finite pro-étale
 covering by affine small objects. -/

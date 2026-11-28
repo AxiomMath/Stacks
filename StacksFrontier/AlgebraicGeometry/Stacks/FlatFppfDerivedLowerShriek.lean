@@ -83,7 +83,7 @@ tag.
 
 ## Implementation notes
 
-The coefficient category is `AbCat.{u, u + 1} = Ab.{u + 1}`, as in `FlatFppfInclusion.lean`:
+The coefficient category is `Ab.{u + 1}`, as in `FlatFppfInclusion.lean`:
 the two sites live in `Type (u + 1)` with morphisms in `Type u`, and that is the universe in
 which sheafification of abelian presheaves on them is available. In the language of
 `StacksFrontier/CategoryTheory/Sites/Cohomology/LowerShriek/AbelianDerivedExistence.lean` this is
@@ -135,14 +135,14 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 site is `Type (u + 1)` with morphisms in `Type u`, hence essentially small in `Type (u + 1)`,
 and the coefficients are abelian groups in that same universe. -/
 instance isGrothendieckAbelian_sheaf_fppfTopology :
-    IsGrothendieckAbelian.{u + 1} (Sheaf (fppfTopology B S hS 𝒳) AbCat.{u, u + 1}) := by
+    IsGrothendieckAbelian.{u + 1} (Sheaf (fppfTopology B S hS 𝒳) Ab.{u + 1}) := by
   have : EssentiallySmall.{u + 1} 𝒳.val.val.obj := inferInstance
-  have : IsGrothendieckAbelian.{u + 1} AbCat.{u, u + 1} := inferInstance
+  have : IsGrothendieckAbelian.{u + 1} Ab.{u + 1} := inferInstance
   have : ∀ X : 𝒳.val.val.objᵒᵖ, HasLimitsOfShape
       (StructuredArrow X (equivSmallModel.{u + 1} 𝒳.val.val.obj).inverse.op)
-      AbCat.{u, u + 1} := inferInstance
+      Ab.{u + 1} := inferInstance
   have : HasSheafify ((equivSmallModel.{u + 1} 𝒳.val.val.obj).inverse.inducedTopology
-      (fppfTopology B S hS 𝒳)) AbCat.{u, u + 1} := inferInstance
+      (fppfTopology B S hS 𝒳)) Ab.{u + 1} := inferInstance
   exact Sheaf.isGrothendieckAbelian_of_essentiallySmall.{u + 1} _ _
 
 /-- Grothendieck abelianness of the abelian sheaves on the flat-fppf site. As for the fppf site,
@@ -151,17 +151,17 @@ and the coefficients are abelian groups in that same universe. This is what supp
 injective abelian sheaves on it. -/
 instance isGrothendieckAbelian_sheaf_inclusionTopology :
     IsGrothendieckAbelian.{u + 1}
-      (Sheaf (inclusionTopology B S hS 𝒳) AbCat.{u, u + 1}) := by
+      (Sheaf (inclusionTopology B S hS 𝒳) Ab.{u + 1}) := by
   have : EssentiallySmall.{u + 1}
       (ObjectProperty.FullSubcategory (objectProperty B S hS 𝒳)) := inferInstance
-  have : IsGrothendieckAbelian.{u + 1} AbCat.{u, u + 1} := inferInstance
+  have : IsGrothendieckAbelian.{u + 1} Ab.{u + 1} := inferInstance
   have : ∀ X : (ObjectProperty.FullSubcategory (objectProperty B S hS 𝒳))ᵒᵖ,
       HasLimitsOfShape (StructuredArrow X (equivSmallModel.{u + 1}
         (ObjectProperty.FullSubcategory (objectProperty B S hS 𝒳))).inverse.op)
-      AbCat.{u, u + 1} := inferInstance
+      Ab.{u + 1} := inferInstance
   have : HasSheafify ((equivSmallModel.{u + 1}
       (ObjectProperty.FullSubcategory (objectProperty B S hS 𝒳))).inverse.inducedTopology
-      (inclusionTopology B S hS 𝒳)) AbCat.{u, u + 1} := inferInstance
+      (inclusionTopology B S hS 𝒳)) Ab.{u + 1} := inferInstance
   exact Sheaf.isGrothendieckAbelian_of_essentiallySmall.{u + 1} _ _
 
 /-- **The lower-shriek functor on abelian sheaves is additive**, being a left adjoint between
@@ -231,11 +231,11 @@ That vanishing is supplied for every algebraic stack in
 `StacksFrontier/AlgebraicGeometry/Stacks/SubsiteCohomologyComparison.lean`, which discharges
 `AbelianLowerShriekAcyclic` as `AlgebraicGeometry.Stack.FlatFppf.abelianLowerShriekAcyclic`. -/
 theorem abelianLowerShriekAcyclic_of_ext_vanishing
-    [HasExt.{u + 1} (Sheaf (inclusionTopology B S hS 𝒳) AbCat.{u, u + 1})]
+    [HasExt.{u + 1} (Sheaf (inclusionTopology B S hS 𝒳) Ab.{u + 1})]
     (hExt : haveI := isContinuous_inclusion B S hS 𝒳 flatClosure
       haveI := isCocontinuous_inclusion B S hS 𝒳 flatClosure
       ∀ (U : ObjectProperty.FullSubcategory (objectProperty B S hS 𝒳))
-        (I : Sheaf (fppfTopology B S hS 𝒳) AbCat.{u, u + 1}), Injective I → ∀ n : ℕ, 1 ≤ n →
+        (I : Sheaf (fppfTopology B S hS 𝒳) Ab.{u + 1}), Injective I → ∀ n : ℕ, 1 ≤ n →
         Subsingleton (Abelian.Ext
           (Stacks.Cohomology.DerivedLowerShriek.extensionByZeroUnitAb.{u + 1}
             (inclusionTopology B S hS 𝒳) U)
@@ -259,7 +259,7 @@ theorem hasPointwiseLeftDerivedFunctor_abelianLowerShriek
     ((abelianLowerShriek B S hS 𝒳 flatClosure).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh).HasPointwiseLeftDerivedFunctor
       (HomotopyCategory.quasiIso
-        (Sheaf (inclusionTopology B S hS 𝒳) AbCat.{u, u + 1}) (ComplexShape.up ℤ)) :=
+        (Sheaf (inclusionTopology B S hS 𝒳) Ab.{u + 1}) (ComplexShape.up ℤ)) :=
   haveI := isContinuous_inclusion B S hS 𝒳 flatClosure
   haveI := isCocontinuous_inclusion B S hS 𝒳 flatClosure
   haveI := abelianLowerShriek_additive B S hS 𝒳
@@ -280,7 +280,7 @@ theorem hasLeftDerivedFunctor_abelianLowerShriek
     ((abelianLowerShriek B S hS 𝒳 flatClosure).mapHomotopyCategory (ComplexShape.up ℤ) ⋙
         DerivedCategory.Qh).HasLeftDerivedFunctor
       (HomotopyCategory.quasiIso
-        (Sheaf (inclusionTopology B S hS 𝒳) AbCat.{u, u + 1}) (ComplexShape.up ℤ)) :=
+        (Sheaf (inclusionTopology B S hS 𝒳) Ab.{u + 1}) (ComplexShape.up ℤ)) :=
   haveI := isContinuous_inclusion B S hS 𝒳 flatClosure
   haveI := isCocontinuous_inclusion B S hS 𝒳 flatClosure
   haveI := abelianLowerShriek_additive B S hS 𝒳
@@ -290,8 +290,8 @@ theorem hasLeftDerivedFunctor_abelianLowerShriek
 /-- **Restriction of abelian sheaves on the unbounded derived categories.** No derivation is
 needed: restriction is exact, so it acts degreewise. -/
 abbrev derivedAbelianRestriction :
-    DerivedCategory (Sheaf (fppfTopology B S hS 𝒳) AbCat.{u, u + 1}) ⥤
-      DerivedCategory (Sheaf (inclusionTopology B S hS 𝒳) AbCat.{u, u + 1}) :=
+    DerivedCategory (Sheaf (fppfTopology B S hS 𝒳) Ab.{u + 1}) ⥤
+      DerivedCategory (Sheaf (inclusionTopology B S hS 𝒳) Ab.{u + 1}) :=
   haveI := isContinuous_inclusion B S hS 𝒳 flatClosure
   haveI := isCocontinuous_inclusion B S hS 𝒳 flatClosure
   Stacks.Cohomology.DerivedLowerShriek.derivedAbelianRestriction.{u + 1}
@@ -301,8 +301,8 @@ abbrev derivedAbelianRestriction :
 `Lg_! : D(𝒳_{flat,fppf}) ⥤ D(𝒳_{fppf})` on abelian sheaves, in terms of
 the acyclicity statement `hFP`. -/
 def derivedAbelianLowerShriek (hFP : AbelianLowerShriekAcyclic B S hS 𝒳) :
-    DerivedCategory (Sheaf (inclusionTopology B S hS 𝒳) AbCat.{u, u + 1}) ⥤
-      DerivedCategory (Sheaf (fppfTopology B S hS 𝒳) AbCat.{u, u + 1}) :=
+    DerivedCategory (Sheaf (inclusionTopology B S hS 𝒳) Ab.{u + 1}) ⥤
+      DerivedCategory (Sheaf (fppfTopology B S hS 𝒳) Ab.{u + 1}) :=
   haveI := isContinuous_inclusion B S hS 𝒳 flatClosure
   haveI := isCocontinuous_inclusion B S hS 𝒳 flatClosure
   haveI := hasPointwiseLeftDerivedFunctor_abelianLowerShriek B S hS 𝒳 hFP
@@ -347,7 +347,7 @@ derived functors carries that to the unit of the derived adjunction. -/
 def derivedAbelianLowerShriekRestrictionIso (hFP : AbelianLowerShriekAcyclic B S hS 𝒳) :
     derivedAbelianLowerShriek B S hS 𝒳 hFP ⋙
         derivedAbelianRestriction B S hS 𝒳 ≅
-      𝟭 (DerivedCategory (Sheaf (inclusionTopology B S hS 𝒳) AbCat.{u, u + 1})) :=
+      𝟭 (DerivedCategory (Sheaf (inclusionTopology B S hS 𝒳) Ab.{u + 1})) :=
   haveI := isContinuous_inclusion B S hS 𝒳 flatClosure
   haveI := isCocontinuous_inclusion B S hS 𝒳 flatClosure
   haveI := hasPointwiseLeftDerivedFunctor_abelianLowerShriek B S hS 𝒳 hFP

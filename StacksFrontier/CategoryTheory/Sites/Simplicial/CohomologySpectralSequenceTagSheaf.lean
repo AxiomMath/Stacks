@@ -178,6 +178,7 @@ def cohomologySpectralSequence :
       (show (1 : ℤ) ≤ r by omega)) ?_
     rw [HomologicalComplex₂.spectralSequenceMap₂_id]
     simp
+    rfl
   map_comp f g := by
     refine CategoryTheory.SpectralSequence.hom_ext fun r hr => ?_
     refine Eq.trans (HomologicalComplex₂.spectralSequenceMap₂_hom_eq_of_filteredHomotopy₂

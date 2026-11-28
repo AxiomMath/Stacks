@@ -197,7 +197,7 @@ private theorem mem_range_iff_of_isPullback_resLE {Y A B : Scheme.{u}} (s : Y �
   have ht' : t ∈ s ⁻¹ᵁ U := by
     change s.base t ∈ U
     rw [ht, ← h₂, Scheme.Hom.comp_apply]
-    exact ((X.homOfLE hWU).base v).2
+    exact ((X.homOfLE hWU).base v).property
   let w : (s ⁻¹ᵁ U).toScheme := ⟨t, ht'⟩
   have hu : (s.resLE U (s ⁻¹ᵁ U) le_rfl).base w = (X.homOfLE hWU).base v := by
     apply U.ι.isOpenEmbedding.injective
@@ -260,7 +260,7 @@ theorem exists_etale_affineSpace_centred_rationalPoint (s : Spec (.of k) ⟶ X)
   have hd : d = 0 + n :=
     eq_of_etale_affineSpace_of_fieldBaseChange f K d (show s.base pt ∈ U from hxU) π hover
   obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU₀⟩ :=
-    X.isBasis_affineOpens.exists_subset_of_mem_open (show s.base pt ∈ U from hxU) U.2
+    X.isBasis_affineOpens.exists_subset_of_mem_open (show s.base pt ∈ U from hxU) U.is_open'
   have hWU : W ≤ U := hWU₀
   let pt0 : 𝔸(ULift.{u} (Fin 0); Spec (.of k)) := q.base ⟨pt, hxU⟩
   let i : ULift.{u} (Fin d) → ULift.{u} (Fin (0 + n)) := fun j => ULift.up (Fin.cast hd j.down)

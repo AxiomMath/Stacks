@@ -170,8 +170,8 @@ theorem isReduced_tensorProduct_self [CharZero k] (A : Type*) [CommRing A] [Alge
     [IsReduced A] : IsReduced (A ⊗[k] A) := by
   have : Algebra.IsGeometricallyReduced k A :=
     (Algebra.isGeometricallyReduced_field_iff k A).mpr
-      (Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated
-        (Or.inl (Algebra.isSeparableExtension_of_perfectField k _)))
+      (Algebra.isReduced_tensorProduct_of_isTranscendentalSeparable_or_isSeparablyGenerated
+        (Or.inl (Algebra.isTranscendentalSeparable_of_perfectField k _)))
   infer_instance
 
 /-- The kernel of the tensor product of two quotient maps. -/
@@ -524,8 +524,8 @@ theorem nilradical_eq_bot_of_counital_of_fg [CharZero k] [IsLocalRing R] (ε : R
   -- Nakayama: some `x ∈ N` is not in `m * N`
   by_contra hne
   have hNmN : ¬ N ≤ m * N := fun hle => hne <|
-    Submodule.eq_bot_of_le_smul_of_le_jacobson_bot m N hN
-      (by simpa only [smul_eq_mul] using hle) (IsLocalRing.maximalIdeal_le_jacobson ⊥)
+    Submodule.eq_bot_of_le_smul_of_le_jacobson m N hN
+      (by simpa only [smul_eq_mul] using hle) (IsLocalRing.ringJacobson_eq_maximalIdeal R).ge
   obtain ⟨x, hxN, hxmN⟩ := Set.not_subset.mp hNmN
   -- the least `q` with `x ^ q ∈ m * N ^ q` is at least `2`
   have hex : ∃ n, x ^ n ∈ m * N ^ n := by

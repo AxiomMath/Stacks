@@ -74,7 +74,7 @@ theorem nonempty_proj (R : Type u) [CommRing R] [Nontrivial R] (n : ℕ) :
   obtain ⟨x⟩ : Nonempty
       (PrimeSpectrum (Stacks.ProjectiveChart.ChartRing R n (0 : Fin (n + 1)))) := inferInstance
   exact ⟨((Proj.basicOpenIsoSpec (polyGrading R n) (MvPolynomial.X (0 : Fin (n + 1)))
-    (Stacks.ProjectiveChart.X_mem_degree_one R 0) one_pos).inv.base x).1⟩
+    (Stacks.ProjectiveChart.X_mem_degree_one R 0) one_pos).inv.base x).val⟩
 
 /-! ### The upper bound -/
 

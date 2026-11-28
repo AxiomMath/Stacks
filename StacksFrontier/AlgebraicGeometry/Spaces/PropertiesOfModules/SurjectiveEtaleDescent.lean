@@ -53,6 +53,11 @@ of that shape; it is read on the slice at the surjective composite chart directl
 * [Stacks Project, Tag 04M0](https://stacks.math.columbia.edu/tag/04M0)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_isDenseSubsite_postcompOverEquivalence_inverse
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -72,20 +77,20 @@ arrow, which covers the final object, gives every object a covering family of ar
 sources satisfy the property. -/
 private theorem exists_cover_of_coversTop_subtype (Q : C → Prop)
     (hQ : ∀ {Z W : C} (_ : Z ⟶ W), Q W → Q Z)
-    (hcov : J.CoversTop (fun z : {Z : C // Q Z} => z.1)) (W : C) :
+    (hcov : J.CoversTop (fun z : {Z : C // Q Z} => z.val)) (W : C) :
     ∃ (I : Type (max u₁ v₁)) (V : I → C) (g : ∀ i, V i ⟶ W),
       Sieve.ofArrows V g ∈ J W ∧ ∀ i, Q (V i) := by
-  refine ⟨{q : (Σ Z : C, Z ⟶ W) // Q q.1}, fun q => q.1.1, fun q => q.1.2,
-    J.superset_covering ?_ (hcov W), fun q => q.2⟩
+  refine ⟨{q : (Σ Z : C, Z ⟶ W) // Q q.1}, fun q => q.val.1, fun q => q.val.2,
+    J.superset_covering ?_ (hcov W), fun q => q.property⟩
   intro Z g hg
   obtain ⟨z, ⟨a⟩⟩ := (Sieve.mem_ofObjects_iff _ g).mp hg
-  exact (Sieve.mem_ofArrows_iff _ _ _).2 ⟨⟨⟨Z, g⟩, hQ a z.2⟩, 𝟙 Z, (Category.id_comp _).symm⟩
+  exact (Sieve.mem_ofArrows_iff _ _ _).2 ⟨⟨⟨Z, g⟩, hQ a z.property⟩, 𝟙 Z, (Category.id_comp _).symm⟩
 
 /-- A covering family of arrows whose sources satisfy a property generates a sieve contained in
 the sieve of arrows factoring through an object satisfying it, which is therefore covering. -/
 private theorem ofObjects_subtype_mem_of_ofArrows_mem (Q : C → Prop) {W : C} {I : Type*}
     {V : I → C} {g : ∀ i, V i ⟶ W} (hcov : Sieve.ofArrows V g ∈ J W) (hV : ∀ i, Q (V i)) :
-    Sieve.ofObjects (fun z : {Z : C // Q Z} => z.1) W ∈ J W := by
+    Sieve.ofObjects (fun z : {Z : C // Q Z} => z.val) W ∈ J W := by
   refine J.superset_covering ?_ hcov
   intro T p hp
   obtain ⟨i, b, -⟩ := (Sieve.mem_ofArrows_iff _ _ _).mp hp
@@ -113,40 +118,41 @@ charts of `X`.  If every chart of `Y` is covered by charts whose composites with
 `X`. -/
 theorem coversTop_subtype_of_forall_ofObjects_postcomp_mem (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
-    (Q : (smallEtaleRingedSite B S hS X.1 X.2).C → Prop)
-    (hQ : ∀ V : (smallEtaleRingedSite B S hS Y.1 Y.2).C,
-      Sieve.ofObjects (fun z : {V' : (smallEtaleRingedSite B S hS Y.1 Y.2).C //
-        Q ((ringedSitePostcomp B S hS f hf).obj V')} => z.1) V ∈
-        (smallEtaleRingedSite B S hS Y.1 Y.2).J V) :
-    (smallEtaleRingedSite B S hS X.1 X.2).J.CoversTop
-      (fun z : {Z : (smallEtaleRingedSite B S hS X.1 X.2).C // Q Z} => z.1) := by
-  obtain ⟨V₀, hV₀⟩ := exists_surjective_smallEtale_chart B S hS Y.1 Y.2
-  have hcovU₀ : (smallEtaleRingedSite B S hS X.1 X.2).J.CoversTop
+    (Q : (smallEtaleRingedSite B S hS X.obj X.property).C → Prop)
+    (hQ : ∀ V : (smallEtaleRingedSite B S hS Y.obj Y.property).C,
+      Sieve.ofObjects (fun z : {V' : (smallEtaleRingedSite B S hS Y.obj Y.property).C //
+        Q ((ringedSitePostcomp B S hS f hf).obj V')} => z.val) V ∈
+        (smallEtaleRingedSite B S hS Y.obj Y.property).J V) :
+    (smallEtaleRingedSite B S hS X.obj X.property).J.CoversTop
+      (fun z : {Z : (smallEtaleRingedSite B S hS X.obj X.property).C // Q Z} => z.val) := by
+  obtain ⟨V₀, hV₀⟩ := exists_surjective_smallEtale_chart B S hS Y.obj Y.property
+  have hcovU₀ : (smallEtaleRingedSite B S hS X.obj X.property).J.CoversTop
       (fun _ : PUnit.{u + 2} => (ringedSitePostcomp B S hS f hf).obj V₀) :=
-    SmallEtale.coversTop_of_isSurjective B S hS X.1 X.2
+    SmallEtale.coversTop_of_isSurjective B S hS X.obj X.property
       ((smallEtalePostcomp B S hS f hf).obj V₀)
       (isSurjective_smallEtalePostcomp_obj_hom B S hS f hf hsurj V₀ hV₀)
   intro W
-  refine (smallEtaleRingedSite B S hS X.1 X.2).J.transitive (hcovU₀ W) _
+  refine (smallEtaleRingedSite B S hS X.obj X.property).J.transitive (hcovU₀ W) _
     fun W' g hg => ?_
   obtain ⟨-, ⟨a⟩⟩ := (Sieve.mem_ofObjects_iff _ g).mp hg
   have hpush := (SmallEtale.coverPreserving_smallEtalePostcomp B S hS f hf).cover_preserve
     (hQ ((SmallEtale.postcompOverInverse B S hS f hf V₀).obj (Over.mk a)).left)
   have hle : Sieve.functorPushforward (ringedSitePostcomp B S hS f hf)
-      (Sieve.ofObjects (fun z : {V' : (smallEtaleRingedSite B S hS Y.1 Y.2).C //
-        Q ((ringedSitePostcomp B S hS f hf).obj V')} => z.1)
+      (Sieve.ofObjects (fun z : {V' : (smallEtaleRingedSite B S hS Y.obj Y.property).C //
+        Q ((ringedSitePostcomp B S hS f hf).obj V')} => z.val)
         ((SmallEtale.postcompOverInverse B S hS f hf V₀).obj (Over.mk a)).left) ≤
-      Sieve.ofObjects (fun z : {Z : (smallEtaleRingedSite B S hS X.1 X.2).C // Q Z} => z.1)
+      Sieve.ofObjects (fun
+          z : {Z : (smallEtaleRingedSite B S hS X.obj X.property).C // Q Z} => z.val)
         ((ringedSitePostcomp B S hS f hf).obj
           ((SmallEtale.postcompOverInverse B S hS f hf V₀).obj (Over.mk a)).left) := by
     rintro T p ⟨Z₀, p₀, q, hp₀, rfl⟩
     obtain ⟨z, ⟨b⟩⟩ := (Sieve.mem_ofObjects_iff _ p₀).mp hp₀
-    exact ⟨⟨_, z.2⟩, ⟨q ≫ (ringedSitePostcomp B S hS f hf).map b⟩⟩
-  have hα := (smallEtaleRingedSite B S hS X.1 X.2).J.pullback_stable
+    exact ⟨⟨_, z.property⟩, ⟨q ≫ (ringedSitePostcomp B S hS f hf).map b⟩⟩
+  have hα := (smallEtaleRingedSite B S hS X.obj X.property).J.pullback_stable
     ((Over.forget ((smallEtalePostcomp B S hS f hf).obj V₀)).mapIso
       ((SmallEtale.postcompOverCounitIso B S hS f hf V₀).app (Over.mk a))).inv
-    ((smallEtaleRingedSite B S hS X.1 X.2).J.superset_covering hle hpush)
-  exact (smallEtaleRingedSite B S hS X.1 X.2).J.superset_covering (fun _ _ hb => hb) hα
+    ((smallEtaleRingedSite B S hS X.obj X.property).J.superset_covering hle hpush)
+  exact (smallEtaleRingedSite B S hS X.obj X.property).J.superset_covering (fun _ _ hb => hb) hα
 
 /-! ### Transport of the global conditions to the composite chart -/
 
@@ -154,13 +160,14 @@ theorem coversTop_subtype_of_forall_ofObjects_postcomp_mem (f : Y ⟶ X)
 étale pullback of `M` along an étale `f : Y ⟶ X` to a chart `V` of `Y` is free, so is the
 restriction of `M` to the composite chart of `X`. -/
 theorem isFree_over_postcomp_of (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.1 X.2) (V : (smallEtaleRingedSite B S hS Y.1 Y.2).C)
+    (M : Modules.{u, u} B S hS X.obj
+        X.property) (V : (smallEtaleRingedSite B S hS Y.obj Y.property).C)
     (h : (((etaleModulePullback B S hS f hf).obj M).over V).IsFree) :
     (M.over ((ringedSitePostcomp B S hS f hf).obj V)).IsFree :=
   (Stacks.SheafOfModules.isFree_reindex_iff
-    (J' := (smallEtaleRingedSite B S hS Y.1 Y.2).J.over V)
+    (J' := (smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)
     (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V)
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O).over
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).over
       ((ringedSitePostcomp B S hS f hf).obj V))
     (M.over ((ringedSitePostcomp B S hS f hf).obj V))).1 h
 
@@ -168,18 +175,21 @@ theorem isFree_over_postcomp_of (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
 of the étale pullback of `M` along an étale `f : Y ⟶ X` to a chart `V` of `Y` is finite free, so
 is the restriction of `M` to the composite chart of `X`. -/
 theorem isFiniteFree_over_postcomp_of (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.1 X.2) (V : (smallEtaleRingedSite B S hS Y.1 Y.2).C)
+    (M : Modules.{u, u} B S hS X.obj
+        X.property) (V : (smallEtaleRingedSite B S hS Y.obj Y.property).C)
     (h : SheafOfModules.IsFiniteFree
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS Y.1 Y.2).O).over V)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf
+          (smallEtaleRingedSite B S hS Y.obj Y.property).O).over V)
       (((etaleModulePullback B S hS f hf).obj M).over V)) :
     SheafOfModules.IsFiniteFree
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O).over
+      ((Stacks.SheafOfModules.Tensor.ringSheaf
+          (smallEtaleRingedSite B S hS X.obj X.property).O).over
         ((ringedSitePostcomp B S hS f hf).obj V))
       (M.over ((ringedSitePostcomp B S hS f hf).obj V)) :=
   (Stacks.SheafOfModules.isFiniteFree_reindex_iff
-    (J' := (smallEtaleRingedSite B S hS Y.1 Y.2).J.over V)
+    (J' := (smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)
     (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V)
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O).over
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).over
       ((ringedSitePostcomp B S hS f hf).obj V))
     (M.over ((ringedSitePostcomp B S hS f hf).obj V))).1 h
 
@@ -188,14 +198,15 @@ global sections generating the restriction of the étale pullback of `M` along a
 `f : Y ⟶ X` to a chart `V` of `Y` gives one, with the same index type, generating the restriction
 of `M` to the composite chart of `X`. -/
 theorem exists_generatingSections_over_postcomp_of (f : Y ⟶ X) (hf : IsEtale B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.1 X.2) (V : (smallEtaleRingedSite B S hS Y.1 Y.2).C)
+    (M : Modules.{u, u} B S hS X.obj
+        X.property) (V : (smallEtaleRingedSite B S hS Y.obj Y.property).C)
     (σ : (((etaleModulePullback B S hS f hf).obj M).over V).GeneratingSections) :
     ∃ τ : (M.over ((ringedSitePostcomp B S hS f hf).obj V)).GeneratingSections,
       Nonempty (τ.I ≃ σ.I) :=
   ⟨Stacks.SheafOfModules.generatingSectionsOfReindex
-    (J' := (smallEtaleRingedSite B S hS Y.1 Y.2).J.over V)
+    (J' := (smallEtaleRingedSite B S hS Y.obj Y.property).J.over V)
     (smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V)
-    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O).over
+    ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O).over
       ((ringedSitePostcomp B S hS f hf).obj V)) σ, ⟨Equiv.refl _⟩⟩
 
 /-! ### Descent of the local properties -/
@@ -207,7 +218,7 @@ free, so is `M`. -/
 of algebraic spaces and a module 𝓕 on X, if f^*𝓕 is locally free then 𝓕 is locally free"]
 theorem isLocallyFreeOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.1 X.2)
+    (M : Modules.{u, u} B S hS X.obj X.property)
     (h : SheafOfModules.IsLocallyFreeOnSite ((modulePullback B S hS f).obj M)) :
     SheafOfModules.IsLocallyFreeOnSite M := by
   have hcov := coversTop_subtype_of_forall_ofObjects_postcomp_mem B S hS f hf hsurj
@@ -219,7 +230,7 @@ theorem isLocallyFreeOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
         ((SheafOfModules.overFunctor _ (W i)).mapIso
           ((modulePullbackIsoEtaleModulePullback B S hS f hf).app M)) hBi⟩
   exact (SheafOfModules.isLocallyFreeOnSite_iff_isFree M).2 fun W =>
-    Stacks.SheafOfModules.exists_cover_isFree_of_coversTop _ hcov M (fun z => z.2) W
+    Stacks.SheafOfModules.exists_cover_isFree_of_coversTop _ hcov M (fun z => z.property) W
 
 /-- **Finite local freeness descends along a surjective étale morphism** (Stacks 05VR, with
 Stacks 03DN): if the inverse image `f^*M` along an étale morphism `f : Y ⟶ X` surjective on
@@ -229,12 +240,13 @@ points is finite locally free, so is `M`. -/
 locally free"]
 theorem isFiniteLocallyFreeOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.1 X.2)
+    (M : Modules.{u, u} B S hS X.obj X.property)
     (h : SheafOfModules.IsFiniteLocallyFreeOnSite ((modulePullback B S hS f).obj M)) :
     SheafOfModules.IsFiniteLocallyFreeOnSite M := by
   have hcov := coversTop_subtype_of_forall_ofObjects_postcomp_mem B S hS f hf hsurj
     (fun Z => SheafOfModules.IsFiniteFree
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O).over Z)
+      ((Stacks.SheafOfModules.Tensor.ringSheaf
+          (smallEtaleRingedSite B S hS X.obj X.property).O).over Z)
       (M.over Z)) fun V => by
       obtain ⟨I, W, g, hg, hfree⟩ := h V
       refine ofObjects_subtype_mem_of_ofArrows_mem _ hg fun i => ?_
@@ -257,7 +269,7 @@ morphism f : Y → X of algebraic spaces and a module 𝓕 on X, if f^*𝓕 is l
 sections then 𝓕 is locally generated by sections"]
 theorem isLocallyGeneratedBySectionsOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.1 X.2)
+    (M : Modules.{u, u} B S hS X.obj X.property)
     (h : SheafOfModules.IsLocallyGeneratedBySectionsOnSite ((modulePullback B S hS f).obj M)) :
     SheafOfModules.IsLocallyGeneratedBySectionsOnSite M := by
   have hcov := coversTop_subtype_of_forall_ofObjects_postcomp_mem B S hS f hf hsurj
@@ -265,7 +277,7 @@ theorem isLocallyGeneratedBySectionsOnSite_of_modulePullback_of_isSurjective (f 
       obtain ⟨I, W, hW, hgen⟩ := h V
       have hV := hW (Over.mk (𝟙 V))
       rw [GrothendieckTopology.mem_over_iff] at hV
-      refine (smallEtaleRingedSite B S hS Y.1 Y.2).J.superset_covering ?_ hV
+      refine (smallEtaleRingedSite B S hS Y.obj Y.property).J.superset_covering ?_ hV
       intro T p hp
       rw [Sieve.overEquiv_iff] at hp
       obtain ⟨i, ⟨b⟩⟩ := (Sieve.mem_ofObjects_iff _ _).mp hp
@@ -276,7 +288,7 @@ theorem isLocallyGeneratedBySectionsOnSite_of_modulePullback_of_isSurjective (f 
             ((modulePullbackIsoEtaleModulePullback B S hS f hf).app M)) σ)
       exact ⟨⟨(W i).left, ⟨τ⟩⟩, ⟨b.left⟩⟩
   exact Stacks.SheafOfModules.isLocallyGeneratedBySectionsOnSite_of_coversTop M _ hcov
-    fun z => z.2
+    fun z => z.property
 
 /-- **Local generation by `r` sections descends along a surjective étale morphism** (Stacks 05VR,
 with Stacks 03DN): if the inverse image `f^*M` along an étale morphism `f : Y ⟶ X` surjective on
@@ -286,7 +298,7 @@ morphism f : Y → X of algebraic spaces and a module 𝓕 on X, if f^*𝓕 is l
 sections then 𝓕 is locally generated by r sections"]
 theorem isLocallyGeneratedByOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.1 X.2) (r : ℕ)
+    (M : Modules.{u, u} B S hS X.obj X.property) (r : ℕ)
     (h : SheafOfModules.IsLocallyGeneratedByOnSite ((modulePullback B S hS f).obj M) r) :
     SheafOfModules.IsLocallyGeneratedByOnSite M r := by
   have h' := Stacks.SheafOfModules.Intrinsic.isLocallyGeneratedByOnSite_of_iso
@@ -294,12 +306,12 @@ theorem isLocallyGeneratedByOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ 
   have hcov := coversTop_subtype_of_forall_ofObjects_postcomp_mem B S hS f hf hsurj
     (fun Z => ∃ σ : (M.over Z).GeneratingSections, Nonempty (σ.I ≃ Fin r)) fun V => by
       obtain ⟨T, hT⟩ := h' V
-      refine (smallEtaleRingedSite B S hS Y.1 Y.2).J.superset_covering ?_ T.2
+      refine (smallEtaleRingedSite B S hS Y.obj Y.property).J.superset_covering ?_ T.property
       intro Z p hp
       obtain ⟨σ, ⟨d⟩⟩ := hT Z p hp
       obtain ⟨τ, ⟨d'⟩⟩ := exists_generatingSections_over_postcomp_of B S hS f hf M Z σ
       exact ⟨⟨Z, τ, ⟨d'.trans d⟩⟩, ⟨𝟙 Z⟩⟩
-  exact Stacks.SheafOfModules.isLocallyGeneratedByOnSite_of_coversTop M r _ hcov fun z => z.2
+  exact Stacks.SheafOfModules.isLocallyGeneratedByOnSite_of_coversTop M r _ hcov fun z => z.property
 
 /-- **Finite type descends along a surjective étale morphism** (Stacks 05VR, with Stacks 03DN):
 if the inverse image `f^*M` along an étale morphism `f : Y ⟶ X` surjective on points is of
@@ -308,7 +320,7 @@ finite type, so is `M`. -/
 X of algebraic spaces and a module 𝓕 on X, if f^*𝓕 is of finite type then 𝓕 is of finite type"]
 theorem isFiniteTypeOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.1 X.2)
+    (M : Modules.{u, u} B S hS X.obj X.property)
     (h : ((modulePullback B S hS f).obj M).IsFiniteTypeOnSite) :
     M.IsFiniteTypeOnSite := by
   have hcov := coversTop_subtype_of_forall_ofObjects_postcomp_mem B S hS f hf hsurj
@@ -330,7 +342,7 @@ points is quasi-coherent, so is `M`. -/
 X of algebraic spaces and a module 𝓕 on X, if f^*𝓕 is quasi-coherent then 𝓕 is quasi-coherent"]
 theorem isQuasicoherentOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.1 X.2)
+    (M : Modules.{u, u} B S hS X.obj X.property)
     (h : ((modulePullback B S hS f).obj M).IsQuasicoherentOnSite) :
     M.IsQuasicoherentOnSite :=
   (isQuasicoherentOnSite_etaleModulePullback_iff B S hS f hf hsurj M).2
@@ -346,38 +358,40 @@ chart, and descends from that surjective chart to `X`. -/
 algebraic spaces and a module 𝓕 on X, if f^*𝓕 is coherent then 𝓕 is coherent"]
 theorem isCoherentOnSite_of_modulePullback_of_isSurjective (f : Y ⟶ X)
     (hf : IsEtale B S hS f.hom) (hsurj : IsSurjective B S hS f.hom)
-    (M : Modules.{u, u} B S hS X.1 X.2)
+    (M : Modules.{u, u} B S hS X.obj X.property)
     (h : SheafOfModules.IsCoherentOnSite ((modulePullback B S hS f).obj M)) :
     SheafOfModules.IsCoherentOnSite M := by
-  obtain ⟨V₀, hV₀⟩ : ∃ V₀ : (smallEtaleRingedSite B S hS Y.1 Y.2).C,
-      IsSurjective B S hS V₀.1.hom := exists_surjective_smallEtale_chart B S hS Y.1 Y.2
+  obtain ⟨V₀, hV₀⟩ : ∃ V₀ : (smallEtaleRingedSite B S hS Y.obj Y.property).C,
+      IsSurjective B S hS V₀.obj.hom := exists_surjective_smallEtale_chart B S hS Y.obj Y.property
   have h₁ : SheafOfModules.IsCoherentOnSite ((etaleModulePullback B S hS f hf).obj M) :=
     Stacks.SheafOfModules.isCoherentOnSite_of_iso
       ((modulePullbackIsoEtaleModulePullback B S hS f hf).app M) h
   have h₂ := Stacks.SheafOfModules.isCoherentOnSite_over _ h₁ V₀
   let E := smallEtaleRingedSitePostcompOverEquivalence B S hS f hf V₀
-  have _ : E.functor.IsCocontinuous ((smallEtaleRingedSite B S hS Y.1 Y.2).J.over V₀)
-      ((smallEtaleRingedSite B S hS X.1 X.2).J.over
+  have _ : E.functor.IsCocontinuous ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V₀)
+      ((smallEtaleRingedSite B S hS X.obj X.property).J.over
         ((ringedSitePostcomp B S hS f hf).obj V₀)) :=
     SmallEtale.isCocontinuous_overPostcomp B S hS f hf V₀
   have _ : E.inverse.IsCocontinuous
-      ((smallEtaleRingedSite B S hS X.1 X.2).J.over
+      ((smallEtaleRingedSite B S hS X.obj X.property).J.over
         ((ringedSitePostcomp B S hS f hf).obj V₀))
-      ((smallEtaleRingedSite B S hS Y.1 Y.2).J.over V₀) :=
+      ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V₀) :=
     SmallEtale.isCocontinuous_postcompOverInverse B S hS f hf V₀
-  have _ : E.functor.IsDenseSubsite ((smallEtaleRingedSite B S hS Y.1 Y.2).J.over V₀)
-      ((smallEtaleRingedSite B S hS X.1 X.2).J.over
+  have _ : E.functor.IsDenseSubsite ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V₀)
+      ((smallEtaleRingedSite B S hS X.obj X.property).J.over
         ((ringedSitePostcomp B S hS f hf).obj V₀)) :=
     Equivalence.isDenseSubsite_functor_of_isCocontinuous _ _ E
   have h₃ : SheafOfModules.IsCoherentOnSite (M.over ((ringedSitePostcomp B S hS f hf).obj V₀)) :=
     (Stacks.Sheaves.SpecialCocontinuous.isCoherentOnSite_iff
-      ((smallEtaleRingedSite B S hS Y.1 Y.2).J.over V₀)
-      ((smallEtaleRingedSite B S hS X.1 X.2).J.over ((ringedSitePostcomp B S hS f hf).obj V₀))
+      ((smallEtaleRingedSite B S hS Y.obj Y.property).J.over V₀)
+      ((smallEtaleRingedSite B S hS X.obj X.property).J.over
+          ((ringedSitePostcomp B S hS f hf).obj V₀))
       E.functor
-      ((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O).over
+      ((Stacks.SheafOfModules.Tensor.ringSheaf
+          (smallEtaleRingedSite B S hS X.obj X.property).O).over
         ((ringedSitePostcomp B S hS f hf).obj V₀))
       (M.over ((ringedSitePostcomp B S hS f hf).obj V₀))).2 h₂
-  exact isCoherentOnSite_of_over_of_isSurjective B S hS X.1 X.2 M
+  exact isCoherentOnSite_of_over_of_isSurjective B S hS X.obj X.property M
     ((ringedSitePostcomp B S hS f hf).obj V₀)
     (isSurjective_smallEtalePostcomp_obj_hom B S hS f hf hsurj V₀ hV₀) h₃
 

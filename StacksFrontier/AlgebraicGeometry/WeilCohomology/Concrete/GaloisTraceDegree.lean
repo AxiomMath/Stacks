@@ -100,11 +100,11 @@ theorem cycleGroupRestrict_cycleAssociatedToClosedSubscheme_of_isOpenImmersion_s
     g.hom.left (Over.w g.hom) n]
   refine Subtype.ext (Function.locallyFinsuppWithin.ext fun x ↦ ?_)
   rw [cycleGroupRestrict_apply, cycleGroupRestrict_apply]
-  change (cycleAssociatedToClosedSubscheme (fieldChowSituation k) Z.obj.hom g.hom.left n).1
+  change (cycleAssociatedToClosedSubscheme (fieldChowSituation k) Z.obj.hom g.hom.left n).val
       ((𝟙 Z.obj.left : Z.obj.left ⟶ Z.obj.left) (g.hom.left x)) =
-    (cycleAssociatedToClosedSubscheme (fieldChowSituation k) Z.obj.hom (𝟙 _) n).1
+    (cycleAssociatedToClosedSubscheme (fieldChowSituation k) Z.obj.hom (𝟙 _) n).val
       ((𝟙 Z.obj.left : Z.obj.left ⟶ Z.obj.left) (g.hom.left x))
-  by_cases hA : ∃ ξ : genericPoints Z.obj.left, (𝟙 Z.obj.left : Z.obj.left ⟶ Z.obj.left) ξ.1 =
+  by_cases hA : ∃ ξ : genericPoints Z.obj.left, (𝟙 Z.obj.left : Z.obj.left ⟶ Z.obj.left) ξ.val =
       (𝟙 Z.obj.left : Z.obj.left ⟶ Z.obj.left) (g.hom.left x) ∧
       relativeDimension (fieldChowSituation k).dimensionFunction Z.obj.hom
         ((𝟙 Z.obj.left : Z.obj.left ⟶ Z.obj.left) (g.hom.left x)) = n
@@ -146,7 +146,7 @@ theorem codimensionGysin_closedSubschemeClass_of_disjoint_range
     refine Subtype.ext (Function.locallyFinsuppWithin.ext fun y ↦ ?_)
     rw [cycleGroupRestrict_apply]
     exact cycleAssociatedToClosedSubscheme_apply_eq_zero (fieldChowSituation k) Z.obj.hom ι _ _
-      (fun ⟨ξ, hξ, _⟩ ↦ hdisj.le_bot ⟨⟨y, rfl⟩, ⟨ξ.1, hξ⟩⟩)
+      (fun ⟨ξ, hξ, _⟩ ↦ hdisj.le_bot ⟨⟨y, rfl⟩, ⟨ξ.val, hξ⟩⟩)
   rw [h0, map_zero, map_zero]
   rfl
 

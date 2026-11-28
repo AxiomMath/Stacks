@@ -372,7 +372,7 @@ def formsToPushforwardHull {W' W S₀ : Scheme.{u}} (b : W' ⟶ W) (q : W ⟶ S�
         (reflexiveHull (Scheme.Hom.relativeDifferentialForms q' n)) :=
   Scheme.Hom.formsDirectImageComparisonOver b q q' (𝟙 S₀) w n ≫
     (Scheme.Modules.pushforward b).map
-      (toReflexiveHull (Scheme.Hom.relativeDifferentialForms q' n)).1
+      (toReflexiveHull (Scheme.Hom.relativeDifferentialForms q' n)).val
 
 /-- The composition law for `formsToPushforwardHull`. -/
 theorem formsToPushforwardHull_comp {W'' W' W S₀ : Scheme.{u}} (b : W'' ⟶ W') (h : W' ⟶ W)
@@ -403,7 +403,7 @@ theorem formsToPushforwardHull_comp_singleToDerivedPushforward {S₀ S W W' : Sc
           (formsToPushforwardHull b (h ≫ p) ((b ≫ h) ≫ p) (by simp) r) ≫
         singleToDerivedPushforward b _ ≫ π =
       (DerivedCategory.singleFunctor W.Modules 0).map
-        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) r)).1 ≫ a)) :
+        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) r)).val ≫ a)) :
     (DerivedCategory.singleFunctor S.Modules 0).map
         (formsToPushforwardHull (b ≫ h) (𝟙 S ≫ p) ((b ≫ h) ≫ p) (by simp) r) ≫
       singleToDerivedPushforward (b ≫ h) _ ≫
@@ -417,7 +417,7 @@ theorem formsToPushforwardHull_comp_singleToDerivedPushforward {S₀ S W W' : Sc
   have hnat1 := singleToDerivedPushforward_naturality h
     (formsToPushforwardHull b (h ≫ p) ((b ≫ h) ≫ p) (by simp) r)
   have hnat2 := singleToDerivedPushforward_naturality h
-    ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) r)).1)
+    ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) r)).val)
   rw [singleToDerivedPushforward_comp]
   simp only [Category.assoc, Iso.hom_inv_id_app_assoc]
   rw [← Functor.map_comp_assoc, hforms, Functor.map_comp, Category.assoc, reassoc_of% hnat1,
@@ -538,7 +538,7 @@ theorem topFormsTraceAux_comp (p : S ⟶ S₀) (n : ℤ) (b : W' ⟶ W) (h : W �
           (formsToPushforwardHull b (h ≫ p) ((b ≫ h) ≫ p) (by simp) n) ≫
         singleToDerivedPushforward b _ ≫ π.hom =
       (DerivedCategory.singleFunctor W.Modules 0).map
-        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) n)).1 ≫ a))
+        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) n)).val ≫ a))
     (hψ : normalizedDualityHomEquiv b h (singleQuasiCoherent ωS hωS 0) ωW hωW ωW' hωW' nW nW'
       _ hL' ψ = π ≫ singleQcohHom hL hωW φ) :
     topFormsTraceAux p n (b ≫ h) ωS hωS hL' ωW' nW' ψ =
@@ -580,7 +580,7 @@ theorem exists_topFormsTraceAux_id_eq (p : S ⟶ S₀) (n : ℤ) (ωS : S.Module
     (nS : ((twistedInverseImage (𝟙 S)
       (isQuasicoherent_homology_derivedPushforward_of_qcqs (𝟙 S))).obj
         (singleQuasiCoherent ωS hωS 0)).obj ≅ (DerivedCategory.singleFunctor S.Modules 0).obj ωS)
-    [IsIso (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).1]
+    [IsIso (toReflexiveHull (Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n)).val]
     (β : Scheme.Hom.relativeDifferentialForms (𝟙 S ≫ p) n ⟶ ωS) :
     ∃ φ, topFormsTraceAux p n (𝟙 S) ωS hωS hL ωS nS φ = β := by
   have := hL
@@ -669,7 +669,7 @@ theorem ChainTopFormData.topFormsTrace_step (D : ChainTopFormData p r T ω) {W :
         singleToDerivedPushforward (AlgebraicGeometry.blowUpToBase (pointIdeal w hw)) _ ≫
           π.hom =
       (DerivedCategory.singleFunctor W.Modules 0).map
-        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).1 ≫ a)) :
+        ((toReflexiveHull (Scheme.Hom.relativeDifferentialForms (h ≫ p) (r : ℤ))).val ≫ a)) :
     D.topFormsTrace (hc.step w hw hwT) ((D.stepDualityEquiv hc w hw hwT).symm
         (π ≫ singleQcohHom (D.isQuasicoherent_hull hc) (D.isQuasicoherent_dualizing hc) φ)) =
       D.topFormsTrace hc (a ≫ φ) := by

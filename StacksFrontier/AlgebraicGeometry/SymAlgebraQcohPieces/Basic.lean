@@ -407,8 +407,8 @@ Stacks.SymGraded.schemeSymAlgebra"]
 theorem isQuasicoherentPieces_of_isQuasicoherent {X : Scheme.{u}} (E : X.Modules)
     [E.IsQuasicoherent] : IsQuasicoherentPieces E :=
   isQuasicoherentPieces_of_restrict_affineOpens E fun n U =>
-    Stacks.AlgebraicGeometry.ImmersionRestrict.isQuasicoherent_restrict_ι_of_fromSpec U.2 _
-      (AffinePieces.isQuasicoherent_restrict_fromSpec_piece E U.2 n)
+    Stacks.AlgebraicGeometry.ImmersionRestrict.isQuasicoherent_restrict_ι_of_fromSpec U.property _
+      (AffinePieces.isQuasicoherent_restrict_fromSpec_piece E U.property n)
 
 end Stacks.SymGraded
 

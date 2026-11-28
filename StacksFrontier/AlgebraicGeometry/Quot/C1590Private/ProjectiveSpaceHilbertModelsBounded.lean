@@ -30,8 +30,6 @@ uncountable cofinality, so `κ` is below the cutoff.
 
 open CategoryTheory CategoryTheory.Limits Opposite Cardinal
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 namespace AlgebraicGeometry.C1590Private
 
 open ProjectiveQuot ProjectiveQuotOverSpace

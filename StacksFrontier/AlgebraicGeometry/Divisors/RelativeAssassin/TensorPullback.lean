@@ -284,7 +284,7 @@ private lemma maximalIdeal_mem_exactAssPrimes_tensor_iff
     obtain ⟨p, hp, hq⟩ := h
     have hprime : p.IsPrime := by
       rw [AssociatedPrimes.mem_iff] at hp
-      exact hp.1
+      exact hp.toIsPrime
     have hpmax : p ≤ IsLocalRing.maximalIdeal R :=
       IsLocalRing.le_maximalIdeal hprime.ne_top
     have hp_eq : p = IsLocalRing.maximalIdeal R :=

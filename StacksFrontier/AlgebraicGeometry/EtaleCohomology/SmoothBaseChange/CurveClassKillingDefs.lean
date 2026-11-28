@@ -32,6 +32,10 @@ It also treats the case `q > 1` of the lemma, where the trivial cover `Z = X_k` 
 * [Stacks Project, Tag 0EYT](https://stacks.math.columbia.edu/tag/0EYT)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -114,10 +118,10 @@ section Trivial
 /-- The identity of a connected scheme is a Galois cover, with trivial group. -/
 theorem isGaloisCover_id {Z : Scheme.{u}} [ConnectedSpace Z] : IsGaloisCover (𝟙 Z) :=
   ⟨inferInstance, inferInstance, ‹_›, fun y a b => ⟨1, by
-    have ha := a.2
-    have hb := b.2
+    have ha := a.property
+    have hb := b.property
     rw [Category.comp_id] at ha hb
-    change a.1 ≫ 𝟙 Z = b.1
+    change a.val ≫ 𝟙 Z = b.val
     rw [Category.comp_id, ha, hb]⟩⟩
 
 /-- The identity of a scheme, as an object over that scheme, has exactly one automorphism. -/

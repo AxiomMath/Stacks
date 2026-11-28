@@ -107,7 +107,7 @@ theorem exists_invariant_lift_of_isZero_continuousGroupCohomology_one
     ∃ x : S.X₂.obj.obj.V, (∀ g : G, (S.X₂.obj.obj.ρ g).asHom.hom x = x) ∧ homAdd S.g x = y := by
   have := epi_map_g_of_isZero_continuousGroupCohomology_one hS h
   obtain ⟨x, hx⟩ := (AddCommGrpCat.epi_iff_surjective _).1 this ⟨y, fun g ↦ hy g⟩
-  exact ⟨x.1, fun g ↦ x.2 g, congrArg Subtype.val hx⟩
+  exact ⟨x.val, fun g ↦ x.property g, congrArg Subtype.val hx⟩
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 

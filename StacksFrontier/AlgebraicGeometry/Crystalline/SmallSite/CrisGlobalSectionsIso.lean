@@ -123,6 +123,15 @@ preservation of injectives proved there.
 * [Stacks Project, Tag 015M](https://stacks.math.columbia.edu/tag/015M)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
@@ -225,14 +234,14 @@ limit over `Cris(X/S)` to the sections of the sheaf over `B`. -/
 def restrictionConeπ (G : Sheaf (topology S) AddCommGrpCat.{u + 1})
     (B : (Thickening S)ᵒᵖ) :
     limit ((CrystallineThickening.ι S).op ⋙ G.obj) ⟶ G.obj.obj B :=
-  (restrictionSection G).1 B
+  (restrictionSection G).val B
 
 /-- The values of `restrictionSection` are compatible with restriction in `CRIS(X/S)`, being the
 components of a section of a presheaf. -/
 theorem restrictionConeπ_naturality (G : Sheaf (topology S) AddCommGrpCat.{u + 1})
     {B B' : (Thickening S)ᵒᵖ} (h : B ⟶ B') :
     restrictionConeπ G B ≫ G.obj.map h = restrictionConeπ G B' :=
-  (restrictionSection G).2 h
+  (restrictionSection G).property h
 
 /-- At an object of `Cris(X/S)` the glued section is the projection it was glued from. -/
 theorem restrictionConeπ_ι (G : Sheaf (topology S) AddCommGrpCat.{u + 1})

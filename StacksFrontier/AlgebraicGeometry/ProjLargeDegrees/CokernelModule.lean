@@ -51,8 +51,6 @@ namespace Stacks.AlgebraicGeometry.ProjLargeDegrees
 universe u
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable {A : Type u} {M : Type u} {σ : Type u} {τ : Type u}
   [CommRing A] [AddCommGroup M] [Module A M]
@@ -226,8 +224,8 @@ theorem exists_homogeneous_section_span [Module.Finite A M] :
     (fun j => gradedProj (shiftedModuleGlobalSectionsGrading 𝒜 𝒨) (j.2 : ℤ)
       (j.1 : shiftedModuleGlobalSections 𝒜 𝒨))
     (fun j => (DirectSum.decompose (shiftedModuleGlobalSectionsGrading 𝒜 𝒨)
-      (j.1 : shiftedModuleGlobalSections 𝒜 𝒨) (j.2 : ℤ)).2)
-    (fun j => hsupp _ j.1.2 _ j.2.2)
+      (j.1 : shiftedModuleGlobalSections 𝒜 𝒨) (j.2 : ℤ)).property)
+    (fun j => hsupp _ j.1.property _ j.2.property)
   have hbase : (globalSectionsModuleMap 𝒜 𝒨).truncation 𝒜 𝒨 0 ≤
       Submodule.span A (Set.range fun j : Σ v : {z // z ∈ T},
         {q : ℤ // q ∈ (DirectSum.decompose (shiftedModuleGlobalSectionsGrading 𝒜 𝒨)
@@ -271,7 +269,7 @@ theorem exists_cokernel_data [Module.Finite A M] :
     have hzero : (globalSectionsModuleMap 𝒜 𝒨).truncation 𝒜 𝒨 0 ≤ ⊥ := by
       refine hspan.trans (Submodule.span_le.mpr ?_)
       rintro - ⟨k, rfl⟩
-      exact absurd k.2 (by omega)
+      exact absurd k.isLt (by omega)
     refine ⟨1, fun _ => 0, fun _ => 0, fun _ => 0, fun k i a _ => ⟨0, ?_⟩, fun n hn s => ?_⟩
     · rw [homogeneousScalarGlobalSections_zero_right, map_zero]
     · refine ⟨0, fun _ => 0, ?_⟩

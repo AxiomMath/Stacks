@@ -14,7 +14,7 @@ the stalk `F_{p_i}`.
 
 ## Main results
 
-* `CategoryTheory.GrothendieckTopology.isConservativeFamily_iff_exists_toPresheafFiber_ne`:
+* `GrothendieckTopology.isConservativeFamilyOfPoints_ofObj_iff_exists_toPresheafFiber_ne`:
   Stacks 00YM, for a family of points `p : ι → J.Point` indexed by an arbitrary type.
 * `CategoryTheory.ObjectProperty.isConservativeFamilyOfPoints_iff_exists_toPresheafFiber_ne`:
   the same equivalence for a family given as a predicate `P : ObjectProperty J.Point`, in terms of
@@ -26,10 +26,10 @@ the stalk `F_{p_i}`.
 ## Implementation notes
 
 * A point of the site is Mathlib's `GrothendieckTopology.Point`, the notion this library uses for
-  Stacks 00Y5 (see `StacksFrontier/CategoryTheory/Sites/Point/Basic.lean`); conservativity is the
-  library's `IsConservativeFamily` of Stacks 00YK (1). The element of `F_{p}` defined by the triple
-  `(U, x, s)` is the germ `Φ.toPresheafFiber U x F.obj s`, the coprojection of `s` into the
-  colimit over the neighbourhoods of the point.
+  Stacks 00Y5 (see `StacksFrontier/CategoryTheory/Sites/Point/Basic.lean`); conservativity is
+  Mathlib's `IsConservativeFamilyOfPoints` of Stacks 00YK (1). The element of `F_{p}` defined by
+  the triple `(U, x, s)` is the germ `Φ.toPresheafFiber U x F.obj s`, the coprojection of `s`
+  into the colimit over the neighbourhoods of the point.
 * The site is small, `C : Type w` with morphisms in `Type w`, and points and sheaves take values in
   `Type w`: this is the source's setting, where a site has a set of objects and sheaves are
   sheaves of sets.
@@ -122,10 +122,10 @@ theorem IsConservativeFamilyOfPoints.exists_toPresheafFiber_ne
   let ι : Type w := Σ (Y : C), {f : Y ⟶ U // E f}
   have hE : E ∈ J U := by
     refine J.superset_covering ?_
-      ((hP.jointly_reflect_ofArrows_mem (fun a : ι ↦ a.2.1)).2 ?_)
+      ((hP.jointly_reflect_ofArrows_mem (fun a : ι ↦ a.2.val)).2 ?_)
     · rw [Sieve.ofArrows, Sieve.generate_le_iff]
       rintro _ _ ⟨a⟩
-      exact a.2.2
+      exact a.2.property
     · intro Φ x
       obtain ⟨Y, f, y, hy, hf⟩ :=
         (Φ.obj.toPresheafFiber_eq_iff' (A := Type w) (P := F.obj) U x s s').1 (H Φ x)
@@ -155,14 +155,13 @@ distinct sections `s ≠ s'` of `F` over `U`, there are an index `i` and `x ∈ 
 triples `(U, x, s)` and `(U, x, s')` define distinct elements of the stalk `F_{p_i}`; that element
 is the germ `(p i).toPresheafFiber U x F.obj s`. -/
 @[stacks 00YM]
-theorem isConservativeFamily_iff_exists_toPresheafFiber_ne {ι : Type t}
+theorem isConservativeFamilyOfPoints_ofObj_iff_exists_toPresheafFiber_ne {ι : Type t}
     (p : ι → Point.{w} J) :
-    IsConservativeFamily p ↔
+    (ObjectProperty.ofObj p).IsConservativeFamilyOfPoints ↔
       ∀ (F : Sheaf J (Type w)) (U : C) (s s' : F.obj.obj (op U)), s ≠ s' →
         ∃ (i : ι) (x : (p i).fiber.obj U),
           (p i).toPresheafFiber U x F.obj s ≠ (p i).toPresheafFiber U x F.obj s' := by
-  rw [isConservativeFamily_iff_ofObj,
-    ObjectProperty.isConservativeFamilyOfPoints_iff_exists_toPresheafFiber_ne]
+  rw [ObjectProperty.isConservativeFamilyOfPoints_iff_exists_toPresheafFiber_ne]
   refine forall₄_congr fun F U s s' ↦ imp_congr_right fun _ ↦ ⟨?_, ?_⟩
   · rintro ⟨⟨Φ, hΦ⟩, x, hx⟩
     obtain ⟨i, rfl⟩ := (ObjectProperty.ofObj_iff p Φ).1 hΦ

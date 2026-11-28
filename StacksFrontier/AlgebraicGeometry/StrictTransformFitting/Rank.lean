@@ -118,7 +118,7 @@ private lemma restrict_supportedSectionsι_eq_zero {X : Scheme.{u}}
     (F : X.Modules) (Z : Set X) (U : X.Opens) (hU : Disjoint (U : Set X) Z) :
     (Scheme.Modules.restrictFunctor U.ι).map (supportedSectionsι Z F) = 0 := by
   ext V s
-  change (s.1 : Γ(F, U.ι ''ᵁ V)) = 0
+  change (s.val : Γ(F, U.ι ''ᵁ V)) = 0
   apply TopCat.Presheaf.section_ext ⟨F.val.presheaf, F.isSheaf⟩
   intro x hx
   have hxZ : x ∉ Z := by

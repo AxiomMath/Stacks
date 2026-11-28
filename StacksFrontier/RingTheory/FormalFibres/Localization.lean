@@ -68,7 +68,7 @@ public lemma adicCompletionMap_isLocalHom {A : Type u} {B : Type v}
     [IsNoetherianRing A] [IsNoetherianRing B] (f : A →+* B) [IsLocalHom f] :
     IsLocalHom (adicCompletionMap f (maximalIdeal A) (maximalIdeal B)
       (map_maximalIdeal_le f)) := by
-  apply ((IsLocalRing.local_hom_TFAE _).out 3 1).mp
+  apply ((IsLocalRing.local_hom_tfae _).out 3 1).mp
   rw [AdicCompletion.maximalIdeal_eq_map, Ideal.map_map,
     adicCompletionMap_comp_algebraMap, ← Ideal.map_map]
   exact (Ideal.map_mono (map_maximalIdeal_le f)).trans
@@ -439,8 +439,7 @@ public theorem completion_maximal_bridge
   let p := q.under A
   have hcomplete := AdicCompletion.isAdicComplete_self I I.fg_of_isNoetherianRing
   have hIq : I.map (algebraMap A (AdicCompletion I A)) ≤ q :=
-    (IsAdicComplete.le_jacobson_bot _).trans (by
-      simpa [Ideal.jacobson_bot] using Ring.jacobson_le_of_isMaximal q)
+    (IsAdicComplete.le_jacobson _).trans (Ring.jacobson_le_of_isMaximal q)
   have hIp : I ≤ p := Ideal.map_le_iff_le_comap.mp hIq
   let ev := (AdicCompletion.evalOneₐ I).toRingHom
   let qbar := q.map ev

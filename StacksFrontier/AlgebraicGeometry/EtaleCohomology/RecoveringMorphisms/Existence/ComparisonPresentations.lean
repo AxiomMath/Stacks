@@ -49,16 +49,16 @@ def overOpenEquiv {S U V' : Scheme.{u}} {V : S.Opens} (pV : V' ⟶ V.toScheme) (
 instance isAffine_openObj {B : BigEtaleSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
     (V : S.affineOpens) :
     IsAffine ((SmallEtale.toScheme B S hS).obj (openObj B S hS (V : S.Opens))) :=
-  V.2
+  V.property
 
 /-- The solution of `P` read off a morphism over `Y'` depends only on the underlying
 morphism. -/
 theorem homOverEquivSolutions_congr {Y' U V : Scheme.{u}} [IsAffine Y'] [IsAffine V] {pV : V ⟶ Y'}
     {pU : U ⟶ Y'} {n : ℕ} {P : Fin n → MvPolynomial (Fin n) Γ(Y', ⊤)}
     (pres : Stacks.EtaleCohomology.StandardPresentationOver V pV P)
-    {m m' : {m : U ⟶ V // m ≫ pV = pU}} (h : m.1 = m'.1) (i : Fin n) :
-    (Stacks.EtaleCohomology.homOverEquivSolutions U V pV pU P pres m).1 i =
-      (Stacks.EtaleCohomology.homOverEquivSolutions U V pV pU P pres m').1 i := by
+    {m m' : {m : U ⟶ V // m ≫ pV = pU}} (h : m.val = m'.val) (i : Fin n) :
+    (Stacks.EtaleCohomology.homOverEquivSolutions U V pV pU P pres m).val i =
+      (Stacks.EtaleCohomology.homOverEquivSolutions U V pV pU P pres m').val i := by
   rw [Subtype.ext h]
 
 section Target

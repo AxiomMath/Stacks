@@ -4,8 +4,6 @@ public import StacksFrontier.NumberTheory.Cyclotomic.OneAddPow.QuotientPolynomia
 
 @[expose] public section
 
-set_option backward.isDefEq.respectTransparency false
-
 open Polynomial
 
 /-! ### Ramification of a mixed-characteristic cyclotomic extension

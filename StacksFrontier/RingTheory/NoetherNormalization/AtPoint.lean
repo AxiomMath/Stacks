@@ -58,11 +58,12 @@ theorem topologicalKrullDimAt_eq_localDimAtPrime (k : Type*) {S : Type*} [Field 
     exact (topologicalKrullDimAt_isLeast (PrimeSpectrum S) x).2
       ⟨_, hg, (PrimeSpectrum.basicOpen g).isOpen, rfl⟩
   · obtain ⟨_, ⟨g, rfl⟩, hxg, hgU⟩ :=
-      PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open U.2.1 U.2.2
+      PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open U.property.1
+        U.property.2
     calc localDimAtPrime k x.asIdeal ≤ ringKrullDim (Localization.Away g) := iInf₂_le g hxg
       _ = topologicalKrullDim (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum S)) :=
         (PrimeSpectrum.topologicalKrullDim_basicOpen_eq_ringKrullDim g).symm
-      _ ≤ topologicalKrullDim U.1 := topologicalKrullDim_le_of_subset hgU
+      _ ≤ topologicalKrullDim U.val := topologicalKrullDim_le_of_subset hgU
 
 /-- **Noether normalization at a point.** Let `k` be a field, `S` a finite type `k`-algebra,
 `X = Spec(S)`, `𝔮` a prime of `S` and `x ∈ X` the corresponding point. There exist `g ∈ S`,

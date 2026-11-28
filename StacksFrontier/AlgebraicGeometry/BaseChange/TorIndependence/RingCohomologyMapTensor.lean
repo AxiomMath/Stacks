@@ -135,7 +135,7 @@ theorem resolutionTensorToDerived_comp_ringHomSquareComparison
     (congrArg (γ.app (DerivedCategory.Q.obj Pf) ≫ ·) (Category.id_comp _).symm).trans
       (resolutionTensorToDerived_fac g F hF q Pf)
   change γ.app _ ≫ ρg.map ((derivedBaseChangeComparison.{u, u, u, u, u} f g h i sq _ _
-    (extensionComparison g) (extensionComparison h)).2.1.app (DerivedCategory.Q.obj P)) = _
+    (extensionComparison g) (extensionComparison h)).2.val.app (DerivedCategory.Q.obj P)) = _
   rw [hsnd]
   simp only [Functor.map_comp, Category.assoc]
   rw [reassoc_of% hnat, reassoc_of% hfac]
@@ -316,7 +316,7 @@ theorem underivedSquareComparison_app_tmul (M : ModuleCat.{u} A) (r' : R') (m : 
   (derivedBaseChangeComparison.{u, u, u, u, u} f g h i sq
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} g).functor
     (CochainComplex.DerivedExtensionScalars.totalDerivedExtensionScalars.{u, u, u} h).functor
-    (extensionComparison g) (extensionComparison h)).2.2.1 M r' m
+    (extensionComparison g) (extensionComparison h)).2.property.1 M r' m
 
 /-- The projection formula, read on the summand `(n, 0)`. -/
 theorem ιTensorObj_projectionMap_f (P : CochainComplex (ModuleCat.{u} A) ℤ)

@@ -295,9 +295,10 @@ theorem isDualizingComplex_derivedSheafHomExactSupport (K : DerivedCategory X.Mo
     letI : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian i
     IsDualizingComplex ((derivedSheafHomExactSupport i).obj K) := by
   let : IsLocallyNoetherian Y := LocallyOfFiniteType.isLocallyNoetherian i
-  refine isDualizingComplex_of_hasDualizingModelOn_cover (fun U : X.affineOpens => i ⁻¹ᵁ U.1)
-    (fun U => U.2.preimage i) ?_
-    (fun U => hasDualizingModelOn_derivedSheafHomExactSupport i K U.1 U.2 (hK U.1 U.2))
+  refine isDualizingComplex_of_hasDualizingModelOn_cover (fun U : X.affineOpens => i ⁻¹ᵁ U.val)
+    (fun U => U.property.preimage i) ?_
+    (fun U =>
+        hasDualizingModelOn_derivedSheafHomExactSupport i K U.val U.property (hK U.val U.property))
   rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top, Scheme.Hom.preimage_top]
 
 end Stacks.Duality

@@ -22,7 +22,7 @@ finite type and uses that the tensor product of two such is Cohen–Macaulay (EG
 extensions.  In characteristic zero a shorter route is available, and it is the one taken here.
 
 * The tensor product `λ ⊗[k] κ` of the residue fields is a normal ring, every field extension
-  being separable in characteristic zero (`Algebra.isSeparableExtension_of_charZero_and_tfae`),
+  being separable in characteristic zero (`Algebra.isTranscendentalSeparable_of_charZero_and_tfae`),
   hence geometrically normal (Stacks 0C30), and the base change of a geometrically normal algebra
   to a field being normal (`Algebra.IsGeometricallyNormal.isNormalRing_tensorProduct_of_field`).
   So its local rings are domains.
@@ -275,10 +275,10 @@ theorem isNilpotent_of_not_mem_nonZeroDivisors_of_isNilpotent_maximalIdeal
   classical
   let : Field (K ⧸ maximalIdeal K) := Ideal.Quotient.field _
   let : Field (L ⧸ maximalIdeal L) := Ideal.Quotient.field _
-  have : Algebra.IsSeparableExtension k (K ⧸ maximalIdeal K) :=
-    (Algebra.isSeparableExtension_of_charZero_and_tfae k (K ⧸ maximalIdeal K)).1 inferInstance
+  have : Algebra.IsTranscendentalSeparable k (K ⧸ maximalIdeal K) :=
+    (Algebra.isTranscendentalSeparable_of_charZero_and_tfae k (K ⧸ maximalIdeal K)).1 inferInstance
   have : Algebra.IsGeometricallyNormal k (K ⧸ maximalIdeal K) :=
-    Algebra.IsGeometricallyNormal.of_isSeparableExtension
+    Algebra.IsGeometricallyNormal.of_isTranscendentalSeparable
   have hnorm : IsNormalRing ((L ⧸ maximalIdeal L) ⊗[k] (K ⧸ maximalIdeal K)) :=
     Algebra.IsGeometricallyNormal.isNormalRing_tensorProduct_of_field
       (A := K ⧸ maximalIdeal K) (L ⧸ maximalIdeal L)
@@ -374,7 +374,7 @@ noncomputable def localAdjoinHom (F : Finset K) : localAdjoin k F →ₐ[k] K :=
   IsLocalization.liftAlgHom (M := (adjoinPrime k F).primeCompl)
     (f := (adjoinFinset k F).val) fun y => by
       by_contra h
-      exact y.2 ((IsLocalRing.mem_maximalIdeal _).2 h)
+      exact y.property ((IsLocalRing.mem_maximalIdeal _).2 h)
 
 /-- `localAdjoinHom` restricts to the inclusion of the subalgebra. -/
 theorem localAdjoinHom_algebraMap (F : Finset K) (a : adjoinFinset k F) :

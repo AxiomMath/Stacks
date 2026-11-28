@@ -34,13 +34,12 @@ on the morphism of `D`, at the test schemes `Spec k` and `Spec k[V]`.
   `Spec k[W] ⟶ Spec k[V]` carries the square-zero function of `v` to that of `f v`.
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite Deformation Deformation.Artin
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -383,25 +382,25 @@ theorem sqI_sqH {V W : FGModuleCat.{u} k} (f : V ⟶ W) :
 /-- The scalars `k ⟶ Γ(X_k, 𝒪)`. -/
 abbrev sqScalars₀ : k →+* Stacks.Cohomology.SiteModules.GlobalSectionRing
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-      (D.space (D.sq₀ ι toS hk)).1 (D.space (D.sq₀ ι toS hk)).2).O) :=
+      (D.space (D.sq₀ ι toS hk)).obj (D.space (D.sq₀ ι toS hk)).property).O) :=
   D.morphismCoherentSituation.splitScalars₀ (D.sqScalars ι toS hk)
 
 /-- The scalars `k ⟶ Γ(X_{k[V]}, 𝒪)`. -/
 abbrev sqScalars₁ (V : FGModuleCat.{u} k) : k →+* Stacks.Cohomology.SiteModules.GlobalSectionRing
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-      (D.space (D.sqT ι toS hk V)).1 (D.space (D.sqT ι toS hk V)).2).O) :=
+      (D.space (D.sqT ι toS hk V)).obj (D.space (D.sqT ι toS hk V)).property).O) :=
   D.morphismCoherentSituation.splitScalars₁ (D.sqπ ι toS hk V) (D.sqScalars ι toS hk)
 
 /-- The square-zero functions on `X_{k[V]}`. -/
 abbrev sqSplitFunctions (V : FGModuleCat.{u} k) :
     ↥V →+ Stacks.Cohomology.SiteModules.GlobalSectionRing
     (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS
-      (D.space (D.sqT ι toS hk V)).1 (D.space (D.sqT ι toS hk V)).2).O) :=
+      (D.space (D.sqT ι toS hk V)).obj (D.space (D.sqT ι toS hk V)).property).O) :=
   D.morphismCoherentSituation.splitFunctions V (D.sqFunctions ι toS hk V)
 
 /-- The `k`-linear structure on the modules of `X_k`. -/
-abbrev sqLinear : Linear k (Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).1
-    (D.space (D.sq₀ ι toS hk)).2) :=
+abbrev sqLinear : Linear k (Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).obj
+    (D.space (D.sq₀ ι toS hk)).property) :=
   retractionLinear B S hS (X₀ := D.space (D.sq₀ ι toS hk)) (D.sqScalars₀ ι toS hk)
 
 /-- The scheme underlying the test scheme `Spec k` is affine. -/
@@ -428,11 +427,12 @@ theorem sq_isSplitThickeningBy (V : FGModuleCat.{u} k) :
 /-- The extension `0 ⟶ 𝒢₀ ⊗ V ⟶ r_*𝒢 ⟶ 𝒢₀ ⟶ 0` of a module `𝒢` on `X_{k[V]}` flat over
 `k[V]`, for an identification `ψ` of its restriction to `X_k` with `𝒢₀`. -/
 def sqExtension (V : FGModuleCat.{u} k)
-    (G : Modules.{u, u} B S hS (D.space (D.sqT ι toS hk V)).1 (D.space (D.sqT ι toS hk V)).2)
-    (G₀ : Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).1 (D.space (D.sq₀ ι toS hk)).2)
+    (G : Modules.{u, u} B S hS (D.space (D.sqT ι toS hk V)).obj
+        (D.space (D.sqT ι toS hk V)).property)
+    (G₀ : Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).obj (D.space (D.sq₀ ι toS hk)).property)
     (ψ : (modulePullback B S hS (D.relativeMap (D.sqβ ι toS hk V))).obj G ≅ G₀)
     (hG : G.IsQuasicoherentOnSite)
-    (hflat : IsFlatOver B S hS (D.space (D.sqT ι toS hk V)).2
+    (hflat : IsFlatOver B S hS (D.space (D.sqT ι toS hk V)).property
       (D.projection (D.sqT ι toS hk V)).hom G) :
     letI := D.sqLinear ι toS hk
     ModuleDeformation.CopowerExtension G₀ V :=
@@ -445,11 +445,12 @@ def sqExtension (V : FGModuleCat.{u} k)
 
 /-- The projection of `sqExtension` is `AlgebraicGeometry.Space.retractionProjection`. -/
 theorem sqExtension_p (V : FGModuleCat.{u} k)
-    (G : Modules.{u, u} B S hS (D.space (D.sqT ι toS hk V)).1 (D.space (D.sqT ι toS hk V)).2)
-    (G₀ : Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).1 (D.space (D.sq₀ ι toS hk)).2)
+    (G : Modules.{u, u} B S hS (D.space (D.sqT ι toS hk V)).obj
+        (D.space (D.sqT ι toS hk V)).property)
+    (G₀ : Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).obj (D.space (D.sq₀ ι toS hk)).property)
     (ψ : (modulePullback B S hS (D.relativeMap (D.sqβ ι toS hk V))).obj G ≅ G₀)
     (hG : G.IsQuasicoherentOnSite)
-    (hflat : IsFlatOver B S hS (D.space (D.sqT ι toS hk V)).2
+    (hflat : IsFlatOver B S hS (D.space (D.sqT ι toS hk V)).property
       (D.projection (D.sqT ι toS hk V)).hom G) :
     letI := D.sqLinear ι toS hk
     (D.sqExtension ι toS hk V G G₀ ψ hG hflat).p =
@@ -460,11 +461,12 @@ theorem sqExtension_p (V : FGModuleCat.{u} k)
 /-- The multiplications of `sqExtension` are
 `AlgebraicGeometry.Space.retractionMultiplicationFactor`. -/
 theorem sqExtension_μ (V : FGModuleCat.{u} k)
-    (G : Modules.{u, u} B S hS (D.space (D.sqT ι toS hk V)).1 (D.space (D.sqT ι toS hk V)).2)
-    (G₀ : Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).1 (D.space (D.sq₀ ι toS hk)).2)
+    (G : Modules.{u, u} B S hS (D.space (D.sqT ι toS hk V)).obj
+        (D.space (D.sqT ι toS hk V)).property)
+    (G₀ : Modules.{u, u} B S hS (D.space (D.sq₀ ι toS hk)).obj (D.space (D.sq₀ ι toS hk)).property)
     (ψ : (modulePullback B S hS (D.relativeMap (D.sqβ ι toS hk V))).obj G ≅ G₀)
     (hG : G.IsQuasicoherentOnSite)
-    (hflat : IsFlatOver B S hS (D.space (D.sqT ι toS hk V)).2
+    (hflat : IsFlatOver B S hS (D.space (D.sqT ι toS hk V)).property
       (D.projection (D.sqT ι toS hk V)).hom G)
     (v : ↥V) :
     letI := D.sqLinear ι toS hk
@@ -480,7 +482,7 @@ for a retraction of the source given as a morphism equal to the composite. -/
 theorem chartDiagramRestrict_transferChartDiagram_siteΓ' {T₀ T₁ T₂ : SchemesOver D.Y}
     (π₁ : T₁ ⟶ T₀) (g : T₂ ⟶ T₁) (π₂ : T₂ ⟶ T₀) (hg : g ≫ π₁ = π₂)
     (hr : D.relativeMap g ≫ D.relativeMap π₁ = D.relativeMap π₂)
-    (U : SmallEtale B S hS (D.space T₀).1) (t : D.morphismCoherentSituation.testRing T₁) :
+    (U : SmallEtale B S hS (D.space T₀).obj) (t : D.morphismCoherentSituation.testRing T₁) :
     chartDiagramRestrict B S hS (D.relativeMap g)
         (transferChartDiagram B S hS (D.relativeMap π₁) (D.morphismCoherentSituation.splitRep π₁)
           (D.relativeMap π₂) (D.morphismCoherentSituation.splitRep π₂) (D.relativeMap g) hr U)
@@ -494,15 +496,15 @@ include hY in
 /-- The transfer along `X_{k[W]} ⟶ X_{k[V]}` carries the square-zero function of `v` to that of
 `f v`. -/
 theorem sq_transfer_functions {V W : FGModuleCat.{u} k} (f : V ⟶ W)
-    (U : SmallEtale B S hS (D.space (D.sq₀ ι toS hk)).1) (v : ↥V) :
+    (U : SmallEtale B S hS (D.space (D.sq₀ ι toS hk)).obj) (v : ↥V) :
     chartDiagramRestrict B S hS (D.relativeMap (D.sqσ ι toS hk f))
         (transferChartDiagram B S hS (D.relativeMap (D.sqπ ι toS hk V)) (D.sqRep ι toS hk V)
           (D.relativeMap (D.sqπ ι toS hk W))
           (D.sqRep ι toS hk W) (D.relativeMap (D.sqσ ι toS hk f)) (D.sqH_sqR ι toS hk f) U)
-        ((D.sqSplitFunctions ι toS hk V v).1
+        ((D.sqSplitFunctions ι toS hk V v).val
           (op ((smallBaseChange B S hS (D.relativeMap (D.sqπ ι toS hk V))
             (D.sqRep ι toS hk V)).obj U))) =
-      (D.sqSplitFunctions ι toS hk W (f.hom.hom v)).1
+      (D.sqSplitFunctions ι toS hk W (f.hom.hom v)).val
         (op ((smallBaseChange B S hS (D.relativeMap (D.sqπ ι toS hk W))
           (D.sqRep ι toS hk W)).obj U)) := by
   have h := D.chartDiagramRestrict_transferChartDiagram_siteΓ' _ _ _

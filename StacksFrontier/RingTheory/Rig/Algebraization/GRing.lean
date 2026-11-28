@@ -133,7 +133,7 @@ private theorem unique_etale_map_of_quotient
       apply (Ideal.Quotient.eq_zero_iff_mem).mp
       change q (θ e - 1) = 0
       simp [hq]
-    exact Ideal.isUnit_of_sub_one_mem_jacobson_bot _ (hK hm)
+    exact Ideal.isUnit_of_sub_one_mem_jacobson _ (Ideal.jacobson_bot.le (hK hm))
   apply AlgHom.ext
   intro x
   have heq := congrArg θ
@@ -475,7 +475,7 @@ public theorem exists_finiteType_adicCompletion_algEquiv_henselization_quotient
   have hdmem : fD d - 1 ∈ KH := Ideal.Quotient.eq.mp hqd
   have hpH : HenselianPair H KH := henselianPair_henselization C K
   have hdunit : IsUnit (fD d) :=
-    Ideal.isUnit_of_sub_one_mem_jacobson_bot _ (hpH.1 hdmem)
+    Ideal.isUnit_of_sub_one_mem_jacobson _ (Ideal.jacobson_bot.le (hpH.1 hdmem))
   let fD₀ : D →ₐ[C] H₀ := eH.toAlgHom.comp fD
   have hdunit₀ : IsUnit (fD₀ d) := hdunit.map eH.toRingEquiv.toRingHom
   let : Algebra.Etale C (Localization.Away d) := Algebra.Etale.comp C D _

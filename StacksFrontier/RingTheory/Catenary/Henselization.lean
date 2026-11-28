@@ -73,7 +73,6 @@ private def restrictScalars {R S : Type*} [CommRing R] [CommRing S] (f : R →+*
     let : Algebra R B := Algebra.compHom _ f
     CommAlgCat.ofHom { g.hom with commutes' := fun r => g.hom.commutes (f r) }
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Restriction of scalars along the identity is the identity functor. -/
 private def restrictScalarsId {R : Type*} [CommRing R] (f : R →+* R) (hf : f = .id R) :
     restrictScalars.{v} f ≅ 𝟭 _ :=
@@ -82,7 +81,6 @@ private def restrictScalarsId {R : Type*} [CommRing R] (f : R →+* R) (hf : f =
       @AlgEquiv.ofRingEquiv (f := RingEquiv.refl _) _ _ _ _ _ _
         ((restrictScalars f).obj A).algebra _ fun _ ↦ by subst hf; rfl) (by intros; ext; rfl)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Restriction of scalars along a composite is the composite of the restrictions. -/
 private def restrictScalarsComp {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
     (f : R →+* S) (g : S →+* T) (gf : R →+* T) (hfg : gf = g.comp f) :

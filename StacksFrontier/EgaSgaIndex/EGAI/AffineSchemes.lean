@@ -447,7 +447,7 @@ run_cmd do
       "GrothendieckTopologyStructureSheafInType"
   Lean.Elab.Command.elabCommand (← `(command| add_to_ega "I 1.3.13" "partial" $decl:ident))
 add_to_ega "I 1.3.13" CategoryTheory.ModObj.mk
-add_to_ega "I 1.3.13" CategoryTheory.Mod_
+add_to_ega "I 1.3.13" CategoryTheory.Mod
 add_to_ega "I 1.3.13" CommAlgCat
 add_to_ega "I 1.3.13" Module
 add_to_ega "I 1.3.14" "partial" Algebra.adjoin_toSubmodule_le

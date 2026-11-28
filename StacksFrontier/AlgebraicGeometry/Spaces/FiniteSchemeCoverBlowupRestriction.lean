@@ -111,15 +111,15 @@ Indeed `T' ×_X U' ⟶ T ×_X U'` is an isomorphism, because `T ×_X U' ⟶ T` f
 over which the blowup is an isomorphism; and `T ×_X U' ⟶ U'` is a base change of the finite étale
 `T ×_X U ⟶ U`, so it is finite, flat and locally of finite presentation. -/
 theorem IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.isFiniteLocallyFree_blowUp
-    {X : AlgebraicSpaces B S hS} {Y : BigFppfOver B S hS} {f : yoneda.obj Y ⟶ X.1}
-    {U : Subfunctor X.1} (hf : IsFiniteSchemeCoverFiniteEtaleOverDenseOpen B S hS Y f U)
+    {X : AlgebraicSpaces B S hS} {Y : BigFppfOver B S hS} {f : yoneda.obj Y ⟶ X.obj}
+    {U : Subfunctor X.obj} (hf : IsFiniteSchemeCoverFiniteEtaleOverDenseOpen B S hS Y f U)
     {I : ((BigFppfOver.toScheme B S hS).obj Y).IdealSheafData}
     {V : ((BigFppfOver.toScheme B S hS).obj Y).Opens}
     (hI : Stacks.Blowup.IsAdmissibleBlowup V (_root_.AlgebraicGeometry.blowUpToBase I))
-    {U' : Subfunctor X.1} (hU'open : IsOpenSubspace B S hS U') (hU'U : U' ≤ U)
+    {U' : Subfunctor X.obj} (hU'open : IsOpenSubspace B S hS U') (hU'U : U' ≤ U)
     (hU'V : ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
       pointsMap B S hS _ f ((schemePointsHomeomorph B S hS Y).symm y) ∈
-        subspacePointSet B S hS X.1 U' → y ∈ V) :
+        subspacePointSet B S hS X.obj U' → y ∈ V) :
     IsFiniteLocallyFree B S hS
       (ObjectProperty.homMk (pullback.snd
           (schemeSpaceMap (blowUpObjHom Y I) ≫ ObjectProperty.homMk f :
@@ -187,7 +187,7 @@ theorem IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.isFiniteLocallyFree_blowUp
     (MorphismProperty.isomorphisms _).of_isPullback hφ₂ hbc
   -- `T ×_X U' ⟶ U'` is the base change of the finite étale `T ×_X U ⟶ U`.
   have hYalg := AlgebraicGeometry.isAlgebraicSpace_yoneda B S hS Y
-  have hPU := isAlgebraicSpace_pullback B S hS U.ι f hU.1 hYalg X.2
+  have hPU := isAlgebraicSpace_pullback B S hS U.ι f hU.1 hYalg X.property
   have hflf : (MorphismProperty.inverseImage
       (@Stacks.Morphisms.IsFiniteLocallyFree.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf (pullback.fst U.ι f) :=
@@ -216,16 +216,16 @@ such that every point of `T` over `|U'|` lies in `V`. Then `|U'|` lies in the im
 `|T'| ⟶ |X|`: a point of `|U'|` comes from a point of `T`, which lies in `V`, over which the
 blowup is an isomorphism. -/
 theorem IsFiniteSchemeCoverFiniteEtaleOverDenseOpen.subset_range_blowUp
-    {X : AlgebraicSpaces B S hS} {Y : BigFppfOver B S hS} {f : yoneda.obj Y ⟶ X.1}
-    {U : Subfunctor X.1} (hf : IsFiniteSchemeCoverFiniteEtaleOverDenseOpen B S hS Y f U)
+    {X : AlgebraicSpaces B S hS} {Y : BigFppfOver B S hS} {f : yoneda.obj Y ⟶ X.obj}
+    {U : Subfunctor X.obj} (hf : IsFiniteSchemeCoverFiniteEtaleOverDenseOpen B S hS Y f U)
     {I : ((BigFppfOver.toScheme B S hS).obj Y).IdealSheafData}
     {V : ((BigFppfOver.toScheme B S hS).obj Y).Opens}
     (hI : Stacks.Blowup.IsAdmissibleBlowup V (_root_.AlgebraicGeometry.blowUpToBase I))
-    {U' : Subfunctor X.1}
+    {U' : Subfunctor X.obj}
     (hU'V : ∀ y : (BigFppfOver.toScheme B S hS).obj Y,
       pointsMap B S hS _ f ((schemePointsHomeomorph B S hS Y).symm y) ∈
-        subspacePointSet B S hS X.1 U' → y ∈ V) :
-    subspacePointSet B S hS X.1 U' ⊆
+        subspacePointSet B S hS X.obj U' → y ∈ V) :
+    subspacePointSet B S hS X.obj U' ⊆
       Set.range (pointsMap B S hS _
         (schemeSpaceMap (blowUpObjHom Y I) ≫ ObjectProperty.homMk f :
           schemeSpace (blowUpObj Y I) ⟶ X).hom) := by

@@ -143,8 +143,8 @@ private theorem componentContribution_image {k : Type u} [Field k] {A Y : Scheme
     (hE : f.base '' (D : Set A) = E) :
     componentContribution k (f ≫ p) D = componentContribution k p E := by
   obtain ⟨e, he⟩ := exists_subschemeIso_of_image_eq f
-    ⟨D.1, isClosed_of_mem_irreducibleComponents _ D.2⟩
-    ⟨E.1, isClosed_of_mem_irreducibleComponents _ E.2⟩ hE
+    ⟨D.val, isClosed_of_mem_irreducibleComponents _ D.property⟩
+    ⟨E.val, isClosed_of_mem_irreducibleComponents _ E.property⟩ hE
   have hd := IsHomeomorph.topologicalKrullDim_eq _ (Scheme.homeoOfIso e).isHomeomorph
   dsimp [componentContribution]
   rw [hd]
@@ -196,7 +196,7 @@ private theorem range_baseChangeInclusion {C X S T : Scheme.{u}}
 private theorem irreducibleSpace_irreducibleComponentIdeal {X : Scheme.{u}}
     (C : irreducibleComponents X) : IrreducibleSpace (irreducibleComponentIdeal C).subscheme := by
   apply Subtype.irreducibleSpace
-  simpa [irreducibleComponentIdeal] using C.2.1
+  simpa [irreducibleComponentIdeal] using C.property.1
 
 /-- An irreducible component of the base change of an irreducible component `C` of `X` is an
 irreducible component of the base change of `X`. -/
@@ -220,10 +220,10 @@ private theorem image_baseChangeInclusion_mem_irreducibleComponents
   apply image_mem_irreducibleComponents_of_isEmbedding j.isClosedEmbedding.isEmbedding
     {Z : Set Y | Z ∈ irreducibleComponents Y ∧ Z ⊆ π.base ⁻¹' (C : Set X)}
     ((finite_irreducibleComponents_of_isNoetherian (X := Y)).subset (fun _ h ↦ h.1))
-    (fun _ h ↦ h.1) _ D.2
+    (fun _ h ↦ h.1) _ D.property
   rw [range_baseChangeInclusion]
   simpa [irreducibleComponentIdeal] using
-    preimage_irreducibleComponent_eq_sUnion k K X g C.1 C.2
+    preimage_irreducibleComponent_eq_sUnion k K X g C.val C.property
 
 /-- An irreducible component of the base change of an irreducible component `C` of `X` lies over
 `C`: its image in `X` is all of `C`. -/
@@ -240,7 +240,7 @@ private theorem image_baseChangeInclusion_image_eq
         (Spec.map (CommRingCat.ofHom (algebraMap k K)))).base '' (D : Set _)) = C := by
   have := irreducibleSpace_irreducibleComponentIdeal C
   have hD := mapsTo_irreducibleComponents_baseChange k K _
-    ((irreducibleComponentIdeal C).subschemeι ≫ g) D.2
+    ((irreducibleComponentIdeal C).subschemeι ≫ g) D.property
   rw [irreducibleComponents_eq_singleton, Set.mem_singleton_iff] at hD
   dsimp only at hD
   calc
@@ -308,14 +308,14 @@ private theorem sum_componentContribution_baseChange (k K : Type u) [Field k] [F
       rfl
     · let C : irreducibleComponents X :=
         ⟨(pullback.fst g s).base '' (E : Set Y),
-          mapsTo_irreducibleComponents_baseChange k K X g E.2⟩
+          mapsTo_irreducibleComponents_baseChange k K X g E.property⟩
       have hr : (E : Set Y) ⊆ Set.range (j C).base := by
         rw [range_baseChangeInclusion]
         simpa [irreducibleComponentIdeal, C] using
           (Set.subset_preimage_image (pullback.fst g s).base (E : Set Y))
       let D : irreducibleComponents (A C) :=
         ⟨(j C).base ⁻¹' (E : Set Y), preimage_mem_irreducibleComponents_of_isEmbedding
-          (j C).isClosedEmbedding.isEmbedding E.2 hr⟩
+          (j C).isClosedEmbedding.isEmbedding E.property hr⟩
       exact ⟨⟨C, D⟩, Subtype.ext (Set.image_preimage_eq_of_subset hr)⟩
   let e := Equiv.ofBijective f hf
   change ∑ E, componentContribution K (pullback.snd g s) E = ∑ C, ∑ D,

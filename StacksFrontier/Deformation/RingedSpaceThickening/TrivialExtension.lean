@@ -957,9 +957,9 @@ extensions with `c = c_{ℱ'}` that part (4) of the remark puts in bijection wit
 `Ext¹_{𝒪_X}(ℱ, 𝒦)`. -/
 @[stacks 08LB "part (2'): the canonical map of the trivial extension is `c`"]
 theorem trivialYonedaExtension_action :
-    (firstOrderExtensionAction i F K hi (trivialYonedaExtension i π F K c hi)).1 = c := by
+    (firstOrderExtensionAction i F K hi (trivialYonedaExtension i π F K c hi)).val = c := by
   refine extensionPairing_injective i F K hi.1 _ c fun U a m => ?_
-  have h := (firstOrderExtensionAction i F K hi (trivialYonedaExtension i π F K c hi)).2
+  have h := (firstOrderExtensionAction i F K hi (trivialYonedaExtension i π F K c hi)).property
     U.unop a m (m, 0) rfl
   have hs := congrArg Prod.snd h
   change _ = (idealSection i U a) • (0 : ((modulePushforward i).obj K).val.obj U) +
@@ -1476,11 +1476,11 @@ theorem bijective_underlyingExtensionClass
     (c : (((Stacks.SheafOfModules.Tensor.sheafTensor ⟨((X)).presheaf, ((X)).IsSheaf⟩).obj
       ((idealSheafPullback i))).obj (F)) ⟶ K) :
     Function.Bijective (fun ξ : ↥(extensionClassesWithAction i F K hi c) =>
-      splitRestrictionExtHom i π hi.1.1 F K ξ.1) := by
+      splitRestrictionExtHom i π hi.1.1 F K ξ.val) := by
   constructor
   · intro ξ₁ ξ₂ h
-    obtain ⟨E₁, hE₁cl, hE₁act⟩ := ξ₁.2
-    obtain ⟨E₂, hE₂cl, hE₂act⟩ := ξ₂.2
+    obtain ⟨E₁, hE₁cl, hE₁act⟩ := ξ₁.property
+    obtain ⟨E₂, hE₂cl, hE₂act⟩ := ξ₂.property
     refine Subtype.ext (hE₁cl.symm.trans ?_)
     refine (extClass_eq_of_underlyingExtensionClass_eq i π F K hi E₁ E₂
       (hE₁act.trans hE₂act.symm) ?_).trans hE₂cl

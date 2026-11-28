@@ -438,9 +438,9 @@ theorem δcocycle_d {p : ℕ} (w : Cochain P'' U p) :
 /-- **The connecting map** `Ȟ^p(U, P'') ⟶ Ȟ^{p+1}(U, P)` of the long exact sequence. -/
 noncomputable def δ (p : ℕ) : H P'' U p →ₗ[k] H P U (p + 1) :=
   Submodule.liftQ _
-    { toFun := fun z => h.δcocycle z.1 z.2
-      map_add' := fun z z' => h.δcocycle_add z.1 z'.1 z.2 z'.2
-      map_smul' := fun r z => h.δcocycle_smul r z.1 z.2 }
+    { toFun := fun z => h.δcocycle z.val z.property
+      map_add' := fun z z' => h.δcocycle_add z.val z'.val z.property z'.property
+      map_smul' := fun r z => h.δcocycle_smul r z.val z.property }
     (by
       cases p with
       | zero =>

@@ -68,9 +68,6 @@ end Transport
 
 namespace FlatFppf
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 attribute [local instance] isContinuous_inclusion_topology isCocontinuous_inclusion_topology
   Stacks.hasSheafCompose_forget₂_commRingCat Stacks.essentiallySmall_over
 

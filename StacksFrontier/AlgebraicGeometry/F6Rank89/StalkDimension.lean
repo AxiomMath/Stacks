@@ -171,7 +171,7 @@ theorem ringKrullDim_stalk_eq_one_of_integral_curve (C : Scheme.{u}) [IsIntegral
       rw [topologicalKrullDim, Order.krullDim_nonpos_iff_forall_isMax]
       intro A B _
       change (B : Set C) ⊆ A
-      exact fun y _ ↦ Set.eq_univ_iff_forall.mp A.2.nonempty.eq_univ y
+      exact fun y _ ↦ Set.eq_univ_iff_forall.mp A.isIrreducible'.nonempty.eq_univ y
     rw [hCdim] at hdimZero
     norm_num at hdimZero
   have hlt : x < genericPoint C := lt_of_le_of_ne (OrderTop.le_top x) hnotGeneric

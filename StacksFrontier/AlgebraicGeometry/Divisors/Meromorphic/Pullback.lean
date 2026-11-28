@@ -127,7 +127,7 @@ private lemma structureSheafSectionOver_germ_map
     (X.restrictStalkIso U.isOpenEmbedding x).hom
         ((X.restrict U.isOpenEmbedding).presheaf.germ ⊤ x trivial
           ((structureSheafSectionOver X U s).val (.op ⊤))) =
-      X.presheaf.germ U x.1 x.2 s := by
+      X.presheaf.germ U x.val x.property s := by
   let sec := structureSheafSectionOver X U s
   let W : Opens ((Opens.toTopCat X.toTopCat).obj U) := ⊤
   let x' : ↑((Opens.toTopCat X.toTopCat).obj U) := x
@@ -148,7 +148,7 @@ private lemma structureSheafSectionOver_germ_map
   have hres := X.presheaf.germ_res_apply (eqToHom htop) (U.inclusion' x') hxW s
   change (X.restrictStalkIso U.isOpenEmbedding x).hom
       ((X.restrict U.isOpenEmbedding).presheaf.germ W x' trivial (sec.val (.op W))) =
-    X.presheaf.germ U x.1 x.2 s
+    X.presheaf.germ U x.val x.property s
   rw [hval, hmapId]
   exact h'.trans hres
 
@@ -165,7 +165,7 @@ theorem isRegularSectionOn_iff_forall_isSMulRegular_germ
     _ _ (structureSheafSectionOver_germ_map X U s x)
   exact (isRegularSection_iff_stalk (X.restrict U.isOpenEmbedding)
     (structureSheafSectionOver X U s)).trans
-    ⟨fun h z hz => (key ⟨z, hz⟩).mp (h ⟨z, hz⟩), fun h x => (key x).mpr (h x.1 x.2)⟩
+    ⟨fun h z hz => (key ⟨z, hz⟩).mp (h ⟨z, hz⟩), fun h x => (key x).mpr (h x.val x.property)⟩
 
 end AffineCriterion
 

@@ -93,15 +93,15 @@ morphism of connected schemes of `B` inducing surjections `π₁(Y, y) ⟶ π₁
 locally constant of finite type on `X_étale` whose monodromy modules satisfy the dichotomy at
 every geometric point, so do those of `f⁻¹ F` (Tag 0DV6). -/
 theorem continuousModuleLevelDichotomy_inverseImage (B : BigEtaleSite.{u}) {X Y : B.Scheme}
-    [ConnectedSpace X.1] [ConnectedSpace Y.1] (f : Y ⟶ X)
-    (hf : ∀ y : GeometricPoint Y.1, Function.Surjective (etaleFundamentalGroupMap f.hom y))
-    {F : EtaleModules.{u, 0} Λ X.1}
-    (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ X.1.smallEtaleTopology F)
-    (hF' : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ Y.1.smallEtaleTopology
+    [ConnectedSpace X.obj] [ConnectedSpace Y.obj] (f : Y ⟶ X)
+    (hf : ∀ y : GeometricPoint Y.obj, Function.Surjective (etaleFundamentalGroupMap f.hom y))
+    {F : EtaleModules.{u, 0} Λ X.obj}
+    (hF : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ X.obj.smallEtaleTopology F)
+    (hF' : Stacks.ConstantSheaf.IsFiniteTypeLocallyConstant Λ Y.obj.smallEtaleTopology
       ((etaleModuleInverseImage.{u, 0} Λ f.hom).obj F)) {ℓ N c₀ : ℕ}
-    (hdich : ∀ x : GeometricPoint X.1, ContinuousModuleLevelDichotomy
+    (hdich : ∀ x : GeometricPoint X.obj, ContinuousModuleLevelDichotomy
       ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B X x Λ).functor.obj ⟨F, hF⟩)
-      ℓ N c₀) (y : GeometricPoint Y.1) :
+      ℓ N c₀) (y : GeometricPoint Y.obj) :
     ContinuousModuleLevelDichotomy
       ((finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B Y y Λ).functor.obj
         ⟨_, hF'⟩) ℓ N c₀ := by

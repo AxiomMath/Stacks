@@ -307,7 +307,7 @@ theorem awayMap_injective_of_basicOpen_subset_range_of_local_data
       (Localization.Away c) a).mp hlocalzero
   have hmnot : (m : R) ∉ p := by
     intro hmp
-    rcases (Submonoid.mem_powers_iff _ _).mp m.2 with ⟨n, hn⟩
+    rcases (Submonoid.mem_powers_iff _ _).mp m.property with ⟨n, hn⟩
     exact hcp (hp.mem_of_pow_mem n (hn ▸ hmp))
   have hmI : (m : R) ∈ I := by
     rw [Ideal.mem_torsionOf_iff]

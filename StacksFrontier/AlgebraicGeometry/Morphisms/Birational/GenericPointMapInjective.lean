@@ -77,19 +77,17 @@ public theorem genericPointMapForRationalMaps_injective
     (C : GenericPointMapContext.{u}) [LocallyOfFiniteType C.toBaseTarget] :
     Function.Injective C.genericPointMapForRationalMaps := by
   intro f g hfg
-  let : C.X.Over C.S := ⟨C.toBaseSource⟩
-  let : C.Y.Over C.S := ⟨C.toBaseTarget⟩
-  have hfOver : f.1.IsOver C.S := (Scheme.RationalMap.isOver_iff).mpr f.2
-  have hgOver : g.1.IsOver C.S := (Scheme.RationalMap.isOver_iff).mpr g.2
-  obtain ⟨a, haOver, ha⟩ := f.1.exists_partialMap_over C.S
-  obtain ⟨b, hbOver, hb⟩ := g.1.exists_partialMap_over C.S
-  have haBase : a.hom ≫ C.toBaseTarget = a.domain.ι ≫ C.toBaseSource :=
-    (Scheme.PartialMap.isOver_iff).mp haOver
-  have hbBase : b.hom ≫ C.toBaseTarget = b.domain.ι ≫ C.toBaseSource :=
-    (Scheme.PartialMap.isOver_iff).mp hbOver
+  have hfOver : f.val.IsOver C.toBaseSource C.toBaseTarget :=
+    Scheme.RationalMap.isOver_iff.mpr f.property
+  have hgOver : g.val.IsOver C.toBaseSource C.toBaseTarget :=
+    Scheme.RationalMap.isOver_iff.mpr g.property
+  obtain ⟨a, haOver, ha⟩ := f.val.exists_partialMap_over C.toBaseSource C.toBaseTarget
+  obtain ⟨b, hbOver, hb⟩ := g.val.exists_partialMap_over C.toBaseSource C.toBaseTarget
+  have haBase : a.hom ≫ C.toBaseTarget = a.domain.ι ≫ C.toBaseSource := haOver.over
+  have hbBase : b.hom ≫ C.toBaseTarget = b.domain.ι ≫ C.toBaseSource := hbOver.over
   let D : C.X.Opens := a.domain ⊓ b.domain
   have hD : Dense (D : Set C.X) :=
-    a.dense_domain.inter_of_isOpen_left b.dense_domain a.domain.2
+    a.dense_domain.inter_of_isOpen_left b.dense_domain a.domain.is_open'
   let aD : C.X.PartialMap C.Y :=
     ⟨D, hD, C.X.homOfLE inf_le_left ≫ a.hom⟩
   let bD : C.X.PartialMap C.Y :=

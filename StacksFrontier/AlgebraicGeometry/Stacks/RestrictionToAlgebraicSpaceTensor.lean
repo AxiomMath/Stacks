@@ -83,6 +83,9 @@ the concrete statements are instances whose arguments match on the nose; the ten
 * [Stacks Project, Tag 0771](https://stacks.math.columbia.edu/tag/0771)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits MonoidalCategory
@@ -519,7 +522,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (p : 𝒰 ⥤ BigFppfOver B S hS) (r : 𝒳 ⥤ BigFppfOver B S hS)
   (hp : p.IsFiberedInGroupoids) (hr : r.IsFiberedInGroupoids)
   (eU : StacksRepresentableCFG.EquivalenceOver p
-    (presheafOfCategories (U.1 ⋙ typeToCat)).p)
+    (presheafOfCategories (U.obj ⋙ typeToCat)).p)
   (f : 𝒰 ⥤ 𝒳) (hf : p.IsFibredOneMorphism r f)
 
 attribute [local instance] modulesMonoidalCategory
@@ -536,7 +539,7 @@ The functor `a` is restriction along the continuous and cocontinuous functor
 product. -/
 def etaleRestrictedModuleInverseImageTensorIso
     (F G : inheritedEtaleModules.{u} B S hS r hr) :
-    @Iso (Modules.{u, u} B S hS U.1 U.2) _
+    @Iso (Modules.{u, u} B S hS U.obj U.property) _
       ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj
         (((FibredSite.sheafTensor B S hS r hr .etale).obj F).obj G))
       ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj F ⊗
@@ -548,12 +551,13 @@ def etaleRestrictedModuleInverseImageTensorIso
       FibredSite.essentiallySmall_over B S hS r hr
     GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_of_essentiallySmall_over.{u}
       (BigFppfOver.associatedTopology B S hS r .etale))
-  Stacks.SheafOfModules.pushforwardSheafTensorIso (SmallEtale.topology B S hS U.1)
+  Stacks.SheafOfModules.pushforwardSheafTensorIso (SmallEtale.topology B S hS U.obj)
       (BigFppfOver.associatedTopology B S hS r .etale) (etaleChartToFibred B S hS p eU f)
-      (smallEtaleRingedSite B S hS U.1 U.2).O (FibredSite.structureSheaf B S hS r hr .etale)
+      (smallEtaleRingedSite B S hS U.obj U.property).O (FibredSite.structureSheaf B S hS r
+          hr .etale)
       (etaleChartStructureHom B S hS p r hp hr eU f hf)
       (isIso_etaleChartStructureHom_app B S hS p r hp hr eU f hf) F G ≪≫
-    (modulesTensorObjIso B S hS U.1 U.2
+    (modulesTensorObjIso B S hS U.obj U.property
       ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj F)
       ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).obj G)).symm
 
@@ -579,14 +583,14 @@ theorem etaleRestrictedModuleInverseImageTensorIso_hom_naturality
       (BigFppfOver.associatedTopology B S hS r .etale))
   (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ _) (Stacks.SheafOfModules.pushforwardSheafTensorIso_hom_naturality
-      (SmallEtale.topology B S hS U.1) (BigFppfOver.associatedTopology B S hS r .etale)
-      (etaleChartToFibred B S hS p eU f) (smallEtaleRingedSite B S hS U.1 U.2).O
+      (SmallEtale.topology B S hS U.obj) (BigFppfOver.associatedTopology B S hS r .etale)
+      (etaleChartToFibred B S hS p eU f) (smallEtaleRingedSite B S hS U.obj U.property).O
       (FibredSite.structureSheaf B S hS r hr .etale)
       (etaleChartStructureHom B S hS p r hp hr eU f hf)
       (isIso_etaleChartStructureHom_app B S hS p r hp hr eU f hf) φ ψ)).trans
       ((Category.assoc _ _ _).trans
         ((congrArg (_ ≫ ·) (Stacks.SheafOfModules.sheafTensor_map_comp_tensorObjIso_inv
-          (smallEtaleRingedSite B S hS U.1 U.2).O
+          (smallEtaleRingedSite B S hS U.obj U.property).O
           ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map φ)
           ((etaleRestrictedModuleInverseImageFunctor B S hS p r hp hr eU f hf).map ψ))).trans
           (Category.assoc _ _ _).symm)))

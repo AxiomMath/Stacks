@@ -78,8 +78,7 @@ namespace Stacks.AlgebraicGeometry.ProjLargeDegreeSections
 universe u w
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose AlgebraicGeometry.Proj
+attribute [local implicit_reducible] AlgebraicGeometry.Proj
 
 variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S]
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
@@ -136,17 +135,17 @@ public theorem homogeneousScalarGlobalSections_eq_twistScalarSheafMap (i : ℕ) 
     homogeneousScalarGlobalSections 𝒮 (integerGrading (S := S) 𝒮) i n a s =
       ((twistScalarSheafMap 𝒮 i n ((i : ℤ) + n) rfl a).val.app (op ⊤)).hom s := by
   refine Subtype.ext (funext fun x => ?_)
-  change (a : S) • s.1 x =
-    LocalizedModule.map x.1.asHomogeneousIdeal.toIdeal.primeCompl
-      (LinearMap.mul S S (a : S)) (s.1 x)
-  exact (smul_eq_mkOne_mul _ (a : S) (s.1 x)).trans
-    (localizedModule_map_mul_eq_mkOne_mul _ (a : S) (s.1 x)).symm
+  change (a : S) • s.val x =
+    LocalizedModule.map x.val.asHomogeneousIdeal.toIdeal.primeCompl
+      (LinearMap.mul S S (a : S)) (s.val x)
+  exact (smul_eq_mkOne_mul _ (a : S) (s.val x)).trans
+    (localizedModule_map_mul_eq_mkOne_mul _ (a : S) (s.val x)).symm
 
 /-- **The homogeneous section of `𝒪(i)` restricted to `⊤` is the homogeneous section itself.**
 The restriction map of a sheaf along `⊤ ≤ ⊤` changes no value. -/
 public theorem degreeSectionOn_top (i : ℕ) (a : 𝒮 i) :
-    degreeSectionOn 𝒮 i a.2 ⊤ = degreeSection 𝒮 i a :=
-  Subtype.ext (funext fun x => (degreeSectionOn_apply 𝒮 i a.2 ⊤ x).trans
+    degreeSectionOn 𝒮 i a.property ⊤ = degreeSection 𝒮 i a :=
+  Subtype.ext (funext fun x => (degreeSectionOn_apply 𝒮 i a.property ⊤ x).trans
     (ProjTwistSections.degreeSection_apply 𝒮 i a x).symm)
 
 /-- **The shift-spelling homogeneous scalar action, written as the canonical twist product

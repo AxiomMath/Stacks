@@ -1,9 +1,8 @@
 module
 
 public import StacksFrontier.Algebra.Category.ModuleCat.Presheaf.Tensor
-public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ToposPushforwardModules.HasSheafComposeForget
+public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SealedSheafification
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
-public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafification
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.Algebras
 public import StacksCore.Tactic.StacksAttribute
@@ -23,7 +22,8 @@ each other and of the universe of the ring, the sheafification of the objectwise
   sheafification of presheaves of modules along a morphism to an associated sheaf of commutative
   rings, and the unit of its adjunction.
 * `Stacks.SheafOfModules.Tensor.sheafTensor`: the tensor product of two sheaves of modules, the
-  sheafification of the objectwise tensor product of the underlying presheaves.
+  sealed sheafification `Stacks.SheafOfModules.Tensor.sheafification` of the objectwise tensor
+  product of the underlying presheaves.
 * `Stacks.BilinearMap.ofRestrictScalars`: a bilinear map of restrictions of scalars along a locally
   surjective morphism of presheaves of rings, with values in a separated presheaf, as a bilinear
   map over the larger ring.
@@ -34,16 +34,34 @@ each other and of the universe of the ring, the sheafification of the objectwise
 * `PresheafOfModules.tensorSheafifyComparison` and `PresheafOfModules.tensorSheafifyDesc`: the two
   mutually inverse comparison morphisms between the associated sheaf of an objectwise tensor
   product and the tensor product of the associated sheaves.
+* `Stacks.SheafOfModules.Tensor.sheafificationTensorUnitIso`: the comparison
+  `(P ⊗ Q)^# ≅ (P^# ⊗ Q^#)^#` for the sealed sheafification, the sheafification of the tensor
+  product of two units.
 
 ## Main results
 
-* `PresheafOfModules.sheafification_hom_ext`: two morphisms out of the sheafification of a
-  presheaf of modules whose composites with the unit agree are equal.
 * `PresheafOfModules.sheafificationTensorIso`: sheafification commutes with the tensor product of
   presheaves of modules, naturally in both presheaves of modules.
 * `PresheafOfModules.sheafificationTensorIso_hom_unit_tmul`: that isomorphism sends the image of
   a pure tensor of sheafification-unit images to the sheafification-unit image of the original
   pure tensor.
+* `Stacks.SheafOfModules.Tensor.isIso_sheafification_map_tensorHom_unit`: the sealed
+  sheafification inverts the tensor product of two of its units.
+
+## Implementation notes
+
+The sealed sheafification `Stacks.SheafOfModules.Tensor.sheafification`, its adjunctions and the
+comparison `Stacks.SheafOfModules.Tensor.sheafificationIso` with Mathlib's sheafification live in
+`StacksFrontier.Algebra.Category.ModuleCat.Sheaf.SealedSheafification`, below this file, so that
+extension of scalars for sheaves of modules
+(`Stacks.Sheaves.RingedToposModules.extendScalars`) can end with the same seal as the tensor
+product sheaf without importing the tensor-product material here.
+
+The two additivity instances `PresheafOfModules.sheafification_additive` and
+`Stacks.SheafOfModules.Tensor.sheafification_additive` stay in this file. Their hypothesis
+`HasBinaryBiproducts` on sheaves of modules is expensive to search for, and a file that imports
+extension of scalars without the tensor product would otherwise meet them in every search for the
+additivity, or the preservation of zero morphisms, of a sheafification of presheaves of modules.
 -/
 
 @[expose] public section
@@ -124,26 +142,6 @@ instance sheafification_additive [HasBinaryBiproducts (SheafOfModules.{sheafModu
     preservesBinaryBiproducts_of_preservesBinaryCoproducts _
   Functor.additive_of_preservesBinaryBiproducts _
 
-/-- Module sheafification inverts its adjunction unit. -/
-instance sheafification_map_unit_isIso
-    (presheaf : PresheafOfModules.{sheafModule} coefficientPresheaf) :
-    IsIso ((sheafification (R := ring) scalarMap).map
-      ((sheafificationAdjunction (R := ring) scalarMap).unit.app presheaf)) := by
-  let sheafificationFunctor : PresheafOfModules.{sheafModule} coefficientPresheaf ⥤
-      SheafOfModules.{sheafModule} ring := sheafification (R := ring) scalarMap
-  let adjunction : sheafificationFunctor ⊣
-      SheafOfModules.forget.{sheafModule} ring ⋙ restrictScalars scalarMap :=
-    sheafificationAdjunction (R := ring) scalarMap
-  change IsIso (sheafificationFunctor.map (adjunction.unit.app presheaf))
-  let : IsIso (adjunction.counit.app (sheafificationFunctor.obj presheaf)) := inferInstance
-  have inverseEquation : sheafificationFunctor.map (adjunction.unit.app presheaf) =
-      inv (adjunction.counit.app (sheafificationFunctor.obj presheaf)) := by
-    rw [← cancel_mono (adjunction.counit.app (sheafificationFunctor.obj presheaf)),
-      IsIso.inv_hom_id]
-    exact adjunction.left_triangle_components presheaf
-  rw [inverseEquation]
-  infer_instance
-
 end PresheafOfModules
 
 namespace Stacks.SheafOfModules.Tensor
@@ -159,24 +157,6 @@ universe moduleUniverse
 
 variable [J.WEqualsLocallyBijective AddCommGrpCat.{moduleUniverse}]
   [HasWeakSheafify J AddCommGrpCat.{moduleUniverse}]
-
-/-- Sheafification of presheaves of modules over `ringSheaf R`: Mathlib's
-`PresheafOfModules.sheafification` along the identity of `(ringSheaf R).obj`, the last factor of
-`sheafTensor`. It is sealed with `irreducible_def`; `sheafification_def` is the defining
-equation. -/
-noncomputable irreducible_def sheafification :
-    PresheafOfModules.{moduleUniverse} (ringSheaf R).obj ⥤
-      SheafOfModules.{moduleUniverse} (ringSheaf R) :=
-  PresheafOfModules.sheafification (𝟙 (ringSheaf R).obj)
-
-/-- The sheafification adjunction of `sheafification R`: Mathlib's
-`PresheafOfModules.sheafificationAdjunction` along the identity of `(ringSheaf R).obj`,
-transported along `sheafification_def`. -/
-noncomputable def sheafificationAdjunction :
-    sheafification R ⊣ SheafOfModules.forget.{moduleUniverse} (ringSheaf R) ⋙
-      PresheafOfModules.restrictScalars (𝟙 (ringSheaf R).obj) :=
-  (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf R).obj)).ofNatIsoLeft
-    (eqToIso (sheafification_def R).symm)
 
 /-- `sheafification R` is additive, as Mathlib's sheafification is. -/
 instance sheafification_additive
@@ -424,157 +404,12 @@ end Upgrade
 
 end Stacks.BilinearMap
 
-namespace PresheafOfModules
-
-section Unit
-
-variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
-  {R₀ : Cᵒᵖ ⥤ RingCat.{w}} {R : Sheaf J RingCat.{w}} (α : R₀ ⟶ R.obj)
-  [Presheaf.IsLocallyInjective J α] [Presheaf.IsLocallySurjective J α]
-  [J.WEqualsLocallyBijective AddCommGrpCat.{z}] [HasWeakSheafify J AddCommGrpCat.{z}]
-
-/-- An equation between morphisms of presheaves of modules, read on sections. -/
-lemma hom_congr_apply' {R' : Cᵒᵖ ⥤ RingCat.{w}} {M N : PresheafOfModules.{z} R'}
-    {φ ψ : M ⟶ N} (h : φ = ψ) (X : Cᵒᵖ) (x : M.obj X) :
-    Hom.app φ X x = Hom.app ψ X x := by rw [h]
-
-/-- The unit of the sheafification adjunction for presheaves of modules is the canonical
-morphism `PresheafOfModules.toSheafify`. -/
-lemma sheafificationAdjunction_unit_app_eq (M : PresheafOfModules.{z} R₀) :
-    (sheafificationAdjunction α).unit.app M =
-      toSheafify α (CategoryTheory.toSheafify J M.presheaf) :=
-  (toPresheaf _).map_injective rfl
-
-/-- The unit of the sheafification adjunction for presheaves of modules is locally
-surjective. -/
-instance isLocallySurjective_sheafificationAdjunction_unit_app (M : PresheafOfModules.{z} R₀) :
-    IsLocallySurjective J ((sheafificationAdjunction α).unit.app M) :=
-  inferInstanceAs (Presheaf.IsLocallySurjective J (CategoryTheory.toSheafify J M.presheaf))
-
-/-- The unit of the sheafification adjunction for presheaves of modules is locally
-injective. -/
-instance isLocallyInjective_sheafificationAdjunction_unit_app (M : PresheafOfModules.{z} R₀) :
-    IsLocallyInjective J ((sheafificationAdjunction α).unit.app M) :=
-  inferInstanceAs (Presheaf.IsLocallyInjective J (CategoryTheory.toSheafify J M.presheaf))
-
-/-- The defining property of the morphism out of a sheafification associated with a morphism
-out of the presheaf. -/
-lemma sheafificationAdjunction_unit_comp_homEquiv_symm {M : PresheafOfModules.{z} R₀}
-    {N : SheafOfModules.{z} R}
-    (φ : M ⟶ (SheafOfModules.forget R ⋙ restrictScalars α).obj N) :
-    (sheafificationAdjunction α).unit.app M ≫ (SheafOfModules.forget R ⋙ restrictScalars α).map
-        (((sheafificationAdjunction α).homEquiv M N).symm φ) = φ := by
-  have h := ((sheafificationAdjunction α).homEquiv M N).apply_symm_apply φ
-  rw [Adjunction.homEquiv_unit] at h
-  exact h
-
-variable {α}
-
-/-- Two morphisms out of the sheafification of a presheaf of modules are equal as soon as
-their composites with the unit of the sheafification adjunction agree. -/
-lemma sheafification_hom_ext {M : PresheafOfModules.{z} R₀} {N : SheafOfModules.{z} R}
-    {f g : (sheafification α).obj M ⟶ N}
-    (h : (sheafificationAdjunction α).unit.app M ≫
-          (SheafOfModules.forget R ⋙ restrictScalars α).map f =
-        (sheafificationAdjunction α).unit.app M ≫
-          (SheafOfModules.forget R ⋙ restrictScalars α).map g) :
-    f = g := by
-  refine ((sheafificationAdjunction α).homEquiv M N).injective ?_
-  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit]
-  exact h
-
-/-- Naturality of the unit of the sheafification adjunction. -/
-lemma unit_comp_map {M N : PresheafOfModules.{z} R₀} (φ : M ⟶ N) :
-    (sheafificationAdjunction α).unit.app M ≫
-        (SheafOfModules.forget R ⋙ restrictScalars α).map ((sheafification α).map φ) =
-      φ ≫ (sheafificationAdjunction α).unit.app N :=
-  ((sheafificationAdjunction α).unit.naturality φ).symm
-
-/-- Naturality of the unit of the sheafification adjunction, on sections. -/
-lemma unit_naturality_apply {M N : PresheafOfModules.{z} R₀} (φ : M ⟶ N) (X : Cᵒᵖ)
-    (x : M.obj X) :
-    Hom.app ((sheafification α).map φ).val X
-        (Hom.app ((sheafificationAdjunction α).unit.app M) X x) =
-      Hom.app ((sheafificationAdjunction α).unit.app N) X (Hom.app φ X x) :=
-  hom_congr_apply' (unit_comp_map φ) X x
-
-/-- Composition of morphisms of presheaves of modules, on sections. -/
-lemma comp_app_apply {R' : Cᵒᵖ ⥤ RingCat.{w}} {M N P : PresheafOfModules.{z} R'}
-    (φ : M ⟶ N) (ψ : N ⟶ P) (X : Cᵒᵖ) (x : M.obj X) :
-    Hom.app (φ ≫ ψ) X x = Hom.app ψ X (Hom.app φ X x) := rfl
-
-end Unit
-
-end PresheafOfModules
-
 namespace Stacks.SheafOfModules.Tensor
 
-section SealedSheafification
+section TensorObjIso
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (R : Sheaf J CommRingCat.{w})
   [J.WEqualsLocallyBijective AddCommGrpCat.{z}] [HasWeakSheafify J AddCommGrpCat.{z}]
-
-/-- Mathlib's sheafification of presheaves of modules along the identity of `(ringSheaf R).obj` is
-the sealed `sheafification R`: the canonical isomorphism of two left adjoints of one functor.
-
-It is sealed as well, with `sheafificationIso_def`: its body, `Adjunction.leftAdjointUniq`, is built
-from `mateEquiv` and would otherwise be unfolded by the elaborator and the kernel wherever a section
-of a tensor sheaf is compared in two spellings. Use the characterisations below instead of the
-body. -/
-noncomputable irreducible_def sheafificationIso :
-    PresheafOfModules.sheafification.{z} (𝟙 (ringSheaf R).obj) ≅ sheafification.{_, _, _, z} R :=
-  (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf R).obj)).leftAdjointUniq
-    (sheafificationAdjunction R)
-
-/-- Read through Mathlib's sheafification adjunction, `sheafificationIso R` is the unit of
-`sheafificationAdjunction R`. -/
-lemma homEquiv_sheafificationIso_hom_app (M : PresheafOfModules.{z} (ringSheaf R).obj) :
-    (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf R).obj)).homEquiv M _
-        ((sheafificationIso R).hom.app M) =
-      (sheafificationAdjunction R).unit.app M := by
-  rw [sheafificationIso_def]
-  exact Adjunction.homEquiv_leftAdjointUniq_hom_app _ _ M
-
-/-- `sheafificationIso R` is the isomorphism of the defining equation `sheafification_def` of the
-seal: the sealed adjunction is Mathlib's, transported along that equation. This is the bridge for
-constructions that still carry `eqToIso (sheafification_def R).symm`; new code should use
-`sheafificationIso` and its characterisations directly. -/
-lemma sheafificationIso_eq_eqToIso :
-    sheafificationIso.{_, _, _, z} R = eqToIso (sheafification_def R).symm := by
-  refine Iso.ext (NatTrans.ext (funext fun M ↦ ?_))
-  apply ((PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf R).obj)).homEquiv _ _).injective
-  rw [homEquiv_sheafificationIso_hom_app, Adjunction.homEquiv_unit]
-  rfl
-
-/-- The unit of `sheafificationAdjunction R` is Mathlib's sheafification unit followed by
-`sheafificationIso R`. -/
-lemma unit_comp_sheafificationIso_hom_app (M : PresheafOfModules.{z} (ringSheaf R).obj) :
-    (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf R).obj)).unit.app M ≫
-        (SheafOfModules.forget (ringSheaf R) ⋙ PresheafOfModules.restrictScalars (𝟙 _)).map
-          ((sheafificationIso R).hom.app M) =
-      (sheafificationAdjunction R).unit.app M := by
-  rw [sheafificationIso_def]
-  exact Adjunction.unit_leftAdjointUniq_hom_app _ _ M
-
-/-- Mathlib's sheafification unit is the unit of `sheafificationAdjunction R` followed by the
-inverse of `sheafificationIso R`. -/
-lemma unit_comp_sheafificationIso_inv_app (M : PresheafOfModules.{z} (ringSheaf R).obj) :
-    (sheafificationAdjunction R).unit.app M ≫
-        (SheafOfModules.forget (ringSheaf R) ⋙ PresheafOfModules.restrictScalars (𝟙 _)).map
-          ((sheafificationIso R).inv.app M) =
-      (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf R).obj)).unit.app M := by
-  rw [sheafificationIso_def, Adjunction.leftAdjointUniq_inv_app]
-  exact Adjunction.unit_leftAdjointUniq_hom_app _ _ M
-
-/-- `sheafificationIso R` followed by the counit of `sheafificationAdjunction R` is the counit of
-Mathlib's sheafification adjunction. -/
-lemma sheafificationIso_hom_app_counit (N : SheafOfModules.{z} (ringSheaf R)) :
-    (sheafificationIso R).hom.app
-        ((SheafOfModules.forget (ringSheaf R) ⋙ PresheafOfModules.restrictScalars (𝟙 _)).obj N) ≫
-        (sheafificationAdjunction R).counit.app N =
-      (PresheafOfModules.sheafificationAdjunction (𝟙 (ringSheaf R).obj)).counit.app N := by
-  rw [sheafificationIso_def]
-  exact Adjunction.leftAdjointUniq_hom_app_counit _ _ N
 
 /-- The tensor product of two sheaves of modules is Mathlib's sheafification of the objectwise
 tensor product of the underlying presheaves: the isomorphism form of `sheafTensor_obj_obj`. -/
@@ -584,138 +419,7 @@ noncomputable def sheafTensorObjIso (left right : SheafOfModules.{z} (ringSheaf 
         (PresheafOfModules.tensorObj (O := R.obj) left.val right.val) :=
   (sheafificationIso R).symm.app _
 
-instance sheafification_isLeftAdjoint : (sheafification.{_, _, _, z} R).IsLeftAdjoint :=
-  (sheafificationAdjunction R).isLeftAdjoint
-
-instance isIso_sheafificationAdjunction_counit :
-    IsIso (sheafificationAdjunction.{_, _, _, z} R).counit :=
-  inferInstanceAs (IsIso ((PresheafOfModules.sheafificationAdjunction
-    (𝟙 (ringSheaf R).obj)).ofNatIsoLeft (eqToIso (sheafification_def R).symm)).counit)
-
-/-- The unit of the sealed sheafification is locally surjective. -/
-instance isLocallySurjective_sheafificationAdjunction_unit_app
-    (M : PresheafOfModules.{z} (ringSheaf R).obj) :
-    PresheafOfModules.IsLocallySurjective J ((sheafificationAdjunction R).unit.app M) := by
-  rw [← unit_comp_sheafificationIso_hom_app, PresheafOfModules.IsLocallySurjective,
-    Functor.map_comp]
-  infer_instance
-
-/-- The unit of the sealed sheafification is locally injective. -/
-instance isLocallyInjective_sheafificationAdjunction_unit_app
-    (M : PresheafOfModules.{z} (ringSheaf R).obj) :
-    PresheafOfModules.IsLocallyInjective J ((sheafificationAdjunction R).unit.app M) := by
-  rw [← unit_comp_sheafificationIso_hom_app, PresheafOfModules.IsLocallyInjective,
-    Functor.map_comp]
-  infer_instance
-
-/-- The sealed sheafification inverts its unit. -/
-instance sheafification_map_unit_isIso (M : PresheafOfModules.{z} (ringSheaf R).obj) :
-    IsIso ((sheafification R).map ((sheafificationAdjunction R).unit.app M)) := by
-  have inverseEquation : (sheafification R).map ((sheafificationAdjunction R).unit.app M) =
-      inv ((sheafificationAdjunction R).counit.app ((sheafification R).obj M)) := by
-    rw [← cancel_mono ((sheafificationAdjunction R).counit.app ((sheafification R).obj M)),
-      IsIso.inv_hom_id]
-    exact (sheafificationAdjunction R).left_triangle_components M
-  rw [inverseEquation]
-  infer_instance
-
-/-- Forgetting that a sheaf of modules over `ringSheaf R` is a sheaf and restricting scalars along
-the identity of `(ringSheaf R).obj` is the forgetful functor. -/
-noncomputable def forgetCompRestrictScalarsIdIso :
-    SheafOfModules.forget.{z} (ringSheaf R) ⋙
-        PresheafOfModules.restrictScalars (𝟙 (ringSheaf R).obj) ≅
-      SheafOfModules.forget (ringSheaf R) :=
-  NatIso.ofComponents
-    (fun M ↦ PresheafOfModules.isoMk
-      (fun X ↦ ModuleCat.restrictScalarsId'App _ rfl (M.val.obj X))
-      (fun {_ _} _ ↦ by ext x; rfl))
-    (fun _ ↦ by ext X x; rfl)
-
-/-- The sealed sheafification is left adjoint to the forgetful functor from sheaves of modules to
-presheaves of modules. -/
-noncomputable def sheafificationForgetAdjunction :
-    sheafification.{_, _, _, z} R ⊣ SheafOfModules.forget (ringSheaf R) :=
-  (sheafificationAdjunction R).ofNatIsoRight (forgetCompRestrictScalarsIdIso R)
-
-/-- The unit of `sheafificationForgetAdjunction R` is the unit of `sheafificationAdjunction R`
-followed by `forgetCompRestrictScalarsIdIso R`. -/
-lemma sheafificationForgetAdjunction_unit_app (M : PresheafOfModules.{z} (ringSheaf R).obj) :
-    (sheafificationForgetAdjunction R).unit.app M =
-      (sheafificationAdjunction R).unit.app M ≫
-        (forgetCompRestrictScalarsIdIso R).hom.app ((sheafification R).obj M) := by
-  rw [← Adjunction.homEquiv_id, sheafificationForgetAdjunction,
-    Adjunction.homEquiv_ofNatIsoRight_apply, Adjunction.homEquiv_id]
-
-/-- On sections, the unit of `sheafificationForgetAdjunction R` is that of
-`sheafificationAdjunction R`. -/
-lemma sheafificationForgetAdjunction_unit_app_app_apply
-    (M : PresheafOfModules.{z} (ringSheaf R).obj) (X : Cᵒᵖ) (x : M.obj X) :
-    PresheafOfModules.Hom.app ((sheafificationForgetAdjunction R).unit.app M) X x =
-      PresheafOfModules.Hom.app ((sheafificationAdjunction R).unit.app M) X x := by
-  rw [sheafificationForgetAdjunction_unit_app]
-  rfl
-
-/-- The sealed sheafification commutes with the functors to sheaves of abelian groups. -/
-noncomputable def sheafificationCompToSheaf :
-    sheafification.{_, _, _, z} R ⋙ SheafOfModules.toSheaf (ringSheaf R) ≅
-      PresheafOfModules.toPresheaf (ringSheaf R).obj ⋙ presheafToSheaf J AddCommGrpCat :=
-  Functor.isoWhiskerRight (sheafificationIso R).symm _ ≪≫
-    PresheafOfModules.sheafificationCompToSheaf (𝟙 (ringSheaf R).obj)
-
-variable {R} in
-/-- A morphism of presheaves of modules becomes an isomorphism under the sealed sheafification iff
-it does under Mathlib's sheafification. -/
-lemma isIso_sheafification_map_iff {M N : PresheafOfModules.{z} (ringSheaf R).obj} (f : M ⟶ N) :
-    IsIso ((sheafification R).map f) ↔
-      IsIso ((PresheafOfModules.sheafification (𝟙 (ringSheaf R).obj)).map f) :=
-  (NatIso.isIso_map_iff (sheafificationIso R) f).symm
-
-variable {R}
-
-/-- The defining property of the morphism out of the sealed sheafification associated with a
-morphism out of the presheaf. -/
-lemma sheafificationAdjunction_unit_comp_homEquiv_symm
-    {M : PresheafOfModules.{z} (ringSheaf R).obj} {N : SheafOfModules.{z} (ringSheaf R)}
-    (φ : M ⟶
-      (SheafOfModules.forget (ringSheaf R) ⋙ PresheafOfModules.restrictScalars (𝟙 _)).obj N) :
-    (sheafificationAdjunction R).unit.app M ≫
-        (SheafOfModules.forget (ringSheaf R) ⋙ PresheafOfModules.restrictScalars (𝟙 _)).map
-          (((sheafificationAdjunction R).homEquiv M N).symm φ) = φ := by
-  have h := ((sheafificationAdjunction R).homEquiv M N).apply_symm_apply φ
-  rw [Adjunction.homEquiv_unit] at h
-  exact h
-
-/-- Two morphisms out of the sealed sheafification of a presheaf of modules are equal as soon as
-their composites with the unit agree. -/
-lemma sheafification_hom_ext {M : PresheafOfModules.{z} (ringSheaf R).obj}
-    {N : SheafOfModules.{z} (ringSheaf R)} {f g : (sheafification R).obj M ⟶ N}
-    (h : (sheafificationAdjunction R).unit.app M ≫
-          (SheafOfModules.forget (ringSheaf R) ⋙ PresheafOfModules.restrictScalars (𝟙 _)).map f =
-        (sheafificationAdjunction R).unit.app M ≫
-          (SheafOfModules.forget (ringSheaf R) ⋙ PresheafOfModules.restrictScalars (𝟙 _)).map g) :
-    f = g := by
-  refine ((sheafificationAdjunction R).homEquiv M N).injective ?_
-  rw [Adjunction.homEquiv_unit, Adjunction.homEquiv_unit]
-  exact h
-
-/-- Naturality of the unit of the sealed sheafification. -/
-lemma unit_comp_map {M N : PresheafOfModules.{z} (ringSheaf R).obj} (φ : M ⟶ N) :
-    (sheafificationAdjunction R).unit.app M ≫
-        (SheafOfModules.forget (ringSheaf R) ⋙ PresheafOfModules.restrictScalars (𝟙 _)).map
-          ((sheafification R).map φ) =
-      φ ≫ (sheafificationAdjunction R).unit.app N :=
-  ((sheafificationAdjunction R).unit.naturality φ).symm
-
-/-- Naturality of the unit of the sealed sheafification, on sections. -/
-lemma unit_naturality_apply {M N : PresheafOfModules.{z} (ringSheaf R).obj} (φ : M ⟶ N)
-    (X : Cᵒᵖ) (x : M.obj X) :
-    PresheafOfModules.Hom.app ((sheafification R).map φ).val X
-        (PresheafOfModules.Hom.app ((sheafificationAdjunction R).unit.app M) X x) =
-      PresheafOfModules.Hom.app ((sheafificationAdjunction R).unit.app N) X
-        (PresheafOfModules.Hom.app φ X x) :=
-  PresheafOfModules.hom_congr_apply' (unit_comp_map φ) X x
-
-end SealedSheafification
+end TensorObjIso
 
 end Stacks.SheafOfModules.Tensor
 
@@ -1298,3 +1002,68 @@ lemma isIso_sheafification_tensor_units :
 end TensorSheafify
 
 end PresheafOfModules
+
+namespace Stacks.SheafOfModules.Tensor
+
+section SheafificationTensorUnit
+
+variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C} (R : Sheaf J CommRingCat.{w})
+  [J.WEqualsLocallyBijective AddCommGrpCat.{z}] [HasWeakSheafify J AddCommGrpCat.{z}]
+
+/-- The sealed sheafification inverts the objectwise tensor product of two units of
+`sheafificationForgetAdjunction R`. This is `PresheafOfModules.sheafificationTensorIso` (Tag
+0GMW) at the identity of `R.obj`, read through `isIso_sheafification_map_iff`: Mathlib's
+sheafification inverts each of the two units, so it inverts their tensor product. -/
+theorem isIso_sheafification_map_tensorHom_unit (P Q : PresheafOfModules.{z} (ringSheaf R).obj) :
+    IsIso ((sheafification R).map (PresheafOfModules.tensorHom (O := R.obj)
+      ((sheafificationForgetAdjunction R).unit.app P)
+      ((sheafificationForgetAdjunction R).unit.app Q))) := by
+  have := Stacks.hasSheafCompose_forget₂_commRingCat.{w, v, u} J
+  have hunit (M : PresheafOfModules.{z} (ringSheaf R).obj) :
+      IsIso ((PresheafOfModules.sheafification (𝟙 (ringSheaf R).obj)).map
+        ((sheafificationForgetAdjunction R).unit.app M)) := by
+    refine (isIso_sheafification_map_iff _).mp ?_
+    rw [sheafificationForgetAdjunction_unit_app, Functor.map_comp]
+    infer_instance
+  have hpair : IsIso ((Functor.prod
+        (PresheafOfModules.moduleSheafification.{v, u, w, z} J (Osharp := R) (𝟙 R.obj))
+        (PresheafOfModules.moduleSheafification.{v, u, w, z} J (Osharp := R) (𝟙 R.obj)) ⋙
+      Functor.uncurry.obj (sheafTensor.{u, v, w, z, z} R)).map
+        (((sheafificationForgetAdjunction R).unit.app P,
+          (sheafificationForgetAdjunction R).unit.app Q) : (P, Q) ⟶ (_, _))) :=
+    ((Functor.uncurry.obj (sheafTensor.{u, v, w, z, z} R)).mapIso
+      (Iso.prod (@asIso _ _ _ _ _ (hunit P)) (@asIso _ _ _ _ _ (hunit Q)))).isIso_hom
+  have h := (NatIso.isIso_map_iff
+    (PresheafOfModules.sheafificationTensorIso.{v, u, w, z, z} (Osharp := R) J (𝟙 R.obj))
+    (((sheafificationForgetAdjunction R).unit.app P,
+      (sheafificationForgetAdjunction R).unit.app Q) : (P, Q) ⟶ (_, _))).mp hpair
+  have heq := congrArg (PresheafOfModules.sheafification (𝟙 (ringSheaf R).obj)).map
+    (PresheafOfModules.tensorBifunctor_uncurry_map (O := R.obj)
+      ((sheafificationForgetAdjunction R).unit.app P)
+      ((sheafificationForgetAdjunction R).unit.app Q))
+  exact (isIso_sheafification_map_iff _).mpr
+    ⟨@inv _ _ _ _ _ h, (eq_whisker heq.symm _).trans (@IsIso.hom_inv_id _ _ _ _ _ h),
+      (whisker_eq _ heq.symm).trans (@IsIso.inv_hom_id _ _ _ _ _ h)⟩
+
+/-- **Tag 05NA for the sealed sheafification**: the comparison `(P ⊗ Q)^# ≅ (P^# ⊗ Q^#)^#`, the
+sealed sheafification of the objectwise tensor product of the two units of
+`sheafificationForgetAdjunction R`. Its target is the tensor product sheaf of the two
+sheafifications. -/
+noncomputable def sheafificationTensorUnitIso (P Q : PresheafOfModules.{z} (ringSheaf R).obj) :
+    (sheafification R).obj (PresheafOfModules.tensorObj (O := R.obj) P Q) ≅
+      ((sheafTensor.{u, v, w, z, z} R).obj ((sheafification R).obj P)).obj
+        ((sheafification R).obj Q) :=
+  @asIso _ _ _ _ _ (isIso_sheafification_map_tensorHom_unit R P Q)
+
+/-- The comparison `sheafificationTensorUnitIso R P Q` is the sealed sheafification of the tensor
+product of the two units of `sheafificationForgetAdjunction R`. -/
+lemma sheafificationTensorUnitIso_hom (P Q : PresheafOfModules.{z} (ringSheaf R).obj) :
+    (sheafificationTensorUnitIso R P Q).hom =
+      (sheafification R).map (PresheafOfModules.tensorHom (O := R.obj)
+        ((sheafificationForgetAdjunction R).unit.app P)
+        ((sheafificationForgetAdjunction R).unit.app Q)) :=
+  rfl
+
+end SheafificationTensorUnit
+
+end Stacks.SheafOfModules.Tensor

@@ -90,6 +90,13 @@ tree; see
 * [Stacks Project, Proposition 60.21.1, Tag 07JN](https://stacks.math.columbia.edu/tag/07JN)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory Opposite AlgebraicGeometry
@@ -466,7 +473,7 @@ theorem thickeningRingHom_restrict (e : ℕ) (b : firstOrderExtension D Omega) :
   have hP₀ := firstOrderThickeningSiteMap_comp_P₀ (L.levelStep e)
   have hring : crysSheafRingMap (L.levelStep e) (L.levelCrysRingHom (e + 1) b.fst) =
       L.levelCrysRingHom e b.fst :=
-    (L.ringEquiv b.fst).2 (homOfLE (Nat.le_succ e))
+    (L.ringEquiv b.fst).property (homOfLE (Nat.le_succ e))
   rw [thickeningRingHom_apply, thickeningRingHom_apply, map_add, R.omegaMap_restrict,
     crysSheafRingMap_comp, hP₀, ← crysSheafRingMap_comp, hring]
 

@@ -88,7 +88,7 @@ theorem Scheme.Hom.agreeLocus_ι_comp :
     (Scheme.Hom.agreeLocus f a b h).ι ≫ a = (Scheme.Hom.agreeLocus f a b h).ι ≫ b := by
   have hsub : Set.range ((Scheme.Hom.agreeLocus f a b h).ι ≫ pullback.lift a b h).base ⊆
       Set.range (pullback.diagonal f).base :=
-    Set.range_subset_iff.mpr fun w => w.2
+    Set.range_subset_iff.mpr fun w => w.property
   have hl := IsOpenImmersion.lift_fac (pullback.diagonal f) _ hsub
   have h1 := congrArg (· ≫ pullback.fst f f) hl
   have h2 := congrArg (· ≫ pullback.snd f f) hl
@@ -150,7 +150,7 @@ composition. -/
 theorem finiteEtaleFiberFintypeFunctor_map_fiberPointOfComp {W : Scheme.{u}} (w : W)
     {A : FiniteEtaleOver X} (c : W ⟶ A.left) (τ : A ⟶ A) :
     ((finiteEtaleFiberFintypeFunctor X ((W.algClosedPoint w).map (c ≫ A.hom))).map τ
-        (fiberPointOfComp w c)).1 = (W.algClosedPoint w).hom ≫ c ≫ τ.left :=
+        (fiberPointOfComp w c)).val = (W.algClosedPoint w).hom ≫ c ≫ τ.left :=
   Category.assoc _ _ _
 
 /-- **An automorphism of a connected finite étale cover is determined by one composite.** If `A`
@@ -166,8 +166,8 @@ theorem aut_eq_of_comp_eq {A : FiniteEtaleOver X} [IsConnected A] {V : Scheme.{u
   refine evaluation_aut_injective_of_isConnected (finiteEtaleFiberFintypeFunctor X x') A
     (fiberPointOfComp v c) ?_
   apply Subtype.ext
-  change ((finiteEtaleFiberFintypeFunctor X x').map τ.asIso.hom (fiberPointOfComp v c)).1 =
-    ((finiteEtaleFiberFintypeFunctor X x').map τ'.asIso.hom (fiberPointOfComp v c)).1
+  change ((finiteEtaleFiberFintypeFunctor X x').map τ.asIso.hom (fiberPointOfComp v c)).val =
+    ((finiteEtaleFiberFintypeFunctor X x').map τ'.asIso.hom (fiberPointOfComp v c)).val
   rw [finiteEtaleFiberFintypeFunctor_map_fiberPointOfComp,
     finiteEtaleFiberFintypeFunctor_map_fiberPointOfComp, h]
 

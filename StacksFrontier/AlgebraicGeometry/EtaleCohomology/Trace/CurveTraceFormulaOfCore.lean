@@ -226,14 +226,14 @@ theorem cohomologicalTraceFormula_extensionByZero_of_curveTraceCore_of_bounded
       have hK' := hasPerfectStalks_restriction Λ U.ι K hFs
       have hUrat : IsEmpty (rationalPoints (jU ≫ Y.hom)) := by
         refine ⟨fun x => ?_⟩
-        have hx2 : x.1 ≫ U.ι ≫ J.immersion ≫ J.toBase = 𝟙 _ := by
-          simpa [jU, Y, Category.assoc] using x.2
-        have hy : (x.1 ≫ U.ι).base default ∈ Set.range U.ι := ⟨_, rfl⟩
+        have hx2 : x.val ≫ U.ι ≫ J.immersion ≫ J.toBase = 𝟙 _ := by
+          simpa [jU, Y, Category.assoc] using x.property
+        have hy : (x.val ≫ U.ι).base default ∈ Set.range U.ι := ⟨_, rfl⟩
         rw [Scheme.Opens.range_ι] at hy
         obtain ⟨i, hi⟩ := Set.mem_iUnion.1 hy
         rw [← Scheme.Opens.range_ι] at hi
         obtain ⟨z, hz⟩ := hi
-        obtain ⟨g, hg⟩ := exists_lift_of_isPreimmersion (Z i).ι (x.1 ≫ U.ι) z hz
+        obtain ⟨g, hg⟩ := exists_lift_of_isPreimmersion (Z i).ι (x.val ≫ U.ι) z hz
         exact (hrat i).false ⟨g, by rw [← hJf, ← Category.assoc, hg, Category.assoc]; exact hx2⟩
       have hV : CompactSupportTraceVanishes Λ kbar p q hcard (U.ι ≫ f) (J.restrictOpen U.ι)
           ((etaleModuleRestriction.{u, 0} Λ U.ι).mapCochainComplexPlus.obj K) :=
@@ -322,8 +322,9 @@ theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_eq_sum_of_cohomolog
         (compactSupportFrobeniusCohomology.{u, 0} Λ f J kbar K)),
       perfectDerivedTrace Λ ⟨_, hperf⟩ (DerivedCategory.Plus.ι.map
           (canonicalCompactSupportFrobenius.{u, 0} Λ f J kbar p q hcard K)) =
-        ∑ x : rationalPoints f, perfectDerivedTrace Λ ⟨_, hK (rationalGeometricPoint kbar x.1)⟩
-          (DerivedCategory.Q.map (rationalPointStalkFrobenius.{u, 0} Λ kbar p q hcard x.1 K)) := by
+        ∑ x : rationalPoints f, perfectDerivedTrace Λ ⟨_, hK (rationalGeometricPoint kbar x.val)⟩
+          (DerivedCategory.Q.map
+              (rationalPointStalkFrobenius.{u, 0} Λ kbar p q hcard x.val K)) := by
   obtain ⟨hp, ht⟩ := h
   have := finite_rationalPoints J.toBase
   have : Fintype (rationalPoints (Over.mk J.toBase).hom) :=
@@ -356,8 +357,8 @@ theorem perfectDerivedTrace_canonicalCompactSupportFrobenius_eq_sum_of_curveTrac
       perfectDerivedTrace Λ ⟨_, hperf⟩ (DerivedCategory.Plus.ι.map
           (canonicalCompactSupportFrobenius.{u, 0} Λ f J kbar p q hcard
             ⟨(CochainComplex.singleFunctor _ 0).obj F, CochainComplex.plus_singleFunctor_obj F⟩)) =
-        ∑ x : rationalPoints f, perfectDerivedTrace Λ ⟨_, hFs (rationalGeometricPoint kbar x.1)⟩
-          (DerivedCategory.Q.map (rationalPointStalkFrobenius.{u, 0} Λ kbar p q hcard x.1
+        ∑ x : rationalPoints f, perfectDerivedTrace Λ ⟨_, hFs (rationalGeometricPoint kbar x.val)⟩
+          (DerivedCategory.Q.map (rationalPointStalkFrobenius.{u, 0} Λ kbar p q hcard x.val
             ⟨(CochainComplex.singleFunctor _ 0).obj F, CochainComplex.plus_singleFunctor_obj F⟩)) :=
   perfectDerivedTrace_canonicalCompactSupportFrobenius_eq_sum_of_cohomologicalTraceFormula Λ kbar
     p q hcard f J _ hFs (cohomologicalTraceFormula_extensionByZero_of_curveTraceCore Λ kbar p q

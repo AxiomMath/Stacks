@@ -97,14 +97,14 @@ public theorem ker_surjectiveDividedPowerPolynomialMap
     (J : Ideal B) (hJ : B.ideal.map (RingHom.id B) ≤ J)
     (f : T → B) (hf : J = B.ideal ⊔ Ideal.span (Set.range f))
     (D : DividedPowerEnvelope B (RingHom.id B) J hJ) :
-    RingHom.ker (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).1.toRingHom =
+    RingHom.ker (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).val.toRingHom =
       kernelPresentationIdeal B T f := by
   classical
   let P := setIndexedDividedPowerPolynomialAlgebra B T
   let δ := setIndexedDividedPowerPolynomialDividedPowers B T
   let Ipoly := dividedPowerPolynomialIdeal B.ideal T
   let coeff := setIndexedDividedPowerPolynomialCoefficientDPMorphism B T
-  let ψ := (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).1
+  let ψ := (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).val
   let K := kernelPresentationIdeal B T f
   let Q (t : T) : P :=
     dividedPowerPolynomialVariable B t -
@@ -123,12 +123,12 @@ public theorem ker_surjectiveDividedPowerPolynomialMap
     have hh := congrArg
       (fun g : DividedPowers.DPMorphism B.dividedPowers D.object.dividedPowers =>
         g.toRingHom a)
-      (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).2.1
+      (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).property.1
     change ψ.toRingHom (coeff.toRingHom a) = D.structureMap.toRingHom a at hh
     exact hh
   have hvar (t : T) : ψ (dividedPowerPolynomialVariable B t) =
       D.algebraMap.toRingHom (f t) :=
-    (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).2.2.1 t
+    (surjectiveDividedPowerPolynomialMap B T J hJ f hf D).property.2.1 t
   have hrelmem (r : T →₀ B) (r₀ : B.ideal)
       (_ : r.sum (fun t a => a * f t) = (r₀ : B)) : relation r r₀ ∈ Ipoly :=
     relation_mem_polynomialIdeal B r r₀
@@ -526,10 +526,10 @@ public theorem ker_surjectiveDividedPowerPolynomialMap
     rw [hKcap]
     exact hKprime_stable
   let R := Set.range f
-  let fR : R → B := fun z => z.1
+  let fR : R → B := fun z => z.val
   let i : T → R := fun t => ⟨f t, ⟨t, rfl⟩⟩
-  let chooseT : R → T := fun z => Classical.choose z.2
-  have hchoose (z : R) : f (chooseT z) = z.1 := Classical.choose_spec z.2
+  let chooseT : R → T := fun z => Classical.choose z.property
+  have hchoose (z : R) : f (chooseT z) = z.val := Classical.choose_spec z.property
   let PR := setIndexedDividedPowerPolynomialAlgebra B R
   let δR := setIndexedDividedPowerPolynomialDividedPowers B R
   let IR := dividedPowerPolynomialIdeal B.ideal R
@@ -733,7 +733,7 @@ public theorem ker_surjectiveDividedPowerPolynomialMap
     intro x
     rfl
   let envMap := (D.homEquiv CQR a).symm ⟨bPair, hPair⟩
-  have hEnvPair : IdealPair.Hom.comp (IdealPair.Hom.ofDPMorphism envMap.1) D.algebraMap =
+  have hEnvPair : IdealPair.Hom.comp (IdealPair.Hom.ofDPMorphism envMap.val) D.algebraMap =
       bPair := by
     have hh := D.homEquiv_apply CQR a envMap
     have heq : D.homEquiv CQR a envMap = ⟨bPair, hPair⟩ :=
@@ -741,12 +741,12 @@ public theorem ker_surjectiveDividedPowerPolynomialMap
     rw [heq] at hh
     exact hh.symm
   have hEnvMap (c : B) :
-      envMap.1.toRingHom (D.algebraMap.toRingHom c) = qR (algebraMap B PR c) := by
+      envMap.val.toRingHom (D.algebraMap.toRingHom c) = qR (algebraMap B PR c) := by
     have hh := congrArg (fun g : IdealPair.Hom J (IR.map qR) => g.toRingHom c) hEnvPair
-    change envMap.1.toRingHom (D.algebraMap.toRingHom c) = b c at hh
+    change envMap.val.toRingHom (D.algebraMap.toRingHom c) = b c at hh
     exact hh
   let rho : DividedPowers.DPMorphism δ dpQR := qRMorph.comp ret
-  let lambda : DividedPowers.DPMorphism δ dpQR := envMap.1.comp ψ
+  let lambda : DividedPowers.DPMorphism δ dpQR := envMap.val.comp ψ
   have hrhoCoeff : rho.comp coeffT = a := by
     ext c
     change qR (ret.toRingHom (algebraMap B P c)) =
@@ -754,14 +754,14 @@ public theorem ker_surjectiveDividedPowerPolynomialMap
     rw [hret_coeff]
   have hlambdaCoeff : lambda.comp coeffT = a := by
     ext c
-    change envMap.1.toRingHom (ψ.toRingHom (algebraMap B P c)) =
+    change envMap.val.toRingHom (ψ.toRingHom (algebraMap B P c)) =
       qR (algebraMap B PR c)
     rw [hcoeff', ← halg]
     exact hEnvMap c
   have hvarQR (t : T) :
       lambda (dividedPowerPolynomialVariable B t) =
         rho (dividedPowerPolynomialVariable B t) := by
-    change envMap.1.toRingHom (ψ.toRingHom (dividedPowerPolynomialVariable B t)) =
+    change envMap.val.toRingHom (ψ.toRingHom (dividedPowerPolynomialVariable B t)) =
       qR (ret.toRingHom (dividedPowerPolynomialVariable B t))
     rw [hvar', ← halg, hEnvMap, hret_var']
     exact hqRvar t
@@ -784,10 +784,10 @@ public theorem ker_surjectiveDividedPowerPolynomialMap
     have hqRet : qR (ret.toRingHom x) = 0 := by
       have hh := congrArg
         (fun g : DividedPowers.DPMorphism δ dpQR => g.toRingHom x) hmapsQR
-      change envMap.1.toRingHom (ψ.toRingHom x) = qR (ret.toRingHom x) at hh
+      change envMap.val.toRingHom (ψ.toRingHom x) = qR (ret.toRingHom x) at hh
       have hx0 : ψ.toRingHom x = 0 := RingHom.mem_ker.mp hx
       rw [hx0] at hh
-      change envMap.1.toRingHom 0 = qR (ret.toRingHom x) at hh
+      change envMap.val.toRingHom 0 = qR (ret.toRingHom x) at hh
       rw [map_zero] at hh
       exact hh.symm
     have hretx : ret.toRingHom x ∈ KR :=

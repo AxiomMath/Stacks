@@ -249,7 +249,7 @@ theorem exists_cubeCompatiblePairs :
         (∀ (z : s.D) (n : Xc.fst), eDx (z • n) = kD z • eDx n) ∧
         (∀ m m' : Xc.snd, eAx (m + m') = eAx m + eAx m') ∧
         (∀ (z : s.C') (m : Xc.snd), eAx (z • m) = kC' z • eAx m) ∧
-        (∀ p, eDx (E p).1.1 = π₁ p) ∧ (∀ p, eAx (E p).1.2 = π₂ p) := by
+        (∀ p, eDx (E p).val.1 = π₁ p) ∧ (∀ p, eAx (E p).val.2 = π₂ p) := by
   obtain ⟨I, base, s, eB, kD, kC', kC, hD', -, -, hkD1, hkD2, hkC'1, hkC'2, hDC, hC'C⟩ :=
     exists_situation_of_cube h
   obtain ⟨Xc, eDx, eAx, hDadd, hDsmul, hAadd, hAsmul, hiff⟩ :=
@@ -263,15 +263,15 @@ theorem exists_cubeCompatiblePairs :
       s.relativeSquare_comm Xc := fun p => ⟨(eDx.symm (π₁ p), eAx.symm (π₂ p)), hmem p⟩
   have hbij : Function.Bijective toFun := by
     refine ⟨fun p q hpq => hinj p q ?_ ?_, fun q => ?_⟩
-    · have := congrArg (fun z => eDx z.1.1) hpq
+    · have := congrArg (fun z => eDx z.val.1) hpq
       simpa [toFun] using this
-    · have := congrArg (fun z => eAx z.1.2) hpq
+    · have := congrArg (fun z => eAx z.val.2) hpq
       simpa [toFun] using this
-    · obtain ⟨p, hp1, hp2⟩ := hsurj (eDx q.1.1) (eAx q.1.2) ((hiff _ _).1 q.2)
+    · obtain ⟨p, hp1, hp2⟩ := hsurj (eDx q.val.1) (eAx q.val.2) ((hiff _ _).1 q.property)
       refine ⟨p, Subtype.ext (Prod.ext ?_ ?_)⟩
-      · change eDx.symm (π₁ p) = q.1.1
+      · change eDx.symm (π₁ p) = q.val.1
         rw [hp1, Equiv.symm_apply_apply]
-      · change eAx.symm (π₂ p) = q.1.2
+      · change eAx.symm (π₂ p) = q.val.2
         rw [hp2, Equiv.symm_apply_apply]
   let E : P ≃ₗ[D'] MilnorPatching.compatiblePairsModule.{u} s.toD s.toC' s.DtoC s.C'toC
       s.relativeSquare_comm Xc := LinearEquiv.ofBijective

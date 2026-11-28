@@ -68,8 +68,8 @@ public theorem ordC_unit (hv : v.IsDiscrete) (w : v.integersˣ) :
     right_ne_zero_of_mul_eq_one h1
   have h := Place.ordC_mul hv hw0 hw0'
   rw [h1, ordC_one_of_isDiscrete hv] at h
-  have := ordC_nonneg_of_mem hv (w : v.integers).2 hw0
-  have := ordC_nonneg_of_mem hv ((w⁻¹ : v.integersˣ) : v.integers).2 hw0'
+  have := ordC_nonneg_of_mem hv (w : v.integers).property hw0
+  have := ordC_nonneg_of_mem hv ((w⁻¹ : v.integersˣ) : v.integers).property hw0'
   omega
 
 /-- `ϖ^m O_v` has index `q_v ^ m` in `O_v`. -/
@@ -90,13 +90,13 @@ public theorem index_span_singleton (hv : v.IsDiscrete) {a : v.integers} (ha : a
     (Ideal.span {a} : Ideal v.integers).toAddSubgroup.index =
       v.residueCard ^ (v.ordC (a : v.completion)).toNat := by
   have ha0 : (a : v.completion) ≠ 0 := fun h => ha (Subtype.ext h)
-  obtain ⟨m, hm⟩ := Int.eq_ofNat_of_zero_le (ordC_nonneg_of_mem hv a.2 ha0)
+  obtain ⟨m, hm⟩ := Int.eq_ofNat_of_zero_le (ordC_nonneg_of_mem hv a.property ha0)
   let φ : v.integers →+ v.completion := v.integers.subtype.toAddMonoidHom
   have hφ : Function.Injective φ := Subtype.val_injective
   have htop : (⊤ : AddSubgroup v.integers).map φ = v.ball 0 := by
     ext z
     simp only [AddSubgroup.mem_map, AddSubgroup.mem_top, true_and, Place.mem_ball_zero_iff]
-    exact ⟨by rintro ⟨y, rfl⟩; exact y.2, fun h => ⟨⟨z, h⟩, rfl⟩⟩
+    exact ⟨by rintro ⟨y, rfl⟩; exact y.property, fun h => ⟨⟨z, h⟩, rfl⟩⟩
   have hspan : (Ideal.span {a} : Ideal v.integers).toAddSubgroup.map φ =
       v.ball (v.ordC (a : v.completion)) := by
     ext z
@@ -104,7 +104,7 @@ public theorem index_span_singleton (hv : v.IsDiscrete) {a : v.integers} (ha : a
     constructor
     · rintro ⟨y, ⟨r, rfl⟩, rfl⟩
       have := (Place.mul_mem_ball_iff hv ha0 (m := 0) (y := (r : v.completion))).2
-        (Place.mem_ball_zero_iff.2 r.2)
+        (Place.mem_ball_zero_iff.2 r.property)
       rw [zero_add] at this
       change ((r * a : v.integers) : v.completion) ∈ _
       rwa [MulMemClass.coe_mul, mul_comm]
@@ -163,7 +163,7 @@ public theorem index_range_eq (hv : v.IsDiscrete) {ι : Type*} [Finite ι]
   have ha0 : ∀ i, ((a i : v.integers) : v.completion) ≠ 0 := fun i h0 =>
     Submodule.smithNormalFormCoeffs_ne_zero b h i (Subtype.ext h0)
   have hnn : ∀ i, 0 ≤ v.ordC ((a i : v.integers) : v.completion) := fun i =>
-    ordC_nonneg_of_mem hv (a i).2 (ha0 i)
+    ordC_nonneg_of_mem hv (a i).property (ha0 i)
   have hkey : ((LinearMap.det φ : v.integers) : v.completion) * ((w : v.integers) : v.completion) =
       ∏ i, ((a i : v.integers) : v.completion) := by
     have := congrArg (fun x : v.integers => (x : v.completion)) hw
@@ -231,7 +231,8 @@ public theorem relIndex_translate_stdLattice (hv : v.IsDiscrete) (g : GL (Fin n)
   have hdet0 : (A.det : v.completion) ≠ 0 := by
     rw [coe_det_integralMatrix]
     exact Matrix.GeneralLinearGroup.det_ne_zero g
-  refine ⟨by rw [← coe_det_integralMatrix g hg]; exact ordC_nonneg_of_mem hv A.det.2 hdet0, ?_⟩
+  refine ⟨by rw [← coe_det_integralMatrix g hg]; exact ordC_nonneg_of_mem hv A.det.property hdet0,
+    ?_⟩
   have hφ : Function.Injective (Matrix.mulVecLin A) := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro y hy

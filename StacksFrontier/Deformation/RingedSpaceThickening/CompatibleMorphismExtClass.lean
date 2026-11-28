@@ -55,8 +55,6 @@ open AlgebraicGeometry.RingedSpaceThickening.CompatibleMorphism (comparisonX com
 
 universe u v w
 
-attribute [local instance 5000] _root_.SheafOfModules.instAbelian
-
 attribute [local instance 10000] HasDerivedCategory.standard
 
 -- The finite (co)products of the derived category are those of its triangulated structure, not

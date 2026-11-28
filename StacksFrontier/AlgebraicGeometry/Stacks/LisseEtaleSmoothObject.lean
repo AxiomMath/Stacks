@@ -96,7 +96,7 @@ theorem representingMap_eq_yoneda_map_baseMap {W U : BigFppfOver B S hS}
     ⟨CatFiberedInGroupoids.homFunctor (Bicategory.InducedBicategory.mkHom b),
       CatFiberedInGroupoids.homFunctor_comp_p _⟩ W (𝟙 W)
   have : ∀ V, (schemeFibredCategory B S hS V).val.p.IsFibered :=
-    fun V => (schemeFibredCategory B S hS V).2.isFibered
+    fun V => (schemeFibredCategory B S hS V).property.isFibered
   have he := congrArg (StacksRepresentableCFG.sliceHomOfIsoClass
     (StacksRepresentableCFG.EquivalenceOver.refl (Over.forget U))) h
   have hbridge : ∀ a : (schemeFibredCategory B S hS U).val.p.Fiber W,

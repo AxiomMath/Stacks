@@ -98,7 +98,7 @@ theorem isIrrelevant_cokernel_of_mem_range {M N : FiniteGradedModules.{u, u, w} 
     change (cokernel.π φ).hom.toLinearMap.toAddMonoidHom _ = c
     rw [← hd, ht']
     exact DirectSum.decompose_of_mem_same (cokernel φ).obj.grade hc
-  obtain ⟨P, hP⟩ := hcoker i _ (DirectSum.decompose N.obj.grade t i).2
+  obtain ⟨P, hP⟩ := hcoker i _ (DirectSum.decompose N.obj.grade t i).property
   refine isIrrelevantElement_of_annihilated 𝒜 ⟨P, fun k hk a ha => ?_⟩
   obtain ⟨m, hm⟩ := hP k hk a ha
   have hcomp : (cokernel.π φ).hom.toLinearMap (φ.hom.toLinearMap m) = 0 :=

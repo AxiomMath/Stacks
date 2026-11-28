@@ -121,7 +121,7 @@ private lemma ringKrullDim_quotient_le_supportDim {A : Type u} [CommRing A]
   rw [ringKrullDim_quotient,
     show PrimeSpectrum.zeroLocus (R := A) (p.asIdeal : Set A) = Set.Ici p from rfl]
   exact Order.krullDim_le_of_strictMono
-    (fun q : Set.Ici p => (⟨q.1, hsub q.2⟩ : Module.support A N)) (fun _ _ h => h)
+    (fun q : Set.Ici p => (⟨q.val, hsub q.property⟩ : Module.support A N)) (fun _ _ h => h)
 
 /-- **Stacks 0A7U, read on cohomology.** The support of `H^i(K)` has dimension at most `-i`. -/
 private lemma supportDim_homology_le {A : Type u} [CommRing A] [IsNoetherianRing A]
@@ -189,14 +189,14 @@ private lemma exists_smul_pow_eq_zero {A : Type u} [CommRing A] [IsNoetherianRin
         (Localization.AtPrime p.asIdeal)] at h1
     obtain ⟨c, hc⟩ := (IsLocalization.map_eq_zero_iff p.asIdeal.primeCompl _ x).mp
       (hm' _ hmapmem)
-    exact ⟨c.1, c.2, hc⟩
+    exact ⟨c.val, c.property, hc⟩
   -- a common witness for a finite generating set
   obtain ⟨G, hG⟩ := (IsNoetherian.noetherian (p.asIdeal ^ (m + 1)) : (p.asIdeal ^ (m + 1)).FG)
   have hmemG : ∀ g : G, (g : A) ∈ p.asIdeal ^ (m + 1) := by
     intro g
     rw [← hG]
-    exact Submodule.subset_span g.2
-  choose c hc hcz using fun g : G => hzero g.1 (hmemG g)
+    exact Submodule.subset_span g.property
+  choose c hc hcz using fun g : G => hzero g.val (hmemG g)
   refine ⟨m + 1, ∏ g ∈ G.attach, c g, by omega, ?_, ?_⟩
   · exact p.asIdeal.primeCompl.prod_mem (fun g _ => hc g)
   · intro x hx

@@ -135,7 +135,7 @@ private theorem isTamelyRamified_of_tensorProduct_surjective
         IsScalarTower.algebraMap_eq A K L, RingHom.coe_comp]
       exact (algebraMap K L).injective.comp (IsFractionRing.injective A K)
     have hlocal : IsLocalHom (algebraMap A B) := by
-      apply ((IsLocalRing.local_hom_TFAE (algebraMap A B)).out 1 5).mpr
+      apply ((IsLocalRing.local_hom_tfae (algebraMap A B)).out 1 5).mpr
       change (IsLocalRing.maximalIdeal B).under A = IsLocalRing.maximalIdeal A
       rw [← Ideal.under_under (B := C), IsLocalization.AtPrime.under_maximalIdeal B m]
       exact (Ideal.LiesOver.over (P := m) (p := IsLocalRing.maximalIdeal A)).symm
@@ -203,9 +203,6 @@ private theorem isTamelyRamified_fieldRange
     Stacks.KummerExtension.IsTamelyRamified A K g.fieldRange :=
   isTamelyRamified_of_algHom A K _ L g.equivFieldRange.symm.toAlgHom hL
 
-set_option maxHeartbeats 1000000 in
--- Transporting the field and algebra structures in the finite-join induction requires
--- more elaboration steps than the default heartbeat limit.
 private theorem isTamelyRamified_iSup
     (A : Type u) (K : Type v) (Ω : Type w)
     [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]

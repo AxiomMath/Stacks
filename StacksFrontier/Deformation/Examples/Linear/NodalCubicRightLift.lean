@@ -200,7 +200,7 @@ theorem isUnit_nOneToQLift_alpha_add_one : IsUnit (nOneToQLift (alphaRoot + 1)) 
 def nModToQLift : NMod →+* QLift :=
   IsLocalization.lift (M := Submonoid.powers (alphaRoot + 1)) (g := nOneToQLift) (by
     intro y
-    obtain ⟨k, hk⟩ := y.2
+    obtain ⟨k, hk⟩ := y.property
     rw [← hk, map_pow]
     exact IsUnit.pow _ isUnit_nOneToQLift_alpha_add_one)
 

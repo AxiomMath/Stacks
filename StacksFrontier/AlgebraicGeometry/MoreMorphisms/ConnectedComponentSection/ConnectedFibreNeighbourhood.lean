@@ -86,15 +86,15 @@ theorem exists_isCompact_opens_geometricallyConnected_fibers
     Y.isBasis_affineOpens.exists_subset_of_mem_open hyV hVopen
   let W : (pullback f g : Scheme.{u}).Opens := (pullback.fst f g ≫ f) ⁻¹ᵁ V₀
   have hEcompact : IsCompact ((pullback.fst f g ≫ f) ⁻¹' (V₀ : Set Y)) :=
-    QuasiCompact.isCompact_preimage _ V₀.2 hV₀aff.isCompact
+    QuasiCompact.isCompact_preimage _ V₀.is_open' hV₀aff.isCompact
   have hWqs : QuasiSeparatedSpace (W : Set ↥(pullback f g)) :=
-    (isQuasiSeparated_iff_quasiSeparatedSpace _ W.2).mp
+    (isQuasiSeparated_iff_quasiSeparatedSpace _ W.is_open').mp
       ((pullback.fst f g ≫ f).isQuasiSeparated_preimage hV₀aff.isQuasiSeparated)
   have hAcompact : IsCompact ((sectionedPullback f g σ hσ).locus ∩
       (W : Set ↥(pullback f g))) :=
     isCompact_inter_compact_open_of_isLocallyConstructible _ _
       (isLocallyConstructible_locus h055P _ inferInstance inferInstance inferInstance)
-      W.2 hEcompact hWqs
+      W.is_open' hEcompact hWqs
   have hcond : ∀ {A B C : Scheme.{u}} (a : A ⟶ C) (b : B ⟶ C) (e : ↥(pullback a b)),
       a (pullback.fst a b e) = b (pullback.snd a b e) := fun a b e => by
     simpa only [Scheme.Hom.comp_apply] using
@@ -131,7 +131,8 @@ theorem exists_isCompact_opens_geometricallyConnected_fibers
     compact_open_image_of_pullback_compatible_open (pullback.fst f g)
       ((sectionedPullback f g σ hσ).locus ∩ (W : Set ↥(pullback f g)))
       (finiteLocallyFree_isOpenMap_and_isClosedMap (pullback.fst f g)).1
-      ((sectionedPullback_locus_isOpen h055R f g σ hσ hfp hflat hreduced).inter W.2) hAcompact
+      ((sectionedPullback_locus_isOpen h055R f g σ hσ hfp hflat hreduced).inter
+          W.is_open') hAcompact
       hBcompat
   have hgc : ∀ U : X.Opens, pullback.fst f g ⁻¹' U =
       (sectionedPullback f g σ hσ).locus ∩ (pullback.fst f g ≫ f) ⁻¹' (V₀ : Set Y) →

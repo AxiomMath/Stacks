@@ -244,7 +244,8 @@ theorem isQuasicoherent_pulledIdeal (A : ArtinianLocalAlgCat.{u, u, u} Λ k)
     (X : Over (Spec (CommRingCat.of k)))
     (hA : IsLocalRing.maximalIdeal (A : Type u) ^ 2 = ⊥) :
     (SchemeDeformationCategory.pulledIdeal A X).IsQuasicoherent :=
-  (SheafOfModules.isQuasicoherent _).prop_of_iso (pulledIdealIsoFree A X hA).symm
+  (SheafOfModules.isQuasicoherent (structureSheafRing X.left.toRingedSpace)).prop_of_iso
+    (pulledIdealIsoFree A X hA).symm
     (inferInstance : (SheafOfModules.free (R := structureSheafRing X.left.toRingedSpace)
         (ULift.{u} (Fin (residueKerRank A hA)))).IsQuasicoherent)
 
@@ -340,7 +341,7 @@ theorem exists_isomorphic_fiberSolution :
     rw [← bh₀, Iso.inv_hom_id_assoc]
   have hQ := Q.isIso_firstOrderIdealMap
   have hY : IsIso ((thickeningSquare ht R.immersion.toLRSHom.toShHom
-      R.toBase.toLRSHom.toShHom hi commRS).firstOrderIdealMap hi ht).1 :=
+      R.toBase.toLRSHom.toShHom hi commRS).firstOrderIdealMap hi ht).val :=
     isIso_firstOrderIdealMap_of_iso (ht := ht) Q.i Q.f' Q.i_firstOrder Q.comm
       R.immersion.toLRSHom.toShHom R.toBase.toLRSHom.toShHom hi commRS e.inv th bh
   have hc := MorphismOfThickenings.isIso_conormalSheafMap_of_isIso

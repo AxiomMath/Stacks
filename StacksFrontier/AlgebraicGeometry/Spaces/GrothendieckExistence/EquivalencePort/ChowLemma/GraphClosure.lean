@@ -150,8 +150,8 @@ is a closed immersion.** For `φ : h_V ⟶ X`, `u : h_D ⟶ X` over a separated 
 pullback square `h_P = h_V ×_X h_D`, the morphism of schemes `P ⟶ V ×_S D` is a closed
 immersion: it is the base change of the diagonal of `X`. -/
 theorem C1573.isClosedImmersion_toScheme_lift_of_isSeparated (X : AlgebraicSpaces B S hS)
-    (f : X.1 ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))) (hsep : IsSeparated B S hS f)
-    {D V P : BigFppfOver B S hS} (u : yoneda.obj D ⟶ X.1) (φ : yoneda.obj V ⟶ X.1)
+    (f : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS)))) (hsep : IsSeparated B S hS f)
+    {D V P : BigFppfOver B S hS} (u : yoneda.obj D ⟶ X.obj) (φ : yoneda.obj V ⟶ X.obj)
     (a : P ⟶ V) (b : P ⟶ D) (h : IsPullback (yoneda.map a) (yoneda.map b) φ u)
     (w : (BigFppfOver.toScheme B S hS).map a ≫ B.inclusion.map V.hom =
       (BigFppfOver.toScheme B S hS).map b ≫ B.inclusion.map D.hom) :
@@ -213,9 +213,9 @@ open subscheme `o : T₀ ⟶ Z₂` with a morphism `τ : h_{T₀} ⟶ X` and a l
 such that `h_D ≅ h_{T₀} ×_X h_D`, and the chart `h_{TV} = h_{T₀} ×_X h_V` of `T₀` is closed in
 `V ×_S Z₂`. -/
 theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
-    (f : X.1 ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
+    (f : X.obj ⟶ yoneda.obj (Over.mk (𝟙 (B.obj hS))))
     (hsep : IsSeparated B S hS f) (hlft : IsLocallyOfFiniteType B S hS f)
-    {D Z V : BigFppfOver B S hS} (u : yoneda.obj D ⟶ X.1) (hu : IsOpenImmersion B S hS u)
+    {D Z V : BigFppfOver B S hS} (u : yoneda.obj D ⟶ X.obj) (hu : IsOpenImmersion B S hS u)
     (j₀ : D ⟶ Z) [AlgebraicGeometry.IsOpenImmersion ((BigFppfOver.toScheme B S hS).map j₀)]
     [QuasiCompact ((BigFppfOver.toScheme B S hS).map j₀)]
     [CompactSpace ((BigFppfOver.toScheme B S hS).obj D)]
@@ -224,7 +224,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
     [IsLocallyNoetherian ((BigFppfOver.toScheme B S hS).obj Z)]
     [_root_.AlgebraicGeometry.IsSeparated (B.inclusion.map Z.hom)]
     (huqc : IsQuasiCompact B S hS u)
-    (φ : yoneda.obj V ⟶ X.1)
+    (φ : yoneda.obj V ⟶ X.obj)
     (hφs : (MorphismProperty.inverseImage (@Surjective.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf φ)
     (hφe : (MorphismProperty.inverseImage (@Etale.{u} : MorphismProperty Scheme.{u})
@@ -236,7 +236,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
       (_ : K.supportSet = ((BigFppfOver.toScheme B S hS).map j₀).opensRange.carrierᶜ)
       (Z₂ T₀ TV : BigFppfOver B S hS) (b : Z₂ ⟶ Z)
       (eZ₂ : (BigFppfOver.toScheme B S hS).obj Z₂ ≅ AlgebraicGeometry.blowUp K)
-      (o : T₀ ⟶ Z₂) (τ : yoneda.obj T₀ ⟶ X.1) (σ : D ⟶ T₀) (pT : TV ⟶ T₀) (tV : TV ⟶ V)
+      (o : T₀ ⟶ Z₂) (τ : yoneda.obj T₀ ⟶ X.obj) (σ : D ⟶ T₀) (pT : TV ⟶ T₀) (tV : TV ⟶ V)
       (c : (BigFppfOver.toScheme B S hS).obj TV ⟶
         pullback (B.inclusion.map V.hom) (B.inclusion.map Z₂.hom)),
       eZ₂.hom ≫ AlgebraicGeometry.blowUpToBase K = (BigFppfOver.toScheme B S hS).map b ∧
@@ -453,7 +453,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
     rw [heTdef, asIso_hom, hpullT.w, Category.comp_id]
   have hoopen : AlgebraicGeometry.IsOpenImmersion (F.map o) :=
     hTopen.property (𝟙 (yoneda.obj Z₂)) _ _ hpullT
-  set τ : yoneda.obj T₀ ⟶ X.1 := eT.hom ≫ T.ι ≫ pullback.fst f gZ with hτdef
+  set τ : yoneda.obj T₀ ⟶ X.obj := eT.hom ≫ T.ι ≫ pullback.fst f gZ with hτdef
   set σ : D ⟶ T₀ := yoneda.preimage (toSchemeTheoreticImage B S hS s ≫ eT.inv) with hσdef
   have hσy : yoneda.map σ = toSchemeTheoreticImage B S hS s ≫ eT.inv := Functor.map_preimage _ _
   have hσu : yoneda.map σ ≫ τ = u := by
@@ -469,7 +469,7 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
     exact hjDb
   have hY := isAlgebraicSpace_yoneda B S hS (Over.mk (𝟙 (B.obj hS)))
   have hXZ : IsAlgebraicSpace B S hS (pullback f gZ) :=
-    isAlgebraicSpace_pullback B S hS f gZ X.2 (isAlgebraicSpace_yoneda B S hS Z₂) hY
+    isAlgebraicSpace_pullback B S hS f gZ X.property (isAlgebraicSpace_yoneda B S hS Z₂) hY
   have hgZsep : IsSeparated B S hS gZ := by
     rw [hgZ, isSeparated_yoneda_map_iff]
     change _root_.AlgebraicGeometry.IsSeparated (AlgebraicGeometry.blowUpToBase K ≫ pZ)
@@ -479,10 +479,11 @@ theorem C1573.exists_flattenedGraphClosure (X : AlgebraicSpaces B S hS)
       (isSeparated_of_isIso B S hS _) (isSeparated_pullback B S hS gZ f hgZsep)
     rwa [pullbackSymmetry_hom_comp_snd] at h'
   have hsu : s ≫ pullback.fst f gZ = u := pullback.lift_fst _ _ _
-  have hpbD := isPullback_toSchemeTheoreticImage_of_isOpenImmersion hXZ X.2 _ hfstsep u hu huqc
+  have hpbD := isPullback_toSchemeTheoreticImage_of_isOpenImmersion hXZ X.property _ hfstsep u
+    hu huqc
     s hsu
   have hτpb : ∀ {A Q : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u} {m : A ⟶ T.toFunctor} {r : A ⟶ Q}
-      {g : Q ⟶ X.1}, IsPullback m r (T.ι ≫ pullback.fst f gZ) g →
+      {g : Q ⟶ X.obj}, IsPullback m r (T.ι ≫ pullback.fst f gZ) g →
       IsPullback (m ≫ eT.inv) r τ g := fun h =>
     h.of_iso (Iso.refl _) eT.symm (Iso.refl _) (Iso.refl _) (by simp) (by simp) (by simp [hτdef])
       (by simp)

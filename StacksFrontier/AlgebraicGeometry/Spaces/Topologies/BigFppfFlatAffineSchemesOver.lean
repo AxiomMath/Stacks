@@ -221,8 +221,6 @@ instance flatRestriction_preservesFiniteLimits :
   dsimp only [flatRestriction]
   infer_instance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the final `infer_instance` composes `PreservesFiniteColimits` through `flatRestriction`
 /-- Restriction to the flat affine schemes over `U` preserves finite colimits. -/
 instance flatRestriction_preservesFiniteColimits :
     PreservesFiniteColimits (flatRestriction V₀ hV₀ e) := by

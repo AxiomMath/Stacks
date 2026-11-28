@@ -409,7 +409,7 @@ def restrClassX (z : kernelIdeal P.presentation.hom (op U)) :
   ((modulePullback g).obj (cX P)).val.map i.op (unitClassX g P U z)
 
 theorem classY_map {V W' : (Opens Y.carrier)ᵒᵖ} (j : V ⟶ W') (z : kernelIdeal (presY f g).hom V)
-    (z' : kernelIdeal (presY f g).hom W') (hz : z'.1 = ((FY f g).obj.map j).hom z.1) :
+    (z' : kernelIdeal (presY f g).hom W') (hz : z'.val = ((FY f g).obj.map j).hom z.val) :
     classY g W' z' =
       (cY f g).val.map j
         (classY g V z) := by
@@ -421,7 +421,7 @@ theorem classY_map {V W' : (Opens Y.carrier)ᵒᵖ} (j : V ⟶ W') (z : kernelId
 
 theorem ψ₀_restrClassX (z : kernelIdeal P.presentation.hom (op U))
     (z' : kernelIdeal (presY f g).hom (op W))
-    (hz : z'.1 = ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.1)) :
+    (hz : z'.val = ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.val)) :
     (ψ₀ g P).val.app (op W) (restrClassX g P U i z) = classY g (op W) z' := by
   have h1 := PresheafOfModules.naturality_apply (ψ₀ g P).val i.op (unitClassX g P U z)
   rw [ψ₀_unitClassX] at h1
@@ -432,19 +432,19 @@ theorem ψ₀_restrClassX (z : kernelIdeal P.presentation.hom (op U))
 
 theorem ιβ₀_classβ' (w : kernelIdeal Q.presentation.hom (op W))
     (z' : kernelIdeal (presY f g).hom (op W))
-    (hz : z'.1 = ((Φβ g Q).hom.app (op W)).hom w.1) :
+    (hz : z'.val = ((Φβ g Q).hom.app (op W)).hom w.val) :
     (ιβ₀ g Q).val.app (op W) (classβ g Q (op W) w) = classY g (op W) z' :=
   (ιβ₀_classβ g Q (op W) w).trans (congrArg (classY g (op W)) (Subtype.ext hz.symm))
 
 /-- The pair of local conormal classes `([z], [w]) ∈ N₀(W)`. -/
 def cpair (z : kernelIdeal P.presentation.hom (op U)) (w : kernelIdeal Q.presentation.hom (op W))
-    (h : ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.1) =
-      ((Φβ g Q).hom.app (op W)).hom w.1) : (N₀ g P Q).val.obj (op W) :=
+    (h : ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.val) =
+      ((Φβ g Q).hom.app (op W)).hom w.val) : (N₀ g P Q).val.obj (op W) :=
   SheafOfModules.pullbackMk (ψ₀ g P) (ιβ₀ g Q) (op W) (restrClassX g P U i z)
     (classβ g Q (op W) w)
     ((ψ₀_restrClassX g P U i z ⟨_, Stacks.Sites.Conormal.kernelIdeal_le_comap
         Q.presentation.hom (presY f g).hom (Φβ g Q).hom
-        (Stacks.Sites.Conormal.hom_of_comp_eq (Φβ_comp_presY g Q)) (op W) w.2⟩ h.symm).trans
+        (Stacks.Sites.Conormal.hom_of_comp_eq (Φβ_comp_presY g Q)) (op W) w.property⟩ h.symm).trans
       (ιβ₀_classβ' g Q w _ rfl).symm)
 
 /-- A local conormal class of the presentation of `𝒪_X` by `𝒪_{X'}`. -/
@@ -472,7 +472,7 @@ theorem unitDiffX_eq (z : (FX P).obj.obj (op U)) :
         (diffX P U z) := rfl
 
 theorem dX_classX (z : kernelIdeal P.presentation.hom (op U)) :
-    (dX P).val.app (op U) (classX P U z) = diffX P U z.1 := by
+    (dX P).val.app (op U) (classX P U z) = diffX P U z.val := by
   have h := Stacks.Sites.Conormal.conormalSequence_f_class.{u, u, u, u}
     (Opens.grothendieckTopology X.carrier) (inverseImageBaseRing f) (FX P) X.sheaf
     (freeAlgebraSheafCoefficientMap _ _ _) P.presentation (op U) z
@@ -480,7 +480,7 @@ theorem dX_classX (z : kernelIdeal P.presentation.hom (op U)) :
   exact h
 
 theorem dβ_classβ (W' : (Opens Y.carrier)ᵒᵖ) (w : kernelIdeal Q.presentation.hom W') :
-    (dβ g Q).val.app W' (classβ g Q W' w) = diffβ g Q W' w.1 := by
+    (dβ g Q).val.app W' (classβ g Q W' w) = diffβ g Q W' w.val := by
   have h := Stacks.Sites.Conormal.conormalSequence_f_class.{u, u, u, u}
     (Opens.grothendieckTopology Y.carrier) (inverseImageBaseRing (g ≫ f)) (Fβ g Q) Y.sheaf
     (freeAlgebraSheafCoefficientMap _ _ _) Q.presentation W' w
@@ -498,9 +498,9 @@ theorem dN_snd : dN g P Q ≫ pullback.snd _ _ = pullback.snd _ _ ≫ dβ g Q :=
 
 theorem dN_cpair (z : kernelIdeal P.presentation.hom (op U))
     (w : kernelIdeal Q.presentation.hom (op W))
-    (h : ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.1) =
-      ((Φβ g Q).hom.app (op W)).hom w.1) :
-    (dN g P Q).val.app (op W) (cpair g P Q U i z w h) = dpair g P Q U i z.1 w.1 h := by
+    (h : ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.val) =
+      ((Φβ g Q).hom.app (op W)).hom w.val) :
+    (dN g P Q).val.app (op W) (cpair g P Q U i z w h) = dpair g P Q U i z.val w.val h := by
   refine SheafOfModules.pullback_section_ext _ _ _ ?_ ?_
   · refine (comp_app_apply' _ _ _ _).symm.trans ?_
     refine (congrArg (fun t : N₀ g P Q ⟶ _ ↦ t.val.app (op W) (cpair g P Q U i z w h))
@@ -524,7 +524,7 @@ theorem dN_cpair (z : kernelIdeal P.presentation.hom (op U))
 
 theorem δX_classX (z : kernelIdeal P.presentation.hom (op U)) :
     (δX P).val.app (op U) (classX P U z) =
-      P.ideal.app (op U) ⟨(P.lift.hom.app (op U)).hom z.1, P.lift_mem_kernelIdeal (op U) z⟩ := by
+      P.ideal.app (op U) ⟨(P.lift.hom.app (op U)).hom z.val, P.lift_mem_kernelIdeal (op U) z⟩ := by
   have h := Stacks.Sites.Conormal.conormalDesc_toAssociatedModule.{u, u, u, u} P.presentation F
     P.idealRestriction (op U) z
   unfold δX classX
@@ -532,7 +532,7 @@ theorem δX_classX (z : kernelIdeal P.presentation.hom (op U)) :
 
 theorem δβ_classβ (W' : (Opens Y.carrier)ᵒᵖ) (w : kernelIdeal Q.presentation.hom W') :
     (δβ g Q).val.app W' (classβ g Q W' w) =
-      Q.ideal.app W' ⟨(Q.lift.hom.app W').hom w.1, Q.lift_mem_kernelIdeal W' w⟩ := by
+      Q.ideal.app W' ⟨(Q.lift.hom.app W').hom w.val, Q.lift_mem_kernelIdeal W' w⟩ := by
   have : Presheaf.IsLocallySurjective (Opens.grothendieckTopology Y.carrier)
       Q.presentation.hom := Q.toAlgebraSquareZeroExtension.presentation_isLocallySurjective
   have h := Stacks.Sites.Conormal.conormalDesc_toAssociatedModule.{u, u, u, u} Q.presentation G
@@ -543,15 +543,15 @@ theorem δβ_classβ (W' : (Opens Y.carrier)ᵒᵖ) (w : kernelIdeal Q.presentat
 /-- `c(ρ_X(z))` for a relation `z` of `α_X`, restricted to `W`: the first half of `Δ`. -/
 def cValue (z : kernelIdeal P.presentation.hom (op U)) : G.val.obj (op W) :=
   G.val.map i.op (c.val.app (op U) (P.ideal.app (op U)
-      ⟨(P.lift.hom.app (op U)).hom z.1, P.lift_mem_kernelIdeal (op U) z⟩))
+      ⟨(P.lift.hom.app (op U)).hom z.val, P.lift_mem_kernelIdeal (op U) z⟩))
 
 theorem Δ_cpair (z : kernelIdeal P.presentation.hom (op U))
     (w : kernelIdeal Q.presentation.hom (op W))
-    (h : ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.1) =
-      ((Φβ g Q).hom.app (op W)).hom w.1) :
+    (h : ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.val) =
+      ((Φβ g Q).hom.app (op W)).hom w.val) :
     (Δ g P Q c).val.app (op W) (cpair g P Q U i z w h) =
       cValue g P c U i z - Q.ideal.app (op W)
-        ⟨(Q.lift.hom.app (op W)).hom w.1, Q.lift_mem_kernelIdeal (op W) w⟩ := by
+        ⟨(Q.lift.hom.app (op W)).hom w.val, Q.lift_mem_kernelIdeal (op W) w⟩ := by
   unfold Δ
   refine (sub_app_apply' _ _ _ _).trans (congrArg₂ (· - ·) ?_ ?_)
   · refine (comp_app_apply' _ _ _ _).trans ?_
@@ -572,11 +572,11 @@ theorem Δ_cpair (z : kernelIdeal P.presentation.hom (op U))
 theorem θ_dpair (θ : N₁ g P Q ⟶ G) (hθ : dN g P Q ≫ θ = Δ g P Q c)
     (z : kernelIdeal P.presentation.hom (op U))
     (w : kernelIdeal Q.presentation.hom (op W))
-    (h : ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.1) =
-      ((Φβ g Q).hom.app (op W)).hom w.1) :
-    θ.val.app (op W) (dpair g P Q U i z.1 w.1 h) =
+    (h : ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.val) =
+      ((Φβ g Q).hom.app (op W)).hom w.val) :
+    θ.val.app (op W) (dpair g P Q U i z.val w.val h) =
       cValue g P c U i z - Q.ideal.app (op W)
-        ⟨(Q.lift.hom.app (op W)).hom w.1, Q.lift_mem_kernelIdeal (op W) w⟩ := by
+        ⟨(Q.lift.hom.app (op W)).hom w.val, Q.lift_mem_kernelIdeal (op W) w⟩ := by
   rw [← dN_cpair g P Q U i z w h, ← Δ_cpair g P Q c U i z w h, ← comp_app_apply', hθ]
 
 theorem dpair_map {U' : Opens X.carrier} (k : U' ⟶ U) {W' : Opens Y.carrier}
@@ -599,21 +599,21 @@ theorem dpair_congr {z z' : (FX P).obj.obj (op U)} {w w' : (Fβ g Q).obj.obj (op
   rfl
 
 theorem cValue_eq_zero (z : kernelIdeal P.presentation.hom (op U))
-    (hz : (P.lift.hom.app (op U)).hom z.1 = 0) : cValue g P c U i z = 0 := by
+    (hz : (P.lift.hom.app (op U)).hom z.val = 0) : cValue g P c U i z = 0 := by
   unfold cValue
-  rw [show (⟨(P.lift.hom.app (op U)).hom z.1, P.lift_mem_kernelIdeal (op U) z⟩ :
+  rw [show (⟨(P.lift.hom.app (op U)).hom z.val, P.lift_mem_kernelIdeal (op U) z⟩ :
       kernelIdeal P.reduction.hom (op U)) = 0 from Subtype.ext hz, map_zero, map_zero]
   exact map_zero (G.val.map i.op).hom
 
 theorem θ_dpair_eq_zero (θ : N₁ g P Q ⟶ G) (hθ : dN g P Q ≫ θ = Δ g P Q c)
     (z : kernelIdeal P.presentation.hom (op U))
     (w : kernelIdeal Q.presentation.hom (op W))
-    (h : ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.1) =
-      ((Φβ g Q).hom.app (op W)).hom w.1)
-    (hz : (P.lift.hom.app (op U)).hom z.1 = 0) (hw : (Q.lift.hom.app (op W)).hom w.1 = 0) :
-    θ.val.app (op W) (dpair g P Q U i z.1 w.1 h) = 0 := by
+    (h : ((FY f g).obj.map i.op).hom (((ΦX g P).hom.app (op U)).hom z.val) =
+      ((Φβ g Q).hom.app (op W)).hom w.val)
+    (hz : (P.lift.hom.app (op U)).hom z.val = 0) (hw : (Q.lift.hom.app (op W)).hom w.val = 0) :
+    θ.val.app (op W) (dpair g P Q U i z.val w.val h) = 0 := by
   rw [θ_dpair g P Q c U i θ hθ z w h, cValue_eq_zero g P c U i z hz,
-    show (⟨(Q.lift.hom.app (op W)).hom w.1, Q.lift_mem_kernelIdeal (op W) w⟩ :
+    show (⟨(Q.lift.hom.app (op W)).hom w.val, Q.lift_mem_kernelIdeal (op W) w⟩ :
       kernelIdeal Q.reduction.hom (op W)) = 0 from Subtype.ext hw, map_zero, sub_zero]
 
 end Pairs

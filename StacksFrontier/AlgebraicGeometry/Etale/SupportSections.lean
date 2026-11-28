@@ -287,8 +287,8 @@ public theorem map_eq_zero_iff_le_zeroOpen
     let E : PreZeroHypercover.{u + 1} V := {
       I₀ := ULift.{u + 1, u} {W : ((SmallEtale.toScheme B S hS).obj U).Opens |
         IsZeroOpen B S hS F U s W}
-      X i := openObject B S hS V (((SmallEtale.toScheme B S hS).map f) ⁻¹ᵁ i.down.1)
-      f i := openObjectι B S hS V (((SmallEtale.toScheme B S hS).map f) ⁻¹ᵁ i.down.1)
+      X i := openObject B S hS V (((SmallEtale.toScheme B S hS).map f) ⁻¹ᵁ i.down.val)
+      f i := openObjectι B S hS V (((SmallEtale.toScheme B S hS).map f) ⁻¹ᵁ i.down.val)
     }
     let G := SmallEtale.inclusion B S hS ⋙ Over.forget (B.obj S hS)
     let Ebase := E.map G
@@ -311,7 +311,7 @@ public theorem map_eq_zero_iff_le_zeroOpen
           refine ⟨i, ?_⟩
           change ∃ y, ((Ebase.map B.inclusion).f i).base y = x
           refine ⟨⟨x, ?_⟩, ?_⟩
-          · change ((SmallEtale.toScheme B S hS).map f).base x ∈ i.down.1
+          · change ((SmallEtale.toScheme B S hS).map f).base x ∈ i.down.val
             exact hxW
           · rw [hmapEi i, openObjectι_map]
             rfl
@@ -354,8 +354,8 @@ public theorem map_eq_zero_iff_le_zeroOpen
     have hzR : ∀ i, F.obj.map (Rsmall.f i).op (F.obj.map f.op s) = 0 := by
       intro i
       let j := α i
-      let W := j.down.1
-      have hW : IsZeroOpen B S hS F U s W := j.down.2
+      let W := j.down.val
+      have hW : IsZeroOpen B S hS F U s W := j.down.property
       have hsubset : Set.range
           ((SmallEtale.toScheme B S hS).map (Rsmall.f i ≫ f)).base ⊆ W := by
         let e := B.inclusion.map (eqToHom (hX i))
@@ -584,7 +584,7 @@ public theorem map_eq_zero_iff_range_subset_zeroOpen
         _ = fS := hqfac
     have hsurj : Function.Surjective ((SmallEtale.toScheme B S hS).map Q).base := by
       intro y
-      obtain ⟨x, hx⟩ : y.1 ∈ Set.range fS.base := y.2
+      obtain ⟨x, hx⟩ : y.val ∈ Set.range fS.base := y.property
       exact ⟨x, Subtype.ext ((congrArg (fun g : Scheme.Hom _ _ => g.base x) hqfacW).trans hx)⟩
     have hQzero : (F.obj.map Q.op).hom ((F.obj.map j.op).hom σ) = 0 :=
       (heq Q j hfac).symm.trans hσ

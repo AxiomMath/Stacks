@@ -44,6 +44,13 @@ directly.
 * [Stacks Project, Tag 06YU](https://stacks.math.columbia.edu/tag/06YU)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.instEssentiallySmallSmallEtaleRingedSite
+attribute [local instance] AlgebraicGeometry.Space.relocalizeModulesEquivalenceSE_functor_additive
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -64,22 +71,28 @@ abbrev rebaseSiteEquivalence :
   SmallEtale.relocalizeEquivalence B W S hW hS h F
 
 /-- The functor of `rebaseSiteEquivalence` is continuous for the étale topologies. -/
-instance isContinuous_rebaseSiteEquivalence_functor :
+theorem isContinuous_rebaseSiteEquivalence_functor :
     (rebaseSiteEquivalence B W S hW hS h hF hF').functor.IsContinuous
       (smallEtaleRingedSite B W hW F hF).J (smallEtaleRingedSite B S hS _ hF').J :=
   SmallEtale.isContinuous_relocalizeEquivalence_functor B W S hW hS h F
 
+attribute [local instance] AlgebraicGeometry.Space.isContinuous_rebaseSiteEquivalence_functor
+
 /-- The inverse of `rebaseSiteEquivalence` is continuous for the étale topologies. -/
-instance isContinuous_rebaseSiteEquivalence_inverse :
+theorem isContinuous_rebaseSiteEquivalence_inverse :
     (rebaseSiteEquivalence B W S hW hS h hF hF').inverse.IsContinuous
       (smallEtaleRingedSite B S hS _ hF').J (smallEtaleRingedSite B W hW F hF).J :=
   SmallEtale.isContinuous_relocalizeEquivalence_inverse B W S hW hS h F
 
+attribute [local instance] AlgebraicGeometry.Space.isContinuous_rebaseSiteEquivalence_inverse
+
 /-- The functor of `rebaseSiteEquivalence` is cocontinuous for the étale topologies. -/
-instance isCocontinuous_rebaseSiteEquivalence_functor :
+theorem isCocontinuous_rebaseSiteEquivalence_functor :
     (rebaseSiteEquivalence B W S hW hS h hF hF').functor.IsCocontinuous
       (smallEtaleRingedSite B W hW F hF).J (smallEtaleRingedSite B S hS _ hF').J :=
   SmallEtale.isCocontinuous_relocalizeEquivalence_functor B W S hW hS h
+
+attribute [local instance] AlgebraicGeometry.Space.isCocontinuous_rebaseSiteEquivalence_functor
 
 /-- **The functor `Ψ : D(𝒪_{Λ_h F}) ⥤ D(𝒪_F)`** induced by restriction of modules along the
 equivalence of small étale sites. -/

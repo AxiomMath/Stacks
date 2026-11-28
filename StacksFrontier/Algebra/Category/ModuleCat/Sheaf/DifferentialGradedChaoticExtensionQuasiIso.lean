@@ -139,7 +139,7 @@ theorem plainTranspose_comp_eq_tensorSquareMap
   refine (congrArg k.toFun (plainTranspose_pure ψ₁ r₁ p x c)).trans ((k.map_smul _ c).trans ?_)
   refine Eq.trans ?_ (congrArg (plainTranspose ψ₂ r₂).toFun
     (tensorSquareMap_pure θ ψ₁ ψ₂ χ h g p x c)).symm
-  refine Eq.trans ?_ (plainTranspose_pure ψ₂ r₂ p ⟨g.toFun x, g.map_grading p x x.2⟩
+  refine Eq.trans ?_ (plainTranspose_pure ψ₂ r₂ p ⟨g.toFun x, g.map_grading p x x.property⟩
     (χ.toAlgebraHom c)).symm
   exact congrArg (fun z => @HSMul.hSMul C₂.Aᵐᵒᵖ Y₂.M Y₂.M _ (MulOpposite.op (χ.toAlgebraHom c)) z)
     (hr x)

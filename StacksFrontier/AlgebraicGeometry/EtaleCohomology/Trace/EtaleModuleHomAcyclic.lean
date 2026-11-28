@@ -287,7 +287,8 @@ theorem ext_eq_zero_etaleModuleHom_of_injective (I : EtaleModules.{u, 0} R X) [I
   let corep := freeYonedaSheafSectionsCorepresentation (Λ := A) U
   refine ext_eq_zero_of_dimensionShift (freeYonedaSheaf (Λ := A) U)
     (fun x : {N : ModuleCat.{u + 1} R // Module.Finite R N} =>
-      (etaleModuleHom x.1 (centralScalars (A := A) x.1) X).obj I) (fun ⟨N, hN⟩ => ?_) n ⟨N, ‹_›⟩ e
+      (etaleModuleHom x.val (centralScalars (A := A) x.val) X).obj I) (fun ⟨N, hN⟩ =>
+          ?_) n ⟨N, ‹_›⟩ e
   obtain ⟨k, π, hπ⟩ := Module.Finite.exists_fin' R N
   let g : freeModuleU.{u} R k ⟶ N := ModuleCat.ofHom (π ∘ₗ
     (LinearEquiv.piCongrRight fun _ : Fin k => ULift.moduleEquiv (R := R) (M := R)).toLinearMap)

@@ -50,7 +50,7 @@ theorem AlgEquiv.apply_eq_self_of_mem_perfectClosure (σ : K ≃ₐ[k] K) {x : K
 restriction of scalars `Aut(K/k') → Aut(K/k)`. -/
 def AlgEquiv.toPerfectClosureAlgEquiv (σ : K ≃ₐ[k] K) : K ≃ₐ[_root_.perfectClosure k K] K :=
   { σ.toRingEquiv with
-    commutes' := fun x ↦ σ.apply_eq_self_of_mem_perfectClosure k K x.2 }
+    commutes' := fun x ↦ σ.apply_eq_self_of_mem_perfectClosure k K x.property }
 
 @[simp]
 theorem AlgEquiv.toPerfectClosureAlgEquiv_apply (σ : K ≃ₐ[k] K) (x : K) :

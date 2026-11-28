@@ -217,7 +217,7 @@ theorem idUnit_naturality (U : Scheme.{u})
     {M N : SheafOfModules.{u} (structureSheafRing U.toSheafedSpace)} (g : M ⟶ N) :
     idUnit U M ≫ (modulePullback (𝟙 U : U ⟶ U).toLRSHom.toShHom).map g =
       g ≫ idUnit U N :=
-  ((Scheme.Modules.pullbackPushforwardAdjunction (𝟙 U)).unit.naturality g).symm
+  (modulePullbackPushforwardAdjunction (𝟙 U : U ⟶ U).toLRSHom.toShHom).unit_naturality g
 
 /-- `idUnit` is inverse to the identification of the pullback of the structure sheaf. -/
 theorem idUnit_comp_pullbackUnitIso (U : Scheme.{u}) :

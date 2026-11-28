@@ -26,15 +26,11 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 attribute [local instance] pointTopology
 attribute [local instance] CategoryTheory.MorphismProperty.relative_isStableUnderBaseChange
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is deep
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_EtaleChartsAndAtlases :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type u) := inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is deep
 /-- Small products of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasProducts_presheaf_EtaleChartsAndAtlases :
@@ -326,7 +322,7 @@ noncomputable def openSubschemeSiteObject
     (U : BigFppfOver B S hS)
     (D : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
     BigFppfOver B S hS :=
-  let hD : B.Contains D.toScheme := (Scheme.size_coe_opens_le _ D).trans_lt U.left.2
+  let hD : B.Contains D.toScheme := (Scheme.size_coe_opens_le _ D).trans_lt U.left.property
   let j : B.obj hD ⟶ U.left := B.inclusion.preimage D.ι
   Over.mk (j ≫ U.hom)
 

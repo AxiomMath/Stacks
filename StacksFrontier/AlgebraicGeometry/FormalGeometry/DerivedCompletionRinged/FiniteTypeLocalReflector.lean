@@ -146,7 +146,7 @@ theorem globalSectionVal_globalSectionOfSection (a : X.O.obj.obj (op U)) (V : (O
     globalSectionVal (globalSectionOfSection X U a) V =
       (X.O.obj.map V.unop.hom.op).hom a := by
   change (Presheaf.globalSectionsEquivSections _
-    ((Presheaf.globalSectionsEquivSections _).symm _)).1 V = _
+    ((Presheaf.globalSectionsEquivSections _).symm _)).val V = _
   rw [Equiv.apply_symm_apply]
 
 /-- **A section of `𝒪` which is an explicit finite linear combination of the restrictions
@@ -180,7 +180,7 @@ theorem idealOfGlobalSections_le_overIdeal_of_section {n : ℕ}
       overIdeal I U :=
   idealOfGlobalSections_le (X.over U) _ (G := overIdeal I U) fun i V =>
     globalSectionVal_globalSectionOfSection X U (s i).val V ▸
-      I.toSubmodule.map_mem V.unop.hom.op (s i).2
+      I.toSubmodule.map_mem V.unop.hom.op (s i).property
 
 /-- **`ℐ|_U` is contained in the ideal sheaf generated on the slice by a generating family of
 sections of `ℐ` over `U`.** This is the content: a section `x` of `ℐ` over `V` is, by the

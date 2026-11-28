@@ -93,11 +93,11 @@ theorem genericStalkMeromorphicToGeneric_rationalToMeromorphic_eq_emb
           (meromorphicFunctionEval B S hS hX (W.genericEtaleChart B S hS hX hdec)
             (rationalToMeromorphic (X := (⟨X, hX⟩ : AlgebraicSpaces B S hS)) P hwa hfin x))) =
       (genericFractionEmbedding B S hS hX hdec hInt hN).emb W x := by
-  have : IsAffine (W.genericEtaleChart B S hS hX hdec).obj.left.left.1 :=
+  have : IsAffine (W.genericEtaleChart B S hS hX hdec).obj.left.left.obj :=
     W.isAffine_genericChart B S hS hX hdec
-  have : IsReduced (W.genericEtaleChart B S hS hX hdec).obj.left.left.1 :=
+  have : IsReduced (W.genericEtaleChart B S hS hX hdec).obj.left.left.obj :=
     W.isReduced_genericChart B S hS hX hdec hInt
-  have : IsLocallyNoetherian (W.genericEtaleChart B S hS hX hdec).obj.left.left.1 :=
+  have : IsLocallyNoetherian (W.genericEtaleChart B S hS hX hdec).obj.left.left.obj :=
     W.isLocallyNoetherian_genericChart B S hS hX hdec hN
   have : IsLocalRing ↥(W.genericHenselianLocalRing B S hS hX hdec) :=
     henselianLocalRing_isLocalRing B S hS X hX (W.genericPoint B S hS X) hdec

@@ -295,7 +295,7 @@ private def cofanFamily {C : Type*} [Category* C]
     (s : Fan fun member ↦ F.obj (op (Z member))) :
     Presieve.FamilyOfElements (F ⋙ coyoneda.obj (op s.pt))
       (Sieve.ofArrows Z c.inj).arrows :=
-  fun {_} p hp ↦ s.proj (factor p hp).1 ≫ F.map (factor p hp).2.1.op
+  fun {_} p hp ↦ s.proj (factor p hp).1 ≫ F.map (factor p hp).2.val.op
 
 /-- The family of local sections determined by a fan is compatible, because the summands of a
 disjoint cofan meet only in the initial object. -/
@@ -312,14 +312,14 @@ private theorem cofanFamily_compatible {C : Type*} [Category* C] [HasInitial C]
   intro T W p g hp
   let d := factor p hp
   let d' := factor (g ≫ p) ((Sieve.ofArrows Z c.inj).downward_closed hp g)
-  have heq : d'.2.1 ≫ c.inj d'.1 = (g ≫ d.2.1) ≫ c.inj d.1 := by
-    calc d'.2.1 ≫ c.inj d'.1 = g ≫ p := d'.2.2.symm
-      _ = g ≫ d.2.1 ≫ c.inj d.1 := congrArg (fun k : T ⟶ c.pt ↦ g ≫ k) d.2.2
+  have heq : d'.2.val ≫ c.inj d'.1 = (g ≫ d.2.val) ≫ c.inj d.1 := by
+    calc d'.2.val ≫ c.inj d'.1 = g ≫ p := d'.2.property.symm
+      _ = g ≫ d.2.val ≫ c.inj d.1 := congrArg (fun k : T ⟶ c.pt ↦ g ≫ k) d.2.property
       _ = _ := by simp
-  have heq' := eq_of_comp_inj_eq F c hmono s.proj hdisj hzero d'.2.1 (g ≫ d.2.1) heq
-  change s.proj d'.1 ≫ F.map d'.2.1.op = (s.proj d.1 ≫ F.map d.2.1.op) ≫ F.map g.op
-  calc s.proj d'.1 ≫ F.map d'.2.1.op = s.proj d.1 ≫ F.map (g ≫ d.2.1).op := heq'
-    _ = (s.proj d.1 ≫ F.map d.2.1.op) ≫ F.map g.op := by
+  have heq' := eq_of_comp_inj_eq F c hmono s.proj hdisj hzero d'.2.val (g ≫ d.2.val) heq
+  change s.proj d'.1 ≫ F.map d'.2.val.op = (s.proj d.1 ≫ F.map d.2.val.op) ≫ F.map g.op
+  calc s.proj d'.1 ≫ F.map d'.2.val.op = s.proj d.1 ≫ F.map (g ≫ d.2.val).op := heq'
+    _ = (s.proj d.1 ≫ F.map d.2.val.op) ≫ F.map g.op := by
         simp [← Functor.map_comp]
 
 /-- **Sections over a disjoint union.** For a sheaf `F`, the restriction maps to the summands
@@ -356,20 +356,20 @@ private noncomputable def isLimit_fan_sections_of_disjoint_cover {C : Type*} [Ca
       cofanFamily F c factor s (c.inj member) hin at ham
     rw [ham]
     let d := factor (c.inj member) hin
-    change s.proj d.1 ≫ F.map d.2.1.op = s.proj member
-    have heq := eq_of_comp_inj_eq F c hmono s.proj hdisj (hzero s.pt) d.2.1 (𝟙 (Z member))
-      (by simpa using d.2.2.symm)
+    change s.proj d.1 ≫ F.map d.2.val.op = s.proj member
+    have heq := eq_of_comp_inj_eq F c hmono s.proj hdisj (hzero s.pt) d.2.val (𝟙 (Z member))
+      (by simpa using d.2.property.symm)
     simpa using heq
   · have hm' : ∀ member, m ≫ F.map (c.inj member).op = s.proj member := hm
     refine ((hPS s) (cofanFamily F c factor s) (hcomp s)).unique ?_
       ((hPS s).isAmalgamation (hcomp s))
     intro T p hp
     let d := factor p hp
-    change m ≫ F.map p.op = s.proj d.1 ≫ F.map d.2.1.op
-    calc m ≫ F.map p.op = m ≫ F.map (d.2.1 ≫ c.inj d.1).op :=
-          congrArg (fun k : T ⟶ c.pt ↦ m ≫ F.map k.op) d.2.2
-      _ = (m ≫ F.map (c.inj d.1).op) ≫ F.map d.2.1.op := by simp [← Functor.map_comp]
-      _ = s.proj d.1 ≫ F.map d.2.1.op := by rw [hm' d.1]
+    change m ≫ F.map p.op = s.proj d.1 ≫ F.map d.2.val.op
+    calc m ≫ F.map p.op = m ≫ F.map (d.2.val ≫ c.inj d.1).op :=
+          congrArg (fun k : T ⟶ c.pt ↦ m ≫ F.map k.op) d.2.property
+      _ = (m ≫ F.map (c.inj d.1).op) ≫ F.map d.2.val.op := by simp [← Functor.map_comp]
+      _ = s.proj d.1 ≫ F.map d.2.val.op := by rw [hm' d.1]
 
 end DisjointSections
 

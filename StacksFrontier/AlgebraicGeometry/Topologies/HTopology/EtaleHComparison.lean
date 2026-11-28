@@ -130,17 +130,17 @@ public theorem isPHCovering_of_etale {T : Scheme.{u}} {I : Type v} (X : I → Sc
         ((A u).ι ≫ pullback.snd (f (idx u)) U.ι).isOpenMap.isOpen_range)
       fun x _ ↦ Set.mem_iUnion.mpr ⟨x, hcov x⟩
   have hunion : (⋃ a : {u : U.toScheme // u ∈ s},
-      Set.range ((A a.1).ι ≫ pullback.snd (f (idx a.1)) U.ι).base) = Set.univ := by
+      Set.range ((A a.val).ι ≫ pullback.snd (f (idx a.val)) U.ι).base) = Set.univ := by
     refine Set.eq_univ_of_univ_subset (hs.trans (le_of_eq ?_))
     exact (Set.iUnion_subtype (fun u : U.toScheme ↦ u ∈ s)
       fun a ↦ Set.range ((A a).ι ≫ pullback.snd (f (idx a)) U.ι).base).symm
-  have _ : ∀ a : {u : U.toScheme // u ∈ s}, IsAffine (A a.1).toScheme := fun a ↦ hA a.1
+  have _ : ∀ a : {u : U.toScheme // u ∈ s}, IsAffine (A a.val).toScheme := fun a ↦ hA a.val
   have _ : ∀ a : {u : U.toScheme // u ∈ s},
-      Etale ((A a.1).ι ≫ pullback.snd (f (idx a.1)) U.ι) := fun a ↦ hqEt a.1
+      Etale ((A a.val).ι ≫ pullback.snd (f (idx a.val)) U.ι) := fun a ↦ hqEt a.val
   obtain ⟨𝒲, hstd, ⟨ρ⟩⟩ := exists_standardPHCovering_hom_of_etale (S := U.toScheme)
-    (fun a : {u : U.toScheme // u ∈ s} ↦ (A a.1).toScheme)
-    (fun a ↦ (A a.1).ι ≫ pullback.snd (f (idx a.1)) U.ι) hunion
-  exact ⟨𝒲, hstd, ⟨ρ.comp ⟨fun a ↦ idx a.1, fun a ↦ (A a.1).ι, fun _ ↦ rfl⟩⟩⟩
+    (fun a : {u : U.toScheme // u ∈ s} ↦ (A a.val).toScheme)
+    (fun a ↦ (A a.val).ι ≫ pullback.snd (f (idx a.val)) U.ι) hunion
+  exact ⟨𝒲, hstd, ⟨ρ.comp ⟨fun a ↦ idx a.val, fun a ↦ (A a.val).ι, fun _ ↦ rfl⟩⟩⟩
 
 /-- A family of étale morphisms of schemes whose images cover the target is an h covering. -/
 public theorem isHCovering_of_etale {T : Scheme.{u}} {I : Type v} (X : I → Scheme.{u})

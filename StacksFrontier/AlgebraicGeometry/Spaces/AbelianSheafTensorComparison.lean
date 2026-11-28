@@ -497,6 +497,26 @@ theorem modTensorComparison_naturality_right
     modTensorComparison_app_tmul J A₁ B₁ V a b]
   exact congrArg (modSectionsCounit J A₁ V a ⊗ₜ[_] ·) (uliftInt_counit_map _ b)
 
+end Site
+
+/- The declarations below do not take `[HasSheafify J AddCommGrpCat.{u}]`, so they are stated in a
+section without that variable. An `omit` of it does not suffice: sheafification and the monoidal
+structure of abelian sheaves ask instance search for it, which reads it off the section variable
+while it is in scope. -/
+section Naturality
+
+variable {C : Type u} [SmallCategory.{u} C] (J : GrothendieckTopology C)
+  [HasSheafify J CommRingCat.{u}] [HasSheafify J RingCat.{u}]
+  [J.WEqualsLocallyBijective RingCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  (A B : Stacks.SheafOfModules.DerivedMonoidal.Mod.{u} (constIntCommSheaf J))
+
+attribute [local instance] AddCommGrpCat.monoidalCategory
+  AddCommGrpCat.uliftIntEquivalenceInverseMonoidal
+  AddCommGrpCat.uliftIntEquivalenceFunctorMonoidal
+  AddCommGrpCat.symmetricCategoryTransported
+  AddCommGrpCat.monoidalClosed MonoidalClosed.enrichedOrdinaryCategorySelf
+  Sheaf.monoidalCategory Sheaf.symmetricCategory
+
 /-! ### The comparison `ε` of the two tensor products -/
 
 /-- **An abelian sheaf of modules is the sheafification of its own presheaf of sections**, by the
@@ -524,7 +544,7 @@ def modSheafTensorComparisonIso :
     asIso ((presheafToSheaf J AddCommGrpCat.{u}).map (modTensorComparison J A B))
 
 omit [HasSheafify J RingCat.{u}] [J.WEqualsLocallyBijective RingCat.{u}]
-  [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
+  [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The forward map of `Stacks.Cohomology.modSheafTensorComparisonIso`. -/
 theorem modSheafTensorComparisonIso_hom :
     (modSheafTensorComparisonIso J A B).hom =
@@ -554,7 +574,6 @@ def abelianSheafTensorComparison :
   modSheafTensorIso J A B ≪≫ (modSheafTensorComparisonIso J A B).symm ≪≫
     MonoidalCategory.tensorIso (modSheafifyCounitIso J A) (modSheafifyCounitIso J B)
 
-omit [HasSheafify J AddCommGrpCat.{u}] in
 /-- `Stacks.Cohomology.modSheafTensorIso` is natural in the first variable. -/
 theorem modSheafTensorIso_naturality_left
     {A₁ A₂ : Stacks.SheafOfModules.DerivedMonoidal.Mod.{u} (constIntCommSheaf J)} (f : A₁ ⟶ A₂)
@@ -568,7 +587,6 @@ theorem modSheafTensorIso_naturality_left
   (Stacks.SheafOfModules.Tensor.sheafificationCompToSheaf (constIntCommSheaf J)).hom.naturality
     (((constIntPresheafTensor J).map f.val).app B₁.val)
 
-omit [HasSheafify J AddCommGrpCat.{u}] in
 /-- `Stacks.Cohomology.modSheafTensorIso` is natural in the second variable. -/
 theorem modSheafTensorIso_naturality_right
     (A₁ : Stacks.SheafOfModules.DerivedMonoidal.Mod.{u} (constIntCommSheaf J))
@@ -584,7 +602,7 @@ theorem modSheafTensorIso_naturality_right
     ((((constIntPresheafTensor J).obj A₁.val)).map g.val)
 
 omit [HasSheafify J RingCat.{u}] [J.WEqualsLocallyBijective RingCat.{u}]
-  [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
+  [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `σ` is natural in the first variable. -/
 theorem modSheafTensorComparisonIso_naturality_left
     {A₁ A₂ : Stacks.SheafOfModules.DerivedMonoidal.Mod.{u} (constIntCommSheaf J)} (f : A₁ ⟶ A₂)
@@ -602,7 +620,7 @@ theorem modSheafTensorComparisonIso_naturality_left
   rw [modTensorComparison_naturality_left, Functor.map_comp]
 
 omit [HasSheafify J RingCat.{u}] [J.WEqualsLocallyBijective RingCat.{u}]
-  [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
+  [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- `σ` is natural in the second variable. -/
 theorem modSheafTensorComparisonIso_naturality_right
     (A₁ : Stacks.SheafOfModules.DerivedMonoidal.Mod.{u} (constIntCommSheaf J))
@@ -620,7 +638,7 @@ theorem modSheafTensorComparisonIso_naturality_right
   simp only [Functor.LaxMonoidal.μ_natural_right_assoc, Category.assoc, ← Functor.map_comp]
   rw [modTensorComparison_naturality_right, Functor.map_comp]
 
-omit [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
+omit [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The counit comparison is natural in the first variable. -/
 theorem modSheafifyCounitIso_tensor_naturality_left
     {A₁ A₂ : Stacks.SheafOfModules.DerivedMonoidal.Mod.{u} (constIntCommSheaf J)} (f : A₁ ⟶ A₂)
@@ -642,7 +660,7 @@ theorem modSheafifyCounitIso_tensor_naturality_left
     MonoidalCategory.whiskerRight_comp_tensorHom, MonoidalCategory.tensorHom_comp_whiskerRight,
     hc]
 
-omit [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
+omit [J.WEqualsLocallyBijective AddCommGrpCat.{u}] in
 /-- The counit comparison is natural in the second variable. -/
 theorem modSheafifyCounitIso_tensor_naturality_right
     (A₁ : Stacks.SheafOfModules.DerivedMonoidal.Mod.{u} (constIntCommSheaf J))
@@ -676,7 +694,6 @@ private theorem map_comp_hom_comp_inv_comp_eq {D : Type*} [Category D]
     rw [Iso.comp_inv_eq, Category.assoc, h₁, Iso.inv_hom_id_assoc]
   rw [reassoc_of% h₀, reassoc_of% h, h₂]
 
-omit [HasSheafify J AddCommGrpCat.{u}] in
 /-- **`ε` is natural in the first variable.** -/
 theorem abelianSheafTensorComparison_naturality_left
     {A₁ A₂ : Stacks.SheafOfModules.DerivedMonoidal.Mod.{u} (constIntCommSheaf J)} (f : A₁ ⟶ A₂)
@@ -692,7 +709,6 @@ theorem abelianSheafTensorComparison_naturality_left
     (modSheafTensorComparisonIso_naturality_left J f B₁)
     (modSheafifyCounitIso_tensor_naturality_left J f B₁)
 
-omit [HasSheafify J AddCommGrpCat.{u}] in
 /-- **`ε` is natural in the second variable.** -/
 theorem abelianSheafTensorComparison_naturality_right
     (A₁ : Stacks.SheafOfModules.DerivedMonoidal.Mod.{u} (constIntCommSheaf J))
@@ -709,7 +725,23 @@ theorem abelianSheafTensorComparison_naturality_right
     (modSheafTensorComparisonIso_naturality_right J A₁ g)
     (modSheafifyCounitIso_tensor_naturality_right J A₁ g)
 
+end Naturality
+
 /-! ### K-flat resolutions of complexes of abelian sheaves -/
+
+section Resolutions
+
+variable {C : Type u} [SmallCategory.{u} C] (J : GrothendieckTopology C)
+  [HasSheafify J CommRingCat.{u}] [HasSheafify J RingCat.{u}]
+  [J.WEqualsLocallyBijective RingCat.{u}]
+  [HasSheafify J AddCommGrpCat.{u}] [J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+
+attribute [local instance] AddCommGrpCat.monoidalCategory
+  AddCommGrpCat.uliftIntEquivalenceInverseMonoidal
+  AddCommGrpCat.uliftIntEquivalenceFunctorMonoidal
+  AddCommGrpCat.symmetricCategoryTransported
+  AddCommGrpCat.monoidalClosed MonoidalClosed.enrichedOrdinaryCategorySelf
+  Sheaf.monoidalCategory Sheaf.symmetricCategory
 
 /-- **Every cochain complex of abelian sheaves on a site receives a quasi-isomorphism from a
 complex that is K-flat for the tensor product of abelian sheaves.** -/
@@ -734,7 +766,7 @@ theorem exists_kFlat_resolution_abelianSheaves
     MonoidalCategory (DerivedCategory (Sheaf J AddCommGrpCat.{u})) :=
   derivedMonoidalAbelianSheaves J (exists_kFlat_resolution_abelianSheaves J)
 
-end Site
+end Resolutions
 
 namespace Leray
 

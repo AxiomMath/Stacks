@@ -30,6 +30,8 @@ algebra `Stacks.AlgebraicGeometry.ProjectiveGenerator.endomorphismMatrices`, and
 * [Stacks Project, Tag 0CS9](https://stacks.math.columbia.edu/tag/0CS9)
 -/
 
+attribute [local instance] Stacks.AlgebraicGeometry.Beilinson.commShift_tensorWithGenerator
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry

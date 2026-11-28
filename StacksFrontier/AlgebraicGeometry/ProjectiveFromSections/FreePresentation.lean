@@ -59,9 +59,7 @@ namespace Stacks.ProjectiveFromSections
 
 attribute [local implicit_reducible] AlgebraicGeometry.Scheme.Modules
   AlgebraicGeometry.Scheme.Modules.Hom AlgebraicGeometry.Scheme.Modules.pullback
-  AlgebraicGeometry.Scheme.Modules.pushforward
-  TopCat.Sheaf CategoryTheory.sheafCompose
-  SheafOfModules.unit PresheafOfModules.unit
+  AlgebraicGeometry.Scheme.Modules.pushforward SheafOfModules.unit PresheafOfModules.unit
 
 /-! ### Invertibility and rank one -/
 

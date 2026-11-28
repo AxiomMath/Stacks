@@ -326,7 +326,7 @@ theorem exists_enumeration_irreducibleComponents [Nonempty X] :
   have hNpos : 0 < N := (e ⟨irreducibleComponent (Classical.arbitrary X),
     irreducibleComponent_mem_irreducibleComponents _⟩).pos
   refine ⟨N, fun j => (e.symm ⟨j % N, Nat.mod_lt _ hNpos⟩ : Set X), hNpos,
-    fun j => (e.symm ⟨j % N, Nat.mod_lt _ hNpos⟩).2, fun i i' hii => ?_, fun W hW => ?_⟩
+    fun j => (e.symm ⟨j % N, Nat.mod_lt _ hNpos⟩).property, fun i i' hii => ?_, fun W hW => ?_⟩
   · have h3 : (i : ℕ) % N = (i' : ℕ) % N :=
       congrArg Fin.val (e.symm.injective (Subtype.ext hii))
     rwa [Nat.mod_eq_of_lt i.isLt, Nat.mod_eq_of_lt i'.isLt, ← Fin.ext_iff] at h3

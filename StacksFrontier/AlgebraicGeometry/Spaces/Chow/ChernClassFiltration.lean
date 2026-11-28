@@ -58,6 +58,8 @@ Stacks 0EQ6 being identified with the summands of `CH_*(X')` by
 * [Stacks Project, Tag 0ERY](https://stacks.math.columbia.edu/tag/0ERY)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Subobject

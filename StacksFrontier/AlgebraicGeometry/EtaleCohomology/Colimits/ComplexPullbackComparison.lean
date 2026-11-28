@@ -40,6 +40,10 @@ At the projection `f_i : X ⟶ X_i` of a cone it has the same definition as
 * [Stacks Project, Tag 0GIV](https://stacks.math.columbia.edu/tag/0GIV)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -196,9 +200,9 @@ theorem derivedBaseChangeHomologyMap_smallEtaleComplexPullbackComparison_homolog
   have key := derivedBaseChangeHomologyMap_homologySequenceδ f' g h e w _ _
     (CochainComplex.rightDerivedFunctorPlusTriangleOfDegreewiseSplitHom (smallEtalePullbackAb e) a
       σ σ' ψ hs hr) n₀ n₁ hn
-  rw [CochainComplex.rightDerivedFunctorPlusTriangleOfDegreewiseSplitHom_hom₃,
+  simp only [CochainComplex.rightDerivedFunctorPlusTriangleOfDegreewiseSplitHom_hom₃,
     CochainComplex.rightDerivedFunctorPlusTriangleOfDegreewiseSplitHom_hom₁] at key
-  rw [smallEtaleComplexPullbackComparison_eq, smallEtaleComplexPullbackComparison_eq]
+  simp only [smallEtaleComplexPullbackComparison_eq]
   exact key
 
 end Delta

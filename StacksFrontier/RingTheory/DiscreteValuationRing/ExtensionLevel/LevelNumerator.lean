@@ -700,8 +700,7 @@ theorem isTotallyRamified_of_dvd_ramificationIdx
       (Finset.mem_erase.mpr ⟨hjne, Finset.mem_univ j⟩)
     have := Nat.mul_pos (hepos j) (hfpos j)
     omega
-  · rw [Ideal.inertiaDeg_eq_of_isMaximal mA m] at hf
-    simpa using hf
+  · exact hf
 
 private theorem exists_totallyRamified_adjoin_root_of_coprime_pole
     (A : Type*) (K : Type u)

@@ -94,8 +94,8 @@ variable (y : LisseEtale.{u, w} B S hS 𝒳)
 instance isContinuous_sliceFunctor :
     (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y).IsContinuous
       ((inclusionTopology.{u, w} B S hS 𝒳).over y)
-      (BigFppfOver.baseOverTopology B (𝒳.val.val.p.obj y.obj).left.1
-        (𝒳.val.val.p.obj y.obj).left.2 .etale) :=
+      (BigFppfOver.baseOverTopology B (𝒳.val.val.p.obj y.obj).left.obj
+        (𝒳.val.val.p.obj y.obj).left.property .etale) :=
   Functor.isContinuous_overPost (inclusionTopology.{u, w} B S hS 𝒳) (etaleTopology B)
     (baseFunctor B S hS 𝒳) y
 
@@ -103,8 +103,8 @@ instance isContinuous_sliceFunctor :
 instance isCocontinuous_sliceFunctor :
     (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y).IsCocontinuous
       ((inclusionTopology.{u, w} B S hS 𝒳).over y)
-      (BigFppfOver.baseOverTopology B (𝒳.val.val.p.obj y.obj).left.1
-        (𝒳.val.val.p.obj y.obj).left.2 .etale) :=
+      (BigFppfOver.baseOverTopology B (𝒳.val.val.p.obj y.obj).left.obj
+        (𝒳.val.val.p.obj y.obj).left.property .etale) :=
   inferInstanceAs ((Over.post (X := y) (baseFunctor B S hS 𝒳)).IsCocontinuous
     ((inclusionTopology.{u, w} B S hS 𝒳).over y)
     ((etaleTopology B).over ((baseFunctor B S hS 𝒳).obj y)))
@@ -113,8 +113,8 @@ instance isCocontinuous_sliceFunctor :
 instance isContinuous_overPost_sliceFunctor (X : Over y) :
     (Over.post (X := X) (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y)).IsContinuous
       (((inclusionTopology.{u, w} B S hS 𝒳).over y).over X)
-      ((BigFppfOver.baseOverTopology B (𝒳.val.val.p.obj y.obj).left.1
-        (𝒳.val.val.p.obj y.obj).left.2 .etale).over
+      ((BigFppfOver.baseOverTopology B (𝒳.val.val.p.obj y.obj).left.obj
+        (𝒳.val.val.p.obj y.obj).left.property .etale).over
           ((subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y).obj X)) :=
   Functor.isContinuous_overPost _ _ (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y) X
 
@@ -126,20 +126,20 @@ theorem ringSheaf_over_obj_eq :
         (smoothObject.{u, w} B S hS 𝒳).ι (lisseAmbientRing B S hS 𝒳)).over y).obj =
       (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y).op ⋙
         (FibredSite.baseRingStructureSheaf B
-          (𝒳.val.val.p.obj y.obj).left.1 (𝒳.val.val.p.obj y.obj).left.2 .etale).obj :=
+          (𝒳.val.val.p.obj y.obj).left.obj (𝒳.val.val.p.obj y.obj).left.property .etale).obj :=
   rfl
 
 /-- **The restriction along the slice functor of the associated module of a quasi-coherent
 module on the scheme below `y` is quasi-coherent**, for the étale topologies. -/
-theorem isQuasicoherentOnSite_sliceRestriction (𝓕 : (𝒳.val.val.p.obj y.obj).left.1.Modules)
+theorem isQuasicoherentOnSite_sliceRestriction (𝓕 : (𝒳.val.val.p.obj y.obj).left.obj.Modules)
     [𝓕.IsQuasicoherent] :
     ((SheafOfModules.restrictAlongContinuous
       (J := (inclusionTopology.{u, w} B S hS 𝒳).over y)
       (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y)
       (FibredSite.baseRingStructureSheaf B
-        (𝒳.val.val.p.obj y.obj).left.1 (𝒳.val.val.p.obj y.obj).left.2 .etale)).obj
-      (BigFppfOver.sectionsSheafOfModules B (𝒳.val.val.p.obj y.obj).left.1
-        (𝒳.val.val.p.obj y.obj).left.2 .etale 𝓕)).IsQuasicoherentOnSite :=
+        (𝒳.val.val.p.obj y.obj).left.obj (𝒳.val.val.p.obj y.obj).left.property .etale)).obj
+      (BigFppfOver.sectionsSheafOfModules B (𝒳.val.val.p.obj y.obj).left.obj
+        (𝒳.val.val.p.obj y.obj).left.property .etale 𝓕)).IsQuasicoherentOnSite :=
   Stacks.SheafOfModules.isQuasicoherentOnSite_restriction
     (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y) _ _
     (SheafOfModules.IsQuasicoherentOnSite.of_iso
@@ -166,10 +166,10 @@ theorem isQuasicoherentOnSite_over_moduleRestriction :
   have := isQuasicoherentOnSite_sliceRestriction B S hS 𝒳 y d.val
   exact SheafOfModules.isQuasicoherentOnSite_of_restrictionIso
     (subcategorySliceFunctor (smoothObject.{u, w} B S hS 𝒳) y)
-    (FibredSite.baseRingStructureSheaf B (𝒳.val.val.p.obj y.obj).left.1
-      (𝒳.val.val.p.obj y.obj).left.2 .etale) _ (ringSheaf_over_obj_eq B S hS 𝒳 y)
-    (BigFppfOver.sectionsSheafOfModules B (𝒳.val.val.p.obj y.obj).left.1
-      (𝒳.val.val.p.obj y.obj).left.2 .etale d.val) _
+    (FibredSite.baseRingStructureSheaf B (𝒳.val.val.p.obj y.obj).left.obj
+      (𝒳.val.val.p.obj y.obj).left.property .etale) _ (ringSheaf_over_obj_eq B S hS 𝒳 y)
+    (BigFppfOver.sectionsSheafOfModules B (𝒳.val.val.p.obj y.obj).left.obj
+      (𝒳.val.val.p.obj y.obj).left.property .etale d.val) _
     ((SheafOfModules.pushforwardPushforwardValIso (Over.forget y)
       (smoothObject.{u, w} B S hS 𝒳).ι F) ≪≫
       subcategorySliceModuleIso (smoothObject.{u, w} B S hS 𝒳)

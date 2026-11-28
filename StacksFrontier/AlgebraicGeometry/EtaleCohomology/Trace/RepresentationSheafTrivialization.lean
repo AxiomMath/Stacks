@@ -109,7 +109,7 @@ variable {X : Scheme.{u}} [ConnectedSpace X] (Λ : Type) [Ring Λ]
 /-- Moving a module along an equality of base points keeps the stabilizer condition. -/
 theorem rho_eqRec_eq_one_of_smul_eq {x x' : GeometricPoint X} (h : x = x') (W : FiniteEtaleOver X)
     (w : (finiteEtaleFiberFunctor x).obj W) (w' : (finiteEtaleFiberFunctor x').obj W)
-    (hw : HEq w'.1 w.1)
+    (hw : HEq w'.val w.val)
     (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X x))
     (hM : ∀ σ : EtaleFundamentalGroup X x, σ • w = w → M.obj.obj.obj.ρ σ = 1)
     (σ : EtaleFundamentalGroup X x') (hσ : σ • w' = w') :
@@ -141,12 +141,12 @@ end Transport
 
 section Trivialization
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.1] (x : GeometricPoint X.1)
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) [ConnectedSpace X.obj] (x : GeometricPoint X.obj)
   (Λ : Type) [Ring Λ] [Finite Λ]
 
 /-- Moving a module along an equality of base points does not change its sheaf. -/
-theorem representationSheaf_obj_eqRec {x x' : GeometricPoint X.1} (h : x = x')
-    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1 x)) :
+theorem representationSheaf_obj_eqRec {x x' : GeometricPoint X.obj} (h : x = x')
+    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
     (representationSheaf B X x' Λ).obj (h ▸ M) = (representationSheaf B X x Λ).obj M := by
   subst h
   rfl
@@ -156,8 +156,8 @@ with continuous `π₁(X, x)`-action there is a surjective finite étale `π : Y
 `π^* ℱ_M ≅ E_Y` constant, `E` finite: take the connected Galois cover attached to an open normal
 subgroup acting trivially on `M`. -/
 theorem exists_finiteEtale_inverseImage_representationSheaf_iso_constant
-    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1 x)) :
-    ∃ (Y : Scheme.{u}) (π : Y ⟶ X.1) (_ : IsFinite π) (_ : Etale π) (_ : Surjective π)
+    (M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj x)) :
+    ∃ (Y : Scheme.{u}) (π : Y ⟶ X.obj) (_ : IsFinite π) (_ : Etale π) (_ : Surjective π)
       (E : ModuleCat.{u + 1} Λ) (_ : Finite E),
       Nonempty ((Stacks.EtaleCohomology.etaleModuleInverseImage.{u, 0} Λ π).obj
           ((representationSheaf B X x Λ).obj M) ≅
@@ -169,22 +169,22 @@ theorem exists_finiteEtale_inverseImage_representationSheaf_iso_constant
   have hf : finiteEtale W.hom := W.prop
   have : IsFinite W.hom := hf.1
   have : Etale W.hom := hf.2
-  let t : GeometricPoint W.left := ⟨x.residueField, w.1⟩
+  let t : GeometricPoint W.left := ⟨x.residueField, w.val⟩
   have ht : x = t.map W.hom := by
-    change x = ⟨x.residueField, w.1 ≫ W.hom⟩
-    rw [w.2]
+    change x = ⟨x.residueField, w.val ≫ W.hom⟩
+    rw [w.property]
   have : ConnectedSpace ((𝟭 Scheme).obj W.left) := inferInstanceAs (ConnectedSpace W.left)
   have : ConnectedSpace ((Functor.fromPUnit X.obj).obj W.right) :=
-    inferInstanceAs (ConnectedSpace X.1)
-  let Yb : B.Scheme := ⟨W.left, contains_of_locallyOfFiniteType_of_quasiCompact B W.hom X.2⟩
+    inferInstanceAs (ConnectedSpace X.obj)
+  let Yb : B.Scheme := ⟨W.left, contains_of_locallyOfFiniteType_of_quasiCompact B W.hom X.property⟩
   let g : Yb ⟶ X := ObjectProperty.homMk W.hom
   let M' := (ht ▸ M : FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ
-    (EtaleFundamentalGroup X.1 (t.map g.hom)))
+    (EtaleFundamentalGroup X.obj (t.map g.hom)))
   have hM' : ∀ τ : EtaleFundamentalGroup W.left t,
       M'.obj.obj.obj.ρ (etaleFundamentalGroupMap W.hom t τ) = 1 := by
     intro τ
     have hmem : etaleFundamentalGroupMap W.hom t τ ∈
-        MulAction.stabilizer (EtaleFundamentalGroup X.1 (t.map W.hom))
+        MulAction.stabilizer (EtaleFundamentalGroup X.obj (t.map W.hom))
           (finiteEtaleOverSourcePoint hf t) := by
       rw [← range_etaleFundamentalGroupMap_eq_stabilizer]
       exact ⟨τ, rfl⟩

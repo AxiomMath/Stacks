@@ -124,7 +124,7 @@ theorem isZero_cohomologyPresheaf_of_infClosed_cover (P : X.Opens → Prop)
       (op W)) := by
   classical
   induction t using Nat.strong_induction_on generalizing W n with
-  | h t ih =>
+  | ind t ih =>
     match t with
     | 0 =>
       have hW : W = ⊥ := by simpa using hcover.symm

@@ -50,10 +50,10 @@ private def composableArrowsMap {J : Type w} [Category.{v} J] {U R U' R' : J ⥤
     (s t : R ⟶ U) (s' t' : R' ⟶ U') (p : U ⟶ U') (q : R ⟶ R')
     (hs : q ≫ s' = s ≫ p) (ht : q ≫ t' = t ≫ p) :
     Deformation.composableArrows U R s t ⟶ Deformation.composableArrows U' R' s' t' where
-  app T := ↾ fun a => ⟨(q.app T a.1.1, q.app T a.1.2), by
-    have hs' := congrArg (fun f => f.app T a.1.1) hs
-    have ht' := congrArg (fun f => f.app T a.1.2) ht
-    exact hs'.trans ((congrArg (p.app T) a.2).trans ht'.symm)⟩
+  app T := ↾ fun a => ⟨(q.app T a.val.1, q.app T a.val.2), by
+    have hs' := congrArg (fun f => f.app T a.val.1) hs
+    have ht' := congrArg (fun f => f.app T a.val.2) ht
+    exact hs'.trans ((congrArg (p.app T) a.property).trans ht'.symm)⟩
   naturality {A B} i := by
     ext a
     exact Subtype.ext (Prod.ext (q.naturality_apply i _) (q.naturality_apply i _))
@@ -68,8 +68,8 @@ private noncomputable def pointwiseGroupoidTransport
     (c' : {p : R' × R' // s' p.1 = t' p.2} → R')
     (hs : ∀ a, eu (s' a) = s (er a))
     (ht : ∀ a, eu (t' a) = t (er a))
-    (hc : ∀ p, er (c' p) = c ⟨(er p.1.1, er p.1.2),
-      (hs _).symm.trans ((congrArg eu p.2).trans (ht _))⟩) :
+    (hc : ∀ p, er (c' p) = c ⟨(er p.val.1, er p.val.2),
+      (hs _).symm.trans ((congrArg eu p.property).trans (ht _))⟩) :
     Deformation.PointwiseGroupoid s' t' c' := by
   letI : Groupoid U := P.groupoid
   letI : Category U' := inferInstanceAs (Category (InducedCategory U eu))
@@ -77,20 +77,20 @@ private noncomputable def pointwiseGroupoidTransport
     (inducedFunctor eu) (fullyFaithfulInducedFunctor eu)
   refine { groupoid := G
            arrowEquiv := fun x y =>
-             { toFun := fun f => ⟨er.symm (P.arrowEquiv _ _ f.hom).1, ?_, ?_⟩
+             { toFun := fun f => ⟨er.symm (P.arrowEquiv _ _ f.hom).val, ?_, ?_⟩
                invFun := fun a => InducedCategory.homMk
-                 ((P.arrowEquiv _ _).symm ⟨er a.1, ?_, ?_⟩)
+                 ((P.arrowEquiv _ _).symm ⟨er a.val, ?_, ?_⟩)
                left_inv := ?_
                right_inv := ?_ }
            comp_eq := ?_ }
   · apply eu.injective
     rw [hs, er.apply_symm_apply]
-    exact (P.arrowEquiv _ _ f.hom).2.1
+    exact (P.arrowEquiv _ _ f.hom).property.1
   · apply eu.injective
     rw [ht, er.apply_symm_apply]
-    exact (P.arrowEquiv _ _ f.hom).2.2
-  · rw [← hs, a.2.1]
-  · rw [← ht, a.2.2]
+    exact (P.arrowEquiv _ _ f.hom).property.2
+  · rw [← hs, a.property.1]
+  · rw [← ht, a.property.2]
   · intro f
     apply InducedCategory.Hom.ext
     apply (P.arrowEquiv _ _).injective
@@ -105,7 +105,7 @@ private noncomputable def pointwiseGroupoidTransport
     exact er.symm_apply_apply _
   · intro x y z g f
     apply er.injective
-    change er (er.symm (P.arrowEquiv _ _ (g.hom ≫ f.hom)).1) = _
+    change er (er.symm (P.arrowEquiv _ _ (g.hom ≫ f.hom)).val) = _
     refine (er.apply_symm_apply _).trans ((P.comp_eq g.hom f.hom).trans ?_)
     refine Eq.trans ?_ (hc _).symm
     apply congrArg c
@@ -121,7 +121,7 @@ private theorem inverseArrow_source_target {J : Type w} [Category.{v} J]
     G.source.app T (Deformation.inverseArrow G T a) = G.target.app T a ∧
       G.target.app T (Deformation.inverseArrow G T a) = G.source.app T a :=
   (G.evaluationArrowEquiv T _ _ (Groupoid.inv
-    ((G.evaluationArrowEquiv T _ _).symm ⟨a, rfl, rfl⟩))).2
+    ((G.evaluationArrowEquiv T _ _).symm ⟨a, rfl, rfl⟩))).property
 
 /-- The inverse arrow, read through the evaluated groupoid at prescribed endpoints. -/
 private theorem inverseArrow_eq {J : Type w} [Category.{v} J]
@@ -130,7 +130,7 @@ private theorem inverseArrow_eq {J : Type w} [Category.{v} J]
     (hs : G.source.app T a = x) (ht : G.target.app T a = y) :
     Deformation.inverseArrow G T a =
       (G.evaluationArrowEquiv T y x (Groupoid.inv
-        ((G.evaluationArrowEquiv T x y).symm ⟨a, hs, ht⟩))).1 := by
+        ((G.evaluationArrowEquiv T x y).symm ⟨a, hs, ht⟩))).val := by
   subst hs ht
   rfl
 
@@ -202,7 +202,8 @@ private theorem arrow_ext_of_fullyFaithful {J : Type w} [Category.{v} J]
     apply (G.evaluationArrowEquiv T _ _).injective
     apply Subtype.ext
     simpa only [f.evaluation_map_arrow, x, y, e, Equiv.apply_symm_apply] using hm
-  simpa only [x, y, Equiv.apply_symm_apply] using congrArg (fun k => (e k).1) (hf.map_injective he)
+  simpa only [x, y,
+      Equiv.apply_symm_apply] using congrArg (fun k => (e k).val) (hf.map_injective he)
 
 /-- A map of groupoid data compatible with a pointwise fully faithful morphism to a common
 groupoid preserves composition. -/
@@ -290,7 +291,7 @@ theorem nonempty_openFiniteSubgroupoid_of_embedding
       (Space.isFinite_postcomp_iso C S hS _ p
         (isFinite_target_of_isFinite_source H hf))
   · intro T a
-    have he' (x : A.toFunctor.obj T) : q.app T (e.inv.app T x) = x.1 := by
+    have he' (x : A.toFunctor.obj T) : q.app T (e.inv.app T x) = x.val := by
       change (e.inv ≫ q).app T x = _
       rw [← he]
       simp
@@ -298,10 +299,10 @@ theorem nonempty_openFiniteSubgroupoid_of_embedding
     rw [he]
     let b := (composableArrowsMap (A.ι ≫ G.source.hom) (A.ι ≫ G.target.hom)
       H.source.hom H.target.hom p.inv e.inv hs' ht').app T a
-    change q.app T (H.toGroupoidInFunctors.compose T b.1.1 b.1.2 b.2) = _
+    change q.app T (H.toGroupoidInFunctors.compose T b.val.1 b.val.2 b.property) = _
     rw [hc]
-    change G.toGroupoidInFunctors.compose T (q.app T (e.inv.app T a.1.1))
-      (q.app T (e.inv.app T a.1.2)) _ = _
+    change G.toGroupoidInFunctors.compose T (q.app T (e.inv.app T a.val.1))
+      (q.app T (e.inv.app T a.val.2)) _ = _
     simp only [he']
     rfl
   · intro T

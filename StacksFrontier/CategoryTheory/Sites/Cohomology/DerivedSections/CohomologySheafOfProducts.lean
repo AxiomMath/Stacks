@@ -89,14 +89,6 @@ The acyclicity hypothesis is phrased with Mathlib's right derived functors
 
 open CategoryTheory CategoryTheory.Limits Opposite
 
-/- The global instances `Abelian (SheafOfModules.{max u v r w} O)` and its Grothendieck and
-enough-injectives counterparts leave a stuck universe constraint against the modules here,
-whose universe is independent of that of the site; the structures used are those at the module
-universe `v`. -/
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 /- Products of sheaves of modules come from `SheafOfModules.hasLimitsOfShape`; with the global
 instances above removed, the instance search otherwise times out in countable and finite products
 before reaching it. -/
@@ -113,18 +105,18 @@ variable {𝒞 : Type*} [Category* 𝒞]
 /-- If the factors of a product outside a subset of the index type are zero, the projection of
 the product onto the subproduct over that subset is an isomorphism. -/
 theorem isIso_pi_lift_π_of_isZero [HasZeroMorphisms 𝒞] {I : Type*} (Y : I → 𝒞) (p : I → Prop)
-    [HasProduct Y] [HasProduct fun s : Subtype p => Y s.1]
+    [HasProduct Y] [HasProduct fun s : Subtype p => Y s.val]
     (hY : ∀ i, ¬ p i → IsZero (Y i)) :
-    IsIso (Pi.lift fun s : Subtype p => Pi.π Y s.1) := by
+    IsIso (Pi.lift fun s : Subtype p => Pi.π Y s.val) := by
   classical
-  refine ⟨Pi.lift fun i => if h : p i then Pi.π (fun s : Subtype p => Y s.1) ⟨i, h⟩ else 0,
+  refine ⟨Pi.lift fun i => if h : p i then Pi.π (fun s : Subtype p => Y s.val) ⟨i, h⟩ else 0,
     ?_, ?_⟩
   · refine Pi.hom_ext _ _ fun i => ?_
     by_cases h : p i
     · simp [h]
     · exact (hY i h).eq_of_tgt _ _
   · refine Pi.hom_ext _ _ fun s => ?_
-    simp [s.2]
+    simp [s.property]
 
 /-- A morphism into a product over a subsingleton index type is an isomorphism as soon as its
 component at one index is. -/
@@ -425,25 +417,25 @@ theorem isIso_pi_lift_homologyMap {B : ObjectProperty C} (hB : J.HasEnoughObject
         ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).obj
           (((SheafOfModules.forget R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (L i)))))
     (δ : ∀ s : Subtype p, (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).obj
-      (((SheafOfModules.forget R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (L s.1)) ≅
+      (((SheafOfModules.forget R).mapHomologicalComplex (ComplexShape.up ℤ)).obj (L s.val)) ≅
         (SheafOfModules.forget R).obj (G s))
     (e : ∀ s : Subtype p,
-      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).obj (L s.1) ≅ G s) :
+      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).obj (L s.val) ≅ G s) :
     IsIso (Pi.lift fun s : Subtype p =>
-      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map (Pi.π L s.1) ≫
+      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map (Pi.π L s.val) ≫
         (e s).hom) := by
   classical
   let θ := sheafificationHomologyIso (R := R) j
   let ε : ∀ s : Subtype p,
-      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).obj (L s.1) ≅ G s := fun s =>
-    (θ.app (L s.1)).symm ≪≫ (PresheafOfModules.sheafification.{v} (𝟙 R.obj)).mapIso (δ s) ≪≫
+      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).obj (L s.val) ≅ G s := fun s =>
+    (θ.app (L s.val)).symm ≪≫ (PresheafOfModules.sheafification.{v} (𝟙 R.obj)).mapIso (δ s) ≪≫
       asIso ((sheafificationForgetAdjunction (R := R)).counit.app (G s))
   let ψ : (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).obj (∏ᶜ L) ⟶ ∏ᶜ G :=
     Pi.lift fun s : Subtype p =>
-      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map (Pi.π L s.1) ≫ (ε s).hom
+      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map (Pi.π L s.val) ≫ (ε s).hom
   suffices hψ : IsIso ψ by
     have : (Pi.lift fun s : Subtype p =>
-        (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map (Pi.π L s.1) ≫
+        (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map (Pi.π L s.val) ≫
           (e s).hom) = ψ ≫ Limits.Pi.map fun s => (ε s).inv ≫ (e s).hom := by
       refine Pi.hom_ext _ _ fun s => ?_
       rw [Pi.lift_comp_π, Category.assoc, Limits.Pi.map_π]
@@ -458,11 +450,11 @@ theorem isIso_pi_lift_homologyMap {B : ObjectProperty C} (hB : J.HasEnoughObject
   have hcomp : ∀ s : Subtype p, χ ≫ (SheafOfModules.forget R).map (Pi.π G s) =
       (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map
         (((SheafOfModules.forget R).mapHomologicalComplex (ComplexShape.up ℤ)).map
-          (Pi.π L s.1)) ≫ (δ s).hom := by
+          (Pi.π L s.val)) ≫ (δ s).hom := by
     intro s
-    have h1 := θ.hom.naturality (Pi.π L s.1)
+    have h1 := θ.hom.naturality (Pi.π L s.val)
     simp only [Functor.comp_map] at h1
-    have h2 : θ.hom.app (L s.1) ≫ (ε s).hom =
+    have h2 : θ.hom.app (L s.val) ≫ (ε s).hom =
         ((sheafificationForgetAdjunction (R := R)).homEquiv _ _).symm (δ s).hom := by
       rw [Adjunction.homEquiv_counit]
       simp [ε]
@@ -470,7 +462,7 @@ theorem isIso_pi_lift_homologyMap {B : ObjectProperty C} (hB : J.HasEnoughObject
         (PresheafOfModules.sheafification.{v} (𝟙 R.obj)).map
           ((HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map
             (((SheafOfModules.forget R).mapHomologicalComplex (ComplexShape.up ℤ)).map
-              (Pi.π L s.1))) ≫
+              (Pi.π L s.val))) ≫
           ((sheafificationForgetAdjunction (R := R)).homEquiv _ _).symm (δ s).hom := by
       rw [← h2, reassoc_of% h1]
       simp [ψ]
@@ -513,11 +505,11 @@ theorem isIso_pi_lift_homologyMap {B : ObjectProperty C} (hB : J.HasEnoughObject
           piComparison ((SheafOfModules.forget R).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
             HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j ⋙
               PresheafOfModules.evaluation R.obj (op U)) L ≫
-          Pi.lift (fun s : Subtype p => Pi.π _ s.1) ≫
+          Pi.lift (fun s : Subtype p => Pi.π _ s.val) ≫
             Limits.Pi.map (f := fun s : Subtype p =>
               ((SheafOfModules.forget R).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
                 HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j ⋙
-                  PresheafOfModules.evaluation R.obj (op U)).obj (L s.1))
+                  PresheafOfModules.evaluation R.obj (op U)).obj (L s.val))
               (g := fun s => (SheafOfModules.forget R ⋙
                 PresheafOfModules.evaluation R.obj (op U)).obj (G s))
               fun s => (PresheafOfModules.evaluation R.obj (op U)).map (δ s).hom := by
@@ -530,7 +522,7 @@ theorem isIso_pi_lift_homologyMap {B : ObjectProperty C} (hB : J.HasEnoughObject
     have : IsIso (Pi.lift fun s : Subtype p => Pi.π (fun i =>
         ((SheafOfModules.forget R).mapHomologicalComplex (ComplexShape.up ℤ) ⋙
           HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j ⋙
-            PresheafOfModules.evaluation R.obj (op U)).obj (L i)) s.1) :=
+            PresheafOfModules.evaluation R.obj (op U)).obj (L i)) s.val) :=
       isIso_pi_lift_π_of_isZero _ p (fun i hi => hzero i hi hU)
     have : IsIso ((PresheafOfModules.evaluation R.obj (op U)).map χ ≫
         piComparison (SheafOfModules.forget R ⋙ PresheafOfModules.evaluation R.obj (op U)) G) := by
@@ -608,11 +600,11 @@ def homologyPiShiftSingleHom {I : Type} [Small.{v} I] (F : I → SheafOfModules.
     (k : I → ℤ) (j : ℤ) :
     (DerivedCategory.homologyFunctor _ j).obj
         (∏ᶜ fun i => ((DerivedCategory.singleFunctor _ 0).obj (F i))⟦k i⟧) ⟶
-      ∏ᶜ fun i : {i // k i = -j} => F i.1 :=
+      ∏ᶜ fun i : {i // k i = -j} => F i.val :=
   Pi.lift fun s : {i // k i = -j} =>
     (DerivedCategory.homologyFunctor _ j).map
-      (Pi.π (fun i => ((DerivedCategory.singleFunctor _ 0).obj (F i))⟦k i⟧) s.1) ≫
-    (homologyShiftSingleIso (F s.1) (k s.1) j (by have := s.2; omega)).hom
+      (Pi.π (fun i => ((DerivedCategory.singleFunctor _ 0).obj (F i))⟦k i⟧) s.val) ≫
+    (homologyShiftSingleIso (F s.val) (k s.val) j (by have := s.property; omega)).hom
 
 /-- The morphism `homologyPiShiftSingleHom` is an isomorphism when every `F_i` is acyclic on the
 objects of a covering class. -/
@@ -625,26 +617,28 @@ theorem isIso_homologyPiShiftSingleHom {B : ObjectProperty C} (hB : J.HasEnoughO
   let L := fun i => (injectiveResolution (F i)).cochainComplex⟦k i⟧
   let H := DerivedCategory.homologyFunctor (SheafOfModules.{v} R) j
   let eS : ∀ s : {i // k i = -j}, H.obj (((DerivedCategory.singleFunctor _ 0).obj
-      (F s.1))⟦k s.1⟧) ≅ F s.1 := fun s =>
-    homologyShiftSingleIso (F s.1) (k s.1) j (by have := s.2; omega)
+      (F s.val))⟦k s.val⟧) ≅ F s.val := fun s =>
+    homologyShiftSingleIso (F s.val) (k s.val) j (by have := s.property; omega)
   let e'' : ∀ s : {i // k i = -j},
-      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).obj (L s.1) ≅ F s.1 := fun s =>
-    (DerivedCategory.homologyFunctorFactors _ j).symm.app (L s.1) ≪≫
-      H.mapIso (shiftResolutionIso (F s.1) (k s.1)) ≪≫ eS s
-  have hA := isIso_pi_lift_homologyMap hB L (fun i => k i = -j) (fun s => F s.1) j
+      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).obj (L
+          s.val) ≅ F s.val := fun s =>
+    (DerivedCategory.homologyFunctorFactors _ j).symm.app (L s.val) ≪≫
+      H.mapIso (shiftResolutionIso (F s.val) (k s.val)) ≪≫ eS s
+  have hA := isIso_pi_lift_homologyMap hB L (fun i => k i = -j) (fun s => F s.val) j
     (fun i hi U hU => isZero_evaluation_homology_shift (hF i hU) (k i) j (by omega))
-    (fun s => homologyShiftCochainComplexIso (F s.1) (k s.1) j (by have := s.2; omega)) e''
+    (fun s =>
+        homologyShiftCochainComplexIso (F s.val) (k s.val) j (by have := s.property; omega)) e''
   have heq : (Pi.lift fun s : {i // k i = -j} =>
-      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map (Pi.π L s.1) ≫
+      (HomologicalComplex.homologyFunctor _ (ComplexShape.up ℤ) j).map (Pi.π L s.val) ≫
         (e'' s).hom) =
         (DerivedCategory.homologyFunctorFactors _ j).inv.app (∏ᶜ L) ≫
           H.map (piShiftSingleIso F k).hom ≫
             (Pi.lift fun s : {i // k i = -j} =>
               H.map (Pi.π (fun i => ((DerivedCategory.singleFunctor _ 0).obj (F i))⟦k i⟧)
-                s.1) ≫ (eS s).hom) := by
+                s.val) ≫ (eS s).hom) := by
     refine Pi.hom_ext _ _ fun s => ?_
     have hn := (DerivedCategory.homologyFunctorFactors (SheafOfModules.{v} R) j).inv.naturality
-      (Pi.π L s.1)
+      (Pi.π L s.val)
     simp only [Pi.lift_comp_π, Category.assoc]
     rw [← H.map_comp_assoc, piShiftSingleIso_hom_π, H.map_comp_assoc]
     simp only [e'', Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Functor.mapIso_hom]
@@ -656,11 +650,11 @@ theorem isIso_homologyPiShiftSingleHom {B : ObjectProperty C} (hB : J.HasEnoughO
     (H.map (piShiftSingleIso F k).hom ≫
       (Pi.lift fun s : {i // k i = -j} =>
         H.map (Pi.π (fun i => ((DerivedCategory.singleFunctor _ 0).obj (F i))⟦k i⟧)
-          s.1) ≫ (eS s).hom))
+          s.val) ≫ (eS s).hom))
   exact IsIso.of_isIso_comp_left (H.map (piShiftSingleIso F k).hom)
     (Pi.lift fun s : {i // k i = -j} =>
         H.map (Pi.π (fun i => ((DerivedCategory.singleFunctor _ 0).obj (F i))⟦k i⟧)
-          s.1) ≫ (eS s).hom)
+          s.val) ≫ (eS s).hom)
 
 /-- **Cohomology sheaves of a product of shifted acyclic sheaves.** If every `F_i` is acyclic on
 the objects of a covering class `ℬ`, then the `j`-th cohomology sheaf of the product
@@ -674,7 +668,7 @@ def homologyPiShiftSingleIso {B : ObjectProperty C} (hB : J.HasEnoughObjects B)
     (k : I → ℤ) (j : ℤ) :
     (DerivedCategory.homologyFunctor _ j).obj
         (∏ᶜ fun i => ((DerivedCategory.singleFunctor _ 0).obj (F i))⟦k i⟧) ≅
-      ∏ᶜ fun i : {i // k i = -j} => F i.1 :=
+      ∏ᶜ fun i : {i // k i = -j} => F i.val :=
   haveI := isIso_homologyPiShiftSingleHom hB F hF k j
   asIso (homologyPiShiftSingleHom F k j)
 
@@ -689,7 +683,7 @@ theorem homologyPiShiftSingleIso_hom_π {B : ObjectProperty C} (hB : J.HasEnough
       IsZero (((SheafOfModules.evaluation R (op U)).rightDerived q).obj (F i)))
     (k : I → ℤ) (j : ℤ) (i₀ : I) (h : k i₀ = -j) :
     (homologyPiShiftSingleIso hB F hF k j).hom ≫
-        Pi.π (fun i : {i // k i = -j} => F i.1) ⟨i₀, h⟩ =
+        Pi.π (fun i : {i // k i = -j} => F i.val) ⟨i₀, h⟩ =
       (DerivedCategory.homologyFunctor _ j).map
           (Pi.π (fun i => ((DerivedCategory.singleFunctor _ 0).obj (F i))⟦k i⟧) i₀) ≫
         (homologyShiftSingleIso (F i₀) (k i₀) j (by omega)).hom := by
@@ -715,15 +709,15 @@ theorem isIso_zeroDifferentialComplexToPi {B : ObjectProperty C} (hB : J.HasEnou
       (homologyPiShiftSingleIso hB (fun _ : ℕ => F) (fun _ => hF)
         (fun n : ℕ => -(n : ℤ)) j).hom =
       Pi.lift fun s : {n : ℕ // -(n : ℤ) = -j} =>
-        (DerivedCategory.homologyFunctor _ j).map (zeroDifferentialComplexToSingle F s.1) ≫
-          (homologyShiftSingleIso F (-(s.1 : ℤ)) j (by have := s.2; omega)).hom := by
+        (DerivedCategory.homologyFunctor _ j).map (zeroDifferentialComplexToSingle F s.val) ≫
+          (homologyShiftSingleIso F (-(s.val : ℤ)) j (by have := s.property; omega)).hom := by
     refine Pi.hom_ext _ _ fun s => ?_
     obtain ⟨n, hn⟩ := s
     rw [Category.assoc, homologyPiShiftSingleIso_hom_π, Pi.lift_comp_π, ← Functor.map_comp_assoc,
       zeroDifferentialComplexToPi_π]
   rw [hc]
   rcases lt_or_ge j 0 with hj | hj
-  · have : IsEmpty {n : ℕ // -(n : ℤ) = -j} := ⟨fun s => by have := s.2; omega⟩
+  · have : IsEmpty {n : ℕ // -(n : ℤ) = -j} := ⟨fun s => by have := s.property; omega⟩
     refine isIso_of_source_target_iso_zero _ (IsZero.isoZero ?_)
       (IsZero.isoZero (isZero_pi_of_isEmpty _))
     exact IsZero.of_iso (ShortComplex.isZero_homology_of_isZero_X₂
@@ -731,7 +725,7 @@ theorem isIso_zeroDifferentialComplexToPi {B : ObjectProperty C} (hB : J.HasEnou
         ((DerivedCategory.homologyFunctorFactors _ j).app _)
   · obtain ⟨n₀, rfl⟩ : ∃ n₀ : ℕ, j = n₀ := ⟨j.toNat, by omega⟩
     have : Subsingleton {n : ℕ // -(n : ℤ) = -(n₀ : ℤ)} :=
-      ⟨fun a b => Subtype.ext (by have := a.2; have := b.2; omega)⟩
+      ⟨fun a b => Subtype.ext (by have := a.property; have := b.property; omega)⟩
     exact isIso_pi_lift_of_subsingleton _ _ ⟨n₀, rfl⟩
 
 end Sheaves

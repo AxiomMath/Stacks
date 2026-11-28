@@ -170,24 +170,24 @@ private theorem exists_finitePresentation_comap_range
       f.FinitePresentation ∧ Set.range (PrimeSpectrum.comap f) = s := by
   obtain ⟨data, rfl⟩ := PrimeSpectrum.exists_constructibleSetData_iff.mpr hs
   let S := ∀ i : data, Localization.Away
-    (Ideal.Quotient.mk (Ideal.span (Set.range i.1.g)) i.1.f)
+    (Ideal.Quotient.mk (Ideal.span (Set.range i.val.g)) i.val.f)
   let : CommRing S := inferInstance
   let : Algebra R S := inferInstance
   have hfp : Algebra.FinitePresentation R S := by
     have hcomponent (i : data) : Algebra.FinitePresentation R
         (Localization.Away
-          (Ideal.Quotient.mk (Ideal.span (Set.range i.1.g)) i.1.f)) := by
-      let I : Ideal R := Ideal.span (Set.range i.1.g)
+          (Ideal.Quotient.mk (Ideal.span (Set.range i.val.g)) i.val.f)) := by
+      let I : Ideal R := Ideal.span (Set.range i.val.g)
       let Q := R ⧸ I
-      let r : Q := Ideal.Quotient.mk I i.1.f
+      let r : Q := Ideal.Quotient.mk I i.val.f
       let A := Localization.Away r
-      have hI : I.FG := Submodule.fg_span (Set.finite_range i.1.g)
+      have hI : I.FG := Submodule.fg_span (Set.finite_range i.val.g)
       let : Algebra.FinitePresentation R Q := Algebra.FinitePresentation.quotient hI
       let : Algebra.FinitePresentation Q A := inferInstance
       exact Algebra.FinitePresentation.trans R Q A
     let : ∀ i : data, Algebra.FinitePresentation R
         (Localization.Away
-          (Ideal.Quotient.mk (Ideal.span (Set.range i.1.g)) i.1.f)) := hcomponent
+          (Ideal.Quotient.mk (Ideal.span (Set.range i.val.g)) i.val.f)) := hcomponent
     exact Algebra.FinitePresentation.pi _
   let f : R →+* S := algebraMap R S
   refine ⟨S, inferInstance, f, RingHom.finitePresentation_algebraMap.mpr hfp, ?_⟩
@@ -196,8 +196,8 @@ private theorem exists_finitePresentation_comap_range
     PrimeSpectrum.ConstructibleSetData.toSet]
   simp_rw [← Finset.mem_coe, Set.biUnion_eq_iUnion]
   congr! with _ _ C
-  let I := Ideal.span (Set.range C.1.g)
-  let r := Ideal.Quotient.mk I C.1.f
+  let I := Ideal.span (Set.range C.val.g)
+  let r := Ideal.Quotient.mk I C.val.f
   trans comap (Ideal.Quotient.mk I) ''
       Set.range (comap (algebraMap _ (Localization.Away r)))
   · rw [← Set.range_comp]
@@ -396,7 +396,7 @@ private theorem isClopen_of_finite_closed_cover_eq_or_disjoint
     {α ι : Type*} [TopologicalSpace α] [Finite ι] (C : ι → Set α)
     (hC : ∀ i, IsClosed (C i)) (hcover : ⋃ i, C i = Set.univ)
     (hpair : ∀ i j, C i = C j ∨ Disjoint (C i) (C j)) (i : ι) : IsClopen (C i) := by
-  have hcompl : (C i)ᶜ = ⋃ j : {j // Disjoint (C i) (C j)}, C j.1 := by
+  have hcompl : (C i)ᶜ = ⋃ j : {j // Disjoint (C i) (C j)}, C j.val := by
     ext x
     constructor
     · intro hx
@@ -405,11 +405,11 @@ private theorem isClopen_of_finite_closed_cover_eq_or_disjoint
       exact Set.mem_iUnion.mpr ⟨⟨j, hd⟩, hj⟩
     · rintro hx hxi
       obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hx
-      exact Set.disjoint_left.mp j.2 hxi hj
+      exact Set.disjoint_left.mp j.property hxi hj
   refine ⟨hC i, ?_⟩
   have hclosed : IsClosed (C i)ᶜ := by
     rw [hcompl]
-    exact isClosed_iUnion_of_finite fun j => hC j.1
+    exact isClosed_iUnion_of_finite fun j => hC j.val
   simpa using hclosed.isOpen_compl
 
 /-- A weighting of a morphism which factors as an immersion into a scheme covered by the clopen
@@ -453,8 +453,8 @@ private theorem isLocallyConstant_of_clopen_sections
     apply isLocallyConstant_of_isImmersion_of_isFinite_of_isHomeomorph (j ∣_ O i) q hq hwi
     intro x
     have hqres (z : (O i).toScheme) : IsIso (q.residueFieldMap z) := by
-      obtain ⟨y, hy⟩ := z.2
-      have hp : IsIso (p.residueFieldMap z.1) := by
+      obtain ⟨y, hy⟩ := z.property
+      have hp : IsIso (p.residueFieldMap z.val) := by
         rw [← hy]
         exact isIso_residueFieldMap_of_mem_range_section p (s i) (hs i) y
       rw [Scheme.residueFieldMap_comp]

@@ -122,7 +122,7 @@ theorem exists_section_extension_of_isSmooth {F : (BigFppfOver B Y hY)ᵒᵖ ⥤
     obtain ⟨v, hv, hvt⟩ := hW'Ω ht
     rwa [homeo.injective hvt] at hv
   have hW'c : B.Contains W' := lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion W'.ι) hY
-  have hWc : B.Contains W := lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion W.ι) T₀.left.2
+  have hWc : B.Contains W := lt_of_le_of_lt (Scheme.size_le_of_isOpenImmersion W.ι) T₀.left.property
   let T' : BigFppfOver B Y hY := Over.mk (ObjectProperty.homMk W'.ι : B.obj hW'c ⟶ B.obj hY)
   let T : BigFppfOver B Y hY :=
     Over.mk (ObjectProperty.homMk (W.ι ≫ ρ) : B.obj hWc ⟶ B.obj hY)
@@ -144,7 +144,7 @@ theorem exists_section_extension_of_isSmooth {F : (BigFppfOver B Y hY)ᵒᵖ ⥤
         ((FieldValuedPoint.map B Y hY (yoneda.obj T) (yoneda.map j) q).class B Y hY _) ∈ _
       rw [hVs, schemePoint_map_yoneda]
       exact hWVs (show (V.map j).base (schemePoint B Y hY T q) ∈ W from
-        (schemePoint B Y hY T q).2))
+        (schemePoint B Y hY T q).property))
   have hFS := formallySmooth_of_isSmooth_unconditional hG.1 (isAlgebraicSpace_terminal B Y hY)
     (G.ι ≫ terminal.from F) hsm
   obtain ⟨z, hz, -⟩ := hFS T T' inferInstance inferInstance i ⟨hfo.1, hfo.2⟩
@@ -237,14 +237,14 @@ section Sections
 variable (B : AlgebraicGeometry.BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS))
   {U V : AlgebraicGeometry.BigFppfOver B S hS} {x : 𝒳.val.obj} {hx : 𝒳.val.p.obj x = U}
-  {y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj}
-  {F : (AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u}
+  {y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj}
+  {F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u}
 
 /-- The 2-fibre product `(Sch/V) ×_{y, 𝒳, x} (Sch/U)` represented by
 `Deformation.Artin.BaseChange.BaseChangeEquivalence`. -/
 abbrev BaseChangeProduct (U V : AlgebraicGeometry.BigFppfOver B S hS) (x : 𝒳.val.obj)
     (hx : 𝒳.val.p.obj x = U)
-    (y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj) :=
+    (y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj) :=
   TwoFibreProductOver (Over.map V.hom) (Over.forget U) 𝒳.val.p y
     (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids U ⟨x, hx⟩).toFunctor
 
@@ -307,8 +307,8 @@ lemma unit_app_a (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
 `f : T ⟶ D` to the section of an object `Q` of the 2-fibre product over `T`, then `Q` has an
 arrow over `f` to the object attached to `z`. -/
 lemma exists_hom_of_map_eq_sectionOf (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    (Q : BaseChangeProduct B S hS 𝒳 U V x hx y) {D : AlgebraicGeometry.BigFppfOver B V.left.1
-      V.left.2} (z : F.obj (op D)) (f : Q.x ⟶ D) (h : F.map f.op z = sectionOf e Q) :
+    (Q : BaseChangeProduct B S hS 𝒳 U V x hx y) {D : AlgebraicGeometry.BigFppfOver B V.left.obj
+      V.left.property} (z : F.obj (op D)) (f : Q.x ⟶ D) (h : F.map f.op z = sectionOf e Q) :
     ∃ g : Q ⟶ e.inv.functor.obj ⟨D, ⟨z⟩⟩, g.a = f ≫ eqToHom (inv_obj_x e ⟨D, ⟨z⟩⟩).symm := by
   let t := e.hom.functor.obj Q
   have ht : t.base = Q.x := base_hom_obj e Q
@@ -333,8 +333,8 @@ section ToFirst
 variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {𝒳 : CatFiberedInGroupoids.{u, v, u + 1, w} (AlgebraicGeometry.BigFppfOver B S hS)}
   {U V : AlgebraicGeometry.BigFppfOver B S hS} {x : 𝒳.val.obj} {hx : 𝒳.val.p.obj x = U}
-  {y : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj}
-  {F : (AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2)ᵒᵖ ⥤ Type u}
+  {y : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj}
+  {F : (AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property)ᵒᵖ ⥤ Type u}
 
 /-- The arrow of `𝒳` from the pullback of `y` to the base of an object of the 2-fibre product
 into `x`: the comparison isomorphism of the object followed by the chosen arrow to `x`. -/
@@ -354,13 +354,15 @@ lemma map_a_toFirst {Q Q' : BaseChangeProduct B S hS 𝒳 U V x hx y} (g : Q ⟶
 
 /-- The arrow to `x` attached to a section of `F`. -/
 def toFirstOf (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    {D : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2} (z : F.obj (op D)) : y.obj D ⟶ x :=
+    {D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property} (z : F.obj
+        (op D)) : y.obj D ⟶ x :=
   y.map (eqToHom (inv_obj_x e ⟨D, ⟨z⟩⟩).symm) ≫ toFirst (e.inv.functor.obj ⟨D, ⟨z⟩⟩)
 
 /-- **Restriction of sections.** The arrow attached to the restriction of a section along `g`
 is the arrow attached to the section, precomposed with the pullback of `y` along `g`. -/
 lemma map_toFirstOf (e : BaseChangeEquivalence B S hS 𝒳 U V x hx y F)
-    {T D : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2} (g : T ⟶ D) (z : F.obj (op D)) :
+    {T D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property} (g : T ⟶
+        D) (z : F.obj (op D)) :
     y.map g ≫ toFirstOf e z = toFirstOf e (F.map g.op z) := by
   let m : (⟨T, ⟨F.map g.op z⟩⟩ : (presheafOfCategories (F ⋙ typeToCat)).obj) ⟶ ⟨D, ⟨z⟩⟩ :=
     elementsHom F _ _ g rfl
@@ -422,7 +424,7 @@ variable {B : AlgebraicGeometry.BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contai
 
 /-- The 2-Yoneda morphism `(Sch/V) ⟶ 𝒳` of an object `ξ` over `V`, read on the big fppf site of
 `V`. -/
-abbrev yonedaSlice : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 ⥤ 𝒳.val.obj :=
+abbrev yonedaSlice : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property ⥤ 𝒳.val.obj :=
   Over.iteratedSliceBackward V ⋙
     (Functor.TwoYoneda.liftBased 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩).toFunctor
 
@@ -436,20 +438,21 @@ lemma yonedaSlice_comp : yonedaSlice hξ ⋙ 𝒳.val.p = Over.map V.hom := by
   rfl
 
 /-- The chosen arrow from the pullback of `ξ` to an object of the site of `V` into `ξ`. -/
-abbrev toSecond (D : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2) :
+abbrev toSecond (D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property) :
     (yonedaSlice hξ).obj D ⟶ ξ :=
   (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩
     ((Over.iteratedSliceBackward V).obj D)).φ
 
 /-- The chosen arrow `toSecond hξ D` into `ξ` is strongly cartesian. -/
-instance (D : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2) :
+instance (D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property) :
     𝒳.val.p.IsStronglyCartesian ((Over.iteratedSliceBackward V).obj D).hom (toSecond hξ D) :=
   (Functor.TwoYoneda.chosenLift 𝒳.val.p 𝒳.isFiberedInGroupoids V ⟨ξ, hξ⟩
     ((Over.iteratedSliceBackward V).obj D)).isStronglyCartesian
 
 /-- The chosen arrows into `ξ` are compatible with the 2-Yoneda morphism. -/
 @[reassoc]
-lemma map_toSecond {D D' : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2} (g : D ⟶ D') :
+lemma map_toSecond {D D' : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property}
+    (g : D ⟶ D') :
     (yonedaSlice hξ).map g ≫ toSecond hξ D' = toSecond hξ D :=
   Functor.IsStronglyCartesian.fac 𝒳.val.p ((Over.iteratedSliceBackward V).obj D').hom
     (toSecond hξ D') (Over.w ((Over.iteratedSliceBackward V).map g)).symm (toSecond hξ D)
@@ -458,7 +461,7 @@ variable {hx}
 
 /-- The object of the site of `V` underlying an arrow `z ⟶ ξ`. -/
 abbrev siteOverOf {z : 𝒳.val.obj} (d' : z ⟶ ξ) :
-    AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2 :=
+    AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property :=
   Over.mk (𝒳.val.p.map d' ≫ eqToHom hξ).left
 
 /-- The object of the site of `V` underlying an arrow `z ⟶ ξ` has the base of `z` as image. -/
@@ -469,7 +472,7 @@ lemma map_siteOverOf {z : 𝒳.val.obj} (d' : z ⟶ ξ) :
   exact Over.w (𝒳.val.p.map d' ≫ eqToHom hξ)
 
 /-- The chosen arrow into `ξ` lies over the structure morphism of the object of the site. -/
-lemma map_toSecond_eq (D : AlgebraicGeometry.BigFppfOver B V.left.1 V.left.2) :
+lemma map_toSecond_eq (D : AlgebraicGeometry.BigFppfOver B V.left.obj V.left.property) :
     𝒳.val.p.map (toSecond hξ D) =
       eqToHom (Functor.congr_obj (yonedaSlice_comp hξ) D) ≫
         ((Over.iteratedSliceBackward V).obj D).hom ≫ eqToHom hξ.symm := by
@@ -675,14 +678,14 @@ theorem exists_localRetraction_of_isVersalAt [IsLocallyNoetherian S]
       letI : 𝒳.val.p.IsFibered := 𝒳.isFiberedInGroupoids.isFibered
       ∀ (T : AlgebraicGeometry.BigFppfOver B S hS)
         (a b : 𝒳.val.p.Fiber T)
-        (G : (AlgebraicGeometry.BigFppfOver B T.left.1 T.left.2)ᵒᵖ ⥤ Type u),
-        AlgebraicGeometry.IsAlgebraicSpace B T.left.1 T.left.2 G →
+        (G : (AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u),
+        AlgebraicGeometry.IsAlgebraicSpace B T.left.obj T.left.property G →
         Nonempty (G ⋙ uliftFunctor.{v, u} ≅
           ((Over.iteratedSliceBackward T).op ⋙ 𝒳.val.p.isomPresheaf a b) ⋙
             uliftFunctor.{u, v}) →
-        AlgebraicGeometry.Space.IsLocallyOfFiniteType B T.left.1 T.left.2
+        AlgebraicGeometry.Space.IsLocallyOfFiniteType B T.left.obj T.left.property
           (terminal.from G : G ⟶
-            ⊤_ ((AlgebraicGeometry.BigFppfOver B T.left.1 T.left.2)ᵒᵖ ⥤ Type u)))
+            ⊤_ ((AlgebraicGeometry.BigFppfOver B T.left.obj T.left.property)ᵒᵖ ⥤ Type u)))
     (hRS : Deformation.Artin.SatisfiesRS B S hS 𝒳.val.p 𝒳.isFiberedInGroupoids)
     (x ξ : 𝒳.val.obj) (r : x ⟶ ξ)
     [LocallyOfFiniteType (B.inclusion.map (𝒳.val.p.obj x).hom)]
@@ -726,26 +729,28 @@ theorem exists_localRetraction_of_isVersalAt [IsLocallyNoetherian S]
     rw [← hrV]
     exact hr
   let ι : yoneda.obj Q₀.x ⟶ F := yonedaEquiv.symm s₀
-  let q₀ := AlgebraicGeometry.Space.schemePointRepresentative B U'.left.1 U'.left.2 Q₀.x u₀
-  let z₀ := AlgebraicGeometry.Space.FieldValuedPoint.map B U'.left.1 U'.left.2 _ ι q₀
-  have hz₀ : AlgebraicGeometry.Space.IsFiniteTypePoint B U'.left.1 U'.left.2 F
-      (z₀.class B U'.left.1 U'.left.2 F) := by
+  let q₀ := AlgebraicGeometry.Space.schemePointRepresentative B U'.left.obj U'.left.property Q₀.x u₀
+  let z₀ := AlgebraicGeometry.Space.FieldValuedPoint.map B U'.left.obj U'.left.property _ ι q₀
+  have hz₀ : AlgebraicGeometry.Space.IsFiniteTypePoint B U'.left.obj U'.left.property F
+      (z₀.class B U'.left.obj U'.left.property F) := by
     refine ⟨z₀, rfl, ?_⟩
     have h₁ : yonedaEquiv.symm z₀.value = yoneda.map q₀.value ≫ ι := by
       rw [yonedaEquiv_symm_naturality_left]
       congr 1
     rw [h₁]
-    refine AlgebraicGeometry.Space.isLocallyOfFiniteType_of_comp B U'.left.1 U'.left.2
-      (AlgebraicGeometry.isAlgebraicSpace_yoneda B U'.left.1 U'.left.2 _) hF
-      (AlgebraicGeometry.Space.isAlgebraicSpace_terminal B U'.left.1 U'.left.2) _
+    refine AlgebraicGeometry.Space.isLocallyOfFiniteType_of_comp B U'.left.obj U'.left.property
+      (AlgebraicGeometry.isAlgebraicSpace_yoneda B U'.left.obj U'.left.property _) hF
+      (AlgebraicGeometry.Space.isAlgebraicSpace_terminal B U'.left.obj U'.left.property) _
       (terminal.from F) ?_
     rw [show (yoneda.map q₀.value ≫ ι) ≫ terminal.from F =
       terminal.from _ from terminal.hom_ext _ _]
-    refine AlgebraicGeometry.Space.holdsOnEveryEtaleChart_of_isTerminal B U'.left.1 U'.left.2
-      ((Over.mkIdTerminal (X := B.obj U'.left.2)).isTerminalObj yoneda _) terminalIsTerminal
+    refine AlgebraicGeometry.Space.holdsOnEveryEtaleChart_of_isTerminal B U'.left.obj
+      U'.left.property
+      ((Over.mkIdTerminal (X := B.obj U'.left.property)).isTerminalObj yoneda _) terminalIsTerminal
       (yoneda.map (Over.homMk q₀.siteObject.hom :
-        q₀.siteObject ⟶ Over.mk (𝟙 (B.obj U'.left.2)))) _ ?_
-    refine (AlgebraicGeometry.Space.isLocallyOfFiniteType_yoneda_map_iff B U'.left.1 U'.left.2
+        q₀.siteObject ⟶ Over.mk (𝟙 (B.obj U'.left.property)))) _ ?_
+    refine (AlgebraicGeometry.Space.isLocallyOfFiniteType_yoneda_map_iff B U'.left.obj
+        U'.left.property
       _).mpr ?_
     have hbase : q₀.toBase = (VS.obj (p.obj x)).fromSpecResidueField u₀ ≫
         B.inclusion.map Q₀.x.hom := by
@@ -780,7 +785,7 @@ theorem exists_localRetraction_of_isVersalAt [IsLocallyNoetherian S]
     have h3 : ι.app (op Q₀.x) (𝟙 Q₀.x) = s₀ := by
       simp [ι, yonedaEquiv_symm_app_apply]
     have h4 : B.inclusion.map q₀.value.left (IsLocalRing.closedPoint q₀.carrier) = u₀ :=
-      AlgebraicGeometry.Space.schemePointRepresentative_point B U'.left.1 U'.left.2 Q₀.x u₀
+      AlgebraicGeometry.Space.schemePointRepresentative_point B U'.left.obj U'.left.property Q₀.x u₀
     rw [h3, baseChangeProjection_app_sectionOf, h4]
     simp only [Q₀, objOfArrows, overOf, Over.mk_hom]
     rw [CategoryTheory.Functor.map_id, Category.id_comp]

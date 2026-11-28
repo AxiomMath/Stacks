@@ -290,7 +290,7 @@ abbrev pretopologyRingedSite {C : Type u} [SmallCategory C] [HasPullbacks C] (P 
 
 /-- The structure map of the augmentation with the restricted structure sheaf is invertible
 for the ringed site `pretopologyRingedSite P OC` of a pretopology. -/
-instance isIso_structureAugmentation_fSharpInverseImage_pretopology {C : Type u}
+theorem isIso_structureAugmentation_fSharpInverseImage_pretopology {C : Type u}
     [SmallCategory C] [HasPullbacks C] (P : Pretopology C)
     (OC : Sheaf P.toGrothendieck CommRingCat.{u}) (K : SimplicialObject (FormalCoproduct.{u} C)) :
     IsIso

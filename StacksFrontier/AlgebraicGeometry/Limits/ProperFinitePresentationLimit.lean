@@ -191,7 +191,7 @@ theorem exists_isLimit_isProper_finitePresentation_isClosedImmersion
   let Tail := {x : I // k ≤ x}
   have : Nonempty Tail := ⟨⟨k, le_rfl⟩⟩
   have hTdir : IsDirected Tail (· ≤ ·) := ⟨fun x y ↦ by
-    obtain ⟨z, hxz, hyz⟩ := hIdir.directed x.1 y.1
+    obtain ⟨z, hxz, hyz⟩ := hIdir.directed x.val y.val
     obtain ⟨w, hzw, hkw⟩ := hIdir.directed z k
     exact ⟨⟨w, hkw⟩, hxz.trans hzw, hyz.trans hzw⟩⟩
   have : IsDirectedOrder Tail := ⟨fun x y => hTdir.directed x y⟩
@@ -212,8 +212,8 @@ theorem exists_isLimit_isProper_finitePresentation_isClosedImmersion
     rw [← Category.assoc, hfac, hιa]
   · intro x
     change IsProper (t.app (FI.obj x) ≫ a) ∧ FinitePresentation (t.app (FI.obj x) ≫ a)
-    have hxk : k ≤ x.unop.1 := x.unop.2
-    have : IsClosedImmersion (t'.app (FI.obj x)) := hk x.unop.1 hxk
+    have hxk : k ≤ x.unop.val := x.unop.property
+    have : IsClosedImmersion (t'.app (FI.obj x)) := hk x.unop.val hxk
     have hfactor : pullback.fst (t.app (FI.obj x)) π ≫ (t.app (FI.obj x) ≫ a) =
         t'.app (FI.obj x) ≫ (ProjectiveSpace n S ↘ S) := by
       rw [ht'eq, Category.assoc, ← hπa, ← Category.assoc, pullback.condition, Category.assoc]

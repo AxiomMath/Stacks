@@ -127,7 +127,7 @@ of these canonical comparisons through the chosen cartesian lifts they compare, 
 def fiberFibFunctor (u : 𝒞 ⥤ 𝒟) (p : 𝒮 ⥤ 𝒟) (U : 𝒞) :
     (structureFunctor u p).Fiber U ⥤ p.Fiber (u.obj U) where
   obj y := fiberFib y
-  map φ := ⟨(Functor.Fiber.fiberInclusion.map φ).fib, isHomLift_id_fib _ φ.2⟩
+  map φ := ⟨(Functor.Fiber.fiberInclusion.map φ).fib, isHomLift_id_fib _ φ.property⟩
   map_id _ := Functor.Fiber.hom_ext rfl
   map_comp _ _ := Functor.Fiber.hom_ext rfl
 
@@ -169,16 +169,16 @@ lemma isCartesian_pullbackMap_comp_fib {V Z : 𝒞} (y : (structureFunctor u p).
     {Y : 𝒟} (t : Y ⟶ u.obj Z) (b : Y ⟶ u.obj V) (h : t ≫ u.map c = b) :
     p.IsCartesian b
       (Functor.IsPreFibered.pullbackMap
-          (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)).2 t ≫
-        (Functor.IsPreFibered.pullbackMap y.2 c).fib) := by
+          (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)).property t ≫
+        (Functor.IsPreFibered.pullbackMap y.property c).fib) := by
   have := isStronglyCartesian_pullbackMap_fib y c
   have : p.IsCartesian t (Functor.IsPreFibered.pullbackMap
-      (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)).2 t) :=
+      (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)).property t) :=
     Functor.IsPreFibered.pullbackMap.IsCartesian _ _
   have h0 : p.IsCartesian (t ≫ u.map c)
       (Functor.IsPreFibered.pullbackMap
-          (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)).2 t ≫
-        (Functor.IsPreFibered.pullbackMap y.2 c).fib) := inferInstance
+          (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)).property t ≫
+        (Functor.IsPreFibered.pullbackMap y.property c).fib) := inferInstance
   rwa [h] at h0
 
 /-- The canonical isomorphism `b^* (fiberFib y) ≅ t^* (fiberFib (c^* y))` of the fibre of `p` over
@@ -187,7 +187,7 @@ noncomputable def fiberCmp {V Z : 𝒞} (y : (structureFunctor u p).Fiber V) (c 
     {Y : 𝒟} (t : Y ⟶ u.obj Z) (b : Y ⟶ u.obj V) (h : t ≫ u.map c = b) :
     Functor.pullbackFiber p (fiberFib y) b ≅
       Functor.pullbackFiber p (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)) t :=
-  Functor.fiberIsoOfCartesian b (Functor.IsPreFibered.pullbackMap (fiberFib y).2 b) _
+  Functor.fiberIsoOfCartesian b (Functor.IsPreFibered.pullbackMap (fiberFib y).property b) _
     (Functor.IsPreFibered.pullbackMap.IsCartesian _ _)
     (isCartesian_pullbackMap_comp_fib y c t b h)
 
@@ -198,9 +198,9 @@ lemma fiberCmp_hom_fac {V Z : 𝒞} (y : (structureFunctor u p).Fiber V) (c : Z 
     {Y : 𝒟} (t : Y ⟶ u.obj Z) (b : Y ⟶ u.obj V) (h : t ≫ u.map c = b) :
     Functor.Fiber.fiberInclusion.map (fiberCmp y c t b h).hom ≫
         Functor.IsPreFibered.pullbackMap
-            (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)).2 t ≫
-          (Functor.IsPreFibered.pullbackMap y.2 c).fib =
-      Functor.IsPreFibered.pullbackMap (fiberFib y).2 b :=
+            (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)).property t ≫
+          (Functor.IsPreFibered.pullbackMap y.property c).fib =
+      Functor.IsPreFibered.pullbackMap (fiberFib y).property b :=
   Functor.fiberIsoOfCartesian_hom_fac _ _ _ _ _
 
 /-- `StrictPullback.fiberCmp_hom_fac` in the other direction: the inverse of the comparison factors
@@ -209,10 +209,10 @@ the composite of the two chosen cartesian lifts through the chosen cartesian lif
 lemma fiberCmp_inv_fac {V Z : 𝒞} (y : (structureFunctor u p).Fiber V) (c : Z ⟶ V)
     {Y : 𝒟} (t : Y ⟶ u.obj Z) (b : Y ⟶ u.obj V) (h : t ≫ u.map c = b) :
     Functor.Fiber.fiberInclusion.map (fiberCmp y c t b h).inv ≫
-        Functor.IsPreFibered.pullbackMap (fiberFib y).2 b =
+        Functor.IsPreFibered.pullbackMap (fiberFib y).property b =
       Functor.IsPreFibered.pullbackMap
-          (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)).2 t ≫
-        (Functor.IsPreFibered.pullbackMap y.2 c).fib :=
+          (fiberFib (Functor.pullbackFiber (structureFunctor u p) y c)).property t ≫
+        (Functor.IsPreFibered.pullbackMap y.property c).fib :=
   Functor.fiberIsoOfCartesian_inv_fac _ _ _ _ _
 
 /-- The comparison is natural: base changing a morphism of a fibre of `u^p𝒮` and passing to `𝒮`
@@ -282,7 +282,7 @@ lemma fiberCmp_id {V Z : 𝒞} (y : (structureFunctor u p).Fiber V) (c : Z ⟶ V
         Functor.pullbackFiberIdIso _ = fiberFibPullbackIso y c := by
   have := isStronglyCartesian_pullbackMap_fib y c
   refine Iso.ext (Functor.fiber_hom_ext_of_cartesian (u.map c)
-    ((Functor.IsPreFibered.pullbackMap y.2 c).fib) inferInstance _ _ ?_)
+    ((Functor.IsPreFibered.pullbackMap y.property c).fib) inferInstance _ _ ?_)
   simp [Iso.trans_hom, Functor.map_comp, Category.assoc, fiberFibPullbackIso_hom_fac,
     Functor.pullbackFiberIdIso_hom_fac, fiberCmp_hom_fac]
 
@@ -325,12 +325,12 @@ lemma core_fac {V₁ V₂ Z : 𝒞} {f₁ : V₁ ⟶ U} (hf₁ : R f₁) {f₂ :
     (c₁ : Z ⟶ V₁) (c₂ : Z ⟶ V₂) (hc : c₁ ≫ f₁ = c₂ ≫ f₂) {Y : 𝒟} (t : Y ⟶ u.obj Z)
     (b₁ : Y ⟶ u.obj V₁) (b₂ : Y ⟶ u.obj V₂) (h₁ : t ≫ u.map c₁ = b₁) (h₂ : t ≫ u.map c₂ = b₂) :
     Functor.Fiber.fiberInclusion.map (core D hf₁ hf₂ c₁ c₂ hc t b₁ b₂ h₁ h₂).hom ≫
-        Functor.IsPreFibered.pullbackMap (fiberFib (D.obj f₂ hf₂)).2 b₂ =
+        Functor.IsPreFibered.pullbackMap (fiberFib (D.obj f₂ hf₂)).property b₂ =
       Functor.Fiber.fiberInclusion.map (fiberCmp (D.obj f₁ hf₁) c₁ t b₁ h₁).hom ≫
         Functor.IsPreFibered.pullbackMap
-            (fiberFib (Functor.pullbackFiber (structureFunctor u p) (D.obj f₁ hf₁) c₁)).2 t ≫
+            (fiberFib (Functor.pullbackFiber (structureFunctor u p) (D.obj f₁ hf₁) c₁)).property t ≫
           (Functor.Fiber.fiberInclusion.map (D.iso hf₁ hf₂ c₁ c₂ hc).hom).fib ≫
-          (Functor.IsPreFibered.pullbackMap (D.obj f₂ hf₂).2 c₂).fib := by
+          (Functor.IsPreFibered.pullbackMap (D.obj f₂ hf₂).property c₂).fib := by
   simp [core, Iso.trans_hom, Iso.symm_hom, Functor.map_comp, Category.assoc,
     fiberCmp_inv_fac, Functor.pullbackFiberIso_hom, Functor.mapIso_hom,
     Functor.pullbackFiberHom_fac_assoc, fiberInclusion_map_fiberFibFunctor_map]
@@ -363,7 +363,7 @@ lemma core_refine {V₁ V₂ Z Z' : 𝒞} {f₁ : V₁ ⟶ U} (hf₁ : R f₁) {
         (by rw [Category.assoc, Category.assoc, hc]) t' b₁ b₂ h₁' h₂' =
       core D hf₁ hf₂ c₁ c₂ hc t b₁ b₂ h₁ h₂ := by
   refine Iso.ext (Functor.fiber_hom_ext_of_cartesian b₂
-    (Functor.IsPreFibered.pullbackMap (fiberFib (D.obj f₂ hf₂)).2 b₂)
+    (Functor.IsPreFibered.pullbackMap (fiberFib (D.obj f₂ hf₂)).property b₂)
     (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_)
   rw [core_fac, core_fac, ← D.iso_pullback hf₁ hf₂ c₁ c₂ hc k,
     fiberCmp_comp (D.obj f₁ hf₁) c₁ k t t' b₁ hk h₁ h₁']
@@ -614,37 +614,35 @@ lemma pushforwardDatum_iso {Y₁ Y₂ Z : 𝒟} {h₁ : Y₁ ⟶ u.obj U}
             exact heq) ≪≫
         (Functor.pullbackFiberCompIso _ _ ε').symm := rfl
 
-omit [HasPullbacks 𝒞] [PreservesLimitsOfShape WalkingCospan u] in
-/-- The image of an arrow of `R` is an arrow of the pushforward sieve. -/
-lemma mem_functorPushforward {V : 𝒞} (f : V ⟶ U) (hf : R f) :
-    (R.functorPushforward u) (u.map f) := ⟨V, f, 𝟙 _, hf, by simp⟩
-
 /-- The object `pushforwardDatum` attaches to `u f` is canonically isomorphic, in the fibre of `p`
 over `u V`, to the object of `𝒮` underlying what `D` attaches to `f`: the chosen factorization of
 `u f` need not be `f` itself, and `glue` compares the two. -/
 noncomputable def pushforwardObjIso {V : 𝒞} (f : V ⟶ U) (hf : R f) :
-    fiberFib (D.obj f hf) ≅ (pushforwardDatum D).obj (u.map f) (mem_functorPushforward f hf) :=
+    fiberFib (D.obj f hf) ≅
+      (pushforwardDatum D).obj (u.map f) (R.image_mem_functorPushforward u hf) :=
   (Functor.pullbackFiberIdIso (fiberFib (D.obj f hf))).symm ≪≫
-    glue D hf (factorization (mem_functorPushforward f hf)).mem (𝟙 (u.obj V))
-      (factorization (mem_functorPushforward f hf)).lift (by
+    glue D hf (factorization (R.image_mem_functorPushforward u hf)).mem (𝟙 (u.obj V))
+      (factorization (R.image_mem_functorPushforward u hf)).lift (by
         rw [Category.id_comp]
-        exact (factorization (mem_functorPushforward f hf)).fac)
+        exact (factorization (R.image_mem_functorPushforward u hf)).fac)
 
 /-- Base changing `pushforwardObjIso` along `b` and contracting is `glue`. -/
 lemma pushforwardObjIso_pullback {V : 𝒞} (f : V ⟶ U) (hf : R f) {Y : 𝒟} (b : Y ⟶ u.obj V) :
     Functor.pullbackFiberHom (pushforwardObjIso D f hf).hom b ≫
         (Functor.pullbackFiberCompIso
-          (fiberFib (D.obj (factorization (mem_functorPushforward f hf)).arrow
-            (factorization (mem_functorPushforward f hf)).mem))
-          (factorization (mem_functorPushforward f hf)).lift b).hom =
-      (glue D hf (factorization (mem_functorPushforward f hf)).mem b
-        (b ≫ (factorization (mem_functorPushforward f hf)).lift) (by
-          rw [Category.assoc, ← (factorization (mem_functorPushforward f hf)).fac])).hom := by
-  rw [glue_pullback' D hf (factorization (mem_functorPushforward f hf)).mem (𝟙 (u.obj V))
-      (factorization (mem_functorPushforward f hf)).lift
-      (by rw [Category.id_comp]; exact (factorization (mem_functorPushforward f hf)).fac) b b
-      (b ≫ (factorization (mem_functorPushforward f hf)).lift) (Category.comp_id b) rfl
-      (by rw [Category.assoc, ← (factorization (mem_functorPushforward f hf)).fac])]
+          (fiberFib (D.obj (factorization (R.image_mem_functorPushforward u hf)).arrow
+            (factorization (R.image_mem_functorPushforward u hf)).mem))
+          (factorization (R.image_mem_functorPushforward u hf)).lift b).hom =
+      (glue D hf (factorization (R.image_mem_functorPushforward u hf)).mem b
+        (b ≫ (factorization (R.image_mem_functorPushforward u hf)).lift) (by
+          rw [Category.assoc,
+            ← (factorization (R.image_mem_functorPushforward u hf)).fac])).hom := by
+  rw [glue_pullback' D hf (factorization (R.image_mem_functorPushforward u hf)).mem (𝟙 (u.obj V))
+      (factorization (R.image_mem_functorPushforward u hf)).lift
+      (by rw [Category.id_comp]; exact (factorization (R.image_mem_functorPushforward u hf)).fac)
+      b b
+      (b ≫ (factorization (R.image_mem_functorPushforward u hf)).lift) (Category.comp_id b) rfl
+      (by rw [Category.assoc, ← (factorization (R.image_mem_functorPushforward u hf)).fac])]
   simp [pushforwardObjIso, Iso.trans_hom, Iso.symm_hom, Functor.pullbackFiberHom_comp,
     Functor.pullbackFiberCompIso'_rfl, Category.assoc,
     Functor.pullbackFiberHom_pullbackFiberIdIso_inv_eq]
@@ -654,22 +652,23 @@ lemma pushforwardObjIso_pullback {V : 𝒞} (f : V ⟶ U) (hf : R f) {Y : 𝒟} 
 lemma pushforwardDatum_iso_map {V W Z : 𝒞} {f : V ⟶ U} (hf : R f) {g : W ⟶ U} (hg : R g)
     (ε : Z ⟶ V) (ε' : Z ⟶ W) (heq : ε ≫ f = ε' ≫ g) :
     Functor.pullbackFiberHom (pushforwardObjIso D f hf).hom (u.map ε) ≫
-        ((pushforwardDatum D).iso (mem_functorPushforward f hf) (mem_functorPushforward g hg)
+        ((pushforwardDatum D).iso (R.image_mem_functorPushforward u hf)
+          (R.image_mem_functorPushforward u hg)
           (u.map ε) (u.map ε') (by rw [← u.map_comp, ← u.map_comp, heq])).hom =
       (glue D hf hg (u.map ε) (u.map ε') (by rw [← u.map_comp, ← u.map_comp, heq])).hom ≫
         Functor.pullbackFiberHom (pushforwardObjIso D g hg).hom (u.map ε') := by
   rw [pushforwardDatum_iso]
   simp only [Iso.trans_hom, Iso.symm_hom]
   have hlast : u.map ε ≫ u.map f =
-      (u.map ε' ≫ (factorization (mem_functorPushforward g hg)).lift) ≫
-        u.map (factorization (mem_functorPushforward g hg)).arrow := by
-    rw [Category.assoc, ← (factorization (mem_functorPushforward g hg)).fac, ← u.map_comp,
+      (u.map ε' ≫ (factorization (R.image_mem_functorPushforward u hg)).lift) ≫
+        u.map (factorization (R.image_mem_functorPushforward u hg)).arrow := by
+    rw [Category.assoc, ← (factorization (R.image_mem_functorPushforward u hg)).fac, ← u.map_comp,
       ← u.map_comp, heq]
   rw [← Category.assoc, pushforwardObjIso_pullback D f hf (u.map ε),
-    ← Category.assoc, glue_cocycle D hf (factorization (mem_functorPushforward f hf)).mem
-      (factorization (mem_functorPushforward g hg)).mem (h₁₃ := hlast)]
+    ← Category.assoc, glue_cocycle D hf (factorization (R.image_mem_functorPushforward u hf)).mem
+      (factorization (R.image_mem_functorPushforward u hg)).mem (h₁₃ := hlast)]
   rw [Iso.comp_inv_eq, Category.assoc, pushforwardObjIso_pullback D g hg (u.map ε'),
-    glue_cocycle D hf hg (factorization (mem_functorPushforward g hg)).mem (h₁₃ := hlast)]
+    glue_cocycle D hf hg (factorization (R.image_mem_functorPushforward u hg)).mem (h₁₃ := hlast)]
 
 /-- The transported gluing isomorphism at the image of a pair of morphisms of `𝒞` is the gluing
 isomorphism of the datum itself, read in `𝒮` through `fiberFibPullbackIso`. -/
@@ -682,7 +681,7 @@ lemma glue_map {V W Z : 𝒞} {f : V ⟶ U} (hf : R f) {g : W ⟶ U} (hg : R g) 
   rw [glue_eq_core D hf hg ε ε' heq (𝟙 (u.obj Z)) (u.map ε) (u.map ε') (Category.id_comp _)
     (Category.id_comp _) _]
   refine Iso.ext (Functor.fiber_hom_ext_of_cartesian (u.map ε')
-    (Functor.IsPreFibered.pullbackMap (fiberFib (D.obj g hg)).2 (u.map ε'))
+    (Functor.IsPreFibered.pullbackMap (fiberFib (D.obj g hg)).property (u.map ε'))
     (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_)
   rw [core_fac, ← fiberCmp_id]
   simp [Iso.trans_hom, Iso.symm_hom, Functor.map_comp, Category.assoc,
@@ -713,39 +712,40 @@ theorem hasEffectiveDescent_structureFunctor (J : GrothendieckTopology 𝒞)
   have hη : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R f),
       p.IsStronglyCartesian (u.map f)
         (Functor.Fiber.fiberInclusion.map (pushforwardObjIso D f hf).hom ≫
-          ζ (u.map f) (mem_functorPushforward f hf)) := by
+          ζ (u.map f) (R.image_mem_functorPushforward u hf)) := by
     intro V f hf
     have hθ : p.IsHomLift (𝟙 (u.obj V))
         (Functor.Fiber.fiberInclusion.mapIso (pushforwardObjIso D f hf)).hom :=
-      (pushforwardObjIso D f hf).hom.2
+      (pushforwardObjIso D f hf).hom.property
     have hθs : p.IsStronglyCartesian (𝟙 (u.obj V))
         (Functor.Fiber.fiberInclusion.map (pushforwardObjIso D f hf).hom) :=
       have := hθ
       Functor.IsStronglyCartesian.of_iso p _
         (Functor.Fiber.fiberInclusion.mapIso (pushforwardObjIso D f hf))
-    have hζc : p.IsCartesian (u.map f) (ζ (u.map f) (mem_functorPushforward f hf)) :=
-      hζ _ (mem_functorPushforward f hf)
-    have hζs : p.IsStronglyCartesian (u.map f) (ζ (u.map f) (mem_functorPushforward f hf)) :=
+    have hζc : p.IsCartesian (u.map f) (ζ (u.map f) (R.image_mem_functorPushforward u hf)) :=
+      hζ _ (R.image_mem_functorPushforward u hf)
+    have hζs :
+        p.IsStronglyCartesian (u.map f) (ζ (u.map f) (R.image_mem_functorPushforward u hf)) :=
       inferInstance
     have h : p.IsStronglyCartesian (𝟙 (u.obj V) ≫ u.map f)
         (Functor.Fiber.fiberInclusion.map (pushforwardObjIso D f hf).hom ≫
-          ζ (u.map f) (mem_functorPushforward f hf)) := inferInstance
+          ζ (u.map f) (R.image_mem_functorPushforward u hf)) := inferInstance
     rwa [Category.id_comp] at h
   have hsc : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R f),
-      p.IsStronglyCartesian (u.map (eqToHom (D.obj f hf).2 ≫ f))
+      p.IsStronglyCartesian (u.map (eqToHom (D.obj f hf).property ≫ f))
         (Functor.Fiber.fiberInclusion.map (pushforwardObjIso D f hf).hom ≫
-          ζ (u.map f) (mem_functorPushforward f hf)) := by
+          ζ (u.map f) (R.image_mem_functorPushforward u hf)) := by
     intro V f hf
     rw [u.map_comp, eqToHom_map]
     exact Functor.IsStronglyCartesian.eqToHom_comp _ _ _ (hη f hf)
-  let φ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R f), (D.obj f hf).1 ⟶ (fiberMk X).1 := fun _ f hf =>
-    homMk' (X := (D.obj f hf).1) (Y := (fiberMk X).1) (eqToHom (D.obj f hf).2 ≫ f)
+  let φ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R f), (D.obj f hf).val ⟶ (fiberMk X).val := fun _ f hf =>
+    homMk' (X := (D.obj f hf).val) (Y := (fiberMk X).val) (eqToHom (D.obj f hf).property ≫ f)
       (Functor.Fiber.fiberInclusion.map (pushforwardObjIso D f hf).hom ≫
-        ζ (u.map f) (mem_functorPushforward f hf)) (hsc f hf).toIsHomLift
+        ζ (u.map f) (R.image_mem_functorPushforward u hf)) (hsc f hf).toIsHomLift
   have hξ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R f), (structureFunctor u p).IsCartesian f (φ f hf) := by
     intro V f hf
     have h1 := isStronglyCartesian_of_fib' (φ f hf) (hsc f hf)
-    have := Functor.IsStronglyCartesian.of_eqToHom_comp (D.obj f hf).2 f _ h1
+    have := Functor.IsStronglyCartesian.of_eqToHom_comp (D.obj f hf).property f _ h1
     infer_instance
   refine ⟨fiberMk X, φ, fun {V} f hf => hξ f hf, ?_⟩
   intro V W Z f hf g hg ε ε' heq
@@ -754,13 +754,13 @@ theorem hasEffectiveDescent_structureFunctor (J : GrothendieckTopology 𝒞)
   -- the compatibility of the *descended* gluing isomorphisms, read back along `pushforwardObjIso`
   have hQ' : Functor.Fiber.fiberInclusion.map
         (glue D hf hg (u.map ε) (u.map ε') hue).hom ≫
-        Functor.IsPreFibered.pullbackMap (fiberFib (D.obj g hg)).2 (u.map ε') ≫
+        Functor.IsPreFibered.pullbackMap (fiberFib (D.obj g hg)).property (u.map ε') ≫
           (Functor.Fiber.fiberInclusion.map (pushforwardObjIso D g hg).hom ≫
-            ζ (u.map g) (mem_functorPushforward g hg)) =
-      Functor.IsPreFibered.pullbackMap (fiberFib (D.obj f hf)).2 (u.map ε) ≫
+            ζ (u.map g) (R.image_mem_functorPushforward u hg)) =
+      Functor.IsPreFibered.pullbackMap (fiberFib (D.obj f hf)).property (u.map ε) ≫
         (Functor.Fiber.fiberInclusion.map (pushforwardObjIso D f hf).hom ≫
-          ζ (u.map f) (mem_functorPushforward f hf)) := by
-    have hc := hcompat (mem_functorPushforward f hf) (mem_functorPushforward g hg)
+          ζ (u.map f) (R.image_mem_functorPushforward u hf)) := by
+    have hc := hcompat (R.image_mem_functorPushforward u hf) (R.image_mem_functorPushforward u hg)
       (u.map ε) (u.map ε') hue
     have hPmap := congrArg Functor.Fiber.fiberInclusion.map
       (pushforwardDatum_iso_map D hf hg ε ε' heq)
@@ -776,18 +776,18 @@ theorem hasEffectiveDescent_structureFunctor (J : GrothendieckTopology 𝒞)
   refine hom_ext_of_fib (ε ≫ f) _ _ ?_ ?_ ?_
   · have hdiso : (structureFunctor u p).IsHomLift (𝟙 Z)
         (Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom) :=
-      (D.iso hf hg ε ε' heq).hom.2
+      (D.iso hf hg ε ε' heq).hom.property
     have hpg : (structureFunctor u p).IsCartesian ε'
-        (Functor.IsPreFibered.pullbackMap (D.obj g hg).2 ε') :=
+        (Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε') :=
       Functor.IsPreFibered.pullbackMap.IsCartesian _ _
     have hg' := hξ g hg
     have h : (structureFunctor u p).IsHomLift (𝟙 Z ≫ ε' ≫ g)
         (Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
-          Functor.IsPreFibered.pullbackMap (D.obj g hg).2 ε' ≫ φ g hg) :=
+          Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫ φ g hg) :=
       inferInstance
     rwa [Category.id_comp, ← heq] at h
   · have hpf : (structureFunctor u p).IsCartesian ε
-        (Functor.IsPreFibered.pullbackMap (D.obj f hf).2 ε) :=
+        (Functor.IsPreFibered.pullbackMap (D.obj f hf).property ε) :=
       Functor.IsPreFibered.pullbackMap.IsCartesian _ _
     have hf' := hξ f hf
     infer_instance
@@ -863,7 +863,7 @@ lemma core_id_map {V W Z : 𝒞} {f : V ⟶ U} (hf : R f) {g : W ⟶ U} (hg : R 
         (fiberFibFunctor u p Z).mapIso (D.iso hf hg ε ε' heq) ≪≫
         (fiberFibPullbackIso (D.obj g hg) ε').symm := by
   refine Iso.ext (Functor.fiber_hom_ext_of_cartesian (u.map ε')
-    (Functor.IsPreFibered.pullbackMap (fiberFib (D.obj g hg)).2 (u.map ε'))
+    (Functor.IsPreFibered.pullbackMap (fiberFib (D.obj g hg)).property (u.map ε'))
     (Functor.IsPreFibered.pullbackMap.IsCartesian _ _) _ _ ?_)
   rw [core_fac, ← fiberCmp_id]
   simp [Iso.trans_hom, Iso.symm_hom, Functor.map_comp, Category.assoc,
@@ -1188,7 +1188,7 @@ theorem isEffective_of_preservesBaseChanges (K : GrothendieckTopology 𝒟)
     intro V f hf
     have hθ : p.IsHomLift (𝟙 (u.obj V))
         (Functor.Fiber.fiberInclusion.mapIso (pushforwardObjIsoThrough D hPR hP hRP f hf)).hom :=
-      (pushforwardObjIsoThrough D hPR hP hRP f hf).hom.2
+      (pushforwardObjIsoThrough D hPR hP hRP f hf).hom.property
     have hθs : p.IsStronglyCartesian (𝟙 (u.obj V))
         (Functor.Fiber.fiberInclusion.map (pushforwardObjIsoThrough D hPR hP hRP f hf).hom) :=
       have := hθ
@@ -1201,20 +1201,20 @@ theorem isEffective_of_preservesBaseChanges (K : GrothendieckTopology 𝒟)
           ζ (u.map f) (hRP hf)) := inferInstance
     rwa [Category.id_comp] at h
   have hsc : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R f),
-      p.IsStronglyCartesian (u.map (eqToHom (D.obj f hf).2 ≫ f))
+      p.IsStronglyCartesian (u.map (eqToHom (D.obj f hf).property ≫ f))
         (Functor.Fiber.fiberInclusion.map (pushforwardObjIsoThrough D hPR hP hRP f hf).hom ≫
           ζ (u.map f) (hRP hf)) := by
     intro V f hf
     rw [u.map_comp, eqToHom_map]
     exact Functor.IsStronglyCartesian.eqToHom_comp _ _ _ (hη f hf)
-  let φ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R f), (D.obj f hf).1 ⟶ (fiberMk X).1 := fun _ f hf =>
-    homMk' (X := (D.obj f hf).1) (Y := (fiberMk X).1) (eqToHom (D.obj f hf).2 ≫ f)
+  let φ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R f), (D.obj f hf).val ⟶ (fiberMk X).val := fun _ f hf =>
+    homMk' (X := (D.obj f hf).val) (Y := (fiberMk X).val) (eqToHom (D.obj f hf).property ≫ f)
       (Functor.Fiber.fiberInclusion.map (pushforwardObjIsoThrough D hPR hP hRP f hf).hom ≫
         ζ (u.map f) (hRP hf)) (hsc f hf).toIsHomLift
   have hξ : ∀ ⦃V : 𝒞⦄ (f : V ⟶ U) (hf : R f), (structureFunctor u p).IsCartesian f (φ f hf) := by
     intro V f hf
     have h1 := isStronglyCartesian_of_fib' (φ f hf) (hsc f hf)
-    have := Functor.IsStronglyCartesian.of_eqToHom_comp (D.obj f hf).2 f _ h1
+    have := Functor.IsStronglyCartesian.of_eqToHom_comp (D.obj f hf).property f _ h1
     infer_instance
   refine ⟨fiberMk X, φ, fun {V} f hf => hξ f hf, ?_⟩
   intro V W Z f hf g hg ε ε' heq
@@ -1225,10 +1225,10 @@ theorem isEffective_of_preservesBaseChanges (K : GrothendieckTopology 𝒟)
   have hQ' : Functor.Fiber.fiberInclusion.map
         (core D hf hg ε ε' heq (𝟙 (u.obj Z)) (u.map ε) (u.map ε') (Category.id_comp _)
           (Category.id_comp _)).hom ≫
-        Functor.IsPreFibered.pullbackMap (fiberFib (D.obj g hg)).2 (u.map ε') ≫
+        Functor.IsPreFibered.pullbackMap (fiberFib (D.obj g hg)).property (u.map ε') ≫
           (Functor.Fiber.fiberInclusion.map (pushforwardObjIsoThrough D hPR hP hRP g hg).hom ≫
             ζ (u.map g) (hRP hg)) =
-      Functor.IsPreFibered.pullbackMap (fiberFib (D.obj f hf)).2 (u.map ε) ≫
+      Functor.IsPreFibered.pullbackMap (fiberFib (D.obj f hf)).property (u.map ε) ≫
         (Functor.Fiber.fiberInclusion.map (pushforwardObjIsoThrough D hPR hP hRP f hf).hom ≫
           ζ (u.map f) (hRP hf)) := by
     have hc := hcompat (hRP hf) (hRP hg) (u.map ε) (u.map ε') hue
@@ -1248,18 +1248,18 @@ theorem isEffective_of_preservesBaseChanges (K : GrothendieckTopology 𝒟)
   refine hom_ext_of_fib (ε ≫ f) _ _ ?_ ?_ ?_
   · have hdiso : (structureFunctor u p).IsHomLift (𝟙 Z)
         (Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom) :=
-      (D.iso hf hg ε ε' heq).hom.2
+      (D.iso hf hg ε ε' heq).hom.property
     have hpg : (structureFunctor u p).IsCartesian ε'
-        (Functor.IsPreFibered.pullbackMap (D.obj g hg).2 ε') :=
+        (Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε') :=
       Functor.IsPreFibered.pullbackMap.IsCartesian _ _
     have hg' := hξ g hg
     have h : (structureFunctor u p).IsHomLift (𝟙 Z ≫ ε' ≫ g)
         (Functor.Fiber.fiberInclusion.map (D.iso hf hg ε ε' heq).hom ≫
-          Functor.IsPreFibered.pullbackMap (D.obj g hg).2 ε' ≫ φ g hg) :=
+          Functor.IsPreFibered.pullbackMap (D.obj g hg).property ε' ≫ φ g hg) :=
       inferInstance
     rwa [Category.id_comp, ← heq] at h
   · have hpf : (structureFunctor u p).IsCartesian ε
-        (Functor.IsPreFibered.pullbackMap (D.obj f hf).2 ε) :=
+        (Functor.IsPreFibered.pullbackMap (D.obj f hf).property ε) :=
       Functor.IsPreFibered.pullbackMap.IsCartesian _ _
     have hf' := hξ f hf
     infer_instance

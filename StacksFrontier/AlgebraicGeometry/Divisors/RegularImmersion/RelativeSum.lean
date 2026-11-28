@@ -70,7 +70,7 @@ theorem exists_affineOpen_chart_of_isEffectiveCartierDivisor {X S : Scheme.{u}} 
   · obtain ⟨U₀open, hU₀open, hxU₀, a₀, ha₀, eI, heI⟩ :=
       (isEffectiveCartierDivisor_iff_affineLocal I).1 hI x hxI
     let U₀ : X.affineOpens := ⟨U₀open, hU₀open⟩
-    obtain ⟨b, hb, hxb⟩ := U₀.2.exists_basicOpen_le ⟨x, hxV⟩ hxU₀
+    obtain ⟨b, hb, hxb⟩ := U₀.property.exists_basicOpen_le ⟨x, hxV⟩ hxU₀
     let U : X.affineOpens := X.affineBasicOpen b
     have hUU₀ : U ≤ U₀ := X.affineBasicOpen_le b
     refine ⟨U, (X.presheaf.map (homOfLE hUU₀).op).hom a₀, ?_, ?_, ?_, ?_⟩
@@ -191,12 +191,12 @@ theorem flat_mul_of_isEffectiveCartierDivisor {X S : Scheme.{u}} (f : X ⟶ S)
   have hTV : T ≤ g ⁻¹ᵁ (V : S.Opens) := by
     change K.subschemeι.base ⁻¹' (U : Set X) ⊆ K.subschemeι.base ⁻¹' (f.base ⁻¹' (V : Set S))
     exact Set.preimage_mono hUV
-  refine ⟨V.1, T, hxU, hTV, ?_⟩
-  let _ : IsAffine T.toScheme := U.2.preimage K.subschemeι
-  let _ : IsAffine V.1.toScheme := V.2
+  refine ⟨V.val, T, hxU, hTV, ?_⟩
+  let _ : IsAffine T.toScheme := U.property.preimage K.subschemeι
+  let _ : IsAffine V.val.toScheme := V.property
   rw [HasRingHomProperty.iff_of_isAffine (P := @Flat)]
   exact (RingHom.Flat.propertyIsLocal.respectsIso.arrow_mk_iso_iff
-    (arrowResLEAppIso g V.1 T hTV)).mpr (flat_appLE_of_flat_quotient_map f K U V hUV hKflat)
+    (arrowResLEAppIso g V.val T hTV)).mpr (flat_appLE_of_flat_quotient_map f K U V hUV hKflat)
 
 /-- **Stacks Project, Tag 0B8U.**  The sum of two relative effective Cartier divisors on `X`
 over `S` is a relative effective Cartier divisor over `S`. -/

@@ -34,10 +34,21 @@ affine `Spec k` (Stacks 0D0T). This is the argument of
 * [Stacks Project, Tag 0D0T](https://stacks.math.columbia.edu/tag/0D0T)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasSheafify_smallEtaleRingedTopos
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_containsZero
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_isClosedUnderIsomorphisms
+attribute [local instance] AlgebraicGeometry.Space.modelModulesEquiv_functor_additive
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.wEqualsLocallyBijective_smallEtaleRingedTopos
+
 -- This file uses the locally small derived-category models below, which are not
 -- global instances (see `StacksFrontier.Homology.DerivedCategory.LocallySmall`):
 -- `D(R)` for sheaves of modules on a small site.
 attribute [local instance] SheafOfModules.hasDerivedCategory
+
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public noncomputable section
 
@@ -46,9 +57,6 @@ open Deformation Deformation.Artin Deformation.AlgebraExtension AlgebraicGeometr
 open Stacks.Cohomology.SiteModules
 
 universe u
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.DerivedTensor.ResolutionByExtensionsByZero.instAbelian
 
 namespace CategoryTheory.Functor
 
@@ -90,10 +98,10 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) {k : Type u}
 /-- The rings of sections of the structure sheaf of the model, read as a sheaf of rings, are
 commutative. -/
 local instance isMulCommutative_ringSheafOfSite_smallEtaleModelStructureSheaf_obj'
-    (W : (SmallEtaleModel B S hS X.1)ᵒᵖ) :
+    (W : (SmallEtaleModel B S hS X.obj)ᵒᵖ) :
     IsMulCommutative ((ringSheafOfSite
       (smallEtaleModelStructureSheaf B S hS X)).obj.obj W) :=
-  ⟨⟨fun a b => mul_comm (G := (structureSheaf B S hS X.1 X.2).obj.obj
+  ⟨⟨fun a b => mul_comm (G := (structureSheaf B S hS X.obj X.property).obj.obj
     (op ((smallEtaleModelEquiv B S hS X).inverse.obj W.unop))) a b⟩⟩
 
 /-- The action of `k` on the global functions of the model of `X` through `g` and
@@ -104,7 +112,7 @@ abbrev fieldHomOfMap : k →+* modelGlobalFunctions B S hS X :=
 /-- The action of `k` on the global functions of `X` through `g` and `γ : k ⟶ Γ(V)`. -/
 abbrev residueRingHomOfMap :
     k →+* GlobalSectionRing (Stacks.SheafOfModules.Tensor.ringSheaf
-      (structureSheaf B S hS X.1 X.2)) :=
+      (structureSheaf B S hS X.obj X.property)) :=
   (pullbackToGlobalFunctions B S hS X V g).comp γ
 
 /-- The action of `k` on the model of the small étale site of `X` through `g`. -/
@@ -115,23 +123,23 @@ abbrev modelResidueRingHomOfMap : k →+* GlobalSectionRing (modelRingSheaf B S 
 the small étale site of `X`, `k` acting through `g` and `γ`. -/
 abbrev classDefoFunctor :=
   baseRingTensorModule B S hS X (fieldHomOfMap B S hS g γ) ⋙
-    moduleRes (smallEtaleModelTopology B S hS X.1) (modelEquiv B S hS X).inverse
-      (structureSheaf B S hS X.1 X.2) ⋙
+    moduleRes (smallEtaleModelTopology B S hS X.obj) (modelEquiv B S hS X).inverse
+      (structureSheaf B S hS X.obj X.property) ⋙
     DerivedCategory.singleFunctor (SheafOfModules.{u}
-      ((sheafCompose (smallEtaleModelTopology B S hS X.1)
+      ((sheafCompose (smallEtaleModelTopology B S hS X.obj)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
-        ((ringRes (smallEtaleModelTopology B S hS X.1)
+        ((ringRes (smallEtaleModelTopology B S hS X.obj)
           (modelEquiv B S hS X).inverse).obj
-          (structureSheaf B S hS X.1 X.2)))) 0 ⋙
+          (structureSheaf B S hS X.obj X.property)))) 0 ⋙
     shiftFunctor _ (1 : ℤ)
 
 /-- The functor `M ↦ (𝒪_X ⊗_k M)[1]` is additive. -/
 instance : (classDefoFunctor B S hS g γ).Additive := by
   have := baseRingTensorModule_additive B S hS X (fieldHomOfMap B S hS g γ)
-  have : (moduleRes (smallEtaleModelTopology B S hS X.1) (modelEquiv B S hS X).inverse
-      (structureSheaf B S hS X.1 X.2)).Additive := ⟨rfl⟩
-  exact ⟨fun {M N f g'} => (congrArg (moduleRes (smallEtaleModelTopology B S hS X.1)
-      (modelEquiv B S hS X).inverse (structureSheaf B S hS X.1 X.2) ⋙
+  have : (moduleRes (smallEtaleModelTopology B S hS X.obj) (modelEquiv B S hS X).inverse
+      (structureSheaf B S hS X.obj X.property)).Additive := ⟨rfl⟩
+  exact ⟨fun {M N f g'} => (congrArg (moduleRes (smallEtaleModelTopology B S hS X.obj)
+      (modelEquiv B S hS X).inverse (structureSheaf B S hS X.obj X.property) ⋙
     DerivedCategory.singleFunctor _ 0 ⋙ shiftFunctor _ (1 : ℤ)).map
       ((baseRingTensorModule B S hS X (fieldHomOfMap B S hS g γ)).map_add
         (f := f) (g := g'))).trans (Functor.map_add _)⟩
@@ -139,10 +147,6 @@ instance : (classDefoFunctor B S hS g γ).Additive := by
 /-- **`V ↦ (𝒪_X ⊗_k V)[1]`** on finite-dimensional `k`-vector spaces. -/
 abbrev classCoefficientFunctor :=
   forget₂ (FGModuleCat.{u} k) (ModuleCat.{u} k) ⋙ classDefoFunctor B S hS g γ
-
-/-- The functor `V ↦ (𝒪_X ⊗_k V)[1]` is additive. -/
-instance : (classCoefficientFunctor B S hS g γ).Additive :=
-  inferInstance
 
 /-- **The receptacle `V ↦ Ext¹(NL_{X/V}, 𝒪_X ⊗_k V)`** of a morphism `g : X ⟶ V` to an object of
 the site, `k` acting on `𝒪_X` through `g` and `γ : k ⟶ Γ(V)`. -/
@@ -158,11 +162,6 @@ abbrev classModelCoefficientFunctor :
       (modelModulesEquiv B S hS X).functor ⋙
       DerivedCategory.singleFunctor (SheafOfModules.{u} (modelRingSheaf B S hS X)) 0 ⋙
       shiftFunctor (DerivedCategory (SheafOfModules.{u} (modelRingSheaf B S hS X))) (1 : ℤ))
-
-/-- The functor `V ↦ (𝒪_X ⊗_k V)[1]`, in the spelling of the model modules, is additive. -/
-instance : (classModelCoefficientFunctor B S hS g γ).Additive := by
-  have := baseRingTensorModule_additive B S hS X (fieldHomOfMap B S hS g γ)
-  infer_instance
 
 /-- **`𝒪_X ⊗_k k ≅ 𝒪_X` on the model.** -/
 def classCoefficientRankOneIso :
@@ -266,25 +265,25 @@ sheaves, zero outside degrees `-1` and `0` (Stacks 0D0Z), and the `Ext` groups f
 `D⁺_Coh` are finite (Stacks 0D0T). -/
 theorem moduleFinite_naiveCotangentExt_of_isProper
     [HasDerivedCategory (SheafOfModules.{u + 1}
-      (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.1 X.2)))] (i : ℤ) :
+      (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property)))] (i : ℤ) :
     letI : Linear k (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-        (structureSheaf B S hS X.1 X.2))) :=
+        (structureSheaf B S hS X.obj X.property))) :=
       Stacks.SheafOfModules.linearOver _ (residueRingHomOfMap B S hS g γ)
     Module.Finite k (DerivedCategory.Ext
       (DerivedCategory.Q.obj (naiveCotangentComplex B S hS g))
       ((DerivedCategory.singleFunctor _ 0).obj (Stacks.SheafOfModules.uliftUnit.{u + 1}
-        (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.1 X.2)))) i) := by
+        (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property)))) i) := by
   refine moduleFinite_naiveCotangentExt_of_moduleFinite_modelHom B S hS g
     (residueRingHomOfMap B S hS g γ) i ?_
   let φ := residueRingHomOfMap B S hS g γ
-  let := HasDerivedCategory.standard (Modules.{u, u} B S hS X.1 X.2)
+  let := HasDerivedCategory.standard (Modules.{u, u} B S hS X.obj X.property)
   let := HasDerivedCategory.standard (RestrictedModelModules B S hS X)
-  let : Linear k (Modules.{u, u} B S hS X.1 X.2) := Stacks.SheafOfModules.linearOver _ φ
+  let : Linear k (Modules.{u, u} B S hS X.obj X.property) := Stacks.SheafOfModules.linearOver _ φ
   have hXN := isNoetherian_of_isProper_toAffine B S hS V hVaff g hg
-  have hfin : HasFiniteCoherentCohomologyOver B S hS X.1 X.2 φ := fun F hF n =>
+  have hfin : HasFiniteCoherentCohomologyOver B S hS X.obj X.property φ := fun F hF n =>
     moduleFinite_restrictScalars_comp_of_surjective γ hγ (objectRingHom V g) _
       (moduleFinite_cohomology_of_isProper_toAffineObject V hVaff g hg F hF n)
-  have hXln : HasEtaleLocalProperty B S hS X.1
+  have hXln : HasEtaleLocalProperty B S hS X.obj
       (fun T : Scheme.{u} => IsLocallyNoetherian T) := hXN.2.2
   have hYln : HasEtaleLocalProperty B S hS (yoneda.obj V)
       (fun T : Scheme.{u} => IsLocallyNoetherian T) :=
@@ -305,7 +304,8 @@ theorem moduleFinite_naiveCotangentExt_of_isProper
     isZero_of_faithful_of_isZero_obj (spaceULift B S hS X)
       ((isZero_homology_naiveCotangentComplex B S hS g n h₁ h₀).of_iso
         (spaceULiftModelNaiveCotangentHomologyIso B S hS g n))
-  have hcoh : ∀ n : ℤ, IsCoherent B S hS X.1 X.2 (modelNaiveCotangentHomology B S hS g n) := by
+  have hcoh : ∀ n : ℤ, IsCoherent B S hS X.obj X.property (modelNaiveCotangentHomology B S hS
+      g n) := by
     intro n
     by_cases h₁ : n = -1
     · subst h₁
@@ -313,17 +313,17 @@ theorem moduleFinite_naiveCotangentExt_of_isProper
     by_cases h₀ : n = 0
     · subst h₀
       exact isCoherent_modelNaiveCotangentHomology_zero B S hS g hlft hXln
-    exact ObjectProperty.prop_of_isZero (isCoherent.{u, u} B S hS X.1 X.2) (hzero n h₁ h₀)
-  have hK : DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B S hS X.1 X.2) K :=
+    exact ObjectProperty.prop_of_isZero (isCoherent.{u, u} B S hS X.obj X.property) (hzero n h₁ h₀)
+  have hK : DerivedCategoryB.derivedCategoryBMinus (isCoherent.{u, u} B S hS X.obj X.property) K :=
     ⟨⟨0, fun n hn => (hzero n (by omega) (by omega)).of_iso (eH n)⟩,
-      fun n => isCoherent_of_iso B S hS X.2 (eH n).symm (hcoh n)⟩
-  have : Fact (HasEtaleLocalProperty B S hS X.1
+      fun n => isCoherent_of_iso B S hS X.property (eH n).symm (hcoh n)⟩
+  have : Fact (HasEtaleLocalProperty B S hS X.obj
     (fun T : Scheme.{u} => IsLocallyNoetherian T)) := ⟨hXln⟩
   let O := SheafOfModules.unit
-    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.1 X.2).O)
+    (Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS X.obj X.property).O)
   have hL := (derivedCategoryBMinus_and_plus_singleFunctor_of_isCoherent B S hS
-    X.1 X.2 O (isCoherent_structureSheaf B S hS X.1 X.2)).2
-  exact moduleFinite_hom_shift_of_hasFiniteCoherentCohomologyOver B S hS X.1 X.2
+    X.obj X.property O (isCoherent_structureSheaf B S hS X.obj X.property)).2
+  exact moduleFinite_hom_shift_of_hasFiniteCoherentCohomologyOver B S hS X.obj X.property
     φ hXN hfin K _ hK hL i
 
 include hγ hVaff hg in
@@ -332,9 +332,9 @@ noetherian `V` and `k ⟶ Γ(V)` surjective. -/
 theorem finiteDimensional_classExtFunctor_obj :
     FiniteDimensional k ((classExtFunctor B S hS g γ).obj (FGModuleCat.of k k)) := by
   let := HasDerivedCategory.standard (SheafOfModules.{u + 1}
-    (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.1 X.2)))
+    (Stacks.SheafOfModules.Tensor.ringSheaf (structureSheaf B S hS X.obj X.property)))
   let : Linear k (SheafOfModules.{u + 1} (Stacks.SheafOfModules.Tensor.ringSheaf
-      (structureSheaf B S hS X.1 X.2))) :=
+      (structureSheaf B S hS X.obj X.property))) :=
     Stacks.SheafOfModules.linearOver _ (residueRingHomOfMap B S hS g γ)
   let : Linear k (SheafOfModules.{u} (modelRingSheaf B S hS X)) :=
     Stacks.SheafOfModules.linearOver _ (modelResidueRingHomOfMap B S hS g γ)

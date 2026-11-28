@@ -174,7 +174,7 @@ theorem rankPieceChernCap_sectionGysinChowGroupMap (i : ℕ) (r : ULift.{u} ℕ)
     (α : chowGroupCanonical.{u + 1} D
       (g ≫ (rankSubspace (Y := ⟨X, hX.1⟩) E r.down).ι ≫ sX) hY (k + 1)) :
     rankPieceChernCap D sX hX E hE i r
-        ((vanishingLocus D (g ≫ (rankSubspace (Y := ⟨X, hX.1⟩) E r.down).ι ≫ sX) hY M t).1.ι ≫ g)
+        ((vanishingLocus D (g ≫ (rankSubspace (Y := ⟨X, hX.1⟩) E r.down).ι ≫ sX) hY M t).val.ι ≫ g)
         (isGood_vanishingLocus_comp D ((rankSubspace (Y := ⟨X, hX.1⟩) E r.down).ι ≫ sX) g hY
           M t) k
         (sectionGysinChowGroupMap D (g ≫ (rankSubspace (Y := ⟨X, hX.1⟩) E r.down).ι ≫ sX) hY M t
@@ -251,7 +251,7 @@ theorem chernCapOfFiniteLocallyFree_sectionGysinChowGroupMap (i : ℕ) {Y : D.Am
     (g : Y ⟶ X) (hY : D.IsGood (g ≫ sX)) (M : Modules.{u, u} D.site D.base D.base_mem Y hY.1)
     (t : M.sections) (hM : IsInvertibleSheaf D (g ≫ sX) hY M) (k : ℤ)
     (α : chowGroupCanonical.{u + 1} D (g ≫ sX) hY (k + 1)) :
-    chernCapOfFiniteLocallyFree D sX hX E hE i ((vanishingLocus D (g ≫ sX) hY M t).1.ι ≫ g)
+    chernCapOfFiniteLocallyFree D sX hX E hE i ((vanishingLocus D (g ≫ sX) hY M t).val.ι ≫ g)
         (isGood_vanishingLocus D (g ≫ sX) hY M t) k
         (sectionGysinChowGroupMap D (g ≫ sX) hY M t hM k α) =
       sectionGysinChowGroupMap D (g ≫ sX) hY M t hM (k - (i : ℤ))

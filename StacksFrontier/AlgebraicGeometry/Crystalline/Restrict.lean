@@ -253,8 +253,8 @@ def restrict : SchemeThickening.{u} where
   immersion := D.immersion ∣_ V
   isThickening := Stacks.Thickenings.IsThickening.morphismRestrict D.isThickening V
   ideal_eq_ker W := by
-    have hW : IsAffineOpen (X := V.toScheme) W.1 := W.2
-    exact (D.ideal_eq_ker ⟨V.ι ''ᵁ W.1, hW.image_of_isOpenImmersion V.ι⟩).trans
+    have hW : IsAffineOpen (X := V.toScheme) W.val := W.property
+    exact (D.ideal_eq_ker ⟨V.ι ''ᵁ W.val, hW.image_of_isOpenImmersion V.ι⟩).trans
       (Scheme.ker_morphismRestrict_ideal D.immersion V W).symm
 
 /-- The thickened scheme of `D.restrict V` is the preimage of `V` under the immersion of `D`. -/

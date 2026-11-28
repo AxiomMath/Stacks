@@ -69,7 +69,7 @@ public def symZeroTensorIso (n : ℕ) {d : ℤ} (hd : d = -(n : ℤ) - 1) :
       (Scheme.Modules.exteriorPower E ((n + 1 : ℕ) : ℤ))).mapIso
       (eqToIso (congrArg (Stacks.SymGraded.schemeSheafGradedAlgebra E hqc).piece
         (by rw [hd]; ring)) ≪≫ Stacks.SymGraded.pieceZeroIso E) ≪≫
-    Stacks.SheafOfModules.tensorSheafLeftUnitor S.presheaf S.ringCatSheaf.2 _
+    Stacks.SheafOfModules.tensorSheafLeftUnitor S.presheaf S.ringCatSheaf.property _
 
 variable {n : ℕ} (hn : 1 ≤ n) (hfree : Scheme.Modules.IsFiniteLocallyFreeOfRank E (n + 1))
 include hn hfree

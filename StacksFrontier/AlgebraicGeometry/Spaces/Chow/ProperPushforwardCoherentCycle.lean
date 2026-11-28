@@ -428,16 +428,16 @@ def properPushforward (sX : X ⟶ D.space) (hX : D.IsGood sX) (sY : Y ⟶ D.spac
     (hY : D.IsGood sY) {f : X ⟶ Y} (hbase : f ≫ sY = sX)
     (hf : IsQuasiCompact D.site D.base D.base_mem f) (k : ℤ)
     (c : CycleGroup D sX k) : CycleGroup D sY k :=
-  ⟨properPushforwardCoeff D sX hX sY hY f c.1,
-    properPushforwardCoeff_mem_cyclesOfDimension D sX hX sY hY hbase hf k c.1 c.2⟩
+  ⟨properPushforwardCoeff D sX hX sY hY f c.val,
+    properPushforwardCoeff_mem_cyclesOfDimension D sX hX sY hY hbase hf k c.val c.property⟩
 
 /-- The coefficient family of a proper pushforward is the pushforward of the coefficient
 family. -/
 theorem properPushforward_coe (sX : X ⟶ D.space) (hX : D.IsGood sX) (sY : Y ⟶ D.space)
     (hY : D.IsGood sY) {f : X ⟶ Y} (hbase : f ≫ sY = sX)
     (hf : IsQuasiCompact D.site D.base D.base_mem f) (k : ℤ) (c : CycleGroup D sX k) :
-    (properPushforward D sX hX sY hY hbase hf k c).1 =
-      properPushforwardCoeff D sX hX sY hY f c.1 :=
+    (properPushforward D sX hX sY hY hbase hf k c).val =
+      properPushforwardCoeff D sX hX sY hY f c.val :=
   rfl
 
 end Pushforward

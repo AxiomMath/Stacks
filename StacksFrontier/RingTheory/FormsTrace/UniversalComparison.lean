@@ -85,8 +85,8 @@ section Conjugation
 /-- The inverse of a unit-fixing matrix commutes with extension of scalars, entrywise. -/
 theorem unitFixingMatrix_map_inv_apply {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     (g : UnitFixingMatrix R d) (k l : Fin d) :
-    (UnitFixingMatrix.map f g).1⁻¹ k l = f (g.1⁻¹ k l) := by
-  change (Matrix.GeneralLinearGroup.map f g.1)⁻¹ k l = _
+    (UnitFixingMatrix.map f g).val⁻¹ k l = f (g.val⁻¹ k l) := by
+  change (Matrix.GeneralLinearGroup.map f g.val)⁻¹ k l = _
   rw [← Matrix.GeneralLinearGroup.map_inv]
   rfl
 
@@ -135,12 +135,12 @@ def changeMatrix (e e' : Module.Basis (Fin d) A B) (he : e 0 = 1) (he' : e' 0 = 
 /-- The entries of the change of basis matrix are the coordinates of `e'` in `e`. -/
 theorem changeMatrix_apply (e e' : Module.Basis (Fin d) A B) (he : e 0 = 1) (he' : e' 0 = 1)
     (i j : Fin d) :
-    ((changeMatrix e e' he he').1 : Matrix (Fin d) (Fin d) A) i j = e.repr (e' j) i := rfl
+    ((changeMatrix e e' he he').val : Matrix (Fin d) (Fin d) A) i j = e.repr (e' j) i := rfl
 
 /-- The entries of the inverse change of basis matrix are the coordinates of `e` in `e'`. -/
 theorem changeMatrix_inv_apply (e e' : Module.Basis (Fin d) A B) (he : e 0 = 1)
     (he' : e' 0 = 1) (i j : Fin d) :
-    (((changeMatrix e e' he he').1⁻¹ : Matrix.GeneralLinearGroup (Fin d) A) :
+    (((changeMatrix e e' he he').val⁻¹ : Matrix.GeneralLinearGroup (Fin d) A) :
       Matrix (Fin d) (Fin d) A) i j = e'.repr (e j) i := rfl
 
 /-- **The table of `e'` is the conjugate of the table of `e`** by the change of basis matrix
@@ -364,7 +364,7 @@ theorem comparisonEquiv_apply
     (x : Carrier (tableOfHom ((comparisonPr.{u} g g').comp (universalChartBaseClassify.{u} g))))
     (k : Fin d) :
     comparisonEquiv.{u} g g' x k = ∑ j, algebraMap (comparisonBase.{u} g) (comparisonRing.{u} g g')
-      ((comparisonMatrix.{u} g).1⁻¹ k j) * x j := by
+      ((comparisonMatrix.{u} g).val⁻¹ k j) * x j := by
   rw [comparisonEquiv, AlgEquiv.trans_apply, AlgEquiv.trans_apply]
   refine (carrierCongr_apply _ _ k).trans ((structureIso_toAlgEquiv_apply _ _ k).trans ?_)
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -382,7 +382,7 @@ theorem comparisonAct_discr :
   let T₁ := tableOfHom ((comparisonPr.{u} g g').comp (universalChartBaseClassify.{u} g))
   let T₂ := tableOfHom ((comparisonAct.{u} g g').comp (universalChartBaseClassify.{u} g'))
   let M : Matrix (Fin d) (Fin d) R'' :=
-    (Matrix.GeneralLinearGroup.map ι'' (comparisonMatrix.{u} g).1⁻¹ :
+    (Matrix.GeneralLinearGroup.map ι'' (comparisonMatrix.{u} g).val⁻¹ :
       Matrix.GeneralLinearGroup _ R'')
   have hΦ : (comparisonEquiv.{u} g g') ∘ (Carrier.basis T₁) =
       Matrix.vecMul (Carrier.basis T₂) (M.map (algebraMap R'' (Carrier T₂))) := by
@@ -560,7 +560,7 @@ theorem exists_comparisonEquiv_compatible :
   have hψ : ∀ y, ψ (algebraMap (comparisonBase.{u} g) (comparisonRing.{u} g g') y) =
       comparisonPsi₀ e e' he he' hu y := fun y =>
     congrArg (fun φ => φ y) (comparisonPsi_comp_algebraMap e e' he he' hu hu')
-  have hP : ∀ k j, comparisonPsi₀ e e' he he' hu ((comparisonMatrix.{u} g).1⁻¹ k j) =
+  have hP : ∀ k j, comparisonPsi₀ e e' he he' hu ((comparisonMatrix.{u} g).val⁻¹ k j) =
       e'.repr (e j) k := fun k j => by
     rw [← unitFixingMatrix_map_inv_apply, comparisonPsi₀_matrix, changeMatrix_inv_apply]
   simp only [comparisonEquiv_apply, map_sum, map_mul, hψ, hP]

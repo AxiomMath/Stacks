@@ -27,6 +27,10 @@ the dimension shifting in the proof of [Stacks, Tag 03TV].
 * [Stacks Project, Tag 03TV](https://stacks.math.columbia.edu/tag/03TV)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry Abelian
@@ -181,9 +185,9 @@ lemma subsingleton_ext_twistComplex_X (R : CochainComplex (FiniteFree.{max (u + 
   have hK := finite_support_of_columnBounds K e c (fun p hp =>
     isZero_of_forall_isZero_X fun q => ((twist.{u, r} D Y).map_isZero (h p hp)).obj (I.X q)) n
   let S : Set ↥(ComplexShape.π (ComplexShape.up ℤ) (ComplexShape.up ℤ) (ComplexShape.up ℤ) ⁻¹'
-      {n}) := {j | ¬ IsZero (K.toGradedObject j.1)}
+      {n}) := {j | ¬ IsZero (K.toGradedObject j.val)}
   have : Finite ↥S :=
-    ((hK.preimage Subtype.val_injective.injOn).subset fun j hj => ⟨j.2, hj⟩).to_subtype
+    ((hK.preimage Subtype.val_injective.injOn).subset fun j hj => ⟨j.property, hj⟩).to_subtype
   let G := extFunctorObj (Stacks.EtaleSections.zSheaf.{r} Y) (q + 1)
   have hc := StacksDraft.TotalComplexQuasiIso.isColimitMapCofan _
     (K.toGradedObject.isColimitCofanMapObj
@@ -191,8 +195,8 @@ lemma subsingleton_ext_twistComplex_X (R : CochainComplex (FiniteFree.{max (u + 
     (fun _ hj => not_not.1 hj) G
   have hz := StacksDraft.TotalComplexQuasiIso.isZero_cofan_pt _ hc (fun j => by
     change IsZero (AddCommGrpCat.of (Ext.{w} (Stacks.EtaleSections.zSheaf.{r} Y)
-      (((twist.{u, r} D Y).obj (R.X j.1.1)).obj (I.X j.1.2)) (q + 1)))
-    have := subsingleton_ext_twist.{w} Y D (R.X j.1.1) (I.X j.1.2) q
+      (((twist.{u, r} D Y).obj (R.X j.val.1)).obj (I.X j.val.2)) (q + 1)))
+    have := subsingleton_ext_twist.{w} Y D (R.X j.val.1) (I.X j.val.2) q
     exact AddCommGrpCat.isZero_of_subsingleton _)
   exact AddCommGrpCat.isZero_iff_subsingleton.mp hz
 

@@ -145,12 +145,12 @@ theorem cohomologicalTraceFormula_extensionByZero_of_surjective_isClosedImmersio
   have hO : Set.range O.ι = (Set.range i)ᶜ := by
     rw [Scheme.Opens.range_ι, Set.range_eq_univ.2 hi, Set.compl_univ]
     rfl
-  have : IsEmpty O.toScheme := ⟨fun x => x.2⟩
+  have : IsEmpty O.toScheme := ⟨fun x => x.property⟩
   have hu (n : ℤ) : IsIso ((etaleModuleInverseImageAdj.{u, 0} Λ i).unit.app (K.obj.X n)) :=
     isIso_etaleModuleInverseImageAdj_unit_app_of_isZero Λ i O.ι hO _
       (isZero_etaleModule_of_forall_isZero_sections Λ _ fun W =>
         isZero_etaleModule_sections_of_isEmpty Λ _ _
-          ⟨fun w => (W.hom.base w : O.toScheme).2⟩)
+          ⟨fun w => (W.hom.base w : O.toScheme).property⟩)
   let e₁ : K ≅ (etaleModuleDirectImage.{u, 0} Λ i).mapCochainComplexPlus.obj
       ((etaleModuleInverseImage.{u, 0} Λ i).mapCochainComplexPlus.obj K) :=
     ObjectProperty.isoMk _ (HomologicalComplex.Hom.isoOfComponents

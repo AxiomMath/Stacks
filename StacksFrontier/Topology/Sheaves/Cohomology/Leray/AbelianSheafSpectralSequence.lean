@@ -12,6 +12,7 @@ public import StacksCore.Algebra.Homology.SpectralSequence.PageInfinity
 public import StacksFrontier.Algebra.Homology.DerivedCategory.RightDerivedFunctorInjective
 public import StacksFrontier.Algebra.Homology.SpectralSequence.Grothendieck
 import StacksCore.Tactic.EgaSgaAttribute
+public import Mathlib.Algebra.Category.Grp.FilteredColimits
 
 /-!
 # The Leray spectral sequence of a continuous map, for sheaves of abelian groups

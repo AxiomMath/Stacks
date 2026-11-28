@@ -43,6 +43,9 @@ Nothing here is registered; it is internal to the change of base of Stacks 0DIQ.
 * [Stacks Project, Tag 0D6D](https://stacks.math.columbia.edu/tag/0D6D)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -50,9 +53,6 @@ open CategoryTheory CategoryTheory.Limits Opposite
 universe u
 
 namespace AlgebraicGeometry.Space
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesAbelian
 
 attribute [local instance] AlgebraicGeometry.Space.isContinuous_smallBaseChange
 
@@ -381,9 +381,9 @@ projections to the chart. -/
 theorem smallBaseChangeChartCompIso_inv_app_hom_left_snd {A C D : AlgebraicSpaces B S hS}
     (a : D ⟶ A) (b : A ⟶ C) (ha : yoneda.relativelyRepresentable a.hom)
     (hb : yoneda.relativelyRepresentable b.hom) (hab : yoneda.relativelyRepresentable (a ≫ b).hom)
-    (V : SmallEtale B S hS C.1) :
-    ((smallBaseChangeChartCompIso B S hS a b ha hb hab).inv.app V).hom.left ≫ hab.snd V.1.hom =
-      ha.snd ((smallBaseChange B S hS b hb).obj V).1.hom ≫ hb.snd V.1.hom := by
+    (V : SmallEtale B S hS C.obj) :
+    ((smallBaseChangeChartCompIso B S hS a b ha hb hab).inv.app V).hom.left ≫ hab.snd V.obj.hom =
+      ha.snd ((smallBaseChange B S hS b hb).obj V).obj.hom ≫ hb.snd V.obj.hom := by
   have e := toOver_map_chartBaseChangeCompComparison_comp_snd B S hS a b ha hb hab V
   have i := congrArg (fun k => k.hom.left)
     ((smallBaseChangeChartCompIso B S hS a b ha hb hab).inv_hom_id_app V)
@@ -395,9 +395,9 @@ theorem smallBaseChangeChartCompIso_inv_app_hom_left_snd {A C D : AlgebraicSpace
 
 variable (h : B.obj hW ⟶ B.obj hS) {Z₁ Z₂ Z₃ : AlgebraicSpaces B W hW}
   {Y₁ Y₂ Y₃ : AlgebraicSpaces B S hS}
-  (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.1 ≅ Y₁.1)
-  (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.1 ≅ Y₂.1)
-  (ε₃ : (OverShriek.relocalizePresheafFunctor h).obj Z₃.1 ≅ Y₃.1)
+  (ε₁ : (OverShriek.relocalizePresheafFunctor h).obj Z₁.obj ≅ Y₁.obj)
+  (ε₂ : (OverShriek.relocalizePresheafFunctor h).obj Z₂.obj ≅ Y₂.obj)
+  (ε₃ : (OverShriek.relocalizePresheafFunctor h).obj Z₃.obj ≅ Y₃.obj)
   {f : Z₁ ⟶ Z₂} {f' : Z₂ ⟶ Z₃} {g : Y₁ ⟶ Y₂} {g' : Y₂ ⟶ Y₃}
   (hfg : ε₁.hom ≫ g.hom = (OverShriek.relocalizePresheafFunctor h).map f.hom ≫ ε₂.hom)
   (hf : yoneda.relativelyRepresentable f.hom) (hg : yoneda.relativelyRepresentable g.hom)
@@ -413,7 +413,7 @@ comparison `AlgebraicGeometry.Space.relocalizeBaseChangeNatIso` of the composite
 the comparisons, read through `AlgebraicGeometry.Space.smallBaseChangeChartCompIso` on both
 sides. Both sides are morphisms into a base-changed chart, so they agree when their cartesian
 projections do. -/
-theorem relocalizeBaseChangeNatIso_comp (V : SmallEtale B W hW Z₃.1) :
+theorem relocalizeBaseChangeNatIso_comp (V : SmallEtale B W hW Z₃.obj) :
     (smallerBaseSmallEtaleEquivalenceOfIso B h ε₁).functor.map
         ((smallBaseChangeChartCompIso B W hW f f' hf hf' hf'').hom.app V) ≫
       (relocalizeBaseChangeNatIso B h ε₁ ε₂ hfg hf hg).hom.app
@@ -430,27 +430,28 @@ theorem relocalizeBaseChangeNatIso_comp (V : SmallEtale B W hW Z₃.1) :
   have e₂ : ((smallBaseChange B S hS g hg).map
         ((relocalizeBaseChangeNatIso B h ε₂ ε₃ hfg' hf' hg').hom.app V)).hom.left ≫
       hg.snd ((smallBaseChange B S hS g' hg').obj
-        ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V)).1.hom =
+        ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V)).obj.hom =
       hg.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₂).functor.obj
-        ((smallBaseChange B W hW f' hf').obj V)).1.hom ≫
+        ((smallBaseChange B W hW f' hf').obj V)).obj.hom ≫
       ((relocalizeBaseChangeNatIso B h ε₂ ε₃ hfg' hf' hg').hom.app V).hom.left :=
     smallBaseChange_map_snd B S hS g hg _
   have e₃ : ((relocalizeBaseChangeNatIso B h ε₁ ε₂ hfg hf hg).hom.app
         ((smallBaseChange B W hW f' hf').obj V)).hom.left ≫
       hg.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₂).functor.obj
-        ((smallBaseChange B W hW f' hf').obj V)).1.hom =
-      (Over.map h).map (hf.snd ((smallBaseChange B W hW f' hf').obj V).1.hom) :=
+        ((smallBaseChange B W hW f' hf').obj V)).obj.hom =
+      (Over.map h).map (hf.snd ((smallBaseChange B W hW f' hf').obj V).obj.hom) :=
     relocalizeBaseChangeChartIso_hom_snd B h ε₁ ε₂ hfg hf hg _
   have e₄ : ((relocalizeBaseChangeNatIso B h ε₂ ε₃ hfg' hf' hg').hom.app V).hom.left ≫
-      hg'.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V).1.hom =
-      (Over.map h).map (hf'.snd V.1.hom) :=
+      hg'.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V).obj.hom =
+      (Over.map h).map (hf'.snd V.obj.hom) :=
     relocalizeBaseChangeChartIso_hom_snd B h ε₂ ε₃ hfg' hf' hg' V
   have e₅ : ((relocalizeBaseChangeNatIso B h ε₁ ε₃ hfg'' hf'' hg'').hom.app V).hom.left ≫
-      hg''.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V).1.hom =
-      (Over.map h).map (hf''.snd V.1.hom) :=
+      hg''.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V).obj.hom =
+      (Over.map h).map (hf''.snd V.obj.hom) :=
     relocalizeBaseChangeChartIso_hom_snd B h ε₁ ε₃ hfg'' hf'' hg'' V
   have e₆ : ((smallBaseChangeChartCompIso B W hW f f' hf hf' hf'').hom.app V).hom.left ≫
-      hf.snd ((smallBaseChange B W hW f' hf').obj V).1.hom ≫ hf'.snd V.1.hom = hf''.snd V.1.hom :=
+      hf.snd ((smallBaseChange B W hW f' hf').obj
+          V).obj.hom ≫ hf'.snd V.obj.hom = hf''.snd V.obj.hom :=
     toOver_map_chartBaseChangeCompComparison_comp_snd B W hW f f' hf hf' hf'' V
   change ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₁).functor.map
         ((smallBaseChangeChartCompIso B W hW f f' hf hf' hf'').hom.app V)).hom.left ≫
@@ -460,9 +461,9 @@ theorem relocalizeBaseChangeNatIso_comp (V : SmallEtale B W hW Z₃.1) :
         ((relocalizeBaseChangeNatIso B h ε₂ ε₃ hfg' hf' hg').hom.app V)).hom.left ≫
       ((smallBaseChangeChartCompIso B S hS g g' hg hg' hg'').inv.app
         ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V)).hom.left ≫
-      hg''.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V).1.hom =
+      hg''.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V).obj.hom =
     ((relocalizeBaseChangeNatIso B h ε₁ ε₃ hfg'' hf'' hg'').hom.app V).hom.left ≫
-      hg''.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V).1.hom
+      hg''.snd ((smallerBaseSmallEtaleEquivalenceOfIso B h ε₃).functor.obj V).obj.hom
   rw [e₁, e₅]
   refine Eq.trans (congrArg (fun k => _ ≫ _ ≫ k) ((Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ _) e₂).trans (Category.assoc _ _ _)))) ?_

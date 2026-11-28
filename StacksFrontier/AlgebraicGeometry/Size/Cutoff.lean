@@ -198,14 +198,15 @@ theorem Scheme.size_lt_of_openCover (hκ : ℵ₀ < κ) (hsl : Cardinal.IsStrong
 theorem Scheme.size_le_of_locallyOfFiniteType_of_quasiCompact {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFiniteType f] [QuasiCompact f] : X.size ≤ S.size := by
   have : Nonempty S.affineOpens := ⟨⟨⊥, isAffineOpen_bot S⟩⟩
-  have hcov : ⨆ V : S.affineOpens, f ⁻¹ᵁ V.1 = ⊤ :=
+  have hcov : ⨆ V : S.affineOpens, f ⁻¹ᵁ V.val = ⊤ :=
     f.iSup_preimage_eq_top (iSup_affineOpens_eq_top S)
-  refine (Scheme.size_le_of_iSup_eq_top (fun V : S.affineOpens => f ⁻¹ᵁ V.1) hcov).trans
+  refine (Scheme.size_le_of_iSup_eq_top (fun V : S.affineOpens => f ⁻¹ᵁ V.val) hcov).trans
     (max_le (Scheme.mk_affineOpens_le_size S) (ciSup_le' fun V => ?_))
-  have : IsAffine (↑V.1 : Scheme.{u}) := V.2
-  have : CompactSpace (↑(f ⁻¹ᵁ V.1) : Scheme.{u}) :=
-    QuasiCompact.compactSpace_of_compactSpace (f ∣_ V.1)
-  exact (Scheme.size_le_of_locallyOfFiniteType (f ∣_ V.1)).trans (Scheme.size_coe_opens_le S V.1)
+  have : IsAffine (↑V.val : Scheme.{u}) := V.property
+  have : CompactSpace (↑(f ⁻¹ᵁ V.val) : Scheme.{u}) :=
+    QuasiCompact.compactSpace_of_compactSpace (f ∣_ V.val)
+  exact (Scheme.size_le_of_locallyOfFiniteType
+      (f ∣_ V.val)).trans (Scheme.size_coe_opens_le S V.val)
 
 /-- The source of a finite type morphism (locally of finite type and quasi-compact) into an object
 of `Sch_κ` is an object of `Sch_κ`. -/
@@ -223,10 +224,10 @@ of `Sch_κ`. -/
 theorem Scheme.size_lt_of_locallyOfFiniteType_of_affineCover (hκ : ℵ₀ < κ)
     (hsl : Cardinal.IsStrongPrelimit κ) {T S : Scheme.{u}} (f : T ⟶ S)
     [LocallyOfFiniteType f] {I : Type u} [Nonempty I] (V : I → T.affineOpens)
-    (hcov : ⨆ i, (V i).1 = ⊤) (hI : #I ≤ S.size ^ ℵ₀) (hS : S.size < κ) : T.size < κ := by
-  refine Scheme.size_lt_of_openCover hκ hsl (fun i => (V i).1) hcov hS hI fun i => ?_
-  have : IsAffine (↑(V i).1 : Scheme.{u}) := (V i).2
-  exact (Scheme.size_le_of_locallyOfFiniteType ((V i).1.ι ≫ f)).trans
+    (hcov : ⨆ i, (V i).val = ⊤) (hI : #I ≤ S.size ^ ℵ₀) (hS : S.size < κ) : T.size < κ := by
+  refine Scheme.size_lt_of_openCover hκ hsl (fun i => (V i).val) hcov hS hI fun i => ?_
+  have : IsAffine (↑(V i).val : Scheme.{u}) := (V i).property
+  exact (Scheme.size_le_of_locallyOfFiniteType ((V i).val.ι ≫ f)).trans
     (self_le_power _ one_le_aleph0)
 
 /-! ### (9) Affine schemes and cardinality of rings -/

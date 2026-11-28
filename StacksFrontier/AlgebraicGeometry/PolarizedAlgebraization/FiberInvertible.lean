@@ -70,7 +70,7 @@ private theorem isFiniteLocallyFreeOfRank_of_iso_pullback {Y Z : Scheme.{u}} (g 
     [AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} E r]
     {G : Y.Modules} (e : (Scheme.Modules.pullback g).obj E ≅ G) :
     AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u} G r :=
-  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso e
+  AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u} e
     (AlgebraicGeometry.isFiniteLocallyFreeOfRank_pullback g E r)
 
 /-- **Stacks Tag 080Q, rank one.** Let `f : X ⟶ S` be of finite presentation and `ℱ` a finitely
@@ -106,7 +106,7 @@ theorem exists_mem_over_isoUnit_of_fiber {X S : Scheme.{u}} (f : X ⟶ S)
     rwa [f.fiberι_asFiber]
   have hU : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback U.ι).obj F) n :=
-    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso
+    AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.of_iso.{u, u, u}
       (((Scheme.Modules.restrictFunctorIsoPullback U.ι).app F).symm ≪≫
         restrictIsoFreeOfOverIsoFree F U _ e).symm
       (AlgebraicGeometry.SheafOfModules.isFiniteLocallyFreeOfRank_free_of_equiv _ n Equiv.ulift)

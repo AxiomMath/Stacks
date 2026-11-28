@@ -44,8 +44,6 @@ represented by `a : T ⟶ W`, the reading of `F_T` on `ℙⁿ_T` is the inverse 
 
 open CategoryTheory CategoryTheory.Limits
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 namespace AlgebraicGeometry.ProjectiveQuotOverSpace
 
 open ProjectiveQuot
@@ -90,7 +88,7 @@ theorem baseSpaceIso_hom_f :
 
 /-- **The reading on `ℙⁿ_W` of a module on `X`.** -/
 abbrev baseReading :
-    Space.Modules.{u, u} B integerBase B.contains_integerBase D.X.1 D.X.2 ⥤
+    Space.Modules.{u, u} B integerBase B.contains_integerBase D.X.obj D.X.property ⥤
       ((𝒯).obj (projectiveSite B n W)).Modules :=
   isoReading (baseSpaceIso E φ)
 
@@ -156,7 +154,7 @@ end TestScheme
 
 /-- The reading of a quasi-coherent module on `X` is quasi-coherent. -/
 theorem isQuasicoherent_baseReading_obj
-    (A : Space.Modules.{u, u} B integerBase B.contains_integerBase D.X.1 D.X.2)
+    (A : Space.Modules.{u, u} B integerBase B.contains_integerBase D.X.obj D.X.property)
     (hA : A.IsQuasicoherentOnSite) : SheafOfModules.IsQuasicoherent ((baseReading E φ).obj A) :=
   isQuasicoherent_isoReading_obj (baseSpaceIso E φ) A hA
 
@@ -167,7 +165,7 @@ theorem isQuasicoherent_baseReading_F :
 
 /-- **A module on `ℙⁿ_W` read back on `X`**: the left adjoint of the reading. -/
 abbrev baseLift : ((𝒯).obj (projectiveSite B n W)).Modules ⥤
-    Space.Modules.{u, u} B integerBase B.contains_integerBase D.X.1 D.X.2 :=
+    Space.Modules.{u, u} B integerBase B.contains_integerBase D.X.obj D.X.property :=
   isoReadingLeft (baseSpaceIso E φ)
 
 /-- The read-back of a quasi-coherent module is quasi-coherent. -/
@@ -185,7 +183,8 @@ theorem isIso_baseReading_unit_app (G : ((𝒯).obj (projectiveSite B n W)).Modu
 
 /-- **Reading and reading back recovers a quasi-coherent module on `X`** (the counit of the
 reading adjunction, Stacks 03DX). -/
-def baseLiftReadingIso (A : Space.Modules.{u, u} B integerBase B.contains_integerBase D.X.1 D.X.2)
+def baseLiftReadingIso (A : Space.Modules.{u, u} B integerBase B.contains_integerBase D.X.obj
+    D.X.property)
     (hA : A.IsQuasicoherentOnSite) :=
   @asIso _ _ _ _ (((zariskiAdjunction B (projectiveSite B n W)).comp
     (isoReadingEquivalence (baseSpaceIso E φ)).symm.toAdjunction).counit.app A)

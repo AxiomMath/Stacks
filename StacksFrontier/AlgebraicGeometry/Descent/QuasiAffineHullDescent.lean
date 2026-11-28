@@ -152,7 +152,7 @@ theorem exists_descentPushout_of_isQuasiAffineHom
   · have hsχ : π₁.appTop ≫ (Scheme.appTopIso φ).hom = s.appTop := by
       rw [happIso, hsapp]
     ext x
-    have hx := hinv x.val x.2
+    have hx := hinv x.val x.property
     rw [hsχ] at hx
     exact hx
 

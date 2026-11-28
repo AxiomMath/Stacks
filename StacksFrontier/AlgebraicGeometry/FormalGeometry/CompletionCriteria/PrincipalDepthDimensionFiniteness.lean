@@ -116,11 +116,11 @@ theorem finite_localCohomologyBaseQuotient_of_depthDimOnDivisor
     (S.A ⧸ Ideal.span {f}) omega homega).mpr ?_ (i : ℤ) (by exact_mod_cast hi)
   · exact key
   intro p q hp hq hpq
-  have : p.asIdeal.IsPrime := p.2
-  have : q.asIdeal.IsPrime := q.2
+  have : p.asIdeal.IsPrime := p.isPrime
+  have : q.asIdeal.IsPrime := q.isPrime
   -- `𝔮 = 𝔪`, because `𝔮 ⊇ 𝔞 = 𝔪` and `𝔮` is prime
   have hqmax : q.asIdeal = maximalIdeal S.A := by
-    refine ((maximalIdeal.isMaximal S.A).eq_of_le q.2.ne_top ?_).symm
+    refine ((maximalIdeal.isMaximal S.A).eq_of_le q.isPrime.ne_top ?_).symm
     rw [← ha]
     exact (PrimeSpectrum.mem_zeroLocus _ _).mp hq
   -- `𝔭 ≠ 𝔪`, because `𝔭 ∉ V(𝔞) = V(𝔪)`
@@ -136,7 +136,7 @@ theorem finite_localCohomologyBaseQuotient_of_depthDimOnDivisor
     exact congrArg (fun J : Ideal S.A =>
       (((J.map (Ideal.Quotient.mk p.asIdeal)).height : ℕ∞) : WithBot ℕ∞)) hqmax
   have hdimp : (h : WithBot ℕ∞) = ringKrullDim (S.A ⧸ p.asIdeal) :=
-    FlatLocalCatenary.fibre_height_eq p.asIdeal (le_maximalIdeal p.2.ne_top)
+    FlatLocalCatenary.fibre_height_eq p.asIdeal (le_maximalIdeal p.isPrime.ne_top)
   rw [hdimq, ← Stacks.LocalCohomology.natCast_lt_add_iff_eint 1 _ h]
   -- the depth term: hypothesis (5) on `V(f)`, and the zero module off it
   by_cases hfp : f ∈ p.asIdeal

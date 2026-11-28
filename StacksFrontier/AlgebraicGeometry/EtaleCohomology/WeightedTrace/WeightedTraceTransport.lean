@@ -195,7 +195,7 @@ private theorem comp_eq_comp_id_of_chain {A : Type*} [Category* A]
 of Stacks 03Q1 asks of the coefficient category. -/
 private theorem hasProducts_moduleCatUliftInt :
     HasProducts.{u} (ModuleCat.{max (u + 1) v} (AddCommGrpCat.ULiftInt.{max (u + 1) v})) :=
-  fun _ => ModuleCat.hasLimitsOfShape
+  ⟨fun _ => ModuleCat.hasLimitsOfShape⟩
 
 attribute [local instance] hasProducts_moduleCatUliftInt
 
@@ -220,6 +220,7 @@ inverse-image adjunctions, which is
 public theorem etaleStalkSmallEtalePullObjIso_hom_eq_modPullbackStalk
     (F : Sheaf (SmallEtale.topology B Y.obj Y.property) AddCommGrpCat.{max (u + 1) v})
     (x : GeometricPoint X.obj) :
+    haveI := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, v} B
     (geometricPointSitePoint B X.obj X.property x).presheafFiber.map
           ((modPullbackForget_natIso.{u, v} B f).inv.app
             ((intModuleSheaf.{u, v} B Y).obj F)).hom ≫
@@ -242,6 +243,7 @@ public theorem etaleStalkSmallEtalePullObjIso_hom_eq_modPullbackStalk
                 (x.map (B.inclusion.map f))).inv.app
                 ((intModuleSheaf.{u, v} B Y).obj F)) =
       (etaleStalkSmallEtalePullObjIso B f x AddCommGrpCat.{max (u + 1) v} F).hom := by
+  have := SmallEtale.isRightAdjoint_smallEtalePushforward_addCommGrpCat.{u, v} B
   let : PreservesColimits
       (forget₂ (ModuleCat.{max (u + 1) v} (AddCommGrpCat.ULiftInt.{max (u + 1) v}))
         AddCommGrpCat.{max (u + 1) v}) :=

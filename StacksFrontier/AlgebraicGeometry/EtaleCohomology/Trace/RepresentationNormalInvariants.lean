@@ -44,7 +44,7 @@ theorem normalInvariantsSubmodule_smul {P : Type*} [AddCommGroup P] [Module Λ P
     (ρ : Representation Λ G P) (g : G) {m : P} (hm : m ∈ normalInvariantsSubmodule Λ N ρ) :
     ρ g m ∈ normalInvariantsSubmodule Λ N ρ := fun n hn ↦
   calc ρ n (ρ g m) = ρ g (ρ (g⁻¹ * n * g) m) := by
-        rw [← Module.End.mul_apply, ← map_mul, ← Module.End.mul_apply, ← map_mul]
+        rw [← mul_apply_eq_comp, ← map_mul, ← mul_apply_eq_comp, ← map_mul]
         group
     _ = ρ g m := by rw [hm _ (by simpa using ‹N.Normal›.conj_mem n hn g⁻¹)]
 
@@ -126,7 +126,7 @@ def finiteTypeContinuousModuleNormalInvariants :
         (fun _ hm ↦ normalInvariantsSubmodule_map Λ N φ hm))
       comm := fun g => by
         ext m
-        exact Subtype.ext (ConcreteCategory.congr_hom (φ.hom.hom.hom.comm g) m.1) }))
+        exact Subtype.ext (ConcreteCategory.congr_hom (φ.hom.hom.hom.comm g) m.val) }))
   map_id _ := by ext; rfl
   map_comp _ _ := by ext; rfl
 
@@ -148,7 +148,7 @@ theorem finiteTypeContinuousModuleNormalInvariants_rho_eq_one
     finiteTypeContinuousModuleRepresentation Λ G
       ((finiteTypeContinuousModuleNormalInvariants Λ N).obj M) n = 1 := by
   ext m
-  exact Subtype.ext (m.2 n hn)
+  exact Subtype.ext (m.property n hn)
 
 /-- The underlying module of `M^N` is the `N`-invariant submodule of `M`. -/
 theorem range_finiteTypeContinuousModuleNormalInvariantsι

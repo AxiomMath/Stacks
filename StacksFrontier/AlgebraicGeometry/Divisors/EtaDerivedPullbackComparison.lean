@@ -104,9 +104,6 @@ term is the same one instance search would have produced.
 
 @[expose] public noncomputable section
 
-attribute [local instance_reducible] TopCat.Sheaf CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.TensorSheafification.structureSheaf
-
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 open Stacks.RingedSpace (pullbackFunctor)
@@ -118,15 +115,6 @@ attribute [local instance 10000] HasDerivedCategory.standard
 universe u
 
 namespace Stacks.Divisors.Eta
-
-/-- Sheaves of modules on a ringed space form an abelian category, restated at the
-`structureSheafRing` spelling of the structure sheaf that the left derived
-pullback is written in.  Instance search does not find `SheafOfModules.instAbelian` at this
-spelling once the décalage files are in scope, exactly as in
-`StacksFrontier.Algebra.Category.ModuleCat.Sheaf.EtaSheafPullbackDerived`. -/
-instance abelianSheafOfModulesRingSheaf (W : RingedSpace.{u}) :
-    Abelian (SheafOfModules.{u} (structureSheafRing W)) :=
-  SheafOfModules.instAbelian _
 
 /-- Left exactness of the module pullback, carried from the `Stacks.IdealTorsion.Eta` spelling of
 the functor to the `RingedSpaceModuleAdjunction` one.  The two functors are equal by definition,

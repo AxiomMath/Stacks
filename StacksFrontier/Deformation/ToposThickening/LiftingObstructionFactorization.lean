@@ -242,12 +242,12 @@ theorem liftAlgebraSection_variable (p : Lift D) (X : Cᵒᵖ) (x : D.PairSectio
         ((freeAlgebraSheafVariable J D.front.OB' (pairPresheaf D)).app X x) =
       liftPairSection D p X x := by
   have ha : (frontAlgebra D).hom.app X
-      ((freeAlgebraSheafVariable J D.front.OB' (pairPresheaf D)).app X x) = x.1.1 :=
+      ((freeAlgebraSheafVariable J D.front.OB' (pairPresheaf D)).app X x) = x.val.1 :=
     congrArg (fun k : pairPresheaf D ⟶ underlyingPresheaf J D.front.O' => k.app X x)
       (freeAlgebraSheafVariable_comp_desc J D.front.OB' D.front.O' (pairPresheaf D)
         D.front.f' (pairFst D))
   have hb : (backAlgebra D).hom.app X
-      ((freeAlgebraSheafVariable J D.front.OB' (pairPresheaf D)).app X x) = x.1.2 :=
+      ((freeAlgebraSheafVariable J D.front.OB' (pairPresheaf D)).app X x) = x.val.2 :=
     congrArg (fun k : pairPresheaf D ⟶ underlyingPresheaf J D.back.O' => k.app X x)
       (freeAlgebraSheafVariable_comp_desc J D.front.OB' D.back.O' (pairPresheaf D)
         (D.gB' ≫ D.back.f') (pairSnd D))
@@ -475,11 +475,11 @@ omit [HasWeakSheafify J AddCommGrpCat.{max u v w}]
 of the two restriction data of Step 1, in the order `b|_{ℐ'} - ν ∘ a|_{ℐ'}`: the compatibility of
 a lift with `ν` is what turns `φ(a(x))` into `ν(a(x))`. -/
 theorem liftAlgebraSection_thickIdeal (p : Lift D) (X : Cᵒᵖ) (x : D.thickIdeal X) :
-    liftAlgebraSection D p X x.1 =
+    liftAlgebraSection D p X x.val =
       backIdealSection D X x - D.nuSection (frontIdealSection D X x) := by
   refine D.back.incl_injective ?_
   rw [incl_liftAlgebraSection, D.back.incl_sub, incl_backIdealSection,
-    show p.hom.hom.app X ((frontAlgebra D).hom.app X x.1) =
+    show p.hom.hom.app X ((frontAlgebra D).hom.app X x.val) =
         D.back.incl (D.nuSection (frontIdealSection D X x)) by
       rw [← incl_frontIdealSection, p.kernel_comm]]
 
@@ -546,12 +546,12 @@ theorem conormalDescentMap_comp_reducedDifferential_comp_liftFactorization (p : 
   have hB := conormalSequence_f_class.{v, u, max u v w, max u v w} J D.front.OB
     (freeAlgebraSheaf J D.front.OB (pairPresheaf D)) D.front.O
     (freeAlgebraSheafCoefficientMap J D.front.OB (pairPresheaf D)) (reducedPresentation D) X
-    ⟨(algebraBaseChange D).hom.app X x.1,
+    ⟨(algebraBaseChange D).hom.app X x.val,
       baseChange_mem_basePresentationIdeal J D.front.baseReduction (pairPresheaf D) D.front.f
         (pairAlpha D) X x⟩
   have hC := (tensorDerivation_d D (liftDegreeZeroHom D p) X
-    ((algebraBaseChange D).hom.app X x.1)).symm
-  have hD := congrArg (fun Θ => Θ.d (X := X) x.1) (liftDerivation_eq D p)
+    ((algebraBaseChange D).hom.app X x.val)).symm
+  have hD := congrArg (fun Θ => Θ.d (X := X) x.val) (liftDerivation_eq D p)
   have hE := liftAlgebraSection_thickIdeal D p X x
   have hR := conormalDifference_toAssociatedModule.{v, u, max u v w, max u v w}
     (thickenedPresentation D) (pushedIdeal D) (frontRestriction D) (backRestriction D) X x
@@ -600,7 +600,7 @@ image in `ℐ/ℐ²`, then `d` carries that to `1 ⊗ d x̄`, where `θ` takes t
 derivation. Nothing about a lift enters; `liftDerivation_eq` is the instance of this at
 `θ = liftDegreeZeroHom`. -/
 theorem tensorDerivation_d_baseChange_eq_apply_conormalClass (X : Cᵒᵖ) (x : D.thickIdeal X) :
-    (tensorDerivation D θ).d ((algebraBaseChange D).hom.app X x.1) =
+    (tensorDerivation D θ).d ((algebraBaseChange D).hom.app X x.val) =
       (conormalDescentMap D ≫ reducedDifferential D ≫ θ).val.app X
         (conormalClass.{v, u, max u v w, max u v w} J D.front.OB'
           (freeAlgebraSheaf J D.front.OB' (pairPresheaf D)) D.front.O
@@ -611,10 +611,10 @@ theorem tensorDerivation_d_baseChange_eq_apply_conormalClass (X : Cᵒᵖ) (x : 
   have hB := conormalSequence_f_class.{v, u, max u v w, max u v w} J D.front.OB
     (freeAlgebraSheaf J D.front.OB (pairPresheaf D)) D.front.O
     (freeAlgebraSheafCoefficientMap J D.front.OB (pairPresheaf D)) (reducedPresentation D) X
-    ⟨(algebraBaseChange D).hom.app X x.1,
+    ⟨(algebraBaseChange D).hom.app X x.val,
       baseChange_mem_basePresentationIdeal J D.front.baseReduction (pairPresheaf D) D.front.f
         (pairAlpha D) X x⟩
-  have hC := (tensorDerivation_d D θ X ((algebraBaseChange D).hom.app X x.1)).symm
+  have hC := (tensorDerivation_d D θ X ((algebraBaseChange D).hom.app X x.val)).symm
   exact (((congrArg (fun t => θ.val.app X ((reducedDifferential D).val.app X t)) hA).trans
     (congrArg (fun t => θ.val.app X t) hB)).trans hC).symm
 
@@ -631,7 +631,7 @@ one that makes the twist work. -/
 theorem tensorDerivation_d_baseChange_thickIdeal
     (hθ : reducedDifferential D ≫ θ = obstructionConormalHom D) (X : Cᵒᵖ)
     (x : D.thickIdeal X) :
-    (tensorDerivation D θ).d ((algebraBaseChange D).hom.app X x.1) =
+    (tensorDerivation D θ).d ((algebraBaseChange D).hom.app X x.val) =
       D.nuSection (frontIdealSection D X x) - backIdealSection D X x := by
   have hfac : conormalDescentMap D ≫ reducedDifferential D ≫ θ =
       conormalDifferenceCocycle D := by

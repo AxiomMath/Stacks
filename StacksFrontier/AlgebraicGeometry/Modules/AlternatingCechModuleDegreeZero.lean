@@ -51,8 +51,8 @@ def toCochainZero (s : Γ(F, W)) : CechCochains.Cochain U F.presheaf 0 :=
 /-- A `0`-cochain is always alternating. -/
 theorem toCochainZero_isAlternating (s : Γ(F, W)) :
     CechCochains.IsAlternating U F.presheaf (toCochainZero U F hUW s) :=
-  ⟨fun i hi => absurd (fun a b _ => Fin.ext (by have := a.2; have := b.2; omega)) hi,
-    fun _ a b hab => absurd (Fin.ext (by have := a.2; have := b.2; omega)) hab⟩
+  ⟨fun i hi => absurd (fun a b _ => Fin.ext (by have := a.isLt; have := b.isLt; omega)) hi,
+    fun _ a b hab => absurd (Fin.ext (by have := a.isLt; have := b.isLt; omega)) hab⟩
 
 /-- **The restriction map `Γ(F, W) → Č⁰_alt(U, F)`**, linear over the base ring. -/
 def sectionsToAlternatingₗ :
@@ -168,8 +168,8 @@ theorem range_sectionsToAlternatingₗ :
     rw [LinearMap.mem_ker] at ht
     obtain ⟨s, hs, -⟩ := Stacks.Cohomology.CechZero.existsUnique_glue F.presheaf F.isSheaf
       (fun i : Fin 1 → I => CechCochains.inter U i) W (inter_le_of_le U hUW)
-      (le_iSup_inter U hcov) t.1
-      (restr_eq_restr_of_cechD_eq_zero U F t.1 fun j => congrFun (congrArg Subtype.val ht) j)
+      (le_iSup_inter U hcov) t.val
+      (restr_eq_restr_of_cechD_eq_zero U F t.val fun j => congrFun (congrArg Subtype.val ht) j)
     exact ⟨s, Subtype.ext (funext hs)⟩
 
 section BaseChange

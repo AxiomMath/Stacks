@@ -27,6 +27,7 @@ public import StacksFrontier.Homology.KFlat.QuasiIso
 public import StacksFrontier.Homology.TensorComplex.Monoidal
 public import StacksFrontier.Homology.Tor.DerivedTensorLargeUniverse
 public import StacksFrontier.Homology.DerivedCategory.InverseSystem.ModuleKFlatComparison.TensorModel
+public import Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory
 
 /-!
 # Componentwise K-flat resolutions and the homotopy tensor product of module systems
@@ -58,7 +59,6 @@ private abbrev Modules (A : Functor ℕᵒᵖ CommRingCat.{u}) :=
 attribute [local instance] ModuleCat.liftedModuleMonoidalStruct
   ModuleCat.liftedModuleMonoidal ModuleCat.liftedModuleMonoidalPreadditive
 set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 private def liftedUnit (A : ℕᵒᵖ ⥤ CommRingCat.{u}) : Systems.{u, t} A where
   obj n := ModuleCat.of (A.obj n) (ULift.{t} (A.obj n))
@@ -444,7 +444,6 @@ private noncomputable def evaluationTensorIso
     ((((curriedTensor (Modules.{u, t} A)).mapBifunctorHomologicalComplex
       (ComplexShape.up ℤ) (ComplexShape.up ℤ)).obj M).obj N)
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Naturality of the componentwise tensor comparison in both arguments. -/
 private lemma evaluationTensorIso_naturality
     (A : ℕᵒᵖ ⥤ CommRingCat.{u}) (n : ℕ)
@@ -642,7 +641,6 @@ variable {C : Type*} [Category C] [Preadditive C] [MonoidalCategory C]
   [∀ K L : CochainComplex C ℤ,
     HomologicalComplex.HasMapBifunctor K L (curriedTensor C) (.up ℤ)]
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Tensoring a complex with a homotopy class of complexes is functorial in the complex. -/
 private noncomputable def tensorToHomotopyFunctor :
     CochainComplex C ℤ ⥤ HomotopyCategory C (.up ℤ) ⥤ HomotopyCategory C (.up ℤ) where
@@ -678,7 +676,6 @@ private noncomputable def homotopyTensor :
       ext L
       exact CategoryTheory.Quotient.sound _ (TrightCochain_preservesHomotopyRel L.as h))
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Signed symmetry of the total tensor bifunctor on homotopy categories. -/
 private noncomputable def homotopyTensorSymmetry [BraidedCategory C] :
     (homotopyTensor (C := C)) ≅ (homotopyTensor (C := C)).flip := by

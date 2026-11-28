@@ -114,7 +114,7 @@ theorem epi_pullbackAdjointPsi_one {X Y : Scheme.{u}} (A : SheafGradedAlgebra Y)
     (epi_comp' (@IsIso.epi_of_iso _ _ _ _ _
       (Iso.app (Scheme.Modules.pullbackComp ι (relativeProj A).toBase).symm _).isIso_hom) h2)
 
-variable (V : BigFppfOver s.site s.base s.containsBase) (v : yoneda.obj V ⟶ s.space.1)
+variable (V : BigFppfOver s.site s.base s.containsBase) (v : yoneda.obj V ⟶ s.space.obj)
 
 /-- On the scheme of `V ×_X P = Proj_V(v^*𝒜)`, Tag 01NR's `ψ₁` in adjoint form,
 `π_V^*(v^*𝒜)₁ ⟶ 𝒪(1)`, is surjective when `v^*𝒜` is generated in degree one: it is the inverse
@@ -144,7 +144,7 @@ end Scheme
 variable (Px : Presentation s.site s.base s.containsBase s.space.obj s.space.property)
 
 /-- The atlas `U ⟶ X` of a presentation of the base, as an étale chart of `X`. -/
-abbrev presentationEtaleChart : SmallEtale s.site s.base s.containsBase s.space.1 :=
+abbrev presentationEtaleChart : SmallEtale s.site s.base s.containsBase s.space.obj :=
   ⟨CostructuredArrow.mk Px.toSpace, Px.etale⟩
 
 /-- Generation in degree one of `𝒜` gives generation in degree one of its restriction `u^*𝒜` to

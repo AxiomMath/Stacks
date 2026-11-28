@@ -252,7 +252,7 @@ noncomputable def singleAsFunctorIso [HasZeroObject D] (T : C ⥤ D) :
       simp only [Functor.comp_obj, evaluation_obj_obj, Functor.comp_map, HomologicalComplex.comp_f,
         CochainComplex.single₀_obj_zero, HomologicalComplex.Hom.isoOfComponents_hom_f,
         CochainComplex.single₀_map_f_zero]
-      all_goals exact (Category.id_comp (T.map f)).symm
+      exact (Category.id_comp (T.map f)).symm
     | succ n =>
       exact (Functor.map_isZero ((evaluation C D).obj A)
         (HomologicalComplex.isZero_single_obj_X (ComplexShape.up ℕ) 0 T (n + 1)

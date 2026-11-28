@@ -11,6 +11,7 @@ public import StacksFrontier.AlgebraicGeometry.Topologies.BigFppfStructureSheaf
 public import StacksFrontier.AlgebraicGeometry.Topologies.BigSites.BaseTopologyComparison
 public import StacksFrontier.AlgebraicGeometry.Topologies.ExtendingFunctorsCoveringSheaf
 public import StacksFrontier.AlgebraicGeometry.Topologies.SubcategoryAffineLineClosure
+public import StacksFrontier.CategoryTheory.Sites.AbelianSheafificationExistence
 
 /-!
 # Exactness of big lower shriek on the five big sites (Stacks 07AJ)
@@ -102,6 +103,10 @@ sheaves consumes.
 * [Stacks Project, Tag 06NV](https://stacks.math.columbia.edu/tag/06NV)
 * [Stacks Project, Tag 07AJ](https://stacks.math.columbia.edu/tag/07AJ)
 -/
+
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
 
 @[expose] public section
 
@@ -208,8 +213,12 @@ theorem essentiallySmall_fullSubcategory_bigFppfOver
 
 /-- Abelian presheaves on a full subcategory of the big fppf category over `X` have a
 sheafification, for every topology on the full subcategory: the site is essentially small, so
-sheafification can be computed in a small model. -/
-instance hasSheafify_fullSubcategory_bigFppfOver
+sheafification can be computed in a small model.
+
+Not an instance. The objects of the site live in `Type (t + 1)` and its morphisms in `Type t`, so
+Mathlib's plus construction, which needs the coefficients to contain the objects of the site, never
+supplies this; the declarations that need it name it. -/
+theorem hasSheafify_fullSubcategory_bigFppfOver
     {P : ObjectProperty (BigFppfOver B X hX)} (J : GrothendieckTopology P.FullSubcategory) :
     HasSheafify J AddCommGrpCat.{t} :=
   haveI := essentiallySmall_fullSubcategory_bigFppfOver P
@@ -455,8 +464,10 @@ morphism of topoi of the inclusion, the canonical map `g_!O₁ ⟶ O₂` from th
 restriction of the structure sheaf to the structure sheaf is an isomorphism.
 
 The continuity of the inclusion that `g` and `g_!` refer to is
-`AlgebraicGeometry.isContinuous_ιOfLE_baseOverTopology`; the existence of `g_!` is instance
-search on the essential smallness of the two sites; the descent witness for the structure
+`AlgebraicGeometry.isContinuous_ιOfLE_baseOverTopology`; the existence of `g_!` comes from the
+essential smallness of the two sites (sheafification by
+`AlgebraicGeometry.hasSheafify_fullSubcategory_bigFppfOver`, named in the statement as it is not
+an instance); the descent witness for the structure
 presheaf of `C₂` is `AlgebraicGeometry.isSheaf_inheritedTopology_bigOverPresheafAb`. With those
 three supplied, the assertion is
 `AlgebraicGeometry.isIso_lowerShriekStructureSheafHom_of_isClosedUnderAffineLine` read at the
@@ -470,11 +481,15 @@ theorem isIso_lowerShriekStructureSheafHom_baseOverTopology (τ : CoveringTopolo
         (P₁.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
         (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)) :=
       isContinuous_ιOfLE_baseOverTopology τ h₁₂ hcov₁
+    haveI := hasSheafify_fullSubcategory_bigFppfOver
+      (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
     IsIso (lowerShriekStructureSheafHom h₁₂
       (P₁.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
       (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
       (isSheaf_inheritedTopology_bigOverPresheafAb τ hcov₂)) :=
   let := isContinuous_ιOfLE_baseOverTopology τ h₁₂ hcov₁
+  haveI := hasSheafify_fullSubcategory_bigFppfOver
+    (P₂.ι.inheritedTopology (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
   isIso_lowerShriekStructureSheafHom_of_isClosedUnderAffineLine h₁₂ _ _ _ hbase hline
 
 /-- **Stacks 07AJ (b) for the whole big category over `X`.** The three conditions of the source
@@ -487,6 +502,9 @@ theorem isIso_lowerShriekStructureSheafHom_baseOverTopology_top (τ : CoveringTo
         ((⊤ : ObjectProperty (BigFppfOver B X hX)).ι.inheritedTopology
           (BigFppfOver.baseOverTopology B X hX τ.toSiteKind)) :=
       isContinuous_ιOfLE_baseOverTopology τ _ (isClosedUnderCoverings_top τ)
+    haveI := hasSheafify_fullSubcategory_bigFppfOver
+      ((⊤ : ObjectProperty (BigFppfOver B X hX)).ι.inheritedTopology
+        (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))
     IsIso (lowerShriekStructureSheafHom (le_refl (⊤ : ObjectProperty (BigFppfOver B X hX)))
       ((⊤ : ObjectProperty (BigFppfOver B X hX)).ι.inheritedTopology
         (BigFppfOver.baseOverTopology B X hX τ.toSiteKind))

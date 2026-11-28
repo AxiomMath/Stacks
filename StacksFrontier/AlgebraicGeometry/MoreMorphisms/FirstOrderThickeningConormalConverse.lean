@@ -269,7 +269,7 @@ theorem flat_and_isPullback_of_affine {i : X ⟶ X'} {j : S ⟶ S'} [IsClosedImm
   refine ⟨⟨fun {V} hV {U} hU hUV => (hchart V hV U hU hUV).2⟩,
     isPullback_of_isClosedImmersion i j f f' comm ?_⟩
   have hbasis : ∀ x : X', ∃ (U : X'.affineOpens) (V : S'.Opens),
-      IsAffineOpen V ∧ x ∈ U.1 ∧ U.1 ≤ f' ⁻¹ᵁ V := by
+      IsAffineOpen V ∧ x ∈ U.val ∧ U.val ≤ f' ⁻¹ᵁ V := by
     intro x
     obtain ⟨_, ⟨V, hV, rfl⟩, hxV, -⟩ :=
       S'.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ (f'.base x)) isOpen_univ
@@ -281,8 +281,8 @@ theorem flat_and_isPullback_of_affine {i : X ⟶ X'} {j : S ⟶ S'} [IsClosedImm
   refine Scheme.IdealSheafData.ext_of_iSup_eq_top U ?_ fun x => ?_
   · refine top_le_iff.mp fun x _ => ?_
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨x, hmem x⟩
-  · rw [Stacks.IdealSheaf.ideal_comap_of_isAffineOpen j.ker f' (U x).2 (hV x) (hle x)]
-    exact ((hchart (V x) (hV x) (U x).1 (U x).2 (hle x)).1).symm
+  · rw [Stacks.IdealSheaf.ideal_comap_of_isAffineOpen j.ker f' (U x).property (hV x) (hle x)]
+    exact ((hchart (V x) (hV x) (U x).val (U x).property (hle x)).1).symm
 
 /-! ### The chart data from a bijection on one chart -/
 

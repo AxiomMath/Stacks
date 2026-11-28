@@ -165,13 +165,13 @@ private noncomputable def finiteSupportSumMap
     {A : Type u} [CommRing A] {ι : Type u} (Q : ModuleCat.{u} A)
     {s t : Finset ι} (h : s ⊆ t) :
     finiteSupportSum Q s →ₗ[A] finiteSupportSum Q t :=
-  Finsupp.lmapDomain (↑Q) A (α' := ↑t) (fun x : ↑s ↦ ⟨x.1, h x.2⟩)
+  Finsupp.lmapDomain (↑Q) A (α' := ↑t) (fun x : ↑s ↦ ⟨x.val, h x.property⟩)
 
 /-- The inclusion of a finite-support summand into the whole free module. -/
 private noncomputable def finiteSupportSumInto
     {A : Type u} [CommRing A] {ι : Type u} (Q : ModuleCat.{u} A)
     (s : Finset ι) : finiteSupportSum Q s →ₗ[A] (ι →₀ Q) :=
-  Finsupp.lmapDomain (↑Q) A (α' := ι) (fun x : ↑s ↦ x.1)
+  Finsupp.lmapDomain (↑Q) A (α' := ι) (fun x : ↑s ↦ x.val)
 
 /-- The finite-support summands form a directed system. -/
 private theorem finiteSupportSum_system
@@ -217,7 +217,7 @@ private noncomputable def finiteSupportSum_limitEquiv
     (fun s ↦ by
       intro x y hxy
       ext a
-      have hh := congrArg (fun z : ι →₀ Q ↦ z a.1) hxy
+      have hh := congrArg (fun z : ι →₀ Q ↦ z a.val) hxy
       simpa [g, finiteSupportSumInto, Finsupp.lmapDomain_apply,
         Finsupp.mapDomain_apply] using hh)
   have hsurj : Function.Surjective lift := by
@@ -728,7 +728,7 @@ private theorem exists_uniform_tor_transition_eq_zero_core
             (Ideal.pow_le_pow_right (Nat.sub_le n c)))) = 0 := by
   classical
   induction i using Nat.strong_induction_on with
-  | h i ih =>
+  | ind i ih =>
     by_cases hi1 : i = 1
     · subst i
       exact ⟨m, fun M hM n hmn ↦
@@ -751,7 +751,7 @@ private theorem exists_uniform_tor_transition_eq_zero_core
       let S : ShortComplex (ModuleCat.{u} A) :=
         ShortComplex.mk (ModuleCat.ofHom K.subtype) ε (by
           apply ModuleCat.hom_ext
-          exact LinearMap.ext fun x ↦ x.2)
+          exact LinearMap.ext fun x ↦ x.property)
       have hFbound : I ^ m • (⊤ : Submodule A F) = ⊥ := by
         simpa [F] using
           (pow_smul_finsupp_eq_bot (A := A) I m (ι := (M : Type u)))
@@ -1062,12 +1062,12 @@ private theorem uniform_tor_transition_descent
       apply ModuleCat.hom_ext
       apply LinearMap.ext
       intro x
-      exact Subtype.ext (LinearMap.mem_ker.mp x.2)
+      exact Subtype.ext (LinearMap.mem_ker.mp x.property)
     have z₂ : ii ≫ pr = 0 := by
       apply ModuleCat.hom_ext
       apply LinearMap.ext
       intro x
-      exact (Submodule.Quotient.mk_eq_zero Eb).mpr x.2
+      exact (Submodule.Quotient.mk_eq_zero Eb).mpr x.property
     have hS₁ : (ShortComplex.mk ja pp z₁).ShortExact := by
       refine ShortComplex.ShortExact.mk' ?_ ?_ ?_
       · rw [ShortComplex.ShortExact.moduleCat_exact_iff_function_exact]
@@ -1076,7 +1076,7 @@ private theorem uniform_tor_transition_descent
         · intro hy
           exact ⟨⟨y, LinearMap.mem_ker.mpr (congrArg Subtype.val hy)⟩, rfl⟩
         · rintro ⟨z, rfl⟩
-          exact Subtype.ext (LinearMap.mem_ker.mp z.2)
+          exact Subtype.ext (LinearMap.mem_ker.mp z.property)
       · rw [ModuleCat.mono_iff_injective]
         exact Kb.subtype_injective
       · rw [ModuleCat.epi_iff_surjective]
@@ -1089,7 +1089,7 @@ private theorem uniform_tor_transition_descent
         · intro hy
           exact ⟨⟨y, (Submodule.Quotient.mk_eq_zero Eb).mp hy⟩, rfl⟩
         · rintro ⟨z, rfl⟩
-          exact (Submodule.Quotient.mk_eq_zero Eb).mpr z.2
+          exact (Submodule.Quotient.mk_eq_zero Eb).mpr z.property
       · rw [ModuleCat.mono_iff_injective]
         exact Eb.subtype_injective
       · rw [ModuleCat.epi_iff_surjective]
@@ -1118,7 +1118,7 @@ private theorem uniform_tor_transition_descent
       intro k' hk' x
       refine Subtype.ext ?_
       rcases Finset.mem_insert.mp hk' with rfl | hk'v
-      · exact LinearMap.mem_ker.mp x.2
+      · exact LinearMap.mem_ker.mp x.property
       · exact hvk k' hk'v (x : (M : Type u))
     have hQv : ∀ k' ∈ insert k v, ∀ x : (MQ : Type u), g k' ^ c₁ • x = 0 := by
       intro k' hk' x

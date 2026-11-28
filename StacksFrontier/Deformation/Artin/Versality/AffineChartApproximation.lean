@@ -141,7 +141,7 @@ public theorem isVersalAt_of_forall_approximation
            ξ.base.toS = g ≫ toS →
            ξ.base.toS (IsLocalRing.closedPoint ξ.base.R) =
                  Deformation.Artin.basePoint (Over.mk toS) u₀ →
-           ∀ (r : xR.obj.1 ⟶ x), p.IsCartesian (p.map r) r →
+           ∀ (r : xR.obj.obj ⟶ x), p.IsCartesian (p.map r) r →
            HEq ((eqToHom (Deformation.Artin.chosenBase_eq B S hS p xR.obj).symm ≫
                    p.map r).left.hom ≫ eqToHom (congrArg Over.left hx)) g →
            ∀ [Algebra Λ ξ.base.R]

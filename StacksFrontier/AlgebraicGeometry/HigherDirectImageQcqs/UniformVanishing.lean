@@ -203,7 +203,7 @@ private lemma compact_finset_inf {X : Scheme.{u}} [CompactSpace X] [QuasiSeparat
   | @insert a I ha ih =>
     simpa [Finset.inf_insert] using
       (QuasiSeparatedSpace.inter_isCompact (V a : Set X) (I.inf V : X.Opens)
-        (V a).2 (hV a) (I.inf V).2 ih)
+        (V a).is_open' (hV a) (I.inf V).is_open' ih)
 
 /-- Above the chosen bound, the cohomology of the inverse image of a member of the chosen affine
 cover of the base vanishes on every quasi-coherent module. -/

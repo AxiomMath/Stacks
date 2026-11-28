@@ -94,8 +94,8 @@ def invariantFibreMap (p' : Spec (.of (invariantRing G'))) :
     {u' : G'.objects.left // (objectsToInvariantSpectrum G').base u' = p'} →
       {v : G.objects.left // (objectsToInvariantSpectrum G).base v =
         (Spec.map (CommRingCat.ofHom (invariantRingMap F))).base p'} :=
-  fun u' => ⟨F.mapObjects.left.base u'.1, by
-    rw [base_objectsToInvariantSpectrum_mapObjects, u'.2]⟩
+  fun u' => ⟨F.mapObjects.left.base u'.val, by
+    rw [base_objectsToInvariantSpectrum_mapObjects, u'.property]⟩
 
 /-! ### Surjectivity of the map of fibres -/
 
@@ -267,12 +267,12 @@ theorem bijective_invariantFibreMap
         α ≫ objectsToInvariantSpectrum G = β ≫ objectsToInvariantSpectrum G → α = β) :
     Function.Bijective (invariantFibreMap F p') := by
   refine ⟨fun a b hab => ?_, fun v => ?_⟩
-  · have hval : F.mapObjects.left.base a.1 = F.mapObjects.left.base b.1 :=
+  · have hval : F.mapObjects.left.base a.val = F.mapObjects.left.base b.val :=
       congrArg Subtype.val hab
     exact Subtype.ext (eq_of_objectsToInvariantSpectrum_base_eq_of_separating F htarget hstab
-      rfl hval.symm (a.2.trans b.2.symm) (hsep _ (invariantFibreMap F p' a).2))
+      rfl hval.symm (a.property.trans b.property.symm) (hsep _ (invariantFibreMap F p' a).property))
   · obtain ⟨u', hu'q, hu'f⟩ :=
-      exists_objectsToInvariantSpectrum_base_eq_of_base_eq F hsource p' v.1 v.2
+      exists_objectsToInvariantSpectrum_base_eq_of_base_eq F hsource p' v.val v.property
     exact ⟨⟨u', hu'q⟩, Subtype.ext hu'f⟩
 
 end Bijective

@@ -83,7 +83,8 @@ theorem exists_isAffineOpen_punctured_of_topologicalKrullDim_le_one {X : Scheme.
     ∃ V V' : X.Opens, x ∈ V ∧ V ≤ W ∧ (V : Set X) ∩ T = {x} ∧
       (V' : Set X) = (V : Set X) \ {x} ∧ IsAffineOpen V' := by
   classical
-  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUW⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hxW W.2
+  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, hUW⟩ :=
+    X.isBasis_affineOpens.exists_subset_of_mem_open hxW W.is_open'
   replace hU : IsAffineOpen U := hU
   have hemb : IsOpenEmbedding hU.fromSpec.base := hU.fromSpec.isOpenEmbedding
   have heinj : Function.Injective hU.fromSpec.base := hemb.injective
@@ -132,7 +133,7 @@ theorem exists_isAffineOpen_punctured_of_topologicalKrullDim_le_one {X : Scheme.
         obtain ⟨z, hzne, hz⟩ := hxspec
         have hzU : z ∈ (U : Set X) := by
           by_contra hzU
-          exact (closure_minimal (singleton_subset_iff.2 hzU) U.2.isClosed_compl hz) hxU
+          exact (closure_minimal (singleton_subset_iff.2 hzU) U.is_open'.isClosed_compl hz) hxU
         refine ⟨hU.primeIdealOf ⟨z, hzU⟩, fun h => hzne ((hpinj z hzU x hxU).1 h), ?_⟩
         refine specializes_iff_mem_closure.1 (hemb.isInducing.specializes_iff.1 ?_)
         rw [hU.fromSpec_primeIdealOf ⟨z, hzU⟩, hU.fromSpec_primeIdealOf ⟨x, hxU⟩]

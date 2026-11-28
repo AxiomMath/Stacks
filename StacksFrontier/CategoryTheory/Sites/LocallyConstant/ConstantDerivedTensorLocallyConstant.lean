@@ -86,7 +86,6 @@ open Stacks.PresheafOfModules Stacks.ConstantSheaf Stacks.SheafOfModules
   Stacks.DerivedTensor.RingedSite StacksDraft.PseudoCoherence
 
 attribute [local instance] HasDerivedCategory.standard
-attribute [local instance 2000] _root_.SheafOfModules.instAbelian
 attribute [local instance] Stacks.hasSheafCompose_forget₂_commRingCat
 
 universe u

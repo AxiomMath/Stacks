@@ -477,17 +477,17 @@ theorem exists_representableBy_cohomologySubfunctorZero
     exact (cancel_mono W.ι).1 (congrArg CommaMorphism.left hm)
   have hsurj : ∀ {T : Over S}, Function.Surjective (toF (T := T)) := by
     intro T x
-    set c : Stacks.Picard.ofScheme (bc f T) := smallEquiv _ ((((Multiplicative.toAdd x.1 :
+    set c : Stacks.Picard.ofScheme (bc f T) := smallEquiv _ ((((Multiplicative.toAdd x.val :
       groupZero f hdim σ hσ T) : group f σ hσ T)) : Stacks.Picard.smallOfScheme (bc f T)) with hcdef
     have hcrig : Stacks.Picard.schemePullbackClass (bcSection f σ hσ T) c = 0 :=
-      (mem_group_iff f σ hσ T _).1 ((Multiplicative.toAdd x.1 : groupZero f hdim σ hσ T) :
-        group f σ hσ T).2
-    obtain ⟨Z, n, hZ⟩ := hexists T _ x.2
+      (mem_group_iff f σ hσ T _).1 ((Multiplicative.toAdd x.val : groupZero f hdim σ hσ T) :
+        group f σ hσ T).property
+    obtain ⟨Z, n, hZ⟩ := hexists T _ x.property
     let m : T ⟶ H := hH.family.symm Z
     have hmZ : hH.family m = Z := hH.family.apply_symm_apply Z
     have hmW : Set.range m.left ⊆ (W : Set H.left) := by
       rw [← hW, hmZ, hZ, hasInvertibleDirectImage_add_bcProj_iff f h0B91 hbc]
-      exact x.2
+      exact x.property
     let a : T ⟶ Over.mk (W.ι ≫ H.hom) := Over.homMk (IsOpenImmersion.lift W.ι m.left
       (by simpa using hmW)) (by
         change IsOpenImmersion.lift W.ι m.left _ ≫ W.ι ≫ H.hom = T.hom
@@ -496,7 +496,7 @@ theorem exists_representableBy_cohomologySubfunctorZero
       apply Over.OverMorphism.ext
       exact IsOpenImmersion.lift_fac _ _ _
     refine ⟨a, Subtype.ext ?_⟩
-    change cls a = x.1
+    change cls a = x.val
     refine ext_functorZero f hdim σ hσ ?_
     rw [hcls a, ham, chartClass, hmZ, abelNormalized, hZ, add_sub_right_comm, add_sub_cancel_right,
       normalize_add_bcProj, normalize_eq_self f σ hσ T c hcrig]

@@ -108,8 +108,8 @@ private theorem etaleFundamentalGroup_cast_app_val
     (σ : EtaleFundamentalGroup X (.mk Ω a))
     (Y : FiniteEtaleOver X)
     (p : finiteEtaleFiber (.mk Ω a) Y) :
-    ((((congrArg (GeometricPoint.mk Ω) h) ▸ σ).asIso.app Y).hom ⟨p.1, p.2.trans h⟩).1 =
-      (((σ.asIso.app Y).hom p).1) := by
+    ((((congrArg (GeometricPoint.mk Ω) h) ▸ σ).asIso.app Y).hom ⟨p.val, p.property.trans h⟩).val =
+      (((σ.asIso.app Y).hom p).val) := by
   cases h
   rfl
 
@@ -122,10 +122,10 @@ private theorem finiteEtaleFiber_exists_lift
     (Y : FiniteEtaleOver (Spec (.of K)))
     (p : finiteEtaleFiber (algebraicClosureGeometricPoint K Ω) Y) :
     ∃ r : Spec (.of L) ⟶ Y.left,
-      p.1 = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ r := by
+      p.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ r := by
   let e := finiteEtaleFiberIso K L Ω
   obtain ⟨y, hy⟩ := (ConcreteCategory.bijective_of_isIso (e.hom.app Y)).2 p
-  refine ⟨(separableFiberEquiv K L Ω Y y).1, ?_⟩
+  refine ⟨(separableFiberEquiv K L Ω Y y).val, ?_⟩
   rw [← hy]
   exact finiteEtaleFiberIso_apply K L Ω Y y
 
@@ -167,15 +167,15 @@ theorem galoisEquivEtaleFundamentalGroup_naturality
   apply Subtype.ext
   set f := Spec.map (CommRingCat.ofHom (algebraMap K E))
   set x := algebraicClosureGeometricPoint E Ω
-  let p' : finiteEtaleFiber (x.map f) Y := ⟨p.1, p.2.trans hhom.symm⟩
+  let p' : finiteEtaleFiber (x.map f) Y := ⟨p.val, p.property.trans hhom.symm⟩
   refine Eq.trans (etaleFundamentalGroup_cast_app_val Ω hhom
     (etaleFundamentalGroupMap f x (galoisEquivEtaleFundamentalGroup E L Ω σ)) Y p') ?_
   obtain ⟨pE, hpE⟩ := (finiteEtaleFiberProjectionEquiv f x Y).surjective p'
   obtain ⟨r, hr⟩ := finiteEtaleFiber_exists_lift E L Ω _ pE
-  have hK : p.1 = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
+  have hK : p.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
       (r ≫ pullback.fst Y.hom f) := by
     have hp : finiteEtaleFiberProjection f x Y pE = p' := hpE
-    have hp' : pE.1 ≫ pullback.fst Y.hom f = p.1 := congrArg Subtype.val hp
+    have hp' : pE.val ≫ pullback.fst Y.hom f = p.val := congrArg Subtype.val hp
     rw [← hp', hr]
     exact Category.assoc _ _ _
   refine Eq.trans ?_ (galoisEquivEtaleFundamentalGroup_apply K L Ω Y
@@ -188,7 +188,7 @@ theorem galoisEquivEtaleFundamentalGroup_naturality
     exact (etaleFundamentalGroupMap_finiteEtaleFiberProjection f x Y
       (galoisEquivEtaleFundamentalGroup E L Ω σ) pE).symm
   refine Eq.trans (congrArg Subtype.val hp'') ?_
-  change (((galoisEquivEtaleFundamentalGroup E L Ω σ).asIso.app _).hom pE).1 ≫
+  change (((galoisEquivEtaleFundamentalGroup E L Ω σ).asIso.app _).hom pE).val ≫
     pullback.fst Y.hom f = _
   refine Eq.trans (congrArg (· ≫ pullback.fst Y.hom f)
     (galoisEquivEtaleFundamentalGroup_apply E L Ω _ σ pE r hr)) ?_

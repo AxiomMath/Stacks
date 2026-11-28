@@ -68,8 +68,6 @@ namespace Stacks.AlgebraicGeometry.Tag07ZGTwist
 
 universe u
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 variable {S : Scheme.{u}}
 
@@ -241,10 +239,10 @@ public theorem relativeProjMapTriple :
       (∀ U : AffineOpen S,
         (chartPieceIso ψ U).hom ≫
             (relativeProj B).scheme.homOfLE
-                (inf_le_left : ψ.relativeMapDomain ⊓ ((relativeProj B).toBase ⁻¹ᵁ U.1) ≤ _) ≫
+                (inf_le_left : ψ.relativeMapDomain ⊓ ((relativeProj B).toBase ⁻¹ᵁ U.val) ≤ _) ≫
               relativeMapHom ψ =
-          mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) ≫
-            (relativeProj A).chart U.1 U.2) ∧
+          mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) ≫
+            (relativeProj A).chart U.val U.property) ∧
       (∀ (n : ℤ) (U : S.affineOpens),
         (Scheme.Modules.pullback (pieceIncl ψ U)).map ((relativeTwistAlgebraHom ψ).app n) =
           relativeTwistChart ψ n U) ∧
@@ -255,11 +253,11 @@ public theorem relativeProjMapTriple :
           W = ψ.relativeMapDomain) ∧
       (∀ r : ψ.relativeMapDomain.toScheme ⟶ (relativeProj A).scheme,
         (∀ U : AffineOpen S,
-            (((relativeProj B).chart U.1 U.2).isoImage
-                  (mapDomain (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1))).hom ≫
+            (((relativeProj B).chart U.val U.property).isoImage
+                  (mapDomain (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val))).hom ≫
                 (relativeProj B).scheme.homOfLE (chartImage_le ψ U) ≫ r =
-              mapHom (A.grading U.1) (B.grading U.1) (ψ.sectionHom U.1) ≫
-                (relativeProj A).chart U.1 U.2) →
+              mapHom (A.grading U.val) (B.grading U.val) (ψ.sectionHom U.val) ≫
+                (relativeProj A).chart U.val U.property) →
           r = relativeMapHom ψ) ∧
       (∀ (n : ℤ)
           (θ : (Scheme.Modules.pullback (relativeMapHom ψ)).obj (relativeTwist A n) ⟶

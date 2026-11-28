@@ -119,13 +119,13 @@ private theorem subfunctor_isPullback {C : Type u} [Category C]
 
 private theorem mk_idealSheafData_le (Y : Scheme.{u}) :
     Cardinal.mk Y.IdealSheafData ≤ 2 ^ Y.size := by
-  let A := Σ U : Y.affineOpens, Γ(Y, U.1)
+  let A := Σ U : Y.affineOpens, Γ(Y, U.val)
   let f : Y.IdealSheafData → Set A := fun I => {s | s.2 ∈ I.ideal s.1}
   have hf : Function.Injective f := fun I J h =>
     Scheme.IdealSheafData.ext (funext fun U => SetLike.ext fun s => Set.ext_iff.mp h ⟨U, s⟩)
   have hA : Cardinal.mk A ≤ Y.size := by
     calc Cardinal.mk A
-        = Cardinal.sum (fun U : Y.affineOpens => Cardinal.mk Γ(Y, U.1)) :=
+        = Cardinal.sum (fun U : Y.affineOpens => Cardinal.mk Γ(Y, U.val)) :=
           Cardinal.mk_sigma _
       _ ≤ Cardinal.sum (fun _ : Y.affineOpens => Y.size) :=
         Cardinal.sum_le_sum _ _ (Y.mk_sections_le_size)
@@ -141,12 +141,12 @@ private theorem exists_bounded_closedSubscheme_cover (Y : Scheme.{u}) (hY : B.Co
       ∀ (Z : Scheme.{u}) (g : Z ⟶ Y) [QuasiCompact g], Set.range g ⊆ T →
         ∃ a : Z ⟶ W, a ≫ f = g := by
   let I := {J : Y.IdealSheafData // (J.support : Set Y) ⊆ T}
-  let D : I → Scheme.{u} := fun J => J.1.subscheme
-  let f : (∐ D) ⟶ Y := Sigma.desc (fun J => J.1.subschemeι)
+  let D : I → Scheme.{u} := fun J => J.val.subscheme
+  let f : (∐ D) ⟶ Y := Sigma.desc (fun J => J.val.subschemeι)
   have hD : B.Contains (∐ D) :=
     (schemeSize_coproduct_le D (2 ^ Y.size) (Y.aleph0_le_size.trans (Cardinal.cantor _).le)
       ((Cardinal.mk_subtype_le _).trans (mk_idealSheafData_le Y)) fun J ↦
-        (Scheme.size_le_of_mono_quasiCompact J.1.subschemeι).trans
+        (Scheme.size_le_of_mono_quasiCompact J.val.subschemeι).trans
           (Cardinal.cantor _).le).trans_lt (B.cutoff_isStrongPrelimit hY)
   refine ⟨∐ D, f, hD, ?_, ?_⟩
   · rintro _ ⟨w, rfl⟩
@@ -154,7 +154,7 @@ private theorem exists_bounded_closedSubscheme_cover (Y : Scheme.{u}) (hY : B.Co
     rw [sigmaMk_mk]
     change (Sigma.ι D J ≫ f) z ∈ T
     rw [Sigma.ι_comp_desc]
-    exact J.2 (J.1.range_subschemeι ▸ Set.mem_range_self z)
+    exact J.property (J.val.range_subschemeι ▸ Set.mem_range_self z)
   · intro Z g hg hgT
     have hker : (g.ker.support : Set Y) ⊆ T := by
       rw [Scheme.Hom.support_ker]

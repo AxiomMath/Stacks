@@ -557,7 +557,7 @@ private theorem quotient_image_invariant_of_equivariant (L : Type u) [Field L] [
     (hf : f ≫ (underlyingOver B hS V).hom =
       Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b)
     (he : ∀ h : H,
-      Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.1).asIso.hom.left)
+      Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left)
     (σ : L ≃ₐ[K] L) :
     (actionQuotient G B hS V a).map (fieldExtensionSiteAut B hS K b L hL σ).op
       ((toQuotientSheaf (BigFppfOver.topology B S hS) (Over.post B.inclusion)
@@ -575,9 +575,9 @@ private theorem quotient_image_invariant_of_equivariant (L : Type u) [Field L] [
   let h : H := (e.symm σ)⁻¹
   have heh : e h⁻¹ = σ := by simp [h]
   have ht : (Over.post B.inclusion).map (fieldExtensionSiteAut B hS K b L hL σ) ≫ t =
-      t ≫ (a h.1).asIso.hom := by
+      t ≫ (a h.val).asIso.hom := by
     refine Over.OverMorphism.ext ?_
-    change Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ f = f ≫ (a h.1).asIso.hom.left
+    change Spec.map (CommRingCat.ofHom σ.toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left
     rw [← heh]
     exact he h
   have hn := congrArg (fun φ => φ t)
@@ -586,7 +586,7 @@ private theorem quotient_image_invariant_of_equivariant (L : Type u) [Field L] [
     ((Over.post B.inclusion).map (fieldExtensionSiteAut B hS K b L hL σ) ≫ t) =
     F.map (fieldExtensionSiteAut B hS K b L hL σ).op x at hn
   rw [← hn, ht]
-  exact quotient_image_action_invariant B hS V G a E t h.1
+  exact quotient_image_action_invariant B hS V G a E t h.val
 
 /-- **Stacks 02Z5, the converse descent.** Galois-equivariant field-valued data descend to a
 point of the action quotient whose pullback is the image of the supplied point upstairs.
@@ -604,7 +604,7 @@ theorem quotientPoint_of_galois_equivariant (L : Type u) [Field L] [Algebra K L]
     (hf : f ≫ (underlyingOver B hS V).hom =
       Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b)
     (he : ∀ h : H,
-      Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.1).asIso.hom.left) :
+      Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left) :
     ∃ ξ : (actionQuotient G B hS V a).obj (op (fieldObject (hS := hS) K hK b)),
       IsQuotientLift B hS V G a K hK b ξ L f hf := by
   let hL := contains_spec_of_finiteDimensional B K hK L
@@ -636,7 +636,7 @@ theorem existsUnique_quotientPoint_of_galois_equivariant (L : Type u) [Field L] 
     (hf : f ≫ (underlyingOver B hS V).hom =
       Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b)
     (he : ∀ h : H,
-      Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.1).asIso.hom.left) :
+      Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left) :
     ∃! ξ : (actionQuotient G B hS V a).obj (op (fieldObject (hS := hS) K hK b)),
       IsQuotientLift B hS V G a K hK b ξ L f hf := by
   let hL := contains_spec_of_finiteDimensional B K hK L
@@ -1129,7 +1129,7 @@ theorem exists_galois_equivariant_lift_of_descent
       (hf : f ≫ (underlyingOver B hS V).hom =
         Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ b),
       (∀ h : H,
-        Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.1).asIso.hom.left) ∧
+        Spec.map (CommRingCat.ofHom (e h⁻¹).toRingHom) ≫ f = f ≫ (a h.val).asIso.hom.left) ∧
       IsQuotientLift B hS V G a K hK b ξ L f hf := by
   classical
   obtain ⟨M, hMField, hMAlg, hMFinite, hMGal, hM, fM, hfM, hsecM⟩ :=

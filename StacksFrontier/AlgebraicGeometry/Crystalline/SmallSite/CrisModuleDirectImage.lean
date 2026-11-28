@@ -105,6 +105,15 @@ does on the module over the lift.
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+
 
 @[expose] public section
 
@@ -474,8 +483,8 @@ instance additive_crisModuleDirectImage : (crisModuleDirectImage S S' fS fX hf).
 `R^i f_{cris, *} : Mod(𝒪_{X/S}) ⥤ Mod(𝒪_{X'/S'})`**, the `i`-th right derived functor of
 `crisModuleDirectImage`.  It exists because that functor is additive and sheaves of
 `𝒪_{X/S}`-modules on the small crystalline site are abelian with enough injectives, by
-`Crystalline.GlobalCrystallineSituation.SmallSite.instAbelianModuleSheaf` and
-`...instEnoughInjectivesModuleSheaf`. -/
+`SheafOfModules.instAbelian` and
+`Crystalline.GlobalCrystallineSituation.SmallSite.instEnoughInjectivesModuleSheaf`. -/
 def higherCrisModuleDirectImage (i : ℕ) : ModuleSheaf S ⥤ ModuleSheaf S' :=
   (crisModuleDirectImage S S' fS fX hf).rightDerived i
 

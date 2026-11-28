@@ -57,7 +57,7 @@ theorem restrictₛₗ_id_apply (F : SheafOfModules.{u} (ringStructureSheafCore 
   rw [PresheafOfModules.restrictₛₗ_apply, op_id, PresheafOfModules.map_id]; rfl
 
 /-- The `Γ(z)`-span of the restriction along `k : z ⟶ y` of a submodule `N` of `ℱ(y)`. -/
-def restrictedSpan (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
+noncomputable def restrictedSpan (F : SheafOfModules.{u} (ringStructureSheafCore B S hS p hp .fppf))
     {y z : 𝒳} (k : z ⟶ y) (N : Submodule (objRing B S hS p y) (F.val.obj (op y))) :
     Submodule (objRing B S hS p z) (F.val.obj (op z)) :=
   Submodule.span _ (F.val.restrictₛₗ k.op '' N)

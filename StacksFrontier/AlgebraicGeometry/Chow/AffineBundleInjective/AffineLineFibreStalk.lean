@@ -102,7 +102,7 @@ theorem exists_mul_germ_ΓSpecIso_inv_eq (x : Spec R) (z : (Spec R).presheaf.sta
         ((Scheme.ΓSpecIso R).inv ≫ (Spec R).presheaf.germ ⊤ x trivial) a := by
   obtain ⟨⟨a, b⟩, hab⟩ := IsLocalization.surj x.asIdeal.primeCompl
     ((Spec.stalkIso R x).hom z)
-  refine ⟨a, b, b.2, ?_⟩
+  refine ⟨a, b, b.property, ?_⟩
   have h := congrArg (Spec.stalkIso R x).commRingCatIsoToRingEquiv.symm hab
   rw [map_mul] at h
   rw [germ_ΓSpecIso_inv_eq, germ_ΓSpecIso_inv_eq]

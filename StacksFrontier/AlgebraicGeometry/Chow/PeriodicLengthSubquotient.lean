@@ -100,7 +100,7 @@ theorem periodicLength_add_of_stable (φ ψ : Module.End R M) (hφψ : φ * ψ =
       zero := by
         ext i x
         change K.mkQ (K.subtype x) = 0
-        simpa using x.2 }
+        simpa using x.property }
   refine periodicLength_additive_of_shortExact S (.mk' ?_ ?_ ?_) (Or.inr (Or.inl ⟨hfinK, hfinQ⟩))
   · rw [HomologicalComplex.exact_iff_degreewise_exact]
     intro i
@@ -138,7 +138,7 @@ theorem hasFiniteLengthHomology_restrict_of_stable
       zero := by
         ext i x
         change K.mkQ (K.subtype x) = 0
-        simpa using x.2 }
+        simpa using x.property }
   refine finiteLengthHomology_X1_of_shortExact S (.mk' ?_ ?_ ?_) hfinM hfinQ
   · rw [HomologicalComplex.exact_iff_degreewise_exact]
     intro i

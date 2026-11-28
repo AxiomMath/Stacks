@@ -173,7 +173,7 @@ theorem mapDerivedCategoryIdIso_hom_app_Q (P : CochainComplex C₁ ℤ) :
         DerivedCategory.Q.map
           ((Functor.mapHomologicalComplexIdIso C₁ (ComplexShape.up ℤ)).hom.app P) := by
   simp [mapDerivedCategoryIdIso]
-  all_goals rfl
+  rfl
 
 /-- **An exact equivalence of abelian categories induces an equivalence of derived
 categories.**  The equivalence is presented by two functors and two isomorphisms, rather than by

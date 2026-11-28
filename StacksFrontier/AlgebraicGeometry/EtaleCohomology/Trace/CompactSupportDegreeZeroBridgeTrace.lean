@@ -55,7 +55,7 @@ open Stacks.GroupCohomology Stacks.EtaleCohomology
 
 section Descent
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ] (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar))
@@ -65,7 +65,7 @@ omit [Smooth f] in
 `N`-invariant, `N` acting trivially on `μ_n`, hence factors through the coinvariants `M_N`. -/
 theorem exists_geometricCyclotomicDualInvariants_map_normalCoinvariantsQuotient
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (b : (geometricCyclotomicDualInvariants B X f kbar Λ y).obj (op ρ)) :
@@ -80,7 +80,7 @@ theorem exists_geometricCyclotomicDualInvariants_map_normalCoinvariantsQuotient
   · refine AddMonoidHom.ext fun z => ?_
     obtain ⟨m, rfl⟩ := Stacks.Trace.coinvariantsMk_surjective _ z
     exact congrArg (fun φ : ρ.obj.obj.obj.V →+
-      ULift.{u + 1} (Additive (_root_.rootsOfUnity (Fintype.card Λ) kbar)) => φ m) (b.2 γ)
+      ULift.{u + 1} (Additive (_root_.rootsOfUnity (Fintype.card Λ) kbar)) => φ m) (b.property γ)
   · exact Subtype.ext (AddMonoidHom.ext fun m => rfl)
 
 variable [Algebra (ZMod (Fintype.card Λ)) Λ] (j : CompactificationOf (Over.mk f))
@@ -92,7 +92,7 @@ on `X̄_k̄` are determined by their restrictions
 (`Stacks.EtaleCohomology.bijective_compactSupportOpenRestriction`). -/
 theorem exists_eq_normalCoinvariantsQuotient_comp
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (θ : letI := connectedSpace_of_isCurve B X f
@@ -137,7 +137,7 @@ end Descent
 
 section Cyclotomic
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   (y : GeometricPoint (fieldBaseChange (Over.mk f) kbar)) (n : ℕ) [NeZero n]
@@ -193,7 +193,7 @@ end Cyclotomic
 
 section Final
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ] [Algebra (ZMod (Fintype.card Λ)) Λ]
@@ -214,7 +214,7 @@ omit [Smooth f] [Algebra (ZMod (Fintype.card Λ)) Λ] in
 /-- The image of `b ∈ Hom_N(M_N, μ_n)` in `Hom_N(M, μ_n)`, at `m`, is `b` at the class of `m`. -/
 theorem geometricCyclotomicDualInvariantsToHom_map_normalCoinvariantsQuotient
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (b : (geometricCyclotomicDualInvariants B X f kbar Λ y).obj
@@ -237,7 +237,7 @@ omit [Smooth f] in
 `AlgebraicGeometry.pullbackRepresentationHomEquiv`. -/
 theorem geometricCyclotomicDualInvariantsToHom_geometricCyclotomicDualHomEquiv
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (φ : letI := connectedSpace_of_isCurve B X f
@@ -274,7 +274,7 @@ omit [Smooth f] in
 Γ(X_k̄, ℱ_μ|) ≅ μ_n`, the middle map being `Γ(X_k̄, φ')`. -/
 theorem geometricCyclotomicDualInvariantsLift_map_normalCoinvariantsQuotient
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (φ' : letI := connectedSpace_of_isCurve B X f
@@ -351,7 +351,7 @@ corresponding to the restriction of `θ` to `X_k̄`
 `Stacks.EtaleCohomology.compactSupportOpenRestriction`). -/
 theorem compactSupportCyclotomicTrace_restrictScalarsMapOfBar
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (θ : letI := connectedSpace_of_isCurve B X f

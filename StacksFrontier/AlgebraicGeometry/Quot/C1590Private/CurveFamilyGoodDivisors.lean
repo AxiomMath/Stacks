@@ -209,7 +209,7 @@ theorem exists_finite_closure_eq_top {X Y : Scheme.{u}} [IsAffine Y] (f : X ⟶ 
   let := (f.appLE ⊤ U le_top).hom.toAlgebra
   have : Algebra.FiniteType Γ(Y, ⊤) Γ(X, U) := hft
   obtain ⟨S, hS⟩ := this.out
-  refine ⟨S, inferInstance, fun x => x.1, eq_top_iff.mpr fun x _ => ?_⟩
+  refine ⟨S, inferInstance, fun x => x.val, eq_top_iff.mpr fun x _ => ?_⟩
   have hx : x ∈ (Algebra.adjoin Γ(Y, ⊤) (S : Set Γ(X, U))).toSubring := by
     rw [hS]; trivial
   rw [Algebra.adjoin_eq_ring_closure] at hx

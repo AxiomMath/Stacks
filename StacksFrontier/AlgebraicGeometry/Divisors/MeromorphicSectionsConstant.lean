@@ -26,8 +26,14 @@ section to the constant section determined by its germ at the generic point.
   scalars, there is an isomorphism `K_X(F) ≅ K_X ⊗ F_η` of `K_X`-modules carrying the image of
   a section under the unit of that adjunction to the constant section of its germ at the
   generic point.
+* `AlgebraicGeometry.meromorphicExtendRestrictAdjunction`: such an adjunction,
+  `Stacks.Sheaves.ChangeOfRings.changeOfRingsRestrictScalarsAdjunction` along `𝒪_X ⟶ K_X`, built
+  with Mathlib's sheafification of presheaves of modules, the one `K_X(F)` is built with; its unit
+  is the canonical map `AlgebraicGeometry.toMeromorphicSectionSheafAsModule`.
 * `AlgebraicGeometry.meromorphicSectionSheafIsoConstant`: a choice of that isomorphism, for the
-  adjunction `Stacks.Sheaves.RingedToposModules.extendRestrictScalarsAdjunction`.
+  adjunction `AlgebraicGeometry.meromorphicExtendRestrictAdjunction`, so carrying the image of a
+  section under `AlgebraicGeometry.toMeromorphicSectionSheafAsModule` to the constant section of
+  its germ at the generic point.
 * `AlgebraicGeometry.constantGenericStalkModuleSection_add` and
   `AlgebraicGeometry.constantGenericStalkModuleSection_smul`: the constant-section map is
   additive and semilinear over the function field.
@@ -262,10 +268,10 @@ private lemma bijective_app_of_isIso_stalkFunctor
           (TopCat.Presheaf.germ ((Functor.const (Opens X)ᵒᵖ).obj A) Vη (genericPoint X)
             hVηgen aη) := by
       rw [haη]; exact hzη.symm
-    have hloc (x : U) : ∃ (V : X.Opens) (_ : V ≤ U) (hV : x.1 ∈ V) (a : A),
-        TopCat.Presheaf.germ S U x.1 x.property s =
-          TopCat.Presheaf.germ S V x.1 hV ((α.app (op V)).hom a) := by
-      obtain ⟨zx, hzx⟩ := (hα x.1).2 (TopCat.Presheaf.germ S U x.1 x.property s)
+    have hloc (x : U) : ∃ (V : X.Opens) (_ : V ≤ U) (hV : x.val ∈ V) (a : A),
+        TopCat.Presheaf.germ S U x.val x.property s =
+          TopCat.Presheaf.germ S V x.val hV ((α.app (op V)).hom a) := by
+      obtain ⟨zx, hzx⟩ := (hα x.val).2 (TopCat.Presheaf.germ S U x.val x.property s)
       obtain ⟨V, hVU, hV, a, ha⟩ :=
         TopCat.Presheaf.exists_le_germ_eq ((Functor.const (Opens X)ᵒᵖ).obj A) zx x.property
       refine ⟨V, hVU, hV, a, ?_⟩
@@ -437,10 +443,10 @@ private lemma finite_irreducibleComponents_of_isIntegral :
 private lemma genericPointStalkModuleOf_restriction_isIso (η : genericPoints X)
     {U V : X.Opens} (i : V ⟶ U) (hV : genericPoint X ∈ V) :
     IsIso ((genericPointStalkModuleOf X F η).presheaf.map i.op) := by
-  have hη : η.1 = genericPoint X := by
-    simpa only [genericPoints_eq_singleton, Set.mem_singleton_iff] using η.2
-  change IsIso (((Scheme.Modules.pushforward (X.fromSpecStalk η.1)).obj
-    ((Scheme.Modules.pullback (X.fromSpecStalk η.1)).obj F)).presheaf.map i.op)
+  have hη : η.val = genericPoint X := by
+    simpa only [genericPoints_eq_singleton, Set.mem_singleton_iff] using η.property
+  change IsIso (((Scheme.Modules.pushforward (X.fromSpecStalk η.val)).obj
+    ((Scheme.Modules.pullback (X.fromSpecStalk η.val)).obj F)).presheaf.map i.op)
   rw [hη]
   set f := X.fromSpecStalk (genericPoint X) with hf
   have hpre (W : X.Opens) (hW : genericPoint X ∈ W) : (Opens.map f.base).obj W = ⊤ := by
@@ -472,7 +478,7 @@ private lemma meromorphicSections_restriction_isIso [F.IsQuasicoherent]
   let : Unique (genericPoints X) :=
     { default := η
       uniq := fun x => Subtype.ext (by
-        simpa only [genericPoints_eq_singleton, Set.mem_singleton_iff] using x.2) }
+        simpa only [genericPoints_eq_singleton, Set.mem_singleton_iff] using x.property) }
   let e := (nonempty_meromorphicSections_iso_product_genericPointStalks_of_isReduced X
       (finite_irreducibleComponents_of_isIntegral X) F).some ≪≫
     productUniqueIso (fun η : genericPoints X => genericPointStalkModuleOf X F η)
@@ -516,6 +522,35 @@ private lemma meromorphicSections_germ_bijective [F.IsQuasicoherent] (U : X.Open
     (fun i hi => by
       have := meromorphicSections_restriction_isIso X F i hi
       exact ConcreteCategory.bijective_of_isIso _) U hU
+
+/-! ### The extension-restriction adjunction along `𝒪_X ⟶ K_X` -/
+
+omit [IsIntegral X] in
+/-- Extension of scalars along `𝒪_X ⟶ K_X` is left adjoint to restriction of scalars: the
+adjunction at which the comparison isomorphism of Tag 01X5 part (2) is read. It is
+`Stacks.Sheaves.ChangeOfRings.changeOfRingsRestrictScalarsAdjunction` along `𝒪_X ⟶ K_X`, whose
+left adjoint ends in Mathlib's sheafification of presheaves of modules, as
+`AlgebraicGeometry.meromorphicSectionSheaf` does. The unit is the canonical map
+`AlgebraicGeometry.toMeromorphicSectionSheafAsModule`
+(`AlgebraicGeometry.meromorphicExtendRestrictAdjunction_unit_app`). -/
+noncomputable abbrev meromorphicExtendRestrictAdjunction :
+    Stacks.Sheaves.ChangeOfRings.changeOfRings (Opens.grothendieckTopology X)
+        (toTotalQuotientSheaf X.sheaf) ⊣
+      SheafOfModules.restrictScalars
+        ((sheafCompose (Opens.grothendieckTopology X)
+          (forget₂ CommRingCat RingCat.{u})).map (toTotalQuotientSheaf X.sheaf)) :=
+  Stacks.Sheaves.ChangeOfRings.changeOfRingsRestrictScalarsAdjunction
+    (Opens.grothendieckTopology X) (toTotalQuotientSheaf X.sheaf)
+
+omit [IsIntegral X] in
+/-- The unit of `AlgebraicGeometry.meromorphicExtendRestrictAdjunction` at a module is the
+canonical map `AlgebraicGeometry.toMeromorphicSectionSheafAsModule` into its sheaf of
+meromorphic sections. -/
+theorem meromorphicExtendRestrictAdjunction_unit_app :
+    (meromorphicExtendRestrictAdjunction X).unit.app F = toMeromorphicSectionSheafAsModule X F :=
+  rfl
+
+/-! ### The comparison, for an arbitrary extension-restriction adjunction -/
 
 variable (adj : Stacks.Sheaves.ChangeOfRings.changeOfRings (Opens.grothendieckTopology X)
       (toTotalQuotientSheaf X.sheaf) ⊣
@@ -1003,8 +1038,10 @@ theorem nonempty_meromorphicSectionSheafIsoConstant [F.IsQuasicoherent] :
 
 /-- An isomorphism between the sheaf of meromorphic sections of a quasi-coherent module on an
 integral scheme and the constant sheaf on its generic stalk, carrying the image of a section under
-the unit of `Stacks.Sheaves.RingedToposModules.extendRestrictScalarsAdjunction` to the constant
-section determined by its germ at the generic point. -/
+the canonical map `AlgebraicGeometry.toMeromorphicSectionSheafAsModule` to the constant section
+determined by its germ at the generic point. It is the isomorphism of
+`AlgebraicGeometry.nonempty_meromorphicSectionSheafIsoConstant` for the adjunction
+`AlgebraicGeometry.meromorphicExtendRestrictAdjunction`, whose unit is that canonical map. -/
 noncomputable def meromorphicSectionSheafIsoConstant [F.IsQuasicoherent] :
     { e : meromorphicSectionSheaf X.sheaf F ≅
       (SheafOfModules.restrictScalars
@@ -1015,18 +1052,11 @@ noncomputable def meromorphicSectionSheafIsoConstant [F.IsQuasicoherent] :
       ∀ (U : X.Opens) (m : F.val.obj (Opposite.op U))
         (h : genericPoint X ∈ U),
         (e.hom.val.app (Opposite.op U))
-          (((Stacks.Sheaves.RingedToposModules.extendRestrictScalarsAdjunction
-            (Opens.grothendieckTopology X) (toTotalQuotientSheaf X.sheaf).hom
-            X.ringCatSheaf.property
-            (Stacks.Sheaves.Differentials.ringSheaf (totalQuotientSheaf X.sheaf)).property).unit.app
-              F).val.app (Opposite.op U) m) =
+          ((toMeromorphicSectionSheafAsModule X F).val.app (Opposite.op U) m) =
           constantGenericStalkModuleSection X F U
             (F.presheaf.germ U (genericPoint X) h m) } :=
   Classical.choice (nonempty_meromorphicSectionSheafIsoConstant X F
-    (Stacks.Sheaves.RingedToposModules.extendRestrictScalarsAdjunction
-      (Opens.grothendieckTopology X) (toTotalQuotientSheaf X.sheaf).hom
-      X.ringCatSheaf.property
-      (Stacks.Sheaves.Differentials.ringSheaf (totalQuotientSheaf X.sheaf)).property))
+    (meromorphicExtendRestrictAdjunction X))
 
 end AlgebraicGeometry
 

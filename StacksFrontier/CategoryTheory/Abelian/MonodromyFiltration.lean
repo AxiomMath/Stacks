@@ -89,7 +89,7 @@ theorem isIso_cokernelMap_pullback {X Y : Subobject G'} (h : X ≤ Y) :
   set pX := Subobject.pullbackπ q X
   set pY := Subobject.pullbackπ q Y
   have hpb : IsPullback pX a b pY := by
-    refine IsPullback.of_bot ?_ sq.symm (Subobject.isPullback q Y)
+    refine IsPullback.of_bot ?_ sq (Subobject.isPullback q Y)
     simpa [a, b] using Subobject.isPullback q X
   set m := cokernel.map a b pX pY sq
   have hm : cokernel.π a ≫ m = pY ≫ cokernel.π b := by simp [m]

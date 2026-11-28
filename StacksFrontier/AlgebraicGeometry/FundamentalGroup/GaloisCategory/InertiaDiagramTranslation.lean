@@ -353,7 +353,7 @@ theorem decompositionResidueHom_comp_inertia_subtype :
   let := galAction A K Ksep Asep
   let := galSMulCommClass A K Ksep Asep
   exact MonoidHom.ext fun σ => by
-    simpa using (ker_decompositionResidueHom A K Ksep Asep msep κ κmsep κmsh).ge σ.2
+    simpa using (ker_decompositionResidueHom A K Ksep Asep msep κ κmsep κmsh).ge σ.property
 
 end LeftColumn
 
@@ -868,19 +868,19 @@ theorem exists_absoluteGaloisToFundamentalGroup_eq_etaleFundamentalGroupMap
   refine (absoluteGaloisToFundamentalGroup_apply (Spec (.of A)) (x.map f) τ Y p).trans ?_
   obtain ⟨pE, hpE⟩ := (finiteEtaleFiberProjectionEquiv f x Y).surjective p
   have hp : finiteEtaleFiberProjection f x Y pE = p := hpE
-  have hp1 : p.1 = pE.1 ≫ Limits.pullback.fst Y.hom f := (congrArg Subtype.val hp).symm
+  have hp1 : p.val = pE.val ≫ Limits.pullback.fst Y.hom f := (congrArg Subtype.val hp).symm
   -- lift the point of the fibre over `Spec K` through `Spec L`
   obtain ⟨y, hy⟩ := (ConcreteCategory.bijective_of_isIso
     ((finiteEtaleFiberIso K L Ω).hom.app ((finiteEtaleBaseChange f).obj Y))).2 pE
-  set r := (separableFiberEquiv K L Ω _ y).1
-  have hr : pE.1 = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ r := by
+  set r := (separableFiberEquiv K L Ω _ y).val
+  have hr : pE.val = Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫ r := by
     rw [← hy]
     exact finiteEtaleFiberIso_apply K L Ω _ y
   have hR : (((etaleFundamentalGroupMap f x (galoisEquivEtaleFundamentalGroup K L Ω σ)).asIso.app
-      Y).hom p).1 = (Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
+      Y).hom p).val = (Spec.map (CommRingCat.ofHom (algebraMap L Ω)) ≫
         Spec.map (CommRingCat.ofHom σ.toAlgHom.toRingHom) ≫ r) ≫ Limits.pullback.fst Y.hom f := by
     rw [← hp, ← etaleFundamentalGroupMap_finiteEtaleFiberProjection]
-    change (((galoisEquivEtaleFundamentalGroup K L Ω σ).asIso.app _).hom pE).1 ≫
+    change (((galoisEquivEtaleFundamentalGroup K L Ω σ).asIso.app _).hom pE).val ≫
       Limits.pullback.fst Y.hom f = _
     exact congrArg (· ≫ Limits.pullback.fst Y.hom f)
       (galoisEquivEtaleFundamentalGroup_apply K L Ω _ σ pE r hr)
@@ -1057,7 +1057,7 @@ theorem surjective_and_comap_ker_etaleFundamentalGroupMap_henselization
     · intro h y hy
       exact h y ⟨⟨y, hy⟩, rfl⟩
     · rintro h _ ⟨y, rfl⟩
-      exact h y y.2
+      exact h y y.property
   have hnormal : ((q.inertia Gal(L/K)).comap
       (AlgEquiv.restrictScalarsHom K : Gal(L/Kh) →* Gal(L/K))).Normal := by
     refine ⟨fun n hn g => ?_⟩
@@ -1189,7 +1189,7 @@ theorem exists_mulEquiv_etaleFundamentalGroup_henselization [q.IsMaximal]
     (AlgEquiv.restrictScalarsHom K).codRestrict _
       (restrictScalars_mem_stabilizer_of_henselization A K L q Ah Kh hcompat)
   have hrD : Function.Surjective rD := fun τ => by
-    obtain ⟨σ, hσ⟩ := exists_restrictScalars_eq_of_mem_stabilizer A K L q Ah Kh hcompat τ τ.2
+    obtain ⟨σ, hσ⟩ := exists_restrictScalars_eq_of_mem_stabilizer A K L q Ah Kh hcompat τ τ.property
     exact ⟨σ, Subtype.ext hσ⟩
   let f := decompositionResidueHom A K L (integralClosure A L) q κ κmsep κmsh
   let g := (etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap Ah Kh)))
@@ -1221,14 +1221,26 @@ theorem injective_etaleFundamentalGroupMap_fractionField_tower [IsSepClosure Kh 
         (algebraicClosureGeometricPoint Kh Ω) =>
       hx ▸ etaleFundamentalGroupMap (Spec.map (CommRingCat.ofHom (algebraMap K Kh)))
         (algebraicClosureGeometricPoint Kh Ω) γ) := by
+  -- The casts `_ ▸ _` are only ever rewritten, never compared: the kernel checks a comparison
+  -- of two casts that are not syntactically equal (along different proofs of the equation, or one
+  -- of them under a `β`-redex) by first trying K-like reduction of `Eq.rec`, which compares the two
+  -- geometric points of `Spec K` and exceeds its budget. So injectivity is proved for the map
+  -- itself, and the cast in the goal is removed by generalizing its target point.
   obtain ⟨_, hn⟩ := galoisEquivEtaleFundamentalGroup_naturality K Kh L Ω
-  intro γ γ' hγγ'
-  obtain ⟨σ, rfl⟩ := (galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ
-  obtain ⟨σ', rfl⟩ := (galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ'
-  have h' := (galoisEquivEtaleFundamentalGroup K L Ω).injective
-    ((hn σ).symm.trans (hγγ'.trans (hn σ')))
-  congr 1
-  exact AlgEquiv.ext fun x => DFunLike.congr_fun h' x
+  have hinj : Function.Injective (etaleFundamentalGroupMap
+      (Spec.map (CommRingCat.ofHom (algebraMap K Kh))) (algebraicClosureGeometricPoint Kh Ω)) := by
+    intro γ γ' h
+    obtain ⟨σ, rfl⟩ := (galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ
+    obtain ⟨σ', rfl⟩ := (galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ'
+    have h' : galoisEquivEtaleFundamentalGroup K L Ω (σ.restrictScalars K) =
+        galoisEquivEtaleFundamentalGroup K L Ω (σ'.restrictScalars K) := by
+      rw [← hn σ, ← hn σ', h]
+    congr 1
+    exact AlgEquiv.ext fun x =>
+      DFunLike.congr_fun ((galoisEquivEtaleFundamentalGroup K L Ω).injective h') x
+  generalize algebraicClosureGeometricPoint K Ω = b at hx ⊢
+  subst hx
+  exact hinj
 
 omit [IsSepClosed L] in
 /-- **Stacks Project, Tag 0BSW.** Let `(A, 𝔪, κ)` be a normal local domain with fraction field
@@ -1407,8 +1419,11 @@ theorem inertiaDiagram_translation [q.IsMaximal]
     comap_ker_etaleFundamentalGroupMap_eq_normalClosure_inertia A K L Ω q,
     exists_absoluteGaloisToFundamentalGroup_eq_etaleFundamentalGroupMap A K L Ω, e,
     fun γ τ hγ => ?_⟩
-  · obtain ⟨_, h₀⟩ :=
+  · obtain ⟨hx₀, h₀⟩ :=
       galoisEquiv_preimage_range_etaleFundamentalGroupMap_decomposition A K L Ω q Ah Kh hcompat
+    -- `h₀` casts along another proof of `hx`'s equation: rewrite it rather than make the kernel
+    -- compare the two casts (see `injective_etaleFundamentalGroupMap_fractionField_tower`)
+    rw [show hx₀ = hx from rfl] at h₀
     exact h₀
   · exact injective_etaleFundamentalGroupMap_fractionField_tower K L Ω Kh hx
   · obtain ⟨σ, rfl⟩ := (galoisEquivEtaleFundamentalGroup Kh L Ω).surjective γ

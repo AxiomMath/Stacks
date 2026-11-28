@@ -268,7 +268,7 @@ def parameterPoint {K : Type u} [Field K] [Algebra D.k K]
 def ForGeneral
     (P : ∀ (K : Type u) [Field K] [Algebra D.k K], TensorProduct D.k D.V K → Prop) : Prop :=
   ∃ U : (𝔸(D.basisIndex; Spec (.of D.k))).Opens,
-    U.1.Nonempty ∧
+    U.carrier.Nonempty ∧
       ∀ (K : Type u) [Field K] [Algebra D.k K] (a : Fin (Module.finrank D.k D.V) → K),
         (∀ p : Spec (.of K), D.parameterPoint a p ∈ U) →
           P K (∑ i, TensorProduct.tmul D.k (D.basis i) (a i))

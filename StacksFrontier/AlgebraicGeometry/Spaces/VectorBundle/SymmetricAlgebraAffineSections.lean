@@ -81,7 +81,7 @@ universe u
 namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S) (W : AlgebraicSpaces B S hS)
-  (F : SheafOfModules.{u} (structureRingSheaf B S hS W)) (V : SmallEtale B S hS W.1)
+  (F : SheafOfModules.{u} (structureRingSheaf B S hS W)) (V : SmallEtale B S hS W.obj)
 
 /-- The sectionwise symmetric power of `ℰ`, restricted to the slice over a chart `V` on which
 `ℰ` is free on a finite type `ι`, is the free module on the degree-`n` multidegrees. -/
@@ -101,8 +101,8 @@ def symPowOverFreeIso {ι : Type u} [DecidableEq ι] [Finite ι] (n : ℕ)
         ((congrArg (PresheafOfModules.symPowMap n) (congrArg SheafOfModules.Hom.val
           e.inv_hom_id)).trans (PresheafOfModules.symPowMap_id n _)) } ≪≫
     Stacks.SheafOfModules.symPowFreeIso
-      (J := (SmallEtale.topology B S hS W.1).over V)
-      (O := (Over.forget V).op ⋙ (structureSheaf B S hS W.1 W.2).obj)
+      (J := (SmallEtale.topology B S hS W.obj).over V)
+      (O := (Over.forget V).op ⋙ (structureSheaf B S hS W.obj W.property).obj)
       ((structureRingSheaf B S hS W).over V).property n
 
 /-- The object of the slice over `V` given by `V` itself. -/
@@ -150,7 +150,7 @@ theorem bijective_sheafifyUnit_symPowInt_app {ι : Type u} [Finite ι] (n : ℕ)
 /-- The ring of sections of the structure sheaf over a chart, in the spelling the sectionwise
 symmetric powers are formed over. -/
 abbrev vectorBundleChartRing : RingCat.{u} :=
-  ((structureSheaf B S hS W.1 W.2).obj ⋙ forget₂ CommRingCat RingCat).obj (op V)
+  ((structureSheaf B S hS W.obj W.property).obj ⋙ forget₂ CommRingCat RingCat).obj (op V)
 
 /-- The sections of `ℰ` over a chart, as a module over
 `AlgebraicGeometry.Space.vectorBundleChartRing`. -/
@@ -255,7 +255,7 @@ def symSectionsRingHom :
     SymmetricAlgebra (vectorBundleChartRing B S hS W V) (F.val.obj (op V)) →+*
       ((symmetricAlgebraSheaf B S hS W F).right.obj.obj (op V)) :=
   ((symmetricAlgebra B S hS W F).toPresheafGradedAlgebra.totalUnit
-      (SmallEtale.topology B S hS W.1) (op V)).comp
+      (SmallEtale.topology B S hS W.obj) (op V)).comp
     ((ofSymPowers B S hS W F V).comp
       (DirectSum.decomposeRingEquiv
         (fun n : ℕ => SymPow.symmetricPower n (vectorBundleChartRing B S hS W V)
@@ -267,7 +267,7 @@ theorem symSectionsRingHom_apply
     (a : SymmetricAlgebra (vectorBundleChartRing B S hS W V) (F.val.obj (op V))) :
     symSectionsRingHom B S hS W F V a =
       (symmetricAlgebra B S hS W F).toPresheafGradedAlgebra.totalUnit
-        (SmallEtale.topology B S hS W.1) (op V)
+        (SmallEtale.topology B S hS W.obj) (op V)
         (ofSymPowers B S hS W F V (DirectSum.decompose
           (fun n : ℕ =>
             SymPow.symmetricPower n (vectorBundleChartRing B S hS W V) (F.val.obj (op V)))
@@ -283,7 +283,8 @@ private theorem decompose_coe (n : ℕ)
           (SymPow.symmetricPower m (vectorBundleChartRing B S hS W V) (F.val.obj (op V)) : Type u))
         n x :=
   DirectSum.decompose_of_mem
-    (fun n : ℕ => SymPow.symmetricPower n (vectorBundleChartRing B S hS W V) (F.val.obj (op V))) x.2
+    (fun n : ℕ => SymPow.symmetricPower n (vectorBundleChartRing B S hS W V) (F.val.obj (op V)))
+    x.property
 
 /-- The comparison is determined by the image of the decomposition under `ofSymPowers`. -/
 private theorem symSectionsRingHom_eq_of_ofSymPowers
@@ -294,7 +295,7 @@ private theorem symSectionsRingHom_eq_of_ofSymPowers
       a) = y) :
     symSectionsRingHom B S hS W F V a =
       (symmetricAlgebra B S hS W F).toPresheafGradedAlgebra.totalUnit
-        (SmallEtale.topology B S hS W.1) (op V) y :=
+        (SmallEtale.topology B S hS W.obj) (op V) y :=
   congrArg _ h
 
 /-- **The comparison on a homogeneous element** of degree `n` is the degree-`n` sheafification
@@ -424,7 +425,7 @@ def symPowersRingEquiv :
       (symPresheafAlgebra B S hS W F).Total (op V) :=
   RingEquiv.ofBijective (ofSymPowers B S hS W F V) (bijective_ofSymPowers B S hS W F V e)
 
-variable (hV : IsAffine ((SmallEtale.toOver B S hS W.1 ⋙ BigFppfOver.toScheme B S hS).obj V))
+variable (hV : IsAffine ((SmallEtale.toOver B S hS W.obj ⋙ BigFppfOver.toScheme B S hS).obj V))
 
 /-- **The sections of `Sym(ℰ)` over an affine chart on which `ℰ` is free of finite rank are the
 symmetric algebra of the sections of `ℰ`.** -/
@@ -437,7 +438,7 @@ def symSectionsRingEquiv :
     ((symPowersRingEquiv B S hS W F V e).trans
       (RingEquiv.ofBijective
         ((symmetricAlgebra B S hS W F).toPresheafGradedAlgebra.totalUnit
-          (SmallEtale.topology B S hS W.1) (op V))
+          (SmallEtale.topology B S hS W.obj) (op V))
         (bijective_totalUnit_of_isAffine B S hS W (symmetricAlgebra B S hS W F) V hV)))
 
 omit [Finite ι] in
@@ -519,8 +520,8 @@ def sectionsEquivFun :
   let φ := ((SheafOfModules.forget _ ⋙ PresheafOfModules.evaluation _
     (sliceTop B S hS W V)).mapIso e).toLinearEquiv
   let ψ := Stacks.SheafOfModules.freeCoordLinearEquiv
-    (J := (SmallEtale.topology B S hS W.1).over V)
-    (O := (Over.forget V).op ⋙ (structureSheaf B S hS W.1 W.2).obj)
+    (J := (SmallEtale.topology B S hS W.obj).over V)
+    (O := (Over.forget V).op ⋙ (structureSheaf B S hS W.obj W.property).obj)
     ((structureRingSheaf B S hS W).over V).property (ι := ι) (sliceTop B S hS W V)
   { toFun := fun x => ψ (φ x)
     invFun := fun y => φ.symm (ψ.symm y)

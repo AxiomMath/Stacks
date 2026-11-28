@@ -73,9 +73,6 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-! ### Effective descent along a represented morphism of schemes -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search through the descent-data pseudofunctors and chosen pullbacks over the big
--- fppf site is heavy
 /-- **Effective descent along the morphism of algebraic spaces represented by a morphism of
 schemes.** For a morphism `m : W ⟶ V` of the big fppf site of `S`, if small étale sheaves descend
 effectively along the underlying morphism of schemes, then spaces-étale sheaves descend
@@ -157,14 +154,14 @@ theorem spacesEtaleDescentOverRepresentable_of_smallEtale (Q : MorphismProperty 
     SpacesEtaleDescentOverRepresentable B S hS
       (MorphismProperty.inverseImage Q (BigFppfOver.toScheme B S hS)).presheaf := by
   intro X' Y' f' hY hQ
-  let a : yoneda.obj Y'.1.reprX ≅ Y'.1 := Y'.1.reprW
+  let a : yoneda.obj Y'.obj.reprX ≅ Y'.obj := Y'.obj.reprW
   have hrep := hQ.rep
-  let m : hrep.pullback a.hom ⟶ Y'.1.reprX := hrep.snd a.hom
+  let m : hrep.pullback a.hom ⟶ Y'.obj.reprX := hrep.snd a.hom
   have hm : Q ((BigFppfOver.toScheme B S hS).map m) := hQ.property_snd a.hom
   have hsq : IsPullback (hrep.fst a.hom) (yoneda.map m) f'.hom a.hom := hrep.isPullback a.hom
   let eX : (schemeSpaceFunctor B S hS).obj (hrep.pullback a.hom) ≅ X' :=
     ObjectProperty.isoMk _ (@asIso _ _ _ _ (hrep.fst a.hom) hsq.isIso_fst_of_isIso)
-  let eY : Y' ≅ (schemeSpaceFunctor B S hS).obj Y'.1.reprX := ObjectProperty.isoMk _ a.symm
+  let eY : Y' ≅ (schemeSpaceFunctor B S hS).obj Y'.obj.reprX := ObjectProperty.isoMk _ a.symm
   refine Pseudofunctor.isEquivalence_toDescentData_singleton_of_arrowIso _
     ((schemeSpaceFunctor B S hS).map m) f' eX eY ?_
     (isEquivalence_toDescentData_schemeSpaceFunctor_map B S hS m (hdesc _ hm))

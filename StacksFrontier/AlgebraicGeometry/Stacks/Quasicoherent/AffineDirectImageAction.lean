@@ -43,9 +43,6 @@ where `C` acts on `F(g_{QCoh,*}N)` through the action `g_*N ⊗ g_*𝒪_U ⟶ g_
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
@@ -103,8 +100,6 @@ theorem directImageAct_naturality {N N' : Stack.fppfModules B S hS 𝒰} (ψ : N
     (fppfStructurePresheaf_isSheaf B S hS 𝒳) ((affinePushforward.{u, w, u} g hg).map ψ)
     ((affinePushforward.{u, w, u} g hg).map ψ) _ _ (directImageActPresheaf_naturality ψ)
 
-set_option maxHeartbeats 1000000 in
--- unfolding the sheafified tensor-product isomorphisms against the localized monoidal structure
 attribute [local instance] AlgebraicStacks.modulesMonoidalCategory in
 /-- **On `g_*𝒪_𝒰` the action is the multiplication of the algebra `g_*𝒪_𝒰`** of Stacks 0GRK
 (`AlgebraicGeometry.Stack.monObjAffinePushforwardStructureSheaf`, for the localized monoidal

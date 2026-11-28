@@ -297,7 +297,7 @@ theorem imageSieve_rootsOfUnityConstantHom_mem (U : X.Etale)
   let : Algebra k Γ(U.left, ⊤) := (structMap f U).toAlgebra
   have hxn' : (x : Γ(U.left, ⊤)) ^ n = 1 := by rw [← Units.val_pow_eq_pow_val, hxn, Units.val_one]
   let S := Polynomial.nthRootsFinset n (1 : k)
-  let e : S → Γ(U.left, ⊤) := fun ρ => rootIdempotent (x : Γ(U.left, ⊤)) n ρ.1
+  let e : S → Γ(U.left, ⊤) := fun ρ => rootIdempotent (x : Γ(U.left, ⊤)) n ρ.val
   let Z : S → X.Etale := fun ρ => Scheme.Etale.mk ((U.left.basicOpen (e ρ)).ι ≫ U.hom)
   let g : (ρ : S) → Z ρ ⟶ U := fun ρ => MorphismProperty.Over.homMk (U.left.basicOpen (e ρ)).ι rfl
   have hcov : Sieve.ofArrows Z g ∈ X.smallEtaleTopology U := by
@@ -319,7 +319,7 @@ theorem imageSieve_rootsOfUnityConstantHom_mem (U : X.Etale)
   rw [Sieve.ofArrows, Sieve.generate_le_iff]
   rintro _ _ ⟨ρ⟩
   obtain ⟨i, -, hi⟩ := hζ.eq_pow_of_pow_eq_one
-    ((Polynomial.mem_nthRootsFinset (Nat.pos_of_ne_zero hn) (1 : k)).1 ρ.2)
+    ((Polynomial.mem_nthRootsFinset (Nat.pos_of_ne_zero hn) (1 : k)).1 ρ.property)
   refine ⟨ULift.up (i : ZMod n), rootsOfUnityι_app_op_injective (op (Z ρ)) ?_⟩
   change _ = (rootsOfUnityι.{u, 0} X n).hom.app (op (Z ρ))
     ((rootsOfUnitySheaf.{u, 0} X n).obj.map (g ρ).op s)
@@ -329,7 +329,7 @@ theorem imageSieve_rootsOfUnityConstantHom_mem (U : X.Etale)
   rw [← Int.cast_natCast, rootHom_intCast, zsmul_ofUnit]
   congr 1
   have hunit := isUnit_ι_appTop_basicOpen U.left (e ρ)
-  have hzero := sub_mul_rootIdempotent hζ hn (x : Γ(U.left, ⊤)) hxn' ρ.2
+  have hzero := sub_mul_rootIdempotent hζ hn (x : Γ(U.left, ⊤)) hxn' ρ.property
   have himg := congrArg (U.left.basicOpen (e ρ)).ι.appTop.hom hzero
   rw [map_mul, map_zero, map_sub] at himg
   have hxρ := sub_eq_zero.1 (hunit.mul_left_eq_zero.1 himg)

@@ -98,7 +98,6 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
   let R : ObjectProperty (EtaleModules.{u, r} Λ X.obj) := P₀.inverseImage ρ
   have : R.IsWeakSerreClass := inferInstance
   let G : EtaleModules.{u, r} Λ X.obj → Prop := IsConstructibleFlatEtaleModule B X Λ
-  have : ρ.Additive := Functor.additive_of_preserves_binary_products _
   have : PreservesBinaryBiproducts ρ := preservesBinaryBiproducts_of_preservesBinaryProducts ρ
   have hKle : K.IsLE b := by rw [DerivedCategory.isLE_iff]; exact hle
   obtain ⟨A, hA, ⟨eA⟩⟩ := K.exists_iso_Q_obj_of_isLE b
@@ -229,7 +228,7 @@ theorem isRepresentedByConstructibleFlatEtaleComplex_of_isPerfect
     by_contra hcon
     have hne : ∀ k : ℕ, (WithConstructibleTopology.ofConstructible ⁻¹' T (a - k)).Nonempty := by
       intro k
-      obtain ⟨y, hy⟩ := Set.nonempty_iff_ne_empty.2 fun h => hcon ⟨k, h⟩
+      obtain ⟨y, hy⟩ := Set.ne_empty_iff_nonempty.1 fun h => hcon ⟨k, h⟩
       exact ⟨WithConstructibleTopology.toConstructible y, by simpa using hy⟩
     have hcl : ∀ k : ℕ, IsClosed (WithConstructibleTopology.ofConstructible ⁻¹' T (a - k)) := by
       intro k

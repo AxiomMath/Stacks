@@ -226,7 +226,7 @@ theorem contractRight_productTrace_mul (z : 𝔇.H X ⊗[F] 𝔇.H X) (w : 𝔇.
   | add b' c' hb' hc' => simp only [TensorProduct.tmul_add, map_add, mul_add,
       TensorProduct.tmul_add, hb', hc']
   | @homogeneous j' b' =>
-  exact 𝔇.contractRight_productTrace_tmul hA5 X Y d e lamX lamY b.2 a'.2 b'.2
+  exact 𝔇.contractRight_productTrace_tmul hA5 X Y d e lamX lamY b.property a'.property b'.property
 
 /-- A trace map read on the coordinates of a class of degree `2d` is the trace map. -/
 theorem untwistTrace_coe_tateTwistCoordinates

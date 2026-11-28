@@ -161,7 +161,7 @@ theorem traceProj_of_mem_ne (X : (SmoothProjectiveScheme k).FullSubcategory) (d 
 theorem trace_eq_traceProj (X : (SmoothProjectiveScheme k).FullSubcategory) (d : ℕ)
     (hX : IsNonemptyEquidimensional X d) (z : W.Tw X (2 * (d : ℤ)) d) :
     W.trace X d hX z = W.traceProj X d hX (W.twCoord X _ _ z : W.H X) := by
-  rw [W.traceProj_of_mem X d hX (W.twCoord X _ _ z).2]
+  rw [W.traceProj_of_mem X d hX (W.twCoord X _ _ z).property]
   simp
 
 /-- The pairing `(a, b) ↦ ∫_X a ∪ b` of (A)(b) in coordinates. -/
@@ -356,14 +356,14 @@ theorem traceProj_mul_basis (hA : W.PerfectPairing) {X : (SmoothProjectiveScheme
     refine (LinearMap.IsPerfPair.bijective_left (W.pairing X d hX i (2 * d - i) _)).1 ?_
     rw [map_zero]
     refine LinearMap.ext fun a ↦ ?_
-    rw [pairing_eq_traceProj, W.traceProj_mul_comm X d hX b.2 (W.twCoord X _ _ a).2,
+    rw [pairing_eq_traceProj, W.traceProj_mul_comm X d hX b.property (W.twCoord X _ _ a).property,
       LinearMap.zero_apply]
     have := LinearMap.congr_fun hb (W.twCoord X _ _ a)
     simp only [LinearMap.flip_apply, LinearMap.zero_apply] at this
     rw [show W.traceProj X d hX ((W.twCoord X (2 * d - i) d a : W.H X) * b) = 0 from this,
       mul_zero]
   exact Stacks.WeilCohomology.dualBasis_of_pairing_decomposition pair hflip e
-    (fun j ↦ ⟨v j, hv j⟩) (fun a b ↦ hdecomp a a.2 b b.2) j j'
+    (fun j ↦ ⟨v j, hv j⟩) (fun a b ↦ hdecomp a a.property b b.property) j j'
 
 /-! ### Künneth coordinates -/
 
@@ -516,11 +516,12 @@ theorem traceProj_mul_kunnethMap (hK : W.KunnethTrace) {i : ℤ} {a b : W.H X}
         rw [kunnethMap_tmul]
         by_cases hpq : p = i ∧ q = 2 * d - i
         · obtain ⟨rfl, rfl⟩ := hpq
-          rw [traceProj_externalProduct_mul_externalProduct hK hX ha hb u.2 v.2,
-            bidegreeComponent_tmul_self X u.2 v.2, TensorProduct.lift.tmul,
+          rw [traceProj_externalProduct_mul_externalProduct hK hX ha hb u.property v.property,
+            bidegreeComponent_tmul_self X u.property v.property, TensorProduct.lift.tmul,
             tracePairingProduct_apply]
-        · rw [traceProj_externalProduct_mul_externalProduct_eq_zero hK hX ha hb u.2 v.2
-            (not_and_or.mp hpq), bidegreeComponent_tmul_of_ne X u.2 v.2
+        · rw [traceProj_externalProduct_mul_externalProduct_eq_zero hK hX ha hb u.property
+            v.property
+            (not_and_or.mp hpq), bidegreeComponent_tmul_of_ne X u.property v.property
             (fun h ↦ hpq ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩), map_zero]
 
 /-- `(-1)^{i(2d - i)} = (-1)^i`. -/
@@ -565,7 +566,7 @@ theorem pairing_kunnethComponentTw_diagonal (hA : W.PoincareDuality) (hB : W.Kun
     (closedSubschemeClass (SmoothProjectiveScheme.prod X X).obj.hom
       (SmoothProjectiveScheme.diag X).hom.left d)
   set G : W.H (SmoothProjectiveScheme.prod X X) :=
-    (W.twCoord (SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)) d γΔ).1
+    (W.twCoord (SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)) d γΔ).val
   -- `γ([Δ])` represents the trace pairing through the diagonal
   have hG : ∀ y ∈ W.grade (SmoothProjectiveScheme.prod X X) (2 * (d : ℤ)),
       W.traceProj X d hX (W.pull (SmoothProjectiveScheme.diag X) y) =
@@ -596,9 +597,10 @@ theorem pairing_kunnethComponentTw_diagonal (hA : W.PoincareDuality) (hB : W.Kun
       traceProj_mul_kunnethMap hX hB.kunnethTrace ha hb, hcomp, map_sum]
     rfl
   have hdual := traceProj_mul_basis hA.perfectPairing hX i e
-    (fun l ↦ (W.twCoord X (2 * d - i) d (e' l) : W.H X)) (fun l ↦ (W.twCoord X _ _ (e' l)).2)
+    (fun l ↦ (W.twCoord X (2 * d - i) d (e' l) : W.H X)) (fun l ↦ (W.twCoord X _ _ (e' l)).property)
     hdecomp j' j
-  rw [pairing_eq_traceProj, W.traceProj_mul_comm X d hX (e j).2 (W.twCoord X _ _ (e' j')).2,
+  rw [pairing_eq_traceProj,
+      W.traceProj_mul_comm X d hX (e j).property (W.twCoord X _ _ (e' j')).property,
     hdual, negOnePow_mul_two_mul_sub]
   by_cases h : j = j'
   · simp [h]

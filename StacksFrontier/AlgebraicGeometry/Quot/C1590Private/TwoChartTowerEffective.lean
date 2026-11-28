@@ -412,14 +412,15 @@ theorem exists_isGoodTower (hf : ∀ n, Function.Surjective (f n))
   have hstep : ∀ n (Dn : {D' : TwoChartDatum (X n) // D'.IsGood (TwoChartDatum.baseOfSpec (π n))}),
       ∃ D' : {D' : TwoChartDatum (X (n + 1)) //
           D'.IsGood (TwoChartDatum.baseOfSpec (π (n + 1)))},
-        ∃ (hU : ι n ⁻¹ᵁ D'.1.U = Dn.1.U) (hV : ι n ⁻¹ᵁ D'.1.V = Dn.1.V),
-          (ι n).appLE _ _ hU.ge D'.1.b = Dn.1.b ∧ (ι n).appLE _ _ hV.ge D'.1.a = Dn.1.a := by
+        ∃ (hU : ι n ⁻¹ᵁ D'.val.U = Dn.val.U) (hV : ι n ⁻¹ᵁ D'.val.V = Dn.val.V),
+          (ι n).appLE _ _ hU.ge D'.val.b = Dn.val.b ∧ (ι
+              n).appLE _ _ hV.ge D'.val.a = Dn.val.a := by
     intro n Dn
     obtain ⟨D', hU, hV, hU', hV', hb, ha⟩ := twoChartDatumLifts (R n) (R (n + 1)) (f n) (hf n)
-      (hsq' n) (X n) (X (n + 1)) (π n) (π (n + 1)) (ι n) (hpb n) (hflat (n + 1)) Dn.1 Dn.2
+      (hsq' n) (X n) (X (n + 1)) (π n) (π (n + 1)) (ι n) (hpb n) (hflat (n + 1)) Dn.val Dn.property
     have hgood := (twoChartGoodOfThickening (R n) (R (n + 1)) (f n) (hf n) (hsq' n) (X n)
-      (X (n + 1)) (π n) (π (n + 1)) (ι n) (hpb n) (hflat (n + 1)) Dn.1 D' hU hV hU' hV' hb ha
-      Dn.2).1
+      (X (n + 1)) (π n) (π (n + 1)) (ι n) (hpb n) (hflat (n + 1)) Dn.val D' hU hV hU' hV' hb ha
+      Dn.property).1
     exact ⟨⟨D', hgood⟩, hU', hV', hb, ha⟩
   choose step hstep using hstep
   let seq : ∀ n, {D' : TwoChartDatum (X n) // D'.IsGood (TwoChartDatum.baseOfSpec (π n))} :=
@@ -427,7 +428,7 @@ theorem exists_isGoodTower (hf : ∀ n, Function.Surjective (f n))
       {D' : TwoChartDatum (X n) // D'.IsGood (TwoChartDatum.baseOfSpec (π n))}) ⟨D, hD⟩
       (fun n Dn => step n Dn) n
   let C : CompatibleCharts ι :=
-    { D := fun n => (seq n).1
+    { D := fun n => (seq n).val
       preimage_U := fun n => (hstep n (seq n)).choose
       preimage_V := fun n => (hstep n (seq n)).choose_spec.choose
       b_eq := fun n => (hstep n (seq n)).choose_spec.choose_spec.1
@@ -435,8 +436,8 @@ theorem exists_isGoodTower (hf : ∀ n, Function.Surjective (f n))
   have hG : ∀ n, _ := fun n => twoChartGoodOfThickening (R n) (R (n + 1)) (f n) (hf n) (hsq' n)
     (X n) (X (n + 1)) (π n) (π (n + 1)) (ι n) (hpb n) (hflat (n + 1)) (C.D n) (C.D (n + 1))
     (C.preimage_U n).ge (C.preimage_V n).ge (C.preimage_U n) (C.preimage_V n) (C.b_eq n)
-    (C.a_eq n) (seq n).2
-  exact ⟨C, fun n => (seq n).2, fun n k hk q hq => ((hG n).2 k hk).2.1 q hq,
+    (C.a_eq n) (seq n).property
+  exact ⟨C, fun n => (seq n).property, fun n k hk q hq => ((hG n).2 k hk).2.1 q hq,
     fun n k hk => ((hG n).2 k hk).2.2⟩
 
 end Build

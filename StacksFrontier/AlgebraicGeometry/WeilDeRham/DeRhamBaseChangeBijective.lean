@@ -355,7 +355,7 @@ theorem bijective_deRhamBaseChangeLinear (n : ℤ) :
       bK.map (pieceLerayEquiv ((fieldBaseChange k K).obj X) n) t := by
     intro t
     rw [Module.Basis.map_apply, Module.Basis.map_apply, hbk, hbK]
-    exact baseChangePiece_component_lof K X n (nd t) t.2 (y t)
+    exact baseChangePiece_component_lof K X n (nd t) t.property (y t)
   -- the comparison map carries a basis to a basis
   exact bijective_deRhamBaseChangeLinear_of_basis K X n _ _ hbase
 

@@ -387,7 +387,6 @@ private theorem exists_shortExact_limOne_cohomology_rightDerived
 
 end Auxiliary
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian in
 /-- Derived sections over an object preserve a derived inverse limit. -/
 public theorem isDerivedLimit_map_derivedSections
     (U : X.Cᵒᵖ)
@@ -425,8 +424,10 @@ public theorem isDerivedLimit_map_derivedSections
         comparison K L hL
 
 /-- Global derived sections preserve a derived inverse limit. -/
-public theorem isDerivedLimit_map_derivedGlobalSections
-    (RGamma : DerivedCategory
+public theorem isDerivedLimit_map_derivedGlobalSections :
+    haveI := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v w z} X.J
+    haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v w z} X.J
+    ∀ (RGamma : DerivedCategory
         (SheafOfModules.{max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (ModuleCat.{max u v w z}
         (RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)))
@@ -437,7 +438,7 @@ public theorem isDerivedLimit_map_derivedGlobalSections
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
         DerivedCategory.Qh ⋙ RGamma)
-    (hRGamma : RGamma.IsRightDerivedFunctor comparison
+    (_ : RGamma.IsRightDerivedFunctor comparison
       (HomotopyCategory.quasiIso
         (SheafOfModules.{max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ)))
@@ -446,13 +447,16 @@ public theorem isDerivedLimit_map_derivedGlobalSections
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (L : DerivedCategory
       (SheafOfModules.{max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
-    (hL : IsDerivedLimit K L) :
+    (_ : IsDerivedLimit K L),
     ∃ h : HasProduct (fun n : ℕ ↦ RGamma.obj (K.obj ⟨n⟩)),
       @IsDerivedLimit
         (DerivedCategory (ModuleCat.{max u v w z}
           (RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)))
         _ _ _ _ _ _ (K ⋙ RGamma) h (RGamma.obj L) :=
   by
+    have := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v w z} X.J
+    have := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v w z} X.J
+    intro RGamma comparison hRGamma K _ L hL
     let := hRGamma
     let := globalSectionsFunctor_additive.{u, v, w, max u v w z}
       (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
@@ -467,7 +471,6 @@ public theorem isDerivedLimit_map_derivedGlobalSections
       (globalSectionsFunctor.{u, v, w, max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         RGamma comparison K L hL
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian in
 /-- The canonical Milnor sequence for cohomology over an object of a ringed site. -/
 public theorem exists_shortExact_limOne_cohomology_derivedSections
     (U : X.Cᵒᵖ)
@@ -541,8 +544,10 @@ public theorem exists_shortExact_limOne_cohomology_derivedSections
       K L p hL m
 
 /-- The canonical Milnor sequence for cohomology of the whole ringed site. -/
-public theorem exists_shortExact_limOne_cohomology_derivedGlobalSections
-    (RGamma : DerivedCategory
+public theorem exists_shortExact_limOne_cohomology_derivedGlobalSections :
+    haveI := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v w z} X.J
+    haveI := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v w z} X.J
+    ∀ (RGamma : DerivedCategory
         (SheafOfModules.{max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ⥤
       DerivedCategory (ModuleCat.{max u v w z}
         (RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)))
@@ -553,7 +558,7 @@ public theorem exists_shortExact_limOne_cohomology_derivedGlobalSections
         (Stacks.SheafOfModules.Tensor.ringSheaf X.O)).mapHomotopyCategory
           (ComplexShape.up ℤ) ⋙ DerivedCategory.Qh ⟶
         DerivedCategory.Qh ⋙ RGamma)
-    (hRGamma : RGamma.IsRightDerivedFunctor comparison
+    (_ : RGamma.IsRightDerivedFunctor comparison
       (HomotopyCategory.quasiIso
         (SheafOfModules.{max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
         (ComplexShape.up ℤ)))
@@ -563,14 +568,14 @@ public theorem exists_shortExact_limOne_cohomology_derivedGlobalSections
       (SheafOfModules.{max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O)))
     [HasProduct fun n : ℕ ↦ K.obj ⟨n⟩]
     (p : L ⟶ ∏ᶜ fun n : ℕ ↦ K.obj ⟨n⟩)
-    (hL : ∃ δ : (∏ᶜ fun n : ℕ ↦ K.obj ⟨n⟩) ⟶ L⟦(1 : ℤ)⟧,
+    (_ : ∃ δ : (∏ᶜ fun n : ℕ ↦ K.obj ⟨n⟩) ⟶ L⟦(1 : ℤ)⟧,
       Triangle.mk p (Pi.lift fun n : ℕ ↦
         Pi.π (fun n : ℕ ↦ K.obj ⟨n⟩) n -
           Pi.π (fun n : ℕ ↦ K.obj ⟨n⟩) (n + 1) ≫
             K.map (homOfLE (Nat.le_succ n)).op) δ ∈
         distTriang (DerivedCategory
           (SheafOfModules.{max u v w z} (Stacks.SheafOfModules.Tensor.ringSheaf X.O))))
-    (m : ℤ) :
+    (m : ℤ),
     let A := ModuleCat.{max u v w z}
       (RingCat.sectionsSubring (Stacks.SheafOfModules.Tensor.ringSheaf X.O).obj)
     let Hprev := DerivedCategory.homologyFunctor A (m - 1)
@@ -606,6 +611,9 @@ public theorem exists_shortExact_limOne_cohomology_derivedGlobalSections
         (ShortComplex.mk i q zero).ShortExact ∧
         ∀ n : ℕ, q ≫ limit.π Fcur ⟨n⟩ =
           Hcur.map (RGamma.map (p ≫ Pi.π (fun n : ℕ ↦ K.obj ⟨n⟩) n))) := by
+  have := Stacks.SheafOfModules.coefficientSheafification.{u, v, max u v w z} X.J
+  have := Stacks.SheafOfModules.coefficientLocallyBijective.{u, v, max u v w z} X.J
+  intro RGamma comparison hRGamma K L _ p hL m
   let := globalSectionsFunctor_additive.{u, v, w, max u v w z}
     (Stacks.SheafOfModules.Tensor.ringSheaf X.O)
   let : PreservesLimitsOfShape (Discrete ℕ) (globalSectionsFunctor.{u, v, w, max u v w z}

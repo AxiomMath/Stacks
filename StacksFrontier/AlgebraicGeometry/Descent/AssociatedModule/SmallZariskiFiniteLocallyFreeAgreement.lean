@@ -319,7 +319,7 @@ public theorem isFiniteLocallyFreeOnSite_of_associatedModule (𝓕 : S.Modules)
       (fun i : I => (smallZariskiToOpens B S hS).obj (Z i)) :=
     GrothendieckTopology.coversTop_inverse_obj (opensSiteEquiv B S hS) hZ
   refine (Stacks.SheafOfModules.isFiniteLocallyFreeOnSite_iff_exists_cover_isFiniteFree
-    S.zariskiRingedSite 𝓕).2 ⟨{W : S.Opens // P W}, Subtype.val, ?_, fun W => W.2⟩
+    S.zariskiRingedSite 𝓕).2 ⟨{W : S.Opens // P W}, Subtype.val, ?_, fun W => W.property⟩
   exact hcov.of_exists_hom fun i => ⟨⟨_, hP i⟩, ⟨𝟙 _⟩⟩
 
 /-- **Descent, Lemma 05VG for Modules on Sites, Definition 03DL (2), at the small Zariski site,

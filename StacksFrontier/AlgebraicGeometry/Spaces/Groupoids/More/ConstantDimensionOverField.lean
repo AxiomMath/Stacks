@@ -157,21 +157,21 @@ private theorem leftTranslate_isPullback :
           G.source.app T z.1 = G.target.app T z.2 }) =
         ⟨(a.app T (q y), p y), hmem y⟩ :=
       Types.ext_of_isPullback hcf (congrArg (a.app T) hxy.2) hxy.1
-    exact congrArg (fun z => z.1.2) hcp
+    exact congrArg (fun z => z.val.2) hcp
   · intro b l hbl
     obtain ⟨c, hc₁, hc₂⟩ := Types.exists_of_isPullback hcf (a.app T l) b hbl.symm
-    have hc₁' : c.1.1 = a.app T l := hc₁
-    have hsrc : G.target.app T c.1.2 = (a ≫ G.source).app T l := by
+    have hc₁' : c.val.1 = a.app T l := hc₁
+    have hsrc : G.target.app T c.val.2 = (a ≫ G.source).app T l := by
       change _ = G.source.app T (a.app T l)
       rw [← hc₁']
-      exact c.2.symm
-    obtain ⟨z, hz, hl⟩ := Types.exists_of_isPullback hpq c.1.2 l hsrc
+      exact c.property.symm
+    obtain ⟨z, hz, hl⟩ := Types.exists_of_isPullback hpq c.val.2 l hsrc
     refine ⟨z, ?_, hl⟩
     have hcp : (⟨(a.app T (q z), p z), hmem z⟩ :
         { y : G.arrows.obj T × G.arrows.obj T //
           G.source.app T y.1 = G.target.app T y.2 }) = c := by
       refine Subtype.ext (Prod.ext ?_ ?_)
-      · change a.app T (q z) = c.1.1
+      · change a.app T (q z) = c.val.1
         rw [show q z = l from hl, hc₁']
       · exact hz
     exact (congrArg (G.comp.app T) hcp).trans hc₂

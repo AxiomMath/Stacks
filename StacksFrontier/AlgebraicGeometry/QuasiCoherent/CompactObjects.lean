@@ -109,10 +109,10 @@ private lemma isFinitePresentation_of_retract {M N : X.Modules} (h : Retract M N
     M.IsFinitePresentation := by
   refine Stacks.AlgebraicGeometry.FinitePresentationLocal.isFinitePresentation_of_affineCover
     M (fun V : X.affineOpens => (V : X.Opens)) (IsOpenCover.mk (iSup_affineOpens_eq_top X))
-    (fun V => V.2) fun V => ?_
+    (fun V => V.property) fun V => ?_
   have hN : Module.FinitePresentation Γ(X, (V : X.Opens)) Γ(N, (V : X.Opens)) :=
     Stacks.AlgebraicGeometry.FinitePresentationLocal.finitePresentation_sections_of_restrict
-      N V.2 (Stacks.AlgebraicGeometry.FinitePresentationLocal.isFinitePresentation_restrict
+      N V.property (Stacks.AlgebraicGeometry.FinitePresentationLocal.isFinitePresentation_restrict
         (V : X.Opens).ι N inferInstance)
   exact finitePresentation_sections_of_retract h (V : X.Opens)
 

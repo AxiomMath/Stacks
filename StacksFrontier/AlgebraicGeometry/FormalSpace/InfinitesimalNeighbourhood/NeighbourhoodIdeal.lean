@@ -131,7 +131,7 @@ theorem mem_range_stageIncl_iff (hA : IsWeaklyAdmissible A) (D : QuotientSystem 
       (Sheaf.sheafifiedYoneda (BigFppfOver.topology B S hS)).map g ≫ stageIncl D J) :
     y ∈ (Subfunctor.range (stageIncl D L).hom).obj (op T) ↔
       Ideal.map ((BigFppfOver.toScheme B S hS).map g ≫ stageQuotientSpecMap D J).appTop.hom
-        (Ideal.comap (Scheme.ΓSpecIso (.of A)).hom.hom L.1) = ⊥ := by
+        (Ideal.comap (Scheme.ΓSpecIso (.of A)).hom.hom L.val) = ⊥ := by
   rw [eq_bot_iff, Ideal.map_le_iff_le_comap]
   constructor
   · intro hy

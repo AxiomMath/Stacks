@@ -305,7 +305,7 @@ theorem isIso_directImageAlgebraPullbackAdjunction_counit_app_unit (f : Y ⟶ X)
     (@IsIso.comp_isIso _ _ _ _ _ _ _
       (isIso_directImageAlgebraPullbackAdjunction_counit_app_pullback B S hS f _
         (isIso_directImageAlgebraPullbackAdjunction_unit_app_unit B S hS f))
-      (Functor.map_isIso (𝟭 (Modules.{u, u} B S hS Y.1 Y.2))
+      (Functor.map_isIso (𝟭 (Modules.{u, u} B S hS Y.obj Y.property))
         (directImageAlgebraPullbackObjUnitIso B S hS f).hom))
     ((directImageAlgebraPullbackAdjunction B S hS f).counit.naturality
       (directImageAlgebraPullbackObjUnitIso B S hS f).hom)

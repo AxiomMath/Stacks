@@ -337,22 +337,22 @@ theorem isIso_symm_dual_baseChangeTraceForm {ω' : (S.baseChange K).X.Modules}
     let adj := Scheme.Modules.pullbackPushforwardAdjunction (S.baseChangeProj K)
     have hG : ∀ G : FiniteTypeQuasicoherentSubobject
         ((Scheme.Modules.pushforward (S.baseChangeProj K)).obj ω'),
-        G.1.arrow ≫ (Scheme.Modules.pushforward (S.baseChangeProj K)).map (cokernel.π φ) = 0 := by
+        G.obj.arrow ≫ (Scheme.Modules.pushforward (S.baseChangeProj K)).map (cokernel.π φ) = 0 := by
       intro G
-      have hGq : (G.1 : S.X.Modules).IsQuasicoherent := G.2.1
-      have hGft : (G.1 : S.X.Modules).IsFiniteType := G.2.2
-      have hGc : (G.1 : S.X.Modules).IsCoherent :=
+      have hGq : (G.obj : S.X.Modules).IsQuasicoherent := G.property.1
+      have hGft : (G.obj : S.X.Modules).IsFiniteType := G.property.2
+      have hGc : (G.obj : S.X.Modules).IsCoherent :=
         Stacks.AlgebraicGeometry.CoherentOfFiniteType.isCoherent_of_isQuasicoherent_of_isFiniteType
           _
-      let u := (Scheme.Modules.pullback (S.baseChangeProj K)).map G.1.arrow ≫ adj.counit.app ω'
-      have hpG := S.isQuasicoherent_pullback_baseChangeProj K (G.1 : S.X.Modules)
-      obtain ⟨v, hv⟩ := exists_basePairing_eq_of_isCoherent K hone h (G.1 : S.X.Modules) hGc
+      let u := (Scheme.Modules.pullback (S.baseChangeProj K)).map G.obj.arrow ≫ adj.counit.app ω'
+      have hpG := S.isQuasicoherent_pullback_baseChangeProj K (G.obj : S.X.Modules)
+      obtain ⟨v, hv⟩ := exists_basePairing_eq_of_isCoherent K hone h (G.obj : S.X.Modules) hGc
         (h'.dual _ hpG u)
       have hvu : v ≫ φ = u := by
         apply (h'.dual _ hpG).injective
         rw [dual_comp_symm_dual hone h h' hpG, hv]
       have hu : u ≫ cokernel.π φ = 0 := by rw [← hvu, Category.assoc, cokernel.condition, comp_zero]
-      have key : ∀ (a : (G.1 : S.X.Modules) ⟶
+      have key : ∀ (a : (G.obj : S.X.Modules) ⟶
             (Scheme.Modules.pushforward (S.baseChangeProj K)).obj ω')
           (Y : (S.baseChange K).X.Modules) (c : ω' ⟶ Y),
           adj.homEquiv _ Y ((Scheme.Modules.pullback (S.baseChangeProj K)).map a ≫
@@ -362,14 +362,14 @@ theorem isIso_symm_dual_baseChangeTraceForm {ω' : (S.baseChange K).X.Modules}
         rw [adj.homEquiv_naturality_left, adj.homEquiv_naturality_right, adj.homEquiv_unit,
           adj.right_triangle_components, Category.id_comp]
       have hz : ∀ (Y : (S.baseChange K).X.Modules),
-          adj.homEquiv (G.1 : S.X.Modules) Y 0 = 0 := by
+          adj.homEquiv (G.obj : S.X.Modules) Y 0 = 0 := by
         intro Y
         rw [adj.homEquiv_unit, Functor.map_zero, comp_zero]
-      have hu' : (Scheme.Modules.pullback (S.baseChangeProj K)).map G.1.arrow ≫
+      have hu' : (Scheme.Modules.pullback (S.baseChangeProj K)).map G.obj.arrow ≫
           adj.counit.app ω' ≫ cokernel.π φ = 0 := by
         rw [← Category.assoc]
         exact hu
-      exact (key G.1.arrow _ (cokernel.π φ)).symm.trans
+      exact (key G.obj.arrow _ (cokernel.π φ)).symm.trans
         ((congrArg (adj.homEquiv _ _) hu').trans (hz _))
     have hpush : (Scheme.Modules.pushforward (S.baseChangeProj K)).map (cokernel.π φ) = 0 := by
       have htop : (⊤ : Subobject ((Scheme.Modules.pushforward (S.baseChangeProj K)).obj ω')) ≤

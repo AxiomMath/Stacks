@@ -71,7 +71,7 @@ theorem eq_of_pointPicardClass_eq (k : Type u) [Field k] [IsAlgClosed k] {X : Sc
   obtain ⟨e⟩ : Nonempty (divisorSheaf Dx ≅ divisorSheaf Dy) :=
     (Stacks.SheafOfModules.picardClass_eq_iff _ _ _ _ _ _).1 hpic
   -- `dim_k H⁰(X, 𝒪_X(y)) = 1`
-  have hinv : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 (divisorSheaf Dy) :=
+  have hinv : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property (divisorSheaf Dy) :=
     Stacks.Divisors.isInvertible_divisorSheaf Dy
   have hdeg : invertibleCurveDegree k f hdim (divisorSheaf Dy) = 1 := by
     have h1 := invertibleCurveDegree_modulesInvertibleSheaf_vanishingIdeal_singleton f hdim hy
@@ -103,7 +103,7 @@ theorem eq_of_pointPicardClass_eq (k : Type u) [Field k] [IsAlgClosed k] {X : Sc
   have hs0 : (show (restrictScalarsOverBase k f).obj
       ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj (divisorSheaf Dy))
       from s) ≠ 0 := hne Dy hEy s hzs
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ hs0).1 hfin
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ hs0).1 hfin
     (show (restrictScalarsOverBase k f).obj
       ((SheafOfModules.evaluation X.ringCatSheaf (op (⊤ : X.Opens))).obj (divisorSheaf Dy))
       from t)

@@ -196,7 +196,7 @@ theorem pushforwardAlgebraMap_relativeSpecBaseChangeIso_inv :
     isAffineHom_overPullback_hom g (Over.mk (relativeSpecToBase A))
   have := isQuasicoherent_pushforwardAlgebra
     ((Over.pullback g).obj (Over.mk (relativeSpecToBase A))).hom
-  rw [relativeSpecBaseChangeIso, Iso.trans_inv, pushforwardAlgebraMap_comp,
+  simp only [relativeSpecBaseChangeIso, Iso.trans_inv, pushforwardAlgebraMap_comp,
     pushforwardAlgebraMap_overRelativeSpecIso_inv,
     pushforwardAlgebraMap_relativeSpecOverIso_inv, ← Category.assoc, Iso.inv_hom_id,
     Category.id_comp]

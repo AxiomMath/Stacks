@@ -298,7 +298,7 @@ theorem connectedSpace_affineSpaceWithDoubledZero (k : Type u) [Field k] (n : �
   have hpunct : Set.range ((puncturedAffineSpace k n).ι).base ⊆
       (puncturedAffineSpace k n : Set _) := by
     rintro _ ⟨w, rfl⟩
-    exact w.2
+    exact w.property
   have hcomm : (puncturedAffineSpace k n).ι ≫ chartInclusion k n 0 =
       (puncturedAffineSpace k n).ι ≫ chartInclusion k n 1 :=
     comp_chartInclusion_eq k n _ hpunct

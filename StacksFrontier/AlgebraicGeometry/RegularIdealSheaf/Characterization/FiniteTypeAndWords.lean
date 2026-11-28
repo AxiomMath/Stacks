@@ -36,7 +36,6 @@ open Stacks.RingTheory.QuasiRegular
 open scoped BigOperators
 universe u v
 
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 attribute [local implicit_reducible] SheafOfModules.toSheaf PresheafOfModules.presheaf
 open Stacks.AlgebraicGeometry.RegularIdealSheaf.Conormal in
 attribute [local implicit_reducible] quotientPresheaf quotientSheaf gradedPresheaf
@@ -491,7 +490,7 @@ namespace Construction
 variable {R : Type u} [CommRing R] (I : Ideal R)
 
 noncomputable def wordClass (n : ℕ) :
-    MultilinearMap R (fun _ : Fin n => I) (SymmetricPower I n) where
+    (Fin n → I) →ₘₗ[R] SymmetricPower I n where
   toFun a := Submodule.Quotient.mk (word I a)
   map_update_add' := by
     intro d a i x y
@@ -507,7 +506,8 @@ noncomputable def wordClass (n : ℕ) :
     subst d
     have h := (Submodule.Quotient.mk_eq_zero (relations I n)).2
       (Submodule.subset_span (SymmetricRelation.smul (I := I) a i r x))
-    simpa only [Submodule.Quotient.mk_sub, Submodule.Quotient.mk_smul, sub_eq_zero] using h
+    simpa only [Submodule.Quotient.mk_sub, Submodule.Quotient.mk_smul, sub_eq_zero,
+      RingHom.id_apply] using h
 
 lemma wordClass_perm {n : ℕ} (a : Fin n → I) (σ : Equiv.Perm (Fin n)) :
     wordClass I n (a ∘ σ) = wordClass I n a := by

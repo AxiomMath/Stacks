@@ -250,7 +250,7 @@ theorem ideal_eq_top_of_disjoint_supportSet {X : Scheme.{u}} (I : X.IdealSheafDa
   have hsupp : (I.comap U.ι).support = ⊥ := by
     refine le_antisymm (fun z hz => ?_) bot_le
     rw [Scheme.IdealSheafData.support_comap] at hz
-    exact absurd hz (h z.2)
+    exact absurd hz (h z.property)
   have htop : I.comap U.ι = ⊤ := (Scheme.IdealSheafData.support_eq_bot_iff _).mp hsupp
   have h2 : (I.ideal ⟨U, hU⟩).map U.topIso.inv.hom = ⊤ := by
     rw [← Stacks.IdealSheaf.ideal_comap_ι_top I hU (isAffineOpen_top U.toScheme), htop]
@@ -288,10 +288,10 @@ theorem exists_basicOpen_isRegular_span_of_isEffectiveCartierDivisor {W : Scheme
     ∃ (A : W.Opens) (hA : IsAffineOpen A), w ∈ A ∧ A ≤ O ∧
       ∃ f : Γ(W, A), IsRegular f ∧ K.ideal ⟨A, hA⟩ = Ideal.span {f} := by
   obtain ⟨A₁, hwA₁, f₁, hf₁, hgen₁⟩ := Stacks.CartierAffineLocal.exists_affineOpen_isRegular K h w
-  obtain ⟨s, hsle, hsmem⟩ := A₁.2.exists_basicOpen_le
-    (V := A₁.1 ⊓ O) ⟨w, ⟨hwA₁, hwO⟩⟩ hwA₁
-  have hAff : IsAffineOpen (W.basicOpen s) := A₁.2.basicOpen s
-  obtain ⟨hreg, hgen⟩ := isRegular_and_ideal_basicOpen_eq_span K A₁.2 hf₁ hgen₁ s
+  obtain ⟨s, hsle, hsmem⟩ := A₁.property.exists_basicOpen_le
+    (V := A₁.val ⊓ O) ⟨w, ⟨hwA₁, hwO⟩⟩ hwA₁
+  have hAff : IsAffineOpen (W.basicOpen s) := A₁.property.basicOpen s
+  obtain ⟨hreg, hgen⟩ := isRegular_and_ideal_basicOpen_eq_span K A₁.property hf₁ hgen₁ s
   exact ⟨W.basicOpen s, hAff, hsmem, hsle.trans inf_le_right, _, hreg, hgen⟩
 
 /-- **Effective Cartier-ness descends along flat universally open morphisms, pointwise on the
@@ -359,13 +359,13 @@ theorem isEffectiveCartierDivisor_of_flat_universallyOpen_pointwise {Y : Scheme.
       change hV₀.isoSpec.hom (hV₀.isoSpec.inv P) = P
       exact congrArg (fun k : Spec Γ(Y, Y.basicOpen g) ⟶ Spec Γ(Y, Y.basicOpen g) => k P)
         hV₀.isoSpec.inv_hom_id
-    obtain ⟨x, hxA', hqx⟩ := (hgle (hV₀.isoSpec.inv P).2).2
+    obtain ⟨x, hxA', hqx⟩ := (hgle (hV₀.isoSpec.inv P).property).2
     have hxA'' : x ∈ W.basicOpen (q.appLE A₀ A' hA'le g) := by
       rw [hA''eq]
       exact ⟨hxA', by
         change q.base x ∈ Y.basicOpen g
         rw [hqx]
-        exact (hV₀.isoSpec.inv P).2⟩
+        exact (hV₀.isoSpec.inv P).property⟩
     refine ⟨hA''.primeIdealOf ⟨x, hxA''⟩, ?_⟩
     rw [IsAffineOpen.comap_primeIdealOf_appLE (Y.basicOpen g) hV₀ _ hA'' hle'' hxA'', ← hPz]
     congr 1

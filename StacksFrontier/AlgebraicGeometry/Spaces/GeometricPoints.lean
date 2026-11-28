@@ -272,18 +272,18 @@ noncomputable def geometricFiber (x : GeometricPoint B S hS F) :
     SmallEtale B S hS F ⥤ Type u where
   obj U := GeometricFiber.{u} B S hS F x U
   map {U V} f := TypeCat.ofHom (fun p =>
-    ⟨p.1 ≫ (SmallEtale.toOver B S hS F).map f,
+    ⟨p.val ≫ (SmallEtale.toOver B S hS F).map f,
     by
       calc
         V.obj.hom.app (Opposite.op x.val.siteObject)
-            (p.1 ≫ (SmallEtale.toOver B S hS F).map f) =
-            U.obj.hom.app (Opposite.op x.val.siteObject) p.1 := by
-              change ((yoneda.map f.1.left ≫ V.obj.hom).app
-                (Opposite.op x.val.siteObject)) p.1 =
-                U.obj.hom.app (Opposite.op x.val.siteObject) p.1
-              exact congrArg (fun α => α.app (Opposite.op x.val.siteObject) p.1)
-                (CostructuredArrow.w f.1)
-        _ = x.val.value := p.2⟩)
+            (p.val ≫ (SmallEtale.toOver B S hS F).map f) =
+            U.obj.hom.app (Opposite.op x.val.siteObject) p.val := by
+              change ((yoneda.map f.hom.left ≫ V.obj.hom).app
+                (Opposite.op x.val.siteObject)) p.val =
+                U.obj.hom.app (Opposite.op x.val.siteObject) p.val
+              exact congrArg (fun α => α.app (Opposite.op x.val.siteObject) p.val)
+                (CostructuredArrow.w f.hom)
+        _ = x.val.value := p.property⟩)
   map_id U := by
     ext p
     simp
@@ -308,7 +308,7 @@ noncomputable def neighborhoodToFiberElements (x : GeometricPoint B S hS F) :
 neighbourhoods. -/
 noncomputable def fiberElementsToNeighborhood (x : GeometricPoint B S hS F) :
     (geometricFiber B S hS F x).Elements ⥤ SmallEtaleNeighborhood x where
-  obj U := ⟨U.obj, U.val.1, U.val.2⟩
+  obj U := ⟨U.obj, U.val.val, U.val.property⟩
   map {U V} f := ⟨f.hom, congrArg Subtype.val f.map_val⟩
   map_id U := by
     apply SmallEtaleNeighborhood.Hom.ext

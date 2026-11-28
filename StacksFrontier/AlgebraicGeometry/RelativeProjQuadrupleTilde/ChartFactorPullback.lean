@@ -67,7 +67,7 @@ variable {s : Situation.{u}} {T T' : Scheme.{u}}
 
 /-- **`h^*ℳ̃ ≅ g^*ℳ̃(W)` along a further pullback.** -/
 theorem moduleSheafPullbackChartIso_comp (W : s.base.affineOpens)
-    (g : T ⟶ AlgebraicGeometry.Proj (s.sectionRingGrading W.1)) {h : T ⟶ relativeProj s}
+    (g : T ⟶ AlgebraicGeometry.Proj (s.sectionRingGrading W.val)) {h : T ⟶ relativeProj s}
     (hfac : h = g ≫ relativeProjChart s W) (k : T' ⟶ T) {h' : T' ⟶ relativeProj s}
     (hk : k ≫ h = h') (hfac' : h' = (k ≫ g) ≫ relativeProjChart s W) :
     moduleSheafPullbackChartIso ℳ W (k ≫ g) hfac' =

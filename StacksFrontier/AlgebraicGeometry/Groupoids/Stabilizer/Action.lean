@@ -400,7 +400,7 @@ noncomputable def stabilizerAction {S : Scheme.{u}} (G : GroupoidScheme S) :
 /-- The canonical action of the stabilizer on the arrow scheme over the target. -/
 noncomputable instance {S : Scheme.{u}} (G : GroupoidScheme S) :
     ModObj (stabilizer G) (arrowsOverTarget G) :=
-  (stabilizerAction G).1
+  (stabilizerAction G).val
 
 /-- The stabilizer action on generalized arrows is composition in the groupoid. -/
 lemma stabilizer_smul_arrow {S : Scheme.{u}} (G : GroupoidScheme S)
@@ -408,7 +408,7 @@ lemma stabilizer_smul_arrow {S : Scheme.{u}} (G : GroupoidScheme S)
     arrowOverTargetHom G (lift g r ≫ γ[stabilizer G, arrowsOverTarget G]) =
       G.compose (stabilizerArrowHom G g) (arrowOverTargetHom G r)
         (stabilizerArrowHom_arrowOverTarget_composable G g r) :=
-  (stabilizerAction G).2 T g r
+  (stabilizerAction G).property T g r
 
 end AlgebraicGeometry
 

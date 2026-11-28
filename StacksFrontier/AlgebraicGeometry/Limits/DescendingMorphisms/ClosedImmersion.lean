@@ -160,17 +160,17 @@ private lemma exists_stage_map_mem_range {J : Type z} [Category.{w} J] [IsFilter
   classical
   choose jx fjx ax hax using hstage
   let αs := {x // x ∈ s}
-  let K : Option αs → J := fun x => x.elim j₀ (fun x => jx x.1 x.2)
+  let K : Option αs → J := fun x => x.elim j₀ (fun x => jx x.val x.property)
   have : Fintype αs := Finset.fintypeCoeSort s
   obtain ⟨⟨m, hm⟩⟩ := exists_common_object_of_finset (Finset.univ : Finset (Option αs)) K
   let getHom {a b : J} (x : Nonempty (a ⟶ b)) : a ⟶ b := Classical.choice x
   let f₀ : j₀ ⟶ m := getHom (hm none (Finset.mem_univ _))
-  let p (x : αs) := fjx x.1 x.2 ≫ getHom (hm (some x) (Finset.mem_univ _))
-  have hrange : ∀ x : αs, (G.map (p x)).hom x.1 ∈ (η.app m).hom.range := by
+  let p (x : αs) := fjx x.val x.property ≫ getHom (hm (some x) (Finset.mem_univ _))
+  have hrange : ∀ x : αs, (G.map (p x)).hom x.val ∈ (η.app m).hom.range := by
     intro x
-    refine ⟨(F.map (getHom (hm (some x) (Finset.mem_univ _)))).hom (ax x.1 x.2), ?_⟩
-    refine (NatTrans.naturality_apply η _ (ax x.1 x.2)).trans ?_
-    rw [hax x.1 x.2]
+    refine ⟨(F.map (getHom (hm (some x) (Finset.mem_univ _)))).hom (ax x.val x.property), ?_⟩
+    refine (NatTrans.naturality_apply η _ (ax x.val x.property)).trans ?_
+    rw [hax x.val x.property]
     dsimp [p, K]
     rw [Functor.map_comp]
     rfl

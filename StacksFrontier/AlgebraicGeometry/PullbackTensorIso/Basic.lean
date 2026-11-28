@@ -76,8 +76,6 @@ A single universe `u`: everything is over `AlgebraicGeometry.RingedSpace.{u, u}`
 
 @[expose] public section
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf TopCat.Sheaf
-  AlgebraicGeometry.SheafedSpace.sheaf
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open scoped TensorProduct

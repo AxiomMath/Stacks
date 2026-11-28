@@ -331,7 +331,7 @@ end Counting
 
 /-- The twist by an invertible module is an equivalence. -/
 private theorem isEquivalence_tensorLeft_of_isInvertible (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] :
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     (Scheme.Modules.tensorLeft L).IsEquivalence :=
   (Stacks.SheafOfModules.isInvertible_iff_tensorLeftFunctor_isEquivalence _ _ L).mp hL
 
@@ -350,7 +350,7 @@ private theorem subschemeι_mem_of_vanishingIdeal {T : Closeds X}
 
 /-- The support of `ℒ ⊗ 𝒪_T` lies in `T`. -/
 private theorem supp_tensorLeft_closedSubschemeStructureSheaf_subset (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (T : Closeds X) :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (T : Closeds X) :
     _root_.SheafOfModules.supp ((Scheme.Modules.tensorLeft L).obj
       (closedSubschemeStructureSheaf (vanishingIdeal T))) ⊆ T := fun x hx => by
   by_contra hxT
@@ -379,7 +379,7 @@ Twisted by `ℒ^{-1}` the source becomes a submodule of `𝒪_T`, whose stalk at
 of `T` has length at most one; the kernel, a nonzero submodule of `𝒪_T`, is nonzero at some `η`,
 where the image therefore vanishes, and twisting back does not enlarge the support. -/
 theorem exists_mem_genericPoints_notMem_supp_image (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (T : Closeds X)
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (T : Closeds X)
     {M ω : X.Modules}
     (j : M ⟶ (Scheme.Modules.tensorLeft L).obj (closedSubschemeStructureSheaf (vanishingIdeal T)))
     [Mono j] (φ : M ⟶ ω) (hφ : ¬ Mono φ) :
@@ -448,7 +448,7 @@ theorem exists_mem_genericPoints_notMem_supp_image (L : X.Modules)
 /-- **The part of a submodule `ℳ ⊆ ℒ ⊗ 𝒪_T` dying on `T'` embeds into `ℒ ⊗ 𝒪_C`** when
 `T = C ∪ T'`: the restrictions `𝒪_T ⟶ 𝒪_C ⊕ 𝒪_{T'}` form a monomorphism. -/
 theorem mono_kernel_ι_comp_tensorLeft_map_restriction (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] {T C T' : Closeds X}
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {T C T' : Closeds X}
     (hC : C ≤ T) (hT' : T' ≤ T) (hT : T ≤ C ⊔ T') {M : X.Modules}
     (j : M ⟶ (Scheme.Modules.tensorLeft L).obj (closedSubschemeStructureSheaf (vanishingIdeal T)))
     [Mono j] :
@@ -489,7 +489,7 @@ kills the part of `ℳ` supported on `\overline{\{η\}}`**, that is the kernel o
 hence in dimension zero, and vanishes by duality. -/
 theorem kernel_ι_comp_eq_zero_of_notMem_supp_image {k : Type u} [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (T : Closeds X) {η : X}
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (T : Closeds X) {η : X}
     (hηT : η ∈ (T : Set X)) {M : X.Modules} (hM : M.IsCoherent)
     (j : M ⟶ (Scheme.Modules.tensorLeft L).obj (closedSubschemeStructureSheaf (vanishingIdeal T)))
     [Mono j] (φ : M ⟶ Stacks.Duality.dualizingSheafOverField f)
@@ -541,18 +541,19 @@ supported on one irreducible component of `T`**: the component through a generic
 at which the map vanishes (`AlgebraicGeometry.exists_mem_genericPoints_notMem_supp_image`). -/
 theorem exists_mem_genericPoints_kernel_ι_comp_eq_zero {k : Type u} [Field k]
     (f : X ⟶ Spec (.of k)) [IsProper f] (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (T : Closeds X)
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (T : Closeds X)
     {M : X.Modules} (hM : M.IsCoherent)
     (j : M ⟶ (Scheme.Modules.tensorLeft L).obj (closedSubschemeStructureSheaf (vanishingIdeal T)))
     [Mono j] (φ : M ⟶ Stacks.Duality.dualizingSheafOverField f) (hφ : ¬ Mono φ) :
     ∃ y : genericPoints (vanishingIdeal T).subscheme,
       kernel.ι (j ≫ (Scheme.Modules.tensorLeft L).map (closedSubschemeRestriction
-        (vanishingIdeal_antimono (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.1))))) ≫
+        (vanishingIdeal_antimono
+            (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.val))))) ≫
         φ = 0 := by
   obtain ⟨y, hy, hη⟩ := exists_mem_genericPoints_notMem_supp_image L T j φ hφ
   have hηT := subschemeι_mem_of_vanishingIdeal y
   exact ⟨⟨y, hy⟩, kernel_ι_comp_eq_zero_of_notMem_supp_image f hdim L T
-    (η := (vanishingIdeal T).subschemeι (⟨y, hy⟩ : genericPoints (vanishingIdeal T).subscheme).1)
+    (η := (vanishingIdeal T).subschemeι (⟨y, hy⟩ : genericPoints (vanishingIdeal T).subscheme).val)
     hηT hM j φ hη⟩
 
 /-- **Over an infinite field, a finite family of maps one of which kills each `φ` contains one
@@ -636,15 +637,13 @@ theorem exists_mem_genericPoints_subschemeι_mem [NoetherianSpace X]
   rw [← hhom.topologicalKrullDim_eq]
   exact hnd.topologicalKrullDim_nonpos_of_le_one hS'c hdimY
 
-set_option maxHeartbeats 400000 in
--- the stalk and length computations through the `tensorLeft` equivalence are expensive
 /-- **A map into `ℒ ⊗ 𝒪_T` which dies in a quotient `𝒬` vanishes on the component of a generic
 point `η` of `T` in the support of `𝒬`.** At `η` the stalk of `ℒ ⊗ 𝒪_T` is a line, which `𝒬`
 does not kill, so the image of the map vanishes at `η`; twisted by `ℒ^{-1}` its restriction to
 `C = \overline{\{η\}}` is a submodule of `𝒪_C` vanishing at the only generic point of `C`, hence
 zero. -/
 theorem comp_tensorLeft_map_restriction_eq_zero (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (T : Closeds X)
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (T : Closeds X)
     {y : (vanishingIdeal T).subscheme} (hy : y ∈ genericPoints (vanishingIdeal T).subscheme)
     {η : X} (hyη : (vanishingIdeal T).subschemeι y = η)
     (hC : (⟨closure {η}, isClosed_closure⟩ : Closeds X) ≤ T) {Q A : X.Modules}
@@ -732,7 +731,7 @@ variable {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [IsProper f]
 
 /-- `ℒ ⊗ 𝒪_T` is coherent. -/
 theorem isCoherent_tensorLeft_closedSubschemeStructureSheaf [IsLocallyNoetherian X]
-    (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    (L : X.Modules) [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (Y : X.IdealSheafData) :
     ((Scheme.Modules.tensorLeft L).obj (closedSubschemeStructureSheaf Y)).IsCoherent :=
   @SheafOfModules.tensorSheaf_isCoherent X.toRingedSpace L _
@@ -741,7 +740,7 @@ theorem isCoherent_tensorLeft_closedSubschemeStructureSheaf [IsLocallyNoetherian
 
 /-- **`χ(X, ℒ ⊗ 𝒪_Y) = χ(Y, ℒ|_Y)`** for a closed subscheme `Y`, by the projection formula. -/
 theorem eulerCharacteristic_tensorLeft_closedSubschemeStructureSheaf (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (Y : X.IdealSheafData)
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (Y : X.IdealSheafData)
     (hC : ((Scheme.Modules.tensorLeft L).obj (closedSubschemeStructureSheaf Y)).IsCoherent) :
     @eulerCharacteristic k _ X f _ _ hC =
       ∑ᶠ n : ℕ, (-1 : ℤ) ^ n * (Module.finrank k (cohomologyOverField k (Y.subschemeι ≫ f)
@@ -766,7 +765,7 @@ theorem eulerCharacteristic_tensorLeft_closedSubschemeStructureSheaf (L : X.Modu
 structure on a closed set `T` of dimension one: Riemann-Roch on `Y`, read on `X`. -/
 theorem finrank_cohomologyOverField_zero_tensorLeft_closedSubscheme
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (T : Closeds X)
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (T : Closeds X)
     (hY : topologicalKrullDim (vanishingIdeal T).subscheme = 1)
     (h1 : IsZero (cohomologyOverField k f
       ((Scheme.Modules.tensorLeft L).obj (closedSubschemeStructureSheaf (vanishingIdeal T))) 1)) :
@@ -808,7 +807,7 @@ in the role of `Z`, a connected closed `T'' ⊆ T` of dimension one with
 `deg(ℒ|_{Y''}) ≤ -2 χ(Y'', 𝒪)`, while the hypothesis gives `-2 χ(Y'', 𝒪) < deg(ℒ|_{Y''})`. -/
 theorem isZero_cohomologyOverField_one_tensorLeft_closedSubscheme
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hyp : ∀ T : Closeds X, _root_.IsPreconnected (T : Set X) →
       ∀ hY : topologicalKrullDim (vanishingIdeal T).subscheme = 1,
         letI := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback
@@ -887,7 +886,7 @@ variable {k : Type u} [Field k] (f : X ⟶ Spec (.of k)) [IsProper f]
 
 /-- `ℒ ⊗ 𝒪_Y` is a direct image from `Y`. -/
 theorem essImage_tensorLeft_closedSubschemeStructureSheaf (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (Y : X.IdealSheafData) :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (Y : X.IdealSheafData) :
     (Scheme.Modules.pushforward Y.subschemeι).essImage
       ((Scheme.Modules.tensorLeft L).obj (closedSubschemeStructureSheaf Y)) :=
   ⟨_, ⟨(Stacks.AffineProjectionFormula.closedImmersionProjectionFormulaIso Y.subschemeι
@@ -904,7 +903,7 @@ theorem epi_closedSubschemeRestriction {I J : X.IdealSheafData} (h : I ≤ J) :
 `h⁰(ℳ) ≥ h⁰(ℒ ⊗ 𝒪_T) = deg(ℒ|_T) + χ(𝒪_T) > h¹(𝒪_T)`, by the hypothesis on `T`, while an
 injective map into `ω_X` forces `h⁰(ℳ) ≤ h¹(𝒪_T)`. -/
 theorem not_mono_of_finrank_le (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (T : Closeds X)
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (T : Closeds X)
     (hY : topologicalKrullDim (vanishingIdeal T).subscheme = 1)
     (hdeg :
       letI := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback
@@ -947,14 +946,15 @@ such map is injective: each lies in one of finitely many proper subspaces
 infinite field is not a finite union of proper subspaces. -/
 theorem exists_mem_genericPoints_forall_kernel_ι_comp_eq_zero [Infinite k]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (T : Closeds X)
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (T : Closeds X)
     {M : X.Modules} (hMc : M.IsCoherent)
     (j : M ⟶ (Scheme.Modules.tensorLeft L).obj (closedSubschemeStructureSheaf (vanishingIdeal T)))
     [Mono j] (hnm : ∀ φ : M ⟶ Stacks.Duality.dualizingSheafOverField f, ¬ Mono φ) :
     ∃ y : genericPoints (vanishingIdeal T).subscheme,
       ∀ φ : M ⟶ Stacks.Duality.dualizingSheafOverField f,
         kernel.ι (j ≫ (Scheme.Modules.tensorLeft L).map (closedSubschemeRestriction
-          (vanishingIdeal_antimono (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.1)))))
+          (vanishingIdeal_antimono
+              (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.val)))))
           ≫ φ = 0 := by
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
   have : IsNoetherian X := isNoetherian_of_locallyOfFiniteType f
@@ -1044,7 +1044,7 @@ and `ℒ ⊗ 𝒪_{T'}` is globally generated for all `T' ⊊ T`, and let `k` be
 `𝒬` of `ℒ ⊗ 𝒪_T` supported in dimension zero, in which every global section dies, is zero. -/
 theorem isZero_of_epi_of_globalSectionsHom_comp_eq_zero [Infinite k]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (T : Closeds X)
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (T : Closeds X)
     (hY : topologicalKrullDim (vanishingIdeal T).subscheme = 1)
     (hdeg :
       letI := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback
@@ -1077,28 +1077,29 @@ theorem isZero_of_epi_of_globalSectionsHom_comp_eq_zero [Infinite k]
     (vanishingIdeal T).subschemeι.isClosedEmbedding.isInducing.noetherianSpace
   obtain ⟨y, hall⟩ := exists_mem_genericPoints_forall_kernel_ι_comp_eq_zero f hdim L T hMc
     (kernel.ι π) (not_mono_of_finrank_le f hdim L T hY hdeg (hH1 T) (kernel.ι π) hRM)
-  have hT'lt : T.closureDiffClosure ((vanishingIdeal T).subschemeι y.1) < T := by
+  have hT'lt : T.closureDiffClosure ((vanishingIdeal T).subschemeι y.val) < T := by
     refine lt_of_le_of_ne (T.closureDiffClosure_le _) fun h => ?_
-    have hηT' := (vanishingIdeal T).subschemeι.isClosedEmbedding.notMem_closure_range_diff y.2
+    have hηT' := (vanishingIdeal
+        T).subschemeι.isClosedEmbedding.notMem_closure_range_diff y.property
     rw [range_subschemeι, coe_support_vanishingIdeal] at hηT'
-    have hηT := subschemeι_mem_of_vanishingIdeal y.1
-    have : (vanishingIdeal T).subschemeι y.1 ∈
-        (T.closureDiffClosure ((vanishingIdeal T).subschemeι y.1) : Set X) := by
+    have hηT := subschemeι_mem_of_vanishingIdeal y.val
+    have : (vanishingIdeal T).subschemeι y.val ∈
+        (T.closureDiffClosure ((vanishingIdeal T).subschemeι y.val) : Set X) := by
       rw [h]; exact hηT
     exact hηT' this
   have hRc' := isCoherent_tensorLeft_closedSubschemeStructureSheaf L
-    (vanishingIdeal (T.closureDiffClosure ((vanishingIdeal T).subschemeι y.1)))
+    (vanishingIdeal (T.closureDiffClosure ((vanishingIdeal T).subschemeι y.val)))
   obtain ⟨h1, h2⟩ := finrank_one_le_of_forall_kernel_ι_comp_eq_zero f hdim hMc hRc' _ hall
     (hH1 _)
   have := epi_closedSubschemeRestriction
-    (vanishingIdeal_antimono (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.1)))
+    (vanishingIdeal_antimono (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.val)))
   have hr : Epi ((Scheme.Modules.tensorLeft L).map (closedSubschemeRestriction
-      (vanishingIdeal_antimono (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.1))))) :=
+      (vanishingIdeal_antimono (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.val))))) :=
     Functor.map_epi _ _
   have hQηc := Stacks.AlgebraicGeometry.ProperMapping.isCoherent_cokernel_modules
     (isCoherent_coimage hMc hRc' (kernel.ι π ≫ (Scheme.Modules.tensorLeft L).map
       (closedSubschemeRestriction
-        (vanishingIdeal_antimono (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.1))))))
+        (vanishingIdeal_antimono (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.val))))))
     hRc' (Abelian.factorThruCoimage _)
   have hQQ := finrank_zero_cokernel_le f π _ hQc hQ hQηc
   refine isZero_of_isZero_cohomologyOverField_zero_of_supp_dim_le_zero f hQc hQ ?_
@@ -1108,7 +1109,7 @@ theorem isZero_of_epi_of_globalSectionsHom_comp_eq_zero [Infinite k]
     exact ModuleCat.isZero_of_subsingleton _
   by_cases hQη : IsZero (cokernel (Abelian.factorThruCoimage (kernel.ι π ≫
     (Scheme.Modules.tensorLeft L).map (closedSubschemeRestriction
-      (vanishingIdeal_antimono (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.1)))))))
+      (vanishingIdeal_antimono (T.closureDiffClosure_le ((vanishingIdeal T).subschemeι y.val)))))))
   · have h0 := finrank_cohomologyOverField_zero_eq_zero_of_isZero f hQη
     omega
   · have := h2 (ih _ hT'lt) hQη
@@ -1137,7 +1138,7 @@ theorem notMem_supp_of_isZero {F : X.Modules} (h : IsZero F) (x : X) :
 /-- **The disconnected case**: for `T` the disjoint union of `T₁` and `T₂`, the module
 `ℒ ⊗ 𝒪_T = (ℒ ⊗ 𝒪_{T₁}) ⊕ (ℒ ⊗ 𝒪_{T₂})` is globally generated when both summands are. -/
 theorem epi_globalSectionsHom_tensorLeft_of_disjoint (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] {T T₁ T₂ : Closeds X}
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {T T₁ T₂ : Closeds X}
     (h₁ : T₁ ≤ T) (h₂ : T₂ ≤ T) (hT : T ≤ T₁ ⊔ T₂) (hd : Disjoint (T₁ : Set X) T₂)
     (hg₁ : Epi (globalSectionsHom
       ((Scheme.Modules.tensorLeft L).obj (closedSubschemeStructureSheaf (vanishingIdeal T₁)))))
@@ -1182,7 +1183,7 @@ theorem epi_globalSectionsHom_tensorLeft_of_disjoint (L : X.Modules)
 
 /-- **The module `ℒ ⊗ 𝒪_x` at a closed point `x` is nonzero, coherent and supported at `x`.** -/
 theorem tensorLeft_closedSubschemeStructureSheaf_singleton [IsLocallyNoetherian X] (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] {x : X}
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] {x : X}
     (hx : IsClosed ({x} : Set X)) :
     ¬ IsZero ((Scheme.Modules.tensorLeft L).obj
         (closedSubschemeStructureSheaf (vanishingIdeal (⟨{x}, hx⟩ : Closeds X)))) ∧
@@ -1199,13 +1200,13 @@ theorem tensorLeft_closedSubschemeStructureSheaf_singleton [IsLocallyNoetherian 
     exact Set.mem_singleton x
   · have : Subsingleton (_root_.SheafOfModules.supp ((Scheme.Modules.tensorLeft L).obj
         (closedSubschemeStructureSheaf (vanishingIdeal (⟨{x}, hx⟩ : Closeds X))))) :=
-      ⟨fun a b => Subtype.ext ((hPsupp a.2).trans (hPsupp b.2).symm)⟩
+      ⟨fun a b => Subtype.ext ((hPsupp a.property).trans (hPsupp b.property).symm)⟩
     exact topologicalKrullDim_nonpos_of_subsingleton
 
 /-- **If the global sections of `ℒ ⊗ 𝒪_T` all vanish on the component of a generic point `η` of
 `T`, they all die in `ℒ ⊗ 𝒪_x` for some closed point `x` of that component.** -/
 theorem exists_isClosed_singleton_globalSectionsHom_comp_eq_zero [IsNoetherian X] (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] (T : Closeds X)
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] (T : Closeds X)
     {η : X} (hCT : (⟨closure {η}, isClosed_closure⟩ : Closeds X) ≤ T)
     (hvan : globalSectionsHom ((Scheme.Modules.tensorLeft L).obj
         (closedSubschemeStructureSheaf (vanishingIdeal T))) ≫
@@ -1238,7 +1239,7 @@ dimension zero; otherwise all global sections vanish on a component `C` of `T`
 closed point `x ∈ C`, and the same lemma applied to that nonzero quotient gives a contradiction. -/
 theorem epi_globalSectionsHom_tensorLeft_closedSubscheme [Infinite k]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hyp : ∀ T : Closeds X, _root_.IsPreconnected (T : Set X) →
       ∀ hY : topologicalKrullDim (vanishingIdeal T).subscheme = 1,
         letI := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback
@@ -1343,7 +1344,7 @@ on every connected closed subset of dimension one. Then `ℒ` is globally genera
 `ℒ ⊗ 𝒪_X`, and `𝒪_X` is the structure sheaf of the reduced structure on `X`. -/
 theorem isGeneratedByGlobalSections_of_infinite [Infinite k] [IsReduced X]
     (hdim : topologicalKrullDim X ≤ 1) (L : X.Modules)
-    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [hL : SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     (hyp : ∀ T : Closeds X, _root_.IsPreconnected (T : Set X) →
       ∀ hY : topologicalKrullDim (vanishingIdeal T).subscheme = 1,
         letI := Stacks.AlgebraicGeometry.Tag09NY.isInvertible_modulePullback

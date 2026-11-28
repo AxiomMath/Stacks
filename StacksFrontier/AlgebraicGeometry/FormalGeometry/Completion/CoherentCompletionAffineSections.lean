@@ -102,6 +102,8 @@ pseudo-coherence hypotheses are spent.
 * [Stacks Project, Tag 091V](https://stacks.math.columbia.edu/tag/091V)
 -/
 
+attribute [local instance] Stacks.Algebraization.isFiniteType_idealSheafSiteSubmodule
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite TopologicalSpace
@@ -203,7 +205,7 @@ Noetherian scheme**, as an instance. This is [Stacks, Tag 099F],
 `Stacks.Algebraization.isFiniteType_idealSheafSiteSubmodule` supplies; it is recorded as an
 instance at this shape because instance search does not chain through the finite-type step on its
 own, and without it the object `K^∧` cannot be written down in a statement. -/
-instance isRightAdjoint_ι_isDerivedComplete_idealSheafSiteSubmodule (X : Scheme.{u})
+theorem isRightAdjoint_ι_isDerivedComplete_idealSheafSiteSubmodule (X : Scheme.{u})
     [IsLocallyNoetherian X] (I : X.IdealSheafData) :
     (ObjectProperty.ι (AlgebraicGeometry.RingedSite.IsDerivedComplete.{u, u, u, u}
       (Stacks.SheafOfModules.opensRingedSite X.sheaf)

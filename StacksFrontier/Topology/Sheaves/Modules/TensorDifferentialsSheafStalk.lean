@@ -178,11 +178,11 @@ def tensorStalkCocone :
       (differentialsPresheaf a).presheaf x))
   ι :=
     { app := fun V => AddCommGrpCat.ofHom
-        (AddMonoidHom.mk' (germTensorₛₗ φ a x V.unop.1 V.unop.2) (map_add _))
+        (AddMonoidHom.mk' (germTensorₛₗ φ a x V.unop.val V.unop.property) (map_add _))
       naturality := by
         intro V W f
         ext t
-        exact germTensorₛₗ_map φ a x ((OpenNhds.inclusion x).map f.unop) W.unop.2 t }
+        exact germTensorₛₗ_map φ a x ((OpenNhds.inclusion x).map f.unop) W.unop.property t }
 
 /-- The comparison homomorphism from the stalk at `x` of the presheaf
 `U ↦ (A(U)/I(U)) ⊗[A(U)] Ω[A(U)/R(U)]` to `(Aₓ/Iₓ) ⊗[Aₓ] Ω(U)ₓ`. -/
@@ -686,7 +686,7 @@ theorem conormalSequenceStalkMapF_toCotangent (y : stalkKernelIdeal φ.hom x) :
           (y : ToType (TopCat.Presheaf.stalk A.obj x)) := by
   let := Stacks.RelativeDifferentialStalk.algebraStalk a.hom x
   obtain ⟨U, hx, y₀, hy₀, hgy⟩ := exists_germ_eq_of_mem_stalkKernelIdeal φ.hom x
-    (y : ToType (TopCat.Presheaf.stalk A.obj x)) y.2
+    (y : ToType (TopCat.Presheaf.stalk A.obj x)) y.property
   have hc : (conormalSheafStalkLinearEquiv A B φ x).symm
         ((stalkKernelIdeal φ.hom x).toCotangent y) =
       TopCat.Presheaf.germ (C := AddCommGrpCat.{u})

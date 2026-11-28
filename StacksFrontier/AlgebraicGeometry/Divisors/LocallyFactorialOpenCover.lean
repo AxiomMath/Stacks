@@ -48,7 +48,7 @@ theorem isIrreducible_of_subset_union_of_isOpen {X : Type*} [TopologicalSpace X]
     IsIrreducible O := by
   have hT : IsPreirreducible (O ∩ A ∩ B) :=
     hA.2.open_subset ((hO.inter hAo).inter hBo) (fun _ h ↦ h.1.2)
-  refine ⟨hmeet.mono (fun _ h ↦ h.1.1), isPreirreducible_of_subset_closure hT
+  refine ⟨hmeet.left.left, isPreirreducible_of_subset_closure hT
     (fun _ h ↦ h.1.1) ?_⟩
   intro x hxO
   rcases hcov hxO with hxA | hxB
@@ -83,14 +83,14 @@ theorem exists_affineOpens_uniqueFactorizationMonoid_of_isOpenImmersion {M V : S
   have hmV' : m ∈ a ⁻¹ᵁ V' := by
     change a m ∈ V'
     rw [hm]
-    exact x.2
-  obtain ⟨f, hfle, hmf⟩ := U.2.exists_basicOpen_le (V := a ⁻¹ᵁ V') ⟨m, hmV'⟩ hmU
-  have : IsLocalization.Away f Γ(M, M.basicOpen f) := U.2.isLocalization_basicOpen f
+    exact x.property
+  obtain ⟨f, hfle, hmf⟩ := U.property.exists_basicOpen_le (V := a ⁻¹ᵁ V') ⟨m, hmV'⟩ hmU
+  have : IsLocalization.Away f Γ(M, M.basicOpen f) := U.property.isLocalization_basicOpen f
   have hD : UniqueFactorizationMonoid Γ(M, M.basicOpen f) :=
     UniqueFactorizationMonoid.of_isLocalization (Submonoid.powers f) _
   have hWle : a ''ᵁ M.basicOpen f ≤ V' := (a.image_mono hfle).trans (a.image_preimage_le V')
   have hWaff : IsAffineOpen (a ''ᵁ M.basicOpen f) :=
-    (U.2.basicOpen f).image_of_isOpenImmersion a
+    (U.property.basicOpen f).image_of_isOpenImmersion a
   have heq : V'.ι ''ᵁ (V'.ι ⁻¹ᵁ (a ''ᵁ M.basicOpen f)) = a ''ᵁ M.basicOpen f := by
     rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
     exact inf_eq_right.mpr hWle
@@ -129,14 +129,14 @@ theorem isIntegral_and_locallyFactorial_of_openImmersions {M V : Scheme.{u}} [Is
     have : ∀ x : V'.toScheme, _root_.IsReduced (V'.toScheme.presheaf.stalk x) := by
       intro x
       have : _root_.IsReduced (V.presheaf.stalk (V'.ι x)) := by
-        rcases hcover x.2 with hx | hx
+        rcases hcover x.property with hx | hx
         · exact isReduced_stalk_of_isOpenImmersion a hx
         · exact isReduced_stalk_of_isOpenImmersion b hx
       let e := (asIso (V'.ι.stalkMap x)).commRingCatIsoToRingEquiv
       exact isReduced_of_injective e.symm e.symm.injective
     have : IsReduced V'.toScheme := isReduced_of_isReduced_stalk _
     exact isIntegral_of_irreducibleSpace_of_isReduced _
-  · rcases hcover x.2 with ⟨m, hm⟩ | ⟨m, hm⟩
+  · rcases hcover x.property with ⟨m, hm⟩ | ⟨m, hm⟩
     · exact exists_affineOpens_uniqueFactorizationMonoid_of_isOpenImmersion hufd a V' x m hm
     · exact exists_affineOpens_uniqueFactorizationMonoid_of_isOpenImmersion hufd b V' x m hm
 

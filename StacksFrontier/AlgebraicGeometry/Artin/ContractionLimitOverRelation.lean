@@ -4,6 +4,7 @@ public import StacksFrontier.AlgebraicGeometry.Artin.ContractionLimitSpaceModel
 public import StacksFrontier.AlgebraicGeometry.Spaces.Representability
 public import StacksFrontier.AlgebraicGeometry.Spaces.MapDescent
 public import StacksFrontier.AlgebraicGeometry.Spaces.EtaleCharts
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Étale equivalence relations over an object of the site, and kernel pairs of étale atlases

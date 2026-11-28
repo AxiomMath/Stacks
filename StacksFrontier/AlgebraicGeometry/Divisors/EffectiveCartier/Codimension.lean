@@ -42,7 +42,7 @@ private theorem eq_of_specializes_of_generic_component
     exact closure_minimal (Set.singleton_subset_iff.mpr (specializes_iff_mem_closure.mp h))
       isClosed_closure
   have hclsub : closure ({y} : Set T) ⊆ (Z : Set T) :=
-    Z.2.2 isIrreducible_singleton.closure hsub
+    Z.property.2 isIrreducible_singleton.closure hsub
   exact hgen.eq (Set.Subset.antisymm hclsub hsub)
 
 private theorem minimal_prime_of_generic_component
@@ -64,8 +64,8 @@ private theorem chart_prime_minimal
       IsGenericPoint ξ (Z : Set I.subscheme))
     (U : X.affineOpens) (hxU : I.subschemeι ξ ∈ (U : Set X)) :
     (I.ideal U).IsMinimalPrime
-      (U.2.primeIdealOf ⟨I.subschemeι ξ, hxU⟩).asIdeal := by
-  have hU : IsAffineOpen U.1 := U.2
+      (U.property.primeIdealOf ⟨I.subschemeι ξ, hxU⟩).asIdeal := by
+  have hU : IsAffineOpen U.val := U.property
   let x : X := I.subschemeι ξ
   let p : PrimeSpectrum Γ(X, U) := hU.primeIdealOf ⟨x, hxU⟩
   have hpfrom : hU.fromSpec p = x := hU.fromSpec_primeIdealOf ⟨x, hxU⟩
@@ -74,7 +74,7 @@ private theorem chart_prime_minimal
   have hJp : I.ideal U ≤ p.asIdeal := by
     intro f hf
     have hnot : x ∉ X.basicOpen f :=
-      (Scheme.mem_zeroLocus_iff X (I.ideal U : Set Γ(X, U.1)) x).mp
+      (Scheme.mem_zeroLocus_iff X (I.ideal U : Set Γ(X, U.val)) x).mp
         (I.supportSet_subset_zeroLocus U hxSupport) f hf
     by_contra hfp
     have hxbasic : x ∈ X.basicOpen f := by
@@ -87,8 +87,8 @@ private theorem chart_prime_minimal
   intro qpt hq hqp
   let yX : X := hU.fromSpec qpt
   have hyU : yX ∈ (U : Set X) := by rw [← hU.range_fromSpec]; exact ⟨qpt, rfl⟩
-  have hqzero : yX ∈ X.zeroLocus (U := U.1) (I.ideal U) := by
-    apply (Scheme.mem_zeroLocus_iff X (I.ideal U : Set Γ(X, U.1)) yX).2
+  have hqzero : yX ∈ X.zeroLocus (U := U.val) (I.ideal U) := by
+    apply (Scheme.mem_zeroLocus_iff X (I.ideal U : Set Γ(X, U.val)) yX).2
     intro f hf hbasic
     have hqbasic : qpt ∈ PrimeSpectrum.basicOpen f := by
       rw [← hU.fromSpec_preimage_basicOpen f]
@@ -189,8 +189,8 @@ theorem ringKrullDim_stalk_le_one_of_isLocallyPrincipal
     (hξ : ∃ Z : irreducibleComponents I.subscheme, IsGenericPoint ξ (Z : Set I.subscheme)) :
     ringKrullDim (X.presheaf.stalk (I.subschemeι ξ)) ≤ 1 := by
   obtain ⟨U, hxU, hprincipal⟩ := hI (I.subschemeι ξ)
-  have hU : IsAffineOpen U.1 := U.2
-  have _ : IsNoetherianRing Γ(X, U.1) := IsLocallyNoetherian.component_noetherian U
+  have hU : IsAffineOpen U.val := U.property
+  have _ : IsNoetherianRing Γ(X, U.val) := IsLocallyNoetherian.component_noetherian U
   let p := hU.primeIdealOf ⟨I.subschemeι ξ, hxU⟩
   have _ : (I.ideal U).IsPrincipal := hprincipal
   have hpheight : p.asIdeal.height ≤ 1 :=

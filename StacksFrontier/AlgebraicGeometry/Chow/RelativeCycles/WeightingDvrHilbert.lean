@@ -78,7 +78,7 @@ generic point. -/
 theorem familyAssociatedToClosedSubscheme_apply_coeff_of_locallyQuasiFinite
     [LocallyQuasiFinite f] {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i] (s : S)
     (hfin : (f ⁻¹' {s}).Finite) (ξ : ↥(pullback i (f.fiberι s))) :
-    (familyAssociatedToClosedSubscheme f i 0 s).1 (fiberClosedImmersion f i s ξ) =
+    (familyAssociatedToClosedSubscheme f i 0 s).val (fiberClosedImmersion f i s ξ) =
       componentMultiplicity (fiberClosedImmersion f i s)
         ⟨ξ, by
           have := discreteTopology_pullback_fiberι f i s hfin

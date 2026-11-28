@@ -87,13 +87,13 @@ supplied.  Restriction of scalars needs no such argument: it is exact, so the lo
 it directly.
 
 *Two spellings of one sheaf of rings.*  The derived pullback is stated over
-`AlgebraicGeometry.RingedTopos.ringSheaf` and the derived tensor product over
+`AlgebraicGeometry.RingedSite.ringSheaf` and the derived tensor product over
 `Stacks.SheafOfModules.Tensor.ringSheaf`; the two differ only in where the instance witnessing
 that a forgetful composite is a sheaf comes from.  `derivedRestrictTensor` and
 `derivedRestrictTensorQIso` restate the derived restriction of scalars and its computation once
 at the second spelling, which is the one every tensor product below is indexed by.
 
-*The universe narrowing, inherited.*  Both ringed topoi are taken at `RingedTopos.{u, u, u}`.
+*The universe narrowing, inherited.*  Both ringed topoi are taken at `RingedSite.{u, u, u}`.
 This is not chosen here: the derived tensor product of Stacks 06YU is available only at those
 universes, a narrowing
 `Stacks.DerivedTensor.RingedSite.exists_derivedTensorProduct` records as coming down from the
@@ -127,7 +127,7 @@ attribute [local instance] HasDerivedCategory.standard
 attribute [local instance]
   AlgebraicGeometry.SheafOfModules.isRightAdjoint_sheafPushforwardContinuous_commRingCat
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

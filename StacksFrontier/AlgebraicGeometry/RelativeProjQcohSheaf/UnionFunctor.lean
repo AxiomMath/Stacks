@@ -397,14 +397,14 @@ def Fd.functor (A : SheafOfModules.GradedAlgebra.{u, u} (structureRingSheaf S.to
 morphism of a test scheme is the identity of `F(T)`. -/
 theorem F.pullback_id (ξ : F A T) : F.pullback (𝟙 T) ξ = ξ := by
   obtain ⟨f, ⟨x⟩⟩ := ξ
-  exact F.mk_eq_mk_of_strictlyEquivalent x.1.2 (Quadruple.strictlyEquivalent_pullback_id x.2)
+  exact F.mk_eq_mk_of_strictlyEquivalent x.1.property (Quadruple.strictlyEquivalent_pullback_id x.2)
 
 /-- The composition law for the map `F(T) → F(T')` of the display 01NX: the map of a composite
 `g' ≫ g` of morphisms of test schemes is the composite of the two maps. -/
 theorem F.pullback_comp (g : T' ⟶ T) (g' : T'' ⟶ T') (ξ : F A T) :
     F.pullback (g' ≫ g) ξ = F.pullback g' (F.pullback g ξ) := by
   obtain ⟨f, ⟨x⟩⟩ := ξ
-  exact (F.mk_eq_mk_of_strictlyEquivalent x.1.2
+  exact (F.mk_eq_mk_of_strictlyEquivalent x.1.property
     (Quadruple.strictlyEquivalent_pullback_comp x.2 g g')).symm
 
 /-- The functor `F : Sch^{opp} ⟶ Sets` of relative `Proj`: it sends a test scheme `T` to the set

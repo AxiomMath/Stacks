@@ -112,14 +112,14 @@ def permutationModule : Stacks.Injectives.ContinuousModule.{u, v, max v w} R Q :
       { carrier := {g | permutationRepULift R U M g f = f}
         mul_mem' := fun {a b} ha hb => by
           change permutationRepULift R U M (a * b) f = f
-          rw [map_mul, Module.End.mul_apply, show permutationRepULift R U M b f = f from hb, ha]
+          rw [map_mul, mul_apply_eq_comp, show permutationRepULift R U M b f = f from hb, ha]
         one_mem' := by
           change permutationRepULift R U M 1 f = f
           rw [map_one]; rfl
         inv_mem' := fun {a} ha => by
           change permutationRepULift R U M a⁻¹ f = f
           conv_lhs => rw [← (show permutationRepULift R U M a f = f from ha)]
-          rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one]; rfl }
+          rw [← mul_apply_eq_comp, ← map_mul, inv_mul_cancel, map_one]; rfl }
     change IsOpen (S : Set Q)
     refine Subgroup.isOpen_mono (H₁ := (U : Subgroup Q)) (fun g hg => ?_) U.isOpen'
     change permutationRepULift R U M g f = f

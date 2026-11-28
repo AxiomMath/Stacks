@@ -85,7 +85,7 @@ namespace AdequateFunctor
 public theorem pushforward₀_preservesColimit_parallelPair
     {A : Type u} [CommRing A] {C : Type u₁} [Category.{v₁} C]
     (ι : C ⥤ CommAlgCat.{max u v} A)
-    {F G : ModuleValuedFunctor.{max u v w, v} A} (c : F ⟶ G) :
+    {F G : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A)} (c : F ⟶ G) :
     PreservesColimit (parallelPair c 0)
       (restrictDomain.{max u v w, v} ι (𝟭 (CommAlgCat.{max u v} A))) :=
   (pushforward₀_preservesColimitsOfShape.{max u v w} ι.op (algebraRingDiagram.{v} A)
@@ -100,7 +100,7 @@ cokernel, which [Stacks, Tag 06V1] makes adequate on all algebras. -/
 public theorem isAdequate_cokernel_restrictDomain
     {A : Type u} [CommRing A] {C : Type u₁} [Category.{v₁} C]
     (ι : C ⥤ CommAlgCat.{max u v} A)
-    (F : ModuleValuedFunctor.{max u v w, v} A) (M : ModuleCat.{max u v w} A)
+    (F : PresheafOfModules.{max u v w} (algebraRingDiagram.{v} A)) (M : ModuleCat.{max u v w} A)
     (c : F ⟶ moduleExtension.{max u v w, v} A M)
     (hF : IsAdequate.{max u v w, v} (𝟭 _) F) :
     IsAdequate.{max u v w, v} ι
@@ -287,7 +287,7 @@ public theorem isAdequate_cokernel_to_moduleExtension_on {ι : C ⥤ CommAlgCat.
     have : (PresheafOfModules.toPresheaf R).ReflectsIsomorphisms :=
       toPresheaf_reflectsIsomorphisms
     have : HasCoproducts.{max u v w} (Cᵒᵖᵒᵖ ⥤ Ab.{max u v w}) :=
-      fun _ => functorCategoryHasColimitsOfShape
+      ⟨fun _ => functorCategoryHasColimitsOfShape⟩
     exact HasExactColimitsOfShape.domain_of_functor (Discrete J)
       (PresheafOfModules.toPresheaf R)
   have : PreservesFiniteLimits (colim (J := Discrete J) (C := Cc)) :=
@@ -337,7 +337,7 @@ public theorem isAdequate_cokernel_to_moduleExtension_on {ι : C ⥤ CommAlgCat.
   have hV : IsAdequate.{max u v w, v} ι (cokernel v) :=
     isAdequate_cokernel_kernelComp_restrictDomain ι δ g
   let eDomain := cokernel.mapIso (cover' ≫ φ) v eK (Iso.refl _) (by simpa [v] using hcoverMap)
-  exact hV.of_iso ((cokernelEpiComp cover' φ).symm ≪≫ eDomain)
+  exact hV.of_iso ((cokernelEpiComp φ cover').symm ≪≫ eDomain)
 
 end FrontHalf
 

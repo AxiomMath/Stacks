@@ -85,6 +85,12 @@ hypothesis is used exactly twice, once in each of the first two steps.
 * [Stacks Project, Tag 08FR](https://stacks.math.columbia.edu/tag/08FR)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -177,29 +183,29 @@ attribute [local instance] HasDerivedCategory.standard etaleModulePullback_addit
 section Square
 
 variable {W : AlgebraicSpaces B S hS} {V : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
-  {Uo : Subfunctor W.1} {fV : V ⟶ W.1}
-  (hsq : IsElementaryDistinguishedSquare B S hS W.2 Uo fV)
+  {Uo : Subfunctor W.obj} {fV : V ⟶ W.obj}
+  (hsq : IsElementaryDistinguishedSquare B S hS W.property Uo fV)
 
 /-- Restriction of derived objects of `D(𝒪_X)` to the open subspace `U` of an elementary
 distinguished square, induced by the exact restriction of modules along the open immersion. -/
 abbrev edsDerivedRestrictOpen :
-    DerivedCategory (Modules.{u, u} B S hS W.1 W.2) ⥤
-      DerivedCategory (Modules.{u, u} B S hS (edsOpen B S hS hsq).1
-        (edsOpen B S hS hsq).2) :=
+    DerivedCategory (Modules.{u, u} B S hS W.obj W.property) ⥤
+      DerivedCategory (Modules.{u, u} B S hS (edsOpen B S hS hsq).obj
+        (edsOpen B S hS hsq).property) :=
   (etaleModulePullback.{u, u} B S hS (edsOpenHom B S hS hsq)
     (isEtale_edsOpenHom B S hS hsq)).mapDerivedCategory
 
 /-- Restriction of derived objects of `D(𝒪_X)` to the étale space `V` of an elementary
 distinguished square, induced by the exact restriction of modules along `j`. -/
 abbrev edsDerivedRestrictEtale :
-    DerivedCategory (Modules.{u, u} B S hS W.1 W.2) ⥤
-      DerivedCategory (Modules.{u, u} B S hS (edsEtale B S hS hsq).1
-        (edsEtale B S hS hsq).2) :=
+    DerivedCategory (Modules.{u, u} B S hS W.obj W.property) ⥤
+      DerivedCategory (Modules.{u, u} B S hS (edsEtale B S hS hsq).obj
+        (edsEtale B S hS hsq).property) :=
   (etaleModulePullback.{u, u} B S hS (edsEtaleHom B S hS hsq)
     (isEtale_edsEtaleHom B S hS hsq)).mapDerivedCategory
 
-variable {RpushD : DerivedCategory (Modules.{u, u} B S hS (edsEtale B S hS hsq).1
-    (edsEtale B S hS hsq).2) ⥤ DerivedCategory (Modules.{u, u} B S hS W.1 W.2)}
+variable {RpushD : DerivedCategory (Modules.{u, u} B S hS (edsEtale B S hS hsq).obj
+    (edsEtale B S hS hsq).property) ⥤ DerivedCategory (Modules.{u, u} B S hS W.obj W.property)}
   (adjPush : edsDerivedRestrictEtale B S hS hsq ⊣ RpushD)
 
 /-- **The source's deduction of Stacks 08HK from its three inputs.**  For an elementary
@@ -213,27 +219,27 @@ The three inputs are proved, so Stacks 08HK holds outright; it is registered as
 `AlgebraicGeometry.Space.isPerfect_rightAdjoint_edsDerivedRestrictEtale_of_cohomologySupportedOn`
 and `AlgebraicGeometry.Space.isPerfect_derivedModulePushforward_of_cohomologySupportedOn`. -/
 theorem isPerfect_derivedPushforward_of_cohomologySupportedOn
-    (E : DerivedCategory (Modules.{u, u} B S hS (edsEtale B S hS hsq).1
-      (edsEtale B S hS hsq).2))
-    (hperf : (smallEtaleRingedSite B S hS (edsEtale B S hS hsq).1
-      (edsEtale B S hS hsq).2).IsPerfect E)
-    (hE : CohomologySupportedOn B S hS (edsEtale B S hS hsq).1 (edsEtale B S hS hsq).2
+    (E : DerivedCategory (Modules.{u, u} B S hS (edsEtale B S hS hsq).obj
+      (edsEtale B S hS hsq).property))
+    (hperf : (smallEtaleRingedSite B S hS (edsEtale B S hS hsq).obj
+      (edsEtale B S hS hsq).property).IsPerfect E)
+    (hE : CohomologySupportedOn B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property
       (edsEtalePreimageComplementPoints B S hS hsq) E)
-    (h2b : CohomologySupportedOn B S hS (edsEtale B S hS hsq).1 (edsEtale B S hS hsq).2
+    (h2b : CohomologySupportedOn B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property
         (edsEtalePreimageComplementPoints B S hS hsq) E →
       IsIso (adjPush.counit.app E))
-    (hUzero : CohomologySupportedOn B S hS (edsEtale B S hS hsq).1 (edsEtale B S hS hsq).2
+    (hUzero : CohomologySupportedOn B S hS (edsEtale B S hS hsq).obj (edsEtale B S hS hsq).property
         (edsEtalePreimageComplementPoints B S hS hsq) E →
       IsZero ((edsDerivedRestrictOpen B S hS hsq).obj (RpushD.obj E)))
     (hlocal :
-      (smallEtaleRingedSite B S hS (edsOpen B S hS hsq).1
-          (edsOpen B S hS hsq).2).IsPerfect
+      (smallEtaleRingedSite B S hS (edsOpen B S hS hsq).obj
+          (edsOpen B S hS hsq).property).IsPerfect
           ((edsDerivedRestrictOpen B S hS hsq).obj (RpushD.obj E)) →
-        (smallEtaleRingedSite B S hS (edsEtale B S hS hsq).1
-            (edsEtale B S hS hsq).2).IsPerfect
+        (smallEtaleRingedSite B S hS (edsEtale B S hS hsq).obj
+            (edsEtale B S hS hsq).property).IsPerfect
             ((edsDerivedRestrictEtale B S hS hsq).obj (RpushD.obj E)) →
-          (smallEtaleRingedSite B S hS W.1 W.2).IsPerfect (RpushD.obj E)) :
-    (smallEtaleRingedSite B S hS W.1 W.2).IsPerfect (RpushD.obj E) := by
+          (smallEtaleRingedSite B S hS W.obj W.property).IsPerfect (RpushD.obj E)) :
+    (smallEtaleRingedSite B S hS W.obj W.property).IsPerfect (RpushD.obj E) := by
   have := h2b hE
   exact hlocal (RingedSite.isPerfect_of_isZero _ (hUzero hE))
     (RingedSite.IsPerfect.of_iso _ hperf (asIso (adjPush.counit.app E)).symm)

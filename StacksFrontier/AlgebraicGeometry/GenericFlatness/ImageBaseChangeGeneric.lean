@@ -503,7 +503,7 @@ theorem exists_good_open_of_isReduced
   let W : T.Opens := V.ι ''ᵁ U
   have hw : Nonempty W := by
     obtain ⟨x⟩ := hUne
-    exact ⟨⟨V.ι x.1, x.1, x.2, rfl⟩⟩
+    exact ⟨⟨V.ι x.val, x.val, x.property, rfl⟩⟩
   have hp : ImageCommutesWithBaseChange ((Over.pullback (U.ι ≫ V.ι)).map f) :=
     imageCommutesWithBaseChange_of_isIso
       ((Over.pullbackComp U.ι V.ι).app X) ((Over.pullbackComp U.ι V.ι).app Y)
@@ -513,7 +513,7 @@ theorem exists_good_open_of_isReduced
     simp only [W, Scheme.Hom.comp_apply, Set.mem_range, Scheme.Opens.range_ι]
     constructor
     · rintro ⟨y, rfl⟩
-      exact ⟨y.1, y.2, rfl⟩
+      exact ⟨y.val, y.property, rfl⟩
     · rintro ⟨y, hy, rfl⟩
       exact ⟨⟨y, hy⟩, rfl⟩
   let e : U.toScheme ≅ W.toScheme := IsOpenImmersion.isoOfRangeEq (U.ι ≫ V.ι) W.ι hrange

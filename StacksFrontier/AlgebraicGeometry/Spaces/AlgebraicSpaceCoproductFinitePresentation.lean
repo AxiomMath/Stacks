@@ -192,8 +192,6 @@ theorem isEmpty_points_pullback_of_preimage_range_eq_empty
 
 /-! ### Quasi-compactness of a morphism out of a coproduct -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of fppf sheaves of sets times out at the default
 /-- Pullbacks of fppf sheaves of sets, found once: instance search for them times out inside the
 proof below. -/
 instance (priority := high) hasPullbacks_sheaf_AlgebraicSpaceCoproductFinitePresentation :
@@ -269,8 +267,8 @@ theorem isQuasiCompact_of_isColimit_cofan_of_cofinitely_isEmpty {I : Type v} [Sm
   have hW := isZariskiCover_range_cofan_inj leg hcofan' fun j ↦ hialg (e j)
   refine IsQuasiCompactSpace.of_iso B S hS
     (isQuasiCompactSpace_of_finite_jointly_surjective' B S hS hAalg
-      (A := fun i : ↥J ↦ (pullback (ι i.1) t).obj) (fun i ↦ hialg i.1)
-      (fun i ↦ (pullback.snd (ι i.1) t).hom) (fun i ↦ hqci i.1) fun w ↦ ?_) eA.symm
+      (A := fun i : ↥J ↦ (pullback (ι i.val) t).obj) (fun i ↦ hialg i.val)
+      (fun i ↦ (pullback.snd (ι i.val) t).hom) (fun i ↦ hqci i.val) fun w ↦ ?_) eA.symm
   obtain ⟨j, hj⟩ := exists_mem_range_pointsMap_of_isZariskiCover B S hS hAalg hW w
   have : Mono (leg j).hom := AlgebraicGeometry.Sheaf.mono_hom_cofan_inj leg hcofan' j
   rw [range_pointsMap_ι_range] at hj

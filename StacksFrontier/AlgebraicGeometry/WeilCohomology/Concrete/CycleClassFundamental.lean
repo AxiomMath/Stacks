@@ -176,7 +176,7 @@ theorem nontrivial_of_isNonemptyEquidimensional [CharZero F] (hA : W.PoincareDua
       hδ _ z hn
   have := (isClopenDecomposition_dimPart X.obj.hom).isProper_ι d
   obtain ⟨β₀, hβ₀⟩ : ∃ β₀ : CycleGroup (fieldChowSituation k) (partBase X.obj.hom d) 0,
-      β₀.1 = @Function.locallyFinsuppWithin.single _ _ ℤ (Classical.decEq _) _ z (1 : ℤ) :=
+      β₀.val = @Function.locallyFinsuppWithin.single _ _ ℤ (Classical.decEq _) _ z (1 : ℤ) :=
     ⟨⟨@Function.locallyFinsuppWithin.single _ _ ℤ (Classical.decEq _) _ z (1 : ℤ),
       @single_mem_cyclesOfDimension_zero (fieldChowSituation k) _ (Classical.decEq _)
         (partBase X.obj.hom d) _ z hrd⟩,

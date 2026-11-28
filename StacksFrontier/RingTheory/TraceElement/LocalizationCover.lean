@@ -120,7 +120,7 @@ theorem eq_of_forall_isArtinianRing_quotient_eq {R : Type*} [CommRing R] [IsNoet
     change z * (1 - (a : R)) = 0
     change (a : R) * z = z at ha
     rw [mul_sub, mul_one, mul_comm z, ha, sub_self]
-  have h1 : (1 : R) ∈ m := by simpa using m.add_mem (hJm hsub) a.2
+  have h1 : (1 : R) ∈ m := by simpa using m.add_mem (hJm hsub) a.property
   exact hm.ne_top ((Ideal.eq_top_iff_one m).mpr h1)
 
 /-! ### Computation rules for the projective trace -/
@@ -442,8 +442,8 @@ theorem eq_of_localized_dualizingModule_eq
         (inferInstance : IsLocalizedModule (Submonoid.powers (g i)) f)
       q (f x) = q (f y)) : x = y := by
   apply Module.eq_of_isLocalized_span (Set.range g) hcover
-    (fun b => LocalizedModule (Submonoid.powers b.1) (dualizingModule F))
-    (fun b => LocalizedModule.mkLinearMap (Submonoid.powers b.1) (dualizingModule F))
+    (fun b => LocalizedModule (Submonoid.powers b.val) (dualizingModule F))
+    (fun b => LocalizedModule.mkLinearMap (Submonoid.powers b.val) (dualizingModule F))
   rintro ⟨b, i, rfl⟩
   exact (localizedModule_dualizingModule_equiv (g i) F (G i)
     (LocalizedModule.mkLinearMap (Submonoid.powers (g i)) (dualizingModule F))
@@ -521,9 +521,9 @@ theorem finiteFactorRestriction_baseChange
     (h₂mf : Module.Finite (FiniteOpenFactorization.baseChange F A₂).middle C₂)
     (h₂mp : Module.Projective (FiniteOpenFactorization.baseChange F A₂).middle C₂)
     (τ : dualizingModule F) (c : C) :
-    (finiteFactorRestriction F A₂ C₂ D₂ e₂ he₂ h₂f h₂p h₂mf h₂mp).1
+    (finiteFactorRestriction F A₂ C₂ D₂ e₂ he₂ h₂f h₂p h₂mf h₂mp).val
         (dualizingModule.baseChange F A₂ τ) (algebraMap C C₂ c) =
-      algebraMap A₁ A₂ ((finiteFactorRestriction F A₁ C D e he hf hp hmf hmp).1
+      algebraMap A₁ A₂ ((finiteFactorRestriction F A₁ C D e he hf hp hmf hmp).val
         (dualizingModule.baseChange F A₁ τ) c) := by
   have := hmf
   have := hmp
@@ -532,13 +532,13 @@ theorem finiteFactorRestriction_baseChange
   set ρ := finiteFactorRestriction F A₁ C D e he hf hp hmf hmp
   set ρ₂ := finiteFactorRestriction F A₂ C₂ D₂ e₂ he₂ h₂f h₂p h₂mf h₂mp
   refine dualizingModule.induction_on F (motive := fun τ =>
-    ρ₂.1 (dualizingModule.baseChange F A₂ τ) (algebraMap C C₂ c) =
-      algebraMap A₁ A₂ (ρ.1 (dualizingModule.baseChange F A₁ τ) c)) τ ?_ ?_
+    ρ₂.val (dualizingModule.baseChange F A₂ τ) (algebraMap C C₂ c) =
+      algebraMap A₁ A₂ (ρ.val (dualizingModule.baseChange F A₁ τ) c)) τ ?_ ?_
   · intro f b
     rw [dualizingModule.baseChange_tmul F A₂ f b, dualizingModule.baseChange_tmul F A₁ f b]
-    refine (ρ₂.2 (f.baseChange A₂) ((1 : A₂) ⊗ₜ[A] b) (algebraMap C C₂ c)).trans ?_
+    refine (ρ₂.property (f.baseChange A₂) ((1 : A₂) ⊗ₜ[A] b) (algebraMap C C₂ c)).trans ?_
     refine Eq.trans ?_
-      (congrArg (algebraMap A₁ A₂) (ρ.2 (f.baseChange A₁) ((1 : A₁) ⊗ₜ[A] b) c)).symm
+      (congrArg (algebraMap A₁ A₂) (ρ.property (f.baseChange A₁) ((1 : A₁) ⊗ₜ[A] b) c)).symm
     change (f.baseChange A₂) (finiteProjectiveTrace
         (FiniteOpenFactorization.baseChange F A₂).middle C₂
         (Algebra.lmul _ C₂ ((e₂ ((1 : A₂) ⊗ₜ[A] b)).1 * algebraMap C C₂ c))) = _
@@ -586,10 +586,10 @@ theorem finiteFactorRestriction_localize_of_retract
         (locFact (Bg := Localization.Away g) g F) A₁).middle Cg :=
       inferInstanceAs (Algebra (FiniteOpenFactorization.baseChange F A₁).middle Cg)
     (finiteFactorRestriction (locFact (Bg := Localization.Away g) g F) A₁ Cg Dg eg heg
-        hgf hgp hgmf hgmp).1
+        hgf hgp hgmf hgmp).val
       (dualizingModule.baseChange (locFact (Bg := Localization.Away g) g F) A₁
         (localizationDualizingMap F g τ)) c =
-      (finiteFactorRestriction F A₁ C D e he hf hp hmf hmp).1
+      (finiteFactorRestriction F A₁ C D e he hf hp hmf hmp).val
         (dualizingModule.baseChange F A₁ τ) (i c) := by
   let : Algebra (FiniteOpenFactorization.baseChange
       (locFact (Bg := Localization.Away g) g F) A₁).middle Cg :=
@@ -602,16 +602,16 @@ theorem finiteFactorRestriction_localize_of_retract
   set ρg := finiteFactorRestriction (locFact (Bg := Localization.Away g) g F) A₁ Cg Dg eg heg
     hgf hgp hgmf hgmp
   refine dualizingModule.induction_on F (motive := fun τ =>
-    ρg.1 (dualizingModule.baseChange (locFact (Bg := Localization.Away g) g F) A₁
+    ρg.val (dualizingModule.baseChange (locFact (Bg := Localization.Away g) g F) A₁
         (localizationDualizingMap F g τ)) c =
-      ρ.1 (dualizingModule.baseChange F A₁ τ) (i c)) τ ?_ ?_
+      ρ.val (dualizingModule.baseChange F A₁ τ) (i c)) τ ?_ ?_
   · intro f b
     rw [localizationDualizingMap_tmul,
       dualizingModule.baseChange_tmul (locFact (Bg := Localization.Away g) g F) A₁ f,
       dualizingModule.baseChange_tmul F A₁ f b]
-    refine (ρg.2 (f.baseChange A₁)
+    refine (ρg.property (f.baseChange A₁)
       ((1 : A₁) ⊗ₜ[A] algebraMap B (Localization.Away g) b) c).trans ?_
-    refine Eq.trans ?_ (ρ.2 (f.baseChange A₁) ((1 : A₁) ⊗ₜ[A] b) (i c)).symm
+    refine Eq.trans ?_ (ρ.property (f.baseChange A₁) ((1 : A₁) ⊗ₜ[A] b) (i c)).symm
     change (f.baseChange A₁)
         (finiteProjectiveTrace (FiniteOpenFactorization.baseChange F A₁).middle Cg
           (Algebra.lmul _ Cg
@@ -708,7 +708,7 @@ theorem finiteFactorRestriction_eq_of_artinian_cover
     (hmf : Module.Finite (FiniteOpenFactorization.baseChange F A₁).middle C)
     (hmp : Module.Projective (FiniteOpenFactorization.baseChange F A₁).middle C) :
     letI := hp
-    (finiteFactorRestriction F A₁ C D e he hf hp hmf hmp).1
+    (finiteFactorRestriction F A₁ C D e he hf hp hmf hmp).val
         (dualizingModule.baseChange F A₁ τ) =
       (finiteProjectiveTrace A₁ C).comp (Algebra.lmul A₁ C).toLinearMap := by
   have := hf
@@ -719,8 +719,8 @@ theorem finiteFactorRestriction_eq_of_artinian_cover
     have h : Ideal.map γ (Ideal.span (Set.range g)) = ⊤ := by rw [hcover, Ideal.map_top]
     simpa only [Ideal.map_span, ← Set.range_comp] using h
   apply Module.eq_of_isLocalized_span (Set.range (γ ∘ g)) hγ
-    (fun c => LocalizedModule (Submonoid.powers c.1) (Module.Dual A₁ C))
-    (fun c => LocalizedModule.mkLinearMap (Submonoid.powers c.1) (Module.Dual A₁ C))
+    (fun c => LocalizedModule (Submonoid.powers c.val) (Module.Dual A₁ C))
+    (fun c => LocalizedModule.mkLinearMap (Submonoid.powers c.val) (Module.Dual A₁ C))
   rintro ⟨_, j, rfl⟩
   let Cg := Localization.Away (e ((1 : A₁) ⊗ₜ[A] g j)).1
   let Dg := Localization.Away (e ((1 : A₁) ⊗ₜ[A] g j)).2

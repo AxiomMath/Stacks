@@ -627,7 +627,7 @@ theorem exists_prodCover_factorization [CompactSpace S] [QuasiSeparatedSpace S] 
   have hrange : Set.range (Wo.ι ≫ prodLiftScheme B S hS A A' α β) ⊆ Set.range (O i).ι := by
     rw [AlgebraicGeometry.Scheme.Opens.range_ι]
     rintro - ⟨x, rfl⟩
-    exact hWole x.2
+    exact hWole x.property
   set ρ : (Wo : Scheme.{u}) ⟶ ((O i : Scheme.{u})) :=
     AlgebraicGeometry.IsOpenImmersion.lift (O i).ι
       (Wo.ι ≫ prodLiftScheme B S hS A A' α β) hrange with hρ

@@ -9,6 +9,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.EtaleCharts
 public import StacksFrontier.AlgebraicGeometry.Spaces.KernelPairRelation
 public import StacksFrontier.AlgebraicGeometry.Spaces.PointsAndCoverings.SpecialCoverings
 public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation.BigFppfSite
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Colimits of schemes that remain colimits of algebraic spaces

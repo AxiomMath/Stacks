@@ -270,8 +270,6 @@ namespace Space
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
     {F G : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site over `S` is slow
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 private instance hasPullbacks_presheaf_fibreDimension :
@@ -1202,13 +1200,13 @@ theorem isRetrocompact_setOf_exists_hasRelativeDimensionAt_le (hF : IsAlgebraicS
   have hKpre : IsOpen (φ ⁻¹' K) := hKopen.preimage hφcont
   have hDopen : IsOpen (h.symm ⁻¹' (φ ⁻¹' K)) := hKpre.preimage h.symm.continuous
   have hchoose (y : {y : points B S hS (yoneda.obj U) // φ y ∈ K}) :
-      ∃ C : Set (T.obj U), IsOpen C ∧ IsCompact C ∧ h y.1 ∈ C ∧
+      ∃ C : Set (T.obj U), IsOpen C ∧ IsCompact C ∧ h y.val ∈ C ∧
         C ⊆ h.symm ⁻¹' (φ ⁻¹' K) := by
     obtain ⟨_, ⟨A, hA, rfl⟩, hyA, hAsub⟩ :=
       (T.obj U).isBasis_affineOpens.exists_subset_of_mem_open
-        (show h y.1 ∈ h.symm ⁻¹' (φ ⁻¹' K) by
-          simpa only [Set.mem_preimage, Homeomorph.symm_apply_apply] using y.2) hDopen
-    exact ⟨A, A.2, hA.isCompact, hyA, hAsub⟩
+        (show h y.val ∈ h.symm ⁻¹' (φ ⁻¹' K) by
+          simpa only [Set.mem_preimage, Homeomorph.symm_apply_apply] using y.property) hDopen
+    exact ⟨A, A.is_open', hA.isCompact, hyA, hAsub⟩
   choose C hCopen hCcompact hmemC hCsub using hchoose
   have hsubK (y : {y : points B S hS (yoneda.obj U) // φ y ∈ K}) :
       h ⁻¹' C y ⊆ φ ⁻¹' K := fun z hz => by
@@ -1266,7 +1264,7 @@ private theorem coe_openSubspacesOrderIso (hF : IsAlgebraicSpace B S hS F)
     (U : {U : Subfunctor F // IsOpenSubspace B S hS U}) :
     ((openSubspacesOrderIso B S hS F hF U : TopologicalSpace.Opens (points B S hS F)) :
         Set (points B S hS F)) =
-      Set.range (pointsMap B S hS U.1.toFunctor U.1.ι) :=
+      Set.range (pointsMap B S hS U.val.toFunctor U.val.ι) :=
   openSubspacesOrderIso_apply B S hS F hF U
 
 /-- **Stacks 04NW, the canonical open subspace.** The open subspace of the source of a morphism
@@ -1287,12 +1285,12 @@ dimension there is `0`. -/
 theorem mem_range_pointsMap_locallyQuasiFinitePart_iff (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) (hf : IsLocallyOfFiniteType B S hS f)
     (x : points B S hS F) :
-    x ∈ Set.range (pointsMap B S hS (locallyQuasiFinitePart B S hS hF hG f hf).1.toFunctor
-        (locallyQuasiFinitePart B S hS hF hG f hf).1.ι) ↔
+    x ∈ Set.range (pointsMap B S hS (locallyQuasiFinitePart B S hS hF hG f hf).val.toFunctor
+        (locallyQuasiFinitePart B S hS hF hG f hf).val.ι) ↔
       HasRelativeDimensionAt 0 B S hS f x := by
   have hrange : Set.range (pointsMap B S hS
-      (locallyQuasiFinitePart B S hS hF hG f hf).1.toFunctor
-      (locallyQuasiFinitePart B S hS hF hG f hf).1.ι) =
+      (locallyQuasiFinitePart B S hS hF hG f hf).val.toFunctor
+      (locallyQuasiFinitePart B S hS hF hG f hf).val.ι) =
       {x | ∃ d : ℕ∞, d ≤ (0 : ℕ∞) ∧ HasRelativeDimensionAt d B S hS f x} := by
     simpa only [locallyQuasiFinitePart, OrderIso.apply_symm_apply] using
       (openSubspacesOrderIso_apply B S hS F hF
@@ -1310,14 +1308,14 @@ is Stacks 04NV for the restriction. -/
 @[stacks 04NW "local quasi-finiteness of the restriction"]
 theorem isLocallyQuasiFinite_locallyQuasiFinitePart (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) (hf : IsLocallyOfFiniteType B S hS f) :
-    IsLocallyQuasiFinite B S hS ((locallyQuasiFinitePart B S hS hF hG f hf).1.ι ≫ f) := by
+    IsLocallyQuasiFinite B S hS ((locallyQuasiFinitePart B S hS hF hG f hf).val.ι ≫ f) := by
   set U := locallyQuasiFinitePart B S hS hF hG f hf with hU
-  have hft : IsLocallyOfFiniteType B S hS (U.1.ι ≫ f) :=
-    isLocallyOfFiniteType_comp B S hS U.2.1 hF hG U.1.ι f
-      (isLocallyOfFiniteType_of_isEtale B S hS hF (isEtale_ι_of_isOpenSubspace U.2)) hf
+  have hft : IsLocallyOfFiniteType B S hS (U.val.ι ≫ f) :=
+    isLocallyOfFiniteType_comp B S hS U.property.1 hF hG U.val.ι f
+      (isLocallyOfFiniteType_of_isEtale B S hS hF (isEtale_ι_of_isOpenSubspace U.property)) hf
   refine (isLocallyQuasiFinite_iff_forall_hasRelativeDimensionAt_zero B S hS
-    (U.1.ι ≫ f) hft).2 fun x' => ?_
-  exact (hasRelativeDimensionAt_iff_of_isOpenSubspace B S hS hF hG U.1 U.2 f x' 0).1
+    (U.val.ι ≫ f) hft).2 fun x' => ?_
+  exact (hasRelativeDimensionAt_iff_of_isOpenSubspace B S hS hF hG U.val U.property f x' 0).1
     ((mem_range_pointsMap_locallyQuasiFinitePart_iff B S hS hF hG f hf _).1 ⟨x', rfl⟩)
 
 /-- **Stacks 04NW, positive relative dimension outside the canonical open subspace.** At a point
@@ -1329,8 +1327,8 @@ theorem exists_one_le_hasRelativeDimensionAt_of_not_mem_locallyQuasiFinitePart
     (hF : IsAlgebraicSpace B S hS F) (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G)
     (hf : IsLocallyOfFiniteType B S hS f) (x : points B S hS F)
     (hx : x ∉ Set.range (pointsMap B S hS
-      (locallyQuasiFinitePart B S hS hF hG f hf).1.toFunctor
-      (locallyQuasiFinitePart B S hS hF hG f hf).1.ι)) :
+      (locallyQuasiFinitePart B S hS hF hG f hf).val.toFunctor
+      (locallyQuasiFinitePart B S hS hF hG f hf).val.ι)) :
     ∃ d : ℕ∞, 1 ≤ d ∧ HasRelativeDimensionAt d B S hS f x := by
   obtain ⟨d, hd⟩ := exists_hasRelativeDimensionAt B S hS hF hG f x
   refine ⟨d, Order.one_le_iff_ne_zero.mpr fun hzero => hx ?_, hd⟩
@@ -1345,20 +1343,21 @@ canonical. -/
 theorem le_locallyQuasiFinitePart (hF : IsAlgebraicSpace B S hS F)
     (hG : IsAlgebraicSpace B S hS G) (f : F ⟶ G) (hf : IsLocallyOfFiniteType B S hS f)
     (U : {U : Subfunctor F // IsOpenSubspace B S hS U})
-    (hU : IsLocallyQuasiFinite B S hS (U.1.ι ≫ f)) :
+    (hU : IsLocallyQuasiFinite B S hS (U.val.ι ≫ f)) :
     U ≤ locallyQuasiFinitePart B S hS hF hG f hf := by
-  have hft : IsLocallyOfFiniteType B S hS (U.1.ι ≫ f) :=
-    isLocallyOfFiniteType_comp B S hS U.2.1 hF hG U.1.ι f
-      (isLocallyOfFiniteType_of_isEtale B S hS hF (isEtale_ι_of_isOpenSubspace U.2)) hf
+  have hft : IsLocallyOfFiniteType B S hS (U.val.ι ≫ f) :=
+    isLocallyOfFiniteType_comp B S hS U.property.1 hF hG U.val.ι f
+      (isLocallyOfFiniteType_of_isEtale B S hS hF (isEtale_ι_of_isOpenSubspace U.property)) hf
   have hdim := (isLocallyQuasiFinite_iff_forall_hasRelativeDimensionAt_zero B S hS
-    (U.1.ι ≫ f) hft).1 hU
+    (U.val.ι ≫ f) hft).1 hU
   have hle : ((openSubspacesOrderIso B S hS F hF) U : Set (points B S hS F)) ⊆
       ((openSubspacesOrderIso B S hS F hF)
         (locallyQuasiFinitePart B S hS hF hG f hf) : Set (points B S hS F)) := by
     rw [coe_openSubspacesOrderIso, coe_openSubspacesOrderIso]
     rintro x ⟨x', rfl⟩
     exact (mem_range_pointsMap_locallyQuasiFinitePart_iff B S hS hF hG f hf _).2
-      ((hasRelativeDimensionAt_iff_of_isOpenSubspace B S hS hF hG U.1 U.2 f x' 0).2 (hdim x'))
+      ((hasRelativeDimensionAt_iff_of_isOpenSubspace B S hS hF hG U.val U.property f x' 0).2
+          (hdim x'))
   exact (openSubspacesOrderIso B S hS F hF).le_iff_le.mp hle
 
 /-- **Stacks 04NW, compatibility with arbitrary base change.** In a cartesian square of
@@ -1376,14 +1375,14 @@ theorem locallyQuasiFinitePart_preimage_of_isPullback
     (hY' : IsAlgebraicSpace B S hS Y') (hY : IsAlgebraicSpace B S hS Y)
     (hf : IsLocallyOfFiniteType B S hS f) :
     ∃ hf' : IsLocallyOfFiniteType B S hS f',
-      (locallyQuasiFinitePart B S hS hX' hY' f' hf').1 =
-        (locallyQuasiFinitePart B S hS hX hY f hf).1.preimage g' := by
+      (locallyQuasiFinitePart B S hS hX' hY' f' hf').val =
+        (locallyQuasiFinitePart B S hS hX hY f hf).val.preimage g' := by
   have hf' : IsLocallyOfFiniteType B S hS f' :=
     isLocallyOfFiniteType_of_isPullback' B S hS sq hX' hX hY' hY hf
   have hiso : locallyQuasiFinitePart B S hS hX' hY' f' hf' =
-      ⟨(locallyQuasiFinitePart B S hS hX hY f hf).1.preimage g',
-        isOpenSubspace_preimage B S hS g' (locallyQuasiFinitePart B S hS hX hY f hf).1 hX hX'
-          (locallyQuasiFinitePart B S hS hX hY f hf).2⟩ := by
+      ⟨(locallyQuasiFinitePart B S hS hX hY f hf).val.preimage g',
+        isOpenSubspace_preimage B S hS g' (locallyQuasiFinitePart B S hS hX hY f hf).val hX hX'
+          (locallyQuasiFinitePart B S hS hX hY f hf).property⟩ := by
     refine (openSubspacesOrderIso B S hS X' hX').injective (TopologicalSpace.Opens.ext ?_)
     rw [coe_openSubspacesOrderIso, coe_openSubspacesOrderIso]
     ext x'
@@ -1424,8 +1423,6 @@ theorem hasRelativeDimensionAt_zero_of_dimensionAtPoint_eq_zero
   exact hasFiberDimensionAt_zero_of_subsingleton
     ((BigFppfOver.toScheme B S hS).map c.h) (c.sourcePoint B S hS) hdimU
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the pullbacks of presheaves on the big fppf site in the statement is slow
 /-- A morphism of algebraic spaces over `S` which is locally of finite type is quasi-finite at
 the image of a point of a base change along a morphism from a represented object with
 subsingleton underlying scheme at which that base change has dimension `0`.
@@ -1451,18 +1448,16 @@ theorem isQuasiFiniteAt_of_dimensionAtPoint_eq_zero_of_subsingleton
   obtain ⟨hf', hUeq⟩ := locallyQuasiFinitePart_preimage_of_isPullback B S hS
     (IsPullback.of_hasPullback f g) hFib hX hTalg hY hf
   have hpart : z ∈ Set.range (pointsMap B S hS
-      (locallyQuasiFinitePart B S hS hFib hTalg (pullback.snd f g) hf').1.toFunctor
-      (locallyQuasiFinitePart B S hS hFib hTalg (pullback.snd f g) hf').1.ι) :=
+      (locallyQuasiFinitePart B S hS hFib hTalg (pullback.snd f g) hf').val.toFunctor
+      (locallyQuasiFinitePart B S hS hFib hTalg (pullback.snd f g) hf').val.ι) :=
     (mem_range_pointsMap_locallyQuasiFinitePart_iff B S hS hFib hTalg
       (pullback.snd f g) hf' z).2 hrel
   rw [hUeq, mem_range_pointsMap_preimage_iff] at hpart
   obtain ⟨w, hw⟩ := hpart
-  exact ⟨(locallyQuasiFinitePart B S hS hX hY f hf).1,
-    (locallyQuasiFinitePart B S hS hX hY f hf).2, w, hw,
+  exact ⟨(locallyQuasiFinitePart B S hS hX hY f hf).val,
+    (locallyQuasiFinitePart B S hS hX hY f hf).property, w, hw,
     isLocallyQuasiFinite_locallyQuasiFinitePart B S hS hX hY f hf⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the pullbacks of presheaves on the big fppf site in the statement is slow
 /-- **Stacks 06LS.** Let `f : X ⟶ Y` be a morphism of algebraic spaces over `S` which is
 locally of finite type, let `p` be a field-valued point of `Y` — a morphism `Spec k ⟶ Y` from
 the spectrum of a field over `S` — and let `z` be a point of the fibre `X ×_Y Spec k` at which

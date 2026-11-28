@@ -115,11 +115,11 @@ private noncomputable def maximalQCSupportedSubobject {X : Scheme.{u}}
 
 private noncomputable abbrev torsionModule {X : Scheme.{u}} [IsNoetherian X]
     (T : Set X) (F : X.Modules) [F.IsCoherent] : X.Modules :=
-  (maximalQCSupportedSubobject T F).1
+  (maximalQCSupportedSubobject T F).val
 
 private noncomputable def torsionModuleι {X : Scheme.{u}} [IsNoetherian X]
     (T : Set X) (F : X.Modules) [F.IsCoherent] : torsionModule T F ⟶ F :=
-  (maximalQCSupportedSubobject T F).1.arrow ≫ (supportedSectionsObject T F).arrow
+  (maximalQCSupportedSubobject T F).val.arrow ≫ (supportedSectionsObject T F).arrow
 
 private instance torsionModuleι_mono {X : Scheme.{u}} [IsNoetherian X]
     (T : Set X) (F : X.Modules) [F.IsCoherent] : Mono (torsionModuleι T F) := by
@@ -128,7 +128,7 @@ private instance torsionModuleι_mono {X : Scheme.{u}} [IsNoetherian X]
 
 private instance torsionModule_isCoherent {X : Scheme.{u}} [IsNoetherian X]
     (T : Set X) (F : X.Modules) [F.IsCoherent] : (torsionModule T F).IsCoherent := by
-  let : (torsionModule T F).IsQuasicoherent := (maximalQCSupportedSubobject T F).2
+  let : (torsionModule T F).IsQuasicoherent := (maximalQCSupportedSubobject T F).property
   exact isCoherent_of_mono
     (X := X) (F := F) (G := torsionModule T F) (torsionModuleι T F)
 
@@ -211,7 +211,7 @@ private lemma exists_associatedPoint_of_nonempty_support
   obtain ⟨D, hD, hDmax⟩ := C.exists_maximal hCne
   let hDirr : IsIrreducible (D : Set X) := hCirr ⟨D, hD⟩
   let x := hDirr.genericPoint
-  have hDclosed : IsClosed (D : Set X) := D.2
+  have hDclosed : IsClosed (D : Set X) := D.isClosed'
   have hDgen : IsGenericPoint x (D : Set X) :=
     hDirr.isGenericPoint_genericPoint hDclosed
   have hxS : x ∈ S := by
@@ -255,7 +255,7 @@ private lemma exists_associatedPoint_of_nonempty_support
     (by
       intro E hE
       obtain ⟨E₀, hE₀, rfl⟩ := Finset.mem_image.mp hE
-      exact E₀.2)
+      exact E₀.isClosed')
     hYcover
   rcases Finset.mem_image.mp hE with ⟨E', hE', rfl⟩
   have hDE : D ≤ E' := by
@@ -314,10 +314,10 @@ private lemma supportedSections_stalk_isZero {X : Scheme.{u}} (T : Set X)
   have hzero (a : P.stalk x) : a = 0 := by
     obtain ⟨U, hxU, s, rfl⟩ := P.exists_germ_eq a
     apply hι
-    have hs := (Scheme.Modules.mem_supportedSectionsSubmodule_iff T F U s.1).mp
-      s.2 x hxU hxT
+    have hs := (Scheme.Modules.mem_supportedSectionsSubmodule_iff T F U s.val).mp
+      s.property x hxU hxT
     rw [TopCat.Presheaf.stalkFunctor_map_germ_apply]
-    change TopCat.Presheaf.germ F.val.presheaf U x hxU s.1 = _
+    change TopCat.Presheaf.germ F.val.presheaf U x hxU s.val = _
     rw [hs]
     exact (((TopCat.Presheaf.stalkFunctor Ab.{u} x).map jf).hom.map_zero).symm
   exact AddCommGrpCat.isZero_iff_subsingleton.mpr
@@ -409,7 +409,7 @@ private lemma torsionModule_support_subset {X : Scheme.{u}} [IsNoetherian X]
   have := mono_supportedSectionsSubmodule_ι T F
   let e : (supportedSectionsObject T F : X.Modules) ≅ N.toSheafOfModules :=
     Subobject.underlyingIso N.ι
-  have : Mono ((maximalQCSupportedSubobject T F).1.arrow) := by infer_instance
+  have : Mono ((maximalQCSupportedSubobject T F).val.arrow) := by infer_instance
   have : Mono e.hom := ⟨fun {Z} a b h => by
     calc
       a = a ≫ (𝟙 _) := by rw [Category.comp_id]
@@ -417,19 +417,19 @@ private lemma torsionModule_support_subset {X : Scheme.{u}} [IsNoetherian X]
       _ = b ≫ (e.hom ≫ e.inv) := congrArg (fun k => k ≫ e.inv) h
       _ = b ≫ (𝟙 _) := by rw [e.hom_inv_id]
       _ = b := by rw [Category.comp_id]⟩
-  have : Mono ((maximalQCSupportedSubobject T F).1.arrow ≫ e.hom) := by
+  have : Mono ((maximalQCSupportedSubobject T F).val.arrow ≫ e.hom) := by
     refine ⟨fun {Z} a b h => ?_⟩
-    have h' : (a ≫ (maximalQCSupportedSubobject T F).1.arrow) ≫ e.hom =
-        (b ≫ (maximalQCSupportedSubobject T F).1.arrow) ≫ e.hom := by
+    have h' : (a ≫ (maximalQCSupportedSubobject T F).val.arrow) ≫ e.hom =
+        (b ≫ (maximalQCSupportedSubobject T F).val.arrow) ≫ e.hom := by
       calc
-        _ = a ≫ ((maximalQCSupportedSubobject T F).1.arrow ≫ e.hom) := Category.assoc ..
-        _ = b ≫ ((maximalQCSupportedSubobject T F).1.arrow ≫ e.hom) := h
+        _ = a ≫ ((maximalQCSupportedSubobject T F).val.arrow ≫ e.hom) := Category.assoc ..
+        _ = b ≫ ((maximalQCSupportedSubobject T F).val.arrow ≫ e.hom) := h
         _ = _ := (Category.assoc ..).symm
-    exact (cancel_mono ((maximalQCSupportedSubobject T F).1.arrow)).1
+    exact (cancel_mono ((maximalQCSupportedSubobject T F).val.arrow)).1
       ((cancel_mono e.hom).1 h')
   calc
     SheafOfModules.supp (torsionModule T F) ⊆ SheafOfModules.supp N.toSheafOfModules := by
-      exact support_subset_of_mono ((maximalQCSupportedSubobject T F).1.arrow ≫ e.hom)
+      exact support_subset_of_mono ((maximalQCSupportedSubobject T F).val.arrow ≫ e.hom)
     _ ⊆ T := by
       exact supportedSectionsSubmodule_support_subset T F
 
@@ -743,10 +743,10 @@ private lemma factors_through_torsionModule {X : Scheme.{u}} [IsNoetherian X]
   have hmax := (Classical.choose_spec
     (existsUnique_quasicoherentSubobject X F (supportedSectionsObject T F))).1 P
   obtain ⟨l, hl⟩ := hmax.surjective (g ≫ e.inv)
-  change l ≫ (maximalQCSupportedSubobject T F).1.arrow = g ≫ e.inv at hl
+  change l ≫ (maximalQCSupportedSubobject T F).val.arrow = g ≫ e.inv at hl
   refine ⟨l, ?_⟩
   dsimp [torsionModuleι]
-  have h3 : (l ≫ (maximalQCSupportedSubobject T F).1.arrow) ≫
+  have h3 : (l ≫ (maximalQCSupportedSubobject T F).val.arrow) ≫
       (supportedSectionsObject T F).arrow = f := by
     rw [hl]
     change (g ≫ (Subobject.underlyingIso N.ι).inv) ≫ (Subobject.mk N.ι).arrow = f

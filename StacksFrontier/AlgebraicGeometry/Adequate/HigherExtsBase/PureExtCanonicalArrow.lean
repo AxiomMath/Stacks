@@ -43,15 +43,12 @@ cocycle `f^a` of the resolution `(Iᐧ)^a`, read in `Mod(𝒪)`: exactly the sou
 * [Stacks Project, Tag 0708](https://stacks.math.columbia.edu/tag/0708)
 -/
 
+attribute [local instance] Stacks.Adequate.BigSite.hasSheafify_addCommGrpCat_self
+attribute [local instance] Stacks.Adequate.BigSite.wEqualsLocallyBijective_addCommGrpCat_self
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Abelian
-
--- The import of Tag 06ZW's module brings these instances into scope; they would replace the
--- abelian structure of the sheaves of modules used by every statement below.
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
 
 universe u
 

@@ -264,7 +264,7 @@ noncomputable def structureExtensionRegularInv :
     (evalOne (A := unitDGAlgebra X.O)
       ((structureAdjunction A).unit.app (regularModule (unitDGAlgebra X.O))))
     (evalOneClosed (A := unitDGAlgebra X.O)
-      ((structureAdjunction A).unit.app (regularModule (unitDGAlgebra X.O)))).2
+      ((structureAdjunction A).unit.app (regularModule (unitDGAlgebra X.O)))).property
 
 omit [HasWeakSheafify X.J (Type u)] in
 /-- `structureExtensionRegularInv` sends the unit of `A` to the image of the unit of `(O, 0)`
@@ -278,7 +278,7 @@ theorem structureExtensionRegularInv_one (U : X.Cᵒᵖ) :
       (evalOne (A := unitDGAlgebra X.O)
         ((structureAdjunction A).unit.app (regularModule (unitDGAlgebra X.O))))
       (evalOneClosed (A := unitDGAlgebra X.O) ((structureAdjunction A).unit.app
-        (regularModule (unitDGAlgebra X.O)))).2)
+        (regularModule (unitDGAlgebra X.O)))).property)
   exact this
 
 omit [HasWeakSheafify X.J (Type u)] in
@@ -547,6 +547,8 @@ theorem bijective_Qh_map_unitComplex
     have : IsIso (DerivedCategory.Qh.map (q.map s)) := Localization.inverts _ W _ hs
     have : IsIso (DerivedCategory.Qh.map (q.map t)) := Localization.inverts _ W _
       ((hqi t).2 ht)
+    have : Epi (DerivedCategory.Qh.map (q.map s)) := IsIso.epi_of_iso _
+    have : Epi (DerivedCategory.Qh.map (q.map t)) := IsIso.epi_of_iso _
     change DerivedCategory.Qh.map (q.map g) =
       inv (DerivedCategory.Qh.map (q.map s)) ≫ DerivedCategory.Qh.map (q.map f)
     rw [← cancel_epi (DerivedCategory.Qh.map (q.map s)), IsIso.hom_inv_id_assoc,

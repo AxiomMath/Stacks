@@ -133,10 +133,10 @@ private theorem exists_finiteAffineCoveringOverAffine
   · obtain ⟨Q, hfin, haff, hcov, hle⟩ :=
       BigFppfOver.exists_finite_affine_covering_refinement B S hS hU hR
     exact ⟨Q, fun _ => ⟨hfin, haff, hcov⟩, hle⟩
-  · refine ⟨⟨Σ V : BigFppfOver B S hS, {g : V ⟶ U // R g}, fun i => i.1, fun i => i.2.1⟩,
+  · refine ⟨⟨Σ V : BigFppfOver B S hS, {g : V ⟶ U // R g}, fun i => i.1, fun i => i.2.val⟩,
       fun h => absurd h hU, ?_⟩
     rw [PreZeroHypercover.presieve₀, Presieve.ofArrows_le_iff]
-    exact fun i => i.2.2
+    exact fun i => i.2.property
 
 /-- **Condition (2) of Stacks 0GN4 for the fppf site of a category fibred in groupoids over the big
 fppf category of `S`, at the objects lying over affine schemes.** Every covering sieve of an object

@@ -67,7 +67,7 @@ private noncomputable def tensorFractionRingToFractionRing
   have hu (y : Algebra.algebraMapSubmonoid B (nonZeroDivisors A)) :
       IsUnit (algebraMap B (FractionRing B) y) :=
     IsLocalization.map_units (FractionRing B)
-      ⟨y.1, algebraMapSubmonoid_nonZeroDivisors_le_of_flat A B y.2⟩
+      ⟨y.val, algebraMapSubmonoid_nonZeroDivisors_le_of_flat A B y.property⟩
   { IsLocalization.lift hu with commutes' := IsLocalization.lift_eq hu }
 
 /-- The map `B ⊗[A] Frac(A) → Frac(B)` along a flat algebra is injective. -/

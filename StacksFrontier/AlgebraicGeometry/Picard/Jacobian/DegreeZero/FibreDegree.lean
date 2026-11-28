@@ -261,7 +261,7 @@ theorem isLocallyConstant_residueFibreDegree [IsProper (B.inclusion.map f)]
     FinitePresentation.mk inferInstance inferInstance inferInstance
   have key : ∀ (M : (baseChange B hX hk f T).Modules) [M.IsFinitePresentation],
       SheafOfModules.IsInvertible (baseChange B hX hk f T).presheaf
-        (baseChange B hX hk f T).ringCatSheaf.2 M →
+        (baseChange B hX hk f T).ringCatSheaf.property M →
       IsLocallyConstant (fibreCoherentEulerCharacteristic (baseChangeSnd B hX hk f T) M) := by
     intro M _ hM
     have := SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree M 1

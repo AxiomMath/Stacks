@@ -170,14 +170,14 @@ killed by `R(α)`. -/
 def kerAevalPostcompPointsEquiv (α : A ⟶ A) [IsMonHom α] (R : ℤ[X]) :
     (aeval (Stacks.Picard.asEnd (postcompPoints A α)) R).ker ≃
       {x : 𝟙_ (Over (Spec (.of k))) ⟶ A // x ≫ endPolyEval α R = 1} where
-  toFun x := ⟨x.1.toMul, by
-    have h : (aeval (Stacks.Picard.asEnd (postcompPoints A α)) R) x.1 = 0 := x.2
+  toFun x := ⟨x.val.toMul, by
+    have h : (aeval (Stacks.Picard.asEnd (postcompPoints A α)) R) x.val = 0 := x.property
     rw [aeval_postcompPoints_apply] at h
     exact congrArg Additive.toMul h⟩
-  invFun x := ⟨Additive.ofMul x.1, by
-    change (aeval (Stacks.Picard.asEnd (postcompPoints A α)) R) (Additive.ofMul x.1) = 0
+  invFun x := ⟨Additive.ofMul x.val, by
+    change (aeval (Stacks.Picard.asEnd (postcompPoints A α)) R) (Additive.ofMul x.val) = 0
     rw [aeval_postcompPoints_apply]
-    exact congrArg Additive.ofMul x.2⟩
+    exact congrArg Additive.ofMul x.property⟩
   left_inv _ := rfl
   right_inv _ := rfl
 
@@ -195,8 +195,8 @@ private theorem etaleAt_iff_etaleAt_unit_of_mem_closedPoints [IsAlgClosed k] {y 
     AlgebraicGeometry.EtaleAt β.left y ↔
       AlgebraicGeometry.EtaleAt β.left ((η[A]).left (IsLocalRing.closedPoint k)) := by
   let point : 𝟙_ (Over (Spec (.of k))) ⟶ A := Over.homMk
-    ((pointEquivClosedPoint A.hom).symm ⟨y, hyclosed⟩).1
-    ((pointEquivClosedPoint A.hom).symm ⟨y, hyclosed⟩).2
+    ((pointEquivClosedPoint A.hom).symm ⟨y, hyclosed⟩).val
+    ((pointEquivClosedPoint A.hom).symm ⟨y, hyclosed⟩).property
   have hpoint : point.left (IsLocalRing.closedPoint k) = y :=
     congrArg Subtype.val ((pointEquivClosedPoint A.hom).apply_symm_apply ⟨y, hyclosed⟩)
   have htranslatePoint :=

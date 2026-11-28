@@ -162,7 +162,7 @@ noncomputable def degZeroRingHom : (grading L 0) →+* Γ(X, ⊤) where
     rw [show (((c * c' : grading L 0)) : sectionRing L)
         = (c : sectionRing L) * (c' : sectionRing L) from rfl,
       ← ratioR_mul L (unitSec L) (unitSec L) (le_nvOpen_unitSec L) (le_nvOpen_unitSec L)
-        (le_nvOpen_unitSec L) c.2 c'.2]
+        (le_nvOpen_unitSec L) c.property c'.property]
     exact ratioR_congr L rfl (Stacks.GradedSections.mul (unitSec L) (unitSec L)) (unitSec L) _ _
       (congrArg (DirectSum.of (powSections L) 0) (mul_unitSec L)) _
   map_zero' := map_zero _
@@ -206,7 +206,7 @@ theorem chartRingMap_fromZero {d : ℕ} (a : powSections L d) (c : grading L 0) 
         (HomogeneousLocalization.fromZeroRingHom (grading L)
           (Submonoid.powers (DirectSum.of (powSections L) d a)) c)
       = X.presheaf.map (homOfLE (le_top : nvOpen L a ≤ ⊤)).op (degZeroRingHom L c) := by
-  have h0 : ((c : sectionRing L)) ∈ grading L (0 • d) := by simpa only [zero_smul] using c.2
+  have h0 : ((c : sectionRing L)) ∈ grading L (0 • d) := by simpa only [zero_smul] using c.property
   have hmk : HomogeneousLocalization.fromZeroRingHom (grading L)
         (Submonoid.powers (DirectSum.of (powSections L) d a)) c
       = HomogeneousLocalization.Away.mk (grading L)
@@ -227,7 +227,7 @@ theorem chartRingMap_fromZero {d : ℕ} (a : powSections L d) (c : grading L 0) 
       ratioR_congr L rfl (Stacks.GradedSections.mul a (unitSec L)) a _ (le_refl (nvOpen L a))
         (congrArg (DirectSum.of (powSections L) d) (mul_unitSec_right L a)) z
   rw [← hmulcongr, ratioR_mul L a (unitSec L) (le_refl (nvOpen L a)) (le_nvOpen_unitSec L) _
-    (Stacks.ExternalGrading.of_mem_summand d a) c.2, ratioR_of_self, one_mul, ratioR_apply,
+    (Stacks.ExternalGrading.of_mem_summand d a) c.property, ratioR_of_self, one_mul, ratioR_apply,
     ← res_ratio L (unitSec L) (le_nvOpen_unitSec L) (le_nvOpen_unitSec L) le_top]
   rfl
 

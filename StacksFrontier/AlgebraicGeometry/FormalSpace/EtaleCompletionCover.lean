@@ -219,10 +219,10 @@ theorem exists_completion_cover_of_isRepresentableEtale
       (Q : QuotientSystem B S hS (TopologicalRing.CompletionOver f))
       (g : ContinuousHom D Q) (_ : g.toRingHom = TopologicalRing.CompletionOver.canonicalMap f)
       (w : formalSpectrum Q ⟶ E) (σ : Y.obj c.2.1 ⟶ formalSpectrum Q),
-      w ≫ φ = formalSpectrumMap hA g ∧ σ ≫ w = c.2.2.1.2 := fun c =>
+      w ≫ φ = formalSpectrumMap hA g ∧ σ ≫ w = c.2.2.val.2 := fun c =>
     exists_completion_lift_of_etale_chart hA hIadic D hD φ
-      (formallyEtale_hom_of_isRepresentableEtale φ hφ) c.1 c.2.1 c.2.2.1.1
-      c.2.2.2.1 c.2.2.2.2.1 c.2.2.1.2 c.2.2.2.2.2
+      (formallyEtale_hom_of_isRepresentableEtale φ hφ) c.1 c.2.1 c.2.2.val.1
+      c.2.2.property.1 c.2.2.property.2.1 c.2.2.val.2 c.2.2.property.2.2
   choose C instC f hf Q g hg w σ hw hσ using hlift
   refine ⟨K, C, instC, f, hf, Q, g, hg, w, hw, ?_⟩
   rw [Sheaf.isLocallySurjective_sigmaDesc_iff]

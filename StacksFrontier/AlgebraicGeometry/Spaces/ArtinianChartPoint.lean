@@ -95,8 +95,8 @@ theorem exists_lift_of_etale_of_isArtinianLocal {P₀ T₀ : Scheme.{u}} (q : P�
   let A₁ := Γ(T₁, ⊤)
   let : Algebra A A₁ := π₀.appTop.hom.toAlgebra
   have hnil : IsNilpotent (maximalIdeal A₁) := by
-    rw [← IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
-    exact IsArtinianRing.isNilpotent_jacobson_bot
+    rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
+    exact IsArtinianRing.isNilpotent_jacobson _
   let g : C →ₐ[A] A₁ ⧸ maximalIdeal A₁ :=
     { toRingHom := ι.comp ((residue S).comp (algebraMap C S))
       commutes' := fun a ↦ by

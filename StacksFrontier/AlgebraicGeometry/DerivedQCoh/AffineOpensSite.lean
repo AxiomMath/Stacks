@@ -201,7 +201,8 @@ by `AlgebraicGeometry.Scheme.isBasis_affineOpens`. -/
 instance : X.affineOpensToOpens.IsCoverDense (Opens.grothendieckTopology X) where
   is_cover U := by
     intro x hx
-    obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVU⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+    obtain ⟨_, ⟨V, hV, rfl⟩, hxV,
+        hVU⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
     exact ⟨V, homOfLE hVU, ⟨⟨V, hV⟩, 𝟙 _, homOfLE hVU, rfl⟩, hxV⟩
 
 /-- **The Zariski topology on the affine opens of `X`**, induced from the topology of `X.Opens`
@@ -275,7 +276,7 @@ theorem flat_presheaf_map_of_isAffineOpen {U V : X.Opens} (hU : IsAffineOpen U)
 which is the hypothesis of [Stacks, Tag 0GZR]. -/
 theorem flat_affineChaoticRingedSite_O_map {U V : X.affineChaoticRingedSite.Cᵒᵖ} (a : V ⟶ U) :
     RingHom.Flat (X.affineChaoticRingedSite.O.obj.map a).hom :=
-  flat_presheaf_map_of_isAffineOpen X V.unop.2 U.unop.2 (leOfHom a.unop)
+  flat_presheaf_map_of_isAffineOpen X V.unop.property U.unop.property (leOfHom a.unop)
 
 /-- The section rings of the structure sheaf of the affine site are commutative: they are rings
 of functions on a scheme, which the structure sheaf delivers as objects of `CommRingCat`. -/

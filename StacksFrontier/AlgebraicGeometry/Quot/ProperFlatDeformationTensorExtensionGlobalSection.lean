@@ -64,11 +64,6 @@ theorem ringOneHom_comp_map_comp_inclSheafSets_eq_of_incl (P : AlgebraExtension 
   hom_ext_sections fun U _ => h U
 
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasLimitsOfShape (Discrete J) (Cᵒᵖ ⥤ Type u)` (for `⊤_ Sheaf J (Type u)`) exceeds the
--- default typeclass budget
-set_option maxHeartbeats 800000 in
--- elaborating the nested `sheafCompose`/`forget₂` sheaf-of-modules terms is heavy
 /-- **A global section of the kernel read in the middle term, sectionwise**: the image in the
 middle term of a global section `w` of the kernel is a global section `z` as soon as the inclusion
 of the value of `w` at `1` is the value of `z`, over every object. -/
@@ -86,11 +81,6 @@ theorem ringOneHom_comp_map_comp_inclSheafSets_eq_of_forall (P : AlgebraExtensio
   hom_ext_sections fun U p => h U p
 
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasLimitsOfShape (Discrete J) (Cᵒᵖ ⥤ Type u)` (for `⊤_ Sheaf J (Type u)`) exceeds the
--- default typeclass budget
-set_option maxHeartbeats 800000 in
--- elaborating the nested `sheafCompose`/`forget₂` sheaf-of-modules terms is heavy
 /-- `Deformation.AlgebraExtension.ringOneHom_comp_map_comp_inclSheafSets_eq_of_forall`, with the
 middle term read through the forgetful functor of commutative rings. -/
 theorem ringOneHom_comp_map_comp_inclSheafSets_eq_of_forall_commRing
@@ -106,11 +96,6 @@ theorem ringOneHom_comp_map_comp_inclSheafSets_eq_of_forall_commRing
           w ≫ P.inclSheafSets = z :=
   hom_ext_sections fun U p => h U p
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasLimitsOfShape (Discrete J) (Cᵒᵖ ⥤ Type u)` (for `⊤_ Sheaf J (Type u)`) exceeds the
--- default typeclass budget
-set_option maxHeartbeats 800000 in
--- elaborating the nested `sheafCompose`/`forget₂` sheaf-of-modules terms is heavy
 /-- The converse reading: if the image in the middle term of a global section `w` of the kernel
 is `z`, the inclusion of the value of `w` at `1` is the value of `z`, over every object. -/
 theorem incl_eq_of_ringOneHom_comp_map_comp_inclSheafSets_eq (P : AlgebraExtension a M)
@@ -141,8 +126,6 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   (x : DeformationObject iΛ (cartesianProperFlatProjection B S hS ⋙ Over.post B.inclusion) y₀ hy₀)
   (hsq : RingHom.ker (residueMap x.algebra) ^ 2 = ⊥)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for these limits on the small étale site is slow
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high)
@@ -151,8 +134,6 @@ local instance (priority := high)
     HasLimitsOfShape (Discrete J) ((smallEtaleRingedTopos B S hS Z).Cᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for these limits on the small étale site is slow
 /-- The terminal sheaf of sets on the small étale site (instance search times out without this
 shortcut). -/
 local instance (priority := high)
@@ -160,13 +141,11 @@ local instance (priority := high)
     (Z : AlgebraicSpaces B S hS) :
     HasLimitsOfShape (Discrete PEmpty.{1}) (smallEtaleRingedTopos B S hS Z).Topos :=
   haveI : HasLimitsOfShape (Discrete PEmpty.{1})
-      ((SmallEtale B S hS Z.1)ᵒᵖ ⥤ Type u) :=
+      ((SmallEtale B S hS Z.obj)ᵒᵖ ⥤ Type u) :=
     functorCategoryHasLimitsOfShape
   hasLimitsOfShape_of_hasLimitsOfShape_createsLimitsOfShape
-    (sheafToPresheaf (SmallEtale.topology B S hS Z.1) (Type u))
+    (sheafToPresheaf (SmallEtale.topology B S hS Z.obj) (Type u))
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for these limits on the small étale site is slow
 /-- Discrete limits of presheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high)
@@ -175,8 +154,6 @@ local instance (priority := high)
     HasLimitsOfShape (Discrete J) ((SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for these limits on the small étale site is slow
 /-- Discrete limits indexed by `Type` of presheaves of sets on the small étale site (instance
 search times out without this shortcut). -/
 local instance (priority := high)
@@ -185,8 +162,6 @@ local instance (priority := high)
     HasLimitsOfShape (Discrete J) ((SmallEtale B S hS F)ᵒᵖ ⥤ Type u) :=
   inferInstance
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for these limits on the small étale site is slow
 /-- Discrete limits of sheaves of sets on the small étale site (instance search times out
 without this shortcut). -/
 local instance (priority := high)
@@ -210,8 +185,6 @@ local instance (priority := high)
     HasTerminal (Sheaf (SmallEtale.topology B S hS F) (Type u)) :=
   hasDiscreteLimits_topos_ProperFlatDeformationTensorExtensionGlobalSection B S hS F PEmpty
 
-set_option maxHeartbeats 800000 in
--- the statement and the final `exact` elaborate large explicit sheaf-of-modules terms
 /-- **The section `1 ⊗ a` of the ideal of a deformation, on sheaves of sets**: in the extension
 `AlgebraicGeometry.Space.deformationTensorAlgebraExtension`, the unit section followed by `1 ⊗ a`
 and the inclusion of the ideal into `i⁻¹𝒪_{X'}` is the inverse image along the inclusion
@@ -222,11 +195,11 @@ theorem
     {Y : AlgebraicSpaces B S hS} (g : deformationSpace B S hS x ⟶ Y)
     (a : deformationBaseKernel B S hS x hsq) :
     ringOneHom ((sheafCompose (SmallEtale.topology B S hS
-          (deformationThickening B S hS x hsq).1.toFunctor)
+          (deformationThickening B S hS x hsq).val.toFunctor)
         (forget₂ CommRingCat.{u} RingCat.{u})).obj
           (smallEtaleRingedTopos B S hS (deformationFibreSpace B S hS x hsq)).O) ≫
         (moduleSheafFunctor ((sheafCompose (SmallEtale.topology B S hS
-          (deformationThickening B S hS x hsq).1.toFunctor)
+          (deformationThickening B S hS x hsq).val.toFunctor)
           (forget₂ CommRingCat.{u} RingCat.{u})).obj
             (smallEtaleRingedTopos B S hS (deformationFibreSpace B S hS x hsq)).O)).map
           (baseRingTensorSection B S hS (deformationFibreSpace B S hS x hsq)
@@ -237,24 +210,24 @@ theorem
         (ringOneHom (structureRingSheaf B S hS (deformationSpace B S hS x)) ≫
           (moduleSheafFunctor (structureRingSheaf B S hS (deformationSpace B S hS x))).map
             (unitModuleMul B S hS (deformationSpace B S hS x)
-              (globalFunctionsOfMap (deformationStructureMap B S hS x) a.1))) := by
+              (globalFunctionsOfMap (deformationStructureMap B S hS x) a.val))) := by
   have hc := ringOneHom_comp_map_conormalInverseImageι_modulePullbackGlobalSection B S hS
     (deformationThickening B S hS x hsq)
     (isFirstOrderThickening_deformationThickening B S hS x hsq)
     (preimageIdealSection B S hS (deformationStructureMap B S hS x)
       (rangeSubspace B S hS (deformationBaseImmersion B S hS x)
         (isClosedImmersion_deformationBaseImmersion B S hS x hsq))
-      ⟨a.1, (closedSubspaceBaseIdeal_rangeSubspace B S hS (deformationBaseImmersion B S hS x)
-        (isClosedImmersion_deformationBaseImmersion B S hS x hsq)).symm ▸ a.2⟩)
+      ⟨a.val, (closedSubspaceBaseIdeal_rangeSubspace B S hS (deformationBaseImmersion B S hS x)
+        (isClosedImmersion_deformationBaseImmersion B S hS x hsq)).symm ▸ a.property⟩)
   have hs' : preimageIdealSection B S hS (deformationStructureMap B S hS x)
       (rangeSubspace B S hS (deformationBaseImmersion B S hS x)
         (isClosedImmersion_deformationBaseImmersion B S hS x hsq))
-      ⟨a.1, (closedSubspaceBaseIdeal_rangeSubspace B S hS (deformationBaseImmersion B S hS x)
-        (isClosedImmersion_deformationBaseImmersion B S hS x hsq)).symm ▸ a.2⟩ ≫
+      ⟨a.val, (closedSubspaceBaseIdeal_rangeSubspace B S hS (deformationBaseImmersion B S hS x)
+        (isClosedImmersion_deformationBaseImmersion B S hS x hsq)).symm ▸ a.property⟩ ≫
       (definingIdealSheaf B S hS (deformationSpace B S hS x)
         (deformationThickening B S hS x hsq)).ι =
       unitModuleMul B S hS (deformationSpace B S hS x)
-        (globalFunctionsOfMap (deformationStructureMap B S hS x) a.1) :=
+        (globalFunctionsOfMap (deformationStructureMap B S hS x) a.val) :=
     preimageIdealSection_ι B S hS _ _ _
   have hm := congrArg (fun m : SheafOfModules.unit (structureRingSheaf B S hS
       (deformationSpace B S hS x)) ⟶ SheafOfModules.unit (structureRingSheaf B S hS
@@ -275,8 +248,8 @@ theorem
       (preimageIdealSection B S hS (deformationStructureMap B S hS x)
         (rangeSubspace B S hS (deformationBaseImmersion B S hS x)
           (isClosedImmersion_deformationBaseImmersion B S hS x hsq))
-        ⟨a.1, (closedSubspaceBaseIdeal_rangeSubspace B S hS (deformationBaseImmersion B S hS x)
-          (isClosedImmersion_deformationBaseImmersion B S hS x hsq)).symm ▸ a.2⟩))
+        ⟨a.val, (closedSubspaceBaseIdeal_rangeSubspace B S hS (deformationBaseImmersion B S hS x)
+          (isClosedImmersion_deformationBaseImmersion B S hS x hsq)).symm ▸ a.property⟩))
     (conormalInverseImageι B S hS (deformationThickening B S hS x hsq)
       (isFirstOrderThickening_deformationThickening B S hS x hsq))
     (fun U => deformationTensorAlgebraExtension_incl_baseRingTensorSection B S hS x hsq g a
@@ -286,24 +259,22 @@ theorem
 closed fibre, as a functor of small étale sites, is continuous. -/
 local instance : (smallEtalePostcomp B S hS (deformationThickeningIso B S hS x hsq).hom
     (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))).IsContinuous
-    (SmallEtale.topology B S hS y₀.obj.obj.left.1)
-    (SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).1) :=
+    (SmallEtale.topology B S hS y₀.obj.obj.left.obj)
+    (SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).obj) :=
   smallEtalePostcomp_isContinuous B S hS _ _
 
 /-- Postcomposition with the isomorphism `X₀ ≅ Z` of the space a deformation deforms onto its
 closed fibre, as a functor of small étale sites, is cocontinuous. -/
 local instance : (smallEtalePostcomp B S hS (deformationThickeningIso B S hS x hsq).hom
     (isEtale_hom_of_iso B S hS (deformationThickeningIso B S hS x hsq))).IsCocontinuous
-    (SmallEtale.topology B S hS y₀.obj.obj.left.1)
-    (SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).1) :=
+    (SmallEtale.topology B S hS y₀.obj.obj.left.obj)
+    (SmallEtale.topology B S hS (deformationFibreSpace B S hS x hsq).obj) :=
   smallEtalePostcomp_isCocontinuous B S hS _ _
 
 variable {x} (r : (cartesianProperFlatProjection B S hS).obj x.point ⟶
     (cartesianProperFlatProjection B S hS).obj y₀)
   (hr : (cartesianProperFlatProjection B S hS).map x.arrow ≫ r = 𝟙 _)
 
-set_option maxHeartbeats 800000 in
--- the statement and the `refine` chain elaborate large explicit sheaf-of-modules terms
 /-- **The section `1 ⊗ v` of `𝒪_{X₀} ⊗_k 𝔪_A`, on sheaves of sets**: in the extension
 `AlgebraicGeometry.Space.deformationTensorBaseExtension` of a deformation, on the space `X₀` it
 deforms, the unit section followed by `1 ⊗ v` (read through
@@ -312,9 +283,9 @@ inverse image along `X₀ ≅ Z ⊆ X'` of the function `g^♯a` of `X'`, `a ∈
 read in `Γ(Spec A)`, through `(e ≫ i)⁻¹𝒪_{X'} ≅ (i⁻¹𝒪_{X'})|_{X₀}`. -/
 theorem incl_baseRingTensorSection_comp_deformationTensorLinearIdealIso_inv
     (v : RingHom.squareZeroKer (residueMap x.algebra) (residueMap_surjective' x.algebra) hsq)
-    (V : (SmallEtale B S hS y₀.obj.obj.left.1)ᵒᵖ)
+    (V : (SmallEtale B S hS y₀.obj.obj.left.obj)ᵒᵖ)
     (p : (sectionsFunctor _ V).obj
-      (⊤_ Sheaf (SmallEtale.topology B S hS y₀.obj.obj.left.1) (Type u))) :
+      (⊤_ Sheaf (SmallEtale.topology B S hS y₀.obj.obj.left.obj) (Type u))) :
     (deformationTensorBaseExtension B S hS hsq r hr).incl
         ((baseRingTensorSection B S hS y₀.obj.obj.left (baseFieldHom B S hS (hy₀ := hy₀))
             (RingHom.squareZeroKer (residueMap x.algebra) (residueMap_surjective' x.algebra)
@@ -334,7 +305,7 @@ theorem incl_baseRingTensorSection_comp_deformationTensorLinearIdealIso_inv
                       (baseResidueFieldEquiv B S hS hy₀) (deformationBaseImmersion_Γ_comp B S hS x)
                       (deformationBaseImmersion_Γ_surjective B S hS x)
                       (deformationBaseImmersion_Γ_ker_sq B S hS x hsq)
-                      (residueMap_surjective' x.algebra) hsq).inv.hom v).1))))) p := by
+                      (residueMap_surjective' x.algebra) hsq).inv.hom v).val))))) p := by
   have hL := baseRingTensorSection_deformationTensorLinearIdealIso_inv B S hS x hsq v
   have hZ :=
     ringOneHom_comp_map_baseRingTensorSection_comp_deformationTensorAlgebraExtension_inclSheafSets
@@ -357,7 +328,7 @@ theorem incl_baseRingTensorSection_comp_deformationTensorLinearIdealIso_inv
                       (baseResidueFieldEquiv B S hS hy₀) (deformationBaseImmersion_Γ_comp B S hS x)
                       (deformationBaseImmersion_Γ_surjective B S hS x)
                       (deformationBaseImmersion_Γ_ker_sq B S hS x hsq)
-                      (residueMap_surjective' x.algebra) hsq).inv.hom v).1)))) V p).symm
+                      (residueMap_surjective' x.algebra) hsq).inv.hom v).val)))) V p).symm
   refine Eq.trans ?_
     (Deformation.AlgebraExtension.incl_eq_of_ringOneHom_comp_map_comp_inclSheafSets_eq _ _ _ hZ _ _)
   have hv := congrArg (fun m => m.val.app V

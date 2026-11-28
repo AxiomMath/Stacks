@@ -183,7 +183,7 @@ public theorem isSystemPowerAnnihilated_of_isZero
     ((evaluation ℕᵒᵖ X.Modules).obj (op n)).map_isZero ((ObjectProperty.ι _).map_isZero hF)
   have hx : x = 0 := by
     simpa using congrArg (fun f : F.obj.obj (op n) ⟶ F.obj.obj (op n) =>
-      Scheme.Modules.Hom.app f V.1 x) (h.eq_of_src (𝟙 _) 0)
+      Scheme.Modules.Hom.app f V.val x) (h.eq_of_src (𝟙 _) 0)
   rw [hx, smul_zero]
 
 /-- **The completion of a power-annihilated coherent module is a uniformly power-annihilated

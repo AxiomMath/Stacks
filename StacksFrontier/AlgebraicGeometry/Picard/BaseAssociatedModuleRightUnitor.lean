@@ -134,7 +134,7 @@ with its one hypothesis discharged by
 public theorem baseAssociatedModuleTensorIso'_rightUnitor (τ : SiteKind) :
     Stacks.SheafOfModules.TensorPowerTransport.TensorIsoRightUnitor S.presheaf
       (zariskiStructureIsSheaf S) (baseRingedSite B S hS τ).O.obj
-      (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).2
+      (Stacks.SheafOfModules.Tensor.ringSheaf (baseRingedSite B S hS τ).O).property
       (baseAssociatedModule B S hS τ)
       (baseAssociatedModulePicardUnitIso B S hS τ)
       (baseAssociatedModuleTensorIso' B S hS τ) :=

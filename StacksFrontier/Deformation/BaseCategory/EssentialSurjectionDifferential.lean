@@ -392,7 +392,7 @@ theorem imageDMap_surjective_iff_cotangentSpaceMap_surjective (f : B ⟶ A) :
     abel
   · intro h w
     obtain ⟨x, hx⟩ := h w
-    have hmem := mem_range_cotangentComplex_of_map_mem f (x := x) (by rw [hx]; exact w.2)
+    have hmem := mem_range_cotangentComplex_of_map_mem f (x := x) (by rw [hx]; exact w.property)
     exact ⟨⟨x, hmem⟩, Subtype.ext ((imageDMap_coe f _).trans hx)⟩
 
 /-- `Im(d_B) → Im(d_A)` is injective exactly when `Ω_{B/Λ} ⊗_B k → Ω_{A/Λ} ⊗_A k` is: anything
@@ -592,7 +592,7 @@ theorem aug_ne_zero_iff_isUnit {x : kernelSubalgebra q D hD} :
     have hmul : (x : B) * (↑u⁻¹ : B) = 1 := hu ▸ u.mul_inv
     have hDinv : D (↑u⁻¹ : B) = 0 := by
       have h := hD (x : B) (↑u⁻¹ : B)
-      rw [hmul, map_one_eq_zero q D hD, x.2, mul_zero, add_zero] at h
+      rw [hmul, map_one_eq_zero q D hD, x.property, mul_zero, add_zero] at h
       exact (mul_eq_zero.mp h.symm).resolve_left hx
     exact isUnit_iff_exists_inv.mpr ⟨⟨_, hDinv⟩, Subtype.ext hmul⟩
   · intro hx hz
@@ -676,7 +676,7 @@ include hq ht hDt in
 /-- The derivation vanishes on the image of `derivationKerHom`. -/
 theorem map_derivationKerHom (x : derivationKerObj q hq D hD ht hDt) :
     D ((derivationKerHom q hq D hD ht hDt).hom x) = 0 :=
-  (mem_kernelSubalgebra q D hD).mp x.2
+  (mem_kernelSubalgebra q D hD).mp x.property
 
 include hq hD ht hDt in
 /-- **The key step of Stacks 06H0, part (2).** Let `f : B ⟶ A` be a surjection in `𝒞_Λ` and let
@@ -726,7 +726,7 @@ theorem surjective_iff_imageDMap_surjective (f : B ⟶ A) :
   · intro hf
     have hcot := (surjective_hom_iff_surjective_cotangentMap f).mp hf
     intro w
-    obtain ⟨z, hz⟩ := w.2
+    obtain ⟨z, hz⟩ := w.property
     obtain ⟨y, rfl⟩ := hcot z
     refine ⟨⟨(residueExt B).cotangentComplex y, ⟨y, rfl⟩⟩, Subtype.ext ?_⟩
     rwa [imageDMap_coe, Algebra.Extension.CotangentSpace.map_cotangentComplex]
@@ -734,7 +734,7 @@ theorem surjective_iff_imageDMap_surjective (f : B ⟶ A) :
     rw [surjective_hom_iff_surjective_cotangentMap]
     intro x
     obtain ⟨v, hv⟩ := h ⟨(residueExt A).cotangentComplex x, ⟨x, rfl⟩⟩
-    obtain ⟨y, hy⟩ := v.2
+    obtain ⟨y, hy⟩ := v.property
     have hdiff : (residueExt A).cotangentComplex
         (x - Algebra.Extension.Cotangent.map (residueExtHom f) y) = 0 := by
       rw [map_sub, ← Algebra.Extension.CotangentSpace.map_cotangentComplex, hy,
@@ -1019,7 +1019,7 @@ theorem isEssentialSurjection_iff_relativeCotangentSpaceMap_bijective
   intro ξ hξ
   obtain ⟨y, rfl⟩ := Submodule.mkQ_surjective (relativeCotangentSubmodule B) ξ
   rw [relativeCotangentSpaceMap_mk, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hξ
-  have hyB : (y : B) ∈ (residueExt B).ker := (residueExt_ker B).ge y.2
+  have hyB : (y : B) ∈ (residueExt B).ker := (residueExt_ker B).ge y.property
   have hdB : (residueExt B).cotangentComplex
       (Algebra.Extension.Cotangent.mk ⟨(y : B), hyB⟩) = 0 := by
     refine (injective_iff_map_eq_zero

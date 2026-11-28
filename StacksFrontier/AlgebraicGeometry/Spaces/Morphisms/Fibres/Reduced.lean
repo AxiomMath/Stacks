@@ -273,7 +273,7 @@ private theorem exists_reduced_open_neighborhood_of_reduced_stalk
 /-- The largest open subscheme of a scheme that is reduced: the union of all reduced open
 subschemes. -/
 private noncomputable def reducedOpenLocus (X : Scheme.{u}) : X.Opens :=
-  ⨆ V : {V : X.Opens // IsReduced V.toScheme}, V.1
+  ⨆ V : {V : X.Opens // IsReduced V.toScheme}, V.val
 
 /-- A point with reduced local ring lies in the reduced open locus. -/
 private theorem mem_reducedOpenLocus_of_reduced_stalk
@@ -287,27 +287,27 @@ private theorem isReduced_reducedOpenLocus (X : Scheme.{u}) :
     IsReduced (reducedOpenLocus X).toScheme := by
   let W := reducedOpenLocus X
   let J := {V : X.Opens // IsReduced V.toScheme}
-  let coverOpen : J → W.toScheme.Opens := fun i => W.ι ⁻¹ᵁ i.1
+  let coverOpen : J → W.toScheme.Opens := fun i => W.ι ⁻¹ᵁ i.val
   have hcover : TopologicalSpace.IsOpenCover coverOpen := by
     apply TopologicalSpace.IsOpenCover.mk
     apply le_antisymm
     · exact le_top
     · intro x hx
-      have hxW : (x.1 : X) ∈ reducedOpenLocus X := x.2
+      have hxW : (x.val : X) ∈ reducedOpenLocus X := x.property
       rw [reducedOpenLocus, TopologicalSpace.Opens.mem_iSup] at hxW
       obtain ⟨i, hi⟩ := hxW
       refine TopologicalSpace.Opens.mem_iSup.mpr ⟨i, ?_⟩
-      change (x.1 : X) ∈ i.1
+      change (x.val : X) ∈ i.val
       exact hi
   let 𝒰 := Scheme.openCoverOfIsOpenCover W.toScheme coverOpen hcover
   have hred : ∀ i : 𝒰.I₀, IsReduced (𝒰.X i) := by
     intro i
     change IsReduced (coverOpen i).toScheme
-    let e := Scheme.Opens.isoOfLE (le_iSup (fun V : J => V.1) i)
+    let e := Scheme.Opens.isoOfLE (le_iSup (fun V : J => V.val) i)
     have hOpen : AlgebraicGeometry.IsOpenImmersion e.hom := by
       let _ : IsIso e.hom := e.isIso_hom
       exact IsOpenImmersion.of_isIso e.hom
-    exact @isReduced_of_isOpenImmersion _ _ e.hom hOpen i.2
+    exact @isReduced_of_isOpenImmersion _ _ e.hom hOpen i.property
   exact IsReduced.of_openCover W.toScheme 𝒰
 
 /-! ### Stalks of a flat scheme over a discrete valuation ring -/
@@ -465,7 +465,7 @@ private theorem exists_specializes_closedPoint_of_closedMap
     (hf : IsClosedMap f) (x : X) :
     ∃ y : X, f y = IsLocalRing.closedPoint (CommRingCat.of R) ∧ x ⤳ y := by
   have hspec : f x ⤳ IsLocalRing.closedPoint (CommRingCat.of R) :=
-    (PrimeSpectrum.le_iff_specializes _ _).mp (IsLocalRing.le_maximalIdeal (f x).2.1)
+    (PrimeSpectrum.le_iff_specializes _ _).mp (IsLocalRing.le_maximalIdeal (f x).isPrime.ne_top')
   obtain ⟨y, hyC, hyf⟩ := hspec.mem_closed (hf _ isClosed_closure)
     ⟨x, subset_closure (Set.mem_singleton x), rfl⟩
   exact ⟨y, hyf, specializes_iff_mem_closure.mpr hyC⟩

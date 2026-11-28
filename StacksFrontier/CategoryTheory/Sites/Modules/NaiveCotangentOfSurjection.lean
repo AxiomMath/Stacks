@@ -112,7 +112,7 @@ theorem conormalToNaiveCotangentConormal_conormalClass {R : Sheaf J CommRingCat.
             (freeAlgebraSheafCoefficientMap J A (underlyingPresheaf J B)).hom
             (𝟙 B : B ⟶ B).hom
             (Stacks.Sites.Conormal.hom_of_square
-              (coefficientMap_comp_canonicalPresentation J A B a)) X x.2⟩ :=
+              (coefficientMap_comp_canonicalPresentation J A B a)) X x.property⟩ :=
   Stacks.Sites.Conormal.conormalSheafMapOfSquare_conormalClass.{u, u, u, u} J R A A _ B B r
     (freeAlgebraSheafCoefficientMap J A (underlyingPresheaf J B)) a
     (canonicalPresentation J A B a)
@@ -221,16 +221,16 @@ private theorem conormalToNaiveCotangentConormal_class_comp (X : Cᵒᵖ) (x : k
         (freeAlgebraSheafCoefficientMap J A (underlyingPresheaf J B)).hom
         (𝟙 B : B ⟶ B).hom
         (Stacks.Sites.Conormal.hom_of_square
-          (coefficientMap_comp_canonicalPresentation J A B a)) X x.2⟩
+          (coefficientMap_comp_canonicalPresentation J A B a)) X x.property⟩
   have e₃ := Stacks.Sites.Conormal.conormalSheafMapOfSquare_conormalClass.{u, u, u, u} J A A'
     A A' B B' (𝟙 A) (𝟙 A') a a' f β hsq.symm X x
   have e₄ := conormalToNaiveCotangentConormal_conormalClass J A' B' a' (𝟙 A') X
     ⟨f.hom.app X x, Stacks.Sites.Conormal.kernelIdeal_le_comap_square a.hom a'.hom f.hom β.hom
-      (Stacks.Sites.Conormal.hom_of_square hsq.symm) X x.2⟩
+      (Stacks.Sites.Conormal.hom_of_square hsq.symm) X x.property⟩
   have h : (canonicalFreeAlgebraMapOfSquare J A A' B B' f β).hom.app X
       ((freeAlgebraSheafCoefficientMap J A (underlyingPresheaf J B)).hom.app X x) =
       (freeAlgebraSheafCoefficientMap J A' (underlyingPresheaf J B')).hom.app X (f.hom.app X x) :=
-    congrArg (fun t : A ⟶ _ ↦ t.hom.app X x.1)
+    congrArg (fun t : A ⟶ _ ↦ t.hom.app X x.val)
       (freeAlgebraSheafCoefficientMap_comp_freeAlgebraMapOfSquare J A A' _ _ f
         (underlyingPresheafMap J B B' β))
   refine ((congrArg _ e₁).trans e₂).trans (Eq.trans ?_ ((congrArg (fun t ↦
@@ -878,7 +878,7 @@ theorem surjectionEta_comp_comparison :
           (freeAlgebraSheafCoefficientMap J A (surjectionGenerators J A)).hom
           (𝟙 B : B ⟶ B).hom
           (Stacks.Sites.Conormal.hom_of_square
-            (coefficientMap_comp_surjectionPresentation J A B a)) X x.2⟩
+            (coefficientMap_comp_surjectionPresentation J A B a)) X x.property⟩
     have e3 := conormalToNaiveCotangentConormal_conormalClass J A B a (𝟙 A) X x
     have e4 : (freeAlgebraMap J A (surjectionGenerators J A) (underlyingPresheaf J B)
         (surjectionGeneratorsMap J A B a)).hom.app X

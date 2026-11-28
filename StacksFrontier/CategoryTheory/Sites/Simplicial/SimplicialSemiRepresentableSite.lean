@@ -257,11 +257,11 @@ theorem GrothendieckTopology.topologyOfCoverings_coverings (J : GrothendieckTopo
     exact hE
   · intro U S hS
     let E : PreZeroHypercover.{u} U :=
-      ⟨Σ V : C, {f : V ⟶ U // S f}, fun p => p.1, fun p => p.2.1⟩
+      ⟨Σ V : C, {f : V ⟶ U // S f}, fun p => p.1, fun p => p.2.val⟩
     have hgen : Sieve.generate E.presieve₀ = S := by
       refine le_antisymm ?_ ?_
       · rintro V f ⟨W, h, g, ⟨p⟩, rfl⟩
-        exact S.downward_closed p.2.2 h
+        exact S.downward_closed p.2.property h
       · intro V f hf
         exact ⟨V, 𝟙 V, f, .mk (⟨V, ⟨f, hf⟩⟩ : Σ V : C, {f : V ⟶ U // S f}), by simp⟩
     have hcov : E.presieve₀ ∈ J.toCoverage U := by

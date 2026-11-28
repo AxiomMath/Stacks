@@ -242,8 +242,6 @@ theorem exists_chartSquare_ringKrullDim_closedFibreEtaleLocalRing_eq_fiberStalk
 
 /-! ### Geometric points of a fibre product -/
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site needs a deep search
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_EtaleLocalRingFibreDimension :

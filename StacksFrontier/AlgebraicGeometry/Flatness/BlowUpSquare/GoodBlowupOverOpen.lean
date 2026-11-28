@@ -135,7 +135,7 @@ image in `U` by factoring `t` through the open subscheme `U`. -/
 theorem isGoodBlowupOver_chartBlowupToBase (C : AffineChart S) :
     S.IsGoodBlowupOver (C.U : S.X.Opens) C.chartBlowupToBase where
   range_subset := Set.range_subset_iff.2 fun z =>
-    (AlgebraicGeometry.blowUpToBase C.blowupCentreIdealSheaf z).2
+    (AlgebraicGeometry.blowUpToBase C.blowupCentreIdealSheaf z).property
   isGoodOver := C.isGoodOver_chartBlowupToBase
   existsUnique_lift {T} t ht hgood := by
     have hfac : IsOpenImmersion.lift (C.U : S.X.Opens).ι t (range_subset_range_ι ht) ≫
@@ -178,7 +178,7 @@ restriction of `b_{U₂}` over `U₁`: both have the two conditions over `U₁`,
 them. -/
 theorem restrict (hp : S.IsGoodBlowupOver W p) (hVW : V ≤ W) :
     S.IsGoodBlowupOver V ((p ⁻¹ᵁ V).ι ≫ p) where
-  range_subset := Set.range_subset_iff.2 fun z => z.2
+  range_subset := Set.range_subset_iff.2 fun z => z.property
   isGoodOver := hp.isGoodOver.comp_of_flat (p ⁻¹ᵁ V).ι
   existsUnique_lift {T} t ht hgood := by
     obtain ⟨k, hk, huniq⟩ := hp.existsUnique_lift t (ht.trans hVW) hgood

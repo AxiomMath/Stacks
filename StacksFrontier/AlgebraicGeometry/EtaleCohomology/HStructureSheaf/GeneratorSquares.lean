@@ -94,9 +94,6 @@ end AddCommGrpCat
 
 namespace AlgebraicGeometry.BigHOver
 
--- See `StacksFrontier.AlgebraicGeometry.EtaleCohomology.HStructureSheaf.AffineAcyclic`.
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-
 variable (B : BigHSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
   [HasSheafify (fppfTopology B S hS) AddCommGrpCat.{u + 1}]
   [(fppfTopology B S hS).WEqualsLocallyBijective AddCommGrpCat.{u + 1}]

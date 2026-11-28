@@ -570,33 +570,35 @@ variable {I : Type u} [Preorder I] [IsDirected I (· ≤ ·)] (D : DescentSituat
 /-- **The tower of fibre products** `i ↦ X_i ×_{S_i} Y_i` over the stages `i ≥ 0`, with the
 comparison morphisms `AlgebraicGeometry.baseChangeProduct` as transition morphisms. -/
 def towerDiagram : D.Stagesᵒᵖ ⥤ Scheme.{u} where
-  obj k := pullback (pullback.snd x (D.transition k.unop.2))
-    (pullback.snd y (D.transition k.unop.2))
+  obj k := pullback (pullback.snd x (D.transition k.unop.property))
+    (pullback.snd y (D.transition k.unop.property))
   map {k k'} e := baseChangeProduct x y
-    (D.transition_comp_transition k'.unop.2 (show k'.unop.1 ≤ k.unop.1 from leOfHom e.unop))
-  map_id k := baseChangeProduct_of_eq_id x y _ (D.transition_refl k.unop.1)
+    (D.transition_comp_transition k'.unop.property
+        (show k'.unop.val ≤ k.unop.val from leOfHom e.unop))
+  map_id k := baseChangeProduct_of_eq_id x y _ (D.transition_refl k.unop.val)
   map_comp {k k' k''} e e' := (baseChangeProduct_comp x y _ _ _
-    (D.transition_comp_transition (show k''.unop.1 ≤ k'.unop.1 from leOfHom e'.unop)
-      (show k'.unop.1 ≤ k.unop.1 from leOfHom e.unop))).symm
+    (D.transition_comp_transition (show k''.unop.val ≤ k'.unop.val from leOfHom e'.unop)
+      (show k'.unop.val ≤ k.unop.val from leOfHom e.unop))).symm
 
 /-- **The cone of the tower with apex `X ×_S Y`**, whose legs are the comparison morphisms from
 the limit. -/
 def towerCone : Cone (towerDiagram D x y) where
   pt := pullback (pullback.snd x (D.projection D.base)) (pullback.snd y (D.projection D.base))
   π :=
-    { app k := baseChangeProduct x y (D.projection_comp_transition k.unop.2)
+    { app k := baseChangeProduct x y (D.projection_comp_transition k.unop.property)
       naturality {k k'} e := by
         dsimp only [Functor.const_obj_obj, Functor.const_obj_map, towerDiagram]
         rw [Category.id_comp]
         exact (baseChangeProduct_comp x y _ _ _
-          (D.projection_comp_transition (show k'.unop.1 ≤ k.unop.1 from leOfHom e.unop))).symm }
+          (D.projection_comp_transition (show k'.unop.val ≤ k.unop.val from leOfHom e.unop))).symm }
 
 /-- The transition morphisms of the base-changed system are base changes of the transition
 morphisms of the system. -/
 lemma directedBaseChangeDiagram_map_eq {k k' : D.Stagesᵒᵖ} (e : k ⟶ k') :
     (directedBaseChangeDiagram D.system D.base (productToBase x y)).map e =
-      pullback.map (D.transition k.unop.2) (productToBase x y) (D.transition k'.unop.2)
-        (productToBase x y) (D.transition (show k'.unop.1 ≤ k.unop.1 from leOfHom e.unop))
+      pullback.map (D.transition k.unop.property) (productToBase x y) (D.transition
+          k'.unop.property)
+        (productToBase x y) (D.transition (show k'.unop.val ≤ k.unop.val from leOfHom e.unop))
         (𝟙 _) (𝟙 _)
         (by rw [Category.comp_id, D.transition_comp_transition])
         (by rw [Category.comp_id, Category.id_comp]) := by
@@ -609,8 +611,8 @@ lemma directedBaseChangeDiagram_map_eq {k k' : D.Stagesᵒᵖ} (e : k ⟶ k') :
 /-- The legs of the base-changed cone are base changes of the projections of the system. -/
 lemma directedBaseChangeCone_π_eq (k : D.Stagesᵒᵖ) :
     (directedBaseChangeCone D.system D.base (productToBase x y) D.limitCone).π.app k =
-      pullback.map (D.projection D.base) (productToBase x y) (D.transition k.unop.2)
-        (productToBase x y) (D.projection k.unop.1) (𝟙 _) (𝟙 _)
+      pullback.map (D.projection D.base) (productToBase x y) (D.transition k.unop.property)
+        (productToBase x y) (D.projection k.unop.val) (𝟙 _) (𝟙 _)
         (by rw [Category.comp_id, D.projection_comp_transition])
         (by rw [Category.comp_id, Category.id_comp]) := by
   apply pullback.hom_ext
@@ -622,7 +624,7 @@ lemma directedBaseChangeCone_π_eq (k : D.Stagesᵒᵖ) :
 /-- The tower is isomorphic to the base change of the system along `X₀ ×_{S₀} Y₀ ⟶ S₀`. -/
 def towerDiagramIso :
     towerDiagram D x y ≅ directedBaseChangeDiagram D.system D.base (productToBase x y) :=
-  NatIso.ofComponents (fun k => towerProductIso x y (D.transition k.unop.2)) (by
+  NatIso.ofComponents (fun k => towerProductIso x y (D.transition k.unop.property)) (by
     intro k k' e
     rw [directedBaseChangeDiagram_map_eq]
     exact baseChangeProduct_towerProductHom x y _)
@@ -651,47 +653,49 @@ quasi-separatedly over the stages of the system, and its limit is `X ×_S Y`. -/
 def towerSituation : DescentSituation.{u, u} D.Stages where
   system := towerDiagram D x y
   transition_affine {k k'} e := by
-    have hu := D.transition_comp_transition k'.unop.2
-      (show k'.unop.1 ≤ k.unop.1 from leOfHom e.unop)
+    have hu := D.transition_comp_transition k'.unop.property
+      (show k'.unop.val ≤ k.unop.val from leOfHom e.unop)
     have sq := isPullback_prodMap_base (isPullback_baseChangeStage x hu)
       (isPullback_baseChangeStage y hu)
-    have : IsAffineHom (D.transition (show k'.unop.1 ≤ k.unop.1 from leOfHom e.unop)) :=
+    have : IsAffineHom (D.transition (show k'.unop.val ≤ k.unop.val from leOfHom e.unop)) :=
       D.transition_affine _
     exact MorphismProperty.IsStableUnderBaseChange.of_isPullback sq.flip inferInstance
   quasiCompact k := by
-    change CompactSpace (pullback (pullback.snd x (D.transition k.2))
-      (pullback.snd y (D.transition k.2)) : Scheme.{u})
-    have := D.quasiCompact k.1
-    have : QuasiCompact (pullback.snd x (D.transition k.2)) :=
+    change CompactSpace (pullback (pullback.snd x (D.transition k.property))
+      (pullback.snd y (D.transition k.property)) : Scheme.{u})
+    have := D.quasiCompact k.val
+    have : QuasiCompact (pullback.snd x (D.transition k.property)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (IsPullback.of_hasPullback x (D.transition k.2)) inferInstance
-    have : QuasiCompact (pullback.snd y (D.transition k.2)) :=
+        (IsPullback.of_hasPullback x (D.transition k.property)) inferInstance
+    have : QuasiCompact (pullback.snd y (D.transition k.property)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (IsPullback.of_hasPullback y (D.transition k.2)) inferInstance
-    have : QuasiCompact (pullback.snd (pullback.snd x (D.transition k.2))
-        (pullback.snd y (D.transition k.2))) :=
+        (IsPullback.of_hasPullback y (D.transition k.property)) inferInstance
+    have : QuasiCompact (pullback.snd (pullback.snd x (D.transition k.property))
+        (pullback.snd y (D.transition k.property))) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback _ _) inferInstance
     exact QuasiCompact.compactSpace_of_compactSpace
-      (pullback.snd (pullback.snd x (D.transition k.2)) (pullback.snd y (D.transition k.2)) ≫
-        pullback.snd y (D.transition k.2))
+      (pullback.snd (pullback.snd x (D.transition k.property))
+          (pullback.snd y (D.transition k.property)) ≫
+        pullback.snd y (D.transition k.property))
   quasiSeparated k := by
-    change QuasiSeparatedSpace (pullback (pullback.snd x (D.transition k.2))
-      (pullback.snd y (D.transition k.2)) : Scheme.{u})
-    have := D.quasiSeparated k.1
-    have : QuasiSeparated (pullback.snd x (D.transition k.2)) :=
+    change QuasiSeparatedSpace (pullback (pullback.snd x (D.transition k.property))
+      (pullback.snd y (D.transition k.property)) : Scheme.{u})
+    have := D.quasiSeparated k.val
+    have : QuasiSeparated (pullback.snd x (D.transition k.property)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (IsPullback.of_hasPullback x (D.transition k.2)) inferInstance
-    have : QuasiSeparated (pullback.snd y (D.transition k.2)) :=
+        (IsPullback.of_hasPullback x (D.transition k.property)) inferInstance
+    have : QuasiSeparated (pullback.snd y (D.transition k.property)) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
-        (IsPullback.of_hasPullback y (D.transition k.2)) inferInstance
-    have : QuasiSeparated (pullback.snd (pullback.snd x (D.transition k.2))
-        (pullback.snd y (D.transition k.2))) :=
+        (IsPullback.of_hasPullback y (D.transition k.property)) inferInstance
+    have : QuasiSeparated (pullback.snd (pullback.snd x (D.transition k.property))
+        (pullback.snd y (D.transition k.property))) :=
       MorphismProperty.IsStableUnderBaseChange.of_isPullback
         (IsPullback.of_hasPullback _ _) inferInstance
     exact quasiSeparatedSpace_of_quasiSeparated
-      (pullback.snd (pullback.snd x (D.transition k.2)) (pullback.snd y (D.transition k.2)) ≫
-        pullback.snd y (D.transition k.2))
+      (pullback.snd (pullback.snd x (D.transition k.property))
+          (pullback.snd y (D.transition k.property)) ≫
+        pullback.snd y (D.transition k.property))
   limitCone := towerCone D x y
   isLimit := isLimitTowerCone D x y
   base := ⟨D.base, le_rfl⟩
@@ -705,7 +709,7 @@ universe of the schemes. It is essential surjectivity in
 theorem perfectDescendsAlongBaseChangedTower : PerfectDescendsAlongBaseChangedTower.{u, u} := by
   intro I _ _ D X₀ Y₀ x y _ _ _ _ E hE
   obtain ⟨k, -, Ek, hEk, eEk⟩ := (towerSituation D x y).perfect_isColimit.1 E hE
-  exact ⟨k.1, k.2, Ek, hEk, eEk⟩
+  exact ⟨k.val, k.property, Ek, hEk, eEk⟩
 
 /-- **[Stacks, Tag 09RF], descent of an isomorphism, along the tower of fibre products**: the
 proposition `AlgebraicGeometry.PerfectIsoDescendsAlongBaseChangedTower`, for index sets in the
@@ -717,7 +721,7 @@ theorem perfectIsoDescendsAlongBaseChangedTower :
   intro I _ _ D X₀ Y₀ x y _ _ _ _ i hi E F hE hF e
   obtain ⟨j, hij, ej⟩ :=
     (towerSituation D x y).exists_transition_iso_of_projection_iso ⟨i, hi⟩ E F hE hF e
-  exact ⟨j.1, hij, ej⟩
+  exact ⟨j.val, hij, ej⟩
 
 /-! ### Stacks 0G0L -/
 

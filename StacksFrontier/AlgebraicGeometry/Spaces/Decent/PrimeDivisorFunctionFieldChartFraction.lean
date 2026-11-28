@@ -170,7 +170,7 @@ theorem PrimeDivisor.genericChartMeromorphicToGeneric_eq_mk'
       IsLocalization.mk' (Z.genericTotalFractionRing B S hS hX hdec)
         (Z.chartSectionsToGenericHenselianLocalRing B S hS hX hdec p)
         ⟨Z.chartSectionsToGenericHenselianLocalRing B S hS hX hdec
-          (q : chartRing B S hS X hX (Z.genericEtaleChart B S hS hX hdec)), hle q.2⟩ :=
+          (q : chartRing B S hS X hX (Z.genericEtaleChart B S hS hX hdec)), hle q.property⟩ :=
     IsLocalization.map_mk' hle p q
   have key : Z.genericChartMeromorphicToGeneric B S hS hX hdec hInt hN m *
         algebraMap ↥(Z.genericHenselianLocalRing B S hS hX hdec)

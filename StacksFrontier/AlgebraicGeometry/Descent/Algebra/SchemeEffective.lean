@@ -423,7 +423,7 @@ theorem isEffective_of_transition [Module.FaithfullyFlat R A]
   · rw [hglue]
     simpa only [Over.comp_left, specOverMap_left, Category.assoc] using
       congrArg Over.Hom.left (transitionIso_invariant e θ (C.val : C →ₐ[R] B)
-        fun c ↦ (hCmem (C.val c)).mp c.2)
+        fun c ↦ (hCmem (C.val c)).mp c.property)
 
 end Producing
 

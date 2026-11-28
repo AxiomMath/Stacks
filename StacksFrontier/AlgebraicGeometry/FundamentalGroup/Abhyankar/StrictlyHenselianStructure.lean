@@ -122,7 +122,7 @@ theorem exists_ringEquiv_pi_of_isRegularLocalRing
         ∀ r, σ (Localization.awayMap (algebraMap A (standardTamelyRamifiedAlgebra A φ d)) φ r) =
           algebraMap _ (Q P) r := by
     intro P
-    have : (P : Ideal B).IsPrime := P.2.isPrime
+    have : (P : Ideal B).IsPrime := P.property.isPrime
     have : IsDomain (Q P) := Ideal.Quotient.isDomain _
     have : Module.Finite (Localization.Away φ) (Q P) :=
       Module.Finite.of_surjective (Ideal.Quotient.mkₐ _ (P : Ideal B)).toLinearMap

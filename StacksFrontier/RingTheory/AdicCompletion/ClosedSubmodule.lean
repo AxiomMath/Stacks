@@ -116,7 +116,7 @@ noncomputable def retraction [IsAdicComplete I M] (N : Submodule R M)
       have hmx : m = (m - (x : M)) + (x : M) := by abel
       change m ∈ N ⊔ (I ^ n • ⊤ : Submodule R M)
       rw [hmx]
-      exact add_mem (mem_sup_right hsub) (mem_sup_left x.2)
+      exact add_mem (mem_sup_right hsub) (mem_sup_left x.property)
 
 theorem retraction_of [IsAdicComplete I M] (N : Submodule R M)
     (hN : N = ⨅ n : ℕ, (N ⊔ (I ^ n • ⊤ : Submodule R M))) (x : N) :

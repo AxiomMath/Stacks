@@ -50,10 +50,10 @@ def AmpleSpreadsFromResidueFieldsToOpens : Prop :=
   ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
     ∀ {X' : AlgebraicSpaces B S hS} (f' : X' ⟶ representedAlgebraicSpace B S hS U),
       IsProper B S hS f'.hom →
-    ∀ (L' : Modules.{u, u} B S hS X'.1 X'.2),
-      Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X'.1)
+    ∀ (L' : Modules.{u, u} B S hS X'.obj X'.property),
+      Stacks.SheafOfModules.IsInvertible (structurePresheaf B S hS X'.obj)
         ((Stacks.SheafOfModules.Tensor.ringSheaf
-          (smallEtaleRingedSite B S hS X'.1 X'.2).O)).property L' →
+          (smallEtaleRingedSite B S hS X'.obj X'.property).O)).property L' →
     ∀ (u : (BigFppfOver.toScheme B S hS).obj U),
       (∀ ⦃X₀ : AlgebraicSpaces B S hS⦄ (p₀ : X₀ ⟶ X')
         (f₀ : X₀ ⟶ representedAlgebraicSpace B S hS
@@ -69,8 +69,6 @@ def AmpleSpreadsFromResidueFieldsToOpens : Prop :=
 
 variable {B S hS}
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` on presheaves over the big fppf site is slow
 /-- Pullbacks of presheaves on the big fppf site (instance search times out without this
 shortcut). -/
 instance hasPullbacks_presheaf_relativeAmpleResidueFieldOpens :
@@ -86,7 +84,8 @@ of `f'` to an open `V` of `U` is ampleness of `L'` over the open subspace of `h_
 (Stacks 0D33), and that subspace contains every point of `h_U` over `V`. -/
 theorem isRelativelyAmpleOver_range_openSubHom {U : BigFppfOver B S hS}
     {X' : AlgebraicSpaces B S hS} (f' : X' ⟶ representedAlgebraicSpace B S hS U)
-    (L' : Modules.{u, u} B S hS X'.1 X'.2) (V : ((BigFppfOver.toScheme B S hS).obj U).Opens)
+    (L' : Modules.{u, u} B S hS X'.obj
+        X'.property) (V : ((BigFppfOver.toScheme B S hS).obj U).Opens)
     (hV : ∀ ⦃X₁ : AlgebraicSpaces B S hS⦄ (p₁ : X₁ ⟶ X')
       (f₁ : X₁ ⟶ representedAlgebraicSpace B S hS (openSub U V)),
       IsPullback p₁ f₁ f' (ObjectProperty.homMk (yoneda.map (openSubHom U V))) →

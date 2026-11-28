@@ -128,7 +128,7 @@ second copy. -/
 private lemma mem_range_sec_or (z : (opens Y V W).toScheme) :
     z ∈ Set.range (sec Y V W) ∨
       ∃ w ∈ W, (doubleSectionCover Y V).chart true w = (opens Y V W).ι z := by
-  rcases Opens.mem_sup.1 z.2 with h0 | h1
+  rcases Opens.mem_sup.1 z.property with h0 | h1
   · exact Or.inl ((mem_range_sec_iff Y V W z).2 (Scheme.Hom.mem_opensRange.1 h0))
   · rw [← SetLike.mem_coe, Scheme.Hom.coe_image] at h1
     obtain ⟨w, hw, hwz⟩ := h1
@@ -269,7 +269,7 @@ public noncomputable def planeBasicOpenY : (Spec (.of (MvPolynomial (Fin 2) k)))
 /-- `D(xy)` is dense in the affine plane. -/
 public theorem dense_planeBasicOpenXY :
     Dense (planeBasicOpenXY k : Set (Spec (.of (MvPolynomial (Fin 2) k)))) := by
-  refine (planeBasicOpenXY k).2.dense ⟨⟨⊥, Ideal.isPrime_bot⟩, ?_⟩
+  refine (planeBasicOpenXY k).is_open'.dense ⟨⟨⊥, Ideal.isPrime_bot⟩, ?_⟩
   change MvPolynomial.X 0 * MvPolynomial.X 1 ∉ (⊥ : Ideal (MvPolynomial (Fin 2) k))
   rw [Ideal.mem_bot]
   exact mul_ne_zero (MvPolynomial.X_ne_zero 0) (MvPolynomial.X_ne_zero 1)

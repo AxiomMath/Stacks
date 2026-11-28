@@ -63,7 +63,7 @@ def clopenAmbient (V : Z.Opens) : X.Opens where
   carrier := (i.base '' (V : Set Z)ᶜ)ᶜ
   is_open' := by
     rw [isOpen_compl_iff]
-    exact i.isClosedEmbedding.isClosedMap _ (isClosed_compl_iff.mpr V.2)
+    exact i.isClosedEmbedding.isClosedMap _ (isClosed_compl_iff.mpr V.is_open')
 
 /-- `i⁻¹(X ∖ i(Z ∖ V)) = V`. -/
 theorem preimage_clopenAmbient (V : Z.Opens) : i ⁻¹ᵁ clopenAmbient i V = V := by

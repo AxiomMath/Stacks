@@ -183,7 +183,7 @@ instance isIso_boundedSectionsUnitBig_app
     ((InjectiveObject.ι (SheafOfModules.{u} (structureSheafRing X))).mapHomotopyCategoryPlus.obj
       Z).obj.as).1
     ((InjectiveObject.ι (SheafOfModules.{u} (structureSheafRing X))).mapHomotopyCategoryPlus.obj
-      Z).2
+      Z).property
   have := hn
   have hKI : CochainComplex.IsKInjective
       ((InjectiveObject.ι (SheafOfModules.{u} (structureSheafRing X))).mapHomotopyCategoryPlus.obj

@@ -171,9 +171,9 @@ public noncomputable def globalSectionsFullyFaithful
 open. -/
 public def adicInverseSystemTransitionLinearMap
     (S : Stacks.Algebraization.AdicInverseSystem.{u}) (U : S.X.affineOpens) (n : ℕ) :
-    Γ(S.system.obj (op (n + 1)), U.1) →ₗ[Γ(S.X, U.1)]
-      Γ(S.system.obj (op n), U.1) where
-  toAddHom := ((S.system.map (homOfLE (Nat.le_succ n)).op).app U.1).hom
+    Γ(S.system.obj (op (n + 1)), U.val) →ₗ[Γ(S.X, U.val)]
+      Γ(S.system.obj (op n), U.val) where
+  toAddHom := ((S.system.map (homOfLE (Nat.le_succ n)).op).app U.val).hom
   map_smul' r x := Scheme.Modules.Hom.app_smul (S.system.map (homOfLE (Nat.le_succ n)).op) r x
 
 /-- The kernel of a transition of an adic inverse system on affine sections is the corresponding
@@ -183,13 +183,13 @@ public theorem adicInverseSystem_transition_ker
     LinearMap.ker
       (adicInverseSystemTransitionLinearMap S U n) =
       S.I.ideal U ^ (n + 1) •
-        (⊤ : Submodule Γ(S.X, U.1)
-          Γ(S.system.obj (op (n + 1)), U.1)) := by
+        (⊤ : Submodule Γ(S.X, U.val)
+          Γ(S.system.obj (op (n + 1)), U.val)) := by
   obtain ⟨e, he⟩ := Stacks.Algebraization.AdicInverseSystem.sectionsQuotientEquiv S U n
   have hcomp : e.toLinearMap.comp
       (Submodule.mkQ (S.I.ideal U ^ (n + 1) •
-        (⊤ : Submodule Γ(S.X, U.1)
-          Γ(S.system.obj (op (n + 1)), U.1)))) =
+        (⊤ : Submodule Γ(S.X, U.val)
+          Γ(S.system.obj (op (n + 1)), U.val)))) =
       adicInverseSystemTransitionLinearMap S U n := by
     ext x
     exact he x

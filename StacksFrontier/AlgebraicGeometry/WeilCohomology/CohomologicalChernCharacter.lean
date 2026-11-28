@@ -158,7 +158,7 @@ private theorem stacksFlf_of_isFiniteLocallyFreeOfRank {X : Scheme.{u}} {L : X.M
 /-- An invertible module is finite locally free at the spelling the Grothendieck ring is built
 over: on a scheme it is finite locally free of rank one by Tag 0B8M. -/
 private theorem stacksFlf_of_isInvertible {X : Scheme.{u}} (L : X.Modules)
-    (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L) :
+    (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L) :
     Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} L :=
   stacksFlf_of_isFiniteLocallyFreeOfRank (r := 1) inferInstance
 
@@ -195,14 +195,14 @@ private theorem pull_coeff_eq_sum
       PowerSeries.map (𝔄.pull f) (ch Y α) = ch X (κ f α))
     (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-        (S.obj X).ringCatSheaf.2 L),
+        (S.obj X).ringCatSheaf.property L),
       ch X (VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔄 X (picardClassOf (S.obj X) L hL))
     {X P : C} (p : P ⟶ X) {E : (S.obj X).Modules}
     (hE : Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E) {k : ℕ}
     (L : Fin k → (S.obj P).Modules)
     (hL : ∀ j, AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj P).presheaf
-      (S.obj P).ringCatSheaf.2 (L j))
+      (S.obj P).ringCatSheaf.property (L j))
     (hsum : VectorBundleKZero.classOf (S.obj P)
         ((Scheme.Modules.pullback (S.map p)).obj E) =
       ∑ j, VectorBundleKZero.classOf (S.obj P) (L j)) (n : ℕ) :
@@ -247,12 +247,12 @@ theorem eq_of_cohomologicalChernCharacter
       PowerSeries.map (𝔄.pull f) (ch' Y α) = ch' X (κ f α))
     (hinv : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-        (S.obj X).ringCatSheaf.2 L),
+        (S.obj X).ringCatSheaf.property L),
       ch X (VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔄 X (picardClassOf (S.obj X) L hL))
     (hinv' : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-        (S.obj X).ringCatSheaf.2 L),
+        (S.obj X).ringCatSheaf.property L),
       ch' X (VectorBundleKZero.classOf (S.obj X) L) =
         expFirstChernClass 𝔄 X (picardClassOf (S.obj X) L hL))
     (X : C) (E : (S.obj X).Modules) (r : ℕ)
@@ -306,7 +306,7 @@ theorem exists_cohomologicalChernCharacter
     (hgrade : ∀ (X : C) (M : (S.obj X).Modules), chM X M ∈ gradedPowerSeries 𝔄 X)
     (hinvM : ∀ (X : C) (L : (S.obj X).Modules)
       (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-        (S.obj X).ringCatSheaf.2 L),
+        (S.obj X).ringCatSheaf.property L),
       chM X L = expFirstChernClass 𝔄 X (picardClassOf (S.obj X) L hL))
     (hpullM : ∀ {X Y : C} (f : X ⟶ Y) (E : (S.obj Y).Modules),
       Stacks.FiniteLocallyFree.IsFiniteLocallyFree.{u, u, u} E →
@@ -325,7 +325,7 @@ theorem exists_cohomologicalChernCharacter
             PowerSeries.map (𝔄.pull f) (ch Y α) = ch X (κ f α)) ∧
             ∀ (X : C) (L : (S.obj X).Modules)
               (hL : AlgebraicGeometry.SheafOfModules.IsInvertible (S.obj X).presheaf
-                (S.obj X).ringCatSheaf.2 L),
+                (S.obj X).ringCatSheaf.property L),
               ch X (VectorBundleKZero.classOf (S.obj X) L) =
                 expFirstChernClass 𝔄 X (picardClassOf (S.obj X) L hL) := by
   classical

@@ -139,7 +139,7 @@ theorem of_piece (i : ℕ) (z : Stacks.AmpleFiniteAvoidance.grading L i) :
     DirectSum.of (powSections L) i
         ((Stacks.ExternalGrading.summandEquiv (powSections L) i).symm z)
       = (z : sectionRing L) := by
-  obtain ⟨z₀, hz₀⟩ := z.2
+  obtain ⟨z₀, hz₀⟩ := z.property
   have hsym : (Stacks.ExternalGrading.summandEquiv (powSections L) i).symm z = z₀ := by
     have : (z : sectionRing L) i = z₀ := by rw [← hz₀, DirectSum.of_eq_same]
     exact this

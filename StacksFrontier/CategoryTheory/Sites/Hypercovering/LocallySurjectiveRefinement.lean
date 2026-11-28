@@ -192,12 +192,12 @@ private theorem isCoveringOver_sigmaPresievesHom (J : Pretopology C)
   let Z := sigmaPresieves U R
   let v := sigmaPresievesHom U R
   change Presieve.ofArrows
-    (fun j : {p : Z.I // v.f p = i} => (Z.obj j.1).left)
-    (fun j => (v.φ j.1).left ≫ eqToHom (congrArg (fun k => (U.obj k).left) j.2)) ∈
+    (fun j : {p : Z.I // v.f p = i} => (Z.obj j.val).left)
+    (fun j => (v.φ j.val).left ≫ eqToHom (congrArg (fun k => (U.obj k).left) j.property)) ∈
       J (U.obj i).left
   have hEq : Presieve.ofArrows
-      (fun j : {p : Z.I // v.f p = i} => (Z.obj j.1).left)
-      (fun j => (v.φ j.1).left ≫ eqToHom (congrArg (fun k => (U.obj k).left) j.2)) =
+      (fun j : {p : Z.I // v.f p = i} => (Z.obj j.val).left)
+      (fun j => (v.φ j.val).left ≫ eqToHom (congrArg (fun k => (U.obj k).left) j.property)) =
       R i := by
     apply le_antisymm
     · intro Y f hf

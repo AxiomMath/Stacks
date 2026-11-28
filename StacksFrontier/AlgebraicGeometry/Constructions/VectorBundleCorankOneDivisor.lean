@@ -72,7 +72,7 @@ private theorem isRegular_vectorBundleSections {X : Scheme.{u}} (F : X.Modules) 
   refine (Commute.isRegular_iff fun _ => Commute.all _ _).2 fun z₁ z₂ hz => ?_
   obtain ⟨y₁, rfl⟩ := θF.surjective z₁
   obtain ⟨y₂, rfl⟩ := θF.surjective z₂
-  exact congrArg θF (hs.1 (θF.injective (by simpa only [map_mul] using hz)))
+  exact congrArg θF (hs.left (θF.injective (by simpa only [map_mul] using hz)))
 
 section Divisor
 

@@ -79,13 +79,13 @@ private lemma exists_pointwise_dimension_gt_of_topologicalKrullDim_gt
   unfold topologicalKrullDimAt
   apply le_iInf
   intro U
-  let eU : U.1 → Y := Subtype.val
-  have heU : IsOpenEmbedding eU := U.2.2.isOpenEmbedding_subtypeVal
-  let q : LTSeries (TopologicalSpace.IrreducibleCloseds U.1) :=
+  let eU : U.val → Y := Subtype.val
+  have heU : IsOpenEmbedding eU := U.property.2.isOpenEmbedding_subtypeVal
+  let q : LTSeries (TopologicalSpace.IrreducibleCloseds U.val) :=
     LTSeries.mk p.length
       (fun k => ⟨eU ⁻¹' (p k : Set Y),
         (p k).isIrreducible.preimage heU
-          ⟨y, (p.strictMono.monotone (Fin.zero_le k)) hy, ⟨⟨y, U.2.1⟩, rfl⟩⟩,
+          ⟨y, (p.strictMono.monotone (Fin.zero_le k)) hy, ⟨⟨y, U.property.1⟩, rfl⟩⟩,
         (p k).isClosed.preimage heU.continuous⟩)
       (by
         intro a b hab
@@ -97,18 +97,18 @@ private lemma exists_pointwise_dimension_gt_of_topologicalKrullDim_gt
           intro hsub
           exact (not_le_of_gt (p.strictMono hab)) hsub
         obtain ⟨y', hyb, hya⟩ := Set.not_subset.mp hnot
-        have hUb : ((p b : Set Y) ∩ U.1).Nonempty :=
-          ⟨y, (p.strictMono.monotone (Fin.zero_le b)) hy, U.2.1⟩
+        have hUb : ((p b : Set Y) ∩ U.val).Nonempty :=
+          ⟨y, (p.strictMono.monotone (Fin.zero_le b)) hy, U.property.1⟩
         have hDiff : ((p b : Set Y) ∩ (p a : Set Y)ᶜ).Nonempty :=
           ⟨y', hyb, hya⟩
         obtain ⟨z, hzb, hzUV⟩ := (p b).isIrreducible.isPreirreducible
-          U.1 (p a : Set Y)ᶜ U.2.2 (isOpen_compl_iff.mpr (p a).isClosed) hUb hDiff
+          U.val (p a : Set Y)ᶜ U.property.2 (isOpen_compl_iff.mpr (p a).isClosed) hUb hDiff
         have hza : z ∈ (p a : Set Y) := by
-          have hzmem : (⟨z, hzUV.1⟩ : U.1) ∈ eU ⁻¹' (p a : Set Y) :=
-            @hba (⟨z, hzUV.1⟩ : U.1) (by simpa using hzb)
+          have hzmem : (⟨z, hzUV.1⟩ : U.val) ∈ eU ⁻¹' (p a : Set Y) :=
+            @hba (⟨z, hzUV.1⟩ : U.val) (by simpa using hzb)
           simpa using hzmem
         exact hzUV.2 hza)
-  have hq : (p.length : WithBot ℕ∞) ≤ topologicalKrullDim U.1 := by
+  have hq : (p.length : WithBot ℕ∞) ≤ topologicalKrullDim U.val := by
     apply le_iSup_of_le q
     rfl
   simpa [hp] using hq
@@ -121,9 +121,9 @@ private lemma topologicalKrullDimAt_le_of_isClosedEmbedding
   apply le_iInf
   intro V
   let W : {U : Set A // a ∈ U ∧ IsOpen U} :=
-    ⟨e ⁻¹' V.1, by simpa using V.2.1, V.2.2.preimage he.continuous⟩
+    ⟨e ⁻¹' V.val, by simpa using V.property.1, V.property.2.preimage he.continuous⟩
   refine (iInf_le _ W).trans ?_
-  exact (Set.restrictPreimage_isClosedEmbedding V.1 he).isInducing.topologicalKrullDim_le
+  exact (Set.restrictPreimage_isClosedEmbedding V.val he).isInducing.topologicalKrullDim_le
 
 private lemma fiberDimensionAt_le_of_closedImmersion_over
     {A B T : Scheme} (e : A ⟶ B) (u : A ⟶ T) (v : B ⟶ T)
@@ -178,12 +178,12 @@ private lemma exists_max_idealSheafData_of_isNoetherian
   let 𝒰 := Y.affineCover.finiteSubcover
   let V : 𝒰.I₀ → Y.affineOpens := fun i =>
     ⟨(𝒰.f i).opensRange, isAffineOpen_opensRange _⟩
-  have hV : ⨆ i, (V i).1 = ⊤ := by
+  have hV : ⨆ i, (V i).val = ⊤ := by
     simpa [V] using Scheme.OpenCover.iSup_opensRange 𝒰
   let R : 𝒰.I₀ → Type u := fun i =>
     ↑((PresheafedSpace.presheaf (SheafedSpace.toPresheafedSpace
       (LocallyRingedSpace.toSheafedSpace (Scheme.toLocallyRingedSpace Y)))).obj
-        (Opposite.op (V i).1))
+        (Opposite.op (V i).val))
   let e : Y.IdealSheafData ↪o (∀ i, Ideal (R i)) := {
     toFun := fun I i => I.ideal (V i)
     inj' := by
@@ -209,20 +209,20 @@ private lemma exists_max_idealSheafData_of_isNoetherian
     (Ideal.piOrderIso (R := R)).symm.toOrderEmbedding.wellFoundedGT
   let : WellFoundedGT (∀ i, Ideal (R i)) := hPi
   let : WellFoundedGT Y.IdealSheafData := OrderEmbedding.wellFoundedGT e
-  let toRange : A → Y.IdealSheafData := fun I => I.1
+  let toRange : A → Y.IdealSheafData := fun I => I.val
   have hrange : (Set.range toRange).Nonempty := by
     rcases hA with ⟨I, hI⟩
     exact ⟨I, ⟨⟨I, hI⟩, rfl⟩⟩
   obtain ⟨I, hIr, hmax⟩ := wellFounded_gt.has_min (Set.range toRange) hrange
   obtain ⟨I', hI'A⟩ := hIr
   subst I
-  refine ⟨I'.1, I'.2, ?_⟩
+  refine ⟨I'.val, I'.property, ?_⟩
   intro J hJA
-  obtain ⟨K, hKA, hIK, hJK⟩ := hdir I'.1 I'.2 J hJA
+  obtain ⟨K, hKA, hIK, hJK⟩ := hdir I'.val I'.property J hJA
   by_contra hnot
-  have hnotKI : ¬ K ≤ I'.1 := fun h => hnot (hJK.trans h)
-  have hne : I'.1 ≠ K := fun heq => hnotKI (heq ▸ le_rfl)
-  have hlt : I'.1 < K := lt_of_le_of_ne hIK hne
+  have hnotKI : ¬ K ≤ I'.val := fun h => hnot (hJK.trans h)
+  have hne : I'.val ≠ K := fun heq => hnotKI (heq ▸ le_rfl)
+  have hlt : I'.val < K := lt_of_le_of_ne hIK hne
   have hKr : toRange ⟨K, hKA⟩ ∈ Set.range toRange := ⟨⟨K, hKA⟩, rfl⟩
   exact hmax _ hKr hlt
 
@@ -910,7 +910,7 @@ private noncomputable def stageVar {T : Finset BigIndex.{u}} {a : BigIndex.{u}} 
 private noncomputable def stageVarMap {T T' : Finset BigIndex.{u}} (h : T ≤ T') :
     StageVar T → StageVar T' :=
   fun x => equivShrink _ ⟨((equivShrink (↑T : Type (u+1))).symm x : BigIndex.{u}),
-    h ((equivShrink (↑T : Type (u+1))).symm x).2⟩
+    h ((equivShrink (↑T : Type (u+1))).symm x).property⟩
 
 private lemma stageVarMap_varOf {T T' : Finset BigIndex.{u}} (h : T ≤ T') {a : BigIndex.{u}}
     (ha : a ∈ T) :

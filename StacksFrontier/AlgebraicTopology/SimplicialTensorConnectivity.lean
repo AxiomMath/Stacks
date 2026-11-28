@@ -126,7 +126,7 @@ public lemma simpKerι_app_apply (f : X ⟶ Y) (n : SimplexCategoryᵒᵖ)
 
 public lemma simpKerι_comp (f : X ⟶ Y) : simpKerι f ≫ f = 0 := by
   ext n : 2
-  exact LinearMap.ext fun x => LinearMap.mem_ker.mp x.2
+  exact LinearMap.ext fun x => LinearMap.mem_ker.mp x.property
 
 /-- A morphism of simplicial modules landing degreewise in the kernel of `f`, corestricted to
 that kernel. -/
@@ -193,7 +193,7 @@ public lemma decIdem_app_apply_eq_zero (n : SimplexCategoryᵒᵖ)
     ((decIdem N).app n).hom (x : (dec N).obj n) = 0 := by
   have h : ((decIdem N).app n).hom (x : (dec N).obj n) =
       ((decSection N).app n).hom (((decAug N).app n).hom (x : (dec N).obj n)) := rfl
-  rw [h, LinearMap.mem_ker.mp x.2, map_zero]
+  rw [h, LinearMap.mem_ker.mp x.property, map_zero]
 
 /-- Two morphisms into the reduced décalage agree as soon as they agree after the inclusion. -/
 public lemma decRed_hom_ext {Z : SimplicialObject (ModuleCat.{max v w} B)}

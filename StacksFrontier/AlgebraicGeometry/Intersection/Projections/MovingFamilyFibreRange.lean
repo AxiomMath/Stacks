@@ -129,11 +129,11 @@ line over `λ`**, the projection to `𝐏(V)` being its inverse. -/
 public def fibreHomeomorph (lam : movingLine k V L) (hlam : IsClosed ({lam} : Set _)) :
     projectiveSpaceOfModule k V ≃ₜ ↥((ambLine k V L).base ⁻¹' {lam}) where
   toFun y := ⟨(lineSection k V L lam hlam).base y, ambLine_lineSection k V L lam hlam y⟩
-  invFun z := (ambPoint k V L).base z.1
+  invFun z := (ambPoint k V L).base z.val
   left_inv y := ambPoint_lineSection k V L lam hlam y
-  right_inv z := Subtype.ext (lineSection_ambPoint_of_ambLine_eq k V L lam hlam z.2)
+  right_inv z := Subtype.ext (lineSection_ambPoint_of_ambLine_eq k V L lam hlam z.property)
   continuous_toFun := (lineSection k V L lam hlam).continuous.subtype_mk _
-  continuous_invFun := (ambPoint k V L).continuous.comp continuous_subtype_val
+  continuous_invFun := (ambPoint k V L).continuous.comp continuous_subtypeVal
 
 /-- **The section at `λ` is a homeomorphism onto the fibre over `λ`.** -/
 public theorem isHomeomorph_lineSection (lam : movingLine k V L)
@@ -165,15 +165,15 @@ restriction of the section at `λ`. -/
 public def movingFibreHomeomorph (lam : movingLine k V L) (hlam : IsClosed ({lam} : Set _))
     (S : Set (movingAmbient k V L)) :
     ↥(movingFibre k V L lam hlam S) ≃ₜ ↥(S ∩ (ambLine k V L).base ⁻¹' {lam}) where
-  toFun y := ⟨(lineSection k V L lam hlam).base y.1,
-    y.2, ambLine_lineSection k V L lam hlam y.1⟩
-  invFun z := ⟨(ambPoint k V L).base z.1, ambPoint_mem_movingFibre k V L lam hlam z.2⟩
-  left_inv y := Subtype.ext (ambPoint_lineSection k V L lam hlam y.1)
-  right_inv z := Subtype.ext (lineSection_ambPoint_of_ambLine_eq k V L lam hlam z.2.2)
+  toFun y := ⟨(lineSection k V L lam hlam).base y.val,
+    y.property, ambLine_lineSection k V L lam hlam y.val⟩
+  invFun z := ⟨(ambPoint k V L).base z.val, ambPoint_mem_movingFibre k V L lam hlam z.property⟩
+  left_inv y := Subtype.ext (ambPoint_lineSection k V L lam hlam y.val)
+  right_inv z := Subtype.ext (lineSection_ambPoint_of_ambLine_eq k V L lam hlam z.property.2)
   continuous_toFun :=
-    ((lineSection k V L lam hlam).continuous.comp continuous_subtype_val).subtype_mk _
+    ((lineSection k V L lam hlam).continuous.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun :=
-    ((ambPoint k V L).continuous.comp continuous_subtype_val).subtype_mk _
+    ((ambPoint k V L).continuous.comp continuous_subtypeVal).subtype_mk _
 
 /-- **The fibre of `S` over `λ` has the dimension of the slice of `S` over `λ`.** -/
 public theorem topologicalKrullDim_movingFibre (lam : movingLine k V L)

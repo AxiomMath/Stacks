@@ -110,8 +110,8 @@ theorem contains_strictHenselization_of_small (t : GeometricPoint S) {R : CommRi
   change B.Contains (strictHenselizationBoundedCone B hS t ι₀).pt
   exact Scheme.size_lt_of_isLimit_of_isAffine_of_size_le B.aleph0_lt_cutoff
     (etaleNeighborhoodBoundedFunctor B hS t ι₀ ⋙ etaleNeighborhoodDiagram B S hS t)
-    (fun j ↦ inferInstanceAs (IsAffine (Spec (boundedPresRing j.1.1))))
-    hJ hS (fun j ↦ size_spec_boundedPresRing_le ι₀ j.1.1)
+    (fun j ↦ inferInstanceAs (IsAffine (Spec (boundedPresRing j.val.1))))
+    hJ hS (fun j ↦ size_spec_boundedPresRing_le ι₀ j.val.1)
     (strictHenselizationBoundedConeIsLimit B hS t₀ ht₀)
 
 /-- **The strict henselization at a geometric point of a scheme of a big étale site lies in that

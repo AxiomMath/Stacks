@@ -50,7 +50,8 @@ the diagram computing the stalk `𝒪_{Y, y}`. -/
 def stalkToΓOfSpecializesCocone : Cocone ((OpenNhds.inclusion y).op ⋙ Y.presheaf) where
   pt := Γ(T, ⊤)
   ι :=
-    { app U := h.appLE U.unop.1 ⊤ (top_le_preimage_of_specializes h y hy U.unop.1 U.unop.2)
+    { app U := h.appLE U.unop.val ⊤ (top_le_preimage_of_specializes h y hy U.unop.val
+        U.unop.property)
       naturality := fun _ _ _ ↦ (h.map_appLE _ _).trans (Category.comp_id _).symm }
 
 /-- **The pullback of germs at `y` along a morphism landing in the generizations of `y`**: the

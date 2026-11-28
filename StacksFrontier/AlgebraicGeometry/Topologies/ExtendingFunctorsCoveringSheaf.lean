@@ -569,7 +569,7 @@ theorem isSheafFor_ofArrows_of_isZariskiSheaf {G : (Over S)ᵒᵖ ⥤ Type w}
     · have hr : Set.range (⇑(overOpenι (Yc i) ((f i).left ⁻¹ᵁ (f (iz z)).left.opensRange)
           ≫ f i).left) ⊆ (((f (iz z)).left.opensRange : X.left.Opens) : Set X.left) := by
         rintro _ ⟨y, rfl⟩
-        exact y.2
+        exact y.property
       have hlift := liftOverOpen_comp_overOpenι
         (overOpenι (Yc i) ((f i).left ⁻¹ᵁ (f (iz z)).left.opensRange) ≫ f i)
         (f (iz z)).left.opensRange hr

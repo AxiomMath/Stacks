@@ -230,7 +230,8 @@ noncomputable def _root_.AlgebraicGeometry.Scheme.Hom.derivedPullbackOpensRangeI
         derivedPullback (Scheme.toRingedSpaceIso j.isoOpensRange).hom ≅
       derivedPullback ((Scheme.toRingedSpaceIso j.isoOpensRange).hom ≫
         j.opensRange.ι.toLRSHom.toShHom) :=
-    Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical _ _
+    Stacks.DerivedPullback.Composition.derivedPullbackCompIsoCanonical
+      (Scheme.toRingedSpaceIso j.isoOpensRange).hom j.opensRange.ι.toLRSHom.toShHom
   exact e₁ ≪≫ e₂ ≪≫ eqToIso (by rw [h])
 
 /-- `Δ_*𝒪_X` is a module in degree zero. -/

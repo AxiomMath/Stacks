@@ -140,17 +140,17 @@ sheaf there is an affine open of the target over which the kernel on sections is
 Koszul-regular family generating a proper ideal. -/
 theorem exists_affine_koszul_kernel {Z X : Scheme.{u}} (j : Z ⟶ X) [IsClosedImmersion j]
     (hj : IsKoszulRegularIdealSheaf X.toRingedSpace (definingIdealOfHom j)) (z : Z) :
-    ∃ (U : X.affineOpens) (_hz : j z ∈ U.1) (r : ℕ) (f : Fin r → Γ(X, U.1)),
+    ∃ (U : X.affineOpens) (_hz : j z ∈ U.val) (r : ℕ) (f : Fin r → Γ(X, U.val)),
       Koszul.IsKoszulRegular f ∧
-        RingHom.ker (j.app U.1).hom = Ideal.span (Set.range f) ∧
+        RingHom.ker (j.app U.val).hom = Ideal.span (Set.range f) ∧
         Ideal.span (Set.range f) ≠ ⊤ := by
   obtain ⟨U, hz, r, f, hgen, hf⟩ :=
     (RegularIdealSheaf.isKoszulRegularIdealSheaf_iff_affine X (definingIdealOfHom j)).mp hj (j z)
       (AlgebraicGeometry.mem_idealQuotientSupport_definingIdealOfHom j z)
-  have hker : RingHom.ker (j.app U.1).hom = Ideal.span (Set.range f) :=
-    ker_app_eq_span_range j U.2 f hgen
+  have hker : RingHom.ker (j.app U.val).hom = Ideal.span (Set.range f) :=
+    ker_app_eq_span_range j U.property f hgen
   refine ⟨U, hz, r, f, hf, hker, ?_⟩
-  exact span_ne_top_of_sections_map_eq_zero j U.1 z hz f fun k =>
+  exact span_ne_top_of_sections_map_eq_zero j U.val z hz f fun k =>
     RingHom.mem_ker.mp (hker.ge (Ideal.subset_span ⟨k, rfl⟩))
 
 /-- **Stacks tag 068Q, in the form used here.**  A Koszul-regular family spanning a proper ideal
@@ -332,19 +332,19 @@ theorem affine_generators_of_isPullback {T Y Z X : Scheme.{u}} (i : Z ⟶ X) (j 
     [IsOpenImmersion a] (H : IsPullback j b a i) {n : ℕ} (t : Fin n → Γ(Y, ⊤))
     (ht : RingTheory.Sequence.IsRegular (Γ(Y, ⊤)) (List.ofFn t))
     (hker : RingHom.ker j.appTop.hom = Ideal.span (Set.range t)) :
-    ∃ U : X.affineOpens, U.1 = a.opensRange ∧
-      ∃ f : Fin n → Γ(X, U.1),
-        RingTheory.Sequence.IsRegular (Γ(X, U.1)) (List.ofFn f) ∧
-          RingHom.ker (i.app U.1).hom = Ideal.span (Set.range f) := by
+    ∃ U : X.affineOpens, U.val = a.opensRange ∧
+      ∃ f : Fin n → Γ(X, U.val),
+        RingTheory.Sequence.IsRegular (Γ(X, U.val)) (List.ofFn f) ∧
+          RingHom.ker (i.app U.val).hom = Ideal.span (Set.range f) := by
   let U : X.affineOpens := ⟨a ''ᵁ ⊤, (isAffineOpen_top Y).image_of_isOpenImmersion a⟩
   let E := (a.appIso ⊤).symm.commRingCatIsoToRingEquiv
   refine ⟨U, a.image_top_eq_opensRange, fun k ↦ E (t k), isRegular_map_ringEquiv E ht, ?_⟩
   have hcomap : RingHom.ker j.appTop.hom
-      = Ideal.comap (a.appIso ⊤).inv.hom (RingHom.ker (i.app U.1).hom) := by
+      = Ideal.comap (a.appIso ⊤).inv.hom (RingHom.ker (i.app U.val).hom) := by
     have h := Scheme.ker_ideal_of_isPullback_of_isOpenImmersion i j b a H
       (⟨⊤, isAffineOpen_top Y⟩ : Y.affineOpens)
     rwa [Scheme.Hom.ker_apply, Scheme.Hom.ker_apply] at h
-  have hm : RingHom.ker (i.app U.1).hom
+  have hm : RingHom.ker (i.app U.val).hom
       = Ideal.map (a.appIso ⊤).inv.hom (RingHom.ker j.appTop.hom) := by
     rw [hcomap, Ideal.map_comap_of_surjective _
       (ConcreteCategory.bijective_of_isIso (a.appIso ⊤).inv).surjective]
@@ -361,10 +361,10 @@ theorem exists_local_smooth_affine_regular_generators {Z X : Scheme.{u}} (i : Z 
         RingTheory.Sequence.IsRegular (Γ(Y, ⊤)) (List.ofFn t) ∧
           RingHom.ker (pullback.snd i g).appTop.hom = Ideal.span (Set.range t) := by
   obtain ⟨U, hz, n, f, hf, hker, hproper⟩ := exists_affine_koszul_kernel i hi z
-  let E := U.1.topIso.symm.commRingCatIsoToRingEquiv
-  let f' : Fin n → Γ(U.1.toScheme, ⊤) := fun k ↦ E (f k)
+  let E := U.val.topIso.symm.commRingCatIsoToRingEquiv
+  let f' : Fin n → Γ(U.val.toScheme, ⊤) := fun k ↦ E (f k)
   have hf' : Koszul.IsKoszulRegular f' := isKoszulRegular_map_ringEquiv E hf
-  have hker' : RingHom.ker (i ∣_ U.1).appTop.hom = Ideal.span (Set.range f') := by
+  have hker' : RingHom.ker (i ∣_ U.val).appTop.hom = Ideal.span (Set.range f') := by
     rw [ker_appTop_morphismRestrict, hker]
     exact map_span_range_fin _ f
   have hproper' : Ideal.span (Set.range f') ≠ ⊤ := by
@@ -372,15 +372,15 @@ theorem exists_local_smooth_affine_regular_generators {Z X : Scheme.{u}} (i : Z 
       (map_span_range_fin E.toRingHom f).symm]
     exact fun h => hproper ((Ideal.map_eq_top_of_bijective _ E.bijective).mp h)
   obtain ⟨Y, g, hsurj, hsm, haff, t, ht, hkt⟩ :=
-    exists_smooth_surjective_affine_regular_generators (i ∣_ U.1) f' hf' hker' hproper'
-  let g' := g ≫ U.1.ι
-  have H := (IsPullback.of_hasPullback (i ∣_ U.1) g).flip.paste_vert
-    (isPullback_morphismRestrict i U.1)
+    exists_smooth_surjective_affine_regular_generators (i ∣_ U.val) f' hf' hker' hproper'
+  let g' := g ≫ U.val.ι
+  have H := (IsPullback.of_hasPullback (i ∣_ U.val) g).flip.paste_vert
+    (isPullback_morphismRestrict i U.val)
   let e := H.flip.isoPullback
   refine ⟨Y, g', inferInstanceAs (Smooth g'), haff, ?_, n, t, ht, ?_⟩
   · obtain ⟨y, hy⟩ := hsurj.surj ⟨i z, hz⟩
-    exact ⟨y, congrArg U.1.ι hy⟩
-  · have he : e.inv ≫ pullback.snd (i ∣_ U.1) g = pullback.snd i g' :=
+    exact ⟨y, congrArg U.val.ι hy⟩
+  · have he : e.inv ≫ pullback.snd (i ∣_ U.val) g = pullback.snd i g' :=
       H.flip.isoPullback_inv_snd
     rw [← he]
     exact (ker_appTop_comp_iso e.symm _).trans hkt
@@ -424,9 +424,9 @@ theorem isRegularImmersion_of_affine_pullback_cover {Z X : Scheme.{u}} (i : Z �
   obtain ⟨U, hU, f, hf, hgen⟩ := affine_generators_of_isPullback
     i.liftCoborder (pullback.snd i (a k)) (pullback.fst i (a k)) a' H t ht hker
   refine ⟨U, ?_, n, f,
-    isGeneratedByOn_definingIdealOfHom_of_ker_app_eq_span i.liftCoborder U.2 f hgen,
+    isGeneratedByOn_definingIdealOfHom_of_ker_app_eq_span i.liftCoborder U.property f hgen,
     hf.toIsWeaklyRegular⟩
-  show x ∈ (U.1 : Set i.coborderRange.toScheme)
+  show x ∈ (U.val : Set i.coborderRange.toScheme)
   rw [hU]
   change x ∈ Set.range a'
   refine ⟨y, ?_⟩

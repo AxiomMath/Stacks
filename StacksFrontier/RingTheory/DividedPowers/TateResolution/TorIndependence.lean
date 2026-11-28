@@ -378,7 +378,7 @@ variable {R S σ σ' : Type u} [CommRing R] [CommRing S] [Algebra R S]
 
 /-- A grade-preserving map between two Tate resolutions, on the degree-`n` pieces. -/
 public def Resolution.gradeMap (n : ℕ) : Res'.grade n →ₗ[R] Res.grade n :=
-  (g.toLinearMap.comp (Res'.grade n).subtype).codRestrict _ fun x => hg n x x.2
+  (g.toLinearMap.comp (Res'.grade n).subtype).codRestrict _ fun x => hg n x x.property
 
 /-- The map on degree-`n` pieces does not change the underlying element. -/
 @[simp]
@@ -395,7 +395,7 @@ public def Resolution.complexMap : Res'.complex ⟶ Res.complex where
     obtain rfl : i = j + 1 := hij.symm
     refine ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext ?_)
     simp only [Resolution.complex, ChainComplex.of_d, ModuleCat.hom_comp, ModuleCat.hom_ofHom]
-    exact (hd x.1).symm
+    exact (hd x.val).symm
 
 /-- The chain map lies over the identity of `S`. -/
 public theorem Resolution.complexMap_comm
@@ -406,7 +406,7 @@ public theorem Resolution.complexMap_comm
   rw [Category.comp_id]
   refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
   simp only [Resolution.projectiveResolution, Resolution.augmentationHom, Resolution.complexMap]
-  exact haug x.1
+  exact haug x.val
 
 /-- The identification of `Tor` with homology is the composite of the balancing isomorphism with
 the computation of the left derived functor by the projective resolution. -/
@@ -475,18 +475,18 @@ public def gradedChainComplexMap (hf : ∀ (n : ℕ) (x : B'), x ∈ ℬ' n → 
     (hfd : ∀ x : B', f (dB' x) = dB (f x)) :
     gradedChainComplex ℬ' dB' h0' ⟶ gradedChainComplex ℬ dB h0 where
   f n := ModuleCat.ofHom ((f.comp (coefficientGrade ℬ' h0' n).subtype).codRestrict
-    (coefficientGrade ℬ h0 n) fun x => hf n x x.2)
+    (coefficientGrade ℬ h0 n) fun x => hf n x x.property)
   comm' i j hij := by
     obtain rfl : i = j + 1 := hij.symm
     rw [gradedChainComplex_d, gradedChainComplex_d]
-    exact ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext (hfd x.1).symm)
+    exact ModuleCat.hom_ext (LinearMap.ext fun x => Subtype.ext (hfd x.val).symm)
 
 /-- The map on degree-`n` cycles. -/
 public def gradeCyclesMap (hf : ∀ (n : ℕ) (x : B'), x ∈ ℬ' n → f x ∈ ℬ n)
     (hfd : ∀ x : B', f (dB' x) = dB (f x)) (n : ℕ) :
     gradeCycles ℬ' dB' n →ₗ[R] gradeCycles ℬ dB n where
-  toFun w := ⟨⟨f w.1.1, hf n _ w.1.2⟩, (mem_gradeCycles_iff ℬ dB).2 (by
-    rw [← hfd, (mem_gradeCycles_iff ℬ' dB').1 w.2, map_zero])⟩
+  toFun w := ⟨⟨f w.val.val, hf n _ w.val.property⟩, (mem_gradeCycles_iff ℬ dB).2 (by
+    rw [← hfd, (mem_gradeCycles_iff ℬ' dB').1 w.property, map_zero])⟩
   map_add' _ _ := Subtype.ext (Subtype.ext (map_add f _ _))
   map_smul' _ _ := Subtype.ext (Subtype.ext (map_smul f _ _))
 
@@ -675,7 +675,7 @@ public theorem Resolution.baseChangeComplexIso_hom_comp_map
   rw [HomologicalComplex.comp_f, HomologicalComplex.comp_f, ModuleCat.hom_comp, ModuleCat.hom_comp,
     LinearMap.comp_apply, LinearMap.comp_apply]
   exact Res.rTensor_gradeMap_baseChangeCoefficientGradeEquiv Res' T g hg n x
-    (Res.lTensorAlgHom_mem_grade Res' T g hg n x.2)
+    (Res.lTensorAlgHom_mem_grade Res' T g hg n x.property)
 
 /-- The Tor identification, unfolded into its three comparisons. -/
 public theorem Resolution.gradeHomologyEquivTor_apply (hφ : Function.Surjective φ) (n : ℕ)

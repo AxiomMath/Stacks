@@ -203,9 +203,9 @@ noncomputable def ClosedSubspaceModule.ofSchemeTheoreticSupport
       (schemeTheoreticSupport B S hS P.sourceSpace P.F))
     (G : Modules.{u, u} B S hS
       (closedSubspaceToSpace B S hS P.sourceSpace
-        ⟨schemeTheoreticSupport B S hS P.sourceSpace P.F, hZ⟩).1
+        ⟨schemeTheoreticSupport B S hS P.sourceSpace P.F, hZ⟩).obj
       (closedSubspaceToSpace B S hS P.sourceSpace
-        ⟨schemeTheoreticSupport B S hS P.sourceSpace P.F, hZ⟩).2)
+        ⟨schemeTheoreticSupport B S hS P.sourceSpace P.F, hZ⟩).property)
     (hG : G.IsQuasicoherentOnSite)
     (e : (modulePushforward B S hS (closedSubspaceInclusion B S hS P.sourceSpace
       ⟨schemeTheoreticSupport B S hS P.sourceSpace P.F, hZ⟩)).obj G ≅ P.F) :

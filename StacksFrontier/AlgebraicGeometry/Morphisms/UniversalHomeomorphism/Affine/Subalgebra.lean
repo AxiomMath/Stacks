@@ -74,7 +74,7 @@ theorem primeSpectrum_comap_subalgebra_surjective_of_isIntegral
       (g := (Subalgebra.val S).toRingHom) <| by
         rw [hcomp]
         exact algebraMap_isIntegral_iff.mpr inferInstance
-  exact integral_overring_surjective (Subalgebra.val S).toRingHom hIntegral
+  exact RingHom.IsIntegral.comap_surjective (f := (Subalgebra.val S).toRingHom) hIntegral
     Subtype.val_injective
 
 /-- **Stacks 0CN7.** If the morphism on spectra associated to an algebra is universally closed,

@@ -294,7 +294,8 @@ theorem isIso_projMap_grGradedHomTensor :
 `(R/I) ⊗[R] ⨁ₙ Iⁿ`. -/
 theorem grToTensor_classOfPow (n : ℕ) (a : ↥(I ^ n)) :
     grToTensor I (AssociatedGraded.classOfPow I n a) =
-      1 ⊗ₜ[R] reesMonomialPow I n ⟨a.1, by simpa only [AssociatedGraded.ring_power_eq] using a.2⟩ :=
+      1 ⊗ₜ[R] reesMonomialPow I n
+          ⟨a.val, by simpa only [AssociatedGraded.ring_power_eq] using a.property⟩ :=
   grToTensor_of I n _
 
 variable {c : ℕ}

@@ -103,9 +103,9 @@ theorem isProperULift_smallerBaseULiftMap_iff {P Q : (BigFppfOver B V hV)ᵒᵖ 
   obtain ⟨k₀, hk₀⟩ := Space.exists_whiskerRight_eq.{u + 1} B V hV (F := P₀) (G := Q₀)
     (eP.hom ≫ k ≫ eQ.inv)
   have hΨP : IsAlgebraicSpace B S hS (Ψ.functor.obj P₀).left :=
-    ((spacesOverSmallerBaseFunctor B V S hV hS g).obj ⟨P₀, hP₀⟩).2
+    ((spacesOverSmallerBaseFunctor B V S hV hS g).obj ⟨P₀, hP₀⟩).property
   have hΨQ : IsAlgebraicSpace B S hS (Ψ.functor.obj Q₀).left :=
-    ((spacesOverSmallerBaseFunctor B V S hV hS g).obj ⟨Q₀, hQ₀⟩).2
+    ((spacesOverSmallerBaseFunctor B V S hV hS g).obj ⟨Q₀, hQ₀⟩).property
   have h1 : Space.IsProperULift.{u + 1} B V hV k ↔
       Space.IsProperULift.{u + 1} B V hV (Functor.whiskerRight k₀ uliftFunctor.{u + 1}) :=
     isProperULift_iff_of_arrowIso B V hV hP hQ

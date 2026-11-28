@@ -11,6 +11,7 @@ public import StacksFrontier.AlgebraicGeometry.Morphisms.FiniteLocallyFree.FreeO
 public import StacksFrontier.AlgebraicGeometry.Morphisms.WeaklyEtale.RelativeMorphisms
 public import StacksFrontier.AlgebraicGeometry.Topologies.FpqcQuasicoherentReduction
 import StacksCore.Tactic.EgaSgaAttribute
+public import Mathlib.CategoryTheory.ExtremalEpi
 
 /-!
 # Representability of morphisms out of a finite locally free scheme
@@ -116,7 +117,8 @@ a closed map. -/
 private def goodOpen {T Y S X : Scheme.{u}} (a : T ⟶ S) (p : Y ⟶ T) (b : Y ⟶ X)
     (V : S.Opens) (U : X.Opens) [UniversallyClosed p] : T.Opens :=
   ⟨(a.base ⁻¹' (V : Set S)) \ p.base '' (b.base ⁻¹' (U : Set X)ᶜ),
-    (V.2.preimage a.continuous).sdiff (p.isClosedMap _ (U.2.isClosed_compl.preimage b.continuous))⟩
+    (V.is_open'.preimage a.continuous).sdiff
+        (p.isClosedMap _ (U.is_open'.isClosed_compl.preimage b.continuous))⟩
 
 /-- Membership in `Stacks.Morphisms.goodOpen`, spelled out. -/
 private lemma mem_goodOpen {T Y S X : Scheme.{u}} (a : T ⟶ S) (p : Y ⟶ T) (b : Y ⟶ X)
@@ -615,8 +617,8 @@ private lemma exists_affineOpen_between {X : Scheme.{u}} {U V : X.Opens}
           change X.basicOpen (r * s) ≤ V
           rw [Scheme.basicOpen_mul]
           exact inf_le_of_right_le hs }
-    let p : E → PrimeSpectrum Γ(X, U) := fun x ↦ hU.primeIdealOf ⟨x.1, hEU x.2⟩
-    have hp (x : E) (r : Γ(X, U)) : r ∉ (p x).asIdeal ↔ x.1 ∈ X.basicOpen r := by
+    let p : E → PrimeSpectrum Γ(X, U) := fun x ↦ hU.primeIdealOf ⟨x.val, hEU x.property⟩
+    have hp (x : E) (r : Γ(X, U)) : r ∉ (p x).asIdeal ↔ x.val ∈ X.basicOpen r := by
       change p x ∈ PrimeSpectrum.basicOpen r ↔ _
       rw [← hU.fromSpec_preimage_basicOpen]
       change hU.fromSpec (p x) ∈ X.basicOpen r ↔ _
@@ -627,7 +629,7 @@ private lemma exists_affineOpen_between {X : Scheme.{u}} {U V : X.Opens}
       rw [Ideal.subset_union_prime_finite (Set.toFinite (Set.univ : Set E)) x₀ x₀
         (fun x _ _ _ ↦ (p x).isPrime)]
       rintro ⟨x, _, hx⟩
-      obtain ⟨r, hr, hxr⟩ := hU.exists_basicOpen_le ⟨x.1, hEV x.2⟩ (hEU x.2)
+      obtain ⟨r, hr, hxr⟩ := hU.exists_basicOpen_le ⟨x.val, hEV x.property⟩ (hEU x.property)
       exact (hp x r).2 hxr (hx hr)
     obtain ⟨r, hr, havoid⟩ := Set.not_subset.mp hn
     refine ⟨X.basicOpen r, hU.basicOpen r, ?_, hr⟩
@@ -670,12 +672,12 @@ private structure AffineChartIndex {S Z X : Scheme.{u}} (f : Z ⟶ S) (g : X ⟶
 defining property of the chart index. -/
 private def affineChartMapToBase {S Z X : Scheme.{u}} {f : Z ⟶ S} {g : X ⟶ S}
     (i : AffineChartIndex f g) : i.U.toScheme ⟶ i.V.toScheme :=
-  (exists_comp_ι_eq i.V (i.U.ι ≫ g) fun y ↦ i.hfactor y.2).choose
+  (exists_comp_ι_eq i.V (i.U.ι ≫ g) fun y ↦ i.hfactor y.property).choose
 
 /-- The defining factorisation of `Stacks.Morphisms.affineChartMapToBase`. -/
 private lemma affineChartMapToBase_fac {S Z X : Scheme.{u}} {f : Z ⟶ S} {g : X ⟶ S}
     (i : AffineChartIndex f g) : affineChartMapToBase i ≫ i.V.ι = i.U.ι ≫ g :=
-  (exists_comp_ι_eq i.V (i.U.ι ≫ g) fun y ↦ i.hfactor y.2).choose_spec
+  (exists_comp_ι_eq i.V (i.U.ι ≫ g) fun y ↦ i.hfactor y.property).choose_spec
 
 /-- **Over an affine chart the relative morphism functor is represented by the spectrum of a
 ring of bounded cardinality.** This is Stacks Tag 05Y6 in the form
@@ -864,7 +866,7 @@ theorem homFromFiniteLocallyFree_representableBy
     ∃ (W : Over S) (ι : Type u) (Y : ι → Scheme.{u}) (a : ∀ i, Y i ⟶ W.left),
       #ι ≤ #S.affineOpens ⊔ #X.affineOpens ⊔ ℵ₀ ∧
       (∀ i, ∃ (Q : Type u) (_ : CommRing Q) (V : S.affineOpens) (U : X.affineOpens),
-        #Q ≤ #Γ(U.1.toScheme, ⊤) ⊔ #Γ(V.1.toScheme, ⊤) ⊔ ℵ₀ ∧
+        #Q ≤ #Γ(U.val.toScheme, ⊤) ⊔ #Γ(V.val.toScheme, ⊤) ⊔ ℵ₀ ∧
           Nonempty (Y i ≅ Spec (CommRingCat.of Q))) ∧
       (∀ i, IsOpenImmersion (a i)) ∧
       (∀ y : W.left, ∃ i, y ∈ Set.range (a i).base) ∧
@@ -927,7 +929,8 @@ theorem relativeHom_isRepresentable_of_locallyQuasiFinite
     S.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ s) isOpen_univ
   have : IsAffine U := hU
   have ht' : Finite t := ht.to_subtype
-  let q : t → (g ⁻¹ᵁ U).toScheme := fun x ↦ ⟨x.1, show g.base x.1 ∈ U from hbase x.1 x.2 ▸ hsU⟩
+  let q : t → (g ⁻¹ᵁ U).toScheme := fun x ↦ ⟨x.val,
+      show g.base x.val ∈ U from hbase x.val x.property ▸ hsU⟩
   obtain ⟨W, hW, hsub⟩ := exists_isAffineOpen_containing_finite_of_locallyQuasiFinite
     (g ∣_ U) (Set.finite_range q)
   exact ⟨(g ⁻¹ᵁ U).ι ''ᵁ W, hW.image_of_isOpenImmersion _,

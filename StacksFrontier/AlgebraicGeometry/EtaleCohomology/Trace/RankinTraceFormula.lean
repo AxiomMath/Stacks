@@ -77,10 +77,10 @@ public def coinvariantsFrobenius (τ : Γ →* GL (Fin m) R) (φ : Γ) :
       change Representation.Coinvariants.mk _ (matrixRepresentation τ φ
           (matrixRepresentation τ h v)) =
         Representation.Coinvariants.mk _ (matrixRepresentation τ φ v)
-      rw [← Module.End.mul_apply, ← map_mul, show φ * (h : Γ) = (φ * h * φ⁻¹) * φ by group,
-        map_mul, Module.End.mul_apply]
+      rw [← mul_apply_eq_comp, ← map_mul, show φ * (h : Γ) = (φ * h * φ⁻¹) * φ by group,
+        map_mul, mul_apply_eq_comp]
       exact Representation.Coinvariants.mk_self_apply _
-        (⟨φ * h * φ⁻¹, Subgroup.Normal.conj_mem inferInstance _ h.2 φ⟩ : H) _
+        (⟨φ * h * φ⁻¹, Subgroup.Normal.conj_mem _ h.property φ⟩ : H) _
 
 /-- **`τ^{⊗ k}`**, the `k`-th Kronecker power of a matrix representation. -/
 public def tensorPowerRepresentation (τ : Γ →* GL (Fin m) R) : (k : ℕ) → Γ →* GL (Fin (m ^ k)) R

@@ -81,7 +81,7 @@ private theorem exists_root_of_tensor_not_isField
   by_contra noRoot
   push Not at noRoot
   have irreducible : Irreducible (X ^ prime - C (algebraMap Base Target parameter)) :=
-    X_pow_sub_C_irreducible_of_prime primeCondition noRoot
+    irreducible_X_pow_sub_C_of_prime primeCondition noRoot
   have fieldModel : IsField
       (AdjoinRoot ((X ^ prime - C parameter).map (algebraMap Base Target))) := by
     apply AdjoinRoot.isField_iff_irreducible.mpr

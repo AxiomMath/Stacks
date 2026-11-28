@@ -69,7 +69,7 @@ theorem height_comap_maximalIdeal_le_add_two {R B : Type u} [CommRing R] [IsNoet
   let Q' : Ideal C := Ideal.comap ψ' (maximalIdeal B)
   have : Q'.IsPrime := Ideal.comap_isPrime _ _
   have hloc : IsLocalization.AtPrime B Q' :=
-    { map_units := fun y => IsLocalRing.notMem_maximalIdeal.mp y.2
+    { map_units := fun y => IsLocalRing.notMem_maximalIdeal.mp y.property
       surj := fun b => by
         obtain ⟨a, s, hs, hb⟩ := hsurj b
         exact ⟨(Ideal.Quotient.mk Q₀ a, ⟨Ideal.Quotient.mk Q₀ s,
@@ -139,7 +139,7 @@ theorem formallyUnramified_of_spanFinrank_maximalIdeal_le_three {R B : Type u} [
   have : Q.IsPrime := Ideal.comap_isPrime _ _
   let P := Localization.AtPrime Q
   have hunit : ∀ s : Q.primeCompl, IsUnit (ψ₀ s) := fun s =>
-    IsLocalRing.notMem_maximalIdeal.mp s.2
+    IsLocalRing.notMem_maximalIdeal.mp s.property
   let ψ : P →ₐ[R] B := IsLocalization.liftAlgHom (M := Q.primeCompl) (f := ψ₀) hunit
   have hψ : Function.Surjective ψ := by
     intro b

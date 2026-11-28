@@ -132,7 +132,7 @@ that last transport against a section of it (`ht`) leaves the square at the othe
 Everything is a variable, so a consumer supplies this as a term with each hypothesis in the
 spelling it has and every position is *assigned* rather than unified; that is the discipline of
 `AlgebraicGeometry.Space.conormalModuleEtaleRestrictionCanonicalIso_hom_comp_of_factorizations`
-and of `Stacks.CategoryTheory.square_transport_aux_of_mid`. -/
+and of `Stacks.CategoryTheory.square_transport_aux_of_arrow`. -/
 theorem square_of_respelled_transports {A P₁ P₂ B₀ B₁ C₀ C₁ Dobj E : C}
     {m : A ⟶ B₁} {α : A ⟶ B₀} {t₁ : B₀ ⟶ B₁} {q₁ : B₁ ⟶ C₁} {q₀ : B₀ ⟶ C₀} {t₂ : C₀ ⟶ C₁}
     {k : C₁ ⟶ Dobj} {d : C₀ ⟶ E} {t₃ : E ⟶ Dobj} {t₃' : Dobj ⟶ E}
@@ -185,9 +185,9 @@ freedom, and why it costs no new argument.  The two object equalities are implic
 irrelevance makes `CategoryTheory.eqToHom` of either depend only on its type. -/
 theorem kernelIdealSquareMap_one_comp_eq_idealSheafMap_of_subspaces
     (i : Y ⟶ X) (i' : Y' ⟶ X') (f : Y ⟶ Y') (g : X ⟶ X') (hsq : i ≫ g = f ≫ i')
-    (Z : ClosedSubspaces B S hS X.1) (Z' : ClosedSubspaces B S hS X'.1)
-    (f₂ : (⟨Z.1.toFunctor, Z.2.1⟩ : AlgebraicSpaces B S hS) ⟶
-      (⟨Z'.1.toFunctor, Z'.2.1⟩ : AlgebraicSpaces B S hS))
+    (Z : ClosedSubspaces B S hS X.obj) (Z' : ClosedSubspaces B S hS X'.obj)
+    (f₂ : (⟨Z.val.toFunctor, Z.property.1⟩ : AlgebraicSpaces B S hS) ⟶
+      (⟨Z'.val.toFunctor, Z'.property.1⟩ : AlgebraicSpaces B S hS))
     (hsq₂ : subspaceInclusion B S hS X Z ≫ g = f₂ ≫ subspaceInclusion B S hS X' Z')
     (h : kernelIdealSheafZPow B S hS i 1 = definingIdealSheaf B S hS X Z)
     (h' : kernelIdealSheafZPow B S hS i' 1 = definingIdealSheaf B S hS X' Z')

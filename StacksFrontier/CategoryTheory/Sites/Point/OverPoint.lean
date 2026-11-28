@@ -392,8 +392,8 @@ noncomputable def fiberIso (q : OverPoint Φ U) :
       (fun e => (⟨q.toFiber W e, (FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).2
         (q.map_hom_toFiber W e)⟩ : (Φ.over q.baseElement).fiber.obj W))
       ⟨fun e₁ e₂ h => q.toFiber_injective W (congrArg Subtype.val h), fun y => by
-        obtain ⟨e, he⟩ := q.exists_toFiber_eq W y.1
-          ((FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).1 y.2)
+        obtain ⟨e, he⟩ := q.exists_toFiber_eq W y.val
+          ((FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).1 y.property)
         exact ⟨e, Subtype.ext he⟩⟩).toIso)
     (fun g => by
       ext e
@@ -473,7 +473,7 @@ lemma ofFiber_toFiber (x : Φ.fiber.obj U) (W : Over U) (e : (Φ.over x).fiber.o
 lemma baseElement_ofFiber (x : Φ.fiber.obj U) : (ofFiber x).baseElement = x := by
   rw [baseElement, ofFiber_toFiber]
   simpa using ((FunctorToTypes.mem_fromOverSubfunctor_iff _ _ _).1
-    ((ofFiber x).finalElement).2)
+    ((ofFiber x).finalElement).property)
 
 /-- **Stacks 04H3.** Let `p` be a point of the site `C` with fibre functor `u`, and `U` an object
 of `C`.  Every point `q` of `C/U` lying over `p` (a point of `C/U` with an identification

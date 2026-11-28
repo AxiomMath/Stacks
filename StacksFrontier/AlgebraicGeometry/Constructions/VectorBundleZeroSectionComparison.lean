@@ -58,32 +58,32 @@ degree-one section of `Sym(ℰ)`, which vanishes. -/
 theorem vectorBundleHomEquiv_vectorBundleZeroSectionOver :
     vectorBundleHomEquiv E _ (vectorBundleZeroSectionOver E) =
       (0 : E ⟶ structurePushforward (𝟙 S)) := by
-  have hB : Opens.IsBasis (Set.range fun U : S.affineOpens => U.1) := by
+  have hB : Opens.IsBasis (Set.range fun U : S.affineOpens => U.val) := by
     simpa using S.isBasis_affineOpens
   refine Stacks.AlgebraicGeometry.ModuleHomGlue.hom_ext_of_isBasis hB fun U s => ?_
   have := isAffineHom_vectorBundleOver S (F := E)
   have hf := vectorBundleHomEquiv_apply E (Over.mk (𝟙 S)) (vectorBundleZeroSectionOver E)
-  refine (congrArg (fun φ : E ⟶ structurePushforward (𝟙 S) => (φ.app U.1).hom s) hf).trans ?_
+  refine (congrArg (fun φ : E ⟶ structurePushforward (𝟙 S) => (φ.app U.val).hom s) hf).trans ?_
   change (((symmetricAlgebraSheafComparison E).hom ≫ (vectorBundlePushforwardIso S (F := E)).inv ≫
-      pushforwardAlgebraMap (vectorBundleZeroSectionOver E)).right.hom.app (op U.1)).hom
-        (ungradedAlgebraSheafIncl S (symmetricAlgebra S E) (symmetricAlgebra_mul_comm S E) 1 U.1
-          ((symmetricAlgebraGen S E).val.app (op U.1) s)) = 0
-  set x := (symmetricAlgebraGen S E).val.app (op U.1) s
-  change ((pushforwardAlgebraMap (vectorBundleZeroSectionOver E)).right.hom.app (op U.1)).hom
-      (((vectorBundlePushforwardIso S (F := E)).inv.right.hom.app (op U.1)).hom
+      pushforwardAlgebraMap (vectorBundleZeroSectionOver E)).right.hom.app (op U.val)).hom
+        (ungradedAlgebraSheafIncl S (symmetricAlgebra S E) (symmetricAlgebra_mul_comm S E) 1 U.val
+          ((symmetricAlgebraGen S E).val.app (op U.val) s)) = 0
+  set x := (symmetricAlgebraGen S E).val.app (op U.val) s
+  change ((pushforwardAlgebraMap (vectorBundleZeroSectionOver E)).right.hom.app (op U.val)).hom
+      (((vectorBundlePushforwardIso S (F := E)).inv.right.hom.app (op U.val)).hom
         (((ungradedToGradedRight S (symmetricAlgebra S E) (symmetricAlgebra_mul_comm S E)).hom.app
-          (op U.1)).hom (ungradedAlgebraSheafIncl S (symmetricAlgebra S E)
-            (symmetricAlgebra_mul_comm S E) 1 U.1 x))) = 0
+          (op U.val)).hom (ungradedAlgebraSheafIncl S (symmetricAlgebra S E)
+            (symmetricAlgebra_mul_comm S E) 1 U.val x))) = 0
   rw [ungradedToGradedRight_ungradedAlgebraSheafIncl,
-    pushforwardAlgebraMap_app _ _ (preimage_le_preimage_preimage _ U.1)]
+    pushforwardAlgebraMap_app _ _ (preimage_le_preimage_preimage _ U.val)]
   have h := pairToHom_appLE (retractionPair (vectorBundleSituation S E)
     (symmetricAlgebraSheafAugmentation S E) (hom_comp_symmetricAlgebraSheafAugmentation S E)) U
-    (preimage_le_preimage_preimage (vectorBundleZeroSectionOver E) U.1)
+    (preimage_le_preimage_preimage (vectorBundleZeroSectionOver E) U.val)
   refine (ConcreteCategory.congr_hom h ((symmetricAlgebra S E).ungradedIncl 1 x)).trans ?_
-  refine (Stacks.SymAlgSections.symmetricAlgebraSheafAugmentation_app_totalUnit E (op U.1)
+  refine (Stacks.SymAlgSections.symmetricAlgebraSheafAugmentation_app_totalUnit E (op U.val)
     ((Stacks.SymAlgSections.symPresheafAlgebra E).incl 1 x)).trans ?_
   exact Stacks.SymAlgSections.symmetricAlgebraTotalAugmentation_app_incl_of_ne E one_ne_zero
-    (op U.1) x
+    (op U.val) x
 
 /-- **The two zero sections of `𝐕(ℰ)` agree, as morphisms over `S`**: the point of `𝐕(ℰ)` whose
 module morphism is zero is the section cut out by the augmentation `Sym(ℰ) ⟶ 𝒪_S`. -/

@@ -142,7 +142,7 @@ theorem coeff_toPolynomial (x : TruncationRing 𝒜) (i : ℕ) :
   induction x using DirectSum.induction_on with
   | zero => simp
   | of d a =>
-    rw [toPolynomial_of, coeff_monomial]
+    rw [toPolynomial_of, coeff_monomial_apply]
     obtain rfl | h := eq_or_ne d i
     · simp
     · rw [ite_eq_right h, DirectSum.of_eq_of_ne _ _ _ (Ne.symm h)]
@@ -152,7 +152,7 @@ theorem coeff_toPolynomial (x : TruncationRing 𝒜) (i : ℕ) :
 /-- `toPolynomial` is injective. -/
 theorem toPolynomial_injective : Function.Injective (toPolynomial 𝒜) := fun x y hxy ↦
   DFinsupp.ext fun i ↦ Subtype.ext <| by
-    simpa only [coeff_toPolynomial] using congrArg (Polynomial.coeff · i) hxy
+    simpa only [coeff_toPolynomial] using congrArg (fun p : A[X] ↦ p.coeff i) hxy
 
 end Polynomial
 
@@ -170,7 +170,7 @@ theorem toPolynomial_mem_reesAlgebra (x : TruncationRing 𝒜) :
   rw [mem_reesAlgebra_iff]
   intro i
   rw [coeff_toPolynomial, hI]
-  exact (x i).2
+  exact (x i).property
 
 /-- **The truncation ring is a Rees algebra**: if `Iᵐ = A_{≥ m}` for all `m ≥ 0`, then
 `a⁽ᵈ⁾ ↦ a tᵈ` is a ring isomorphism `⨁_{d ≥ 0} A_{≥ d} ≃ A[I t]`. -/
@@ -204,14 +204,15 @@ theorem reesEquivOfPowEq_mem {d : ℕ} {x : TruncationRing 𝒜} (hx : x ∈ gra
     reesEquivOfPowEq hI x ∈ Stacks.Blowup.reesGrading I d := by
   obtain ⟨a, rfl⟩ := hx
   intro i hi
-  rw [coe_reesEquivOfPowEq_of, coeff_monomial, ite_eq_right (Ne.symm hi)]
+  rw [coe_reesEquivOfPowEq_of, coeff_monomial_of_ne _ hi]
 
 /-- The inverse of `reesEquivOfPowEq` preserves degrees. -/
 theorem reesEquivOfPowEq_symm_mem {d : ℕ} {p : reesAlgebra I}
     (hp : p ∈ Stacks.Blowup.reesGrading I d) :
     (reesEquivOfPowEq hI).symm p ∈ grading 𝒜 d := by
   refine ⟨⟨(p : A[X]).coeff d,
-    (show (p : A[X]).coeff d ∈ truncationIdeal 𝒜 d from hI d ▸ (mem_reesAlgebra_iff _ _).mp p.2 d)⟩,
+    (show (p : A[X]).coeff d ∈ truncationIdeal 𝒜 d from
+      hI d ▸ (mem_reesAlgebra_iff _ _).mp p.property d)⟩,
     ?_⟩
   rw [RingEquiv.eq_symm_apply]
   refine Subtype.ext ?_

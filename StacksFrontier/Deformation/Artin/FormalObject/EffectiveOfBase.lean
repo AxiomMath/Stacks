@@ -335,12 +335,12 @@ public theorem isEffective_of_object_over_base
     (hthin : ∀ {z w : F} (s t : z ⟶ w), p.map s = p.map t → s = t)
     (ξ : FormalObject B S hS p) (hA : B.Contains (Spec (.of ξ.base.R)))
     (x : CompleteLocalObjects B S hS p)
-    (hx : p.obj x.obj.1 = baseOver B S hS ξ.base hA) :
+    (hx : p.obj x.obj.obj = baseOver B S hS ξ.base hA) :
     FormalObject.IsEffective B S hS p hp ξ := by
   classical
-  obtain ⟨-, hbase, -, -, -, -⟩ := (approximationFunctorData B S hS p hp).2
+  obtain ⟨-, hbase, -, -, -, -⟩ := (approximationFunctorData B S hS p hp).property
   refine ⟨x, ?_⟩
-  set η := (approximationFunctorData B S hS p hp).1.obj x with hηdef
+  set η := (approximationFunctorData B S hS p hp).val.obj x with hηdef
   have hηA : B.Contains (Spec (.of η.base.R)) := by
     rw [hbase x]; exact chosenContains B S hS p x.obj
   have hbo : baseOver B S hS η.base hηA = baseOver B S hS ξ.base hA :=

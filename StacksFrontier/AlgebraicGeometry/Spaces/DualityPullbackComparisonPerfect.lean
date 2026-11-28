@@ -41,15 +41,15 @@ namespace AlgebraicGeometry.Space.PullbackComparisonData
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
   {X Y : AlgebraicSpaces B S hS} {f : X ⟶ Y}
-  [HasSheafify (smallEtaleRingedSite B S hS X.1 X.2).J AddCommGrpCat.{u}]
-  [(smallEtaleRingedSite B S hS X.1 X.2).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
-  [HasSheafify (smallEtaleRingedSite B S hS Y.1 Y.2).J AddCommGrpCat.{u}]
-  [(smallEtaleRingedSite B S hS Y.1 Y.2).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [HasSheafify (smallEtaleRingedSite B S hS X.obj X.property).J AddCommGrpCat.{u}]
+  [(smallEtaleRingedSite B S hS X.obj X.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
+  [HasSheafify (smallEtaleRingedSite B S hS Y.obj Y.property).J AddCommGrpCat.{u}]
+  [(smallEtaleRingedSite B S hS Y.obj Y.property).J.WEqualsLocallyBijective AddCommGrpCat.{u}]
   (D : PullbackComparisonData B S hS f)
 
 /-- The projection-formula map `K ⊗^L Rf_*E ⟶ Rf_*(Lf^*K ⊗^L E)`, natural in `E`, as a 2-square
 `Rf_* ⋙ (K ⊗^L -) ⟶ (Lf^*K ⊗^L -) ⋙ Rf_*`. -/
-def projectionFormulaTwoSquare (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) :
+def projectionFormulaTwoSquare (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
     TwoSquare D.pushforward (D.tensorX.obj (D.pullback.obj K)) (D.tensorY.obj K)
       D.pushforward :=
   TwoSquare.mk _ _ _ _
@@ -59,36 +59,37 @@ def projectionFormulaTwoSquare (K : QuasicoherentDerivedCategory.{u, u} B S hS Y
 /-- The component at `E` of `projectionFormulaTwoSquare K` is `projectionFormulaMap E K`. -/
 @[simp]
 theorem projectionFormulaTwoSquare_natTrans_app
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2)
-    (E : QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2) :
+    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property)
+    (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property) :
     (D.projectionFormulaTwoSquare K).app E = D.projectionFormulaMap E K :=
   rfl
 
-variable [∀ (E : QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2)
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2),
+variable [∀ (E : QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property)
+    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property),
     IsIso (D.projectionFormulaMap E K)]
 
 /-- The projection-formula 2-square is invertible when each projection-formula map is. -/
 instance isIso_projectionFormulaTwoSquare_natTrans
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) :
+    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
     IsIso (D.projectionFormulaTwoSquare K) := by
   have : ∀ E, IsIso ((D.projectionFormulaTwoSquare K).app E) := fun E =>
     inferInstanceAs (IsIso (D.projectionFormulaMap E K))
   exact NatIso.isIso_of_isIso_app _
 
 /-- The inverse projection formula as a 2-square `(Lf^*K ⊗^L -) ⋙ Rf_* ⟶ Rf_* ⋙ (K ⊗^L -)`. -/
-def projectionFormulaInvTwoSquare (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) :
+def projectionFormulaInvTwoSquare (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj
+    Y.property) :
     TwoSquare (D.tensorX.obj (D.pullback.obj K)) D.pushforward D.pushforward
       (D.tensorY.obj K) :=
   TwoSquare.mk _ _ _ _ (inv (D.projectionFormulaTwoSquare K))
 
-variable {a : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2 ⥤
-    QuasicoherentDerivedCategory.{u, u} B S hS X.1 X.2}
+variable {a : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property ⥤
+    QuasicoherentDerivedCategory.{u, u} B S hS X.obj X.property}
   (adja : D.pushforward ⊣ a)
 
 /-- The two-variable map of Stacks 0E5P as a 2-square `a ⋙ (Lf^*K ⊗^L -) ⟶ (K ⊗^L -) ⋙ a`. -/
 def compareWithPullbackTensorTwoSquare
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) :
+    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
     TwoSquare a (D.tensorY.obj K) (D.tensorX.obj (D.pullback.obj K)) a :=
   TwoSquare.mk _ _ _ _
     { app := fun L => D.compareWithPullbackTensor adja K L
@@ -98,7 +99,7 @@ def compareWithPullbackTensorTwoSquare
 `compareWithPullbackTensor adja K L`. -/
 @[simp]
 theorem compareWithPullbackTensorTwoSquare_natTrans_app
-    (K L : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) :
+    (K L : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
     (D.compareWithPullbackTensorTwoSquare adja K).app L =
       D.compareWithPullbackTensor adja K L :=
   rfl
@@ -106,7 +107,7 @@ theorem compareWithPullbackTensorTwoSquare_natTrans_app
 /-- The two-variable map of Stacks 0E5P is the mate, for `Rf_* ⊣ a` on both sides, of the
 inverse projection formula. -/
 theorem compareWithPullbackTensorTwoSquare_eq_mateEquiv
-    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) :
+    (K : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
     D.compareWithPullbackTensorTwoSquare adja K =
       mateEquiv adja adja (D.projectionFormulaInvTwoSquare K) := by
   ext L
@@ -119,12 +120,12 @@ formula for `K'` is the mate of the inverse projection formula for `K`, then the
 map `Lf^*K ⊗^L a(L) ⟶ a(K ⊗^L L)` is invertible for every `L`: it is the conjugate of the
 projection formula for `K'`. -/
 theorem isIso_compareWithPullbackTensor_of_mateEquiv
-    {K K' : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2}
+    {K K' : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property}
     (adjX : D.tensorX.obj (D.pullback.obj K') ⊣ D.tensorX.obj (D.pullback.obj K))
     (adjY : D.tensorY.obj K' ⊣ D.tensorY.obj K)
     (hmate : mateEquiv adjX adjY (D.projectionFormulaTwoSquare K') =
       D.projectionFormulaInvTwoSquare K)
-    (L : QuasicoherentDerivedCategory.{u, u} B S hS Y.1 Y.2) :
+    (L : QuasicoherentDerivedCategory.{u, u} B S hS Y.obj Y.property) :
     IsIso (D.compareWithPullbackTensor adja K L) := by
   have key := iterated_mateEquiv_conjugateEquiv adjX adjY adja adja
     (D.projectionFormulaTwoSquare K')

@@ -129,7 +129,7 @@ def homologyComparisonRightExactHomologyComparison :
     (G.cyclesComparisonRightExactHomologyComparison X n ≫
       ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X).homologyπ n)
     (by rw [← Category.assoc, map_toCycles_comp_cyclesComparison_rightExactHomologyComparison,
-      HomologicalComplex.toCycles_comp_homologyπ])).1
+      HomologicalComplex.toCycles_comp_homologyπ])).val
 
 /-- `G(Z^n(X) ⟶ H^n(X))` followed by the comparison is the comparison on cycles followed by
 `Z^n(G(X)) ⟶ H^n(G(X))`. -/
@@ -139,7 +139,7 @@ theorem map_homologyπ_comp_homologyComparison_rightExactHomologyComparison :
       G.cyclesComparisonRightExactHomologyComparison X n ≫
         ((G.mapHomologicalComplex (ComplexShape.up ℤ)).obj X).homologyπ n :=
   (CokernelCofork.IsColimit.desc'
-    (G.homologyIsCokernelMapRightExactHomologyComparison X n) _ _).2
+    (G.homologyIsCokernelMapRightExactHomologyComparison X n) _ _).property
 
 /-- Two morphisms out of `G(H^n(X))` agree if they agree after composing with
 `G(Z^n(X) ⟶ H^n(X))`. -/

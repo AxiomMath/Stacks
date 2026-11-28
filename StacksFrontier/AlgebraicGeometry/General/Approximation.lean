@@ -88,16 +88,16 @@ theorem isDirectedColimit_of_bijective
 affine open of the target, together with the induced morphism between them. -/
 theorem exists_affine_neighborhood_lift
     {S T : Scheme.{u}} (g : T ⟶ S) (t : T) :
-    ∃ (U : S.affineOpens) (V : T.affineOpens) (_ : t ∈ V.1)
-      (gV : V.1.toScheme ⟶ U.1.toScheme), gV ≫ U.1.ι = V.1.ι ≫ g := by
+    ∃ (U : S.affineOpens) (V : T.affineOpens) (_ : t ∈ V.val)
+      (gV : V.val.toScheme ⟶ U.val.toScheme), gV ≫ U.val.ι = V.val.ι ≫ g := by
   obtain ⟨U₀, hU₀, hgt, -⟩ := exists_isAffineOpen_mem_and_subset (U := ⊤) (x := g t) (by simp)
   let U : S.affineOpens := ⟨U₀, hU₀⟩
   obtain ⟨V₀, hV₀, htV, hVU⟩ := exists_isAffineOpen_mem_and_subset (U := g ⁻¹ᵁ U₀) (x := t) hgt
   let V : T.affineOpens := ⟨V₀, hV₀⟩
-  have hrange : Set.range (V.1.ι ≫ g).base ⊆ Set.range U.1.ι.base := by
+  have hrange : Set.range (V.val.ι ≫ g).base ⊆ Set.range U.val.ι.base := by
     rintro y ⟨x, rfl⟩
-    exact ⟨⟨g x.1, hVU x.2⟩, rfl⟩
-  exact ⟨U, V, htV, IsOpenImmersion.lift U.1.ι (V.1.ι ≫ g) hrange,
+    exact ⟨⟨g x.val, hVU x.property⟩, rfl⟩
+  exact ⟨U, V, htV, IsOpenImmersion.lift U.val.ι (V.val.ι ≫ g) hrange,
     IsOpenImmersion.lift_fac _ _ _⟩
 
 /-- A morphism of affine schemes is the limit of an inverse system of morphisms of affine schemes

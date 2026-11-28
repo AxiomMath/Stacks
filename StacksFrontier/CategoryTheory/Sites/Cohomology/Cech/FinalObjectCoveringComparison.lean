@@ -43,10 +43,6 @@ universe u u'
 
 namespace Stacks.CechTop
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-
 variable {C : Type u'} [Category.{u} C] (U : C) [∀ n : ℕ, HasProduct (fun _ : Fin (n + 1) => U)]
   {J : GrothendieckTopology C} (O : Sheaf J RingCat.{u}) {A : Type u} [CommRing A]
   (ρ : A →+* GlobalSectionRing O)
@@ -189,7 +185,6 @@ theorem cechFunctorZ_map_f {M N : SheafOfModules.{u} O} (φ : M ⟶ N) (m : ℕ)
       ((cechFunctorOverBase U O ρ).map φ).f m ≫ (cechFunctorZXIso U O ρ N m).inv := by
   change (HomologicalComplex.extendMap ((cechFunctorOverBase U O ρ).map φ) embeddingUpNat).f m = _
   rw [HomologicalComplex.extendMap_f _ embeddingUpNat (i := m) (i' := m) rfl]
-  rfl
 
 omit [HasSheafify J Ab.{u}] [J.WEqualsLocallyBijective Ab.{u}] in
 /-- In degree zero, the map of `ℤ`-graded Čech complexes induced by `φ` is the map of Čech

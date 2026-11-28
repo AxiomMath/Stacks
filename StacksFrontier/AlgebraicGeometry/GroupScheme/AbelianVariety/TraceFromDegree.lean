@@ -47,6 +47,10 @@ same comparison for the trivial endomorphism, gives the formula.
 * `Stacks.Groupoids.abelianVarietyTrace_mul_eq_two_mul_sum`: the trace formula above.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open Polynomial
@@ -59,13 +63,13 @@ variable {G : Type*} [AddCommGroup G]
 
 /-- The expansion of `n ↦ I(U + nV + n²W, …, U + nV + n²W)` as a polynomial in `n`, for a
 multilinear form `I` on `G^d`. -/
-def quadraticExpansionPoly {d : ℕ} (I : MultilinearMap ℤ (fun _ : Fin d => G) ℤ) (U V W : G) :
+def quadraticExpansionPoly {d : ℕ} (I : (Fin d → G) →ₘₗ[ℤ] ℤ) (U V W : G) :
     ℚ[X] :=
   ∑ σ : Fin d → Fin 3, C ((I fun i => ![U, V, W] (σ i) : ℤ) : ℚ) * Polynomial.X ^ (∑ i, (σ i : ℕ))
 
 /-- Evaluating `quadraticExpansionPoly I U V W` at an integer `n` gives
 `I(U + nV + n²W, …, U + nV + n²W)`. -/
-theorem eval_quadraticExpansionPoly {d : ℕ} (I : MultilinearMap ℤ (fun _ : Fin d => G) ℤ)
+theorem eval_quadraticExpansionPoly {d : ℕ} (I : (Fin d → G) →ₘₗ[ℤ] ℤ)
     (U V W : G) (n : ℤ) :
     (quadraticExpansionPoly I U V W).eval (n : ℚ) =
       ((I fun _ => U + n • V + n ^ 2 • W : ℤ) : ℚ) := by
@@ -76,7 +80,7 @@ theorem eval_quadraticExpansionPoly {d : ℕ} (I : MultilinearMap ℤ (fun _ : F
   refine sum_congr rfl fun σ _ => ?_
   rw [MultilinearMap.map_smul_univ, smul_eq_mul, eval_mul, eval_C, eval_pow, eval_X,
     Int.cast_mul, Int.cast_prod, mul_comm]
-  push_cast
+  push_cast [RingHom.id_apply]
   rw [prod_pow_eq_pow_sum]
 
 /-- For `σ : Fin d → Fin 3`, the sums of `σ i` and of `2 - σ i` add up to `2d`. -/
@@ -124,7 +128,7 @@ theorem exists_eq_update_of_sum_eq {d : ℕ} (hd : 0 < d) (σ : Fin d → Fin 3)
 
 /-- The coefficient of `n^(2d-1)` in `n ↦ I(U + nV + n²W, …)` on `G^d`, `d > 0`. -/
 theorem coeff_quadraticExpansionPoly {d : ℕ} (hd : 0 < d)
-    (I : MultilinearMap ℤ (fun _ : Fin d => G) ℤ) (U V W : G) :
+    (I : (Fin d → G) →ₘₗ[ℤ] ℤ) (U V W : G) :
     (quadraticExpansionPoly I U V W).coeff (2 * d - 1) =
       ∑ i : Fin d, ((I (Function.update (fun _ => W) i V) : ℤ) : ℚ) := by
   classical
@@ -170,7 +174,7 @@ theorem coeff_quadraticExpansionPoly {d : ℕ} (hd : 0 < d)
 
 /-- The coefficient of `n^(2d)` in `n ↦ I(U + nV + n²W, …)` on `G^d` is `I(W, …, W)`. -/
 theorem coeff_two_mul_quadraticExpansionPoly {d : ℕ}
-    (I : MultilinearMap ℤ (fun _ : Fin d => G) ℤ) (U V W : G) :
+    (I : (Fin d → G) →ₘₗ[ℤ] ℤ) (U V W : G) :
     (quadraticExpansionPoly I U V W).coeff (2 * d) = ((I fun _ => W : ℤ) : ℚ) := by
   classical
   have hle : ∀ (σ : Fin d → Fin 3) i, (σ i : ℕ) ≤ 2 := fun σ i => Nat.lt_succ_iff.mp (σ i).isLt
@@ -241,8 +245,8 @@ theorem picardIntersection_endPullbackClass
         (fun _ => endPullbackClass A N hN (Additive.ofMul f)) =
       endDegree A f * selfIntersectionNumber k A.hom (𝟙 A.left) (abelianVarietyDimension A)
         (topologicalKrullDim_eq_abelianVarietyDimension A).le N := by
-  have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.2 N := hN
-  have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.2
+  have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property N := hN
+  have : SheafOfModules.IsInvertible A.left.presheaf A.left.ringCatSheaf.property
       ((Scheme.Modules.pullback f.left).obj N) :=
     RingedSpaceModuleAdjunction.modulePullback_isInvertible_scheme _ N
   have hform := picardIntersection_picardClass k A.hom (𝟙 A.left) _
@@ -308,7 +312,7 @@ theorem abelianVarietyTrace_mul_eq_sum
         2 ^ abelianVarietyDimension A *
           I (fun _ => Q (Additive.ofMul (α * ((𝟙 A) ^ n)⁻¹))) := by
       rw [MultilinearMap.map_smul_univ, Finset.prod_const, Finset.card_univ, Fintype.card_fin,
-        smul_eq_mul]
+        RingHom.id_apply, smul_eq_mul]
     rw [h2]
     simp only [I, Q]
     rw [picardIntersection_endPullbackClass]
@@ -382,7 +386,8 @@ theorem abelianVarietyTrace_mul_eq_two_mul_sum
   rw [abelianVarietyTrace_one A hg, zero_mul, hB0, smul_zero, add_zero] at h1
   rw [hα, Finset.mul_sum, ← sub_zero (∑ i, _), h1, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [MultilinearMap.map_update_add, MultilinearMap.map_update_smul, smul_eq_mul]
+  rw [MultilinearMap.map_update_add, MultilinearMap.map_update_smul, RingHom.id_apply,
+    smul_eq_mul]
   push_cast
   ring
 

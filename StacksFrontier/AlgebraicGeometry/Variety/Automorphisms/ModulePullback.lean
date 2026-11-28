@@ -226,7 +226,7 @@ theorem isLocallyNoetherianSpace_of_isLocallyNoetherian (X : Scheme.{u})
   let f := X.affineCover.f i
   let : IsNoetherianRing Γ(X, f.opensRange) :=
     IsLocallyNoetherian.component_noetherian ⟨_, isAffineOpen_opensRange f⟩
-  refine ⟨_, f.opensRange.2, ⟨y, rfl⟩, ?_⟩
+  refine ⟨_, f.opensRange.is_open', ⟨y, rfl⟩, ?_⟩
   convert! noetherianSpace_of_isAffineOpen f.opensRange (isAffineOpen_opensRange f)
 
 namespace AlgebraicGeometry

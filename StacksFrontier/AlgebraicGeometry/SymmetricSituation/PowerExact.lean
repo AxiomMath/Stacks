@@ -228,7 +228,7 @@ noncomputable def symmetricMulPresheaf (q : N₂ ⟶ N₁) (k : ℕ) :
       SymPow.mul_mem_one_add k (Hom.app q X s)
         ⟨symPowIntVal y,
           (y : ↥(SymPow.symmetricPowerInt (k : ℤ) ((O ⋙ forget₂ _ RingCat).obj X)
-            (N₁.obj X))).2⟩⟩)
+            (N₁.obj X))).property⟩⟩)
     (fun X s s' y => Subtype.ext (by
       change SymmetricAlgebra.ι _ _ (Hom.app q X (s + s')) * _ = _
       rw [map_add, map_add, add_mul]
@@ -320,7 +320,7 @@ theorem exact_symmetricMulPresheaf_shortComplex (q : N₂ ⟶ N₁) (p : N₁ �
     obtain ⟨t, ht⟩ := key _ (SymPow.mem_rangeSubmodule_mul_of_symAlgMap_eq_zero
       (q.app X).hom (p.app X).hom (hsur X) (hker X) k
       (b : ↥(SymPow.symmetricPowerInt (1 + (k : ℤ)) ((O ⋙ forget₂ _ RingCat).obj X)
-        (N₁.obj X))).2 hbv)
+        (N₁.obj X))).property hbv)
     exact ⟨t, symPowIntVal_injective (1 + (k : ℤ)) N₁ ht⟩
   · rintro ⟨t, rfl⟩
     exact app_app_eq_zero_of_comp_eq_zero _ _

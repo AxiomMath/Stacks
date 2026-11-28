@@ -54,10 +54,7 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Algebra
 
 universe u w
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-  AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
+attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 namespace AlgebraicGeometry.Stack
 

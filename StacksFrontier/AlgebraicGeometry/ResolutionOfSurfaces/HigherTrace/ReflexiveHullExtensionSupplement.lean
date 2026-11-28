@@ -72,7 +72,7 @@ theorem existsUnique_lift_toReflexiveHull_relativeDifferentialForms_unconditiona
         ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
           (Scheme.Modules.Hom.mapPresheaf (X := X)
             (toReflexiveHull (Scheme.Hom.relativeDifferentialForms p
-              ((t + 1 : ℕ) : ℤ))).1)) (T m) :=
+              ((t + 1 : ℕ) : ℤ))).val)) (T m) :=
   existsUnique_lift_toReflexiveHull_of_codimension_one X _ _ T hT
 
 /-! ### The identification of the stalk of `Ω^n_{X/S}` along a specialization -/
@@ -968,7 +968,7 @@ theorem existsUnique_higherTraceExtension_relativeDifferentials {S X Y : Scheme.
             ((TopCat.Presheaf.stalkFunctor Ab (genericPoint X)).map
               (Scheme.Modules.Hom.mapPresheaf (X := X)
                 (toReflexiveHull (Scheme.Hom.relativeDifferentialForms q
-                  ((t + 1 : ℕ) : ℤ))).1))
+                  ((t + 1 : ℕ) : ℤ))).val))
               (genericFormsStalkEquiv q (t + 1)
                 (KaehlerDifferential.higherTrace hp a e ω)) := by
   have : IsLocallyNoetherian Y := isLocallyNoetherian_of_isFinite f

@@ -174,15 +174,15 @@ variable [PreservesLimitsOfShape WalkingCospan F] {X Y Z : FormalCoproduct.{w} D
 section Cones
 
 variable (pb : ∀ i : Function.Pullback f.f g.f,
-    PullbackCone (f.φ i.1.1 ≫ eqToHom (congrArg Z.obj i.2)) (g.φ i.1.2))
+    PullbackCone (f.φ i.val.1 ≫ eqToHom (congrArg Z.obj i.property)) (g.φ i.val.2))
   (hpb : ∀ i, IsLimit (pb i))
 
 /-- The componentwise pullback cones of the image of a cospan of semi-representable objects: the
 index types of a pullback of formal coproducts are unchanged by a degreewise functor, so the
 image cones are indexed by the very same type. -/
 def pullbackConeMapFormalCoproduct (i : Function.Pullback f.f g.f) :
-    PullbackCone (F.map (f.φ i.1.1) ≫ eqToHom (congrArg (fun k ↦ F.obj (Z.obj k)) i.2))
-      (F.map (g.φ i.1.2)) :=
+    PullbackCone (F.map (f.φ i.val.1) ≫ eqToHom (congrArg (fun k ↦ F.obj (Z.obj k)) i.property))
+      (F.map (g.φ i.val.2)) :=
   PullbackCone.mk ((pb i).map F).fst ((pb i).map F).snd (by
     have h := congrArg F.map (pb i).condition
     simp only [F.map_comp, eqToHom_map] at h
@@ -193,8 +193,8 @@ preserves the componentwise pullbacks. -/
 noncomputable def isLimitPullbackConeMapFormalCoproduct (i : Function.Pullback f.f g.f) :
     IsLimit (pullbackConeMapFormalCoproduct F f g pb i) := by
   refine isLimitPullbackConeMkOfEq
-    (a := F.map (f.φ i.1.1 ≫ eqToHom (congrArg Z.obj i.2))) ?_ ((pb i).map F)
-    ((PullbackCone.isLimitMapConeEquiv (pb i) F).1 (isLimitOfPreserves F (hpb i)))
+    (a := F.map (f.φ i.val.1 ≫ eqToHom (congrArg Z.obj i.property))) ?_ ((pb i).map F)
+    ((PullbackCone.isLimitMapConeEquiv (pb i) F).toFun (isLimitOfPreserves F (hpb i)))
   rw [F.map_comp, eqToHom_map]
 
 end Cones
@@ -205,13 +205,13 @@ image of a pullback in `D`. -/
 theorem preservesLimitCospanMapFormalCoproduct [HasPullbacks D] :
     PreservesLimit (cospan f g) (mapFormalCoproduct.{w} F) := by
   let pb : ∀ i : Function.Pullback f.f g.f,
-      PullbackCone (f.φ i.1.1 ≫ eqToHom (congrArg Z.obj i.2)) (g.φ i.1.2) :=
+      PullbackCone (f.φ i.val.1 ≫ eqToHom (congrArg Z.obj i.property)) (g.φ i.val.2) :=
     pullbackConeFamily f g
   have hpb : ∀ i, IsLimit (pb i) := fun _ ↦ pullback.isLimit _ _
   let c := pullbackFormalCoproduct.cone f g pb
   refine preservesLimit_of_preserves_limit_cone
     (pullbackFormalCoproduct.isLimit f g pb hpb) ?_
-  refine (PullbackCone.isLimitMapConeEquiv c (mapFormalCoproduct.{w} F)).2 ?_
+  refine (PullbackCone.isLimitMapConeEquiv c (mapFormalCoproduct.{w} F)).invFun ?_
   refine IsLimit.ofIsoLimit (pullbackFormalCoproduct.isLimit
     ((mapFormalCoproduct.{w} F).map f) ((mapFormalCoproduct.{w} F).map g)
     (pullbackConeMapFormalCoproduct F f g pb)

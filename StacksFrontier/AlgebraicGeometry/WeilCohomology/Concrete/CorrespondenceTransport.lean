@@ -266,7 +266,7 @@ theorem graphBlock_eq_correspondenceEquivOfIso (d : ℕ) :
   have hrange : Set.range A.ι = Set.range (𝟙 (dimPart sQ d).toScheme) := by
     rw [Scheme.Opens.range_ι]
     refine (Set.eq_univ_of_forall fun x ↦ ?_).trans (Set.range_id).symm
-    exact mem_dimPart_of_isIso k sP sQ (inv β ≫ α) hψ x.2
+    exact mem_dimPart_of_isIso k sP sQ (inv β ≫ α) hψ x.property
   set m := prodHom (partBase sP d) (partBase sQ d) (partBase sQ' d) (partBase sQ' d)
     (partMap sP sQ' α hα d) (partMap sQ sQ' β hβ d) (partMap_comp_partBase sP sQ' α hα d)
     (partMap_comp_partBase sQ sQ' β hβ d)
@@ -338,7 +338,7 @@ theorem graphCorr_eq_corrEquivOfIso [QuasiCompact sQ] [QuasiCompact sQ'] :
           (mem_dimPart_of_isIso k sP sQ (inv β ≫ α) hψ hy) hy'), map_zero, map_zero],
       corrEquivOfIso_lof_lof, graphBlock_eq_correspondenceEquivOfIso k sP sQ sQ' α hα β hβ d]
   · have : IsEmpty (dimPart sQ' d).toScheme :=
-      ⟨fun y ↦ hd ((finite_setOf_nonempty_dimPart sQ').mem_toFinset.2 ⟨y.1, y.2⟩)⟩
+      ⟨fun y ↦ hd ((finite_setOf_nonempty_dimPart sQ').mem_toFinset.2 ⟨y.val, y.property⟩)⟩
     rw [diagonalBlock, corrEquivOfIso_lof_lof,
       (subsingleton_correspondence_of_isEmpty_left (fieldChowSituation k) (partBase sQ' d)
         (partBase sQ' d) d 0).elim (graphCorrespondence (partBase sQ' d) (partBase sQ' d) (𝟙 _)

@@ -115,7 +115,7 @@ theorem surjective_abelMorphismDegree {d : ℕ} {H : Over (Spec (.of k))}
     (hH : Stacks.Hilbert.RepresentsHilbertFunctorOfRank (Over.mk f) H d) (hd : genus f ≤ d) :
     Surjective (abelMorphismDegree f hdim σ hσ P e hH) := by
   refine ⟨fun p => ?_⟩
-  obtain ⟨h, hh⟩ := degreeLocus_subset_range_abelMorphismFull f hdimX hdim σ hσ P e hH hd p.2
+  obtain ⟨h, hh⟩ := degreeLocus_subset_range_abelMorphismFull f hdimX hdim σ hσ P e hH hd p.property
   refine ⟨h, (degreeLocus f hdim σ hσ P e d).ι.isOpenEmbedding.injective ?_⟩
   rw [← Scheme.Hom.comp_apply, abelMorphismDegree_ι, hh]
   rfl
@@ -188,7 +188,7 @@ theorem exists_nonempty_isOpenImmersion_abelMorphismFull (H : ℕ → Over (Spec
         (e.hom.app (op _)).hom (chartι W ≫ abelMorphismFull f σ hσ (hH (genus f)) P e) := by
       rw [← Category.id_comp j]
       refine h1.trans ?_
-      change (R.homEquiv (𝟙 _)).1 = _
+      change (R.homEquiv (𝟙 _)).val = _
       refine ext_functor f σ hσ ?_
       rw [hR, abelMorphismFull_spec, smallEquiv_abelElementFull, Category.id_comp]
     rw [← hinj j, h2, hinj]
@@ -251,9 +251,9 @@ theorem isBirational_abelMorphismDegree (H : ℕ → Over (Spec (.of k)))
   have : IrreducibleSpace W.toScheme :=
     have hpre : IsPreirreducible (W : Set (H (genus f)).left) :=
       (PreirreducibleSpace.isPreirreducible_univ (X := ((H (genus f)).left : Type u))).open_subset
-        W.2 (Set.subset_univ _)
+        W.is_open' (Set.subset_univ _)
     let x := Classical.arbitrary (α := (W : Type u))
-    isIrreducible_iff_irreducibleSpace.mp ⟨⟨x.1, x.2⟩, hpre⟩
+    isIrreducible_iff_irreducibleSpace.mp ⟨⟨x.val, x.property⟩, hpre⟩
   have : IsDominant W.ι := ⟨W.ι.isOpenEmbedding.isOpen_range.dense (Set.range_nonempty _)⟩
   exact Stacks.Divisors.isBirational_of_isOpenImmersion_factorization W.ι (W.ι ≫ γ) γ rfl
 

@@ -81,9 +81,10 @@ private theorem deltaDimension_irreducibleComponent_of_comp_flat {C : ChowSituat
     {P T : Scheme.{u}} (g : P ⟶ T) [LocallyOfFiniteType g] [Flat g] (q : T ⟶ C.S)
     [LocallyOfFiniteType q] (r : ℕ) (hg : RelativeDimension g r) {m : ℤ}
     (hT : ∀ V : irreducibleComponents T,
-      deltaDimension C q ⟨V, V.2.1, isClosed_of_mem_irreducibleComponents _ V.2⟩ = m)
+      deltaDimension C q ⟨V, V.property.1, isClosed_of_mem_irreducibleComponents _ V.property⟩ = m)
     {p : P ⟶ C.S} [LocallyOfFiniteType p] (h : p = g ≫ q) (W : irreducibleComponents P) :
-    deltaDimension C p ⟨W, W.2.1, isClosed_of_mem_irreducibleComponents _ W.2⟩ = m + r :=
+    deltaDimension C p ⟨W, W.property.1,
+        isClosed_of_mem_irreducibleComponents _ W.property⟩ = m + r :=
   (deltaDimension_congr h _).trans (deltaDimension_irreducibleComponent_of_flat g q r hg hT W)
 
 section Formula
@@ -132,25 +133,26 @@ theorem tensorInt_closedSubscheme_of_isIntegral {d d' e e' : ℕ} (hX : Relative
     rw [schemeDeltaDimension_eq_genericPoint] at h
     exact WithBotTop.coe_injective h
   have hAc : ∀ T : irreducibleComponents A, deltaDimension (fieldChowSituation k)
-      (a ≫ prodBase sX sY) ⟨T, T.2.1, isClosed_of_mem_irreducibleComponents _ T.2⟩ =
+      (a ≫ prodBase sX sY) ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ =
         (e : ℤ) - r := fun T ↦ (deltaDimension_congr hqA _).trans
     (deltaDimension_irreducibleComponent_of_relativeDimension_eq k _ hA hnA T)
   have hAc'' : ∀ T : irreducibleComponents A', deltaDimension (fieldChowSituation k) qA'
-      ⟨T, T.2.1, isClosed_of_mem_irreducibleComponents _ T.2⟩ = (e' : ℤ) - r' :=
+      ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ = (e' : ℤ) - r' :=
     deltaDimension_irreducibleComponent_of_irreducibleSpace qA' hA'
   have hAc' : ∀ T : irreducibleComponents A', deltaDimension (fieldChowSituation k)
-      (a' ≫ prodBase sX' sY') ⟨T, T.2.1, isClosed_of_mem_irreducibleComponents _ T.2⟩ =
+      (a' ≫ prodBase sX' sY') ⟨T, T.property.1,
+          isClosed_of_mem_irreducibleComponents _ T.property⟩ =
         (e' : ℤ) - r' := fun T ↦ (deltaDimension_congr hqA' _).trans (hAc'' T)
   have h₁ : ∀ T : irreducibleComponents (Limits.pullback (tensorPr₁₃ sX sX' sY sY') a :
       Scheme.{u}), deltaDimension (fieldChowSituation k) (i₁ ≫ tensorBase sX sX' sY sY')
-        ⟨T, T.2.1, isClosed_of_mem_irreducibleComponents _ T.2⟩ =
+        ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ =
           (e : ℤ) - r + ((e' + d' : ℕ) : ℤ) := by
     exact deltaDimension_irreducibleComponent_of_comp_flat _ _ (e' + d')
       (relativeDimension_pullback_snd _ a _ (relativeDimension_tensorPr₁₃ k sX sX' sY sY' hX' hY'))
       hAc (by rw [← pullback.condition_assoc, tensorPr₁₃_comp_prodBase])
   have h₂ : ∀ T : irreducibleComponents (Limits.pullback (tensorPr₂₄ sX sX' sY sY') a' :
       Scheme.{u}), deltaDimension (fieldChowSituation k) (i₂ ≫ tensorBase sX sX' sY sY')
-        ⟨T, T.2.1, isClosed_of_mem_irreducibleComponents _ T.2⟩ =
+        ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ =
           (e' : ℤ) - r' + ((e + d : ℕ) : ℤ) := by
     exact deltaDimension_irreducibleComponent_of_comp_flat _ _ (e + d)
       (relativeDimension_pullback_snd _ a' _ (relativeDimension_tensorPr₂₄ k sX sX' sY sY' hX hY))
@@ -164,7 +166,7 @@ theorem tensorInt_closedSubscheme_of_isIntegral {d d' e e' : ℕ} (hX : Relative
   have hrel : RelativeDimension (pullback.snd qA qA') nA := relativeDimension_pullback_snd _ _ _ hA
   have hPc : ∀ T : irreducibleComponents (Limits.pullback qA qA' : Scheme.{u}),
       deltaDimension (fieldChowSituation k) (prodBase qA qA')
-        ⟨T, T.2.1, isClosed_of_mem_irreducibleComponents _ T.2⟩ =
+        ⟨T, T.property.1, isClosed_of_mem_irreducibleComponents _ T.property⟩ =
           (e' : ℤ) - r' + nA :=
     deltaDimension_irreducibleComponent_of_comp_flat _ qA' nA hrel hAc'' hsnd
   have h₃ : schemeDeltaDimension (fieldChowSituation k)

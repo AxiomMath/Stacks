@@ -361,7 +361,7 @@ private theorem isRegularRing_tensorProduct_adicCompletion_polynomial_of_injecti
   let F := (⊥ : Ideal A).ResidueField
   let B := Localization.AtPrime q
   have : IsLocalHom (algebraMap A B) := by
-    apply ((IsLocalRing.local_hom_TFAE (algebraMap A B)).out 5 1).mp
+    apply ((IsLocalRing.local_hom_tfae (algebraMap A B)).out 5 1).mp
     rw [IsScalarTower.algebraMap_eq A (Polynomial A) B, ← Ideal.comap_comap]
     change ((maximalIdeal B).under (Polynomial A)).comap Polynomial.C = maximalIdeal A
     rwa [IsLocalization.AtPrime.under_maximalIdeal B q]
@@ -559,7 +559,6 @@ private lemma isRegularRing_tensorProduct_field_of_isRegularRingHom
   exact IsRegularRing.of_ringEquiv
     (Algebra.TensorProduct.cancelBaseChange R p.ResidueField K K B).toRingEquiv
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma isRegularRingHom_uniformCompletion
     {A : Type*} [CommRing A] [IsNoetherianRing A] [IsLocalRing A]
     (h : IsRegularRingHom (algebraMap A (AdicCompletion (maximalIdeal A) A))) :

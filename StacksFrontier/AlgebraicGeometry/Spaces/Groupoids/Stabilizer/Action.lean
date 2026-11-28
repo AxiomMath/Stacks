@@ -3,6 +3,7 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 public import StacksCore.Tactic.StacksAttribute
 public import StacksFrontier.AlgebraicGeometry.Spaces.Groupoids.Stabilizer.GroupStructure
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # The stabilizer acts on the arrows of a groupoid in algebraic spaces
@@ -319,6 +320,6 @@ noncomputable def stabilizerAction (G : GroupoidInAlgebraicSpaces C S hS B) :
 /-- The canonical action of the stabilizer on the arrow space over the object space. -/
 noncomputable instance (G : GroupoidInAlgebraicSpaces C S hS B) :
     ModObj (stabilizer G) (arrowsOverTarget G) :=
-  (stabilizerAction G).1
+  (stabilizerAction G).val
 
 end AlgebraicGeometry.GroupoidInAlgebraicSpaces

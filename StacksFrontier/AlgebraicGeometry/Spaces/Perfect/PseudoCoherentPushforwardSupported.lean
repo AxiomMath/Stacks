@@ -33,6 +33,17 @@ proper support.
 * [Stacks Project, Tag 0CTL](https://stacks.math.columbia.edu/tag/0CTL)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_commShift
+attribute [local instance] AlgebraicGeometry.Space.derivedModulePushforward_isTriangulated
+attribute [local instance] AlgebraicGeometry.Space.isClosedUnderIsomorphisms_qcohDerived
+attribute [local instance] AlgebraicGeometry.Space.isTriangulated_quasicoherentDerivedCategory
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -40,10 +51,6 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 universe u
 
 namespace AlgebraicGeometry.Space
-
-attribute [local instance 5000] SheafOfModules.instAbelian
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 attribute [local instance 10000] HasDerivedCategory.standard
 
@@ -57,30 +64,32 @@ complement of `T` is assumed to have quasi-compact inclusion, as approximation b
 complexes (Stacks 08HP) requires. -/
 theorem isPseudoCoherentFrom_derivedModulePushforward_of_cohomologySupportedOn
     (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (hY : IsAffineSpace B S hS Y.1)
-    (E : DerivedCategory (Modules.{u, u} B S hS X.1 X.2))
-    (hE : (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent E)
-    (T : Set (points B S hS X.1)) (hT : IsClosed T)
+    (hY : IsAffineSpace B S hS Y.obj)
+    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
+    (hE : (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent E)
+    (T : Set (points B S hS X.obj)) (hT : IsClosed T)
     (hTqc : IsQuasiCompact B S hS
-      ((openSubspacesOrderIso B S hS X.1 X.2).symm ⟨Tᶜ, hT.isOpen_compl⟩).1.ι)
-    (hET : CohomologySupportedOn B S hS X.1 X.2 T E)
-    (hperf : ∀ P : DerivedCategory (Modules.{u, u} B S hS X.1 X.2),
-      (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect P → CohomologySupportedOn B S hS X.1 X.2 T P →
-      (smallEtaleRingedSite B S hS Y.1 Y.2).IsPseudoCoherent
+      ((openSubspacesOrderIso B S hS X.obj X.property).symm ⟨Tᶜ, hT.isOpen_compl⟩).val.ι)
+    (hET : CohomologySupportedOn B S hS X.obj X.property T E)
+    (hperf : ∀ P : DerivedCategory (Modules.{u, u} B S hS X.obj X.property),
+      (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect P →
+          CohomologySupportedOn B S hS X.obj X.property T P →
+      (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent
         ((derivedModulePushforward B S hS f).obj P))
     (m : ℤ) :
-    (smallEtaleRingedSite B S hS Y.1 Y.2).IsPseudoCoherentFrom
+    (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherentFrom
       ((derivedModulePushforward B S hS f).obj E) m := by
-  have hXqc : IsQuasiCompactSpace B S hS X.1 :=
+  have hXqc : IsQuasiCompactSpace B S hS X.obj :=
     isQuasiCompactSpace_of_isQuasiCompact_hom_of_isAffineSpace B S hS f hfqc hY
   have hXqs := isAbsolutelyQuasiSeparated_of_isQuasiSeparated_hom_of_isAffineSpace B S hS
     B.contains_terminal f hfqs hY
   obtain ⟨N, hN⟩ := exists_isZero_homology_derivedModulePushforward B S hS f hfqc hfqs
     hY.isQuasiCompactSpace
-  obtain ⟨r, hr⟩ := approximationByPerfectComplexes_of_qcqs B S hS B.contains_terminal X.1 X.2
-    hXqc hXqs T hT hTqc
+  obtain ⟨r, hr⟩ :=
+    approximationByPerfectComplexes_of_qcqs B S hS B.contains_terminal X.obj X.property
+      hXqc hXqs T hT hTqc
   have hEq : QcohDerived B S hS X E :=
-    derivedCategoryB_of_isPseudoCoherent_unconditional B S hS X.1 X.2 E hE
+    derivedCategoryB_of_isPseudoCoherent_unconditional B S hS X.obj X.property E hE
   obtain ⟨K₀, hK₀, ⟨eK₀⟩⟩ := hE
   obtain ⟨P, hP, hPT, α, hα₁, hα₂⟩ :=
     hr ⟨E, hEq⟩ (m - N) ⟨K₀, hK₀ _, ⟨eK₀⟩⟩ fun i _ => hET i
@@ -103,18 +112,19 @@ as soon as `Rf_*P` is pseudo-coherent for every perfect `P` supported on `T`, th
 of `T` having quasi-compact inclusion. -/
 theorem isPseudoCoherent_derivedModulePushforward_of_cohomologySupportedOn
     (f : X ⟶ Y) (hfqc : IsQuasiCompact B S hS f.hom) (hfqs : IsQuasiSeparated B S hS f.hom)
-    (hY : IsAffineSpace B S hS Y.1)
-    (E : DerivedCategory (Modules.{u, u} B S hS X.1 X.2))
-    (hE : (smallEtaleRingedSite B S hS X.1 X.2).IsPseudoCoherent E)
-    (T : Set (points B S hS X.1)) (hT : IsClosed T)
+    (hY : IsAffineSpace B S hS Y.obj)
+    (E : DerivedCategory (Modules.{u, u} B S hS X.obj X.property))
+    (hE : (smallEtaleRingedSite B S hS X.obj X.property).IsPseudoCoherent E)
+    (T : Set (points B S hS X.obj)) (hT : IsClosed T)
     (hTqc : IsQuasiCompact B S hS
-      ((openSubspacesOrderIso B S hS X.1 X.2).symm ⟨Tᶜ, hT.isOpen_compl⟩).1.ι)
-    (hET : CohomologySupportedOn B S hS X.1 X.2 T E)
-    (hperf : ∀ P : DerivedCategory (Modules.{u, u} B S hS X.1 X.2),
-      (smallEtaleRingedSite B S hS X.1 X.2).IsPerfect P → CohomologySupportedOn B S hS X.1 X.2 T P →
-      (smallEtaleRingedSite B S hS Y.1 Y.2).IsPseudoCoherent
+      ((openSubspacesOrderIso B S hS X.obj X.property).symm ⟨Tᶜ, hT.isOpen_compl⟩).val.ι)
+    (hET : CohomologySupportedOn B S hS X.obj X.property T E)
+    (hperf : ∀ P : DerivedCategory (Modules.{u, u} B S hS X.obj X.property),
+      (smallEtaleRingedSite B S hS X.obj X.property).IsPerfect P →
+          CohomologySupportedOn B S hS X.obj X.property T P →
+      (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent
         ((derivedModulePushforward B S hS f).obj P)) :
-    (smallEtaleRingedSite B S hS Y.1 Y.2).IsPseudoCoherent
+    (smallEtaleRingedSite B S hS Y.obj Y.property).IsPseudoCoherent
       ((derivedModulePushforward B S hS f).obj E) :=
   (RingedSite.isPseudoCoherent_iff_forall_isPseudoCoherentFrom _ _).2
     (isPseudoCoherentFrom_derivedModulePushforward_of_cohomologySupportedOn f hfqc hfqs hY E hE

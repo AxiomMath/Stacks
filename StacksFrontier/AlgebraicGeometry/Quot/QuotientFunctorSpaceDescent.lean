@@ -55,13 +55,14 @@ algebraic space `T` into the functor of quotients `Q_{F/X/Y}` of Stacks 082P are
 * [Stacks Project, Tag 060V](https://stacks.math.columbia.edu/tag/060V)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.hasCokernel_modules
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
 open AlgebraicGeometry.Space.QuasiCoherentDescent (pairFst pairSnd)
-
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
 
 universe u
 
@@ -126,7 +127,7 @@ theorem spaceQuotientRestrict_mem_quotients (h : T ⟶ D.Y) {U : BigFppfOver B S
     (D.spaceChartMap h α) (cokernel K.arrow) hK.1
   refine ⟨SheafOfModules.IsQuasicoherentOnSite.of_iso
     (D.spaceQuotientRestrictCokernelIso h α K).symm hpb, ?_⟩
-  exact IsFlatOver.of_iso B S hS (D.space (D.testAt (α ≫ h))).2
+  exact IsFlatOver.of_iso B S hS (D.space (D.testAt (α ≫ h))).property
     (D.spaceQuotientRestrictCokernelIso h α K).symm
     (isFlatOver_modulePullback B S hS (D.isPullback_spaceChartMap h α) (cokernel K.arrow) hK.2)
 
@@ -217,7 +218,7 @@ structure SpaceChart (T : AlgebraicSpaces B S hS) where
 theorem nonempty_spaceChart (T : AlgebraicSpaces B S hS) : Nonempty (SpaceChart T) := by
   obtain ⟨U, a, hsurj, hetale⟩ := T.property.exists_atlas
   exact ⟨⟨U, ObjectProperty.homMk a, (isEtale_iff_presheaf_of_yoneda B S hS a).2 hetale,
-    (surjective_iff_surjective_pointsMap B S hS T.1 T.2 U a).1 hsurj⟩⟩
+    (surjective_iff_surjective_pointsMap B S hS T.obj T.property U a).1 hsurj⟩⟩
 
 /-- The fibre product of a chart with a morphism out of a scheme is a scheme of the site, and its
 projection to the scheme is a surjective étale morphism of schemes of the site. -/
@@ -263,7 +264,7 @@ theorem isEtale_isSurjective_relativeMap {T' T : SchemesOver D.Y} (m : T' ⟶ T)
 /-- **Restriction of quotients along a surjective étale morphism is injective.** -/
 theorem _root_.AlgebraicGeometry.Space.quotientRestrictAlong_injective_of_isEtale
     {A W W' : AlgebraicSpaces B S hS}
-    (F : Modules.{u, u} B S hS A.1 A.2) {π : W ⟶ A} {π' : W' ⟶ A} (a : W' ⟶ W)
+    (F : Modules.{u, u} B S hS A.obj A.property) {π : W ⟶ A} {π' : W' ⟶ A} (a : W' ⟶ W)
     (ha : a ≫ π = π') (he : IsEtale B S hS a.hom) (hs : IsSurjective B S hS a.hom) :
     Function.Injective (quotientRestrictAlong F a ha) :=
   quotientRestrictAlong_injective_of_reflects F a ha fun v hv =>
@@ -499,10 +500,10 @@ theorem isSurjective_spaceChartMap (h : T ⟶ D.Y) (C : SpaceChart T) :
 
 /-- The base change of a chart is a one-member étale covering of the base change at `T`. -/
 theorem isEtaleCovering_chartFamily (h : T ⟶ D.Y) (C : SpaceChart T) :
-    IsEtaleCovering B S hS (fun i => (D.chartFamily h C i).1)
+    IsEtaleCovering B S hS (fun i => (D.chartFamily h C i).obj)
       (fun i => (D.chartFamilyMap h C i).hom) where
-  target_isAlgebraicSpace := (D.spaceBaseChange h).2
-  source_isAlgebraicSpace _ := (D.space _).2
+  target_isAlgebraicSpace := (D.spaceBaseChange h).property
+  source_isAlgebraicSpace _ := (D.space _).property
   etale _ := D.isEtale_spaceChartMap h C
   jointly_surjective :=
     (isJointlySurjective_const_iff B S hS (D.spaceChartMap h C.α).hom).2
@@ -644,10 +645,11 @@ end Equivalence
 flat over `U` is flat over `T`. -/
 theorem isFlatOver_of_spaceQuotientRestrict (h : T ⟶ D.Y) (C : SpaceChart T)
     (K : Subobject (D.spaceBaseModule h)) (hqc : (cokernel K.arrow).IsQuasicoherentOnSite)
-    (hK : IsFlatOver B S hS (D.space (D.testAt (C.α ≫ h))).2
+    (hK : IsFlatOver B S hS (D.space (D.testAt (C.α ≫ h))).property
       (D.projection (D.testAt (C.α ≫ h))).hom
       (cokernel (D.spaceQuotientRestrict h C.α K).arrow)) :
-    IsFlatOver B S hS (D.spaceBaseChange h).2 (D.spaceBaseToSpace h).hom (cokernel K.arrow) := by
+    IsFlatOver B S hS (D.spaceBaseChange h).property (D.spaceBaseToSpace h).hom (cokernel
+        K.arrow) := by
   have := hqc
   have hpb : ((modulePullback B S hS (D.spaceChartMap h C.α)).obj
       (cokernel K.arrow)).IsQuasicoherentOnSite :=
@@ -656,7 +658,7 @@ theorem isFlatOver_of_spaceQuotientRestrict (h : T ⟶ D.Y) (C : SpaceChart T)
     (D.spaceBaseToSpace h) (cokernel K.arrow) (D.isSurjective_spaceChartMap h C)
     (isFlat_of_isEtale B S hS (D.isEtale_spaceChartMap h C))).2 ?_
   rw [D.spaceChartMap_comp_toSpace h C.α]
-  have hK' := IsFlatOver.of_iso B S hS (D.space (D.testAt (C.α ≫ h))).2
+  have hK' := IsFlatOver.of_iso B S hS (D.space (D.testAt (C.α ≫ h))).property
     (D.spaceQuotientRestrictCokernelIso h C.α K) hK
   refine isFlatOver_of_forall_isFlatOverAtPoint B S hS _ _ hpb fun x => ?_
   exact isFlatOverAtPoint_comp_of_isEtale (D.projection (D.testAt (C.α ≫ h))) C.α C.etale

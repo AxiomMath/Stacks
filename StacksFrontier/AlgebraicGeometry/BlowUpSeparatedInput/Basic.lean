@@ -106,7 +106,7 @@ public theorem _root_.Stacks.RelativeProj.Situation.isSeparated_relativeProjToBa
   have h₂ := Stacks.RelativeProj.Situation.relativeProjChart_isPullback s W
   refine (MorphismProperty.arrow_mk_iso_iff (P := @IsSeparated)
     (Arrow.isoMk (h₂.isoIsPullback _ _ h₁) (Iso.refl _) ?_)).mp
-    (isSeparated_projInclusionToOpen s (W : s.base.Opens) W.2)
+    (isSeparated_projInclusionToOpen s (W : s.base.Opens) W.property)
   exact h₂.isoIsPullback_hom_snd _ _ h₁
 
 /-- **The blowup morphism is separated.** The blowup of `X` in a quasi-coherent ideal is the

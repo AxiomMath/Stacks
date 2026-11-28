@@ -313,7 +313,7 @@ theorem Scheme.isIso_canonicalMap_affineChaotic_of_isQuasicoherent
         (X.affineOpensModuleRestriction.obj M')) f) := by
   have : M'.IsQuasicoherent := hM'
   have hle : (U : X.Opens) ≤ (V : X.Opens) := leOfHom f
-  exact isIso_restrictionBaseChange_of_isQuasicoherent M' U.2 V.2 hle
+  exact isIso_restrictionBaseChange_of_isQuasicoherent M' U.property V.property hle
 
 /-- **One of the two inclusions of the remaining equality.** The image under `ε_*` of the
 quasi-coherent modules on the affine Zariski site of a scheme consists of quasi-coherent modules

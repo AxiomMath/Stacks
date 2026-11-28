@@ -108,9 +108,9 @@ theorem lifts_localizationFunctorData [Algebra.FiniteType k P]
       IsSmallExtension (CommRingCat.ofHom f.hom.toRingHom) →
         ∀ x : (ringDeformationBasedCategory Λ k P).p.Fiber A,
           (∃ (y' : (ringDeformationBasedCategory Λ k (Localization S)).obj)
-              (g : y' ⟶ F.functor.obj x.1),
+              (g : y' ⟶ F.functor.obj x.val),
             (ringDeformationBasedCategory Λ k (Localization S)).p.IsHomLift f g) →
-            ∃ (x' : (ringDeformationBasedCategory Λ k P).obj) (h : x' ⟶ x.1),
+            ∃ (x' : (ringDeformationBasedCategory Λ k P).obj) (h : x' ⟶ x.val),
               (ringDeformationBasedCategory Λ k P).p.IsHomLift f h := by
   obtain ⟨J, hJsm, hJS⟩ := exists_ideal_vanishing_smoothLocus k P S hsm
   intro B A f hsmall x hyp
@@ -203,8 +203,8 @@ theorem lifts_localizationFunctorData [Algebra.FiniteType k P]
   have hsurjpi : Function.Surjective (algebraMap X.left.fiber P) :=
     deformationSpecialFiberMap_surjective X
   have hnilmax : IsNilpotent (IsLocalRing.maximalIdeal ((X.left.base : Type w))) := by
-    rw [← IsLocalRing.ringJacobson_eq_maximalIdeal, ← Ideal.jacobson_bot]
-    exact IsArtinianRing.isNilpotent_jacobson_bot
+    rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
+    exact IsArtinianRing.isNilpotent_jacobson _
   have hnilker : IsNilpotent (RingHom.ker (algebraMap X.left.fiber P)) := by
     obtain ⟨n, hn⟩ := Deformation.isNilpotent_ideal_map hnilmax
       (algebraMap ((X.left.base : Type w)) X.left.fiber)

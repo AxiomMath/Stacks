@@ -451,7 +451,7 @@ theorem exists_isOpenImmersion_surjective_pullback_opens {E U Y P : Scheme.{u}} 
     MorphismProperty.of_isPullback (P := @IsOpenImmersion) sq.flip inferInstance
   have : IsOpenImmersion (p' ≫ m) := by rw [hp']; infer_instance
   refine ⟨O, p', IsOpenImmersion.of_comp p' m, fun o => ?_, hp'⟩
-  obtain ⟨x, hx⟩ := o.2
+  obtain ⟨x, hx⟩ := o.property
   refine ⟨x, O.ι.isOpenEmbedding.injective ?_⟩
   change (p' ≫ pullback.snd s (O.ι ≫ ι) ≫ O.ι) x = O.ι o
   rwa [pullback.lift_snd_assoc, hq]

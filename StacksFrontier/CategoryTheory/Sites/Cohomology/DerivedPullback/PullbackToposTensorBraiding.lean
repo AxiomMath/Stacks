@@ -38,7 +38,7 @@ of sheaves of modules.
 
 ## Implementation notes
 
-Everything is stated for `RingedTopos.{u, u, u}`, where `pullbackToposTensorMap` is defined: the
+Everything is stated for `RingedSite.{u, u, u}`, where `pullbackToposTensorMap` is defined: the
 site-presented pullback asks the two sites and the coefficients to share a universe.
 
 ## References
@@ -69,13 +69,13 @@ universe u
 `Stacks.SheafOfModules.coefficientSheafification`. It is made a local instance of high priority
 so that the declarations below find it rather than the section variable
 `[HasSheafify X.J AddCommGrpCat.{u}]`, and so do not depend on that variable. -/
-private abbrev hasWeakSheafifyAddCommGrpCatTensorBraiding (X : RingedTopos.{u, u, u}) :
+private abbrev hasWeakSheafifyAddCommGrpCatTensorBraiding (X : RingedSite.{u, u, u}) :
     HasWeakSheafify X.J AddCommGrpCat.{u} :=
   inferInstance
 
 attribute [local instance high] hasWeakSheafifyAddCommGrpCatTensorBraiding
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -96,7 +96,7 @@ variable {X Y : RingedTopos.{u, u, u}}
 
 /-- The symmetry `sheafTensorBraiding` of the tensor product, at `A` and `B`, is the braiding
 of the monoidal structure. -/
-private lemma sheafTensorBraiding_app_eq_braiding {Z : RingedTopos.{u, u, u}}
+private lemma sheafTensorBraiding_app_eq_braiding {Z : RingedSite.{u, u, u}}
     [Z.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
     [Z.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
     (A B : SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Z.O)) :
@@ -160,7 +160,7 @@ section SiteMorphismCoherence
 
 universe u
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -210,7 +210,7 @@ section SiteMorphismDegreewise
 
 universe u
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]

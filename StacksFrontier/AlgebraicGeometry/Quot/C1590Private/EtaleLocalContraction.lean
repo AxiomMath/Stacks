@@ -229,7 +229,7 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
   -- a scheme chart, restricted to an affine neighbourhood
   obtain ⟨U₀, Z, φ₀, qZ, pZ, hφ₀, ⟨u₀, hu₀⟩, sqZ⟩ := h0E6F X s
   obtain ⟨W, hW, hu₀W, -⟩ := exists_isAffineOpen_mem_and_subset (x := u₀) (U := ⊤) trivial
-  have hWc : B.Contains W.toScheme := Scheme.size_lt_of_isOpenImmersion W.ι U₀.left.2
+  have hWc : B.Contains W.toScheme := Scheme.size_lt_of_isOpenImmersion W.ι U₀.left.property
   let U₁ := BigFppfOver.siteObjectOver B integerBase hZ U₀ hWc W.ι
   let eW : U₁ ⟶ U₀ := BigFppfOver.siteMapOver B integerBase hZ U₀ hWc W.ι
   have : IsAffine (T.obj U₁) := hW
@@ -337,7 +337,8 @@ theorem exists_etale_contraction_of_fibre (h0E6F : HasEtaleLocalSchemeCharts B h
   -- the neighbourhood, the family and the base change as objects of the site
   have : T.Faithful := ⟨fun h => hom_ext_of_toScheme h⟩
   have : T.Full := ⟨fun f => ⟨homOfToScheme f, rfl⟩⟩
-  have hUc : B.Contains U := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact φ U₁.left.2
+  have hUc : B.Contains U :=
+    Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact φ U₁.left.property
   let Us := BigFppfOver.siteObjectOver B integerBase hZ U₁ hUc φ
   let φs : Us ⟶ U₁ := BigFppfOver.siteMapOver B integerBase hZ U₁ hUc φ
   have hYc : B.Contains Y := Scheme.size_lt_of_locallyOfFiniteType_of_quasiCompact fY hUc

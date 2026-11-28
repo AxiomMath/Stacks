@@ -162,7 +162,7 @@ theorem isUnit_algebraMap_of_mem_nonZeroDivisors {s : O} (hs : s ∈ O⁰) :
 the total ring of fractions of `O` induced by `O → L`. -/
 def minimalPrimeLocalizationMap : K →+* L :=
   IsLocalization.lift (M := O⁰) (S := K) (g := algebraMap O L)
-    fun s ↦ isUnit_algebraMap_of_mem_nonZeroDivisors p hp L s.2
+    fun s ↦ isUnit_algebraMap_of_mem_nonZeroDivisors p hp L s.property
 
 /-- The reading `K → L` is `O → L` on `O`. -/
 theorem minimalPrimeLocalizationMap_algebraMap (x : O) :

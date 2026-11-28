@@ -262,7 +262,7 @@ def gradeOverSpec (n : ℤ) : Submodule (W.H0 (spec k k')) (W.H (ofOver k π hπ
   zero_mem' := zero_mem _
   smul_mem' c x hx := by
     change W.pull (toSpec k π hπ) (c : W.H (spec k k')) * x ∈ W.grade (ofOver k π hπ) n
-    simpa using SetLike.GradedMul.mul_mem (W.pull_grade (toSpec k π hπ) 0 _ c.2) hx
+    simpa using SetLike.GradedMul.mul_mem (W.pull_grade (toSpec k π hπ) 0 _ c.property) hx
 
 /-- A class lies in `gradeOverSpec π hπ n` if and only if it has degree `n`. -/
 theorem mem_gradeOverSpec {n : ℤ} {x : W.H (ofOver k π hπ)} :
@@ -271,8 +271,8 @@ theorem mem_gradeOverSpec {n : ℤ} {x : W.H (ofOver k π hπ)} :
 
 /-- `H^n(X)` with its `H^0(Spec k')`-module structure is `H^n(X)` over `F`. -/
 def gradeOverSpecEquiv (n : ℤ) : W.gradeOverSpec π hπ n ≃ₗ[F] W.grade (ofOver k π hπ) n where
-  toFun x := ⟨x.1, x.2⟩
-  invFun x := ⟨x.1, x.2⟩
+  toFun x := ⟨x.val, x.property⟩
+  invFun x := ⟨x.val, x.property⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
   left_inv _ := rfl
@@ -303,7 +303,7 @@ theorem pairingOverSpec_apply {d : ℕ} (hX : IsNonemptyEquidimensional (ofOver 
     (a : W.gradeOverSpec π hπ 0) (b : W.gradeOverSpec π hπ (2 * d)) :
     W.pairingOverSpec π hπ hX a b = W.trace (ofOver k π hπ) d hX
       ((W.twCoord _ (2 * d) d).symm ⟨(a : W.H (ofOver k π hπ)) * b, by
-        have h := SetLike.GradedMul.mul_mem (A := W.grade (ofOver k π hπ)) a.2 b.2
+        have h := SetLike.GradedMul.mul_mem (A := W.grade (ofOver k π hπ)) a.property b.property
         rwa [zero_add] at h⟩) := by
   rw [pairingOverSpec, LinearMap.compl₁₂_apply, pairingTw_apply]
   refine congrArg (W.trace (ofOver k π hπ) d hX) ?_
@@ -321,7 +321,7 @@ theorem pairingOverSpec_smul {d : ℕ} (hX : IsNonemptyEquidimensional (ofOver k
   apply Subtype.ext
   change W.pull (toSpec k π hπ) (c : W.H (spec k k')) * a * b =
     a * (W.pull (toSpec k π hπ) (c : W.H (spec k k')) * b)
-  rw [W.mul_comm_of_mem_grade_zero _ (W.pull_grade (toSpec k π hπ) 0 _ c.2) a, mul_assoc]
+  rw [W.mul_comm_of_mem_grade_zero _ (W.pull_grade (toSpec k π hπ) 0 _ c.property) a, mul_assoc]
 
 /-- Under (A)(b) the pairing `H^0(X) × H^{2d}(X) → F` is nondegenerate on both sides. -/
 theorem injective_pairingOverSpec (hA : W.PerfectPairing) {d : ℕ}
@@ -458,7 +458,7 @@ theorem factorwise_rank_one_of_geometricallyIrreducible (W : WeilCohomologyTheor
   have hbij := W.bijective_pullDeg_toSpec_zero p hp W.globalSections
   let f₀ : A →ₗ[A] W.gradeOverSpec p hp 0 :=
     { toFun := fun c ↦ ⟨W.pull (toSpec k p hp) (c : W.H (spec k k')),
-        W.pull_grade (toSpec k p hp) 0 _ c.2⟩
+        W.pull_grade (toSpec k p hp) 0 _ c.property⟩
       map_add' := fun a b ↦ Subtype.ext (map_add _ _ _)
       map_smul' := fun a b ↦ Subtype.ext (by
         change W.pull (toSpec k p hp) ((a : W.H (spec k k')) * b) =
@@ -466,11 +466,12 @@ theorem factorwise_rank_one_of_geometricallyIrreducible (W : WeilCohomologyTheor
         exact map_mul _ _ _) }
   have hf₀ : Function.Bijective f₀ := by
     refine ⟨fun a b hab ↦ ?_, fun x ↦ ?_⟩
-    · have h : W.pullDeg (toSpec k p hp) 0 ⟨a.1, a.2⟩ = W.pullDeg (toSpec k p hp) 0 ⟨b.1, b.2⟩ :=
+    · have h : W.pullDeg (toSpec k p hp) 0 ⟨a.val, a.property⟩ =
+          W.pullDeg (toSpec k p hp) 0 ⟨b.val, b.property⟩ :=
         Subtype.ext (congrArg Subtype.val hab)
       exact Subtype.ext (congrArg Subtype.val (hbij.1 h))
-    · obtain ⟨y, hy⟩ := hbij.2 ⟨x.1, x.2⟩
-      exact ⟨⟨y.1, y.2⟩, Subtype.ext (congrArg Subtype.val hy)⟩
+    · obtain ⟨y, hy⟩ := hbij.2 ⟨x.val, x.property⟩
+      exact ⟨⟨y.val, y.property⟩, Subtype.ext (congrArg Subtype.val hy)⟩
   let e₀ : A ≃ₗ[A] W.gradeOverSpec p hp 0 := LinearEquiv.ofBijective f₀ hf₀
   have : FiniteDimensional F (W.gradeOverSpec p hp 0) :=
     have := W.poincareDuality.finiteDimensionality _ d hX 0

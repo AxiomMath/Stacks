@@ -117,7 +117,7 @@ theorem blowupHom_mem_dimPart {d : ℕ} {x : (blowupObj i).obj.left}
   obtain ⟨e, he⟩ := (isClopenDecomposition_dimPart X.obj.hom).exists_mem (b x)
   let W : (blowupObj i).obj.left.Opens :=
     dimPart (blowupObj i).obj.hom d ⊓ b ⁻¹ᵁ dimPart X.obj.hom e
-  obtain ⟨u, huW, huD⟩ := (dense_preimage_compl_support i).inter_open_nonempty _ W.2
+  obtain ⟨u, huW, huD⟩ := (dense_preimage_compl_support i).inter_open_nonempty _ W.is_open'
     ⟨x, hx, he⟩
   let V : (blowupObj i).obj.left.Opens := b ⁻¹ᵁ i.hom.left.ker.support.compl
   have : IsIso (b ∣_ i.hom.left.ker.support.compl) :=
@@ -272,7 +272,7 @@ theorem exceptionalPiece_mem_dimPart (d : ℕ)
         (pullback.snd (exceptionalHom i).hom.left (dimPart (blowupObj i).obj.hom d).ι t) := by
     rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply]
   rw [h]
-  exact (pullback.snd (exceptionalHom i).hom.left (dimPart (blowupObj i).obj.hom d).ι t).2
+  exact (pullback.snd (exceptionalHom i).hom.left (dimPart (blowupObj i).obj.hom d).ι t).property
 
 /-- **The piece `E ×_{X'} X'_d` of the exceptional divisor has dimension `d - 1`**: it is an
 effective Cartier divisor in `X'_d`, whose components have codimension one (Tags 0BCN, 0A21). -/

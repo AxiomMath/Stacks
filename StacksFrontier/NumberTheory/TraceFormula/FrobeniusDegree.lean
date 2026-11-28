@@ -64,9 +64,9 @@ def finiteEtaleFiberIsoOfSourceIso {X : Scheme.{u}} {s t : GeometricPoint X}
     (α : t.source ≅ s.source) (hα : α.hom ≫ s.hom = t.hom) :
     finiteEtaleFiberFunctor s ≅ finiteEtaleFiberFunctor t :=
   NatIso.ofComponents (fun V => Equiv.toIso
-    { toFun := fun q => ⟨α.hom ≫ q.1, by rw [Category.assoc, q.2, hα]⟩
-      invFun := fun q => ⟨α.inv ≫ q.1, by
-        rw [Category.assoc, q.2]
+    { toFun := fun q => ⟨α.hom ≫ q.val, by rw [Category.assoc, q.property, hα]⟩
+      invFun := fun q => ⟨α.inv ≫ q.val, by
+        rw [Category.assoc, q.property]
         exact (Iso.inv_comp_eq α).2 hα.symm⟩
       left_inv := fun q => Subtype.ext (by simp)
       right_inv := fun q => Subtype.ext (by simp) })
@@ -78,14 +78,14 @@ def finiteEtaleFiberIsoOfSourceIso {X : Scheme.{u}} {s t : GeometricPoint X}
 theorem finiteEtaleFiberIsoOfSourceIso_hom_app_coe {X : Scheme.{u}} {s t : GeometricPoint X}
     (α : t.source ≅ s.source) (hα : α.hom ≫ s.hom = t.hom) (V : FiniteEtaleOver X)
     (q : finiteEtaleFiber s V) :
-    (((finiteEtaleFiberIsoOfSourceIso α hα).hom.app V) q).1 = α.hom ≫ q.1 :=
+    (((finiteEtaleFiberIsoOfSourceIso α hα).hom.app V) q).val = α.hom ≫ q.val :=
   rfl
 
 /-- The inverse of `finiteEtaleFiberIsoOfSourceIso α hα` sends a lift `q` to `α⁻¹ ≫ q`. -/
 theorem finiteEtaleFiberIsoOfSourceIso_inv_app_coe {X : Scheme.{u}} {s t : GeometricPoint X}
     (α : t.source ≅ s.source) (hα : α.hom ≫ s.hom = t.hom) (V : FiniteEtaleOver X)
     (q : finiteEtaleFiber t V) :
-    (((finiteEtaleFiberIsoOfSourceIso α hα).inv.app V) q).1 = α.inv ≫ q.1 :=
+    (((finiteEtaleFiberIsoOfSourceIso α hα).inv.app V) q).val = α.inv ≫ q.val :=
   rfl
 
 variable {X : Scheme.{u}} {y : closedPoints X}
@@ -93,19 +93,19 @@ variable {X : Scheme.{u}} {y : closedPoints X}
 /-- The geometric point of `X` over the closed point `y` given by an algebraic closure `Ω` of
 `κ(y)`. -/
 abbrev closureGeometricPoint (y : closedPoints X) (Ω : Type u) [Field Ω] [IsAlgClosed Ω]
-    [Algebra (X.residueField y.1) Ω] : GeometricPoint X :=
-  (algebraicClosureGeometricPoint (X.residueField y.1) Ω).map (X.fromSpecResidueField y.1)
+    [Algebra (X.residueField y.val) Ω] : GeometricPoint X :=
+  (algebraicClosureGeometricPoint (X.residueField y.val) Ω).map (X.fromSpecResidueField y.val)
 
 /-- A `κ(y)`-algebra map `Ω → Ω'` of algebraic closures commutes with the geometric points over
 `y`. -/
 theorem specMap_comp_closureGeometricPoint_hom {Ω Ω' : Type u} [Field Ω] [Field Ω']
-    [IsAlgClosed Ω] [IsAlgClosed Ω'] [Algebra (X.residueField y.1) Ω]
-    [Algebra (X.residueField y.1) Ω'] (e : Ω →ₐ[X.residueField y.1] Ω') :
+    [IsAlgClosed Ω] [IsAlgClosed Ω'] [Algebra (X.residueField y.val) Ω]
+    [Algebra (X.residueField y.val) Ω'] (e : Ω →ₐ[X.residueField y.val] Ω') :
     Spec.map (CommRingCat.ofHom (e : Ω →+* Ω')) ≫ (closureGeometricPoint y Ω).hom =
       (closureGeometricPoint y Ω').hom := by
-  change Spec.map _ ≫ Spec.map (CommRingCat.ofHom (algebraMap (X.residueField y.1) Ω)) ≫
-      X.fromSpecResidueField y.1 =
-    Spec.map (CommRingCat.ofHom (algebraMap (X.residueField y.1) Ω')) ≫ _
+  change Spec.map _ ≫ Spec.map (CommRingCat.ofHom (algebraMap (X.residueField y.val) Ω)) ≫
+      X.fromSpecResidueField y.val =
+    Spec.map (CommRingCat.ofHom (algebraMap (X.residueField y.val) Ω')) ≫ _
   rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, AlgHom.comp_algebraMap]
 
 /-- The isomorphism `Spec Ω' ≅ Spec Ω` induced by a ring isomorphism `e : Ω ≃ Ω'`. -/
@@ -131,17 +131,17 @@ variable [ConnectedSpace X] {base : GeometricPoint X}
 omit [ConnectedSpace X] in
 /-- The arithmetic Frobenius of `c.closure` raises to the power `#κ(y)`. -/
 theorem frobenius_apply_eq_pow (c : FrobeniusData base y) (a : c.closure) :
-    c.frobenius a = a ^ Nat.card (X.residueField y.1) := by
-  have : Finite (X.residueField y.1) := c.finite_residueField
-  let _ : Fintype (X.residueField y.1) := Fintype.ofFinite _
-  change FiniteField.frobeniusAlgEquivOfAlgebraic (X.residueField y.1) c.closure a = _
+    c.frobenius a = a ^ Nat.card (X.residueField y.val) := by
+  have : Finite (X.residueField y.val) := c.finite_residueField
+  let _ : Fintype (X.residueField y.val) := Fintype.ofFinite _
+  change FiniteField.frobeniusAlgEquivOfAlgebraic (X.residueField y.val) c.closure a = _
   rw [FiniteField.coe_frobeniusAlgEquivOfAlgebraic, Nat.card_eq_fintype_card]
 
 omit [ConnectedSpace X] in
 /-- Conjugating the arithmetic Frobenius along an isomorphism of algebraic closures gives the
 arithmetic Frobenius: `Spec e ≫ Spec φ ≫ Spec e⁻¹ = Spec φ'`. -/
 theorem specMap_frobenius_conj (c c' : FrobeniusData base y)
-    (e : c.closure ≃ₐ[X.residueField y.1] c'.closure) :
+    (e : c.closure ≃ₐ[X.residueField y.val] c'.closure) :
     Spec.map (CommRingCat.ofHom (e : c.closure →+* c'.closure)) ≫
         Spec.map (CommRingCat.ofHom (c.frobenius : c.closure →+* c.closure)) ≫
           Spec.map (CommRingCat.ofHom (e.symm : c'.closure →+* c.closure)) =
@@ -155,18 +155,19 @@ theorem specMap_frobenius_conj (c c' : FrobeniusData base y)
 /-- **Frobenius elements come from the standard algebraic closure.** Every Frobenius element at
 a closed point `y` is the Frobenius element given by `AlgebraicClosure κ(y)` and some path. -/
 theorem exists_frobeniusDataOfPath_element_eq (c : FrobeniusData base y) :
-    letI : Finite (X.residueField y.1) := c.finite_residueField
-    ∃ t : finiteEtaleFiberFunctor (Stacks.Frobenius.geometricPointAt X y.1) ≅
+    letI : Finite (X.residueField y.val) := c.finite_residueField
+    ∃ t : finiteEtaleFiberFunctor (Stacks.Frobenius.geometricPointAt X y.val) ≅
         finiteEtaleFiberFunctor base,
       (Stacks.EtaleCohomology.frobeniusDataOfPath base y t).element = c.element := by
-  have : Algebra.IsAlgebraic (X.residueField y.1) c.closure :=
+  have : Algebra.IsAlgebraic (X.residueField y.val) c.closure :=
     Algebra.IsSeparable.isAlgebraic _ _
-  have : IsAlgClosure (X.residueField y.1) c.closure := ⟨inferInstance, inferInstance⟩
-  let e := IsAlgClosure.equiv (X.residueField y.1) (AlgebraicClosure (X.residueField y.1)) c.closure
-  have : Finite (X.residueField y.1) := c.finite_residueField
-  let α : c.geometricPoint.source ≅ (Stacks.Frobenius.geometricPointAt X y.1).source :=
+  have : IsAlgClosure (X.residueField y.val) c.closure := ⟨inferInstance, inferInstance⟩
+  let e :=
+    IsAlgClosure.equiv (X.residueField y.val) (AlgebraicClosure (X.residueField y.val)) c.closure
+  have : Finite (X.residueField y.val) := c.finite_residueField
+  let α : c.geometricPoint.source ≅ (Stacks.Frobenius.geometricPointAt X y.val).source :=
     specFieldIsoOfRingEquiv e.toRingEquiv
-  have hα : α.hom ≫ (Stacks.Frobenius.geometricPointAt X y.1).hom = c.geometricPoint.hom :=
+  have hα : α.hom ≫ (Stacks.Frobenius.geometricPointAt X y.val).hom = c.geometricPoint.hom :=
     specMap_comp_closureGeometricPoint_hom e.toAlgHom
   let s := finiteEtaleFiberIsoOfSourceIso α hα
   let c₀ := Stacks.EtaleCohomology.frobeniusDataOfPath base y (s ≪≫ c.path)
@@ -178,9 +179,9 @@ theorem exists_frobeniusDataOfPath_element_eq (c : FrobeniusData base y) :
   apply Subtype.ext
   exact (congrArg Subtype.val (Stacks.FundamentalGroup.conjAut_app_apply_inv s _ V q)).trans <|
     (congrArg (α.hom ≫ ·) (FrobeniusData.localElement_app_apply c₀ V (s.inv.app V q))).trans <|
-    (congrArg (α.hom ≫ ·) (Category.assoc _ α.inv q.1).symm).trans <|
-    (Category.assoc α.hom _ q.1).symm.trans <|
-    (congrArg (· ≫ q.1) ((Category.assoc _ _ _).symm.trans (specMap_frobenius_conj c₀ c e))).trans
+    (congrArg (α.hom ≫ ·) (Category.assoc _ α.inv q.val).symm).trans <|
+    (Category.assoc α.hom _ q.val).symm.trans <|
+    (congrArg (· ≫ q.val) ((Category.assoc _ _ _).symm.trans (specMap_frobenius_conj c₀ c e))).trans
     (FrobeniusData.localElement_app_apply c V q).symm
 
 end ChangeClosure
@@ -224,8 +225,8 @@ theorem isCentreOf_stalkPlace (x : X) [IsDiscreteValuationRing (X.presheaf.stalk
 `#κ_v = #κ(x)`. -/
 theorem resCard_eq_natCard_residueField_of_isCentreOf {v : Place X.functionField} {x : X}
     (hv : IsCentreOf v x) : v.resCard = Nat.card (X.residueField x) := by
-  let e : X.presheaf.stalk x ≃+* v.1 := RingEquiv.ofBijective
-    ((algebraMap (X.presheaf.stalk x) X.functionField).codRestrict v.1.toSubring
+  let e : X.presheaf.stalk x ≃+* v.val := RingEquiv.ofBijective
+    ((algebraMap (X.presheaf.stalk x) X.functionField).codRestrict v.val.toSubring
       fun a => (hv _).2 ⟨a, rfl⟩)
     ⟨fun a b h => IsFractionRing.injective (X.presheaf.stalk x) X.functionField
       (congrArg Subtype.val h), fun ⟨g, hg⟩ => by
@@ -238,11 +239,11 @@ omit [IsIntegral X] in
 elements.** -/
 theorem natCard_residueField_eq_pow_residueDegree {k : Type u} [Field k] [Finite k]
     (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] (y : closedPoints X) :
-    Nat.card (X.residueField y.1) =
-      Nat.card k ^ Stacks.EtaleCohomology.residueDegree f y.1 := by
-  have := Stacks.EtaleCohomology.finite_residueField f y.1 y.2
-  let : Algebra k (X.residueField y.1) := (fieldToResidue f y.1).hom.toAlgebra
-  have : Module.Finite k (X.residueField y.1) := Module.Finite.of_finite
+    Nat.card (X.residueField y.val) =
+      Nat.card k ^ Stacks.EtaleCohomology.residueDegree f y.val := by
+  have := Stacks.EtaleCohomology.finite_residueField f y.val y.property
+  let : Algebra k (X.residueField y.val) := (fieldToResidue f y.val).hom.toAlgebra
+  have : Module.Finite k (X.residueField y.val) := Module.Finite.of_finite
   exact Module.natCard_eq_pow_finrank (K := k)
 
 variable [ConnectedSpace X]
@@ -253,12 +254,13 @@ element `F` at `y` the inverse `F⁻¹` is a geometric Frobenius element at `v`.
 theorem exists_isCentreOf_isGeometricFrobeniusAt_inv {k : Type u} [Field k]
     (f : X ⟶ Spec (.of k)) [IsCurve k f] [Smooth f] {base : GeometricPoint X}
     (y : closedPoints X) (c : FrobeniusData base y) :
-    ∃ v : Place X.functionField, IsCentreOf v y.1 ∧
+    ∃ v : Place X.functionField, IsCentreOf v y.val ∧
       IsGeometricFrobeniusAt base v c.element⁻¹ := by
-  have := IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f y.2
-  have : Finite (X.residueField y.1) := c.finite_residueField
+  have := IsCurve.isDiscreteValuationRing_stalk_of_isClosed k f y.property
+  have : Finite (X.residueField y.val) := c.finite_residueField
   obtain ⟨t, ht⟩ := exists_frobeniusDataOfPath_element_eq c
-  exact ⟨stalkPlace y.1, isCentreOf_stalkPlace y.1, y, isCentreOf_stalkPlace y.1, inferInstance,
+  exact ⟨stalkPlace y.val, isCentreOf_stalkPlace y.val, y, isCentreOf_stalkPlace y.val,
+      inferInstance,
     t, by rw [ht]⟩
 
 end Places
@@ -368,7 +370,7 @@ theorem exists_isOpen_subgroup_dvd_residueDegree [Finite k] [IsAlgClosed K]
       IsOpen (U : Set (EtaleFundamentalGroup X (x.map (geometricProjection k K f)))) ∧
       (∀ g, etaleFundamentalGroupMap (geometricProjection k K f) x g ∈ U) ∧
       ∀ (y : closedPoints X) (c : FrobeniusData (x.map (geometricProjection k K f)) y),
-        c.element ∈ U → M ∣ Stacks.EtaleCohomology.residueDegree f y.1 := by
+        c.element ∈ U → M ∣ Stacks.EtaleCohomology.residueDegree f y.val := by
   have := connectedSpace_pullback_of_geometricallyIrreducible k K f
   let _ : Fintype k := Fintype.ofFinite k
   obtain ⟨n, hp, hq⟩ := FiniteField.card k (ringChar k)
@@ -382,7 +384,7 @@ theorem exists_isOpen_subgroup_dvd_residueDegree [Finite k] [IsAlgClosed K]
   · have h := DFunLike.congr_fun (etaleFundamentalGroupMap_comp_eq_one_isAlgClosed k K f x) g
     change etaleFundamentalGroupMap f _ (etaleFundamentalGroupMap _ x g) ∈ W
     exact (show _ = (1 : EtaleFundamentalGroup _ _) from h) ▸ W.one_mem
-  · have : Finite (X.residueField y.1) := c.finite_residueField
+  · have : Finite (X.residueField y.val) := c.finite_residueField
     obtain ⟨t, ht⟩ := exists_frobeniusDataOfPath_element_eq c
     rw [← ht] at hc
     have h := etaleFundamentalGroupMap_element_frobeniusDataOfPath (ringChar k) n hq f

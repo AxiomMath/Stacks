@@ -102,7 +102,7 @@ universe u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -160,7 +160,7 @@ needed has been discharged: the deferred exactness input is `pullbackInvertsQuas
 which holds along every morphism of ringed topoi, and the `HasLeftDerivedFunctor` binder is a
 `Prop` class discharged by `hasLeftDerivedFunctor_pullbackOnHomotopy`. -/
 @[stacks 07A6 "for a morphism of ringed topoi presented by a morphism of the underlying sites,
-at RingedTopos.{u, u, u}"]
+at RingedSite.{u, u, u}"]
 noncomputable def derivedAdjunction : derivedPullback f ⊣ derivedPushforward f :=
   derivedPullbackPushforwardAdjunctionOfKFlat f hmos
     (fun h ↦ pullbackInvertsQuasiIso_isKFlat f h)

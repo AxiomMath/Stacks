@@ -121,10 +121,8 @@ public theorem isZero_localCohomologyModule_atPrime_of_lt_depth
         (⊤ : Submodule (Localization.AtPrime p) (LocalizedModule p.primeCompl M)) ≠ ⊤ := by
       intro h
       have htop : (⊤ : Submodule (Localization.AtPrime p) (LocalizedModule p.primeCompl M)) = ⊥ :=
-        Submodule.eq_bot_of_le_smul_of_le_jacobson_bot _ _ Module.Finite.fg_top h.ge
-          (by simpa using
-            (IsLocalRing.jacobson_eq_maximalIdeal (⊥ : Ideal (Localization.AtPrime p))
-              bot_ne_top).ge)
+        Submodule.eq_bot_of_le_smul_of_le_jacobson _ _ Module.Finite.fg_top h.ge
+          (ringJacobson_eq_maximalIdeal (Localization.AtPrime p)).ge
       exact absurd htop (by simp)
     obtain ⟨n, rfl⟩ : ∃ n : ℕ, i = (n : ℤ) := ⟨i.toNat, (Int.toNat_of_nonneg hnonneg).symm⟩
     have hdepth : ((n + 1 : ℕ) : ℕ∞) ≤

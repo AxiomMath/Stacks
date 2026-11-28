@@ -84,8 +84,8 @@ theorem quasiSober_of_isLocallyNoetherianSpace_isOpenMap_surjective {X Y : Type*
   have : QuasiSober (U x) := (hUopen x).isOpenEmbedding_subtypeVal.quasiSober
   change QuasiSober (f '' U x)
   refine quasiSober_of_noetherianSpace_surjective
-    (f := fun z : U x => (⟨f z.1, z.1, z.2, rfl⟩ : (f '' U x : Set Y)))
-    ((hf.comp continuous_subtype_val).subtype_mk _) ?_
+    (f := fun z : U x => (⟨f z.val, z.val, z.property, rfl⟩ : (f '' U x : Set Y)))
+    ((hf.comp continuous_subtypeVal).subtype_mk _) ?_
   rintro ⟨y, z, hz, rfl⟩
   exact ⟨⟨z, hz⟩, rfl⟩
 

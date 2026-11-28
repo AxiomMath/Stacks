@@ -151,7 +151,7 @@ private theorem residueFieldIso_of_genericStalkMap
 /-- The generic point of an irreducible scheme lies in every dense open. -/
 public lemma genericPoint_mem_dense_open {Z : Scheme.{u}} [IrreducibleSpace Z]
     (U : Z.Opens) (hU : Dense (U : Set Z)) : genericPoint Z ∈ U := by
-  apply (genericPoint_spec Z).mem_open_set_iff U.2 |>.2
+  apply (genericPoint_spec Z).mem_open_set_iff U.is_open' |>.2
   simpa using hU.nonempty
 
 /-- The local map at the generic point for `genericPointContext sX sY` which sends the generic
@@ -194,15 +194,12 @@ public theorem residueFieldIso_of_birationalOver
   let C := genericPointContext sX sY
   let i : Fin C.numberOfComponents := ⟨0, by simp [C]⟩
   let g : X.PartialMap Y := p.toPartialMap
-  let : X.Over S := ⟨sX⟩
-  let : Y.Over S := ⟨sY⟩
   have hOver : g.hom ≫ sY = g.domain.ι ≫ sX := by
     change p.iso.hom ≫ p.target.ι ≫ sY = p.source.ι ≫ sX
     exact hXY.partialIso_isOver sX sY
-  let : g.IsOver S := ⟨hOver⟩
-  let : g.toRationalMap.IsOver S := inferInstance
+  have : g.IsOver sX sY := ⟨hOver⟩
   have hRatOver : g.toRationalMap.compHom sY = sX.toRationalMap :=
-    (Scheme.RationalMap.isOver_iff).mp ‹g.toRationalMap.IsOver S›
+    Scheme.RationalMap.isOver_iff.mp inferInstance
   let f : C.RationalMapsOver := ⟨g.toRationalMap, hRatOver⟩
   let G := C.genericPointMapForRationalMaps f i
   let z : g.domain := ⟨genericPoint X, genericPoint_mem_dense_open g.domain g.dense_domain⟩

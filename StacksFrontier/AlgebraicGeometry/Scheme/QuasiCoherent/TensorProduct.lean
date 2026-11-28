@@ -45,13 +45,13 @@ public noncomputable def tildeTensorSheafMap (R : CommRingCat.{u})
     {M M' N N' : ModuleCat.{u} R} (f : M ⟶ M') (g : N ⟶ N') :
     ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Spec R).presheaf,
       Presheaf.isSheaf_of_isSheaf_comp _ (Spec R).presheaf (forget₂ CommRingCat RingCat)
-        (Spec R).ringCatSheaf.2⟩).obj (tilde M)).obj (tilde N) ⟶
+        (Spec R).ringCatSheaf.property⟩).obj (tilde M)).obj (tilde N) ⟶
       ((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(Spec R).presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ (Spec R).presheaf (forget₂ CommRingCat RingCat)
-          (Spec R).ringCatSheaf.2⟩).obj (tilde M')).obj (tilde N') :=
+          (Spec R).ringCatSheaf.property⟩).obj (tilde M')).obj (tilde N') :=
   (Stacks.SheafOfModules.Tensor.sheafification ⟨(Spec R).presheaf,
       Presheaf.isSheaf_of_isSheaf_comp _ (Spec R).presheaf (forget₂ CommRingCat RingCat)
-        (Spec R).ringCatSheaf.2⟩).map
+        (Spec R).ringCatSheaf.property⟩).map
     (PresheafOfModulesOfCommRing.Monoidal.tensorHom (R := (Spec R).presheaf)
       (tilde.map f).val (tilde.map g).val)
 

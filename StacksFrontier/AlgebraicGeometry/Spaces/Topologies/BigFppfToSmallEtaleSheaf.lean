@@ -147,7 +147,7 @@ theorem isSheaf_bigToSmallEtale_inverseImage (X : T.Spaces)
     (G : Sheaf (Space.SpacesEtale.topology E.fppfSite S E.fppf_mem (etaleSpace T E h X))
       (Type (u + 1))) :
     Presheaf.IsSheaf (BigFppfSpaceOver.topology T X)
-      ((Over.postEquiv (canonicalSpaceEquivalence T E h).1 (X := X)).functor.op ⋙
+      ((Over.postEquiv (canonicalSpaceEquivalence T E h).val (X := X)).functor.op ⋙
         ((E.bigToSmallEtaleMorphism (etaleSpace T E h X)).inverseImage.obj G).obj) := by
   cases T with
   | mk tScheme tSchemeMem tInitial tInitialSmall tInitialFppf tBound tOrdinal tOrdinalLim

@@ -53,24 +53,25 @@ theorem subsingleton_intComplex_X (p : ℤ) (hp : p < 0) :
 
 /-- The inclusion of the summand `i`, in degree `p`. -/
 def injF (i : I) (p : ℤ) : (intComplex gR).X (p + -(n i : ℤ)) →ₗ[R] MX gR n p :=
-  LinearMap.single R (fun j : I => ∀ b : {b : ℕ // (n j : ℤ) + b = p}, (ringDeRhamComplex gR).X b.1)
+  LinearMap.single R
+    (fun j : I => ∀ b : {b : ℕ // (n j : ℤ) + b = p}, (ringDeRhamComplex gR).X b.val)
       i ∘ₗ
-    LinearMap.pi fun b => (intXIso gR b.1 (by have := b.2; omega)).hom.hom
+    LinearMap.pi fun b => (intXIso gR b.val (by have := b.property; omega)).hom.hom
 
 /-- The projection to the summand `i`, in degree `p`. -/
 def prF (i : I) (p : ℤ) : MX gR n p →ₗ[R] (intComplex gR).X (p + -(n i : ℤ)) :=
   if h : 0 ≤ p + -(n i : ℤ) then
     (intXIso gR (p + -(n i : ℤ)).toNat (by omega)).inv.hom ∘ₗ
       LinearMap.proj (R := R) (φ := fun b : {b : ℕ // (n i : ℤ) + b = p} =>
-        (ringDeRhamComplex gR).X b.1) ⟨(p + -(n i : ℤ)).toNat, by omega⟩ ∘ₗ
+        (ringDeRhamComplex gR).X b.val) ⟨(p + -(n i : ℤ)).toNat, by omega⟩ ∘ₗ
       LinearMap.proj (R := R) (φ := fun j : I => ∀ b : {b : ℕ // (n j : ℤ) + b = p},
-        (ringDeRhamComplex gR).X b.1) i
+        (ringDeRhamComplex gR).X b.val) i
   else 0
 
 /-- The `i`-th component of `injF i p x` is `x`, read as a form of the appropriate degree. -/
 theorem injF_apply_self (i : I) (p : ℤ) (x : (intComplex gR).X (p + -(n i : ℤ)))
     (b : {b : ℕ // (n i : ℤ) + b = p}) :
-    injF gR n i p x i b = (intXIso gR b.1 (by have := b.2; omega)).hom x := by
+    injF gR n i p x i b = (intXIso gR b.val (by have := b.property; omega)).hom x := by
   simp only [injF, LinearMap.comp_apply, LinearMap.single_apply, Pi.single_eq_same,
     LinearMap.pi_apply]
 

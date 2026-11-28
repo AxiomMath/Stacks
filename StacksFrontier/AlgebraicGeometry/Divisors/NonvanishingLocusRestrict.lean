@@ -222,7 +222,7 @@ variable {X : Scheme.{u}} (U : X.Opens) (N : X.Modules)
 /-- Every point of the open subscheme `U.toScheme` lies over `U`, so the inverse image of `U`
 along `U.ι` is everything. Stated as an inequality rather than the equality `U.ι ⁻¹ᵁ U = ⊤`
 because it is used as a morphism of opens. -/
-theorem top_le_ι_preimage_self : (⊤ : U.toScheme.Opens) ≤ U.ι ⁻¹ᵁ U := fun x _ => x.2
+theorem top_le_ι_preimage_self : (⊤ : U.toScheme.Opens) ≤ U.ι ⁻¹ᵁ U := fun x _ => x.property
 
 /-- **A section of `N` over `U`, read as a global section of `U.ι^* N`**: the unit of the
 module-pullback adjunction at `U`, followed by the restriction along
@@ -244,9 +244,9 @@ theorem mem_nonvanishingLocus_restrictSection_iff (s : Γ(N, U)) (x : U.toScheme
       U.ι.base x ∈ nonvanishingLocusOn N U s := by
   refine Iff.trans (Stacks.Ample.mem_nonvanishingLocus_iff _ _ x) ?_
   refine Iff.trans ?_
-    (mem_nonvanishingLocusOn_iff N U (show U.ι.base x ∈ U from x.2)).symm
+    (mem_nonvanishingLocusOn_iff N U (show U.ι.base x ∈ U from x.property)).symm
   refine not_congr ?_
-  refine Iff.trans ?_ (mem_maximalSmul_germ_pullbackUnit_iff U.ι N s x x.2)
+  refine Iff.trans ?_ (mem_maximalSmul_germ_pullbackUnit_iff U.ι N s x x.property)
   exact Iff.of_eq (congrArg
     (· ∈ Stacks.ModuleStalk.maximalSmul (Stacks.AmpleLocallyClosed.pullbackModule U.ι N) x)
     (TopCat.Presheaf.germ_res_apply (C := Ab.{u})

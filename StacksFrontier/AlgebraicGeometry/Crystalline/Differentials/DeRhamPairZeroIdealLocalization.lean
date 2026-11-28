@@ -27,6 +27,13 @@ Kähler differentials, exterior powers and tensor products of localizations are 
 * `Crystalline.DeRhamPair.isLocalizedModule_tensorMap` — the map of de Rham terms is.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open scoped TensorProduct
@@ -43,7 +50,7 @@ theorem dividedPowerDifferentialRelations_eq_bot (hB : B.ideal = ⊥) :
     dividedPowerDifferentialRelations (A := A) B.dividedPowers = ⊥ := by
   rw [dividedPowerDifferentialRelations, Submodule.span_eq_bot]
   rintro _ ⟨⟨x, n⟩, rfl⟩
-  have hx : (x : (B : Type u)) = 0 := (Ideal.mem_bot).1 (hB ▸ x.2)
+  have hx : (x : (B : Type u)) = 0 := (Ideal.mem_bot).1 (hB ▸ x.property)
   change KaehlerDifferential.D A (B : Type u) (B.dividedPowers.dpow (n + 1) x) -
     B.dividedPowers.dpow n x • KaehlerDifferential.D A (B : Type u) x = 0
   rw [hx, DividedPowers.dpow_eval_zero _ n.succ_ne_zero, map_zero, smul_zero, sub_zero]

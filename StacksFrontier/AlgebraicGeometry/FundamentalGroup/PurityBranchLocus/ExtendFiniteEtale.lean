@@ -131,7 +131,7 @@ private lemma stalkPullback_eq_puncturedSpectrum_of_genericPoint
         (Set.singleton_subset_iff.mpr (specializes_iff_mem_closure.mp hspec)) isClosed_closure
     have hEq : closure ({S.fromSpecStalk x y} : Set S) = C :=
       hCmax _ isIrreducible_singleton.closure
-        (closure_minimal (Set.singleton_subset_iff.mpr hyU) (isClosed_compl_iff.mpr U.2))
+        (closure_minimal (Set.singleton_subset_iff.mpr hyU) (isClosed_compl_iff.mpr U.is_open'))
         hCsubClosure
     have hygen : IsGenericPoint (S.fromSpecStalk x y) C := by
       rw [isGenericPoint_def, hEq]
@@ -368,7 +368,7 @@ theorem essSurj_finiteEtaleBaseChange_of_hasPurity
       hWneq (SetLike.coe_injective (by simpa using hWuniv))
     obtain ⟨C, x, -, -, hCZ, hCmax, hgen⟩ :=
       exists_genericPoint_maximal_irreducible_subset ((W : Set X)ᶜ)
-        (isClosed_compl_iff.mpr W.2) hZne
+        (isClosed_compl_iff.mpr W.is_open') hZne
     have hxW : x ∉ W := hCZ hgen.mem
     obtain ⟨V, hWV, hxV, EV, ⟨iWV⟩⟩ :=
       exists_finiteEtale_extension_neighborhood W x hxW

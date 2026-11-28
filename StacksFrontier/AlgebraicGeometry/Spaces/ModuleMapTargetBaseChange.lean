@@ -61,8 +61,6 @@ universe u
 
 namespace AlgebraicGeometry.Space
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks of presheaves on the big fppf site exceeds the default budget
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance (priority := high) hasPullbacks_presheaf_moduleMapTargetBaseChange
@@ -86,7 +84,7 @@ variable (P : ModulePullbackSystem.{u, u} B S hS)
 section Comp
 
 variable {X Y Z : AlgebraicSpaces B S hS} (f : X ⟶ Y) (g : Y ⟶ Z)
-    {M N : Modules.{u, u} B S hS Z.1 Z.2} (a : M ⟶ N)
+    {M N : Modules.{u, u} B S hS Z.obj Z.property} (a : M ⟶ N)
 
 /-- The pullback of a map of modules along a composite vanishes exactly when the iterated
 pullback does. -/
@@ -111,7 +109,7 @@ end Comp
 section Precompose
 
 variable {A A' X : AlgebraicSpaces B S hS} (c : A ⟶ A') (w : A' ⟶ X)
-    {M N : Modules.{u, u} B S hS X.1 X.2} (a : M ⟶ N)
+    {M N : Modules.{u, u} B S hS X.obj X.property} (a : M ⟶ N)
 
 /-- A vanishing pullback stays vanishing after precomposing with a further morphism. -/
 theorem map_comp_eq_zero (h : (P.functor w).map a = 0) : (P.functor (c ≫ w)).map a = 0 := by
@@ -133,21 +131,21 @@ theorem isIso_map_comp (h : IsIso ((P.functor w).map a)) : IsIso ((P.functor (c 
 
 /-- Pullback along equal morphisms gives the same vanishing condition. -/
 theorem map_eq_zero_congr {A X : AlgebraicSpaces B S hS} {w w' : A ⟶ X} (hw : w = w')
-    {M N : Modules.{u, u} B S hS X.1 X.2} (v : M ⟶ N) :
+    {M N : Modules.{u, u} B S hS X.obj X.property} (v : M ⟶ N) :
     (P.functor w).map v = 0 ↔ (P.functor w').map v = 0 := by
   subst hw
   exact Iff.rfl
 
 /-- Pullback along equal morphisms gives the same surjectivity condition. -/
 theorem epi_map_congr {A X : AlgebraicSpaces B S hS} {w w' : A ⟶ X} (hw : w = w')
-    {M N : Modules.{u, u} B S hS X.1 X.2} (v : M ⟶ N) :
+    {M N : Modules.{u, u} B S hS X.obj X.property} (v : M ⟶ N) :
     Epi ((P.functor w).map v) ↔ Epi ((P.functor w').map v) := by
   subst hw
   exact Iff.rfl
 
 /-- Pullback along equal morphisms gives the same isomorphism condition. -/
 theorem isIso_map_congr {A X : AlgebraicSpaces B S hS} {w w' : A ⟶ X} (hw : w = w')
-    {M N : Modules.{u, u} B S hS X.1 X.2} (v : M ⟶ N) :
+    {M N : Modules.{u, u} B S hS X.obj X.property} (v : M ⟶ N) :
     IsIso ((P.functor w).map v) ↔ IsIso ((P.functor w').map v) := by
   subst hw
   exact Iff.rfl
@@ -184,7 +182,7 @@ end Precompose
 
 section Iterated
 
-variable {A A' X Z : AlgebraicSpaces B S hS} {M N : Modules.{u, u} B S hS X.1 X.2}
+variable {A A' X Z : AlgebraicSpaces B S hS} {M N : Modules.{u, u} B S hS X.obj X.property}
 
 /-- If the composite `A ⟶ A' ⟶ X` factors as an isomorphism `e : A ⟶ Z` followed by
 `w : Z ⟶ X`, then pulling `v` back to `A'` and then to `A` gives zero exactly when pulling it
@@ -224,7 +222,8 @@ end ModulePullbackSystem
 
 section ConcreteIterated
 
-variable {A A' X Z : AlgebraicSpaces B S hS} {e : A ⟶ Z} {M N : Modules.{u, u} B S hS X.1 X.2}
+variable {A A' X Z : AlgebraicSpaces B S hS} {e : A ⟶ Z}
+  {M N : Modules.{u, u} B S hS X.obj X.property}
 
 /-- `AlgebraicGeometry.Space.ModulePullbackSystem.map_eq_zero_iterated_iff` for the inverse image
 of Stacks 03LU itself, which is the system

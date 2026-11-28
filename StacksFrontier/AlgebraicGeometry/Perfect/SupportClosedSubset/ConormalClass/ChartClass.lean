@@ -80,7 +80,7 @@ theorem chartSupport_subset_restrict {c : ℕ} (f : Fin c → Γ(W.toScheme, ⊤
   intro x hx hxV
   apply hx
   obtain ⟨y, hy, rfl⟩ := hxV
-  refine ⟨⟨y.1, hVW y.2⟩, ?_, rfl⟩
+  refine ⟨⟨y.val, hVW y.property⟩, ?_, rfl⟩
   have hy' := (Opens.mem_iSup).1 hy
   obtain ⟨k, hk⟩ := hy'
   refine (Opens.mem_iSup).2 ⟨k, ?_⟩
@@ -88,7 +88,7 @@ theorem chartSupport_subset_restrict {c : ℕ} (f : Fin c → Γ(W.toScheme, ⊤
     (r := restrictEquations hVW f k) (x := y)).1 hk
   have e2 := (Scheme.basicOpen_res X (f := f k) (homOfLE (image_top_le hVW)).op).le e1
   exact (Scheme.Opens.mem_basicOpen_toScheme (U := W) (V := ⊤) (r := f k)
-    (x := ⟨y.1, hVW y.2⟩)).2 e2.2
+    (x := ⟨y.val, hVW y.property⟩)).2 e2.2
 
 /-- **Restricting the equations to a smaller open does not change the class.** -/
 theorem chartClass_restrict (hfT : chartSupport W f ⊆ T)

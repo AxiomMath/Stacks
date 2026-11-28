@@ -164,8 +164,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Opposite
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local instance_reducible] CategoryTheory.sheafCompose
-  AlgebraicGeometry.SheafedSpace.sheaf Stacks.SheafOfModules.Tensor.ringSheaf
+attribute [local instance_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
 
 universe u
 

@@ -169,7 +169,7 @@ theorem isUnramifiedInCodimensionOne_baseChange {A : Type u} [CommRing A] [IsDom
     intro w
     obtain ⟨⟨c, t⟩, rfl⟩ := IsLocalization.mk'_surjective ζ.asIdeal.primeCompl w
     obtain ⟨r, hr, c', hc'⟩ :=
-      Ideal.exists_notMem_dvd_algebraMap_of_primesOver_eq_singleton hover (t : C) t.2
+      Ideal.exists_notMem_dvd_algebraMap_of_primesOver_eq_singleton hover (t : C) t.property
     set u := IsLocalization.mk' O (1 : A) (⟨r, hr⟩ : (Ideal.span {φ}).primeCompl)
     have h1 : algebraMap C O' (algebraMap A C r) * algebraMap O O' u = 1 := by
       rw [← hOO', ← map_mul, IsLocalization.mk'_spec' O (1 : A) ⟨r, hr⟩, map_one, map_one]
@@ -324,7 +324,7 @@ theorem isUnramifiedInCodimensionOne_baseChange {A : Type u} [CommRing A] [IsDom
         change t _ = _
         rw [htL, IsFractionRing.lift_algebraMap]
         rfl
-    | add y z hy hz => rw [map_add]; exact S.add_mem hy hz
+    | add y z hy hz => rw [ψ.map_add]; exact S.add_mem hy hz
   have ht : Function.Surjective t := by
     intro l
     have hl : l ∈ Algebra.adjoin K'' (Set.range ψ) := by rw [hgen]; trivial

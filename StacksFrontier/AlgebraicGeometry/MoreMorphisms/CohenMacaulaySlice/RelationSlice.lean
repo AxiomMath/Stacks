@@ -117,7 +117,7 @@ theorem exists_isOpenImmersion_flat_zeroScheme_pullback_of_smooth {R U : Scheme.
   have hr₀' : r₀ ∈ a ⁻¹ᵁ V := hrV
   set ι' : (a ⁻¹ᵁ V).toScheme ⟶ R := (a ⁻¹ᵁ V).ι with hι'
   set r₀' : (a ⁻¹ᵁ V).toScheme := ⟨r₀, hr₀'⟩ with hr₀'def
-  have hle : (⊤ : (a ⁻¹ᵁ V).toScheme.Opens) ≤ (ι' ≫ a) ⁻¹ᵁ V := fun x _ => x.2
+  have hle : (⊤ : (a ⁻¹ᵁ V).toScheme.Opens) ≤ (ι' ≫ a) ⁻¹ᵁ V := fun x _ => x.property
   set c₀ : Fin d → Γ((a ⁻¹ᵁ V).toScheme, ⊤) :=
     fun i => ((ι' ≫ a).appLE V ⊤ hle).hom (s i) with hc₀
   -- the germ at `r₀` of the pullback of `s i` is the image of the germ of `s i`

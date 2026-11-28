@@ -252,7 +252,7 @@ private theorem model_genericPoint_map {C X : Scheme.{u}} [IsIntegral C] (p : X 
     obtain ⟨z⟩ := (inferInstance : Nonempty P)
     exact ⟨a z, ⟨z, rfl⟩⟩
   have hdense : Dense (a.opensRange : Set X) :=
-    (preirreducibleSpace_iff_open_dense X).mp inferInstance a.opensRange.2 hne
+    (preirreducibleSpace_iff_open_dense X).mp inferInstance a.opensRange.is_open' hne
   have ha : IsDominant a := by
     rw [isDominant_iff, denseRange_iff_closure_range]
     change Dense (Set.range a) at hdense

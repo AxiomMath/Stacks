@@ -95,9 +95,6 @@ variable stack it is immediate.
 
 open CategoryTheory CategoryTheory.Limits Opposite MonoidalCategory
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-
 universe u w
 
 namespace AlgebraicGeometry.Stack.AlgebraicStacks
@@ -412,7 +409,7 @@ theorem isEmpty_of_twoCommSq {U U' : (planesScheme k).Opens} (hUU' : U ⊓ U' = 
   let b : U'.toScheme := (BigFppfOver.toScheme B _ hS).map z.hom
     ((BigFppfOver.toScheme B _ hS).map φ.left t)
   have hab : U.ι a = U'.ι b := h1.symm
-  have hmem : U.ι a ∈ U ⊓ U' := ⟨a.2, hab ▸ b.2⟩
+  have hmem : U.ι a ∈ U ⊓ U' := ⟨a.property, hab ▸ b.property⟩
   rw [hUU'] at hmem
   exact hmem
 

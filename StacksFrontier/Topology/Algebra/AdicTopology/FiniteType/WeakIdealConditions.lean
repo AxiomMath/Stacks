@@ -106,12 +106,12 @@ private theorem taut_of_presentation (φ : B →+* A) :
     simpa [ψ, q, c] using hcompat
   let idx := { J : Ideal B // IsOpen (J : Set B) }
   let L : idx → Ideal R := fun J =>
-    Ideal.closure (Ideal.map p (J.1.map (MvPolynomial.C : B →+* P)))
+    Ideal.closure (Ideal.map p (J.val.map (MvPolynomial.C : B →+* P)))
   let M : idx → Ideal Q := fun J => Ideal.map q (L J)
   have hLset (J : idx) : (L J : Set R) =
-      closure ((p : P → R) '' (J.1.map (MvPolynomial.C : B →+* P) : Set P)) :=
+      closure ((p : P → R) '' (J.val.map (MvPolynomial.C : B →+* P) : Set P)) :=
     idealClosure_map_eq_closure_image_of_denseRange p
-      UniformSpace.Completion.denseRange_coe (J.1.map (MvPolynomial.C : B →+* P))
+      UniformSpace.Completion.denseRange_coe (J.val.map (MvPolynomial.C : B →+* P))
   have hLmem (J : idx) : (L J : Set R) ∈ nhds (0 : R) := by
     rw [hLset J]
     exact (restrictedPowerSeries_nhds_hasBasis B (Fin n)).mem_of_mem (show True from trivial)
@@ -125,41 +125,41 @@ private theorem taut_of_presentation (φ : B →+* A) :
     exact (QuotientRing.isOpenMap_coe K) _ (hLopen J)
   have hMclosed (J : idx) : IsClosed (M J : Set Q) :=
     (M J).toAddSubgroup.isClosed_of_isOpen (hMopen J)
-  have hM_eq (J : idx) : closure (Ideal.map ψ J.1 : Set Q) = (M J : Set Q) := by
-    have hNle : Ideal.map ψ J.1 ≤ M J := by
+  have hM_eq (J : idx) : closure (Ideal.map ψ J.val : Set Q) = (M J : Set Q) := by
+    have hNle : Ideal.map ψ J.val ≤ M J := by
       apply Ideal.map_le_iff_le_comap.mpr
       intro b hb
-      have hCb : MvPolynomial.C b ∈ J.1.map (MvPolynomial.C : B →+* P) :=
+      have hCb : MvPolynomial.C b ∈ J.val.map (MvPolynomial.C : B →+* P) :=
         Ideal.mem_map_of_mem _ hb
       have hc : c b ∈ L J := subset_closure (Ideal.mem_map_of_mem p hCb)
       change q (c b) ∈ M J
       exact Ideal.mem_map_of_mem q hc
-    have hmapIdeals : (J.1.map (MvPolynomial.C : B →+* P)).map (q.comp p) =
-        J.1.map ψ := by
+    have hmapIdeals : (J.val.map (MvPolynomial.C : B →+* P)).map (q.comp p) =
+        J.val.map ψ := by
       rw [Ideal.map_map]
       congr 1
     have hmaps : Set.MapsTo (q : R → Q)
-        (p '' (J.1.map (MvPolynomial.C : B →+* P) : Set P))
-        (Ideal.map ψ J.1 : Set Q) := by
+        (p '' (J.val.map (MvPolynomial.C : B →+* P) : Set P))
+        (Ideal.map ψ J.val : Set Q) := by
       rintro y ⟨x, hx, rfl⟩
       have hy : q (p x) ∈
-          (J.1.map (MvPolynomial.C : B →+* P)).map (q.comp p) :=
+          (J.val.map (MvPolynomial.C : B →+* P)).map (q.comp p) :=
         Ideal.mem_map_of_mem (q.comp p) hx
       rw [hmapIdeals] at hy
       exact hy
-    have hsub : (M J : Set Q) ⊆ closure (Ideal.map ψ J.1 : Set Q) := by
+    have hsub : (M J : Set Q) ⊆ closure (Ideal.map ψ J.val : Set Q) := by
       rw [hMset J]
       rintro y ⟨x, hx, rfl⟩
       rw [hLset J] at hx
       exact map_mem_closure continuous_quot_mk hx hmaps
     exact (closure_minimal hNle (hMclosed J)).antisymm hsub
-  have hφmap (J : idx) : J.1.map φ = (J.1.map ψ).map e.toRingHom := by
+  have hφmap (J : idx) : J.val.map φ = (J.val.map ψ).map e.toRingHom := by
     rw [← hcompat', Ideal.map_map]
   have hIset (J : idx) :
-      (Ideal.closure (J.1.map φ) : Set A) = eH '' (M J : Set Q) := by
+      (Ideal.closure (J.val.map φ) : Set A) = eH '' (M J : Set Q) := by
     rw [Ideal.coe_closure, hφmap]
-    rw [show (Ideal.map e.toRingHom (J.1.map ψ) : Set A) =
-        eH '' (Ideal.map ψ J.1 : Set Q) by
+    rw [show (Ideal.map e.toRingHom (J.val.map ψ) : Set A) =
+        eH '' (Ideal.map ψ J.val : Set Q) by
           rw [Ideal.map_eq_image_of_surjective e.toRingHom e.surjective]
           rfl]
     rw [← eH.image_closure, hM_eq J]
@@ -185,7 +185,7 @@ private theorem taut_of_presentation (φ : B →+* A) :
     constructor
     · intro hU
       obtain ⟨J, hJ, hJU⟩ := hABasis'.mem_iff.mp hU
-      exact ⟨J.1, J.2, hIset J ▸ hJU⟩
+      exact ⟨J.val, J.property, hIset J ▸ hJU⟩
     · rintro ⟨J, hJ, hJU⟩
       exact hABasis'.mem_iff.mpr ⟨⟨J, hJ⟩, trivial, (hIset ⟨J, hJ⟩).symm ▸ hJU⟩
   refine ⟨fun J hJ => ?_, hABasis⟩
@@ -455,7 +455,7 @@ theorem finiteTypeModuloEveryWeakIdeal_to_cofinal
   obtain ⟨J₀, hJ₀⟩ := (show ∃ J : Ideal B, TopologicalRing.IsWeakIdealOfDefinition J from hB.1)
   obtain ⟨U, hU⟩ := (isCountablyGenerated_iff_exists_antitone_basis.mp hBcount)
   let hb := (isLinearTopology_iff_hasBasis_open_ideal (R := B)).mp inferInstance
-  have hUm (m : ℕ) : U m ∈ nhds (0 : B) := hU.1.mem_of_mem trivial
+  have hUm (m : ℕ) : U m ∈ nhds (0 : B) := hU.toHasBasis.mem_of_mem trivial
   choose I hIopen hIle using fun m => (hb.mem_iff.mp (hUm m))
   let J : ℕ → Ideal B := fun m => J₀ ⊓ I m
   have hweak : ∀ m, TopologicalRing.IsWeakIdealOfDefinition (J m) := by
@@ -467,7 +467,7 @@ theorem finiteTypeModuloEveryWeakIdeal_to_cofinal
   have hcofinal : ∀ K : Ideal B, TopologicalRing.IsWeakIdealOfDefinition K →
       ∃ m, J m ≤ K := by
     intro K hK
-    obtain ⟨m, _, hUK⟩ := hU.1.mem_iff.mp (hK.1.mem_nhds (zero_mem K))
+    obtain ⟨m, _, hUK⟩ := hU.toHasBasis.mem_iff.mp (hK.1.mem_nhds (zero_mem K))
     refine ⟨m, ?_⟩
     intro x hx
     exact hUK (hIle m hx.2)
@@ -482,7 +482,7 @@ theorem exists_fundamental_weak_ideal_sequence
   obtain ⟨J₀, hJ₀⟩ := hB.1
   obtain ⟨U, hU⟩ := (isCountablyGenerated_iff_exists_antitone_basis.mp hBcount)
   let hb := (isLinearTopology_iff_hasBasis_open_ideal (R := B)).mp inferInstance
-  have hUm (m : ℕ) : U m ∈ nhds (0 : B) := hU.1.mem_of_mem trivial
+  have hUm (m : ℕ) : U m ∈ nhds (0 : B) := hU.toHasBasis.mem_of_mem trivial
   choose I hIopen hIle using fun m => (hb.mem_iff.mp (hUm m))
   let J : ℕ → Ideal B := Nat.rec (J₀ ⊓ I 0) (fun m K => K ⊓ I (m + 1))
   have hJopen (m : ℕ) : IsOpen {x : B | x ∈ J m} := by
@@ -500,7 +500,7 @@ theorem exists_fundamental_weak_ideal_sequence
     intro V
     constructor
     · intro hV
-      obtain ⟨m, _, hm⟩ := hU.1.mem_iff.mp hV
+      obtain ⟨m, _, hm⟩ := hU.toHasBasis.mem_iff.mp hV
       exact ⟨m, trivial, fun x hx => hm (hIle m (hJleI m hx))⟩
     · rintro ⟨m, _, hm⟩
       exact Filter.mem_of_superset ((hJopen m).mem_nhds (J m).zero_mem) hm

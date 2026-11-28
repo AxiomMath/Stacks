@@ -115,7 +115,7 @@ theorem span_D_ker_eq_top_of_subsingleton
         (((Algebra.linearMap A B).ker.subtype.rTensor Ω[A⁄R]) z) ∈ N := by
       clear hz
       induction z using TensorProduct.inductionOn with
-      | tmul a w => exact hmul a.1 a.2 w
+      | tmul a w => exact hmul a.val a.property w
       | add z z' hz hz' => simpa only [map_add] using N.add_mem hz hz'
     simpa only [hz, TensorProduct.lid_tmul, one_smul] using hzN
   apply top_unique
@@ -124,9 +124,9 @@ theorem span_D_ker_eq_top_of_subsingleton
   obtain ⟨c, hc⟩ := (he ((1 : B) ⊗ₜ[A] w)).mp (Subsingleton.elim _ _)
   obtain ⟨a, rfl⟩ := I.toCotangent_surjective c
   rw [_root_.KaehlerDifferential.kerCotangentToTensor_toCotangent] at hc
-  have hw : w - _root_.KaehlerDifferential.D R A a.1 ∈ N :=
+  have hw : w - _root_.KaehlerDifferential.D R A a.val ∈ N :=
     hker _ (by rw [TensorProduct.tmul_sub, hc, sub_self])
-  exact (N.sub_mem_iff_left (hD a a.2)).mp hw
+  exact (N.sub_mem_iff_left (hD a a.property)).mp hw
 
 /-- **The differentials of the kernel generate exactly when the quotient has no differentials.**
 For a surjection `A → B` of `R`-algebras with kernel `I`, the differentials `d a` for `a ∈ I`

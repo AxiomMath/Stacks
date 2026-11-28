@@ -95,7 +95,7 @@ public noncomputable def exteriorPowerMap {A : Type u} [CommRing A]
     {M N : Type u} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
     (g : M →ₗ[A] N) (n : ℕ) : (⋀[A]^n M) →ₗ[A] (⋀[A]^n N) :=
   (ExteriorAlgebra.map g).toLinearMap.domRestrict (⋀[A]^n M) |>.codRestrict _
-    (fun x ↦ map_mem_exteriorPower g n x x.2)
+    (fun x ↦ map_mem_exteriorPower g n x x.property)
 
 private theorem exteriorPowerMap_ιMulti {A : Type u} [CommRing A]
     {M N : Type u} [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]
@@ -165,11 +165,11 @@ public noncomputable def transition {A : Type u} [CommRing A] {r : ℕ}
       symm
       change
         ExteriorAlgebra.map (scale f (m - n))
-            (Koszul.contraction (Koszul.seqDual (fun i ↦ f i ^ (m + 1))) x.1) =
+            (Koszul.contraction (Koszul.seqDual (fun i ↦ f i ^ (m + 1))) x.val) =
           Koszul.contraction (Koszul.seqDual (fun i ↦ f i ^ (n + 1)))
-            (ExteriorAlgebra.map (scale f (m - n)) x.1)
+            (ExteriorAlgebra.map (scale f (m - n)) x.val)
       simpa [exteriorPowerMap, Koszul.d] using
-        koszul_map_comm _ _ _ (seqDual_scale f m n h) x.1)
+        koszul_map_comm _ _ _ (seqDual_scale f m n h) x.val)
 
 /-- The underlying element of `exteriorPowerMap`: it is `ExteriorAlgebra.map` of the same linear
 map, restricted to the exterior power. -/
@@ -349,7 +349,6 @@ public theorem homologyZeroIso_transition {A : Type u} [CommRing A] {r : ℕ}
         g.hom ((exteriorPower.zeroEquiv A (Fin r → A)) x))
     (quotientTransition_mkQ f m n h)).symm
 
-set_option backward.isDefEq.respectTransparency.types false in
 public theorem singleZeroHomology_fac {A : Type u} [CommRing A] :
     let S := (ChainComplex.single₀ (ModuleCat.{u} A)).obj (ModuleCat.of A A)
     (HomologicalComplex.singleObjXSelf (ComplexShape.down ℕ) 0 (ModuleCat.of A A)).hom ≫
@@ -370,7 +369,6 @@ public theorem singleZeroHomology_fac {A : Type u} [CommRing A] :
     HomologicalComplex.singleObjOpcyclesSelfIso_hom]
   simp only [Iso.hom_inv_id_assoc]
 
-set_option backward.isDefEq.respectTransparency.types false in
 public theorem homologyZeroIso_ringToKoszul {A : Type u} [CommRing A] {r : ℕ}
     (f : Fin r → A) :
     (HomologicalComplex.singleObjHomologySelfIso
@@ -403,7 +401,6 @@ public theorem homologyZeroIso_ringToKoszul {A : Type u} [CommRing A] {r : ℕ}
       (ModuleCat.of A A)).hom).hom a = a := by
     simp [HomologicalComplex.singleObjXSelf,
       HomologicalComplex.singleObjXIsoOfEq, HomologicalComplex.single]
-    rfl
   rw [hE, hX]
 
 /-- **Stacks Project, Tag 0BKC.** The Koszul complexes on the positive powers of a finite

@@ -64,18 +64,18 @@ variable {𝒳 : Type v} [Category.{w} 𝒳] (p : 𝒳 ⥤ BigFppfOver B S hS)
 /-- The scheme below the source of an arrow lying over an étale morphism, as an object of the
 small étale site of the scheme below its target. -/
 def etaleArrowSmallEtaleObject (hφ : Etale (B.inclusion.map (p.map φ).left)) :
-    SmallEtale E (p.obj y).left.1 (contains_base B E h S hS p y) :=
+    SmallEtale E (p.obj y).left.obj (contains_base B E h S hS p y) :=
   ⟨Over.mk (smallEtaleBaseMorphism B E h S hS p φ), by
     change Etale (E.inclusion.map (smallEtaleBaseMorphism B E h S hS p φ))
     simpa [smallEtaleBaseMorphism] using hφ⟩
 
 /-- Post-composition with the étale morphism below `φ` is left adjoint to base change along it. -/
 noncomputable def etaleArrowPostcomposeAdjunction (hφ : Etale (B.inclusion.map (p.map φ).left)) :
-    (SmallEtale.postcompose E (p.obj y).left.1 (contains_base B E h S hS p y)
+    (SmallEtale.postcompose E (p.obj y).left.obj (contains_base B E h S hS p y)
         (etaleArrowSmallEtaleObject B E h S hS p φ hφ) :
-        SmallEtale E (p.obj x).left.1 (contains_base B E h S hS p x) ⥤ _) ⊣
+        SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x) ⥤ _) ⊣
       smallEtaleBaseChange E (smallEtaleBaseMorphism B E h S hS p φ) :=
-  SmallEtale.postcomposeBaseChangeAdjunction E (p.obj y).left.1 (contains_base B E h S hS p y)
+  SmallEtale.postcomposeBaseChangeAdjunction E (p.obj y).left.obj (contains_base B E h S hS p y)
     (etaleArrowSmallEtaleObject B E h S hS p φ hφ)
 
 /-- **The comparison of Stacks 06W2 along an étale arrow, read through the unit of the
@@ -85,17 +85,17 @@ of the comparison at `T` regarded over `V`, followed by restriction along the un
 `T ⟶ T ×_V U`, is an isomorphism. -/
 theorem isIso_restrictionPushforwardComparison_app_comp_map_unit
     (hφ : Etale (B.inclusion.map (p.map φ).left)) {A : Type t} [Category.{s} A] (G : 𝒳ᵒᵖ ⥤ A)
-    (T : SmallEtale E (p.obj x).left.1 (contains_base B E h S hS p x)) :
+    (T : SmallEtale E (p.obj x).left.obj (contains_base B E h S hS p x)) :
     IsIso ((restrictionPushforwardComparison B E h S hS p hp φ G).app
-        (op ((SmallEtale.postcompose E (p.obj y).left.1 (contains_base B E h S hS p y)
+        (op ((SmallEtale.postcompose E (p.obj y).left.obj (contains_base B E h S hS p y)
           (etaleArrowSmallEtaleObject B E h S hS p φ hφ)).obj T)) ≫
       (restrictToSmallEtale B E h S hS p hp x G).map
         ((etaleArrowPostcomposeAdjunction B E h S hS p φ hφ).unit.app T).op) := by
-  let U := E.obj (p.obj x).left.1 (contains_base B E h S hS p x)
-  let V := E.obj (p.obj y).left.1 (contains_base B E h S hS p y)
+  let U := E.obj (p.obj x).left.obj (contains_base B E h S hS p x)
+  let V := E.obj (p.obj y).left.obj (contains_base B E h S hS p y)
   let f := smallEtaleBaseMorphism B E h S hS p φ
   let Uo := etaleArrowSmallEtaleObject B E h S hS p φ hφ
-  let M := SmallEtale.postcompose E V.1 V.property Uo
+  let M := SmallEtale.postcompose E V.obj V.property Uo
   let N := smallEtaleBaseChange E f
   let siteAdj := etaleArrowPostcomposeAdjunction B E h S hS p φ hφ
   have : (Over.post (X := x) (p ⋙ Over.forget (B.obj hS))).IsEquivalence :=
@@ -104,8 +104,8 @@ theorem isIso_restrictionPushforwardComparison_app_comp_map_unit
     isEquivalence_overPost B S hS p hp y
   let Px := Over.post (X := x) (p ⋙ Over.forget (B.obj hS))
   let Py := Over.post (X := y) (p ⋙ Over.forget (B.obj hS))
-  let Ix := smallEtaleInclusion B E h U.1 U.property
-  let Iy := smallEtaleInclusion B E h V.1 V.property
+  let Ix := smallEtaleInclusion B E h U.obj U.property
+  let Iy := smallEtaleInclusion B E h V.obj V.property
   let W := M.obj T
   let NW := N.obj W
   let ePx := Px.asEquivalence
@@ -166,7 +166,7 @@ theorem isIso_restrictionPushforwardComparison_app_comp_map_unit
             have hR : (e₁.app NW).hom.left ≫ (Iy.map (siteAdj.counit.app W)).left =
                 (Iy.map (siteAdj.counit.app W)).left := Category.id_comp _
             rw [hR]
-            have hc := SmallEtale.inclusion_map_postcomposeBaseChangeAdjunction_counit_app E V.1
+            have hc := SmallEtale.inclusion_map_postcomposeBaseChangeAdjunction_counit_app E V.obj
               V.property Uo W
             have hc' := congrArg (fun g => E.inclusion.map (Over.Hom.left g)) hc
             simp only [Over.mapPullbackAdj_counit_app, Over.homMk_left] at hc'
@@ -240,7 +240,7 @@ theorem isIso_restrictModulePullbackComparison_of_etale
   · let ix := localStructurePresheafIso B E h S hS p hp x τ hτ
     let iy := localStructurePresheafIso B E h S hS p hp y τ hτ
     let u := (etaleArrowPostcomposeAdjunction B E h S hS p φ hφ).unit.app X.unop
-    let W := op ((SmallEtale.postcompose E (p.obj y).left.1 (contains_base B E h S hS p y)
+    let W := op ((SmallEtale.postcompose E (p.obj y).left.obj (contains_base B E h S hS p y)
       (etaleArrowSmallEtaleObject B E h S hS p φ hφ)).obj X.unop)
     have key := isIso_restrictionPushforwardComparison_app_comp_map_unit B E h S hS p hp φ hφ
       (ringStructureSheafCore B S hS p hp τ hτ).obj X.unop
@@ -266,7 +266,7 @@ theorem isIso_sheafifiedRestrictComparison_of_etale
     (hφ : Etale (B.inclusion.map (p.map φ).left))
     (F : PresheafOfModules.{u} (ringStructureSheafCore B S hS p hp (etaleTopology B)
       (etaleTopology_le_topology B)).obj)
-    (hMx : Presheaf.IsSheaf (SmallEtale.topology E (p.obj x).left.1
+    (hMx : Presheaf.IsSheaf (SmallEtale.topology E (p.obj x).left.obj
         (contains_base B E h S hS p x))
       (restrictModuleToSmallEtale B E h S hS p hp x (etaleTopology B)
         (etaleTopology_le_topology B) F).presheaf) :

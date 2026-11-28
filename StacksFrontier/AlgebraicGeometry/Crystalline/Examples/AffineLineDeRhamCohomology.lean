@@ -357,8 +357,8 @@ public def kerEquiv : LinearMap.ker (completedDifferential p) ≃ₗ[ℤ_[p]] �
     ((coeff p 0).comp (LinearMap.ker (completedDifferential p)).subtype) ⟨?_, ?_⟩
   · intro u v huv
     simp only [LinearMap.comp_apply, Submodule.coe_subtype] at huv
-    have hu := (completedDifferential_eq_zero_iff p u.1).mp (LinearMap.mem_ker.mp u.2)
-    have hv := (completedDifferential_eq_zero_iff p v.1).mp (LinearMap.mem_ker.mp v.2)
+    have hu := (completedDifferential_eq_zero_iff p u.val).mp (LinearMap.mem_ker.mp u.property)
+    have hv := (completedDifferential_eq_zero_iff p v.val).mp (LinearMap.mem_ker.mp v.property)
     exact Subtype.ext (by rw [hu, hv, huv])
   · intro a
     refine ⟨⟨AdicCompletion.of (baseIdeal p) (monomials p) (Finsupp.single 0 a),

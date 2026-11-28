@@ -129,7 +129,7 @@ private lemma isIso_mapHomotopyCategoryPlusIdComparison_app
     IsIso ((Functor.mapHomotopyCategoryPlusIdComparison A).app K) := by
   suffices IsIso ((HomotopyCategory.Plus.ι A).map
       ((Functor.mapHomotopyCategoryPlusIdComparison A).app K)) from
-    isIso_of_reflects_iso _ (HomotopyCategory.Plus.ι A)
+    (HomotopyCategory.Plus.fullyFaithfulι A).isIso_of_isIso_map _
   let e : (𝟭 A).mapHomotopyCategory (ComplexShape.up ℤ) ≅
       𝟭 (HomotopyCategory A (ComplexShape.up ℤ)) :=
     CategoryTheory.Quotient.natIsoLift _
@@ -171,7 +171,7 @@ theorem isIso_abelianComparisonHomotopyUnit_single (S : CohomologyComparison C) 
       (AbelianSheaves S.coarseCoverage.toGrothendieck X)).map
       ((abelianComparisonHomotopyUnit S X).app
         ((HomotopyCategory.Plus.singleFunctor _ 0).obj M))) from
-    isIso_of_reflects_iso _ (HomotopyCategory.Plus.ι _)
+    (HomotopyCategory.Plus.fullyFaithfulι _).isIso_of_isIso_map _
   change IsIso ((HomotopyCategory.quotient
     (AbelianSheaves S.coarseCoverage.toGrothendieck X) (ComplexShape.up ℤ)).map
     ((NatTrans.mapHomologicalComplex η (ComplexShape.up ℤ)).app K))

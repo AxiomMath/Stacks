@@ -74,8 +74,6 @@ section Homology
 
 variable {C : Type u} [Category.{v} C] [Abelian C]
 
-set_option backward.isDefEq.respectTransparency false
-
 private theorem single_homology_surjective (P : C) [Projective P]
     (L : CochainComplex C ℤ) (n : ℤ) (h : P ⟶ L.homology n) :
     ∃ f : (single C (ComplexShape.up ℤ) n).obj P ⟶ L,
@@ -209,8 +207,6 @@ end Homology
 section Complexes
 
 variable {R : Type u} [CommRing R]
-
-set_option backward.isDefEq.respectTransparency false
 
 def cochainSingleEquiv (P : CochainComplex (ModuleCat R) ℤ)
     (A : ModuleCat R) (n : ℤ) :
@@ -360,7 +356,6 @@ private def unitToHomology (X : DerivedCategory (ModuleCat.{max u v} (ULift.{v} 
     rw [Functor.map_add]
     rfl
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem unitToHomology_bijective
     (X : DerivedCategory (ModuleCat.{max u v} (ULift.{v} R))) :
     Function.Bijective (unitToHomology X) := by

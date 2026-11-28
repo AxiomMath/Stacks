@@ -70,7 +70,8 @@ neighbourhood contained in it whose inclusion is a quasi-compact morphism, so th
 theorem exists_isAffineOpen_quasiCompact_ι_mem_le {S : Scheme.{u}} [QuasiSeparatedSpace S]
     (U : S.Opens) {x : S} (hx : x ∈ U) :
     ∃ W : S.Opens, IsAffineOpen W ∧ x ∈ W ∧ W ≤ U ∧ QuasiCompact W.ι := by
-  obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ := S.isBasis_affineOpens.exists_subset_of_mem_open hx U.2
+  obtain ⟨_, ⟨W, hW, rfl⟩, hxW, hWU⟩ :=
+    S.isBasis_affineOpens.exists_subset_of_mem_open hx U.is_open'
   exact ⟨W, hW, hxW, hWU, quasiCompact_ι_of_isCompact W hW.isCompact⟩
 
 /-- The quasi-compact case of [Stacks, Tag 0CNX], with the comparison over `U` presented

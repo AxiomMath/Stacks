@@ -116,7 +116,7 @@ theorem chowCohomologyCapFundamentalClass_totalChernOfFiniteLocallyFree_one_heq
 
 /-- The degree of `c₁(𝓜) ∩ [Y]_1` is `capDegree` of the one-member family `𝓜` on `[Y]_1`. -/
 theorem chowDegree_invCap_fundamentalChowClass {Y : Scheme.{u}} (sY : Y ⟶ Spec (.of k))
-    [IsProper sY] (M : Y.Modules) [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 M]
+    [IsProper sY] (M : Y.Modules) [SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property M]
     (h : ((1 : ℕ) : ℤ) = ((0 : ℕ) : ℤ) + 1) :
     haveI : SheafOfModules.IsInvertible Y.sheaf.obj Y.ringCatSheaf.property M := ‹_›
     chowDegree (fieldChowSituation k) (fieldChowSituation_dimensionFunction_eq_zero k) sY
@@ -132,7 +132,7 @@ theorem chowDegree_invCap_fundamentalChowClass {Y : Scheme.{u}} (sY : Y ⟶ Spec
 `c₁(𝓛) ∩ [Z]_1` on `X` (projection formula, Stacks 02SU). -/
 theorem capDegree_pullback_fundamentalChowClass {X Z : Scheme.{u}} (f : X ⟶ Spec (.of k))
     [IsProper f] [Smooth f] (i : Z ⟶ X) [IsClosedImmersion i] (L : X.Modules)
-    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L] :
+    [SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L] :
     capDegree k (i ≫ f) (fun _ : Fin 1 => (Scheme.Modules.pullback i).obj L)
         (fundamentalChowClass (fieldChowSituation k) (i ≫ f) ((1 : ℕ) : ℤ)) =
       capDegree k f (fun _ : Fin 1 => L)
@@ -153,7 +153,7 @@ theorem codimensionDegree_closedSubschemeClass_mul_firstChernCap
     (X : (SmoothProjectiveScheme k).FullSubcategory)
     (hX : AlgebraicGeometry.RelativeDimension X.obj.hom 2) (D : X.obj.left.IdealSheafData)
     [Stacks.Divisors.IsEffectiveCartierDivisor D] (hD : D ≠ ⊤) (L : X.obj.left.Modules)
-    [SheafOfModules.IsInvertible X.obj.left.presheaf X.obj.left.ringCatSheaf.2 L]
+    [SheafOfModules.IsInvertible X.obj.left.presheaf X.obj.left.ringCatSheaf.property L]
     (hL : Scheme.Modules.IsAmple X.obj.left L) :
     haveI : SheafOfModules.IsFiniteLocallyFree.{u, u, u} L :=
       SheafOfModules.IsFiniteLocallyFreeOfRank.isFiniteLocallyFree L 1
@@ -191,7 +191,7 @@ theorem codimensionDegree_closedSubschemeClass_mul_firstChernCap
     (properPushforwardDescends _ _ _ _ _ _) _).symm).trans ?_
   refine (AlgebraicGeometry.chowDegree_properChowPushforward k X.obj.hom (i ≫ X.obj.hom) i rfl
     _).symm.trans ?_
-  have : SheafOfModules.IsInvertible D.subscheme.presheaf D.subscheme.ringCatSheaf.2 M :=
+  have : SheafOfModules.IsInvertible D.subscheme.presheaf D.subscheme.ringCatSheaf.property M :=
     GenuineChern.isInvertible_of_rank_one M
   refine (chowDegree_chowGroupDegreeEquiv_eq_of_heq (i ≫ X.obj.hom) _ _ _
     (chowCohomologyCapFundamentalClass_totalChernOfFiniteLocallyFree_one_heq _ _ M)).trans ?_

@@ -500,7 +500,7 @@ an injective resolution of `A` under `G` need only be acyclic termwise.
 Both categories' universes are independent of one another throughout, as are the object and
 morphism universes of each; in particular this applies to a site whose objects live in a
 universe above its morphisms, which `Stacks.Cohomology.Leray` cannot reach because it is
-stated for a `RingedTopos` with all three universes equal. -/
+stated for a `RingedSite` with all three universes equal. -/
 noncomputable def objIsoOfAcyclicImage {C D E : Type*} [Category* C] [Category* D]
     [Category* E] [Abelian C] [Abelian D] [Abelian E] [HasInjectiveResolutions C]
     [EnoughInjectives D] (G : C ⥤ D) [G.Additive] [PreservesFiniteLimits G] (T : D ⥤ E)

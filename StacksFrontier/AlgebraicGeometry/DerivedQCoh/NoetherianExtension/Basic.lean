@@ -233,7 +233,7 @@ theorem isIso_rightDerivedUnit_app_of_termwise_injective_quasicoherent
     IsIso (α.app ((HomotopyCategory.quotient X.Modules (ComplexShape.up ℤ)).obj
       (((SheafOfModules.isQuasicoherent X.ringCatSheaf).ι.mapHomologicalComplex
         (ComplexShape.up ℤ)).obj K))) :=
-  isIso_to_rightDerived_of_termwise_acyclic f _ (fun n => (K.X n).2)
+  isIso_to_rightDerived_of_termwise_acyclic f _ (fun n => (K.X n).property)
     (fun n => have := hK n
       rightAcyclic_pushforward_of_injective_quasicoherent f (K.X n)) RF α
 

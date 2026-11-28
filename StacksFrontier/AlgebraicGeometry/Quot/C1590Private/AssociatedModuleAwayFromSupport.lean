@@ -85,7 +85,7 @@ theorem appTop_topIso_inv_eq_mul {X : Scheme.{u}} (p₁ : Z ⟶ W.toScheme) (p�
     p₁.appTop (W.topIso.inv s) = p₁.appTop (W.topIso.inv t) * p₂.appTop (g.appLE U₀ ⊤ hg f) := by
   have hle : ⊤ ≤ (p₁ ≫ W.ι) ⁻¹ᵁ (W ⊓ U₀) := by
     intro x _
-    refine ⟨(p₁ x).2, ?_⟩
+    refine ⟨(p₁ x).property, ?_⟩
     change (p₁ ≫ W.ι) x ∈ U₀
     rw [hc]
     exact hg (Set.mem_univ (p₂ x))
@@ -260,13 +260,13 @@ def AssociatedModuleMapAwayFromSupport : Prop :=
         (show Γ((BigFppfOver.toScheme B S hS).obj V, W) from
           (Stacks.ClosedSubscheme.idealIota E).val.app (op W) x)) →
     ∀ (U : Space.SmallEtale B S hS (yoneda.obj V))
-      (hU : ⊤ ≤ (BigFppfOver.toScheme B S hS).map (yoneda.preimage U.1.hom) ⁻¹ᵁ E.support.compl)
+      (hU : ⊤ ≤ (BigFppfOver.toScheme B S hS).map (yoneda.preimage U.obj.hom) ⁻¹ᵁ E.support.compl)
       (z : ((Space.representedAssociatedModule B S hS V (isAlgebraicSpace_yoneda B S hS V)).obj
         E.unitSubmodule.toSheafOfModules).val.obj (op U)),
       ((Space.representedAssociatedModule B S hS V (isAlgebraicSpace_yoneda B S hS V)).map
           tt).val.app (op U) z =
         (show Space.chartRing B S hS (yoneda.obj V) (isAlgebraicSpace_yoneda B S hS V) U from
-          ((BigFppfOver.toScheme B S hS).map (yoneda.preimage U.1.hom)).appLE
+          ((BigFppfOver.toScheme B S hS).map (yoneda.preimage U.obj.hom)).appLE
             E.support.compl ⊤ hU f) •
           ((Space.representedAssociatedModule B S hS V (isAlgebraicSpace_yoneda B S hS V)).map
             (Stacks.ClosedSubscheme.idealIota E)).val.app (op U) z

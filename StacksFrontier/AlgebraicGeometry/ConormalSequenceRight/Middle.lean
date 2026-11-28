@@ -364,7 +364,7 @@ theorem equationDifferentialsComplex_exact (i : Z ⟶ X) [SurjectiveOnStalks i] 
     have h3 : eT (ePull' z) ∈
         Submodule.span C
           (Set.range fun j => (1 : C) ⊗ₜ[A] KaehlerDifferential.D R A (gf j)) :=
-      hξ ▸ hTmem a.1 a.2
+      hξ ▸ hTmem a.val a.property
     let φ : P ≃ₗ[C] C ⊗[A] Ω[A⁄R] := ePull'.trans eT
     have hmapφ : Submodule.map (φ : P →ₗ[C] C ⊗[A] Ω[A⁄R])
         (Submodule.span C (Set.range gen)) =
@@ -379,7 +379,7 @@ theorem equationDifferentialsComplex_exact (i : Z ⟶ X) [SurjectiveOnStalks i] 
     exact (φ.injective hwz) ▸ hw
   have hωP : stalkC (ω : P) = 0 := hω
   obtain ⟨n, cc, gg, hsum⟩ := Submodule.mem_span_set'.1 (hkerspan ω hωP)
-  choose jj hjj using fun k : Fin n => (gg k).2
+  choose jj hjj using fun k : Fin n => (gg k).property
   refine ⟨∑ k : Fin n, cc k • genK (jj k), ?_⟩
   refine Eq.trans (map_sum stalkK _ _) ?_
   refine Eq.trans (Finset.sum_congr rfl fun k _ => ?_) hsum

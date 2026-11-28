@@ -360,7 +360,7 @@ theorem isAffineHom_ι_of_isAffineHom_reducedInducedInclusion
   refine ⟨(V : X.Opens), hxV, hV, ?_⟩
   have heq : U.ι ⁻¹ᵁ (V : X.Opens) = U.ι ⁻¹ᵁ (U ⊓ (V : X.Opens)) := by
     ext y
-    exact ⟨fun hy => ⟨y.2, hy⟩, fun hy => hy.2⟩
+    exact ⟨fun hy => ⟨y.property, hy⟩, fun hy => hy.2⟩
   rw [heq]
   exact hUV.preimage_of_isOpenImmersion U.ι fun y hy => ⟨⟨y, hy.1⟩, rfl⟩
 

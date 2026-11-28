@@ -319,7 +319,7 @@ theorem isOpen_setOf_isGorensteinAt_of_locallyOfFinitePresentation {X S : Scheme
       (isLocallyNoetherian_fiber_of_locallyOfFinitePresentation f) x} := by
   let W : X.Opens := ⟨{x | IsFlatAt f.toLRSHom.toShHom x}, isOpen_setOf_isFlatAt f⟩
   have : Flat (W.ι ≫ f) := (Flat.iff_flat_stalkMap _).mpr fun z =>
-    (flatAt_precomp_openImmersion_iff W.ι f z).mp z.2
+    (flatAt_precomp_openImmersion_iff W.ι f z).mp z.property
   have hopen := isOpen_setOf_isGorensteinAt (W.ι ≫ f)
   have hpt (z : W.toScheme) :
       IsGorensteinAt (W.ι ≫ f) (isLocallyNoetherian_fiber_of_locallyOfFinitePresentation _) z ↔

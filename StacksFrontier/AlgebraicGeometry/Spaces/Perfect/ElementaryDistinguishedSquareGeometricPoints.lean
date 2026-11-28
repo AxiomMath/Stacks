@@ -77,7 +77,7 @@ private theorem existsUnique_app_eq_of_isIso_fromPreimage {C : Type u'} [Categor
   have hbij : Function.Bijective ((T.fromPreimage f).app c) :=
     (isIso_iff_bijective _).1 inferInstance
   obtain ⟨p, hp⟩ := hbij.2 ⟨b, hb⟩
-  refine ⟨p.1, congrArg Subtype.val hp, fun a ha => ?_⟩
+  refine ⟨p.val, congrArg Subtype.val hp, fun a ha => ?_⟩
   have hmem : a ∈ (T.preimage f).obj c := show f.app c a ∈ T.obj c from ha ▸ hb
   exact congrArg Subtype.val (hbij.1 ((Subtype.ext ha :
     (T.fromPreimage f).app c ⟨a, hmem⟩ = ⟨b, hb⟩).trans hp.symm))
@@ -142,7 +142,7 @@ theorem subsingleton_geometricPointLift_of_mono
   have hinj : Function.Injective (g.app (op (x.val.siteObject B S hS W))) := by
     rw [← mono_iff_injective]
     exact (NatTrans.mono_iff_mono_app g).1 inferInstance _
-  exact ⟨fun y z => Subtype.ext (hinj (y.2.trans z.2.symm))⟩
+  exact ⟨fun y z => Subtype.ext (hinj (y.property.trans z.property.symm))⟩
 
 /-- A geometric point of an algebraic space lifts to an open subspace exactly when its image
 point lies in that subspace. -/

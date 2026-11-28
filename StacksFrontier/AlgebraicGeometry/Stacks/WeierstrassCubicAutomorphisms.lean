@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.Stacks.WeierstrassCubicIsoAction
 public import StacksFrontier.AlgebraicGeometry.Stacks.WeierstrassCubicIso
+import Mathlib.RingTheory.Flat.TorsionFree
 
 /-!
 # Isomorphisms of plane Weierstrass cubics are coordinate changes
@@ -79,9 +80,9 @@ theorem eq_of_add_mul_add_mul_eq (W : WeierstrassCurve R) {r s t r' s' t' : R}
       linear_combination h + map_sub (algebraMap R W.toAffine.CoordinateRing) r r' +
         affX W * map_sub (algebraMap R W.toAffine.CoordinateRing) s s' +
         affY W * map_sub (algebraMap R W.toAffine.CoordinateRing) t t'))
-  have h1 := congrArg (Polynomial.coeff · 0) hp
-  have h2 := congrArg (Polynomial.coeff · 1) hp
-  have h3 := congrArg (Polynomial.coeff · 0) hq
+  have h1 := congrArg (fun p : Polynomial R => p.coeff 0) hp
+  have h2 := congrArg (fun p : Polynomial R => p.coeff 1) hp
+  have h3 := congrArg (fun p : Polynomial R => p.coeff 0) hq
   simp only [Polynomial.coeff_add, Polynomial.coeff_C,
     Polynomial.coeff_zero, Polynomial.coeff_C_mul, Polynomial.coeff_X] at h1 h2 h3
   norm_num at h1 h2 h3
@@ -126,11 +127,11 @@ theorem eq_of_affineChartHom_mk_cubicOf_eq_zero {W V : WeierstrassCurve R}
         map_sub (algebraMap R W.toAffine.CoordinateRing) V.a₆ W.a₆ +
         affX W * affY W * map_sub (algebraMap R W.toAffine.CoordinateRing) V.a₁ W.a₁ +
         affY W * map_sub (algebraMap R W.toAffine.CoordinateRing) V.a₃ W.a₃))
-  have e1 := congrArg (Polynomial.coeff · 1) hq
-  have e3 := congrArg (Polynomial.coeff · 0) hq
-  have e2 := congrArg (Polynomial.coeff · 2) hp
-  have e4 := congrArg (Polynomial.coeff · 1) hp
-  have e6 := congrArg (Polynomial.coeff · 0) hp
+  have e1 := congrArg (fun p : Polynomial R => p.coeff 1) hq
+  have e3 := congrArg (fun p : Polynomial R => p.coeff 0) hq
+  have e2 := congrArg (fun p : Polynomial R => p.coeff 2) hp
+  have e4 := congrArg (fun p : Polynomial R => p.coeff 1) hp
+  have e6 := congrArg (fun p : Polynomial R => p.coeff 0) hp
   simp only [Polynomial.coeff_neg, Polynomial.coeff_add, Polynomial.coeff_C_mul_X_pow,
     Polynomial.coeff_C_mul_X, Polynomial.coeff_C, Polynomial.coeff_zero] at e1 e2 e3 e4 e6
   norm_num at e1 e2 e3 e4 e6
@@ -229,14 +230,8 @@ theorem chartYZ_mem_nonZeroDivisors (W : WeierstrassCurve R) :
   have hX : (Polynomial.X : Polynomial R) • y = 0 := by
     rw [Algebra.smul_def, AdjoinRoot.algebraMap_eq, mul_comm]
     exact hy
-  have h := congrArg (chartYPowerBasis W).basis.repr hX
-  rw [map_smul, map_zero] at h
-  have h0 : (chartYPowerBasis W).basis.repr y = 0 := by
-    refine Finsupp.ext fun i => ?_
-    have hi := congrArg (· i) h
-    simp only [Finsupp.smul_apply, smul_eq_mul, Finsupp.coe_zero, Pi.zero_apply] at hi
-    exact (mem_nonZeroDivisors_iff_left.mp Polynomial.X_mem_nonZeroDivisors) _ hi
-  exact (chartYPowerBasis W).basis.repr.map_eq_zero_iff.mp h0
+  exact Module.Flat.isSMulRegular_of_isRegular Polynomial.isRegular_X
+    (hX.trans (smul_zero _).symm)
 
 /-- **An endomorphism of the plane cubic which is the identity on the chart `D₊(z)` and on the
 zero section is the identity.** On points it is the identity, since the zero section is the

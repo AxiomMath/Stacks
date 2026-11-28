@@ -188,7 +188,8 @@ private theorem exteriorPower_extractRankOne_zero_on_inl
         exteriorPower_prodEquivTensor_inl_ιMulti R W n v]
       simp only [LinearEquiv.coe_toLinearMap, GradedTensorProduct.auxEquiv_tmul,
         TensorProduct.map_tmul, component_decompose_ιMulti]
-      simp
+      simp only [dite_eq_right (Nat.add_one_ne_self n), LinearMap.id_apply,
+        TensorProduct.zero_tmul, LinearEquiv.map_zero, LinearMap.zero_apply]
   | zero => simp
   | add x y hx hy ihx ihy =>
       change (exteriorPower_extractRankOne R W n ∘ₗ

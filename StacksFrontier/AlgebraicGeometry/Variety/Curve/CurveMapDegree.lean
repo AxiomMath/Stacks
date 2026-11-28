@@ -97,7 +97,7 @@ theorem picardDegree_schemePullbackClass_of_not_constant [IsCurve k f] [IsProper
   let := isInvertible_of_stacks_isInvertible C (rep (Stacks.Picard.schemePullbackClass φ y))
     (Stacks.Picard.picardRepresentative C.toRingedSpace
       (Stacks.Picard.schemePullbackClass φ y)).property
-  let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.2
+  let : SheafOfModules.IsInvertible C.presheaf C.ringCatSheaf.property
       ((Scheme.Modules.pullback φ).obj (rep y)) :=
     isInvertible_of_stacks_isInvertible C _
       (Stacks.Picard.isInvertible_of_iso e

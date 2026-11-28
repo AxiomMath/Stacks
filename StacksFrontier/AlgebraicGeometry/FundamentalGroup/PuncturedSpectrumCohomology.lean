@@ -250,7 +250,7 @@ private theorem isZero_extendScalars_away_structureSheafCohomology
     rw [Scheme.Opens.range_ι]
     rintro y ⟨z, rfl⟩ hmem
     have hxz := (PrimeSpectrum.mem_zeroLocus _ _).1 hmem hx
-    exact z.2.ne_top (Ideal.eq_top_of_isUnit_mem _ hxz
+    exact z.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hxz
       (IsLocalization.map_units (Localization.Away x) ⟨x, Submonoid.mem_powers x⟩))
   set sx := IsOpenImmersion.lift (complementZeroLocus A I).ι
     (Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away x)))) hrange

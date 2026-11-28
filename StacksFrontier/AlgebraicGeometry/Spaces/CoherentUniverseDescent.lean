@@ -46,7 +46,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- **The universe lift of a coherent `𝒪_F`-module is coherent**: quasi-coherence and coherence on
 the site are unchanged by raising the universe of the sections. -/
-instance isCoherent_uliftForPresentation (M : Modules.{u, u} B S hS F hF)
+theorem isCoherent_uliftForPresentation (M : Modules.{u, u} B S hS F hF)
     [hM : IsCoherent B S hS F hF M] :
     IsCoherent B S hS F hF
       (SheafOfModules.uliftForPresentation.{u + 1, u, u, u, max (u + 1) w} M) where
@@ -54,6 +54,8 @@ instance isCoherent_uliftForPresentation (M : Modules.{u, u} B S hS F hF)
     SheafOfModules.isQuasicoherentOnSite_uliftForPresentation' hM.toIsQuasicoherentOnSite
   toIsCoherentOnSite :=
     SheafOfModules.isCoherentOnSite_uliftForPresentation M hM.toIsCoherentOnSite
+
+attribute [local instance] AlgebraicGeometry.Space.isCoherent_uliftForPresentation
 
 /-- **Every coherent `𝒪_F`-module is the universe lift of a coherent module with sections in the
 universe of the structure sheaf.** -/

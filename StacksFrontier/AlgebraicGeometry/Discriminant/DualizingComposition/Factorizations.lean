@@ -127,25 +127,25 @@ lemma quasiFinite_of_span_eq_top {R : Type u} {S : Type v}
   rw [Algebra.quasiFinite_iff]
   intro P hP
   have hfin (r : s₀) :
-      Module.Finite P.ResidueField (P.Fiber (Localization.Away r.1)) := by
-    have hq : Algebra.QuasiFinite R (Localization.Away r.1) := H r.1 (ht r.2)
+      Module.Finite P.ResidueField (P.Fiber (Localization.Away r.val)) := by
+    have hq : Algebra.QuasiFinite R (Localization.Away r.val) := H r.val (ht r.property)
     infer_instance
   let φ (r : s₀) : P.Fiber S →ₐ[P.ResidueField]
-      P.Fiber (Localization.Away r.1) :=
+      P.Fiber (Localization.Away r.val) :=
     Algebra.TensorProduct.map (.id _ _) (IsScalarTower.toAlgHom _ _ _)
   let f : P.Fiber S →ₐ[P.ResidueField]
-      Π r : s₀, P.Fiber (Localization.Away r.1) := AlgHom.pi φ
+      Π r : s₀, P.Fiber (Localization.Away r.val) := AlgHom.pi φ
   have : Module.Finite P.ResidueField
-      (Π r : s₀, P.Fiber (Localization.Away r.1)) := Module.Finite.pi
+      (Π r : s₀, P.Fiber (Localization.Away r.val)) := Module.Finite.pi
   have : IsNoetherian P.ResidueField
-      (Π r : s₀, P.Fiber (Localization.Away r.1)) :=
+      (Π r : s₀, P.Fiber (Localization.Away r.val)) :=
     isNoetherian_of_isNoetherianRing_of_finite ..
   suffices Function.Injective f from .of_injective f.toLinearMap this
   rw [injective_iff_map_eq_zero]
   intro a ha
   apply eq_zero_of_localization _ fun J hJ => ?_
   let I := (PrimeSpectrum.primesOverOrderIsoFiber R S P).symm ⟨J, inferInstance⟩
-  have hnot : ¬ s₀ ⊆ I.1 := fun h =>
+  have hnot : ¬ s₀ ⊆ I.val := fun h =>
     Ideal.IsPrime.ne_top' (top_le_iff.mp (htspan.symm.trans_le (Ideal.span_le.mpr h)))
   obtain ⟨r, hrs, hrI⟩ := Set.not_subset.mp hnot
   have hrJ : Algebra.TensorProduct.includeRight r ∉ J := by

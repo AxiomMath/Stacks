@@ -116,7 +116,7 @@ include hp hpnil in
 abbrev completedPrimeDividedPowers :
     DividedPowers (completedPrimeIdeal B p lam hp hpnil) :=
   (DividedPowers.completedDividedPowers (primeIdeal B p lam)
-    (primeDividedPowers B p lam hp) p (isNilpotent_mk_primeIdeal B p lam hp hpnil)).1
+    (primeDividedPowers B p lam hp) p (isNilpotent_mk_primeIdeal B p lam hp hpnil)).val
 
 include hp hpnil in
 /-- The ring `D'` as a divided power ring `(D', Ĵ', γ̂')`. -/

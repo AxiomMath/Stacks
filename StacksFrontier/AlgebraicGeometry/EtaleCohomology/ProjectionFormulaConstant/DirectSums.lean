@@ -48,6 +48,13 @@ underlying abelian sheaf of a sheaf of `Λ̲`-modules is killed by the additive 
 * [Stacks Project, Tag 03FD](https://stacks.math.columbia.edu/tag/03FD)
 -/
 
+attribute [local instance] Stacks.EtaleCohomology.EtaleCoefficients.enoughInjectives_ringedTopos
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.isGrothendieckAbelian_pointRingedTopos
+attribute [local instance]
+  Stacks.EtaleCohomology.EtaleCoefficients.isGrothendieckAbelian_ringedTopos
+attribute [local instance] Stacks.PointRingedSite.ev_faithful
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry
@@ -109,29 +116,25 @@ abbrev pushforwardToPoint :=
   pushforwardModules (X := ringedTopos Λ X) (Y := pointRingedTopos Λ) (toPoint Λ X)
 
 /-- The direct image to the point preserves finite limits. -/
-instance : PreservesFiniteLimits (pushforwardToPoint Λ X) :=
+theorem preservesFiniteLimits_pushforwardToPoint : PreservesFiniteLimits (pushforwardToPoint Λ X) :=
   pushforwardModules_preservesFiniteLimits (toPoint Λ X)
 
+attribute [local instance]
+  Stacks.EtaleCohomology.ProjectionFormulaConstant.preservesFiniteLimits_pushforwardToPoint
+
 /-- The direct image to the point is additive. -/
-instance : (pushforwardToPoint Λ X).Additive :=
+theorem additive_pushforwardToPoint : (pushforwardToPoint Λ X).Additive :=
   Functor.additive_of_preserves_binary_products _
 
-/-- Passing from a sheaf of modules over the étale ringed topos to its underlying abelian sheaf
-preserves finite colimits. -/
-instance : PreservesFiniteColimits (SheafOfModules.toSheaf.{u + 1} (etaleRing Λ X)) :=
-  ⟨fun _ _ _ => SheafOfModules.preservesColimitsOfShape_toSheaf _⟩
-
-/-- Sections over the point preserve finite colimits. -/
-instance : PreservesFiniteColimits (pointSections Λ) := by
-  have := ModuleCat.forget₂PreservesColimitsOfSize.{u + 1, u + 1, u + 1, u + 1} (pointScalars Λ)
-  exact comp_preservesFiniteColimits _ _
-
-/-- Sections over the point preserve finite limits. -/
-instance : PreservesFiniteLimits (pointSections Λ) :=
-  comp_preservesFiniteLimits _ _
+attribute [local instance]
+  Stacks.EtaleCohomology.ProjectionFormulaConstant.additive_pushforwardToPoint
 
 /-- Sections over the point preserve homology. -/
-instance : (pointSections Λ).PreservesHomology := Functor.preservesHomologyOfExact _
+theorem preservesHomology_pointSections :
+    (pointSections Λ).PreservesHomology := Functor.preservesHomologyOfExact _
+
+attribute [local instance]
+  Stacks.EtaleCohomology.ProjectionFormulaConstant.preservesHomology_pointSections
 
 attribute [local instance] HasDerivedCategory.standard
 attribute [local instance 2000] HomotopyCategory.Plus.instHasPointwiseRightDerivedFunctorQuasiIso
@@ -191,15 +194,6 @@ theorem nsmul_id_toSheaf_eq_zero {n : ℕ} (hn : (n : Λ) = 0)
 theorem isZero_of_isZero_pointSections {M : SheafOfModules.{u + 1} (pointRing Λ)}
     (h : IsZero ((pointSections Λ).obj M)) : IsZero M :=
   (IsZero.iff_id_eq_zero _).2 ((pointSections Λ).map_injective (h.eq_of_src _ _))
-
-/-- Sections over the point preserve coproducts. -/
-instance (I : Type (u + 1)) : PreservesColimitsOfShape (Discrete I) (pointSections Λ) := by
-  have := ModuleCat.forget₂PreservesColimitsOfSize.{u + 1, u + 1, u + 1, u + 1} (pointScalars Λ)
-  infer_instance
-
-/-- Sections over the point reflect coproducts. -/
-instance (I : Type (u + 1)) : ReflectsColimitsOfShape (Discrete I) (pointSections Λ) :=
-  reflectsColimitsOfShape_of_reflectsIsomorphisms
 
 /-! ### Finite cohomological dimension and direct sums for the direct image to the point -/
 

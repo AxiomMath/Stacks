@@ -190,7 +190,8 @@ public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup_of_eq {X Y :
   have := hsetup.isProper
   have := hsetup.isIso_c
   have := hsetup.geometricallyConnected
-  have : IsProper g := isProper_of_isProper_of_isSeparated g (blowUpToBase I) f hg
+  have : IsProper (g ≫ blowUpToBase I) := hg ▸ inferInstance
+  have : IsProper g := .of_comp g (blowUpToBase I)
   have hsupp : ∀ x ∈ (D.support : Set X), f.base x = y :=
     (D.forall_subschemeι_base_eq_iff_forall_mem_support f y).1 hsetup.base_eq
   have hbg : ∀ x : X, blowUpToBase I (g x) = f x := fun x ↦ by rw [← hg]; rfl
@@ -205,7 +206,7 @@ public theorem exists_quasiFiniteAt_blowUpClassifying_of_steinSetup_of_eq {X Y :
     intro v hv
     obtain ⟨x', hx'⟩ := (Scheme.homeoOfIso (asIso (g ∣_ (blowUpToBase I ⁻¹ᵁ W)))).surjective
       ⟨v, hv⟩
-    exact ⟨x'.1, (morphismRestrict_base_coe g _ x').symm.trans (congrArg Subtype.val hx')⟩
+    exact ⟨x'.val, (morphismRestrict_base_coe g _ x').symm.trans (congrArg Subtype.val hx')⟩
   have hgenW : genericPoints (blowUp I) ⊆
       ((blowUpToBase I ⁻¹ᵁ W : (blowUp I).Opens) : Set (blowUp I)) := fun v hv ↦ by
     have hv' : blowUpToBase I v ≠ y :=

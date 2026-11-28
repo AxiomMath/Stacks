@@ -42,6 +42,13 @@ the site of `X''`, given by restriction along maps into a terminal object, hence
 * [Stacks Project, Tag 09RJ](https://stacks.math.columbia.edu/tag/09RJ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleModelHom
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite
@@ -68,7 +75,7 @@ universe u
 
 section Naturality
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify X.J AddCommGrpCat.{u}]
@@ -155,7 +162,7 @@ attribute [local instance] RingedSite.hasSheafCompose_forget₂_ringCat
 
 section
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasWeakSheafify X.J AddCommGrpCat.{u}] [X.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
@@ -342,7 +349,7 @@ private theorem isIso_derivedPullbackComparison_app_pointTensor
       exact Functor.map_isZero (spacesEtaleModelPointTensor B S hS ψ)
         (CochainComplex.isZero_of_isStrictlyLE D d i hi)⟩
     (Stacks.SheafOfModules.isFlat_X_of_isStrictlyPerfect
-      (Y := (spacesEtaleModelRingedTopos B S hS X).toRingedSite)
+      (Y := (spacesEtaleModelRingedTopos B S hS X))
       (Stacks.SheafOfModules.isStrictlyPerfect_mapHomologicalComplex_of_finite_projective _
         (spacesEtaleModelPointTensorObjSelfIso B S hS ψ) hdz hdf hdp))
 

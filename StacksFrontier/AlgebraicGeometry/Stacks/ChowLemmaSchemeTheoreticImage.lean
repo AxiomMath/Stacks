@@ -85,7 +85,7 @@ theorem isClosedImmersion_of_isImmersion_of_universallyClosed {𝒳 𝒴 : Algeb
   have huc' := (Stack.representable_universallyClosed_iff_closedMap_baseChange B S hS f hf.1).2 huc
   refine ⟨hf.1, fun U y hy F hF e => ?_⟩
   exact Space.isClosedImmersion_of_isImmersion_of_universallyClosed B S hS
-    ((spacesOverSmallerBaseFunctor B U.left.1 S U.left.2 hS U.hom).obj ⟨F, hF⟩).property
+    ((spacesOverSmallerBaseFunctor B U.left.obj S U.left.property hS U.hom).obj ⟨F, hF⟩).property
     (isAlgebraicSpace_yoneda B S hS (Over.mk U.hom))
     (hf.2 U y hy F hF e) (huc' U y hy F hF e)
 

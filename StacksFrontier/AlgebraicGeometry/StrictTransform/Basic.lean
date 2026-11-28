@@ -298,7 +298,7 @@ public lemma exists_iso (F : X.Modules) {Q : (baseChange f b).Modules}
 public def ideal : (baseChange f b).IdealSheafData :=
   Scheme.IdealSheafData.ofIdeals fun U ↦
     (supportedSectionsSubmodule (exceptionalPreimage f b E)
-      (SheafOfModules.unit (baseChange f b).ringCatSheaf)).toSubmodule.obj (op U.1)
+      (SheafOfModules.unit (baseChange f b).ringCatSheaf)).toSubmodule.obj (op U.val)
 
 /-- **Stacks Project, Tag 080D (2).** The strict transform of `X`: the closed subscheme of
 `X ×_S S'` cut out by the ideal of sections supported on `pr_{S'}^{-1}(Supp E)`. -/
@@ -322,7 +322,7 @@ that open. -/
 public lemma ideal_eq_ker_ι : ideal f b E = (exceptionalComplement f b E).ι.ker := by
   dsimp only [ideal, Scheme.Hom.ker]
   exact congrArg Scheme.IdealSheafData.ofIdeals
-    (funext fun U ↦ supportedSections_unit_eq_ker f b E U.1)
+    (funext fun U ↦ supportedSections_unit_eq_ker f b E U.val)
 
 /-- On an affine open the defining ideal of the strict transform of `X` consists precisely of the
 sections supported on `pr_{S'}^{-1}(Supp E)`: nothing is lost in assembling the ideal from its
@@ -333,9 +333,9 @@ public theorem ideal_eq [QuasiCompact (exceptionalComplement f b E).ι]
     (U : (baseChange f b).affineOpens) :
     (ideal f b E).ideal U =
       (supportedSectionsSubmodule (exceptionalPreimage f b E)
-        (SheafOfModules.unit (baseChange f b).ringCatSheaf)).toSubmodule.obj (op U.1) := by
+        (SheafOfModules.unit (baseChange f b).ringCatSheaf)).toSubmodule.obj (op U.val) := by
   rw [ideal_eq_ker_ι, Scheme.Hom.ker_apply]
-  exact (supportedSections_unit_eq_ker f b E U.1).symm
+  exact (supportedSections_unit_eq_ker f b E U.val).symm
 
 end Stacks.StrictTransform
 

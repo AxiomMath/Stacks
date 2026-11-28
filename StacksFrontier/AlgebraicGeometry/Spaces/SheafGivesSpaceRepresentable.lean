@@ -183,8 +183,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site over `S` is deep
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_SheafGivesSpaceRepresentable :
@@ -208,52 +206,53 @@ over `X` because its composite with the structure morphism descends the structur
 the members, as the structure morphism of the target does. -/
 theorem isSheafFor_yoneda_of_jointlySurjective (A : SpacesEtale B S hS X)
     {U : SpacesEtale B S hS X} (P : Presieve U)
-    (hP : ∀ x : points B S hS ((toSpaces B S hS X).obj U).1, ∃ (Z : SpacesEtale B S hS X)
-      (h : Z ⟶ U), P h ∧ ∃ y : points B S hS ((toSpaces B S hS X).obj Z).1,
-        pointsMap B S hS ((toSpaces B S hS X).obj Z).1 ((toSpaces B S hS X).map h).hom y = x) :
+    (hP : ∀ x : points B S hS ((toSpaces B S hS X).obj U).obj, ∃ (Z : SpacesEtale B S hS X)
+      (h : Z ⟶ U), P h ∧ ∃ y : points B S hS ((toSpaces B S hS X).obj Z).obj,
+        pointsMap B S hS ((toSpaces B S hS X).obj Z).obj ((toSpaces B S hS X).map h).hom y = x) :
     Presieve.IsSheafFor (yoneda.obj A) P := by
   intro x hx
   let I : Type (u + 1) := Σ Z : SpacesEtale B S hS X, {h : Z ⟶ U // P h}
   let Xi : I → AlgebraicSpaces B S hS := fun i => (toSpaces B S hS X).obj i.1
-  let fi : ∀ i, Xi i ⟶ (toSpaces B S hS X).obj U := fun i => (toSpaces B S hS X).map i.2.1
+  let fi : ∀ i, Xi i ⟶ (toSpaces B S hS X).obj U := fun i => (toSpaces B S hS X).map i.2.val
   have hfpqc := isFpqcCovering_of_isEtaleCovering B S hS _ _
-    (isEtaleCovering_of_isCovering B S hS X (fun i : I => i.1) (fun i => i.2.1) (by
+    (isEtaleCovering_of_isCovering B S hS X (fun i : I => i.1) (fun i => i.2.val) (by
       intro pt
       obtain ⟨Z, h, hh, y, hy⟩ := hP pt
       exact ⟨⟨Z, h, hh⟩, y, hy⟩) :
-      IsEtaleCovering B S hS (fun i => (Xi i).1) (fun i => (fi i).hom))
+      IsEtaleCovering B S hS (fun i => (Xi i).obj) (fun i => (fi i).hom))
   have hstr : ∀ i : I, fi i ≫ U.obj.hom = i.1.obj.hom := fun i =>
-    toSpaces_map_comp_structure B S hS X i.2.1
+    toSpaces_map_comp_structure B S hS X i.2.val
   let p₁ : ∀ i j : I, AlgebraicSpaces.fiberProduct B S hS (fi i) (fi j) ⟶ Xi i := fun i j =>
     ObjectProperty.homMk (pullback.fst (fi i).hom (fi j).hom)
   let p₂ : ∀ i j : I, AlgebraicSpaces.fiberProduct B S hS (fi i) (fi j) ⟶ Xi j := fun i j =>
     ObjectProperty.homMk (pullback.snd (fi i).hom (fi j).hom)
   have hpair : ∀ i j : I,
       ∀ {Q : AlgebraicSpaces B S hS} (k : (toSpaces B S hS X).obj A ⟶ Q),
-        p₁ i j ≫ (toSpaces B S hS X).map (x i.2.1 i.2.2) ≫ k =
-          p₂ i j ≫ (toSpaces B S hS X).map (x j.2.1 j.2.2) ≫ k := by
+        p₁ i j ≫ (toSpaces B S hS X).map (x i.2.val i.2.property) ≫ k =
+          p₂ i j ≫ (toSpaces B S hS X).map (x j.2.val j.2.property) ≫ k := by
     intro i j Q k
     have hsq := AlgebraicSpaces.isPullback_fiberProduct B S hS (fi i) (fi j)
     have hp₁ : IsEtale B S hS (p₁ i j).hom :=
-      isEtale_of_isPullback B S hS _ _ _ _ hsq.flip (isEtale_toSpaces_map B S hS X j.2.1)
+      isEtale_of_isPullback B S hS _ _ _ _ hsq.flip (isEtale_toSpaces_map B S hS X j.2.val)
     let Pij : SpacesEtale B S hS X :=
       ⟨Over.mk (p₁ i j ≫ i.1.obj.hom), isEtale_comp B S hS hp₁ i.1.property⟩
     have hw : p₂ i j ≫ j.1.obj.hom = p₁ i j ≫ i.1.obj.hom := by
       rw [← hstr i, ← hstr j, ← Category.assoc, ← Category.assoc, hsq.w]
     let q₁ : Pij ⟶ i.1 := ObjectProperty.homMk (Over.homMk (p₁ i j) rfl)
     let q₂ : Pij ⟶ j.1 := ObjectProperty.homMk (Over.homMk (p₂ i j) hw)
-    have hc : q₁ ≫ x i.2.1 i.2.2 = q₂ ≫ x j.2.1 j.2.2 :=
-      hx q₁ q₂ i.2.2 j.2.2 (ObjectProperty.hom_ext _ (Over.OverMorphism.ext hsq.w))
+    have hc : q₁ ≫ x i.2.val i.2.property = q₂ ≫ x j.2.val j.2.property :=
+      hx q₁ q₂ i.2.property j.2.property (ObjectProperty.hom_ext _ (Over.OverMorphism.ext hsq.w))
     have hc' := congrArg (fun m => (toSpaces B S hS X).map m ≫ k) hc
     simp only [Functor.map_comp, Category.assoc] at hc'
     exact hc'
   obtain ⟨t, ht, htu⟩ := existsUnique_desc_of_fpqcCovering B S hS fi hfpqc
-    ((toSpaces B S hS X).obj A) (fun i => (toSpaces B S hS X).map (x i.2.1 i.2.2))
+    ((toSpaces B S hS X).obj A) (fun i => (toSpaces B S hS X).map (x i.2.val i.2.property))
     (fun i j => by simpa using hpair i j (𝟙 _))
   have hover : t ≫ A.obj.hom = U.obj.hom := by
     obtain ⟨t', -, hu⟩ := existsUnique_desc_of_fpqcCovering B S hS fi hfpqc X
       (fun i => i.1.obj.hom) (fun i j => by
-        have e : ∀ i : I, (toSpaces B S hS X).map (x i.2.1 i.2.2) ≫ A.obj.hom = i.1.obj.hom :=
+        have e : ∀ i : I,
+            (toSpaces B S hS X).map (x i.2.val i.2.property) ≫ A.obj.hom = i.1.obj.hom :=
           fun i => toSpaces_map_comp_structure B S hS X _
         have h := hpair i j A.obj.hom
         rwa [e i, e j] at h)
@@ -265,7 +264,7 @@ theorem isSheafFor_yoneda_of_jointlySurjective (A : SpacesEtale B S hS X)
   intro t₂ ht₂
   refine ObjectProperty.hom_ext _ (Over.OverMorphism.ext ?_)
   refine htu ((toSpaces B S hS X).map t₂) (fun i => ?_)
-  have h : i.2.1 ≫ t₂ = x i.2.1 i.2.2 := ht₂ i.2.1 i.2.2
+  have h : i.2.val ≫ t₂ = x i.2.val i.2.property := ht₂ i.2.val i.2.property
   rw [← h, Functor.map_comp]
 
 /-- **The spaces-étale topology is subcanonical**: the presheaf represented by any algebraic
@@ -463,8 +462,8 @@ noncomputable def baseChangeSectionEquiv {T : AlgebraicSpaces B S hS} (y : T ⟶
     {g : T ⟶ W.obj.left // g ≫ W.obj.hom = y} ≃
       (SpacesEtale.idObj B S hS T ⟶ (spacesBaseChange B S hS y).functor.obj W) where
   toFun g := ObjectProperty.homMk (Over.homMk
-    (((spacesBaseChange B S hS y).isPullback W).lift g.1 (𝟙 T)
-      (g.2.trans (Category.id_comp y).symm))
+    (((spacesBaseChange B S hS y).isPullback W).lift g.val (𝟙 T)
+      (g.property.trans (Category.id_comp y).symm))
     (((spacesBaseChange B S hS y).isPullback W).lift_snd _ _ _))
   invFun m := ⟨m.hom.left ≫ (spacesBaseChange B S hS y).projection.app W, by
     exact (Category.assoc _ _ _).trans ((congrArg (m.hom.left ≫ ·)

@@ -117,7 +117,7 @@ theorem isRationallyEquivalentToZero_of_eq_principalCycle [IsLocallyNoetherian X
   have hDim : schemeDeltaDimension C (I.subschemeι ≫ p) = ((k + 1 : ℤ) : EInt) := by
     rw [← schemeDeltaDimension_of_iso C (I.subschemeι ≫ p) p φ (by rw [hφhom]), hk]
   -- the rational function, transported to the trivial closed subscheme
-  set e := (rationalFunctionsEquivFunctionField X).1 with hedef
+  set e := (rationalFunctionsEquivFunctionField X).val with hedef
   have hune : e.symm f ≠ 0 := fun h ↦ hf (by rw [← e.apply_symm_apply f, h, map_zero])
   set u : (rationalFunctions X)ˣ := Units.mk0 (e.symm f) hune with hudef
   set g : (rationalFunctions I.subscheme)ˣ := (rationalFunctionsUnitsMulEquivOfIso φ).symm u
@@ -253,7 +253,7 @@ theorem mk_meromorphicDivisorCycle_eq {n : ℤ} (hn : schemeDeltaDimension C p =
 No Stacks attribute is attached; see the module documentation. -/
 theorem mk_meromorphicDivisorCycleOfInvertible_eq {n : ℤ}
     (hn : schemeDeltaDimension C p = (n : EInt)) (L : X.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 L]
+    [AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property L]
     {s s' : L.presheaf.stalk (genericPoint X)} (hs : s ≠ 0) (hs' : s' ≠ 0) :
     (QuotientAddGroup.mk (meromorphicDivisorCycleOfInvertible C p hn L s).val :
         chowGroup C p (n - 1)) =

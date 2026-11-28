@@ -91,10 +91,10 @@ theorem isIso_biproductDesc_counit_etaleModuleExtensionByZero {X V : Scheme.{u}}
   let Z := {x : X // x ∉ Set.range jV.base}
   let T : ULift.{u} ι ⊕ Z → Scheme.{u}
     | .inl a => U a.down
-    | .inr x => Spec (X.residueField x.1)
+    | .inr x => Spec (X.residueField x.val)
   let g : ∀ c, T c ⟶ X
     | .inl a => j a.down
-    | .inr x => X.fromSpecResidueField x.1
+    | .inr x => X.fromSpecResidueField x.val
   refine isIso_of_isIso_etaleModuleInverseImage_family.{u, r} Λ g ?_ φ ?_
   · refine Set.eq_univ_of_forall fun x => Set.mem_iUnion.2 ?_
     by_cases hx : x ∈ Set.range jV.base

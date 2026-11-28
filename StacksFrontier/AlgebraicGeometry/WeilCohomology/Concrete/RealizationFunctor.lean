@@ -106,7 +106,7 @@ theorem exists_mem_partSupport (X : (SmoothProjectiveScheme k).FullSubcategory) 
 /-- The scheme `X_d` is nonempty if and only if the subset `dimPart X d` of `X` is. -/
 theorem nonempty_part_iff {X : (SmoothProjectiveScheme k).FullSubcategory} {d : ℕ} :
     Nonempty (part X d).obj.left ↔ (dimPart X.obj.hom d : Set X.obj.left).Nonempty :=
-  ⟨fun ⟨x⟩ ↦ ⟨_, x.2⟩, fun ⟨x, hx⟩ ↦ ⟨⟨x, hx⟩⟩⟩
+  ⟨fun ⟨x⟩ ↦ ⟨_, x.property⟩, fun ⟨x, hx⟩ ↦ ⟨⟨x, hx⟩⟩⟩
 
 end SmoothProjectiveScheme
 

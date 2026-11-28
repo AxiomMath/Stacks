@@ -77,8 +77,8 @@ theorem IsFpqcCoveringFamily.sigma {ι : Type w₁} {T : Scheme.{u₁}} {T' : ι
     choose t ht W hcW hV using this
     have : Finite s := hs
     have (i) (hi) : Finite (t i hi) := ht i hi
-    refine .of_finite (κ := Σ (i : s), t i.1 i.2) (fun p ↦ ⟨p.1, p.2⟩)
-      (fun p ↦ W _ p.1.2 _ p.2.2) (fun p ↦ hcW ..) ?_
+    refine .of_finite (κ := Σ (i : s), t i.val i.property) (fun p ↦ ⟨p.1, p.2⟩)
+      (fun p ↦ W _ p.1.property _ p.2.property) (fun p ↦ hcW ..) ?_
     simpa [𝒰, 𝒱, ← hV, Set.iUnion_sigma, Set.iUnion_subtype, Set.image_iUnion,
       Set.image_image] using! hU
 

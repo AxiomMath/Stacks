@@ -334,7 +334,7 @@ private theorem galoisAction_transitive_on_points_over
   let p := pullback.fst X.hom gK
   let q := X.left.fromSpecResidueField η
   let s := X.hom η
-  let : s.asIdeal.IsPrime := s.2
+  let : s.asIdeal.IsPrime := s.isPrime
   let : Algebra k (X.left.residueField η) :=
     ((CommRingCat.ofHom (algebraMap k s.asIdeal.ResidueField) ≫
       (Scheme.Spec.residueFieldIso (.of k) s).inv ≫ X.hom.residueFieldMap η).hom).toAlgebra
@@ -353,7 +353,7 @@ private theorem galoisAction_transitive_on_points_over
 
 /-- The canonical map from the irreducible components of a field-extension base change to the
 irreducible components of the original scheme. -/
-public def irreducibleComponentsBaseChangeMap
+public noncomputable def irreducibleComponentsBaseChangeMap
     (k K : Type u) [Field k] [Field K] [Algebra k K]
     (X : Over (Spec (.of k))) :
     (galoisActionOnGeometricIrreducibleComponents k K X).V →
@@ -373,11 +373,11 @@ private theorem genericPoint_map_eq_of_image_component
     {X Y : Scheme.{u}} (f : Y ⟶ X)
     (A : irreducibleComponents Y) (B : irreducibleComponents X)
     (hAB : f.base '' (A : Set Y) = (B : Set X)) :
-    f.base (genericPoints.ofComponent A).1 = (genericPoints.ofComponent B).1 := by
+    f.base (genericPoints.ofComponent A).val = (genericPoints.ofComponent B).val := by
   apply IsGenericPoint.eq _ (genericPoints.isGenericPoint_ofComponent B)
   have hclosed : IsClosed (f.base '' (A : Set Y)) := by
     rw [hAB]
-    exact isClosed_of_mem_irreducibleComponents B.1 B.2
+    exact isClosed_of_mem_irreducibleComponents B.val B.property
   have h := (genericPoints.isGenericPoint_ofComponent A).image f.continuous
   rwa [hclosed.closure_eq, hAB] at h
 
@@ -399,9 +399,9 @@ private theorem irreducibleComponentsBaseChangeMap_galoisAction
     simpa [Scheme.Hom.comp_base, TopCat.hom_comp] using hh
   apply Subtype.ext
   change p.base '' (ConcreteCategory.hom
-    ((galoisActionOnGeometricIrreducibleComponents k K X).ρ σ).asHom Z).1 = p.base '' Z.1
+    ((galoisActionOnGeometricIrreducibleComponents k K X).ρ σ).asHom Z).val = p.base '' Z.val
   rw [galoisActionOnGeometricIrreducibleComponents_ρ_apply_coe]
-  change p.base '' ((fun x : Y => a.base x) '' Z.1) = p.base '' Z.1
+  change p.base '' ((fun x : Y => a.base x) '' Z.val) = p.base '' Z.val
   ext y
   simp only [Set.mem_image]
   constructor
@@ -430,31 +430,31 @@ private theorem exists_galoisAction_eq_of_irreducibleComponentsBaseChangeMap_eq
   let ξW : genericPoints Y := genericPoints.ofComponent Wc
   let T : irreducibleComponents X.left := F Z
   let ξT : genericPoints X.left := genericPoints.ofComponent T
-  have hξZ : IsGenericPoint ξZ.1 Zc := genericPoints.isGenericPoint_ofComponent Zc
-  have hξW : IsGenericPoint ξW.1 Wc := genericPoints.isGenericPoint_ofComponent Wc
+  have hξZ : IsGenericPoint ξZ.val Zc := genericPoints.isGenericPoint_ofComponent Zc
+  have hξW : IsGenericPoint ξW.val Wc := genericPoints.isGenericPoint_ofComponent Wc
   have hηZ := genericPoint_map_eq_of_image_component p Zc T rfl
   have hηW := genericPoint_map_eq_of_image_component p Wc T
     (by change p.base '' (Wc : Set Y) = ((F Z : irreducibleComponents X.left) : Set X.left)
         exact congrArg Subtype.val hWZ)
-  obtain ⟨σ, hσ⟩ := galoisAction_transitive_on_points_over k K X ξT.1 ξZ.1 ξW.1 hηZ hηW
+  obtain ⟨σ, hσ⟩ := galoisAction_transitive_on_points_over k K X ξT.val ξZ.val ξW.val hηZ hηW
   refine ⟨MulOpposite.op σ, ?_⟩
   let C : irreducibleComponents Y := ConcreteCategory.hom
     ((galoisActionOnGeometricIrreducibleComponents k K X).ρ (MulOpposite.op σ)).asHom Z
   let a := ((galoisActionOnBaseChange k K X).ρ (MulOpposite.op σ)).asHom
   have hCset : (C : Set Y) = a.base '' (Zc : Set Y) := by
     change (ConcreteCategory.hom
-      ((galoisActionOnGeometricIrreducibleComponents k K X).ρ (MulOpposite.op σ)).asHom Z).1 =
+      ((galoisActionOnGeometricIrreducibleComponents k K X).ρ (MulOpposite.op σ)).asHom Z).val =
         a.base '' (Zc : Set Y)
     rw [galoisActionOnGeometricIrreducibleComponents_ρ_apply_coe]
     rfl
   have hclosed : IsClosed (a.base '' (Zc : Set Y)) := by
     rw [← hCset]
-    exact isClosed_of_mem_irreducibleComponents C.1 C.2
+    exact isClosed_of_mem_irreducibleComponents C.val C.property
   have hCgen := hξZ.image a.continuous
   rw [hclosed.closure_eq] at hCgen
   exact Subtype.ext <| calc
-    (C : Set Y) = closure {a.base ξZ.1} := hCgen.def.symm
-    _ = closure {ξW.1} := by rw [hσ]
+    (C : Set Y) = closure {a.base ξZ.val} := hCgen.def.symm
+    _ = closure {ξW.val} := by rw [hσ]
     _ = (Wc : Set Y) := hξW.def
 
 /-- **Stacks Project, Tag 04KY.** For a scheme over a field `k` and a normal extension `K/k`,

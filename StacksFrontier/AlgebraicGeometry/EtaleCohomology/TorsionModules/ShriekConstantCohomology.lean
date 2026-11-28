@@ -38,6 +38,10 @@ small étale site. The comparison is
 `Stacks.EtaleCohomology.isIso_coefficientPullbackTwoSquare`.
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite

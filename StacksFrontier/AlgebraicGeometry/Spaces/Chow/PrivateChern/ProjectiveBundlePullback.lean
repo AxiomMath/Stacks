@@ -52,14 +52,16 @@ universe u
 namespace AlgebraicGeometry.Space.PrivateChern
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S} {X Y : AlgebraicSpaces B S hS}
-  (f : Y ⟶ X) (E : Modules.{u, u} B S hS X.1 X.2) [hE : E.IsQuasicoherentOnSite]
+  (f : Y ⟶ X) (E : Modules.{u, u} B S hS X.obj X.property) [hE : E.IsQuasicoherentOnSite]
 
 /-- The inverse image `f^*ℰ`. -/
-abbrev pullbackModule : Modules.{u, u} B S hS Y.1 Y.2 := (modulePullback B S hS f).obj E
+abbrev pullbackModule : Modules.{u, u} B S hS Y.obj Y.property := (modulePullback B S hS f).obj E
 
 /-- The inverse image `f^*ℰ` of a quasi-coherent module is quasi-coherent. -/
-instance isQuasicoherentOnSite_pullbackModule : (pullbackModule f E).IsQuasicoherentOnSite :=
+theorem isQuasicoherentOnSite_pullbackModule : (pullbackModule f E).IsQuasicoherentOnSite :=
   isQuasicoherentOnSite_modulePullback_of_isQuasicoherentOnSite B S hS f E hE
+
+attribute [local instance] AlgebraicGeometry.Space.PrivateChern.isQuasicoherentOnSite_pullbackModule
 
 /-- **The reading of `f^*ℰ` along `ψ` is the reading of `ℰ` along `ψ ≫ f`.** -/
 def readingPullbackIso {T : BigFppfOver B S hS} (ψ : representedAlgebraicSpace B S hS T ⟶ Y) :
@@ -306,7 +308,7 @@ abbrev readingBundlePullbackToSpace {T : BigFppfOver B S hS}
     (ψ : representedAlgebraicSpace B S hS T ⟶ Y) :
     yoneda.obj (readingBundleSite (pullbackModule f E)
       (isFiniteLocallyFreeOnSite_pullbackModule f E hfree) ψ) ⟶
-      (projectiveBundle E hfree).1 :=
+      (projectiveBundle E hfree).obj :=
   yoneda.map (readingBundleSitePullback f E hfree ψ) ≫ readingBundleToSpace (ψ ≫ f) E hfree
 
 /-- For `g : T' ⟶ T` with `g ≫ ψ = ψ'`, the base-change morphism followed by the comparison at `ψ`
@@ -327,7 +329,7 @@ theorem readingBundleSiteMap_comp_readingBundlePullbackToSpace {T' T : BigFppfOv
 
 /-- Over a morphism of étale charts `h : V' ⟶ V` of `Y`, the morphism of chart bundles of `f^*ℰ`
 is compatible with the morphisms of the chart bundles to `𝐏(ℰ)`. -/
-theorem chartSiteMap_comp_readingBundlePullbackToSpace {V V' : SmallEtale B S hS Y.1}
+theorem chartSiteMap_comp_readingBundlePullbackToSpace {V V' : SmallEtale B S hS Y.obj}
     (h : V' ⟶ V) :
     yoneda.map ((projectiveBundleChartFamily (pullbackModule f E)
         (isFiniteLocallyFreeOnSite_pullbackModule f E hfree)).siteMap h) ≫
@@ -354,8 +356,8 @@ theorem chartRelation_comp_readingBundlePullbackToSpace :
 presenting chart `U` of `Y`. -/
 def projectiveBundleSpacePullback :
     (projectiveBundle (pullbackModule f E)
-      (isFiniteLocallyFreeOnSite_pullbackModule f E hfree)).1 ⟶
-      (projectiveBundle E hfree).1 :=
+      (isFiniteLocallyFreeOnSite_pullbackModule f E hfree)).obj ⟶
+      (projectiveBundle E hfree).obj :=
   (existsUnique_desc_of_surjective_etale_atlas B S hS
     (projectiveBundle _ (isFiniteLocallyFreeOnSite_pullbackModule f E hfree)).property.isSheaf
     _ (isPullback_projectiveBundleSpaceChart_relation _ _)

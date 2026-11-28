@@ -83,7 +83,7 @@ abbrev etaleNeighborhoodDirectedSystem :
 instance (a : (etaleNeighborhoodDirectedIndex B S hS s U hU)ᵒᵖ) :
     IsAffine ((etaleNeighborhoodDirectedSystem B S hS s U hU).obj a).left :=
   inferInstanceAs (IsAffine ((etaleNeighborhoodAffineDiagram B S hS s).obj
-    ((etaleNeighborhoodDirectedFunctor B S hS s U hU).obj a).1))
+    ((etaleNeighborhoodDirectedFunctor B S hS s U hU).obj a).obj))
 
 /-- The strict henselization over `U`, as a cone on the directed system. -/
 abbrev strictHenselizationDirectedCone : Cone (etaleNeighborhoodDirectedSystem B S hS s U hU) :=

@@ -98,6 +98,10 @@ object but not by synthesis.
 * [Stacks Project, Lemma 36.60.9 (Tag 08CR)](https://stacks.math.columbia.edu/tag/08CR)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits TopologicalSpace
@@ -285,7 +289,7 @@ theorem exists_isPerfect_lift_of_cover_spec {X Y : Scheme.{u}} {A : CommRingCat.
   -- the intersection, and its two inclusions
   have hrange : Set.range ⇑((f ⁻¹ᵁ g.opensRange).ι ≫ f).base ⊆ Set.range ⇑g.base := by
     rintro x ⟨z, rfl⟩
-    exact z.2
+    exact z.property
   obtain ⟨iU, hiUfac⟩ : ∃ iU : (f ⁻¹ᵁ g.opensRange).toScheme ⟶ Y,
       iU ≫ g = (f ⁻¹ᵁ g.opensRange).ι ≫ f :=
     ⟨IsOpenImmersion.lift g _ hrange, IsOpenImmersion.lift_fac _ _ hrange⟩

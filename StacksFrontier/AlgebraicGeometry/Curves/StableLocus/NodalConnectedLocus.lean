@@ -114,7 +114,7 @@ theorem exists_opens_isAtWorstNodal_restrict_and_forall_mem_iff {Z T : Scheme.{u
   refine ⟨U, ?_, fun K _ V y q fV sq => ?_⟩
   · rw [← nodalLocus_eq_top_iff,
       nodalLocus_baseChange _ _ _ _ (isPullback_morphismRestrict π U).flip]
-    exact top_le_iff.mp fun z _ => (hU _).mp z.2 _ rfl
+    exact top_le_iff.mp fun z _ => (hU _).mp z.property _ rfl
   · rw [← nodalLocus_eq_top_iff, nodalLocus_baseChange q fV π y sq, hU]
     have hr := range_eq_preimage_range_of_isPullback sq
     have hy := range_eq_singleton_closedPoint y
@@ -215,7 +215,7 @@ theorem exists_opens_geometricallyConnected_restrict_and_forall_mem_iff {Z T : S
     exact geometricallyConnected_iff_of_isPullback_specMap φ _ ha
   refine ⟨U, ⟨fun K _ y' Z' fst snd sq' => ?_⟩, key⟩
   have hpaste := sq'.paste_horiz (isPullback_morphismRestrict π U).flip
-  have hgc := (key K Z' (y' ≫ U.ι) _ snd hpaste).mp (y' (IsLocalRing.closedPoint K)).2
+  have hgc := (key K Z' (y' ≫ U.ι) _ snd hpaste).mp (y' (IsLocalRing.closedPoint K)).property
   exact hgc.geometrically_connectedSpace (𝟙 _) (𝟙 Z') snd (IsPullback.of_horiz_isIso ⟨by simp⟩)
 
 end AlgebraicGeometry

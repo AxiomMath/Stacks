@@ -444,8 +444,8 @@ variable (B : BigEtaleSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 public def geometricPointFiberMap (a : GeometricPoint.Hom s t) :
     geometricPointFiber B S hS t ⟶
       geometricPointFiber B S hS s where
-  app U := ↾ (fun p => ⟨a.hom ≫ p.1, by
-    rw [Category.assoc, p.2]
+  app U := ↾ (fun p => ⟨a.hom ≫ p.val, by
+    rw [Category.assoc, p.property]
     exact a.comm⟩)
   naturality := by
     intro U V f
@@ -500,8 +500,8 @@ public theorem geometricPointFiberMap_isIso :
   · intro p q hpq
     exact Subtype.ext (specFieldHom_cancel a.hom (congrArg Subtype.val hpq))
   · intro p
-    obtain ⟨q, hqa, hqf⟩ := factor_etale_point (B.inclusion.map U.obj.hom) a.hom t.hom p.1
-      (p.2.trans a.comm.symm)
+    obtain ⟨q, hqa, hqf⟩ := factor_etale_point (B.inclusion.map U.obj.hom) a.hom t.hom p.val
+      (p.property.trans a.comm.symm)
     exact ⟨⟨q, hqf⟩, Subtype.ext hqa⟩
 
 /-- Restriction of an étale neighborhood of `t` along `a`. -/
@@ -548,7 +548,7 @@ public def geometricPointStalkMap (A : Type v) [Category.{w} A]
 public theorem geometricPointStalkMap_germ
     (F : (SmallEtale B S hS)ᵒᵖ ⥤ Type u)
     (U : (geometricPointFiber B S hS t).Elementsᵒᵖ)
-    (σ : F.obj (Opposite.op U.unop.1)) :
+    (σ : F.obj (Opposite.op U.unop.obj)) :
     (geometricPointStalkMap B S hS a (Type u)).app F
         ((colimit.ι
           ((Functor.Elements.π (geometricPointFiber B S hS t)).op ⋙ F) U) σ) =

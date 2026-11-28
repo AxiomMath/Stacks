@@ -108,7 +108,7 @@ change-of-rings map is functoriality of `Tor_i^R(A, ·)`. -/
 private lemma systemMap_eq_torMap (R A B B' : Type u) [CommRing R] [CommRing A] [CommRing B]
     [CommRing B'] [Algebra R A] [Algebra R B] [Algebra R B'] (fB : B →ₐ[R] B') (i : ℕ)
     (x : TorChangeOfRings.torObj R i A B) :
-    (TorChangeOfRings.canonicalSystem TorChangeOfRings.canonicalSystem_nonempty).1.map
+    (TorChangeOfRings.canonicalSystem TorChangeOfRings.canonicalSystem_nonempty).val.map
         R R A B A B' i (AlgHom.id R A) fB x =
       (((Tor (ModuleCat.{u} R) i).obj (ModuleCat.of R A)).map
         (ModuleCat.ofHom fB.toLinearMap)).hom x := by
@@ -455,10 +455,10 @@ private lemma comparisonForward_backward (i : ℕ) (y : bigT R A A₂ R' i) :
 change-of-rings map itself. -/
 private lemma extensionMap_bTmul (i : ℕ) (z : R' ⊗[R] A₂)
     (t : TorChangeOfRings.torObj R i R' A) :
-    ((TorChangeOfRings.canonicalSystem TorChangeOfRings.canonicalSystem_nonempty).1.extensionMap
+    ((TorChangeOfRings.canonicalSystem TorChangeOfRings.canonicalSystem_nonempty).val.extensionMap
         R R R' A R' A₂ i (AlgHom.id R R') (IsScalarTower.toAlgHom R A A₂)).hom
       (bTmul (A := A) i z t) =
-      z • (TorChangeOfRings.canonicalSystem TorChangeOfRings.canonicalSystem_nonempty).1.map
+      z • (TorChangeOfRings.canonicalSystem TorChangeOfRings.canonicalSystem_nonempty).val.map
         R R R' A R' A₂ i (AlgHom.id R R') (IsScalarTower.toAlgHom R A A₂) t := by
   have h0 : z • bTmul (A := A) (A₂ := A₂) i (1 : R' ⊗[R] A₂) t =
       bTmul (A := A) (A₂ := A₂) i (z * 1) t := rfl
@@ -488,7 +488,7 @@ private lemma theta_eq_extensionMap_sTmul (i : ℕ) (a₂ : A₂)
         (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap A A₂)).counit.app
           (torModule R A₂ R' i)).hom (sTmul i a₂ t) =
       ((TorChangeOfRings.canonicalSystem
-          TorChangeOfRings.canonicalSystem_nonempty).1.extensionMap
+          TorChangeOfRings.canonicalSystem_nonempty).val.extensionMap
           R R R' A R' A₂ i (AlgHom.id R R') (IsScalarTower.toAlgHom R A A₂)).hom
         (comparisonForward (R := R) (A := A) (A₂ := A₂) (R' := R') i (sTmul i a₂ t)) := by
   rw [theta_sTmul, comparisonForward_sTmul, extensionMap_bTmul,
@@ -502,7 +502,7 @@ theorem isIso_torModuleFlatBaseChange (hflat : (algebraMap A A₂).Flat) (i : �
       (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap A A₂)).counit.app
         (torModule R A₂ R' i)) := by
   have hE : IsIso ((TorChangeOfRings.canonicalSystem
-      TorChangeOfRings.canonicalSystem_nonempty).1.extensionMap
+      TorChangeOfRings.canonicalSystem_nonempty).val.extensionMap
       R R R' A R' A₂ i (AlgHom.id R R') (IsScalarTower.toAlgHom R A A₂)) :=
     TorChangeOfRings.isIso_extensionMap_of_flat_algebra
       TorChangeOfRings.canonicalSystem_nonempty R R' A R' A₂ (AlgHom.id R R')
@@ -519,7 +519,7 @@ theorem isIso_torModuleFlatBaseChange (hflat : (algebraMap A A₂).Flat) (i : �
           (ModuleCat.extendRestrictScalarsAdj.{u, u, u} (algebraMap A A₂)).counit.app
             (torModule R A₂ R' i)).hom x =
         ((TorChangeOfRings.canonicalSystem
-            TorChangeOfRings.canonicalSystem_nonempty).1.extensionMap
+            TorChangeOfRings.canonicalSystem_nonempty).val.extensionMap
             R R R' A R' A₂ i (AlgHom.id R R') (IsScalarTower.toAlgHom R A A₂)).hom
           (comparisonForward (R := R) (A := A) (A₂ := A₂) (R' := R') i x) := by
     intro x

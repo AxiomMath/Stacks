@@ -97,9 +97,9 @@ theorem nontrivial_quotSMulTop_iff {A M : Type*} [CommRing A] [IsLocalRing A] [A
       rw [Submodule.ideal_span_singleton_smul]
       exact htop.ge
     have hbot : (⊤ : Submodule A M) = ⊥ :=
-      Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (Ideal.span {t}) ⊤ Module.Finite.fg_top hle
+      Submodule.eq_bot_of_le_smul_of_le_jacobson (Ideal.span {t}) ⊤ Module.Finite.fg_top hle
         ((Ideal.span_le.mpr (Set.singleton_subset_iff.mpr ht)).trans
-          (IsLocalRing.maximalIdeal_le_jacobson ⊥))
+          (IsLocalRing.ringJacobson_eq_maximalIdeal A).ge)
     obtain ⟨a, b, hab⟩ := hM
     rw [Submodule.eq_bot_iff] at hbot
     exact hab ((hbot a Submodule.mem_top).trans (hbot b Submodule.mem_top).symm)

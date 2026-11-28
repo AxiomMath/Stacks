@@ -198,11 +198,11 @@ theorem exists_mapAlong_comp_eq {φ : M ⟶ N} (β : GeneratorLift α P) (β' : 
         Q.incl ((φ.val.app U (P.liftKernel β.hom U g)) : N.val.obj U) := fun U g => by
     have hg : (g : (freeAlgebraSheaf J A E).obj.obj U) ∈
         kernelIdeal (presentation J A O a E α).hom U := by
-      have h1 : (β.hom ≫ P.reduction).hom.app U g.1 =
-          (presentation J A O a E α).hom.app U g.1 :=
-        congrArg (fun t : freeAlgebraSheaf J A E ⟶ O => t.hom.app U g.1) β.hom_reduction
-      exact h1.symm.trans g.2
-    rw [← β'.incl_restriction U ⟨g.1, hg⟩, h U ⟨g.1, hg⟩]
+      have h1 : (β.hom ≫ P.reduction).hom.app U g.val =
+          (presentation J A O a E α).hom.app U g.val :=
+        congrArg (fun t : freeAlgebraSheaf J A E ⟶ O => t.hom.app U g.val) β.hom_reduction
+      exact h1.symm.trans g.property
+    rw [← β'.incl_restriction U ⟨g.val, hg⟩, h U ⟨g.val, hg⟩]
     rfl
   refine ⟨P.mapAlongOfLift β.hom (freeAlgebraSheafCoefficientMap J A E) β.coefficientMap_hom φ
     β'.hom hq β'.coefficientMap_hom hψ, ext_of_hom ?_⟩

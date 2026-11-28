@@ -39,16 +39,14 @@ universe u
 
 namespace AlgebraicGeometry.Space.PrivateChern
 
-attribute [-instance] CategoryTheory.catToReflQuiver
-
 attribute [local implicit_reducible] AlgebraicGeometry.Space.smallEtaleRingedSite
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  {X : AlgebraicSpaces B S hS} {E F L : Modules.{u, u} B S hS X.1 X.2}
+  {X : AlgebraicSpaces B S hS} {E F L : Modules.{u, u} B S hS X.obj X.property}
   [hE : E.IsQuasicoherentOnSite] [hF : F.IsQuasicoherentOnSite]
   (hfreeE : SheafOfModules.IsFiniteLocallyFreeOnSite E)
   (hfreeF : SheafOfModules.IsFiniteLocallyFreeOnSite F) (q : E ⟶ F)
-  (hq : ∀ V : SmallEtale B S hS X.1, Epi (chartModuleMap q V)) (i : L ⟶ E)
+  (hq : ∀ V : SmallEtale B S hS X.obj, Epi (chartModuleMap q V)) (i : L ⟶ E)
 
 /-- **At variable data: a morphism `π^*ℒ ⟶ π^*ℰ ⟶ 𝒜` whose inverse image along `x ≫ φ` vanishes
 reads, on the chart, as a morphism whose inverse image along `x` vanishes**: the reading of
@@ -56,15 +54,15 @@ reads, on the chart, as a morphism whose inverse image along `x` vanishes**: the
 (`AlgebraicGeometry.Space.PrivateChern.exists_iso_readingMap_comp`), and readings are compatible
 with inverse images (`AlgebraicGeometry.Space.PrivateChern.pullback_map_readingMap_eq_zero`). -/
 theorem pullback_map_readingMap_comp_eq_zero {X P : AlgebraicSpaces B S hS}
-    {L E : Modules.{u, u} B S hS X.1 X.2} (hL : L.IsQuasicoherentOnSite)
+    {L E : Modules.{u, u} B S hS X.obj X.property} (hL : L.IsQuasicoherentOnSite)
     (hE : E.IsQuasicoherentOnSite) (i : L ⟶ E) {U Y : BigFppfOver B S hS} {ρ : U ⟶ Y}
     {ψY : representedAlgebraicSpace B S hS Y ⟶ X} (φ : representedAlgebraicSpace B S hS U ⟶ P)
     (π : P ⟶ X) (wρ : representedSpaceMap B S hS ρ ≫ ψY = φ ≫ π)
     {TU : ((BigFppfOver.toScheme B S hS).obj U).Modules}
     (univ : (Scheme.Modules.pullback (siteSchemeHom ρ)).obj (schemeReading E ψY) ⟶ TU)
-    {Lm : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS U).1
-      (representedAlgebraicSpace B S hS U).2}
-    (εL : representedZariskiModule B S hS U Lm ≅ TU) {A : Modules.{u, u} B S hS P.1 P.2}
+    {Lm : Modules.{u, u} B S hS (representedAlgebraicSpace B S hS U).obj
+      (representedAlgebraicSpace B S hS U).property}
+    (εL : representedZariskiModule B S hS U Lm ≅ TU) {A : Modules.{u, u} B S hS P.obj P.property}
     (hA : A.IsQuasicoherentOnSite) (τ : (modulePullback B S hS π).obj E ⟶ A)
     (aI : (modulePullback B S hS φ).obj A ≅ Lm)
     (χ : (modulePullback B S hS φ).obj ((modulePullback B S hS π).obj E) ⟶ Lm)

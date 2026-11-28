@@ -111,8 +111,7 @@ rather than failing.  The four theorems
 `AlgebraicGeometry.Space.isGrothendieckAbelian_modules_ringUniverse` and
 `AlgebraicGeometry.Space.hasProduct_truncGETower_modules` name those instances once, with their
 universes pinned, and are registered as local instances so that nothing below searches for them.
-`attribute [local instance 5000] SheafOfModules.instAbelian` is needed for the same reason, as in
-`QuasicoherentDerivedLimitsUnconditional.lean`.
+The abelian structure is Mathlib's `SheafOfModules.instAbelian`, found by instance search.
 
 ## References
 
@@ -124,12 +123,13 @@ universes pinned, and are registered as local instances so that nothing below se
 * [Stacks Project, Tag 0BK7](https://stacks.math.columbia.edu/tag/0BK7)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
 open Stacks.DerivedLimit Stacks.SmallDerivedCategory
-
-attribute [local instance 5000] SheafOfModules.instAbelian
 
 universe u
 

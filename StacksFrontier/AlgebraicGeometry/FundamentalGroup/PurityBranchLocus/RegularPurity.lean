@@ -189,7 +189,7 @@ theorem exists_mem_maximalIdeal_isRegularLocalRing_quotient_of_ringKrullDim_eq_s
 private lemma hasPurity_of_isRegularLocalRing_of_ringKrullDim_eq (n : ℕ) (hn : 2 ≤ n) :
     ∀ (A : Type u) [CommRing A] [IsRegularLocalRing A], ringKrullDim A = n → HasPurity A := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro A _ _ hdim
     obtain rfl | hn' := eq_or_lt_of_le hn
     · exact hasPurity_of_isRegularLocalRing_of_ringKrullDim_eq_two A hdim

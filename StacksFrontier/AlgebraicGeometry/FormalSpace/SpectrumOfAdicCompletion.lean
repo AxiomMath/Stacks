@@ -136,7 +136,7 @@ variable (V : BigFppfOver B S hS) [IsAffine ((BigFppfOver.toScheme B S hS).obj V
 site. -/
 theorem contains_spec_globalSections :
     B.Contains (Spec (.of Γ((BigFppfOver.toScheme B S hS).obj V, ⊤))) :=
-  (Scheme.size_congr ((BigFppfOver.toScheme B S hS).obj V).isoSpec).symm.trans_lt V.left.2
+  (Scheme.size_congr ((BigFppfOver.toScheme B S hS).obj V).isoSpec).symm.trans_lt V.left.property
 
 /-- The spectrum of the `I`-adic completion `Â` of the ring of global sections `A` of an affine
 object `V` of the big fppf site of `S`, as an object of that site, structured over `S` through
@@ -560,7 +560,7 @@ theorem adicCompletionObjLift_spec [IsNoetherianRing Γ((BigFppfOver.toScheme B 
   refine Scheme.Cover.hom_ext ((BigFppfOver.toScheme B S hS).obj Zo).affineCover _ _
     fun j => ?_
   let Uj : BigFppfOver B S hS := BigFppfOver.mk B S hS
-    (B.contains_of_mono (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f j) Zo.left.2)
+    (B.contains_of_mono (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f j) Zo.left.property)
     (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f j ≫ B.inclusion.map Zo.hom)
   let uj : Uj ⟶ Zo :=
     Over.homMk (ObjectProperty.homMk (((BigFppfOver.toScheme B S hS).obj Zo).affineCover.f j))
@@ -571,7 +571,7 @@ theorem adicCompletionObjLift_spec [IsNoetherianRing Γ((BigFppfOver.toScheme B 
       ((uj ≫ z) ≫ adicCompletionObjHom B S hS V I) := by
     rw [Category.assoc]
     exact ((completionSubfunctor B S hS (yoneda.obj V) T).toFunctor.map uj.op
-      ⟨ULift.up (z ≫ adicCompletionObjHom B S hS V I), hz⟩).2
+      ⟨ULift.up (z ≫ adicCompletionObjHom B S hS V I), hz⟩).property
   have h1 := adicCompletionObjLift_spec_of_isAffine B S hS V W₀ I hTI O hO hVO hWO ŵ₀ Uj
     (uj ≫ z) hz'
   have h2 := app_comp_down B S hS ŵ₀ uj _ hz _ hz' (Category.assoc _ _ _).symm

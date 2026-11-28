@@ -83,7 +83,7 @@ theorem baseChange_subtype_injective {X : Type u} [AddCommGroup X] [Module S X]
   have hvK : v ∈ K := (Submodule.Quotient.mk_eq_zero _).mp <| hK (by
     change f • Submodule.Quotient.mk v = f • 0
     rw [smul_zero, ← Submodule.Quotient.mk_smul, hv, Submodule.Quotient.mk_eq_zero]
-    exact k.2)
+    exact k.property)
   rw [LinearEquiv.map_eq_zero_iff, Submodule.Quotient.mk_eq_zero,
     Submodule.mem_smul_pointwise_iff_exists]
   exact ⟨⟨v, hvK⟩, Submodule.mem_top, Subtype.ext hv⟩

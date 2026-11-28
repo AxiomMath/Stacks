@@ -44,6 +44,15 @@ the Milnor sequence); and the bounded cohomological dimension of `DQ_X` ([Stacks
 * [Stacks Project, Tag 0CSS](https://stacks.math.columbia.edu/tag/0CSS)
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.SeparatedDerivedExistenceSystem.hasProduct_spaceTower
+attribute [local instance] AlgebraicGeometry.Space.additive_shiftFunctor_spaceDerivedCategory
+attribute [local instance] AlgebraicGeometry.Space.isTriangulated_spaceQuasicoherentProp
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.pretriangulated_spaceDerivedCategory
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -61,14 +70,14 @@ variable (D : SeparatedDerivedExistenceSystem.{u})
 `Spec A`. -/
 theorem isAbsolutelySeparated :
     IsAbsolutelySeparated D.B (limitBase D.system) D.containsLimitBase D.B.contains_terminal
-      D.X.left.1 :=
+      D.X.left.obj :=
   isAbsolutelySeparated_of_isSeparated_to_affine D.B (limitBase D.system) D.containsLimitBase
     D.B.contains_terminal _ D.isAffine_limitBaseObject D.X.hom.hom D.separated
 
 /-- `X` is quasi-separated. -/
 theorem isAbsolutelyQuasiSeparated :
     IsAbsolutelyQuasiSeparated D.B (limitBase D.system) D.containsLimitBase D.B.contains_terminal
-      D.X.left.1 :=
+      D.X.left.obj :=
   isAbsolutelyQuasiSeparated_of_isAbsolutelySeparated D.B (limitBase D.system)
     D.containsLimitBase D.B.contains_terminal _ D.isAbsolutelySeparated
 
@@ -76,8 +85,8 @@ theorem isAbsolutelyQuasiSeparated :
 separated ([Stacks, Tag 08GB], part (4)). -/
 theorem isAffineHom_of_isAffineSpace
     (V : SpacesEtale D.B (limitBase D.system) D.containsLimitBase D.X.left)
-    (hV : IsAffineSpace D.B (limitBase D.system) D.containsLimitBase V.1.left.1) :
-    IsAffineHom D.B (limitBase D.system) D.containsLimitBase V.1.hom.hom :=
+    (hV : IsAffineSpace D.B (limitBase D.system) D.containsLimitBase V.obj.left.obj) :
+    IsAffineHom D.B (limitBase D.system) D.containsLimitBase V.obj.hom.hom :=
   isAffineHom_of_isAffineSpace_source_of_isAbsolutelySeparated D.B (limitBase D.system)
     D.containsLimitBase D.B.contains_terminal _ hV D.isAbsolutelySeparated
 
@@ -154,7 +163,7 @@ theorem derivedLimit_isBoundedAbove_of_affineCase
       let := spaceHasDerivedCategory D.B (limitBase D.system) D.containsLimitBase D.X.left
       let Q := spaceDerivedQ D.B (limitBase D.system) D.containsLimitBase D.X.left
       obtain ⟨I, g, hI, hg⟩ := exists_quasiIso_isKInjective_modules D.B (limitBase D.system)
-        D.containsLimitBase D.X.left.1 D.X.left.2 (Q.objPreimage L)
+        D.containsLimitBase D.X.left.obj D.X.left.property (Q.objPreimage L)
       let eI : Q.obj I ≅ L := (asIso (Q.map g)).symm ≪≫ Q.objObjPreimageIso L
       exact ⟨a + N, (hN a I hI (ha L hL I hI eI)).of_iso ((DQ ⋙ P.ι).mapIso eI)⟩
   refine ⟨hadj, hL, hmain, fun hprod K hK => ?_⟩

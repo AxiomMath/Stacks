@@ -9,6 +9,7 @@ public import StacksFrontier.AlgebraicGeometry.Spaces.Presentation
 public import StacksFrontier.AlgebraicGeometry.Spaces.Representable
 public import StacksFrontier.AlgebraicGeometry.Spaces.ZariskiGluingInSite
 public import StacksFrontier.CategoryTheory.Limits.PullbackChartPasting
+public import Mathlib.CategoryTheory.Limits.FunctorCategory.Finite
 
 /-!
 # Glueing algebraic spaces along open subspaces

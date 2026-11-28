@@ -308,7 +308,7 @@ theorem d_appLE_relativeFrobenius_eq_zero_of_isAffineOpen
     simp only [Category.assoc, Iso.inv_hom_id, Category.comp_id] at h
     rw [h, hj, Scheme.ΓSpecIso_naturality]
   rw [hfinal]
-  exact (((Scheme.ΓSpecIso Kc).hom.hom) ((ψ.appLE V ⊤ hψV).hom b₀)).2
+  exact (((Scheme.ΓSpecIso Kc).hom.hom) ((ψ.appLE V ⊤ hψV).hom b₀)).property
 
 include hPB hb in
 /-- The universal relative derivation of `X` over `S` annihilates every local section of the

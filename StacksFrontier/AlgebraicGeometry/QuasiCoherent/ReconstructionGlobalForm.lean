@@ -115,7 +115,8 @@ theorem exists_eq_compl_supportSet_schemeIso_invertibleSheaf (U : X.Opens)
           (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).FullSubcategory)
         (f : V.toScheme ≅ U.toScheme) (L : SheafOfModules.{u} V.toScheme.ringCatSheaf),
         F.IsEquivalence ∧
-          Stacks.SheafOfModules.IsInvertible V.toScheme.presheaf V.toScheme.ringCatSheaf.2 L ∧
+          Stacks.SheafOfModules.IsInvertible V.toScheme.presheaf
+            V.toScheme.ringCatSheaf.property L ∧
           Nonempty (e.functor ⋙ quasicoherentRestriction V.ι ≅
             quasicoherentRestriction U.ι ⋙ F) ∧
           Nonempty (F ⋙ ObjectProperty.ι
@@ -162,7 +163,7 @@ theorem exists_isOpenCover_schemeIso_invertibleSheaf_of_isFinitePresentation {ι
           (L : SheafOfModules.{u} (V i).toScheme.ringCatSheaf),
           F.IsEquivalence ∧
             Stacks.SheafOfModules.IsInvertible (V i).toScheme.presheaf
-              (V i).toScheme.ringCatSheaf.2 L ∧
+              (V i).toScheme.ringCatSheaf.property L ∧
             Nonempty (e.functor ⋙ quasicoherentRestriction (V i).ι ≅
               quasicoherentRestriction (U i).ι ⋙ F) ∧
             Nonempty (F ⋙ ObjectProperty.ι
@@ -239,7 +240,7 @@ theorem exists_isOpenCover_schemeIso_invertibleSheaf_of_isAffineOpenCover {ι : 
           (L : SheafOfModules.{u} (V i).toScheme.ringCatSheaf),
           F.IsEquivalence ∧
             Stacks.SheafOfModules.IsInvertible (V i).toScheme.presheaf
-              (V i).toScheme.ringCatSheaf.2 L ∧
+              (V i).toScheme.ringCatSheaf.property L ∧
             Nonempty (e.functor ⋙ quasicoherentRestriction (V i).ι ≅
               quasicoherentRestriction (U i).ι ⋙ F) ∧
             Nonempty (F ⋙ ObjectProperty.ι

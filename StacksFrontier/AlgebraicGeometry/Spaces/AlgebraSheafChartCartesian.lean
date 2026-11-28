@@ -269,8 +269,8 @@ statement itself is
 `AlgebraicGeometry.Space.AlgebraSheaf.bijective_sectionsBaseChange_of_isQuasicoherent` at that
 chart morphism. -/
 theorem bijective_sectionsBaseChange_chartOpensRestrict
-    (A : AlgebraSheaf.{u, u} B S hS X.1 X.2) (hA : A.IsQuasicoherent)
-    {V W : SmallEtale B S hS X.1} (g : W ⟶ V) (O : (chartScheme V).Opens)
+    (A : AlgebraSheaf.{u, u} B S hS X.obj X.property) (hA : A.IsQuasicoherent)
+    {V W : SmallEtale B S hS X.obj} (g : W ⟶ V) (O : (chartScheme V).Opens)
     (hO : IsAffine (chartScheme ((chartOpens B S hS V).obj O)))
     (hO' : IsAffine
       (chartScheme ((chartOpens B S hS W).obj (chartSchemeMap g ⁻¹ᵁ O)))) :

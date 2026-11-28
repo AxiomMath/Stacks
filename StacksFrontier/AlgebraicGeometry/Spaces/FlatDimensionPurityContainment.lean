@@ -63,9 +63,6 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 attribute [local instance] pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for pullbacks in the presheaf category over the big fppf site times out
--- at the default limit
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without this
 shortcut). -/
 local instance hasPullbacks_presheaf_FlatDimensionPurityContainment :
@@ -85,11 +82,11 @@ variable (D : FlatDimensionSituation.{u} B S hS)
 of `Y`: a morphism of finite presentation is of finite type and decent, which is what Situation
 0CV6 asks, and the module of Situation 0CWU is of finite type and quasi-coherent. -/
 abbrev fpPrePureSituation (hf : IsFinitePresentation B S hS D.f.hom)
-    (y : points B S hS D.Y.1) : PrePureSituation.{u, u} B S hS :=
-  { X := D.X.1
-    Y := D.Y.1
-    hX := D.X.2
-    hY := D.Y.2
+    (y : points B S hS D.Y.obj) : PrePureSituation.{u, u} B S hS :=
+  { X := D.X.obj
+    Y := D.Y.obj
+    hX := D.X.property
+    hY := D.Y.property
     f := D.f.hom
     finiteType := isFiniteType_of_isFinitePresentation B S hS hf
     decent := isDecent_of_isFinitePresentation B S hS D.f hf
@@ -101,7 +98,7 @@ abbrev fpPrePureSituation (hf : IsFinitePresentation B S hS D.f.hom)
 /-- The base change `X_T` as the fibre product `T ×_Y X` of the impurity diagrams of Stacks 0CV7:
 the symmetry isomorphism of fibre products. -/
 def baseChangeIsoImpurity (T : SchemesOver D.Y) :
-    (baseChangeSpace D.f T).1 ≅ pullback T.hom.hom D.f.hom :=
+    (baseChangeSpace D.f T).obj ≅ pullback T.hom.hom D.f.hom :=
   pullbackSymmetry D.f.hom T.hom.hom
 
 /-- The isomorphism `baseChangeIsoImpurity` followed by the projection `T ×_Y X ⟶ T` is the
@@ -130,12 +127,12 @@ theorem exists_specializes_of_isPureAbove (hf : IsFinitePresentation B S hS D.f.
     (hpure : ∀ y, IsPureAbove (D.fpPrePureSituation hf y)) (T : SchemesOver D.Y)
     (hqf : IsLocallyQuasiFinite B S hS T.hom.hom)
     {t v : (BigFppfOver.toScheme B S hS).obj T.left} (htv : t ⤳ v)
-    {ξ : points B S hS (baseChangeSpace D.f T).1}
+    {ξ : points B S hS (baseChangeSpace D.f T).obj}
     (hξ : IsRelativeWeaklyAssociatedPoint B S hS (baseChangeInclusion D.f T)
       (D.toFlatnessSituation.baseChangeModule T) ξ)
     (hξt : pointsToScheme B S hS T.left
       (pointsMap B S hS _ (baseChangeInclusion D.f T).hom ξ) = t) :
-    ∃ θ : points B S hS (baseChangeSpace D.f T).1, ξ ⤳ θ ∧
+    ∃ θ : points B S hS (baseChangeSpace D.f T).obj, ξ ⤳ θ ∧
       pointsToScheme B S hS T.left
         (pointsMap B S hS _ (baseChangeInclusion D.f T).hom θ) = v := by
   set e := D.baseChangeIsoImpurity T
@@ -201,7 +198,7 @@ theorem exists_specializes_of_isPureAbove (hf : IsFinitePresentation B S hS D.f.
 same point of `T`: the chart morphism of the presented situation reads the map `X_T ⟶ T` on
 points. -/
 theorem pointsToScheme_pointsMap_chartSchemeToPoints (n : ℕ) (T : SchemesOver D.Y)
-    (U : SmallEtale B S hS (baseChangeSpace D.f T).1) (z : chartScheme U) :
+    (U : SmallEtale B S hS (baseChangeSpace D.f T).obj) (z : chartScheme U) :
     pointsToScheme B S hS T.left (pointsMap B S hS _ (baseChangeInclusion D.f T).hom
       (chartSchemeToPoints B S hS _ U z)) = (D.stageSituation B S hS n T U).f z := by
   have h := chartSchemeToPoints_map_chartDiagram B S hS
@@ -214,15 +211,15 @@ theorem pointsToScheme_pointsMap_chartSchemeToPoints (n : ℕ) (T : SchemesOver 
 
 /-- The map from the scheme of an étale chart to the points of the space is open. -/
 theorem isOpenMap_chartSchemeToPoints (X : AlgebraicSpaces B S hS)
-    (U : SmallEtale B S hS X.1) : IsOpenMap (chartSchemeToPoints B S hS X.1 U) := by
-  have h : chartSchemeToPoints B S hS X.1 U = pointsMap B S hS
-      (yoneda.obj ((SmallEtale.toOver B S hS X.1).obj U)) U.obj.hom ∘
-        (schemePointsHomeomorph B S hS ((SmallEtale.toOver B S hS X.1).obj U)).symm := by
+    (U : SmallEtale B S hS X.obj) : IsOpenMap (chartSchemeToPoints B S hS X.obj U) := by
+  have h : chartSchemeToPoints B S hS X.obj U = pointsMap B S hS
+      (yoneda.obj ((SmallEtale.toOver B S hS X.obj).obj U)) U.obj.hom ∘
+        (schemePointsHomeomorph B S hS ((SmallEtale.toOver B S hS X.obj).obj U)).symm := by
     funext x
-    exact chartSchemeToPoints_eq_pointsMap_pointsEquivScheme_symm B S hS X.1 U x
+    exact chartSchemeToPoints_eq_pointsMap_pointsEquivScheme_symm B S hS X.obj U x
   rw [h]
   exact (isOpenMap_pointsMap_of_isEtale B S hS U.obj.hom
-    (isAlgebraicSpace_yoneda B S hS _) X.2
+    (isAlgebraicSpace_yoneda B S hS _) X.property
     ((isEtale_iff_presheaf_of_yoneda B S hS U.obj.hom).2 U.property)).comp
       (Homeomorph.isOpenMap _)
 
@@ -265,7 +262,7 @@ theorem exists_isOpen_relativeAssassin_subset_image (hf : IsFinitePresentation B
     (hpure : ∀ y, IsPureAbove (D.fpPrePureSituation hf y)) (n : ℕ) (T : SchemesOver D.Y)
     (hTaff : IsAffine ((BigFppfOver.toScheme B S hS).obj T.left))
     (hqf : IsLocallyQuasiFinite B S hS T.hom.hom)
-    (U : SmallEtale B S hS (baseChangeSpace D.f T).1) (hU : IsSurjective B S hS U.obj.hom)
+    (U : SmallEtale B S hS (baseChangeSpace D.f T).obj) (hU : IsSurjective B S hS U.obj.hom)
     (hUaff : IsAffine (chartScheme U)) (v : (BigFppfOver.toScheme B S hS).obj T.left)
     (O : Set (chartScheme U)) (hO : IsOpen O)
     (hvO : (D.stageSituation B S hS n T U).f ⁻¹' {v} ⊆ O) :
@@ -279,7 +276,7 @@ theorem exists_isOpen_relativeAssassin_subset_image (hf : IsFinitePresentation B
   obtain ⟨K, hKc, hKo, hfibK, hKO'⟩ :=
     exists_isCompact_isOpen_fibre_subset (D.stageSituation B S hS n T U).f v hO hvO
   set ψ := chartSchemeToPoints B S hS _ U
-  set W' : Set (points B S hS (baseChangeSpace D.f T).1) := ψ '' K
+  set W' : Set (points B S hS (baseChangeSpace D.f T).obj) := ψ '' K
   have hW'open : IsOpen W' := isOpenMap_chartSchemeToPoints (baseChangeSpace D.f T) U K hKo
   have hC1 := D.pointsToScheme_pointsMap_chartSchemeToPoints n T U
   -- finite presentation of `X_T ⟶ T`, by Stacks 03XR
@@ -318,7 +315,7 @@ theorem exists_isOpen_relativeAssassin_subset_image (hf : IsFinitePresentation B
         exact ⟨⟨k, hk, rfl⟩, (hmem k).2 hkA⟩
     rw [heq]
     refine IsCompact.image ?_ (continuous_chartSchemeToPoints B S hS U)
-    exact isCompact_inter_preimage (D.stageSituation B S hS n T U).f hKo hKc A.2 hA
+    exact isCompact_inter_preimage (D.stageSituation B S hS n T U).f hKo hKc A.is_open' hA
   have hloc := isLocallyConstructible_relativeAssassinContainmentLocus_of_isFinitePresentation
     B S hS T.left (baseChangeInclusion D.f T) hfp (D.toFlatnessSituation.baseChangeModule T) hqc
     hFT W' hW'open hUqc

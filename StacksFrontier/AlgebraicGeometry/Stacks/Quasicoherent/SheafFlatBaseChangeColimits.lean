@@ -97,16 +97,16 @@ theorem isIso_sheafComparison_app_iff
       (etaleTopology_le_topology B))) :
     IsIso ((sheafComparison B E h S hS p hp φ).app F) ↔
       Presheaf.IsLocallyInjective
-          (SmallEtale.topology E (p.obj x).left.1 (contains_base B E h S hS p x))
+          (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
           ((PresheafOfModules.toPresheaf _).map
             (restrictModulePullbackComparisonUnivLE B E h S hS p hp φ (etaleTopology B)
               (etaleTopology_le_topology B) F.val)) ∧
         Presheaf.IsLocallySurjective
-          (SmallEtale.topology E (p.obj x).left.1 (contains_base B E h S hS p x))
+          (SmallEtale.topology E (p.obj x).left.obj (contains_base B E h S hS p x))
           ((PresheafOfModules.toPresheaf _).map
             (restrictModulePullbackComparisonUnivLE B E h S hS p hp φ (etaleTopology B)
               (etaleTopology_le_topology B) F.val)) := by
-  have : (SmallEtale.topology E (p.obj x).left.1
+  have : (SmallEtale.topology E (p.obj x).left.obj
       (contains_base B E h S hS p x)).WEqualsLocallyBijective AddCommGrpCat.{u} :=
     GrothendieckTopology.WEqualsLocallyBijective.ofEssentiallySmall _
   rw [← GrothendieckTopology.W_iff_isLocallyBijective, GrothendieckTopology.W_iff,

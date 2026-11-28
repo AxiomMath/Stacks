@@ -217,14 +217,14 @@ section AffineBase
 
 /-- A quasi-compact algebraic space has an affine étale surjective chart from the site. -/
 private theorem exists_affine_etale_surjective_chart (X : AlgebraicSpaces B S hS)
-    (h : IsQuasiCompactSpace B S hS X.1) :
+    (h : IsQuasiCompactSpace B S hS X.obj) :
     ∃ (U : BigFppfOver B S hS) (a : (schemeSpaceFunctor B S hS).obj U ⟶ X),
       IsAffine ((BigFppfOver.toScheme B S hS).obj U) ∧ IsEtale B S hS a.hom ∧
         IsSurjective B S hS a.hom := by
   obtain ⟨U, p, hU, hpsurj, hpet⟩ :=
-    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.1 X.2).1 h
+    (isQuasiCompactSpace_iff_exists_affine_etale_surjective_cover B S hS X.obj X.property).1 h
   exact ⟨U, ObjectProperty.homMk p, hU, hpet,
-    (surjective_iff_surjective_pointsMap B S hS X.1 X.2 U p).1 hpsurj⟩
+    (surjective_iff_surjective_pointsMap B S hS X.obj X.property U p).1 hpsurj⟩
 
 /-- **The chart step of Stacks 08K4 over an affine base.**  Let `f : X ⟶ T₀` be a quasi-compact
 and quasi-separated morphism to the algebraic space of an affine scheme `T₀` of the site, and let
@@ -234,13 +234,13 @@ source module is of finite presentation is. -/
 theorem limitPreserving_homFunctor_of_affineBase {T₀ : BigFppfOver B S hS}
     (hT₀ : IsAffine ((BigFppfOver.toScheme B S hS).obj T₀))
     (X : AlgebraicSpaces B S hS) (f : X ⟶ (schemeSpaceFunctor B S hS).obj T₀)
-    (F G : Modules.{u, u} B S hS X.1 X.2) (hFq : F.IsQuasicoherentOnSite)
+    (F G : Modules.{u, u} B S hS X.obj X.property) (hFq : F.IsQuasicoherentOnSite)
     (hGq : G.IsQuasicoherentOnSite) (hF : F.IsFinitePresentationOnSite)
     (hqc : IsQuasiCompact B S hS f.hom) (hqs : IsQuasiSeparated B S hS f.hom)
     (haff : ∀ (U : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       ∀ (fU : (schemeSpaceFunctor B S hS).obj U ⟶ (schemeSpaceFunctor B S hS).obj T₀)
-        (F' G' : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).1
-          ((schemeSpaceFunctor B S hS).obj U).2)
+        (F' G' : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
+          ((schemeSpaceFunctor B S hS).obj U).property)
         (hF'q : F'.IsQuasicoherentOnSite) (hG'q : G'.IsQuasicoherentOnSite),
         F'.IsFinitePresentationOnSite →
           LimitPreserving.{u, u + 1, u, u}
@@ -252,7 +252,7 @@ theorem limitPreserving_homFunctor_of_affineBase {T₀ : BigFppfOver B S hS}
       ((HomSituation.mk X _ f F G hFq hGq).homFunctor (modulePushforwardCoherence B S hS)) := by
   set s : HomSituation B S hS := HomSituation.mk X _ f F G hFq hGq with hs
   have hT₀sp : IsAffineSpace B S hS (yoneda.obj T₀) := ⟨T₀, hT₀, ⟨Iso.refl _⟩⟩
-  have hXqc : IsQuasiCompactSpace B S hS X.1 :=
+  have hXqc : IsQuasiCompactSpace B S hS X.obj :=
     isQuasiCompactSpace_of_isQuasiCompact_of_isAffineSpace B S hS f.hom hT₀sp hqc
   obtain ⟨U, a, hU, hpet, ha'⟩ := exists_affine_etale_surjective_chart X hXqc
   have hUqc : IsQuasiCompactSpace B S hS (yoneda.obj U) :=
@@ -284,8 +284,8 @@ theorem limitPreserving_homFunctor_of_affineCase (s : HomSituation B S hS)
     (haff : ∀ (U T₀ : BigFppfOver B S hS), IsAffine ((BigFppfOver.toScheme B S hS).obj U) →
       IsAffine ((BigFppfOver.toScheme B S hS).obj T₀) →
       ∀ (fU : (schemeSpaceFunctor B S hS).obj U ⟶ (schemeSpaceFunctor B S hS).obj T₀)
-        (F' G' : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).1
-          ((schemeSpaceFunctor B S hS).obj U).2)
+        (F' G' : Modules.{u, u} B S hS ((schemeSpaceFunctor B S hS).obj U).obj
+          ((schemeSpaceFunctor B S hS).obj U).property)
         (hF'q : F'.IsQuasicoherentOnSite) (hG'q : G'.IsQuasicoherentOnSite),
         F'.IsFinitePresentationOnSite →
           LimitPreserving.{u, u + 1, u, u}

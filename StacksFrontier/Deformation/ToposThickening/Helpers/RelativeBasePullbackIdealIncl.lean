@@ -49,7 +49,7 @@ morphism as a variable fixed by an equation
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.RingedToposModules (inverseImageModules)
 
 universe v' u' w vS uS vS' uS'
@@ -60,8 +60,8 @@ section UnitComparisonFourField
 
 universe v₁ u₁ w₁ v₂ u₂ w₂ v₃ u₃ w₃
 
-variable {X : RingedTopos.{v₁, u₁, w₁}} {Y : RingedTopos.{v₂, u₂, w₂}}
-  {Z : RingedTopos.{v₃, u₃, w₃}}
+variable {X : RingedSite.{u₁, v₁, w₁}} {Y : RingedSite.{u₂, v₂, w₂}}
+  {Z : RingedSite.{u₃, v₃, w₃}}
   [X.J.HasSheafCompose (forget RingCat.{w₁})]
   [Y.J.HasSheafCompose (forget RingCat.{w₂})]
   [Z.J.HasSheafCompose (forget RingCat.{w₃})]
@@ -225,8 +225,8 @@ end AlgebraicGeometry.RingedToposHom
 
 namespace Deformation.ToposThickening
 
-variable {X' : RingedTopos.{v', u', w}}
-  {S : RingedTopos.{vS, uS, w}} {S' : RingedTopos.{vS', uS', w}}
+variable {X' : RingedSite.{u', v', w}}
+  {S : RingedSite.{uS, vS, w}} {S' : RingedSite.{uS', vS', w}}
   [X'.J.HasSheafCompose (forget RingCat.{w})]
   [S.J.HasSheafCompose (forget RingCat.{w})] [S'.J.HasSheafCompose (forget RingCat.{w})]
   [X'.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

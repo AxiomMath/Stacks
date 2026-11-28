@@ -43,8 +43,6 @@ namespace AlgebraicGeometry.FormalSpace
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` searches for limits in the presheaf category on the big fppf site
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_CompletionProper :
@@ -55,8 +53,6 @@ local instance (priority := high) hasPullback_presheaf_CompletionProper
     HasLimit (cospan f g) :=
   HasLimitsOfShape.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` searches for limits in the presheaf category on the big fppf site
 /-- Pullbacks of large-valued presheaves on the big fppf site over `S`. -/
 local instance hasPullbacks_presheafULift_CompletionProper :
     HasPullbacks ((BigFppfOver B S hS)ᵒᵖ ⥤ Type (u + 1)) := inferInstance

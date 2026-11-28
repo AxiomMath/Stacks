@@ -206,7 +206,7 @@ theorem val_injective (hG : IsDClosed G) (n : ℤ) (V : Cᵒᵖ) :
 /-- The underlying section of a section of the subcomplex lies in the local closure. -/
 theorem val_mem (hG : IsDClosed G) {n : ℤ} {V : Cᵒᵖ} (x : ((subcomplex hG).X n).val.obj V) :
     val hG x ∈ (closure G n).obj V :=
-  (show ↥((closure G n).obj V) from x).2
+  (show ↥((closure G n).obj V) from x).property
 
 /-- A section of the local closure as a section of the subcomplex. -/
 abbrev mk (hG : IsDClosed G) {n : ℤ} {V : Cᵒᵖ} (x : (K.X n).val.obj V)
@@ -252,7 +252,7 @@ open Classical in
 the span. -/
 def restrictSpan (n : ℤ) (i : ι) (x : (closure G n).obj (op (c i))) :
     ∀ a : (Σ j : ι, c j ⟶ c i), Option ((span G n).obj (op (c a.1))) :=
-  fun a => if h : (K.X n).val.map a.2.op x.1 ∈ (span G n).obj (op (c a.1)) then
+  fun a => if h : (K.X n).val.map a.2.op x.val ∈ (span G n).obj (op (c a.1)) then
     some ⟨_, h⟩ else none
 
 include hc in
@@ -263,10 +263,10 @@ theorem injective_restrictSpan (n : ℤ) (i : ι) :
   intro x y hxy
   apply Subtype.ext
   obtain ⟨S, hS, hP⟩ := exists_mem_sieve_of_dense (c := c)
-    (P := fun W b => (K.X n).val.map b.op x.1 = (K.X n).val.map b.op y.1) _ x.2
+    (P := fun W b => (K.X n).val.map b.op x.val = (K.X n).val.map b.op y.val) _ x.property
     (fun j a ha => ⟨⊤, J.top_mem _, fun W b _ => by
       have hj := congrFun hxy ⟨j, a⟩
-      have ha' : (K.X n).val.map a.op x.1 ∈ (span G n).obj (op (c j)) := ha
+      have ha' : (K.X n).val.map a.op x.val ∈ (span G n).obj (op (c j)) := ha
       simp only [restrictSpan, dite_eq_left ha'] at hj
       split_ifs at hj with hy
       · simp only [Option.some.injEq] at hj

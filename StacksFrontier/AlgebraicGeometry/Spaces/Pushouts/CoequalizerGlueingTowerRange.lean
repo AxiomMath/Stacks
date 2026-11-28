@@ -98,29 +98,31 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 
 /-- A morphism of sheaves of rings commutes with restriction, on elements. -/
 theorem sheafHom_app_map {Y : AlgebraicSpaces B S hS}
-    {C C' : Sheaf (SmallEtale.topology B S hS Y.1) CommRingCat.{u}} (φ : C ⟶ C')
-    {V W : SmallEtale B S hS Y.1} (g : W ⟶ V) (x : C.obj.obj (op V)) :
+    {C C' : Sheaf (SmallEtale.topology B S hS Y.obj) CommRingCat.{u}} (φ : C ⟶ C')
+    {V W : SmallEtale B S hS Y.obj} (g : W ⟶ V) (x : C.obj.obj (op V)) :
     φ.hom.app (op W) (C.obj.map g.op x) = C'.obj.map g.op (φ.hom.app (op V) x) := by
   simpa only [CommRingCat.comp_apply] using ConcreteCategory.congr_hom (φ.hom.naturality g.op) x
 
 /-- The map induced on direct images by a morphism over `X` respects the structure maps. -/
 theorem pushforwardRingMap_app_algebraMap {X : AlgebraicSpaces B S hS} {Y Z : Over X}
-    (h : Y ⟶ Z) (U : (SmallEtale B S hS X.1)ᵒᵖ) (r : (structureSheaf B S hS X.1 X.2).obj.obj U) :
+    (h : Y ⟶
+        Z) (U : (SmallEtale B S hS X.obj)ᵒᵖ) (r : (structureSheaf B S hS X.obj
+        X.property).obj.obj U) :
     (pushforwardRingMap B S hS h).hom.app U ((pushforwardAlgebra B S hS Z).algebraMap U r) =
       (pushforwardAlgebra B S hS Y).algebraMap U r :=
   (pushforwardAlgebraMap B S hS h).comm U r
 
 /-- A composite of morphisms of sheaves of rings, on elements. -/
 theorem sheafHom_comp_app_apply {Y : AlgebraicSpaces B S hS}
-    {C C' C'' : Sheaf (SmallEtale.topology B S hS Y.1) CommRingCat.{u}} (φ : C ⟶ C')
-    (ψ : C' ⟶ C'') (V : (SmallEtale B S hS Y.1)ᵒᵖ) (x : C.obj.obj V) :
+    {C C' C'' : Sheaf (SmallEtale.topology B S hS Y.obj) CommRingCat.{u}} (φ : C ⟶ C')
+    (ψ : C' ⟶ C'') (V : (SmallEtale B S hS Y.obj)ᵒᵖ) (x : C.obj.obj V) :
     (φ ≫ ψ).hom.app V x = ψ.hom.app V (φ.hom.app V x) :=
   rfl
 
 /-- Restriction along a composite, on elements. -/
 theorem sheaf_map_comp_apply {Y : AlgebraicSpaces B S hS}
-    (C : Sheaf (SmallEtale.topology B S hS Y.1) CommRingCat.{u})
-    {V W W' : SmallEtale B S hS Y.1} (g : W ⟶ V) (g' : W' ⟶ W) (x : C.obj.obj (op V)) :
+    (C : Sheaf (SmallEtale.topology B S hS Y.obj) CommRingCat.{u})
+    {V W W' : SmallEtale B S hS Y.obj} (g : W ⟶ V) (g' : W' ⟶ W) (x : C.obj.obj (op V)) :
     C.obj.map (g' ≫ g).op x = C.obj.map g'.op (C.obj.map g.op x) := by
   rw [op_comp, Functor.map_comp, CommRingCat.comp_apply]
 
@@ -128,18 +130,18 @@ theorem sheaf_map_comp_apply {Y : AlgebraicSpaces B S hS}
 every chart and a section `x` of `C` lies, locally on a covering sieve, in the image of `e`, then
 it lies in the image of `e`. -/
 theorem exists_eq_of_locally_mem_range {Y : AlgebraicSpaces B S hS}
-    {A C : Sheaf (SmallEtale.topology B S hS Y.1) CommRingCat.{u}} (e : A ⟶ C)
-    (he : ∀ U, Function.Injective (e.hom.app U)) {V : SmallEtale B S hS Y.1}
-    (x : C.obj.obj (op V)) (R : Sieve V) (hR : R ∈ SmallEtale.topology B S hS Y.1 V)
+    {A C : Sheaf (SmallEtale.topology B S hS Y.obj) CommRingCat.{u}} (e : A ⟶ C)
+    (he : ∀ U, Function.Injective (e.hom.app U)) {V : SmallEtale B S hS Y.obj}
+    (x : C.obj.obj (op V)) (R : Sieve V) (hR : R ∈ SmallEtale.topology B S hS Y.obj V)
     (h : ∀ ⦃W⦄ (g : W ⟶ V), R g → ∃ r, e.hom.app (op W) r = C.obj.map g.op x) :
     ∃ r, e.hom.app (op V) r = x := by
   choose r hr using h
-  have hA : Presieve.IsSheaf (SmallEtale.topology B S hS Y.1) (A.obj ⋙ forget CommRingCat) :=
+  have hA : Presieve.IsSheaf (SmallEtale.topology B S hS Y.obj) (A.obj ⋙ forget CommRingCat) :=
     (isSheaf_iff_isSheaf_of_type _ _).1
-      ((sheafCompose (SmallEtale.topology B S hS Y.1) (forget CommRingCat)).obj A).property
-  have hC : Presieve.IsSheaf (SmallEtale.topology B S hS Y.1) (C.obj ⋙ forget CommRingCat) :=
+      ((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat)).obj A).property
+  have hC : Presieve.IsSheaf (SmallEtale.topology B S hS Y.obj) (C.obj ⋙ forget CommRingCat) :=
     (isSheaf_iff_isSheaf_of_type _ _).1
-      ((sheafCompose (SmallEtale.topology B S hS Y.1) (forget CommRingCat)).obj C).property
+      ((sheafCompose (SmallEtale.topology B S hS Y.obj) (forget CommRingCat)).obj C).property
   let fam : Presieve.FamilyOfElements (A.obj ⋙ forget CommRingCat) R.arrows :=
     fun W g hg => r g hg
   have hcomp : fam.Compatible := by

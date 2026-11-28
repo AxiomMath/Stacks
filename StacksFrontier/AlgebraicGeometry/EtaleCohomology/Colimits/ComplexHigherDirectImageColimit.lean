@@ -61,6 +61,10 @@ bound is `min a 0`, so that every shift of it stays above the bound.
 * [Stacks Project, Tag 0EYM](https://stacks.math.columbia.edu/tag/0EYM)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated
@@ -692,6 +696,31 @@ private theorem key_d_chain {𝒳 : Type*} [Category* 𝒳] {o₀ o₁ o₂ o₃
   simp only [Category.assoc]
   rw [reassoc_of% hri, reassoc_of% hu]
 
+/-- For an additive functor `F` and `φ : F G ⟶ G'`, the inverse of the comparison of
+`F.mapHomotopyCategoryPlus` with the single functors, followed by the class of the single complex
+map induced by `φ`, is the single map of `φ` in the bounded below homotopy category. -/
+private theorem mapHomotopyCategoryPlusSingleFunctor_inv_app_comp_homMk {C D : Type*}
+    [Category* C] [Category* D] [Abelian C] [Abelian D] (F : C ⥤ D) [F.Additive] (b : ℤ)
+    (G : C) (G' : D) (φ : F.obj G ⟶ G')
+    [CochainComplex.IsStrictlyGE ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G) b]
+    [CochainComplex.IsStrictlyGE ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G') b] :
+    (Functor.mapHomotopyCategoryPlusSingleFunctor F 0).inv.app G ≫
+      (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map
+        ((F.mapCochainComplexSingleFunctor 0).hom.app G ≫
+          (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map φ)) :
+        F.mapHomotopyCategoryPlus.obj (CochainComplex.plusHomotopyObj b
+          ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)) ⟶
+            CochainComplex.plusHomotopyObj b
+              ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G')) =
+      (HomotopyCategory.Plus.singleFunctor _ 0).map φ := by
+  apply (HomotopyCategory.Plus.ι _).map_injective
+  refine ((HomotopyCategory.Plus.ι _).map_comp _ _).trans ?_
+  refine (congrArg (fun z => z ≫ _)
+    (Stacks.DerivedFunctor.ι_map_mapHomotopyCategoryPlusSingleFunctor_inv_app F G)).trans ?_
+  refine ((HomotopyCategory.quotient _ _).map_comp _ _).symm.trans ?_
+  exact congrArg (HomotopyCategory.quotient _ _).map
+    (Iso.inv_hom_id_app_assoc (HomologicalComplex.singleMapHomologicalComplex F _ 0) G _)
+
 /-- **The comparison of the derived inverse image of a single complex with the single complex of
 the inverse image is the identification of single functors.** For `e : Y ⟶ T`, a sheaf `𝒢` on
 `T`, a sheaf `𝒢'` on `Y` and `φ : e^{-1}𝒢 ⟶ 𝒢'`, the comparison
@@ -723,24 +752,8 @@ theorem derivedPullback_map_singleFunctorPlusIsoCompQh_comp {Y T : Scheme.{u}} (
     ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G')
     (((smallEtalePullbackAb e).mapCochainComplexSingleFunctor 0).hom.app G ≫
       (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map φ)
-  have h3 : (Functor.mapHomotopyCategoryPlusSingleFunctor (smallEtalePullbackAb e) 0).inv.app G ≫
-      (ObjectProperty.homMk ((HomotopyCategory.quotient _ _).map
-        (((smallEtalePullbackAb e).mapCochainComplexSingleFunctor 0).hom.app G ≫
-          (HomologicalComplex.single _ (ComplexShape.up ℤ) 0).map φ)) :
-        (smallEtalePullbackAb e).mapHomotopyCategoryPlus.obj (CochainComplex.plusHomotopyObj b
-          ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G)) ⟶
-            CochainComplex.plusHomotopyObj b
-              ((HomologicalComplex.single _ (ComplexShape.up ℤ) 0).obj G')) =
-      (HomotopyCategory.Plus.singleFunctor _ 0).map φ := by
-    apply (HomotopyCategory.Plus.ι _).map_injective
-    refine ((HomotopyCategory.Plus.ι _).map_comp _ _).trans ?_
-    refine (congrArg (fun z => z ≫ _)
-      (Stacks.DerivedFunctor.ι_map_mapHomotopyCategoryPlusSingleFunctor_inv_app
-        (smallEtalePullbackAb e) G)).trans ?_
-    refine ((HomotopyCategory.quotient _ _).map_comp _ _).symm.trans ?_
-    exact congrArg (HomotopyCategory.quotient _ _).map
-      (Iso.inv_hom_id_app_assoc
-        (HomologicalComplex.singleMapHomologicalComplex (smallEtalePullbackAb e) _ 0) G _)
+  have h3 :=
+    mapHomotopyCategoryPlusSingleFunctor_inv_app_comp_homMk (smallEtalePullbackAb e) b G G' φ
   have h4 := (Functor.singleFunctorPlusIsoCompQh (A := Sheaf (smallEtaleTopology Y) Ab.{u + 1})
     0).hom.naturality φ
   simp only [Functor.comp_map] at h4

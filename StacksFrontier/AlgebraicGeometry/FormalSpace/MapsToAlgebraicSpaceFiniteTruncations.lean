@@ -136,7 +136,7 @@ public theorem existsUnique_section_of_compatible_truncations_of_finite
       (Algebra.linearMap A (Ai i)) (hpr i)
     exact Module.Finite.trans A (Ai i)
   have : ∀ i, IsLocalHom (algebraMap R (Ai i)) := fun i =>
-    ((IsLocalRing.local_hom_TFAE (algebraMap R (Ai i))).out 1 5).mpr
+    ((IsLocalRing.local_hom_tfae (algebraMap R (Ai i))).out 1 5).mpr
       (IsLocalRing.eq_maximalIdeal
         (Ideal.IsMaximal.under R (IsLocalRing.maximalIdeal (Ai i))))
   -- the ideals of the truncations
@@ -159,10 +159,10 @@ public theorem existsUnique_section_of_compatible_truncations_of_finite
       simpa [N, Ji, pow_one] using hJm i 0
     have : IsLocalRing (Ai i ⧸ N) := IsLocalRing.of_surjective' (Ideal.Quotient.mk N)
       Ideal.Quotient.mk_surjective
-    obtain ⟨k, hk⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := Ai i ⧸ N)
+    obtain ⟨k, hk⟩ := IsArtinianRing.isNilpotent_jacobson (Ai i ⧸ N)
     have hjac :
-        (⊥ : Ideal (Ai i ⧸ N)).jacobson = (maximalIdeal (Ai i)).map (Ideal.Quotient.mk N) := by
-      rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
+        Ring.jacobson (Ai i ⧸ N) = (maximalIdeal (Ai i)).map (Ideal.Quotient.mk N) := by
+      rw [IsLocalRing.ringJacobson_eq_maximalIdeal]
       exact (IsLocalRing.map_maximalIdeal_of_surjective _ Ideal.Quotient.mk_surjective).symm
     have hk' : maximalIdeal (Ai i) ^ k ≤ N := by
       intro a ha
@@ -209,7 +209,7 @@ public theorem existsUnique_section_of_compatible_truncations_of_finite
   have hTA : B.Contains (Spec (.of A)) := by
     change (Spec (.of A)).size < B.cutoff
     rw [← Scheme.size_congr eT]
-    exact T.left.2
+    exact T.left.property
   have hTi : ∀ i, B.Contains (Spec (.of (Ai i))) := fun i => by
     have : IsClosedImmersion (Spec.map (CommRingCat.ofHom (pr i))) :=
       IsClosedImmersion.spec_of_surjective _ (hpr i)

@@ -134,8 +134,8 @@ by affine opens. -/
 theorem exists_affine_cover (V : X.Opens) :
     ∃ (J : Type u) (V' : J → X.Opens),
       (∀ k, V' k ≤ V) ∧ (∀ k, IsAffineOpen (V' k)) ∧ V ≤ ⨆ k, V' k := by
-  refine ⟨{ W : X.affineOpens // W.1 ≤ V }, fun k => k.1.1, fun k => k.2,
-    fun k => k.1.2, fun z hz => ?_⟩
+  refine ⟨{ W : X.affineOpens // W.val ≤ V }, fun k => k.val.val, fun k => k.property,
+    fun k => k.val.property, fun z hz => ?_⟩
   obtain ⟨_, ⟨W, hW, rfl⟩, hzW, hWV⟩ :=
     X.isBasis_affineOpens.exists_subset_of_mem_open hz V.isOpen
   exact Opens.mem_iSup.mpr ⟨⟨⟨W, hW⟩, hWV⟩, hzW⟩

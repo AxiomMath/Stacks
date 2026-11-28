@@ -147,13 +147,13 @@ lemma trivialActionComponent_trivialActionArrow
   ext1
   have hr : ((baseTrivialActionGroupoid G).toGroupoidInFunctors.evaluationArrowEquiv
       _ _ ((baseTrivialActionGroupoid G).toGroupoidInFunctors.objects.map (op f) _)
-      (trivialActionArrow G f a).down.fiber).1 =
+      (trivialActionArrow G f a).down.fiber).val =
         yonedaEquiv (pullback.lift a.left (toBaseS _) (baseS_ext _ _)) :=
     congrArg Subtype.val (Equiv.apply_symm_apply _ _)
   change yonedaEquiv.symm ((pullback.fst G.obj.X.hom (𝟙_ (Over (baseS 𝒞 S hS))).hom).app _
     (cast rfl ((baseTrivialActionGroupoid G).toGroupoidInFunctors.evaluationArrowEquiv
       _ _ ((baseTrivialActionGroupoid G).toGroupoidInFunctors.objects.map (op f) _)
-      (trivialActionArrow G f a).down.fiber).1)) = a.left
+      (trivialActionArrow G f a).down.fiber).val)) = a.left
   rw [hr]
   change yonedaEquiv.symm ((pullback.fst G.obj.X.hom (𝟙_ (Over (baseS 𝒞 S hS))).hom).app _
     (yonedaEquiv (pullback.lift a.left (toBaseS _) (baseS_ext _ _)))) = a.left
@@ -313,7 +313,7 @@ lemma trivialStackObjectIsomEquiv_pointwiseArrowSection (V : Over T)
       (trivialActionObjectPoint G T) (trivialActionObjectPoint G T) (trivialStackObject G T)
       (trivialStackObject G T) rfl rfl V r)).left =
       yonedaEquiv.symm ((baseTrivialActionGroupoid G).toGroupoidInFunctors.evaluationArrowEquiv
-        (op V.left) _ _ r).1 ≫ pullback.fst G.obj.X.hom (𝟙_ (Over (baseS 𝒞 S hS))).hom := by
+        (op V.left) _ _ r).val ≫ pullback.fst G.obj.X.hom (𝟙_ (Over (baseS 𝒞 S hS))).hom := by
   change yonedaEquiv.symm (Stack.arrowFiberOverSectionArrow (baseTrivialActionGroupoid G) T _ _ V
     ((Stack.isomPresheafPullbackIso (baseTrivialActionGroupoid G) T (trivialActionObjectPoint G T)
       (trivialActionObjectPoint G T) (trivialStackObject G T) (trivialStackObject G T) rfl

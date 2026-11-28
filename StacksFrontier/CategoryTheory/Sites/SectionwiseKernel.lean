@@ -54,13 +54,13 @@ def sectionwiseKernelPresheaf : Cᵒᵖ ⥤ AddCommGrpCat.{v} where
   obj T := AddCommGrpCat.of (φ.hom.app T).hom.ker
   map {T T'} f := AddCommGrpCat.ofHom
     (((A.obj.map f).hom.comp (φ.hom.app T).hom.ker.subtype).codRestrict _
-      (fun x => map_mem_ker_hom_app φ f x.2))
+      (fun x => map_mem_ker_hom_app φ f x.property))
   map_id T := by
     ext x
-    exact DFunLike.congr_fun (congrArg AddCommGrpCat.Hom.hom (A.obj.map_id T)) x.1
+    exact DFunLike.congr_fun (congrArg AddCommGrpCat.Hom.hom (A.obj.map_id T)) x.val
   map_comp f g := by
     ext x
-    exact DFunLike.congr_fun (congrArg AddCommGrpCat.Hom.hom (A.obj.map_comp f g)) x.1
+    exact DFunLike.congr_fun (congrArg AddCommGrpCat.Hom.hom (A.obj.map_comp f g)) x.val
 
 /-- The inclusion of the sectionwise kernels. -/
 def sectionwiseKernelPresheafι : sectionwiseKernelPresheaf φ ⟶ A.obj where
@@ -71,7 +71,7 @@ def sectionwiseKernelPresheafι : sectionwiseKernelPresheaf φ ⟶ A.obj where
 theorem sectionwiseKernelPresheafι_comp :
     sectionwiseKernelPresheafι φ ≫ φ.hom = 0 := by
   ext T x
-  exact AddMonoidHom.mem_ker.1 x.2
+  exact AddMonoidHom.mem_ker.1 x.property
 
 /-- The sectionwise kernel is a kernel of presheaves. -/
 def isLimitSectionwiseKernelPresheaf :
@@ -130,7 +130,7 @@ def sectionwiseKernelι : sectionwiseKernel φ ⟶ A :=
 /-- The inclusion of the sheaf of sectionwise kernels is killed by `φ`. -/
 theorem sectionwiseKernelι_comp : sectionwiseKernelι φ ≫ φ = 0 := by
   ext T x
-  exact AddMonoidHom.mem_ker.1 x.2
+  exact AddMonoidHom.mem_ker.1 x.property
 
 /-- The sheaf of sectionwise kernels is a kernel. -/
 def isLimitSectionwiseKernel :

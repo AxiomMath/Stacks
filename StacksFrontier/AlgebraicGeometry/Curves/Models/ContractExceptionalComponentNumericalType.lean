@@ -74,7 +74,7 @@ public theorem associatedNumericalType_contraction_comparison
     (n : ℕ) (e : Fin n ≃ irreducibleComponents S.specialFiber)
     (e' : Fin (n - 1) ≃ irreducibleComponents (S.contractedSituation hf).specialFiber)
     (hN : e (lastIndex (S.associatedNumericalType n e)) = N)
-    (he' : ∀ i, ((S.contractedComponentEquiv hf).symm (e' i)).1 =
+    (he' : ∀ i, ((S.contractedComponentEquiv hf).symm (e' i)).val =
       e (remainingIndex (S.associatedNumericalType n e) i)) :
     let T := S.associatedNumericalType n e
     let T' := (S.contractedSituation hf).associatedNumericalType (n - 1) e'

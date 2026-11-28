@@ -184,7 +184,7 @@ private theorem exists_mem_of_isClosed_of_nonempty {X Y : Scheme.{u}} (f : X ⟶
     ext x
     change f x ∉ (U : Set Y) ↔ True
     exact ⟨fun _ => trivial, fun _ hxu => hmiss ⟨x, hxu⟩⟩
-  have hWclosed : IsClosed (W : Set Y) := isClosed_compl_iff.mpr U.2
+  have hWclosed : IsClosed (W : Set Y) := isClosed_compl_iff.mpr U.is_open'
   let A : FiniteEtaleOver Y :=
     MorphismProperty.Over.mk (P := finiteEtale) (Q := ⊤) W.ι
       (finiteEtale_ι_of_isClosed W hWclosed)
@@ -240,8 +240,8 @@ private theorem connectedComponent_eq_sInter_isClopen_scheme {X : Scheme.{u}} [C
   refine ⟨fun hy U hU => hU.2 (Set.mem_iInter.mpr hy), fun hy Z => ?_⟩
   have hsub : (⋂ Z : { Z : Set X // IsClopen Z ∧ x ∈ Z }, (Z : Set X)) ⊆ Z := by
     rw [← connectedComponent_eq_iInter_isClopen_prespectral]
-    exact Z.2.1.connectedComponent_subset Z.2.2
-  exact hy Z.1 ⟨Z.2.1, hsub⟩
+    exact Z.property.1.connectedComponent_subset Z.property.2
+  exact hy Z.val ⟨Z.property.1, hsub⟩
 
 /-- An open set containing the connected component of a point contains a clopen neighbourhood of
 that point, in a quasi-compact quasi-separated prespectral space. -/
@@ -251,7 +251,7 @@ private theorem exists_isClopen_mem_subset {X : Type u} [TopologicalSpace X] [Co
   have hdisj : Disjoint (⋂ Z ∈ { s : Set X | IsClopen s ∧ x ∈ s }, Z) Uᶜ := by
     refine Set.disjoint_left.mpr fun y hy hny => hny (hcomp ?_)
     rw [connectedComponent_eq_iInter_isClopen_prespectral]
-    exact Set.mem_iInter.mpr fun Z => Set.mem_iInter₂.mp hy Z.1 Z.2
+    exact Set.mem_iInter.mpr fun Z => Set.mem_iInter₂.mp hy Z.val Z.property
   obtain ⟨T, hT, hTdisj⟩ :=
     exists_finite_clopen_inter_disjoint_isCompact x hU.isClosed_compl.isCompact hdisj
   exact ⟨⋂ Z ∈ T, (Z : Set X), isClopen_biInter_finset fun Z hZ => (hT Z hZ).1,
@@ -295,7 +295,7 @@ theorem isHomeomorph_connectedComponentsMap_of_finiteEtaleBaseChange {X Y : Sche
     rintro ⟨U, hUcl, hxU⟩
     obtain ⟨V, hVclosed, hpre⟩ :=
       exists_isClosed_preimage_eq f hf ⟨U, hUcl.isOpen⟩ hUcl.isClosed
-    have hVcl : IsClopen (V : Set Y) := ⟨hVclosed, V.2⟩
+    have hVcl : IsClopen (V : Set Y) := ⟨hVclosed, V.is_open'⟩
     have hxV : f x ∈ (V : Set Y) := (Scheme.Hom.mem_preimage f).1 (hpre ▸ hxU)
     have hyV : f y ∈ (V : Set Y) :=
       hVcl.connectedComponent_subset hxV (hcomp ▸ mem_connectedComponent)

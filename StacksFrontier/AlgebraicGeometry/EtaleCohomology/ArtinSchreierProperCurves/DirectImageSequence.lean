@@ -42,6 +42,10 @@ the higher direct images `Rᵠf_*𝐆_a` and of the map `F - 1` on them. This is
 * [Stacks Project, Tag 0A3J](https://stacks.math.columbia.edu/tag/0A3J)
 -/
 
+attribute [local instance high]
+  AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology
+  AlgebraicGeometry.Scheme.wEqualsLocallyBijective_smallEtaleTopology
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry

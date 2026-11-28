@@ -284,29 +284,29 @@ the restriction maps forming a colimit cocone. -/
 theorem nonempty_isColimit_stageExtCocone (i₀ : (sys D c B hD hX hc).I)
     [CompactSpace (levelScheme D c B hD hX hc i₀)]
     [QuasiSeparatedSpace (levelScheme D c B hD hX hc i₀)] (n : ℕ) :
-    Nonempty (IsColimit (stageExtCocone D c B hD hX hc d p hp (constZ.{v, u} d.pt) 𝓜 n)) := by
+    Nonempty (IsColimit (stageExtCocone D c B hD hX hc d p hp (constZ d.pt) 𝓜 n)) := by
   obtain ⟨hcol⟩ := nonempty_isColimit_levelFirstVariable D c B hD hX hc d p hp i₀ 𝓜 n
-  let α := levelExtDiagramIso D c B hD hX hc d p hp (constZ.{v, u} d.pt) 𝓜 i₀ n
-  let c₂ := (stageExtCocone D c B hD hX hc d p hp (constZ.{v, u} d.pt) 𝓜 n).whisker
+  let α := levelExtDiagramIso D c B hD hX hc d p hp (constZ d.pt) 𝓜 i₀ n
+  let c₂ := (stageExtCocone D c B hD hX hc d p hp (constZ d.pt) 𝓜 n).whisker
     (Over.forget i₀).op
   have e : (Cocone.precompose α.hom).obj c₂ ≅
-      extCocone (levelFirstVariable D c B hD hX hc d p hp (constZ.{v, u} d.pt) i₀)
+      extCocone (levelFirstVariable D c B hD hX hc d p hp (constZ d.pt) i₀)
         (levelSystem (affineEtaleSiteColimit D c B hD hX hc) d 𝓜)
         (levelLegSite D c B hD hX hc d p hp 𝓜) n
         (isColimitPresentation_levelLegSite D c B hD hX hc d p hp 𝓜).1 :=
-    Cocone.ext (limitExtCompareIso D c B hD hX hc d p hp (constZ.{v, u} d.pt) 𝓜 n).symm
+    Cocone.ext (limitExtCompareIso D c B hD hX hc d p hp (constZ d.pt) 𝓜 n).symm
       (fun A => by
         ext x
         have key :=
-          levelExtCompare_extLeg D c B hD hX hc d p hp (constZ.{v, u} d.pt) 𝓜 i₀ A.unop n x
-        change (limitExtCompareIso D c B hD hX hc d p hp (constZ.{v, u} d.pt) 𝓜 n).inv
-          (stageExtLeg D c B hD hX hc d p hp (constZ.{v, u} d.pt) 𝓜 A.unop.left n
-            (levelExtCompare D c B hD hX hc d (constZ.{v, u} d.pt) 𝓜 A.unop.left n x)) = _
+          levelExtCompare_extLeg D c B hD hX hc d p hp (constZ d.pt) 𝓜 i₀ A.unop n x
+        change (limitExtCompareIso D c B hD hX hc d p hp (constZ d.pt) 𝓜 n).inv
+          (stageExtLeg D c B hD hX hc d p hp (constZ d.pt) 𝓜 A.unop.left n
+            (levelExtCompare D c B hD hX hc d (constZ d.pt) 𝓜 A.unop.left n x)) = _
         rw [← key]
         exact Iso.hom_inv_id_apply
-          (limitExtCompareIso D c B hD hX hc d p hp (constZ.{v, u} d.pt) 𝓜 n) _)
-  exact ⟨(Functor.Final.isColimitWhiskerEquiv (Over.forget i₀).op _).1
-    ((IsColimit.precomposeHomEquiv α c₂).1 (hcol.ofIsoColimit e.symm))⟩
+          (limitExtCompareIso D c B hD hX hc d p hp (constZ d.pt) 𝓜 n) _)
+  exact ⟨(Functor.Final.isColimitWhiskerEquiv (Over.forget i₀).op _).toFun
+    ((IsColimit.precomposeHomEquiv α c₂).toFun (hcol.ofIsoColimit e.symm))⟩
 
 end Colimit
 

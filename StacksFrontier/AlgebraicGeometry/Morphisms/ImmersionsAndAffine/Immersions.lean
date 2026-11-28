@@ -87,7 +87,7 @@ theorem exists_openImmersion_closedImmersion_factorization_of_isReduced
     · intro hx
       obtain ⟨z, hz⟩ : k x ∈ Set.range f := by
         simpa only [closure_inter_coborder] using
-          (show k x ∈ closure (Set.range f) ∩ coborder (Set.range f) from ⟨hx, x.2⟩)
+          (show k x ∈ closure (Set.range f) ∩ coborder (Set.range f) from ⟨hx, x.property⟩)
       exact ⟨z, k.isOpenEmbedding.injective ((hkg z).trans hz)⟩
     · rintro ⟨z, rfl⟩
       change k (g z) ∈ closure (Set.range f)

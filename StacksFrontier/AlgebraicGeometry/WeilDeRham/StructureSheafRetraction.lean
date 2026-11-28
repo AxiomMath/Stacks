@@ -94,6 +94,10 @@ All derived categories are taken at the standard model, fixed by the scope
 * [Stacks Project, Tag 066Y](https://stacks.math.columbia.edu/tag/066Y)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated AlgebraicGeometry
@@ -421,7 +425,7 @@ theorem comp_eq_self_of_localization_split {B : Type u} [CommRing B]
     refine Submodule.span_mono ?_ ht1
     rintro x hx
     exact ⟨⟨x, hx⟩, rfl⟩
-  choose P b hP hPb e using fun i : {x // x ∈ t} => hts i.2
+  choose P b hP hPb e using fun i : {x // x ∈ t} => hts i.property
   obtain ⟨c, hc⟩ := Finite.bddAbove_range b
   have hamp : StacksDraft.ProjectiveAmplitude.HasProjectiveAmplitude C 1 c := by
     refine hasProjectiveAmplitude_of_localizationSpan _ htspan C 1 c fun i => ?_
@@ -598,7 +602,7 @@ theorem exists_localizationAway_derivedGlobalSectionsOver_iso_biprod {A : Type u
             N ⊞ P) := by
   obtain ⟨G, hpG, r, b, H⟩ := exists_nhds_globalFunctions_finiteEtale_and_split f p
   obtain ⟨_, ⟨g, rfl⟩, hpg, hgG⟩ :=
-    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hpG G.2
+    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hpG G.is_open'
   let ι : Spec (.of (Localization.Away g)) ⟶ Spec (.of A) :=
     Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g)))
   let V := ι.opensRange

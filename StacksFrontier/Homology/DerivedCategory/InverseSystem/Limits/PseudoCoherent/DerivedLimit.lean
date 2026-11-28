@@ -268,7 +268,6 @@ private lemma finiteFree_limit_and_baseChange
     rw [← he]
     exact ha.comp hu
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Compatibility of a cochain-level transition map with restriction of scalars along a composite
 `h = g ∘ f`: restricting `a` along `f` and comparing the two successive restrictions agrees with
 the restriction along `f` of the derived map `φ` that `a` presents. -/
@@ -317,7 +316,6 @@ public lemma restrictScalars_transition_compatibility
   simp only [Category.assoc]
   rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- `exists_distTriang_of_degreewise_surjective` transported along a degreewise isomorphism of
 the tower with a tower in the derived category. -/
 lemma exists_distTriang_of_degreewise_surjective_of_iso
@@ -369,7 +367,6 @@ lemma exists_distTriang_of_degreewise_surjective_of_iso
     rw [← Category.assoc E.hom, hE, Category.assoc]
   · simp
 
-set_option backward.isDefEq.respectTransparency false in
 private lemma isIso_derivedBaseChangeComparison_of_complex_map
     {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
     (P : CochainComplex (ModuleCat.{max u v} R) ℤ) (hP : PseudoCoherence.IsBoundedAboveFiniteFree P)

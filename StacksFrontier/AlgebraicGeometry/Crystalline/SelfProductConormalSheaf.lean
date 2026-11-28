@@ -200,7 +200,7 @@ def smallSelfProductConormalPresheaf (h : IsLimit (BinaryFan.mk pr₀ pr₁)) :
       change smallSelfProductClass h V.unop (smallSelfProductRestrictIdeal h (𝟙 V).unop.le y) =
         smallSelfProductClass h V.unop y
       refine smallSelfProductClass_congr h V.unop ?_
-      change D.obj.thickening.target.scheme.presheaf.map _ y.1 = y.1
+      change D.obj.thickening.target.scheme.presheaf.map _ y.val = y.val
       rw [Subsingleton.elim (homOfLE _) (𝟙 _), op_id,
         D.obj.thickening.target.scheme.presheaf.map_id]
       rfl
@@ -213,9 +213,9 @@ def smallSelfProductConormalPresheaf (h : IsLimit (BinaryFan.mk pr₀ pr₁)) :
         smallSelfProductClass h V''.unop
           (smallSelfProductRestrictIdeal h j.unop.le (smallSelfProductRestrictIdeal h i.unop.le y))
       refine smallSelfProductClass_congr h V''.unop ?_
-      change D.obj.thickening.target.scheme.presheaf.map _ y.1 =
+      change D.obj.thickening.target.scheme.presheaf.map _ y.val =
         D.obj.thickening.target.scheme.presheaf.map _
-          (D.obj.thickening.target.scheme.presheaf.map _ y.1)
+          (D.obj.thickening.target.scheme.presheaf.map _ y.val)
       rw [← CommRingCat.comp_apply, ← Functor.map_comp]
       rfl
 

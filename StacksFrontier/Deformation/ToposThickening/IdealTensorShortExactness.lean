@@ -112,7 +112,7 @@ rather than inside the main proof.
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
-open AlgebraicGeometry (RingedTopos RingedToposHom)
+open AlgebraicGeometry (RingedSite RingedToposHom)
 open Stacks.Sheaves.ToposPushforward (pushforwardCommRingFunctor inverseImageCommRingFunctor)
 
 universe v u v₂ u₂ w vB uB wB vB' uB' wB' v' u' w'
@@ -145,7 +145,7 @@ theorem morphismOfTopoi_id_comp {E : Type u} [Category.{v} E] {F : Type u'} [Cat
 
 section Congr
 
-variable {A : RingedTopos.{v, u, w}} {Z : RingedTopos.{v', u', w'}}
+variable {A : RingedSite.{u, v, w}} {Z : RingedSite.{u', v', w'}}
   [A.J.HasSheafCompose (forget RingCat.{w})] [Z.J.HasSheafCompose (forget RingCat.{w'})]
   [A.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Z.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
@@ -207,8 +207,8 @@ end Congr
 
 /-! ### The ambient situation -/
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v₂, u₂, w}}
-  {B : RingedTopos.{vB, uB, wB}} {B' : RingedTopos.{vB', uB', wB'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u₂, v₂, w}}
+  {B : RingedSite.{uB, vB, wB}} {B' : RingedSite.{uB', vB', wB'}}
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]
   [B.J.HasSheafCompose (forget RingCat.{wB})] [B'.J.HasSheafCompose (forget RingCat.{wB'})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]

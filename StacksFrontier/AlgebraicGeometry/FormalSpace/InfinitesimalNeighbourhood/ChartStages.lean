@@ -48,7 +48,7 @@ theorem exists_siteHom_ker_appTop_eq (T : BigFppfOver B S hS)
   let I : X.IdealSheafData := Scheme.IdealSheafData.ofIdealTop K
   let ι := I.subschemeι
   let T' : BigFppfOver B S hS := Over.mk (ObjectProperty.homMk
-    (X := ⟨I.subscheme, Scheme.size_lt_of_isClosedImmersion ι T.left.2⟩) (Y := B.obj hS)
+    (X := ⟨I.subscheme, Scheme.size_lt_of_isClosedImmersion ι T.left.property⟩) (Y := B.obj hS)
     (ι ≫ T.hom.hom))
   refine ⟨T', Over.homMk (ObjectProperty.homMk ι) rfl,
     inferInstanceAs (_root_.AlgebraicGeometry.IsClosedImmersion ι), ?_⟩
@@ -104,12 +104,12 @@ theorem exists_factor_stageQuotientSpecMap_iff (D : QuotientSystem B S hS A)
     (φ : X ⟶ Spec (.of A)) :
     (∃ l : X ⟶ (BigFppfOver.toScheme B S hS).obj (D.stageObj L),
         l ≫ stageQuotientSpecMap D L = φ) ↔
-      ∀ ξ : Γ(Spec (.of A), ⊤), (Scheme.ΓSpecIso (.of A)).hom ξ ∈ L.1 → φ.appTop ξ = 0 := by
+      ∀ ξ : Γ(Spec (.of A), ⊤), (Scheme.ΓSpecIso (.of A)).hom ξ ∈ L.val → φ.appTop ξ = 0 := by
   have : _root_.AlgebraicGeometry.IsClosedImmersion (stageQuotientSpecMap D L) :=
     _root_.AlgebraicGeometry.IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   rw [Scheme.exists_factor_iff_ker_appTop_le]
-  exact ⟨fun h ξ hξ => h ((mem_ker_specMap_quotient_appTop_iff L.1 ξ).2 hξ),
-    fun h ξ hξ => h ξ ((mem_ker_specMap_quotient_appTop_iff L.1 ξ).1 hξ)⟩
+  exact ⟨fun h ξ hξ => h ((mem_ker_specMap_quotient_appTop_iff L.val ξ).2 hξ),
+    fun h ξ hξ => h ξ ((mem_ker_specMap_quotient_appTop_iff L.val ξ).1 hξ)⟩
 
 /-- **The `k`-th stage is independent of the chart, over an affine object.** -/
 theorem mem_range_powStage_of_eq_of_isAffine

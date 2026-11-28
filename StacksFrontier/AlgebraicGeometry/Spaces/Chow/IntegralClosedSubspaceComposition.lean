@@ -375,7 +375,7 @@ theorem integralClosedSubspacePushforward_comp_pushforward (sX : X ⟶ D.space)
   refine Subtype.ext ?_
   refine Eq.trans (cycleClosedPushforward_comp D hX.1 W.isClosedSubspace.1
     V.isClosedSubspace.1 (D.isDecentSpace_of_isGood sX hX)
-    W.isIntegralSpace.isDecentSpace V.isClosedSubspace.2 W.isClosedSubspace.2 c.1).symm ?_
+    W.isIntegralSpace.isDecentSpace V.isClosedSubspace.2 W.isClosedSubspace.2 c.val).symm ?_
   refine Eq.trans ?_ (cycleClosedPushforward_comp D hX.1
     (IntegralClosedSubspace.pushforward D.site D.base D.base_mem hX.1 W.isClosedSubspace.1
       (D.isDecentSpace_of_isGood sX hX) W.isClosedSubspace.2 V).isClosedSubspace.1
@@ -386,11 +386,11 @@ theorem integralClosedSubspacePushforward_comp_pushforward (sX : X ⟶ D.space)
       (IntegralClosedSubspace.pushforwardIso D.site D.base D.base_mem hX.1 W.isClosedSubspace.1
         (D.isDecentSpace_of_isGood sX hX) W.isClosedSubspace.2 V).hom)
     (IntegralClosedSubspace.pushforward D.site D.base D.base_mem hX.1 W.isClosedSubspace.1
-      (D.isDecentSpace_of_isGood sX hX) W.isClosedSubspace.2 V).isClosedSubspace.2 c.1)
+      (D.isDecentSpace_of_isGood sX hX) W.isClosedSubspace.2 V).isClosedSubspace.2 c.val)
   exact cycleClosedPushforward_congr D hX.1 V.isClosedSubspace.1
     (D.isDecentSpace_of_isGood sX hX) _ _
     (IntegralClosedSubspace.pushforwardIso_hom_comp_ι D.site D.base D.base_mem hX.1
-      W.isClosedSubspace.1 (D.isDecentSpace_of_isGood sX hX) W.isClosedSubspace.2 V).symm c.1
+      W.isClosedSubspace.1 (D.isDecentSpace_of_isGood sX hX) W.isClosedSubspace.2 V).symm c.val
 
 end CycleTransport
 

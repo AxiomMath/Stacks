@@ -87,7 +87,7 @@ theorem exists_mem_basicOpen_mul {x : AlgebraicGeometry.Proj 𝒜} (hx : x ∈ l
   obtain ⟨m, hx⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
   obtain ⟨c, hx⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
   obtain ⟨b, hx⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
-  exact ⟨m, c, b, c.2, b.2, hx⟩
+  exact ⟨m, c, b, c.property, b.property, hx⟩
 
 /-- A standard open `D₊(cb)` with `deg c = deg b + 1` lies in `W`. -/
 theorem basicOpen_mul_le {m : ℕ} {c b : A} (hc : c ∈ 𝒜 (m + 1)) (hb : b ∈ 𝒜 m) :
@@ -205,11 +205,11 @@ theorem isRegular_map_of_bijective {R S : Type*} [CommRing R] [CommRing S] (φ :
   · obtain ⟨b, rfl⟩ := hφ.2 a
     obtain ⟨b', rfl⟩ := hφ.2 a'
     have h' : φ (f * b) = φ (f * b') := by rw [map_mul, map_mul]; exact h
-    exact congrArg φ (hf.1 (hφ.1 h'))
+    exact congrArg φ (hf.left (hφ.1 h'))
   · obtain ⟨b, rfl⟩ := hφ.2 a
     obtain ⟨b', rfl⟩ := hφ.2 a'
     have h' : φ (b * f) = φ (b' * f) := by rw [map_mul, map_mul]; exact h
-    exact congrArg φ (hf.2 (hφ.1 h'))
+    exact congrArg φ (hf.right (hφ.1 h'))
 
 variable {𝒜} in
 /-- Over an open of `L` equal to `π⁻¹ D₊(cb)` with `deg c = deg b + 1` the ideal of the zero
@@ -293,7 +293,8 @@ immersion `0|_W : W ⟶ L|_W` is invertible. Over the part of `L|_W` lying above
 theorem isEffectiveCartierDivisor_ker_zeroSectionRestrict :
     Stacks.Divisors.IsEffectiveCartierDivisor (zeroSectionRestrict 𝒜).ker := by
   refine Stacks.Divisors.isEffectiveCartierDivisor_of_forall_exists_affineOpen _ fun x => ?_
-  obtain ⟨m, c, b, hc, hb, hxD⟩ := exists_mem_basicOpen_mul 𝒜 ((Scheme.Hom.mem_preimage _).mp x.2)
+  obtain ⟨m, c, b, hc, hb, hxD⟩ :=
+      exists_mem_basicOpen_mul 𝒜 ((Scheme.Hom.mem_preimage _).mp x.property)
   exact ⟨_, isAffineOpen_chartOpen hc hb, hxD, exists_isRegular_ideal_ker_zeroSectionRestrict hc hb⟩
 
 /-! ### The punctured cone over `W` -/

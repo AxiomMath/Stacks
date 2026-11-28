@@ -58,6 +58,8 @@ substitution they are literally the functors of the étale API.
 * [Stacks Project, Tag 0DDI](https://stacks.math.columbia.edu/tag/0DDI)
 -/
 
+attribute [local instance] CategoryTheory.sheafPullback_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits

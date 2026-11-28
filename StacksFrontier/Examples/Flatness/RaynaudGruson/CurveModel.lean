@@ -66,7 +66,7 @@ private abbrev toCurveModel : CurvePolynomial k →+* curveModel k :=
 
 private lemma planeToCurve_mem (s : originSubmonoid k) :
     planeToCurve k (s : PlanePolynomial k) ∈ curveSubmonoid k :=
-  Submonoid.subset_closure (Or.inl ⟨s, s.2, rfl⟩)
+  Submonoid.subset_closure (Or.inl ⟨s, s.property, rfl⟩)
 
 private lemma curveDenominator_mem : 2 * cX k * cV k + 1 ∈ curveSubmonoid k :=
   Submonoid.subset_closure (Or.inr rfl)
@@ -236,7 +236,7 @@ private def curveToResidue : curveModel k →+* k :=
           RingHom.congr_fun (curveEvalOrigin_comp_planeToCurve k) p
         exact Submonoid.mem_comap.mpr (h ▸ hp)
       · simp
-    exact fun s => isUnit_of_mem_nonZeroDivisors (hle s.2)
+    exact fun s => isUnit_of_mem_nonZeroDivisors (hle s.property)
 
 private lemma curveToResidue_algebraMap (p : CurvePolynomial k) :
     curveToResidue k (toCurveModel k p) = curveEvalOrigin k p :=
@@ -348,7 +348,7 @@ private def curveToFraction (n : PNat) : curveModel k →+* FractionRing (Polyno
         simpa using hz.symm
       · exact Submonoid.mem_comap.mpr
           (mem_nonZeroDivisors_of_ne_zero (curvePolyToFraction_denominator_ne_zero k n))
-    exact fun s => isUnit_of_mem_nonZeroDivisors (hle s.2)
+    exact fun s => isUnit_of_mem_nonZeroDivisors (hle s.property)
 
 private lemma curveToFraction_algebraMap (n : PNat) (p : CurvePolynomial k) :
     curveToFraction k n (toCurveModel k p) = curvePolyToFraction k n p :=

@@ -220,7 +220,7 @@ theorem exists_isProperOver_split_of_henselianPair
     rw [← ht, ← pointsMap_comp_apply, ← pointsMap_comp_apply, ← heW, Category.assoc,
       Category.assoc, pullback.lift_fst]
   let RW := Set.range (pointsMap B (Spec (.of A)) hA _ WZ.ι)
-  have hRWo : IsOpen RW := (openSubspacesOrderIso B (Spec (.of A)) hA _ hZc.1 ⟨WZ, hWo⟩).2
+  have hRWo : IsOpen RW := (openSubspacesOrderIso B (Spec (.of A)) hA _ hZc.1 ⟨WZ, hWo⟩).is_open'
   have hRWc : IsClosed RW :=
     isClosed_range_pointsMap_of_isClosedImmersion B (Spec (.of A)) hA hZc.1 WZ.ι hWc.2
   let T₁ := pointsMap B (Spec (.of A)) hA _ Z.ι '' RW
@@ -498,7 +498,7 @@ def stageQuotientOverIso (n : ℕ) :
 /-- The structure morphism `Spec (A ⧸ Iₙ) ⟶ Spec A`, on represented presheaves. -/
 def stageQuotientFibreMap (n : ℕ) :
     yoneda.obj (Over.mk (D.stageQuotientSite n) : BigFppfOver D.B D.S D.containsLimitBase) ⟶
-      (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).1 :=
+      (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).obj :=
   yoneda.map (Over.homMk (D.stageQuotientSite n) :
     (Over.mk (D.stageQuotientSite n) : BigFppfOver D.B D.S D.containsLimitBase) ⟶
       Over.mk (𝟙 (D.B.obj D.containsLimitBase)))
@@ -506,13 +506,13 @@ def stageQuotientFibreMap (n : ℕ) :
 /-- The isomorphism `Spec (A ⧸ Iₙ) ≅ Spec Aₙ` over `Spec A`, on represented presheaves. -/
 def stageQuotientBaseMap (n : ℕ) :
     yoneda.obj (Over.mk (D.stageQuotientSite n) : BigFppfOver D.B D.S D.containsLimitBase) ⟶
-      (schemeSpace (baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)).1 :=
+      (schemeSpace (baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)).obj :=
   yoneda.map (D.stageQuotientOverIso n).hom
 
 /-- The inverse of
 `AlgebraicGeometry.Space.FlatSheafExistenceSituation.stageQuotientBaseMap`. -/
 def stageQuotientBaseInv (n : ℕ) :
-    (schemeSpace (baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)).1 ⟶
+    (schemeSpace (baseObjectAt D.system D.B D.containsLimitBase D.containsBaseAt n)).obj ⟶
       yoneda.obj (Over.mk (D.stageQuotientSite n) : BigFppfOver D.B D.S D.containsLimitBase) :=
   yoneda.map (D.stageQuotientOverIso n).inv
 
@@ -540,7 +540,7 @@ lemma stageQuotientBaseMap_comp (n : ℕ) :
 /-- The closed fibre `X ×_{Spec A} Spec (A ⧸ Iₙ)` of the henselian statement is the stage `Xₙ`:
 the comparison morphism to `Xₙ = Spec Aₙ ×_{Spec A} X`, over `Spec (A ⧸ Iₙ) ≅ Spec Aₙ`. -/
 def stageQuotientFibreComparison (n : ℕ) :
-    pullback D.X.hom.hom (D.stageQuotientFibreMap n) ⟶ (D.stage n).1 :=
+    pullback D.X.hom.hom (D.stageQuotientFibreMap n) ⟶ (D.stage n).obj :=
   pullback.lift (pullback.snd D.X.hom.hom (D.stageQuotientFibreMap n) ≫
       D.stageQuotientBaseMap n) (pullback.fst D.X.hom.hom (D.stageQuotientFibreMap n))
     (by rw [Category.assoc, D.stageQuotientBaseMap_comp n, ← pullback.condition])
@@ -577,15 +577,15 @@ support of `Fₙ` (the points of `Xₙ` lie in `W`, where `C` is closed), and th
 is proper over `Aₙ` by hypothesis of the situation, hence its preimage is proper over
 `A ⧸ Ker(A → Aₙ)` (Stacks 0CZF). -/
 theorem exists_isOpenSubspace_isProperOver_of_preimage_eq_support (n : ℕ)
-    (W : Subfunctor D.X.left.1) (hW : IsOpenSubspace D.B D.S D.containsLimitBase W)
+    (W : Subfunctor D.X.left.obj) (hW : IsOpenSubspace D.B D.S D.containsLimitBase W)
     (hWn : Set.range (pointsMap D.B D.S D.containsLimitBase _ (D.closedImmersion n).hom) ⊆
       Set.range (pointsMap D.B D.S D.containsLimitBase _ W.ι))
     (C : Set (points D.B D.S D.containsLimitBase W.toFunctor)) (hC : IsClosed C)
     (hCn : pointsMap D.B D.S D.containsLimitBase _ (D.closedImmersion n).hom ⁻¹'
         (pointsMap D.B D.S D.containsLimitBase _ W.ι '' C) =
-      supportOfSheaf D.B D.S D.containsLimitBase (D.stage n).1
+      supportOfSheaf D.B D.S D.containsLimitBase (D.stage n).obj
         ((SheafOfModules.toSheaf _).obj (D.F n))) :
-    ∃ (W' : Subfunctor D.X.left.1) (hW' : IsOpenSubspace D.B D.S D.containsLimitBase W')
+    ∃ (W' : Subfunctor D.X.left.obj) (hW' : IsOpenSubspace D.B D.S D.containsLimitBase W')
       (hle : W' ≤ W),
       Set.range (pointsMap D.B D.S D.containsLimitBase _ (D.closedImmersion n).hom) ⊆
         Set.range (pointsMap D.B D.S D.containsLimitBase _ W'.ι) ∧
@@ -593,7 +593,7 @@ theorem exists_isOpenSubspace_isProperOver_of_preimage_eq_support (n : ℕ)
         (hC' : IsClosed (pointsMap D.B D.S D.containsLimitBase _
           (Subfunctor.homOfLe hle) ⁻¹' C)),
         IsProperOver D.B D.S D.containsLimitBase hW'.1
-          (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).2
+          (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).property
           (W'.ι ≫ D.X.hom.hom) hlft _ hC' := by
   classical
   let B := D.B
@@ -608,7 +608,7 @@ theorem exists_isOpenSubspace_isProperOver_of_preimage_eq_support (n : ℕ)
   have hsq := D.isPullback_stageQuotientFibreComparison n
   have hY' : IsAlgebraicSpace B D.S hA (yoneda.obj Q) := isAlgebraicSpace_yoneda _ _ _ Q
   have hX₀ : IsAlgebraicSpace B D.S hA (pullback f q) :=
-    isAlgebraicSpace_pullback _ _ _ f q D.X.left.2 hY' (isAlgebraicSpace_yoneda _ _ _ _)
+    isAlgebraicSpace_pullback _ _ _ f q D.X.left.property hY' (isAlgebraicSpace_yoneda _ _ _ _)
   let X₀ : AlgebraicSpaces B D.S hA := ⟨pullback f q, hX₀⟩
   let Y' : AlgebraicSpaces B D.S hA := ⟨yoneda.obj Q, hY'⟩
   have hsqA : IsPullback (ObjectProperty.homMk g' : X₀ ⟶ _)
@@ -628,7 +628,7 @@ theorem exists_isOpenSubspace_isProperOver_of_preimage_eq_support (n : ℕ)
     intro y
     rw [← pointsMap_comp_apply, D.stageQuotientFibreComparison_comp_closedImmersion n]
   have hset : pointsMap B D.S hA _ g' ⁻¹'
-        supportOfSheaf D.B D.S D.containsLimitBase (D.stage n).1
+        supportOfSheaf D.B D.S D.containsLimitBase (D.stage n).obj
           ((SheafOfModules.toSheaf _).obj (D.F n)) =
       pointsMap B D.S hA _ (pullback.fst f q) ⁻¹' closure (e '' C) := by
     rw [← hCn]
@@ -652,7 +652,7 @@ theorem exists_isOpenSubspace_isProperOver_of_preimage_eq_support (n : ℕ)
   obtain ⟨W', hW', hle, hrange, hlft, hC', hprop⟩ :=
     exists_isOpenSubspace_isProperOver_trace_of_henselianPair B (limit D.system)
       hA (D.stageIdeal n) (D.henselianPair_stageIdeal n) (D.contains_stageQuotient n)
-      (D.stageQuotientSite n) rfl D.X.left.2 f D.separated hft W hW hW₀ C hC hf₀ hC₀
+      (D.stageQuotientSite n) rfl D.X.left.property f D.separated hft W hW hW₀ C hC hf₀ hC₀
   refine ⟨W', hW', hle, ?_, hlft, hC', hprop⟩
   rintro _ ⟨x, rfl⟩
   obtain ⟨y, hy, -⟩ := exists_points_of_isPullback B D.S hA hsq x
@@ -667,7 +667,7 @@ theorem exists_isOpenSubspace_isProperOver_of_preimage_eq_support (n : ℕ)
 `W ⊆ X` be an open subspace through which `Xₙ ⟶ X` factors as `k : Xₙ ⟶ W`, and `F` a
 quasi-coherent `𝒪_W`-module of finite type with `k^*F ≅ Fₙ`. Then the points of `Xₙ` lying in
 (the image in `|X|` of) the support of `F` are exactly the support of `Fₙ` (Stacks 07TZ (3)). -/
-theorem preimage_image_supportOfSheaf_eq_support (n : ℕ) (W : Subfunctor D.X.left.1)
+theorem preimage_image_supportOfSheaf_eq_support (n : ℕ) (W : Subfunctor D.X.left.obj)
     (hW : IsOpenSubspace D.B D.S D.containsLimitBase W)
     (k : D.stage n ⟶ (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces D.B D.S D.containsLimitBase))
     (hk : k.hom ≫ W.ι = (D.closedImmersion n).hom)
@@ -678,7 +678,7 @@ theorem preimage_image_supportOfSheaf_eq_support (n : ℕ) (W : Subfunctor D.X.l
         (pointsMap D.B D.S D.containsLimitBase _ W.ι ''
           supportOfSheaf D.B D.S D.containsLimitBase W.toFunctor
             ((SheafOfModules.toSheaf _).obj F)) =
-      supportOfSheaf D.B D.S D.containsLimitBase (D.stage n).1
+      supportOfSheaf D.B D.S D.containsLimitBase (D.stage n).obj
         ((SheafOfModules.toSheaf _).obj (D.F n)) := by
   rw [← supportOfSheaf_eq_of_iso D.B D.S D.containsLimitBase _ eF,
     supportOfSheaf_modulePullback_eq D.B D.S D.containsLimitBase k F hqc hft]
@@ -695,20 +695,20 @@ restricting to `Fₙ`.** In Situation 0CX4 let `W ⊆ X` be an open subspace thr
 The scheme-theoretic support of `F` meets `Xₙ` in the support of `Fₙ`, which is proper over
 `Aₙ`; by Stacks 0CWI it splits off a part proper over `A` from a part
 missing the closed fibre, and `W'` is the complement of the second part. -/
-theorem exists_isOpenSubspace_hasProperSupport (n : ℕ) (W : Subfunctor D.X.left.1)
+theorem exists_isOpenSubspace_hasProperSupport (n : ℕ) (W : Subfunctor D.X.left.obj)
     (hW : IsOpenSubspace D.B D.S D.containsLimitBase W)
     (k : D.stage n ⟶ (⟨W.toFunctor, hW.1⟩ : AlgebraicSpaces D.B D.S D.containsLimitBase))
     (hk : k.hom ≫ W.ι = (D.closedImmersion n).hom)
     (F : Modules.{u, u} D.B D.S D.containsLimitBase W.toFunctor hW.1)
     (hqc : F.IsQuasicoherentOnSite) (hft : SheafOfModules.IsFiniteTypeOnSite F)
     (eF : (modulePullback D.B D.S D.containsLimitBase k).obj F ≅ D.F n) :
-    ∃ (W' : Subfunctor D.X.left.1) (hW' : IsOpenSubspace D.B D.S D.containsLimitBase W')
+    ∃ (W' : Subfunctor D.X.left.obj) (hW' : IsOpenSubspace D.B D.S D.containsLimitBase W')
       (hle : W' ≤ W),
       Set.range (pointsMap D.B D.S D.containsLimitBase _ (D.closedImmersion n).hom) ⊆
         Set.range (pointsMap D.B D.S D.containsLimitBase _ W'.ι) ∧
       ∃ hlft : IsLocallyOfFiniteType D.B D.S D.containsLimitBase (W'.ι ≫ D.X.hom.hom),
         HasProperSupport D.B D.S D.containsLimitBase hW'.1
-          (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).2
+          (schemeSpace (limitBaseObject D.system D.B D.containsLimitBase)).property
           (W'.ι ≫ D.X.hom.hom) hlft
           ((SheafOfModules.toSheaf _).obj
             ((modulePullback D.B D.S D.containsLimitBase

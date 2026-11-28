@@ -55,8 +55,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `inferInstance` for `HasPullbacks` of presheaves on the big fppf site
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out
 without this shortcut). -/
 local instance hasPullbacks_presheaf_ProjectiveSpaceImmersionOfHProjective :
@@ -108,9 +106,9 @@ theorem exists_projectiveSpaceImmersion_of_isClosedImmersion
     exact congrArg (fun φ => φ.hom) (Over.w ψ)
   let k : Z ⟶ projectiveSpaceSiteObj B S hS n hP :=
     Over.homMk (ObjectProperty.homMk (i ≫ projectiveSpaceOverMap n T.hom.hom)) (by ext1; exact hk)
-  let base0 : X.1 ⟶ yoneda.obj (baseSiteObj B S hS) := hT.from X.1
+  let base0 : X.obj ⟶ yoneda.obj (baseSiteObj B S hS) := hT.from X.obj
   let PX : AlgebraicSpaces B S hS :=
-    ⟨pullback base0 (yoneda.map toB), isAlgebraicSpace_pullback B S hS _ _ X.2
+    ⟨pullback base0 (yoneda.map toB), isAlgebraicSpace_pullback B S hS _ _ X.property
       (isAlgebraicSpace_yoneda B S hS _) (isAlgebraicSpace_yoneda B S hS _)⟩
   let immh : yoneda.obj Z ⟶ pullback base0 (yoneda.map toB) :=
     pullback.lift q.hom (yoneda.map k) (hT.hom_ext _ _)

@@ -55,10 +55,10 @@ namespace AlgebraicGeometry.Space.PicardSituation
 universe u
 
 variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
-  (s : PicardSituation B S hS) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (q : F ⟶ s.base.1)
+  (s : PicardSituation B S hS) (F : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u) (q : F ⟶ s.base.obj)
   (e : ∀ T : s.SchemesOver, s.picardFunctor.obj (op T) ≃
     {x : F.obj (op T.left) //
-      q.app (op T.left) x = yonedaEquiv (show yoneda.obj T.left ⟶ s.base.1 from T.hom.hom)})
+      q.app (op T.left) x = yonedaEquiv (show yoneda.obj T.left ⟶ s.base.obj from T.hom.hom)})
   (he : ∀ (T U : s.SchemesOver) (g : T ⟶ U) (x : s.picardFunctor.obj (op U)),
     (e T (s.picardFunctor.map g.op x)).val = F.map g.left.op (e U x).val)
 
@@ -86,9 +86,9 @@ theorem schemeSpaceFunctor_map_comp_hom_of_model {T U : s.SchemesOver} (g : T.le
   apply InducedCategory.hom_ext
   apply yonedaEquiv.injective
   change yonedaEquiv (yoneda.map g ≫ U.hom.hom) = yonedaEquiv T.hom.hom
-  have h₁ : s.base.1.map g.op (yonedaEquiv U.hom.hom) = yonedaEquiv (yoneda.map g ≫ U.hom.hom) :=
+  have h₁ : s.base.obj.map g.op (yonedaEquiv U.hom.hom) = yonedaEquiv (yoneda.map g ≫ U.hom.hom) :=
     yonedaEquiv_naturality _ _
-  have h₂ : q.app _ (F.map g.op (e U y).val) = s.base.1.map g.op (q.app _ (e U y).val) :=
+  have h₂ : q.app _ (F.map g.op (e U y).val) = s.base.obj.map g.op (q.app _ (e U y).val) :=
     NatTrans.naturality_apply q g.op _
   have h₃ : q.app _ (e U y).val = yonedaEquiv U.hom.hom := (e U y).property
   have h₄ : q.app _ (e T x).val = yonedaEquiv T.hom.hom := (e T x).property

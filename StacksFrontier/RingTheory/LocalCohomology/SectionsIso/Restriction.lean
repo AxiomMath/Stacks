@@ -62,7 +62,7 @@ constant fraction `m / 1` on the empty index set. -/
 theorem cechTermZeroEquiv_symm_apply (m : M) :
     (cechTermZeroEquiv f M).symm m =
       DirectSum.lof R (ExtendedAlternatingCech.Idx r 0)
-        (fun s => Cech.cechMod f (M : Type _) s.1) default
+        (fun s => Cech.cechMod f (M : Type _) s.val) default
         (LocalizedModule.mkLinearMap (Cech.cechSub f ∅) (M : Type _) m) := by
   refine (cechTermZeroEquiv f M).injective ?_
   rw [LinearEquiv.apply_symm_apply, cechTermZeroEquiv_lof,
@@ -295,13 +295,13 @@ theorem cechComplementHomologyZeroEquivKer_restriction (m : M) (i : Fin r) :
         ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) 0).map
           ((cechRestriction.{v} f).app M)
             ((DerivedCategory.singleFunctorCompHomologyFunctorIso
-              (ModuleCat.{max u v} R) 0).inv.app M m))).1 i =
+              (ModuleCat.{max u v} R) 0).inv.app M m))).val i =
       LocalizedModule.mkLinearMap (Cech.cechSub f {i}) (M : Type _) m := by
   have h1 : (cechComplementHomologyZeroEquivKer.{v} f M
         ((DerivedCategory.homologyFunctor (ModuleCat.{max u v} R) 0).map
           ((cechRestriction.{v} f).app M)
             ((DerivedCategory.singleFunctorCompHomologyFunctorIso
-              (ModuleCat.{max u v} R) 0).inv.app M m))).1 =
+              (ModuleCat.{max u v} R) 0).inv.app M m))).val =
       (Cech.cechComplex f (M : Type _)).iCycles 1
         ((extendedCechCyclesOneIso.{v} f M).hom
           ((cechComplementHomologyZeroIsoCycles.{v} f M).hom

@@ -135,7 +135,7 @@ theorem isZero_sheafH_of_boundsFibreDegrees (hSerre : AffineSerreVanishing B S h
     IsZero (AddCommGrpCat.of (Sheaf.H F n)) := by
   have _ : IsAffine ((BigFppfOver.toScheme B S hS).obj V) := hVaff
   have hgsep : IsSeparated B S hS g :=
-    isSeparated_of_isEtale_of_scheme_isSeparated B S hS Y.obj Y.2 V inferInstance g hg
+    isSeparated_of_isEtale_of_scheme_isSeparated B S hS Y.obj Y.property V inferInstance g hg
   refine isZero_sheafH_of_zExt_column_bounds B S hS Y V g hg hgsurj hgsep d
     (isEmpty_points_diagonalComplement_of_boundsFibreDegrees B S hS Y V g hg hgsep d hgbd)
     (fun _ => 1) F ?_ n (fun p hp => by omega)
@@ -175,7 +175,7 @@ This is the source's application of [Stacks, Tag 072B] to `U_p`: the column is t
 [Stacks, Tag 072A], and `U_p` is separated. -/
 theorem isZero_zExt_koszulComplex_X_of_chart_over_quotient (hSerre : AffineSerreVanishing B S hS)
     (X : AlgebraicSpaces B S hS) (U : SpacesEtale B S hS X)
-    (hsep : IsSeparated B S hS U.1.hom.hom)
+    (hsep : IsSeparated B S hS U.obj.hom.hom)
     (hUrep : (underlying B S hS X U).obj.IsRepresentable)
     (hUsep : IsAbsolutelySeparated B S hS hZ (underlying B S hS X U).obj)
     (p : ℕ) (V : BigFppfOver B S hS) (hVaff : IsAffine ((BigFppfOver.toScheme B S hS).obj V))
@@ -245,7 +245,7 @@ theorem isZero_sheafH_of_data_072C
     SpacesEtale.affineSerreVanishing_of_isZero_cechCohomology B S hS
       (SmallEtale.isZero_cechCohomology_comparisonCoefficients_forall B S hS)
   have hsep : IsSeparated B S hS f :=
-    isSeparated_of_isEtale_of_scheme_isSeparated B S hS X.obj X.2 U inferInstance f hf
+    isSeparated_of_isEtale_of_scheme_isSeparated B S hS X.obj X.property U inferInstance f hf
   have hUsep : IsAbsolutelySeparated B S hS hZ
       (SpacesEtale.underlying B S hS X (SpacesEtale.chartObj B S hS X U f hf)).obj :=
     isAbsolutelySeparated_of_isAffineSpace B S hS hZ
@@ -326,7 +326,7 @@ theorem isZero_sheafH_of_boundsFibreDegrees_of_diagonalComplementQuotient
     SpacesEtale.affineSerreVanishing_of_isZero_cechCohomology B S hS
       (SmallEtale.isZero_cechCohomology_comparisonCoefficients_forall B S hS)
   have hsep : IsSeparated B S hS f :=
-    isSeparated_of_isEtale_of_scheme_isSeparated B S hS X.obj X.2 U inferInstance f hf
+    isSeparated_of_isEtale_of_scheme_isSeparated B S hS X.obj X.property U inferInstance f hf
   have hUsep : IsAbsolutelySeparated B S hS hZ
       (SpacesEtale.underlying B S hS X (SpacesEtale.chartObj B S hS X U f hf)).obj :=
     isAbsolutelySeparated_of_isAffineSpace B S hS hZ
@@ -393,7 +393,8 @@ theorem exists_forall_isZero_sheafH_of_isQuasiCompactSpace_072C
           ((SheafOfModules.toSheaf.{u + 1} (SpacesEtale.spacesEtaleRing B S hS X)).obj M) n)) := by
   classical
   obtain ⟨U, f, hf, hsep, hU, hsurj, hbd, hall⟩ :=
-    exists_affine_etale_surjective_cover_diagonalComplementQuotient B S hS hZ X.obj X.2 hqc hqs
+    exists_affine_etale_surjective_cover_diagonalComplementQuotient B S hS hZ X.obj X.property
+      hqc hqs
   obtain ⟨dz, hdz⟩ := hbd
   choose V g hVaff hgsurj hget hgbd using hall
   choose dpz hdpz using hgbd

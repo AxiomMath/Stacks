@@ -79,7 +79,7 @@ theorem isAffineOpen_of_finite_etale_cover_preimage_eq_basicOpen
     · rintro _ ⟨y, rfl⟩
       have hy : ((W i).basicOpen (a i)).ι y ∈ c i ⁻¹ᵁ O := by
         rw [ha i]
-        exact y.2
+        exact y.property
       change ((((W i).basicOpen (a i)).ι ≫ Sigma.ι W i) ≫ Sigma.desc c) y ∈ (O : Set V)
       rwa [Category.assoc, hid i]
     · obtain ⟨i, y, rfl⟩ := exists_sigmaι_eq W z

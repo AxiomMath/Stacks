@@ -75,10 +75,11 @@ theorem
         (Cocone.mk 𝒜 φ))) ∧ ∀ i, (D.obj i).obj.IsFinitePresentation := by
   obtain ⟨K, inst, hK, D, φ, hP, ⟨hc⟩⟩ :=
     exists_isColimit_isFinitePresentation_quasicoherentAlgebra_of_noetherianApproximation
-      B S hS hZ h07SU Y.2 hqc hqs 𝒜.obj 𝒜.property
+      B S hS hZ h07SU Y.property hqc hqs 𝒜.obj 𝒜.property
   obtain ⟨I, hpre, hne, hdir, D', φ', hc', hP', -⟩ :=
     Stacks.FiniteAlgebraSurjectiveSystem.exists_directed_of_filtered_colimit_hom.{u}
-      (fun A : AlgebraSheaf.{u, u} B S hS Y.1 Y.2 => A.IsQuasicoherent ∧ A.IsFinitePresentation)
+      (fun A : AlgebraSheaf.{u, u} B S hS Y.obj Y.property => A.IsQuasicoherent ∧
+          A.IsFinitePresentation)
       (fun _ _ _ => True) D 𝒜.obj φ hc hP (fun _ _ _ => trivial)
   let D'' : I ⥤ QuasicoherentAlgebra B S hS Y :=
     ObjectProperty.lift _ D' fun i => (hP' i).1

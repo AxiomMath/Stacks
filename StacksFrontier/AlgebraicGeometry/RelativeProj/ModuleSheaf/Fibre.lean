@@ -57,7 +57,6 @@ open Stacks.GradedLocalization
 
 universe u
 
-attribute [local instance_reducible] ProjectiveSpectrum.top
 
 namespace Stacks.ProjModuleComparison
 
@@ -85,7 +84,7 @@ variable (I : Ideal A) [I.IsPrime] (J : Ideal B) [J.IsPrime]
 /-- The multiplicative map on denominators: an element of `A` avoiding `I = φ⁻¹ J` goes to its
 image in `B`, which avoids `J`. -/
 public def localizedDenomMap (hIJ : I = J.comap φ.toRingHom) : I.primeCompl →* J.primeCompl where
-  toFun s := ⟨φ s, map_notMem_of_comap_eq φ hIJ s.2⟩
+  toFun s := ⟨φ s, map_notMem_of_comap_eq φ hIJ s.property⟩
   map_one' := Subtype.ext (map_one φ)
   map_mul' _ _ := Subtype.ext (map_mul φ _ _)
 
@@ -123,7 +122,7 @@ public theorem surjective_localizedModuleMap (h : IsAwayDegreewise φ g)
   | h b t =>
     obtain ⟨k, a, hak⟩ := hmod.exists_pow_smul_eq_map b
     obtain ⟨m, s, hms⟩ := h.exists_pow_mul_eq_map (t : B)
-    have hs : s ∈ I.primeCompl := h.mem_primeCompl_of_map_eq I J hIJ t.2 hms
+    have hs : s ∈ I.primeCompl := h.mem_primeCompl_of_map_eq I J hIJ t.property hms
     have hg : g ∈ I.primeCompl := h.mem_primeCompl I J hIJ
     have hfa : f (g ^ m • a) = φ g ^ m • (φ g ^ k • b) := by
       rw [map_smulₛₗ, hak]
@@ -150,7 +149,7 @@ public theorem injective_localizedModuleMap (h : IsAwayDegreewise φ g)
     rw [localizedModuleMap_mk, localizedModuleMap_mk, LocalizedModule.mk_eq] at hzw
     obtain ⟨c, hc⟩ := hzw
     obtain ⟨m, s, hms⟩ := h.exists_pow_mul_eq_map (c : B)
-    have hs : s ∈ I.primeCompl := h.mem_primeCompl_of_map_eq I J hIJ c.2 hms
+    have hs : s ∈ I.primeCompl := h.mem_primeCompl_of_map_eq I J hIJ c.property hms
     have hg : g ∈ I.primeCompl := h.mem_primeCompl I J hIJ
     have hc' : (c : B) • (φ (p' : A) • f a) = (c : B) • (φ (p : A) • f a') := by
       simpa only [Submonoid.smul_def, coe_localizedDenomMap,

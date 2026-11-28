@@ -15,6 +15,7 @@ public import StacksFrontier.AlgebraicGeometry.Modules.FiniteTypeQuotient
 public import StacksFrontier.AlgebraicGeometry.Divisors.AssociatedPoints.Support
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Support.Defs
 public import StacksFrontier.Topology.Sheaves.Modules.Exactness
+public import Mathlib.Algebra.Homology.ShortComplex.Ab
 
 /-!
 # Proper support under operations on sheaves of modules

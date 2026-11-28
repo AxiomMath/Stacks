@@ -263,17 +263,17 @@ theorem bijective_completionMap_app_of_isAffine (hI : I.FG)
   let G := affineOverMap (hS := hS) φ hA hR s
   have hG : (BigFppfOver.toScheme B S hS).map G = Spec.map (CommRingCat.ofHom φ) := rfl
   refine ⟨fun x₁ x₂ h ↦ ?_, fun ⟨⟨y⟩, hy⟩ ↦ ?_⟩
-  · have h' : x₂.1.down ≫ G = x₁.1.down ≫ G := (congrArg (fun t ↦ t.1.down) h).symm
+  · have h' : x₂.val.down ≫ G = x₁.val.down ≫ G := (congrArg (fun t ↦ t.val.down) h).symm
     have hy : Space.HasImageIn B S hS (yoneda.obj (affineOver B S hS hA s))
-        (zeroLocusPoints B S hS hA s I) V (x₁.1.down ≫ G) :=
+        (zeroLocusPoints B S hS hA s I) V (x₁.val.down ≫ G) :=
       ((Space.completionMap B S hS (yoneda.map G) (zeroLocusPoints B S hS hA s I)).app
-        (op V) x₁).2
+        (op V) x₁).property
     have hy' := (hasImageIn_zeroLocusPoints_iff B S hS hA s I V _).mp hy
     obtain ⟨z, -, huniq⟩ := existsUnique_lift_spec_of_bijective_quotientMap φ I hI hbij
-      ((BigFppfOver.toScheme B S hS).map (x₁.1.down ≫ G)) hy'
-    have e (x : type_of% x₁) (hx : x.1.down ≫ G = x₁.1.down ≫ G) :=
-      huniq ((BigFppfOver.toScheme B S hS).map x.1.down)
-        (((BigFppfOver.toScheme B S hS).map_comp x.1.down G).symm.trans
+      ((BigFppfOver.toScheme B S hS).map (x₁.val.down ≫ G)) hy'
+    have e (x : type_of% x₁) (hx : x.val.down ≫ G = x₁.val.down ≫ G) :=
+      huniq ((BigFppfOver.toScheme B S hS).map x.val.down)
+        (((BigFppfOver.toScheme B S hS).map_comp x.val.down G).symm.trans
           (congrArg (BigFppfOver.toScheme B S hS).map hx))
     exact Subtype.ext (ULift.ext
       ((BigFppfOver.toScheme B S hS).map_injective

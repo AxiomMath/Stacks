@@ -136,7 +136,7 @@ open RingedSpaceModuleAdjunction (modulePullbackUnitToUnit homEquiv_modulePullba
 open scoped TensorProduct
 
 attribute [local implicit_reducible] Stacks.SheafOfModules.Tensor.ringSheaf
-  TopCat.Presheaf.IsSheaf PresheafOfModules.tensorObj
+  PresheafOfModules.tensorObj
 
 universe u
 
@@ -1376,7 +1376,7 @@ noncomputable def sourceIdealActionImage (D : MorphismOfThickenings.{u})
         (kernel ((modulePullbackPushforwardAdjunction D.i).unit.app F')) :=
   (Stacks.RingedSpace.comparisonBifunctorIso D.i).inv.app (D.idealI, F') ≫
     (modulePullback D.i).map (Abelian.factorThruImage (idealAction D.i F')) ≫
-      (modulePullback D.i).map (idealMultipleIso D.i D.i_isThickening F').1.hom
+      (modulePullback D.i).map (idealMultipleIso D.i D.i_isThickening F').val.hom
 
 /-- The canonical map `f^* 𝒥 ⊗_{𝒪_X} ℱ ⟶ ℐℱ'` whose invertibility is the criterion of
 **Stacks 08LI**: the reduced canonical ideal map tensored with `ℱ`, followed by the ideal
@@ -1406,7 +1406,7 @@ private theorem sourceIdealActionImage_epi (D : MorphismOfThickenings.{u})
   have hp : Epi p := Abelian.instEpiFactorThruImage (idealAction D.i F')
   let a := (Stacks.RingedSpace.comparisonBifunctorIso D.i).inv.app (D.idealI, F')
   let b := (modulePullback D.i).map p
-  let c := (modulePullback D.i).map (idealMultipleIso D.i D.i_isThickening F').1.hom
+  let c := (modulePullback D.i).map (idealMultipleIso D.i D.i_isThickening F').val.hom
   have ha : Epi a := ((isIso_iff_mono_and_epi _).mp
     (NatIso.isIso_app_of_isIso (Stacks.RingedSpace.comparisonBifunctorIso D.i).inv _)).2
   have hb : Epi b :=
@@ -1414,7 +1414,7 @@ private theorem sourceIdealActionImage_epi (D : MorphismOfThickenings.{u})
       (Functor.preservesEpimorphisms_of_adjunction
         (modulePullbackPushforwardAdjunction D.i)) _ _ p hp
   have hc : Epi c := ((isIso_iff_mono_and_epi _).mp
-    ((modulePullback D.i).mapIso (idealMultipleIso D.i D.i_isThickening F').1).isIso_hom).2
+    ((modulePullback D.i).mapIso (idealMultipleIso D.i D.i_isThickening F').val).isIso_hom).2
   unfold sourceIdealActionImage
   change Epi (a ≫ b ≫ c)
   exact @epi_comp _ _ _ _ _ (a ≫ b) (@epi_comp _ _ _ _ _ a ha b hb) c hc
@@ -1427,12 +1427,12 @@ private theorem baseToInfinitesimal_isIso_iff_pullback_imageMap_isIso
       IsIso ((modulePullback D.i).map (((Functor.uncurry.obj
         (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           (⟨D.X'.presheaf, D.X'.IsSheaf⟩ : Sheaf (JX D.X') CommRingCat.{u}))).map
-          ((D.idealMap.1, (𝟙 M)) : (_, _) ⟶ (_, _))) ≫
+          ((D.idealMap.val, (𝟙 M)) : (_, _) ⟶ (_, _))) ≫
         Abelian.factorThruImage (idealAction D.i M))) :=
   isIso_tensor_pullback_map_iff (modulePullback D.i) _ _
     (Stacks.RingedSpace.comparisonBifunctorIso D.i) D.reducedPullbackComparison.symm
-    D.idealMap.1 (Abelian.factorThruImage (idealAction D.i M))
-    ((modulePullback D.i).mapIso (idealMultipleIso D.i D.i_isThickening M).1)
+    D.idealMap.val (Abelian.factorThruImage (idealAction D.i M))
+    ((modulePullback D.i).mapIso (idealMultipleIso D.i D.i_isThickening M).val)
 
 /-- `MorphismOfThickenings.ambientIdealMap` written with the better-typed transpose
 `RingedSpaceModuleAdjunction.modulePullbackUnitToUnit` of the structure-sheaf map. -/
@@ -1447,17 +1447,17 @@ private theorem mono_imageMap_iff_mono_ambientIdealAction (D : MorphismOfThicken
     (M : SheafOfModules.{u} (structureSheafRing D.X')) :
     Mono (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
       (⟨D.X'.presheaf, D.X'.IsSheaf⟩ : Sheaf (JX D.X') CommRingCat.{u}))).map
-      ((D.idealMap.1, (𝟙 M)) : (_, _) ⟶ (_, _))) ≫
+      ((D.idealMap.val, (𝟙 M)) : (_, _) ⟶ (_, _))) ≫
         Abelian.factorThruImage (idealAction D.i M)) ↔
       Mono (idealTensorMultiplication D.X' D.ambientIdealMap M) := by
   have heq : (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           (⟨D.X'.presheaf, D.X'.IsSheaf⟩ : Sheaf (JX D.X') CommRingCat.{u}))).map
-        ((D.idealMap.1, (𝟙 M)) : (_, _) ⟶ (_, _))) ≫
+        ((D.idealMap.val, (𝟙 M)) : (_, _) ⟶ (_, _))) ≫
         Abelian.factorThruImage (idealAction D.i M)) ≫ Abelian.image.ι (idealAction D.i M) =
       idealTensorMultiplication D.X' D.ambientIdealMap M := by
     rw [Category.assoc, Abelian.image.fac,
-      idealTensorMultiplication_naturality_left D.X' D.idealMap.1 (idealSheafι D.i) M,
-      D.idealMap.2]
+      idealTensorMultiplication_naturality_left D.X' D.idealMap.val (idealSheafι D.i) M,
+      D.idealMap.property]
   have hcongr := congrArg Mono heq
   constructor
   · intro h
@@ -1474,10 +1474,10 @@ private theorem epi_idealMap_tensor_comp_factorThruImage (D : MorphismOfThickeni
     (hs : D.IsStrict) (M : SheafOfModules.{u} (structureSheafRing D.X')) :
     Epi (((Functor.uncurry.obj (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
           (⟨D.X'.presheaf, D.X'.IsSheaf⟩ : Sheaf (JX D.X') CommRingCat.{u}))).map
-        ((D.idealMap.1, (𝟙 M)) : (_, _) ⟶ (_, _))) ≫
+        ((D.idealMap.val, (𝟙 M)) : (_, _) ⟶ (_, _))) ≫
       Abelian.factorThruImage (idealAction D.i M)) :=
   @epi_comp _ _ _ _ _ _
-    (@AlgebraicGeometry.SheafOfModules.tensorSheafMap_epi D.X' _ _ M D.idealMap.1 hs) _
+    (@AlgebraicGeometry.SheafOfModules.tensorSheafMap_epi D.X' _ _ M D.idealMap.val hs) _
     (Abelian.instEpiFactorThruImage (idealAction D.i M))
 
 /-- **If the ideal acts as zero on a module then the reduction of that module is injective.**
@@ -1668,7 +1668,7 @@ private theorem sourceIdeal_action_on_baseIdealTensor_eq_zero (D : MorphismOfThi
   let PJ : SheafOfModules.{u} (structureSheafRing D.X') := (modulePullback D.f').obj D.idealJ
   let II : SheafOfModules.{u} (structureSheafRing D.X') := D.idealI
   let jI : II ⟶ SheafOfModules.unit (structureSheafRing D.X') := idealSheafι D.i
-  let aI : PJ ⟶ II := D.idealMap.1
+  let aI : PJ ⟶ II := D.idealMap.val
   have key : ∀ N : SheafOfModules.{u} (structureSheafRing D.X'),
       idealTensorMultiplication D.X' (aI ≫ jI) N = 0 →
       idealTensorMultiplication D.X' jI N = 0 := by
@@ -1695,7 +1695,7 @@ private theorem sourceIdeal_action_on_baseIdealTensor_eq_zero (D : MorphismOfThi
     congrArg (fun z => idealTensorMultiplication D.X' z
       ((((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u}
         (⟨D.X'.presheaf, D.X'.IsSheaf⟩ : Sheaf (JX D.X') CommRingCat.{u})).obj
-        (((modulePullback D.f').obj D.idealJ))).obj (M)))) D.idealMap.2
+        (((modulePullback D.f').obj D.idealJ))).obj (M)))) D.idealMap.property
   rw [hmap, ambientIdealMap_eq]
   exact pullbackIdeal_tensorAction_eq_zero D.f' D.t ht M
 
@@ -1776,7 +1776,7 @@ private theorem strict_stalkIdeal_eq_map (D : MorphismOfThickenings.{u}) (hs : D
   let B := D.X'.presheaf.stalk y
   let P : SheafOfModules.{u} (structureSheafRing D.X') := (modulePullback D.f').obj D.idealJ
   let T := stalkAddCommGroupFunctor (structureSheafRing D.X') y
-  let a := D.idealMap.1
+  let a := D.idealMap.val
   let _iAlg : Algebra A B := (D.f'.hom.stalkMap y).hom.toAlgebra
   let _iJ := stalkModule D.S' D.idealJ.val (D.f'.hom.base y)
   let _iP := stalkModule D.X' P.val y
@@ -1797,7 +1797,7 @@ private theorem strict_stalkIdeal_eq_map (D : MorphismOfThickenings.{u}) (hs : D
           ((T.map ((modulePullback D.f').map (idealSheafι D.t) ≫
             modulePullbackUnitToUnit D.f')).hom p) := by
       refine Eq.trans (heI ((T.map a).hom p)) ?_
-      have hcomp := D.idealMap.2
+      have hcomp := D.idealMap.property
       change a ≫ idealSheafι D.i = D.ambientIdealMap at hcomp
       rw [← ambientIdealMap_eq, ← hcomp, Functor.map_comp]
       rfl
@@ -2137,20 +2137,20 @@ theorem mapLift_isTorsor_tensor (D : MorphismOfThickenings.{u})
         (modulePullback D.i).map
             (infinitesimalHomEquiv D.i hi F' G'
                   (δ ≫ (infinitesimalTensorIso D hs G' hG').hom) ≫ infinitesimalι D.i G' +
-                φ₁.1) =
+                φ₁.val) =
           φ) ∧
       ∀ φ₁ φ₂ : MapLift D.i F' G' φ,
         ∃! δ : (modulePullback D.i).obj F' ⟶ restrictionTensorBaseIdeal D G',
           infinitesimalHomEquiv D.i hi F' G'
-                (δ ≫ (infinitesimalTensorIso D hs G' hG').hom) ≫ infinitesimalι D.i G' + φ₁.1 =
-              φ₂.1 := by
+                (δ ≫ (infinitesimalTensorIso D hs G' hG').hom) ≫ infinitesimalι D.i G' + φ₁.val =
+              φ₂.val := by
   refine ⟨fun δ φ₁ =>
-    (modulePullback_map_add_comp_infinitesimalι D.i _ φ₁.1).trans φ₁.2, fun φ₁ φ₂ => ?_⟩
+    (modulePullback_map_add_comp_infinitesimalι D.i _ φ₁.val).trans φ₁.property, fun φ₁ φ₂ => ?_⟩
   obtain ⟨δ₀, hδ₀, huniq⟩ := mapLift_isPrincipalHomogeneous D.i hi F' G' φ hne φ₁ φ₂
   refine ⟨δ₀ ≫ (infinitesimalTensorIso D hs G' hG').inv, ?_, fun δ hδ => ?_⟩
   · change infinitesimalHomEquiv D.i hi F' G'
         ((δ₀ ≫ (infinitesimalTensorIso D hs G' hG').inv) ≫
-          (infinitesimalTensorIso D hs G' hG').hom) ≫ infinitesimalι D.i G' + φ₁.1 = φ₂.1
+          (infinitesimalTensorIso D hs G' hG').hom) ≫ infinitesimalι D.i G' + φ₁.val = φ₂.val
     rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
     exact hδ₀
   · rw [← huniq (δ ≫ (infinitesimalTensorIso D hs G' hG').hom) hδ, Category.assoc,
@@ -2173,8 +2173,8 @@ theorem mapLift_isPrincipalHomogeneous_tensor (D : MorphismOfThickenings.{u})
     ∀ φ₁ φ₂ : MapLift D.i F' G' φ,
       ∃! δ : (modulePullback D.i).obj F' ⟶ restrictionTensorBaseIdeal D G',
         infinitesimalHomEquiv D.i hi F' G'
-              (δ ≫ (infinitesimalTensorIso D hs G' hG').hom) ≫ infinitesimalι D.i G' + φ₁.1 =
-            φ₂.1 :=
+              (δ ≫ (infinitesimalTensorIso D hs G' hG').hom) ≫ infinitesimalι D.i G' + φ₁.val =
+            φ₂.val :=
   (mapLift_isTorsor_tensor D hi hs F' G' hG' φ hne).2
 
 /-! ### A strict morphism of first order thickenings on stalks -/

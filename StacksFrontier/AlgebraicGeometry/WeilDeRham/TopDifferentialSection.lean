@@ -338,9 +338,9 @@ theorem hom_eq_of_span_eq_top [IsSeparated f] [CompactSpace X] (G : X.Modules)
   obtain ⟨s, hs⟩ :=
     Stacks.AlgebraicGeometry.Tag01PFAffineExtend.exists_finset_affineOpens_iSup_eq_top (X := X)
   let : LinearOrder s := linearOrderOfSTO WellOrderingRel
-  let U : s → X.Opens := fun i => i.1.1
+  let U : s → X.Opens := fun i => i.val.val
   have hU : (⊤ : X.Opens) = ⨆ i, U i := hs.symm.trans iSup_subtype'
-  have hUaff : ∀ i, IsAffineOpen (U i) := fun i => i.1.2
+  have hUaff : ∀ i, IsAffineOpen (U i) := fun i => i.val.property
   set E := Stacks.Cech.hgroupIsoAlternatingCechModuleHomology f U hU
     (fun _ s => Stacks.Cech.inter_isAffineOpen f U hUaff s) G d
   ext x

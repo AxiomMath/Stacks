@@ -71,7 +71,7 @@ end Stacks.SheafOfModules.TensorPower
 
 namespace Stacks.SheafOfModules.RingedToposPullback
 
-variable {X Y : AlgebraicGeometry.RingedTopos.{v, u, w}}
+variable {X Y : AlgebraicGeometry.RingedSite.{u, v, w}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w})]

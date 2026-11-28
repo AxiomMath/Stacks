@@ -134,7 +134,7 @@ lemma homOpComplexX_section_eq_zero {X : Scheme.{u}} (W : X.Etale) {Λ : Type} [
       ((homOpComplexπ X.smallEtaleTopology L M m x).hom.app (op W)).hom e = 0) :
     e = 0 := by
   let E := (sheafSections X.smallEtaleTopology (ModuleCat.{max (u + 1) u} Λᵐᵒᵖ)).obj (op W)
-  let f := fun x : HomOpIndex m => homOpSheaf X.smallEtaleTopology (L.X x.1.1) (M.X x.1.2)
+  let f := fun x : HomOpIndex m => homOpSheaf X.smallEtaleTopology (L.X x.val.1) (M.X x.val.2)
   have : PreservesLimit (Discrete.functor f) E :=
     preservesLimit_of_natIso _
       (sheafSectionsNatIsoEvaluation X.smallEtaleTopology (ModuleCat.{max (u + 1) u} Λᵐᵒᵖ)
@@ -323,28 +323,28 @@ separably closed. -/
 theorem exists_comp_fieldStageProj_eq (i : FExt k K) {Ω : Type u} [Field Ω] [IsSepClosed Ω]
     (w : Spec (.of Ω) ⟶ ((fieldStageSystem Y K).obj (op i)).left) :
     ∃ t : Spec (.of Ω) ⟶ fieldBaseChange Y K, t ≫ fieldStageProj Y K (op i) = w := by
-  let a : Spec (.of Ω) ⟶ Spec (.of i.1) := w ≫ pullback.fst (spectrumMap k i.1) Y.hom
-  let φ : CommRingCat.of i.1 ⟶ CommRingCat.of Ω := Spec.preimage a
+  let a : Spec (.of Ω) ⟶ Spec (.of i.val) := w ≫ pullback.fst (spectrumMap k i.val) Y.hom
+  let φ : CommRingCat.of i.val ⟶ CommRingCat.of Ω := Spec.preimage a
   have ha : Spec.map φ = a := Spec.map_preimage a
-  let : Algebra i.1 Ω := φ.hom.toAlgebra
-  let ψ : K →ₐ[i.1] Ω := IsSepClosed.lift
-  have hψ : CommRingCat.ofHom (algebraMap i.1 K) ≫ CommRingCat.ofHom ψ.toRingHom = φ := by
+  let : Algebra i.val Ω := φ.hom.toAlgebra
+  let ψ : K →ₐ[i.val] Ω := IsSepClosed.lift
+  have hψ : CommRingCat.ofHom (algebraMap i.val K) ≫ CommRingCat.ofHom ψ.toRingHom = φ := by
     ext e
     exact ψ.commutes e
   have h₁ : CommRingCat.ofHom (algebraMap k K) ≫ CommRingCat.ofHom ψ.toRingHom =
-      CommRingCat.ofHom (algebraMap k i.1) ≫ φ := by
+      CommRingCat.ofHom (algebraMap k i.val) ≫ φ := by
     ext c
-    change ψ (algebraMap k K c) = φ (algebraMap k i.1 c)
-    rw [IsScalarTower.algebraMap_apply k i.1 K c]
+    change ψ (algebraMap k K c) = φ (algebraMap k i.val c)
+    rw [IsScalarTower.algebraMap_apply k i.val K c]
     exact ψ.commutes _
-  have hcond : (w ≫ pullback.snd (spectrumMap k i.1) Y.hom) ≫ Y.hom =
+  have hcond : (w ≫ pullback.snd (spectrumMap k i.val) Y.hom) ≫ Y.hom =
       Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ specAlgebraMap k K := by
     refine (Category.assoc _ _ _).trans ((congrArg (w ≫ ·) pullback.condition.symm).trans
       ((Category.assoc _ _ _).symm.trans ?_))
-    change a ≫ Spec.map (CommRingCat.ofHom (algebraMap k i.1)) =
+    change a ≫ Spec.map (CommRingCat.ofHom (algebraMap k i.val)) =
       Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ Spec.map (CommRingCat.ofHom (algebraMap k K))
     rw [← ha, ← Spec.map_comp, ← Spec.map_comp, h₁]
-  refine ⟨pullback.lift (w ≫ pullback.snd (spectrumMap k i.1) Y.hom)
+  refine ⟨pullback.lift (w ≫ pullback.snd (spectrumMap k i.val) Y.hom)
     (Spec.map (CommRingCat.ofHom ψ.toRingHom)) hcond, pullback.hom_ext ?_ ?_⟩
   · exact (Category.assoc _ _ _).trans ((congrArg (_ ≫ ·) (fieldStageProj_fst Y K (op i))).trans
       ((Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) (pullback.lift_snd _ _ _)).trans
@@ -501,7 +501,7 @@ local instance neZero_fintypeCard_bc2Inj (Λ : Type) [Ring Λ] [Fintype Λ] :
     NeZero (Fintype.card Λ) :=
   ⟨Fintype.card_ne_zero⟩
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar] [Algebra.IsSeparable k kbar]
   [CompactSpace (kbar ≃ₐ[k] kbar)]

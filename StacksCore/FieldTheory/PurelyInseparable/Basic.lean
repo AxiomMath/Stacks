@@ -42,7 +42,7 @@ theorem IsPurelyInseparable.exists_tower
     · simpa [← mem_restrictScalars (K := F) (L' := F'), ← hf] using hx2
   clear hf
   generalize hn : Module.finrank F' E = n
-  induction n using Nat.strong_induction_on generalizing F' with | h n ih =>
+  induction n using Nat.strong_induction_on generalizing F' with | ind n ih =>
   have hn0 : 0 < n := hn ▸ Module.finrank_pos (R := F') (M := E)
   by_cases hf : F' = ⊤
   · subst hf
@@ -84,9 +84,9 @@ theorem IntermediateField.finrank_adjoin_simple_eq_of_pow_mem {F E : Type*} [Fie
   obtain rfl | hp := (expChar_is_prime_or_one E p).symm
   · exact absurd (pow_one x ▸ hxp) hx
   have hirr : Irreducible (Polynomial.X ^ p - Polynomial.C (⟨x ^ p, hxp⟩ : A)) :=
-    X_pow_sub_C_irreducible_of_prime hp fun b hb ↦ hx <| by
+    irreducible_X_pow_sub_C_of_prime hp fun b hb ↦ hx <| by
       rw [← frobenius_inj E p (congr_arg ((↑) : A → E) hb)]
-      exact b.2
+      exact b.property
   rw [finrank_adjoin, ← minpoly.eq_of_irreducible_of_monic hirr (by simp)
     (Polynomial.monic_X_pow_sub_C _ hp.ne_zero), Polynomial.natDegree_X_pow_sub_C]
 

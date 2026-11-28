@@ -656,7 +656,7 @@ private lemma exists_closedFiltration_model
     fun r => finitePresentation_pullback _ (Y r) (hY r), hcl', ⟨hcl' 0, ?_⟩, ?_, ?_, ?_⟩
   · have hs : Surjective (Y' 0).hom := by
       exact property_hom_baseChange_comp _ D h₁ a (Y 0) hsurj
-    exact hs.1
+    exact hs.surj
   · change IsEmpty ((Over.pullback (D.map (a ≫ h₁))).obj (Y (Fin.last t))).left
     rw [hab, D.map_comp]
     have : IsEmpty ((Over.pullback (D.map h₂)).obj (Y (Fin.last t))).left := hempty
@@ -961,7 +961,7 @@ private lemma exists_smooth_closedFiltration_model
   · have : Surjective (Y 0).hom := ⟨hth.2⟩
     have hs : Surjective (Y' (0 : Fin (t + 1))).hom :=
       property_hom_baseChange _ _ _ (inferInstanceAs (Surjective (Y 0).hom))
-    exact ⟨hcl' 0, hs.1⟩
+    exact ⟨hcl' 0, hs.surj⟩
   · have : IsEmpty (Y (Fin.last t)).left := hempty
     exact ⟨fun x => isEmptyElim (pullback.fst (Y (Fin.last t)).hom (D.map h) x)⟩
   · intro a
@@ -1438,7 +1438,7 @@ theorem exists_smooth_stratification_at_generic_point
       pullback.lift_snd, Category.comp_id, pullbackLeftPullbackSndIso_hom_snd]
     exact pullbackSymmetry_hom_comp_snd q fV
   have : ∀ b, IsClosedImmersion (Y b).hom := hYcl
-  refine ⟨β'.opensRange, hηU, (F.obj a).left, g, hsurj.1, hinj, hfree,
+  refine ⟨β'.opensRange, hηU, (F.obj a).left, g, hsurj.surj, hinj, hfree,
     t, (fun b => (Y b).left), (fun b => (Y b).hom ≫ eA.hom),
     (fun b => (l b).left), (fun b => stratumOpen (Y b.castSucc).hom (Y b.succ).hom),
     ?_, ?_, ?_, hYempty, hl, ?_, ?_, ?_⟩

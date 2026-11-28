@@ -161,34 +161,34 @@ variable (E : SieveDescentDatum (coherentSiteProjection D.categoryData) (Sieve.o
 include E in
 /-- The objects of the datum at the members lie over the members. -/
 theorem obj_left (l : L) :
-    (E.obj (f l) (ofArrows_mem f l)).1.T.left = V l :=
-  (E.obj (f l) (ofArrows_mem f l)).2
+    (E.obj (f l) (ofArrows_mem f l)).val.T.left = V l :=
+  (E.obj (f l) (ofArrows_mem f l)).property
 
 /-- The transport to the first factor of a pairwise fibre product. -/
 abbrev transport₁ (l m : L) :
-    CoherentHom (E.obj _ (ofArrows_mem₂ f l m)).1 (E.obj (f l) (ofArrows_mem f l)).1 :=
+    CoherentHom (E.obj _ (ofArrows_mem₂ f l m)).val (E.obj (f l) (ofArrows_mem f l)).val :=
   E.transportMap (ofArrows_mem f l) (ofArrows_mem₂ f l m) (pullback.fst (f l) (f m)) rfl
 
 /-- The transport to the second factor of a pairwise fibre product. -/
 abbrev transport₂ (l m : L) :
-    CoherentHom (E.obj _ (ofArrows_mem₂ f l m)).1 (E.obj (f m) (ofArrows_mem f m)).1 :=
+    CoherentHom (E.obj _ (ofArrows_mem₂ f l m)).val (E.obj (f m) (ofArrows_mem f m)).val :=
   E.transportMap (ofArrows_mem f m) (ofArrows_mem₂ f l m) (pullback.snd (f l) (f m))
     pullback.condition.symm
 
 /-- The transport from a triple fibre product to the first two factors. -/
 abbrev transport₁₂ (l m n : L) :
-    CoherentHom (E.obj _ (ofArrows_mem₃ f l m n)).1 (E.obj _ (ofArrows_mem₂ f l m)).1 :=
+    CoherentHom (E.obj _ (ofArrows_mem₃ f l m n)).val (E.obj _ (ofArrows_mem₂ f l m)).val :=
   E.transportMap (ofArrows_mem₂ f l m) (ofArrows_mem₃ f l m n) (pullback.fst _ _) rfl
 
 /-- The transport from a triple fibre product to the last two factors. -/
 abbrev transport₂₃ (l m n : L) :
-    CoherentHom (E.obj _ (ofArrows_mem₃ f l m n)).1 (E.obj _ (ofArrows_mem₂ f m n)).1 :=
+    CoherentHom (E.obj _ (ofArrows_mem₃ f l m n)).val (E.obj _ (ofArrows_mem₂ f m n)).val :=
   E.transportMap (ofArrows_mem₂ f m n) (ofArrows_mem₃ f l m n) (pullback.snd _ _)
     (tripleArrow_eq₂₃ f l m n)
 
 /-- The transport from a triple fibre product to the outer two factors. -/
 abbrev transport₁₃ (l m n : L) :
-    CoherentHom (E.obj _ (ofArrows_mem₃ f l m n)).1 (E.obj _ (ofArrows_mem₂ f l n)).1 :=
+    CoherentHom (E.obj _ (ofArrows_mem₃ f l m n)).val (E.obj _ (ofArrows_mem₂ f l n)).val :=
   E.transportMap (ofArrows_mem₂ f l n) (ofArrows_mem₃ f l m n) (tripleLift f l m n)
     (tripleArrow_eq₁₃ f l m n)
 
@@ -258,13 +258,13 @@ theorem transport_comp₃ (l m n : L) :
 family, at the first projections of the chosen pairwise fibre products and at the chosen triple
 fibre products, with the transports between them. -/
 def descentDiagram : CoherentDescentDiagram D U L where
-  P l := (E.obj (f l) (ofArrows_mem f l)).1
+  P l := (E.obj (f l) (ofArrows_mem f l)).val
   fP l := eqToHom (obj_left f E l) ≫ f l
-  Q l m := (E.obj _ (ofArrows_mem₂ f l m)).1
+  Q l m := (E.obj _ (ofArrows_mem₂ f l m)).val
   c := transport₁ f E
   e := transport₂ f E
   sq₂ := isPullback_transport f E
-  T l m n := (E.obj _ (ofArrows_mem₃ f l m n)).1
+  T l m n := (E.obj _ (ofArrows_mem₃ f l m n)).val
   b₁₂ := transport₁₂ f E
   b₂₃ := transport₂₃ f E
   b₁₃ := transport₁₃ f E

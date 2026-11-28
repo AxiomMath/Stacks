@@ -69,7 +69,6 @@ open AlgebraicGeometry CategoryTheory TopologicalSpace Opposite
 open scoped TensorProduct
 open Stacks.SheafOfModules.TensorStalkRingedSpace
 
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf
 
 universe u
 

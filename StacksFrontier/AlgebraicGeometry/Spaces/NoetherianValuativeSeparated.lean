@@ -61,8 +61,6 @@ namespace AlgebraicGeometry.Space
 
 variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for `HasPullbacks` of presheaves on the big fppf site is expensive
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut; a local instance below). -/
 theorem hasPullbacks_presheaf_noetherianValuativeSeparated :
@@ -217,7 +215,7 @@ theorem isSeparated_of_isQuasiSeparated_of_discreteValuativeUniqueness
   have : QuasiCompact φ :=
     (presheaf_quasiCompact_of_isQuasiCompact B S hS hRep hqs).property chart p π hsq
   have : _root_.AlgebraicGeometry.UniversallyClosed φ :=
-    universallyClosed_of_contained_discreteValuativeCriterion B φ W.left.2
+    universallyClosed_of_contained_discreteValuativeCriterion B φ W.left.property
       (hasLift_of_isPullback_diagonal_of_discreteValuativeUniqueness B S hS hsq (hπ := hmono) hu)
   have : _root_.AlgebraicGeometry.IsProper φ := _root_.AlgebraicGeometry.IsProper.mk
   have hCI : _root_.AlgebraicGeometry.IsClosedImmersion φ :=

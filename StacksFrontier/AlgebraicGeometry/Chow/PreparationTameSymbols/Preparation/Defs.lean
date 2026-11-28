@@ -274,14 +274,14 @@ private theorem ringKrullDim_le_of_integral
     rw [Order.krullDim_nonpos_iff_forall_isMax]
     intro x y hxy
     by_contra hnot
-    have hle : x.1.asIdeal ≤ y.1.asIdeal := hxy
-    have hne : x.1.asIdeal ≠ y.1.asIdeal := fun heq =>
+    have hle : x.val.asIdeal ≤ y.val.asIdeal := hxy
+    have hne : x.val.asIdeal ≠ y.val.asIdeal := fun heq =>
       hnot (le_of_eq (Subtype.ext (PrimeSpectrum.ext heq)).symm)
-    have hlt : x.1.asIdeal < y.1.asIdeal := lt_of_le_of_ne hle hne
+    have hlt : x.val.asIdeal < y.val.asIdeal := lt_of_le_of_ne hle hne
     have hcomap := Ideal.IsIntegral.under_lt_under (R := A) hlt
-    have heq : Ideal.comap (algebraMap A B) x.1.asIdeal =
-        Ideal.comap (algebraMap A B) y.1.asIdeal := by
-      have hxy' : f x.1 = f y.1 := x.2.trans y.2.symm
+    have heq : Ideal.comap (algebraMap A B) x.val.asIdeal =
+        Ideal.comap (algebraMap A B) y.val.asIdeal := by
+      have hxy' : f x.val = f y.val := x.property.trans y.property.symm
       exact congrArg PrimeSpectrum.asIdeal hxy'
     exact hcomap.ne heq
   have h := Order.krullDim_le_of_krullDim_preimage_le' (m := 0) f hmono hfiber
@@ -328,7 +328,7 @@ private theorem isLocalHom_of_module_finite_local
     {A S : Type*} [CommRing A] [IsLocalRing A]
     [CommRing S] [IsLocalRing S] [Algebra A S] [Module.Finite A S] :
     IsLocalHom (algebraMap A S) :=
-  ((local_hom_TFAE (algebraMap A S)).out 5 1).mp
+  ((local_hom_tfae (algebraMap A S)).out 5 1).mp
     (eq_maximalIdeal (inferInstance : ((maximalIdeal S).under A).IsMaximal))
 
 /-- A finite extension together with all of its tame-symbol preparation data. -/

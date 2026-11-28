@@ -91,7 +91,7 @@ open AlgebraicGeometry.SheafOfModules (ringPresheaf)
 universe v u w w'
 
 attribute [local implicit_reducible] SheafOfModules.unit PresheafOfModules.unit
-  CategoryTheory.ConcreteCategory.hom CategoryTheory.sheafCompose SheafOfModules.forget
+  CategoryTheory.ConcreteCategory.hom SheafOfModules.forget
   SheafOfModules.restrictScalars PresheafOfModules.restrictScalars ModuleCat.restrictScalars
   ModuleCat.RestrictScalars.obj' PresheafOfModules.restrictScalarsObj
 
@@ -307,12 +307,12 @@ noncomputable def tensorSheafUnitIso (O : Sheaf J CommRingCat.{w})
           refine (tensorSheafificationUnit_naturality A H f (1 : O.obj.obj U) x).trans ?_
           change η.app V (O.obj.map f 1 ⊗ₜ[O.obj.obj V] H.val.map f x) = _
           rw [map_one] } }
-  refine ⟨μ.1, s, ?_, ?_⟩
+  refine ⟨μ.val, s, ?_, ?_⟩
   · apply tensorSheaf_hom_ext O
     intro U r x
-    change s.val.app U (μ.1.val.app U (η.app U (r ⊗ₜ[O.obj.obj U] x))) =
+    change s.val.app U (μ.val.val.app U (η.app U (r ⊗ₜ[O.obj.obj U] x))) =
       η.app U (r ⊗ₜ[O.obj.obj U] x)
-    refine (congrArg (fun t => s.val.app U t) (μ.2 U r x)).trans ?_
+    refine (congrArg (fun t => s.val.app U t) (μ.property U r x)).trans ?_
     change O.obj.obj U at r
     change η.app U ((1 : O.obj.obj U) ⊗ₜ[O.obj.obj U] (r • x)) = η.app U (r ⊗ₜ[O.obj.obj U] x)
     have key : ((1 : O.obj.obj U) ⊗ₜ[O.obj.obj U] (r • x) :
@@ -322,8 +322,8 @@ noncomputable def tensorSheafUnitIso (O : Sheaf J CommRingCat.{w})
           (congrArg (fun t : O.obj.obj U => t ⊗ₜ[O.obj.obj U] x) (mul_one r)))
     exact congrArg (fun t => η.app U t) key
   · ext U x
-    change μ.1.val.app U (η.app U ((1 : O.obj.obj U) ⊗ₜ[O.obj.obj U] x)) = x
-    refine (μ.2 U (1 : O.obj.obj U) x).trans ?_
+    change μ.val.val.app U (η.app U ((1 : O.obj.obj U) ⊗ₜ[O.obj.obj U] x)) = x
+    refine (μ.property U (1 : O.obj.obj U) x).trans ?_
     change (1 : O.obj.obj U) • x = x
     exact one_smul _ _
 
@@ -341,7 +341,7 @@ lemma tensorSheafUnitIso_hom_unit_tmul (O : Sheaf J CommRingCat.{w})
   (tensorSheafLift O (M := SheafOfModules.unit (Stacks.SheafOfModules.Tensor.ringSheaf O))
     (N := H) (P := H)
     (fun U => LinearMap.lsmul (O.obj.obj U) (H.val.obj U))
-    (fun f r x => (H.val.map_smul f r x).symm)).2 U r x
+    (fun f r x => (H.val.map_smul f r x).symm)).property U r x
 
 omit [J.HasSheafCompose (forget₂ CommRingCat RingCat)] in
 /-- Tensoring a morphism on the right with a sheaf of modules acts on the image of a pure
@@ -517,7 +517,7 @@ lemma tensorSheafRestrictMap_epi (O O' : Sheaf J CommRingCat.{w})
     (M N : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O'))
     {H : SheafOfModules.{w} (Stacks.SheafOfModules.Tensor.ringSheaf O)}
     (p : H ⟶ (SheafOfModules.restrictScalars α).obj N) [Epi p] :
-    Epi (tensorSheafRestrictMap O O' α M N p).1 := by
+    Epi (tensorSheafRestrictMap O O' α M N p).val := by
   let p' : H.val.presheaf ⟶ N.val.presheaf :=
     (PresheafOfModules.toPresheaf (Stacks.SheafOfModules.Tensor.ringSheaf O).obj).map p.val
   have : Presheaf.IsLocallySurjective J p' := sheafModule_epi_locallySurjective p
@@ -528,12 +528,12 @@ lemma tensorSheafRestrictMap_epi (O O' : Sheaf J CommRingCat.{w})
     (((Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction O).unit.app
       (PresheafOfModules.tensorObj.{v, u, w, w, w} ((SheafOfModules.restrictScalars α).obj M).val
         H.val)).app U (a ⊗ₜ[O.obj.obj U] x))) h
-  change f.val.app U ((tensorSheafRestrictMap O O' α M N p).1.val.app U _) =
-    g.val.app U ((tensorSheafRestrictMap O O' α M N p).1.val.app U _) at hh
+  change f.val.app U ((tensorSheafRestrictMap O O' α M N p).val.val.app U _) =
+    g.val.app U ((tensorSheafRestrictMap O O' α M N p).val.val.app U _) at hh
   exact (congrArg (fun z => f.val.app U z)
-      ((tensorSheafRestrictMap O O' α M N p).2 U a x)).symm.trans
+      ((tensorSheafRestrictMap O O' α M N p).property U a x)).symm.trans
     (hh.trans (congrArg (fun z => g.val.app U z)
-      ((tensorSheafRestrictMap O O' α M N p).2 U a x)))
+      ((tensorSheafRestrictMap O O' α M N p).property U a x)))
 
 end Tensor
 

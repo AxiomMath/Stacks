@@ -427,14 +427,14 @@ def excessDesc {T : Z.Modules} (g : dualSheaf D.bundleZX.bundle ⟶ T)
     (hg : D.excessDualMap ≫ g = 0) : dualSheaf (kernel (D.excessMap hj)) ⟶ T :=
   (CokernelCofork.IsColimit.desc' (D.shortExact_dualMap_excessMap hj).gIsCokernel g (by
     rw [← cancel_epi (D.excessDualIso hj).hom, ← Category.assoc,
-      D.excessDualIso_hom_comp_dualMap_excessMap hj, hg, Limits.comp_zero])).1
+      D.excessDualIso_hom_comp_dualMap_excessMap hj, hg, Limits.comp_zero])).val
 
 /-- `excessDesc g hg` composed with `𝒩^∨ ⟶ 𝒩₁^∨` is `g`. -/
 @[reassoc (attr := simp)]
 theorem dualMap_kernel_ι_comp_excessDesc {T : Z.Modules} (g : dualSheaf D.bundleZX.bundle ⟶ T)
     (hg : D.excessDualMap ≫ g = 0) :
     dualMap (kernel.ι (D.excessMap hj)) ≫ D.excessDesc hj g hg = g :=
-  (CokernelCofork.IsColimit.desc' (D.shortExact_dualMap_excessMap hj).gIsCokernel g _).2
+  (CokernelCofork.IsColimit.desc' (D.shortExact_dualMap_excessMap hj).gIsCokernel g _).property
 
 omit hj in
 /-- The pulled-back kernel sequence `i^*(ker σ'') ⟶ i^*((𝒩'')^∨) ⟶ i^*𝒞_{Y/X}` is a complex. -/
@@ -488,13 +488,14 @@ def excessLeft : (Scheme.Modules.pullback i).obj (conormalModule j) ⟶
     dualSheaf (kernel (D.excessMap hj)) :=
   (CokernelCofork.IsColimit.desc' (D.shortExact_pullback_kernelSequence hj).gIsCokernel
     (D.dualLeftHom ≫ dualMap (kernel.ι (D.excessMap hj)))
-    ((Category.assoc _ _ _).symm.trans (D.excessDualMap_comp_dualMap_kernel_ι hj))).1
+    ((Category.assoc _ _ _).symm.trans (D.excessDualMap_comp_dualMap_kernel_ι hj))).val
 
 /-- `i^*((𝒩'')^∨) ⟶ i^*𝒞_{Y/X} ⟶ 𝒩₁^∨` is `(𝒩'')^∨|_Z ⟶ 𝒩^∨ ⟶ 𝒩₁^∨`. -/
 theorem pullback_map_conormalSurjection_comp_excessLeft :
     (Scheme.Modules.pullback i).map D.bundleYX.conormalSurjection ≫ D.excessLeft hj =
       D.dualLeftHom ≫ dualMap (kernel.ι (D.excessMap hj)) :=
-  (CokernelCofork.IsColimit.desc' (D.shortExact_pullback_kernelSequence hj).gIsCokernel _ _).2
+  (CokernelCofork.IsColimit.desc' (D.shortExact_pullback_kernelSequence hj).gIsCokernel _
+      _).property
 
 /-- The map `𝒩₁^∨ ⟶ (𝒩')^∨` induced by `𝒩^∨ ⟶ (𝒩')^∨`. -/
 def excessRight : dualSheaf (kernel (D.excessMap hj)) ⟶ dualSheaf D.bundleZY.bundle :=

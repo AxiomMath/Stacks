@@ -89,9 +89,6 @@ abbrev objectInverseImageFunctor (x : 𝒳) :
   SheafOfModules.overFunctor.{u} (ringStructureSheafCore B S hS p hp .fppf) x ⋙
     (localizationModulesEquivalence B S hS p hp x).inverse
 
-set_option synthInstance.maxHeartbeats 400000 in
--- the `simpa` proving `g' = h'` must synthesize `HasLimitsOfShape` for sheaves of
--- modules on the big fppf site over `U`, which exceeds the default typeclass budget
 /-- **The reduction to the big site at a final object.**  Let `x` be a final object of `𝒳`, lying
 over a scheme `U`.  If `2 : 𝒪 → 𝒪` is a monomorphism of `QCoh((Sch/U)_fppf, 𝒪)` but not of
 `Mod((Sch/U)_fppf, 𝒪)`, then the inclusion `QCoh(𝒪_𝒳) → Mod(𝒪_𝒳)` does not preserve finite

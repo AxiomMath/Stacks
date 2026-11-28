@@ -289,19 +289,19 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 
 /-- Extending the scalars of the geometric stalk map of a morphism that is injective on sections
 along the ring isomorphism `pointStalkRingEquiv` gives an injective map. -/
-private theorem injective_extendScalars_moduleStalkLargeMap (xbar : GeometricPoint B S hS X.1)
-    {F₁ F₂ : Modules.{u, m} B S hS X.1 X.2} (f : F₁ ⟶ F₂)
+private theorem injective_extendScalars_moduleStalkLargeMap (xbar : GeometricPoint B S hS X.obj)
+    {F₁ F₂ : Modules.{u, m} B S hS X.obj X.property} (f : F₁ ⟶ F₂)
     (hf : ∀ U, Function.Injective (f.val.app U).hom) :
     Function.Injective (((ModuleCat.extendScalars
       (pointStalkRingEquiv B S hS X xbar).toRingHom).map
-        (Stacks.moduleStalkLargeMap (etaleSitePoint B S hS X.1 xbar X.2)
+        (Stacks.moduleStalkLargeMap (etaleSitePoint B S hS X.obj xbar X.property)
           (smallEtaleRingedTopos B S hS X).O f)).hom) := by
-  let p := etaleSitePoint B S hS X.1 xbar X.2
+  let p := etaleSitePoint B S hS X.obj xbar X.property
   let O := (smallEtaleRingedTopos B S hS X).O
   let e := pointStalkRingEquiv B S hS X xbar
-  let : Algebra ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.1 xbar) :=
+  let : Algebra ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.obj xbar) :=
     e.toRingHom.toAlgebra
-  have : Module.Flat ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.1 xbar) :=
+  have : Module.Flat ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.obj xbar) :=
     RingHom.Flat.of_bijective e.bijective
   exact Module.Flat.lTensor_preserves_injective_linearMap _
     (Stacks.injective_moduleStalkLargeMap p O f hf)
@@ -311,7 +311,7 @@ algebraic space, every weakly associated point of the first module is weakly ass
 middle module. -/
 @[stacks 0CTZ "subsheaf"]
 theorem weaklyAssociatedPoints_subset_of_shortExact
-    (σ : ShortComplex (Modules.{u, m} B S hS X.1 X.2)) (hσ : σ.ShortExact) :
+    (σ : ShortComplex (Modules.{u, m} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
     weaklyAssociatedPoints B S hS X σ.X₁ ⊆ weaklyAssociatedPoints B S hS X σ.X₂ := by
   rintro x ⟨xbar, hxbar, hweak⟩
   refine ⟨xbar, hxbar, ?_⟩
@@ -326,12 +326,12 @@ algebraic space, every weakly associated point of the middle module is weakly as
 of the outer modules. -/
 @[stacks 0CTZ "middle_term"]
 theorem weaklyAssociatedPoints_subset_union_of_shortExact
-    [Balanced (Modules.{u, m} B S hS X.1 X.2)]
-    (σ : ShortComplex (Modules.{u, m} B S hS X.1 X.2)) (hσ : σ.ShortExact) :
+    [Balanced (Modules.{u, m} B S hS X.obj X.property)]
+    (σ : ShortComplex (Modules.{u, m} B S hS X.obj X.property)) (hσ : σ.ShortExact) :
     weaklyAssociatedPoints B S hS X σ.X₂ ⊆
       weaklyAssociatedPoints B S hS X σ.X₁ ∪ weaklyAssociatedPoints B S hS X σ.X₃ := by
   rintro x ⟨xbar, hxbar, hweak⟩
-  let p := etaleSitePoint B S hS X.1 xbar X.2
+  let p := etaleSitePoint B S hS X.obj xbar X.property
   let O := (smallEtaleRingedTopos B S hS X).O
   let e := pointStalkRingEquiv B S hS X xbar
   let φ := Stacks.moduleStalkLargeMap p O σ.f
@@ -339,13 +339,13 @@ theorem weaklyAssociatedPoints_subset_union_of_shortExact
   have hexact := Stacks.exact_moduleStalkLargeMap p O σ.f σ.g
     (SheafOfModules.exact_val_app_of_shortExact hσ :
       ∀ U, Function.Exact (σ.f.val.app U).hom (σ.g.val.app U).hom)
-  let : Algebra ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.1 xbar) :=
+  let : Algebra ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.obj xbar) :=
     e.toRingHom.toAlgebra
-  have : Module.Flat ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.1 xbar) :=
+  have : Module.Flat ↑(p.presheafFiber.obj O.obj) ↑(etaleLocalRing B S hS X.obj xbar) :=
     RingHom.Flat.of_bijective e.bijective
   have hgexact : Function.Exact (((ModuleCat.extendScalars e.toRingHom).map φ).hom)
       (((ModuleCat.extendScalars e.toRingHom).map ψ).hom) :=
-    Module.Flat.lTensor_exact ↑(etaleLocalRing B S hS X.1 xbar) hexact
+    Module.Flat.lTensor_exact ↑(etaleLocalRing B S hS X.obj xbar) hexact
   have hginj := injective_extendScalars_moduleStalkLargeMap B S hS X xbar σ.f
     (SheafOfModules.injective_f_val_app_of_shortExact hσ)
   rcases Module.weaklyAssociatedPrimes_subset_union_of_exact hginj hgexact hweak with h₁ | h₃

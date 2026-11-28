@@ -387,7 +387,7 @@ theorem exists_isAffineSpace_pullback_of_isFlat_of_mono {X : (BigFppfOver B S hS
     intro Z E _ e
     change (Spec (.of E)).size < B.cutoff
     rw [← Scheme.size_congr e]
-    exact Z.left.2
+    exact Z.left.property
   have hT₀ : B.Contains (Spec (.of Bt)) := hsite T Bt eT
   have hU₀ : B.Contains (Spec (.of Ct)) := hsite U Ct eU
   have hT' : B.Contains (Spec (.of Bg)) :=

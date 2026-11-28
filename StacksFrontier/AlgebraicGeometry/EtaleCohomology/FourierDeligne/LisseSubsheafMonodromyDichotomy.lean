@@ -151,8 +151,8 @@ theorem exists_inverseImage_comp_eq_nsmul_of_monodromy (B : BigEtaleSite.{u}) {X
   let XB := B.obj X hXB
   let UB := B.obj U.toScheme (Scheme.size_lt_of_isOpenImmersion U.ι hXB)
   let f : UB ⟶ XB := ObjectProperty.homMk U.ι
-  have : ConnectedSpace XB.1 := (inferInstance : ConnectedSpace X)
-  have : ConnectedSpace UB.1 := (inferInstance : ConnectedSpace U.toScheme)
+  have : ConnectedSpace XB.obj := (inferInstance : ConnectedSpace X)
+  have : ConnectedSpace UB.obj := (inferInstance : ConnectedSpace U.toScheme)
   let y : GeometricPoint U.toScheme := GeometricPoint.ofPoint U.toScheme (Classical.arbitrary U)
   let EU := finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite B UB y Λ
   obtain ⟨α⟩ := nonempty_finiteTypeLocallyConstantModuleSheafEquivalenceEtaleSite_pullbackIso

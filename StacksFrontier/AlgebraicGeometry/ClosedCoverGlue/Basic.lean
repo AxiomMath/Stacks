@@ -86,7 +86,7 @@ the `AlgebraicGeometry` spelling (forced by Tag 0C0T) while the Tag 01CY and Tag
 consumes are stated in the `Stacks` one. Supplying the crossing as an instance is what keeps
 that from appearing at every call site. -/
 public instance isInvertible_stacks_of_isInvertible (Y : Scheme.{u}) (L : Y.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L] :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L] :
     Stacks.SheafOfModules.IsInvertible Y.toRingedSpace.presheaf
       (structureSheafRing Y.toRingedSpace).property L
         :=
@@ -223,7 +223,7 @@ public noncomputable def overlapPatchCoverOpen {ι : Type v} [Finite ι]
     Option (↥(overlapLocus X Z f)) → X.Opens
   | none => ⟨(overlapLocus X Z f)ᶜ, (overlapLocus_closed X Z f).isOpen_compl⟩
   | some x => Classical.choose
-      (exists_open_meeting_overlap_only_at X Z f hdiscrete (x := x.1) x.2)
+      (exists_open_meeting_overlap_only_at X Z f hdiscrete (x := x.val) x.property)
 
 /-- The complement and isolated neighborhoods in `overlapPatchCoverOpen` cover `X`. -/
 public theorem overlapPatchCoverOpen_covers {ι : Type v} [Finite ι]
@@ -237,13 +237,13 @@ public theorem overlapPatchCoverOpen_covers {ι : Type v} [Finite ι]
   · let t : ↥(overlapLocus X Z f) := ⟨x, hx⟩
     refine ⟨some t, ?_⟩
     exact (Classical.choose_spec
-      (exists_open_meeting_overlap_only_at X Z f hdiscrete (x := t.1) t.2)).1
+      (exists_open_meeting_overlap_only_at X Z f hdiscrete (x := t.val) t.property)).1
   · refine ⟨none, ?_⟩
     simpa [overlapPatchCoverOpen] using hx
 
 /-- An invertible module on a scheme is trivial on some open neighborhood of each point. -/
 public theorem exists_open_trivialization_of_invertible (Y : Scheme.{u}) (L : Y.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L] (x : Y) :
+    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L] (x : Y) :
     ∃ U : Y.Opens, x ∈ U ∧ Nonempty
       (L.over U ≅ SheafOfModules.unit (Y.ringCatSheaf.over U)) := by
   obtain ⟨q, hq, hrank⟩ :=
@@ -293,7 +293,7 @@ public theorem exists_open_in_ambient_of_open_in_closed {Y X : Scheme.{u}} (f : 
     [IsClosedImmersion f] (V : Y.Opens) {y : Y} (hy : y ∈ V) :
     ∃ W : X.Opens, f y ∈ W ∧ f ⁻¹ᵁ W = V := by
   have hind := f.isClosedEmbedding.isEmbedding.isInducing
-  obtain ⟨W, hW, hpre⟩ := hind.isOpen_iff.mp V.2
+  obtain ⟨W, hW, hpre⟩ := hind.isOpen_iff.mp V.is_open'
   refine ⟨⟨W, hW⟩, ?_, ?_⟩
   · change f y ∈ W
     change y ∈ f ⁻¹' W
@@ -398,19 +398,19 @@ public theorem exists_open_neighborhood_isIso_component_of_not_overlap
   · have hsurj : Surjective ((f i) ∣_ U) := by
       constructor
       intro y
-      obtain ⟨j, z, hz⟩ := hcover y.1
+      obtain ⟨j, z, hz⟩ := hcover y.val
       by_cases hji : j = i
       · subst j
         have hzU : z ∈ f i ⁻¹ᵁ U := by
           change f i z ∈ U
           rw [hz]
-          exact y.2
+          exact y.property
         exact ⟨⟨z, hzU⟩, U.ι.isOpenEmbedding.injective
           ((morphismRestrict_base_coe (f i) U ⟨z, hzU⟩).trans hz)⟩
       · have hzU : z ∈ f j ⁻¹ᵁ U := by
           change f j z ∈ U
           rw [hz]
-          exact y.2
+          exact y.property
         have hzero : f j ⁻¹ᵁ U ≤ (⊥ : (Z j).Opens) := by
           simpa [V, hji] using hpre j
         have hbot : z ∈ (⊥ : (Z j).Opens) := hzero hzU
@@ -475,7 +475,7 @@ public theorem isOpen_of_finite_disjoint_closed_cover_piece {ι : Type v} [Finit
     (hclosed : ∀ i, IsClosed (S i))
     (hdisjoint : Pairwise (Function.onFun Disjoint S))
     (hcover : (⋃ i, S i) = Set.univ) (i : ι) : IsOpen (S i) := by
-  have hcompl : (S i)ᶜ = ⋃ j : {j : ι // j ≠ i}, S j.1 := by
+  have hcompl : (S i)ᶜ = ⋃ j : {j : ι // j ≠ i}, S j.val := by
     ext x
     constructor
     · intro hx
@@ -489,7 +489,7 @@ public theorem isOpen_of_finite_disjoint_closed_cover_piece {ι : Type v} [Finit
   have hclosedCompl : IsClosed ((S i)ᶜ) := by
     rw [hcompl]
     convert (Set.toFinite (Set.univ : Set {j : ι // j ≠ i})).isClosed_biUnion
-      (fun j hj => hclosed j.1) using 1
+      (fun j hj => hclosed j.val) using 1
     simp
   simpa using hclosedCompl.isOpen_compl
 
@@ -526,24 +526,24 @@ public theorem isIso_sigmaDesc_restrict_complement_overlap {ι : Type v} [Finite
     intro x hxi hxj
     obtain ⟨yi, hyi⟩ := hxi
     obtain ⟨yj, hyj⟩ := hxj
-    have hxi_val : (f i) yi.1 = x.1 := by
+    have hxi_val : (f i) yi.val = x.val := by
       have h := congrArg Subtype.val hyi
       simpa only [morphismRestrict_base_coe] using h
-    have hval : (f i) yi.1 = (f j) yj.1 := by
+    have hval : (f i) yi.val = (f j) yj.val := by
       have h := congrArg Subtype.val (hyi.trans hyj.symm)
       simpa only [morphismRestrict_base_coe] using h
-    have hpair : (f i) yi.1 ∈
+    have hpair : (f i) yi.val ∈
         ⋃ p ∈ {p : ι × ι | p.1 ≠ p.2}, Set.range (f p.1) ∩ Set.range (f p.2) := by
       simp only [Set.mem_iUnion]
-      exact ⟨(i, j), hij, ⟨yi.1, rfl⟩, ⟨yj.1, hval.symm⟩⟩
-    have hxoverlap : (x.1 : X) ∈ overlapLocus X Z f := hxi_val ▸ hpair
-    exact (show (x.1 : X) ∉ overlapLocus X Z f from x.2) hxoverlap
+      exact ⟨(i, j), hij, ⟨yi.val, rfl⟩, ⟨yj.val, hval.symm⟩⟩
+    have hxoverlap : (x.val : X) ∈ overlapLocus X Z f := hxi_val ▸ hpair
+    exact (show (x.val : X) ∉ overlapLocus X Z f from x.property) hxoverlap
   have hcoverU : ∀ x : U, ∃ i z, (f i ∣_ U) z = x := by
     intro x
-    obtain ⟨i, z, hz⟩ := hcover x.1
+    obtain ⟨i, z, hz⟩ := hcover x.val
     have hzU : (f i) z ∈ U := by
       rw [hz]
-      exact x.2
+      exact x.property
     exact ⟨i, ⟨z, hzU⟩, Subtype.ext ((morphismRestrict_base_coe (f i) U ⟨z, hzU⟩).trans hz)⟩
   let : IsReduced U.toScheme := inferInstance
   exact isIso_sigmaDesc_of_disjointClosedCover
@@ -586,7 +586,7 @@ public theorem isIso_sigmaDesc_morphismRestrict_complement_overlap {ι : Type v}
     refine ⟨⟨Limits.Sigma.ι Z i ((f i ⁻¹ᵁ U).ι z), ?_⟩, rfl⟩
     change Limits.Sigma.desc f (Limits.Sigma.ι Z i ((f i ⁻¹ᵁ U).ι z)) ∈ U
     rw [sigmaDesc_sigmaι_apply]
-    exact z.2
+    exact z.property
   let kf : ∀ i, (f i ⁻¹ᵁ U).toScheme ⟶ W.toScheme := fun i =>
     IsOpenImmersion.lift W.ι ((f i ⁻¹ᵁ U).ι ≫ Limits.Sigma.ι Z i) (hsub i)
   have hfac (i : ι) : kf i ≫ W.ι = (f i ⁻¹ᵁ U).ι ≫ Limits.Sigma.ι Z i :=
@@ -616,7 +616,7 @@ public theorem isIso_sigmaDesc_morphismRestrict_complement_overlap {ι : Type v}
       have hval : f i z = g (W.ι x) := by
         rw [← hpoint]
         exact (sigmaDesc_sigmaι_apply Z f i z).symm
-      exact hval ▸ x.2
+      exact hval ▸ x.property
     refine ⟨i, ⟨z, hzU⟩, ?_⟩
     apply W.ι.isOpenEmbedding.injective
     calc
@@ -770,7 +770,8 @@ neighbourhood of each point of `∐ Z`. -/
 public theorem moduleOnSchemeSigma_exists_local_free
     {ι : Type v} [Finite ι] [Small.{u} ι]
     (Z : ι → Scheme.{u}) (L : ∀ i, (Z i).Modules)
-    [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible (Z i).presheaf (Z i).ringCatSheaf.2 (L i)]
+    [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible (Z i).presheaf
+        (Z i).ringCatSheaf.property (L i)]
     (x : ↥(∐ Z)) :
     ∃ (U : (∐ Z).Opens) (_ : x ∈ U) (I : Type u),
       Nonempty ((moduleOnSchemeSigma Z L).restrict U.ι ≅ SheafOfModules.free I) ∧
@@ -842,9 +843,10 @@ public theorem exists_invertible_of_closed_cover_discrete_intersections
     (hdiscrete : ∀ i j, i ≠ j → DiscreteTopology
       (↥(Set.range (f i) ∩ Set.range (f j) : Set X)))
     (L : ∀ i, (Z i).Modules)
-    [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible (Z i).presheaf (Z i).ringCatSheaf.2 (L i)] :
+    [∀ i, AlgebraicGeometry.SheafOfModules.IsInvertible (Z i).presheaf
+        (Z i).ringCatSheaf.property (L i)] :
     ∃ (M : X.Modules)
-      (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.2 M),
+      (_ : AlgebraicGeometry.SheafOfModules.IsInvertible X.presheaf X.ringCatSheaf.property M),
       ∀ i, Nonempty ((modulePullback (f i).toLRSHom.toShHom).obj M ≅ L i) := by
   classical
   let g : (∐ Z) ⟶ X := Limits.Sigma.desc f
@@ -853,7 +855,7 @@ public theorem exists_invertible_of_closed_cover_discrete_intersections
   let S : Scheme.{u} := ∐ Z
   let Lcop : (∐ Z).Modules := moduleOnSchemeSigma Z L
   have hLcop : AlgebraicGeometry.SheafOfModules.IsInvertible
-      (∐ Z).presheaf (∐ Z).ringCatSheaf.2 Lcop := by
+      (∐ Z).presheaf (∐ Z).ringCatSheaf.property Lcop := by
     have hLoc (x : ↥S) :=
       moduleOnSchemeSigma_exists_local_free Z L (show ↥(∐ Z) from x)
     choose U hU I e eI using hLoc

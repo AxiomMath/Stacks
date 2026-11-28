@@ -434,27 +434,6 @@ lemma exists_smul_eq_zero_of_restriction_eq_zero
         algebraMap_apply_eq_mul_of_isEpi t b
   rw [← hformula, hy, hβzero]
 
-/-- An idempotent quotient is the corresponding localization. -/
-lemma idempotent_quotient_isLocalization_away
-    {S : Type u} [CommRing S] (e : S) (he : IsIdempotentElem e) :
-    IsLocalization.Away e (S ⧸ Ideal.span {1 - e}) := by
-  let Q := S ⧸ Ideal.span {1 - e}
-  let : Algebra S Q := Ideal.Quotient.algebra _
-  have heq : algebraMap S Q e = 1 := by
-    change Ideal.Quotient.mk (Ideal.span {1 - e}) e =
-      Ideal.Quotient.mk (Ideal.span {1 - e}) 1
-    rw [Ideal.Quotient.eq, show e - 1 = -(1 - e) by ring]
-    exact (Ideal.span {1 - e}).neg_mem (Ideal.subset_span (by simp))
-  have hker : RingHom.ker (algebraMap S Q) = Ideal.span {1 - e} := by
-    simp [Q]
-  have hmul : e • RingHom.ker (algebraMap S Q) = ⊥ := by
-    rw [hker, Submodule.smul_span]
-    simp [he.mul_one_sub_self]
-  exact IsLocalization.Away.of_surjective_of_isScalarTower
-    (R := S) (S := S) (T := Q) Ideal.Quotient.mk_surjective
-    Function.surjective_id e (isUnit_iff_exists_inv.mpr ⟨1, by simp [heq]⟩)
-    (n := 1) (by simp [hmul])
-
 /-- A vanishing tensor has coefficient in every ideal above the annihilator of its element.
 Primality of neither ideal is used: only that `p` is the contraction of `P` and that it contains
 the annihilator of `x`. -/
@@ -482,7 +461,7 @@ lemma mem_prime_of_tmul_eq_zero
     | tmul s r =>
       simp only [LinearMap.lTensor_tmul, TensorProduct.rid_tmul]
       simpa [Algebra.smul_def] using
-        (I.map (algebraMap R S)).mul_mem_right s (Ideal.mem_map_of_mem (algebraMap R S) r.2)
+        (I.map (algebraMap R S)).mul_mem_right s (Ideal.mem_map_of_mem (algebraMap R S) r.property)
     | add z₁ z₂ hz₁ hz₂ =>
       rw [map_add, map_add]
       exact (I.map (algebraMap R S)).add_mem hz₁ hz₂

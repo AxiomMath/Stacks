@@ -199,10 +199,10 @@ theorem primedSectionsAmbientEquiv_val
     (σ : Presheaf.globalSections ((primedProjection p𝒳 p𝒴 f P c y).op ⋙ (P.ι.op ⋙ ℱ)))
     (T : primedTwoFibreProduct p𝒳 p𝒴 f P c y) :
     ((Presheaf.globalSectionsEquivSections ((ambientProjection p𝒳 p𝒴 f c y).op ⋙ ℱ))
-        (primedSectionsAmbientEquiv p𝒳 p𝒴 f P c y ℱ J hℱ hfac hconn σ)).1
+        (primedSectionsAmbientEquiv p𝒳 p𝒴 f P c y ℱ J hℱ hfac hconn σ)).val
           (op ((primedProperty p𝒳 p𝒴 f P c y).ι.obj T)) =
       ((Presheaf.globalSectionsEquivSections
-        ((primedProjection p𝒳 p𝒴 f P c y).op ⋙ (P.ι.op ⋙ ℱ))) σ).1 (op T) := by
+        ((primedProjection p𝒳 p𝒴 f P c y).op ⋙ (P.ι.op ⋙ ℱ))) σ).val (op T) := by
   have h := (Stacks.Sites.sectionsEquivOfHasLocallyConnectedFactorizations J hℱ hfac
       hconn).apply_symm_apply
     ((Presheaf.globalSectionsEquivSections

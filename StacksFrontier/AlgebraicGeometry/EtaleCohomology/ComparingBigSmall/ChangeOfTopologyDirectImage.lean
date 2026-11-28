@@ -223,7 +223,7 @@ right adjoint spelled as restriction along the identity functor, which it is by 
 public def fppfToBigEtaleAdjunction (X : B.Schemes) :
     (fppfToBigEtaleMorphism B X).inverseImage ⊣
       (𝟭 (Over X)).sheafPushforwardContinuous (Type (u + 1))
-        (BigEtaleOver.topology (associatedBigEtaleSite B) X.1 X.2) (B.topology.over X) :=
+        (BigEtaleOver.topology (associatedBigEtaleSite B) X.obj X.property) (B.topology.over X) :=
   (fppfToBigEtaleMorphism B X).adj
 
 variable {X Y : B.Schemes} (f : X ⟶ Y)
@@ -299,7 +299,7 @@ adjoint spelled as restriction along the identity functor, which it is by defini
 public def phToBigEtaleAdjunction (X : B.Schemes) :
     (phToBigEtaleMorphism B X).inverseImage ⊣
       (𝟭 (Over X)).sheafPushforwardContinuous (Type (u + 1))
-        (BigEtaleOver.topology (phAssociatedBigEtaleSite B) X.1 X.2) (B.topology.over X) :=
+        (BigEtaleOver.topology (phAssociatedBigEtaleSite B) X.obj X.property) (B.topology.over X) :=
   (phToBigEtaleMorphism B X).adj
 
 variable {X Y : B.Schemes} (f : X ⟶ Y)
@@ -326,10 +326,11 @@ deduces from Stacks 0A3T, `AlgebraicGeometry.IsProperSurjectiveSheaf`; the Zaris
 `AlgebraicGeometry.smallEtaleInverseImage_isZariskiSheaf_ph`), then the base change map
 `a_Y⁻¹ ∘ f_{small,*} ⟶ f_{big,ph,*} ∘ a_X⁻¹` is an isomorphism. -/
 public theorem isIso_bigPHSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange
-    (hproper : ∀ G : Sheaf (SmallEtale.topology (phAssociatedBigEtaleSite B) X.1 X.2)
+    (hproper : ∀ G : Sheaf (SmallEtale.topology (phAssociatedBigEtaleSite B) X.obj X.property)
       (Type (u + 1)),
-      IsProperSurjectiveSheaf B X.1 X.2
-        ((bigEtaleToSmallEtaleMorphism (phAssociatedBigEtaleSite B) X.1 X.2).inverseImage.obj
+      IsProperSurjectiveSheaf B X.obj X.property
+        ((bigEtaleToSmallEtaleMorphism (phAssociatedBigEtaleSite B) X.obj
+            X.property).inverseImage.obj
           G).obj)
     (hbc : ∀ ⦃X' Y' : Scheme.{u}⦄ (g : Y' ⟶ Y.obj) (g' : X' ⟶ X.obj) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' ((phAssociatedBigEtaleSite B).inclusion.map f) g),
@@ -338,7 +339,8 @@ public theorem isIso_bigPHSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange
     IsIso (bigPHSmallEtaleBaseChange B f) :=
   isIso_changeOfTopologySmallEtaleBaseChange (phAssociatedBigEtaleSite B) f (B.topology.over X)
     (B.topology.over Y) (phToBigEtaleAdjunction B X) (phToBigEtaleAdjunction B Y)
-    (fun G => smallEtaleInverseImage_isIso_phToBigEtale_unit_app_of_properSurjective B X.1 X.2 G
+    (fun G =>
+        smallEtaleInverseImage_isIso_phToBigEtale_unit_app_of_properSurjective B X.obj X.property G
       (hproper G))
     (isIso_bigSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange (phAssociatedBigEtaleSite B) f
       hbc)
@@ -356,7 +358,7 @@ adjoint spelled as restriction along the identity functor, which it is by defini
 public def hToBigEtaleAdjunction (X : B.Schemes) :
     (hToBigEtaleMorphism B X).inverseImage ⊣
       (𝟭 (Over X)).sheafPushforwardContinuous (Type (u + 1))
-        (BigEtaleOver.topology (hAssociatedBigEtaleSite B) X.1 X.2) (B.topology.over X) :=
+        (BigEtaleOver.topology (hAssociatedBigEtaleSite B) X.obj X.property) (B.topology.over X) :=
   (hToBigEtaleMorphism B X).adj
 
 variable {X Y : B.Schemes} (f : X ⟶ Y)
@@ -384,10 +386,11 @@ which the source deduces from Stacks 0DDW and so from Stacks 0A3T,
 `AlgebraicGeometry.smallEtaleInverseImage_isZariskiSheaf_h`), then the base change map
 `a_Y⁻¹ ∘ f_{small,*} ⟶ f_{big,h,*} ∘ a_X⁻¹` is an isomorphism. -/
 public theorem isIso_bigHSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange
-    (hproper : ∀ G : Sheaf (SmallEtale.topology (hAssociatedBigEtaleSite B) X.1 X.2)
+    (hproper : ∀ G : Sheaf (SmallEtale.topology (hAssociatedBigEtaleSite B) X.obj X.property)
       (Type (u + 1)),
-      BigHOver.IsProperFinitePresentationSheaf B X.1 X.2
-        ((bigEtaleToSmallEtaleMorphism (hAssociatedBigEtaleSite B) X.1 X.2).inverseImage.obj
+      BigHOver.IsProperFinitePresentationSheaf B X.obj X.property
+        ((bigEtaleToSmallEtaleMorphism (hAssociatedBigEtaleSite B) X.obj
+            X.property).inverseImage.obj
           G).obj)
     (hbc : ∀ ⦃X' Y' : Scheme.{u}⦄ (g : Y' ⟶ Y.obj) (g' : X' ⟶ X.obj) (f' : X' ⟶ Y')
       (sq : IsPullback g' f' ((hAssociatedBigEtaleSite B).inclusion.map f) g),
@@ -397,7 +400,7 @@ public theorem isIso_bigHSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange
   isIso_changeOfTopologySmallEtaleBaseChange (hAssociatedBigEtaleSite B) f (B.topology.over X)
     (B.topology.over Y) (hToBigEtaleAdjunction B X) (hToBigEtaleAdjunction B Y)
     (fun G => smallEtaleInverseImage_isIso_hToBigEtale_unit_app_of_properFinitePresentation B
-      X.1 X.2 G (hproper G))
+      X.obj X.property G (hproper G))
     (isIso_bigSmallEtaleBaseChange_of_isIso_smallEtaleSetBaseChange (hAssociatedBigEtaleSite B) f
       hbc)
 

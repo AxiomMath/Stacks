@@ -78,7 +78,7 @@ theorem prime_coordinate : Prime (coordinate k) := by
   rw [← MulEquiv.prime_iff (globalSectionsEquiv k).toMulEquiv]
   change Prime (globalSectionsEquiv k (coordinate k))
   rw [globalSectionsEquiv_coordinate]
-  exact MvPolynomial.X_prime
+  exact MvPolynomial.prime_X
 
 /-- Every unit of `k[t]` is an `n`-th power, `k` being algebraically closed. -/
 theorem exists_pow_eq_units_globalSections [IsAlgClosed k] {n : ℕ} (hn : 0 < n)

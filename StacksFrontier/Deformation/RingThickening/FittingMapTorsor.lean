@@ -403,7 +403,7 @@ private lemma fittingMap_add_vadd
   apply fittingMap_ext D
   ext x
   rw [fittingMapVadd_apply, fittingMapVadd_apply, fittingMapVadd_apply]
-  simp only [map_add, Derivation.coe_add, Pi.add_apply]
+  simp only [map_add, FunLike.coe_add, Pi.add_apply]
   abel
 
 @[instance_reducible]

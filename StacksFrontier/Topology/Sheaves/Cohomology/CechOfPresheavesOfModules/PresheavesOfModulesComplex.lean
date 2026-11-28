@@ -278,12 +278,12 @@ theorem mem_extZeroSub_of_not_le {V W : Opens X.carrier}
 
 /-- Restriction along `W ≤ W'` maps `extZeroSub X V W'` into `extZeroSub X V W`. -/
 theorem extZeroSub_res_mem (V : Opens X.carrier) {W W' : Opens X.carrier} (h : W ≤ W')
-    (x : extZeroSub X V W') : (X.presheaf.map (homOfLE h).op) x.1 ∈ extZeroSub X V W := by
+    (x : extZeroSub X V W') : (X.presheaf.map (homOfLE h).op) x.val ∈ extZeroSub X V W := by
   by_cases hWV : W ≤ V
   · rw [extZeroSub_eq_top hWV]; trivial
   · have hW'V : ¬ W' ≤ V := fun hh => hWV (le_trans h hh)
-    have hx : (x.1 : sections X W') = 0 := mem_extZeroSub_of_not_le hW'V _ x.2
-    have hz : (X.presheaf.map (homOfLE h).op) x.1 = 0 := by rw [hx]; simp
+    have hx : (x.val : sections X W') = 0 := mem_extZeroSub_of_not_le hW'V _ x.property
+    have hz : (X.presheaf.map (homOfLE h).op) x.val = 0 := by rw [hx]; simp
     rw [hz]; exact Submodule.zero_mem _
 
 /-- For `V ⊆ V'`, `extZeroSub X V W` is contained in `extZeroSub X V' W`. -/
@@ -304,27 +304,27 @@ noncomputable def extZeroOX (X : AlgebraicGeometry.RingedSpace) (V : Opens X.car
   obj W := extZeroSub X V W
   addCommGroup W := inferInstance
   module W := inferInstance
-  res {W W'} h x := ⟨(X.presheaf.map (homOfLE h).op) x.1, extZeroSub_res_mem V h x⟩
+  res {W W'} h x := ⟨(X.presheaf.map (homOfLE h).op) x.val, extZeroSub_res_mem V h x⟩
   map_smul {W W'} h r x := by
     apply Subtype.ext
-    change (X.presheaf.map (homOfLE h).op) ((r • x).1)
-        = (X.presheaf.map (homOfLE h).op r) • ((X.presheaf.map (homOfLE h).op) x.1)
-    have h1 : ((r • x : extZeroSub X V W').1) = r * x.1 := rfl
+    change (X.presheaf.map (homOfLE h).op) ((r • x).val)
+        = (X.presheaf.map (homOfLE h).op r) • ((X.presheaf.map (homOfLE h).op) x.val)
+    have h1 : ((r • x : extZeroSub X V W').val) = r * x.val := rfl
     rw [h1, map_mul]; rfl
   map_add {W W'} h x y := by apply Subtype.ext; simp
   res_id {W} x := by
-    apply Subtype.ext; change (X.presheaf.map (homOfLE (le_refl W)).op) x.1 = x.1; simp
+    apply Subtype.ext; change (X.presheaf.map (homOfLE (le_refl W)).op) x.val = x.val; simp
   res_comp {W W' W''} h h' x := by
     apply Subtype.ext
-    change (X.presheaf.map (homOfLE (h.trans h')).op) x.1
-        = (X.presheaf.map (homOfLE h).op) ((X.presheaf.map (homOfLE h').op) x.1)
+    change (X.presheaf.map (homOfLE (h.trans h')).op) x.val
+        = (X.presheaf.map (homOfLE h).op) ((X.presheaf.map (homOfLE h').op) x.val)
     rw [← CategoryTheory.comp_apply, ← X.presheaf.map_comp]; rfl
 
 /-- The underlying `O_X(W)`-linear map of `extZeroCanonical` on the open `W`: the inclusion
 `(j_{p!} O_V)(W) → (j_{p!} O_{V'})(W)`. -/
 noncomputable def extZeroCanonicalApp {V V' : Opens X.carrier} (h : V ≤ V') (W : Opens X.carrier) :
     (extZeroSub X V W) →ₗ[sections X W] (extZeroSub X V' W) where
-  toFun x := ⟨x.1, extZeroSub_mono_mem h x.1 x.2⟩
+  toFun x := ⟨x.val, extZeroSub_mono_mem h x.val x.property⟩
   map_add' x y := by apply Subtype.ext; rfl
   map_smul' r x := by apply Subtype.ext; rfl
 
@@ -356,18 +356,18 @@ open Classical in
 `O_X(W)`-linear map `x ↦ x · (s|_W)` for `W ⊆ V` (and `0` for `W ⊄ V`, where the domain is `0`). -/
 noncomputable def adjInverseApp (V : Opens X.carrier) (F : ModPresheaf X) (s : F.obj V)
     (W : Opens X.carrier) : (extZeroOX X V).obj W →ₗ[sections X W] F.obj W where
-  toFun x := if h : W ≤ V then (x.1 : sections X W) • F.res h s else 0
+  toFun x := if h : W ≤ V then (x.val : sections X W) • F.res h s else 0
   map_add' x y := by
     by_cases h : W ≤ V
     · simp only [dite_eq_left h]
-      have : ((x + y : (extZeroOX X V).obj W).1 : sections X W) = x.1 + y.1 := rfl
+      have : ((x + y : (extZeroOX X V).obj W).val : sections X W) = x.val + y.val := rfl
       rw [this, add_smul]
     · simp only [dite_eq_right h, add_zero]
   map_smul' r x := by
     by_cases h : W ≤ V
     · simp only [dite_eq_left h, RingHom.id_apply]
-      change ((r • x).1 : sections X W) • F.res h s = r • ((x.1 : sections X W) • F.res h s)
-      have : ((r • x : (extZeroOX X V).obj W).1 : sections X W) = r * x.1 := rfl
+      change ((r • x).val : sections X W) • F.res h s = r • ((x.val : sections X W) • F.res h s)
+      have : ((r • x : (extZeroOX X V).obj W).val : sections X W) = r * x.val := rfl
       rw [this, mul_smul]
     · simp only [dite_eq_right h, smul_zero]
 
@@ -380,17 +380,17 @@ noncomputable def adjInverse (V : Opens X.carrier) (F : ModPresheaf X) (s : F.ob
     intro W W' h x
     by_cases hW'V : W' ≤ V
     · have hWV : W ≤ V := le_trans h hW'V
-      change (if hh : W ≤ V then ((X.presheaf.map (homOfLE h).op) x.1 : sections X W) • F.res hh s
+      change (if hh : W ≤ V then ((X.presheaf.map (homOfLE h).op) x.val : sections X W) • F.res hh s
             else 0)
-          = F.res h (if hh : W' ≤ V then (x.1 : sections X W') • F.res hh s else 0)
-      rw [dite_eq_left hWV, dite_eq_left hW'V, F.map_smul h x.1 (F.res hW'V s),
+          = F.res h (if hh : W' ≤ V then (x.val : sections X W') • F.res hh s else 0)
+      rw [dite_eq_left hWV, dite_eq_left hW'V, F.map_smul h x.val (F.res hW'V s),
           ← F.res_comp h hW'V s]
-    · have hzero : ((X.presheaf.map (homOfLE h).op) x.1 : sections X W) = 0 := by
-        have hx0 : (x.1 : sections X W') = 0 := mem_extZeroSub_of_not_le hW'V _ x.2
+    · have hzero : ((X.presheaf.map (homOfLE h).op) x.val : sections X W) = 0 := by
+        have hx0 : (x.val : sections X W') = 0 := mem_extZeroSub_of_not_le hW'V _ x.property
         rw [hx0]; simp
-      change (if hh : W ≤ V then ((X.presheaf.map (homOfLE h).op) x.1 : sections X W) • F.res hh s
+      change (if hh : W ≤ V then ((X.presheaf.map (homOfLE h).op) x.val : sections X W) • F.res hh s
             else 0)
-          = F.res h (if hh : W' ≤ V then (x.1 : sections X W') • F.res hh s else 0)
+          = F.res h (if hh : W' ≤ V then (x.val : sections X W') • F.res hh s else 0)
       rw [dite_eq_right hW'V, F.res_zero]
       by_cases hWV : W ≤ V
       · rw [dite_eq_left hWV, hzero, zero_smul]
@@ -408,25 +408,25 @@ theorem adjEquiv_exists (V : Opens X.carrier) (F : ModPresheaf X) :
     refine hom_ext fun W => ?_
     refine LinearMap.ext fun x => ?_
     change adjInverseApp V F (adjForward V F φ) W x = φ.app W x
-    change (if h : W ≤ V then (x.1 : sections X W) • F.res h (adjForward V F φ) else 0)
+    change (if h : W ≤ V then (x.val : sections X W) • F.res h (adjForward V F φ) else 0)
         = φ.app W x
     by_cases h : W ≤ V
     · rw [dite_eq_left h]
-      change (x.1 : sections X W) • F.res h (φ.app V (extZeroOne V)) = φ.app W x
+      change (x.val : sections X W) • F.res h (φ.app V (extZeroOne V)) = φ.app W x
       rw [← φ.naturality h (extZeroOne V), ← (φ.app W).map_smul]
       congr 1
       apply Subtype.ext
-      change (x.1 : sections X W) * (X.presheaf.map (homOfLE h).op) (extZeroOne V).1 = x.1
-      change (x.1 : sections X W) * (X.presheaf.map (homOfLE h).op) (1 : sections X V) = x.1
+      change (x.val : sections X W) * (X.presheaf.map (homOfLE h).op) (extZeroOne V).val = x.val
+      change (x.val : sections X W) * (X.presheaf.map (homOfLE h).op) (1 : sections X V) = x.val
       rw [map_one, mul_one]
     · rw [dite_eq_right h]
-      have hx0 : (x.1 : sections X W) = 0 := mem_extZeroSub_of_not_le h _ x.2
+      have hx0 : (x.val : sections X W) = 0 := mem_extZeroSub_of_not_le h _ x.property
       have hx : x = 0 := Subtype.ext hx0
       rw [hx, map_zero]
   · intro s
     change (adjInverse V F s).app V (extZeroOne V) = s
     change adjInverseApp V F s V (extZeroOne V) = s
-    change (if h : V ≤ V then ((extZeroOne V).1 : sections X V) • F.res h s else 0) = s
+    change (if h : V ≤ V then ((extZeroOne V).val : sections X V) • F.res h s else 0) = s
     rw [dite_eq_left (le_refl V)]
     change ((1 : sections X V) • F.res (le_refl V) s) = s
     rw [F.res_id, one_smul]

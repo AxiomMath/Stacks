@@ -60,7 +60,7 @@ namespace AlgebraicGeometry
 noncomputable def specFieldResidueIso (K : Type u) [Field K]
     (x : Spec (CommRingCat.of K)) :
     (Spec (CommRingCat.of K)).residueField x ≅ CommRingCat.of K := by
-  let : x.asIdeal.IsPrime := x.2
+  let : x.asIdeal.IsPrime := x.isPrime
   exact Scheme.Spec.residueFieldIso (CommRingCat.of K) x ≪≫
     (x.asIdeal.algEquivResidueFieldOfField.symm.toRingEquiv.toCommRingCatIso)
 

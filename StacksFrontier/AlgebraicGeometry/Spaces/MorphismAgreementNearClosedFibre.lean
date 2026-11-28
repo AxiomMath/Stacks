@@ -167,7 +167,7 @@ theorem exists_isOpenSubspace_comp_eq_of_forall_adicFibreMap_eq [IsNoetherianRin
     rw [hsec]
     rfl
   · ext V ⟨x, w, rfl⟩
-    exact congrArg (fun g => g.app V w.1) hkφ
+    exact congrArg (fun g => g.app V w.val) hkφ
 
 /-- **An open subspace containing an adic fibre of a proper space is everything.** Let `A` be
 complete with respect to `I` and `X` proper over `Spec A`. An open subspace `W ⊆ X` containing
@@ -208,7 +208,7 @@ theorem eq_top_of_isOpenSubspace_of_forall_range_adicFibre_le [IsAdicComplete I 
   obtain ⟨_, ⟨z', hz', rfl⟩, hm⟩ := hmC
   -- the closed point lies in `V(I)`
   have hIM : I ^ (n + 1) ≤ M := (Ideal.pow_le_self (Nat.succ_ne_zero n)).trans
-    ((IsAdicComplete.le_jacobson_bot I).trans (sInf_le ⟨bot_le, hM⟩))
+    ((IsAdicComplete.le_jacobson I).trans (Ring.jacobson_le_of_isMaximal M))
   let t : PrimeSpectrum (A ⧸ I ^ (n + 1)) :=
     ⟨M.map (Ideal.Quotient.mk _), Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
       (by rwa [Ideal.mk_ker])⟩

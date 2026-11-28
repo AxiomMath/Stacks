@@ -197,7 +197,7 @@ theorem isPrincipalDivisorCycleOfGood_cycleGroupClosedPushforward_of_iso
   obtain ⟨T₀, rfl⟩ := IntegralClosedSubspace.surjective_pushforward_of_iso D.site D.base
     D.base_mem hX.1 hY.1 hintX.isDecentSpace hintY.isDecentSpace e T
   change cycleClosedPushforward D hY.1 hX.1 (isDecentSpace_of_isGood D sY hY)
-      (isClosedImmersion_of_isIso D.site D.base D.base_mem e.hom) c.1 _ = _
+      (isClosedImmersion_of_isIso D.site D.base D.base_mem e.hom) c.val _ = _
   rw [cycleClosedPushforward_apply_pushforward, congrFun heq T₀]
   have hcodeq := codimension_integralClosedSubspaceSupport_pushforward_of_iso D.site D.base
     D.base_mem hX.1 hY.1 hintY.isDecentSpace e T₀

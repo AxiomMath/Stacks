@@ -111,7 +111,7 @@ theorem exists_affineOpen_ideal_eq_span_pair (D D' : X.IdealSheafData)
   have hWU : W ≤ (⟨U, hU⟩ : X.affineOpens) := X.affineBasicOpen_le (V := ⟨U, hU⟩) a₀
   have hWV : W ≤ (⟨V, hV⟩ : X.affineOpens) :=
     hab.trans_le (X.affineBasicOpen_le (V := ⟨V, hV⟩) b₀)
-  refine ⟨W.1, W.2, hxW, (X.presheaf.map (homOfLE hWU).op).hom a,
+  refine ⟨W.val, W.property, hxW, (X.presheaf.map (homOfLE hWU).op).hom a,
     (X.presheaf.map (homOfLE hWV).op).hom b, isRegular_res_of_isAffineOpen hU ha hWU,
     isRegular_res_of_isAffineOpen hV hb hWV, ideal_eq_span_res hWU hDa,
     ideal_eq_span_res hWV hDb⟩

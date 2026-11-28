@@ -133,7 +133,7 @@ lemma bijective_resCochain (S : Finset ℤ) (n : ℤ)
     · exact congrFun h ⟨p, hp⟩
     · exact (hS p hp).eq_of_tgt _ _
   · funext p
-    rw [resCochain_apply, Cochain.mk_v, dite_eq_left p.2, eqToHom_refl, Category.comp_id]
+    rw [resCochain_apply, Cochain.mk_v, dite_eq_left p.property, eqToHom_refl, Category.comp_id]
 
 end Window
 

@@ -400,26 +400,26 @@ section
 variable (U : SSet.{w}) (N : ℕ)
 
 /-- The simplices of `U` of dimension `≤ N`. -/
-private abbrev dimLE : ObjectProperty U.Elements := fun x => x.1.unop.len ≤ N
+private abbrev dimLE : ObjectProperty U.Elements := fun x => x.obj.unop.len ≤ N
 
 variable (z : U.Elements)
 
 /-- The object of `CostructuredArrow (dimLE U N).ι z` given by a simplex `v` of dimension
 `k ≤ N` presenting the simplex `z` as `U(φ)(v)`. -/
-private def costructuredArrowMk {k : ℕ} (hk : k ≤ N) (v : U _⦋k⦌) (φ : ⦋z.1.unop.len⦌ ⟶ ⦋k⦌)
-    (h : U.map φ.op v = z.2) : CostructuredArrow (dimLE U N).ι z :=
+private def costructuredArrowMk {k : ℕ} (hk : k ≤ N) (v : U _⦋k⦌) (φ : ⦋z.obj.unop.len⦌ ⟶ ⦋k⦌)
+    (h : U.map φ.op v = z.val) : CostructuredArrow (dimLE U N).ι z :=
   CostructuredArrow.mk (Y := (⟨U.elementsMk (op ⦋k⦌) v, hk⟩ : (dimLE U N).FullSubcategory))
     (show U.elementsMk (op ⦋k⦌) v ⟶ z from ⟨φ.op, h⟩)
 
 /-- Every object of `CostructuredArrow (dimLE U N).ι z` is of the form `costructuredArrowMk`. -/
 private lemma eq_costructuredArrowMk (x : CostructuredArrow (dimLE U N).ι z) :
-    x = costructuredArrowMk U N z x.left.property x.left.obj.2 x.hom.hom.unop x.hom.map_val := rfl
+    x = costructuredArrowMk U N z x.left.property x.left.obj.val x.hom.hom.unop x.hom.map_val := rfl
 
 /-- A morphism between two such objects: the target simplex `v'` is the image `U(ψ)(v)` of
 the source simplex and the presentation `φ` of `z` factors as `φ' ≫ ψ`. -/
 private lemma nonempty_hom {k k' : ℕ} (hk : k ≤ N) (hk' : k' ≤ N) (v : U _⦋k⦌) (v' : U _⦋k'⦌)
-    (φ : ⦋z.1.unop.len⦌ ⟶ ⦋k⦌) (φ' : ⦋z.1.unop.len⦌ ⟶ ⦋k'⦌) (h : U.map φ.op v = z.2)
-    (h' : U.map φ'.op v' = z.2) (ψ : ⦋k'⦌ ⟶ ⦋k⦌) (hv : U.map ψ.op v = v')
+    (φ : ⦋z.obj.unop.len⦌ ⟶ ⦋k⦌) (φ' : ⦋z.obj.unop.len⦌ ⟶ ⦋k'⦌) (h : U.map φ.op v = z.val)
+    (h' : U.map φ'.op v' = z.val) (ψ : ⦋k'⦌ ⟶ ⦋k⦌) (hv : U.map ψ.op v = v')
     (hφ : φ' ≫ ψ = φ) :
     Nonempty (costructuredArrowMk U N z hk v φ h ⟶ costructuredArrowMk U N z hk' v' φ' h') :=
   ⟨CostructuredArrow.homMk (ObjectProperty.homMk (P := dimLE U N)
@@ -428,16 +428,16 @@ private lemma nonempty_hom {k k' : ℕ} (hk : k ≤ N) (hk' : k' ≤ N) (v : U _
 
 /-- The homomorphisms of `U.Elements` between two simplices form a finite set. -/
 private lemma finite_elements_hom (x y : U.Elements) : Finite (x ⟶ y) := by
-  have : Finite (x.1 ⟶ y.1) :=
-    Finite.of_equiv _ (Opposite.equivToOpposite (α := (y.1.unop ⟶ x.1.unop)))
-  exact Finite.of_injective (fun f : x ⟶ y => f.1) fun a b h => Functor.Elements.Hom.ext h
+  have : Finite (x.obj ⟶ y.obj) :=
+    Finite.of_equiv _ (Opposite.equivToOpposite (α := (y.obj.unop ⟶ x.obj.unop)))
+  exact Finite.of_injective (fun f : x ⟶ y => f.hom) fun a b h => Functor.Elements.Hom.ext h
 
 /-- The simplices of dimension `≤ N` of a simplicial set with finitely many simplices in
 each dimension form a finite set. -/
 private lemma finite_dimLE [U.Finite] : Finite (dimLE U N).FullSubcategory :=
   Finite.of_surjective (α := Σ k : Fin (N + 1), U _⦋(k : ℕ)⦌)
     (fun p => ⟨U.elementsMk (op ⦋(p.1 : ℕ)⦌) p.2, p.1.is_le⟩)
-    fun x => ⟨⟨⟨x.obj.1.unop.len, Nat.lt_succ_of_le x.property⟩, x.obj.2⟩, rfl⟩
+    fun x => ⟨⟨⟨x.obj.obj.unop.len, Nat.lt_succ_of_le x.property⟩, x.obj.val⟩, rfl⟩
 
 /-- Limits indexed by the simplices of dimension `≤ N` exist in any category with finite
 limits. -/
@@ -471,9 +471,9 @@ private lemma lt_of_nonDegenerate {m : ℕ} (y : U.nonDegenerate m) : m < d := b
 /-- Every object of `CostructuredArrow (dimLE U (2 * d)).ι z` receives a morphism from an
 object whose simplex is nondegenerate, hence of dimension `< d`. -/
 private lemma exists_nonDegenerate_hom (z : U.Elements) {k : ℕ} (hk : k ≤ 2 * d) (v : U _⦋k⦌)
-    (φ : ⦋z.1.unop.len⦌ ⟶ ⦋k⦌) (h : U.map φ.op v = z.2) :
-    ∃ (m : ℕ) (hm : m ≤ 2 * d) (_ : m < d) (y : U _⦋m⦌) (ψ : ⦋z.1.unop.len⦌ ⟶ ⦋m⦌)
-      (h' : U.map ψ.op y = z.2),
+    (φ : ⦋z.obj.unop.len⦌ ⟶ ⦋k⦌) (h : U.map φ.op v = z.val) :
+    ∃ (m : ℕ) (hm : m ≤ 2 * d) (_ : m < d) (y : U _⦋m⦌) (ψ : ⦋z.obj.unop.len⦌ ⟶ ⦋m⦌)
+      (h' : U.map ψ.op y = z.val),
       Nonempty (costructuredArrowMk U (2 * d) z hm y ψ h' ⟶
         costructuredArrowMk U (2 * d) z hk v φ h) := by
   obtain ⟨m, e, -, y, hy⟩ := U.exists_nonDegenerate (n := k) v
@@ -487,16 +487,16 @@ private lemma exists_nonDegenerate_hom (z : U.Elements) {k : ℕ} (hk : k ≤ 2 
 /-- Any two objects of `CostructuredArrow (dimLE U (2 * d)).ι z` are connected by a
 zigzag. -/
 private lemma zigzag_obj (z : U.Elements) {k₁ k₂ : ℕ} (hk₁ : k₁ ≤ 2 * d) (hk₂ : k₂ ≤ 2 * d)
-    (v₁ : U _⦋k₁⦌) (v₂ : U _⦋k₂⦌) (φ₁ : ⦋z.1.unop.len⦌ ⟶ ⦋k₁⦌) (φ₂ : ⦋z.1.unop.len⦌ ⟶ ⦋k₂⦌)
-    (h₁ : U.map φ₁.op v₁ = z.2) (h₂ : U.map φ₂.op v₂ = z.2) :
+    (v₁ : U _⦋k₁⦌) (v₂ : U _⦋k₂⦌) (φ₁ : ⦋z.obj.unop.len⦌ ⟶ ⦋k₁⦌) (φ₂ : ⦋z.obj.unop.len⦌ ⟶ ⦋k₂⦌)
+    (h₁ : U.map φ₁.op v₁ = z.val) (h₂ : U.map φ₂.op v₂ = z.val) :
     Zigzag (costructuredArrowMk U (2 * d) z hk₁ v₁ φ₁ h₁)
       (costructuredArrowMk U (2 * d) z hk₂ v₂ φ₂ h₂) := by
   obtain ⟨m₁, hm₁, hmd₁, y₁, ψ₁, hy₁, ⟨g₁⟩⟩ := exists_nonDegenerate_hom U d z hk₁ v₁ φ₁ h₁
   obtain ⟨m₂, hm₂, hmd₂, y₂, ψ₂, hy₂, ⟨g₂⟩⟩ := exists_nonDegenerate_hom U d z hk₂ v₂ φ₂ h₂
   obtain ⟨j, hj, l, χ₁, χ₂, e₁, e₂, e₃⟩ :=
-    exists_mediator U y₁ y₂ z.1.unop.len ψ₁ ψ₂ (hy₁.trans hy₂.symm)
+    exists_mediator U y₁ y₂ z.obj.unop.len ψ₁ ψ₂ (hy₁.trans hy₂.symm)
   have hj' : j ≤ 2 * d := by lia
-  have hw : U.map l.op (U.map χ₁.op y₁) = z.2 := by
+  have hw : U.map l.op (U.map χ₁.op y₁) = z.val := by
     simp only [← Functor.map_comp_apply, ← op_comp, e₁]
     exact hy₁
   obtain ⟨w₁⟩ := nonempty_hom U (2 * d) z hm₁ hj' y₁ (U.map χ₁.op y₁) ψ₁ l hy₁ hw χ₁ rfl e₁
@@ -511,12 +511,12 @@ functor. -/
 private lemma initial_ι : (dimLE U (2 * d)).ι.Initial where
   out z := by
     have : Nonempty (CostructuredArrow (dimLE U (2 * d)).ι z) := by
-      obtain ⟨m, e, -, y, hy⟩ := U.exists_nonDegenerate (n := z.1.unop.len) z.2
+      obtain ⟨m, e, -, y, hy⟩ := U.exists_nonDegenerate (n := z.obj.unop.len) z.val
       have : m < d := lt_of_nonDegenerate U d y
       exact ⟨costructuredArrowMk U (2 * d) z (by lia) (y : U _⦋m⦌) e hy.symm⟩
     refine zigzag_isConnected fun x y => ?_
     rw [eq_costructuredArrowMk U (2 * d) z x, eq_costructuredArrowMk U (2 * d) z y]
-    exact zigzag_obj U d z x.left.property y.left.property x.left.obj.2 y.left.obj.2
+    exact zigzag_obj U d z x.left.property y.left.property x.left.obj.val y.left.obj.val
       x.hom.hom.unop y.hom.hom.unop x.hom.map_val y.hom.map_val
 
 end
@@ -698,7 +698,7 @@ private noncomputable def limπ (m : SimplexCategoryᵒᵖ) (a : A.obj m) : limO
 private lemma limObj_hom_ext {X : C} {f g : X ⟶ limObj V A}
     (h : ∀ (m : SimplexCategoryᵒᵖ) (a : A.obj m), f ≫ limπ V A m a = g ≫ limπ V A m a) :
     f = g :=
-  limit.hom_ext fun p ↦ h p.1 p.2
+  limit.hom_ext fun p ↦ h p.obj p.val
 
 /-- The projections of `limObj V A` are compatible with the structure maps of `V`:
 `π_a ≫ V(θ) = π_{A(θ)(a)}`. -/
@@ -720,11 +720,11 @@ private noncomputable def limObjEquiv (X : C) :
     limit.lift (diag V A)
       { pt := X
         π :=
-          { app := fun p ↦ y.app p.1 p.2
+          { app := fun p ↦ y.app p.obj p.val
             naturality := fun {p q} θ ↦ by
               rw [Functor.const_obj_map]
               exact (Category.id_comp _).trans
-                ((app_comp_map V A y θ.1 p.2).trans (by rw [θ.2])).symm } }
+                ((app_comp_map V A y θ.hom p.val).trans (by rw [θ.map_val])).symm } }
   left_inv f := limObj_hom_ext V A fun m a ↦ limit.lift_π (F := diag V A) _ (A.elementsMk m a)
   right_inv y :=
     by ext m a; exact limit.lift_π (F := diag V A) _ (A.elementsMk m a)

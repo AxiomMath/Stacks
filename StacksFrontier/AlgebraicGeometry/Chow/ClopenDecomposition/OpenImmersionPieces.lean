@@ -107,7 +107,7 @@ original cycle at the point corresponding under the inverse. -/
 private theorem properPushforward_apply_of_iso {A B : Scheme.{u}} (sA : A ⟶ C.S)
     [LocallyOfFiniteType sA] (sB : B ⟶ C.S) [LocallyOfFiniteType sB] (i : A ≅ B)
     (hi : i.hom ≫ sB = sA) (k : ℤ) (c : CycleGroup C sA k) (b : B) :
-    (properPushforward C sA sB i.hom hi k c).1 b = c.1 (i.inv b) := by
+    (properPushforward C sA sB i.hom hi k c).val b = c.val (i.inv b) := by
   have hpt : i.hom (i.inv b) = b := by simp [← Scheme.Hom.comp_apply]
   have h := properPushforward_apply_of_isIso C sA sB i.hom hi k c (i.inv b)
   rwa [hpt] at h

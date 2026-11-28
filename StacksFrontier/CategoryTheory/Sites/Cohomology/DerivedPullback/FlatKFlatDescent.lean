@@ -107,7 +107,7 @@ universe v w u
 
 attribute [local instance] HasDerivedCategory.standard
 
-variable (Y : RingedTopos.{u, u, u})
+variable (Y : RingedSite.{u, u, u})
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [HasSheafify Y.J AddCommGrpCat.{u}] [Y.J.WEqualsLocallyBijective AddCommGrpCat.{u}]
 

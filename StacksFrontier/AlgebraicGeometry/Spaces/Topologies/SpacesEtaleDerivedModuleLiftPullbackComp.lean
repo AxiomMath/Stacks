@@ -18,6 +18,9 @@ pullbacks of modules, with the composition isomorphism of those exact pullbacks.
   the composition isomorphism of the exact pullbacks of modules.
 -/
 
+attribute [local instance]
+  AlgebraicGeometry.Space.hasLeftDerivedFunctor_pullbackOnHomotopy_spacesEtaleRingedToposHom
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -25,7 +28,6 @@ open CategoryTheory CategoryTheory.Limits
 universe u
 
 attribute [local instance 20000] AddCommGrpCat.FilteredColimits.forget_preservesFilteredColimits
-attribute [-instance] Stacks.ConstantSheaf.hasWeakSheafify_addCommGrp_of_univLE
 
 namespace AlgebraicGeometry.BigEtaleSpaceSite
 

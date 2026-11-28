@@ -65,8 +65,6 @@ namespace Stacks.AlgebraicGeometry.IdealOfClosedSubscheme
 universe u w
 
 attribute [local instance] ProjectiveSpectrum.isPrime
-attribute [local instance_reducible] ProjectiveSpectrum.top
-attribute [local implicit_reducible] TopCat.Sheaf sheafCompose
 
 variable {S : Type u} {σ : Type w} [CommRing S] [SetLike σ S] [AddSubgroupClass σ S]
   (𝒮 : ℕ → σ) [GradedRing 𝒮]
@@ -253,7 +251,7 @@ private theorem componentsVanish_mul_left {Z : Scheme.{u}} (i : Z ⟶ Proj 𝒮)
     (ha : ComponentsVanish 𝒮 i a) : ComponentsVanish 𝒮 i (c * a) := by
   induction c using DirectSum.Decomposition.inductionOn 𝒮 with
   | zero => simpa [zero_mul] using componentsVanish_zero 𝒮 i
-  | @homogeneous m b => exact componentsVanish_mul_homogeneous 𝒮 i ha m b.2
+  | @homogeneous m b => exact componentsVanish_mul_homogeneous 𝒮 i ha m b.property
   | add b c hb hc =>
     rw [add_mul]
     exact componentsVanish_add 𝒮 i hb hc
@@ -288,10 +286,10 @@ public theorem mem_idealOfClosedSubscheme_iff {Z : Scheme.{u}} (i : Z ⟶ Proj �
       by_cases hk : k = n
       · subst k
         rw [show (DirectSum.decompose 𝒮 (b : S)) n = b from
-          Subtype.ext (DirectSum.decompose_of_mem_same 𝒮 b.2)]
+          Subtype.ext (DirectSum.decompose_of_mem_same 𝒮 b.property)]
         exact hb
       · rw [show (DirectSum.decompose 𝒮 (b : S)) k = 0 from
-          Subtype.ext (DirectSum.decompose_of_mem_ne 𝒮 b.2 (Ne.symm hk))]
+          Subtype.ext (DirectSum.decompose_of_mem_ne 𝒮 b.property (Ne.symm hk))]
         exact map_zero _
     · exact componentsVanish_zero 𝒮 i
     · exact fun x y _ _ hx hy => componentsVanish_add 𝒮 i hx hy
@@ -308,7 +306,7 @@ public theorem idealOfClosedSubscheme_isHomogeneous {Z : Scheme.{u}} (i : Z ⟶ 
   rw [idealOfClosedSubscheme]
   refine Ideal.homogeneous_span 𝒮 _ ?_
   rintro a ⟨n, b, rfl, -⟩
-  exact ⟨n, b.2⟩
+  exact ⟨n, b.property⟩
 
 end Stacks.AlgebraicGeometry.IdealOfClosedSubscheme
 

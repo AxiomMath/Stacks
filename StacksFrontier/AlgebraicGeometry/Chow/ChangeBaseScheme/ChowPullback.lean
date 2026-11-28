@@ -322,22 +322,22 @@ theorem baseChangeCyclePullback_maps_rationalEquivalences (k : ℤ) :
         integralZeroSection (h₀ j) ζ hζ
     · exact notMem_range_constantSection_of_mem_schemeAssociatedPoints B f (W j)
         integralInfinitySection (hInf j) ζ hζ
-  · calc (baseChangeCyclePullback B f k α).1 x
-        = α.1 ((pullback.fst f B.g).base x) *
+  · calc (baseChangeCyclePullback B f k α).val x
+        = α.val ((pullback.fst f B.g).base x) *
             flatPullbackWeight B.baseChange (pullback.snd f B.g) (pullback.fst f B.g)
               (k + B.c) x := baseChangeCyclePullback_apply B f k α x
-      _ = (∑ᶠ j : J, (fibreDifference B.base f k (W j)).1 ((pullback.fst f B.g).base x)) *
+      _ = (∑ᶠ j : J, (fibreDifference B.base f k (W j)).val ((pullback.fst f B.g).base x)) *
             flatPullbackWeight B.baseChange (pullback.snd f B.g) (pullback.fst f B.g)
               (k + B.c) x := by rw [hcoeff]; rfl
-      _ = ∑ᶠ j : J, (fibreDifference B.base f k (W j)).1 ((pullback.fst f B.g).base x) *
+      _ = ∑ᶠ j : J, (fibreDifference B.base f k (W j)).val ((pullback.fst f B.g).base x) *
             flatPullbackWeight B.baseChange (pullback.snd f B.g) (pullback.fst f B.g)
               (k + B.c) x := finsum_mul _ _
       _ = ∑ᶠ j : J,
-            (baseChangeCyclePullback B f k (fibreDifference B.base f k (W j))).1 x := rfl
+            (baseChangeCyclePullback B f k (fibreDifference B.base f k (W j))).val x := rfl
       _ = ∑ᶠ j : J, (fibreDifference B.baseChange (pullback.snd f B.g) (k + B.c)
-            (baseChangedFamily f B.g (W j))).1 x :=
+            (baseChangedFamily f B.g (W j))).val x :=
           finsum_congr fun j ↦ congrArg
-            (fun z : CycleGroup B.baseChange (pullback.snd f B.g) (k + B.c) ↦ z.1 x)
+            (fun z : CycleGroup B.baseChange (pullback.snd f B.g) (k + B.c) ↦ z.val x)
             (baseChangeCyclePullback_fibreDifference B f k (W j) (hzero j) (hinfty j))
 
 /-- **Stacks Project, Tag 0FVJ, the map on Chow groups.** The homomorphism

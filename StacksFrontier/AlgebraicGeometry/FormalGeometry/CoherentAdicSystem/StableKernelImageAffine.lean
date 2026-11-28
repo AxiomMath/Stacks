@@ -219,7 +219,7 @@ public theorem projectedSubmoduleAdicQuotientMap_bijective {R M N₁ N₂ : Type
     intro z
     induction z using Submodule.Quotient.induction_on with
     | _ y =>
-      obtain ⟨x, hx⟩ := y.2
+      obtain ⟨x, hx⟩ := y.property
       have hy : y = quotientComapSubtypeEquivRange p₁ K (Submodule.Quotient.mk x) := by
         refine Subtype.ext ?_
         rw [quotientComapSubtypeEquivRange_mk]

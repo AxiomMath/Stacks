@@ -108,20 +108,20 @@ theorem isAdic_span_p :
       simpa [q] using mem_span_p_pow_iff_valuation_le p n x
     rw [hset]
     exact (Valued.isOpen_closedBall (ℂ_[p]) (pow_ne_zero n hq0)).preimage
-      continuous_subtype_val
+      continuous_subtypeVal
   · intro U hU
     have hbasis : (𝓝 (0 : PadicComplexInt p)).HasBasis (fun (_ : Units
         (MonoidWithZeroHom.ValueGroup₀ (.ofClass v))) => True)
-        (fun γ => {x : PadicComplexInt p | v.restrict (x : ℂ_[p]) < γ.1}) := by
+        (fun γ => {x : PadicComplexInt p | v.restrict (x : ℂ_[p]) < γ.val}) := by
       rw [nhds_subtype_eq_comap]
       exact (Valued.hasBasis_nhds_zero (ℂ_[p]) ℝ≥0).comap
         (Subtype.val : PadicComplexInt p → ℂ_[p])
     obtain ⟨γ, -, hγ⟩ := hbasis.mem_iff.mp hU
     obtain ⟨n, hn⟩ := @exists_pow_lt _ _ _ _
       (Units.instMulArchimedean (MonoidWithZeroHom.ValueGroup₀ (.ofClass v))) _ hqult γ
-    have hnval : (qu ^ n).1 < γ.1 := hn
+    have hnval : (qu ^ n).val < γ.val := hn
     refine ⟨n, fun x hx => ?_⟩
-    have hxle : v.restrict (x : ℂ_[p]) ≤ (qu ^ n).1 := by
+    have hxle : v.restrict (x : ℂ_[p]) ≤ (qu ^ n).val := by
       simpa [qu, q] using (mem_span_p_pow_iff_valuation_le p n x).1 hx
     exact hγ (hxle.trans_lt hnval)
 

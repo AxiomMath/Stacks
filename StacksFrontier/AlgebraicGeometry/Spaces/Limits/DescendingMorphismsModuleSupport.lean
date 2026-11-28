@@ -66,8 +66,6 @@ namespace AlgebraicGeometry.Space.MorphismDescentSituation
 
 attribute [local instance] pointTopology
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for limits of presheaves on the big fppf site is deep (see the docstring)
 /-- Pullbacks of presheaves on the big fppf site over `S` (instance search times out without
 this shortcut). -/
 local instance hasPullbacks_presheaf_descendingMorphismsModuleSupport
@@ -116,15 +114,15 @@ def sourceLimitToSource₀ : D.sourceLimitSpace ⟶ D.source₀Space :=
     D.sourceLimitToSource₀.hom =
       pullback.snd (limit.π D.base (op D.initial)) D.sourceToBase := rfl
 
-variable (F₀ : Modules.{u, u} B S hS D.source₀Space.1 D.source₀Space.2)
+variable (F₀ : Modules.{u, u} B S hS D.source₀Space.obj D.source₀Space.property)
 
 /-- `F_i`, the pullback of a module on `X₀` to the stage `X_i`. -/
 def moduleAt (i : I) (hi : D.initial ≤ i) :
-    Modules.{u, u} B S hS (D.sourceAtSpace i hi).1 (D.sourceAtSpace i hi).2 :=
+    Modules.{u, u} B S hS (D.sourceAtSpace i hi).obj (D.sourceAtSpace i hi).property :=
   (modulePullback B S hS (D.sourceAtToSource₀ i hi)).obj F₀
 
 /-- `F`, the pullback of a module on `X₀` to the limit `X`. -/
-def moduleLimit : Modules.{u, u} B S hS D.sourceLimitSpace.1 D.sourceLimitSpace.2 :=
+def moduleLimit : Modules.{u, u} B S hS D.sourceLimitSpace.obj D.sourceLimitSpace.property :=
   (modulePullback B S hS D.sourceLimitToSource₀).obj F₀
 
 /-- **Stacks 07TZ part (3) at a stage.** The support of `F_i` is the inverse image of the

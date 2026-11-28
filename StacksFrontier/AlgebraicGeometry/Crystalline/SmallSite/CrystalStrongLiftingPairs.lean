@@ -48,6 +48,13 @@ let `D_P` be the `p`-adic completion of `D_{P, γ}(ker f)`.
 * [Stacks Project, Tag 07K4](https://stacks.math.columbia.edu/tag/07K4)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public noncomputable section
 
 open CategoryTheory AlgebraicGeometry DividedPowers

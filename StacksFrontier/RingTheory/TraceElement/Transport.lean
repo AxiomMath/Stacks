@@ -85,7 +85,7 @@ theorem exists_traceCandidate_eq_sum (F : FiniteOpenFactorization.{u, v, w} A B)
       (∀ c : F.middle, ∑ i, l i c • b i = algebraMap F.middle B c) ∧
         traceCandidate F = ∑ i, dualizingModule.tmul F (l i) (b i) := by
   obtain ⟨S, hS, hτ⟩ := exists_traceCandidate_repr F
-  refine ⟨S, inferInstance, fun p ↦ p.1.1, fun p ↦ p.1.2, fun c ↦ ?_, ?_⟩
+  refine ⟨S, inferInstance, fun p ↦ p.val.1, fun p ↦ p.val.2, fun c ↦ ?_, ?_⟩
   · rw [← hS c]
     exact Finset.sum_coe_sort S (fun p ↦ p.2 c • p.1)
   · rw [hτ]

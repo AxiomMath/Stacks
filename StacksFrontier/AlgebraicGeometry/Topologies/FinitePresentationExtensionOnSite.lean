@@ -87,7 +87,7 @@ theorem imageSieveOfHom_mem_of_isColimit [HasSheafify J AddCommGrpCat.{m}]
     (cokernel.condition (LocalImage.localImage a).ι) hker X x hx'
   refine (LocalImage.mem_localImage a x).1 ?_
   rw [← hy, LocalImage.submodule_ι_app]
-  exact y.2
+  exact y.property
 
 end LocalImage
 
@@ -691,9 +691,9 @@ theorem isFinitePresentationOnSite_middle {X₁ X₂ X₃ : SheafOfModules.{w} R
     X₂.IsFinitePresentationOnSite := by
   constructor
   intro U
-  refine ⟨{ V : Over U // HasSectionsPresentation J X₂ V.left }, fun i => i.1.left,
-    fun i => i.1.hom, ?_,
-    fun i => hasFiniteGlobalPresentation_over_of_hasSectionsPresentation i.2⟩
+  refine ⟨{ V : Over U // HasSectionsPresentation J X₂ V.left }, fun i => i.val.left,
+    fun i => i.val.hom, ?_,
+    fun i => hasFiniteGlobalPresentation_over_of_hasSectionsPresentation i.property⟩
   obtain ⟨I₁, V₁, f₁, hc₁, hpr₁⟩ := h₁.locally_hasFiniteGlobalPresentation U
   obtain ⟨I₃, V₃, f₃, hc₃, hpr₃⟩ := h₃.locally_hasFiniteGlobalPresentation U
   refine J.transitive (J.intersection_covering hc₁ hc₃) _ fun Y g hg => ?_

@@ -171,7 +171,7 @@ theorem exists_finite_germ_cover_of_compactSpace {Ω : Type u} [Field Ω]
   have := M.noetherianSpace_pullback_etale x V
   set S : Set ↥(pullback V.hom (pullback.fst M.f x)) := {z | ¬ ∃ a : ℕ, a + q ≤ e ∧ a + 1 ≤ e ∧
     pullback.snd V.hom (pullback.fst M.f x) z ∈ Scheme.trdegLESet Ω (pullback.snd M.f x) a}
-  choose W hW hkill z' hz' using fun z : S ↦ hpt z.1 z.2
+  choose W hW hkill z' hz' using fun z : S ↦ hpt z.val z.property
   let pmf : ∀ i : S, pullback (W i).hom (pullback.fst M.f x) ⟶
       pullback V.hom (pullback.fst M.f x) := fun i ↦
     pullback.map (W i).hom (pullback.fst M.f x) V.hom (pullback.fst M.f x) (hW i).left (𝟙 _)
@@ -183,8 +183,8 @@ theorem exists_finite_germ_cover_of_compactSpace {Ω : Type u} [Field Ω]
   refine ⟨t.card, fun k ↦ W (ε.symm k), fun k ↦ hW (ε.symm k), fun k ↦ hkill _,
     fun z hz ↦ ?_⟩
   obtain ⟨i, hi, w, hw⟩ := Set.mem_iUnion₂.1 (ht hz)
-  obtain ⟨k, hk⟩ : ∃ k : Fin t.card, ∃ w' : ↥(pullback (W (ε.symm k).1).hom (pullback.fst M.f x)),
-      pmf (ε.symm k).1 w' = z :=
+  obtain ⟨k, hk⟩ : ∃ k : Fin t.card, ∃ w' : ↥(pullback (W (ε.symm k).val).hom (pullback.fst M.f x)),
+      pmf (ε.symm k).val w' = z :=
     ⟨ε ⟨i, hi⟩, by rw [ε.symm_apply_apply]; exact ⟨w, hw⟩⟩
   exact ⟨k, hk⟩
 

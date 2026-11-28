@@ -156,7 +156,9 @@ theorem fourierTwistModel_comp_affineLineMul (σ : K) {Xs : Scheme.{u}} {u' : Xs
     specHomRingHom_specMap, specHomRingHom_comp_specMap, specHomRingHom_specMap,
     specHomRingHom_specMap]
   refine Polynomial.ringHom_ext (fun c => ?_) ?_
-  · simp
+  · -- `simp` puts `algebraMap k K[X] c` in the `single 0` form, which is `C` by definition
+    simp
+    rfl
   · simp only [RingHom.comp_apply, coe_eval₂RingHom, eval₂_X, coe_mapRingHom, map_X,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X, map_mul]
     rw [mul_comm]

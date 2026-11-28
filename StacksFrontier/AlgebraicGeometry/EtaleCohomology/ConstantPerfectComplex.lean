@@ -107,8 +107,8 @@ theorem SmallEtale.ofArrows_mem_topology_iff {V : SmallEtale B S hS} {I : Type*}
     (show (geometricPointFiber B S hS (t.map (B.inclusion.map V.obj.hom))).obj V from
       ⟨t.hom, rfl⟩)
   obtain ⟨i, a, ha⟩ := (Sieve.mem_ofArrows_iff U f g).mp hg
-  refine ⟨i, (SmallEtale.toScheme B S hS).map a (y.1 default), ?_⟩
-  have hy' : y.1 ≫ (SmallEtale.toScheme B S hS).map g = t.hom := congrArg Subtype.val hy
+  refine ⟨i, (SmallEtale.toScheme B S hS).map a (y.val default), ?_⟩
+  have hy' : y.val ≫ (SmallEtale.toScheme B S hS).map g = t.hom := congrArg Subtype.val hy
   have hx : t.hom default = x := GeometricPoint.ofPoint_liesOver _ x
   rw [ha, Functor.map_comp] at hy'
   rw [← hx, ← hy']

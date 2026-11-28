@@ -226,7 +226,7 @@ private theorem dim_le_one_of_lt_two {d : WithBot ℕ∞} (hd : d < 2) : d ≤ 1
 /-- The local dimension at a point is at most the global dimension. -/
 private theorem topologicalKrullDimAt_le_global {Y : Type*} [TopologicalSpace Y] (y : Y) :
     topologicalKrullDimAt Y y ≤ topologicalKrullDim Y := by
-  change (⨅ U : {U : Set Y // y ∈ U ∧ IsOpen U}, topologicalKrullDim (↥U.1)) ≤ _
+  change (⨅ U : {U : Set Y // y ∈ U ∧ IsOpen U}, topologicalKrullDim (↥U.val)) ≤ _
   exact (iInf_le _ ⟨Set.univ, ⟨Set.mem_univ y, isOpen_univ⟩⟩).trans
     (topologicalKrullDim_subspace_le Y Set.univ)
 
@@ -245,8 +245,8 @@ private theorem ringKrullDim_stalk_ge_two_of_specialization_chain
     2 ≤ ringKrullDim (X.presheaf.stalk x₂) := by
   obtain ⟨U, hU, hx₂U, -⟩ :=
     exists_isAffineOpen_mem_and_subset (show x₂ ∈ (⊤ : X.Opens) from trivial)
-  have hx₁U : x₁ ∈ U := (specializes_iff_forall_open.mp h₁₂) U U.2 hx₂U
-  have hx₀U : x₀ ∈ U := (specializes_iff_forall_open.mp h₀₁) U U.2 hx₁U
+  have hx₁U : x₁ ∈ U := (specializes_iff_forall_open.mp h₁₂) U U.is_open' hx₂U
+  have hx₀U : x₀ ∈ U := (specializes_iff_forall_open.mp h₀₁) U U.is_open' hx₁U
   let p₀ := hU.primeIdealOf ⟨x₀, hx₀U⟩
   let p₁ := hU.primeIdealOf ⟨x₁, hx₁U⟩
   let p₂ := hU.primeIdealOf ⟨x₂, hx₂U⟩
@@ -329,10 +329,10 @@ theorem topologicalKrullDim_exceptionalDivisor_residuePoint (A : Type u) [CommRi
     let z : V.toScheme := genericPoint V.toScheme
     have hstalkV : IsIso ((f ∣_ U).stalkMap z) :=
       ((isIso_iff_isIso_stalkMap (f ∣_ U)).mp hIso).2 _
-    have hstalkAt : IsIso (f.stalkMap z.1) := by
+    have hstalkAt : IsIso (f.stalkMap z.val) := by
       rw [← Arrow.isIso_iff_isIso_of_isIso (morphismRestrictStalkMap f U z).hom]
       exact hstalkV
-    have hz : z.1 = genericPoint (blowUp I) := by
+    have hz : z.val = genericPoint (blowUp I) := by
       change V.ι (genericPoint V.toScheme) = _
       exact hgenVeq
     exact hz ▸ hstalkAt

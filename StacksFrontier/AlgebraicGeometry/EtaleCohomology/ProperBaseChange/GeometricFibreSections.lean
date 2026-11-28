@@ -131,7 +131,7 @@ def isInitialPointSmallEtaleIdElement :
     apply MorphismProperty.Over.Hom.ext
     have h : 𝟙 (Spec (.of Ω)) ≫ morphism.hom.left = U.val.left :=
       congrArg (fun b ↦ b.left) morphism.map_val
-    exact (Category.id_comp morphism.1.left).symm.trans h
+    exact (Category.id_comp morphism.hom.left).symm.trans h
 
 /-- The germ at the canonical point of `Spec Ω` of a section over the final object of the small
 étale site, as a natural transformation in the presheaf. -/

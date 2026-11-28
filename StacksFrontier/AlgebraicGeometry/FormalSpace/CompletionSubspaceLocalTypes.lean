@@ -247,7 +247,7 @@ set-theoretic condition of Stacks 0AIS by
 `AlgebraicGeometry.FormalSpace.satisfiesSetTheoreticCondition_completionSubspace`, so that the
 three clauses of Stacks 0GXY share this one construction. -/
 private theorem isFormalAtlas_completionSubspace
-    {X : AlgebraicSpaces B S hS} (Z : Subfunctor X.1)
+    {X : AlgebraicSpaces B S hS} (Z : Subfunctor X.obj)
     {Ix : Type (u + 1)} (Xi : Ix → AlgebraicSpaces B S hS) (f : ∀ i, Xi i ⟶ X)
     (hf : ∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         (Space.sheafifiedULiftMap B S hS (f i).hom).hom,
@@ -299,7 +299,7 @@ private theorem isFormalAtlas_completionSubspace
 /-- The atlas of the completion, with the type of its members read off, and the completion a
 formal algebraic space. -/
 private theorem isFormalAndHasAffineEtaleAtlasWithProperty_completionSubspace
-    {X : AlgebraicSpaces B S hS} (Z : Subfunctor X.1) (P : FppfSheaf B S hS → Prop)
+    {X : AlgebraicSpaces B S hS} (Z : Subfunctor X.obj) (P : FppfSheaf B S hS → Prop)
     {Ix : Type (u + 1)} (Xi : Ix → AlgebraicSpaces B S hS) (f : ∀ i, Xi i ⟶ X)
     (hf : ∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         (Space.sheafifiedULiftMap B S hS (f i).hom).hom,
@@ -334,7 +334,7 @@ schemes along ideals are carried as hypotheses, as is the set-theoretic conditio
 0AIS; see the section "What is assumed" of this file. -/
 @[stacks 0GXY "part (1): locally weakly adic; charts and 0AIS condition assumed"]
 theorem isLocallyWeaklyAdic_completionSubspace
-    {X : AlgebraicSpaces B S hS} (Z : Subfunctor X.1)
+    {X : AlgebraicSpaces B S hS} (Z : Subfunctor X.obj)
     {Ix : Type (u + 1)} (Xi : Ix → AlgebraicSpaces B S hS) (f : ∀ i, Xi i ⟶ X)
     (hf : ∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         (Space.sheafifiedULiftMap B S hS (f i).hom).hom,
@@ -371,7 +371,7 @@ schemes along finitely generated ideals are carried as hypotheses, as is the set
 condition of Stacks 0AIS; see the section "What is assumed" of this file. -/
 @[stacks 0GXY "part (2): locally adic star; charts and 0AIS condition assumed"]
 theorem isLocallyAdicStar_completionSubspace
-    {X : AlgebraicSpaces B S hS} (Z : Subfunctor X.1)
+    {X : AlgebraicSpaces B S hS} (Z : Subfunctor X.obj)
     {Ix : Type (u + 1)} (Xi : Ix → AlgebraicSpaces B S hS) (f : ∀ i, Xi i ⟶ X)
     (hf : ∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         (Space.sheafifiedULiftMap B S hS (f i).hom).hom,
@@ -434,7 +434,7 @@ affine schemes along ideals are carried as hypotheses, as is the set-theoretic c
 Stacks 0AIS; see the section "What is assumed" of this file. -/
 @[stacks 0GXY "part (3): locally Noetherian; charts and 0AIS condition assumed"]
 theorem isLocallyNoetherian_completionSubspace
-    {X : AlgebraicSpaces B S hS} (Z : Subfunctor X.1)
+    {X : AlgebraicSpaces B S hS} (Z : Subfunctor X.obj)
     {Ix : Type (u + 1)} (Xi : Ix → AlgebraicSpaces B S hS) (f : ∀ i, Xi i ⟶ X)
     (hf : ∀ i, ∃ hfi : Space.IsRepresentableByAlgebraicSpacesULift.{u + 1} B S hS
         (Space.sheafifiedULiftMap B S hS (f i).hom).hom,

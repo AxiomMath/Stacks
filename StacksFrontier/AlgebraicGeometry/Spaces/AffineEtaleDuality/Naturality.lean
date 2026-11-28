@@ -17,6 +17,8 @@ The comparison map `ψ : (ε^* Hom^•_A(P, I)~)^lift ⟶ SheafHom^•(ε^* P̃,
   `P` and in `(I, J, ι)`.
 -/
 
+attribute [local instance] AlgebraicGeometry.AffineEtaleDuality.epsT_additive
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits Opposite CochainComplex.HomComplex

@@ -323,22 +323,22 @@ theorem stalkwiseUnramified_flat_and_etale_differentOpen :
   have hetale : Etale ((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L) := by
     rw [etale_iff_forall_isEtaleAt]
     intro x
-    have hx : (x.1 : PrimeSpectrum (𝓞 L)) ∉
-        zeroLocus (differentIdeal (𝓞 K) (𝓞 L) : Set (𝓞 L)) := x.2
-    have h := isEtaleAt_of_notMem_zeroLocus_differentIdeal K L x.1 hx
+    have hx : (x.val : PrimeSpectrum (𝓞 L)) ∉
+        zeroLocus (differentIdeal (𝓞 K) (𝓞 L) : Set (𝓞 L)) := x.property
+    have h := isEtaleAt_of_notMem_zeroLocus_differentIdeal K L x.val hx
     have hiso : IsIso ((differentOpen K L).ι.stalkMap x) := inferInstance
     change (((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L).stalkMap x).hom.Flat ∧
       (((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L).stalkMap x).hom.FormallyUnramified ∧
       (((differentOpen K L).ι ≫ ringOfIntegersSpecMap K L).stalkMap x).hom.EssFiniteType
     rw [Scheme.Hom.stalkMap_comp]
     exact ⟨(@RingHom.RespectsIso.cancel_right_isIso _ RingHom.Flat.respectsIso _ _ _
-        (ringOfIntegersSpecMap K L |>.stalkMap x.1) ((differentOpen K L).ι.stalkMap x)
+        (ringOfIntegersSpecMap K L |>.stalkMap x.val) ((differentOpen K L).ι.stalkMap x)
         hiso).mpr h.1,
       (@RingHom.RespectsIso.cancel_right_isIso _ RingHom.FormallyUnramified.respectsIso _ _ _
-        (ringOfIntegersSpecMap K L |>.stalkMap x.1) ((differentOpen K L).ι.stalkMap x)
+        (ringOfIntegersSpecMap K L |>.stalkMap x.val) ((differentOpen K L).ι.stalkMap x)
         hiso).mpr h.2.1,
       (@RingHom.RespectsIso.cancel_right_isIso _ RingHom.EssFiniteType.respectsIso _ _ _
-        (ringOfIntegersSpecMap K L |>.stalkMap x.1) ((differentOpen K L).ι.stalkMap x)
+        (ringOfIntegersSpecMap K L |>.stalkMap x.val) ((differentOpen K L).ι.stalkMap x)
         hiso).mpr h.2.2⟩
   exact ⟨⟨fun x ↦ ((etale_iff_forall_isEtaleAt _).mp hetale x).2.1⟩,
     (Etale.iff_flat_and_formallyUnramified.mp hetale).1, hetale⟩
@@ -410,10 +410,10 @@ theorem etale_morphismRestrict_discriminantOpen [IsGalois K L] :
     Etale (ringOfIntegersSpecMap K L ∣_ discriminantOpen K L) := by
   rw [etale_iff_forall_isEtaleAt]
   intro x
-  have hx : (x.1 : PrimeSpectrum (𝓞 L)) ∈ differentOpen K L := by
+  have hx : (x.val : PrimeSpectrum (𝓞 L)) ∈ differentOpen K L := by
     rw [← preimage_discriminantOpen_of_isGalois K L]
-    exact x.2
-  have h := isEtaleAt_of_notMem_zeroLocus_differentIdeal K L x.1 hx
+    exact x.property
+  have h := isEtaleAt_of_notMem_zeroLocus_differentIdeal K L x.val hx
   have e := morphismRestrictStalkMap (ringOfIntegersSpecMap K L) (discriminantOpen K L) x
   exact ⟨(RingHom.Flat.respectsIso.arrow_mk_iso_iff e).mpr h.1,
     (RingHom.FormallyUnramified.respectsIso.arrow_mk_iso_iff e).mpr h.2.1,

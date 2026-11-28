@@ -37,7 +37,7 @@ sections with scalars restricted along ring maps; here those ring maps are ident
 two identity restrictions are removed by `ModuleCat.restrictScalarsId`.
 
 The morphism of ringed topoi is taken in the sense of Stacks 01D3, part (2), with both ringed
-topoi at `RingedTopos.{u, u, u}`, as for the map of Stacks 08JF it is built from
+topoi at `RingedSite.{u, u, u}`, as for the map of Stacks 08JF it is built from
 (`AlgebraicGeometry.RingedToposHom.derivedPullbackSheafHomMap`).
 
 ## References
@@ -62,7 +62,7 @@ attribute [local instance]
 
 namespace AlgebraicGeometry.RingedToposHom
 
-variable {X Y : RingedTopos.{u, u, u}}
+variable {X Y : RingedSite.{u, u, u}}
   [X.J.HasSheafCompose (forget RingCat.{u})] [Y.J.HasSheafCompose (forget RingCat.{u})]
   [X.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{u} RingCat.{u})]
@@ -91,11 +91,11 @@ attribute [local instance 10000] HasDerivedCategory.standard
 
 /-- Derived global sections with scalars restricted along the identity are derived global
 sections. -/
-def derivedGlobalSectionsRestrictIdIso (Z : RingedTopos.{u, u, u}) :
+def derivedGlobalSectionsRestrictIdIso (Z : RingedSite.{u, u, u}) :
     Stacks.DerivedFunctor.totalRightDerived
         (globalSectionsFunctor (Stacks.SheafOfModules.Tensor.ringSheaf (J := Z.J) Z.O) ⋙
           ModuleCat.restrictScalars (RingHom.id _)) ≅
-      RingedSite.derivedGlobalSectionsModules (RingedTopos.toRingedSite Z) :=
+      RingedSite.derivedGlobalSectionsModules Z :=
   Stacks.DerivedFunctor.totalRightDerivedIsoOfIso _
     (Functor.isoWhiskerLeft _ (ModuleCat.restrictScalarsId _) ≪≫ Functor.rightUnitor _)
 
@@ -105,9 +105,9 @@ def derivedGlobalSectionsRestrictIdIso (Z : RingedTopos.{u, u, u}) :
 adjunction of Stacks 07A6, followed by `RΓ(C, Rf_* N) = RΓ(C', N)` of Stacks 0D6H. -/
 def derivedGlobalSectionsPullbackMap
     (M : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    (RingedSite.derivedGlobalSectionsModules (RingedTopos.toRingedSite Y)).obj M ⟶
+    (RingedSite.derivedGlobalSectionsModules Y).obj M ⟶
       (globalSectionsRestrict f).obj
-        ((RingedSite.derivedGlobalSectionsModules (RingedTopos.toRingedSite X)).obj
+        ((RingedSite.derivedGlobalSectionsModules X).obj
           ((derivedPullback f).obj M)) :=
   (derivedGlobalSectionsRestrictIdIso Y).inv.app M ≫
     Stacks.Cohomology.LerayOfToposHom.derivedGlobalSectionsSemilinearMap.{u, u, u, u, 0, 0, u, u}
@@ -130,14 +130,14 @@ followed by `RΓ(C', -)` of the map of Stacks 08JF. -/
 morphism of ringed topoi f, given by global sections of the map of Tag 08JF"]
 def globalDerivedHomPullbackMap
     (K L : DerivedCategory (SheafOfModules.{u} (Stacks.SheafOfModules.Tensor.ringSheaf Y.O))) :
-    ((RingedSite.globalDerivedHomModules (RingedTopos.toRingedSite Y)).obj (op K)).obj L ⟶
+    ((RingedSite.globalDerivedHomModules Y).obj (op K)).obj L ⟶
       (globalSectionsRestrict f).obj
-        (((RingedSite.globalDerivedHomModules (RingedTopos.toRingedSite X)).obj
+        (((RingedSite.globalDerivedHomModules X).obj
           (op ((derivedPullback f).obj K))).obj ((derivedPullback f).obj L)) :=
   derivedGlobalSectionsPullbackMap f
-      (((RingedSite.derivedSheafHomBifunctor (RingedTopos.toRingedSite Y)).obj (op K)).obj L) ≫
+      (((RingedSite.derivedSheafHomBifunctor Y).obj (op K)).obj L) ≫
     (globalSectionsRestrict f).map
-      ((RingedSite.derivedGlobalSectionsModules (RingedTopos.toRingedSite X)).map
+      ((RingedSite.derivedGlobalSectionsModules X).map
         (derivedPullbackSheafHomMap f K L))
 
 end AlgebraicGeometry.RingedToposHom

@@ -23,9 +23,6 @@ universe uA uB v u w
 
 namespace CompleteRestrictScalarsEquivalence
 
-set_option backward.isDefEq.respectTransparency false
-
-
 open StacksDraft.TotalComplexQuasiIso
 open scoped ZeroObject
 

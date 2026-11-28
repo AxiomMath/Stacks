@@ -57,6 +57,17 @@ of `StacksFrontier/AlgebraicGeometry/Spaces/Perfect/LimitDerivedHomSmallEtaleTen
 * [Stacks Project, Tag 08GP](https://stacks.math.columbia.edu/tag/08GP)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.modulePullback_additive
+attribute [local instance 10000] AlgebraicGeometry.Space.modules_abelian
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasSheafify_over_addCommGrpCat
+attribute [local instance]
+  AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_addCommGrpCat
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits
@@ -82,12 +93,12 @@ cutoff, let `g : U ⟶ X₀` be a morphism from an affine algebraic space and le
 is bijective.  No étaleness of `g` is needed. -/
 theorem shiftedIsColim_baseChangeSystem_unit_of_isQuasicoherentOnSite
     (hI : Cardinal.mk I < B.cutoff.ord.cof) {V : AlgebraicSpaces B S hS}
-    (g : V ⟶ D.stage D.base) (hV : IsAffineSpace B S hS V.1) (L : derivedModules B S hS V)
-    (hL : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.1 V.2) n).obj
+    (g : V ⟶ D.stage D.base) (hV : IsAffineSpace B S hS V.obj) (L : derivedModules B S hS V)
+    (hL : ∀ n : ℤ, ((DerivedCategory.homologyFunctor (Modules.{u, u} B S hS V.obj V.property) n).obj
       L).IsQuasicoherentOnSite) :
     PullbackData.LimitSystem.ShiftedIsColim (baseChangeSystem g)
       (smallEtaleDerivedPullbackData B S hS)
-      ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.1 V.2) 0).obj
+      ((DerivedCategory.singleFunctor (Modules.{u, u} B S hS V.obj V.property) 0).obj
         (SheafOfModules.unit _)) L :=
   shiftedIsColim_baseChangeSystem_unit_of_representedAffine (D := D) hI g hV L hL
     fun Sys hring hid p N => Sys.isColim_unitObj_derivedAssociated hid hring p N

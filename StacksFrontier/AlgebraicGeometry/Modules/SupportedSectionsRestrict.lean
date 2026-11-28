@@ -120,8 +120,8 @@ public def supportedSectionsRestrictIso {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenIm
     { val :=
         { app := fun U ↦ ModuleCat.ofHom (X := A.val.obj U)
             (Y := P.toSheafOfModules.val.obj U)
-            { toFun := fun s ↦ ⟨s.1,
-                (mem_supportedSectionsSubmodule_restrict_iff j Z F (unop U) s.1).mpr s.2⟩
+            { toFun := fun s ↦ ⟨s.val,
+                (mem_supportedSectionsSubmodule_restrict_iff j Z F (unop U) s.val).mpr s.property⟩
               map_add' := fun _ _ ↦ rfl
               map_smul' := fun _ _ ↦ rfl }
           naturality := by intros; rfl } }
@@ -129,8 +129,8 @@ public def supportedSectionsRestrictIso {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenIm
     { val :=
         { app := fun U ↦ ModuleCat.ofHom (X := P.toSheafOfModules.val.obj U)
             (Y := A.val.obj U)
-            { toFun := fun s ↦ ⟨s.1,
-                (mem_supportedSectionsSubmodule_restrict_iff j Z F (unop U) s.1).mp s.2⟩
+            { toFun := fun s ↦ ⟨s.val,
+                (mem_supportedSectionsSubmodule_restrict_iff j Z F (unop U) s.val).mp s.property⟩
               map_add' := fun _ _ ↦ rfl
               map_smul' := fun _ _ ↦ rfl }
           naturality := by intros; rfl } }

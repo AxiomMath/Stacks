@@ -348,7 +348,7 @@ theorem ker_eq_span_image_mapRange_of_flat {A A' : Type*} [instA : CommRing A]
     induction z using TensorProduct.inductionOn with
     | tmul b p =>
       rw [LinearMap.lTensor_tmul, htmul]
-      exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨p.1, p.2, rfl⟩)
+      exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨p.val, p.property, rfl⟩)
     | add z z' hz hz' => rw [map_add, map_add]; exact Submodule.add_mem _ hz hz'
   have hfin := hgoal z
   rw [hz, e.apply_symm_apply] at hfin
@@ -563,7 +563,7 @@ noncomputable def chartRelations (G : Modules.{u, m} B S hS F hF) :
     (coproductIsCoproduct (fun _ : chartRelationsIndex V G =>
       _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
         (((Stacks.SheafOfModules.Tensor.ringSheaf (smallEtaleRingedSite B S hS F hF).O)).over V)))
-    (fun k => chartRelationsLeg V G k.1)
+    (fun k => chartRelationsLeg V G k.val)
 
 /-- The leg of `AlgebraicGeometry.Space.chartRelations` at a relation is
 `AlgebraicGeometry.Space.chartRelationsLeg` of that relation. -/
@@ -573,7 +573,7 @@ theorem inj_comp_chartRelations (G : Modules.{u, m} B S hS F hF)
         _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
           (((Stacks.SheafOfModules.Tensor.ringSheaf
             (smallEtaleRingedSite B S hS F hF).O)).over V)) k ≫
-      chartRelations V G = chartRelationsLeg V G k.1 :=
+      chartRelations V G = chartRelationsLeg V G k.val :=
   Cofan.IsColimit.fac
     (coproductIsCoproduct (fun _ : chartRelationsIndex V G =>
       _root_.SheafOfModules.liftUnitPresentation.{u + 1, u, u, m}
@@ -659,7 +659,7 @@ theorem chartRelations_comp_chartGenerators (G : Modules.{u, m} B S hS F hF) :
           (smallEtaleRingedSite B S hS F hF).O)).over V))) _ _ (fun k => ?_)
   rw [comp_zero, ← Category.assoc]
   exact (congrArg (· ≫ chartGenerators V G) (inj_comp_chartRelations V G k)).trans
-    (chartRelationsLeg_comp_chartGenerators V G k.1 k.2)
+    (chartRelationsLeg_comp_chartGenerators V G k.val k.property)
 
 end Core
 

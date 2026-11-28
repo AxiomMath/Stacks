@@ -101,7 +101,6 @@ theorem isIso_of_isIso_app_single [HasDerivedCategory.{v} A]
     (τ : F ⟶ G) [NatTrans.CommShift τ ℤ]
     (hτ : ∀ i, IsIso (τ.app ((DerivedCategory.singleFunctor A 0).obj (S i)))) : IsIso τ := by
   classical
-  let : HasCoproducts.{v} A := fun J ↦ inferInstance
   have : HasCoproducts.{v} (DerivedCategory A) :=
     Stacks.SmallDerivedCategory.hasCoproducts_derivedCategory A
   exact isIso_of_isCompactlyGenerated τ

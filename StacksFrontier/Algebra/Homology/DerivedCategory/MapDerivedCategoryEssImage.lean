@@ -338,7 +338,7 @@ theorem mem_essImage_mapDerivedCategory_of_isGE
     intro r
     let H := DerivedCategory.homologyFunctor D r
     have : PreservesColimitsOfShape (Discrete ℕ) H := by
-      have : HasCoproductsOfShape ℕ D := hD.hasCoproducts.1 ℕ
+      have : HasCoproductsOfShape ℕ D := hD.hasCoproducts.out ℕ
       have := derivedCategory_Q_preservesCoproductsOfShape D hD ℕ
       have := homologicalComplex_homologyFunctor_preservesCoproducts D hD ℕ r
       have : PreservesColimitsOfShape (Discrete ℕ) (DerivedCategory.Q ⋙ H) :=

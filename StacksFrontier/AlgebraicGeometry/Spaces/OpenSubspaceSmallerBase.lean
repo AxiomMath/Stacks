@@ -50,7 +50,7 @@ variable (B : BigFppfSite.{u}) (V S : Scheme.{u}) (hV : B.Contains V) (hS : B.Co
 abbrev smallerBaseInverseSection {W : BigFppfOver B V hV}
     (x : ((smallerBasePresheafEquivalence B V S hV hS g).inverse.obj X).obj (op W)) :
     X.left.obj (op ((Over.map g).obj W)) :=
-  x.1
+  x.val
 
 /-- **The points cut out by a section over a smaller base.** The field-valued point over `S` cut
 out of the section of `X` underlying a section `x` of `X_V` by the extension of a field-valued
@@ -67,10 +67,10 @@ theorem class_map_relocalizeRep_eq {W : BigFppfOver B V hV}
   rw [pointsSmallerBaseInverseHomeomorph_apply, pointsRelocalize_class, pointsMap_class]
   refine FieldValuedPoint.class_eq_class_of_hasCommonExtension B S hS _
     ⟨_, FieldValuedPoint.dominates_refl B S hS _ _, 𝟙 _, ?_⟩
-  change X.left.map _ (X.left.map _ (X.left.map _ x.1)) = X.left.map _ x.1
-  refine (congrArg (X.left.map _) (X.left.map_comp_apply _ _ x.1).symm).trans
-    ((X.left.map_comp_apply _ _ x.1).symm.trans
-    (congrArg (fun k => X.left.map k x.1) (Quiver.Hom.unop_inj (Over.OverMorphism.ext ?_))))
+  change X.left.map _ (X.left.map _ (X.left.map _ x.val)) = X.left.map _ x.val
+  refine (congrArg (X.left.map _) (X.left.map_comp_apply _ _ x.val).symm).trans
+    ((X.left.map_comp_apply _ _ x.val).symm.trans
+    (congrArg (fun k => X.left.map k x.val) (Quiver.Hom.unop_inj (Over.OverMorphism.ext ?_))))
   change 𝟙 _ ≫ 𝟙 _ ≫ p.value.left = p.value.left
   rw [Category.id_comp, Category.id_comp]
 

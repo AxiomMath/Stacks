@@ -84,8 +84,8 @@ namespace Stacks
 private theorem nakayama_maximalIdeal_le {A : Type u} [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] {N : Ideal A} (h : maximalIdeal A ≤ N ⊔ maximalIdeal A ^ 2) :
     maximalIdeal A ≤ N := by
-  refine Submodule.le_of_le_smul_of_le_jacobson_bot (IsNoetherian.noetherian _)
-    (IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top).ge ?_
+  refine Submodule.le_of_le_smul_of_le_jacobson (IsNoetherian.noetherian _)
+    (IsLocalRing.ringJacobson_eq_maximalIdeal A).ge ?_
   refine h.trans (sup_le_sup_left (le_of_eq ?_) N)
   rw [Ideal.smul_eq_mul, pow_two]
 
@@ -107,7 +107,7 @@ public theorem spanFinrank_maximalIdeal_le_of_ker_le_sq
       ∃ s : Finset A, s.card ≤ t.card ∧ φ '' (↑s : Set A) = (↑t : Set B) := by
     refine ⟨t.image (Function.surjInv hφ), Finset.card_image_le, ?_⟩
     rw [Finset.coe_image, ← Set.image_comp]
-    exact (Set.image_congr' (fun b ↦ Function.surjInv_eq hφ b)).trans (Set.image_id _)
+    exact (Set.image_congr fun b _ ↦ Function.surjInv_eq hφ b).trans (Set.image_id _)
   obtain ⟨N, hN⟩ : ∃ N : Ideal A, N = Ideal.span (↑s : Set A) := ⟨_, rfl⟩
   have hmapN : Ideal.map φ N = maximalIdeal B := by
     rw [hN, Ideal.map_span, hs]

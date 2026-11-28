@@ -204,7 +204,7 @@ one.** It is a closed subscheme of the special fibre, which is one-dimensional. 
 public theorem topologicalKrullDim_specialFiberComponent
     (Z : irreducibleComponents S.specialFiber) :
     topologicalKrullDim (S.specialFiberComponentIdeal Z).subscheme ≤ (1 : WithBot ℕ∞) := by
-  obtain ⟨w, -⟩ := Z.2.1.nonempty
+  obtain ⟨w, -⟩ := Z.property.1.nonempty
   have hle : topologicalKrullDim (S.specialFiberComponentIdeal Z).subscheme ≤
       topologicalKrullDim S.specialFiber :=
     (S.specialFiberComponentι Z).isClosedEmbedding.isEmbedding.isInducing.topologicalKrullDim_le

@@ -467,9 +467,9 @@ the fourth corner of a commutative square whose comparison functor is an equival
 lift classes of the restriction of `x` to the first corner along the other branch. -/
 public def squareLiftClassesEquiv (hp : p.IsFiberedInGroupoids)
     (hE : (fiberSquareComparison p c f g i j h).IsEquivalence) (x : p.Fiber V) :
-    Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom x.2 ≫ i)))) ≃
+    Quotient (isIsomorphicSetoid ((Under.post p).Fiber (Under.mk (eqToHom x.property ≫ i)))) ≃
       Quotient (isIsomorphicSetoid ((Under.post p).Fiber
-        (Under.mk (eqToHom ((c.pullbackFunctor f).obj x).2 ≫ g)))) :=
+        (Under.mk (eqToHom ((c.pullbackFunctor f).obj x).property ≫ g)))) :=
   (isoFiberUnderClassesEquiv p hp c i x).symm.trans
     ((Equiv.ofBijective _ (isoClassMap_bijective_of_essSurj
         (squareLiftEquivalence p c f g i j h hE x).functor)).trans
@@ -740,9 +740,9 @@ public def baseChangeLiftClassesEquiv {X : Type v} [Category.{w} X]
     squareZeroLiftClasses A B S hS toS hA p x hx M ≃
       squareZeroLiftClasses A' B S hS toS' hA' p
         (((Functor.chosenPullbacks p).pullbackFunctor
-          (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).1
+          (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).val
         (((Functor.chosenPullbacks p).pullbackFunctor
-          (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).2 N :=
+          (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)).obj ⟨x, hx⟩).property N :=
   letI : p.IsFibered := hp.isFibered
   squareLiftClassesEquiv p (Functor.chosenPullbacks p)
     (algebraOverMapOfRingHom f B S hS toS toS' hA hA' hf)

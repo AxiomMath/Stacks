@@ -96,7 +96,7 @@ instance etale_etaleNeighborhoodDirectedSystem_hom
     change Etale (etaleNeighborhoodToOpen B S hS s U _ ≫ U.ι)
     rw [etaleNeighborhoodToOpen_ι]
     exact ((etaleNeighborhoodOpenInclusion B S hS s U).obj
-      ((etaleNeighborhoodDirectedFunctor B S hS s U hU).obj a)).1.property
+      ((etaleNeighborhoodDirectedFunctor B S hS s U hU).obj a)).obj.property
   exact Etale.of_comp _ U.ι
 
 /-- The projection of a level `Z_a ×_U X_U` to `X_U` is étale, a base change of the étale

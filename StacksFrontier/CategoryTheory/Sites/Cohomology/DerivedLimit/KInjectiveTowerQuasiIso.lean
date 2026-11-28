@@ -99,14 +99,14 @@ t-structure truncation `τ_{≥ n} (Q K)`. -/
 private def truncGEQIso (K : CochainComplex A ℤ) (n : ℤ) :
     (DerivedCategory.TStructure.t.truncGE n).obj (DerivedCategory.Q.obj K) ≅
       DerivedCategory.Q.obj (K.truncGE n) :=
-  (truncGEQIsoData K n).1
+  (truncGEQIsoData K n).val
 
 /-- `truncGEQIso` identifies the canonical map `Q K ⟶ τ_{≥ n} (Q K)` of the t-structure with the
 canonical map `K ⟶ τ_{≥ n} K` of complexes. -/
 private lemma truncGEπ_comp_truncGEQIso_hom (K : CochainComplex A ℤ) (n : ℤ) :
     (DerivedCategory.TStructure.t.truncGEπ n).app (DerivedCategory.Q.obj K) ≫
       (truncGEQIso K n).hom = DerivedCategory.Q.map (K.πTruncGE n) :=
-  (truncGEQIsoData K n).2
+  (truncGEQIsoData K n).property
 
 /-- The inverse form of `truncGEπ_comp_truncGEQIso_hom`. -/
 private lemma Q_map_πTruncGE_comp_truncGEQIso_inv (K : CochainComplex A ℤ) (n : ℤ) :
@@ -141,8 +141,8 @@ theorem quasiIso_to_limit_of_truncGE_resolutions {C : Type u} [Category.{u} C]
     [HasLimit 𝓘] (γ : K ⟶ limit 𝓘)
     (hγ : ∀ n : ℕ, γ ≫ limit.π 𝓘 ⟨n⟩ = K.πTruncGE (-(n : ℤ)) ≫ f n)
     (B : Set C) (d : ℕ)
-    (hB : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{u} U, 𝒰.sieve₀ ∈ J U ∧ ∀ i, B (𝒰.X i))
-    (hvan : ∀ V : C, B V → ∀ p : ℕ, d < p → ∀ q : ℤ, q < 0 →
+    (hB : ∀ U : C, ∃ 𝒰 : PreZeroHypercover.{u} U, 𝒰.sieve₀ ∈ J U ∧ ∀ i, 𝒰.X i ∈ B)
+    (hvan : ∀ V : C, V ∈ B → ∀ p : ℕ, d < p → ∀ q : ℤ, q < 0 →
       IsZero (moduleCohomology O V p
         ((DerivedCategory.homologyFunctor (SheafOfModules.{u} O) q).obj
           (DerivedCategory.Q.obj K)))) :

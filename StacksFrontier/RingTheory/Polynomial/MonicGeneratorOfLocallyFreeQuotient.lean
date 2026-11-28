@@ -113,12 +113,12 @@ private theorem coeff_sum_C_mul_X_pow {d : ℕ} (c : Fin d → R) (n : ℕ) :
       exact ite_eq_right_iff.mpr fun h ↦ (hj (Fin.ext h.symm)).elim
     · simp
   · exact Finset.sum_eq_zero fun j _ ↦
-    ite_eq_right_iff.mpr fun h ↦ (hn (h ▸ j.2)).elim
+    ite_eq_right_iff.mpr fun h ↦ (hn (h ▸ j.isLt)).elim
 
 /-- For `i < d`, the coefficient of `X ^ i` in `monicOfCoeffs c` is `c i`. -/
 theorem coeff_monicOfCoeffs {d : ℕ} (c : Fin d → R) (i : Fin d) :
     (monicOfCoeffs c).coeff i = c i := by
-  rw [monicOfCoeffs, coeff_add, coeff_X_pow, ite_eq_right (Nat.ne_of_lt i.2), zero_add,
+  rw [monicOfCoeffs, coeff_add, coeff_X_pow, ite_eq_right (Nat.ne_of_lt i.isLt), zero_add,
     coeff_sum_C_mul_X_pow]
   simp
 
@@ -145,10 +145,10 @@ theorem bijective_linearCombination_of_isFiniteLocallyFreeOfRank (J : Ideal R[X]
     Function.Bijective (lowDegreeClasses J d) := by
   obtain ⟨ι, f, hspan, hb⟩ := h
   refine bijective_of_isLocalized_span (Set.range f) hspan
-    (fun r ↦ LocalizedModule (.powers r.1) (Fin d → R))
-    (fun r ↦ LocalizedModule.mkLinearMap (.powers r.1) (Fin d → R))
-    (fun r ↦ LocalizedModule (.powers r.1) (R[X] ⧸ J))
-    (fun r ↦ LocalizedModule.mkLinearMap (.powers r.1) (R[X] ⧸ J)) _ ?_
+    (fun r ↦ LocalizedModule (.powers r.val) (Fin d → R))
+    (fun r ↦ LocalizedModule.mkLinearMap (.powers r.val) (Fin d → R))
+    (fun r ↦ LocalizedModule (.powers r.val) (R[X] ⧸ J))
+    (fun r ↦ LocalizedModule.mkLinearMap (.powers r.val) (R[X] ⧸ J)) _ ?_
   rintro ⟨r, i, rfl⟩
   set S := Submonoid.powers (f i)
   let Rₛ := Localization.Away (f i)
@@ -183,7 +183,7 @@ theorem bijective_linearCombination_of_isFiniteLocallyFreeOfRank (J : Ideal R[X]
       induction k with
       | zero => simp
       | succ k ih =>
-        rw [pow_succ', Module.End.mul_apply, ih, hξ, ← map_mul, pow_succ', mul_assoc]
+        rw [pow_succ', mul_apply_eq_comp, ih, hξ, ← map_mul, pow_succ', mul_assoc]
     have : Module.Free Rₛ N := Module.Free.of_basis bN
     have : Module.Finite Rₛ N := Module.Finite.of_basis bN
     have hχ := LinearMap.aeval_self_charpoly ξ

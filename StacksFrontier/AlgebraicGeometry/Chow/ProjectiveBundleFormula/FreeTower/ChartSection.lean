@@ -125,7 +125,7 @@ theorem isTautologicalOn_chart_of_map {m : ℕ}
     [Stacks.Ample.IsInvertibleModule (relativeProj A).scheme (D.algebra.piece ((1 : ℕ) : ℤ))]
     [AlgebraicGeometry.SheafOfModules.IsInvertible
       (AlgebraicGeometry.Proj (A.grading W)).presheaf
-      (AlgebraicGeometry.Proj (A.grading W)).ringCatSheaf.2
+      (AlgebraicGeometry.Proj (A.grading W)).ringCatSheaf.property
       (AlgebraicGeometry.ProjectiveSpectrum.Proj.twistingSheaf (A.grading W) ((1 : ℕ) : ℤ))]
     (φ : coordGrading.{u} m →+*ᵍ A.grading W)
     (hφ : HomogeneousIdeal.irrelevant (A.grading W) ≤

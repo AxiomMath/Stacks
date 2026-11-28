@@ -219,8 +219,9 @@ theorem exists_d_eq_of_forall_eq_zero (M : DifferentialGradedModule.{u, u, u} A)
     (hx : (M.complex.d n (n + 1)).val.app U x = 0) :
     ∃ y : (M.complex.X (n - 1)).val.obj U, (M.complex.d (n - 1) n).val.app U y = x := by
   obtain ⟨z, hz, rfl⟩ := exists_closed_preimage_freeOnClosedSectionsHom M n U x hx
-  have h0 := h _ ⟨freeDGModule_isGradedFlat (Osharp := X.O) A (closedSections M.complex),
-    freeDGModule_isKFlat (Osharp := X.O) (closedSections M.complex) A⟩
+  have h0 := h _
+    ⟨freeDGModule_isGradedFlat (Osharp := X.O) A (closedSections (J := X.J) M.complex),
+      freeDGModule_isKFlat (Osharp := X.O) (closedSections (J := X.J) M.complex) A⟩
     ((HomotopyCategory.quotient A).map (freeOnClosedSectionsHom M))
   have h0' : (HomotopyCategory.quotient A).map (freeOnClosedSectionsHom M) =
       (HomotopyCategory.quotient A).map 0 := h0.trans (Functor.map_zero _ _ _).symm
@@ -301,7 +302,7 @@ theorem quasiIso_tensorFunctorData_map {N : DifferentialGradedBimodule.{u, u, u}
     acyclic_of_isTensorProduct_of_isKFlat_of_acyclic hc.2 hac (D.isTensorProduct (cone s))
   have hcone : (cone (D.functor.map s)).complex.Acyclic := fun i =>
     (hE i).of_iso (D.coneComplexIso s).symm
-  exact (acyclic_cone_iff_quasiIso _ _).1 hcone
+  exact (acyclic_cone_iff_quasiIso A' (D.functor.map s)).1 hcone
 
 /-- **`SheafHom^dg_{𝒜'}(𝒩, ℐ)` is local for the quasi-isomorphisms between flat objects** when
 `ℐ` is graded injective and K-injective. Through the adjunction `- ⊗_𝒜 𝒩 ⊣ SheafHom^dg_{𝒜'}(𝒩, -)`
@@ -320,7 +321,7 @@ theorem isLocalOn_sheafHom (N : DifferentialGradedBimodule.{u, u, u} A A')
   let adj : L ⊣ R := homotopyTensorSheafHomAdjunction D (sheafHomHomotopyExtension N)
   obtain ⟨t₀, rfl⟩ := (HomotopyCategory.quotient A).map_surjective t
   have hLt : quasiIsomorphisms.{u, u, u} A' (L.map ((HomotopyCategory.quotient A).map t₀)) :=
-    (quasiIsomorphisms_quotient_map_iff _).2
+    (quasiIsomorphisms_quotient_map_iff (A := A') _).2
       (quasiIso_tensorFunctorData_map D t₀ hY hZ ((quasiIsomorphisms_quotient_map_iff t₀).1 ht))
   have hb := isLocal_quotient_obj_of_isKInjective hI.2 hI.1 _ hLt
   have key : (fun g : (HomotopyCategory.quotient A).obj Z.as ⟶
@@ -363,10 +364,9 @@ theorem quasiIsomorphisms_homotopyPushforwardFunctor_map {H J : HomotopyCategory
   have := acyclic_isClosedUnderIsomorphisms.{u, u, u} B
   refine ((acyclic.{u, u, u} B).trW_iff_of_distinguished _ hT').2 ?_
   change ((pushforwardFunctor φ).obj Z.as).complex.Acyclic
-  exact SheafOfModules.acyclic_of_forall_exists_preimage _ fun n V x hx =>
-    exists_d_eq_of_forall_eq_zero Z.as
-      (fun _ hP g => eq_zero_of_isLocalOn_flat hT hs hH hJ hP g)
-      n (f.op.obj V) x hx
+  exact SheafOfModules.acyclic_of_forall_exists_preimage ((pushforwardFunctor φ).obj Z.as).complex
+    fun n V x hx => exists_d_eq_of_forall_eq_zero Z.as
+      (fun _ hP g => eq_zero_of_isLocalOn_flat hT hs hH hJ hP g) n (f.op.obj V) x hx
 
 end Pushforward
 

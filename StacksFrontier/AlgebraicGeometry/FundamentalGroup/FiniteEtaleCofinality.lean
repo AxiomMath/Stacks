@@ -177,7 +177,7 @@ theorem exists_hom_finiteEtaleBaseChange_of_dominatesFiniteEtale {X' X : Scheme.
   have hWne : Nonempty W.left := by
     let w₀ : (finiteEtaleFiberFunctor x).obj W :=
       ConcreteCategory.hom c.inv.hom.hom (Equiv.refl S)
-    exact ⟨w₀.1.base (Classical.arbitrary _)⟩
+    exact ⟨w₀.val.base (Classical.arbitrary _)⟩
   -- an element of `π₁(X', x')` fixing a point of the fibre of `W ×_X X'` fixes the fibre of `V`
   have hstab : ∀ (τ : EtaleFundamentalGroup X' x')
       (w : (finiteEtaleFiberFunctor x').obj ((finiteEtaleBaseChange g).obj W)), τ • w = w →

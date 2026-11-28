@@ -203,7 +203,7 @@ theorem homogeneousComponent_eq_zero_of_mem_coordIdeal_pow_succ {n : ℕ}
 theorem sub_homogeneousComponent_mem_coordIdeal_pow_succ {n : ℕ} {f : MvPolynomial (Fin 2) k}
     (hf : f ∈ coordIdeal k ^ n) : f - homogeneousComponent n f ∈ coordIdeal k ^ (n + 1) := by
   refine mem_coordIdeal_pow_of_coeff_eq_zero fun e he => ?_
-  rw [coeff_sub, coeff_homogeneousComponent]
+  rw [AddMonoidAlgebra.coeff_sub_apply, coeff_homogeneousComponent]
   split_ifs with h
   · exact sub_self _
   · rw [coeff_eq_zero_of_mem_coordIdeal_pow hf (by omega), sub_zero]

@@ -65,7 +65,7 @@ private theorem symm_homEquiv_comp_algebraMap {f : A →+* B} {J : Ideal B}
     {hJ : A.ideal.map f ≤ J} (D : DividedPowerEnvelope A f J hJ) (C : DividedPowerRing.{u})
     (a : DividedPowers.DPMorphism A.dividedPowers C.dividedPowers)
     (t : IdealPair.HomOver (IdealPair.Hom.ofRingHom f hJ) (IdealPair.Hom.ofDPMorphism a)) :
-    ((D.homEquiv C a).symm t).1.toRingHom.comp D.algebraMap.toRingHom = t.1.toRingHom :=
+    ((D.homEquiv C a).symm t).val.toRingHom.comp D.algebraMap.toRingHom = t.val.toRingHom :=
   congrArg IdealPair.Hom.toRingHom
     ((D.homEquiv_apply C a ((D.homEquiv C a).symm t)).symm.trans
       (congrArg Subtype.val ((D.homEquiv C a).apply_symm_apply t)))
@@ -130,7 +130,7 @@ public theorem dividedPowerEnvelopeAddVariables (f : A →+* B) (J : Ideal B)
     exact congrArg (fun g : A →+* P => g a)
       (congrArg (fun g : A →+* D.object.carrier => coeff.toRingHom.comp g) D.algebraMap_comp)
   let eData := (E.homEquiv Pdp baseToP).symm ⟨polyPair, hPolyBase⟩
-  let eDP := eData.1
+  let eDP := eData.val
   have hEPoly : eDP.toRingHom.comp E.algebraMap.toRingHom = polyToP := by
     exact symm_homEquiv_comp_algebraMap E Pdp baseToP ⟨polyPair, hPolyBase⟩
   let coeffToE : B →+* E.object.carrier := E.algebraMap.toRingHom.comp MvPolynomial.C
@@ -150,7 +150,7 @@ public theorem dividedPowerEnvelopeAddVariables (f : A →+* B) (J : Ideal B)
     ext a
     exact congrArg (fun g : A →+* E.object.carrier => g a) E.algebraMap_comp
   let dData := (D.homEquiv E.object E.structureMap).symm ⟨coeffPair, hCoeffOver⟩
-  let dToE := dData.1
+  let dToE := dData.val
   have hDAlg : dToE.toRingHom.comp D.algebraMap.toRingHom = coeffToE := by
     exact symm_homEquiv_comp_algebraMap D E.object E.structureMap ⟨coeffPair, hCoeffOver⟩
   have hVarE (i : W) : E.algebraMap.toRingHom (MvPolynomial.X i) ∈ E.object.ideal :=

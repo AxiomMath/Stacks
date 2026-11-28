@@ -326,7 +326,6 @@ end SchemeBridge
 
 attribute [local instance] Stacks.PullbackGradedAlgebra.monoidalCategory
 attribute [local instance] Stacks.SheafOfModules.TensorPower.isEquivalence_tensorRightFunctor
-attribute [local implicit_reducible] TopCat.Presheaf.IsSheaf
 
 variable {T' T : Scheme.{u}} (k : T' ⟶ T)
   (L : SheafOfModules.{u} (structureRingSheaf T.toRingedSpace))

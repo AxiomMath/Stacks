@@ -168,7 +168,7 @@ private lemma topologicalKrullDimAt_eq_zero_of_isOpen_singleton
     topologicalKrullDimAt Y y = 0 := by
   obtain ⟨⟨U, hyU, hU, hdim⟩, hle⟩ := topologicalKrullDimAt_isLeast Y y
   refine le_antisymm ?_ ?_
-  · have : Subsingleton ({y} : Set Y) := ⟨fun a b ↦ Subtype.ext (a.2.trans b.2.symm)⟩
+  · have : Subsingleton ({y} : Set Y) := ⟨fun a b ↦ Subtype.ext (a.property.trans b.property.symm)⟩
     exact (hle ⟨{y}, rfl, hy, rfl⟩).trans
       (topologicalKrullDim_zero_of_discreteTopology ({y} : Set Y))
   · let : Nonempty (IrreducibleCloseds U) :=
@@ -192,7 +192,7 @@ public lemma topologicalKrullDimAt_eq_zero_iff_isIsolatedPoint
       change DiscreteTopology (↥V.toScheme)
       infer_instance
     change IsOpen ({x} : Set X)
-    simpa using hU.isOpenMap_subtype_val ({⟨x, hxU⟩} : Set U) (isOpen_discrete _)
+    simpa using hU.isOpenMap_subtypeVal ({⟨x, hxU⟩} : Set U) (isOpen_discrete _)
   · intro h
     exact topologicalKrullDimAt_eq_zero_of_isOpen_singleton x h
 
@@ -217,7 +217,7 @@ theorem mem_genericPoints_iff_isMax (X : Scheme.{u}) (x : X) :
     rw [Set.Subset.antisymm (specializes_iff_closure_subset.mp hηx)
       (specializes_iff_closure_subset.mp
         (Scheme.le_iff_specializes.mp (hx (Scheme.le_iff_specializes.mpr hηx))))]
-    exact (genericPoints.ofComponent (α := X) ⟨C, hC⟩).2
+    exact (genericPoints.ofComponent (α := X) ⟨C, hC⟩).property
 
 /-- The local ring of a scheme at a point has Krull dimension zero exactly when the point is
 the generic point of an irreducible component. -/

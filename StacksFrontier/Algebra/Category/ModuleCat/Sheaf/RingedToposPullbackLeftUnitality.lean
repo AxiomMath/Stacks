@@ -75,8 +75,8 @@ transparency and `rw` reports a missing pattern rather than the cause; this is t
 chain in `leftUnitality_of_pairing` is a term rather than a sequence of rewrites.
 
 **Universes: the whole file is at independent coefficient universes.** Every declaration,
-`leftUnitality` included, is stated for `X : RingedTopos.{v, u, w}` and
-`Y : RingedTopos.{v', u', w'}` with the two sites and the two coefficient universes
+`leftUnitality` included, is stated for `X : RingedSite.{u, v, w}` and
+`Y : RingedSite.{u', v', w'}` with the two sites and the two coefficient universes
 **independent**, exactly as for `PullbackCoherence` itself. Nothing here assumes `Small` or
 `EssentiallySmall`, identifies the two site universes, or inserts a universe-lifting comparison.
 
@@ -145,7 +145,7 @@ attribute [local instance] Stacks.SheafOfModules.Strict.monoidalUnderlyingRingSh
 
 namespace Stacks.SheafOfModules.RingedToposPullback
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -253,7 +253,7 @@ theorem pairingApp_step2 (F G : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O
     (t : ((Stacks.SheafOfModules.Tensor.sheafTensor Y.O).obj F).obj G ⟶
       (pushforwardModules f).obj N)
     (U : Y.Cᵒᵖ) (a : F.val.obj U) (b : G.val.obj U) :
-    pairingApp (Tensor.ringSheaf Y.O) (pullbackTensorStep2 f F G N t).1 U a b =
+    pairingApp (Tensor.ringSheaf Y.O) (pullbackTensorStep2 f F G N t).val U a b =
       t.val.app U
         (((Tensor.sheafificationForgetAdjunction Y.O).unit.app (F.val ⊗ G.val)).app U
           (a ⊗ₜ[(Y.O.obj ⋙ forget₂ CommRingCat.{w'} RingCat.{w'}).obj U] b)) :=
@@ -266,7 +266,7 @@ theorem step2_leftUnitor (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))
     (N : _root_.SheafOfModules.{w} (Tensor.ringSheaf X.O))
     (m : F ⟶ (pushforwardModules f).obj N) :
     (pullbackTensorStep2 f (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) F N
-        (leftUnitorHom F ≫ m)).1 =
+        (leftUnitorHom F ≫ m)).val =
       unitSMulHom F ≫ (Sheaf.moduleSheafFunctor (Tensor.ringSheaf Y.O)).map m :=
   pairing_ext (Tensor.ringSheaf Y.O) fun U r a ↦
     (pairingApp_step2 f _ F N (leftUnitorHom F ≫ m) U r a).trans
@@ -387,7 +387,7 @@ theorem step3_leftUnitor (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))
           (pullbackTensorStep2 f (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) F
             (f.pullbackModules.obj F)
             (pullbackTensorStep1 f (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) F
-              (f.pullbackModules.obj F) (f.pullbackModules.map (leftUnitorHom F))))).1 =
+              (f.pullbackModules.obj F) (f.pullbackModules.map (leftUnitorHom F))))).val =
       Sheaf.moduleSMulHom (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
           ((inverseImageModules f.toToposHom (Tensor.ringSheaf Y.O)).obj F) ≫
         (Sheaf.moduleSheafFunctor
@@ -397,7 +397,7 @@ theorem step3_leftUnitor (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))
   refine Eq.trans (congrArg (fun z ↦ (pullbackTensorStep3 f
       (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) F (f.pullbackModules.obj F)
       (pullbackTensorStep2 f (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) F
-        (f.pullbackModules.obj F) z)).1) (step1_leftUnitor f F)) ?_
+        (f.pullbackModules.obj F) z)).val) (step1_leftUnitor f F)) ?_
   refine Eq.trans (inverseImageBilinearEquiv_symm_apply_coe_eq_comp_counit f.toToposHom
     (Tensor.ringSheaf Y.O) (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) F _ _) ?_
   refine Eq.trans (congrArg (fun m ↦ (PreservesLimitPair.iso f.toToposHom.inverseImage
@@ -443,7 +443,7 @@ theorem leftUnitality_of_residual (F : _root_.SheafOfModules.{w'} (Tensor.ringSh
               ((pullbackTensorStep6 f (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) F
                   (f.pullbackModules.obj F)).symm
                 (((pullbackUnitComparison f).hom ▷ f.pullbackModules.obj F) ≫
-                  (λ_ (f.pullbackModules.obj F)).hom)))).1) :
+                  (λ_ (f.pullbackModules.obj F)).hom)))).val) :
     f.pullbackModules.map (λ_ F).hom =
       pullbackTensorComparison f (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) F ≫
         ((pullbackUnitComparison f).hom ▷ f.pullbackModules.obj F) ≫
@@ -470,15 +470,16 @@ variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
 omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **The unit of the adjunction of Tag 03CZ on a local section**, through the presheaf-level
-change-of-rings unit: it is the sheafification unit of `1 ⊗ x`, with the `1 ⊗ (-)` left as the
-unit of the adjunction of Tag 03CU so that no algebra instance has to be named. This is
+change-of-rings unit: it is the unit of the sealed sheafification
+(`Stacks.Sheaves.RingedToposModules.commRingSheafificationAdjunction`) at `1 ⊗ x`, with the
+`1 ⊗ (-)` left as the unit of the adjunction of Tag 03CU so that no algebra instance has to be
+named. This is
 `Stacks.Sheaves.RingedToposModules.forget_map_extendRestrictScalarsAdjunction_unit_app`, read at
 one object. -/
 theorem extendRestrictScalarsAdjunction_unit_val_app
     (L : _root_.SheafOfModules.{w} (commRingSheaf J A₁ h₁)) (U : Cᵒᵖ) (x : L.val.obj U) :
     ((extendRestrictScalarsAdjunction J θ h₁ h₂).unit.app L).val.app U x =
-      ((PresheafOfModules.sheafificationAdjunction
-            (R := commRingSheaf J A₂ h₂) (𝟙 _)).unit.app ((changeOfRings θ).obj L.val)).app U
+      ((commRingSheafificationAdjunction J A₂ h₂).unit.app ((changeOfRings θ).obj L.val)).app U
         (((changeOfRingsAdjunction θ).unit.app L.val).app U x) :=
   congrArg (fun m ↦ m.app U x)
     (forget_map_extendRestrictScalarsAdjunction_unit_app J θ h₁ h₂ L)
@@ -509,36 +510,42 @@ omit [J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})] in
 /-- **Step 6 of the chain of Tag 03EL on a sheafification-unit section**, the inverse of its
 first factor eliminated. This is
 `Stacks.Sheaves.RingedToposModules.sheafificationUnit_comp_extendScalarsTensorIso_hom_val`, read at
-one object, with the change-of-rings image of the sealed sheafification unit
-(`Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction`) inside the tensor product sheaf
-over `A₁` moved past the sheafification unit over `A₂`. The unit into the tensor product sheaf
-over `A₂` on the right is the sealed one as well. -/
+one object, with the change-of-rings image of the unit inside the tensor product sheaf over `A₁`
+moved past the unit over `A₂`. All the units are those of the sealed sheafification with the
+forgetful functor as right adjoint (`Stacks.SheafOfModules.Tensor.sheafificationForgetAdjunction`),
+which extension of scalars and the tensor product sheaf share. -/
 theorem extendScalarsTensorIso_hom_val_app_sheafifyUnit
     (L₁ L₂ : _root_.SheafOfModules.{w} (commRingSheaf J A₁ h₁)) (U : Cᵒᵖ)
     (y : ((changeOfRings θ).obj (L₁.val ⊗ L₂.val)).obj U) :
     (extendScalarsTensorIso θ h₁ h₂ L₁ L₂).hom.val.app U
-        (((PresheafOfModules.sheafification (R := commRingSheaf J A₂ h₂) (𝟙 _)).map
+        (((Tensor.sheafification
+            ⟨A₂, Presheaf.isSheaf_of_isSheaf_comp _ A₂ (forget₂ CommRingCat RingCat) h₂⟩).map
               ((changeOfRings θ).map
                 ((Tensor.sheafificationForgetAdjunction
                   ⟨A₁, Presheaf.isSheaf_of_isSheaf_comp _ A₁
                     (forget₂ CommRingCat RingCat) h₁⟩).unit.app
                     (L₁.val ⊗ L₂.val)))).val.app U
-          (((PresheafOfModules.sheafificationAdjunction
-              (R := commRingSheaf J A₂ h₂) (𝟙 _)).unit.app
+          (((Tensor.sheafificationForgetAdjunction
+              ⟨A₂, Presheaf.isSheaf_of_isSheaf_comp _ A₂ (forget₂ CommRingCat RingCat)
+                h₂⟩).unit.app
             ((changeOfRings θ).obj (L₁.val ⊗ L₂.val))).app U y)) =
       ((Tensor.sheafificationForgetAdjunction
           ⟨A₂, Presheaf.isSheaf_of_isSheaf_comp _ A₂ (forget₂ CommRingCat RingCat) h₂⟩).unit.app
-          (((extendScalars J θ h₁ h₂).obj L₁).val ⊗
+          (PresheafOfModules.tensorObj (O := A₂) ((extendScalars J θ h₁ h₂).obj L₁).val
             ((extendScalars J θ h₁ h₂).obj L₂).val)).app U
         (((changeOfRingsTensorObjIso θ L₁.val L₂.val).hom ≫
-            ((PresheafOfModules.sheafificationAdjunction
-                (R := commRingSheaf J A₂ h₂) (𝟙 _)).unit.app ((changeOfRings θ).obj L₁.val) ⊗ₘ
-              (PresheafOfModules.sheafificationAdjunction
-                (R := commRingSheaf J A₂ h₂) (𝟙 _)).unit.app
-                  ((changeOfRings θ).obj L₂.val))).app U y) := by
+            PresheafOfModules.tensorHom (O := A₂)
+              ((Tensor.sheafificationForgetAdjunction
+                ⟨A₂, Presheaf.isSheaf_of_isSheaf_comp _ A₂ (forget₂ CommRingCat RingCat)
+                  h₂⟩).unit.app ((changeOfRings θ).obj L₁.val))
+              ((Tensor.sheafificationForgetAdjunction
+                ⟨A₂, Presheaf.isSheaf_of_isSheaf_comp _ A₂ (forget₂ CommRingCat RingCat)
+                  h₂⟩).unit.app ((changeOfRings θ).obj L₂.val))).app U y) := by
   have := Stacks.hasSheafCompose_forget₂_commRingCat.{w, v, u} J
   exact (congrArg (fun z ↦ (extendScalarsTensorIso θ h₁ h₂ L₁ L₂).hom.val.app U z)
-      (sheafificationUnit_naturality_app h₂ _ U y)).trans
+      (PresheafOfModules.hom_congr_apply' ((Tensor.sheafificationForgetAdjunction
+        ⟨A₂, Presheaf.isSheaf_of_isSheaf_comp _ A₂ (forget₂ CommRingCat RingCat)
+          h₂⟩).unit.naturality _).symm U y)).trans
     (congrArg (fun m ↦ m.app U y)
       (sheafificationUnit_comp_extendScalarsTensorIso_hom_val θ h₁ h₂ L₁ L₂))
 
@@ -608,7 +615,7 @@ section Residual
 
 open Stacks.PresheafOfModules.ChangeOfRings
 
-variable {X : RingedTopos.{v, u, w}} {Y : RingedTopos.{v', u', w'}}
+variable {X : RingedSite.{u, v, w}} {Y : RingedSite.{u', v', w'}}
   [X.J.HasSheafCompose (forget₂ CommRingCat.{w} RingCat.{w})]
   [Y.J.HasSheafCompose (forget₂ CommRingCat.{w'} RingCat.{w'})]
   [X.J.HasSheafCompose (forget RingCat.{w})] [Y.J.HasSheafCompose (forget RingCat.{w'})]
@@ -710,7 +717,7 @@ theorem step456_pairingApp (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O
                   (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) F
                   (f.pullbackModules.obj F)).symm
                 (((pullbackUnitComparison f).hom ▷ f.pullbackModules.obj F) ≫
-                  (λ_ (f.pullbackModules.obj F)).hom)))).1 U a b =
+                  (λ_ (f.pullbackModules.obj F)).hom)))).val U a b =
       Sheaf.moduleSMulObj (Tensor.ringSheaf X.O) (f.pullbackModules.obj F)
         (Sheaf.sectionsFunctor X.J U)
         ((Sheaf.sectionsFunctor X.J U).map
@@ -803,7 +810,7 @@ theorem residual_leftUnitality (F : _root_.SheafOfModules.{w'} (Tensor.ringSheaf
             ((pullbackTensorStep6 f (𝟙_ (_root_.SheafOfModules.{w'} (Tensor.ringSheaf Y.O))) F
                 (f.pullbackModules.obj F)).symm
               (((pullbackUnitComparison f).hom ▷ f.pullbackModules.obj F) ≫
-                (λ_ (f.pullbackModules.obj F)).hom)))).1 :=
+                (λ_ (f.pullbackModules.obj F)).hom)))).val :=
   pairing_ext (inverseImageRingSheaf f.toToposHom (Tensor.ringSheaf Y.O))
     fun U a b ↦ (step123_pairingApp f F U a b).trans (step456_pairingApp f F U a b).symm
 

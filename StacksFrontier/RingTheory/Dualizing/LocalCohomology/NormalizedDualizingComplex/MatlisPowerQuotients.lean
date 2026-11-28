@@ -4,7 +4,6 @@ public import StacksCore.Tactic.StacksAttribute
 import StacksFrontier.Algebra.Homology.DerivedCategory.SingleDegree
 public import StacksFrontier.Algebra.Module.InjectiveHull.Basic
 public import StacksFrontier.RingTheory.Dualizing.FiniteLengthMatlisDuality
-public import StacksFrontier.RingTheory.Dualizing.HomologyColimits
 public import StacksFrontier.RingTheory.Dualizing.LocalCohomology.Basic
 public import StacksFrontier.RingTheory.Dualizing.ResidueFieldHull
 public import StacksFrontier.RingTheory.LocalCohomology.ModelComparison.Noetherian
@@ -77,11 +76,11 @@ noncomputable def quotientLiftHomToTorsion
     (E : Type (max v u)) [AddCommGroup E] [Module A E]
     (e : Submodule.torsionBySet A E (I : Set A)) :
     (A ⧸ I) →ₗ[A] E := by
-  let f : A →ₗ[A] E := LinearMap.toSpanSingleton A E e.1
+  let f : A →ₗ[A] E := LinearMap.toSpanSingleton A E e.val
   have hf : I ≤ LinearMap.ker f := by
     intro a ha
     rw [LinearMap.mem_ker, LinearMap.toSpanSingleton_apply]
-    exact (Submodule.mem_torsionBySet_iff (I : Set A) e.1).mp e.2 ⟨a, ha⟩
+    exact (Submodule.mem_torsionBySet_iff (I : Set A) e.val).mp e.property ⟨a, ha⟩
   exact I.liftQ f hf
 
 /-- Homomorphisms `A/I → E` are the elements of `E` annihilated by `I`, by evaluation at `1`. -/
@@ -114,8 +113,8 @@ noncomputable def quotientHomEquivTorsion
     rw [LinearMap.toSpanSingleton_apply, hq, f.map_smul]
   right_inv e := by
     apply Subtype.ext
-    change (I.liftQ (LinearMap.toSpanSingleton A E e.1) _)
-        (Submodule.Quotient.mk (1 : A)) = e.1
+    change (I.liftQ (LinearMap.toSpanSingleton A E e.val) _)
+        (Submodule.Quotient.mk (1 : A)) = e.val
     rw [Submodule.liftQ_apply]
     simp [LinearMap.toSpanSingleton_apply]
   map_add' f g := by

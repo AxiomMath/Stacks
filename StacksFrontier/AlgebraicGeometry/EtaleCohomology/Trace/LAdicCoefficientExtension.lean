@@ -40,15 +40,15 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) (ℓ : ℕ)
 variable [∀ (n : ℕ) (S T : B.Scheme) (f : T ⟶ S),
   ((AlgebraicGeometry.smallEtaleBaseChange B f).sheafPushforwardContinuous
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))
-    (SmallEtale.topology B S.1 S.property)
-    (SmallEtale.topology B T.1 T.property)).IsRightAdjoint]
-variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.1 T.property),
-  HasWeakSheafify ((SmallEtale.topology B T.1 T.property).over V)
+    (SmallEtale.topology B S.obj S.property)
+    (SmallEtale.topology B T.obj T.property)).IsRightAdjoint]
+variable [∀ (n : ℕ) (T : B.Scheme) (V : SmallEtale B T.obj T.property),
+  HasWeakSheafify ((SmallEtale.topology B T.obj T.property).over V)
     (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
 variable [∀ n : ℕ, HasWeakSheafify
-  (SmallEtale.topology B X.1 X.property)
+  (SmallEtale.topology B X.obj X.property)
   (ModuleCat.{u + 1} (ZMod (ℓ ^ (n + 1))))]
-variable [IsNoetherian X.1] [Fact ℓ.Prime]
+variable [IsNoetherian X.obj] [Fact ℓ.Prime]
 
 variable {B X ℓ}
 
@@ -207,20 +207,20 @@ public theorem LAdicSheaf.eq_scalarRingHom (F : LAdicSheaf B X ℓ) (φ : ℤ_[�
 
 /-- The map of level-`n` stalks induced by a morphism depends only on its level-`n` component. -/
 public theorem finiteLevelStalkMap_congr {F G : LAdicSheaf B X ℓ} {φ ψ : F ⟶ G}
-    (s : GeometricPoint X.1) (n : ℕ) (h : φ.app n = ψ.app n) :
+    (s : GeometricPoint X.obj) (n : ℕ) (h : φ.app n = ψ.app n) :
     finiteLevelStalkMap φ s n = finiteLevelStalkMap ψ s n := by
   unfold finiteLevelStalkMap
   rw [h]
 
 /-- The map of finite-level stalks as an additive map of morphism groups. -/
-public def finiteLevelStalkMapAddHom (F G : LAdicSheaf B X ℓ) (s : GeometricPoint X.1) (n : ℕ) :
+public def finiteLevelStalkMapAddHom (F G : LAdicSheaf B X ℓ) (s : GeometricPoint X.obj) (n : ℕ) :
     (F ⟶ G) →+ (finiteLevelStalk B X ℓ F s n ⟶ finiteLevelStalk B X ℓ G s n) where
   toFun φ := finiteLevelStalkMap φ s n
   map_zero' := finiteLevelStalkMap_zero F G s n
   map_add' φ ψ := finiteLevelStalkMap_add φ ψ s n
 
 /-- **Multiplication by `c ∈ ℤ_ℓ` acts on the ℓ-adic stalk as the scalar `c`.** -/
-public theorem LAdicSheaf.stalkMap_scalarEnd (F : LAdicSheaf B X ℓ) (s : GeometricPoint X.1)
+public theorem LAdicSheaf.stalkMap_scalarEnd (F : LAdicSheaf B X ℓ) (s : GeometricPoint X.obj)
     (c : ℤ_[ℓ]) (v : LAdicSheaf.stalk B X ℓ F s) :
     LAdicSheaf.stalkMap (LAdicSheaf.scalarEnd F c) s v = c • v := by
   apply Subtype.ext
@@ -233,16 +233,16 @@ public theorem LAdicSheaf.stalkMap_scalarEnd (F : LAdicSheaf B X ℓ) (s : Geome
     rw [map_nsmul]
     change _ • finiteLevelStalkMap (𝟙 F) s n = _
     rw [finiteLevelStalkMap_id]
-  change (finiteLevelStalkMap (LAdicSheaf.scalarEnd F c) s n).hom (v.1 n) =
-    PadicInt.toZModPow (n + 1) c • v.1 n
+  change (finiteLevelStalkMap (LAdicSheaf.scalarEnd F c) s n).hom (v.val n) =
+    PadicInt.toZModPow (n + 1) c • v.val n
   rw [h]
-  exact val_nsmul_eq_smul _ (v.1 n)
+  exact val_nsmul_eq_smul _ (v.val n)
 
 /-! ### Multiplication by `c` on `Hⁱ_c(X_k̄, F)` -/
 
 section CompactSupport
 
-variable {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 
@@ -321,18 +321,18 @@ public theorem act_algebraMap (c : ℤ_[ℓ]) :
     (RingHom.congr_fun (LAdicSheaf.eq_scalarRingHom F.toLAdicSheaf (F.act.comp (algebraMap _ _))) c)
 
 /-- The `O`-module structure on the ℓ-adic stalk, through the action of `O` on the sheaf. -/
-public instance stalkModule (s : GeometricPoint X.1) :
+public instance stalkModule (s : GeometricPoint X.obj) :
     Module O (LAdicSheaf.stalk B X ℓ F.toLAdicSheaf s) :=
   Module.compHom _ ((LAdicSheaf.stalkEndRingHom F.toLAdicSheaf s).comp F.act)
 
 /-- `o ∈ O` acts on the stalk of an `O`-sheaf as the stalk map of its action on the sheaf. -/
-public theorem smul_stalk_def (s : GeometricPoint X.1) (o : O)
+public theorem smul_stalk_def (s : GeometricPoint X.obj) (o : O)
     (v : LAdicSheaf.stalk B X ℓ F.toLAdicSheaf s) :
     o • v = LAdicSheaf.stalkMap (F.act o).asHom s v :=
   rfl
 
 /-- The `O`-module structure on the stalk of an `O`-sheaf extends its `ℤ_ℓ`-module structure. -/
-public instance stalk_isScalarTower (s : GeometricPoint X.1) :
+public instance stalk_isScalarTower (s : GeometricPoint X.obj) :
     IsScalarTower ℤ_[ℓ] O (LAdicSheaf.stalk B X ℓ F.toLAdicSheaf s) where
   smul_assoc c o v := by
     rw [smul_stalk_def, smul_stalk_def, Algebra.smul_def, map_mul, End.mul_asHom, act_algebraMap]
@@ -340,7 +340,7 @@ public instance stalk_isScalarTower (s : GeometricPoint X.1) :
 
 /-- **The action of an endomorphism of the geometric point (e.g. the geometric Frobenius) on the
 stalk of an `O`-sheaf is `O`-linear.** -/
-public def stalkEnd {s : GeometricPoint X.1} (a : GeometricPoint.Hom s s) :
+public def stalkEnd {s : GeometricPoint X.obj} (a : GeometricPoint.Hom s s) :
     LAdicSheaf.stalk B X ℓ F.toLAdicSheaf s →ₗ[O] LAdicSheaf.stalk B X ℓ F.toLAdicSheaf s where
   toFun := LAdicSheaf.stalkEnd B X ℓ F.toLAdicSheaf a
   map_add' := map_add _
@@ -350,13 +350,13 @@ public def stalkEnd {s : GeometricPoint X.1} (a : GeometricPoint.Hom s s) :
 
 /-- Restricted to `ℤ_ℓ`, the `O`-linear action of an endomorphism of the geometric point on the
 stalk is its `ℤ_ℓ`-linear action. -/
-public theorem stalkEnd_restrictScalars {s : GeometricPoint X.1} (a : GeometricPoint.Hom s s) :
+public theorem stalkEnd_restrictScalars {s : GeometricPoint X.obj} (a : GeometricPoint.Hom s s) :
     (F.stalkEnd a).restrictScalars ℤ_[ℓ] = LAdicSheaf.stalkEnd B X ℓ F.toLAdicSheaf a :=
   rfl
 
 section CompactSupport
 
-variable {k : Type u} [Field k] [Fintype k] (f : X.1 ⟶ Spec (.of k))
+variable {k : Type u} [Field k] [Fintype k] (f : X.obj ⟶ Spec (.of k))
   [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]
   (j : CompactificationOf (Over.mk f)) (kbar : Type u) [Field kbar] [Algebra k kbar]
 

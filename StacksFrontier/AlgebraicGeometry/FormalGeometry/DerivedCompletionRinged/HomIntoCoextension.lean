@@ -96,18 +96,6 @@ open Stacks.SheafOfModules.CoextendScalars Stacks.PresheafOfModules.CoextendScal
 
 attribute [local instance] HasDerivedCategory.standard
 
-attribute [local implicit_reducible]
-  CategoryTheory.sheafCompose
-  ModuleCat.restrictScalars
-  ModuleCat.RestrictScalars.obj'
-  PresheafOfModules.presheaf
-  PresheafOfModules.toPresheaf
-  PresheafOfModules.restrictScalars
-  PresheafOfModules.restrictScalarsObj
-  SheafOfModules.overFunctor
-  SheafOfModules.toSheaf
-  SheafOfModules.forget
-
 universe u
 
 namespace AlgebraicGeometry.RingedSite

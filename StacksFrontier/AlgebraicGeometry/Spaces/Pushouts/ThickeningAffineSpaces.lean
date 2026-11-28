@@ -135,11 +135,11 @@ structure ThickeningAffineAtlas {X X' Y : AlgebraicSpaces B S hS} (i : X ⟶ X')
   /-- The pushout `R' ⨿_{R₀} T` of schemes. -/
   Rel : BigFppfOver B S hS
   /-- The chart map of `X`. -/
-  p : yoneda.obj U ⟶ X.1
+  p : yoneda.obj U ⟶ X.obj
   /-- The chart map of `X'`. -/
-  p' : yoneda.obj U' ⟶ X'.1
+  p' : yoneda.obj U' ⟶ X'.obj
   /-- The chart map of `Y`. -/
-  q : yoneda.obj V ⟶ Y.1
+  q : yoneda.obj V ⟶ Y.obj
   /-- The thickening of charts. -/
   k : U ⟶ U'
   /-- The affine morphism of charts. -/
@@ -254,7 +254,7 @@ theorem isPushout_quotient_of_thickeningAffineAtlas
     {X X' Y : AlgebraicSpaces B S hS} {i : X ⟶ X'} {f : X ⟶ Y}
     (A : ThickeningAffineAtlas B S hS i f) :
     ∃ (E : AlgebraicSpaces B S hS) (a : X' ⟶ E) (b : Y ⟶ E), IsPushout i f a b ∧
-      ∃ qm : yoneda.obj A.P ⟶ E.1,
+      ∃ qm : yoneda.obj A.P ⟶ E.obj,
         IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm ∧
         (MorphismProperty.presheaf (MorphismProperty.inverseImage
           (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
@@ -268,7 +268,7 @@ theorem isPushout_quotient_of_thickeningAffineAtlas
   have := A.isAffineHom_gR
   let E : AlgebraicSpaces B S hS :=
     ⟨_, isAlgebraicSpace_quotient_unconditional B S hS A.s A.t⟩
-  let qm : yoneda.obj A.P ⟶ E.1 := quotientMap B S hS A.s A.t
+  let qm : yoneda.obj A.P ⟶ E.obj := quotientMap B S hS A.s A.t
   have hqm : IsPullback (yoneda.map A.s) (yoneda.map A.t) qm qm :=
     (quotientMap_isPullback B S hS A.s A.t).flip
   have hqmS := quotientMap_surjective_unconditional B S hS A.s A.t
@@ -685,7 +685,7 @@ private theorem isThickeningHom_comp_iso {X Y Z : AlgebraicSpaces B S hS} {g : X
     obtain ⟨y, hy⟩ := pointsMap_surjective_of_isIso B S hS e.hom.hom z
     obtain ⟨x, hx⟩ := hg.surjective_pointsMap y
     refine ⟨x, ?_⟩
-    change pointsMap B S hS X.1 (g.hom ≫ e.hom.hom) x = z
+    change pointsMap B S hS X.obj (g.hom ≫ e.hom.hom) x = z
     rw [pointsMap_comp]
     simp only [Function.comp_apply]
     rw [hx]
@@ -766,8 +766,8 @@ theorem pushout_inr_isThickening
     (presheafSurjective_iff_isSurjective_yoneda B S hS (yoneda.obj A.P)
       (isAlgebraicSpace_yoneda B S hS A.P) A.V (yoneda.map A.b)).mp hbS
   have hqmPts : Function.Surjective (pointsMap B S hS (yoneda.obj A.P) qm) :=
-    (presheafSurjective_iff_isSurjective_yoneda B S hS E.1 E.property A.P qm).mp hqmS
-  have hbSurj : Function.Surjective (pointsMap B S hS Y.1 b.hom) := by
+    (presheafSurjective_iff_isSurjective_yoneda B S hS E.obj E.property A.P qm).mp hqmS
+  have hbSurj : Function.Surjective (pointsMap B S hS Y.obj b.hom) := by
     intro e
     obtain ⟨z, hz⟩ := hqmPts e
     obtain ⟨v, hv⟩ := hbPts z

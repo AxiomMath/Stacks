@@ -153,17 +153,17 @@ exact. -/
 public theorem shortExact_sectionModuleMapₗ (f : ℳ ⟶ 𝒩) (g : 𝒩 ⟶ 𝒬)
     (hfg : ∀ n : ℤ, f.app n ≫ g.app n = 0)
     (hSE : SheafOfModules.LeftGradedModule.ShortExact f g hfg) (W : s.base.affineOpens) :
-    Function.Injective (sectionModuleMapₗ f W.1) ∧
-      Function.Exact (sectionModuleMapₗ f W.1) (sectionModuleMapₗ g W.1) ∧
-        Function.Surjective (sectionModuleMapₗ g W.1) := by
+    Function.Injective (sectionModuleMapₗ f W.val) ∧
+      Function.Exact (sectionModuleMapₗ f W.val) (sectionModuleMapₗ g W.val) ∧
+        Function.Surjective (sectionModuleMapₗ g W.val) := by
   have hdeg := fun n : ℤ =>
-    Stacks.AlgebraicGeometry.QcohLimits.shortExact_app_of_isAffineOpen _ (hSE n) W.2
+    Stacks.AlgebraicGeometry.QcohLimits.shortExact_app_of_isAffineOpen _ (hSE n) W.property
   refine ⟨?_, ?_, ?_⟩
-  · rw [sectionModuleMapₗ_coe_eq f W.1]
+  · rw [sectionModuleMapₗ_coe_eq f W.val]
     exact (DirectSum.map_injective _).2 fun n => (hdeg n).1
-  · rw [sectionModuleMapₗ_coe_eq f W.1, sectionModuleMapₗ_coe_eq g W.1]
+  · rw [sectionModuleMapₗ_coe_eq f W.val, sectionModuleMapₗ_coe_eq g W.val]
     exact DirectSum.exact_map _ _ fun n => (hdeg n).2.1
-  · rw [sectionModuleMapₗ_coe_eq g W.1]
+  · rw [sectionModuleMapₗ_coe_eq g W.val]
     exact (DirectSum.map_surjective _).2 fun n => (hdeg n).2.2
 
 /-! ### Exactness of the construction -/

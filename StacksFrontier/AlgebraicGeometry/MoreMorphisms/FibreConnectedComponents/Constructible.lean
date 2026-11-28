@@ -103,12 +103,12 @@ theorem isLocallyConstructible_numGeometricConnectedComponents {X Y : Scheme.{u}
   have h' := h.preimage_of_isOpenEmbedding (Y.affineCover.f i).isoOpensRange.inv.isOpenEmbedding
   convert! h' using 1
   ext y
-  change (numGeometricConnectedComponents f y.1 = n) ↔
+  change (numGeometricConnectedComponents f y.val = n) ↔
     (numGeometricConnectedComponents f
       ((Y.affineCover.f i) ((Y.affineCover.f i).isoOpensRange.inv y)) = n)
   have he := congrArg (fun k : (Y.affineCover.f i).opensRange.toScheme ⟶ Y => k y)
     (Scheme.Hom.isoOpensRange_inv_comp (Y.affineCover.f i))
-  have hpt : (Y.affineCover.f i) ((Y.affineCover.f i).isoOpensRange.inv y) = y.1 := he
+  have hpt : (Y.affineCover.f i) ((Y.affineCover.f i).isoOpensRange.inv y) = y.val := he
   rw [hpt]
 
 end

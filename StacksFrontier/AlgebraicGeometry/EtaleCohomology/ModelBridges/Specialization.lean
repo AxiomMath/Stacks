@@ -83,9 +83,9 @@ theorem specializationMapOnStalks_comp_etaleStalkIsoSmallEtaleStalkAb_hom
   refine Eq.trans ?_ (smallEtaleSpecializationStalkAb_toPresheafFiber B S hS s t F _ _).symm
   have hfac : strictHenselizationEtaleFactor B S hS s U x =
       strictHenselizationNeighborhoodLift B S hS s ((SmallEtale.toEtaleSite B S hS).obj U)
-        (Over.homMk x.1 x.2) :=
+        (Over.homMk x.val x.property) :=
     strictHenselizationNeighborhoodLift_eq B S hS s ((SmallEtale.toEtaleSite B S hS).obj U)
-      (Over.homMk x.1 x.2) _ (strictHenselizationEtaleFactor_comp B S hS s U x)
+      (Over.homMk x.val x.property) _ (strictHenselizationEtaleFactor_comp B S hS s U x)
       (geometricPointToStrictHenselization_comp_strictHenselizationEtaleFactor B S hS s U x)
   exact congrArg (fun w => (Scheme.pointSmallEtale (t.hom ≫
     strictHenselizationToBase B S hS s)).toPresheafFiber ((SmallEtale.toEtaleSite B S hS).obj U)

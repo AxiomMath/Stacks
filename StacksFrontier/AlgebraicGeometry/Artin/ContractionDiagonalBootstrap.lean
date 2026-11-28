@@ -231,7 +231,7 @@ theorem exists_factors_iff_of_limitPreserving (hVN : IsLocallyNoetherian V.left.
       let ψ' : Over.mk φ.left ⟶ b' :=
         Over.homMk ψ.left (by simpa using congrArg CommaMorphism.left hψ)
       let y := α.hom.app (op A') ⟨fst.app (op A'.obj) ψ'⟩
-      exact y.2.1.symm.trans y.2.2
+      exact y.property.1.symm.trans y.property.2
     · intro h
       let y : d.diagonalFibre.obj (op A') := ⟨mapTriple c (toV _) d.t₁, rfl, h⟩
       let ψ' : Over.mk φ.left ⟶ b' := (inv fst).app (op A'.obj) (α.inv.app (op A') y).down

@@ -53,6 +53,9 @@ base.
 * [Stacks Project, Tag 07UW](https://stacks.math.columbia.edu/tag/07UW)
 -/
 
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_hasWeakSheafify_over
+attribute [local instance] AlgebraicGeometry.Space.smallEtaleRingedSite_wEqualsLocallyBijective_over
+
 @[expose] public section
 
 open CategoryTheory CategoryTheory.Limits
@@ -145,13 +148,13 @@ theorem hasClosedSubspaceApproximation_of_noetherianApproximation
       IsAlgebraicSpace B (⊤_ Scheme.{u}) hZ Z → IsQuasiCompactSpace B (⊤_ Scheme.{u}) hZ Z →
         IsAbsolutelyQuasiSeparated B (⊤_ Scheme.{u}) hZ hZ Z →
           HasNoetherianApproximation B (⊤_ Scheme.{u}) hZ hZ Z)
-    (Y : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS Y.1)
-    (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.1) (X : ClosedSubspaces B S hS Y.1) :
+    (Y : AlgebraicSpaces B S hS) (hqc : IsQuasiCompactSpace B S hS Y.obj)
+    (hqs : IsAbsolutelyQuasiSeparated B S hS hZ Y.obj) (X : ClosedSubspaces B S hS Y.obj) :
     HasClosedSubspaceApproximation B S hS Y X :=
   hasClosedSubspaceApproximation_of_isColimit_finiteTypeQuasicoherentSubobjectCocone B S hS Y
     (fun G _ =>
       (isFiltered_and_nonempty_isColimit_finiteTypeQuasicoherentSubobjectCocone_of_approximation
-        B S hS hZ h07SU Y.2 hqc hqs G).2) X
+        B S hS hZ h07SU Y.property hqc hqs G).2) X
 
 end AlgebraicGeometry.Space
 

@@ -59,18 +59,18 @@ variable {B : BigFppfSite.{u}} {S : Scheme.{u}} {hS : B.Contains S}
 /-! ### Elements of the functor -/
 
 /-- The object of the site underlying an element of `F`. -/
-abbrev siteOf (x : (contractionFunctor c).Elementsᵒᵖ) : BigFppfOver B S hS := x.unop.1.unop.obj
+abbrev siteOf (x : (contractionFunctor c).Elementsᵒᵖ) : BigFppfOver B S hS := x.unop.obj.unop.obj
 
 /-- The triple of an element of `F`. -/
-abbrev tripleOf (x : (contractionFunctor c).Elementsᵒᵖ) : Triple c (siteOf c x) := x.unop.2
+abbrev tripleOf (x : (contractionFunctor c).Elementsᵒᵖ) : Triple c (siteOf c x) := x.unop.val
 
 /-- The morphism of the site underlying an arrow of the category fibred in sets of `F`. -/
 abbrev siteMap {x y : (contractionFunctor c).Elementsᵒᵖ} (a : x ⟶ y) : siteOf c x ⟶ siteOf c y :=
-  a.unop.1.unop.hom
+  a.unop.hom.unop.hom
 
 /-- The triple of the source of an arrow of `F` is the restriction of the triple of its target. -/
 theorem tripleOf_map {x y : (contractionFunctor c).Elementsᵒᵖ} (a : x ⟶ y) :
-    mapTriple c (siteMap c a) (tripleOf c y) = tripleOf c x := a.unop.2
+    mapTriple c (siteMap c a) (tripleOf c y) = tripleOf c x := a.unop.map_val
 
 /-- `siteMap` is functorial. -/
 theorem siteMap_comp {x y z : (contractionFunctor c).Elementsᵒᵖ} (a : x ⟶ y) (b : y ⟶ z) :
@@ -424,7 +424,7 @@ def deformationMorphismOfEq
       x₀ hx₀ o o' where
   ringHom := eqToHom (hA.trans hA'.symm)
   arrow := Quiver.Hom.op ⟨(ObjectProperty.homMk (canonicalSite o o' hA hA') :
-    o'.point.unop.1.unop ⟶ o.point.unop.1.unop).op, ht⟩
+    o'.point.unop.obj.unop ⟶ o.point.unop.obj.unop).op, ht⟩
   triangle := by
     apply Quiver.Hom.unop_inj
     apply Functor.Elements.hom_ext
@@ -470,12 +470,15 @@ theorem finiteDimensional_of_pointRead [IsNoetherianRing Λ] [IsOpenImmersion i�
   have : Module.Finite Λ l := Module.Finite.trans k l
   let F := artinianSquareZeroExtensionFunctor Λ k
   refine finiteDimensional_artinianTangentSpace_of_ringValue (𝓕 := 𝓕) (l := l) (R := Rr)
-    (value := fun V x => value V (defTestDatum x.1 x.2) (pointOf R x.1 x.2) (pointOf_j R x.1 x.2))
+    (value := fun V x =>
+        value V (defTestDatum x.val x.property) (pointOf R x.val x.property)
+        (pointOf_j R x.val x.property))
     h φ₀ hS2 hφ₀ ?_ (fun V x r => halg V _ _ _ r) (fun V x r => hfst V _ _ _ r) ?_
   · intro V V' f x y a ha
-    have hf : a.ringHom = eqToHom x.2 ≫ F.map f ≫ eqToHom y.2.symm :=
+    have hf : a.ringHom = eqToHom x.property ≫ F.map f ≫ eqToHom y.property.symm :=
       IsHomLift.fac' 𝓕.p (F.map f) a
-    exact hnat f _ _ (testDatumHom a f x.2 y.2 hf) _ _ _ _ (pointOf_hom R a x.2 y.2)
+    exact hnat f _ _ (testDatumHom a f x.property y.property hf) _ _ _ _ (pointOf_hom R a x.property
+        y.property)
   · rintro ⟨o, hA⟩ ⟨o', hA'⟩ hxy
     change DeformationObject iΛ (LocallyNoetherianOver.elementsToOver B S hS
       (contractionFunctor c)) x₀ hx₀ at o o'

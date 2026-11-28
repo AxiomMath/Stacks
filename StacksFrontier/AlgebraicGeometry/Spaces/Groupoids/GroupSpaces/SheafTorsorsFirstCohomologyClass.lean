@@ -267,8 +267,8 @@ structure AbelianGroupData (hG : ∀ (U : BigFppfOver 𝒞 S hS) (b : yoneda.obj
     {b' : yoneda.obj U' ⟶ ℬ} (f : U ⟶ U') (hf : yoneda.map f ≫ b' = b) (W : Over U)
     (a : W.left ⟶ U') (_ : a = W.hom ≫ f)
     (x : (abelianSheafAsGroupSheaf (A.over U)).presheaf.obj (op W)),
-    ((equiv U' b').equiv (op (Over.mk a)) x).1 =
-      (pullbackGroupMap G f hf).app (op W.left) ((equiv U b).equiv (op W) x).1
+    ((equiv U' b').equiv (op (Over.mk a)) x).val =
+      (pullbackGroupMap G f hf).app (op W.left) ((equiv U b).equiv (op W) x).val
 
 variable {G A} {hG : ∀ (U : BigFppfOver 𝒞 S hS) (b : yoneda.obj U ⟶ ℬ),
       Presheaf.IsSheaf (BigFppfOver.topology 𝒞 S hS) (sheafPullbackGroup G U b).X.left}
@@ -288,7 +288,7 @@ def SheafTorsors.abelianTorsor (T : SheafTorsors G) : AbelianTorsor (A.over T.ba
 /-- The sections of the torsor of an object are the sections of its total space lying over the
 test object. -/
 theorem SheafTorsors.abelianTorsor_presheaf (T : SheafTorsors G) :
-    (T.abelianTorsor D).1.presheaf = sliceSection T.total :=
+    (T.abelianTorsor D).val.presheaf = sliceSection T.total :=
   rfl
 
 /-- A section of `A` acts on the sections of the torsor of an object by the sectionwise action
@@ -296,9 +296,9 @@ of the section of the acting group it is identified with. -/
 theorem SheafTorsors.abelianTorsor_act_fst (T : SheafTorsors G) (W : (Over T.base)ᵒᵖ)
     (x : (abelianSheafAsGroupSheaf (A.over T.base)).presheaf.obj W)
     (s : (sliceSection T.total).obj W) :
-    ((T.abelianTorsor D).1.act W x s : (sliceSection T.total).obj W).1 =
-      smulSection T.group T.total ((D.equiv T.base T.sec).equiv W x).1 s.1
-        (((D.equiv T.base T.sec).equiv W x).2.trans s.2.symm) :=
+    ((T.abelianTorsor D).val.act W x s : (sliceSection T.total).obj W).val =
+      smulSection T.group T.total ((D.equiv T.base T.sec).equiv W x).val s.val
+        (((D.equiv T.base T.sec).equiv W x).property.trans s.property.symm) :=
   rfl
 
 /-- The restriction along a morphism of `𝒢/ℬ-Torsors` of the sections of the torsor of its
@@ -307,16 +307,16 @@ target: a section of the source over `(V, a)` goes to its image, a section of th
 def SheafTorsors.Hom.sliceMap {T T' : SheafTorsors G} (φ : T ⟶ T') (W : (Over T.base)ᵒᵖ)
     (s : (sliceSection T.total).obj W) :
     (sliceSection T'.total).obj (op ((Over.map φ.base).obj W.unop)) :=
-  ⟨φ.map.app (op W.unop.left) s.1, by
-    have h : T'.total.hom.app (op W.unop.left) (φ.map.app (op W.unop.left) s.1) =
-        T.total.hom.app (op W.unop.left) s.1 ≫ φ.base :=
-      ConcreteCategory.congr_hom (NatTrans.congr_app φ.isPullback.w (op W.unop.left)) s.1
-    exact h.trans (congrArg (· ≫ φ.base) s.2)⟩
+  ⟨φ.map.app (op W.unop.left) s.val, by
+    have h : T'.total.hom.app (op W.unop.left) (φ.map.app (op W.unop.left) s.val) =
+        T.total.hom.app (op W.unop.left) s.val ≫ φ.base :=
+      ConcreteCategory.congr_hom (NatTrans.congr_app φ.isPullback.w (op W.unop.left)) s.val
+    exact h.trans (congrArg (· ≫ φ.base) s.property)⟩
 
 /-- The underlying section of the image of a section under `SheafTorsors.Hom.sliceMap`. -/
 theorem SheafTorsors.Hom.sliceMap_val {T T' : SheafTorsors G} (φ : T ⟶ T') (W : (Over T.base)ᵒᵖ)
     (s : (sliceSection T.total).obj W) :
-    (SheafTorsors.Hom.sliceMap φ W s).1 = φ.map.app (op W.unop.left) s.1 :=
+    (SheafTorsors.Hom.sliceMap φ W s).val = φ.map.app (op W.unop.left) s.val :=
   rfl
 
 /-! ### The object of `𝒢/ℬ-Torsors` attached to a torsor under `A|_U` -/
@@ -510,18 +510,18 @@ theorem globalTotal_sliceAction (W : Over U)
   apply Subtype.ext
   refine (sliceAction_fst _ _ _ _ _).trans ?_
   have hL := smulSectionLift_fst (sheafPullbackGroup G U b).X (globalTotal F)
-    ((D.equiv U b).equiv (op W) g).1
-    ((F.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom.app (op W) t).1
-    (((D.equiv U b).equiv (op W) g).2.trans
-      ((F.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom.app (op W) t).2.symm)
+    ((D.equiv U b).equiv (op W) g).val
+    ((F.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom.app (op W) t).val
+    (((D.equiv U b).equiv (op W) g).property.trans
+      ((F.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom.app (op W) t).property.symm)
   have hR := smulSectionLift_snd (sheafPullbackGroup G U b).X (globalTotal F)
-    ((D.equiv U b).equiv (op W) g).1
-    ((F.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom.app (op W) t).1
-    (((D.equiv U b).equiv (op W) g).2.trans
-      ((F.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom.app (op W) t).2.symm)
+    ((D.equiv U b).equiv (op W) g).val
+    ((F.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom.app (op W) t).val
+    (((D.equiv U b).equiv (op W) g).property.trans
+      ((F.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom.app (op W) t).property.symm)
   refine (yonedaEquiv_comp _ _).trans ?_
   refine (globalAct_left_app D b F _ _ _ _).trans ?_
-  refine (globalActPt_congr D b F _ ((D.equiv U b).equiv (op W) g).2
+  refine (globalActPt_congr D b F _ ((D.equiv U b).equiv (op W) g).property
     ((yonedaEquiv_comp _ _).symm.trans ((congrArg yonedaEquiv hL).trans
       (Equiv.apply_symm_apply _ _)))
     ((yonedaEquiv_comp _ _).symm.trans ((congrArg yonedaEquiv hR).trans
@@ -552,19 +552,19 @@ group acts through the identification `D`. -/
 def SheafTorsors.ofAbelianTorsor (T : AbelianTorsor (A.over U)) : SheafTorsors G where
   base := U
   sec := b
-  total := globalTotal T.1
-  action := globalModObj D b T.1
-  isTorsor := ⟨T.1.isSheaf_overYonedaObj (J := BigFppfOver.topology 𝒞 S hS)
+  total := globalTotal T.val
+  action := globalModObj D b T.val
+  isTorsor := ⟨T.val.isSheaf_overYonedaObj (J := BigFppfOver.topology 𝒞 S hS)
       (isAlgebraicSpace_yoneda 𝒞 S hS U).isSheaf,
-    globalTotal_isPseudoTorsor D b T.1,
-    T.1.isLocallySurjective_overYonedaObj_hom (J := BigFppfOver.topology 𝒞 S hS) T.2⟩
+    globalTotal_isPseudoTorsor D b T.val,
+    T.val.isLocallySurjective_overYonedaObj_hom (J := BigFppfOver.topology 𝒞 S hS) T.property⟩
 
 /-- The torsor of sections of the object attached to a torsor `T` is isomorphic to `T`. -/
 theorem SheafTorsors.ofAbelianTorsor_isIsomorphic (T : AbelianTorsor (A.over U)) :
     T.IsIsomorphic ((SheafTorsors.ofAbelianTorsor D b T).abelianTorsor D) :=
-  ⟨⟨(T.1.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom, fun W g t =>
-      (globalTotal_sliceAction D b T.1 W.unop g t).symm⟩,
-    inferInstanceAs (IsIso (T.1.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom)⟩
+  ⟨⟨(T.val.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom, fun W g t =>
+      (globalTotal_sliceAction D b T.val W.unop g t).symm⟩,
+    inferInstanceAs (IsIso (T.val.sliceIsoObj (J := BigFppfOver.topology 𝒞 S hS)).hom)⟩
 
 end Globalization
 
@@ -590,13 +590,14 @@ equivariant. -/
 theorem SheafTorsors.Hom.sliceMap_act {T T' : SheafTorsors G} (φ : T ⟶ T') (W : (Over T.base)ᵒᵖ)
     (x : (abelianSheafAsGroupSheaf (A.over T.base)).presheaf.obj W)
     (s : (sliceSection T.total).obj W) :
-    SheafTorsors.Hom.sliceMap φ W ((T.abelianTorsor D).1.act W x s) =
-      (T'.abelianTorsor D).1.act (op ((Over.map φ.base).obj W.unop)) x
+    SheafTorsors.Hom.sliceMap φ W ((T.abelianTorsor D).val.act W x s) =
+      (T'.abelianTorsor D).val.act (op ((Over.map φ.base).obj W.unop)) x
         (SheafTorsors.Hom.sliceMap φ W s) :=
-  Subtype.ext ((SheafTorsors.map_smulSection φ ((D.equiv T.base T.sec).equiv W x).1 s.1
-    (((D.equiv T.base T.sec).equiv W x).2.trans s.2.symm)).trans
+  Subtype.ext ((SheafTorsors.map_smulSection φ ((D.equiv T.base T.sec).equiv W x).val s.val
+    (((D.equiv T.base T.sec).equiv W x).property.trans s.property.symm)).trans
       (smulSection_congr (h' := (((D.equiv T'.base T'.sec).equiv
-        (op ((Over.map φ.base).obj W.unop)) x).2.trans (SheafTorsors.Hom.sliceMap φ W s).2.symm))
+        (op ((Over.map φ.base).obj W.unop)) x).property.trans
+            (SheafTorsors.Hom.sliceMap φ W s).property.symm))
         _ _ (D.equiv_baseChange φ.base φ.comp_sec W.unop _ rfl x).symm rfl))
 
 /-- **The class of an object of `𝒢/ℬ-Torsors`** `(U, b, F)` in `H¹(U, A)`: the class of the
@@ -612,9 +613,9 @@ theorem SheafTorsors.h1Class_map {T T' : SheafTorsors G} (φ : T ⟶ T') :
     (T.abelianTorsor D) (SheafTorsors.Hom.sliceMap φ) ?_ ?_
   · intro W W' g s
     change (sliceSection T.total).obj W at s
-    have h : φ.map.app (op W'.unop.left) (T.total.left.map g.unop.left.op s.1) =
-        T'.total.left.map g.unop.left.op (φ.map.app (op W.unop.left) s.1) :=
-      NatTrans.naturality_apply φ.map g.unop.left.op s.1
+    have h : φ.map.app (op W'.unop.left) (T.total.left.map g.unop.left.op s.val) =
+        T'.total.left.map g.unop.left.op (φ.map.app (op W.unop.left) s.val) :=
+      NatTrans.naturality_apply φ.map g.unop.left.op s.val
     exact Subtype.ext h
   · intro W a s
     exact SheafTorsors.Hom.sliceMap_act D φ W (Multiplicative.ofAdd a) s
@@ -638,7 +639,7 @@ theorem SheafTorsors.exists_hom_of_h1Class_eq
   -- the value of `E` on a section, at any object it lies over
   let ev : ∀ (V : (BigFppfOver 𝒞 S hS)ᵒᵖ) (a : V.unop ⟶ T₁.base)
       (s : T₁.total.left.obj V), T₁.total.hom.app V s = a → T₂.total.left.obj V :=
-    fun V a s hs => (E.hom.app (op (Over.mk a)) ⟨s, hs⟩).1
+    fun V a s hs => (E.hom.app (op (Over.mk a)) ⟨s, hs⟩).val
   have hev : ∀ (V : (BigFppfOver 𝒞 S hS)ᵒᵖ) (a : V.unop ⟶ T₁.base)
       (s : T₁.total.left.obj V) (hs : T₁.total.hom.app V s = a),
       ev V a s hs = ev V _ s rfl := by
@@ -648,7 +649,7 @@ theorem SheafTorsors.exists_hom_of_h1Class_eq
   have hev_over : ∀ (V : (BigFppfOver 𝒞 S hS)ᵒᵖ) (a : V.unop ⟶ T₁.base)
       (s : T₁.total.left.obj V) (hs : T₁.total.hom.app V s = a),
       T₂.total.hom.app V (ev V a s hs) = a ≫ e.hom :=
-    fun V a s hs => (E.hom.app (op (Over.mk a)) ⟨s, hs⟩).2
+    fun V a s hs => (E.hom.app (op (Over.mk a)) ⟨s, hs⟩).property
   let gg : T₁.total.left ⟶ T₂.total.left :=
     { app V := ↾fun s => ev V _ s rfl
       naturality V V' g := by
@@ -686,16 +687,16 @@ theorem SheafTorsors.exists_hom_of_h1Class_eq
     refine SheafTorsors.smul_comp_of_sections e.hom hf gg hg fun V gs s h₀ h₁ => ?_
     set a := T₁.total.hom.app (op V) s
     let x := ((D.equiv T₁.base T₁.sec).equiv (op (Over.mk a))).symm ⟨gs, h₀⟩
-    have hx : ((D.equiv T₁.base T₁.sec).equiv (op (Over.mk a)) x).1 = gs := by
+    have hx : ((D.equiv T₁.base T₁.sec).equiv (op (Over.mk a)) x).val = gs := by
       exact congrArg Subtype.val (Equiv.apply_symm_apply _ _)
     have hact := E.map_act (op (Over.mk a)) x ⟨s, rfl⟩
     have h1 : smulSection T₁.group T₁.total gs s h₀ =
-        ((T₁.abelianTorsor D).1.act (op (Over.mk a)) x ⟨s, rfl⟩ :
-          (sliceSection T₁.total).obj (op (Over.mk a))).1 :=
+        ((T₁.abelianTorsor D).val.act (op (Over.mk a)) x ⟨s, rfl⟩ :
+          (sliceSection T₁.total).obj (op (Over.mk a))).val :=
       (smulSection_congr _ _ hx.symm rfl).trans
         (SheafTorsors.abelianTorsor_act_fst D T₁ (op (Over.mk a)) x ⟨s, rfl⟩).symm
-    rw [h1, hgg, ← hev (op V) a _ (((T₁.abelianTorsor D).1.act (op (Over.mk a)) x ⟨s, rfl⟩ :
-      (sliceSection T₁.total).obj (op (Over.mk a))).2)]
+    rw [h1, hgg, ← hev (op V) a _ (((T₁.abelianTorsor D).val.act (op (Over.mk a)) x ⟨s, rfl⟩ :
+      (sliceSection T₁.total).obj (op (Over.mk a))).property)]
     refine (congrArg Subtype.val hact).trans ?_
     refine (SheafTorsors.abelianTorsor_act_fst D T₂ (op ((Over.map e.hom).obj (Over.mk a))) x
       _).trans ?_

@@ -210,7 +210,7 @@ theorem finiteTorDimensionRingHom_of_faithfullyFlat {R A B : Type u} [CommRing R
     (CochainComplex.singleFunctor (ModuleCat.{u} A) 0).obj (ModuleCat.of A A)
   have hflat : (algebraMap A B).Flat := RingHom.flat_algebraMap_iff.mpr inferInstance
   have : PreservesFiniteLimits (ModuleCat.extendScalars (algebraMap A B)) :=
-    preservesFiniteLimits_extendScalars hflat
+    ModuleCat.preservesFiniteLimits_extendScalars_of_flat hflat
   have : (ModuleCat.extendScalars (algebraMap A B)).Additive := additive_extendScalars hflat
   have eExt : (CochainComplex.extendScalars (algebraMap A B)).obj K ≅
       (CochainComplex.singleFunctor (ModuleCat.{u} B) 0).obj (ModuleCat.of B B) :=

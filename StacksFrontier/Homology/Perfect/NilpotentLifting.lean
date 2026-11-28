@@ -120,7 +120,7 @@ private theorem isUnit_one_add_of_le_jacobson
     {R : Type u} [CommRing R] {I : Ideal R} (hjac : I ≤ (⊥ : Ideal R).jacobson) :
     ∀ x ∈ I, IsUnit (1 + x) := by
   intro x hx
-  simpa [add_comm] using Ideal.mem_jacobson_bot.mp (hjac hx) 1
+  simpa [add_comm] using Ring.mem_jacobson_iff.mp (Ideal.jacobson_bot.le (hjac hx)) 1
 
 /-- Condition (2) of [stacks 0BCA] for the class of finite projective modules. -/
 private theorem finiteProjective_biprod_iff

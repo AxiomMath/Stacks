@@ -142,7 +142,7 @@ variable (X : RingedSite.{u, u, u})
   [(Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).Additive]
   [∀ A, ((Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O).obj A).Additive]
   [∀ (K L : CochainComplex (Modules X.O) ℤ),
-    HomologicalComplex.HasMapBifunctorReg K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
+    HomologicalComplex.HasMapBifunctor K L (Stacks.SheafOfModules.Tensor.sheafTensor X.O)
       (ComplexShape.up ℤ)]
 
 namespace DerivedTensorProduct
@@ -165,7 +165,7 @@ lemma whiskerLeft_kFlatComplexQLeft_rightUnitTrans :
           (kFlatComplexQLeft
             (Stacks.SheafOfModules.Tensor.sheafTensor.{u, u, u, u, u} X.O))).inv := by
   ext K
-  refine (rightUnitTrans_app_Q X _ K.1).trans ?_
+  refine (rightUnitTrans_app_Q X _ K.obj).trans ?_
   simp [comparisonRightFirst_hom_app, Stacks.SheafOfModules.tensorComplexUnitNatTrans_app]
   rfl
 

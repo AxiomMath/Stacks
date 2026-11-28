@@ -78,7 +78,7 @@ abbrev EtaleSpaceDescentEffectiveOfSheafDescent : Prop :=
     ((spacesEtalePseudofunctor B S hS).toDescentData (fun _ : Unit => f)).IsEquivalence →
     ∀ D : Descent.HomDescentData.{u, 0} f.hom Y.property X.property,
       IsEtale B S hS (D.obj PUnit.unit).hom →
-      ∃ V : Descent.AlgebraicSpacesOver (B := B) (S := S) (hS := hS) Y.1,
+      ∃ V : Descent.AlgebraicSpacesOver (B := B) (S := S) (hS := hS) Y.obj,
         IsEtale B S hS V.obj.hom ∧
           Nonempty ((Descent.canonicalDescentFunctor.{u, 0} f.hom Y.property
             X.property).obj V ≅ D)
@@ -98,7 +98,7 @@ theorem isEffective_homDescentData_of_isEtale_of_isProper_isSurjective
     (D : Descent.HomDescentData.{u, 0} f.hom Y.property X.property)
     (hD : IsEtale B S hS (D.obj PUnit.unit).hom) :
     Descent.HomDescentData.IsEffective.{u, 0} D ∧
-      ∃ V : Descent.AlgebraicSpacesOver (B := B) (S := S) (hS := hS) Y.1,
+      ∃ V : Descent.AlgebraicSpacesOver (B := B) (S := S) (hS := hS) Y.obj,
         IsEtale B S hS V.obj.hom ∧
           Nonempty ((Descent.canonicalDescentFunctor.{u, 0} f.hom Y.property
             X.property).obj V ≅ D) := by

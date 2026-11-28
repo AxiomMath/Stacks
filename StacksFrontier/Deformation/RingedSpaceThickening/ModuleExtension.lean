@@ -113,7 +113,6 @@ open Stacks.SheafOfModules.TensorStalkRingedSpace
 open Stacks.SheafOfModules.TensorPresentations (tensorSheafSwap tensorSheafSwap_naturality
   tensorSheafMap_epi_of_epi_of_epi)
 
-attribute [local implicit_reducible] AlgebraicGeometry.SheafedSpace.sheaf TopCat.Sheaf
 
 universe u
 

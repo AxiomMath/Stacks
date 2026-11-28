@@ -26,7 +26,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits CategoryTheory.Sheaf
 
 universe u
 
-attribute [local implicit_reducible] structureSheafRing AlgebraicGeometry.SheafedSpace.sheaf
+attribute [local implicit_reducible] structureSheafRing
   Stacks.SheafOfModules.Tensor.ringSheaf
 
 namespace Stacks.Duality

@@ -377,7 +377,7 @@ private theorem exists_schemePointULift_eq (U : BigFppfOver B S hS)
     (x : (BigFppfOver.toScheme B S hS).obj U) :
     ∃ p : Space.FieldValuedPointULift.{u + 1} B S hS ((uliftYoneda.{u + 1}).obj U),
       Space.schemePointULift B S hS U p = x := by
-  obtain ⟨K, instK, hK, ρ, hρ⟩ := Space.exists_fieldSpec_at_point B U.left.2 x
+  obtain ⟨K, instK, hK, ρ, hρ⟩ := Space.exists_fieldSpec_at_point B U.left.property x
   let r : B.obj hK ⟶ U.left := B.inclusion.preimage (X := B.obj hK) (Y := U.left) ρ
   let m : (Over.mk (r ≫ U.hom) : BigFppfOver B S hS) ⟶ U := Over.homMk r
   have hmρ : (BigFppfOver.toScheme B S hS).map m = ρ :=
@@ -391,7 +391,7 @@ private theorem exists_schemePointULift_eq (U : BigFppfOver B S hS)
 surjective on points. -/
 private theorem isSurjectiveULift_pullback_fst {F G : FppfSheaf B S hS} {g : F ⟶ G}
     (hsurj : IsSurjective B S hS g) {U : BigFppfOver B S hS}
-    (ξ : (uliftYoneda.{u + 1}).obj U ⟶ G.1) :
+    (ξ : (uliftYoneda.{u + 1}).obj U ⟶ G.obj) :
     Space.IsSurjectiveULift.{u + 1} B S hS (pullback.fst ξ g.hom) := by
   intro z
   obtain ⟨z', hz'⟩ := hsurj (Space.pointsMapULift B S hS ((uliftYoneda.{u + 1}).obj U) ξ z)
@@ -457,7 +457,7 @@ theorem isLocallySurjective_of_isSurjective_of_flat
   change Presheaf.IsLocallySurjective (BigFppfOver.topology B S hS) g.hom
   refine ⟨?_⟩
   intro U y
-  set ξ : (uliftYoneda.{u + 1}).obj U ⟶ G.1 := uliftYonedaEquiv.{u + 1}.symm y with hξ
+  set ξ : (uliftYoneda.{u + 1}).obj U ⟶ G.obj := uliftYonedaEquiv.{u + 1}.symm y with hξ
   have hy : uliftYonedaEquiv.{u + 1} ξ = y := by
     rw [hξ]
     exact uliftYonedaEquiv.{u + 1}.apply_symm_apply y
@@ -507,7 +507,7 @@ theorem hasFlatClosedImmersionCover_of_isClosedImmersion {X Y : FppfSheaf B S hS
     (hY : IsFormalAlgebraicSpace B S hS Y) (hf : IsClosedImmersion B S hS f) :
     HasFlatClosedImmersionCover B S hS f := by
   have hid : IsIso ((𝟙 Y : Y ⟶ Y).hom) := inferInstanceAs (IsIso (𝟙 Y.obj))
-  have hfst : ∀ (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Y.1),
+  have hfst : ∀ (U : BigFppfOver B S hS) (ξ : (uliftYoneda.{u + 1}).obj U ⟶ Y.obj),
       IsIso (pullback.fst ξ ((𝟙 Y : Y ⟶ Y).hom)) :=
     fun U ξ ↦ (IsPullback.of_hasPullback ξ ((𝟙 Y : Y ⟶ Y).hom)).isIso_fst_of_isIso
   refine ⟨Y, hY, 𝟙 Y, (isRepresentableEtale_id B S hS Y).1, fun y ↦ ⟨y, by simp⟩,

@@ -114,7 +114,7 @@ private lemma relativeAssassin_mem_fiber_associatedPrimes
   have hA : q ∈ A := by
     change q.asIdeal ∈ associatedPrimes S _
     exact associatedPrimeStacks_mem_associatedPrimes
-      ⟨q.2, m, by rwa [colon_span_singleton_eq_colon_singleton]⟩
+      ⟨q.isPrime, m, by rwa [colon_span_singleton_eq_colon_singleton]⟩
   rw [hcomp.1] at hA
   simpa [A'] using hA
 
@@ -211,13 +211,13 @@ private lemma relativeAssassin_fiber_exact_annihilator
     · intro hcz
       have hsann : s ∈ q.asIdeal := hsz.mp (hscal.symm.trans (by rw [hcz, smul_zero]))
       have hprod : algebraMap R C r * c ∈ Q.asIdeal := by rw [hrs']; exact hsQ.mpr hsann
-      exact (Q.2.mul_mem_iff_mem_or_mem.mp hprod).resolve_left (hnot r hr)
+      exact (Q.isPrime.mul_mem_iff_mem_or_mem.mp hprod).resolve_left (hnot r hr)
     · intro hcQ
       have hsann : s ∈ q.asIdeal :=
         hsQ.mp (by rw [← hrs']; exact Q.asIdeal.mul_mem_left _ hcQ)
       have hunit : IsUnit (algebraMap R C r) := isUnit_algebraMap_tensor_residueField p hr
       simpa using hunit.smul_eq_zero.mp (hscal.trans (hsz.mpr hsann))
-  refine ⟨Q.2, z, ?_⟩
+  refine ⟨Q.isPrime, z, ?_⟩
   rw [colon_span_singleton_eq_colon_singleton z]
   simpa [C, p] using hcolonC
 

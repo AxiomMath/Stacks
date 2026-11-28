@@ -124,13 +124,13 @@ public def stalkBaseChangeRestrictCocone (f : X ⟶ Y) (y : Y) :
     Cocone ((OpenNhds.inclusion y).op ⋙ pushforwardStructurePresheaf f) where
   pt := Γ(stalkBaseChange f y, ⊤)
   ι :=
-    { app U := (stalkBaseChangeι f y).appLE (f ⁻¹ᵁ U.unop.1) ⊤
-        (top_le_preimage_stalkBaseChangeι f y U.unop.1 U.unop.2)
+    { app U := (stalkBaseChangeι f y).appLE (f ⁻¹ᵁ U.unop.val) ⊤
+        (top_le_preimage_stalkBaseChangeι f y U.unop.val U.unop.property)
       naturality := fun U V i => by
         refine (Category.comp_id _).symm.trans ?_ |>.symm
         exact CommRingCat.hom_ext (RingHom.ext fun s =>
-          (pullbackToStalkBaseChange_res f y (U := U.unop.1) (V := V.unop.1) i.unop.le
-            V.unop.2 s).symm) }
+          (pullbackToStalkBaseChange_res f y (U := U.unop.val) (V := V.unop.val) i.unop.le
+            V.unop.property s).symm) }
 
 /-- **The canonical ring map `(f_* 𝒪_X)_y ⟶ Γ(X', 𝒪_{X'})`**: the germ at `y` of a function on
 `f ⁻¹ U` goes to its pullback to the base change. It exists for every `f`, with no hypothesis,

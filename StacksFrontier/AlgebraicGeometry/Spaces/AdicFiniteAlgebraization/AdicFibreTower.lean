@@ -69,10 +69,10 @@ theorem isClosedImmersion_adicFibreFstHom (n : ℕ) :
 locally Noetherian.** -/
 theorem hasEtaleLocalProperty_isLocallyNoetherian_adicFibre [IsNoetherianRing A]
     (hft : IsLocallyOfFiniteType B (Spec (.of A)) hA f) (n : ℕ) :
-    HasEtaleLocalProperty B (Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).1
+    HasEtaleLocalProperty B (Spec (.of A)) hA (adicFibreSpace A I B hA hX f n).obj
       (fun V : Scheme.{u} => IsLocallyNoetherian V) :=
   hasEtaleLocalProperty_isLocallyNoetherian_of_isLocallyOfFiniteType B (Spec (.of A)) hA
-    (adicFibreSpace A I B hA hX f n).2 hX _
+    (adicFibreSpace A I B hA hX f n).property hX _
     (isLocallyOfFiniteType_of_isClosedImmersion B (Spec (.of A)) hA _
       (isClosedImmersion_adicFibreFstHom A I B hA hX f n))
     (hasEtaleLocalProperty_isLocallyNoetherian_of_isFiniteType_baseObject A B hA hX f hft)

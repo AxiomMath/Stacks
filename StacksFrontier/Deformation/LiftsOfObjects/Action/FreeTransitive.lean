@@ -90,7 +90,7 @@ public noncomputable def liftAction
   letI : Fact (SchlessingerConditionS2
     (Functor.Elements.π (isomorphismClasses 𝓕 h𝓕.predeformation.cofibered))) := ⟨hS2⟩
   let E := tangentPairEquiv 𝓕 h𝓕 f hf hann x
-  exact addActionOfPairEquiv E.1 E.2.1 E.2.2.1 E.2.2.2.1
+  exact addActionOfPairEquiv E.val E.property.1 E.property.2.1 E.property.2.2.1
 
 /-- The tangent vector obtained by pushing the pair of lifts forward along
 `Deformation.infinitesimalDifferenceMap`, then applying the tangent-space identification.
@@ -163,7 +163,7 @@ public def IsPushforwardDifference
     ∃ (htarget : g.target = (squareZeroExtensionArtinian Λ k).obj V)
       (a₀ b₀ : Lift 𝓕.p f x) (z : Lift 𝓕.p (p₁ ≫ f) x)
       (r₁ : z.obj ⟶ a₀.obj) (r₂ : z.obj ⟶ b₀.obj)
-      (y : 𝓕.p.Fiber g.target) (q : z.obj ⟶ y.1),
+      (y : 𝓕.p.Fiber g.target) (q : z.obj ⟶ y.val),
       ThinSkeleton.mk a₀ = a ∧ ThinSkeleton.mk b₀ = b ∧
       𝓕.p.IsHomLift p₁ r₁ ∧ 𝓕.p.IsHomLift p₂ r₂ ∧
       r₁ ≫ a₀.hom = z.hom ∧ r₂ ≫ b₀.hom = z.hom ∧
@@ -282,9 +282,9 @@ public theorem liftAction_difference
     (Functor.Elements.π (isomorphismClasses 𝓕 h𝓕.predeformation.cofibered))) := ⟨hS2⟩
   let E := tangentPairEquiv 𝓕 h𝓕 f hf hann x
   change tensorCoordinate 𝓕 h𝓕 _ (differenceClass 𝓕 h𝓕 f hf hann x a
-    (E.1.symm (a, t)).2) = t
-  exact (E.2.2.2.2 a (E.1.symm (a, t)).2).symm.trans
-    (pairEquiv_inverse_difference E.1 E.2.1 a t)
+    (E.val.symm (a, t)).2) = t
+  exact (E.property.2.2.2 a (E.val.symm (a, t)).2).symm.trans
+    (pairEquiv_inverse_difference E.val E.property.1 a t)
 
 /-- **Stacks Project, Tag 06JI.** From any fixed lift, addition of tangent vectors is a
 bijection onto all isomorphism classes of lifts; equivalently, the action is free and
@@ -321,7 +321,7 @@ public theorem liftAction_bijective
   let : Fact (SchlessingerConditionS2
     (Functor.Elements.π (isomorphismClasses 𝓕 h𝓕.predeformation.cofibered))) := ⟨hS2⟩
   let E := tangentPairEquiv 𝓕 h𝓕 f hf hann x
-  exact addActionOfPairEquiv_pointwiseBijective E.1 E.2.1 a
+  exact addActionOfPairEquiv_pointwiseBijective E.val E.property.1 a
 
 end
 

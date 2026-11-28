@@ -33,6 +33,13 @@ zero of the cosimplicial envelopes.
 * [Stacks Project, Lemma 60.25.3, Tag 07N1](https://stacks.math.columbia.edu/tag/07N1)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+
 @[expose] public section
 
 noncomputable section
@@ -784,11 +791,17 @@ public def alphaPEnvelopeDegreeZeroIso :
     (alphaPDegreeZero_none s c f) (alphaPDegreeZero_some s c f) hct hlam
 
 /-- The isomorphism of `Crystalline.alphaPEnvelopeDegreeZeroIso` is compatible with the structure
-maps from `D(0)`. -/
+maps from `D(0)`.
+
+The presentations and the renaming of the variables are passed to
+`Crystalline.alphaPCompletedEnvelopeMap` explicitly; inferring them from the hypothesis
+`alphaPDegreeZero_some s c f` exhausts the heartbeat budget. -/
 public theorem alphaPEnvelopeDegreeZeroIso_hom_envelopeMap
     (d : envelopeCompletedDPRing s (tensorPowerPresentation s f 0)) :
     (alphaPEnvelopeDegreeZeroIso s c hf hct hlam).hom
-        (alphaPCompletedEnvelopeMap (alphaPDegreeZero_some s c f) d) =
+        (alphaPCompletedEnvelopeMap (s := s) (c := c) (g := tensorPowerPresentation s f 0)
+          (g' := tensorPowerPresentation (alphaPSituation s c) (alphaPPresentation s c f) 0)
+          (e := alphaPDegreeZeroVariables) (alphaPDegreeZero_some s c f) d) =
       AdicCompletion.of _ _
         (algebraMap (envelopeCompletedDPRing s (tensorPowerPresentation s f 0))
           (primeRing (envelopeCompletedDPRing s (tensorPowerPresentation s f 0)) s.p lam) d) :=

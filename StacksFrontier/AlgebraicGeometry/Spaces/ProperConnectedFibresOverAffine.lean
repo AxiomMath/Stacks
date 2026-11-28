@@ -86,7 +86,7 @@ private theorem exists_siteObject_affine_isOpenImmersion_of_isOpen {T : BigFppfO
   refine ⟨T₂, ν, IsAffine.of_isIso e.hom, hopen, isFlat_schemeSpaceMap_of_etale ν inferInstance,
     fun y => hOW ?_, e.inv tO, ?_⟩
   · rw [hν, Scheme.Hom.comp_apply]
-    exact (e.hom _).2
+    exact (e.hom _).property
   · rw [hν, Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply e.inv e.hom, Iso.inv_hom_id]
     rfl
 

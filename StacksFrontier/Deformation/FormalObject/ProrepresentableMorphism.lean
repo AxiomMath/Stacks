@@ -237,7 +237,7 @@ private lemma represented_hom_over_equiv
   let g : (z' ⟶ y') → {a : ξ ⟶ y // a.base = f} := fun a =>
     ⟨j ≫ Functor.Fiber.fiberInclusion.map a, by
       let φ : z ⟶ y := Functor.Fiber.fiberInclusion.map a
-      have hlift : q.IsHomLift (𝟙 S) φ := a.2
+      have hlift : q.IsHomLift (𝟙 S) φ := a.property
       have ha' : φ.base = 𝟙 S :=
         (IsHomLift.eq_of_isHomLift q (a := z) (b := y) (𝟙 S) φ).symm
       change j.base ≫ φ.base = f
@@ -247,16 +247,16 @@ private lemma represented_hom_over_equiv
     · intro a b hab
       let φ : z ⟶ y := Functor.Fiber.fiberInclusion.map a
       let ψ : z ⟶ y := Functor.Fiber.fiberInclusion.map b
-      have hlφ : q.IsHomLift (𝟙 S) φ := a.2
-      have hlψ : q.IsHomLift (𝟙 S) ψ := b.2
+      have hlφ : q.IsHomLift (𝟙 S) φ := a.property
+      have hlψ : q.IsHomLift (𝟙 S) ψ := b.property
       apply Functor.Fiber.hom_ext
       change φ = ψ
       apply IsStronglyCocartesian.ext q f j (𝟙 S)
       exact congrArg Subtype.val hab
     · intro a
-      have ha := isHomLift_projection_of_base_eq a.2
+      have ha := isHomLift_projection_of_base_eq a.property
       obtain ⟨b, ⟨hb, hfac⟩, _⟩ := IsStronglyCocartesian.universal_property
-        q f j (𝟙 S) f (Category.comp_id f).symm a.1
+        q f j (𝟙 S) f (Category.comp_id f).symm a.val
       exact ⟨⟨b, hb⟩, Subtype.ext hfac⟩
   let E := representableMorphismFormalObjectEquivalence p hp S
   let iz : E.equivalence.inverse.obj z' ≅ associated hp z :=
@@ -292,7 +292,7 @@ private lemma represented_hom_equiv
     Equiv.ofBijective _ (restrictedCoyonedaMap_bijective ξ.base η.base)
   let s : (ξ ⟶ η) ≃ (Σ f : ξ.base ⟶ η.base, {a : ξ ⟶ η // a.base = f}) :=
     { toFun := fun a => ⟨a.base, a, rfl⟩
-      invFun := fun a => a.2.1
+      invFun := fun a => a.2.val
       left_inv := fun _ => rfl
       right_inv := by rintro ⟨f, a, rfl⟩; rfl }
   exact ⟨s.trans ((Equiv.sigmaCongr e (fun f =>
@@ -418,11 +418,11 @@ private lemma presentation_object_iso
     exact P.comparison.hom
   let a := (Classical.choice (represented_hom_over_equiv hp P.object η f)).symm t
   let q := FormalObject.projection (p := p)
-  have ha := isHomLift_projection_of_base_eq a.2
+  have ha := isHomLift_projection_of_base_eq a.property
   have hc := isStronglyCocartesian_of_isCofiberedInGroupoids
-    (formalObjectProjection_isCofiberedInGroupoids p hp) f a.1 ha
-  have hi := IsStronglyCocartesian.isIso_of_base_isIso q f a.1
-  exact ⟨asIso a.1⟩
+    (formalObjectProjection_isCofiberedInGroupoids p hp) f a.val ha
+  have hi := IsStronglyCocartesian.isIso_of_base_isIso q f a.val
+  exact ⟨asIso a.val⟩
 
 /-- Some category structure on the prorepresentable pairs over `p`, with hom types
 `ProrepresentableMorphism.Hom`, makes them equivalent to the formal objects of `p`. The
@@ -620,13 +620,13 @@ private lemma IsComparison.ext {hp : IsCofiberedInGroupoids p} {ξ η : FormalOb
   have := associatedPointInclusion_stronglyCocartesian hp (chosenPushforwardsOfCofibered p hp)
     (assoc hp ξ) β
   have cancel : ∀ ψ ψ' : (associated hp ξ).obj β ⟶ (associated hp η).obj α,
-      p.IsHomLift (𝟙 β.1) ψ → p.IsHomLift (𝟙 β.1) ψ' →
+      p.IsHomLift (𝟙 β.obj) ψ → p.IsHomLift (𝟙 β.obj) ψ' →
       (assoc hp ξ).pointInclusion β ≫ ψ = (assoc hp ξ).pointInclusion β ≫ ψ' → ψ = ψ' := by
     intro ψ ψ' hψ hψ' hfac
     have := hψ
     have := hψ'
     exact Functor.IsStronglyCocartesian.ext p ((assoc hp ξ).factor β)
-      ((assoc hp ξ).pointInclusion β) (𝟙 β.1) hfac
+      ((assoc hp ξ).pointInclusion β) (𝟙 β.obj) hfac
   exact cancel _ _ (τ.isHomLift' α) (σ.isHomLift' α) (s₁.trans s₂.symm)
 
 /-- The identity of the associated morphism is the comparison of the identity. -/
@@ -727,27 +727,27 @@ private lemma conj_aux {X Y X₂ Y₂ : F} {a : X ⟶ Y} {a' : Y ⟶ X} {b : X�
 its endpoints. -/
 private lemma fiber_hom_base {S : CompleteLocalAlgCat.{u, v, w} Λ k}
     {A B : (FormalObject.projection (p := p)).Fiber S} (ψ : A ⟶ B) :
-    ψ.1.base = eqToHom (A.2.trans B.2.symm) := by
-  have := ψ.2
-  have h := IsHomLift.fac' (FormalObject.projection (p := p)) (𝟙 S) ψ.1
+    ψ.val.base = eqToHom (A.property.trans B.property.symm) := by
+  have := ψ.property
+  have h := IsHomLift.fac' (FormalObject.projection (p := p)) (𝟙 S) ψ.val
   simpa using h
 
 /-- The components of the evaluation isomorphism compose to the identity. -/
 private lemma evaluationIso_hom_inv_app (hp : IsCofiberedInGroupoids p) (ξ : FormalObject p)
     (E : RepresentableMorphismFormalObjectEquivalence p ξ.base) (n : ℕ) :
-    (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).hom.1.app n ≫
-      (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).inv.1.app n =
+    (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).hom.val.app n ≫
+      (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).inv.val.app n =
         𝟙 _ :=
-  congrArg (fun ψ => ψ.1.app n)
+  congrArg (fun ψ => ψ.val.app n)
     (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).hom_inv_id
 
 /-- The components of the evaluation isomorphism compose to the identity. -/
 private lemma evaluationIso_inv_hom_app (hp : IsCofiberedInGroupoids p) (ξ : FormalObject p)
     (E : RepresentableMorphismFormalObjectEquivalence p ξ.base) (n : ℕ) :
-    (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).inv.1.app n ≫
-      (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).hom.1.app n =
+    (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).inv.val.app n ≫
+      (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).hom.val.app n =
         𝟙 _ :=
-  congrArg (fun ψ => ψ.1.app n)
+  congrArg (fun ψ => ψ.val.app n)
     (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).inv_hom_id
 
 /-- The inverse of the evaluation isomorphism at level `n` is the canonical arrow from `ξ_n` to
@@ -761,15 +761,16 @@ private lemma evaluationIso_inv_app (hp : IsCofiberedInGroupoids p) (ξ : Formal
           (Functor.elementsMk _ (AdicTruncation.obj ξ.base n) (E.quotientPoint n)) ≫
           (E.levelIso (associated hp ξ) n).hom =
       (associatedMorphismEvaluationIso hp ξ E
-        (chosenPushforwardsOfCofibered p hp)).inv.1.app n := by
+        (chosenPushforwardsOfCofibered p hp)).inv.val.app n := by
   have e := associatedMorphismEvaluationIso_hom_app hp ξ E
     (chosenPushforwardsOfCofibered p hp) n h
   calc _ = (transitionTo ξ h ≫ (assoc hp ξ).pointInclusion
           (Functor.elementsMk _ (AdicTruncation.obj ξ.base n) (E.quotientPoint n)) ≫
             (E.levelIso (associated hp ξ) n).hom) ≫
-        (associatedMorphismEvaluationIso hp ξ E (chosenPushforwardsOfCofibered p hp)).hom.1.app n ≫
         (associatedMorphismEvaluationIso hp ξ E
-          (chosenPushforwardsOfCofibered p hp)).inv.1.app n := by
+            (chosenPushforwardsOfCofibered p hp)).hom.val.app n ≫
+        (associatedMorphismEvaluationIso hp ξ E
+          (chosenPushforwardsOfCofibered p hp)).inv.val.app n := by
         rw [evaluationIso_hom_inv_app, Category.comp_id]
     _ = _ := by
         simp only [Category.assoc]
@@ -811,7 +812,7 @@ private lemma existsUnique_vertical (hp : IsCofiberedInGroupoids p) (z η : Form
           (Functor.Fiber.mk rfl : (FormalObject.projection (p := p)).Fiber z.base) ⟶
             (Functor.Fiber.mk rfl : (FormalObject.projection (p := p)).Fiber η.base)))).symm
     · intro n
-      change (E.equivalence.functor.map s).1.app n ≫ θη.hom.1.app n = θz.hom.1.app n ≫ φ.app n
+      change (E.equivalence.functor.map s).val.app n ≫ θη.hom.val.app n = θz.hom.val.app n ≫ φ.app n
       let q : (restrictedCoyoneda S).Elements :=
         Functor.elementsMk _ (AdicTruncation.obj S n) (E.quotientPoint n)
       have hz : (assoc hp z).level q ≤ n := ((assoc hp z).factor_spec q).2.1 n
@@ -824,27 +825,27 @@ private lemma existsUnique_vertical (hp : IsCofiberedInGroupoids p) (z η : Form
           φ.app ((assoc hp z).level q) ≫ eqToHom (congrArg η.level hl') ≫
             (assoc hp η).pointInclusion q := sq
       have mc : s.toNatTrans.app q ≫ (E.levelIso (associated hp η) n).hom =
-          (E.levelIso (associated hp z) n).hom ≫ (E.equivalence.functor.map s).1.app n :=
+          (E.levelIso (associated hp z) n).hom ≫ (E.equivalence.functor.map s).val.app n :=
         E.map_comm s n
       have Bz : transitionTo z hz ≫ (assoc hp z).pointInclusion q ≫
-          (E.levelIso (associated hp z) n).hom = θz.inv.1.app n :=
+          (E.levelIso (associated hp z) n).hom = θz.inv.val.app n :=
         evaluationIso_inv_app hp z E n hz
       have Bη : transitionTo η hη ≫ (assoc hp η).pointInclusion q ≫
-          (E.levelIso (associated hp η) n).hom = θη.inv.1.app n :=
+          (E.levelIso (associated hp η) n).hom = θη.inv.val.app n :=
         evaluationIso_inv_app hp η E n hη
-      have hiz : θz.hom.1.app n ≫ θz.inv.1.app n = 𝟙 _ := evaluationIso_hom_inv_app hp z E n
-      have hiη : θη.inv.1.app n ≫ θη.hom.1.app n = 𝟙 _ := evaluationIso_inv_hom_app hp η E n
-      have key : θz.inv.1.app n ≫ (E.equivalence.functor.map s).1.app n =
-          φ.app n ≫ θη.inv.1.app n :=
-        (congrArg (· ≫ (E.equivalence.functor.map s).1.app n) Bz.symm).trans
+      have hiz : θz.hom.val.app n ≫ θz.inv.val.app n = 𝟙 _ := evaluationIso_hom_inv_app hp z E n
+      have hiη : θη.inv.val.app n ≫ θη.hom.val.app n = 𝟙 _ := evaluationIso_inv_hom_app hp η E n
+      have key : θz.inv.val.app n ≫ (E.equivalence.functor.map s).val.app n =
+          φ.app n ≫ θη.inv.val.app n :=
+        (congrArg (· ≫ (E.equivalence.functor.map s).val.app n) Bz.symm).trans
           ((square_aux mc sq' (transitionTo_comp_app_eqToHom φ hl' hz hη _)).trans
             (congrArg (φ.app n ≫ ·) Bη))
       exact conj_aux hiz hiη key
   let ψ := θz.inv ≫ E.equivalence.functor.map t' ≫ θη.hom
-  have hψb : ψ.1.base = 𝟙 S := (fiber_hom_base ψ).trans (eqToHom_refl _ _)
-  refine ⟨ψ.1, ⟨fiber_hom_base ψ, ?_⟩, ?_⟩
-  · obtain ⟨s, hs⟩ := exists_isComparison hp ψ.1 (f := eqToHom rfl) (fiber_hom_base ψ)
-    have hN := N s.hom ψ.1 hψb hs
+  have hψb : ψ.val.base = 𝟙 S := (fiber_hom_base ψ).trans (eqToHom_refl _ _)
+  refine ⟨ψ.val, ⟨fiber_hom_base ψ, ?_⟩, ?_⟩
+  · obtain ⟨s, hs⟩ := exists_isComparison hp ψ.val (f := eqToHom rfl) (fiber_hom_base ψ)
+    have hN := N s.hom ψ.val hψb hs
     have h2 : E.equivalence.functor.map t' ≫ θη.hom = θz.hom ≫ ψ :=
       (Iso.hom_inv_id_assoc θz _).symm
     have h3 : E.equivalence.functor.map s.hom ≫ θη.hom =

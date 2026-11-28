@@ -66,8 +66,8 @@ theorem Fiber.subsingleton_hom_of_faithful [r.Faithful] {U : 𝒞} (a b : r.Fibe
 /-- In a fibre of a full functor any two objects are joined by a morphism: the preimage of the
 identity of the base. -/
 theorem Fiber.nonempty_hom_of_full [r.Full] {U : 𝒞} (a b : r.Fiber U) : Nonempty (a ⟶ b) := by
-  let φ : a.1 ⟶ b.1 := r.preimage (eqToHom (a.2.trans b.2.symm))
-  have : r.IsHomLift (𝟙 U) φ := IsHomLift.of_fac' r (𝟙 U) φ a.2 b.2 (by simp [φ])
+  let φ : a.val ⟶ b.val := r.preimage (eqToHom (a.property.trans b.property.symm))
+  have : r.IsHomLift (𝟙 U) φ := IsHomLift.of_fac' r (𝟙 U) φ a.property b.property (by simp [φ])
   exact ⟨Fiber.homMk r U φ⟩
 
 /-- Every presheaf of morphisms of a full and faithful functor is a sheaf: its sections are

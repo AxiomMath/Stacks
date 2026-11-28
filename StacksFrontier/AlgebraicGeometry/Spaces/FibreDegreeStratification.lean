@@ -690,7 +690,7 @@ private theorem isOpen_atlasPointImage {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type 
     (V : ((BigFppfOver.toScheme B S hS).obj U).Opens) :
     IsOpen (atlasPointImage B S hS U a V) :=
   isOpenMap_pointsMap_of_etale B S hS hX U a ha _
-    (isOpen_pointsOfSchemeSet B S hS U (V : Set _) V.2)
+    (isOpen_pointsOfSchemeSet B S hS U (V : Set _) V.is_open')
 
 private theorem atlasPointImage_mono {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (U : BigFppfOver B S hS) (a : yoneda.obj U ⟶ X)

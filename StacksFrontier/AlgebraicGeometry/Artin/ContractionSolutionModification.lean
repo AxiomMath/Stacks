@@ -72,8 +72,6 @@ local instance (priority := high) hasPullback_presheaf_ContractionSolutionModifi
     HasLimit (cospan f g) :=
   hasPullbacks_presheaf_ContractionSolutionModification.has_limit _
 
-set_option synthInstance.maxHeartbeats 400000 in
--- `HasPullbacks` instance search for fppf sheaves of types on `BigFppfOver B S hS`
 /-- Pullbacks of fppf sheaves in `Type (u + 1)` on `BigFppfOver B S hS`: instance search for them
 times out under Lean v4.35.0. -/
 local instance (priority := high) hasPullbacks_sheaf_ContractionSolutionModification

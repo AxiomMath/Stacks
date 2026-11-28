@@ -551,9 +551,9 @@ theorem isIso_tqSheafification_map_compare :
     IsIso ((tqSheafification X).map (compare F)) := by
   set f := (PresheafOfModules.toPresheaf _).map (compare F)
   have hinj := isLocallyInjective_of_injective_basis f (isBasis_nonemptyAffineOpens X)
-    (fun V ↦ by have := V.2.2; exact (bijective_compare_app F V.2.1).1)
+    (fun V ↦ by have := V.property.2; exact (bijective_compare_app F V.property.1).1)
   have hsurj := isLocallySurjective_of_surjective_basis f (isBasis_nonemptyAffineOpens X)
-    (fun V ↦ by have := V.2.2; exact (bijective_compare_app F V.2.1).2)
+    (fun V ↦ by have := V.property.2; exact (bijective_compare_app F V.property.1).2)
   have hW : IsIso ((presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}).map f) :=
     ((Opens.grothendieckTopology X).W_iff f).mp
       ((Opens.grothendieckTopology X).W_of_isLocallyBijective f)

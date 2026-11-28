@@ -48,8 +48,8 @@ theorem finiteEtaleFiberProjection_map (g : Y' ⟶ Y) (y : GeometricPoint Y')
         ((finiteEtaleFiberFunctor y).map ((finiteEtaleBaseChange g).map φ) a) =
       (finiteEtaleFiberFunctor (y.map g)).map φ (finiteEtaleFiberProjection g y V a) :=
   Subtype.ext (by
-    change (a.1 ≫ ((finiteEtaleBaseChange g).map φ).left) ≫ finiteEtaleBaseChangeProj g W =
-      (a.1 ≫ finiteEtaleBaseChangeProj g V) ≫ φ.left
+    change (a.val ≫ ((finiteEtaleBaseChange g).map φ).left) ≫ finiteEtaleBaseChangeProj g W =
+      (a.val ≫ finiteEtaleBaseChangeProj g V) ≫ φ.left
     rw [Category.assoc, finiteEtaleBaseChangeProj_naturality, Category.assoc])
 
 /-- **A torsor stays a torsor under base change.** If `M` acts on the geometric fibre of `V` at
@@ -113,7 +113,7 @@ theorem isSplitOver_of_isGaloisCover {S : Scheme.{u}} [ConnectedSpace Y] [Connec
     rw [Function.comp_apply, Equiv.apply_symm_apply, Equiv.eq_symm_apply]
     refine Subtype.ext ?_
     change ((s.hom ≫ Sigma.ι (fun _ : ι => S) b) ≫ Sigma.desc sec) ≫
-      finiteEtaleBaseChangeProj y A = b.1
+      finiteEtaleBaseChangeProj y A = b.val
     simp only [Category.assoc, Sigma.ι_comp_desc_assoc, hsec₁]
     exact (Category.assoc _ _ _).symm.trans (hτ b)
   have := isIso_of_bijective_finiteEtaleFiberFunctor_map s φ (by

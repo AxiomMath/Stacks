@@ -291,11 +291,11 @@ variable {X : RingedSite.{u, v, w}}
 
 /-- The value over `U` of a section of an ideal subsheaf of `𝒪`, as a section of `𝒪`. -/
 def idealSectionVal (s : 𝓘.toSheafOfModules.sections) (U : X.Cᵒᵖ) :
-    (X.O.obj ⋙ forget CommRingCat.{w}).obj U := (s.val U).1
+    (X.O.obj ⋙ forget CommRingCat.{w}).obj U := (s.val U).val
 
 /-- The value over `U` of a section of `𝓘` lies in `𝓘(U)`. -/
 theorem idealSectionVal_mem (s : 𝓘.toSheafOfModules.sections) (U : X.Cᵒᵖ) :
-    idealSectionVal 𝓘 s U ∈ 𝓘.obj U := (s.val U).2
+    idealSectionVal 𝓘 s U ∈ 𝓘.obj U := (s.val U).property
 
 /-- The values of a section of `𝓘` are compatible with the restriction maps of `𝒪`. -/
 theorem idealSectionVal_map (s : 𝓘.toSheafOfModules.sections) {U V : X.Cᵒᵖ} (g : U ⟶ V) :
@@ -388,15 +388,15 @@ theorem exists_eq_generatedIdealSheaf_of_generatingSections
       congrArg (fun φ : SheafOfModules.free (R := (Stacks.SheafOfModules.Tensor.ringSheaf X.O))
           σ.I ⟶ SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)) ↦
             (φ.val.app (op W)) t) hfac
-    have hleft : ((ψ ≫ 𝓚.ι).val.app (op W)) t = (ψ.val.app (op W) t).1 := rfl
-    have hright : ((σ.π ≫ 𝓘.ι).val.app (op W)) t = (σ.π.val.app (op W) t).1 := rfl
+    have hleft : ((ψ ≫ 𝓚.ι).val.app (op W)) t = (ψ.val.app (op W) t).val := rfl
+    have hright : ((σ.π ≫ 𝓘.ι).val.app (op W)) t = (σ.π.val.app (op W) t).val := rfl
     rw [hleft, hright] at hcomp
-    have h0 : ((σ.π.val.app (op W)) t).1 =
+    have h0 : ((σ.π.val.app (op W)) t).val =
         ((PresheafOfModules.toPresheaf ((Stacks.SheafOfModules.Tensor.ringSheaf X.O)).obj).obj
           (SheafOfModules.unit ((Stacks.SheafOfModules.Tensor.ringSheaf X.O))).val).map g.op x :=
               congrArg Subtype.val ht
     rw [← h0, ← hcomp]
-    exact (ψ.val.app (op W) t).2
+    exact (ψ.val.app (op W) t).property
 
 end FiniteGenerators
 

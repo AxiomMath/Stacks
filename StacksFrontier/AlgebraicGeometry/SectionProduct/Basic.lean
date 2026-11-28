@@ -75,7 +75,7 @@ theorem exists_trivialization_at (M : X.Modules) [IsInvertibleModule X M] (x : X
     ∃ (V : X.Opens) (_ : x ∈ V),
       Nonempty (Stacks.SheafDescent.Trivialization X.presheaf M.val V) := by
   obtain ⟨V, hV, htriv⟩ := Stacks.SheafRankOne.exists_cover_trivialization_of_isInvertible
-    (X := X.toRingedSpace) X.ringCatSheaf.2 M
+    (X := X.toRingedSpace) X.ringCatSheaf.property M
   obtain ⟨z, hz⟩ : ∃ z : X, x ∈ V z := Opens.mem_iSup.mp (hV ▸ Opens.mem_top x)
   exact ⟨V z, hz, htriv z⟩
 

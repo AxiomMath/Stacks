@@ -141,9 +141,7 @@ open CochainComplex CochainComplex.HomComplex
 
 universe u
 
-attribute [local implicit_reducible]
-  CategoryTheory.sheafCompose
-  CategoryTheory.Functor.sheafPushforwardContinuous
+attribute [local implicit_reducible] CategoryTheory.Functor.sheafPushforwardContinuous
   ModuleCat.restrictScalars
   ModuleCat.RestrictScalars.obj'
   PresheafOfModules.pushforward
@@ -157,7 +155,6 @@ attribute [local implicit_reducible]
   SheafOfModules.overFunctor
   SheafOfModules.toSheaf
   SheafOfModules.forget
-  TopCat.Sheaf
   structureSheafRing
   RingedSpaceModuleAdjunction.modulePushforward
   _root_.internalHom
@@ -166,7 +163,6 @@ attribute [local implicit_reducible]
   _root_.ORestr
   Stacks.SheafOfModules.InternalHom.internalHomSecondFunctor
 
-attribute [local instance_reducible] AlgebraicGeometry.SheafedSpace.sheaf
 
 namespace Stacks.PresheafOfModules.InternalHom
 

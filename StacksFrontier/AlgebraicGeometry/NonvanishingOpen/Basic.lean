@@ -332,12 +332,12 @@ is what the ample and quasi-affine consumers in this directory use. -/
 theorem isOpen_nonvanishingLocus [Stacks.Ample.IsInvertibleModule X M] (s : Γ(M, ⊤)) :
     IsOpen (Stacks.Ample.nonvanishingLocus M s) := by
   obtain ⟨V, hV, htriv⟩ := Stacks.SheafRankOne.exists_cover_trivialization_of_isInvertible
-    (X := X.toRingedSpace) X.ringCatSheaf.2 M
+    (X := X.toRingedSpace) X.ringCatSheaf.property M
   refine isOpen_iff_forall_mem_open.mpr fun y hy => ?_
   obtain ⟨z, hz⟩ : ∃ z : X, y ∈ V z := Opens.mem_iSup.mp (hV ▸ Opens.mem_top y)
   obtain ⟨t⟩ := htriv z
   have h := nonvanishingLocus_inter t s
-  exact ⟨_, h.symm.subset.trans Set.inter_subset_left, (X.basicOpen _).2, h.subset ⟨hy, hz⟩⟩
+  exact ⟨_, h.symm.subset.trans Set.inter_subset_left, (X.basicOpen _).is_open', h.subset ⟨hy, hz⟩⟩
 
 /-- **Stacks Tag 01CY, bundled**: the nonvanishing locus of a global section of an invertible
 `𝒪_X`-module, as an open subset of `X`. This is the `X_s` that the statement of Stacks Tag 01PS

@@ -395,7 +395,7 @@ theorem exists_hom_of_chartHoms_twoIso_of_cofinal {Y : AlgebraicSpaces B S hS}
     (hF : Presheaf.IsSheaf (BigFppfOver.topology B S hS) F)
     (hP : IsCofinalChartFamily B S hS P)
     (k : ∀ T : BigFppfOver B S hS, IsAffineOver B S hS T →
-      ∀ b : yoneda.obj T ⟶ F, IsEtale B S hS b → P T b → (yoneda.obj T ⟶ Y.1))
+      ∀ b : yoneda.obj T ⟶ F, IsEtale B S hS b → P T b → (yoneda.obj T ⟶ Y.obj))
     (hk : ∀ (T U : BigFppfOver B S hS) (hT : IsAffineOver B S hS T)
       (hU : IsAffineOver B S hS U) (r : T ⟶ U) (b : yoneda.obj U ⟶ F)
       (hb : IsEtale B S hS b) (hrb : IsEtale B S hS (yoneda.map r ≫ b))
@@ -411,7 +411,7 @@ theorem exists_hom_of_chartHoms_twoIso_of_cofinal {Y : AlgebraicSpaces B S hS}
     (hsurj : (MorphismProperty.inverseImage
       (@AlgebraicGeometry.Surjective.{u} : MorphismProperty Scheme.{u})
       (BigFppfOver.toScheme B S hS)).presheaf b) :
-    ∃ l : F ⟶ Y.1, ∀ (T : BigFppfOver B S hS) (hT : IsAffineOver B S hS T) (r : T ⟶ U)
+    ∃ l : F ⟶ Y.obj, ∀ (T : BigFppfOver B S hS) (hT : IsAffineOver B S hS T) (r : T ⟶ U)
       (hrb : IsEtale B S hS (yoneda.map r ≫ b)) (hPrb : P T (yoneda.map r ≫ b)),
       yoneda.map r ≫ b ≫ l = k T hT (yoneda.map r ≫ b) hrb hPrb :=
   exists_hom_of_chartHoms_of_cofinal B S hS Y.property.isSheaf k

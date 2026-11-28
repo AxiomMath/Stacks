@@ -300,7 +300,7 @@ def cyclicPointwiseBaseRingHom :
 of `a` to `x`. -/
 theorem cyclicPointwiseBaseRingHom_apply (a : cyclicBaseRing 𝒞 hS)
     (x : (cyclicPointwise p 𝒞 hS).obj) :
-    (cyclicPointwiseBaseRingHom p 𝒞 hS a).1 (op x) = cyclicBaseRingToSections p 𝒞 hS x a :=
+    (cyclicPointwiseBaseRingHom p 𝒞 hS a).val (op x) = cyclicBaseRingToSections p 𝒞 hS x a :=
   rfl
 
 /-- The restriction of a function on `S` to an object of `[S/(ℤ/pℤ)]`, along the unique morphism
@@ -335,7 +335,7 @@ def cyclicStackBaseRingHom :
 `a` to `x`. -/
 theorem cyclicStackBaseRingHom_apply (a : cyclicBaseRing 𝒞 hS)
     (x : (cyclicStackModel p 𝒞 hS).obj) :
-    (cyclicStackBaseRingHom p 𝒞 hS a).1 (op x) = cyclicBaseRingToStackSections p 𝒞 hS x a :=
+    (cyclicStackBaseRingHom p 𝒞 hS a).val (op x) = cyclicBaseRingToStackSections p 𝒞 hS x a :=
   rfl
 
 /-- The final object `S → S` of the total category of the base `S`, regarded as an algebraic
@@ -359,10 +359,7 @@ end Stacks.Examples.UnboundedDerivedPushforward
 
 namespace AlgebraicGeometry.Stack
 
-attribute [-instance] Stacks.Cohomology.SiteModules.moduleSheavesAbelian
-  Stacks.Cohomology.SiteModules.moduleSheavesGrothendieck
-  Stacks.Cohomology.SiteModules.moduleSheavesEnoughInjectives
-  AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
+attribute [-instance] AlgebraicGeometry.BigFppfOver.hasPointwiseRightKanExtension_op_homFunctor
 
 attribute [local instance 10] hasSheafifyEssentiallySmallSite
 attribute [local instance] FibredSite.wEqualsLocallyBijective_associatedTopology

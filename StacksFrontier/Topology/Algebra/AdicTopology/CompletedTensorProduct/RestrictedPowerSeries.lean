@@ -574,13 +574,13 @@ public theorem isAdic_restrictedTensorIdeal (I : Ideal A) (hI : I.FG) (σ : Type
       exact hx'
     exact ((restrictedTensorIdeal (B := B) I σ) ^ n).toAddSubgroup.isOpen_of_mem_nhds hmem
   · obtain ⟨i, -, hi⟩ := hbasis.mem_iff.mp hU
-    obtain ⟨m, -, hm⟩ := hJb.mem_iff.mp (i.1.2.mem_nhds (zero_mem i.1.1))
-    obtain ⟨k, -, hk⟩ := hKb.mem_iff.mp (i.2.2.mem_nhds (zero_mem i.2.1))
+    obtain ⟨m, -, hm⟩ := hJb.mem_iff.mp (i.1.property.mem_nhds (zero_mem i.1.val))
+    obtain ⟨k, -, hk⟩ := hKb.mem_iff.mp (i.2.property.mem_nhds (zero_mem i.2.val))
     refine ⟨max m k, fun x hx => hi ?_⟩
     have hmono : tensorProductSubmodule
         (((I.map (algebraMap A B)) ^ (max m k)).restrictScalars A)
         (((RestrictedPowerSeries.coefficientIdeal I σ) ^ (max m k)).restrictScalars A) ≤
-        tensorProductSubmodule i.1.1 i.2.1 := by
+        tensorProductSubmodule i.1.val i.2.val := by
       refine tensorProductSubmodule_mono ?_ ?_
       · exact restrictScalars_pow_le _ _ hm (le_max_left m k)
       · exact restrictScalars_pow_le _ _ hk (le_max_right m k)

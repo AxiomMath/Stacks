@@ -136,11 +136,11 @@ theorem isFiniteLocallyConstant_sheafPushforwardContinuous (F : Sheaf K (Type ma
     exact T.downward_closed (h i) k
   have hS : T.functorPullback G ∈ J U := (G.functorPushforward_mem_iff J K).1
     (Functor.IsCoverDense.functorPullback_pushforward_covering ⟨T, hT⟩)
-  refine ⟨Σ W : C, {f : W ⟶ U // (T.functorPullback G) f}, fun a ↦ a.1, fun a ↦ a.2.1, ?_,
+  refine ⟨Σ W : C, {f : W ⟶ U // (T.functorPullback G) f}, fun a ↦ a.1, fun a ↦ a.2.val, ?_,
     fun a ↦ ?_⟩
   · exact J.superset_covering (fun W f hf ↦ Sieve.ofArrows_mk _
-      (fun a : Σ W : C, {f : W ⟶ U // (T.functorPullback G) f} ↦ a.2.1) ⟨W, f, hf⟩) hS
-  · obtain ⟨E, hE, hδ⟩ := a.2.2
+      (fun a : Σ W : C, {f : W ⟶ U // (T.functorPullback G) f} ↦ a.2.val) ⟨W, f, hf⟩) hS
+  · obtain ⟨E, hE, hδ⟩ := a.2.property
     exact ⟨E, hE, nonempty_overPullback_sheafPushforwardContinuous J K G F a.1 E hδ⟩
 
 end Stacks.ConstantSheaf

@@ -30,6 +30,10 @@ fibres is supplied by [Stacks, Tag 0G8D] and [Stacks, Tag 0G8E].
 * `Stacks.Cech.exists_sub_smul_eq_d_of_forall_closedFibre`: the generator criterion.
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite AlgebraicGeometry
@@ -51,8 +55,8 @@ theorem alternatingCechModuleComplexMap_globalSmul_apply (F : X.Modules) (a : A)
     (alternatingCechModuleComplexMap f U (globalSmul ((globalRingHom f).hom a) F)).f n s =
       a • s := by
   refine Subtype.ext (funext fun i => ?_)
-  change (globalSmul _ F).app (CechCochains.inter U i) (s.1 i) =
-    (baseRingHom f (CechCochains.inter U i)).hom a • s.1 i
+  change (globalSmul _ F).app (CechCochains.inter U i) (s.val i) =
+    (baseRingHom f (CechCochains.inter U i)).hom a • s.val i
   rw [globalSmul_app]
   rfl
 
@@ -197,7 +201,7 @@ theorem exists_one_tmul_eq_of_extendScalars_d_eq_zero {R : Type u} [CommRing R]
   obtain ⟨y', hy'⟩ := Stacks.FlatComplexTopDegree.exists_one_tmul_eq (Ideal.Quotient.mk m)
     Ideal.Quotient.mk_surjective
     (M := ModuleCat.of R (LinearMap.ker (K.d (q + 1) (q + 1 + 1)).hom)) t
-  refine ⟨y'.1, y'.2, ?_⟩
+  refine ⟨y'.val, y'.property, ?_⟩
   change _ = w'
   rw [← ht, ← hy']
   rfl

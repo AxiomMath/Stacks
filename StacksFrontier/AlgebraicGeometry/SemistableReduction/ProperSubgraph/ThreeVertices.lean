@@ -251,11 +251,10 @@ private lemma no_triangle (T : NumericalType) (hn : 3 < T.componentCount)
   all_goals rcases hshape₃ with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
       ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   all_goals try omega
-  all_goals
-    exact three_rows_saturated_false T hn a b c hab hac hbc haa hbb hcc
-      (saturated_pair_row T a b c hbc _ _ hab₁ hac₂ (by omega))
-      (saturated_pair_row T b a c hac _ _ hba₂ hbc₁ (by omega))
-      (saturated_pair_row T c a b hab _ _ hca₁ hcb₂ (by omega))
+  exact three_rows_saturated_false T hn a b c hab hac hbc haa hbb hcc
+    (saturated_pair_row T a b c hbc _ _ hab₁ hac₂ (by omega))
+    (saturated_pair_row T b a c hac _ _ hba₂ hbc₁ (by omega))
+    (saturated_pair_row T c a b hab _ _ hca₁ hcb₂ (by omega))
 
 private lemma path_factors_good (T : NumericalType) (hn : 3 < T.componentCount)
     (a b c : Fin T.componentCount) (r s t u : ℤ)

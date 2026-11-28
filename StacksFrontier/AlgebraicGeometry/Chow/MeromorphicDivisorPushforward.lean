@@ -195,7 +195,7 @@ theorem properPushforward_meromorphicDivisorCycleOfInvertible (C : ChowSituation
     (hnX : schemeDeltaDimension C sX = (n : EInt))
     (hnY : schemeDeltaDimension C sY = (n : EInt))
     (p : X ⟶ Y) [IsProper p] [IsDominant p] (hp : p ≫ sY = sX) (L : Y.Modules)
-    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.2 L]
+    [AlgebraicGeometry.SheafOfModules.IsInvertible Y.presheaf Y.ringCatSheaf.property L]
     (s : L.presheaf.stalk (genericPoint Y)) (hs : s ≠ 0) :
     letI : Algebra Y.functionField X.functionField := (dominantFunctionFieldMap p).toAlgebra
     properPushforward C sX sY p hp (n - 1)

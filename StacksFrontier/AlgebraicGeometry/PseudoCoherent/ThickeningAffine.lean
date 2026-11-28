@@ -272,7 +272,7 @@ public theorem prop_of_isNilpotent_of_smul_eq_bot
       let J : Submodule R N := I • ⊤
       let T : ShortComplex (ModuleCat.{u} R) :=
         ShortComplex.mk (ModuleCat.ofHom J.subtype) (ModuleCat.ofHom J.mkQ)
-          (by ext x; exact (Submodule.Quotient.mk_eq_zero J).2 x.2)
+          (by ext x; exact (Submodule.Quotient.mk_eq_zero J).2 x.property)
       have hT : T.ShortExact := ShortComplex.ShortExact.mk'
         (by
           rw [ShortComplex.moduleCat_exact_iff]
@@ -283,7 +283,7 @@ public theorem prop_of_isNilpotent_of_smul_eq_bot
       refine hext T hT (ih (ModuleCat.of R J) ?_) (hbase (ModuleCat.of R (N ⧸ J)) ?_)
       · refine le_antisymm (Submodule.smul_le.2 fun r hr x _ => ?_) bot_le
         rw [Submodule.mem_bot]
-        have hx : r • (x : N) ∈ I ^ (n + 1) • J := Submodule.smul_mem_smul hr x.2
+        have hx : r • (x : N) ∈ I ^ (n + 1) • J := Submodule.smul_mem_smul hr x.property
         have hJ : I ^ (n + 1) • J = ⊥ := by
           change I ^ (n + 1) • (I • (⊤ : Submodule R N)) = ⊥
           rw [← Submodule.mul_smul, ← pow_succ, hN]

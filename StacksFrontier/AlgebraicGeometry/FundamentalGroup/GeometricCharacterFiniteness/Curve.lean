@@ -82,9 +82,9 @@ theorem finite_continuous_monoidHom_multiplicative_zmod_of_isOpen
   have : QuasiSeparatedSpace X := quasiSeparatedSpace_of_quasiSeparated f
   let B := BigEtaleSite.containing X
   let X' : B.Scheme := ⟨X, BigEtaleSite.contains_containing X⟩
-  have : ConnectedSpace X'.1 := connectedSpace_of_isCurve B X' f
-  have : CompactSpace X'.1 := ‹CompactSpace X›
-  have : QuasiSeparatedSpace X'.1 := ‹QuasiSeparatedSpace X›
+  have : ConnectedSpace X'.obj := connectedSpace_of_isCurve B X' f
+  have : CompactSpace X'.obj := ‹CompactSpace X›
+  have : QuasiSeparatedSpace X'.obj := ‹QuasiSeparatedSpace X›
   have : ConnectedSpace (fieldBaseChange (Over.mk f) K) := connectedSpace_fieldBaseChange f K
   have hK := contains_fieldBaseChange_of_isCurve B X' f K
   let y : GeometricPoint (fieldBaseChange (Over.mk f) K) := x
@@ -97,12 +97,12 @@ theorem finite_continuous_monoidHom_multiplicative_zmod_of_isOpen
   have hφ : Topology.IsInducing φ := isInducing_geometricFundamentalGroupMap B X' f K hK y
   -- an open normal subgroup `H` of `π₁(X)` with `φ⁻¹(H) ≤ V`
   obtain ⟨U, hU, hUV⟩ := hφ.isOpen_iff.1 hV
-  have h1U : (1 : EtaleFundamentalGroup X'.1
+  have h1U : (1 : EtaleFundamentalGroup X'.obj
       (y.map (fieldBaseChangeObjProj B X' f K hK).hom)) ∈ U := by
     have : (1 : EtaleFundamentalGroup _ y) ∈ φ ⁻¹' U := by rw [hUV]; exact V.one_mem
     simpa using this
   obtain ⟨H, hHU⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one hU h1U
-  let H' : OpenSubgroup (EtaleFundamentalGroup X'.1
+  let H' : OpenSubgroup (EtaleFundamentalGroup X'.obj
     (y.map (fieldBaseChangeObjProj B X' f K hK).hom)) := H.toOpenSubgroup
   have : H'.toSubgroup.Normal := H.isNormal'
   have hNV : (H' : Subgroup _).comap φ.toMonoidHom ≤ V := by

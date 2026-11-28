@@ -136,7 +136,7 @@ theorem coe_firstChernCapPowCycleMap_of_eq_zero {Z : D.Ambient} {sZ : Z ⟶ D.sp
     (hZ : D.IsGood sZ) (M : Modules.{u, u} D.site D.base D.base_mem Z hZ.1)
     (hM : IsInvertibleModule (⟨Z, hZ.1⟩ : AlgebraicSpaces D.site D.base D.base_mem) M) {s : ℕ}
     (hs : s = 0) (m : ℤ) (x : CycleGroup D sZ (m + s)) :
-    (firstChernCapPowCycleMap D sZ hZ M hM s m x).1 = x.1 := by
+    (firstChernCapPowCycleMap D sZ hZ M hM s m x).val = x.val := by
   subst hs
   rfl
 
@@ -333,7 +333,7 @@ theorem chernClass_one_eq_firstChernBivariantClass :
   have hiso := isProper_of_isIso D.site D.base D.base_mem (firstChernBivariantTestIso D g).hom
   have hid := isFlat_and_hasRelativeDimension_zero_of_isIso D (g ≫ sX) hY (𝟙 Y)
   have hcoe : ∀ {l : ℤ} (h : k = l) (x : CycleGroup D (pullback.fst (𝟙 X) g ≫ sX) k),
-      (cycleGroupDegreeCongr D _ h x).1 = x.1 := by
+      (cycleGroupDegreeCongr D _ h x).val = x.val := by
     rintro l rfl x
     rfl
   -- `q^*a = (q⁻¹)_*a`: pushing forward along the isomorphism `Y ≅ X ×_X Y` undoes `q^*`
@@ -348,18 +348,18 @@ theorem chernClass_one_eq_firstChernBivariantClass :
       (bivariantPullbackSnd_comp_base D sX sX (Category.id_comp sX) g) 0 hsnd.1 hsnd.2
       (k - ((Fin.last 1 : Fin (1 + 1)) : ℕ) + ((Fin.last 1 : Fin (1 + 1)) : ℕ))
       (k - ((Fin.last 1 : Fin (1 + 1)) : ℕ) + ((Fin.last 1 : Fin (1 + 1)) : ℕ)) (by simp)
-      (cycleGroupCast D (g ≫ sX) (by omega) a)).1 =
+      (cycleGroupCast D (g ≫ sX) (by omega) a)).val =
       (cycleGroupDegreeCongr D _ (Int.sub_add_cancel k 1).symm
         (properCyclePushforward D (g ≫ sX) hY (pullback.fst (𝟙 X) g ≫ sX) hXg
-          (firstChernBivariantTestIso_hom_comp D sX g) hiso.2.1.2 k a)).1 := by
+          (firstChernBivariantTestIso_hom_comp D sX g) hiso.2.1.2 k a)).val := by
     have h1 : (flatPullbackMap D _ hXg (g ≫ sX) hY (pullback.snd (𝟙 X) g)
         (bivariantPullbackSnd_comp_base D sX sX (Category.id_comp sX) g) 0 hsnd.1 hsnd.2
         (k - ((Fin.last 1 : Fin (1 + 1)) : ℕ) + ((Fin.last 1 : Fin (1 + 1)) : ℕ))
         (k - ((Fin.last 1 : Fin (1 + 1)) : ℕ) + ((Fin.last 1 : Fin (1 + 1)) : ℕ)) (by simp)
-        (cycleGroupCast D (g ≫ sX) (by omega) a)).1 =
+        (cycleGroupCast D (g ≫ sX) (by omega) a)).val =
         (flatPullbackMap D _ hXg (g ≫ sX) hY (pullback.snd (𝟙 X) g)
           (bivariantPullbackSnd_comp_base D sX sX (Category.id_comp sX) g) 0 hsnd.1 hsnd.2
-          k k (by simp) a).1 :=
+          k k (by simp) a).val :=
       coe_flatPullbackMap_congr D (g ≫ sX) hY _ hXg _ _ 0 hsnd.1 hsnd.2
         (by simp) (by simp) _ _ _ _ rfl
     refine h1.trans (hc.symm.trans ?_)

@@ -160,7 +160,7 @@ private theorem exists_smul_mem_range_map (p : Ideal R) [p.IsPrime] (y : N ⊗[R
     obtain ⟨r, hr⟩ := Ideal.Quotient.mk_surjective (d : R ⧸ p)
     have hrp : r ∉ p := by
       intro h
-      apply nonZeroDivisors.ne_zero d.2
+      apply nonZeroDivisors.ne_zero d.property
       rw [← hr]
       exact Ideal.Quotient.eq_zero_iff_mem.mpr h
     refine ⟨r, hrp, n ⊗ₜ[R] a, ?_⟩

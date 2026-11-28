@@ -781,9 +781,9 @@ theorem H0_eq_top_of_grade_eq_bot {X : (SmoothProjectiveScheme k).FullSubcategor
   refine Submodule.sum_mem _ fun n _ ↦ ?_
   by_cases hn : n = 0
   · subst hn
-    exact (DirectSum.decompose (W.grade X) a 0).2
+    exact (DirectSum.decompose (W.grade X) a 0).property
   · have hmem : ((DirectSum.decompose (W.grade X) a n : W.grade X n) : W.H X) ∈ W.grade X n :=
-      (DirectSum.decompose (W.grade X) a n).2
+      (DirectSum.decompose (W.grade X) a n).property
     have h0 : ((DirectSum.decompose (W.grade X) a n : W.grade X n) : W.H X) = 0 := by
       have := h n hn
       exact (Submodule.mem_bot F).mp (this ▸ hmem)
@@ -918,7 +918,7 @@ variable (W) in
 /-- `Spec(σ)^* : H^0(X) → H^0(Spec L)`. -/
 def splitPullH0 (σ : globalSections X →ₐ[k] L) : W.H0 X →ₐ[F] W.H0 (spec k L) :=
   ((W.splitPull hX L σ).comp (W.H0 X).val).codRestrict (W.H0 (spec k L)) fun a ↦
-    W.splitPull_mem_grade hX L σ 0 a a.2
+    W.splitPull_mem_grade hX L σ 0 a a.property
 
 /-- `Spec(σ)^* : H^0(X) → H^0(Spec L)` is the restriction of `Spec(σ)^* : H^*(X) → H^*(Spec L)`. -/
 @[simp]
@@ -971,7 +971,7 @@ theorem splitH0_bijective [CharZero F] (hA : W.PoincareDuality) (hB : W.Kunneth)
       funext σ
       simp only [LinearMap.pi_apply, LinearMap.comp_apply, LinearMap.proj_apply,
         AlgHom.toLinearMap_apply, Subalgebra.coe_val, Subalgebra.coe_mul, coe_splitPullH0]
-      exact W.mul_comm_of_mem_grade_zero _ b.2 _
+      exact W.mul_comm_of_mem_grade_zero _ b.property _
     funext x
     exact congrArg (fun f ↦ f x) this
   have h2 : Function.Bijective (post ∘ W.splitH0 hX L) := by
@@ -1001,7 +1001,8 @@ private theorem exists_splitting_data :
       (e : W.H0 (spec k L) ⊗[F] W.H0 X ≃ₐ[W.H0 (spec k L)] (Fin n → W.H0 (spec k L))),
       (∀ a, e (1 ⊗ₜ a) = fun i ↦ ψ i a) ∧ Module.finrank F (W.H0 X) = n ∧
       ∀ a : W.H0 X, algebraMap F (W.H0 (spec k L))
-        (W.traceZero X (isNonemptyEquidimensional_of_dimension_zero hX) a a.2) = ∑ i, ψ i a := by
+        (W.traceZero X (isNonemptyEquidimensional_of_dimension_zero hX) a
+            a.property) = ∑ i, ψ i a := by
   classical
   have := finite_globalSections hX
   have := etale_globalSections hX
@@ -1029,7 +1030,8 @@ private theorem exists_splitting_data :
   · rw [finrank_H0_of_dimension_zero hA hB hC hX,
       ← Stacks.FiniteEtaleSplitting.natCard_algHom k _ L hL, Nat.card_eq_fintype_card]
   · apply Subtype.ext
-    rw [Subalgebra.coe_algebraMap, ← sum_splitPull_eq_algebraMap_traceZero hA hB hC hX L hL a a.2,
+    rw [Subalgebra.coe_algebraMap,
+        ← sum_splitPull_eq_algebraMap_traceZero hA hB hC hX L hL a a.property,
       ← (W.H0 (spec k L)).val_apply, map_sum]
     exact (eqv.symm.sum_comp fun σ ↦ (W.splitPull hX L σ a)).symm
 
@@ -1046,13 +1048,13 @@ theorem isSeparable_H0_of_dimension_zero : Algebra.IsSeparable F (W.H0 X) := by
 @[stacks 0FHQ "part (4): ∫_X : H^0(X) → F is the trace map"]
 theorem traceZero_eq_trace (a : W.H0 X) :
     W.trace X 0 (isNonemptyEquidimensional_of_dimension_zero hX)
-        ((W.twCoord X _ _).symm ⟨a.1, a.2⟩) = Algebra.trace F (W.H0 X) a := by
+        ((W.twCoord X _ _).symm ⟨a.val, a.property⟩) = Algebra.trace F (W.H0 X) a := by
   have := finiteDimensional_H0_of_dimension_zero hA hB hC hX
   obtain ⟨L, _, _, _, _, _, n, ψ, e, he, -, hint⟩ := exists_splitting_data hA hB hC hX
   let integ : W.H0 X →ₗ[F] F :=
-    { toFun := fun a ↦ W.traceZero X (isNonemptyEquidimensional_of_dimension_zero hX) a a.2
-      map_add' := fun a b ↦ traceZero_add _ _ _ _ a.2 b.2
-      map_smul' := fun r a ↦ traceZero_smul _ _ r _ a.2 }
+    { toFun := fun a ↦ W.traceZero X (isNonemptyEquidimensional_of_dimension_zero hX) a a.property
+      map_add' := fun a b ↦ traceZero_add _ _ _ _ a.property b.property
+      map_smul' := fun r a ↦ traceZero_smul _ _ r _ a.property }
   exact LinearMap.congr_fun
     (integration_eq_trace F (W.H0 X) (W.H0 (spec k L)) n ψ e he integ hint) a
 

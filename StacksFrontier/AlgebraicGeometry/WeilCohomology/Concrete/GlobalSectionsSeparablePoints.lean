@@ -87,8 +87,8 @@ theorem exists_separablePoints_toSpecΓ :
       IsClosed ({x} : Set X.obj.left) ∧ HasSeparableResidueField k X.obj.hom x ∧
         X.obj.left.toSpecΓ x = s := by
     intro s
-    obtain ⟨y, hy⟩ := s.2
-    have hopen : IsOpen (X.obj.left.toSpecΓ ⁻¹' {s.1}) :=
+    obtain ⟨y, hy⟩ := s.property
+    have hopen : IsOpen (X.obj.left.toSpecΓ ⁻¹' {s.val}) :=
       (isOpen_discrete _).preimage X.obj.left.toSpecΓ.continuous
     obtain ⟨x, hxy, hxc, -, hxs⟩ := hD.inter_open_nonempty _ hopen ⟨y, hy⟩
     exact ⟨x, mem_closedPoints_iff.mp hxc, hxs, hxy⟩

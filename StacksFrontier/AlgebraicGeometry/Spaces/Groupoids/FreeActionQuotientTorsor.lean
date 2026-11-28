@@ -420,7 +420,7 @@ theorem summandSieve_mem_freeActionRelationChart
   obtain ⟨g, y, hy⟩ := exists_pointsMap_siteActionRelationInclusion_eq G B S hS V
     (contains_actionRelationScheme_of_actsFreely G B S hS V a ha)
     (pointsMap B S hS
-      ((SpacesEtale.toSpaces B S hS (actionQuotientSpace G B S hS V a ha)).obj A).1
+      ((SpacesEtale.toSpaces B S hS (actionQuotientSpace G B S hS V a ha)).obj A).obj
       ((SpacesEtale.toSpaces B S hS (actionQuotientSpace G B S hS V a ha)).map d).hom x)
   obtain ⟨w, hw, -⟩ := exists_point_of_isPullback B S hS
     ((IsPullback.of_hasPullback d (freeActionChartSummand G B S hS V a ha g)).map

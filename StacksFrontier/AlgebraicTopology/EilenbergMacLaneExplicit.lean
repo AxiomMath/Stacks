@@ -60,17 +60,17 @@ theorem ι_emObject_map (T : SimplexCategory)
       P c α → P a (g ≫ h ≫ α) → P b (h ≫ α)) {a b : SimplexCategoryᵒᵖ} (φ : a ⟶ b)
     (β : {α : a.unop ⟶ T // P a.unop α}) :
     biproduct.ι (fun _ => A) β ≫ (emObject A T P hP).map φ =
-      if h : P b.unop (φ.unop ≫ β.1) then biproduct.ι (fun _ => A) ⟨_, h⟩ else 0 := by
+      if h : P b.unop (φ.unop ≫ β.val) then biproduct.ι (fun _ => A) ⟨_, h⟩ else 0 := by
   rw [emObject_map]
   refine biproduct.hom_ext _ _ fun γ => ?_
   rw [Category.assoc, biproduct.matrix_π, biproduct.ι_desc]
-  by_cases h : P b.unop (φ.unop ≫ β.1)
+  by_cases h : P b.unop (φ.unop ≫ β.val)
   · rw [dite_eq_left h]
-    by_cases hγ : γ.1 = φ.unop ≫ β.1
+    by_cases hγ : γ.val = φ.unop ≫ β.val
     · obtain rfl : γ = ⟨_, h⟩ := Subtype.ext hγ
       rw [ite_eq_left rfl, biproduct.ι_π_self]
     · rw [ite_eq_right hγ, biproduct.ι_π_ne _ (fun e => hγ (congrArg Subtype.val e).symm)]
-  · rw [dite_eq_right h, zero_comp, ite_eq_right (fun hγ => h (by rw [← hγ]; exact γ.2))]
+  · rw [dite_eq_right h, zero_comp, ite_eq_right (fun hγ => h (by rw [← hγ]; exact γ.property))]
 
 /-- The summand of `ι_β` under a structure map of `emKAk A k`: the operator attached to `φ` sends
 the summand indexed by a surjection `β` by the identity to the summand indexed by `φ.unop ≫ β`
@@ -78,7 +78,7 @@ when that is surjective, and to zero otherwise. -/
 theorem ι_emKAk_map {k : ℕ} {a b : SimplexCategoryᵒᵖ} (φ : a ⟶ b)
     (β : {α : a.unop ⟶ ⦋k⦌ // coversBelow k α}) :
     biproduct.ι (fun _ => A) β ≫ (emKAk A k).map φ =
-      if h : coversBelow k (φ.unop ≫ β.1) then biproduct.ι (fun _ => A) ⟨_, h⟩ else 0 :=
+      if h : coversBelow k (φ.unop ≫ β.val) then biproduct.ι (fun _ => A) ⟨_, h⟩ else 0 :=
   ι_emObject_map A ⦋k⦌ (fun _ => coversBelow k) (coversBelow_hP k) φ β
 
 /-- A monotone map into `⦋k⦌` covers below `k` if and only if it is surjective. -/
@@ -100,9 +100,9 @@ theorem emKAk_hom_ext {k : ℕ} {V : SimplicialObject 𝒜} {F G : emKAk A k ⟶
   ext n : 2
   obtain ⟨n⟩ := n
   refine biproduct.hom_ext' _ _ fun α => ?_
-  have key : biproduct.ι (fun _ => A) (topSummand k) ≫ (emKAk A k).map α.1.op =
+  have key : biproduct.ι (fun _ => A) (topSummand k) ≫ (emKAk A k).map α.val.op =
       biproduct.ι (fun _ => A) α := by
-    rw [ι_emKAk_map, dite_eq_left (by simpa [topSummand] using α.2)]
+    rw [ι_emKAk_map, dite_eq_left (by simpa [topSummand] using α.property)]
     congr 1
     exact Subtype.ext (by simp [topSummand])
   rw [← key, Category.assoc, Category.assoc, NatTrans.naturality, NatTrans.naturality,
@@ -114,7 +114,7 @@ non-surjective operator into `⦋k⦌`: on the summand indexed by a surjection `
 noncomputable def emKAkDesc {k : ℕ} {V : SimplicialObject 𝒜} (f : A ⟶ V.obj (op ⦋k⦌))
     (hf : ∀ (m : SimplexCategory) (ψ : m ⟶ ⦋k⦌), ¬ coversBelow k ψ → f ≫ V.map ψ.op = 0) :
     emKAk A k ⟶ V where
-  app n := biproduct.desc fun α => f ≫ V.map α.1.op
+  app n := biproduct.desc fun α => f ≫ V.map α.val.op
   naturality a b φ := by
     refine biproduct.hom_ext' _ _ fun α => ?_
     rw [← Category.assoc, ι_emKAk_map, biproduct.ι_desc_assoc, Category.assoc,

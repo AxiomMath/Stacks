@@ -138,15 +138,15 @@ private theorem surjective_of_surjective_second_truncation
   apply (Deformation.surjective_iff_surjective_cotangentSpaceMap f).2
   intro x
   obtain ⟨y, rfl⟩ := (maximalIdeal S).toCotangent_surjective x
-  obtain ⟨r, hr⟩ := hf (Ideal.Quotient.mk (maximalIdeal S ^ 2) y.1)
+  obtain ⟨r, hr⟩ := hf (Ideal.Quotient.mk (maximalIdeal S ^ 2) y.val)
   obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective r
   change Ideal.Quotient.mk (maximalIdeal S ^ 2) (f.hom r) =
-    Ideal.Quotient.mk (maximalIdeal S ^ 2) y.1 at hr
-  have hdiff : f.hom r - y.1 ∈ maximalIdeal S ^ 2 :=
+    Ideal.Quotient.mk (maximalIdeal S ^ 2) y.val at hr
+  have hdiff : f.hom r - y.val ∈ maximalIdeal S ^ 2 :=
     by simpa only [Ideal.Quotient.mk_eq_mk_iff_sub_mem] using hr
   have hrS : f.hom r ∈ maximalIdeal S := by
     have h := (maximalIdeal S).add_mem
-      (Ideal.pow_le_self (by decide : 2 ≠ 0) hdiff) y.2
+      (Ideal.pow_le_self (by decide : 2 ≠ 0) hdiff) y.property
     simpa only [sub_add_cancel] using h
   have hrR : r ∈ maximalIdeal R := by
     let : IsLocalHom f.hom.toRingHom := f.isLocal

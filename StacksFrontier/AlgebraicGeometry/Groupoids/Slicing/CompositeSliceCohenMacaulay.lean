@@ -74,7 +74,7 @@ target: such a morphism is universally open, hence an open map. -/
 private def flatImageOpens {A Y : Scheme.{u}} (h : A ⟶ Y) [Flat h]
     [LocallyOfFinitePresentation h] : Y.Opens :=
   ⟨Set.range h.base, by
-    have _ : UniversallyOpen h := universallyOpen_of_flat_of_locallyOfFinitePresentation h
+    have _ : UniversallyOpen h := UniversallyOpen.of_flat h
     exact h.isOpenMap.isOpen_range⟩
 
 /-- The open image is exactly the image. -/

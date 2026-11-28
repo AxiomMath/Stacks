@@ -50,9 +50,11 @@ def sectionT : Γ(module 𝒞, ⊤) :=
   Scheme.Modules.Hom.app (inr 𝒞) ⊤ (1 : Γ(X, ⊤))
 
 /-- **The section `T` of `𝒪_E(1)`**, the image of the unit of the summand `𝒪_X` under the
-tautological surjection. -/
+tautological surjection `taut`. Unfolding `taut` and `proj`, this is
+`Stacks.Chow.SectionZeroScheme.bundleSectionOf (module 𝒞) (bundlePieces (module 𝒞)) (sectionT 𝒞)`.
+-/
 def coordT : Γ(twist 𝒞, ⊤) :=
-  SectionZeroScheme.bundleSectionOf (module 𝒞) (bundlePieces (module 𝒞)) (sectionT 𝒞)
+  Scheme.Modules.Hom.app (taut 𝒞) ⊤ (pullbackGlobalSections (proj 𝒞) (module 𝒞) (sectionT 𝒞))
 
 /-- **The open `C = {T ≠ 0}` of the projective completion**: the complement of the zero scheme of
 `T`. -/

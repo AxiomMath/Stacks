@@ -354,7 +354,7 @@ theorem exists_iso_affineOver (W : BigFppfOver B S hS)
 /-- **The morphism of completions induced by an isomorphism of the ambient algebraic space is
 an isomorphism**, being a base change of one along the completion square of Stacks 0GXV. -/
 theorem isIso_completionSubspaceMap {X' X : AlgebraicSpaces B S hS} (f : X' ⟶ X)
-    (Z : Subfunctor X.1) [IsIso f.hom] :
+    (Z : Subfunctor X.obj) [IsIso f.hom] :
     IsIso (completionSubspaceMap B S hS f Z) := by
   have hf : IsIso (sheafifiedULiftMap B S hS f.hom) := by
     refine ⟨sheafifiedULiftMap B S hS (inv f.hom), ?_, ?_⟩

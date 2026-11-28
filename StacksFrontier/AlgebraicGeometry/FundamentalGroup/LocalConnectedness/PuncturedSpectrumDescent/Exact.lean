@@ -101,7 +101,7 @@ theorem exists_descentDatum_puncturedSpectrum
     connectedSpace_preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
   have hne : ({closedPoint A}ᶜ : Set (PrimeSpectrum A)).Nonempty := by
     obtain ⟨x⟩ := hcU.toNonempty
-    exact ⟨x.1, x.2⟩
+    exact ⟨x.val, x.property⟩
   obtain ⟨Y, ⟨ε⟩⟩ := essImage_finiteEtaleBaseChange_of_isFiniteCoproductOfTerminal
     (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι w hV
   have hYfin : IsFinite Y.hom := Y.prop.1
@@ -112,7 +112,7 @@ theorem exists_descentDatum_puncturedSpectrum
   refine ⟨Y, DescentDatum.ofGluingIsoPullbackFstSnd _ (puncturedSpectrum A) Y V ε
     (fullyFaithful_finiteEtaleBaseChange_pullback_puncturedSpectrum A κsep Ash hAsh
       hconnected).some
-    (isDominant_preimage_puncturedSpectrum_ι_of_flat A hne _).1, rfl, ⟨ε⟩⟩
+    (isDominant_preimage_puncturedSpectrum_ι_of_flat A hne _).denseRange, rfl, ⟨ε⟩⟩
 
 /-! ### Effectivity and the descended finite étale cover -/
 
@@ -510,7 +510,7 @@ theorem essImage_finiteEtaleBaseChange_puncturedSpectrum
     connectedSpace_preimage_puncturedSpectrum_of_isStrictHenselization A κsep Ash hAsh hconnected
   have hne : ({closedPoint A}ᶜ : Set (PrimeSpectrum A)).Nonempty := by
     obtain ⟨x⟩ := hcU.toNonempty
-    exact ⟨x.1, x.2⟩
+    exact ⟨x.val, x.property⟩
   obtain ⟨Y, ⟨ε⟩⟩ := essImage_finiteEtaleBaseChange_of_isFiniteCoproductOfTerminal
     (Spec.map (CommRingCat.ofHom (algebraMap A Ash)) ⁻¹ᵁ puncturedSpectrum A).ι w hV
   have hYfin : IsFinite Y.hom := Y.prop.1
@@ -523,7 +523,7 @@ theorem essImage_finiteEtaleBaseChange_puncturedSpectrum
   have hdense := (isDominant_preimage_puncturedSpectrum_ι_of_flat A hne
     (DescentDatum.tripleY (Over.mk Y.hom)
       (f := Spec.map (CommRingCat.ofHom (algebraMap A Ash))) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap A Ash)))).1
+      Spec.map (CommRingCat.ofHom (algebraMap A Ash)))).denseRange
   obtain ⟨W₀, hWfin, hWet, ⟨α⟩⟩ := exists_finiteEtale_of_descentDatum
     (Spec.map (CommRingCat.ofHom (algebraMap A Ash)))
     (DescentDatum.ofGluingIsoPullbackFstSnd (Spec.map (CommRingCat.ofHom (algebraMap A Ash)))

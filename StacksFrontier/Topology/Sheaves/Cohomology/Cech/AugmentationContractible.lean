@@ -340,18 +340,18 @@ private lemma pi_cechD_c_pi (X : TopCat.{u})
   classical
   funext j
   change (∑ k : Fin (p + 2), (-1 : ℤ) ^ (k : ℕ) •
-      CechCochains.restr F (CechCochains.inter_le_omit V j.1 k)
-        ((CechCochains.c V F p (CechCochains.pi V F p s)) (j.1 ∘ k.succAbove))) =
+      CechCochains.restr F (CechCochains.inter_le_omit V j.val k)
+        ((CechCochains.c V F p (CechCochains.pi V F p s)) (j.val ∘ k.succAbove))) =
     ∑ k : Fin (p + 2), (-1 : ℤ) ^ (k : ℕ) •
-      CechCochains.restr F (CechCochains.inter_le_omit V j.1 k)
-        (s (j.1 ∘ k.succAbove))
+      CechCochains.restr F (CechCochains.inter_le_omit V j.val k)
+        (s (j.val ∘ k.succAbove))
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [CechCochains.c_on_ord V F (CechCochains.pi V F p s)
-    ⟨j.1 ∘ k.succAbove, CechCochains.strictMono_omit j.2 k⟩]
+    ⟨j.val ∘ k.succAbove, CechCochains.strictMono_omit j.property k⟩]
   change (-1 : ℤ) ^ (k : ℕ) • CechCochains.restr F
-      (CechCochains.inter_le_omit V j.1 k) (s (j.1 ∘ k.succAbove)) =
+      (CechCochains.inter_le_omit V j.val k) (s (j.val ∘ k.succAbove)) =
     (-1 : ℤ) ^ (k : ℕ) • CechCochains.restr F
-      (CechCochains.inter_le_omit V j.1 k) (s (j.1 ∘ k.succAbove))
+      (CechCochains.inter_le_omit V j.val k) (s (j.val ∘ k.succAbove))
   rfl
 
 private lemma orderedInsert_d_succ (X : TopCat.{u})

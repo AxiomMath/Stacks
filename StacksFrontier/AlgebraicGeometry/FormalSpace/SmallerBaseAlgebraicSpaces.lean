@@ -209,7 +209,7 @@ theorem isAlgebraicSpaceULift_smallerBaseULift (G : (BigFppfOver B V hV)ᵒᵖ �
     Space.exists_comp_uliftFunctor_iso_of_isAlgebraicSpaceULift.{u + 1} B V hV h
   have h₀ : IsAlgebraicSpace B S hS
       ((smallerBasePresheafEquivalence B V S hV hS g).functor.obj G₀).left :=
-    ((spacesOverSmallerBaseFunctor B V S hV hS g).obj ⟨G₀, hG₀⟩).2
+    ((spacesOverSmallerBaseFunctor B V S hV hS g).obj ⟨G₀, hG₀⟩).property
   exact Space.isAlgebraicSpaceULift_of_iso B S hS
     ((smallerBaseULiftWhiskerIso B V S hV hS g G₀).symm ≪≫
       (Over.forget _).mapIso

@@ -193,7 +193,7 @@ private theorem exists_impurityData_of_finiteNeighborhoodAt {f : X ⟶ S}
     rw [Category.assoc, Category.assoc]
     exact V.ι ≫= pullback.condition (f := gQ) (g := U.toBase)
   obtain ⟨v', hv'spec, hv't⟩ :=
-    liftsGeneralizations_of_isOpenMap pVT pVT.isOpenMap hvt D.specializes
+    generalizingMap_of_isOpenMap pVT pVT.isOpenMap (hvt ▸ D.specializes : D.t' ⤳ pVT.base v)
   have huu' : pVU.base v' ⤳ U.point := by
     have := hv'spec.map pVU.continuous
     rwa [show pVU.base v = U.point from hv] at this

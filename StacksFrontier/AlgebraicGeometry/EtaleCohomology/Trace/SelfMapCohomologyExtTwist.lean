@@ -188,7 +188,6 @@ theorem selfMapCohomologySingleIsoExt_conj_selfMapCohomologyEndo
   refine Eq.trans ?_ key
   simp only [selfMapCohomologySingleIsoExt, Iso.trans_hom, Iso.trans_inv, Functor.mapIso_hom,
     Functor.mapIso_inv, Functor.map_comp, AddCommGrpCat.hom_comp, AddMonoidHom.comp_apply]
-  rfl
 
 omit [PreservesFiniteColimits (etaleModuleDirectImage.{u, 0} Λ φ)] in
 /-- **The `Ext` map of the adjunction `φ^{-1} ⊣ φ_*` is restriction followed by the counit**: the
@@ -204,7 +203,6 @@ theorem adjunctionExtMap_eq_etaleModuleExtRestriction
   change ((Ext.mk₀ (Functor.LaxMonoidal.ε (etaleModuleInverseImage.{u, 0} Λ φ))).comp
     (b.mapExactFunctor (etaleModuleInverseImage.{u, 0} Λ φ)) (zero_add i)).comp _ _ = _
   rw [etaleModuleExtRestriction_apply, etaleModuleInverseImageMonoidal_ε]
-  rfl
 
 variable [HasExt.{u + 1} (Sheaf Y.smallEtaleTopology AddCommGrpCat.{u + 1})]
 

@@ -631,7 +631,7 @@ private theorem generic_tensor_action_compatible
         eL₁ (algebraMap B₁ L₁ (g (1 ⊗ₜ[A] a)))
       calc
         _ = Ideal.Quotient.mk _ ((Algebra.TensorProduct.includeRight : K₁ →ₐ[K]
-            L ⊗[K] K₁) (eA₁ a).1) := congrArg (Ideal.Quotient.mk _) (hright a)
+            L ⊗[K] K₁) (eA₁ a).val) := congrArg (Ideal.Quotient.mk _) (hright a)
         _ = _ := by
           rw [show g (1 ⊗ₜ[A] a) = algebraMap A₁ B₁ a from hgA a,
             hringSquare, eL₁_right]

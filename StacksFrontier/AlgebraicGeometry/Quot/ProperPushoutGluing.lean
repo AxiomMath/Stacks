@@ -357,7 +357,7 @@ variable (B : BigFppfSite.{u}) (S : Scheme.{u}) (hS : B.Contains S)
 /-- Properness is invariant under pullback along a thickening subspace of the target, for a map
 locally of finite type on both sides. -/
 theorem isProper_iff_of_preimage_isThickening
-    {Y' X' : AlgebraicSpaces B S hS} (Y : Subfunctor Y'.1) (q : X' ⟶ Y')
+    {Y' X' : AlgebraicSpaces B S hS} (Y : Subfunctor Y'.obj) (q : X' ⟶ Y')
     (hY : IsThickening B S hS Y' Y)
     (hleft : IsLocallyOfFiniteType B S hS (Y.fromPreimage q.hom))
     (hright : IsLocallyOfFiniteType B S hS q.hom) :

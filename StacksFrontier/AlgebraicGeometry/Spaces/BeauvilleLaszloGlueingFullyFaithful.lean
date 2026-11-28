@@ -121,7 +121,7 @@ abbrev affineGlueableSpaces {R : Type u} {R' : Type u} [CommRing R] [CommRing R'
     (g : R →+* R') (f : R) (B : BigFppfSite.{u})
     (hX : B.Contains (Spec (.of R))) :
     ObjectProperty (AlgebraicSpaces B (Spec (.of R)) hX) :=
-  fun Y => AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX Y.1 ∧
+  fun Y => AlgebraicGeometry.Space.IsAffineSpace B (Spec (.of R)) hX Y.obj ∧
     AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y
 
 /-- **The statement of Stacks 0F9Q, as data.** An equivalence between the affine glueable
@@ -311,7 +311,7 @@ private theorem affineOver_closed_binaryProducts (B : BigFppfSite.{u}) (S : Sche
   constructor
   rintro V ⟨h⟩
   let c := (Cone.postcompose (diagramIsoPair h.diag).hom).obj h.toLimitPresentation.cone
-  have hc : IsLimit c := (IsLimit.postcomposeHomEquiv (diagramIsoPair h.diag) _).2 h.isLimit
+  have hc : IsLimit c := (IsLimit.postcomposeHomEquiv (diagramIsoPair h.diag) _).invFun h.isLimit
   have sq := (Over.isPullback_of_binaryFan_isLimit c hc).map B.inclusion
   have : IsAffine (B.inclusion.obj (h.diag.obj ⟨.left⟩).left) := h.prop_diag_obj ⟨.left⟩
   have : IsAffine (B.inclusion.obj (h.diag.obj ⟨.right⟩).left) := h.prop_diag_obj ⟨.right⟩
@@ -1025,8 +1025,8 @@ private theorem map_surjective_of_equivalence {C : Type*} [Category C] {D : Type
 algebraic spaces. -/
 private theorem isAffineSpace_of_iso (B : BigFppfSite.{u}) (S : Scheme.{u})
     (hS : B.Contains S) {Y Z : AlgebraicSpaces B S hS} (e : Y ≅ Z)
-    (hY : AlgebraicGeometry.Space.IsAffineSpace B S hS Y.1) :
-    AlgebraicGeometry.Space.IsAffineSpace B S hS Z.1 := by
+    (hY : AlgebraicGeometry.Space.IsAffineSpace B S hS Y.obj) :
+    AlgebraicGeometry.Space.IsAffineSpace B S hS Z.obj := by
   obtain ⟨W, hW, ⟨eW⟩⟩ := hY
   exact ⟨W, hW, ⟨(ObjectProperty.ι _).mapIso e.symm ≪≫ eW⟩⟩
 
@@ -1036,8 +1036,8 @@ private theorem isAffineSpace_of_isPullback_of_isAffineHom (B : BigFppfSite.{u})
     (S : Scheme.{u}) (hS : B.Contains S) {P Y Z T : AlgebraicSpaces B S hS}
     {p : P ⟶ Y} {q : P ⟶ Z} {f : Y ⟶ T} {g : Z ⟶ T} (sq : IsPullback p q f g)
     (hf : AlgebraicGeometry.Space.IsAffineHom B S hS f.hom)
-    (hZ : AlgebraicGeometry.Space.IsAffineSpace B S hS Z.1) :
-    AlgebraicGeometry.Space.IsAffineSpace B S hS P.1 := by
+    (hZ : AlgebraicGeometry.Space.IsAffineSpace B S hS Z.obj) :
+    AlgebraicGeometry.Space.IsAffineSpace B S hS P.obj := by
   obtain ⟨W, hW, ⟨e⟩⟩ := hZ
   obtain ⟨A, a, b, hA⟩ := hf ⟨W, hW⟩ (e.inv ≫ g.hom)
   have sq' : IsPullback p.hom (q.hom ≫ e.hom) f.hom (e.inv ≫ g.hom) :=
@@ -1173,7 +1173,7 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
       ∀ (Y Z : AlgebraicSpaces B X hX),
       AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y →
       AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Z →
-      AlgebraicGeometry.Space.IsAffineHom B X hX (diag Z.1) →
+      AlgebraicGeometry.Space.IsAffineHom B X hX (diag Z.obj) →
       Function.Surjective (fun (φ : Y ⟶ Z) ↦
         (beauvilleLaszloGlueingSpaces
           B U' U X' X hU' hU hX' hX gU gX' jU jX' hcomm).functor.map φ) := by
@@ -1183,9 +1183,9 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
   intro α
   classical
   have hAffine {V W : AlgebraicSpaces B X hX}
-      (hV : AlgebraicGeometry.Space.IsAffineSpace B X hX V.1 ∧
+      (hV : AlgebraicGeometry.Space.IsAffineSpace B X hX V.obj ∧
         AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX V)
-      (hW : AlgebraicGeometry.Space.IsAffineSpace B X hX W.1 ∧
+      (hW : AlgebraicGeometry.Space.IsAffineSpace B X hX W.obj ∧
         AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX W) :
       Function.Surjective (F.map (X := V) (Y := W)) :=
     map_surjective_of_equivalence _ _ F E.equivalence E.functorIso hV hW
@@ -1196,7 +1196,7 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
   let q (i : I) : V i ⟶ Y := ObjectProperty.homMk (p i)
   have hV (i : I) : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX (V i) :=
     isGlueable_of_isEtale g f B hX (q i) (hcover.etale i) hY
-  have hAV (i : I) : AlgebraicGeometry.Space.IsAffineSpace B X hX (V i).1 :=
+  have hAV (i : I) : AlgebraicGeometry.Space.IsAffineSpace B X hX (V i).obj :=
     ⟨W i, (hW i).1, ⟨Iso.refl _⟩⟩
   have hdesc {Y' : AlgebraicSpaces B X hX} {I' : Type (u + 1)} {V' : I' → AlgebraicSpaces B X hX}
       (q' : ∀ i, V' i ⟶ Y')
@@ -1216,7 +1216,7 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
       exact glueingFunctor_hom_ext_of_fpqcCovering B U' U X' X
         hU' hU hX' hX gU gX' jU jX' hcomm _ q'
         (AlgebraicGeometry.Space.isFpqcCovering_of_isEtaleCovering B X hX _ _ hc) h
-  by_cases hAZ : AlgebraicGeometry.Space.IsAffineSpace B X hX Z.1
+  by_cases hAZ : AlgebraicGeometry.Space.IsAffineSpace B X hX Z.obj
   · exact hdesc q hcover hV α (fun i ↦ hAffine ⟨hAV i, hV i⟩ ⟨hAZ, hZ⟩ (F.map (q i) ≫ α))
   · refine hdesc q hcover hV α fun i ↦ ?_
     obtain ⟨J, T, t, hTcover, hT⟩ :=
@@ -1226,7 +1226,7 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
     let b (j : J) : A j ⟶ Z := ObjectProperty.homMk (t j)
     have hA (j : J) : AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX (A j) :=
       isGlueable_of_isEtale g f B hX (b j) (hTcover.etale j) hZ
-    have hAA (j : J) : AlgebraicGeometry.Space.IsAffineSpace B X hX (A j).1 :=
+    have hAA (j : J) : AlgebraicGeometry.Space.IsAffineSpace B X hX (A j).obj :=
       ⟨T j, (hT j).1, ⟨Iso.refl _⟩⟩
     have hclosed {K : Type u} [Field K] (a : R →+* K) (ha : a f = 0) :
         ∃! b : R' →+* K, b.comp g = a := by
@@ -1244,11 +1244,11 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
     let OM := overU' B U' U X' hU' hU hX' gU gX'
     let OX := overX' B U' U X' hU' hU hX' gU gX'
     have hFimage (Y : AlgebraicSpaces B X hX)
-        (hY : AlgebraicGeometry.Space.IsAffineSpace B X hX Y.1 ∧
+        (hY : AlgebraicGeometry.Space.IsAffineSpace B X hX Y.obj ∧
           AlgebraicGeometry.Space.IsGlueableAlgebraicSpace g f B hX Y) :
-        AlgebraicGeometry.Space.IsAffineSpace B U hU (OU.obj (F.obj Y)).1 ∧
-        AlgebraicGeometry.Space.IsAffineSpace B U' hU' (OM.obj (F.obj Y)).1 ∧
-        AlgebraicGeometry.Space.IsAffineSpace B X' hX' (OX.obj (F.obj Y)).1 := by
+        AlgebraicGeometry.Space.IsAffineSpace B U hU (OU.obj (F.obj Y)).obj ∧
+        AlgebraicGeometry.Space.IsAffineSpace B U' hU' (OM.obj (F.obj Y)).obj ∧
+        AlgebraicGeometry.Space.IsAffineSpace B X' hX' (OX.obj (F.obj Y)).obj := by
       let e := E.functorIso.app ⟨Y, hY⟩
       have hh := (E.equivalence.functor.obj ⟨Y, hY⟩).property
       exact ⟨isAffineSpace_of_iso B U hU (OU.mapIso e) hh.1,
@@ -1260,9 +1260,9 @@ theorem beauvilleLaszloGlueingSpaces_map_surjective_of_isGlueable_of_affineDiago
       exists_glueingData_pullback B U' U X' hU' hU hX' gU gX'
         (F.map (b j)) (F.map (q i) ≫ α)
     have hD (j : J) :
-        AlgebraicGeometry.Space.IsAffineSpace B U hU (OU.obj (D j)).1 ∧
-        AlgebraicGeometry.Space.IsAffineSpace B U' hU' (OM.obj (D j)).1 ∧
-        AlgebraicGeometry.Space.IsAffineSpace B X' hX' (OX.obj (D j)).1 := by
+        AlgebraicGeometry.Space.IsAffineSpace B U hU (OU.obj (D j)).obj ∧
+        AlgebraicGeometry.Space.IsAffineSpace B U' hU' (OM.obj (D j)).obj ∧
+        AlgebraicGeometry.Space.IsAffineSpace B X' hX' (OX.obj (D j)).obj := by
       refine ⟨?_, ?_, ?_⟩
       · exact isAffineSpace_of_isPullback_of_isAffineHom B U hU (hDU j)
           (component_isAffineHom B U X hU hX jU _ G.overUIso (b j) (hbAff j))

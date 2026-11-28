@@ -179,7 +179,7 @@ end SmoothModel
 
 section Trivial
 
-variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 ⟶ Spec (.of k))
+variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.obj ⟶ Spec (.of k))
   [IsCurve k f] [Smooth f] [GeometricallyConnected f] (kbar : Type u) [Field kbar]
   [Algebra k kbar] [IsAlgClosed kbar] [Algebra.IsAlgebraic k kbar]
   (Λ : Type) [Ring Λ] [Fintype Λ]
@@ -190,7 +190,7 @@ variable (B : BigEtaleSite.{u}) (X : B.Scheme) {k : Type u} [Field k] (f : X.1 �
 linear maps: it carries `H²(C, q^{-1}(j_! ℱ_w))` to `Γ(X_k̄, ℱ_w|_{X_k̄})`. -/
 theorem geometricSmoothModelTrivialTrace_comp_naturality
     {ρ₁ ρ₂ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
     (hρ₁ : letI := connectedSpace_of_isCurve B X f
@@ -286,7 +286,7 @@ theorem geometricSmoothModelTrivialTrace_comp_naturality
 /-- `Ξ_ζ` as a linear map is the composite of its three constituents. -/
 theorem compactSupportTrivialTrace_toLinearMap
     (ρ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom)))
     (hρ : letI := connectedSpace_of_isCurve B X f
@@ -311,7 +311,7 @@ theorem compactSupportTrivialTrace_toLinearMap
 linear maps: it carries `H²_c(ℱ_w)` to the underlying linear map of `w`. -/
 theorem compactSupportTrivialTrace_comp_naturality
     {ρ₁ ρ₂ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
     (hρ₁ : letI := connectedSpace_of_isCurve B X f
@@ -347,7 +347,7 @@ theorem compactSupportTrivialTrace_comp_naturality
 `H²_c(ℱ_w)` to the underlying linear map of `w`. -/
 theorem compactSupportTrivialTrace_naturality
     {ρ₁ ρ₂ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
     (hρ₁ : letI := connectedSpace_of_isCurve B X f
@@ -384,7 +384,7 @@ theorem compactSupportTrivialTrace_naturality
 on `π₁(X_k̄)`: it carries `H²_c(ℱ_w)` to composition with `w`. -/
 theorem compactSupportTrivialTwistEquiv_naturality
     {ρ₁ ρ₂ : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (w : ρ₁ ⟶ ρ₂)
     (hρ₁ : letI := connectedSpace_of_isCurve B X f
@@ -425,7 +425,7 @@ theorem compactSupportTrivialTwistEquiv_naturality
 induced by `v : ρ ⟶ ρ'`. -/
 abbrev geometricNormalCoinvariantsMap
     {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ') :
     geometricNormalCoinvariants B X f kbar Λ y ρ ⟶ geometricNormalCoinvariants B X f kbar Λ y ρ' :=
@@ -439,7 +439,7 @@ omit [Smooth f] [Fintype Λ] in
 /-- `v_N` sends the class of `m` to the class of `v m`. -/
 theorem geometricNormalCoinvariantsMap_apply_mk
     {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ')
     (m : ρ.obj.obj.obj.V) :
@@ -459,7 +459,7 @@ omit [Smooth f] [Fintype Λ] in
 /-- **`ρ ⟶ ρ_N` is natural**: `q ≫ v_N = v ≫ q'`. -/
 theorem geometricNormalCoinvariantsQuotient_comp_map
     {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ') :
     geometricNormalCoinvariantsQuotient B X f kbar Λ y ρ ≫
@@ -475,7 +475,7 @@ set_option maxHeartbeats 400000 in
 /-- **`H²_c(X_k̄, ℱ_ρ) ≃ H²_c(X_k̄, ℱ_{ρ_N})` is natural in `ρ`.** -/
 theorem compactSupportNormalCoinvariantsEquiv_naturality
     {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ')
     (x : letI := connectedSpace_of_isCurve B X f
@@ -508,7 +508,7 @@ coinvariants of the image `N` of `π₁(X_k̄, η̄)`
 (`AlgebraicGeometry.geometricNormalCoinvariantsMap`, `[m] ↦ [v m]`). -/
 theorem compactSupportCanonicalTwistEquiv_naturality
     {ρ ρ' : letI := connectedSpace_of_isCurve B X f
-      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.1
+      FiniteTypeContinuousModule.{0, u + 1, u + 1} Λ (EtaleFundamentalGroup X.obj
         (y.map (fieldBaseChangeObjProj B X f kbar
           (contains_fieldBaseChange_of_isCurve B X f kbar)).hom))} (v : ρ ⟶ ρ')
     (x : letI := connectedSpace_of_isCurve B X f

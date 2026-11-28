@@ -42,9 +42,9 @@ variable {i : I} {U₀ : BigAffineFppf B S hS}
   {V : AlgebraicSpaces B S hS} (u : schemeSpace (C.siteDiagram.obj m) ⟶ V)
   (π : schemeSpace L.cone.pt ⟶ V)
   (hπ : schemeSpaceMap (coneLeg B S hS C.siteDiagram L.cone m) ≫ u = π)
-  {P : Modules.{u, u} B S hS (limitSpace B S hS D hL).1
-    (limitSpace B S hS D hL).2}
-  {G : Modules.{u, u} B S hS V.1 V.2}
+  {P : Modules.{u, u} B S hS (limitSpace B S hS D hL).obj
+    (limitSpace B S hS D hL).property}
+  {G : Modules.{u, u} B S hS V.obj V.property}
   (η : (modulePullback B S hS (chartLimitMap B S hS D hL C L)).obj P ≅
     (modulePullback B S hS π).obj G)
   (ψ : (modulePullback B S hS (stageChartPairFst B S hS D hD C m ≫ u)).obj G ⟶
@@ -109,8 +109,8 @@ section Triple
 /-- The triple product `U_m ×_{X_m} U_m ×_{X_m} U_m` of the chart of a stage. -/
 noncomputable abbrev chartTriple : AlgebraicSpaces B S hS :=
   ⟨pullback (stageChartPairSnd B S hS D hD C m).hom (stageChartPairFst B S hS D hD C m).hom,
-    isAlgebraicSpace_pullback B S hS _ _ (stageChartPair B S hS D hD C m).2
-      (stageChartPair B S hS D hD C m).2 (schemeSpace (C.siteDiagram.obj m)).2⟩
+    isAlgebraicSpace_pullback B S hS _ _ (stageChartPair B S hS D hD C m).property
+      (stageChartPair B S hS D hD C m).property (schemeSpace (C.siteDiagram.obj m)).property⟩
 
 /-- The projection of the triple product to the first two factors. -/
 noncomputable def tripleFst : chartTriple B S hS D hD C m ⟶ stageChartPair B S hS D hD C m :=
@@ -379,7 +379,7 @@ theorem exists_stage_cocycle
       (stageChartPairFst B S hS D hD C m) (stageChartPairSnd B S hS D hD C m)
       (schemeSpaceMap (coneLeg B S hS C.siteDiagram L.cone m)) u hπ ψ)
     (hG : G.IsFinitePresentationOnSite) {R : AlgebraicSpaces B S hS}
-    (hRqc : IsQuasiCompactSpace B S hS R.1)
+    (hRqc : IsQuasiCompactSpace B S hS R.obj)
     (r : R ⟶ stageAlgebraicSpace B S hS D hD m.left) (x y z : R ⟶ schemeSpace (C.siteDiagram.obj m))
     (hx : x ≫ chartStageMap B S hS D hD U₀ f₀ C m = r)
     (hy : y ≫ chartStageMap B S hS D hD U₀ f₀ C m = r)
@@ -421,7 +421,7 @@ theorem exists_stage_diag
       (stageChartPairFst B S hS D hD C m) (stageChartPairSnd B S hS D hD C m)
       (schemeSpaceMap (coneLeg B S hS C.siteDiagram L.cone m)) u hπ ψ)
     (hG : G.IsFinitePresentationOnSite) {R : AlgebraicSpaces B S hS}
-    (hRqc : IsQuasiCompactSpace B S hS R.1)
+    (hRqc : IsQuasiCompactSpace B S hS R.obj)
     (r : R ⟶ stageAlgebraicSpace B S hS D hD m.left) (x : R ⟶ schemeSpace (C.siteDiagram.obj m))
     (hx : x ≫ chartStageMap B S hS D hD U₀ f₀ C m = r) :
     ∃ j : Over m.left, ∀ {T : AlgebraicSpaces B S hS}

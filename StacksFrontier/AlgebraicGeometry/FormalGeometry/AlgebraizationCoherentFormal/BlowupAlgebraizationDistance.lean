@@ -213,12 +213,12 @@ theorem topologicalKrullDim_fiber_exceptionalToY_le (y : S.Y) :
   let ψ : situationExceptional S → AlgebraicGeometry.blowUp ℐ := fun p =>
     e.hom (situationExceptionalι S p)
   have hmem : ∀ p : (exceptionalToY S ⁻¹' {y}),
-      ψ p.1 ∈ (AlgebraicGeometry.blowUpToBase ℐ ⁻¹' {S.Yι y}) := by
+      ψ p.val ∈ (AlgebraicGeometry.blowUpToBase ℐ ⁻¹' {S.Yι y}) := by
     rintro ⟨p, hp⟩
     change (e.hom ≫ AlgebraicGeometry.blowUpToBase ℐ) (situationExceptionalι S p) = S.Yι y
     rw [Stacks.Blowup.blowUpIso_hom_comp, ← Scheme.Hom.comp_apply, ← exceptionalToY_Yι,
       Scheme.Hom.comp_apply, Set.mem_singleton_iff.mp hp]
-  let φ := Set.codRestrict (fun p : (exceptionalToY S ⁻¹' {y}) => ψ p.1) _ hmem
+  let φ := Set.codRestrict (fun p : (exceptionalToY S ⁻¹' {y}) => ψ p.val) _ hmem
   have hφ : Topology.IsInducing φ :=
     ((e.hom.isOpenEmbedding.isInducing.comp
       (situationExceptionalι S).isClosedEmbedding.isInducing).comp

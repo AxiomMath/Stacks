@@ -214,8 +214,8 @@ public theorem d_eq_of_agree_opensToSmallEtale
       ((commRingStructureSheaf B X hX).obj.map ((affineImageCover B X hX T).f i).op a) =
       D₂.d ((commRingStructureSheaf B X hX).obj.map ((affineImageCover B X hX T).f i).op a) :=
     d_eq_of_hom_opensToSmallEtale B hX D₁ D₂ hagree
-      (homOfRangeLe B X hX (i.down.2.1 : X.Opens) (range_affineImageCover_X B X hX T i).le)
-      i.down.2.2.2.1 (isAffine_affineImageCover_X B X hX T i) _
+      (homOfRangeLe B X hX (i.down.2.val : X.Opens) (range_affineImageCover_X B X hX T i).le)
+      i.down.2.property.2.1 (isAffine_affineImageCover_X B X hX T i) _
   have hstep := (D₁.d_map ((affineImageCover B X hX T).f i).op a).symm.trans
     (hloc.trans (D₂.d_map ((affineImageCover B X hX T).f i).op a))
   have hA : (F.val.presheaf.map ((affineImageCover B X hX T).f i).op) (D₁.d a)

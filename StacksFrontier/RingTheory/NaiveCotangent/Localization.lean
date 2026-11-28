@@ -1322,8 +1322,8 @@ theorem cotangent_map_surj (y : (Generators.self Aₘ B).toExtension.Cotangent) 
   obtain ⟨q₀, rfl⟩ := Extension.Cotangent.mk_surjective y
   obtain ⟨⟨q', _, m, hm, rfl⟩, hq⟩ :=
     IsLocalization.surj (S := MvPolynomial B Aₘ)
-      (Submonoid.map (MvPolynomial.C : A →+* MvPolynomial B A) M) q₀.1
-  have heq : algebraMap A (Generators.self Aₘ B).toExtension.Ring m • q₀.1 = h.toAlgHom q' := by
+      (Submonoid.map (MvPolynomial.C : A →+* MvPolynomial B A) M) q₀.val
+  have heq : algebraMap A (Generators.self Aₘ B).toExtension.Ring m • q₀.val = h.toAlgHom q' := by
     have e := RingHom.congr_fun (defaultHom_self_toAlgHom_eq_map A Aₘ B) q'
     refine Eq.trans ?_ e.symm
     simp only [MvPolynomial.algebraMap_def, MvPolynomial.map_C] at hq
@@ -1334,7 +1334,7 @@ theorem cotangent_map_surj (y : (Generators.self Aₘ B).toExtension.Cotangent) 
     have e : algebraMap (Generators.self Aₘ B).toExtension.Ring B (h.toAlgHom q') =
         algebraMap (Generators.self A B).toExtension.Ring B q' := by simp
     rw [← e, ← heq, Algebra.smul_def, map_mul,
-      show algebraMap (Generators.self Aₘ B).toExtension.Ring B q₀.1 = 0 from q₀.property,
+      show algebraMap (Generators.self Aₘ B).toExtension.Ring B q₀.val = 0 from q₀.property,
       mul_zero]
   refine ⟨⟨Extension.Cotangent.mk ⟨q', hmem⟩, ⟨m, hm⟩⟩, ?_⟩
   rw [Extension.Cotangent.map_mk, Submonoid.mk_smul, smul_cotangent_mk]
@@ -1354,7 +1354,7 @@ theorem cotangent_map_exists_of_eq {x₁ x₂ : (Generators.self A B).toExtensio
   rw [Extension.Cotangent.map_mk, Extension.Cotangent.map_mk, ← sub_eq_zero, ← map_sub,
     Extension.Cotangent.mk_eq_zero_iff] at hx
   obtain ⟨m, hm, hmem⟩ := exists_C_mul_mem_ker_sq_of_map_mem A Aₘ B M
-    (show MvPolynomial B A from p₁.1 - p₂.1)
+    (show MvPolynomial B A from p₁.val - p₂.val)
     (by rwa [map_sub])
   refine ⟨⟨m, hm⟩, ?_⟩
   rw [Submonoid.mk_smul, Submonoid.mk_smul, smul_cotangent_mk, smul_cotangent_mk, ← sub_eq_zero,
@@ -1501,7 +1501,7 @@ noncomputable def natGen (A : Type*) [CommRing A] (ι : Type*) :
     Algebra.Generators A (MvPolynomial ι A) ι :=
   { val := MvPolynomial.X
     σ' := id
-    aeval_val_σ' := by intro s; simp }
+    aeval_val_σ' := MvPolynomial.aeval_X_left_apply }
 
 /-- The `Algebra.Extension` associated to the natural presentation `natGen A ι`. -/
 noncomputable def natExt (A : Type*) [CommRing A] (ι : Type*) :

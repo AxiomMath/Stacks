@@ -399,16 +399,16 @@ theorem not_specialFiberComponentIdeal_le (Z Z' : irreducibleComponents S.specia
     ¬ (S.specialFiberComponentIdeal Z' ≤ S.specialFiberComponentIdeal Z) := by
   intro hle
   have hsupp := Scheme.IdealSheafData.support_antitone hle
-  have h1 : S.specialFiberι.base '' (Z.1 : Set S.specialFiber) ⊆
-      S.specialFiberι.base '' (Z'.1 : Set S.specialFiber) := by
+  have h1 : S.specialFiberι.base '' (Z.val : Set S.specialFiber) ⊆
+      S.specialFiberι.base '' (Z'.val : Set S.specialFiber) := by
     rw [← S.coe_support_specialFiberComponentIdeal Z,
       ← S.coe_support_specialFiberComponentIdeal Z']
     exact hsupp
-  have h2 : (Z.1 : Set S.specialFiber) ⊆ (Z'.1 : Set S.specialFiber) := by
+  have h2 : (Z.val : Set S.specialFiber) ⊆ (Z'.val : Set S.specialFiber) := by
     intro x hx
     obtain ⟨y, hy, hxy⟩ := h1 ⟨x, hx, rfl⟩
     rwa [S.specialFiberι.isClosedEmbedding.injective hxy] at hy
-  exact hne (Subtype.ext (le_antisymm h2 (Z.2.2 Z'.2.1 h2)))
+  exact hne (Subtype.ext (le_antisymm h2 (Z.property.2 Z'.property.1 h2)))
 
 end RegularModelSituation
 

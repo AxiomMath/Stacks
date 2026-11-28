@@ -377,7 +377,7 @@ instance specFunctor_full : (specFunctor Λ B hS X hX U).Full where
         ∃ (ψ : specChart Λ B hS X hX U a ⟶ specChart Λ B hS X hX U b)
           (h : (openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X)
             (hX := hX)).IsHomLift (𝟙 U) ψ), φ = ⟨ψ, h⟩ :=
-      ⟨φ.1, φ.2, rfl⟩
+      ⟨φ.val, φ.property, rfl⟩
     have hopen : ψ.openMap = 𝟙 U :=
       (@IsHomLift.eq_of_isHomLift _ _ _ _
         (openFunctor (Λ := Λ) (B := B) (hS := hS) (X := X) (hX := hX))

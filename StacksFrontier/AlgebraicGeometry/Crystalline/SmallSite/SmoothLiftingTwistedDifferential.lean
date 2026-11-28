@@ -36,6 +36,16 @@ terms there with `F_Y ⊗ Ω^q_{Y/S}` (`twistedFormsRestrictionIso`, the identif
 * [Stacks Project, Tag 07IZ](https://stacks.math.columbia.edu/tag/07IZ)
 -/
 
+attribute [local instance high]
+  CategoryTheory.GrothendieckTopology.hasSheafify_addCommGrpCat_diagonal
+  CategoryTheory.GrothendieckTopology.wEqualsLocallyBijective_addCommGrpCat_diagonal
+
+attribute [local instance high]
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instWEqualsLocallyBijectiveAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyBigAddCommGrpCat
+  Crystalline.GlobalCrystallineSituation.SmallSite.instHasSheafifyOpensAddCommGrpCat
+
 @[expose] public section
 
 open CategoryTheory MonoidalCategory AlgebraicGeometry Opposite AlgebraicGeometry.Scheme.Hom
@@ -420,7 +430,7 @@ theorem connectionApp_restrict {U V : (T.Y.Opens)ᵒᵖ} (k : U ⟶ V)
   refine congrArg _ ((T.twistedDifferentialApp_restrict hF 0 k _).trans ?_)
   refine congrArg _ ((twistedTmul_restrict T.toBase (T.liftingModule F) 0 k s _).trans ?_)
   exact congrArg (twistedTmul T.toBase (T.liftingModule F) 0 V ((T.liftingModule F).val.map k s))
-    ((relativeDifferentialFormsAlgebra T.toBase).one.2 k)
+    ((relativeDifferentialFormsAlgebra T.toBase).one.property k)
 
 /-- `connectionComparison` is semilinear. -/
 theorem connectionComparison_smul (W : T.Y.Opens)

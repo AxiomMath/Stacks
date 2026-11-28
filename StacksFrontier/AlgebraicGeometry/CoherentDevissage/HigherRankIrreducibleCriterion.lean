@@ -135,7 +135,6 @@ namespace Stacks.AlgebraicGeometry.HigherRankIrreducibleDevissage
 attribute [local implicit_reducible] TopCat.Presheaf.stalk TopCat.Presheaf.stalkFunctor
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules
 attribute [local instance_reducible] AlgebraicGeometry.Scheme.Modules.Hom
-attribute [local instance_reducible] TopCat.Sheaf
 
 /-- The subsheaves of a sheaf of modules `M` on a scheme form a complete lattice. -/
 noncomputable local instance {X : Scheme.{u}} {M : X.Modules} : CompleteLattice M.Submodule :=
@@ -143,16 +142,16 @@ noncomputable local instance {X : Scheme.{u}} {M : X.Modules} : CompleteLattice 
 
 private lemma subsheaf_le_idealPowerMultiple {X : Scheme.{u}} {M : X.Modules}
     (I : X.IdealSheafData) (n : ℕ) (H : M.Submodule)
-    (h : ∀ (U : X.affineOpens) (s : Γ(H.toSheafOfModules, U.1)),
-      (Scheme.Modules.Hom.app H.ι U.1 s : Γ(M, U.1)) ∈
-        I.ideal U ^ n • (⊤ : Submodule Γ(X, U.1) Γ(M, U.1))) :
+    (h : ∀ (U : X.affineOpens) (s : Γ(H.toSheafOfModules, U.val)),
+      (Scheme.Modules.Hom.app H.ι U.val s : Γ(M, U.val)) ∈
+        I.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(M, U.val))) :
     H ≤ Stacks.Algebraization.idealPowerMultiple I n M := by
   apply Stacks.Algebraization.submodule_le_of_affine
   intro U
   apply IsConcreteLE.le_iff.mpr
   intro s hs
-  have hgen : I.ideal U ^ n • (⊤ : Submodule Γ(X, U.1) Γ(M, U.1)) ≤
-      (Stacks.Algebraization.idealPowerMultiple I n M).toSubmodule.obj (op U.1) :=
+  have hgen : I.ideal U ^ n • (⊤ : Submodule Γ(X, U.val) Γ(M, U.val)) ≤
+      (Stacks.Algebraization.idealPowerMultiple I n M).toSubmodule.obj (op U.val) :=
     (Stacks.Algebraization.idealPowerMultiple_le_iff I n M
       (Stacks.Algebraization.idealPowerMultiple I n M)).mp le_rfl U
   exact IsConcreteLE.le_iff.mp hgen (h U ⟨s, hs⟩)
@@ -255,7 +254,7 @@ theorem supp_pushforward_subset_range {Z X : Scheme.{u}} (i : Z ⟶ X)
   by_contra hxrange
   have hzero : IsZero (TopCat.Presheaf.stalk
       ((closedInclusionPushforward (TopCat.of Z) (TopCat.of X) i.base).obj
-        ((SheafOfModules.toSheaf Z.ringCatSheaf).obj F)).1 x) :=
+        ((SheafOfModules.toSheaf Z.ringCatSheaf).obj F)).obj x) :=
     closedInclusion_pushforward_stalk_isZero_of_not_mem_range
       (TopCat.of Z) (TopCat.of X) i.base i.isClosedEmbedding
       ((SheafOfModules.toSheaf Z.ringCatSheaf).obj F) x hxrange
@@ -671,9 +670,9 @@ private theorem property_of_generic_mono {X : Scheme.{u}} [IsNoetherian X]
     (hGJ : ∀ (J : X.IdealSheafData), ξ ∉ J.support →
         ∃ (G' : G.Submodule),
           G'.toSheafOfModules.IsQuasicoherent ∧
-          (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.1)),
-            (Scheme.Modules.Hom.app G'.ι U.1 s : Γ(G, U.1)) ∈
-              J.ideal U • (⊤ : Submodule Γ(X, U.1) Γ(G, U.1))) ∧
+          (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
+            (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
+              J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
           Function.Surjective
             (((TopCat.Presheaf.stalkFunctor Ab ξ).map
               (Scheme.Modules.Hom.mapPresheaf G'.ι)).hom) ∧
@@ -1100,9 +1099,9 @@ public theorem property_irreducible_higher_rank
       (∀ (J : X.IdealSheafData), ξ ∉ J.support →
         ∃ (G' : G.Submodule),
           G'.toSheafOfModules.IsQuasicoherent ∧
-          (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.1)),
-            (Scheme.Modules.Hom.app G'.ι U.1 s : Γ(G, U.1)) ∈
-              J.ideal U • (⊤ : Submodule Γ(X, U.1) Γ(G, U.1))) ∧
+          (∀ (U : X.affineOpens) (s : Γ(G'.toSheafOfModules, U.val)),
+            (Scheme.Modules.Hom.app G'.ι U.val s : Γ(G, U.val)) ∈
+              J.ideal U • (⊤ : Submodule Γ(X, U.val) Γ(G, U.val))) ∧
           Function.Surjective
             (((TopCat.Presheaf.stalkFunctor Ab ξ).map
               (Scheme.Modules.Hom.mapPresheaf G'.ι)).hom) ∧

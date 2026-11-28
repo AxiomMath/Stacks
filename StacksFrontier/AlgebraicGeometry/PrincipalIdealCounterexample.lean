@@ -87,8 +87,8 @@ lemma complementVanishing_span_singleton (r : A) :
     complementVanishing (ULift.{v} A) (liftedIdeal.{u, v} A (Ideal.span {r})) =
       PrimeSpectrum.basicOpen (ULift.up r : ULift.{v} A) := by
   ext p
-  change ¬ ((liftedIdeal.{u, v} A (Ideal.span {r}) : Ideal (ULift.{v} A)) ≤ p.1) ↔
-    (ULift.up r : ULift.{v} A) ∉ p.1
+  change ¬ ((liftedIdeal.{u, v} A (Ideal.span {r}) : Ideal (ULift.{v} A)) ≤ p.asIdeal) ↔
+    (ULift.up r : ULift.{v} A) ∉ p.asIdeal
   rw [liftedIdeal_span_singleton, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe]
 
 variable (I : Ideal A) (M : Type v) [AddCommGroup M] [Module A M]
@@ -144,7 +144,7 @@ lemma tildeBasicOpenFraction_eq_iff {R : CommRingCat.{w}} (N : ModuleCat.{w} R) 
   rw [tildeBasicOpenFraction, tildeBasicOpenFraction, IsLocalizedModule.mk'_eq_mk'_iff]
   constructor
   · rintro ⟨s, hs⟩
-    obtain ⟨j, hj⟩ := (Submonoid.mem_powers_iff (s : R) f).mp s.2
+    obtain ⟨j, hj⟩ := (Submonoid.mem_powers_iff (s : R) f).mp s.property
     refine ⟨j, ?_⟩
     simpa only [Submonoid.smul_def, ← hj, smul_smul, ← pow_add] using hs
   · rintro ⟨j, hj⟩

@@ -60,7 +60,7 @@ theorem projectiveLine_smooth : Smooth (projectiveLine k ↘ Spec (.of k)) := by
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
   refine IsZariskiLocalAtSource.of_openCover (projectiveLineGluingData k).openCover fun i ↦ ?_
   have h : (projectiveLineGluingData k).openCover.f i ≫ (projectiveLine k ↘ Spec (.of k)) =
-      projectiveLineAffineStructureMorphism k := (projectiveLineStructureMorphism k).2 i
+      projectiveLineAffineStructureMorphism k := (projectiveLineStructureMorphism k).property i
   rw [h]
   exact projectiveLineAffineStructureMorphism_smooth k
 

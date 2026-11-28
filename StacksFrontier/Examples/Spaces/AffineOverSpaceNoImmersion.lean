@@ -244,7 +244,7 @@ variable (hS : B.Contains (Spec (.of k)))
 include hS in
 /-- The affine line is an object of a big fppf site containing `Spec k`. -/
 theorem contains_affineLine : B.Contains (affineLine k).left :=
-  (affineLineChart k B hS).left.2
+  (affineLineChart k B hS).left.property
 
 
 

@@ -139,14 +139,14 @@ def conormalKernelLiftSieve {X : C}
         (conormalSequence.{v, u, w, z} J R A₂ B a₂ φ₂).X₁.val.map g.op c
   downward_closed := by
     rintro Y Z g ⟨y, hyd, hyc⟩ k
-    refine ⟨⟨A₁.obj.map k.op (y : A₁.obj.obj (op Y)), map_kernel φ₁.hom k.op y.2⟩, ?_, ?_⟩
+    refine ⟨⟨A₁.obj.map k.op (y : A₁.obj.obj (op Y)), map_kernel φ₁.hom k.op y.property⟩, ?_, ?_⟩
     · refine Eq.trans (tensorDifferential_map.{v, u, w, z} J R A₁ B a₁ φ₁ k.op
         (y : A₁.obj.obj (op Y))) ?_
       refine Eq.trans (congrArg
         ((conormalSequence.{v, u, w, z} J R A₁ B a₁ φ₁).X₂.val.map k.op) hyd) ?_
       exact map_zero ((conormalSequence.{v, u, w, z} J R A₁ B a₁ φ₁).X₂.val.map k.op).hom
     · have hmap := conormalClass_map.{u, v, w, z} J R A₁ B a₁ φ₁ k.op y
-        ⟨A₁.obj.map k.op (y : A₁.obj.obj (op Y)), map_kernel φ₁.hom k.op y.2⟩ rfl
+        ⟨A₁.obj.map k.op (y : A₁.obj.obj (op Y)), map_kernel φ₁.hom k.op y.property⟩ rfl
       have hnat := PresheafOfModules.naturality_apply
         (conormalSheafMapOfFac.{v, u, w, z} J B A₁ A₂ φ₁ φ₂ ψ hψ).val k.op
         (conormalClass.{v, u, w, z} J R A₁ B a₁ φ₁ (op Y) y)

@@ -323,8 +323,8 @@ public lemma exists_pullback_point_ringKrullDim_stalk_fiberMap_eq_zero
     exists_ringKrullDim_stalk_eq_zero (φ.fiber t) ((φ.fiberHomeo t).symm ⟨y₀, hφy₀⟩)
   let y : f'.fiber s' := φ.fiberι t z
   let x' : X' := f'.fiberι s' y
-  have hs' : f' x' = s' := (f'.fiberHomeo s' y).2
-  have hφy : φ y = t := (φ.fiberHomeo t z).2
+  have hs' : f' x' = s' := (f'.fiberHomeo s' y).property
+  have hφy : φ y = t := (φ.fiberHomeo t z).property
   have hx : g' x' = x := by
     rw [← hφ_under y, hφy]
     simp [t]

@@ -300,7 +300,7 @@ public theorem birationalOver_tfae_functionField
       rw [hfS]
       infer_instance
     have : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f sY
-    exact (U.birationalOver_of_dense sX (U.2.dense hU)).symm.trans
+    exact (U.birationalOver_of_dense sX (U.is_open'.dense hU)).symm.trans
       (birationalOver_of_isBirational (U.ι ≫ sX) sY f hf hfS
         (Or.inl ⟨inferInstance, inferInstance⟩))
   tfae_have 1 ↔ 2 :=

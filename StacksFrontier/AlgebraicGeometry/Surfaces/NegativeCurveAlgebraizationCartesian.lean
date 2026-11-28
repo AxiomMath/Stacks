@@ -90,11 +90,11 @@ theorem pow_le_ker_app_comp_subschemeι {m N : ℕ} (J : Ideal (formalNeighborho
         (Ideal.map (formalNeighborhoodChart D V N) J))
     {T : Scheme.{u}} (f : T ⟶ thickening D N)
     (hf : ∀ a ∈ J, f.appTop (formalNeighborhoodProjection D N a) = 0) :
-    D.ideal V ^ (m + 1) ≤ RingHom.ker ((f ≫ (D ^ (N + 1)).subschemeι).app V.1).hom := by
+    D.ideal V ^ (m + 1) ≤ RingHom.ker ((f ≫ (D ^ (N + 1)).subschemeι).app V.val).hom := by
   intro b hb
   have h1 := hcof hb
   rw [Ideal.mem_comap] at h1
-  let χ : Γ(X, V.1) ⧸ D.ideal V ^ (N + 1) →+* Γ(T, f ⁻¹ᵁ thickeningChart D V N) :=
+  let χ : Γ(X, V.val) ⧸ D.ideal V ^ (N + 1) →+* Γ(T, f ⁻¹ᵁ thickeningChart D V N) :=
     (f.app (thickeningChart D V N)).hom.comp (thickeningChartEquiv D V N).toRingHom
   have hχ : ∀ a ∈ J, χ (formalNeighborhoodChart D V N a) = 0 := by
     intro a ha
@@ -112,7 +112,7 @@ theorem pow_le_ker_app_comp_subschemeι {m N : ℕ} (J : Ideal (formalNeighborho
     rw [Ideal.map_map] at h3
     simpa only [Ideal.mem_bot] using hle h3
   rw [RingHom.mem_ker]
-  have h4 : ((f ≫ (D ^ (N + 1)).subschemeι).app V.1).hom b = χ (Ideal.Quotient.mk _ b) := by
+  have h4 : ((f ≫ (D ^ (N + 1)).subschemeι).app V.val).hom b = χ (Ideal.Quotient.mk _ b) := by
     simp only [χ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
       thickeningChartEquiv_mk]
     rfl
@@ -123,7 +123,7 @@ theorem pow_le_ker_app_comp_subschemeι {m N : ℕ} (J : Ideal (formalNeighborho
 `Γ(C_N, 𝒪)` of an ideal `J` of `A`. If `D(V)^{m+1} ⊆ J · Γ(X, V) + D(V)^{N+1}` over every member
 `V` of an affine open cover of `X`, then `D^{m+1}` lies in the kernel of `T ⟶ C_N ⟶ X`. -/
 theorem pow_le_ker_comp_subschemeι {m N : ℕ} (J : Ideal (formalNeighborhoodRing D))
-    {ι : Type*} (U : ι → X.affineOpens) (hU : ⨆ i, (U i).1 = ⊤)
+    {ι : Type*} (U : ι → X.affineOpens) (hU : ⨆ i, (U i).val = ⊤)
     (hcof : ∀ i, D.ideal (U i) ^ (m + 1) ≤
       Ideal.comap (Ideal.Quotient.mk (D.ideal (U i) ^ (N + 1)))
         (Ideal.map (formalNeighborhoodChart D (U i) N) J))
@@ -166,7 +166,7 @@ theorem appTop_formalNeighborhoodProjection_eq_zero {N n : ℕ} {T : Scheme.{u}}
 `D(V)^{m+1} ⊆ Iⁿ⁺¹ · Γ(X, V) + D(V)^{N+1}` over every member `V` of an affine open cover of `X`:
 then `D^{m+1}` dies on `C_N ×_A A ⧸ Iⁿ⁺¹`, which therefore lies in `Cₘ`. -/
 theorem isIso_pullbackMap_thickeningInclusion {m N n : ℕ} (h : m ≤ N)
-    {ι : Type*} (U : ι → X.affineOpens) (hU : ⨆ i, (U i).1 = ⊤)
+    {ι : Type*} (U : ι → X.affineOpens) (hU : ⨆ i, (U i).val = ⊤)
     (hcof : ∀ i, D.ideal (U i) ^ (m + 1) ≤
       Ideal.comap (Ideal.Quotient.mk (D.ideal (U i) ^ (N + 1)))
         (Ideal.map (formalNeighborhoodChart D (U i) N) (I ^ (n + 1)))) :
@@ -216,7 +216,7 @@ variable {M : ℕ → ℕ} (hM : Monotone M)
 `Cₘ₍ₙ₎ ×_A A ⧸ Iⁿ⁺¹ ≅ (Cₘ₍ₙ₊₁₎ ×_A A ⧸ Iⁿ⁺²) ×_{A ⧸ Iⁿ⁺²} A ⧸ Iⁿ⁺¹`, provided
 `D(V)^{M n + 1} ⊆ Iⁿ⁺¹ · Γ(X, V) + D(V)^{M (n + 1) + 1}` over every member `V` of an affine open
 cover of `X`. -/
-theorem isPullback_adicTowerSucc {ι : Type*} (U : ι → X.affineOpens) (hU : ⨆ i, (U i).1 = ⊤)
+theorem isPullback_adicTowerSucc {ι : Type*} (U : ι → X.affineOpens) (hU : ⨆ i, (U i).val = ⊤)
     (hcof : ∀ (n : ℕ) (i : ι), D.ideal (U i) ^ (M n + 1) ≤
       Ideal.comap (Ideal.Quotient.mk (D.ideal (U i) ^ (M (n + 1) + 1)))
         (Ideal.map (formalNeighborhoodChart D (U i) (M (n + 1))) (I ^ (n + 1))))

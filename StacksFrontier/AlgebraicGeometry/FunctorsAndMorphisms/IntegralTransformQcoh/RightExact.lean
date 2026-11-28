@@ -67,8 +67,6 @@ universe u
 
 namespace AlgebraicGeometry
 
-set_option synthInstance.maxHeartbeats 400000 in
--- instance search for the colimits of quasi-coherent modules (`inferInstance` below) is heavy
 /-- Quasi-coherent modules on a scheme have finite coproducts.  The coproducts are built here
 from the ones indexed by `Type u` rather than left to instance search, which does not
 find them in this file: `inferInstance` closes this statement in a file importing only
@@ -106,7 +104,7 @@ theorem isQuasicoherent_tensorLeftFunctor_pullback
     (((((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
       ⟨(pullback X.hom Y.hom).presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-          (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.2)⟩).obj
+          (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
       (K.obj))).obj
       ((Scheme.Modules.pullback (pullback.fst X.hom Y.hom)).obj M.obj))).IsQuasicoherent := by
   change ((((Stacks.SheafOfModules.Tensor.sheafTensor ⟨(((pullback X.hom
@@ -133,7 +131,7 @@ theorem preservesColimitsOfShape_walkingParallelPair_integralTransformFormula [I
     ((Stacks.SheafOfModules.Tensor.sheafTensor.{_, _, u, u, u}
       ⟨(pullback X.hom Y.hom).presheaf,
         Presheaf.isSheaf_of_isSheaf_comp _ ((pullback X.hom Y.hom).presheaf)
-          (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.2)⟩).obj
+          (forget₂ CommRingCat RingCat) ((pullback X.hom Y.hom).ringCatSheaf.property)⟩).obj
       (K.obj))
   let pf := Scheme.Modules.pushforward (pullback.snd X.hom Y.hom)
   let : P₁.IsClosedUnderColimitsOfShape WalkingParallelPair :=

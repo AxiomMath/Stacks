@@ -6,6 +6,10 @@ public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Descent.PropertyB
 public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.PropertyA
 public import StacksFrontier.CategoryTheory.Sites.Topos.AbelianPushforwardFaithful
 public import StacksFrontier.CategoryTheory.Sites.Topos.ExactnessOfMorphism
+-- Imported for the `HasSheafify` instance
+-- `AlgebraicGeometry.Scheme.hasSheafify_smallEtaleTopology`; see
+-- `StacksFrontier.AlgebraicGeometry.EtaleCohomology.HenselianPairRestriction`.
+public import StacksFrontier.AlgebraicGeometry.EtaleCohomology.Sheafification.SmallEtaleAbelian
 
 /-!
 # Direct image of abelian sheaves along a morphism with property (A)

@@ -96,7 +96,7 @@ theorem hasChernSplitting_chernCap : HasChernSplitting C (chernCap C) := by
   have hτ : Epi τ :=
     Stacks.ProjectiveBundleSplitting.epi_tautologicalMap S.X₁ (bundlePieces S.X₁)
   have hL : AlgebraicGeometry.SheafOfModules.IsInvertible (bundle S.X₁).presheaf
-      (bundle S.X₁).ringCatSheaf.2 (bundleTwist S.X₁) := isInvertible_bundleTwist S.X₁
+      (bundle S.X₁).ringCatSheaf.property (bundleTwist S.X₁) := isInvertible_bundleTwist S.X₁
   have hπA : AlgebraicGeometry.SheafOfModules.IsFiniteLocallyFreeOfRank.{u, u, u}
       ((Scheme.Modules.pullback (bundleProj S.X₁)).obj S.X₁) (n + 1 + 1) :=
     isFiniteLocallyFreeOfRank_pullback _ S.X₁ _

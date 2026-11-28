@@ -67,16 +67,16 @@ inclusion of one closed subspace in another is a closed immersion, hence proper.
 theorem isProperOver_range_pointsMap_ι {X Y : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (hY : IsAlgebraicSpace B S hS Y) (f : X ⟶ Y)
     (hf : IsLocallyOfFiniteType B S hS f) (W : ClosedSubspaces B S hS X)
-    (hW : IsProper B S hS (W.1.ι ≫ f)) :
-    IsProperOver B S hS hX hY f hf (Set.range (pointsMap B S hS W.1.toFunctor W.1.ι))
-      (isClosed_range_pointsMap_of_isClosedImmersion B S hS hX W.1.ι W.2.2) := by
-  have hle := reducedClosedSubspace_le_of_isClosedSubspace B S hS hX W.1 W.2
+    (hW : IsProper B S hS (W.val.ι ≫ f)) :
+    IsProperOver B S hS hX hY f hf (Set.range (pointsMap B S hS W.val.toFunctor W.val.ι))
+      (isClosed_range_pointsMap_of_isClosedImmersion B S hS hX W.val.ι W.property.2) := by
+  have hle := reducedClosedSubspace_le_of_isClosedSubspace B S hS hX W.val W.property
   have hred := isAlgebraicSpace_reducedClosedSubspace B S hS X hX _
-    (isClosed_range_pointsMap_of_isClosedImmersion B S hS hX W.1.ι W.2.2)
-  have hgp := isProper_of_isClosedImmersion B S hS hred W.2.1 (Subfunctor.homOfLe hle)
+    (isClosed_range_pointsMap_of_isClosedImmersion B S hS hX W.val.ι W.property.2)
+  have hgp := isProper_of_isClosedImmersion B S hS hred W.property.1 (Subfunctor.homOfLe hle)
     (isClosedImmersion_homOfLe' B S hS (isClosedImmersion_ι_reducedClosedSubspace B S hS hX _
-      (isClosed_range_pointsMap_of_isClosedImmersion B S hS hX W.1.ι W.2.2)) hle)
-  have hcomp := isProper_comp' B S hS (Subfunctor.homOfLe hle) (W.1.ι ≫ f) W.2.1 hY hgp hW
+      (isClosed_range_pointsMap_of_isClosedImmersion B S hS hX W.val.ι W.property.2)) hle)
+  have hcomp := isProper_comp' B S hS (Subfunctor.homOfLe hle) (W.val.ι ≫ f) W.property.1 hY hgp hW
   change IsProper B S hS _
   simpa only [← Category.assoc, Subfunctor.homOfLe_ι] using hcomp
 
@@ -86,20 +86,20 @@ of `W` is the open complement of `W`, whose inclusion is quasi-compact because `
 presentation. -/
 theorem isQuasiCompact_ι_openSubspacesOrderIso_symm_compl {X : (BigFppfOver B S hS)ᵒᵖ ⥤ Type u}
     (hX : IsAlgebraicSpace B S hS X) (W : ClosedSubspaces B S hS X)
-    (hW : IsFinitePresentation B S hS W.1.ι) :
+    (hW : IsFinitePresentation B S hS W.val.ι) :
     IsQuasiCompact B S hS ((openSubspacesOrderIso B S hS X hX).symm
-      ⟨(Set.range (pointsMap B S hS W.1.toFunctor W.1.ι))ᶜ,
-        (isClosed_range_pointsMap_of_isClosedImmersion B S hS hX W.1.ι
-          W.2.2).isOpen_compl⟩).1.ι := by
-  have hO := isOpenSubspace_openComplement B S hS hX W.1 W.2
+      ⟨(Set.range (pointsMap B S hS W.val.toFunctor W.val.ι))ᶜ,
+        (isClosed_range_pointsMap_of_isClosedImmersion B S hS hX W.val.ι
+          W.property.2).isOpen_compl⟩).val.ι := by
+  have hO := isOpenSubspace_openComplement B S hS hX W.val W.property
   have he : (openSubspacesOrderIso B S hS X hX).symm
-      ⟨(Set.range (pointsMap B S hS W.1.toFunctor W.1.ι))ᶜ,
-        (isClosed_range_pointsMap_of_isClosedImmersion B S hS hX W.1.ι
-          W.2.2).isOpen_compl⟩ = ⟨openComplement B S hS W.1, hO⟩ := by
+      ⟨(Set.range (pointsMap B S hS W.val.toFunctor W.val.ι))ᶜ,
+        (isClosed_range_pointsMap_of_isClosedImmersion B S hS hX W.val.ι
+          W.property.2).isOpen_compl⟩ = ⟨openComplement B S hS W.val, hO⟩ := by
     rw [OrderIso.symm_apply_eq]
-    exact TopologicalSpace.Opens.ext (range_pointsMap_ι_openComplement B S hS W.1).symm
+    exact TopologicalSpace.Opens.ext (range_pointsMap_ι_openComplement B S hS W.val).symm
   rw [he]
-  exact isQuasiCompact_ι_openComplement_of_isFinitePresentation B S hS hX W.1 W.2 hW
+  exact isQuasiCompact_ι_openComplement_of_isFinitePresentation B S hS hX W.val W.property hW
 
 /-- **A closed subset proper over the base lies in a finitely presented closed subspace proper
 over the base.** Let `f : X ⟶ Y` be a separated morphism of finite type of algebraic spaces over
@@ -112,38 +112,39 @@ The reduced closed subspace on `Z` is the limit of a directed antitone family of
 presented closed subspaces of `X` (Stacks 0A0U), and one of them is proper over `Y` by the
 claim in the proof of Stacks 0A0W. -/
 theorem exists_closedSubspace_isFinitePresentation_of_isProperOver
-    (hZ : B.Contains (⊤_ Scheme.{u})) (X Y : AlgebraicSpaces B S hS) (f : X.1 ⟶ Y.1)
+    (hZ : B.Contains (⊤_ Scheme.{u})) (X Y : AlgebraicSpaces B S hS) (f : X.obj ⟶ Y.obj)
     (hsep : IsSeparated B S hS f) (hft : IsFiniteType B S hS f)
-    (hXqc : IsQuasiCompactSpace B S hS X.1) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.1)
-    (hYqc : IsQuasiCompactSpace B S hS Y.1)
-    (Z : Set (points B S hS X.1)) (hZc : IsClosed Z)
-    (hZp : IsProperOver B S hS X.2 Y.2 f hft.1 Z hZc) :
-    ∃ W : ClosedSubspaces B S hS X.1, IsFinitePresentation B S hS W.1.ι ∧
-      IsProper B S hS (W.1.ι ≫ f) ∧
-      ∃ hT : IsClosed (Set.range (pointsMap B S hS W.1.toFunctor W.1.ι)),
-        Z ⊆ Set.range (pointsMap B S hS W.1.toFunctor W.1.ι) ∧
-        IsProperOver B S hS X.2 Y.2 f hft.1 _ hT ∧
-        IsQuasiCompact B S hS ((openSubspacesOrderIso B S hS X.1 X.2).symm
-          ⟨(Set.range (pointsMap B S hS W.1.toFunctor W.1.ι))ᶜ, hT.isOpen_compl⟩).1.ι := by
+    (hXqc : IsQuasiCompactSpace B S hS X.obj) (hXqs : IsAbsolutelyQuasiSeparated B S hS hZ X.obj)
+    (hYqc : IsQuasiCompactSpace B S hS Y.obj)
+    (Z : Set (points B S hS X.obj)) (hZc : IsClosed Z)
+    (hZp : IsProperOver B S hS X.property Y.property f hft.1 Z hZc) :
+    ∃ W : ClosedSubspaces B S hS X.obj, IsFinitePresentation B S hS W.val.ι ∧
+      IsProper B S hS (W.val.ι ≫ f) ∧
+      ∃ hT : IsClosed (Set.range (pointsMap B S hS W.val.toFunctor W.val.ι)),
+        Z ⊆ Set.range (pointsMap B S hS W.val.toFunctor W.val.ι) ∧
+        IsProperOver B S hS X.property Y.property f hft.1 _ hT ∧
+        IsQuasiCompact B S hS ((openSubspacesOrderIso B S hS X.obj X.property).symm
+          ⟨(Set.range (pointsMap B S hS W.val.toFunctor W.val.ι))ᶜ, hT.isOpen_compl⟩).val.ι := by
   let C := reducedClosedSubspaces B S hS X Z hZc
   obtain ⟨A⟩ := hasClosedSubspaceApproximation_of_isQuasiCompactSpace B S hS hZ X hXqc hXqs C
   let := A.indexPreorder
   have := A.indexDirected
   have : Nonempty A.index := ⟨A.point⟩
-  have hge : (⨅ i, (A.stage i).1) ≤ C.1 :=
-    iInf_le_of_isLimit_closedSubspaceCone B S hS _ A.stage_antitone C.1 A.le_stage A.isLimit
-  obtain ⟨i₀, hi₀⟩ := exists_forall_ge_isProper_closedSubspace_comp B S hS Y.2 hYqc X.2 f hsep
-    hft A.stage A.stage_antitone C A.le_stage hge hZp
+  have hge : (⨅ i, (A.stage i).val) ≤ C.val :=
+    iInf_le_of_isLimit_closedSubspaceCone B S hS _ A.stage_antitone C.val A.le_stage A.isLimit
+  obtain ⟨i₀, hi₀⟩ :=
+    exists_forall_ge_isProper_closedSubspace_comp B S hS Y.property hYqc X.property f hsep
+      hft A.stage A.stage_antitone C A.le_stage hge hZp
   set W := A.stage i₀
-  have hWp : IsProper B S hS (W.1.ι ≫ f) := hi₀ i₀ le_rfl
-  have hZT : Z ⊆ Set.range (pointsMap B S hS W.1.toFunctor W.1.ι) := by
+  have hWp : IsProper B S hS (W.val.ι ≫ f) := hi₀ i₀ le_rfl
+  have hZT : Z ⊆ Set.range (pointsMap B S hS W.val.toFunctor W.val.ι) := by
     have h := range_pointsMap_ι_le B S hS (A.le_stage i₀)
-    rwa [show C.1 = reducedClosedSubspace B S hS X.1 X.2 Z hZc from rfl,
+    rwa [show C.val = reducedClosedSubspace B S hS X.obj X.property Z hZc from rfl,
       range_pointsMap_ι_reducedClosedSubspace] at h
   exact ⟨W, A.stage_isFinitePresentation i₀, hWp,
-    isClosed_range_pointsMap_of_isClosedImmersion B S hS X.2 W.1.ι W.2.2, hZT,
-    isProperOver_range_pointsMap_ι B S hS X.2 Y.2 f hft.1 W hWp,
-    isQuasiCompact_ι_openSubspacesOrderIso_symm_compl B S hS X.2 W
+    isClosed_range_pointsMap_of_isClosedImmersion B S hS X.property W.val.ι W.property.2, hZT,
+    isProperOver_range_pointsMap_ι B S hS X.property Y.property f hft.1 W hWp,
+    isQuasiCompact_ι_openSubspacesOrderIso_symm_compl B S hS X.property W
       (A.stage_isFinitePresentation i₀)⟩
 
 end AlgebraicGeometry.Space

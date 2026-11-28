@@ -87,7 +87,7 @@ namespace AlgebraicGeometry
 itself. -/
 theorem BigFppfSite.contains_coprod_self (B : BigFppfSite.{u}) {S : Scheme.{u}}
     (hS : B.Contains S) : B.Contains (S ⨿ S) := by
-  let Y : ULift.{u} WalkingPair → Scheme.{u} := fun i => i.1.casesOn S S
+  let Y : ULift.{u} WalkingPair → Scheme.{u} := fun i => i.down.casesOn S S
   have hY : ∀ i, (Y i).size < B.cutoff := by
     rintro ⟨_ | _⟩ <;> simpa [Y] using hS
   have hι : Cardinal.mk (ULift.{u} WalkingPair) ≤ ℵ₀ := Cardinal.mk_le_aleph0

@@ -206,7 +206,7 @@ section `x` of `Ker(i^♯)` over `V`. -/
 theorem thickeningExtension_incl (V : Opens X'.carrier) (x : RingHom.ker (i.hom.c.app (op V)).hom) :
     (thickeningExtension hi h k hk G ψ).incl (op ((Opens.map i.hom.base).obj V))
       (ψ.hom.val.app _ (baseIdealSectionsEquiv hi V x)) =
-        (inverseImageUnit i).hom.app (op V) x.1 :=
+        (inverseImageUnit i).hom.app (op V) x.val :=
   (thickeningExtension hi h k hk G ψ).incl_ideal _ ⟨_, _⟩
 
 /-- `thickeningIdealIso` on sections: it is `κ`, read through `t_*𝒥 ≅ Ker(i^♯)`. -/

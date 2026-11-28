@@ -80,46 +80,6 @@ instance isClosedUnderColimitsOfShape_inf (J : Type*) [Category* J]
 
 end CategoryTheory.ObjectProperty
 
-namespace CochainComplex
-
-variable (C : Type*) [Category* C] [HasZeroMorphisms C]
-
-/-- Bounded above complexes are closed under finite limits: a limit of finitely many complexes
-which all vanish in degrees `> n` vanishes in degrees `> n`. -/
-instance (J : Type*) [SmallCategory J] [FinCategory J] [HasLimitsOfShape J C] :
-    (CochainComplex.minus C).IsClosedUnderLimitsOfShape J where
-  limitsOfShape_le := by
-    rintro K ⟨p⟩
-    obtain ⟨n, hn⟩ : ∃ (n : ℤ), ∀ (j : J), (p.diag.obj j).IsStrictlyLE n := by
-      choose n hn using p.prop_diag_obj
-      exact ⟨Finset.max' (Finset.image n ⊤ ∪ {0}) ⟨0, by grind⟩, fun j ↦
-        (p.diag.obj j).isStrictlyLE_of_le _ _ (Finset.le_max' _ (n j) (by simp))⟩
-    refine ⟨n, ?_⟩
-    rw [isStrictlyLE_iff]
-    intro i hi
-    rw [IsZero.iff_id_eq_zero]
-    exact (isLimitOfPreserves (HomologicalComplex.eval _ _ i) p.isLimit).hom_ext
-      (fun j ↦ (isZero_of_isStrictlyLE (p.diag.obj j) n i).eq_of_tgt _ _)
-
-/-- Bounded above complexes are closed under finite colimits: a colimit of finitely many
-complexes which all vanish in degrees `> n` vanishes in degrees `> n`. -/
-instance (J : Type*) [SmallCategory J] [FinCategory J] [HasColimitsOfShape J C] :
-    (CochainComplex.minus C).IsClosedUnderColimitsOfShape J where
-  colimitsOfShape_le := by
-    rintro K ⟨p⟩
-    obtain ⟨n, hn⟩ : ∃ (n : ℤ), ∀ (j : J), (p.diag.obj j).IsStrictlyLE n := by
-      choose n hn using p.prop_diag_obj
-      exact ⟨Finset.max' (Finset.image n ⊤ ∪ {0}) ⟨0, by grind⟩, fun j ↦
-        (p.diag.obj j).isStrictlyLE_of_le _ _ (Finset.le_max' _ (n j) (by simp))⟩
-    refine ⟨n, ?_⟩
-    rw [isStrictlyLE_iff]
-    intro i hi
-    rw [IsZero.iff_id_eq_zero]
-    exact (isColimitOfPreserves (HomologicalComplex.eval _ _ i) p.isColimit).hom_ext
-      (fun j ↦ (isZero_of_isStrictlyLE (p.diag.obj j) n i).eq_of_src _ _)
-
-end CochainComplex
-
 namespace DerivedCategory
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasDerivedCategory.{w} C]
@@ -193,8 +153,8 @@ instance : PreservesFiniteColimits (CochainComplex.plus C ⊓ CochainComplex.min
 
 /-- The functor `Comp⁻(𝒜) ⥤ D⁻(𝒜)` induced by `Q`, from bounded above complexes to the bounded
 above derived category. -/
-noncomputable def Minus.Q : (CochainComplex.minus C).FullSubcategory ⥤ DerivedCategory.Minus C :=
-  ObjectProperty.lift _ ((CochainComplex.minus C).ι ⋙ DerivedCategory.Q)
+noncomputable def Minus.Q : CochainComplex.Minus C ⥤ DerivedCategory.Minus C :=
+  ObjectProperty.lift _ (CochainComplex.Minus.ι C ⋙ DerivedCategory.Q)
     (fun ⟨K, n, hn⟩ ↦ ⟨n, by dsimp; infer_instance⟩)
 
 /-- The functor `Compᵇ(𝒜) ⥤ Dᵇ(𝒜)` induced by `Q`, from bounded complexes to the bounded derived
@@ -219,11 +179,10 @@ theorem Plus.exists_deltaFunctorStructure_δ_eq :
 above complexes to the bounded above derived category has a `δ`-functor structure whose
 connecting morphism has image `-p ∘ q⁻¹ = DerivedCategory.triangleOfSESδ` in `D(𝒜)`. -/
 theorem Minus.exists_deltaFunctorStructure_δ_eq :
-    ∃ h : Functor.DeltaFunctorStructure (CochainComplex.minus C).FullSubcategory
-        (DerivedCategory.Minus C) Minus.Q,
-      ∀ {S : ShortComplex (CochainComplex.minus C).FullSubcategory} (hS : S.ShortExact),
+    ∃ h : Functor.DeltaFunctorStructure (CochainComplex.Minus C) (DerivedCategory.Minus C) Minus.Q,
+      ∀ {S : ShortComplex (CochainComplex.Minus C)} (hS : S.ShortExact),
         Minus.ι.map (h.δ hS) ≫ (Minus.ι.commShiftIso (1 : ℤ)).hom.app (Minus.Q.obj S.X₁) =
-          triangleOfSESδ (hS.map_of_exact (CochainComplex.minus C).ι) :=
+          triangleOfSESδ (hS.map_of_exact (CochainComplex.Minus.ι C)) :=
   exists_deltaFunctorStructure_lift_δ_eq (CochainComplex.minus C) _ _
 
 /-- **Stacks 0152 for `Compᵇ(𝒜) ⥤ Dᵇ(𝒜)`.** The functor `DerivedCategory.Bounded.Q` from bounded
@@ -253,11 +212,10 @@ theorem exists_deltaFunctorStructure_δ_eq_and_plus_minus_bounded :
       ∀ {S : ShortComplex (CochainComplex.Plus C)} (hS : S.ShortExact),
         Plus.ι.map (h.δ hS) ≫ (Plus.ι.commShiftIso (1 : ℤ)).hom.app (Plus.Q.obj S.X₁) =
           triangleOfSESδ (hS.map_of_exact (CochainComplex.Plus.ι C))) ∧
-    (∃ h : Functor.DeltaFunctorStructure (CochainComplex.minus C).FullSubcategory
-        (DerivedCategory.Minus C) Minus.Q,
-      ∀ {S : ShortComplex (CochainComplex.minus C).FullSubcategory} (hS : S.ShortExact),
+    (∃ h : Functor.DeltaFunctorStructure (CochainComplex.Minus C) (DerivedCategory.Minus C) Minus.Q,
+      ∀ {S : ShortComplex (CochainComplex.Minus C)} (hS : S.ShortExact),
         Minus.ι.map (h.δ hS) ≫ (Minus.ι.commShiftIso (1 : ℤ)).hom.app (Minus.Q.obj S.X₁) =
-          triangleOfSESδ (hS.map_of_exact (CochainComplex.minus C).ι)) ∧
+          triangleOfSESδ (hS.map_of_exact (CochainComplex.Minus.ι C))) ∧
     (∃ h : Functor.DeltaFunctorStructure
         (CochainComplex.plus C ⊓ CochainComplex.minus C).FullSubcategory
         (DerivedCategory.Bounded C) Bounded.Q,

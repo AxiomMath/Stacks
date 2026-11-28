@@ -163,7 +163,8 @@ theorem minimalPrimes_bijOn_of_weaklyEtale_tensorProduct
     rw [← hMP]
     infer_instance
   have : IsLocalRing R := IsLocalization.AtPrime.isLocalRing R P
-  have hMunit : ∀ m : M, IsUnit (φ m) := fun m ↦ hunit m (mem_nonZeroDivisors_iff_ne_zero.mp m.2)
+  have hMunit : ∀ m : M, IsUnit (φ m) :=
+    fun m ↦ hunit m (mem_nonZeroDivisors_iff_ne_zero.mp m.property)
   let ψ : R →+* C := IsLocalization.lift hMunit
   let : Algebra R C := ψ.toAlgebra
   let : Algebra D C := φ.toAlgebra

@@ -182,13 +182,13 @@ theorem isUnit_algebraMap_locTarget_of_primeCompl (s : Sit.basePrime.primeCompl)
     IsUnit (algebraMap Sit.R (locTarget Sit) (s : Sit.R)) := by
   rw [IsScalarTower.algebraMap_apply Sit.R Sit.Λ (locTarget Sit)]
   exact IsLocalization.map_units (locTarget Sit)
-    (⟨algebraMap Sit.R Sit.Λ (s : Sit.R), s.2⟩ : Sit.q.primeCompl)
+    (⟨algebraMap Sit.R Sit.Λ (s : Sit.R), s.property⟩ : Sit.q.primeCompl)
 
 /-- Every element of the image of `R ∖ 𝔭` in `A` maps to a unit of `Λ_𝔮`. -/
 theorem isUnit_algebraMap_locTarget
     (s : Algebra.algebraMapSubmonoid Sit.A Sit.basePrime.primeCompl) :
     IsUnit (algebraMap Sit.A (locTarget Sit) (s : Sit.A)) := by
-  obtain ⟨x, hx, hxs⟩ := s.2
+  obtain ⟨x, hx, hxs⟩ := s.property
   rw [← hxs, ← IsScalarTower.algebraMap_apply Sit.R Sit.A (locTarget Sit)]
   exact isUnit_algebraMap_locTarget_of_primeCompl Sit ⟨x, hx⟩
 
@@ -613,9 +613,9 @@ theorem exists_primePowerQuotient_lift {R Y : Type u} [CommRing R] [CommRing Y] 
       ∀ g : R, f (algebraMap R (primePowerQuotient p n) g) = ν g := by
   let g₀ : Localization.AtPrime p →+* Y :=
     IsLocalization.lift (M := p.primeCompl) (S := Localization.AtPrime p)
-      (g := ν) fun y => hνunit (y : R) y.2
+      (g := ν) fun y => hνunit (y : R) y.property
   have hg₀ : ∀ x : R, g₀ (algebraMap R (Localization.AtPrime p) x) = ν x := fun x =>
-    IsLocalization.lift_eq (fun y => hνunit (y : R) y.2) x
+    IsLocalization.lift_eq (fun y => hνunit (y : R) y.property) x
   have hker : Ideal.map (algebraMap R (Localization.AtPrime p)) (p ^ n) ≤ RingHom.ker g₀ := by
     rw [Ideal.map_pow, Localization.AtPrime.map_eq_maximalIdeal, ← hπspan]
     refine le_trans (span_range_pow_le_span_range_pow_of_le _ he hn) ?_

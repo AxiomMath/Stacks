@@ -79,10 +79,10 @@ private theorem surjective_mk_structuredArrow (X : Scheme.{u}) (k n : ℕ)
       R.isoClosure) :
     Function.Surjective (fun a : {a : StructuredArrow
           (SheafOfModules.free (R := X.ringCatSheaf) (ULift.{u} (Fin n))) R.ι // Epi a.hom} ↦
-      (⟦{ target := R.ι.obj a.1.right
-          map := a.1.hom
-          map_epi := a.2
-          finiteLocallyFree := hRP _ a.1.right.property }⟧ : Points X k n)) := by
+      (⟦{ target := R.ι.obj a.val.right
+          map := a.val.hom
+          map_epi := a.property
+          finiteLocallyFree := hRP _ a.val.right.property }⟧ : Points X k n)) := by
   intro x
   obtain ⟨q, rfl⟩ := Quotient.exists_rep x
   obtain ⟨Y, hY, ⟨e⟩⟩ := hPR q.target q.finiteLocallyFree
