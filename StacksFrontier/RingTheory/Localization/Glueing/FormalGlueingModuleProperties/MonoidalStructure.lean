@@ -233,7 +233,85 @@ private theorem moduleProperties_iff_faithfullyFlat_baseChange
   · intro h; let := h
     exact Module.Projective.of_projective_tensorProduct S
 
-set_option maxHeartbeats 2000000 in
+private lemma distribBaseChange_natural_left
+    (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
+    {M M' N : Type w} [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
+    [AddCommGroup N] [Module R N] (g : M →ₗ[R] M') (t : M ⊗[R] N) :
+    TensorProduct.map (g.baseChange S) LinearMap.id
+        (AlgebraTensorModule.distribBaseChange R S M N ((1 : S) ⊗ₜ[R] t)) =
+      AlgebraTensorModule.distribBaseChange R S M' N
+        ((1 : S) ⊗ₜ[R] TensorProduct.map g LinearMap.id t) := by
+  induction t using TensorProduct.inductionOn with
+  | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
+  | tmul m n => rfl
+
+private lemma distribBaseChange_natural_right
+    (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
+    {M N N' : Type w} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+    [AddCommGroup N'] [Module R N'] (g : N →ₗ[R] N') (t : M ⊗[R] N) :
+    TensorProduct.map LinearMap.id (g.baseChange S)
+        (AlgebraTensorModule.distribBaseChange R S M N ((1 : S) ⊗ₜ[R] t)) =
+      AlgebraTensorModule.distribBaseChange R S M N'
+        ((1 : S) ⊗ₜ[R] TensorProduct.map LinearMap.id g t) := by
+  induction t using TensorProduct.inductionOn with
+  | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
+  | tmul m n => rfl
+
+private lemma distribBaseChange_assoc
+    (R : Type u) (S : Type v) [CommRing R] [CommRing S] [Algebra R S]
+    {M N K : Type w} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+    [AddCommGroup K] [Module R K] (t : (M ⊗[R] N) ⊗[R] K) :
+    TensorProduct.assoc S (S ⊗[R] M) (S ⊗[R] N) (S ⊗[R] K)
+        (TensorProduct.map (AlgebraTensorModule.distribBaseChange R S M N).toLinearMap
+          LinearMap.id (AlgebraTensorModule.distribBaseChange R S (M ⊗[R] N) K
+            ((1 : S) ⊗ₜ[R] t))) =
+      TensorProduct.map LinearMap.id (AlgebraTensorModule.distribBaseChange R S N K).toLinearMap
+        (AlgebraTensorModule.distribBaseChange R S M (N ⊗[R] K)
+          ((1 : S) ⊗ₜ[R] TensorProduct.assoc R M N K t)) := by
+  induction t using TensorProduct.inductionOn with
+  | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
+  | tmul x k =>
+    induction x using TensorProduct.inductionOn with
+    | add x y hx hy => simp only [TensorProduct.add_tmul, TensorProduct.tmul_add, map_add, hx, hy]
+    | tmul m n => rfl
+
+private noncomputable def scalarExtensionμIso
+    {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S)
+    (M N : ModuleCat.{max u v w} R) :
+    letI := moduleMonoidal.{u, max v w} R
+    letI := moduleMonoidal.{v, max u w} S
+    MonoidalCategory.tensorObj ((ModuleCat.extendScalars.{u, v, max u v w} f).obj M)
+      ((ModuleCat.extendScalars.{u, v, max u v w} f).obj N) ≅
+    (ModuleCat.extendScalars.{u, v, max u v w} f).obj (MonoidalCategory.tensorObj M N) := by
+  letI := moduleMonoidal.{u, max v w} R
+  letI := moduleMonoidal.{v, max u w} S
+  letI := f.toAlgebra
+  exact (AlgebraTensorModule.distribBaseChange R S M N).symm.toModuleIso
+
+private lemma scalarExtension_oplax_assoc
+    {R : Type u} {S : Type v} [CommRing R] [CommRing S] (f : R →+* S)
+    (M N K : ModuleCat.{max u v w} R) :
+    letI := moduleMonoidal.{u, max v w} R
+    letI := moduleMonoidal.{v, max u w} S
+    letI := (moduleMonoidal.{u, max v w} R).toMonoidalCategoryStruct
+    letI := (moduleMonoidal.{v, max u w} S).toMonoidalCategoryStruct
+    (scalarExtensionμIso f (MonoidalCategory.tensorObj M N) K).inv ≫
+        ((scalarExtensionμIso f M N).inv ▷
+          (ModuleCat.extendScalars.{u, v, max u v w} f).obj K) ≫
+        (α_ ((ModuleCat.extendScalars.{u, v, max u v w} f).obj M)
+            ((ModuleCat.extendScalars.{u, v, max u v w} f).obj N)
+            ((ModuleCat.extendScalars.{u, v, max u v w} f).obj K)).hom =
+      (ModuleCat.extendScalars.{u, v, max u v w} f).map (α_ M N K).hom ≫
+        (scalarExtensionμIso f M (MonoidalCategory.tensorObj N K)).inv ≫
+        ((ModuleCat.extendScalars.{u, v, max u v w} f).obj M ◁
+          (scalarExtensionμIso f N K).inv) := by
+  let := moduleMonoidal.{u, max v w} R
+  let := moduleMonoidal.{v, max u w} S
+  let := f.toAlgebra
+  apply ModuleCat.ExtendScalars.hom_ext
+  intro t
+  exact distribBaseChange_assoc R S t
+
 -- Tensor coherence involves several nested scalar extensions and their module structures.
 @[instance_reducible]
 private noncomputable def scalarExtensionMonoidal
@@ -250,44 +328,16 @@ private noncomputable def scalarExtensionMonoidal
   exact Functor.CoreMonoidal.toMonoidal
     (Functor.CoreMonoidal.mk'
       (εIso := unit.symm.toModuleIso)
-      (μIso := fun M N ↦ (AlgebraTensorModule.distribBaseChange R S M N).symm.toModuleIso)
+      (μIso := fun M N ↦ scalarExtensionμIso f M N)
       (μIso_inv_natural_left := fun {M M'} g N ↦ by
         apply ModuleCat.ExtendScalars.hom_ext
         intro t
-        change TensorProduct.map (g.hom.baseChange S) LinearMap.id
-            (AlgebraTensorModule.distribBaseChange R S M N ((1 : S) ⊗ₜ[R] t)) =
-          AlgebraTensorModule.distribBaseChange R S M' N
-            ((1 : S) ⊗ₜ[R] TensorProduct.map g.hom LinearMap.id t)
-        induction t using TensorProduct.inductionOn with
-        | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
-        | tmul m n => rfl)
+        exact distribBaseChange_natural_left R S g.hom t)
       (μIso_inv_natural_right := fun {N N'} M g ↦ by
         apply ModuleCat.ExtendScalars.hom_ext
         intro t
-        change TensorProduct.map LinearMap.id (g.hom.baseChange S)
-            (AlgebraTensorModule.distribBaseChange R S M N ((1 : S) ⊗ₜ[R] t)) =
-          AlgebraTensorModule.distribBaseChange R S M N'
-            ((1 : S) ⊗ₜ[R] TensorProduct.map LinearMap.id g.hom t)
-        induction t using TensorProduct.inductionOn with
-        | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
-        | tmul m n => rfl)
-      (oplax_associativity := fun M N K ↦ by
-        apply ModuleCat.ExtendScalars.hom_ext
-        intro t
-        change TensorProduct.assoc S (S ⊗[R] M) (S ⊗[R] N) (S ⊗[R] K)
-            (TensorProduct.map (AlgebraTensorModule.distribBaseChange R S M N).toLinearMap
-              LinearMap.id (AlgebraTensorModule.distribBaseChange R S (M ⊗[R] N) K
-                ((1 : S) ⊗ₜ[R] t))) =
-          TensorProduct.map LinearMap.id (AlgebraTensorModule.distribBaseChange R S N K).toLinearMap
-            (AlgebraTensorModule.distribBaseChange R S M (N ⊗[R] K)
-              ((1 : S) ⊗ₜ[R] TensorProduct.assoc R M N K t))
-        induction t using TensorProduct.inductionOn with
-        | add x y hx hy => simp only [TensorProduct.tmul_add, map_add, hx, hy]
-        | tmul x k =>
-          induction x using TensorProduct.inductionOn with
-          | add x y hx hy => simp only [TensorProduct.add_tmul, TensorProduct.tmul_add, map_add, hx,
-            hy]
-          | tmul m n => rfl)
+        exact distribBaseChange_natural_right R S g.hom t)
+      (oplax_associativity := fun M N K ↦ scalarExtension_oplax_assoc f M N K)
       (oplax_left_unitality := fun M ↦ by
         apply ModuleCat.ExtendScalars.hom_ext
         intro m

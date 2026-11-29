@@ -672,106 +672,48 @@ private theorem RingHom.eq_self_of_sub_mem_pow {A F' : Type*} [CommRing A] [FunL
   rw [map_mul]
   linear_combination h₁ + h₂ + h₃
 
-set_option maxHeartbeats 1600000 in
--- The quotient and lifting calculation creates a large elaboration term.
 open MvPolynomial in
-/-- For `n ≥ 2`, if the comparison map `P ⧸ Jⁿ → S ⧸ Iⁿ` is bijective then `P ⧸ Jⁿ⁺¹ → S ⧸ Iⁿ⁺¹`
-is injective. Formal smoothness of `S` over `R` lifts `S → S ⧸ Iⁿ ≅ P ⧸ Jⁿ` along the square-zero
-surjection `q : P ⧸ Jⁿ⁺¹ → P ⧸ Jⁿ`, and the lift descends to `Θ : S ⧸ Iⁿ⁺¹ → P ⧸ Jⁿ⁺¹` because it
-carries `I` into the ideal of variables. The composite of `Θ` with the comparison map differs from
-the identity by an element of `Ker q`, so it fixes `Ker q` pointwise: `Ker q` is the `n`-th power
-of an ideal whose `(n+1)`-st power vanishes, and `2n ≥ n + 1`. -/
-private theorem quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S)
-    (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
-    (htI : ∀ i, t i ∈ RingHom.ker σ)
-    (n : ℕ) (hn : 2 ≤ n)
+private lemma quotientComparison_lift_ker_le (d : ℕ) (t : Fin d → S)
+    (htI : ∀ i, t i ∈ RingHom.ker σ) (n : ℕ) (hn : 2 ≤ n)
     (hind : Function.Bijective
       (Ideal.quotientMapₐ ((RingHom.ker σ) ^ n)
-        (MvPolynomial.aeval (R := R) (fun i => t i) :
-          MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-        (comparisonMap_pow_le σ _ t htI n))) :
-    Function.Injective
-      (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1))
-        (MvPolynomial.aeval (R := R) (fun i => t i) :
-          MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
-        (comparisonMap_pow_le σ _ t htI (n + 1))) := by
-  classical
-  have : Algebra.FormallySmooth R S := h.formallySmooth
-  set Ψ : MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S :=
-    MvPolynomial.aeval (fun i => t i) with hΨ
-  set Ψn := Ideal.quotientMapₐ ((RingHom.ker σ) ^ n) Ψ (comparisonMap_pow_le σ _ t htI n) with hΨn
-  set Ψn1 := Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1)) Ψ
-    (comparisonMap_pow_le σ _ t htI (n + 1)) with hΨn1
-  set q : MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
-        ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ (n + 1)
-      →ₐ[R] MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
-        ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ n :=
+        (MvPolynomial.aeval (R := R) (fun i => t i) : MvPolynomial (Fin d) R →ₐ[R] S)
+        (comparisonMap_pow_le σ d t htI n)))
+    (Θt : S →ₐ[R] MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ (n + 1))
+    (hΘtq : (Ideal.Quotient.factorₐ R
+        (Ideal.pow_le_pow_right (by omega : n ≤ n + 1) :
+          (idealOfVars (Fin d) R) ^ (n + 1) ≤ (idealOfVars (Fin d) R) ^ n)).comp Θt =
+      (AlgEquiv.ofBijective _ hind).symm.toAlgHom.comp
+        (Ideal.Quotient.mkₐ R ((RingHom.ker σ) ^ n))) :
+    Ideal.map Θt (RingHom.ker σ) ≤
+      Ideal.map (Ideal.Quotient.mk ((idealOfVars (Fin d) R) ^ (n + 1)))
+        (idealOfVars (Fin d) R) := by
+  set Ψ : MvPolynomial (Fin d) R →ₐ[R] S := MvPolynomial.aeval (fun i => t i) with hΨ
+  set Ψn := Ideal.quotientMapₐ ((RingHom.ker σ) ^ n) Ψ (comparisonMap_pow_le σ d t htI n) with hΨn
+  set q : MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ (n + 1) →ₐ[R]
+      MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ n :=
     Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right (by omega : n ≤ n + 1)) with hq
-  set π : S ⧸ (RingHom.ker σ) ^ (n + 1) →ₐ[R] S ⧸ (RingHom.ker σ) ^ n :=
-    Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right (by omega : n ≤ n + 1)) with hπ
-  have hsquare : π.comp Ψn1 = Ψn.comp q := by
-    apply Ideal.Quotient.algHom_ext R
-    apply MvPolynomial.algHom_ext
-    intro i
-    simp [hπ, hq, hΨn, hΨn1, Ideal.quotientMapₐ, Ideal.quotientMap_mk,
-      Ideal.Quotient.factorₐ, Ideal.Quotient.factor_mk]
   set eₙ := AlgEquiv.ofBijective Ψn hind with heₙ
-  set g : S →ₐ[R] MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
-        ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ n :=
-    eₙ.symm.toAlgHom.comp (Ideal.Quotient.mkₐ R ((RingHom.ker σ) ^ n)) with hg
-  have hqsurj : Function.Surjective q := by
-    rw [hq]
-    change Function.Surjective (Ideal.Quotient.factor (Ideal.pow_le_pow_right (by omega : n ≤ n +
-        1)))
-    intro y; obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective y
-    exact ⟨Ideal.Quotient.mk _ z, Ideal.Quotient.factor_mk _ z⟩
-  have hnil : IsNilpotent (RingHom.ker (q.toRingHom)) := by
-    rw [hq]
-    change IsNilpotent (RingHom.ker (Ideal.Quotient.factor (Ideal.pow_le_pow_right (by omega : n ≤
-        n + 1))))
-    rw [Ideal.Quotient.factor_ker]
-    refine ⟨2, ?_⟩
-    rw [← Ideal.map_pow]
-    have hle : ((idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ n) ^ 2
-        ≤ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ (n + 1) := by
-      rw [← pow_mul]; exact Ideal.pow_le_pow_right (by omega)
-    change Ideal.map (Ideal.Quotient.mk _) (_ ^ 2) = ⊥
-    rw [Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker]
-    exact hle
-  set Θt : S →ₐ[R] MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
-        ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ (n + 1) :=
-    Algebra.FormallySmooth.liftOfSurjective g q hqsurj hnil with hΘt
-  have hΘtq : q.comp Θt = g := Algebra.FormallySmooth.comp_liftOfSurjective g q hqsurj hnil
   have hσkill : ∀ (m : ℕ), 1 ≤ m → ∀ a ∈ (RingHom.ker σ) ^ m, σ a = 0 := fun m hm a ha ↦
     RingHom.mem_ker.mp (Ideal.pow_le_self (by omega) ha)
   set σbar : S ⧸ (RingHom.ker σ) ^ n →ₐ[R] R :=
     Ideal.Quotient.liftₐ ((RingHom.ker σ) ^ n) σ (hσkill n (by omega)) with hσbar
   have hσbar_mk : σbar.comp (Ideal.Quotient.mkₐ R ((RingHom.ker σ) ^ n)) = σ :=
     Ideal.Quotient.liftₐ_comp _ σ _
-  have hε0 : ∀ (m : ℕ), 1 ≤ m → ∀ p ∈ (idealOfVars (Fin (Module.finrank R (RingHom.ker
-      σ).Cotangent)) R) ^ m,
-      (MvPolynomial.aeval (R := R) (0 : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → R)) p
-        = 0 := by
+  have hε0 : ∀ (m : ℕ), 1 ≤ m → ∀ p ∈ (idealOfVars (Fin d) R) ^ m,
+      (MvPolynomial.aeval (R := R) (0 : Fin d → R)) p = 0 := by
     intro m hm p hp
-    have hp1 : p ∈ idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R :=
-      (Ideal.pow_le_self (by omega)) hp
-    rw [← pow_one (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R),
-      mem_pow_idealOfVars_iff'] at hp1
+    have hp1 : p ∈ idealOfVars (Fin d) R := (Ideal.pow_le_self (by omega)) hp
+    rw [← pow_one (idealOfVars (Fin d) R), mem_pow_idealOfVars_iff'] at hp1
     have h0 := hp1 0 (by simp)
-    have : (MvPolynomial.aeval (0 : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → R)) p
-        = MvPolynomial.constantCoeff p := by simp [MvPolynomial.constantCoeff_eq]
+    have : (MvPolynomial.aeval (0 : Fin d → R)) p = MvPolynomial.constantCoeff p := by
+      simp [MvPolynomial.constantCoeff_eq]
     rw [this, ← MvPolynomial.constantCoeff_eq] at *
     simpa using h0
-  set εn : MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
-        ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ n →ₐ[R] R :=
-    Ideal.Quotient.liftₐ _ (MvPolynomial.aeval (0 : Fin (Module.finrank R (RingHom.ker
-        σ).Cotangent) → R))
-      (hε0 n (by omega)) with hεn
-  set εn1 : MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
-        ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ (n + 1) →ₐ[R] R :=
-    Ideal.Quotient.liftₐ _ (MvPolynomial.aeval (0 : Fin (Module.finrank R (RingHom.ker
-        σ).Cotangent) → R))
-      (hε0 (n + 1) (by omega)) with hεn1
+  set εn : MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ n →ₐ[R] R :=
+    Ideal.Quotient.liftₐ _ (MvPolynomial.aeval (0 : Fin d → R)) (hε0 n (by omega)) with hεn
+  set εn1 : MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ (n + 1) →ₐ[R] R :=
+    Ideal.Quotient.liftₐ _ (MvPolynomial.aeval (0 : Fin d → R)) (hε0 (n + 1) (by omega)) with hεn1
   have hεcomp : εn.comp q = εn1 := by
     apply Ideal.Quotient.algHom_ext R
     apply MvPolynomial.algHom_ext
@@ -783,43 +725,151 @@ private theorem quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S
     intro i
     simp [hσbar, hεn, hΨn, hΨ, Ideal.quotientMapₐ, Ideal.quotientMap_mk,
       RingHom.mem_ker.mp (htI i)]
-  have hΘtI : Ideal.map Θt (RingHom.ker σ) ≤
-      Ideal.map (Ideal.Quotient.mk ((idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent))
-          R) ^ (n + 1)))
-        (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) := by
-    rw [Ideal.map_le_iff_le_comap]
-    intro x hx
-    rw [Ideal.mem_comap]
-    have hval : εn1 (Θt x) = 0 := by
-      have h1 : εn1 (Θt x) = εn (q (Θt x)) := by rw [← hεcomp]; rfl
-      rw [h1]
-      have h2 : q (Θt x) = g x := by rw [← hΘtq]; rfl
-      rw [h2, hg]
-      have h3 : εn = σbar.comp Ψn := hinter.symm
-      simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk]
-      rw [h3]
-      simp only [AlgHom.comp_apply]
-      have h4 : ∀ z, Ψn ((eₙ.symm : _ →ₐ[R] _) z) = z := by
-        intro z
-        have : Ψn ((eₙ.symm : _ →ₐ[R] _) z) = eₙ (eₙ.symm z) := by
-          rw [heₙ]; rfl
-        rw [this, AlgEquiv.apply_symm_apply]
-      rw [h4]
-      have hσx : σbar (Ideal.Quotient.mk ((RingHom.ker σ)^n) x) = σ x := by
-        simpa [Ideal.Quotient.mkₐ_eq_mk] using AlgHom.congr_fun hσbar_mk x
-      rw [hσx]
-      rwa [RingHom.mem_ker] at hx
-    obtain ⟨p, hp⟩ := Ideal.Quotient.mk_surjective (Θt x)
-    rw [← hp] at hval ⊢
-    have hp0 :
-        (MvPolynomial.aeval (0 : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → R)) p = 0 := by
-      rwa [hεn1, Ideal.Quotient.liftₐ_apply] at hval
-    exact Ideal.mem_map_of_mem _ (mem_idealOfVars_of_aeval_zero p hp0)
-  set Jbar : Ideal (MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
-        ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ (n + 1)) :=
-    Ideal.map (Ideal.Quotient.mk _) (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent))
-        R)
-    with hJbar
+  rw [Ideal.map_le_iff_le_comap]
+  intro x hx
+  rw [Ideal.mem_comap]
+  have hval : εn1 (Θt x) = 0 := by
+    have h1 : εn1 (Θt x) = εn (q (Θt x)) := by rw [← hεcomp]; rfl
+    rw [h1]
+    have h2 : q (Θt x) = (eₙ.symm : _ →ₐ[R] _) (Ideal.Quotient.mk ((RingHom.ker σ) ^ n) x) := by
+      simpa [Ideal.Quotient.mkₐ_eq_mk] using AlgHom.congr_fun hΘtq x
+    rw [h2, ← hinter]
+    simp only [AlgHom.comp_apply]
+    have h4 : ∀ z, Ψn ((eₙ.symm : _ →ₐ[R] _) z) = z := fun z ↦ by
+      have : Ψn ((eₙ.symm : _ →ₐ[R] _) z) = eₙ (eₙ.symm z) := by rw [heₙ]; rfl
+      rw [this, AlgEquiv.apply_symm_apply]
+    rw [h4]
+    have hσx : σbar (Ideal.Quotient.mk ((RingHom.ker σ) ^ n) x) = σ x := by
+      simpa [Ideal.Quotient.mkₐ_eq_mk] using AlgHom.congr_fun hσbar_mk x
+    rw [hσx]
+    rwa [RingHom.mem_ker] at hx
+  obtain ⟨p, hp⟩ := Ideal.Quotient.mk_surjective (Θt x)
+  rw [← hp] at hval ⊢
+  have hp0 : (MvPolynomial.aeval (0 : Fin d → R)) p = 0 := by
+    rwa [hεn1, Ideal.Quotient.liftₐ_apply] at hval
+  exact Ideal.mem_map_of_mem _ (mem_idealOfVars_of_aeval_zero p hp0)
+
+open MvPolynomial in
+private lemma quotientComparison_q_comp_F (d : ℕ) (t : Fin d → S)
+    (htI : ∀ i, t i ∈ RingHom.ker σ) (n : ℕ)
+    (hind : Function.Bijective
+      (Ideal.quotientMapₐ ((RingHom.ker σ) ^ n)
+        (MvPolynomial.aeval (R := R) (fun i => t i) : MvPolynomial (Fin d) R →ₐ[R] S)
+        (comparisonMap_pow_le σ d t htI n)))
+    (Θt : S →ₐ[R] MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ (n + 1))
+    (hΘtq : (Ideal.Quotient.factorₐ R
+        (Ideal.pow_le_pow_right (by omega : n ≤ n + 1) :
+          (idealOfVars (Fin d) R) ^ (n + 1) ≤ (idealOfVars (Fin d) R) ^ n)).comp Θt =
+      (AlgEquiv.ofBijective _ hind).symm.toAlgHom.comp
+        (Ideal.Quotient.mkₐ R ((RingHom.ker σ) ^ n)))
+    (Θ : S ⧸ (RingHom.ker σ) ^ (n + 1) →ₐ[R]
+      MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ (n + 1))
+    (hΘmk : Θ.comp (Ideal.Quotient.mkₐ R ((RingHom.ker σ) ^ (n + 1))) = Θt) :
+    (Ideal.Quotient.factorₐ R
+      (Ideal.pow_le_pow_right (by omega : n ≤ n + 1) :
+        (idealOfVars (Fin d) R) ^ (n + 1) ≤ (idealOfVars (Fin d) R) ^ n)).comp
+      (Θ.comp (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1))
+        (MvPolynomial.aeval (R := R) (fun i => t i) : MvPolynomial (Fin d) R →ₐ[R] S)
+        (comparisonMap_pow_le σ d t htI (n + 1)))) =
+      Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right (by omega : n ≤ n + 1)) := by
+  set Ψ : MvPolynomial (Fin d) R →ₐ[R] S := MvPolynomial.aeval (fun i => t i) with hΨ
+  set Ψn := Ideal.quotientMapₐ ((RingHom.ker σ) ^ n) Ψ (comparisonMap_pow_le σ d t htI n) with hΨn
+  set Ψn1 := Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1)) Ψ
+    (comparisonMap_pow_le σ d t htI (n + 1)) with hΨn1
+  set q : MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ (n + 1) →ₐ[R]
+      MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ n :=
+    Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right (by omega : n ≤ n + 1)) with hq
+  set eₙ := AlgEquiv.ofBijective Ψn hind with heₙ
+  apply Ideal.Quotient.algHom_ext R
+  apply MvPolynomial.algHom_ext
+  intro i
+  have hΨn1X : Ψn1 (Ideal.Quotient.mk _ (MvPolynomial.X i)) =
+      Ideal.Quotient.mk ((RingHom.ker σ) ^ (n + 1)) (t i) := by
+    have : Ψn1 (Ideal.Quotient.mk _ (MvPolynomial.X i)) =
+        Ideal.Quotient.mk _ (Ψ (MvPolynomial.X i)) := by
+      simp [hΨn1, Ideal.quotientMapₐ, Ideal.quotientMap_mk]
+    rw [this]; simp [hΨ]
+  change q (Θ (Ψn1 (Ideal.Quotient.mk _ (MvPolynomial.X i)))) =
+    q (Ideal.Quotient.mk _ (MvPolynomial.X i))
+  rw [hΨn1X]
+  have hΘti : Θ (Ideal.Quotient.mk ((RingHom.ker σ) ^ (n + 1)) (t i)) = Θt (t i) := by
+    simpa [Ideal.Quotient.mkₐ_eq_mk] using AlgHom.congr_fun hΘmk (t i)
+  rw [hΘti]
+  have hgti : q (Θt (t i)) =
+      (eₙ.symm : _ →ₐ[R] _) (Ideal.Quotient.mk ((RingHom.ker σ) ^ n) (t i)) := by
+    simpa [Ideal.Quotient.mkₐ_eq_mk] using AlgHom.congr_fun hΘtq (t i)
+  rw [hgti]
+  have hqXi : q (Ideal.Quotient.mk _ (MvPolynomial.X i)) =
+      Ideal.Quotient.mk ((idealOfVars (Fin d) R) ^ n) (MvPolynomial.X i) := by
+    rw [hq]; simp [Ideal.Quotient.factorₐ, Ideal.Quotient.factor_mk]
+  rw [hqXi]
+  apply eₙ.injective
+  have hsa : eₙ ((eₙ.symm : _ →ₐ[R] _) (Ideal.Quotient.mk ((RingHom.ker σ) ^ n) (t i))) =
+      Ideal.Quotient.mk ((RingHom.ker σ) ^ n) (t i) := eₙ.apply_symm_apply _
+  rw [hsa]
+  have hb : eₙ (Ideal.Quotient.mk _ (MvPolynomial.X i)) =
+      Ψn (Ideal.Quotient.mk _ (MvPolynomial.X i)) := by rw [heₙ]; rfl
+  rw [hb]
+  have : Ψn (Ideal.Quotient.mk _ (MvPolynomial.X i)) =
+      Ideal.Quotient.mk ((RingHom.ker σ) ^ n) (Ψ (MvPolynomial.X i)) := by
+    simp [hΨn, Ideal.quotientMapₐ, Ideal.quotientMap_mk]
+  rw [this]; simp [hΨ]
+
+open MvPolynomial in
+private theorem quotientComparison_step_injective_ge_two_aux (h : Algebra.Smooth R S)
+    (d : ℕ) (t : Fin d → S) (htI : ∀ i, t i ∈ RingHom.ker σ) (n : ℕ) (hn : 2 ≤ n)
+    (hind : Function.Bijective
+      (Ideal.quotientMapₐ ((RingHom.ker σ) ^ n)
+        (MvPolynomial.aeval (R := R) (fun i => t i) : MvPolynomial (Fin d) R →ₐ[R] S)
+        (comparisonMap_pow_le σ d t htI n))) :
+    Function.Injective
+      (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1))
+        (MvPolynomial.aeval (R := R) (fun i => t i) : MvPolynomial (Fin d) R →ₐ[R] S)
+        (comparisonMap_pow_le σ d t htI (n + 1))) := by
+  classical
+  have : Algebra.FormallySmooth R S := h.formallySmooth
+  set Ψ : MvPolynomial (Fin d) R →ₐ[R] S := MvPolynomial.aeval (fun i => t i) with hΨ
+  set Ψn := Ideal.quotientMapₐ ((RingHom.ker σ) ^ n) Ψ (comparisonMap_pow_le σ d t htI n) with hΨn
+  set Ψn1 := Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1)) Ψ
+    (comparisonMap_pow_le σ d t htI (n + 1)) with hΨn1
+  set q : MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ (n + 1) →ₐ[R]
+      MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ n :=
+    Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right (by omega : n ≤ n + 1)) with hq
+  set π : S ⧸ (RingHom.ker σ) ^ (n + 1) →ₐ[R] S ⧸ (RingHom.ker σ) ^ n :=
+    Ideal.Quotient.factorₐ R (Ideal.pow_le_pow_right (by omega : n ≤ n + 1)) with hπ
+  have hsquare : π.comp Ψn1 = Ψn.comp q := by
+    apply Ideal.Quotient.algHom_ext R
+    apply MvPolynomial.algHom_ext
+    intro i
+    simp [hπ, hq, hΨn, hΨn1, Ideal.quotientMapₐ, Ideal.quotientMap_mk,
+      Ideal.Quotient.factorₐ, Ideal.Quotient.factor_mk]
+  set eₙ := AlgEquiv.ofBijective Ψn hind with heₙ
+  set g : S →ₐ[R] MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ n :=
+    eₙ.symm.toAlgHom.comp (Ideal.Quotient.mkₐ R ((RingHom.ker σ) ^ n)) with hg
+  have hqsurj : Function.Surjective q := by
+    rw [hq]
+    change Function.Surjective
+      (Ideal.Quotient.factor (Ideal.pow_le_pow_right (by omega : n ≤ n + 1)))
+    intro y; obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective y
+    exact ⟨Ideal.Quotient.mk _ z, Ideal.Quotient.factor_mk _ z⟩
+  have hnil : IsNilpotent (RingHom.ker (q.toRingHom)) := by
+    rw [hq]
+    change IsNilpotent
+      (RingHom.ker (Ideal.Quotient.factor (Ideal.pow_le_pow_right (by omega : n ≤ n + 1))))
+    rw [Ideal.Quotient.factor_ker]
+    refine ⟨2, ?_⟩
+    rw [← Ideal.map_pow]
+    have hle : ((idealOfVars (Fin d) R) ^ n) ^ 2 ≤ (idealOfVars (Fin d) R) ^ (n + 1) := by
+      rw [← pow_mul]; exact Ideal.pow_le_pow_right (by omega)
+    change Ideal.map (Ideal.Quotient.mk _) (_ ^ 2) = ⊥
+    rw [Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker]
+    exact hle
+  set Θt : S →ₐ[R] MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ (n + 1) :=
+    Algebra.FormallySmooth.liftOfSurjective g q hqsurj hnil with hΘt
+  have hΘtq : q.comp Θt = g := Algebra.FormallySmooth.comp_liftOfSurjective g q hqsurj hnil
+  have hΘtI := quotientComparison_lift_ker_le σ d t htI n hn hind Θt hΘtq
+  set Jbar : Ideal (MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ (n + 1)) :=
+    Ideal.map (Ideal.Quotient.mk _) (idealOfVars (Fin d) R) with hJbar
   have hJbarpow : Jbar ^ (n + 1) = ⊥ := by
     rw [hJbar, ← Ideal.map_pow, Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker]
   have hΘtkill : ∀ a ∈ (RingHom.ker σ) ^ (n + 1), Θt a = 0 := by
@@ -830,51 +880,12 @@ private theorem quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S
         _ = ⊥ := hJbarpow
     exact fun a ha ↦ by simpa using hmap (Ideal.mem_map_of_mem _ ha)
   set Θ : S ⧸ (RingHom.ker σ) ^ (n + 1) →ₐ[R]
-      MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R
-        ⧸ (idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ (n + 1) :=
+      MvPolynomial (Fin d) R ⧸ (idealOfVars (Fin d) R) ^ (n + 1) :=
     Ideal.Quotient.liftₐ ((RingHom.ker σ) ^ (n + 1)) Θt hΘtkill with hΘ
   have hΘmk : Θ.comp (Ideal.Quotient.mkₐ R ((RingHom.ker σ) ^ (n + 1))) = Θt :=
     Ideal.Quotient.liftₐ_comp _ Θt hΘtkill
   set F := Θ.comp Ψn1 with hF
-  have hqF : q.comp F = q := by
-    apply Ideal.Quotient.algHom_ext R
-    apply MvPolynomial.algHom_ext
-    intro i
-    have hΨn1X : Ψn1 (Ideal.Quotient.mk _ (MvPolynomial.X i))
-        = Ideal.Quotient.mk ((RingHom.ker σ) ^ (n + 1)) (t i) := by
-      have : Ψn1 (Ideal.Quotient.mk _ (MvPolynomial.X i))
-          = Ideal.Quotient.mk _ (Ψ (MvPolynomial.X i)) := by
-        simp [hΨn1, Ideal.quotientMapₐ, Ideal.quotientMap_mk]
-      rw [this]; simp [hΨ]
-    change q (F (Ideal.Quotient.mk _ (MvPolynomial.X i))) = q (Ideal.Quotient.mk _ (MvPolynomial.X
-        i))
-    rw [hF]
-    simp only [AlgHom.comp_apply]
-    rw [hΨn1X]
-    have hΘti : Θ (Ideal.Quotient.mk ((RingHom.ker σ) ^ (n + 1)) (t i)) = Θt (t i) := by
-      simpa [Ideal.Quotient.mkₐ_eq_mk] using AlgHom.congr_fun hΘmk (t i)
-    rw [hΘti]
-    have hgti : q (Θt (t i)) = g (t i) := by rw [← hΘtq]; rfl
-    rw [hgti, hg]
-    simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk]
-    have hqXi : q (Ideal.Quotient.mk _ (MvPolynomial.X i))
-        = Ideal.Quotient.mk ((idealOfVars (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R) ^ n)
-            (MvPolynomial.X i) := by
-      rw [hq]; simp [Ideal.Quotient.factorₐ, Ideal.Quotient.factor_mk]
-    rw [hqXi]
-    apply eₙ.injective
-    have hsa : eₙ ((eₙ.symm : _ →ₐ[R] _) (Ideal.Quotient.mk ((RingHom.ker σ) ^ n) (t i)))
-        = Ideal.Quotient.mk ((RingHom.ker σ) ^ n) (t i) :=
-      eₙ.apply_symm_apply _
-    rw [hsa]
-    have hb : eₙ (Ideal.Quotient.mk _ (MvPolynomial.X i))
-        = Ψn (Ideal.Quotient.mk _ (MvPolynomial.X i)) := by
-      rw [heₙ]; rfl
-    rw [hb]
-    have : Ψn (Ideal.Quotient.mk _ (MvPolynomial.X i))
-        = Ideal.Quotient.mk ((RingHom.ker σ) ^ n) (Ψ (MvPolynomial.X i)) := by
-      simp [hΨn, Ideal.quotientMapₐ, Ideal.quotientMap_mk]
-    rw [this]; simp [hΨ]
+  have hqF : q.comp F = q := quotientComparison_q_comp_F σ d t htI n hind Θt hΘtq Θ hΘmk
   have hkerq : RingHom.ker q = Jbar ^ n := by
     rw [hq]
     change RingHom.ker (Ideal.Quotient.factor (Ideal.pow_le_pow_right (by omega : n ≤ n + 1))) = _
@@ -895,6 +906,29 @@ private theorem quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S
     rw [map_zero, ← this]
   calc x = F x := (hFid x (RingHom.mem_ker.mpr hqx)).symm
     _ = 0 := by rw [hF, AlgHom.comp_apply, hx, map_zero]
+
+open MvPolynomial in
+/-- For `n ≥ 2`, if the comparison map `P ⧸ Jⁿ → S ⧸ Iⁿ` is bijective then `P ⧸ Jⁿ⁺¹ → S ⧸ Iⁿ⁺¹`
+is injective. Formal smoothness of `S` over `R` lifts `S → S ⧸ Iⁿ ≅ P ⧸ Jⁿ` along the square-zero
+surjection `q : P ⧸ Jⁿ⁺¹ → P ⧸ Jⁿ`, and the lift descends to `Θ : S ⧸ Iⁿ⁺¹ → P ⧸ Jⁿ⁺¹` because it
+carries `I` into the ideal of variables. The composite of `Θ` with the comparison map differs from
+the identity by an element of `Ker q`, so it fixes `Ker q` pointwise: `Ker q` is the `n`-th power
+of an ideal whose `(n+1)`-st power vanishes, and `2n ≥ n + 1`. -/
+private theorem quotientComparison_step_injective_ge_two (h : Algebra.Smooth R S)
+    (t : Fin (Module.finrank R (RingHom.ker σ).Cotangent) → S)
+    (htI : ∀ i, t i ∈ RingHom.ker σ)
+    (n : ℕ) (hn : 2 ≤ n)
+    (hind : Function.Bijective
+      (Ideal.quotientMapₐ ((RingHom.ker σ) ^ n)
+        (MvPolynomial.aeval (R := R) (fun i => t i) :
+          MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
+        (comparisonMap_pow_le σ _ t htI n))) :
+    Function.Injective
+      (Ideal.quotientMapₐ ((RingHom.ker σ) ^ (n + 1))
+        (MvPolynomial.aeval (R := R) (fun i => t i) :
+          MvPolynomial (Fin (Module.finrank R (RingHom.ker σ).Cotangent)) R →ₐ[R] S)
+        (comparisonMap_pow_le σ _ t htI (n + 1))) :=
+  quotientComparison_step_injective_ge_two_aux σ h _ t htI n hn hind
 
 open MvPolynomial in
 /-- For `n ≥ 1`, if the comparison map `P ⧸ Jⁿ → S ⧸ Iⁿ` is bijective then `P ⧸ Jⁿ⁺¹ → S ⧸ Iⁿ⁺¹`

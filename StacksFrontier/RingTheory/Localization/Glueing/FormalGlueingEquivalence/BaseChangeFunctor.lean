@@ -181,6 +181,137 @@ private theorem cechTransportEquiv_iterated_symm
     ((AlgebraTensorModule.congr (LinearEquiv.refl B B) (c.iterated M s t)) _)
   simp only [LinearEquiv.symm_apply_apply]
 
+private lemma linearMap_conj_baseChange_step
+    {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
+    {P₀ P₁ P₂ : Type*} [AddCommGroup P₀] [Module A P₀] [AddCommGroup P₁] [Module A P₁]
+    [AddCommGroup P₂] [Module A P₂]
+    {M₀ M₁ M₂ : Type*} [AddCommGroup M₀] [Module B M₀] [AddCommGroup M₁] [Module B M₁]
+    [AddCommGroup M₂] [Module B M₂]
+    {e₀ : M₀ →ₗ[B] B ⊗[A] P₀} {e₁ : M₁ →ₗ[B] B ⊗[A] P₁} {e₂ : M₂ →ₗ[B] B ⊗[A] P₂}
+    {f₀ : M₀ →ₗ[B] M₁} {f₁ : M₁ →ₗ[B] M₂} {g₀ : P₀ →ₗ[A] P₁} {g₁ : P₁ →ₗ[A] P₂}
+    (h₁ : e₂.comp f₁ = (g₁.baseChange B).comp e₁)
+    (h₀ : e₁.comp f₀ = (g₀.baseChange B).comp e₀) :
+    e₂.comp (f₁.comp f₀) = ((g₁.comp g₀).baseChange B).comp e₀ := by
+  rw [LinearMap.baseChange_comp, ← LinearMap.comp_assoc, h₁, LinearMap.comp_assoc, h₀,
+    ← LinearMap.comp_assoc]
+
+private lemma baseChangeAlphaIJ_cocycle_lhs1
+    {R : Type*} (S B : Type*) [CommRing R] [CommRing S] [CommRing B]
+    [Algebra R S] [Algebra R B] {r : ℕ} (f : Fin r → R)
+    {c : FormalGlueing.LocalizationComparisons f} (X : FormalGlueing.ModuleGlueingDatum S f c)
+    (d : FormalGlueing.LocalizationComparisons (fun i ↦ algebraMap R B (f i)))
+    (i j k : Fin r) :
+    let f' := fun i ↦ algebraMap R B (f i)
+    let a := baseChangeAlphaIJ S B f X
+    let e l := awayTensorEquiv B (f l) (X.localPiece l)
+    (cechTransportEquiv B f (e j) ({i} ∪ {k})).toLinearMap.comp
+        ((d.iterated _ {i} {k}).toLinearMap.comp
+          ((FormalGlueing.localizedMap f' {k} (a i j).toLinearMap).comp
+            (d.iterated _ {j} {k}).symm.toLinearMap)) =
+      ((((c.iterated _ {i} {k}).toLinearMap.comp
+        ((FormalGlueing.localizedMap f {k} (X.alphaIJ i j).toLinearMap).comp
+          (c.iterated _ {j} {k}).symm.toLinearMap))).baseChange B).comp
+        (cechTransportEquiv B f (e i) ({j} ∪ {k})).toLinearMap := by
+  let e l := awayTensorEquiv B (f l) (X.localPiece l)
+  let E l s := cechTransportEquiv B f (e l) s
+  have hs :
+      (cechTransportEquiv B f (E i {j}) {k}).toLinearMap.comp
+          (d.iterated _ {j} {k}).symm.toLinearMap =
+        ((c.iterated _ {j} {k}).symm.toLinearMap.baseChange B).comp
+          (E i ({j} ∪ {k})).toLinearMap :=
+    LinearMap.ext (cechTransportEquiv_iterated_symm B f (e i) c d {j} {k})
+  have hn := cechTransportEquiv_naturality B f (E i {j}) (E j {i})
+    (X.alphaIJ i j).toLinearMap (baseChangeAlphaIJ S B f X i j).toLinearMap
+    (baseChangeAlphaIJ_commutes S B f X i j) {k}
+  have hi := cechTransportEquiv_iterated B f (e j) c d {i} {k}
+  exact linearMap_conj_baseChange_step hi (linearMap_conj_baseChange_step hn hs)
+
+private lemma baseChangeAlphaIJ_cocycle_lhs2
+    {R : Type*} (S B : Type*) [CommRing R] [CommRing S] [CommRing B]
+    [Algebra R S] [Algebra R B] {r : ℕ} (f : Fin r → R)
+    {c : FormalGlueing.LocalizationComparisons f} (X : FormalGlueing.ModuleGlueingDatum S f c)
+    (d : FormalGlueing.LocalizationComparisons (fun i ↦ algebraMap R B (f i)))
+    (i j k : Fin r) :
+    let f' := fun i ↦ algebraMap R B (f i)
+    let a := baseChangeAlphaIJ S B f X
+    let e l := awayTensorEquiv B (f l) (X.localPiece l)
+    (cechTransportEquiv B f (e k) ({j} ∪ {i})).toLinearMap.comp
+        ((d.iterated _ {j} {i}).toLinearMap.comp
+          ((FormalGlueing.localizedMap f' {i} (a j k).toLinearMap).comp
+            ((d.iterated _ {k} {i}).symm.toLinearMap.comp
+              (FormalGlueing.cechModCongr f'
+                (show {i} ∪ {k} = {k} ∪ {i} by simp [Finset.union_comm])).toLinearMap))) =
+      ((((c.iterated _ {j} {i}).toLinearMap.comp
+        ((FormalGlueing.localizedMap f {i} (X.alphaIJ j k).toLinearMap).comp
+          ((c.iterated _ {k} {i}).symm.toLinearMap.comp
+            (FormalGlueing.cechModCongr f
+              (show {i} ∪ {k} = {k} ∪ {i} by simp [Finset.union_comm])).toLinearMap)))).baseChange
+        B).comp (cechTransportEquiv B f (e j) ({i} ∪ {k})).toLinearMap := by
+  let e l := awayTensorEquiv B (f l) (X.localPiece l)
+  let E l s := cechTransportEquiv B f (e l) s
+  have hc := cechTransportEquiv_congr B f (e j)
+    (show {i} ∪ {k} = {k} ∪ {i} by simp [Finset.union_comm])
+  have hs :
+      (cechTransportEquiv B f (E j {k}) {i}).toLinearMap.comp
+          (d.iterated _ {k} {i}).symm.toLinearMap =
+        ((c.iterated _ {k} {i}).symm.toLinearMap.baseChange B).comp
+          (E j ({k} ∪ {i})).toLinearMap :=
+    LinearMap.ext (cechTransportEquiv_iterated_symm B f (e j) c d {k} {i})
+  have hn := cechTransportEquiv_naturality B f (E j {k}) (E k {j})
+    (X.alphaIJ j k).toLinearMap (baseChangeAlphaIJ S B f X j k).toLinearMap
+    (baseChangeAlphaIJ_commutes S B f X j k) {i}
+  have hi := cechTransportEquiv_iterated B f (e k) c d {j} {i}
+  exact linearMap_conj_baseChange_step hi <|
+    linearMap_conj_baseChange_step hn <|
+    linearMap_conj_baseChange_step hs hc
+
+private lemma baseChangeAlphaIJ_cocycle_rhs
+    {R : Type*} (S B : Type*) [CommRing R] [CommRing S] [CommRing B]
+    [Algebra R S] [Algebra R B] {r : ℕ} (f : Fin r → R)
+    {c : FormalGlueing.LocalizationComparisons f} (X : FormalGlueing.ModuleGlueingDatum S f c)
+    (d : FormalGlueing.LocalizationComparisons (fun i ↦ algebraMap R B (f i)))
+    (i j k : Fin r) :
+    let f' := fun i ↦ algebraMap R B (f i)
+    let a := baseChangeAlphaIJ S B f X
+    let e l := awayTensorEquiv B (f l) (X.localPiece l)
+    (cechTransportEquiv B f (e k) ({j} ∪ {i})).toLinearMap.comp
+        ((FormalGlueing.cechModCongr f'
+          (show {i} ∪ {j} = {j} ∪ {i} by simp [Finset.union_comm])).toLinearMap.comp
+          ((d.iterated _ {i} {j}).toLinearMap.comp
+            ((FormalGlueing.localizedMap f' {j} (a i k).toLinearMap).comp
+              ((d.iterated _ {k} {j}).symm.toLinearMap.comp
+                (FormalGlueing.cechModCongr f'
+                  (show {j} ∪ {k} = {k} ∪ {j} by simp [Finset.union_comm])).toLinearMap)))) =
+      ((((FormalGlueing.cechModCongr f
+        (show {i} ∪ {j} = {j} ∪ {i} by simp [Finset.union_comm])).toLinearMap.comp
+        ((c.iterated _ {i} {j}).toLinearMap.comp
+          ((FormalGlueing.localizedMap f {j} (X.alphaIJ i k).toLinearMap).comp
+            ((c.iterated _ {k} {j}).symm.toLinearMap.comp
+              (FormalGlueing.cechModCongr f
+                (show {j} ∪ {k} = {k} ∪ {j} by simp [Finset.union_comm])).toLinearMap)))))
+        |>.baseChange
+        B).comp (cechTransportEquiv B f (e i) ({j} ∪ {k})).toLinearMap := by
+  let e l := awayTensorEquiv B (f l) (X.localPiece l)
+  let E l s := cechTransportEquiv B f (e l) s
+  have hc₁ := cechTransportEquiv_congr B f (e i)
+    (show {j} ∪ {k} = {k} ∪ {j} by simp [Finset.union_comm])
+  have hs :
+      (cechTransportEquiv B f (E i {k}) {j}).toLinearMap.comp
+          (d.iterated _ {k} {j}).symm.toLinearMap =
+        ((c.iterated _ {k} {j}).symm.toLinearMap.baseChange B).comp
+          (E i ({k} ∪ {j})).toLinearMap :=
+    LinearMap.ext (cechTransportEquiv_iterated_symm B f (e i) c d {k} {j})
+  have hn := cechTransportEquiv_naturality B f (E i {k}) (E k {i})
+    (X.alphaIJ i k).toLinearMap (baseChangeAlphaIJ S B f X i k).toLinearMap
+    (baseChangeAlphaIJ_commutes S B f X i k) {j}
+  have hi := cechTransportEquiv_iterated B f (e k) c d {i} {j}
+  have hc₂ := cechTransportEquiv_congr B f (e k)
+    (show {i} ∪ {j} = {j} ∪ {i} by simp [Finset.union_comm])
+  exact linearMap_conj_baseChange_step hc₂ <|
+    linearMap_conj_baseChange_step hi <|
+    linearMap_conj_baseChange_step hn <|
+    linearMap_conj_baseChange_step hs hc₁
+
 private theorem baseChangeAlphaIJ_cocycle
     {R : Type*} (S B : Type*) [CommRing R] [CommRing S] [CommRing B]
     [Algebra R S] [Algebra R B] {r : ℕ} (f : Fin r → R)
@@ -204,36 +335,15 @@ private theorem baseChangeAlphaIJ_cocycle
             ((d.iterated _ {k} {j}).symm.toLinearMap.comp
               (FormalGlueing.cechModCongr f'
                 (show {j} ∪ {k} = {k} ∪ {j} by simp [Finset.union_comm])).toLinearMap))) := by
-  let f' := fun i ↦ algebraMap R B (f i)
-  let e l := awayTensorEquiv B (f l) (X.localPiece l)
-  let E l s := cechTransportEquiv B f (e l) s
-  let D l s t := cechTransportEquiv B f (E l s) t
-  have hi l s t z : E l (s ∪ t) (d.iterated _ s t z) =
-      ((c.iterated _ s t).toLinearMap.baseChange B) (D l s t z) :=
-    LinearMap.congr_fun (cechTransportEquiv_iterated B f (e l) c d s t) z
-  have hs l s t z : D l s t ((d.iterated _ s t).symm z) =
-      ((c.iterated _ s t).symm.toLinearMap.baseChange B) (E l (s ∪ t) z) :=
-    cechTransportEquiv_iterated_symm B f (e l) c d s t z
-  have hc l {s t : Finset (Fin r)} (h : s = t) z :
-      E l t (FormalGlueing.cechModCongr f' h z) =
-        ((FormalGlueing.cechModCongr f h).toLinearMap.baseChange B) (E l s z) :=
-    LinearMap.congr_fun (cechTransportEquiv_congr B f (e l) h) z
-  have hn l n t z :
-      D n {l} t (FormalGlueing.localizedMap f' t (baseChangeAlphaIJ S B f X l n).toLinearMap z) =
-      ((FormalGlueing.localizedMap f t (X.alphaIJ l n).toLinearMap).baseChange B)
-        (D l {n} t z) := by
-    apply LinearMap.congr_fun (cechTransportEquiv_naturality B f (E l {n}) (E n {l})
-      (X.alphaIJ l n).toLinearMap (baseChangeAlphaIJ S B f X l n).toLinearMap
-    (baseChangeAlphaIJ_commutes S B f X l n) t) z
-  dsimp only [f'] at hc hn
-  apply (LinearMap.cancel_left (E k ({j} ∪ {i})).injective).mp
-  ext z
-  dsimp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
-  change E k ({j} ∪ {i}) _ = E k ({j} ∪ {i}) _
-  simp only [hi, hs, hc, hn]
-  have h := LinearMap.congr_fun (congrArg (LinearMap.baseChange B) (X.cocycle i j k))
-    (E i ({j} ∪ {k}) z)
-  simpa only [LinearMap.baseChange_comp, LinearMap.comp_apply] using h
+  have hL := linearMap_conj_baseChange_step
+    (baseChangeAlphaIJ_cocycle_lhs2 S B f X d i j k)
+    (baseChangeAlphaIJ_cocycle_lhs1 S B f X d i j k)
+  have hR := baseChangeAlphaIJ_cocycle_rhs S B f X d i j k
+  simp only [LinearMap.comp_assoc] at hL
+  rw [X.cocycle i j k] at hL
+  exact (LinearMap.cancel_left
+    (cechTransportEquiv B f (awayTensorEquiv B (f k) (X.localPiece k)) ({j} ∪ {i})).injective).mp
+    (hL.trans hR.symm)
 
 
 private noncomputable abbrev tensorTransportEquiv

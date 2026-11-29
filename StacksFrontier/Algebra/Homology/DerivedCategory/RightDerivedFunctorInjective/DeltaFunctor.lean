@@ -440,105 +440,6 @@ private theorem existsUnique_of_effaceable (E G : DeltaFunctor 𝒜 ℬ) (Mo : �
 
 end DeltaFunctor
 
-set_option maxHeartbeats 1600000 in
--- The two `δ`-functor structures compared here are stated with different, definitionally equal,
--- spellings of the functors `R ⁱ F`: `H ⁱ ∘ RF ∘ (·[0])` on this side and `G ⋙ H⁰.shift i` in
--- [Stacks, Tag 05SR], and the shift sequence of `H ⁰` has to be unfolded to identify them.
-open ShortComplex Pretriangulated in
-/-- **The higher right derived functors form a universal `δ`-functor: the enough-injectives
-case** of [Stacks, Tag 05TE]. The tag itself, which assumes only that `RF : D⁺(𝒜) ⥤ D⁺(ℬ)` is
-everywhere defined, is
-`CategoryTheory.Functor.isDeltaFunctor_and_isUniversal_of_isRightDerivable`; here enough
-injectives is assumed instead, a strictly stronger hypothesis under which the hypothesis of part (2)
-always holds (an injective object is right acyclic), and `RF` is the chosen
-`Functor.rightDerivedFunctorPlus`.
-Let `F : 𝒜 ⥤ ℬ` be an additive functor between abelian categories, where `𝒜` has enough
-injectives, so that `RF : D⁺(𝒜) ⥤ D⁺(ℬ)` is everywhere defined and `R ⁱ F = H ⁱ ∘ RF ∘ (·[0])`.
-Let `h` be a `δ`-functor structure on `A ↦ RF(A[0]) : 𝒜 ⥤ D⁺(ℬ)`, and let `δ` be the connecting
-morphism `R ⁱ F(C) ⟶ R ⁱ⁺¹ F(A)` that the homology sequence of its distinguished triangles
-attaches to a short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` of `𝒜`. Then
-1. `{R ⁱ F, δ}_{i ≥ 0}` is a cohomological `δ`-functor from `𝒜` to `ℬ`: the `R ⁱ F` are additive,
-   the long sequence `0 ⟶ R ⁰ F(A) ⟶ R ⁰ F(B) ⟶ R ⁰ F(C) ⟶ R ¹ F(A) ⟶ ⋯` is exact, and `δ` is
-   natural in the short exact sequence; and
-2. if every object of `𝒜` admits a monomorphism into an object right acyclic for `F`, then
-   `{R ⁱ F, δ}_{i ≥ 0}` is a universal `δ`-functor: for every `δ`-functor `{G ⁱ, δ_G}_{i ≥ 0}`
-   from `𝒜` to `ℬ` and every `t₀ : R ⁰ F ⟶ G ⁰` there is a unique family `t ⁱ : R ⁱ F ⟶ G ⁱ`
-   commuting with `δ` and `δ_G` and with `t ⁰ = t₀`. -/
-public theorem rightDerivedPlus_isDeltaFunctor_and_isUniversal
-    {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
-    [HasDerivedCategory C] [HasDerivedCategory D] (F : C ⥤ D) [F.Additive] [EnoughInjectives C]
-    (h : DeltaFunctorStructure C (DerivedCategory.Plus D)
-      (DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus))
-    (δ : ∀ {S : ShortComplex C}, S.ShortExact → ∀ i : ℕ,
-      (F.rightDerivedPlus i).obj S.X₃ ⟶ (F.rightDerivedPlus (i + 1)).obj S.X₁)
-    (hδ : ∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ), δ hS i =
-      (DerivedCategory.Plus.homologyFunctor D 0).homologySequenceδ
-        (Triangle.mk
-          ((DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus).map S.f)
-          ((DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus).map S.g)
-          (h.δ hS)) i (i + 1) rfl) :
-    ((∀ i : ℕ, (F.rightDerivedPlus i).Additive) ∧
-      (∀ {S : ShortComplex C}, S.ShortExact → Mono ((F.rightDerivedPlus 0).map S.f)) ∧
-      (∀ {S : ShortComplex C} (_ : S.ShortExact) (i : ℕ),
-        ∃ hz : (F.rightDerivedPlus i).map S.f ≫ (F.rightDerivedPlus i).map S.g = 0,
-          (ShortComplex.mk _ _ hz).Exact) ∧
-      (∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
-        ∃ hz : (F.rightDerivedPlus i).map S.g ≫ δ hS i = 0,
-          (ShortComplex.mk _ _ hz).Exact) ∧
-      (∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
-        ∃ hz : δ hS i ≫ (F.rightDerivedPlus (i + 1)).map S.f = 0,
-          (ShortComplex.mk _ _ hz).Exact) ∧
-      (∀ {S S' : ShortComplex C} (hS : S.ShortExact) (hS' : S'.ShortExact) (φ : S ⟶ S') (i : ℕ),
-        (F.rightDerivedPlus i).map φ.τ₃ ≫ δ hS' i =
-          δ hS i ≫ (F.rightDerivedPlus (i + 1)).map φ.τ₁)) ∧
-    ((∀ A : C, ∃ (I : C) (u : A ⟶ I), Mono u ∧ F.rightAcyclic I) →
-      ∀ (G : ℕ → C ⥤ D) (_ : ∀ i, (G i).Additive)
-        (δG : ∀ {S : ShortComplex C}, S.ShortExact → ∀ i : ℕ,
-          (G i).obj S.X₃ ⟶ (G (i + 1)).obj S.X₁),
-        (∀ {S : ShortComplex C}, S.ShortExact → Mono ((G 0).map S.f)) →
-        (∀ {S : ShortComplex C} (_ : S.ShortExact) (i : ℕ),
-          ∃ hz : (G i).map S.f ≫ (G i).map S.g = 0, (ShortComplex.mk _ _ hz).Exact) →
-        (∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
-          ∃ hz : (G i).map S.g ≫ δG hS i = 0, (ShortComplex.mk _ _ hz).Exact) →
-        (∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
-          ∃ hz : δG hS i ≫ (G (i + 1)).map S.f = 0, (ShortComplex.mk _ _ hz).Exact) →
-        (∀ {S S' : ShortComplex C} (hS : S.ShortExact) (hS' : S'.ShortExact) (φ : S ⟶ S')
-          (i : ℕ), (G i).map φ.τ₃ ≫ δG hS' i = δG hS i ≫ (G (i + 1)).map φ.τ₁) →
-        ∀ t₀ : F.rightDerivedPlus 0 ⟶ G 0,
-          ∃! t : ∀ i : ℕ, F.rightDerivedPlus i ⟶ G i,
-            t 0 = t₀ ∧ ∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
-              (t i).app S.X₃ ≫ δG hS i = δ hS i ≫ (t (i + 1)).app S.X₁) := by
-  -- Part (1): the `δ`-functor structure, [Stacks, Tag 05SR] applied to `H ⁰`.
-  have hH : ∀ A : C, IsZero (((DerivedCategory.Plus.homologyFunctor D 0).shift (-1 : ℤ)).obj
-      ((DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus).obj A)) := fun A ↦
-    ((isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits F
-      F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith).1 (-1) (by norm_num)).obj A
-  have part1 := DeltaFunctorStructure.isCohomologicalDeltaFunctor_comp_shift h
-    (DerivedCategory.Plus.homologyFunctor D 0) hH δ hδ
-  obtain ⟨hadd, hmono0, hex₂, hexl, hexr, hnat⟩ := part1
-  refine ⟨⟨hadd, hmono0, hex₂, hexl, hexr, hnat⟩, ?_⟩
-  -- Part (2): universality, by Grothendieck's criterion.
-  intro heff Gf Gadd δG _ _ Gexl Gexr Gnat t₀
-  let E : DeltaFunctor C D :=
-    { obj := fun i => F.rightDerivedPlus i
-      additive := hadd
-      δ := fun hS i => δ hS i
-      exact_δ_left := fun hS i => hexl hS i
-      exact_δ_right := fun hS i => hexr hS i
-      δ_naturality := fun hS hS' φ i => hnat hS hS' φ i }
-  let Gd : DeltaFunctor C D :=
-    { obj := Gf
-      additive := Gadd
-      δ := fun hS i => δG hS i
-      exact_δ_left := fun hS i => Gexl hS i
-      exact_δ_right := fun hS i => Gexr hS i
-      δ_naturality := fun hS hS' φ i => Gnat hS hS' φ i }
-  choose Mo uu hmono hacyc using heff
-  refine existsUnique_of_effaceable E Gd (fun _ A => Mo A) (fun _ A => uu A)
-    (fun _ A => hmono A) (fun n A => ?_) t₀
-  have h015C := (rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F (Mo A)).1.mp (hacyc A)
-  exact (h015C.2 ((n : ℤ) + 1) (by positivity)).eq_zero_of_tgt _
-
 open ShortComplex Pretriangulated in
 /-- **The `δ`-functor attached to a `δ`-functor into `D⁺(ℬ)`, and its universality**: the common
 core of [Stacks, Tag 05TE] for any right derived functor. Let `G : 𝒜 ⥤ D⁺(ℬ)` carry a `δ`-functor
@@ -617,6 +518,82 @@ public theorem isDeltaFunctor_and_isUniversal_of_deltaFunctorStructure
   choose Mo uu hmono hzero using heff
   exact existsUnique_of_effaceable R Ed (fun _ A => Mo A) (fun _ A => uu A)
     (fun _ A => hmono A) (fun n A => (hzero A n).eq_of_tgt _ _) t₀
+
+open ShortComplex Pretriangulated in
+/-- **The higher right derived functors form a universal `δ`-functor: the enough-injectives
+case** of [Stacks, Tag 05TE]. The tag itself, which assumes only that `RF : D⁺(𝒜) ⥤ D⁺(ℬ)` is
+everywhere defined, is
+`CategoryTheory.Functor.isDeltaFunctor_and_isUniversal_of_isRightDerivable`; here enough
+injectives is assumed instead, a strictly stronger hypothesis under which the hypothesis of part (2)
+always holds (an injective object is right acyclic), and `RF` is the chosen
+`Functor.rightDerivedFunctorPlus`.
+Let `F : 𝒜 ⥤ ℬ` be an additive functor between abelian categories, where `𝒜` has enough
+injectives, so that `RF : D⁺(𝒜) ⥤ D⁺(ℬ)` is everywhere defined and `R ⁱ F = H ⁱ ∘ RF ∘ (·[0])`.
+Let `h` be a `δ`-functor structure on `A ↦ RF(A[0]) : 𝒜 ⥤ D⁺(ℬ)`, and let `δ` be the connecting
+morphism `R ⁱ F(C) ⟶ R ⁱ⁺¹ F(A)` that the homology sequence of its distinguished triangles
+attaches to a short exact sequence `0 ⟶ A ⟶ B ⟶ C ⟶ 0` of `𝒜`. Then
+1. `{R ⁱ F, δ}_{i ≥ 0}` is a cohomological `δ`-functor from `𝒜` to `ℬ`: the `R ⁱ F` are additive,
+   the long sequence `0 ⟶ R ⁰ F(A) ⟶ R ⁰ F(B) ⟶ R ⁰ F(C) ⟶ R ¹ F(A) ⟶ ⋯` is exact, and `δ` is
+   natural in the short exact sequence; and
+2. if every object of `𝒜` admits a monomorphism into an object right acyclic for `F`, then
+   `{R ⁱ F, δ}_{i ≥ 0}` is a universal `δ`-functor: for every `δ`-functor `{G ⁱ, δ_G}_{i ≥ 0}`
+   from `𝒜` to `ℬ` and every `t₀ : R ⁰ F ⟶ G ⁰` there is a unique family `t ⁱ : R ⁱ F ⟶ G ⁱ`
+   commuting with `δ` and `δ_G` and with `t ⁰ = t₀`. -/
+public theorem rightDerivedPlus_isDeltaFunctor_and_isUniversal
+    {C D : Type*} [Category C] [Category D] [Abelian C] [Abelian D]
+    [HasDerivedCategory C] [HasDerivedCategory D] (F : C ⥤ D) [F.Additive] [EnoughInjectives C]
+    (h : DeltaFunctorStructure C (DerivedCategory.Plus D)
+      (DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus))
+    (δ : ∀ {S : ShortComplex C}, S.ShortExact → ∀ i : ℕ,
+      (F.rightDerivedPlus i).obj S.X₃ ⟶ (F.rightDerivedPlus (i + 1)).obj S.X₁)
+    (hδ : ∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ), δ hS i =
+      (DerivedCategory.Plus.homologyFunctor D 0).homologySequenceδ
+        (Triangle.mk
+          ((DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus).map S.f)
+          ((DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus).map S.g)
+          (h.δ hS)) i (i + 1) rfl) :
+    ((∀ i : ℕ, (F.rightDerivedPlus i).Additive) ∧
+      (∀ {S : ShortComplex C}, S.ShortExact → Mono ((F.rightDerivedPlus 0).map S.f)) ∧
+      (∀ {S : ShortComplex C} (_ : S.ShortExact) (i : ℕ),
+        ∃ hz : (F.rightDerivedPlus i).map S.f ≫ (F.rightDerivedPlus i).map S.g = 0,
+          (ShortComplex.mk _ _ hz).Exact) ∧
+      (∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
+        ∃ hz : (F.rightDerivedPlus i).map S.g ≫ δ hS i = 0,
+          (ShortComplex.mk _ _ hz).Exact) ∧
+      (∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
+        ∃ hz : δ hS i ≫ (F.rightDerivedPlus (i + 1)).map S.f = 0,
+          (ShortComplex.mk _ _ hz).Exact) ∧
+      (∀ {S S' : ShortComplex C} (hS : S.ShortExact) (hS' : S'.ShortExact) (φ : S ⟶ S') (i : ℕ),
+        (F.rightDerivedPlus i).map φ.τ₃ ≫ δ hS' i =
+          δ hS i ≫ (F.rightDerivedPlus (i + 1)).map φ.τ₁)) ∧
+    ((∀ A : C, ∃ (I : C) (u : A ⟶ I), Mono u ∧ F.rightAcyclic I) →
+      ∀ (G : ℕ → C ⥤ D) (_ : ∀ i, (G i).Additive)
+        (δG : ∀ {S : ShortComplex C}, S.ShortExact → ∀ i : ℕ,
+          (G i).obj S.X₃ ⟶ (G (i + 1)).obj S.X₁),
+        (∀ {S : ShortComplex C}, S.ShortExact → Mono ((G 0).map S.f)) →
+        (∀ {S : ShortComplex C} (_ : S.ShortExact) (i : ℕ),
+          ∃ hz : (G i).map S.f ≫ (G i).map S.g = 0, (ShortComplex.mk _ _ hz).Exact) →
+        (∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
+          ∃ hz : (G i).map S.g ≫ δG hS i = 0, (ShortComplex.mk _ _ hz).Exact) →
+        (∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
+          ∃ hz : δG hS i ≫ (G (i + 1)).map S.f = 0, (ShortComplex.mk _ _ hz).Exact) →
+        (∀ {S S' : ShortComplex C} (hS : S.ShortExact) (hS' : S'.ShortExact) (φ : S ⟶ S')
+          (i : ℕ), (G i).map φ.τ₃ ≫ δG hS' i = δG hS i ≫ (G (i + 1)).map φ.τ₁) →
+        ∀ t₀ : F.rightDerivedPlus 0 ⟶ G 0,
+          ∃! t : ∀ i : ℕ, F.rightDerivedPlus i ⟶ G i,
+            t 0 = t₀ ∧ ∀ {S : ShortComplex C} (hS : S.ShortExact) (i : ℕ),
+              (t i).app S.X₃ ≫ δG hS i = δ hS i ≫ (t (i + 1)).app S.X₁) := by
+  have hH : ∀ A : C, IsZero ((DerivedCategory.Plus.homologyFunctor D (-1)).obj
+      ((DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus).obj A)) := fun A ↦
+    ((isZero_and_preservesFiniteLimits_and_isIso_iff_preservesFiniteLimits F
+      F.rightDerivedFunctorPlus F.rightDerivedFunctorPlusUnith).1 (-1) (by norm_num)).obj A
+  have hmain := isDeltaFunctor_and_isUniversal_of_deltaFunctorStructure
+    (DerivedCategory.Plus.singleFunctor C 0 ⋙ F.rightDerivedFunctorPlus) h hH δ hδ
+  refine ⟨hmain.1, fun heff ↦ hmain.2 fun A ↦ ?_⟩
+  obtain ⟨I, u, hmono, hacyc⟩ := heff A
+  exact ⟨I, u, hmono, fun i ↦
+    ((rightAcyclic_iff_isIso_and_isZero_rightDerivedPlus F I).1.mp hacyc).2
+      ((i : ℤ) + 1) (by positivity)⟩
 
 end CategoryTheory.Functor
 

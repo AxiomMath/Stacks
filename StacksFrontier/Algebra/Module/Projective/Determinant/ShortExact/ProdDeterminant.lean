@@ -611,25 +611,46 @@ private def determinantSubmodule_prodEquiv_property
       ExteriorAlgebra.map (LinearMap.inl R A B) (a : ExteriorAlgebra R A) *
         ExteriorAlgebra.map (LinearMap.inr R A B) (b : ExteriorAlgebra R B)
 
-private noncomputable def determinantSubmodule_prodEquiv
+private theorem pi_exteriorAlgebra_flat {R B : Type*} [CommRing R]
+    [AddCommGroup B] [Module R B] [Module.Finite R B] [Module.Projective R B] (m : ℕ) :
+    Module.Flat R (Fin m → ExteriorAlgebra R B) := by
+  have : Module.Projective R (ExteriorAlgebra R B) := exteriorAlgebra_projective
+  have : Module.Projective R (Fin m → ExteriorAlgebra R B) :=
+    Module.Projective.of_equiv'
+      (DirectSum.linearEquivFunOnFintype R (Fin m) (fun _ => ExteriorAlgebra R B))
+  exact Module.Flat.of_projective
+
+private theorem determinantSubmodule_prodEquiv_mem
     {R A B : Type*} [CommRing R]
     [AddCommGroup A] [Module R A] [Module.Finite R A] [Module.Projective R A]
-    [AddCommGroup B] [Module R B] [Module.Finite R B] [Module.Projective R B] :
+    [AddCommGroup B] [Module R B] [Module.Finite R B] [Module.Projective R B]
+    {n m : ℕ} (s : Fin n → A) (t : Fin m → B)
+    (hs : Submodule.span R (Set.range s) = ⊤) (ht : Submodule.span R (Set.range t) = ⊤)
+    [Module.Flat R (ExteriorAlgebra R B)]
+    [Module.Flat R (Fin m → ExteriorAlgebra R B)]
+    [Module.Flat R (LinearMap.ker (annMap (R := R) (M := A) s))]
+    (q : TensorProduct R (LinearMap.ker (annMap (R := R) (M := A) s))
+      (LinearMap.ker (annMapRight (R := R) (M := B) t))) :
+    (exteriorProdTensorEquiv (R := R) (A := A) (B := B)).symm
+      (TensorProduct.mapIncl (annMap (R := R) (M := A) s).ker
+        (annMapRight (R := R) (M := B) t).ker q) ∈
+      determinantSubmodule (R := R) (M := A × B) := by
+  let f := annMap (R := R) (M := A) s
+  let g := annMapRight (R := R) (M := B) t
+  apply (exteriorProdTensorEquiv_mem_joint_ker_iff s t hs ht _).mp
+  rw [LinearEquiv.apply_symm_apply, ← tensorKerInf f g]
+  exact ⟨q, rfl⟩
+
+private noncomputable def determinantSubmodule_prodEquiv_of_span
+    {R A B : Type*} [CommRing R]
+    [AddCommGroup A] [Module R A] [Module.Finite R A] [Module.Projective R A]
+    [AddCommGroup B] [Module R B] [Module.Finite R B] [Module.Projective R B]
+    {n m : ℕ} (s : Fin n → A) (t : Fin m → B)
+    (hs : Submodule.span R (Set.range s) = ⊤) (ht : Submodule.span R (Set.range t) = ⊤) :
     {e : TensorProduct R (determinantSubmodule (R := R) (M := A))
       (determinantSubmodule (R := R) (M := B)) ≃ₗ[R]
         determinantSubmodule (R := R) (M := A × B) //
       determinantSubmodule_prodEquiv_property e } := by
-  classical
-  let genA := Module.Finite.exists_fin (R := R) (M := A)
-  let n := Classical.choose genA
-  let s := Classical.choose (Classical.choose_spec genA)
-  have hs : Submodule.span R (Set.range s) = ⊤ :=
-    Classical.choose_spec (Classical.choose_spec genA)
-  let genB := Module.Finite.exists_fin (R := R) (M := B)
-  let m := Classical.choose genB
-  let t := Classical.choose (Classical.choose_spec genB)
-  have ht : Submodule.span R (Set.range t) = ⊤ :=
-    Classical.choose_spec (Classical.choose_spec genB)
   let f := annMap (R := R) (M := A) s
   let g := annMapRight (R := R) (M := B) t
   let eA : determinantSubmodule (R := R) (M := A) ≃ₗ[R] LinearMap.ker f :=
@@ -638,11 +659,7 @@ private noncomputable def determinantSubmodule_prodEquiv
     LinearEquiv.ofEq _ _ (determinantSubmodule_eq_ker_annMapRight t ht)
   letI : Module.Projective R (ExteriorAlgebra R B) := exteriorAlgebra_projective
   letI : Module.Flat R (ExteriorAlgebra R B) := Module.Flat.of_projective
-  letI : Module.Projective R (⨁ _ : Fin m, ExteriorAlgebra R B) := inferInstance
-  letI : Module.Projective R (Fin m → ExteriorAlgebra R B) :=
-    Module.Projective.of_equiv'
-      (DirectSum.linearEquivFunOnFintype R (Fin m) (fun _ => ExteriorAlgebra R B))
-  letI : Module.Flat R (Fin m → ExteriorAlgebra R B) := Module.Flat.of_projective
+  letI : Module.Flat R (Fin m → ExteriorAlgebra R B) := pi_exteriorAlgebra_flat m
   letI : Module.Projective R (determinantSubmodule (R := R) (M := A)) :=
     determinantSubmodule_projective
   letI : Module.Projective R (LinearMap.ker f) := Module.Projective.of_equiv' eA
@@ -650,50 +667,44 @@ private noncomputable def determinantSubmodule_prodEquiv
   let T := TensorProduct.congr eA eB
   let e := exteriorProdTensorEquiv (R := R) (A := A) (B := B)
   let F0 : TensorProduct R (determinantSubmodule (R := R) (M := A))
-      (determinantSubmodule (R := R) (M := B)) →ₗ[R]
-        ExteriorAlgebra R (A × B) :=
-    e.symm.toLinearMap.comp
-      ((TensorProduct.mapIncl f.ker g.ker).comp T.toLinearMap)
+      (determinantSubmodule (R := R) (M := B)) →ₗ[R] ExteriorAlgebra R (A × B) :=
+    e.symm.toLinearMap.comp ((TensorProduct.mapIncl f.ker g.ker).comp T.toLinearMap)
   let F : TensorProduct R (determinantSubmodule (R := R) (M := A))
       (determinantSubmodule (R := R) (M := B)) →ₗ[R]
         determinantSubmodule (R := R) (M := A × B) :=
-    F0.codRestrict _ (by
-      intro x
-      apply (exteriorProdTensorEquiv_mem_joint_ker_iff s t hs ht (F0 x)).mp
-      have hx : TensorProduct.mapIncl f.ker g.ker (T x) ∈
-          LinearMap.ker (f.rTensor (ExteriorAlgebra R B)) ⊓
-            LinearMap.ker (g.lTensor (ExteriorAlgebra R A)) := by
-        rw [← tensorKerInf f g]
-        exact ⟨T x, rfl⟩
-      simpa [F0, e] using hx)
+    F0.codRestrict _ (fun x => determinantSubmodule_prodEquiv_mem s t hs ht (T x))
   have hF : Function.Bijective F := by
     constructor
     · intro x y hxy
-      apply T.injective
-      apply Module.Flat.tensorProduct_mapIncl_injective_of_left f.ker g.ker
-      apply e.symm.injective
-      exact congrArg Subtype.val hxy
+      exact T.injective (Module.Flat.tensorProduct_mapIncl_injective_of_left f.ker g.ker
+        (e.symm.injective (congrArg Subtype.val hxy)))
     · intro y
-      have hy : e y.val ∈
-          LinearMap.ker (f.rTensor (ExteriorAlgebra R B)) ⊓
-            LinearMap.ker (g.lTensor (ExteriorAlgebra R A)) :=
-        (exteriorProdTensorEquiv_mem_joint_ker_iff s t hs ht y.val).mpr y.property
+      have hy := (exteriorProdTensorEquiv_mem_joint_ker_iff s t hs ht y.val).mpr y.property
       rw [← tensorKerInf f g] at hy
       obtain ⟨q, hq⟩ := hy
       obtain ⟨x, rfl⟩ := T.surjective q
-      refine ⟨x, ?_⟩
-      apply Subtype.ext
-      apply e.injective
-      simpa [F, F0, e] using hq
-  refine ⟨LinearEquiv.ofBijective F hF, ?_⟩
-  intro a b
+      refine ⟨x, Subtype.ext (e.injective ?_)⟩
+      change e (e.symm (TensorProduct.mapIncl f.ker g.ker (T x))) = e y.val
+      rw [LinearEquiv.apply_symm_apply, hq]
+  refine ⟨LinearEquiv.ofBijective F hF, fun a b => ?_⟩
   change e.symm (TensorProduct.mapIncl f.ker g.ker (T (a ⊗ₜ[R] b))) = _
-  simp only [T, TensorProduct.congr_tmul, TensorProduct.mapIncl,
-    TensorProduct.map_tmul]
-  change e.symm ((a : ExteriorAlgebra R A) ⊗ₜ[R]
-      (b : ExteriorAlgebra R B)) = _
+  simp only [T, TensorProduct.congr_tmul, TensorProduct.mapIncl, TensorProduct.map_tmul]
   exact exteriorProdTensorEquiv_symm_tmul (R := R) (A := A) (B := B)
     (a : ExteriorAlgebra R A) (b : ExteriorAlgebra R B)
+
+private noncomputable def determinantSubmodule_prodEquiv
+    {R A B : Type*} [CommRing R]
+    [AddCommGroup A] [Module R A] [Module.Finite R A] [Module.Projective R A]
+    [AddCommGroup B] [Module R B] [Module.Finite R B] [Module.Projective R B] :
+    {e : TensorProduct R (determinantSubmodule (R := R) (M := A))
+      (determinantSubmodule (R := R) (M := B)) ≃ₗ[R]
+        determinantSubmodule (R := R) (M := A × B) //
+      determinantSubmodule_prodEquiv_property e } :=
+  let genA := Module.Finite.exists_fin (R := R) (M := A)
+  let genB := Module.Finite.exists_fin (R := R) (M := B)
+  determinantSubmodule_prodEquiv_of_span
+    genA.choose_spec.choose genB.choose_spec.choose
+    genA.choose_spec.choose_spec genB.choose_spec.choose_spec
 
 end
 

@@ -24,7 +24,6 @@ public import StacksCore.Tactic.StacksAttribute
 
 @[expose] public noncomputable section
 
-set_option maxRecDepth 4096
 
 /-!
 # Derived tensor product and change of rings
@@ -868,8 +867,6 @@ public theorem isLeftDerivedFunctor_postcomp_of_isIso_on_kFlat
   dsimp
   infer_instance
 
-set_option maxHeartbeats 800000 in
--- The single-complex comparison is checked on every antidiagonal summand.
 /-- Tensoring degreewise with a module is naturally isomorphic to tensoring with the complex
 concentrated in degree `0` and totalizing. -/
 noncomputable def tensorLeftMapComplexIso
@@ -879,8 +876,10 @@ noncomputable def tensorLeftMapComplexIso
   NatIso.ofComponents (fun K =>
     (HomologicalComplex.Hom.isoOfComponents
       (fun n => CochainComplex.DerivedExtensionScalars.single_tlmHC_comps N K n)
-      (fun i j hij =>
-        CochainComplex.DerivedExtensionScalars.single_tlmHC_comm N K i j hij)).symm) (by
+      (fun i j hij => by
+        have h := CochainComplex.DerivedExtensionScalars.single_tlmHC_comm N K i j hij
+        dsimp only [Functor.mapHomologicalComplex_obj_d] at h ⊢
+        exact h)).symm) (by
     intro K L f
     ext n : 1
     change _ ≫ HomologicalComplex.ιMapBifunctor

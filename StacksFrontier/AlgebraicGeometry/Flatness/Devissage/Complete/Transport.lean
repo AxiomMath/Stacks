@@ -681,9 +681,18 @@ because every later stage dévisses the cokernel of the previous one, which
 def DevissageChain.ofSourceIso {s : S} (e : X' ≅ X) (he : e.hom ≫ f = f')
     (eF : (Scheme.Modules.pullback e.hom).obj F ≅ F')
     (C : DevissageChain s X f F hl hq ht) : DevissageChain s X' f' F' hl' hq' ht' :=
-  match C with
-  | .last stage hzero => .last (stage.ofSourceIso e he eF) hzero
-  | .more stage hqC htC hlY tail => .more (stage.ofSourceIso e he eF) hqC htC hlY tail
+  @DevissageChain.casesOn S s
+    (fun X f F _ _ _ _ =>
+      ∀ (e : X' ≅ X) (_ : e.hom ≫ f = f') (_ : (Scheme.Modules.pullback e.hom).obj F ≅ F'),
+        DevissageChain s X' f' F' hl' hq' ht')
+    X f F hl hq ht C
+    (fun {_ _ _ hl hq ht} stage hzero e he eF =>
+      letI := hl; letI := hq; letI := ht
+      .last (stage.ofSourceIso e he eF) hzero)
+    (fun {_ _ _ hl hq ht} stage hqC htC hlY tail e he eF =>
+      letI := hl; letI := hq; letI := ht
+      .more (stage.ofSourceIso e he eF) hqC htC hlY tail)
+    e he eF
 
 /-- A complete dévissage of `F/X/S` over `s` is carried along an isomorphism of its source over
 `S`, compatible with an identification of the two modules. -/
@@ -744,12 +753,21 @@ def PointedDevissageChain.ofSourceIso (e : X' ≅ X) (he : e.hom ≫ f = f')
     (hx : e.hom x' = x) (hfx : f x = s) {C : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x C) :
     PointedDevissageChain s X' f' F' hl' hq' ht' x' (C.ofSourceIso e he eF) :=
-  match C, P with
-  | .last _ _, .last _ stage hzero pointed =>
-    .last x' (stage.ofSourceIso e he eF) hzero (pointed.ofSourceIso e he eF hx hfx)
-  | .more _ _ _ _ _, .more _ stage hqC htC hlY tail pointed pt =>
-    .more x' (stage.ofSourceIso e he eF) hqC htC hlY tail
-      (pointed.ofSourceIso e he eF hx hfx) pt
+  @PointedDevissageChain.casesOn S s
+    (fun X f F hl hq ht x C _ =>
+      ∀ (e : X' ≅ X) (he : e.hom ≫ f = f') (eF : (Scheme.Modules.pullback e.hom).obj F ≅ F'),
+        e.hom x' = x → f x = s →
+        letI := hl; letI := hq; letI := ht
+        PointedDevissageChain s X' f' F' hl' hq' ht' x' (C.ofSourceIso e he eF))
+    X f F hl hq ht x C P
+    (fun {_ _ _ hl hq ht} _ stage hzero pointed e he eF hx hfx =>
+      letI := hl; letI := hq; letI := ht
+      .last x' (stage.ofSourceIso e he eF) hzero (pointed.ofSourceIso e he eF hx hfx))
+    (fun {_ _ _ hl hq ht} _ stage hqC htC hlY tail pointed pt e he eF hx hfx =>
+      letI := hl; letI := hq; letI := ht
+      .more x' (stage.ofSourceIso e he eF) hqC htC hlY tail
+        (pointed.ofSourceIso e he eF hx hfx) pt)
+    e he eF hx hfx
 
 /-- A complete dévissage of `F/X/S` at `x` is carried along an isomorphism `e : X' ≅ X` of its
 source over `S`, compatible with an identification of the two modules, to a complete dévissage
@@ -768,10 +786,9 @@ source over `S`, compatible with an identification of the two modules. -/
 def CompleteDevissageAt.ofSourceIso (e : X' ≅ X) (he : e.hom ≫ f = f')
     (eF : (Scheme.Modules.pullback e.hom).obj F ≅ F') {x : X} {x' : X'} (hx : e.hom x' = x)
     (D : CompleteDevissageAt f F x) : CompleteDevissageAt f' F' x' :=
-  match D with
-  | .empty hzero =>
-    .empty (((Scheme.Modules.pullback e.hom).map_isZero hzero).of_iso eF.symm)
-  | .nonempty data => .nonempty (data.ofSourceIso e he eF hx)
+  D.casesOn
+    (fun hzero => .empty (((Scheme.Modules.pullback e.hom).map_isZero hzero).of_iso eF.symm))
+    (fun data => .nonempty (data.ofSourceIso e he eF hx))
 
 end ChainSourceIso
 
@@ -884,9 +901,18 @@ first stage changes, because every later stage dévisses the cokernel of the pre
 `AlgebraicGeometry.DevissageStage.ofModuleIso_coker` leaves alone. -/
 def DevissageChain.ofModuleIso (C : DevissageChain s X f F hl hq ht) (e : F' ≅ F) :
     DevissageChain s X f F' hl hq' ht' :=
-  match C with
-  | .last stage hzero => .last (stage.ofModuleIso e) hzero
-  | .more stage hqC htC hlY tail => .more (stage.ofModuleIso e) hqC htC hlY tail
+  @DevissageChain.casesOn S s
+    (fun X f F hl _ _ _ =>
+      ∀ (F' : X.Modules) (hq' : F'.IsQuasicoherent) (ht' : F'.IsFiniteType),
+        (F' ≅ F) → DevissageChain s X f F' hl hq' ht')
+    X f F hl hq ht C
+    (fun {_ _ _ hl hq ht} stage hzero _ hq' ht' e =>
+      letI := hl; letI := hq; letI := ht; letI := hq'; letI := ht'
+      .last (stage.ofModuleIso e) hzero)
+    (fun {_ _ _ hl hq ht} stage hqC htC hlY tail _ hq' ht' e =>
+      letI := hl; letI := hq; letI := ht; letI := hq'; letI := ht'
+      .more (stage.ofModuleIso e) hqC htC hlY tail)
+    F' hq' ht' e
 
 /-- A complete dévissage of `F/X/S` over `s` is one of any isomorphic module. -/
 def NonemptyCompleteDevissage.ofModuleIso (D : NonemptyCompleteDevissage f F s) (e : F' ≅ F) :
@@ -913,11 +939,42 @@ is reused. -/
 def PointedDevissageChain.ofModuleIso {x : X} {C : DevissageChain (f x) X f F hl hq ht}
     (P : PointedDevissageChain (f x) X f F hl hq ht x C) (e : F' ≅ F) :
     PointedDevissageChain (f x) X f F' hl hq' ht' x (C.ofModuleIso e) :=
-  match C, P with
-  | .last _ _, .last x stage hzero pointed =>
-    .last x (stage.ofModuleIso e) hzero (pointed.ofModuleIso e)
-  | .more _ _ _ _ _, .more x stage hqC htC hlY tail pointed pt =>
-    .more x (stage.ofModuleIso e) hqC htC hlY tail (pointed.ofModuleIso e) pt
+  @PointedDevissageChain.casesOn S (f x)
+    (fun X₀ f₀ F₀ hl₀ hq₀ ht₀ x₀ C _ =>
+      ∀ (F' : X₀.Modules) (hq' : F'.IsQuasicoherent) (ht' : F'.IsFiniteType)
+        (e : F' ≅ F₀), f₀ x₀ = f x →
+        letI := hl₀; letI := hq₀; letI := ht₀; letI := hq'; letI := ht'
+        PointedDevissageChain (f x) X₀ f₀ F' hl₀ hq' ht' x₀ (C.ofModuleIso e))
+    X f F hl hq ht x C P
+    (fun {X₀ f₀ F₀ hl₀ hq₀ ht₀} x₀ stage hzero pointed F' hq' ht' e hfx =>
+      letI := hl₀; letI := hq₀; letI := ht₀; letI := hq'; letI := ht'
+      .last x₀ (stage.ofModuleIso e) hzero
+        { atPoint := pointed.atPoint.ofModuleIso e
+          sameOneStep :=
+            (show ∀ s (st : DevissageStage f₀ F₀ s),
+                pointed.atPoint.toOneStepDevissage ≍ st.oneStep → f₀ x₀ = s →
+                (pointed.atPoint.ofModuleIso e).toOneStepDevissage ≍ (st.ofModuleIso e).oneStep
+              from fun s st h hfx => by
+                subst hfx
+                exact heq_of_eq (congrArg (fun A : OneStepDevissage f₀ F₀ (f₀ x₀) =>
+                  A.ofModuleIso e) (eq_of_heq h))) (f x) stage pointed.sameOneStep hfx
+          y := pointed.y
+          sameY := pointed.sameY })
+    (fun {X₀ f₀ F₀ hl₀ hq₀ ht₀} x₀ stage hqC htC hlY tail pointed pt F' hq' ht' e hfx =>
+      letI := hl₀; letI := hq₀; letI := ht₀; letI := hq'; letI := ht'
+      .more x₀ (stage.ofModuleIso e) hqC htC hlY tail
+        { atPoint := pointed.atPoint.ofModuleIso e
+          sameOneStep :=
+            (show ∀ s (st : DevissageStage f₀ F₀ s),
+                pointed.atPoint.toOneStepDevissage ≍ st.oneStep → f₀ x₀ = s →
+                (pointed.atPoint.ofModuleIso e).toOneStepDevissage ≍ (st.ofModuleIso e).oneStep
+              from fun s st h hfx => by
+                subst hfx
+                exact heq_of_eq (congrArg (fun A : OneStepDevissage f₀ F₀ (f₀ x₀) =>
+                  A.ofModuleIso e) (eq_of_heq h))) (f x) stage pointed.sameOneStep hfx
+          y := pointed.y
+          sameY := pointed.sameY } pt)
+    F' hq' ht' e rfl
 
 /-- A complete dévissage of `F/X/S` at `x` is one of any isomorphic module. -/
 def NonemptyCompleteDevissageAt.ofModuleIso {x : X} (D : NonemptyCompleteDevissageAt f F x)
@@ -928,9 +985,7 @@ def NonemptyCompleteDevissageAt.ofModuleIso {x : X} (D : NonemptyCompleteDevissa
 /-- A complete dévissage of `F/X/S` at `x`, empty or not, is one of any isomorphic module. -/
 def CompleteDevissageAt.ofModuleIso {x : X} (D : CompleteDevissageAt f F x) (e : F' ≅ F) :
     CompleteDevissageAt f F' x :=
-  match D with
-  | .empty hzero => .empty (hzero.of_iso e)
-  | .nonempty data => .nonempty (data.ofModuleIso e)
+  D.casesOn (fun hzero => .empty (hzero.of_iso e)) (fun data => .nonempty (data.ofModuleIso e))
 
 end ChainModuleIso
 
@@ -1275,20 +1330,17 @@ def DevissageChain.ofBaseIso (d : S' ≅ S) (hs : d.hom s' = s) {X : Scheme.{u}}
     {F : X.Modules} {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent}
     {ht : F.IsFiniteType} (C : DevissageChain s X f F hl hq ht) :
     DevissageChain s' X (f ≫ d.inv) F (locallyOfFiniteType_comp_iso_inv f d hl) hq ht :=
-  match C with
-  | .last stage hzero =>
-    letI := hl
-    letI := hq
-    letI := ht
-    .last (stage.ofBaseIso d hs) hzero
-  | .more stage hqC htC hlY tail =>
-    letI := hl
-    letI := hq
-    letI := ht
-    letI := hqC
-    letI := htC
-    .more (stage.ofBaseIso d hs) hqC htC
-      (locallyOfFiniteType_comp_iso_inv stage.oneStep.g d hlY) (tail.ofBaseIso d hs)
+  @DevissageChain.rec S s
+    (fun X f F hl hq ht _ =>
+      DevissageChain s' X (f ≫ d.inv) F (locallyOfFiniteType_comp_iso_inv f d hl) hq ht)
+    (fun {_ _ _ hl hq ht} stage hzero =>
+      letI := hl; letI := hq; letI := ht
+      .last (stage.ofBaseIso d hs) hzero)
+    (fun {_ _ _ hl hq ht} stage hqC htC hlY _ tail' =>
+      letI := hl; letI := hq; letI := ht; letI := hqC; letI := htC
+      .more (stage.ofBaseIso d hs) hqC htC
+        (locallyOfFiniteType_comp_iso_inv stage.oneStep.g d hlY) tail')
+    X f F hl hq ht C
 
 /-- A complete dévissage of `F/X/S` over `s` is carried along an isomorphism of its base. -/
 def NonemptyCompleteDevissage.ofBaseIso (d : S' ≅ S) (hs : d.hom s' = s) {X : Scheme.{u}}
@@ -1327,21 +1379,20 @@ def PointedDevissageChain.ofBaseIso (d : S' ≅ S) (hs : d.hom s' = s) {X : Sche
     (P : PointedDevissageChain s X f F hl hq ht x C) :
     PointedDevissageChain s' X (f ≫ d.inv) F (locallyOfFiniteType_comp_iso_inv f d hl) hq ht x
       (C.ofBaseIso d hs) :=
-  match C, P with
-  | .last _ _, .last _ stage hzero pointed =>
-    letI := hl
-    letI := hq
-    letI := ht
-    .last x (stage.ofBaseIso d hs) hzero (pointed.ofBaseIso d hs hfx)
-  | .more _ _ _ _ _, .more _ stage hqC htC hlY tail pointed pt =>
-    letI := hl
-    letI := hq
-    letI := ht
-    letI := hqC
-    letI := htC
-    .more x (stage.ofBaseIso d hs) hqC htC
-      (locallyOfFiniteType_comp_iso_inv stage.oneStep.g d hlY) (tail.ofBaseIso d hs)
-      (pointed.ofBaseIso d hs hfx) (pt.ofBaseIso d hs (pointed.g_y hfx))
+  @PointedDevissageChain.rec S s
+    (fun X f F hl hq ht x C _ =>
+      f x = s →
+      PointedDevissageChain s' X (f ≫ d.inv) F (locallyOfFiniteType_comp_iso_inv f d hl) hq ht x
+        (C.ofBaseIso d hs))
+    (fun {_ _ _ hl hq ht} x stage hzero pointed hfx =>
+      letI := hl; letI := hq; letI := ht
+      .last x (stage.ofBaseIso d hs) hzero (pointed.ofBaseIso d hs hfx))
+    (fun {_ _ _ hl hq ht} x stage hqC htC hlY tail pointed _ pt' hfx =>
+      letI := hl; letI := hq; letI := ht; letI := hqC; letI := htC
+      .more x (stage.ofBaseIso d hs) hqC htC
+        (locallyOfFiniteType_comp_iso_inv stage.oneStep.g d hlY) (tail.ofBaseIso d hs)
+        (pointed.ofBaseIso d hs hfx) (pt' (pointed.g_y hfx)))
+    X f F hl hq ht x C P hfx
 
 /-- A complete dévissage of `F/X/S` at `x` is carried along an isomorphism of its base. -/
 def NonemptyCompleteDevissageAt.ofBaseIso (d : S' ≅ S) {X : Scheme.{u}} {f : X ⟶ S}
@@ -1360,9 +1411,7 @@ def CompleteDevissageAt.ofBaseIso (d : S' ≅ S) {X : Scheme.{u}} {f : X ⟶ S} 
     (D : CompleteDevissageAt f F x) :
     @CompleteDevissageAt X S' (f ≫ d.inv) F x
       (locallyOfFiniteType_comp_iso_inv f d hl) hq ht :=
-  match D with
-  | .empty hzero => .empty hzero
-  | .nonempty data => .nonempty (data.ofBaseIso d)
+  D.casesOn (fun hzero => .empty hzero) (fun data => .nonempty (data.ofBaseIso d))
 
 end Chain
 
@@ -1431,9 +1480,7 @@ def NonemptyCompleteDevissageAt.ofBaseIsoHom (d : S' ≅ S) (hf : f' ≫ d.hom =
 base to one along any prescribed structure morphism over the new base. -/
 def CompleteDevissageAt.ofBaseIsoHom (d : S' ≅ S) (hf : f' ≫ d.hom = f) {x : X}
     (D : CompleteDevissageAt f F x) : CompleteDevissageAt f' F x :=
-  match D with
-  | .empty hzero => .empty hzero
-  | .nonempty data => .nonempty (data.ofBaseIsoHom d hf)
+  D.casesOn (fun hzero => .empty hzero) (fun data => .nonempty (data.ofBaseIsoHom d hf))
 
 end BaseIsoHom
 

@@ -121,58 +121,148 @@ private theorem compatiblePairs_restrictScalars_iff
   rw [α.hom_inv_id_app]
   rfl
 
-set_option maxHeartbeats 2000000 in
--- The mate comparison elaborates several nested scalar-extension and restriction functors.
-/-- **Stacks Project, Tag 07RW.** In a relative fibre-product situation, compatible pairs
-whose components are flat over the original rings glue to a module flat over the original
-fibre-product ring. Every relatively flat module is canonically reconstructed from its scalar
-extensions, and these operations induce an equivalence of the corresponding full
-subcategories.
-
-Relative flatness, canonical reconstruction, and gluing of relatively flat modules. -/
-@[stacks 07RW]
-public theorem relativelyFlatModulesEquivalenceOverFibreProduct
+private theorem isIso_mate_compatibleModules
     {A A' B D' : Type u} [CommRing A] [CommRing A'] [CommRing B] [CommRing D']
     {toBase : B →+* A} {surjection : A' →+* A} {I : Ideal A'}
     {base : RingFibreProduct.Situation toBase surjection I}
-    (s : RelativeModuleFibreProductSituation (D' := D') base) :
-    let E := (letI : Algebra base.fibreProduct D' := s.toD'.toAlgebra
-       letI : Algebra base.fibreProduct B := (toBase.pullbackFst surjection).toAlgebra
-       letI : Algebra base.fibreProduct A' := (toBase.pullbackSnd surjection).toAlgebra
-       letI : Algebra base.fibreProduct A := (toBase.comp (toBase.pullbackFst surjection)).toAlgebra
-       extensionOfScalarsToTensorProductPullback (D' := D')
-         ({ toBase with commutes' := fun _ => rfl } : B →ₐ[base.fibreProduct] A)
-         ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct] A))
+    (s : RelativeModuleFibreProductSituation (D' := D') base)
+    (F_r : s.CompatibleModules ⥤ ModuleCat.{u} D')
+    (e_r : ∀ X, F_r.obj X ≃ₗ[D']
+      compatiblePairsModule.{u} s.toD s.toC' s.DtoC s.C'toC s.relativeSquare_comm X)
+    (adj_r : extensionOfScalarsToPullback s.toD s.toC' s.DtoC s.C'toC s.relativeSquare_comm ⊣ F_r)
+    (form_r : ∀ (L : ModuleCat.{u} D') (X) (h : L ⟶ F_r.obj X) (l : L),
+      (e_r X (h l)).val.1 = ((adj_r.homEquiv L X).symm h).fst ((1 : s.D) ⊗ₜ[D',s.toD] l) ∧
+        (e_r X (h l)).val.2 = ((adj_r.homEquiv L X).symm h).snd ((1 : s.C') ⊗ₜ[D',s.toC'] l))
+    (F_b : CategoricalPullback (ModuleCat.extendScalars.{u, u, u} toBase)
+      (ModuleCat.extendScalars.{u, u, u} surjection) ⥤ ModuleCat.{u} base.fibreProduct)
+    (e_b : ∀ X, F_b.obj X ≃ CompatiblePairs toBase surjection X)
+    (adj_b : extensionOfScalarsToPullback base.pullbackCone.fst.hom base.pullbackCone.snd.hom
+      toBase surjection (RingHom.pullback_comm_sq toBase surjection) ⊣ F_b)
+    (form_b : ∀ (L : ModuleCat.{u} base.fibreProduct) (X) (h : L ⟶ F_b.obj X) (l : L),
+      (e_b X (h l)).val.1 = ((adj_b.homEquiv L X).symm h).fst
+        ((1 : B) ⊗ₜ[base.fibreProduct,base.pullbackCone.fst.hom] l) ∧
+      (e_b X (h l)).val.2 = ((adj_b.homEquiv L X).symm h).snd
+        ((1 : A') ⊗ₜ[base.fibreProduct,base.pullbackCone.snd.hom] l))
+    (X : s.CompatibleModules) :
+    IsIso ((adj_b.homEquiv ((ModuleCat.restrictScalars.{u, u, u} s.toD').obj (F_r.obj X))
+      (s.restrictCompatibleModules.obj X))
+      (s.restrictionSquareIso.inv.app (F_r.obj X) ≫
+        s.restrictCompatibleModules.map (adj_r.counit.app X))) := by
+  let R := s.restrictCompatibleModules
+  let S := ModuleCat.restrictScalars.{u, u, u} s.toD'
+  let α := s.restrictionSquareIso
+  let z : (extensionOfScalarsToPullback base.pullbackCone.fst.hom base.pullbackCone.snd.hom
+      toBase surjection (RingHom.pullback_comm_sq toBase surjection)).obj (S.obj (F_r.obj X)) ⟶
+      R.obj X :=
+    α.inv.app (F_r.obj X) ≫ R.map (adj_r.counit.app X)
+  let h : S.obj (F_r.obj X) ⟶ F_b.obj (R.obj X) :=
+    (adj_b.homEquiv (S.obj (F_r.obj X)) (R.obj X)) z
+  have αfst_unit_inv (x : F_r.obj X) :
+      (α.inv.app (F_r.obj X)).fst
+          ((1 : B) ⊗ₜ[base.fibreProduct,base.pullbackCone.fst.hom]
+            (show S.obj (F_r.obj X) from x)) =
+        (1 : s.D) ⊗ₜ[D',s.toD] x := by
+    simpa only [map_one] using s.restrictionSquareIso_inv_fst_tmul (F_r.obj X) 1 x
+  have αsnd_unit_inv (x : F_r.obj X) :
+      (α.inv.app (F_r.obj X)).snd
+          ((1 : A') ⊗ₜ[base.fibreProduct,base.pullbackCone.snd.hom]
+            (show S.obj (F_r.obj X) from x)) =
+        (1 : s.C') ⊗ₜ[D',s.toC'] x := by
+    simpa only [map_one] using s.restrictionSquareIso_inv_snd_tmul (F_r.obj X) 1 x
+  have hcoord (x : F_r.obj X) :
+      (e_b (R.obj X) (h x)).val.1 = (e_r X x).val.1 ∧
+      (e_b (R.obj X) (h x)).val.2 = (e_r X x).val.2 := by
+    have hb := form_b (S.obj (F_r.obj X)) (R.obj X) h x
+    have hr := form_r (F_r.obj X) X (𝟙 _) x
+    have hzx : (adj_b.homEquiv (S.obj (F_r.obj X)) (R.obj X)).symm h = z :=
+      (adj_b.homEquiv (S.obj (F_r.obj X)) (R.obj X)).symm_apply_apply z
+    rw [hzx] at hb
+    rw [adj_r.homEquiv_symm_id] at hr
+    constructor
+    · rw [hb.1]
+      change (adj_r.counit.app X).fst
+        ((α.inv.app (F_r.obj X)).fst
+          ((1 : B) ⊗ₜ[base.fibreProduct,base.pullbackCone.fst.hom]
+            (show S.obj (F_r.obj X) from x))) = (e_r X x).val.1
+      rw [αfst_unit_inv]
+      have hr1 := hr.1
+      change (e_r X x).val.1 = (adj_r.counit.app X).fst
+        ((1 : s.D) ⊗ₜ[D',s.toD] x) at hr1
+      exact hr1.symm
+    · rw [hb.2]
+      change (adj_r.counit.app X).snd
+        ((α.inv.app (F_r.obj X)).snd
+          ((1 : A') ⊗ₜ[base.fibreProduct,base.pullbackCone.snd.hom]
+            (show S.obj (F_r.obj X) from x))) = (e_r X x).val.2
+      rw [αsnd_unit_inv]
+      have hr2 := hr.2
+      change (e_r X x).val.2 = (adj_r.counit.app X).snd
+        ((1 : s.C') ⊗ₜ[D',s.toC'] x) at hr2
+      exact hr2.symm
+  have hinj : Function.Injective (h : S.obj (F_r.obj X) → F_b.obj (R.obj X)) := by
+    intro x y hxy
+    apply (e_r X).injective
+    apply Subtype.ext
+    apply Prod.ext
+    · have hz := congrArg (fun t => (e_b (R.obj X) t).val.1) hxy
+      exact (hcoord x).1.symm.trans (hz.trans (hcoord y).1)
+    · have hz := congrArg (fun t => (e_b (R.obj X) t).val.2) hxy
+      exact (hcoord x).2.symm.trans (hz.trans (hcoord y).2)
+  have hsurj : Function.Surjective (h : S.obj (F_r.obj X) → F_b.obj (R.obj X)) := by
+    intro y
+    let p := e_b (R.obj X) y
+    have hp : X.iso.hom ((1 : s.C) ⊗ₜ[s.D,s.DtoC] (show X.fst from p.val.1)) =
+        (1 : s.C) ⊗ₜ[s.C',s.C'toC] (show X.snd from p.val.2) :=
+      (compatiblePairs_restrictScalars_iff s X p.val.1 p.val.2).mpr p.property
+    let pr : CompatiblePairs s.DtoC s.C'toC X := ⟨p.val, hp⟩
+    let x : F_r.obj X := (e_r X).symm pr
+    refine ⟨x, ?_⟩
+    apply (e_b (R.obj X)).injective
+    apply Subtype.ext
+    apply Prod.ext
+    · exact (hcoord x).1.trans (by simp [x, pr, p])
+    · exact (hcoord x).2.trans (by simp [x, pr, p])
+  exact (ConcreteCategory.isIso_iff_bijective h).2 ⟨hinj, hsurj⟩
+
+private theorem relativelyFlatModulesEquivalence_of_ringHoms
+    {A A' B D' : Type u} [CommRing A] [CommRing A'] [CommRing B] [CommRing D']
+    {toBase : B →+* A} {surjection : A' →+* A} {I : Ideal A'}
+    {base : RingFibreProduct.Situation toBase surjection I}
+    (s : RelativeModuleFibreProductSituation (D' := D') base)
+    (f : D' →+* s.D) (g : D' →+* s.C') (h' : s.D →+* s.C) (k : s.C' →+* s.C)
+    (comm : h'.comp f = k.comp g)
+    (hf : f = s.toD) (hg : g = s.toC') (hh : h' = s.DtoC) (hk : k = s.C'toC) :
+    let E := extensionOfScalarsToPullback f g h' k comm
     let flatSource : ObjectProperty (ModuleCat.{u} D') :=
       fun L ↦ Module.Flat base.fibreProduct
         ((ModuleCat.restrictScalars.{u, u, u} s.toD').obj L)
     let flatTarget : ObjectProperty
-        (RelativeModuleFibreProductSituation.CompatibleModules s) :=
+        (CategoricalPullback (ModuleCat.extendScalars.{u, u, u} h')
+          (ModuleCat.extendScalars.{u, u, u} k)) :=
       fun X ↦
         Module.Flat B ((ModuleCat.restrictScalars.{u, u, u} s.BtoD).obj X.fst) ∧
           Module.Flat A'
             ((ModuleCat.restrictScalars.{u, u, u} s.A'toC').obj X.snd)
-    ∃ (F : RelativeModuleFibreProductSituation.CompatibleModules s ⥤
-          ModuleCat.{u} D')
+    ∃ (F : CategoricalPullback (ModuleCat.extendScalars.{u, u, u} h')
+          (ModuleCat.extendScalars.{u, u, u} k) ⥤ ModuleCat.{u} D')
       (e : ∀ X, F.obj X ≃ₗ[D']
-          compatiblePairsModule.{u} s.toD s.toC' s.DtoC s.C'toC s.relativeSquare_comm X)
+          compatiblePairsModule.{u} f g h' k comm X)
       (adj : E ⊣ F),
-      (∀ (L : ModuleCat.{u} D') (X) (h : L ⟶ F.obj X) (l : L),
-          (e X (h l)).val.1 =
-              ((adj.homEquiv L X).symm h).fst
-                ((1 : s.D) ⊗ₜ[D',s.toD] l) ∧
-            (e X (h l)).val.2 =
-              ((adj.homEquiv L X).symm h).snd
-                ((1 : s.C') ⊗ₜ[D',s.toC'] l)) ∧
-        (∀ {X Y} (f : X ⟶ Y) (p : F.obj X),
-          (e Y (F.map f p)).val.1 = f.fst (e X p).val.1 ∧
-            (e Y (F.map f p)).val.2 = f.snd (e X p).val.2) ∧
+      (∀ (L : ModuleCat.{u} D') (X) (u : L ⟶ F.obj X) (l : L),
+          (e X (u l)).val.1 =
+              ((adj.homEquiv L X).symm u).fst ((1 : s.D) ⊗ₜ[D',f] l) ∧
+            (e X (u l)).val.2 =
+              ((adj.homEquiv L X).symm u).snd ((1 : s.C') ⊗ₜ[D',g] l)) ∧
+        (∀ {X Y} (u : X ⟶ Y) (p : F.obj X),
+          (e Y (F.map u p)).val.1 = u.fst (e X p).val.1 ∧
+            (e Y (F.map u p)).val.2 = u.snd (e X p).val.2) ∧
         IsIso adj.counit ∧
         (∀ X, flatTarget X → flatSource (F.obj X)) ∧
         (∀ L, flatSource L → IsIso (adj.unit.app L)) ∧
         ∃ q : flatSource.FullSubcategory ≌ flatTarget.FullSubcategory,
           Nonempty (flatSource.ι ⋙ E ≅ q.functor ⋙ flatTarget.ι) ∧
             Nonempty (flatTarget.ι ⋙ F ≅ q.inverse ⋙ flatSource.ι) := by
+  subst hf hg hh hk
   classical
   obtain ⟨F_r, e_r, adj_r, nat_r, form_r⟩ :=
     exists_rightAdjoint_extensionOfScalarsToPullback
@@ -192,76 +282,8 @@ public theorem relativelyFlatModulesEquivalenceOverFibreProduct
     α.inv.app (F_r.obj X) ≫ R.map (adj_r.counit.app X)
   let h (X : s.CompatibleModules) : S.obj (F_r.obj X) ⟶ F_b.obj (R.obj X) :=
     (adj_b.homEquiv (S.obj (F_r.obj X)) (R.obj X)) (z X)
-  have hIso (X : s.CompatibleModules) : IsIso (h X) := by
-    let z := z X
-    let h := h X
-    have αfst_unit_inv (x : F_r.obj X) :
-        (α.inv.app (F_r.obj X)).fst
-            ((1 : B) ⊗ₜ[base.fibreProduct,base.pullbackCone.fst.hom]
-              (show S.obj (F_r.obj X) from x)) =
-          (1 : s.D) ⊗ₜ[D',s.toD] x := by
-      simpa only [map_one] using s.restrictionSquareIso_inv_fst_tmul (F_r.obj X) 1 x
-    have αsnd_unit_inv (x : F_r.obj X) :
-        (α.inv.app (F_r.obj X)).snd
-            ((1 : A') ⊗ₜ[base.fibreProduct,base.pullbackCone.snd.hom]
-              (show S.obj (F_r.obj X) from x)) =
-          (1 : s.C') ⊗ₜ[D',s.toC'] x := by
-      simpa only [map_one] using s.restrictionSquareIso_inv_snd_tmul (F_r.obj X) 1 x
-    have hcoord (x : F_r.obj X) :
-        (e_b (R.obj X) (h x)).val.1 = (e_r X x).val.1 ∧
-        (e_b (R.obj X) (h x)).val.2 = (e_r X x).val.2 := by
-      have hb := form_b (S.obj (F_r.obj X)) (R.obj X) h x
-      have hr := form_r (F_r.obj X) X (𝟙 _) x
-      have hzx : (adj_b.homEquiv (S.obj (F_r.obj X)) (R.obj X)).symm h = z :=
-        (adj_b.homEquiv (S.obj (F_r.obj X)) (R.obj X)).symm_apply_apply z
-      rw [hzx] at hb
-      rw [adj_r.homEquiv_symm_id] at hr
-      constructor
-      · rw [hb.1]
-        change (adj_r.counit.app X).fst
-          ((α.inv.app (F_r.obj X)).fst
-            ((1 : B) ⊗ₜ[base.fibreProduct,base.pullbackCone.fst.hom]
-              (show S.obj (F_r.obj X) from x))) = (e_r X x).val.1
-        rw [αfst_unit_inv]
-        have hr1 := hr.1
-        change (e_r X x).val.1 = (adj_r.counit.app X).fst
-          ((1 : s.D) ⊗ₜ[D',s.toD] x) at hr1
-        exact hr1.symm
-      · rw [hb.2]
-        change (adj_r.counit.app X).snd
-          ((α.inv.app (F_r.obj X)).snd
-            ((1 : A') ⊗ₜ[base.fibreProduct,base.pullbackCone.snd.hom]
-              (show S.obj (F_r.obj X) from x))) = (e_r X x).val.2
-        rw [αsnd_unit_inv]
-        have hr2 := hr.2
-        change (e_r X x).val.2 = (adj_r.counit.app X).snd
-          ((1 : s.C') ⊗ₜ[D',s.toC'] x) at hr2
-        exact hr2.symm
-    have hinj : Function.Injective (h : S.obj (F_r.obj X) → F_b.obj (R.obj X)) := by
-      intro x y hxy
-      apply (e_r X).injective
-      apply Subtype.ext
-      apply Prod.ext
-      · have hz := congrArg (fun t => (e_b (R.obj X) t).val.1) hxy
-        exact (hcoord x).1.symm.trans (hz.trans (hcoord y).1)
-      · have hz := congrArg (fun t => (e_b (R.obj X) t).val.2) hxy
-        exact (hcoord x).2.symm.trans (hz.trans (hcoord y).2)
-    have hsurj : Function.Surjective
-        (h : S.obj (F_r.obj X) → F_b.obj (R.obj X)) := by
-      intro y
-      let p := e_b (R.obj X) y
-      have hp : X.iso.hom ((1 : s.C) ⊗ₜ[s.D,s.DtoC] (show X.fst from p.val.1)) =
-          (1 : s.C) ⊗ₜ[s.C',s.C'toC] (show X.snd from p.val.2) :=
-        (compatiblePairs_restrictScalars_iff s X p.val.1 p.val.2).mpr p.property
-      let pr : CompatiblePairs s.DtoC s.C'toC X := ⟨p.val, hp⟩
-      let x : F_r.obj X := (e_r X).symm pr
-      refine ⟨x, ?_⟩
-      apply (e_b (R.obj X)).injective
-      apply Subtype.ext
-      apply Prod.ext
-      · exact (hcoord x).1.trans (by simp [x, pr, p])
-      · exact (hcoord x).2.trans (by simp [x, pr, p])
-    exact (ConcreteCategory.isIso_iff_bijective h).2 ⟨hinj, hsurj⟩
+  have hIso (X : s.CompatibleModules) : IsIso (h X) :=
+    isIso_mate_compatibleModules s F_r e_r adj_r form_r F_b e_b adj_b form_b X
   have hz (X : s.CompatibleModules) :
       Eb.map (h X) ≫ adj_b.counit.app (R.obj X) = z X :=
     (adj_b.homEquiv (S.obj (F_r.obj X)) (R.obj X)).symm_apply_apply (z X)
@@ -334,6 +356,58 @@ public theorem relativelyFlatModulesEquivalenceOverFibreProduct
   exact restrictedEquivalence Er F_r adj_r _ _ hflatE hflat hu
     (fun X _ => counitIso X)
 
+/-- **Stacks Project, Tag 07RW.** In a relative fibre-product situation, compatible pairs
+whose components are flat over the original rings glue to a module flat over the original
+fibre-product ring. Every relatively flat module is canonically reconstructed from its scalar
+extensions, and these operations induce an equivalence of the corresponding full
+subcategories.
+
+Relative flatness, canonical reconstruction, and gluing of relatively flat modules. -/
+@[stacks 07RW]
+public theorem relativelyFlatModulesEquivalenceOverFibreProduct
+    {A A' B D' : Type u} [CommRing A] [CommRing A'] [CommRing B] [CommRing D']
+    {toBase : B →+* A} {surjection : A' →+* A} {I : Ideal A'}
+    {base : RingFibreProduct.Situation toBase surjection I}
+    (s : RelativeModuleFibreProductSituation (D' := D') base) :
+    let E := (letI : Algebra base.fibreProduct D' := s.toD'.toAlgebra
+       letI : Algebra base.fibreProduct B := (toBase.pullbackFst surjection).toAlgebra
+       letI : Algebra base.fibreProduct A' := (toBase.pullbackSnd surjection).toAlgebra
+       letI : Algebra base.fibreProduct A := (toBase.comp (toBase.pullbackFst surjection)).toAlgebra
+       extensionOfScalarsToTensorProductPullback (D' := D')
+         ({ toBase with commutes' := fun _ => rfl } : B →ₐ[base.fibreProduct] A)
+         ({ surjection with commutes' := fun r => r.property.symm } : A' →ₐ[base.fibreProduct] A))
+    let flatSource : ObjectProperty (ModuleCat.{u} D') :=
+      fun L ↦ Module.Flat base.fibreProduct
+        ((ModuleCat.restrictScalars.{u, u, u} s.toD').obj L)
+    let flatTarget : ObjectProperty
+        (RelativeModuleFibreProductSituation.CompatibleModules s) :=
+      fun X ↦
+        Module.Flat B ((ModuleCat.restrictScalars.{u, u, u} s.BtoD).obj X.fst) ∧
+          Module.Flat A'
+            ((ModuleCat.restrictScalars.{u, u, u} s.A'toC').obj X.snd)
+    ∃ (F : RelativeModuleFibreProductSituation.CompatibleModules s ⥤
+          ModuleCat.{u} D')
+      (e : ∀ X, F.obj X ≃ₗ[D']
+          compatiblePairsModule.{u} s.toD s.toC' s.DtoC s.C'toC s.relativeSquare_comm X)
+      (adj : E ⊣ F),
+      (∀ (L : ModuleCat.{u} D') (X) (h : L ⟶ F.obj X) (l : L),
+          (e X (h l)).val.1 =
+              ((adj.homEquiv L X).symm h).fst
+                ((1 : s.D) ⊗ₜ[D',s.toD] l) ∧
+            (e X (h l)).val.2 =
+              ((adj.homEquiv L X).symm h).snd
+                ((1 : s.C') ⊗ₜ[D',s.toC'] l)) ∧
+        (∀ {X Y} (f : X ⟶ Y) (p : F.obj X),
+          (e Y (F.map f p)).val.1 = f.fst (e X p).val.1 ∧
+            (e Y (F.map f p)).val.2 = f.snd (e X p).val.2) ∧
+        IsIso adj.counit ∧
+        (∀ X, flatTarget X → flatSource (F.obj X)) ∧
+        (∀ L, flatSource L → IsIso (adj.unit.app L)) ∧
+        ∃ q : flatSource.FullSubcategory ≌ flatTarget.FullSubcategory,
+          Nonempty (flatSource.ι ⋙ E ≅ q.functor ⋙ flatTarget.ι) ∧
+            Nonempty (flatTarget.ι ⋙ F ≅ q.inverse ⋙ flatSource.ι) :=
+  relativelyFlatModulesEquivalence_of_ringHoms s _ _ _ _ _ rfl rfl rfl rfl
+
 end MilnorPatching
 end
 
@@ -359,9 +433,251 @@ private theorem restrictScalars_smul_one {R S : Type*} [CommRing R] [CommRing S]
   (ModuleCat.restrictScalars.smul_def' (f := f) (M := ModuleCat.of S S) d (1 : S)).trans
     (mul_one (f d))
 
-set_option maxHeartbeats 1000000 in
--- the proof elaborates a long chain of `let` algebra and finiteness instances
+private theorem relativeSituation_toD_surjective
+    {A A' B D' : Type u} [CommRing A] [CommRing A'] [CommRing B] [CommRing D']
+    {toBase : B →+* A} {surjection : A' →+* A} {I : Ideal A'}
+    {base : RingFibreProduct.Situation toBase surjection I}
+    (s : RelativeModuleFibreProductSituation (D' := D') base) :
+    Function.Surjective s.toD := by
+  let : Algebra base.fibreProduct D' := s.toD'.toAlgebra
+  let : Algebra base.fibreProduct B :=
+    (RelativeModuleFibreProductSituation.toB (base := base)).toAlgebra
+  intro b
+  induction b using TensorProduct.inductionOn with
+  | tmul d b =>
+      obtain ⟨a', ha'⟩ := base.surjective_surjection (toBase b)
+      let j : base.fibreProduct := ⟨(b, a'), ha'.symm⟩
+      refine ⟨d * s.toD' j, ?_⟩
+      change (d * algebraMap base.fibreProduct D' j) ⊗ₜ[base.fibreProduct] (1 : B) = _
+      rw [mul_comm d, ← Algebra.smul_def, TensorProduct.smul_tmul]
+      change d ⊗ₜ[base.fibreProduct] (b * 1) = _
+      rw [mul_one]
+  | add x y hx hy =>
+      obtain ⟨x', rfl⟩ := hx
+      obtain ⟨y', rfl⟩ := hy
+      exact ⟨x' + y', map_add _ _ _⟩
+
+private theorem relativeSituation_C'toC_surjective
+    {A A' B D' : Type u} [CommRing A] [CommRing A'] [CommRing B] [CommRing D']
+    {toBase : B →+* A} {surjection : A' →+* A} {I : Ideal A'}
+    {base : RingFibreProduct.Situation toBase surjection I}
+    (s : RelativeModuleFibreProductSituation (D' := D') base) :
+    Function.Surjective s.C'toC := by
+  let : Algebra base.fibreProduct D' := s.toD'.toAlgebra
+  let : Algebra base.fibreProduct A' :=
+    (RelativeModuleFibreProductSituation.toA' (base := base)).toAlgebra
+  let : Algebra base.fibreProduct A :=
+    (RelativeModuleFibreProductSituation.toA (base := base)).toAlgebra
+  intro z
+  induction z using TensorProduct.inductionOn with
+  | tmul d a =>
+      obtain ⟨a', rfl⟩ := base.surjective_surjection a
+      refine ⟨d ⊗ₜ[base.fibreProduct] a', ?_⟩
+      simp [RelativeModuleFibreProductSituation.C'toC]
+  | add x y hx hy =>
+      obtain ⟨x', rfl⟩ := hx
+      obtain ⟨y', rfl⟩ := hy
+      exact ⟨x' + y', map_add _ _ _⟩
+
+private theorem relativeSituation_exists_toD_zero_toC'_eq
+    {A A' B D' : Type u} [CommRing A] [CommRing A'] [CommRing B] [CommRing D']
+    {toBase : B →+* A} {surjection : A' →+* A} {I : Ideal A'}
+    {base : RingFibreProduct.Situation toBase surjection I}
+    (s : RelativeModuleFibreProductSituation (D' := D') base)
+    (t : s.C') (ht : s.C'toC t = 0) :
+    ∃ d : D', s.toD d = 0 ∧ s.toC' d = t := by
+  let : Algebra base.fibreProduct D' := s.toD'.toAlgebra
+  let : Algebra base.fibreProduct B :=
+    (RelativeModuleFibreProductSituation.toB (base := base)).toAlgebra
+  let : Algebra base.fibreProduct A' :=
+    (RelativeModuleFibreProductSituation.toA' (base := base)).toAlgebra
+  let : Algebra base.fibreProduct A :=
+    (RelativeModuleFibreProductSituation.toA (base := base)).toAlgebra
+  have hker : RingHom.ker s.C'toC = I.map s.A'toC' := by
+    let g : A' →ₐ[base.fibreProduct] A :=
+      { surjection with commutes' := fun x => x.property.symm }
+    change RingHom.ker (Algebra.TensorProduct.map (AlgHom.id base.fibreProduct D') g) = _
+    rw [Algebra.TensorProduct.lTensor_ker g base.surjective_surjection]
+    change (RingHom.ker surjection).map s.A'toC' = _
+    rw [base.ker_surjection]
+  have htI : t ∈ I.map s.A'toC' := by rw [← hker]; exact ht
+  rw [← SetLike.mem_coe, ← image_extendedKernel_eq_extendedIdeal s] at htI
+  obtain ⟨d, hd, hdt⟩ := htI
+  refine ⟨d, ?_, hdt⟩
+  have hle : (RingHom.ker
+      (RelativeModuleFibreProductSituation.toB (base := base))).map s.toD' ≤
+      RingHom.ker s.toD := by
+    rw [Ideal.map_le_iff_le_comap]
+    intro j hj
+    change s.toD (s.toD' j) = 0
+    change (algebraMap base.fibreProduct D' j) ⊗ₜ[base.fibreProduct] (1 : B) = 0
+    rw [Algebra.TensorProduct.tmul_one_eq_one_tmul]
+    change (1 : D') ⊗ₜ[base.fibreProduct]
+      (RelativeModuleFibreProductSituation.toB (base := base)) j = 0
+    rw [show (RelativeModuleFibreProductSituation.toB (base := base)) j = 0
+      from hj, TensorProduct.tmul_zero]
+  exact hle hd
+
 set_option backward.isDefEq.respectTransparency false in
+private theorem finite_of_compatiblePairs_counit_equiv
+    {A A' B D' : Type u} [CommRing A] [CommRing A'] [CommRing B] [CommRing D']
+    {toBase : B →+* A} {surjection : A' →+* A} {I : Ideal A'}
+    {base : RingFibreProduct.Situation toBase surjection I}
+    (s : RelativeModuleFibreProductSituation (D' := D') base)
+    (X : RelativeModuleFibreProductSituation.CompatibleModules s)
+    (M : ModuleCat.{u} D')
+    (eM : M ≃ RelativeCompatiblePairs s X)
+    (cB : (ModuleCat.extendScalars s.toD).obj M ≃ₗ[s.D] X.fst)
+    (cC : (ModuleCat.extendScalars s.toC').obj M ≃ₗ[s.C'] X.snd)
+    (coord_fst : ∀ w : M, cB ((1 : s.D) ⊗ₜ[D',s.toD] w) = (eM w).val.1)
+    (coord_snd : ∀ w : M, cC ((1 : s.C') ⊗ₜ[D',s.toC'] w) = (eM w).val.2)
+    [Module.Finite s.D X.fst] [Module.Finite s.C' X.snd] :
+    Module.Finite D' M := by
+  let : Module.Finite s.D ((ModuleCat.extendScalars s.toD).obj M) :=
+    Module.Finite.equiv cB.symm
+  let : Module.Finite s.C' ((ModuleCat.extendScalars s.toC').obj M) :=
+    Module.Finite.equiv cC.symm
+  obtain ⟨r, y, hy⟩ := Module.Finite.exists_fin
+    (R := s.D) (M := (ModuleCat.extendScalars s.toD).obj M)
+  obtain ⟨q, x, hx⟩ := Module.Finite.exists_fin
+    (R := s.C') (M := (ModuleCat.extendScalars s.toC').obj M)
+  choose kr br pr hpr using fun i ↦ TensorProduct.exists_sum_tmul_eq (y i)
+  choose kq bq pq hpq using fun i ↦ TensorProduct.exists_sum_tmul_eq (x i)
+  dsimp [ModuleCat.extendScalars, ModuleCat.ExtendScalars.obj', ModuleCat.restrictScalars,
+    ModuleCat.RestrictScalars.obj'] at y hy x hx br hpr bq hpq
+  let P : Submodule D' M :=
+    Submodule.span D' (Set.range (fun ij : Σ i, Fin (kr i) ↦ pr ij.1 ij.2))
+  let Q : Submodule D' M :=
+    Submodule.span D' (Set.range (fun ij : Σ i, Fin (kq i) ↦ pq ij.1 ij.2))
+  have hPfin : Module.Finite D' P :=
+    Module.Finite.span_of_finite _ (Set.finite_range _)
+  have hQfin : Module.Finite D' Q :=
+    Module.Finite.span_of_finite _ (Set.finite_range _)
+  -- The lifting argument in 08IG: the first projection is surjective, and
+  -- the kernel on the second side is the image of the extended ideal (08KN).
+  have htoB : Function.Surjective s.toD := relativeSituation_toD_surjective s
+  have hC'surj : Function.Surjective s.C'toC := relativeSituation_C'toC_surjective s
+  have liftZero := relativeSituation_exists_toD_zero_toC'_eq s
+  have lift_fst (n : X.fst) : ∃ p ∈ P, (eM p).val.1 = n := by
+    have hn : cB.symm n ∈ Submodule.span s.D
+        (Set.range (show Fin r → (ModuleCat.extendScalars s.toD).obj M from y)) := by
+      rw [hy]; trivial
+    obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun s.D).mp hn
+    choose d hd using fun ij : Σ i, Fin (kr i) ↦ htoB (a ij.1 * br ij.1 ij.2)
+    refine ⟨∑ i, ∑ j, d ⟨i, j⟩ • pr i j, ?_, ?_⟩
+    · exact Submodule.sum_mem _ fun i _ ↦ Submodule.sum_mem _ fun j _ ↦
+        P.smul_mem (d ⟨i, j⟩) (Submodule.subset_span
+          ⟨(⟨i, j⟩ : Σ i, Fin (kr i)), rfl⟩)
+    · rw [← coord_fst]
+      change cB ((1 : s.D) ⊗ₜ[D'] (∑ i, ∑ j, d ⟨i, j⟩ • pr i j)) = n
+      rw [← cB.apply_symm_apply n, ← ha]
+      apply congrArg cB
+      simp_rw [TensorProduct.tmul_sum, TensorProduct.tmul_smul, hpr, Finset.smul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [TensorProduct.smul_tmul', restrictScalars_smul_one s.toD, hd]
+      congr 1
+  have lift_smul_snd (t : s.C') (ht : s.C'toC t = 0) (m : X.snd) :
+      ∃ z ∈ Q, (eM z).val.1 = 0 ∧ (eM z).val.2 = t • m := by
+    have hm : cC.symm m ∈ Submodule.span s.C'
+        (Set.range (show Fin q → (ModuleCat.extendScalars s.toC').obj M from x)) := by
+      rw [hx]; trivial
+    obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun s.C').mp hm
+    choose d hd using fun ij : Σ i, Fin (kq i) ↦
+      liftZero (t * a ij.1 * bq ij.1 ij.2) (by simp [ht])
+    refine ⟨∑ i, ∑ j, d ⟨i, j⟩ • pq i j, ?_, ?_, ?_⟩
+    · exact Submodule.sum_mem _ fun i _ ↦ Submodule.sum_mem _ fun j _ ↦
+        Q.smul_mem (d ⟨i, j⟩) (Submodule.subset_span
+          ⟨(⟨i, j⟩ : Σ i, Fin (kq i)), rfl⟩)
+    · rw [← coord_fst]
+      change cB ((1 : s.D) ⊗ₜ[D'] (∑ i, ∑ j, d ⟨i, j⟩ • pq i j)) = 0
+      rw [cB.map_eq_zero_iff]
+      simp_rw [TensorProduct.tmul_sum, TensorProduct.tmul_smul]
+      apply Finset.sum_eq_zero
+      intro i _
+      apply Finset.sum_eq_zero
+      intro j _
+      rw [TensorProduct.smul_tmul', restrictScalars_smul_one s.toD, (hd ⟨i, j⟩).1]
+      simp
+    · rw [← coord_snd]
+      change cC ((1 : s.C') ⊗ₜ[D'] (∑ i, ∑ j, d ⟨i, j⟩ • pq i j)) = t • m
+      rw [← cC.apply_symm_apply m, ← cC.map_smul, ← ha]
+      apply congrArg cC
+      simp_rw [TensorProduct.tmul_sum, TensorProduct.tmul_smul, hpq, Finset.smul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [TensorProduct.smul_tmul', restrictScalars_smul_one s.toC', (hd ⟨i, j⟩).2]
+      congr 1
+      simp [smul_eq_mul, mul_assoc]
+  have hPQ : P ⊔ Q = ⊤ := by
+    apply top_unique
+    intro z _
+    obtain ⟨p, hpP, hp⟩ := lift_fst (eM z).val.1
+    let d := z - p
+    have hd_fst : (eM d).val.1 = 0 := by
+      rw [← coord_fst]
+      change cB ((1 : s.D) ⊗ₜ[D'] (z - p)) = 0
+      rw [TensorProduct.tmul_sub, map_sub]
+      have hp' : cB ((1 : s.D) ⊗ₜ[D'] p) = cB ((1 : s.D) ⊗ₜ[D'] z) := by
+        rw [coord_fst, coord_fst]
+        exact hp
+      rw [hp', sub_self]
+    let M' := X.snd
+    let θ : M' := (eM d).val.2
+    have hθ : θ ∈ RingHom.ker s.C'toC • (⊤ : Submodule s.C' M') := by
+      let : Algebra s.C' s.C := s.C'toC.toAlgebra
+      rw [← ker_tensorProductMk_of_surjective s.C'toC hC'surj]
+      change (1 : s.C) ⊗ₜ[s.C',s.C'toC] θ = 0
+      have hc := (eM d).property
+      rw [hd_fst, TensorProduct.tmul_zero, map_zero] at hc
+      exact hc.symm
+    have hθ' : θ ∈ RingHom.ker s.C'toC •
+        Submodule.span s.C' (Set.range (id : M' → M')) := by
+      simpa using hθ
+    obtain ⟨a, haI, ha⟩ :=
+      (Submodule.mem_ideal_smul_span_iff_exists_sum
+        (RingHom.ker s.C'toC) (id : M' → M') θ).mp hθ'
+    choose v hvQ hvfst hvsnd using fun m ↦
+      lift_smul_snd (a m) (RingHom.mem_ker.mp (haI m)) m
+    let vSum : M := ∑ m ∈ a.support, v m
+    have hvSumQ : vSum ∈ Q := Submodule.sum_mem _ fun m _ ↦ hvQ m
+    have hvSum_fst : (eM vSum).val.1 = 0 := by
+      rw [← coord_fst]
+      change cB ((1 : s.D) ⊗ₜ[D'] (∑ m ∈ a.support, v m)) = 0
+      rw [cB.map_eq_zero_iff]
+      simp_rw [TensorProduct.tmul_sum]
+      apply Finset.sum_eq_zero
+      intro m _
+      rw [← cB.map_eq_zero_iff, coord_fst]
+      exact hvfst m
+    have hvSum_snd : (eM vSum).val.2 = θ := by
+      rw [← coord_snd]
+      change cC ((1 : s.C') ⊗ₜ[D'] (∑ m ∈ a.support, v m)) = θ
+      simp_rw [TensorProduct.tmul_sum, map_sum, coord_snd, hvsnd]
+      change (∑ m ∈ a.support, a m • (m : M')) = θ
+      simpa [Finsupp.sum, id_eq] using ha
+    have hd_eq : d = vSum := by
+      apply eM.injective
+      apply Subtype.ext
+      apply Prod.ext
+      · rw [hd_fst, hvSum_fst]
+      · rw [hvSum_snd]
+    change z ∈ P ⊔ Q
+    have : z = p + vSum := by
+      dsimp [d] at hd_eq
+      calc
+        z = vSum + p := (sub_eq_iff_eq_add).mp hd_eq
+        _ = p + vSum := add_comm _ _
+    rw [this]
+    exact (P ⊔ Q).add_mem (Submodule.mem_sup_left hpP) (Submodule.mem_sup_right hvSumQ)
+  apply Module.Finite.of_fg_top
+  rw [← hPQ]
+  exact (Module.Finite.iff_fg.mp hPfin).sup (Module.Finite.iff_fg.mp hQfin)
+
 /-- **Stacks Project, Tag 08IH.** In a relative module fibre-product situation, the
 compatible-pairs module associated to a finite `D`-module and a finite `C'`-module is
 finite over `D'`. -/
@@ -407,225 +723,18 @@ public theorem finite_relativeRightAdjoint_obj_of_finite_components
       (e X z).val.2 = (adj₀.counit.app X).snd ((1 : s.C') ⊗ₜ[D',s.toC'] z) := by
     rw [← adj₀.homEquiv_symm_id X]
     exact (he (F₀.obj X) X (𝟙 _) z).2
-  let cB0 : (ModuleCat.extendScalars s.toD).obj (F₀.obj X) ≃ₗ[s.D] X.fst :=
+  have hcX : IsIso (adj₀.counit.app X) := NatIso.isIso_app_of_isIso adj₀.counit X
+  have : IsIso (adj₀.counit.app X).fst :=
+    ((CategoricalPullback.isIso_iff _ _ (adj₀.counit.app X)).mp hcX).1
+  have : IsIso (adj₀.counit.app X).snd :=
+    ((CategoricalPullback.isIso_iff _ _ (adj₀.counit.app X)).mp hcX).2
+  let cB : (ModuleCat.extendScalars s.toD).obj (F₀.obj X) ≃ₗ[s.D] X.fst :=
     (asIso (adj₀.counit.app X).fst).toLinearEquiv
-  let cB := cB0
-  let cC0 : (ModuleCat.extendScalars s.toC').obj (F₀.obj X) ≃ₗ[s.C'] X.snd :=
+  let cC : (ModuleCat.extendScalars s.toC').obj (F₀.obj X) ≃ₗ[s.C'] X.snd :=
     (asIso (adj₀.counit.app X).snd).toLinearEquiv
-  let cC := cC0
-  have cB_apply (w) : cB w = (adj₀.counit.app X).fst w := rfl
-  have cC_apply (w) : cC w = (adj₀.counit.app X).snd w := rfl
-  have coord_fst (w : F₀.obj X) :
-      cB ((1 : s.D) ⊗ₜ[D'] w) = (e X w).val.1 :=
-    (cB_apply _).trans (he_fst w).symm
-  have coord_snd (w : F₀.obj X) :
-      cC ((1 : s.C') ⊗ₜ[D'] w) = (e X w).val.2 :=
-    (cC_apply _).trans (he_snd w).symm
-  have hXfst : Module.Finite s.D ((𝟭 _).obj X).fst := hN
-  have hXsnd : Module.Finite s.C' ((𝟭 _).obj X).snd := hM
-  let := hXfst
-  let := hXsnd
-  let : Module.Finite s.D ((ModuleCat.extendScalars s.toD).obj (F₀.obj X)) :=
-    Module.Finite.equiv cB.symm
-  let : Module.Finite s.C' ((ModuleCat.extendScalars s.toC').obj (F₀.obj X)) :=
-    Module.Finite.equiv cC.symm
-  obtain ⟨r, y, hy⟩ := Module.Finite.exists_fin
-    (R := s.D) (M := (ModuleCat.extendScalars s.toD).obj (F₀.obj X))
-  obtain ⟨q, x, hx⟩ := Module.Finite.exists_fin
-    (R := s.C') (M := (ModuleCat.extendScalars s.toC').obj (F₀.obj X))
-  choose kr br pr hpr using fun i ↦ TensorProduct.exists_sum_tmul_eq (y i)
-  choose kq bq pq hpq using fun i ↦ TensorProduct.exists_sum_tmul_eq (x i)
-  dsimp [ModuleCat.extendScalars, ModuleCat.ExtendScalars.obj', ModuleCat.restrictScalars,
-    ModuleCat.RestrictScalars.obj'] at y hy x hx br hpr bq hpq
-  let P : Submodule D' (F₀.obj X) :=
-    Submodule.span D' (Set.range (fun ij : Σ i, Fin (kr i) ↦ pr ij.1 ij.2))
-  let Q : Submodule D' (F₀.obj X) :=
-    Submodule.span D' (Set.range (fun ij : Σ i, Fin (kq i) ↦ pq ij.1 ij.2))
-  have hPfin : Module.Finite D' P :=
-    Module.Finite.span_of_finite _ (Set.finite_range _)
-  have hQfin : Module.Finite D' Q :=
-    Module.Finite.span_of_finite _ (Set.finite_range _)
-  have hscalarD (d : D') : (d • (1 : s.D) : s.D) = s.toD d := by
-    simp [Algebra.TensorProduct.one_def, TensorProduct.smul_tmul',
-      RelativeModuleFibreProductSituation.toD]
-  have hscalarC (d : D') : (d • (1 : s.C') : s.C') = s.toC' d := by
-    simp [Algebra.TensorProduct.one_def, TensorProduct.smul_tmul',
-      RelativeModuleFibreProductSituation.toC']
-  -- The lifting argument in 08IG: the first projection is surjective, and
-  -- the kernel on the second side is the image of the extended ideal (08KN).
-  have htoB : Function.Surjective s.toD := by
-    intro b
-    induction b using TensorProduct.inductionOn with
-    | tmul d b =>
-        obtain ⟨a', ha'⟩ := base.surjective_surjection (toBase b)
-        let j : base.fibreProduct := ⟨(b, a'), ha'.symm⟩
-        refine ⟨d * s.toD' j, ?_⟩
-        change (d * algebraMap base.fibreProduct D' j) ⊗ₜ[base.fibreProduct] (1 : B) = _
-        rw [mul_comm d, ← Algebra.smul_def, TensorProduct.smul_tmul]
-        change d ⊗ₜ[base.fibreProduct] (b * 1) = _
-        rw [mul_one]
-    | add x y hx hy =>
-        obtain ⟨x', rfl⟩ := hx
-        obtain ⟨y', rfl⟩ := hy
-        exact ⟨x' + y', map_add _ _ _⟩
-  have hC'surj : Function.Surjective s.C'toC := by
-    intro z
-    induction z using TensorProduct.inductionOn with
-    | tmul d a =>
-        obtain ⟨a', rfl⟩ := base.surjective_surjection a
-        refine ⟨d ⊗ₜ[base.fibreProduct] a', ?_⟩
-        simp [RelativeModuleFibreProductSituation.C'toC]
-    | add x y hx hy =>
-        obtain ⟨x', rfl⟩ := hx
-        obtain ⟨y', rfl⟩ := hy
-        exact ⟨x' + y', map_add _ _ _⟩
-  have hker : RingHom.ker s.C'toC = I.map s.A'toC' := by
-    let g : A' →ₐ[base.fibreProduct] A :=
-      { surjection with commutes' := fun x => x.property.symm }
-    change RingHom.ker (Algebra.TensorProduct.map (AlgHom.id base.fibreProduct D') g) = _
-    rw [Algebra.TensorProduct.lTensor_ker g base.surjective_surjection]
-    change (RingHom.ker surjection).map s.A'toC' = _
-    rw [base.ker_surjection]
-  have liftZero (t : s.C') (ht : s.C'toC t = 0) :
-      ∃ d : D', s.toD d = 0 ∧ s.toC' d = t := by
-    have htI : t ∈ I.map s.A'toC' := by rw [← hker]; exact ht
-    rw [← SetLike.mem_coe, ← image_extendedKernel_eq_extendedIdeal s] at htI
-    obtain ⟨d, hd, hdt⟩ := htI
-    refine ⟨d, ?_, hdt⟩
-    have hle : (RingHom.ker
-        (RelativeModuleFibreProductSituation.toB (base := base))).map s.toD' ≤
-        RingHom.ker s.toD := by
-      rw [Ideal.map_le_iff_le_comap]
-      intro j hj
-      change s.toD (s.toD' j) = 0
-      change (algebraMap base.fibreProduct D' j) ⊗ₜ[base.fibreProduct] (1 : B) = 0
-      rw [Algebra.TensorProduct.tmul_one_eq_one_tmul]
-      change (1 : D') ⊗ₜ[base.fibreProduct]
-        (RelativeModuleFibreProductSituation.toB (base := base)) j = 0
-      rw [show (RelativeModuleFibreProductSituation.toB (base := base)) j = 0
-        from hj, TensorProduct.tmul_zero]
-    exact hle hd
-  have lift_fst (n : X.fst) : ∃ p ∈ P, (e X p).val.1 = n := by
-    have hn : cB.symm n ∈ Submodule.span s.D
-        (Set.range (show Fin r → (ModuleCat.extendScalars s.toD).obj (F₀.obj X) from y)) := by
-      rw [hy]; trivial
-    obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun s.D).mp hn
-    choose d hd using fun ij : Σ i, Fin (kr i) ↦ htoB (a ij.1 * br ij.1 ij.2)
-    refine ⟨∑ i, ∑ j, d ⟨i, j⟩ • pr i j, ?_, ?_⟩
-    · exact Submodule.sum_mem _ fun i _ ↦ Submodule.sum_mem _ fun j _ ↦
-        P.smul_mem (d ⟨i, j⟩) (Submodule.subset_span
-          ⟨(⟨i, j⟩ : Σ i, Fin (kr i)), rfl⟩)
-    · rw [he_fst]
-      change cB ((1 : s.D) ⊗ₜ[D'] (∑ i, ∑ j, d ⟨i, j⟩ • pr i j)) = n
-      rw [← cB.apply_symm_apply n, ← ha]
-      apply congrArg cB
-      simp_rw [TensorProduct.tmul_sum, TensorProduct.tmul_smul, hpr, Finset.smul_sum]
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro j _
-      rw [TensorProduct.smul_tmul', restrictScalars_smul_one s.toD, hd]
-      congr 1
-  have lift_smul_snd (t : s.C') (ht : s.C'toC t = 0) (m : X.snd) :
-      ∃ z ∈ Q, (e X z).val.1 = 0 ∧ (e X z).val.2 = t • m := by
-    have hm : cC.symm m ∈ Submodule.span s.C'
-        (Set.range (show Fin q → (ModuleCat.extendScalars s.toC').obj (F₀.obj X) from x)) := by
-      rw [hx]; trivial
-    obtain ⟨a, ha⟩ := (Submodule.mem_span_range_iff_exists_fun s.C').mp hm
-    choose d hd using fun ij : Σ i, Fin (kq i) ↦
-      liftZero (t * a ij.1 * bq ij.1 ij.2) (by simp [ht])
-    refine ⟨∑ i, ∑ j, d ⟨i, j⟩ • pq i j, ?_, ?_, ?_⟩
-    · exact Submodule.sum_mem _ fun i _ ↦ Submodule.sum_mem _ fun j _ ↦
-        Q.smul_mem (d ⟨i, j⟩) (Submodule.subset_span
-          ⟨(⟨i, j⟩ : Σ i, Fin (kq i)), rfl⟩)
-    · rw [he_fst]
-      change cB ((1 : s.D) ⊗ₜ[D'] (∑ i, ∑ j, d ⟨i, j⟩ • pq i j)) = 0
-      rw [cB.map_eq_zero_iff]
-      simp_rw [TensorProduct.tmul_sum, TensorProduct.tmul_smul]
-      apply Finset.sum_eq_zero
-      intro i _
-      apply Finset.sum_eq_zero
-      intro j _
-      rw [TensorProduct.smul_tmul', restrictScalars_smul_one s.toD, (hd ⟨i, j⟩).1]
-      simp
-    · rw [he_snd]
-      change cC ((1 : s.C') ⊗ₜ[D'] (∑ i, ∑ j, d ⟨i, j⟩ • pq i j)) = t • m
-      rw [← cC.apply_symm_apply m, ← cC.map_smul, ← ha]
-      apply congrArg cC
-      simp_rw [TensorProduct.tmul_sum, TensorProduct.tmul_smul, hpq, Finset.smul_sum]
-      apply Finset.sum_congr rfl
-      intro i _
-      apply Finset.sum_congr rfl
-      intro j _
-      rw [TensorProduct.smul_tmul', restrictScalars_smul_one s.toC', (hd ⟨i, j⟩).2]
-      congr 1
-      simp [smul_eq_mul, mul_assoc]
-  have hPQ : P ⊔ Q = ⊤ := by
-    apply top_unique
-    intro z _
-    obtain ⟨p, hpP, hp⟩ := lift_fst (e X z).val.1
-    let d := z - p
-    have hd_fst : (e X d).val.1 = 0 := by
-      rw [he_fst]
-      change cB ((1 : s.D) ⊗ₜ[D'] (z - p)) = 0
-      rw [TensorProduct.tmul_sub, map_sub]
-      have hp' : cB ((1 : s.D) ⊗ₜ[D'] p) =
-          cB ((1 : s.D) ⊗ₜ[D'] z) := by
-        rw [coord_fst, coord_fst]
-        exact hp
-      rw [hp', sub_self]
-    let M' := X.snd
-    let θ : M' := (e X d).val.2
-    have hθ : θ ∈ RingHom.ker s.C'toC • (⊤ : Submodule s.C' M') := by
-      let : Algebra s.C' s.C := s.C'toC.toAlgebra
-      rw [← ker_tensorProductMk_of_surjective s.C'toC hC'surj]
-      change (1 : s.C) ⊗ₜ[s.C',s.C'toC] θ = 0
-      have hc := (e X d).property
-      rw [hd_fst, TensorProduct.tmul_zero, map_zero] at hc
-      exact hc.symm
-    have hθ' : θ ∈ RingHom.ker s.C'toC •
-        Submodule.span s.C' (Set.range (id : M' → M')) := by
-      simpa using hθ
-    obtain ⟨a, haI, ha⟩ :=
-      (Submodule.mem_ideal_smul_span_iff_exists_sum
-        (RingHom.ker s.C'toC) (id : M' → M') θ).mp hθ'
-    choose v hvQ hvfst hvsnd using fun m ↦
-      lift_smul_snd (a m) (RingHom.mem_ker.mp (haI m)) m
-    let vSum : F₀.obj X := ∑ m ∈ a.support, v m
-    have hvSumQ : vSum ∈ Q := Submodule.sum_mem _ fun m _ ↦ hvQ m
-    have hvSum_fst : (e X vSum).val.1 = 0 := by
-      rw [he_fst]
-      change cB ((1 : s.D) ⊗ₜ[D'] (∑ m ∈ a.support, v m)) = 0
-      rw [cB.map_eq_zero_iff]
-      simp_rw [TensorProduct.tmul_sum]
-      apply Finset.sum_eq_zero
-      intro m _
-      rw [← cB.map_eq_zero_iff, coord_fst]
-      exact hvfst m
-    have hvSum_snd : (e X vSum).val.2 = θ := by
-      rw [he_snd]
-      change cC ((1 : s.C') ⊗ₜ[D'] (∑ m ∈ a.support, v m)) = θ
-      simp_rw [TensorProduct.tmul_sum, map_sum, coord_snd, hvsnd]
-      change (∑ m ∈ a.support, a m • (m : M')) = θ
-      simpa [Finsupp.sum, id_eq] using ha
-    have hd_eq : d = vSum := by
-      apply (e X).injective
-      apply Subtype.ext
-      apply Prod.ext
-      · rw [hd_fst, hvSum_fst]
-      · rw [hvSum_snd]
-    change z ∈ P ⊔ Q
-    have : z = p + vSum := by
-      dsimp [d] at hd_eq
-      calc
-        z = vSum + p := (sub_eq_iff_eq_add).mp hd_eq
-        _ = p + vSum := add_comm _ _
-    rw [this]
-    exact (P ⊔ Q).add_mem (Submodule.mem_sup_left hpP) (Submodule.mem_sup_right hvSumQ)
-  have hF₀ : Module.Finite D' (F₀.obj X) := by
-    apply Module.Finite.of_fg_top
-    rw [← hPQ]
-    exact (Module.Finite.iff_fg.mp hPfin).sup (Module.Finite.iff_fg.mp hQfin)
+  have hF₀ : Module.Finite D' (F₀.obj X) :=
+    finite_of_compatiblePairs_counit_equiv s X (F₀.obj X) (e X) cB cC
+      (fun w => (he_fst w).symm) (fun w => (he_snd w).symm)
   let : Module.Finite D' (F₀.obj X) := hF₀
   exact Module.Finite.equiv
     ((adj.rightAdjointUniq adj₀).app X).toLinearEquiv.symm

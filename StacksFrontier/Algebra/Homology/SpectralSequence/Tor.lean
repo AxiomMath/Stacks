@@ -668,74 +668,37 @@ private noncomputable def reindexed_page_two_iso
       (spectralSequence (B.total (ComplexShape.up ℤ)) G hanti) false 2 (by omega) 2 (by omega)
       (i, j) ≪≫ γ (-j) (-i)
 
-/-- Read on the reindexed first page, the spectral sequence of a decreasing filtration by
-subobjects of a double complex is the cohomology of the columns of the double complex. -/
+/-- Read on the reindexed first page, a cohomological spectral sequence `E` equipped with a
+first-page identification `β` to `Y` gives an identification on the reindexed first page. -/
 private noncomputable def reindexed_page_one_iso
-    (B : HomologicalComplex₂ (ModuleCat.{max u v} R) (ComplexShape.up ℤ) (ComplexShape.up ℤ))
-    [B.HasTotal (ComplexShape.up ℤ)]
-    (G : ℤ → ∀ n : ℤ, Subobject ((B.total (ComplexShape.up ℤ)).X n))
-    (hanti : ∀ p p' n : ℤ, p ≤ p' → G p' n ≤ G p n)
-    (β : ∀ p q : ℤ,
-      ((spectralSequence (B.total (ComplexShape.up ℤ)) G hanti).page 1 zero_le_one).X (p, q) ≅
-        (B.X p).homology q)
+    (E : CohomologicalSpectralSequence (ModuleCat.{max u v} R) 0)
+    (Y : ℤ → ℤ → ModuleCat.{max u v} R)
+    (β : ∀ p q : ℤ, (E.page 1 zero_le_one).X (p, q) ≅ Y p q)
     (i j : ℤ) :
-    ((homologicalSpectralSequence (B.total (ComplexShape.up ℤ)) G hanti true 1
-        (by omega)).page 1).X (i, j) ≅ (B.X (-i)).homology (-j) :=
-  torIndexedSpectralSequence_pageIso
-      (spectralSequence (B.total (ComplexShape.up ℤ)) G hanti) true 1 (by omega) 1 (by omega)
-      (i, j) ≪≫ β (-i) (-j)
+    ((torIndexedSpectralSequence E true 1 zero_le_one).page 1).X (i, j) ≅ Y (-i) (-j) :=
+  torIndexedSpectralSequence_pageIso E true 1 zero_le_one 1 le_rfl (i, j) ≪≫ β (-i) (-j)
 
-/-- Read on the reindexed first page, the differential of the spectral sequence of the first
-filtration is the map induced on the cohomology of the columns of the double complex. -/
+/-- Read on the reindexed first page, the differential of `torIndexedSpectralSequence E true 1`
+conjugated by `reindexed_page_one_iso` is the transported differential `dY`. -/
 private theorem reindexed_first_page_d
-    (B : HomologicalComplex₂ (ModuleCat.{max u v} R) (ComplexShape.up ℤ) (ComplexShape.up ℤ))
-    [B.HasTotal (ComplexShape.up ℤ)]
-    (G : ℤ → ∀ n : ℤ, Subobject ((B.total (ComplexShape.up ℤ)).X n))
-    (hanti : ∀ p p' n : ℤ, p ≤ p' → G p' n ≤ G p n)
-    (β : ∀ p q : ℤ,
-      ((spectralSequence (B.total (ComplexShape.up ℤ)) G hanti).page 1 zero_le_one).X (p, q) ≅
-        (B.X p).homology q)
+    (E : CohomologicalSpectralSequence (ModuleCat.{max u v} R) 0)
+    (Y : ℤ → ℤ → ModuleCat.{max u v} R)
+    (dY : ∀ p p' q : ℤ, Y p q ⟶ Y p' q)
+    (β : ∀ p q : ℤ, (E.page 1 zero_le_one).X (p, q) ≅ Y p q)
     (hβd : ∀ p q : ℤ,
-      ((spectralSequence (B.total (ComplexShape.up ℤ)) G hanti).page 1 zero_le_one).d
-          (p, q) (p + 1, q) ≫ (β (p + 1) q).hom =
-        (β p q).hom ≫ HomologicalComplex.homologyMap (B.d p (p + 1)) q)
+      (E.page 1 zero_le_one).d (p, q) (p + 1, q) ≫ (β (p + 1) q).hom =
+        (β p q).hom ≫ dY p (p + 1) q)
     (i j : ℤ) :
-    (reindexed_page_one_iso R B G hanti β i j).inv ≫
-        ((homologicalSpectralSequence (B.total (ComplexShape.up ℤ)) G hanti true 1
-          (by omega)).page 1).d (i, j) (i - 1, j) ≫
-        (reindexed_page_one_iso R B G hanti β (i - 1) j).hom =
-      HomologicalComplex.homologyMap (B.d (-i) (-(i - 1))) (-j) := by
-  -- The conclusion is stated through `reindexed_page_one_iso` and `homologicalSpectralSequence`,
-  -- which is how every consumer spells it. Converting to the raw spelling is one definitional
-  -- step, but a costly one: the codomain of the page identification is indexed by
-  -- `reverseBidegree true (i, j)` and the domain of `β` by `(-i, -j)`, and `reverseBidegree` is
-  -- not reducible, so the unifier compares the two page objects instead -- descending through
-  -- `Subobject.underlying` into `ThinSkeleton` representatives and `Classical.choose`, with
-  -- 38452 unfoldings of `Subobject.representative`. It is paid once, here.
-  change (torIndexedSpectralSequence_pageIso
-          (spectralSequence (B.total (ComplexShape.up ℤ)) G hanti) true 1 zero_le_one 1 le_rfl
-          (i, j) ≪≫ β (-i) (-j)).inv ≫
-        ((torIndexedSpectralSequence (spectralSequence (B.total (ComplexShape.up ℤ)) G hanti)
-          true 1 zero_le_one).page 1 le_rfl).d (i, j) (i - 1, j) ≫
-        (torIndexedSpectralSequence_pageIso
-          (spectralSequence (B.total (ComplexShape.up ℤ)) G hanti) true 1 zero_le_one 1 le_rfl
-          (i - 1, j) ≪≫ β (-(i - 1)) (-j)).hom =
-      HomologicalComplex.homologyMap (B.d (-i) (-(i - 1))) (-j)
+    (reindexed_page_one_iso R E Y β i j).inv ≫
+        ((torIndexedSpectralSequence E true 1 zero_le_one).page 1).d (i, j) (i - 1, j) ≫
+        (reindexed_page_one_iso R E Y β (i - 1) j).hom =
+      dY (-i) (-(i - 1)) (-j) := by
   have hβd' : ∀ p q p' : ℤ, p' = p + 1 →
-      ((spectralSequence (B.total (ComplexShape.up ℤ)) G hanti).page 1 zero_le_one).d
-          (p, q) (p', q) ≫ (β p' q).hom =
-        (β p q).hom ≫ HomologicalComplex.homologyMap (B.d p p') q := by
+      (E.page 1 zero_le_one).d (p, q) (p', q) ≫ (β p' q).hom = (β p q).hom ≫ dY p p' q := by
     rintro p q _ rfl
     exact hβd p q
   refine (conj_iso_trans R _ _ _ _ _ _
-    (torIndexedSpectralSequence_d_true_conj
-      (spectralSequence (B.total (ComplexShape.up ℤ)) G hanti) 1 zero_le_one 1 le_rfl
-      i j (i - 1) j)).trans ?_
-  -- `conj_iso_trans` fixes the middle objects from the codomains of the page identifications,
-  -- so the goal spells them `(E.page _).X (reverseBidegree true (i - 1, j))` while `hβd'`
-  -- spells them `(E.page _).X (-(i - 1), -j)`. The two agree by `rfl`, but `reverseBidegree`
-  -- is not reducible, so `rw` cannot see through it; discharging the goal by `exact`, which
-  -- unifies at default transparency, avoids the mismatch entirely.
+    (torIndexedSpectralSequence_d_true_conj E 1 zero_le_one 1 le_rfl i j (i - 1) j)).trans ?_
   exact (Iso.inv_comp_eq (β (-i) (-j))).mpr (hβd' (-i) (-j) (-(i - 1)) (by omega))
 
 -- The nine arguments of the double-complex page comparison are each instantiated at the whole
@@ -817,51 +780,6 @@ private noncomputable def page_one_iso_tor
       TorInDegree.{u, v} R j (K.X (-i)) M := by
   subst hPres
   exact (torNatIso R Q j).app (K.X (-i))
-
-set_option maxHeartbeats 1600000 in
--- Conjugating the first differential by the Tor identification of the columns exceeds the
--- default elaboration budget.
-/-- For an arbitrary double complex `B`, a decreasing filtration `G` of its total complex by
-subobjects and an arbitrary identification `τ` of the cohomology of the columns of `B` with Tor
-satisfying `hτ`, the first differential of the reindexed spectral sequence read through the page
-identification and `τ` is the map `hτ` transports.
-
-Every argument is a binder, and every spelling matches `reindexed_first_page_d` syntactically, so
-instantiating this at the tensor bicomplex in the assembly leaves the unifier nothing to solve. -/
-private theorem conj_first_page_d_tor (K : CochainComplex (ModuleCat.{max u v} R) ℤ)
-    (B : HomologicalComplex₂ (ModuleCat.{max u v} R) (ComplexShape.up ℤ) (ComplexShape.up ℤ))
-    [B.HasTotal (ComplexShape.up ℤ)]
-    (G : ℤ → ∀ n : ℤ, Subobject ((B.total (ComplexShape.up ℤ)).X n))
-    (hanti : ∀ p p' n : ℤ, p ≤ p' → G p' n ≤ G p n)
-    (β : ∀ p q : ℤ,
-      ((spectralSequence (B.total (ComplexShape.up ℤ)) G hanti).page 1 zero_le_one).X (p, q) ≅
-        (B.X p).homology q)
-    (hβd : ∀ p q : ℤ,
-      ((spectralSequence (B.total (ComplexShape.up ℤ)) G hanti).page 1 zero_le_one).d
-          (p, q) (p + 1, q) ≫ (β (p + 1) q).hom =
-        (β p q).hom ≫ HomologicalComplex.homologyMap (B.d p (p + 1)) q)
-    {M : ModuleCat.{max u v} R}
-    (τ : ∀ i j : ℤ, (B.X (-i)).homology (-j) ≅ TorInDegree.{u, v} R j (K.X (-i)) M)
-    (hτ : ∀ i j : ℤ,
-      (τ i j).inv ≫
-          HomologicalComplex.homologyMap (B.d (-i) (-(i - 1))) (-j) ≫ (τ (i - 1) j).hom =
-        torInDegreeMap.{u, v} R j (K.d (-i) (-(i - 1))) M)
-    (i j : ℤ) :
-    (reindexed_page_one_iso R B G hanti β i j ≪≫ τ i j).inv ≫
-        ((homologicalSpectralSequence (B.total (ComplexShape.up ℤ)) G hanti true 1
-          (by omega)).page 1).d (i, j) (i - 1, j) ≫
-        (reindexed_page_one_iso R B G hanti β (i - 1) j ≪≫ τ (i - 1) j).hom =
-      torInDegreeMap.{u, v} R j (K.d (-i) (-(i - 1))) M :=
-  Eq.trans
-    (conj_iso_trans R
-      (reindexed_page_one_iso R B G hanti β i j)
-      (reindexed_page_one_iso R B G hanti β (i - 1) j)
-      (τ i j) (τ (i - 1) j)
-      (((homologicalSpectralSequence (B.total (ComplexShape.up ℤ)) G hanti true 1
-        (by omega)).page 1).d (i, j) (i - 1, j))
-      (HomologicalComplex.homologyMap (B.d (-i) (-(i - 1))) (-j))
-      (reindexed_first_page_d R B G hanti β hβd i j))
-    (hτ i j)
 
 private theorem stepSubobject_eq_two : ∀ p n : ℤ,
     tensorStep R K P (fun (_ : ℤ) j ↦ j) p n =
@@ -1054,8 +972,28 @@ private theorem nonempty_torSpectralSequenceSecond
                (antitone_stepSubobject_two R K Pres) (factors_d_stepSubobject_two R K Pres))
              S (torFiltration_finite_two R K Pres a ha hPbound) }⟩
 
-set_option maxHeartbeats 1600000 in
--- Assembling one half of the package exceeds the default elaboration budget.
+private theorem nonempty_torSpectralSequenceFirst_of
+    {M : ModuleCat.{max u v} R} {Pres : CochainComplex (ModuleCat.{max u v} R) ℤ}
+    (E' : SecondTorSpectralSequence (ModuleCat.{max u v} R))
+    (Y : ℤ → ℤ → ModuleCat.{max u v} R)
+    (dY : ∀ i j : ℤ, Y i j ⟶ Y (i - 1) j)
+    (α : ∀ i j : ℤ, (E'.page 1).X (i, j) ≅ Y i j)
+    (hαd : ∀ i j : ℤ, (α i j).inv ≫ (E'.page 1).d (i, j) (i - 1, j) ≫ (α (i - 1) j).hom = dY i j)
+    (τ : ∀ i j : ℤ, Y i j ≅ TorInDegree.{u, v} R j (K.X (-i)) M)
+    (hτ : ∀ i j : ℤ, (τ i j).inv ≫ dY i j ≫ (τ (i - 1) j).hom =
+      torInDegreeMap.{u, v} R j (K.d (-i) (-(i - 1))) M)
+    (F' : HomologicalFiltration ((tensorBicomplex R K Pres).total (ComplexShape.up ℤ)))
+    (S' : TorFiltrationData E' F' true)
+    (hF' : F'.step = tensorFiltrationSteps.{u, v} R K Pres true)
+    (hFin' : ∀ n, ∃ a b : ℤ, a ≤ b ∧ F'.step a n = ⊥ ∧ F'.step b n = ⊤)
+    (conv' : S'.Converges) :
+    Nonempty (TorSpectralSequenceFirst R K M Pres) :=
+  ⟨{ E' := E'
+     e₁ := fun i j ↦ α i j ≪≫ τ i j
+     F' := F', S' := S', hF' := hF', hFin' := hFin', conv' := conv'
+     hd := fun i j ↦ (conj_iso_trans R (α i j) (α (i - 1) j) (τ i j) (τ (i - 1) j)
+       ((E'.page 1).d (i, j) (i - 1, j)) (dY i j) (hαd i j)).trans (hτ i j) }⟩
+
 /-- The first-filtration spectral sequence of the tensor product with a given free
 resolution. -/
 private theorem nonempty_torSpectralSequenceFirst
@@ -1067,37 +1005,35 @@ private theorem nonempty_torSpectralSequenceFirst
   obtain ⟨S'⟩ := nonempty_torFiltrationData
     ((tensorBicomplex R K Pres).total (ComplexShape.up ℤ))
     (tensorStep R K Pres (fun i (_ : ℤ) ↦ i))
-    (antitone_stepSubobject_one R K Pres) (factors_d_stepSubobject_one R K Pres) true 1 (by omega)
+    (antitone_stepSubobject_one R K Pres) (factors_d_stepSubobject_one R K Pres) true 1 zero_le_one
   obtain ⟨β, hβd⟩ :=
     exists_first_page_iso_totalFiltration₁ R (tensorBicomplex R K Pres)
       (tensorStep R K Pres (fun i (_ : ℤ) ↦ i))
       (stepSubobject_eq_one R K Pres) (antitone_stepSubobject_one R K Pres)
-  exact ⟨{ E' := homologicalSpectralSequence
-             ((tensorBicomplex R K Pres).total (ComplexShape.up ℤ))
-             (tensorStep R K Pres (fun i (_ : ℤ) ↦ i))
-             (antitone_stepSubobject_one R K Pres) true 1 (by omega)
-           e₁ := fun i j ↦
-             reindexed_page_one_iso R (tensorBicomplex R K Pres)
-                 (tensorStep R K Pres (fun i (_ : ℤ) ↦ i))
-                 (antitone_stepSubobject_one R K Pres) β i j ≪≫
-               page_one_iso_tor R K Q Pres hPres i j
-           F' := homologicalFiltrationOfSubobjects
-             ((tensorBicomplex R K Pres).total (ComplexShape.up ℤ))
-             (tensorStep R K Pres (fun i (_ : ℤ) ↦ i))
-             (antitone_stepSubobject_one R K Pres) (factors_d_stepSubobject_one R K Pres)
-           S' := S'
-           hF' := torFiltration_step_one R K Pres
-           hFin' := torFiltration_finite_one R K Pres a ha hPbound
-           conv' := TorFiltrationData.converges_of_finite
-             (homologicalFiltrationOfSubobjects
-               ((tensorBicomplex R K Pres).total (ComplexShape.up ℤ))
-               (tensorStep R K Pres (fun i (_ : ℤ) ↦ i))
-               (antitone_stepSubobject_one R K Pres) (factors_d_stepSubobject_one R K Pres))
-             S' (torFiltration_finite_one R K Pres a ha hPbound)
-           hd := conj_first_page_d_tor R K (tensorBicomplex R K Pres)
-             (tensorStep R K Pres (fun i (_ : ℤ) ↦ i))
-             (antitone_stepSubobject_one R K Pres) β hβd
-             (page_one_iso_tor R K Q Pres hPres) (row_d_iso_torMap R K Q Pres hPres) }⟩
+  let E₀ := spectralSequence ((tensorBicomplex R K Pres).total (ComplexShape.up ℤ))
+    (tensorStep R K Pres (fun i (_ : ℤ) ↦ i)) (antitone_stepSubobject_one R K Pres)
+  exact nonempty_torSpectralSequenceFirst_of R K
+    (torIndexedSpectralSequence E₀ true 1 zero_le_one)
+    (fun i j ↦ ((tensorBicomplex R K Pres).X (-i)).homology (-j))
+    (fun i j ↦ HomologicalComplex.homologyMap ((tensorBicomplex R K Pres).d (-i) (-(i - 1))) (-j))
+    (reindexed_page_one_iso R E₀ (fun p q ↦ ((tensorBicomplex R K Pres).X p).homology q) β)
+    (reindexed_first_page_d R E₀ (fun p q ↦ ((tensorBicomplex R K Pres).X p).homology q)
+      (fun p p' q ↦ HomologicalComplex.homologyMap ((tensorBicomplex R K Pres).d p p') q) β hβd)
+    (page_one_iso_tor R K Q Pres hPres)
+    (row_d_iso_torMap R K Q Pres hPres)
+    (homologicalFiltrationOfSubobjects
+      ((tensorBicomplex R K Pres).total (ComplexShape.up ℤ))
+      (tensorStep R K Pres (fun i (_ : ℤ) ↦ i))
+      (antitone_stepSubobject_one R K Pres) (factors_d_stepSubobject_one R K Pres))
+    S'
+    (torFiltration_step_one R K Pres)
+    (torFiltration_finite_one R K Pres a ha hPbound)
+    (TorFiltrationData.converges_of_finite
+      (homologicalFiltrationOfSubobjects
+        ((tensorBicomplex R K Pres).total (ComplexShape.up ℤ))
+        (tensorStep R K Pres (fun i (_ : ℤ) ↦ i))
+        (antitone_stepSubobject_one R K Pres) (factors_d_stepSubobject_one R K Pres))
+      S' (torFiltration_finite_one R K Pres a ha hPbound))
 
 end Assembly
 

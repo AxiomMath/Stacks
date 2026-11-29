@@ -260,7 +260,6 @@ open Stacks.AlgebraicGeometry.RelativeProj
 
 namespace Stacks.AlgebraicGeometry.ChartTransRelativeProj
 
-attribute [local implicit_reducible] AlgebraicGeometry.Proj
 
 universe u
 
@@ -540,6 +539,20 @@ public theorem tailIso_hom_val_app_eq {X Y Z : Scheme.{u}} (g : Y ⟶ Z) (c : Z 
       E.hom.val.app (op V) y) hT).trans (tailIso_hom_val_app_of g c d hcd e V i y)
 
 
+
+private theorem isIso_app_pushforward_unit_eq {X Y Z : Scheme.{u}}
+    (g : Y ⟶ Z) [IsOpenImmersion g] (c : Z ⟶ X) (M : Z.Modules)
+    (u : (Scheme.Modules.pushforward c).obj M ⟶
+      (Scheme.Modules.pushforward c).obj ((Scheme.Modules.pushforward g).obj
+        ((Scheme.Modules.restrictFunctor g).obj M)))
+    (hu : u = (Scheme.Modules.pushforward c).map ((Scheme.Modules.restrictAdjunction g).unit.app M))
+    (V : X.Opens) (hV : g ''ᵁ (g ⁻¹ᵁ (c ⁻¹ᵁ V)) = c ⁻¹ᵁ V) :
+    IsIso (u.app V) := by
+  subst hu
+  change IsIso (((Scheme.Modules.restrictAdjunction g).unit.app M).app (c ⁻¹ᵁ V))
+  rw [Scheme.Modules.restrictAdjunction_unit_app_app]
+  exact isIso_presheaf_map_of_eq M hV (homOfLE (g.image_preimage_le (c ⁻¹ᵁ V)))
+
 variable {S : Scheme.{u}} (A : SheafGradedAlgebra S)
 
 section Nested
@@ -679,9 +692,9 @@ opens are equal. -/
 public theorem isIso_app_pushNestedUnit (n : ℤ) (V : (relativeProj A).scheme.Opens)
     (hV : V ≤ (relativeProj A).toBase ⁻¹ᵁ W) :
     IsIso ((pushNestedUnit A W U h hW hU n).app V) :=
-  isIso_presheaf_map_of_eq (X := AlgebraicGeometry.Proj (A.grading U))
-    (twistingSheaf (A.grading U) n)
-    (image_preimage_preimage_chart A W U h hW hU V hV) _
+  isIso_app_pushforward_unit_eq (projInclusionMap A W U h hW hU) ((relativeProj A).chart U hU)
+    (twistingSheaf (A.grading U) n) (pushNestedUnit A W U h hW hU n) rfl V
+    (image_preimage_preimage_chart A W U h hW hU V hV)
 
 /-- The comparison on sections, factored. Proved by *applying*
 `AlgebraicGeometry.Scheme.Modules.Hom.comp_app`, never by `rfl` at this instance: `rfl` here

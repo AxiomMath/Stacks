@@ -238,93 +238,132 @@ public theorem higherBaseChangeδTarget_comp_baseChangeTargetIso (hS : S.ShortEx
   Stacks.Cohomology.BaseChange.conj_comp_hom ((baseChangeTargetIso h e q).app S.X₃)
     ((baseChangeTargetIso h e (q + 1)).app S.X₁) _
 
+private theorem homologySequence_row_facts
+    {D B : Type*} [Category* D] [Category* B]
+    [HasShift D ℤ] [HasZeroObject D] [Preadditive D]
+    [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
+    [Abelian B]
+    (H : D ⥤ B) [H.ShiftSequence ℤ] [H.IsHomological]
+    (T : Triangle D) (hT : T ∈ distTriang D)
+    (n₀ n₁ : ℤ) (hn : n₀ + 1 = n₁)
+    {Y₂ Y₃ Y₁' Y₂' : B}
+    (g : Y₂ ⟶ Y₃) (δ : Y₃ ⟶ Y₁') (f' : Y₁' ⟶ Y₂')
+    (u₂ : Y₂ ≅ (H.shift n₀).obj T.obj₂)
+    (u₃ : Y₃ ≅ (H.shift n₀).obj T.obj₃)
+    (u₁' : Y₁' ≅ (H.shift n₁).obj T.obj₁)
+    (u₂' : Y₂' ≅ (H.shift n₁).obj T.obj₂)
+    (hg : g ≫ u₃.hom = u₂.hom ≫ (H.shift n₀).map T.mor₂)
+    (hδ : δ ≫ u₁'.hom = u₃.hom ≫ H.homologySequenceδ T n₀ n₁ hn)
+    (hf' : f' ≫ u₂'.hom = u₁'.hom ≫ (H.shift n₁).map T.mor₁) :
+    (g ≫ δ = 0) ∧
+    (δ ≫ f' = 0) ∧
+    (∀ h1 : g ≫ δ = 0, (ShortComplex.mk g δ h1).Exact) ∧
+    (∀ h2 : δ ≫ f' = 0, (ShortComplex.mk δ f' h2).Exact) ∧
+    (IsZero Y₂' → Epi δ) := by
+  have h1 : g ≫ δ = 0 :=
+    Stacks.Cohomology.BaseChange.comp_eq_zero_of_iso u₂ u₃ u₁' hg hδ
+      (H.comp_homologySequenceδ T hT n₀ n₁ hn)
+  have h2 : δ ≫ f' = 0 :=
+    Stacks.Cohomology.BaseChange.comp_eq_zero_of_iso u₃ u₁' u₂' hδ hf'
+      (H.homologySequenceδ_comp T hT n₀ n₁ hn)
+  refine ⟨h1, h2,
+    fun _ => Stacks.Cohomology.BaseChange.exact_of_iso_row u₂ u₃ u₁' hg hδ _
+      (H.homologySequence_exact₃ T hT n₀ n₁ hn),
+    fun _ => Stacks.Cohomology.BaseChange.exact_of_iso_row u₃ u₁' u₂' hδ hf' _
+      (H.homologySequence_exact₁ T hT n₀ n₁ hn),
+    fun hI => ?_⟩
+  have hex := H.homologySequence_exact₁ T hT n₀ n₁ hn
+  have hzero : IsZero ((H.shift n₁).obj T.obj₂) := IsZero.of_iso hI u₂'.symm
+  have hepi : Epi (H.homologySequenceδ T n₀ n₁ hn) := hex.epi_f_iff.2 (hzero.eq_of_tgt _ 0)
+  exact Stacks.Cohomology.BaseChange.epi_of_iso_comm u₃ u₁' hδ hepi
+
+private theorem source_row_bundle (hS : S.ShortExact) :
+    ((higherBaseChangeSource f' g q).map S.g ≫ higherBaseChangeδSource f' g q hS = 0) ∧
+    (higherBaseChangeδSource f' g q hS ≫ (higherBaseChangeSource f' g (q + 1)).map S.f = 0) ∧
+    (∀ h1, (ShortComplex.mk ((higherBaseChangeSource f' g q).map S.g)
+      (higherBaseChangeδSource f' g q hS) h1).Exact) ∧
+    (∀ h2, (ShortComplex.mk (higherBaseChangeδSource f' g q hS)
+      ((higherBaseChangeSource f' g (q + 1)).map S.f) h2).Exact) ∧
+    (IsZero ((higherBaseChangeSource f' g (q + 1)).obj S.X₂) →
+      Epi (higherBaseChangeδSource f' g q hS)) :=
+  homologySequence_row_facts
+    (DerivedCategory.Plus.homologyFunctor (Sheaf (smallEtaleTopology X') Ab.{u + 1}) 0)
+    ((derivedBaseChangeSource f' g).mapTriangle.obj
+      (Stacks.Cohomology.BaseChange.singleTrianglePlus hS))
+    (mapTriangle_derivedBaseChangeSource_distinguished f' g hS)
+    (q : ℤ) ((q + 1 : ℕ) : ℤ) rfl
+    ((higherBaseChangeSource f' g q).map S.g)
+    (higherBaseChangeδSource f' g q hS)
+    ((higherBaseChangeSource f' g (q + 1)).map S.f)
+    ((baseChangeSourceIso f' g q).app S.X₂)
+    ((baseChangeSourceIso f' g q).app S.X₃)
+    ((baseChangeSourceIso f' g (q + 1)).app S.X₁)
+    ((baseChangeSourceIso f' g (q + 1)).app S.X₂)
+    ((baseChangeSourceIso f' g q).hom.naturality S.g)
+    (higherBaseChangeδSource_comp_baseChangeSourceIso f' g q hS)
+    ((baseChangeSourceIso f' g (q + 1)).hom.naturality S.f)
+
+private theorem target_row_bundle (hS : S.ShortExact) :
+    ((higherBaseChangeTarget h e q).map S.g ≫ higherBaseChangeδTarget h e q hS = 0) ∧
+    (higherBaseChangeδTarget h e q hS ≫ (higherBaseChangeTarget h e (q + 1)).map S.f = 0) ∧
+    (∀ h1, (ShortComplex.mk ((higherBaseChangeTarget h e q).map S.g)
+      (higherBaseChangeδTarget h e q hS) h1).Exact) ∧
+    (∀ h2, (ShortComplex.mk (higherBaseChangeδTarget h e q hS)
+      ((higherBaseChangeTarget h e (q + 1)).map S.f) h2).Exact) ∧
+    (IsZero ((higherBaseChangeTarget h e (q + 1)).obj S.X₂) →
+      Epi (higherBaseChangeδTarget h e q hS)) :=
+  homologySequence_row_facts
+    (DerivedCategory.Plus.homologyFunctor (Sheaf (smallEtaleTopology X') Ab.{u + 1}) 0)
+    ((derivedBaseChangeTarget h e).mapTriangle.obj
+      (Stacks.Cohomology.BaseChange.singleTrianglePlus hS))
+    (mapTriangle_derivedBaseChangeTarget_distinguished h e hS)
+    (q : ℤ) ((q + 1 : ℕ) : ℤ) rfl
+    ((higherBaseChangeTarget h e q).map S.g)
+    (higherBaseChangeδTarget h e q hS)
+    ((higherBaseChangeTarget h e (q + 1)).map S.f)
+    ((baseChangeTargetIso h e q).app S.X₂)
+    ((baseChangeTargetIso h e q).app S.X₃)
+    ((baseChangeTargetIso h e (q + 1)).app S.X₁)
+    ((baseChangeTargetIso h e (q + 1)).app S.X₂)
+    ((baseChangeTargetIso h e q).hom.naturality S.g)
+    (higherBaseChangeδTarget_comp_baseChangeTargetIso h e q hS)
+    ((baseChangeTargetIso h e (q + 1)).hom.naturality S.f)
+
 /-- **The upper row is a complex at `(f')⁻¹R^q g_* Q`.** -/
 public theorem higherBaseChangeSource_map_g_comp_δSource (hS : S.ShortExact) :
     (higherBaseChangeSource f' g q).map S.g ≫ higherBaseChangeδSource f' g q hS = 0 :=
-  Stacks.Cohomology.BaseChange.comp_eq_zero_of_iso
-    ((baseChangeSourceIso f' g q).app S.X₂) ((baseChangeSourceIso f' g q).app S.X₃)
-    ((baseChangeSourceIso f' g (q + 1)).app S.X₁)
-    ((baseChangeSourceIso f' g q).hom.naturality S.g)
-    (higherBaseChangeδSource_comp_baseChangeSourceIso f' g q hS)
-    ((DerivedCategory.Plus.homologyFunctor
-      (Sheaf (smallEtaleTopology X') Ab.{u + 1}) 0).comp_homologySequenceδ _
-      (mapTriangle_derivedBaseChangeSource_distinguished f' g hS) _ _ rfl)
+  (source_row_bundle f' g q hS).1
 
 /-- **The lower row is a complex at `R^q h_* e⁻¹Q`.** -/
 public theorem higherBaseChangeTarget_map_g_comp_δTarget (hS : S.ShortExact) :
     (higherBaseChangeTarget h e q).map S.g ≫ higherBaseChangeδTarget h e q hS = 0 :=
-  Stacks.Cohomology.BaseChange.comp_eq_zero_of_iso
-    ((baseChangeTargetIso h e q).app S.X₂) ((baseChangeTargetIso h e q).app S.X₃)
-    ((baseChangeTargetIso h e (q + 1)).app S.X₁)
-    ((baseChangeTargetIso h e q).hom.naturality S.g)
-    (higherBaseChangeδTarget_comp_baseChangeTargetIso h e q hS)
-    ((DerivedCategory.Plus.homologyFunctor
-      (Sheaf (smallEtaleTopology X') Ab.{u + 1}) 0).comp_homologySequenceδ _
-      (mapTriangle_derivedBaseChangeTarget_distinguished h e hS) _ _ rfl)
+  (target_row_bundle h e q hS).1
 
 /-- **The lower row is a complex at `R^{q+1}h_* e⁻¹F`.** -/
 public theorem higherBaseChangeδTarget_comp_map_f (hS : S.ShortExact) :
     higherBaseChangeδTarget h e q hS ≫ (higherBaseChangeTarget h e (q + 1)).map S.f = 0 :=
-  Stacks.Cohomology.BaseChange.comp_eq_zero_of_iso
-    ((baseChangeTargetIso h e q).app S.X₃) ((baseChangeTargetIso h e (q + 1)).app S.X₁)
-    ((baseChangeTargetIso h e (q + 1)).app S.X₂)
-    (higherBaseChangeδTarget_comp_baseChangeTargetIso h e q hS)
-    ((baseChangeTargetIso h e (q + 1)).hom.naturality S.f)
-    ((DerivedCategory.Plus.homologyFunctor
-      (Sheaf (smallEtaleTopology X') Ab.{u + 1}) 0).homologySequenceδ_comp _
-      (mapTriangle_derivedBaseChangeTarget_distinguished h e hS) _ _ rfl)
+  (target_row_bundle h e q hS).2.1
 
 /-- **The lower row is exact at `R^q h_* e⁻¹Q`.** -/
 public theorem exact_higherBaseChangeTarget_map_g_δTarget (hS : S.ShortExact) :
     (ShortComplex.mk ((higherBaseChangeTarget h e q).map S.g) (higherBaseChangeδTarget h e q hS)
       (higherBaseChangeTarget_map_g_comp_δTarget h e q hS)).Exact :=
-  Stacks.Cohomology.BaseChange.exact_of_iso_row
-    ((baseChangeTargetIso h e q).app S.X₂) ((baseChangeTargetIso h e q).app S.X₃)
-    ((baseChangeTargetIso h e (q + 1)).app S.X₁)
-    ((baseChangeTargetIso h e q).hom.naturality S.g)
-    (higherBaseChangeδTarget_comp_baseChangeTargetIso h e q hS) _
-    ((DerivedCategory.Plus.homologyFunctor
-      (Sheaf (smallEtaleTopology X') Ab.{u + 1}) 0).homologySequence_exact₃ _
-      (mapTriangle_derivedBaseChangeTarget_distinguished h e hS) _ _ rfl)
+  (target_row_bundle h e q hS).2.2.1 _
 
 /-- **The lower row is exact at `R^{q+1}h_* e⁻¹F`.** -/
 public theorem exact_higherBaseChangeδTarget_map_f (hS : S.ShortExact) :
     (ShortComplex.mk (higherBaseChangeδTarget h e q hS)
       ((higherBaseChangeTarget h e (q + 1)).map S.f)
       (higherBaseChangeδTarget_comp_map_f h e q hS)).Exact :=
-  Stacks.Cohomology.BaseChange.exact_of_iso_row
-    ((baseChangeTargetIso h e q).app S.X₃) ((baseChangeTargetIso h e (q + 1)).app S.X₁)
-    ((baseChangeTargetIso h e (q + 1)).app S.X₂)
-    (higherBaseChangeδTarget_comp_baseChangeTargetIso h e q hS)
-    ((baseChangeTargetIso h e (q + 1)).hom.naturality S.f) _
-    ((DerivedCategory.Plus.homologyFunctor
-      (Sheaf (smallEtaleTopology X') Ab.{u + 1}) 0).homologySequence_exact₁ _
-      (mapTriangle_derivedBaseChangeTarget_distinguished h e hS) _ _ rfl)
+  (target_row_bundle h e q hS).2.2.2.1 _
 
 /-- **The upper connecting morphism is surjective when `(f')⁻¹R^{q+1} g_* I` vanishes.** The
 upper row is exact at `(f')⁻¹R^{q+1} g_* F`, and the term to its right is
 `(f')⁻¹R^{q+1} g_* I`. -/
 public theorem epi_higherBaseChangeδSource (hS : S.ShortExact)
     (hI : IsZero ((higherBaseChangeSource f' g (q + 1)).obj S.X₂)) :
-    Epi (higherBaseChangeδSource f' g q hS) := by
-  have hex := (DerivedCategory.Plus.homologyFunctor
-    (Sheaf (smallEtaleTopology X') Ab.{u + 1}) 0).homologySequence_exact₁ _
-    (mapTriangle_derivedBaseChangeSource_distinguished f' g hS) (q : ℤ) ((q + 1 : ℕ) : ℤ) rfl
-  have hzero : IsZero (((DerivedCategory.Plus.homologyFunctor
-      (Sheaf (smallEtaleTopology X') Ab.{u + 1}) 0).shift ((q + 1 : ℕ) : ℤ)).obj
-      ((derivedBaseChangeSource f' g).obj
-        ((DerivedCategory.Plus.singleFunctor
-          (Sheaf (smallEtaleTopology T) Ab.{u + 1}) 0).obj S.X₂))) :=
-    IsZero.of_iso hI ((baseChangeSourceIso f' g (q + 1)).app S.X₂).symm
-  have hepi : Epi ((DerivedCategory.Plus.homologyFunctor
-      (Sheaf (smallEtaleTopology X') Ab.{u + 1}) 0).homologySequenceδ
-      ((derivedBaseChangeSource f' g).mapTriangle.obj
-        (Stacks.Cohomology.BaseChange.singleTrianglePlus hS))
-      (q : ℤ) ((q + 1 : ℕ) : ℤ) rfl) :=
-    hex.epi_f_iff.2 (hzero.eq_of_tgt _ 0)
-  exact Stacks.Cohomology.BaseChange.epi_of_iso_comm
-    ((baseChangeSourceIso f' g q).app S.X₃) ((baseChangeSourceIso f' g (q + 1)).app S.X₁)
-    (higherBaseChangeδSource_comp_baseChangeSourceIso f' g q hS) hepi
+    Epi (higherBaseChangeδSource f' g q hS) :=
+  (source_row_bundle f' g q hS).2.2.2.2 hI
 
 end LadderRows
 

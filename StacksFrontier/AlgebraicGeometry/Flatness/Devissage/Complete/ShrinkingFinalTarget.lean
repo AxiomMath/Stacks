@@ -64,9 +64,10 @@ def finalTargetScheme {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
     {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) : Scheme.{u} :=
-  match P with
-  | .last _ stage _ _ => stage.oneStep.Y
-  | .more _ _ _ _ _ _ _ tail => finalTargetScheme tail
+  @PointedDevissageChain.rec S s (fun _ _ _ _ _ _ _ _ _ => Scheme.{u})
+    (fun _ stage _ _ => stage.oneStep.Y)
+    (fun _ _ _ _ _ _ _ _ ih => ih)
+    X f F hl hq ht x chain P
 
 /-- The distinguished point of the smooth scheme of the last stage of a pointed dévissage
 chain. -/
@@ -74,9 +75,10 @@ def finalTargetPoint {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
     {hl : LocallyOfFiniteType f} {hq : F.IsQuasicoherent} {ht : F.IsFiniteType} {x : X}
     {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) : finalTargetScheme P :=
-  match P with
-  | .last _ _ _ pointed => pointed.y
-  | .more _ _ _ _ _ _ _ tail => finalTargetPoint tail
+  @PointedDevissageChain.rec S s (fun _ _ _ _ _ _ _ _ P => finalTargetScheme P)
+    (fun _ _ _ pointed => pointed.y)
+    (fun _ _ _ _ _ _ _ _ ih => ih)
+    X f F hl hq ht x chain P
 
 /-- The last smooth open of a stagewise standard restriction of a chain is the prescribed open
 `W` cut down to the inverse image of the new base: at the last stage the range of the open
@@ -147,11 +149,13 @@ def ShrinkingPlan {S X : Scheme.{u}} {s : S} {f : X ⟶ S} {F : X.Modules}
     {chain : DevissageChain s X f F hl hq ht}
     (P : PointedDevissageChain s X f F hl hq ht x chain) (S' : S.Opens) (X' : X.Opens)
     (W : (finalTargetScheme P).Opens) : Type u :=
-  match P with
-  | .last x D _ p =>
-      { A : D.oneStep.ShrinkingOpens x p.y S' X' // A.Y' = W ⊓ D.oneStep.g ⁻¹ᵁ S' }
-  | .more x D _ _ _ _ p tail =>
-      (A : D.oneStep.ShrinkingOpens x p.y S' X') × ShrinkingPlan tail S' A.Y' W
+  @PointedDevissageChain.rec S s
+    (fun X _ _ _ _ _ _ _ P => S.Opens → X.Opens → (finalTargetScheme P).Opens → Type u)
+    (fun x D _ p S' X' W =>
+      { A : D.oneStep.ShrinkingOpens x p.y S' X' // A.Y' = W ⊓ D.oneStep.g ⁻¹ᵁ S' })
+    (fun x D _ _ _ _ p _ ih S' X' W =>
+      (A : D.oneStep.ShrinkingOpens x p.y S' X') × ih S' A.Y' W)
+    X f F hl hq ht x chain P S' X' W
 
 /-- The distinguished point of a pointed stage lies over the image of the source point. -/
 lemma pointedStage_map_y {X S : Scheme.{u}} {f : X ⟶ S} {F : X.Modules} {x : X}
